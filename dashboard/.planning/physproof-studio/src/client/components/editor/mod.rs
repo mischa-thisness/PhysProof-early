@@ -3,15 +3,22 @@
 //! The Editor tab provides a full Lean4 editing experience with lean4monaco:
 //! - `EditorIsland` -- JS Island wrapper for lean4monaco (wasm-bindgen bridge)
 //! - `InfoViewIsland` -- Right panel InfoView showing proof goals
+//! - `FileTree` -- Recursive directory tree for the sidebar
+//! - `EditorFileTabs` -- Horizontal tab bar for open files
+//! - `LspStatusBanner` -- Conditional disconnect/restart banner
 //! - `EditorEmptyState` -- Shown when no file is open
-//!
-//! File tree, file tabs, and LSP banner are added in Task 2.
 
 pub mod editor_island;
 pub mod infoview_island;
+pub mod file_tree;
+pub mod file_tabs;
+pub mod lsp_banner;
 
 pub use editor_island::EditorIsland;
 pub use infoview_island::InfoViewIsland;
+pub use file_tree::FileTree;
+pub use file_tabs::EditorFileTabs;
+pub use lsp_banner::LspStatusBanner;
 
 use leptos::prelude::*;
 
