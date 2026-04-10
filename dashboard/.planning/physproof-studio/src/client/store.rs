@@ -194,6 +194,32 @@ pub struct EditorCursorColumn(pub RwSignal<u32>);
 #[derive(Debug, Clone)]
 pub struct EditorNavigationTarget(pub RwSignal<Option<(String, u32)>>);
 
+// ===// Phase 6: Tactic discovery types and signal wrappers
+
+/// A single tactic suggestion from exact?/apply?/rw?.
+#[derive(Debug, Clone)]
+pub struct TacticSuggestion {
+    pub text: String,
+    pub source_line: u32,
+}
+
+/// Newtype signal wrappers for Phase 6 tactic search state.
+#[derive(Debug, Clone)]
+pub struct TacticSearchResults(pub RwSignal<Vec<TacticSuggestion>>);
+
+#[derive(Debug, Clone)]
+pub struct TacticSearchLoading(pub RwSignal<bool>);
+
+#[derive(Debug, Clone)]
+pub struct TacticSearchActive(pub RwSignal<Option<String>>);
+
+#[derive(Debug, Clone)]
+pub struct TacticPreviewIndex(pub RwSignal<Option<usize>>);
+
+/// Goal state text captured from previewing a tactic suggestion (per D-02).
+#[derive(Debug, Clone)]
+pub struct TacticPreviewGoalState(pub RwSignal<Option<String>>);
+
 /// Provide all application state signals via Leptos context.
 ///
 /// Call once at the root of the component tree (in `App`).
@@ -243,4 +269,11 @@ pub fn provide_app_store() {
     provide_context(EditorCursorLine(RwSignal::new(1)));
     provide_context(EditorCursorColumn(RwSignal::new(1)));
     provide_context(EditorNavigationTarget(RwSignal::new(None)));
+
+    // Phase 6: Tactic search state
+    provide_context(TacticSearchResults(RwSignal::new(vec![])));
+    provide_context(TacticSearchLoading(RwSignal::new(false)));
+    provide_context(TacticSearchActive(RwSignal::new(None)));
+    provide_context(TacticPreviewIndex(RwSignal::new(None)));
+    provide_context(TacticPreviewGoalState(RwSignal::new(None)));
 }

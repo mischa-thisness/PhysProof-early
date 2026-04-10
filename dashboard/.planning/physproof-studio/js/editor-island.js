@@ -17,6 +17,14 @@ let autoSaveTimer = null;
 let cursorDebounceTimer = null;
 let currentFilePath = null;
 
+// ===// Phase 6: Tactic search state
+let tacticSearchActive = false;
+let tacticSearchResolve = null;
+let tacticSearchTimeout = null;
+let savedContentBeforeTacticSearch = null;
+let savedPositionBeforeTacticSearch = null;
+let tacticMarkerDisposable = null;
+
 // ===// PhysProof Deep Space theme definition (from UI-SPEC)
 const PHYSPROOF_THEME = {
   base: "vs-dark",
@@ -161,6 +169,9 @@ export async function openFile(path, content) {
         onContentChangeCb(value);
       }
 
+      // Pause auto-save during tactic search (per RESEARCH Pitfall 1)
+      if (tacticSearchActive) return;
+
       // Clear existing auto-save timer and set new one (1s debounce)
       if (autoSaveTimer) {
         clearTimeout(autoSaveTimer);
@@ -256,4 +267,274 @@ export function getEditorInstance() {
   return currentEditor.getEditorInstance
     ? currentEditor.getEditorInstance()
     : currentEditor.editor || null;
+}
+
+// ===// runTacticSearch -- insert tactic at cursor, capture Try This diagnostics
+export async function runTacticSearch(tacticType) {
+  if (!currentEditor) return JSON.stringify({ error: "No editor" });
+
+  const monacoEditor = currentEditor.getEditorInstance
+    ? currentEditor.getEditorInstance()
+    : currentEditor.editor;
+  if (!monacoEditor) return JSON.stringify({ error: "No monaco instance" });
+
+  const model = monacoEditor.getModel();
+  const position = monacoEditor.getPosition();
+  if (!model || !position) return JSON.stringify({ error: "No model or position" });
+
+  // Whitelist tactic types (T-06-01 mitigation)
+  const allowedTactics = ["exact?", "apply?", "rw?"];
+  if (!allowedTactics.includes(tacticType)) {
+    return JSON.stringify({ error: "Invalid tactic type" });
+  }
+
+  // Save state for potential restore
+  savedContentBeforeTacticSearch = model.getValue();
+  savedPositionBeforeTacticSearch = { lineNumber: position.lineNumber, column: position.column };
+
+  // Pause auto-save (T-06-03 mitigation)
+  tacticSearchActive = true;
+
+  // Insert the tactic at cursor position
+  model.pushEditOperations(
+    [],
+    [{
+      range: new monaco.Range(
+        position.lineNumber, position.column,
+        position.lineNumber, position.column
+      ),
+      text: tacticType,
+    }],
+    () => null
+  );
+
+  // Wait for "Try this" markers from Lean4 LSP
+  return new Promise((resolve) => {
+    tacticSearchResolve = resolve;
+
+    // 30-second timeout (T-06-02 mitigation)
+    tacticSearchTimeout = setTimeout(() => {
+      if (tacticMarkerDisposable) {
+        tacticMarkerDisposable.dispose();
+        tacticMarkerDisposable = null;
+      }
+      tacticSearchResolve = null;
+      resolve(JSON.stringify({ suggestions: [], timeout: true }));
+    }, 30000);
+
+    // Secondary timeout: if only errors and no suggestions after 5 seconds, bail
+    const errorCheckTimeout = setTimeout(() => {
+      const markers = monaco.editor.getModelMarkers({ resource: model.uri });
+      const tryThisMarkers = markers.filter(
+        (m) => m.message && m.message.startsWith("Try this:")
+      );
+      const errorMarkers = markers.filter((m) => m.severity === 8);
+      if (tryThisMarkers.length === 0 && errorMarkers.length > 0) {
+        clearTimeout(tacticSearchTimeout);
+        tacticSearchTimeout = null;
+        if (tacticMarkerDisposable) {
+          tacticMarkerDisposable.dispose();
+          tacticMarkerDisposable = null;
+        }
+        tacticSearchResolve = null;
+        resolve(JSON.stringify({
+          suggestions: [],
+          error: "Tactic produced errors but no suggestions",
+        }));
+      }
+    }, 5000);
+
+    tacticMarkerDisposable = monaco.editor.onDidChangeMarkers(() => {
+      const markers = monaco.editor.getModelMarkers({ resource: model.uri });
+      const tryThisMarkers = markers.filter(
+        (m) => m.message && m.message.startsWith("Try this:")
+      );
+
+      if (tryThisMarkers.length > 0) {
+        clearTimeout(tacticSearchTimeout);
+        clearTimeout(errorCheckTimeout);
+        tacticSearchTimeout = null;
+        if (tacticMarkerDisposable) {
+          tacticMarkerDisposable.dispose();
+          tacticMarkerDisposable = null;
+        }
+
+        const suggestions = tryThisMarkers.map((m) => ({
+          text: m.message.replace("Try this: ", ""),
+          line: m.startLineNumber,
+          severity: m.severity,
+        }));
+
+        tacticSearchResolve = null;
+        resolve(JSON.stringify({ suggestions }));
+      }
+    });
+  });
+}
+
+// ===// cancelTacticSearch -- restore original text and clean up tactic search state
+export function cancelTacticSearch() {
+  if (!tacticSearchActive) return;
+
+  if (tacticSearchTimeout) {
+    clearTimeout(tacticSearchTimeout);
+    tacticSearchTimeout = null;
+  }
+
+  if (tacticMarkerDisposable) {
+    tacticMarkerDisposable.dispose();
+    tacticMarkerDisposable = null;
+  }
+
+  // Restore original content and cursor position
+  const monacoEditor = currentEditor
+    ? (currentEditor.getEditorInstance
+        ? currentEditor.getEditorInstance()
+        : currentEditor.editor)
+    : null;
+
+  if (monacoEditor && savedContentBeforeTacticSearch !== null) {
+    const model = monacoEditor.getModel();
+    if (model) {
+      model.setValue(savedContentBeforeTacticSearch);
+    }
+    if (savedPositionBeforeTacticSearch) {
+      monacoEditor.setPosition(savedPositionBeforeTacticSearch);
+    }
+  }
+
+  tacticSearchActive = false;
+  savedContentBeforeTacticSearch = null;
+  savedPositionBeforeTacticSearch = null;
+
+  if (tacticSearchResolve) {
+    tacticSearchResolve(JSON.stringify({ suggestions: [], cancelled: true }));
+    tacticSearchResolve = null;
+  }
+}
+
+// ===// previewTacticSuggestion -- temporarily apply suggestion, capture diagnostics, restore
+export async function previewTacticSuggestion(suggestionText) {
+  const monacoEditor = currentEditor
+    ? (currentEditor.getEditorInstance
+        ? currentEditor.getEditorInstance()
+        : currentEditor.editor)
+    : null;
+
+  if (!monacoEditor) return JSON.stringify({ goalState: null, error: "No editor" });
+
+  const model = monacoEditor.getModel();
+  if (!model) return JSON.stringify({ goalState: null, error: "No model" });
+
+  // Save current content before preview
+  const contentBeforePreview = model.getValue();
+
+  // Find and replace the tactic text with the suggestion.
+  // The tactic was inserted at savedPositionBeforeTacticSearch.
+  if (savedPositionBeforeTacticSearch) {
+    const startLine = savedPositionBeforeTacticSearch.lineNumber;
+    const startCol = savedPositionBeforeTacticSearch.column;
+    const lineContent = model.getLineContent(startLine);
+
+    // Find the tactic text in the line starting from the saved column
+    const tacticTypes = ["exact?", "apply?", "rw?"];
+    let tacticLen = 0;
+    for (const t of tacticTypes) {
+      const offset = startCol - 1; // Monaco columns are 1-based
+      if (lineContent.substring(offset, offset + t.length) === t) {
+        tacticLen = t.length;
+        break;
+      }
+    }
+
+    if (tacticLen > 0) {
+      model.pushEditOperations(
+        [],
+        [{
+          range: new monaco.Range(
+            startLine, startCol,
+            startLine, startCol + tacticLen
+          ),
+          text: suggestionText,
+        }],
+        () => null
+      );
+    }
+  }
+
+  // Wait 300ms for Lean4 LSP to process the change and update diagnostics
+  await new Promise((r) => setTimeout(r, 300));
+
+  // Capture diagnostics at the suggestion line
+  let goalState = null;
+  let error = null;
+
+  if (savedPositionBeforeTacticSearch) {
+    const markers = monaco.editor.getModelMarkers({ resource: model.uri });
+    const suggestionLine = savedPositionBeforeTacticSearch.lineNumber;
+    const errorMarkersAtLine = markers.filter(
+      (m) => m.startLineNumber === suggestionLine && m.severity === 8
+    );
+
+    if (errorMarkersAtLine.length > 0) {
+      error = errorMarkersAtLine[0].message;
+    } else {
+      goalState = "Tactic applied successfully -- remaining goals shown in InfoView";
+    }
+  }
+
+  // Restore original content (preview is transient)
+  model.setValue(contentBeforePreview);
+
+  return JSON.stringify({ goalState, error, applied: suggestionText });
+}
+
+// ===// applyTacticSuggestion -- replace tactic text with selected suggestion
+export function applyTacticSuggestion(suggestionText) {
+  const monacoEditor = currentEditor
+    ? (currentEditor.getEditorInstance
+        ? currentEditor.getEditorInstance()
+        : currentEditor.editor)
+    : null;
+
+  if (!monacoEditor) return;
+
+  const model = monacoEditor.getModel();
+  if (!model) return;
+
+  // Find and replace the tactic text with the suggestion
+  if (savedPositionBeforeTacticSearch) {
+    const startLine = savedPositionBeforeTacticSearch.lineNumber;
+    const startCol = savedPositionBeforeTacticSearch.column;
+    const lineContent = model.getLineContent(startLine);
+
+    const tacticTypes = ["exact?", "apply?", "rw?"];
+    let tacticLen = 0;
+    for (const t of tacticTypes) {
+      const offset = startCol - 1;
+      if (lineContent.substring(offset, offset + t.length) === t) {
+        tacticLen = t.length;
+        break;
+      }
+    }
+
+    if (tacticLen > 0) {
+      model.pushEditOperations(
+        [],
+        [{
+          range: new monaco.Range(
+            startLine, startCol,
+            startLine, startCol + tacticLen
+          ),
+          text: suggestionText,
+        }],
+        () => null
+      );
+    }
+  }
+
+  // Resume auto-save
+  tacticSearchActive = false;
+  savedContentBeforeTacticSearch = null;
+  savedPositionBeforeTacticSearch = null;
 }

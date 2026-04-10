@@ -7,6 +7,7 @@
 use leptos::prelude::*;
 use crate::client::store::TabId;
 use crate::client::components::editor::FileTree;
+use crate::client::components::editor::TacticFinder;
 
 /// Sidebar component with title, project path, and contextual content.
 ///
@@ -35,8 +36,9 @@ pub fn Sidebar() -> impl IntoView {
             {move || {
                 if active_tab.get() == TabId::Editor {
                     view! {
-                        <div class="flex-1 overflow-hidden">
+                        <div class="flex-1 overflow-y-auto">
                             <FileTree />
+                            <TacticFinder />
                         </div>
                     }.into_any()
                 } else {
