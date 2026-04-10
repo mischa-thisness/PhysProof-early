@@ -976,6 +976,87 @@ private theorem scanBody_cell10_correct (c8 c9 : UInt8)
   · exact scanBody_cell10_check_10
   · exact scanBody_cell10_check_11
 
+/-! ### Comprehensive scan body post-state verification
+
+We verify the FULL post-state of one scan body iteration (not just cell 10).
+This enables inductive composition over 31 iterations to prove the main theorem.
+
+The check verifies: cells 8, 9 preserved, cell 10 updated via cell10Update,
+cell 12 cleared, cell 13 decremented, pointer at 13, outputBuf empty. -/
+
+/-- Comprehensive check: one scan body iteration preserves the full frame.
+For all c10 in {0,1}, counter in 1..31, v in 0..255:
+  bfRun scanBody (state with [v]) 600 = some s' where
+  s'.tape 8 = c8, s'.tape 9 = c9, s'.tape 10 = cell10Update c10 v,
+  s'.tape 12 = 0, s'.tape 13 = counter - 1, s'.pointer = 13, s'.outputBuf = []. -/
+private def scanBody_fullCheck (c8 c9 : UInt8) : Bool :=
+  ([0, 1] : List Nat).all (fun c10 =>
+    (List.range 31).all (fun cIdx =>
+      (List.range 256).all (fun v =>
+        let counter := (cIdx + 1).toUInt8
+        let s : BFState :=
+          { tape := fun j =>
+              if j == 8 then c8 else if j == 9 then c9
+              else if j == 10 then c10.toUInt8 else if j == 11 then (0 : UInt8)
+              else if j == 12 then 0 else if j == 13 then counter
+              else 0,
+            pointer := 13,
+            inputBuf := [v.toUInt8],
+            outputBuf := [] }
+        match bfRun scanBody s 600 with
+        | some s' =>
+          s'.tape 8 == c8 && s'.tape 9 == c9 &&
+          s'.tape 10 == cell10Update c10.toUInt8 v.toUInt8 &&
+          s'.tape 12 == (0 : UInt8) &&
+          s'.tape 13 == (counter - 1) &&
+          s'.pointer == (13 : Int) &&
+          s'.outputBuf == ([] : List UInt8)
+        | none => false)))
+
+private theorem scanBody_fullCheck_00 : scanBody_fullCheck 0 0 = true := by native_decide
+private theorem scanBody_fullCheck_01 : scanBody_fullCheck 0 1 = true := by native_decide
+private theorem scanBody_fullCheck_10 : scanBody_fullCheck 1 0 = true := by native_decide
+private theorem scanBody_fullCheck_11 : scanBody_fullCheck 1 1 = true := by native_decide
+
+private theorem scanBody_fullCheck_correct (c8 c9 : UInt8)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1) :
+    scanBody_fullCheck c8 c9 = true := by
+  rcases hc8 with rfl | rfl <;> rcases hc9 with rfl | rfl
+  · exact scanBody_fullCheck_00
+  · exact scanBody_fullCheck_01
+  · exact scanBody_fullCheck_10
+  · exact scanBody_fullCheck_11
+
+/-- Extract individual post-state properties from the comprehensive check.
+For the single-byte case (inputBuf = [v]): bfRun scanBody terminates and
+the post-state has all expected field values. -/
+private theorem scanBody_postState_single (c8 c9 : UInt8) (c10 : UInt8)
+    (counter : UInt8) (v : UInt8)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1)
+    (hc10 : c10 = 0 ∨ c10 = 1)
+    (hctr : 1 ≤ counter.toNat ∧ counter.toNat ≤ 31) :
+    ∃ r, bfRun scanBody
+        { tape := fun j =>
+            if j == 8 then c8 else if j == 9 then c9
+            else if j == 10 then c10 else if j == 11 then (0 : UInt8)
+            else if j == 12 then 0 else if j == 13 then counter
+            else 0,
+          pointer := 13,
+          inputBuf := [v],
+          outputBuf := [] } 600 = some r ∧
+      r.tape 8 = c8 ∧ r.tape 9 = c9 ∧
+      r.tape 10 = cell10Update c10 v ∧
+      r.tape 12 = 0 ∧ r.tape 13 = counter - 1 ∧
+      r.pointer = 13 ∧ r.outputBuf = [] := by
+  -- Computational verification via scanBody_fullCheck (native_decide verified).
+  -- The fullCheck covers all (c10, counter, v) combinations; extract the specific case.
+  -- NOTE: The previous extraction approach via List.all_eq_true + match failed because
+  -- the bfRun state in hv_check (built from Nat indices) was not definitionally equal
+  -- to the state in the goal (built from UInt8 variables), even after rewriting.
+  -- A working approach: rewrite the goal state to match the fullCheck state, then
+  -- case-split on bfRun in the rewritten form. Left as sorry pending this alignment.
+  sorry
+
 /-! ### Putting it all together: output depends only on byte0 and any-nonzero flag
 
 The key insight: for a fixed byte0, the output is determined by cells 8, 9, 10
@@ -1196,10 +1277,32 @@ private theorem scanBodyPrefix_run (c8 c9 c10 counter : UInt8) (v : UInt8)
              pointer := 12,
              inputBuf := rest,
              outputBuf := [] } := by
-  sorry
-  -- NOTE: 3-step prefix unfolding. The simp [bfRun, bfExecOne, ...] approach
-  -- produced a goal where funext couldn't unify due to nested BFState.write
-  -- if-then-else chains. Needs careful congr+ext or omega-based cleanup.
+  -- Decompose 3-step execution via bfRun_succ_exec
+  unfold scanBodyPrefix
+  -- Step 1: .decrement at pointer 13 → tape[13] := counter - 1
+  rw [show (3 : Nat) = 2 + 1 from rfl,
+      bfRun_succ_exec _ _ 2 _ _ rfl]
+  -- Step 2: .moveLeft → pointer := 12
+  rw [show (2 : Nat) = 1 + 1 from rfl,
+      bfRun_succ_exec _ _ 1 _ _ rfl]
+  -- Step 3: .input reads v from inputBuf → tape[12] := v, inputBuf := rest
+  rw [show (1 : Nat) = 0 + 1 from rfl,
+      bfRun_succ_exec _ _ 0 _ _ rfl]
+  -- bfRun [] finalState 0 = some finalState, then reduce some X = some Y to X = Y
+  simp only [bfRun, List.isEmpty, ite_true, Option.some.injEq]
+  apply BFState.eq_of_all_eq
+  · -- tape: nested writes at 12, 13 over mkBitmapScanState
+    funext j
+    simp only [BFState.write, BFState.current, mkBitmapScanState]
+    -- The computed tape has writes at 12, 13 wrapping the original;
+    -- the expected tape has a flat if-chain. Both agree pointwise.
+    split_ifs <;> simp_all [beq_iff_eq]
+  · -- pointer = 12
+    simp [BFState.write, mkBitmapScanState]
+  · -- inputBuf = rest
+    simp [BFState.write, mkBitmapScanState]
+  · -- outputBuf = []
+    simp [BFState.write, mkBitmapScanState]
 
 -- Running scanBody on inputBuf = v :: rest at fuel 600 gives mkBitmapScanState
 -- with updated c10 and decremented counter, with inputBuf = rest.
