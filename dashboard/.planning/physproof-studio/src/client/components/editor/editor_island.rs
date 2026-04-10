@@ -63,6 +63,13 @@ extern "C" {
 
     #[wasm_bindgen(js_name = applyTacticSuggestion)]
     pub fn apply_tactic_suggestion(suggestion_text: &str);
+
+    // Phase 6: Verification bridge functions
+    #[wasm_bindgen(js_name = runVerificationCheck)]
+    pub async fn run_verification_check(check_type: &str, statement_name: &str) -> JsValue;
+
+    #[wasm_bindgen(js_name = getStatementAtCursor)]
+    pub fn get_statement_at_cursor() -> String;
 }
 
 /// JS Island component wrapping the lean4monaco editor renderer.
