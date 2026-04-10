@@ -58,6 +58,14 @@ pub enum WsMessage {
     GraphUpdate {
         data: DependencyGraph,
     },
+    /// Lean4 LSP process is restarting (D-05 memory watchdog triggered).
+    /// Clients should show a notification and pause LSP-dependent features.
+    #[serde(rename = "lsp_restarting")]
+    LspRestarting,
+    /// Lean4 LSP process has reconnected after a restart.
+    /// Clients should reinitialize their LSP session.
+    #[serde(rename = "lsp_connected")]
+    LspConnected,
 }
 
 /// Manages WebSocket client connections for broadcasting updates.
