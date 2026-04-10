@@ -220,6 +220,48 @@ pub struct TacticPreviewIndex(pub RwSignal<Option<usize>>);
 #[derive(Debug, Clone)]
 pub struct TacticPreviewGoalState(pub RwSignal<Option<String>>);
 
+// ===// Phase 7: Agent state signals
+
+/// Agent connection/activity status signal.
+#[derive(Debug, Clone)]
+pub struct AgentStatusSignal(pub RwSignal<crate::data::agent_types::AgentStatus>);
+
+/// All chat messages in current session.
+#[derive(Debug, Clone)]
+pub struct ChatMessagesSignal(pub RwSignal<Vec<crate::data::agent_types::ChatMessage>>);
+
+/// Current Agent SDK session ID.
+#[derive(Debug, Clone)]
+pub struct AgentSessionId(pub RwSignal<Option<String>>);
+
+/// Sorry name currently targeted for proof.
+#[derive(Debug, Clone)]
+pub struct AgentTargetSorry(pub RwSignal<Option<String>>);
+
+/// Max retry attempts (D-07 default: 3).
+#[derive(Debug, Clone)]
+pub struct AgentRetryLimit(pub RwSignal<u32>);
+
+/// Current retry count within a proof attempt.
+#[derive(Debug, Clone)]
+pub struct AgentCurrentRetry(pub RwSignal<u32>);
+
+/// Sub-lemma decomposition tree for active proof attempt.
+#[derive(Debug, Clone)]
+pub struct AgentDecomposition(pub RwSignal<Option<crate::data::agent_types::DecompositionNode>>);
+
+/// Which sub-tab is active in the agent panel (Chat or InfoView).
+#[derive(Debug, Clone)]
+pub struct AgentSubTabSignal(pub RwSignal<crate::data::agent_types::AgentSubTab>);
+
+/// Name of the tool the agent is currently using.
+#[derive(Debug, Clone)]
+pub struct AgentToolName(pub RwSignal<Option<String>>);
+
+/// File path the agent currently has locked for editing.
+#[derive(Debug, Clone)]
+pub struct AgentFileLocked(pub RwSignal<Option<String>>);
+
 // ===// Phase 6: Statement verification types and signal wrappers
 
 /// Result of a single verification check.
@@ -323,4 +365,16 @@ pub fn provide_app_store() {
     provide_context(VerificationResults(RwSignal::new(None)));
     provide_context(VerificationLoading(RwSignal::new(false)));
     provide_context(VerificationTarget(RwSignal::new(None)));
+
+    // Phase 7: Agent signals
+    provide_context(AgentStatusSignal(RwSignal::new(crate::data::agent_types::AgentStatus::Idle)));
+    provide_context(ChatMessagesSignal(RwSignal::new(vec![])));
+    provide_context(AgentSessionId(RwSignal::new(None)));
+    provide_context(AgentTargetSorry(RwSignal::new(None)));
+    provide_context(AgentRetryLimit(RwSignal::new(3)));  // D-07 default
+    provide_context(AgentCurrentRetry(RwSignal::new(0)));
+    provide_context(AgentDecomposition(RwSignal::new(None)));
+    provide_context(AgentSubTabSignal(RwSignal::new(crate::data::agent_types::AgentSubTab::Chat)));
+    provide_context(AgentToolName(RwSignal::new(None)));
+    provide_context(AgentFileLocked(RwSignal::new(None)));
 }

@@ -21,6 +21,15 @@ const configs = [
     minify: !isWatch,
     sourcemap: isWatch,
   },
+  {
+    entryPoints: ["./agent-island.js"],
+    bundle: true,
+    format: "iife",
+    globalName: "AgentIsland",
+    outfile: "./dist/agent-island.bundle.js",
+    minify: !isWatch,
+    sourcemap: isWatch,
+  },
 ];
 
 for (const config of configs) {
