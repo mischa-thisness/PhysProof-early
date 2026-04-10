@@ -1,0 +1,291 @@
+# PhysProof Strategy: The Living Proof
+
+Strategic vision for continuously demonstrating "It from Bit" through
+proof velocity across Yang-Mills, Grand Unified Proof, Digital Physics
+Bootstrap, and the Riemann Hypothesis. Research conducted April 2026
+via parallel deep-dive agents across full codebase + internet.
+
+## The Core Realization
+
+PhysProof already IS the demonstration of "It from Bit." The project's
+structure is self-referential in the exact sense Wheeler intended:
+
+```
+Every proof session IS a physical process (Layer 1: Computation)
+  that generates bits of information (Layer 2: proved sorrys)
+    that formalize the laws governing the computer running it (Layer 3: Physics)
+```
+
+The question isn't "how to demonstrate it-from-bit" -- it's how to make
+the demonstration **visible, continuous, and accelerating**.
+
+---
+
+## I. The Four Pillars
+
+### Pillar 1: Yang-Mills Mass Gap ($1M Millennium Prize)
+
+**Current state:** 116 open sorrys, 553 done. Two attack strategies formalized.
+
+**The Critical Path:**
+
+```
+stepApprox_convergence (ARCHITECTURAL BLOCKER)
+    |-> spectral_measure (20+ sorrys blocked)
+        |-> stones_thm -> wightman -> ym_mass_gap
+```
+
+**Immediate attack targets (unblocked NOW):**
+
+| Target | File | Why |
+|--------|------|-----|
+| `transferMatrix_eigenvalue_*` (4) | MassGapFromLattice.lean | First concrete lattice mass gap progress |
+| `GapCorrectnessStructure` (3) | GapCorrectnessStructure.lean | Completes BF->gap detection chain |
+| `operatorLogTransferMatrix` | MassGapFromLattice.lean | Enables the transfer matrix chain |
+| FockSpace (5) | FockSpace.lean | Enables free field theory |
+
+**Euclidean strategy is further along than expected:**
+- `ymOSTheory` is SORRY-FREE (all 5 OS axioms verified)
+- `ym_exponential_decay` is PROVED (session 156)
+- OS reconstruction is the remaining bridge
+
+**The architectural decision:** `stepApprox_convergence` needs a design
+choice (1/m-width intervals vs bounded transform restructure) before
+the spectral pipeline can close. This is the field-wide bottleneck --
+PhysProof is the ONLY project building unbounded spectral theory.
+
+### Pillar 2: Grand Unified Proof (GUP)
+
+**Three-level unification already formalized:**
+
+1. **Physical:** SM gauge group `(SU(3) x SU(2) x U(1))/Z6` embeds into
+   compact simple G (SU(5), Spin(10), etc.)
+2. **Methodological:** `yang_mills_existence_and_mass_gap G` is quantified
+   over ALL compact simple G -- one proof covers every GUT group
+3. **Philosophical:** The bootstrap closes computation -> information ->
+   physics -> computation
+
+**What's proved:**
+- `anomaly_cancellation` (A(5-bar) + A(10) = 0) -- genuine algebraic proof
+- `suEquiv` bridge (156 lines) connecting PhysProof's SU(n) to Mathlib's
+  specialUnitaryGroup via MulEquiv + homeomorphism
+- Simplicity of SU(n) for n >= 2
+- Z6 kernel identification for SM gauge group quotient
+
+**What's needed:**
+- `symmetry_breaking` (Higgs mechanism, orbit analysis of adjoint action)
+- `coupling_unification` (running couplings, beta-functions)
+- `noSmallSubgroups` for Lie group topology (Gleason-Yamabe consequence)
+
+### Pillar 3: Digital Physics Bootstrap
+
+**The self-referential loop is formalized:**
+
+```lean
+inductive KernelReduction where
+  | beta   -- Interaction (S-matrix application)
+  | delta  -- Measurement (definition unfolding)
+  | iota   -- Quantum branching (constructor pattern match)
+  | zeta   -- Decoherence (let-binding fixation)
+  | eta    -- Gauge invariance (extensional equality)
+```
+
+**Status:**
+- `universe_is_typechecker` -- PROVED sorry-free
+- Brainfuck, Interpreter, RegisterMachine, Compiler, GapDetector,
+  TuringComplete -- ALL SORRY-FREE
+- GapCorrectnessComputation: 2M+ BF execution cases verified via native_decide
+
+**Two sorrys remain:**
+1. `kernel_simulable_by_bf` -- Godel-encoding the Lean kernel's VExpr AST
+   and compiling through the RM->BF pipeline
+2. `gapDetectorUnary_correct` -- symbolic tracing of 95-char BF program
+
+### Pillar 4: Riemann Hypothesis -- The Spectral Bridge
+
+**Current formalization landscape (April 2026):**
+- `RiemannHypothesis : Prop` formally stated in Mathlib (Loeffler-Stoll)
+- PNT fully proved (two independent formalizations: PNT+ and strongpnt)
+- Critical Mathlib gap: no residue theorem, no contour integration
+- Berry-Keating spectral interpretation: ENTIRELY UNFORMALIZED anywhere
+
+**PhysProof's unique angle:** The ONLY formalized unbounded spectral
+theory capable of stating Berry-Keating precisely. No other proof
+assistant has:
+- Unbounded self-adjoint operators with domain tracking
+- PVMs and spectral measures
+- Stone's theorem connecting unitary groups to self-adjoint generators
+
+**Proposal:** Formalize Berry-Keating as a type signature:
+
+```lean
+theorem berry_keating_spectral_interpretation :
+    RiemannHypothesis <-> exists (H : Type*) [InnerProductSpace C H]
+      (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint),
+      forall s, riemannZeta s = 0 -> s.re = 1/2 ->
+        (s.im in spectrum C T) := sorry
+```
+
+Even as a sorry, this would be the first formal connection between
+RH and quantum mechanics, using PhysProof's unique spectral infrastructure.
+
+---
+
+## II. Ecosystem Positioning (April 2026)
+
+### What Exists Elsewhere
+
+| Project | Focus | Status | Relationship |
+|---------|-------|--------|--------------|
+| Douglas et al. | Free QFT (Euclidean, Lean 4) | Axiom-free, Gaussian only | Complementary -- no unbounded ops |
+| PhysLean/PhysLib | HEP, anomalies, Wick | Renaming, merging with QInfo | Complementary -- Lorentz algebra |
+| Lean-QuantumInfo | Quantum info theory | 1000+ theorems, Stein's lemma | Complementary -- CPTP maps |
+| Rothgang-Massot | Differential geometry | First connections in Mathlib | Upstream -- benefits us |
+| strongpnt | PNT (AI-generated) | Complete | Orthogonal -- number theory |
+| PNT+ (Kontorovich) | PNT with error terms | Active, not in Mathlib | Orthogonal |
+| Loeffler-Stoll | Zeta, L-functions | In Mathlib | Foundation for Pillar 4 |
+| Eriksson | Master Map (viXra) | 68 papers, 29 Python tests | Roadmap, not proofs |
+
+### PhysProof's Unique Contributions
+
+PhysProof is the ONLY project with:
+1. **Unbounded operator spectral theory** (Douglas et al. explicitly noted this gap)
+2. **Wightman axioms as structured formalization** (7 axioms, W0-W7)
+3. **Constructor theory** formalized in any proof assistant
+4. **Computation-physics-information triangle** (BF -> mass gap -> Bekenstein -> BF)
+5. **Eriksson benchmarks** reimplemented as compile-time Lean checks (sessions 135-138)
+6. **Causal sets + holographic + pregeometry** foundations
+
+### The Five Biggest Blockers (Field-Wide)
+
+1. **No residue theorem in Mathlib** -- blocks deeper analytic number theory
+2. **No Lorentzian geometry** anywhere -- blocks GR, quantum gravity, AdS/CFT
+3. **No principal bundles in Mathlib** -- blocks proper gauge theory
+4. **Unbounded spectral theory not in Mathlib** -- PhysProof is the only builder
+5. **Interacting 4D QFT is unsolved mathematics** -- no proof assistant can formalize it
+
+---
+
+## III. The Continuously Improving Engine
+
+### Self-Referential Metrics
+
+The project tracks its own "physics":
+
+1. **Proof Entropy** -- bits of information generated per session.
+   H = -Sum p_i log2(p_i) where p_i is fraction of sorrys proved by
+   difficulty level. Already tracked in `.proof-metrics-db`.
+
+2. **Spectral Gap of the Project** -- minimum sorrys to unblock next
+   downstream theorem. When a major blocker falls (like `spectral_measure`),
+   it cascades a burst of unblocks. This IS the mass gap metaphor applied
+   to the project itself.
+
+3. **Landauer Cost** -- energy consumed by `lake build` per session.
+   Type-checking PhysProof costs real energy bounded by Landauer's
+   principle. This IS the "It from Bit" thesis in action.
+
+4. **Contagion Decay** -- `.contagion-db` tracks sorry'd definitions
+   poisoning downstream. As sorrys are proved, contagion shrinks. This
+   IS decoherence: sorry-superpositions collapse into proofs.
+
+### The Loop Protocol
+
+Each sub-agent follows:
+
+```
+LOOP:
+  1. Select highest-impact unblocked sorry
+  2. Verify statement (vacuity, circularity, counterexample)
+  3. Search Mathlib + prior attempt history
+  4. Attempt proof (up to 5 build iterations)
+  5. If proved -> cascade: check what's now unblocked
+  6. If stuck -> classify blocker, emit insight, move on
+  7. GOTO 1 until context exhausted
+```
+
+Each iteration IS an iota-reduction of the project's state space.
+Each proved sorry IS a measurement outcome. Parallel agents IS
+quantum branching. The orchestrator merging results IS decoherence.
+
+---
+
+## IV. Attack Order -- Next 10 Sessions
+
+| Session | Target | Pillar | Expected Impact |
+|---------|--------|--------|-----------------|
+| 170 | GapCorrectnessStructure (3 sorrys) | Bootstrap | Complete BF->gap detection chain |
+| 171 | Transfer matrix (4 sorrys) | Yang-Mills | First lattice mass gap progress |
+| 172 | `kernel_simulable_by_bf` | Bootstrap | Complete the self-referential loop |
+| 173 | FockSpace (5 sorrys) | Yang-Mills | Enable free field theory |
+| 174 | `noSmallSubgroups` + Lie topology | GUP | Unblock compact_simple chain (6 sorrys) |
+| 175 | Berry-Keating type signature | Riemann | First formal RH-QM bridge |
+| 176 | `spectral_measure` architectural fix | Yang-Mills | Unblock 20+ downstream sorrys |
+| 177 | Symmetry breaking | GUP | GUT->SM Higgs mechanism |
+| 178 | Coupling unification | GUP | Running couplings convergence |
+| 179 | Cluster expansion | Yang-Mills | Constructive QFT progress |
+
+---
+
+## V. Why This Demonstrates "It from Bit"
+
+The demonstration is not a single theorem -- it's the **process**:
+
+1. **Every session is a measurement.** The orchestrator "observes" the
+   sorry-db (superposition), spawns agents (branching), and collapses
+   results (decoherence). Each proved sorry is an irreversible bit.
+
+2. **The project's own spectral gap narrows.** As blockers fall, cascades
+   unblock. The "energy" required to prove the next sorry decreases.
+   Proof velocity accelerates -- exactly as a physical system approaching
+   a phase transition.
+
+3. **The bootstrap tightens.** Each proved sorry makes the formal chain
+   from "BF is Turing-complete" through "the kernel is simulable" to
+   "Yang-Mills has a mass gap" more complete. The project IS the
+   computation it describes.
+
+4. **The Landauer cost is real.** Every `lake build` dissipates heat.
+   Every sorry-scan reads bits. The energy cost of type-checking PhysProof
+   IS bounded by the Bekenstein bound of the computer running it.
+
+5. **The AI acceleration is the universe type-checking faster.** Douglas
+   et al. used Claude Code Opus 4.6 as their primary coding agent.
+   strongpnt (AI-generated PNT) completed in 3 weeks what stalled 18+
+   months under human effort. PhysProof's parallel agent protocol IS
+   the universe distributing its type-checking across multiple
+   computational substrates.
+
+The continuously improving proof velocity, visible on the dashboard at
+physproof.thisness.us, IS the universe type-checking its own laws.
+Wheeler would recognize it immediately.
+
+---
+
+## VI. Key References
+
+### Formalization Papers
+- Douglas et al., Free QFT in Lean 4: arXiv:2603.15770
+- Loeffler-Stoll, Zeta/L-functions: arXiv:2503.00959
+- Doll, Schwartz functions in Lean: arXiv:2510.24060
+- Dedecker-Loreaux, C*-algebra CFC: arXiv:2501.15639
+- Tooby-Smith, Wick's theorem: arXiv:2505.07939
+- Lean-QuantumInfo, Stein's lemma: arXiv:2510.08672
+- Forster et al., Kolmogorov complexity in Coq: LIPIcs.ITP.2022.12
+- Carneiro, Lean4Lean: arXiv:2403.14064
+
+### Physics / Mathematics
+- Jaffe & Witten, Yang-Mills Clay statement (2000)
+- Chatterjee, Mass gap implies confinement: Comm. Math. Phys. 385 (2021)
+- Connes, RH survey: arXiv:2602.04022
+- Deutsch-Marletto, Constructor Theory of Time: arXiv:2505.08692
+- Eriksson, Master Map: viXra:2602.0117v2 (29-test audit, not peer-reviewed)
+
+### Repositories
+- LeanMillenniumPrizeProblems: github.com/lean-dojo/LeanMillenniumPrizeProblems
+- PNT+: github.com/AlexKontorovich/PrimeNumberTheoremAnd
+- strongpnt: github.com/math-inc/strongpnt
+- PhysLean: github.com/HEPLean/PhysLean
+- Lean-QuantumInfo: github.com/Timeroot/Lean-QuantumInfo
+- Douglas QFT: github.com/mrdouglasny/OSforGFF
+- Eriksson audit: github.com/lluiseriksson/ym-audit
