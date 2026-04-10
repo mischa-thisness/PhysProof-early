@@ -128,7 +128,7 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Metric | Value |
 |--------|-------|
 | Lean source files | 167 |
-| Lines of Lean | 104028 |
+| Lines of Lean | 104027 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 114 (precisely typed) |
 | Proven (sorry -> done) | 531 |

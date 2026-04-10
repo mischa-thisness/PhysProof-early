@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-10T14:00:16.352426",
+  "generated": "2026-04-10T14:19:37.779110",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -9607,77 +9607,77 @@
     },
     "test_singleton_prefix": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 585,
+      "line": 586,
       "kind": "theorem",
       "signature": "theorem test_singleton_prefix (T : MLTest) (m : \u2115) : (prefixesAt (T.level m) m).ncard \u2264 1",
       "hash": "cdfe174ace5e2ef0"
     },
     "test_prefix_unique": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 595,
+      "line": 596,
       "kind": "theorem",
       "signature": "theorem test_prefix_unique (T : MLTest) (m : \u2115) (s\u2081 s\u2082 : InfSequence) (h\u2081 : s\u2081 \u2208 T.level m) (h\u2082 : s\u2082 \u2208 T.level m) : seqPrefix s\u2081 m = seqPrefix s\u2082 m",
       "hash": "089b34433940fed4"
     },
     "test_failure_prefix_bound": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 611,
+      "line": 612,
       "kind": "theorem",
       "signature": "theorem test_failure_prefix_bound (T : MLTest) (s : InfSequence) (hfail : \u2200 m, s \u2208 T.level m) (m n : \u2115) (hmn : m \u2264 n) : seqPrefix s n \u2208 prefixesAt (T.level m) n \u2227 (prefixesAt (T.level m) n).ncard \u2264 2 ^ (n - m)",
       "hash": "dda6d574ad3457b2"
     },
     "compressibilityTest": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 625,
+      "line": 626,
       "kind": "def",
       "signature": "noncomputable def compressibilityTest (U : UniversalInterpreter) : MLTest where level",
       "hash": "d929adb62da86bf5"
     },
     "martin_lof_random_incompressible": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 654,
+      "line": 655,
       "kind": "theorem",
       "signature": "theorem martin_lof_random_incompressible (U : UniversalInterpreter) (s : InfSequence) : MLRandom s \u2194 isIncompressible U s",
       "hash": "071920e30407a020"
     },
     "EffectiveMLTest": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 716,
+      "line": 718,
       "kind": "structure",
       "signature": "structure EffectiveMLTest (U : UniversalInterpreter) extends MLTest where /",
       "hash": "d6be6c265cbb4c8f"
     },
     "EffectiveMLRandom": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 730,
+      "line": 732,
       "kind": "def",
       "signature": "noncomputable def EffectiveMLRandom (U : UniversalInterpreter) (s : InfSequence) : Prop",
       "hash": "8cff811a7dfb66eb"
     },
     "MLRandom_implies_EffectiveMLRandom": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 736,
+      "line": 738,
       "kind": "theorem",
       "signature": "theorem MLRandom_implies_EffectiveMLRandom (U : UniversalInterpreter) (s : InfSequence) (h : MLRandom s) : EffectiveMLRandom U s",
       "hash": "e8c297468f542164"
     },
     "effective_test_failure_gives_K_bound": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 745,
+      "line": 747,
       "kind": "theorem",
       "signature": "theorem effective_test_failure_gives_K_bound (U : UniversalInterpreter) (T : EffectiveMLTest U) (s : InfSequence) (hfail : \u2200 m, s \u2208 T.toMLTest.level m) : \u2200 m, K_bits U (seqPrefix s m) \u2264 T.codeBound",
       "hash": "93963c9a8f011b03"
     },
     "incompressible_implies_effective_random": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 763,
+      "line": 765,
       "kind": "theorem",
       "signature": "theorem incompressible_implies_effective_random (U : UniversalInterpreter) (s : InfSequence) (hinc : isIncompressible U s) : EffectiveMLRandom U s",
       "hash": "60d9f7777851daf5"
     },
     "spectral_gap_is_compressible": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 847,
+      "line": 849,
       "kind": "theorem",
       "signature": "theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :",
       "hash": "80f09615fa51feb9"
@@ -14514,28 +14514,28 @@
     },
     "WightmanTheory.isNonGaussian_implies_isNontrivial": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 935,
+      "line": 933,
       "kind": "theorem",
       "signature": "theorem WightmanTheory.isNonGaussian_implies_isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (hng : qft.isNonGaussian) : qft.isNontrivial",
       "hash": "acbf6cd8745c58e6"
     },
     "applyFieldOps_vacuum_zero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 971,
+      "line": 948,
       "kind": "theorem",
       "signature": "private theorem applyFieldOps_vacuum_zero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (htrivial : \u2200 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0) (ops : List (FI \u00d7 SchwartzSpace4)) (h_ne : ops \u2260 []) : (qft.applyFieldOps ops \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0",
       "hash": "5f42db6f1e44b327"
     },
     "smearedWightman_vanishes_of_fields_annihilate": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1010,
+      "line": 987,
       "kind": "theorem",
       "signature": "private theorem smearedWightman_vanishes_of_fields_annihilate {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (htrivial : \u2200 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0) (ops : List (FI \u00d7 SchwartzSpace4)) (h_ne : ops \u2260 []) : smearedWightmanFunction qft ops = 0",
       "hash": "fbcd6783972b7d5a"
     },
     "WightmanTheory.isNonGaussian_implies_field_nonzero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1038,
+      "line": 1015,
       "kind": "theorem",
       "signature": "theorem WightmanTheory.isNonGaussian_implies_field_nonzero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (hng : qft.isNonGaussian) : \u2203 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) \u2260 0",
       "hash": "7e9562b970fcf17b"
@@ -14556,14 +14556,14 @@
     },
     "fourthHaarMoment_ne_zero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1099,
+      "line": 1076,
       "kind": "theorem",
       "signature": "theorem fourthHaarMoment_ne_zero (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N \u2260 0",
       "hash": "3f2c2b526f1b26e0"
     },
     "haarKurtosis_ne_gaussian": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1115,
+      "line": 1092,
       "kind": "theorem",
       "signature": "theorem haarKurtosis_ne_gaussian (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N / (1 : \u211d) ^ 2 \u2260 3",
       "hash": "a0d571278d6157fd"
@@ -15214,7 +15214,7 @@
     },
     "transferMatrix": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 522,
+      "line": 542,
       "kind": "def",
       "signature": "noncomputable def transferMatrix {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : TimesliceHilbert G N \u2192 TimesliceHilbert G N",
       "hash": "c262feb708c8fd87"
@@ -18210,133 +18210,133 @@
     },
     "operatorLogTransferMatrix": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 552,
+      "line": 572,
       "kind": "def",
       "signature": "noncomputable def operatorLogTransferMatrix {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : TimesliceHilbert G N \u2192 TimesliceHilbert G N",
       "hash": "66cdbeebcb6f9030"
     },
     "latticeHamiltonian": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 591,
+      "line": 611,
       "kind": "def",
       "signature": "noncomputable def latticeHamiltonian {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 _a : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : TimesliceHilbert G N \u2192 TimesliceHilbert G N",
       "hash": "b0e81e6ec801e9d5"
     },
     "transferMatrix_eigenvalues": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 614,
+      "line": 634,
       "kind": "def",
       "signature": "noncomputable def transferMatrix_eigenvalues {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : Set \u211d",
       "hash": "d5302ca4fc5ea0be"
     },
     "transferMatrix_largestEigenvalue": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 641,
+      "line": 661,
       "kind": "def",
       "signature": "noncomputable def transferMatrix_largestEigenvalue {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u211d",
       "hash": "29ddd8baaf345138"
     },
     "transferMatrix_secondEigenvalue": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 672,
+      "line": 692,
       "kind": "def",
       "signature": "noncomputable def transferMatrix_secondEigenvalue {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u211d",
       "hash": "854d1853536c539c"
     },
     "latticeMassGap": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 703,
+      "line": 723,
       "kind": "def",
       "signature": "noncomputable def latticeMassGap {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 _a : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u211d",
       "hash": "d2880192fc5aacf3"
     },
     "sSup_pos_of_mem_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 725,
+      "line": 745,
       "kind": "theorem",
       "signature": "theorem sSup_pos_of_mem_pos {S : Set \u211d} (hbdd : BddAbove S) {r : \u211d} (hr : r \u2208 S) (hrpos : 0 < r) : 0 < sSup S",
       "hash": "c5178a9c350342e6"
     },
     "sSup_sdiff_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 732,
+      "line": 752,
       "kind": "theorem",
       "signature": "theorem sSup_sdiff_pos {S : Set \u211d} {r : \u211d} (hbdd : BddAbove (S \\ {sSup S})) (hr : r \u2208 S) (hrne : r \u2260 sSup S) (hrpos : 0 < r) : 0 < sSup (S \\ {sSup S})",
       "hash": "46a512f6fa9882a5"
     },
     "sSup_sdiff_singleton_lt_of_bound": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 747,
+      "line": 767,
       "kind": "theorem",
       "signature": "theorem sSup_sdiff_singleton_lt_of_bound {S : Set \u211d} (hne : (S \\ {sSup S}).Nonempty) {c : \u211d} (hc : c < sSup S) (hbound : \u2200 x \u2208 S \\ {sSup S}, x \u2264 c) : sSup (S \\ {sSup S}) < sSup S",
       "hash": "c0618894209bcbe0"
     },
     "transferMatrix_bounded": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 774,
+      "line": 794,
       "kind": "theorem",
       "signature": "theorem transferMatrix_bounded (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_\u03b2 : \u211d) (_h\u03b2 : 0 < _\u03b2) : \u2203 (C : \u211d), 0 < C \u2227 C \u2264 1",
       "hash": "cbfba34ec1f841bf"
     },
     "transferMatrix_eigenvalue_le_one": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 804,
+      "line": 824,
       "kind": "theorem",
       "signature": "theorem transferMatrix_eigenvalue_le_one {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (r : \u211d) (hr : r \u2208 transferMatrix_eigenvalues (G",
       "hash": "d02beae8168c9877"
     },
     "transferMatrix_eigenvalues_bddAbove": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 835,
+      "line": 855,
       "kind": "theorem",
       "signature": "theorem transferMatrix_eigenvalues_bddAbove {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) : BddAbove (transferMatrix_eigenvalues (G",
       "hash": "5bee4353be3ce54e"
     },
     "transferMatrix_largestEigenvalue_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 863,
+      "line": 883,
       "kind": "theorem",
       "signature": "theorem transferMatrix_largestEigenvalue_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : 0 < transferMatrix_largestEigenvalue (G",
       "hash": "973b9bfbdf138288"
     },
     "transferMatrix_secondEigenvalue_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 910,
+      "line": 930,
       "kind": "theorem",
       "signature": "theorem transferMatrix_secondEigenvalue_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : 0 < transferMatrix_secondEigenvalue (G",
       "hash": "63612dc93506f9f6"
     },
     "transferMatrix_eigenvalue_gap": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 960,
+      "line": 980,
       "kind": "theorem",
       "signature": "theorem transferMatrix_eigenvalue_gap {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : transferMatrix_secondEigenvalue (G",
       "hash": "84cbafc991b9c11d"
     },
     "massGap_pos_of_eigenvalue_gap": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1005,
+      "line": 1025,
       "kind": "theorem",
       "signature": "theorem massGap_pos_of_eigenvalue_gap {ev\u2080 ev\u2081 a : \u211d} (hev\u2081_pos : 0 < ev\u2081) (hgap : ev\u2081 < ev\u2080) (ha : 0 < a) : 0 < -(1 / a) * Real.log (ev\u2081 / ev\u2080)",
       "hash": "5e423e688aee5196"
     },
     "lattice_massGap_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1041,
+      "line": 1061,
       "kind": "theorem",
       "signature": "theorem lattice_massGap_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_hN : 0 < _N) (_\u03b2 _a : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (_h\u03b2 : 0 < _\u03b2) (_ha : 0 < _a) : 0 < latticeMassGap (G",
       "hash": "69123e4262925c4f"
     },
     "lattice_massGap_uniform": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1075,
+      "line": 1095,
       "kind": "theorem",
       "signature": "theorem lattice_massGap_uniform {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u2203 \u0394\u2080 : \u211d, 0 < \u0394\u2080 \u2227 \u2200 a : \u211d, 0 < a \u2192 latticeMassGap (G",
       "hash": "45a847653926fc74"
     },
     "lattice_to_wightman": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1126,
+      "line": 1146,
       "kind": "theorem",
       "signature": "theorem lattice_to_wightman {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
       "hash": "8b3d2f99e3e78c06"

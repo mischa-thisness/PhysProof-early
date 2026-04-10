@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-10T14:00:16.855307",
+  "generated": "2026-04-10T14:19:38.281227",
   "stats": {
     "total": 114,
-    "total_sorry_tokens": 148,
+    "total_sorry_tokens": 149,
     "done": 566,
     "vacuous": 0,
     "ready": 108,
@@ -37,7 +37,7 @@
       "4": {
         "open": 16,
         "done": 66,
-        "open_tokens": 16,
+        "open_tokens": 17,
         "done_tokens": 66
       },
       "5": {
@@ -11289,7 +11289,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 654,
+      "line": 655,
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
@@ -18917,14 +18917,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 935,
+      "line": 933,
       "name": "theorem WightmanTheory.isNonGaussian_implies_isNontrivial",
       "kind": "theorem",
       "decl_name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
       "status": "stuck",
       "difficulty": "very-hard",
       "sorry_count": 1,
-      "description": "",
+      "description": "**FALSE STATEMENT** -- Counterexample: 1D Hilbert space with fieldMap = scalar mult. NOT isNontrivial (everything proportional to Omega) but isNonGaussian holds (connected 4-pt function = -2*c1*c2*c3*",
       "strategy": "Contrapositive. If NOT isNontrivial, then for all alpha, f,",
       "reference": "Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6",
       "estimated_lines": 0,
@@ -23910,7 +23910,7 @@
       "decl_name": "transferMatrix_memLp",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -23936,7 +23936,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 522,
+      "line": 542,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -23968,7 +23968,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 552,
+      "line": 572,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -24000,7 +24000,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 591,
+      "line": 611,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -24042,7 +24042,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 641,
+      "line": 661,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -24074,7 +24074,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 672,
+      "line": 692,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -24106,7 +24106,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 703,
+      "line": 723,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -24148,7 +24148,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 774,
+      "line": 794,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -24190,7 +24190,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 804,
+      "line": 824,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -24222,7 +24222,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 835,
+      "line": 855,
       "name": "theorem transferMatrix_eigenvalues_bddAbove",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalues_bddAbove",
@@ -24254,7 +24254,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 863,
+      "line": 883,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -24286,7 +24286,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 910,
+      "line": 930,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -24318,7 +24318,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 960,
+      "line": 980,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -24350,7 +24350,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1075,
+      "line": 1095,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -24382,7 +24382,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1126,
+      "line": 1146,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -31839,7 +31839,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "body": "# Wightman Axioms\n\n## Research by Gemini\n\n**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\\ge 0$).\n\n**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness\n- `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`            : the theory is not just the Fock vacuum\n- `isNonGaussian`           : the theory is not a free field (W_4^c /= 0)\n- `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)\n- `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs\n- `smearedWightmanFunction` : the smeared n-point function (fully defined)\n- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)\n- `applyFieldOps`           : iterate field operators on a domain vector\n- `fourthHaarMoment_SUN`    : C_4(N) = <|tr U|^4>_Haar for SU(N), group-theoretic witness\n\n## Sorry status\n\nThe `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).\nThe `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.\nThe `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).\nThe `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).\nThe `isNonGaussian_implies_isNontrivial` theorem is sorry'd (needs contrapositive argument).\nThe remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,\n`smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.",
+      "body": "# Wightman Axioms\n\n## Research by Gemini\n\n**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\\ge 0$).\n\n**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness\n- `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`            : the theory is not just the Fock vacuum\n- `isNonGaussian`           : the theory is not a free field (W_4^c /= 0)\n- `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)\n- `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs\n- `smearedWightmanFunction` : the smeared n-point function (fully defined)\n- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)\n- `applyFieldOps`           : iterate field operators on a domain vector\n- `fourthHaarMoment_SUN`    : C_4(N) = <|tr U|^4>_Haar for SU(N), group-theoretic witness\n\n## Sorry status\n\nThe `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).\nThe `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.\nThe `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).\nThe `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).\nThe `isNonGaussian_implies_isNontrivial` theorem is FALSE (counterexample: 1D Hilbert space with scalar field). The correct version is `isNonGaussian_implies_field_nonzero` (proved).\nThe remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,\n`smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.",
       "id": "wightman",
       "label": "Wightman Axioms",
       "phase": 3,
@@ -33850,7 +33850,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 8
+      "sorry_count": 9
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
