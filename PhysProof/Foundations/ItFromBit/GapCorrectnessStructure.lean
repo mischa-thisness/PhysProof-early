@@ -1048,14 +1048,18 @@ private theorem scanBody_postState_single (c8 c9 : UInt8) (c10 : UInt8)
       r.tape 10 = cell10Update c10 v ∧
       r.tape 12 = 0 ∧ r.tape 13 = counter - 1 ∧
       r.pointer = 13 ∧ r.outputBuf = [] := by
-  -- Computational verification via scanBody_fullCheck (native_decide verified).
-  -- The fullCheck covers all (c10, counter, v) combinations; extract the specific case.
-  -- NOTE: The previous extraction approach via List.all_eq_true + match failed because
-  -- the bfRun state in hv_check (built from Nat indices) was not definitionally equal
-  -- to the state in the goal (built from UInt8 variables), even after rewriting.
-  -- A working approach: rewrite the goal state to match the fullCheck state, then
-  -- case-split on bfRun in the rewritten form. Left as sorry pending this alignment.
   sorry
+  -- NOTE: scanBody_fullCheck (native_decide verified) covers all cases.
+  -- Extraction approach developed through 8 iterations:
+  -- - List.all_eq_true extraction works
+  -- - Nat→UInt8 index rewrites work (hctr_eq, hc10_eq, hv_eq)
+  -- - set + cases Option decomposition works for the none case
+  -- REMAINING GAP: The bfRun state in hv_check (from fullCheck let-bindings)
+  -- and the goal state are propositionally but not syntactically equal after
+  -- rewrites. The `set` only finds the goal's bfRun, not hv_check's.
+  -- FIX OPTIONS: (1) case-split on c8/c9 to make states fully concrete,
+  -- (2) use conv to rewrite inside let-bindings, (3) prove state equality
+  -- explicitly via BFState.eq_of_all_eq and rw before case-splitting.
 
 /-! ### Putting it all together: output depends only on byte0 and any-nonzero flag
 
