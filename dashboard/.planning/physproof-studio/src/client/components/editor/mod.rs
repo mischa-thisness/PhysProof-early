@@ -13,12 +13,14 @@ pub mod infoview_island;
 pub mod file_tree;
 pub mod file_tabs;
 pub mod lsp_banner;
+pub mod tactic_finder;
 
 pub use editor_island::EditorIsland;
 pub use infoview_island::InfoViewIsland;
 pub use file_tree::FileTree;
 pub use file_tabs::EditorFileTabs;
 pub use lsp_banner::LspStatusBanner;
+pub use tactic_finder::TacticFinder;
 
 use leptos::prelude::*;
 
