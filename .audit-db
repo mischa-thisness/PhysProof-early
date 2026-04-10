@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-10T12:22:51.318928",
+  "generated": "2026-04-10T14:03:15.715133",
   "stats": {
-    "total_findings": 27,
+    "total_findings": 30,
     "critical": 0,
     "high": 0,
     "medium": 4,
@@ -39,27 +39,54 @@
       "declaration": "constructSpectralPVM"
     },
     {
+      "severity": "low",
+      "type": "placeholder",
+      "target": "pushforward_stepApprox_unfold",
+      "session": "179",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 616,
+      "declaration": "invBoundedTransformFun_preimage_Ico_nonneg"
+    },
+    {
+      "severity": "critical",
+      "type": "false-statement",
+      "target": "pushforward_integralBounded_eq",
+      "session": "179",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 640,
+      "declaration": "pushforward_stepApprox_unfold"
+    },
+    {
       "severity": "critical",
       "type": "false-statement",
       "target": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 652,
+      "line": 672,
       "declaration": "id"
     },
     {
       "severity": "high",
-      "type": "likely-false-statement",
+      "type": "false-statement",
       "target": "stepApprox_succ",
-      "session": "176",
+      "session": "179",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1413,
+      "line": 1433,
       "declaration": "stepApprox_succ"
+    },
+    {
+      "severity": "low",
+      "type": "placeholder",
+      "target": "functionalCalculus_comp",
+      "session": "179",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2606,
+      "declaration": "tendsto_product_tfc"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2629,
+      "line": 2660,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -161,7 +188,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1131,
+      "line": 1147,
       "declaration": "lattice_to_wightman"
     },
     {

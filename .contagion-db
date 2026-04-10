@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-10T14:00:16.839800",
+  "generated": "2026-04-10T14:03:15.828874",
   "stats": {
     "sorry_definitions": 27,
-    "total_downstream_poisoned": 72,
+    "total_downstream_poisoned": 71,
     "critical": 2,
     "high": 3,
-    "medium": 17,
-    "low": 5
+    "medium": 16,
+    "low": 6
   },
   "chains": [
     {
@@ -296,18 +296,6 @@
       ]
     },
     {
-      "name": "TimesliceHilbert.toFun",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 494,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "lattice_to_wightman"
-      ]
-    },
-    {
       "name": "operatorLogTransferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
       "line": 552,
@@ -368,6 +356,16 @@
       "downstream_poisoned": 0,
       "severity": "low",
       "direct_user_names": []
+    },
+    {
+      "name": "TimesliceHilbert.toFun",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 494,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
     }
   ],
   "milestones": [
@@ -401,10 +399,8 @@
     },
     {
       "milestone": "lattice_to_wightman",
-      "poisoned_by": [
-        "TimesliceHilbert.toFun"
-      ],
-      "severity": "high"
+      "poisoned_by": [],
+      "severity": "clean"
     },
     {
       "milestone": "ym_wightman_from_os",
