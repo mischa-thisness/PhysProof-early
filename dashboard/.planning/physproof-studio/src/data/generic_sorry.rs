@@ -152,8 +152,16 @@ fn find_sorry_tokens(content: &str) -> Vec<u32> {
             continue;
         }
         if ch == '"' && in_string {
-            // Check for escaped quote
-            if i > 0 && chars[i - 1] == '\\' {
+            // WR-03: Count consecutive preceding backslashes. An odd count means
+            // the quote is escaped (e.g. \"); even count means it is not (e.g. \\").
+            let mut backslash_count = 0;
+            let mut j = i;
+            while j > 0 && chars[j - 1] == '\\' {
+                backslash_count += 1;
+                j -= 1;
+            }
+            if backslash_count % 2 != 0 {
+                // Quote is escaped, stay in string
                 i += 1;
                 continue;
             }
