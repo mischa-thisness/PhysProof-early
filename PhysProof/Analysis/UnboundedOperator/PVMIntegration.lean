@@ -60,7 +60,7 @@ noncomputable section
 
 namespace PhysProof
 
-open MeasureTheory Set Function
+open Filter MeasureTheory Set Function
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 

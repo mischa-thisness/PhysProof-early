@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-10T17:34:27.257293",
+  "generated": "2026-04-10T20:00:56.180837",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1657,8 +1657,8 @@
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
       "line": 721,
       "kind": "def",
-      "signature": "private def negIdentitySU2 : SpecialUnitaryGroup 2 := \u27e8-1, by constructor \u00b7 simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one] \u00b7 simp [Matrix.det_neg, Fintype.card_fin]\u27e9 /",
-      "hash": "2f13ed453e399582"
+      "signature": "private def negIdentitySU2 : SpecialUnitaryGroup 2 := \u27e8-1, by constructor \u00b7 simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]; exact neg_neg _ \u00b7 simp [Matrix.det_neg, Fintype.card_fin]\u27e9 /",
+      "hash": "1299e1d05d8e2a20"
     },
     "negIdentitySU2_ne_one": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
@@ -1676,98 +1676,98 @@
     },
     "ker_subset_pair": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 767,
+      "line": 768,
       "kind": "lemma",
       "signature": "lemma ker_subset_pair : (SU2_to_SO3.ker : Set (SpecialUnitaryGroup 2)) \u2286 {1, negIdentitySU2}",
       "hash": "8e4ff5a5841ffcdc"
     },
     "ker_ncard": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 967,
+      "line": 968,
       "kind": "lemma",
       "signature": "private lemma ker_ncard : Set.ncard (SU2_to_SO3.ker : Set (SpecialUnitaryGroup 2)) = 2",
       "hash": "84c6387383ea0c20"
     },
     "su2ZRot": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 999,
+      "line": 1000,
       "kind": "def",
       "signature": "private def su2ZRot (\u03c6 : \u211d) : SpecialUnitaryGroup 2 := \u27e8!![\u27e8Real.cos \u03c6, -(Real.sin \u03c6)\u27e9, 0; 0, \u27e8Real.cos \u03c6, Real.sin \u03c6\u27e9], by constructor \u00b7 ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;> (try apply Complex.ext) <;> simp [Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im] <;> nlinarith [Real.sin_sq_add_cos_sq \u03c6] \u00b7 simp only [Matrix.det_fin_two] apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;> nlinarith [",
       "hash": "4bf3b62bf845355e"
     },
     "su2YRot": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1015,
+      "line": 1016,
       "kind": "def",
       "signature": "private def su2YRot (\u03c6 : \u211d) : SpecialUnitaryGroup 2 := \u27e8!![\u27e8Real.cos \u03c6, 0\u27e9, \u27e8-Real.sin \u03c6, 0\u27e9; \u27e8Real.sin \u03c6, 0\u27e9, \u27e8Real.cos \u03c6, 0\u27e9], by constructor \u00b7 ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;> (try apply Complex.ext) <;> simp [Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im] <;> nlinarith [Real.sin_sq_add_cos_sq \u03c6] \u00b7 simp only [Matrix.det_fin_two] apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;> nli",
       "hash": "d38447c6a19f41e8"
     },
     "adjointMatrix_su2OfQuat": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1057,
+      "line": 1058,
       "kind": "lemma",
       "signature": "private lemma adjointMatrix_su2OfQuat (a b c d : \u211d) (h : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = 1) : adjointMatrix (su2OfQuat a b c d h) = Matrix.of (fun i j : Fin 3 => ![![a^2+d^2-b^2-c^2, 2*(a*b-c*d), 2*(a*c+b*d)], ![-2*(a*b+c*d), a^2-b^2+c^2-d^2, 2*(a*d-b*c)], ![-2*(a*c-b*d), -2*(a*d+b*c), a^2+b^2-c^2-d^2]] i j)",
       "hash": "10e70bdec328e60a"
     },
     "frobenius_of_orthogonal": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1072,
+      "line": 1073,
       "kind": "lemma",
       "signature": "private lemma frobenius_of_orthogonal (R : SpecialOrthogonalGroup 3) : \u2211 i : Fin 3, \u2211 j : Fin 3, R.val i j ^ 2 = 3",
       "hash": "557ccecd1a6f9ded"
     },
     "antisym_sq_identity": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1086,
+      "line": 1087,
       "kind": "lemma",
       "signature": "private lemma antisym_sq_identity (R : SpecialOrthogonalGroup 3) : (R.val 0 1 - R.val 1 0) ^ 2 + (R.val 0 2 - R.val 2 0) ^ 2 + (R.val 1 2 - R.val 2 1) ^ 2 = (1 + (R.val 0 0 + R.val 1 1 + R.val 2 2)) * (3 - (R.val 0 0 + R.val 1 1 + R.val 2 2))",
       "hash": "862d043e7f1a3b2c"
     },
     "trace_bound": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1223,
+      "line": 1224,
       "kind": "lemma",
       "signature": "private lemma trace_bound (R : SpecialOrthogonalGroup 3) : -1 \u2264 R.val 0 0 + R.val 1 1 + R.val 2 2 \u2227 R.val 0 0 + R.val 1 1 + R.val 2 2 \u2264 3",
       "hash": "9ac76c8673a3f498"
     },
     "surj_of_trace_pos": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1247,
+      "line": 1248,
       "kind": "lemma",
       "signature": "lemma surj_of_trace_pos (R : SpecialOrthogonalGroup 3) (htr : 0 < 1 + R.val 0 0 + R.val 1 1 + R.val 2 2) : R \u2208 Set.range SU2_to_SO3",
       "hash": "a2bb062fe559d554"
     },
     "surj_of_trace_neg1_case22": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1795,
+      "line": 1796,
       "kind": "lemma",
       "signature": "private lemma surj_of_trace_neg1_case22 (R : SpecialOrthogonalGroup 3) (htr_eq : R.val 0 0 + R.val 1 1 + R.val 2 2 = -1) (hsym01 : R.val 0 1 = R.val 1 0) (hsym02 : R.val 0 2 = R.val 2 0) (hsym12 : R.val 1 2 = R.val 2 1) (hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1) (hrow1 : R.val 1 0 ^ 2 + R.val 1 1 ^ 2 + R.val 1 2 ^ 2 = 1) (hrow2 : R.val 2 0 ^ 2 + R.val 2 1 ^ 2 + R.val 2 2 ^ 2 = 1) (hort01 : R.val 0 0 * R.val 0 1 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0) (hort02 : R.val",
       "hash": "f73d523a9925d858"
     },
     "surj_of_trace_neg1_case11": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1917,
+      "line": 1918,
       "kind": "lemma",
       "signature": "private lemma surj_of_trace_neg1_case11 (R : SpecialOrthogonalGroup 3) (htr_eq : R.val 0 0 + R.val 1 1 + R.val 2 2 = -1) (hsym01 : R.val 0 1 = R.val 1 0) (hsym02 : R.val 0 2 = R.val 2 0) (hsym12 : R.val 1 2 = R.val 2 1) (hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1) (hort01 : R.val 0 0 * R.val 0 1 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0) (hcof22 : R.val 0 0 * R.val 1 1 - R.val 0 1 ^ 2 = R.val 2 2) (h22_eq : R.val 2 2 = -1) (hR02_zero : R.val 0 2 = 0) (hR12_zero : R.val 1",
       "hash": "1995f488cf5fcf1f"
     },
     "SU2_to_SO3_surjective": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 1986,
+      "line": 1987,
       "kind": "lemma",
       "signature": "lemma SU2_to_SO3_surjective : Function.Surjective SU2_to_SO3 := by intro R by_cases htr : 0 < 1 + R.val 0 0 + R.val 1 1 + R.val 2 2 \u00b7 exact surj_of_trace_pos R htr \u00b7",
       "hash": "b40191faa26e6f35"
     },
     "SU2_double_covers_SO3": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 2133,
+      "line": 2134,
       "kind": "theorem",
       "signature": "theorem SU2_double_covers_SO3 : \u2203 (\u03c1 : SpecialUnitaryGroup 2 \u2192* SpecialOrthogonalGroup 3), Function.Surjective \u03c1 \u2227 Set.ncard (\u03c1.ker : Set (SpecialUnitaryGroup 2)) = 2",
       "hash": "384f0894e869b868"
     },
     "SO_into_O": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 2141,
+      "line": 2142,
       "kind": "def",
       "signature": "def SO_into_O (n : \u2115) (A : SpecialOrthogonalGroup n) : { B : Matrix (Fin n) (Fin n) \u211d // B * Matrix.transpose B = 1 }",
       "hash": "cb63450d9d1926ff"
@@ -1788,21 +1788,21 @@
     },
     "logSobolevConstant_SUN": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 2184,
+      "line": 2185,
       "kind": "def",
       "signature": "def logSobolevConstant_SUN (N : \u2115) : \u211d := bakryEmeryCurvature_SUN N /",
       "hash": "74a89171b7c13aca"
     },
     "logSobolevConstant_eq_curvature": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 2187,
+      "line": 2188,
       "kind": "theorem",
       "signature": "theorem logSobolevConstant_eq_curvature (N : \u2115) : logSobolevConstant_SUN N = bakryEmeryCurvature_SUN N",
       "hash": "8273bb6e196634f4"
     },
     "logSobolevConstant_SUN_pos": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-      "line": 2191,
+      "line": 2192,
       "kind": "theorem",
       "signature": "theorem logSobolevConstant_SUN_pos (N : \u2115) (hN : 1 \u2264 N) : 0 < logSobolevConstant_SUN N",
       "hash": "910a260f4649ded3"
@@ -4520,8 +4520,8 @@
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 1135,
       "kind": "theorem",
-      "signature": "theorem integralUnbounded_eq_limUnder (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : (E.integralUnbounded f).domain) : (E.integralUnbounded f).toFun x = limUnder Filter.atTop (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H))",
-      "hash": "21df9f51f67db528"
+      "signature": "theorem integralUnbounded_eq_limUnder (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : (E.integralUnbounded f).domain) : (E.integralUnbounded f).toFun x = Filter.limUnder Filter.atTop (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H))",
+      "hash": "f7798604f3de8e0f"
     },
     "ib_indep": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -12904,77 +12904,77 @@
     },
     "smKernel_le_inclSM_ker": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 326,
+      "line": 327,
       "kind": "theorem",
       "signature": "theorem smKernel_le_inclSM_ker : SMKernel \u2264 inclSM.ker := by rw [SMKernel, Subgroup.zpowers_le, MonoidHom.mem_ker] exact inclSM_smKernelGenerator_eq_one /",
       "hash": "8bbf6cac71511a8d"
     },
     "inclSM_ker_eq_smKernel": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 387,
+      "line": 388,
       "kind": "theorem",
       "signature": "private theorem inclSM_ker_eq_smKernel : inclSM.ker = SMKernel := by",
       "hash": "92e4dea2d44c3524"
     },
     "inclSM_kernel_isZ6": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 439,
+      "line": 440,
       "kind": "theorem",
       "signature": "theorem inclSM_kernel_isZ6 : \u2203 (f : Multiplicative (ZMod 6) \u2243* (inclSM.ker : Subgroup StandardModelGroup)), True",
       "hash": "ddd872e573f54851"
     },
     "inclSM_quotient_injective": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 471,
+      "line": 472,
       "kind": "theorem",
       "signature": "theorem inclSM_quotient_injective : Function.Injective (QuotientGroup.lift SMKernel inclSM smKernel_le_inclSM_ker)",
       "hash": "7ad1039756e6d7e5"
     },
     "fiveBarRep": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 493,
+      "line": 494,
       "kind": "def",
       "signature": "def fiveBarRep : LieGroupRep SU5 (Fin 5 \u2192 \u2102) where \u03c1",
       "hash": "ad97c9077bbaee88"
     },
     "tenRep_dim": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 536,
+      "line": 537,
       "kind": "theorem",
       "signature": "theorem tenRep_dim : Nat.choose 5 2 = 10 := by native_decide /-!",
       "hash": "5ffda3ac54715570"
     },
     "su5_adjointDim": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 561,
+      "line": 562,
       "kind": "theorem",
       "signature": "theorem su5_adjointDim : (5 : \u2115) ^ 2 - 1 = 24 := by norm_num /",
       "hash": "09655e4ca58b8c59"
     },
     "adjoint_decomposition_dim": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 568,
+      "line": 569,
       "kind": "theorem",
       "signature": "theorem adjoint_decomposition_dim : 8 + 3 + 1 + 3 * 2 + 3 * 2 = 24 := by norm_num /",
       "hash": "34b6e1253aa556d1"
     },
     "num_leptoquark_bosons": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 575,
+      "line": 576,
       "kind": "theorem",
       "signature": "theorem num_leptoquark_bosons : 3 * 2 + 3 * 2 = 12 := by norm_num /-!",
       "hash": "05bdfe00e6586d53"
     },
     "proton_decay_dimension6_operator": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 602,
+      "line": 603,
       "kind": "theorem",
       "signature": "theorem proton_decay_dimension6_operator : \u2203 (d : \u2115), d = 6 \u2227 d > 4",
       "hash": "d66222f6bafac0e1"
     },
     "protonLifetime_scaling": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 607,
+      "line": 608,
       "kind": "def",
       "signature": "def protonLifetime_scaling (M_X : \u211d) (\u03b1_GUT : \u211d) (m_p : \u211d) (hM : 0 < M_X) (h\u03b1 : 0 < \u03b1_GUT) (hm : 0 < m_p) : \u211d",
       "hash": "fa4ee34b0bb7461d"
@@ -14178,63 +14178,63 @@
     },
     "sl2c_cayley_hamilton": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 703,
+      "line": 704,
       "kind": "lemma",
       "signature": "private lemma sl2c_cayley_hamilton (A : SL2C) : A.val * A.val = (A.val 0 0 + A.val 1 1) \u2022 A.val - 1",
       "hash": "acc70bb3335273d9"
     },
     "sl2c_has_sqrt_of_trace": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 718,
+      "line": 719,
       "kind": "lemma",
       "signature": "private lemma sl2c_has_sqrt_of_trace (A : SL2C) (htr : A.val 0 0 + A.val 1 1 + 2 \u2260 0) : \u2203 B : SL2C, B * B = A",
       "hash": "63cdb7c2f33e41ad"
     },
     "sl2cToLorentzMatrix_det_of_sq": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 749,
+      "line": 750,
       "kind": "lemma",
       "signature": "private lemma sl2cToLorentzMatrix_det_of_sq (B : SL2C) : (sl2cToLorentzMatrix (B * B)).det = 1",
       "hash": "dc7474fb64f0a5df"
     },
     "sl2cToLorentzMatrix_det": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 755,
+      "line": 756,
       "kind": "theorem",
       "signature": "private theorem sl2cToLorentzMatrix_det (A : SL2C) : (sl2cToLorentzMatrix A).det = 1",
       "hash": "f32051cafce6ba87"
     },
     "sl2cToLorentzMatrix_00_eq": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 775,
+      "line": 776,
       "kind": "lemma",
       "signature": "private lemma sl2cToLorentzMatrix_00_eq (A : SL2C) : (sl2cToLorentzMatrix A) 0 0 = (Complex.normSq (A.val 0 0) + Complex.normSq (A.val 0 1) + Complex.normSq (A.val 1 0) + Complex.normSq (A.val 1 1)) / 2",
       "hash": "922cd33c64018c10"
     },
     "sl2cToLorentzMatrix_orthochronous": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 790,
+      "line": 791,
       "kind": "theorem",
       "signature": "private theorem sl2cToLorentzMatrix_orthochronous (A : SL2C) : 0 < (sl2cToLorentzMatrix A) 0 0",
       "hash": "4dacdd4953d05473"
     },
     "sl2c_to_lorentz": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 816,
+      "line": 817,
       "kind": "def",
       "signature": "def sl2c_to_lorentz : SL2C \u2192* RestrictedLorentzGroup where toFun A",
       "hash": "dc97198066bf2f94"
     },
     "PoincareCover": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 829,
+      "line": 830,
       "kind": "def",
       "signature": "def PoincareCover : Type := MinkowskiSpace \u00d7 SL2C",
       "hash": "0b06723a488edf89"
     },
     "PoincareRep": {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 866,
+      "line": 867,
       "kind": "structure",
       "signature": "structure PoincareRep (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
       "hash": "7fdba9bdf1b275ea"
@@ -14978,8 +14978,8 @@
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "line": 619,
       "kind": "def",
-      "signature": "noncomputable def stringTension (W : \u2115 \u2192 \u2115 \u2192 \u211d) : \u211d := limUnder Filter.atTop (fun n => creutzRatio W n n) /",
-      "hash": "e46401566196f778"
+      "signature": "noncomputable def stringTension (W : \u2115 \u2192 \u2115 \u2192 \u211d) : \u211d := Filter.limUnder Filter.atTop (fun n => creutzRatio W n n) /",
+      "hash": "1311e671c8a6e0b5"
     },
     "WilsonLoopExpectation": {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -15487,231 +15487,231 @@
     },
     "bosonGramOnPiTensor_right_respects_sym": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 524,
+      "line": 526,
       "kind": "lemma",
       "signature": "private lemma bosonGramOnPiTensor_right_respects_sym (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (f : Fin n \u2192 h) : addConGen (SymmetricPower.Rel \u2102 (Fin n) h) \u2264 AddCon.ker (bosonGramOnPiTensor_right h f).toAddMonoidHom",
       "hash": "f4db53dccc8b069b"
     },
     "bosonGramSym_right_of_tprod_apply": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 547,
+      "line": 549,
       "kind": "lemma",
       "signature": "private lemma bosonGramSym_right_of_tprod_apply (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (f g : Fin n \u2192 h) : bosonGramSym_right_of_tprod h f (SymmetricPower.tprod \u2102 g) = bosonGramPerm h f g",
       "hash": "1f5667b6d1b98c2d"
     },
     "bosonGramPerm_conj": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 569,
+      "line": 571,
       "kind": "lemma",
       "signature": "private lemma bosonGramPerm_conj (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (f g : Fin n \u2192 h) : starRingEnd \u2102 (bosonGramPerm h f g) = bosonGramPerm h g f",
       "hash": "754cf4fe9270e596"
     },
     "BosonNParticleSpace.instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 744,
+      "line": 746,
       "kind": "instance",
       "signature": "noncomputable instance BosonNParticleSpace.instNormedAddCommGroup (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : NormedAddCommGroup (BosonNParticleSpace h n)",
       "hash": "266471a1387c9e5f"
     },
     "BosonNParticleSpace.instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 764,
+      "line": 766,
       "kind": "instance",
       "signature": "noncomputable instance BosonNParticleSpace.instInnerProductSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : InnerProductSpace \u2102 (BosonNParticleSpace h n)",
       "hash": "5c4dffee1128269b"
     },
     "BosonNParticleSpace.instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 785,
+      "line": 787,
       "kind": "instance",
       "signature": "noncomputable instance BosonNParticleSpace.instCompleteSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115) : CompleteSpace (BosonNParticleSpace h n)",
       "hash": "01d9ab44c9572f09"
     },
     "FermionNParticleSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 815,
+      "line": 817,
       "kind": "def",
       "signature": "def FermionNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : Type u",
       "hash": "14827f3a9081b27f"
     },
     "FermionNParticleSpace.instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 853,
+      "line": 855,
       "kind": "instance",
       "signature": "noncomputable instance FermionNParticleSpace.instNormedAddCommGroup (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : NormedAddCommGroup (FermionNParticleSpace h n)",
       "hash": "5ec8b3c3482b35b8"
     },
     "FermionNParticleSpace.instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 870,
+      "line": 872,
       "kind": "instance",
       "signature": "noncomputable instance FermionNParticleSpace.instInnerProductSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : InnerProductSpace \u2102 (FermionNParticleSpace h n)",
       "hash": "640ae61bcb925b16"
     },
     "FermionNParticleSpace.instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 881,
+      "line": 883,
       "kind": "instance",
       "signature": "noncomputable instance FermionNParticleSpace.instCompleteSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115) : CompleteSpace (FermionNParticleSpace h n)",
       "hash": "756ea015b401266f"
     },
     "BoseFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 912,
+      "line": 914,
       "kind": "def",
       "signature": "noncomputable def BoseFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] : Type u",
       "hash": "7a51bed17fe1499c"
     },
     "instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1763,
+      "line": 1765,
       "kind": "instance",
       "signature": "noncomputable instance instNormedAddCommGroup : NormedAddCommGroup (FermiFockSpace h)",
       "hash": "9ba082eda53f211a"
     },
     "instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1771,
+      "line": 1773,
       "kind": "instance",
       "signature": "noncomputable instance instInnerProductSpace : InnerProductSpace \u2102 (FermiFockSpace h)",
       "hash": "9b8977fbc63ea5b0"
     },
     "instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1776,
+      "line": 1778,
       "kind": "instance",
       "signature": "noncomputable instance instCompleteSpace : CompleteSpace (FermiFockSpace h)",
       "hash": "031b6d66da8587d7"
     },
     "vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2028,
+      "line": 2030,
       "kind": "def",
       "signature": "noncomputable def vacuum : FermiFockSpace h :=",
       "hash": "faa15f88cc5ba77d"
     },
     "vacuum_norm": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 969,
+      "line": 971,
       "kind": "theorem",
       "signature": "theorem vacuum_norm : \u2016BoseFockSpace.vacuum h\u2016 = 1 := by",
       "hash": "5a99986f6816ff01"
     },
     "fin_cons_comp_perm": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1001,
+      "line": 1003,
       "kind": "lemma",
       "signature": "private lemma fin_cons_comp_perm {h : Type u} (f : h) {n : \u2115} (\u03c3 : Equiv.Perm (Fin n)) (g : Fin n \u2192 h) : Fin.cons f (g \u2218 \u21d1\u03c3) = (Fin.cons f g) \u2218 \u21d1(Equiv.Perm.decomposeFin.symm (0, \u03c3))",
       "hash": "f3ad5d13434e9109"
     },
     "creationOnPiTensor_respects": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1031,
+      "line": 1033,
       "kind": "lemma",
       "signature": "private lemma creationOnPiTensor_respects (f : h) (n : \u2115) : addConGen (SymmetricPower.Rel \u2102 (Fin n) h) \u2264 AddCon.ker (creationOnPiTensor h f n).toAddMonoidHom",
       "hash": "2e8606a8b315d9a4"
     },
     "creationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1094,
+      "line": 1096,
       "kind": "def",
       "signature": "noncomputable def creationComponent (f : h) (n : \u2115) : BosonNParticleSpace h n \u2192\u2097[\u2102] BosonNParticleSpace h (n + 1) where toFun",
       "hash": "4b76854fecf714eb"
     },
     "annihilationOnPiTensor_respects": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1210,
+      "line": 1212,
       "kind": "lemma",
       "signature": "private lemma annihilationOnPiTensor_respects (f : h) (n : \u2115) : addConGen (SymmetricPower.Rel \u2102 (Fin (n + 1)) h) \u2264 AddCon.ker (annihilationOnPiTensor h f n).toAddMonoidHom",
       "hash": "3fa4130e771a66d1"
     },
     "annihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1287,
+      "line": 1289,
       "kind": "def",
       "signature": "noncomputable def annihilationComponent (f : h) (n : \u2115) : BosonNParticleSpace h (n + 1) \u2192\u2097[\u2102] BosonNParticleSpace h n where toFun",
       "hash": "d58fd7dea0c98ea0"
     },
     "annihilationComponent_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1307,
+      "line": 1309,
       "kind": "theorem",
       "signature": "theorem annihilationComponent_adjoint (f : h) (n : \u2115) (\u03c8 : BosonNParticleSpace h n) (\u03c6 : BosonNParticleSpace h (n + 1)) : @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner (creationComponent h f n \u03c8) \u03c6 = @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h n).toInner \u03c8 (annihilationComponent h f n \u03c6)",
       "hash": "e0c6c24e5c10648f"
     },
     "creation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1941,
+      "line": 1943,
       "kind": "def",
       "signature": "noncomputable def creation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
       "hash": "a9e33041a1e3b83e"
     },
     "annihilation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1965,
+      "line": 1967,
       "kind": "def",
       "signature": "noncomputable def annihilation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
       "hash": "7fb57dd230d58634"
     },
     "vacuum_annihilation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2043,
+      "line": 2045,
       "kind": "theorem",
       "signature": "theorem vacuum_annihilation (f : h) : annihilation h f (vacuum h) = 0",
       "hash": "10148baf24e206f3"
     },
     "creation_sector0": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1977,
+      "line": 1979,
       "kind": "theorem",
       "signature": "theorem creation_sector0 (f : h) (\u03a8 : FermiFockSpace h) : (creation h f \u03a8).1 0 = 0",
       "hash": "1e739363c0cc79fb"
     },
     "annihilation_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1983,
+      "line": 1985,
       "kind": "theorem",
       "signature": "theorem annihilation_zero (f : h) : annihilation h f (0 : FermiFockSpace h) = 0",
       "hash": "151068e77e755a36"
     },
     "creation_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1996,
+      "line": 1998,
       "kind": "theorem",
       "signature": "theorem creation_zero (f : h) : creation h f (0 : FermiFockSpace h) = 0",
       "hash": "b576214b4bd8cbd6"
     },
     "creation_vacuum_component": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2065,
+      "line": 2067,
       "kind": "theorem",
       "signature": "theorem creation_vacuum_component (g : h) (n : \u2115) : (creation h g (vacuum h)).1 n = match n with | 0 => 0 | 1 => fermionicCreationComponent h g 0 ((vacuum h).1 0) | _ + 2 => 0",
       "hash": "6cdfb71b9292d8af"
     },
     "creation_component_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2305,
+      "line": 2307,
       "kind": "lemma",
       "signature": "private lemma creation_component_eq (f : h) (\u03a6 : FermiFockSpace h) (n : \u2115) : (creation h f \u03a6).1 n = if _h_mem : Mem\u2113p (fun n => match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationComponent h f n (\u03a6.1 n)) 2 then (match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationComponent h f n (\u03a6.1 n)) else (0 : \u21a5(lp (fun n => FermionNParticleSpace h n) 2)).1 n",
       "hash": "76e985a20a061ff7"
     },
     "annihilation_component_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2013,
+      "line": 2015,
       "kind": "theorem",
       "signature": "theorem annihilation_component_eq (f : h) (\u03a8 : FermiFockSpace h) (n : \u2115) : (annihilation h f \u03a8).1 n = 0 \u2228 (annihilation h f \u03a8).1 n = fermionicAnnihilationComponent h f n (\u03a8.1 (n + 1))",
       "hash": "f89363d54e0690d3"
     },
     "creation_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1544,
+      "line": 1546,
       "kind": "theorem",
       "signature": "theorem creation_adjoint (f : h) (\u03a6 \u03a8 : BoseFockSpace h) : @inner \u2102 _ (instInnerProductSpace h).toInner (creation h f \u03a6) \u03a8 = @inner \u2102 _ (instInnerProductSpace h).toInner \u03a6 (annihilation h f \u03a8)",
       "hash": "2bb1ab62ddbde1f0"
     },
     "ccr_vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1572,
+      "line": 1574,
       "kind": "theorem",
       "signature": "theorem ccr_vacuum (f g : h) : annihilation h f (creation h g (vacuum h)) - creation h g (annihilation h f (vacuum h)) = (inner (\ud835\udd5c",
       "hash": "27d9f1f96acbc6e3"
@@ -15725,77 +15725,77 @@
     },
     "FermiFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1749,
+      "line": 1751,
       "kind": "def",
       "signature": "noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] : Type u",
       "hash": "b76083055c8a2efa"
     },
     "\u03b9_mul_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1790,
+      "line": 1792,
       "kind": "lemma",
       "signature": "private lemma \u03b9_mul_mem_exteriorPower (f : h) (n : \u2115) (x : \u22c0[\u2102]^n h) : (ExteriorAlgebra.\u03b9 \u2102 (M",
       "hash": "5fd6d7767cc21524"
     },
     "fermionicCreationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1812,
+      "line": 1814,
       "kind": "def",
       "signature": "noncomputable def fermionicCreationComponent (f : h) (n : \u2115) : FermionNParticleSpace h n \u2192\u2097[\u2102] FermionNParticleSpace h (n + 1) where toFun x",
       "hash": "2e0e53202ff11523"
     },
     "contractLeft_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1836,
+      "line": 1838,
       "kind": "lemma",
       "signature": "private lemma contractLeft_mem_exteriorPower (d : Module.Dual \u2102 h) (n : \u2115) (x : FermionNParticleSpace h (n + 1)) : CliffordAlgebra.contractLeft d ((x : \u21a5(\u22c0[\u2102]^(n + 1) h)).val : ExteriorAlgebra \u2102 h) \u2208 (\u22c0[\u2102]^n h : Submodule \u2102 (ExteriorAlgebra \u2102 h))",
       "hash": "c116be589bb9157f"
     },
     "fermionicAnnihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1907,
+      "line": 1909,
       "kind": "def",
       "signature": "noncomputable def fermionicAnnihilationComponent (f : h) (n : \u2115) : FermionNParticleSpace h (n + 1) \u2192\u2097[\u2102] FermionNParticleSpace h n where toFun x",
       "hash": "57d0dd52390d592a"
     },
     "car_sector_level": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2127,
+      "line": 2129,
       "kind": "theorem",
       "signature": "theorem car_sector_level (f g : h) (x : ExteriorAlgebra \u2102 h) : CliffordAlgebra.contractLeft ((innerSL \u2102 f).toLinearMap) ((ExteriorAlgebra.\u03b9 \u2102 (M",
       "hash": "61f5927e1c41d2d8"
     },
     "car_sector_graded": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2148,
+      "line": 2150,
       "kind": "theorem",
       "signature": "theorem car_sector_graded (f g : h) (n : \u2115) (x : FermionNParticleSpace h n) : (fermionicAnnihilationComponent h f n (fermionicCreationComponent h g n x) : \u21a5(\u22c0[\u2102]^n h)).val + (ExteriorAlgebra.\u03b9 \u2102 (M",
       "hash": "fb67a600944d55fc"
     },
     "car_vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2184,
+      "line": 2186,
       "kind": "theorem",
       "signature": "theorem car_vacuum (f g : h) : annihilation h f (creation h g (vacuum h)) + creation h g (annihilation h f (vacuum h)) = (inner (\ud835\udd5c",
       "hash": "140f5f8cc54ac55a"
     },
     "car": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2279,
+      "line": 2281,
       "kind": "theorem",
       "signature": "theorem car (f g : h) (\u03a8 : FermiFockSpace h) : annihilation h f (creation h g \u03a8) + creation h g (annihilation h f \u03a8) = (inner (\ud835\udd5c",
       "hash": "702ab8cd0a82c033"
     },
     "pauli_exclusion": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2317,
+      "line": 2319,
       "kind": "theorem",
       "signature": "theorem pauli_exclusion (f : h) (\u03a8 : FermiFockSpace h) : creation h f (creation h f \u03a8) = 0",
       "hash": "86368f608bd2e6d7"
     },
     "annihilation_sq": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2392,
+      "line": 2394,
       "kind": "theorem",
       "signature": "theorem annihilation_sq (f : h) (\u03a8 : FermiFockSpace h) : annihilation h f (annihilation h f \u03a8) = 0",
       "hash": "dd5a46f275722f53"

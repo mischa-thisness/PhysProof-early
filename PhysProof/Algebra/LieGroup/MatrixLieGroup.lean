@@ -1336,7 +1336,7 @@ theorem killingForm_negative_definite (n : ℕ) (hn : 2 ≤ n) :
   -- Step 1: Rewrite X * X using skew-Hermitian property
   -- The second factor X = -X† (from X† = -X, so X = -(-X) = X, but -X† = -(-X) = X)
   -- Actually: X† = -X implies X = -(X†) by neg_eq_iff_eq_neg
-  have hX_eq : X.val = -X.val.conjTranspose := by rw [hskew, neg_neg]
+  have hX_eq : X.val = -X.val.conjTranspose := by rw [hskew]; exact (neg_neg X.val).symm
   have hXX_eq : X.val * X.val = -(X.val * X.val.conjTranspose) := by
     conv_lhs => rw [show (X.val * X.val : Matrix _ _ ℂ) =
       X.val * (-X.val.conjTranspose) from by rw [← hX_eq]]

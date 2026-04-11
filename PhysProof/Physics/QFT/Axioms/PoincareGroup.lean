@@ -697,7 +697,8 @@ private lemma sl2cToLorentzMatrix_neg (A : SL2C) :
   simp only [sl2cAct]
   show (-A).val * _ * (-A).valᴴ = A.val * _ * A.valᴴ
   simp only [SpecialLinearGroup.coe_neg,
-    Matrix.neg_mul, Matrix.mul_neg, conjTranspose_neg, neg_neg]
+    Matrix.neg_mul, Matrix.mul_neg, conjTranspose_neg]
+  exact neg_neg _
 
 /-- Cayley-Hamilton for 2×2 SL(2,ℂ) matrices: A² = tr(A)·A - I. -/
 private lemma sl2c_cayley_hamilton (A : SL2C) :

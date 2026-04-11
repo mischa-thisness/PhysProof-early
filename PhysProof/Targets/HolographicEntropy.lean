@@ -238,7 +238,7 @@ theorem rt_subadditivity (setup : RTSetup) {areaA areaB areaAB : ℝ}
     ryuTakayanagiEntropy setup areaAB ≤
     ryuTakayanagiEntropy setup areaA + ryuTakayanagiEntropy setup areaB := by
   unfold ryuTakayanagiEntropy
-  rw [div_add_div_same]
+  rw [← add_div]
   apply div_le_div_of_nonneg_right hmin
   linarith [setup.G_pos]
 

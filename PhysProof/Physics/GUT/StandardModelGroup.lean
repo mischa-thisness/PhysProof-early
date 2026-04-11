@@ -192,7 +192,7 @@ def smKernelGenerator : StandardModelGroup := by
     constructor
     · -- Unitarity: (-I)* · (-I) = I · I = I
       rw [Matrix.mem_unitaryGroup_iff']
-      simp [star_neg, star_one]
+      simp [star_neg, star_one]; exact neg_neg _
     · -- det(-I₂) = (-1)² = 1
       simp [Matrix.det_neg, Matrix.det_one, Fintype.card_fin]
 

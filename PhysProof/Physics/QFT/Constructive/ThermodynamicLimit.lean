@@ -405,7 +405,7 @@ noncomputable def schwinger_limit (d : ℕ) (family : FiniteVolumeSchwingerFamil
         |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
           C * Real.exp (-m * ↑L))
     (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) : ℝ :=
-  limUnder Filter.atTop (fun L => family.schwingerAtVolume L n f)
+  Filter.limUnder Filter.atTop (fun L => family.schwingerAtVolume L n f)
 
 /-- The pointwise limit converges: the defining sequence tends to `schwinger_limit`.
 
@@ -431,7 +431,7 @@ theorem schwinger_limit_tendsto (d : ℕ) (family : FiniteVolumeSchwingerFamily 
   set g := fun L => family.schwingerAtVolume L n f with hg_def
   have hg_shift : (fun L => g (L + 1)) = fun L => family.schwingerAtVolume (L + 1) n f := rfl
   have hunshift : Filter.Tendsto g Filter.atTop
-      (nhds (limUnder Filter.atTop (fun L => g (L + 1)))) := by
+      (nhds (Filter.limUnder Filter.atTop (fun L => g (L + 1)))) := by
     exact (Filter.tendsto_add_atTop_iff_nat 1).mp (hg_shift ▸ hshift_tends)
   -- schwinger_limit = limUnder atTop g, and g converges (so limUnder is the limit)
   unfold schwinger_limit

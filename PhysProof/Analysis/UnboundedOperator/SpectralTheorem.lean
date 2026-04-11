@@ -1136,7 +1136,7 @@ theorem integralUnbounded_eq_limUnder
     (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     (x : (E.integralUnbounded f).domain) :
     (E.integralUnbounded f).toFun x =
-    limUnder Filter.atTop (fun n =>
+    Filter.limUnder Filter.atTop (fun n =>
       (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H)) := rfl
 
 /-- Witness independence for `integralBounded`: the result depends only on

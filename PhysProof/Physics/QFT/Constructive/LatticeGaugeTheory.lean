@@ -617,7 +617,7 @@ noncomputable def creutzRatio (W : ℕ → ℕ → ℝ) (I J : ℕ) : ℝ :=
     Here we define it via `Filter.Tendsto` along the diagonal I = J → ∞,
     which is the standard convention. -/
 noncomputable def stringTension (W : ℕ → ℕ → ℝ) : ℝ :=
-  limUnder Filter.atTop (fun n => creutzRatio W n n)
+  Filter.limUnder Filter.atTop (fun n => creutzRatio W n n)
 
 /-- The expectation value of rectangular Wilson loops on the lattice.
 

@@ -721,7 +721,7 @@ private def SU2_to_SO3 : SpecialUnitaryGroup 2 →* SpecialOrthogonalGroup 3 whe
 private def negIdentitySU2 : SpecialUnitaryGroup 2 :=
   ⟨-1, by
     constructor
-    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]
+    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]; exact neg_neg _
     · simp [Matrix.det_neg, Fintype.card_fin]⟩
 
 /-- -I ≠ I in SU(2). -/
@@ -746,7 +746,8 @@ private lemma negIdentitySU2_mem_ker : negIdentitySU2 ∈ SU2_to_SO3.ker := by
     intro X
     simp only [adjointAction2, negIdentitySU2, Matrix.conjTranspose_neg,
                Matrix.conjTranspose_one, Matrix.neg_mul, Matrix.mul_neg,
-               Matrix.one_mul, Matrix.mul_one, neg_neg]
+               Matrix.one_mul, Matrix.mul_one]
+    exact neg_neg _
   apply Subtype.ext
   ext i j
   simp only [SU2_to_SO3, MonoidHom.coe_mk, OneHom.coe_mk,

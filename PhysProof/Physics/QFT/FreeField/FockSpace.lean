@@ -486,11 +486,12 @@ private noncomputable def bosonGramMultilinear_right (h : Type u) [NormedAddComm
       intro v
       rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (σ⁻¹ k))]
       congr 1
-      · simp [Function.update_apply, Equiv.Perm.apply_inv_self]
+      · simp [Function.update_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
       · apply Finset.prod_congr rfl; intro i hi
         simp only [Finset.mem_erase] at hi
         have : σ i ≠ k := by
-          intro heq; exact hi.1 (σ.injective (by rw [heq, Equiv.Perm.apply_inv_self]))
+          intro heq; exact hi.1 (σ.injective (by
+            rw [heq]; simp [Equiv.Perm.inv_def]))
         simp [Function.update_apply, this]
     rw [key (x + y), key x, key y]
     rw [inner_add_right, add_mul]
@@ -505,11 +506,12 @@ private noncomputable def bosonGramMultilinear_right (h : Type u) [NormedAddComm
       intro v
       rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (σ⁻¹ k))]
       congr 1
-      · simp [Function.update_apply, Equiv.Perm.apply_inv_self]
+      · simp [Function.update_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
       · apply Finset.prod_congr rfl; intro i hi
         simp only [Finset.mem_erase] at hi
         have : σ i ≠ k := by
-          intro heq; exact hi.1 (σ.injective (by rw [heq, Equiv.Perm.apply_inv_self]))
+          intro heq; exact hi.1 (σ.injective (by
+            rw [heq]; simp [Equiv.Perm.inv_def]))
         simp [Function.update_apply, this]
     rw [key (c • x), key x]
     rw [inner_smul_right, smul_eq_mul, mul_assoc]

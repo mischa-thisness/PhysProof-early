@@ -316,7 +316,8 @@ theorem inclSM_smKernelGenerator_eq_one : inclSM smKernelGenerator = 1 := by
   · -- Lower block: α³ • (-I₂) = I₂
     show (↑(Circle.exp (Real.pi / 3)) : ℂ) ^ (3 : ℤ) •
       (-(1 : Matrix (Fin 2) (Fin 2) ℂ)) = 1
-    rw [smul_neg, circle_exp_pi3_cubed, neg_smul, neg_neg, one_smul]
+    rw [smul_neg, circle_exp_pi3_cubed, neg_smul, one_smul]
+    exact neg_neg _
 
 /-- The Z₆ kernel of the Standard Model is contained in the kernel of the
     SU(5) embedding. This makes the quotient map SM/Z₆ → SU(5) well-defined.
