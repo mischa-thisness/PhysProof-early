@@ -15,7 +15,15 @@ Read when stuck on errors or starting work in an unfamiliar module.
 
 5. **Import order:** If you get "unknown identifier" for something you know exists, you need an additional import. Use `import Mathlib` as nuclear option for debugging, then narrow down.
 
-6. **Mathlib blockers:** Before investing time, search Mathlib for key typeclasses/lemmas. Known blockers: `SymmetricPower` lacks `InnerProductSpace` (blocks FockSpace), `SimplyConnectedSpace` missing for non-contractible spaces, fibration long exact sequence missing.
+6. **Mathlib blockers:** Before investing time, search Mathlib for key typeclasses/lemmas. Known blockers: `SymmetricPower` lacks `InnerProductSpace` (blocks FockSpace), `SimplyConnectedSpace` missing for non-contractible spaces, fibration long exact sequence missing. Check CFC (17 files in v4.30) for bounded operator alternatives.
+
+7. **Lp-via-def pattern (session 178):** When a type needs L2 structure, define it AS `MeasureTheory.Lp E p mu` — instances become `unfold; exact inferInstance`. Using `def` (not `abbrev`) blocks typeclass synthesis, so explicit instances are needed, but they're trivial once the definition is right. Three "medium" sorrys that survived 177 sessions were actually trivial with this pattern.
+
+8. **Missing hypotheses vs hard proofs (session 180):** A sorry that resists all proof attempts may be protecting a false statement. Check if the type signature is missing physical hypotheses (e.g., `Continuous trace`, `SecondCountableTopology G`) before investing time in proof strategies. An arbitrary `trace : G -> R` could be non-measurable or unbounded.
+
+9. **`norm_sub_le` for |1-x| <= 1+|x| (session 180):** There is no standalone Mathlib lemma for `|a - b| <= |a| + |b|` on reals. Use `norm_sub_le` (normed group) + `Real.norm_eq_abs` + `abs_one`.
+
+10. **Opaque equivalences (session 179):** `equivOfCardEq` uses `Classical.choice` via `Trunc.out`. This makes theorems about the ORDER of `eigenvalues` (vs `eigenvalues0`) unprovable. Use `eigenvalues0` directly.
 
 ## PhysProof-Specific
 
@@ -25,7 +33,7 @@ Read when stuck on errors or starting work in an unfamiliar module.
 
 3. **Bare `Prop` fields are invisible to ALL checks.** Unlike `True` placeholders, a `Prop` field can be instantiated with `True` for every field. Tracked by `vacuous-axiom-audit.py`.
 
-4. **FockSpace is the critical path blocker.** Boson/Fermion n-particle spaces need `SymmetricPower`/`ExteriorPower` having `InnerProductSpace` instances, which Mathlib v4.29 doesn't provide. 11+ sorrys blocked.
+4. **FockSpace is the critical path blocker.** Boson/Fermion n-particle spaces need `SymmetricPower`/`ExteriorPower` having `InnerProductSpace` instances, which Mathlib (as of v4.30.0-rc1) still doesn't provide. 9 open sorrys blocked.
 
 ## Dashboard / JavaScript
 

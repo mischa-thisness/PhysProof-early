@@ -25,7 +25,7 @@ the demonstration **visible, continuous, and accelerating**.
 
 ### Pillar 1: Yang-Mills Mass Gap ($1M Millennium Prize)
 
-**Current state:** 116 open sorrys, 553 done. Two attack strategies formalized.
+**Current state (session 180):** 113 open sorrys, 568 done. Two attack strategies formalized.
 
 **The Critical Path:**
 
@@ -210,20 +210,25 @@ quantum branching. The orchestrator merging results IS decoherence.
 
 ---
 
-## IV. Attack Order -- Next 10 Sessions
+## IV. Attack Order -- Next 10 Sessions (from session 181)
+
+**What happened in sessions 170-180:** TimesliceHilbert instances proved (178),
+scanBodyPrefix_run + eigenvalues0_rev_monotone proved (179),
+temporalPlaquetteAction_abs_le proved + missing hypothesis gap discovered (180),
+Lean upgraded v4.29->v4.30 (+1189 Mathlib commits). Score: 568/681 proved (83.4%).
 
 | Session | Target | Pillar | Expected Impact |
 |---------|--------|--------|-----------------|
-| 170 | GapCorrectnessStructure (3 sorrys) | Bootstrap | Complete BF->gap detection chain |
-| 171 | Transfer matrix (4 sorrys) | Yang-Mills | First lattice mass gap progress |
-| 172 | `kernel_simulable_by_bf` | Bootstrap | Complete the self-referential loop |
-| 173 | FockSpace (5 sorrys) | Yang-Mills | Enable free field theory |
-| 174 | `noSmallSubgroups` + Lie topology | GUP | Unblock compact_simple chain (6 sorrys) |
-| 175 | Berry-Keating type signature | Riemann | First formal RH-QM bridge |
-| 176 | `spectral_measure` architectural fix | Yang-Mills | Unblock 20+ downstream sorrys |
-| 177 | Symmetry breaking | GUP | GUT->SM Higgs mechanism |
-| 178 | Coupling unification | GUP | Running couplings convergence |
-| 179 | Cluster expansion | Yang-Mills | Constructive QFT progress |
+| 181 | Extend CompactSimpleLieGroup (faithful rep) | Yang-Mills | Unblock Continuous trace + SecondCountableTopology |
+| 182 | Kernel bound chain (3 steps) | Yang-Mills | Complete transfer matrix pointwise bound |
+| 183 | norm_integralBounded_le | Yang-Mills | Medium difficulty, blocks 4 downstream |
+| 184 | pathVelocity + Connection.lean cleanup | Geometry | Near-sorry-free file (4 left) |
+| 185 | BF chain: scanBody_postState_single | Bootstrap | c8/c9 case-split approach documented |
+| 186 | FockSpace: check Mathlib v4.30 for new APIs | Yang-Mills | 9 sorrys, 5 mathlib-blocked |
+| 187 | Rate unknown-difficulty sorrys (15) | Infra | May reveal easy wins among unknowns |
+| 188 | wightmanFunction def | Yang-Mills | Highest downstream (blocks 6) |
+| 189 | Reconstructon.lean (5 sorrys) | Yang-Mills | OS->Wightman bridge |
+| 190 | FiniteDimSpectral cleanup (4 sorrys) | Computable | Near-sorry-free potential |
 
 ---
 

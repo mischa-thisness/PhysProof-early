@@ -7,7 +7,7 @@ Read at session start and end.
 
 ### lakefile.toml
 
-Current config: Mathlib v4.29.0-rc6, [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (local fork bumped to v4.29.0-rc6), `autoImplicit = false`, `relaxedAutoImplicit = false`.
+Current config: Lean v4.30.0-rc1, Mathlib (rev 0c154d67, +1189 commits from v4.29), [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo), `autoImplicit = false`, `relaxedAutoImplicit = false`.
 
 ```bash
 lake update
