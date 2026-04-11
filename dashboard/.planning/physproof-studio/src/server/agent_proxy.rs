@@ -1076,20 +1076,26 @@ async fn edit_file(
         .await
         .unwrap_or_default();
 
-    // Apply the edit at the specified line
+    // CR-03: Preserve trailing newline (standard for Lean files) and support
+    // appending past end-of-file by padding with empty lines.
+    let had_trailing_newline = existing.ends_with('\n');
     let mut lines: Vec<&str> = existing.lines().collect();
     let line_idx = request.line.saturating_sub(1) as usize;
 
-    if line_idx <= lines.len() {
-        // Insert or replace at the specified line
-        if line_idx < lines.len() {
-            lines[line_idx] = &request.content;
-        } else {
-            lines.push(&request.content);
+    if line_idx < lines.len() {
+        lines[line_idx] = &request.content;
+    } else {
+        // Pad with empty lines if needed, then append
+        while lines.len() < line_idx {
+            lines.push("");
         }
+        lines.push(&request.content);
     }
 
-    let new_content = lines.join("\n");
+    let mut new_content = lines.join("\n");
+    if had_trailing_newline {
+        new_content.push('\n');
+    }
     let write_result = tokio::fs::write(&validated_path, &new_content).await;
 
     // Release the file lock
