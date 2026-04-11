@@ -53,12 +53,12 @@ Plans:
   5. User sees burndown charts showing sorry count over time, proofs-per-session, and difficulty calibration accuracy
 **Plans**: 6 plans
 Plans:
-- [ ] 02-01-PLAN.md -- Data pipeline extension: full DB signals, tagged WebSocket protocol
-- [ ] 02-02-PLAN.md -- Sorry table with sorting, filtering, summary strip
+- [x] 02-01-PLAN.md -- Data pipeline extension: full DB signals, tagged WebSocket protocol
+- [x] 02-02-PLAN.md -- Sorry table with sorting, filtering, summary strip
 - [ ] 02-03-PLAN.md -- Attempt history, health grading, contagion and audit panels
 - [ ] 02-04-PLAN.md -- SVG burndown charts and progress sparkline
-- [ ] 02-05-PLAN.md -- Build terminal with ANSI rendering and streaming
-- [ ] 02-06-PLAN.md -- Dashboard assembly and visual verification
+- [x] 02-05-PLAN.md -- Build terminal with ANSI rendering and streaming
+- [x] 02-06-PLAN.md -- Dashboard assembly and visual verification
 **UI hint**: yes
 
 ### Phase 3: Core Dependency Graph
