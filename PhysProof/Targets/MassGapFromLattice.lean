@@ -7,7 +7,7 @@ blocks: ym_mass_gap
 blockedBy:
 desc: Lattice approach to proving the Yang-Mills mass gap via discrete approximation
 relevance: One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.
-diffRationale: Hard. 6 open sorrys. transferMatrix is a genuine Bochner integral kernel (temporalPlaquetteAction now sorry-free). temporalPlaquetteHolonomy is sorry-free group algebra. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.
+diffRationale: Hard. 8 sorry locations (9 sorry tokens). transferMatrix_memLp has kernel norm bound proved (hkernel_le), needs AEStronglyMeasurable + integral bound connection. 4 spectral sorrys blocked on transferMatrix as ContinuousLinearMap (Schur test not in Mathlib). operatorLogTransferMatrix blocked on same. lattice_massGap_uniform + lattice_to_wightman are millennium-level.
 integrity: 45
 findings: 0
 contagion: 0
@@ -592,17 +592,48 @@ theorem transferMatrix_memLp {G : Type*}
   -- This gives a uniform bound on the kernel, hence on the integral.
   have hbound : ∃ C : ℝ, ∀ᵐ U ∂(spatialHaarMeasure G N),
       ‖transferMatrixFun _β trace n ψ.toFun U‖ ≤ C := by
+    -- Step 1: Trace bounded on compact G
+    have htrace_bdd : ∃ M : ℝ, ∀ g : G, |trace g| ≤ M := by
+      obtain ⟨M, hM⟩ := (isCompact_range htrace).isBounded.subset_ball 0
+      exact ⟨M, fun g => le_of_lt (by
+        have := hM (Set.mem_range_self g)
+        rwa [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs] at this)⟩
+    obtain ⟨M, hM⟩ := htrace_bdd
+    -- Step 2: The temporal plaquette action is bounded
+    -- |S(U, U', V)| <= |beta| * card(SpatialSite N) * 3 * (1 + M/n) for all U, U', V
+    set Sbound := |_β| * (↑(Fintype.card (SpatialSite N)) * 3 * (1 + M / ↑n)) with hSbound_def
+    have hS_le : ∀ (U U' : SpatialGaugeConfig G N) (V : SpatialSite N → G),
+        |temporalPlaquetteAction _β trace n U U' V| ≤ Sbound :=
+      fun U U' V => temporalPlaquetteAction_abs_le _β trace n hM U U' V
+    -- Step 3: The kernel exp(-beta * S) is bounded in norm
+    -- ||exp(-(beta:C) * (S:C))|| = exp(Re(-(beta:C) * (S:C)))
+    -- Since beta and S are real, Re(-(beta:C) * (S:C)) = -beta * S
+    -- and exp(-beta * S) <= exp(|beta * S|) <= exp(|beta| * Sbound)
+    set Kbound := Real.exp (|_β| * Sbound) with hKbound_def
+    -- Step 4: Kernel norm bound: ||exp(-(beta:C) * (S:C))|| <= Kbound for all U, U', V
+    have hkernel_le : ∀ (U U' : SpatialGaugeConfig G N) (V : SpatialSite N → G),
+        ‖Complex.exp (-((_β : ℂ) * ↑(temporalPlaquetteAction _β trace n U U' V)))‖ ≤ Kbound := by
+      intro U U' V
+      rw [Complex.norm_exp]
+      apply Real.exp_le_exp_of_le
+      -- Re(-(beta:C) * (S:C)) = -beta * S (both beta and S are real)
+      simp only [neg_mul, neg_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero]
+      -- -(_beta * S) <= |_beta * S| = |_beta| * |S| <= |_beta| * Sbound
+      calc -(_β * temporalPlaquetteAction _β trace n U U' V)
+          ≤ |_β * temporalPlaquetteAction _β trace n U U' V| := neg_abs_le _
+        _ = |_β| * |temporalPlaquetteAction _β trace n U U' V| := abs_mul _ _
+        _ ≤ |_β| * Sbound := by
+            apply mul_le_mul_of_nonneg_left (hS_le U U' V) (abs_nonneg _)
+    -- Step 5: The bound does not depend on U, so ∀ᵐ is trivially ∀.
+    -- Remaining: connect hkernel_le to bound on transferMatrixFun via integral bounds.
     sorry
-    -- NOTE: Proof strategy with Continuous trace available:
-    --   Step 1: Trace bounded -- htrace.isCompact_range gives M with |trace g| <= M
-    --   Step 2: Kernel bounded -- temporalPlaquetteAction_abs_le gives
-    --     |S| <= |beta| * card(SpatialSite N) * 3 * (1 + M/n)
-    --     so ||exp(-(beta:C) * S)|| = exp(Re(-(beta:C) * S)) <= exp(|beta| * ...)
-    --   Step 3: Inner integral bounded -- norm_integral_le_of_norm_le + IsFiniteMeasure
-    --   Step 4: Outer integral bounded -- norm_integral_le_of_norm_le
-    --   Step 5: L2 -> L1 via Holder (MemLp.integrable or snorm embedding)
-    --   Step 6: C = B * mu_temporal(X) * ||psi||_L2 * mu_spatial(X)^{1/2}
-    -- DIFFICULTY: Medium (~50 lines of standard Mathlib inequalities)
+    -- NOTE: With hkernel_le proved, remaining steps:
+    --   (a) Inner integral bounded: norm_integral_le_of_norm_le_const + hkernel_le
+    --       gives ||K(U,U')|| <= Kbound * mu_temporal.real univ
+    --   (b) Outer integral bounded: triangle inequality + inner bound * ||psi(U')||
+    --   (c) Cauchy-Schwarz: integral ||psi|| <= ||psi||_L2 * sqrt(mu_spatial(univ))
+    --   (d) Wrap as exists C, forall^ae U, ... <= C using Eventually.of_forall
+    -- DIFFICULTY: Medium (remaining ~30 lines)
   obtain ⟨C, hC⟩ := hbound
   exact MeasureTheory.MemLp.of_bound hmeas C hC
 
@@ -659,6 +690,8 @@ noncomputable def operatorLogTransferMatrix {G : Type*}
   --   2. Show transferMatrix is IsStrictlyPositive (kernel exp(-S) > 0)
   --   3. Apply CFC.log to get the operator logarithm
   -- BLOCKED BY: transferMatrix as ContinuousLinearMap (Schur's test not in Mathlib)
+  -- NOTE: This signature will need [SecondCountableTopology G] and (htrace : Continuous trace)
+  --   once the body is implemented (to call transferMatrix). Currently sorry'd so no propagation needed.
   -- REFERENCE: Reed & Simon, Vol. I, Thm VII.1 (functional calculus);
   --   Mathlib: CFC.log, CFC.exp_log
 
