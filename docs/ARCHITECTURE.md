@@ -191,7 +191,8 @@ PhysProof/
 │       ├── HolographicEntropy.lean              # Ryu-Takayanagi, Bousso bound, Casini proof (Phase 6H)
 │       ├── PregeometryTarget.lean               # Wheeler's thesis: spacetime from information (Phase 6K)
 │       ├── ConstructiveProofChain.lean          # DAG tracking constructive QFT pipeline status
-│       └── GrandUnification.lean                # THE Grand Unified Proof capstone (Phase 9)
+│       ├── GrandUnification.lean                # THE Grand Unified Proof capstone (Phase 9)
+│       └── RiemannHypothesis.lean               # Berry-Keating spectral bridge (Pillar 4)
 │
 │   ├── Validation/
 │   │   ├── Measurement.lean                    # Measurement structure (value ± uncertainty)
@@ -344,7 +345,7 @@ Each phase must `lake build` successfully before starting the next phase in its 
 **Do not rely on code examples in this document.** Always read the actual `.lean` source files for current definitions.
 
 ### Phase 0: Project Skeleton (COMPLETE)
-All 148 files exist with correct imports and type signatures. `lake build` succeeds.
+All 167 files exist with correct imports and type signatures. `lake build` succeeds.
 
 ### Phase 1: Unbounded Operator Library (Track A — Critical Path)
 Files: `Analysis/UnboundedOperator/{Basic,Adjoint,Spectrum,SpectralMeasure,SpectralTheorem,StonesTheorem,Semigroup}.lean` + `Analysis/SpectralTheory/PVMBridge.lean`. Key subtlety: Symmetric ≠ self-adjoint for unbounded operators.
