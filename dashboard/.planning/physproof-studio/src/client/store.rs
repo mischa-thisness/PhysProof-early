@@ -263,6 +263,32 @@ pub struct AgentToolName(pub RwSignal<Option<String>>);
 #[derive(Debug, Clone)]
 pub struct AgentFileLocked(pub RwSignal<Option<String>>);
 
+// ===// Phase 9: Project state and feature tier signals
+
+/// Application-level project state for welcome screen -> loading -> main app transitions.
+/// Per D-02: replaces instant dashboard render with project-aware state machine.
+/// Per Pitfall 7 from RESEARCH.md: includes Loading state to prevent UI flicker.
+#[derive(Debug, Clone, PartialEq)]
+pub enum ProjectState {
+    /// No project configured -- show welcome screen
+    NoProject,
+    /// Project selected, scanning in progress
+    Loading { path: String, progress: String },
+    /// Project loaded and ready -- show main dashboard
+    Loaded { name: String, path: String },
+}
+
+#[derive(Debug, Clone)]
+pub struct ProjectStateSignal(pub RwSignal<ProjectState>);
+
+/// Feature tier for the current project (per D-06 degradation matrix).
+#[derive(Debug, Clone)]
+pub struct FeatureTierSignal(pub RwSignal<Option<crate::data::lake_project::FeatureTier>>);
+
+/// LakeProject metadata for the current project.
+#[derive(Debug, Clone)]
+pub struct LakeProjectSignal(pub RwSignal<Option<crate::data::lake_project::LakeProject>>);
+
 // ===// Phase 8: Experimental data, narrative, and density signal wrappers
 
 /// Parsed experimental data from @experiment blocks in .lean files.
@@ -409,4 +435,9 @@ pub fn provide_app_store() {
     provide_context(DensityMetricsSignal(RwSignal::new(None)));
     provide_context(DensityOverlaySignal(RwSignal::new(false)));
     provide_context(DensityBadgesSignal(RwSignal::new(false)));
+
+    // Phase 9: Project state
+    provide_context(ProjectStateSignal(RwSignal::new(ProjectState::NoProject)));
+    provide_context(FeatureTierSignal(RwSignal::new(None)));
+    provide_context(LakeProjectSignal(RwSignal::new(None)));
 }

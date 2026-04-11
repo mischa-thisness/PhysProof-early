@@ -20,6 +20,7 @@ use crate::client::store::{
     AgentStatusSignal, ChatMessagesSignal, AgentSessionId,
     AgentToolName, AgentFileLocked,
     ExperimentalDataSignal, NarrativeDocumentsSignal, DensityMetricsSignal,
+    ProjectState, ProjectStateSignal, FeatureTierSignal, LakeProjectSignal,
 };
 use crate::data::agent_types::{AgentStatus, ChatMessage, ChatRole};
 use crate::data::audit_db::AuditDb;
@@ -122,6 +123,19 @@ pub enum WsMessage {
     #[serde(rename = "density_update")]
     DensityUpdate {
         data: DensityMetrics,
+    },
+    /// Project changed notification (Phase 9: project switching).
+    /// Per T-09-11: only broadcasts project name and tier, not full filesystem path.
+    #[serde(rename = "project_changed")]
+    ProjectChanged {
+        name: String,
+        path: String,
+        tier: u8,
+    },
+    /// Demo clone progress update (Phase 9: demo onboarding).
+    #[serde(rename = "demo_progress")]
+    DemoProgress {
+        message: String,
     },
 }
 
@@ -463,6 +477,22 @@ fn connect_with_retry(retry_count: u32) {
                         log::debug!("Received density update: {} files", data.files.len());
                         density_signal.set(Some(data));
                     }
+                    Ok(WsMessage::ProjectChanged { name, path, tier: _ }) => {
+                        log::info!("Project changed: {}", name);
+                        let ps = expect_context::<ProjectStateSignal>().0;
+                        ps.set(ProjectState::Loaded { name, path });
+                    }
+                    Ok(WsMessage::DemoProgress { message }) => {
+                        log::debug!("Demo progress: {}", message);
+                        let ps = expect_context::<ProjectStateSignal>().0;
+                        // Only update if currently in Loading state
+                        if matches!(ps.get_untracked(), ProjectState::Loading { .. }) {
+                            ps.set(ProjectState::Loading {
+                                path: "~/.physproof-studio/demo/PhysProof".into(),
+                                progress: message,
+                            });
+                        }
+                    }
                     Err(e) => {
                         log::warn!("Failed to parse WebSocket message: {}", e);
                     }
@@ -649,4 +679,88 @@ async fn fetch_project_data() -> Result<ProjectDataMessage, String> {
 
     serde_json::from_str::<ProjectDataMessage>(&text)
         .map_err(|e| format!("JSON parse error: {}", e))
+}
+
+/// Check if the server already has a project loaded (e.g., from PROJECT_DIR env var).
+///
+/// Per D-02: if the server started with a project configured, skip the welcome screen
+/// and transition directly to Loaded state. If no project is loaded (404), stay in
+/// NoProject state and the welcome screen will show.
+pub fn check_project_state() {
+    let project_state = expect_context::<ProjectStateSignal>().0;
+    let tier_signal = expect_context::<FeatureTierSignal>().0;
+    let lake_signal = expect_context::<LakeProjectSignal>().0;
+
+    wasm_bindgen_futures::spawn_local(async move {
+        match fetch_project_info().await {
+            Ok(info) => {
+                log::info!("Server has project loaded: {}", info.name);
+                lake_signal.set(info.lake_project.clone());
+                tier_signal.set(info.tier.clone());
+                project_state.set(ProjectState::Loaded {
+                    name: info.name,
+                    path: info.path,
+                });
+            }
+            Err(e) => {
+                log::info!("No project loaded on server: {}", e);
+                // Stay in NoProject -- welcome screen will show
+            }
+        }
+    });
+}
+
+/// Simplified project info for the startup check.
+#[derive(Deserialize, Debug)]
+struct StartupProjectInfo {
+    name: String,
+    path: String,
+    lake_project: Option<crate::data::lake_project::LakeProject>,
+    tier: Option<crate::data::lake_project::FeatureTier>,
+}
+
+/// Fetch current project info from GET /api/project/info.
+async fn fetch_project_info() -> Result<StartupProjectInfo, String> {
+    let window = web_sys::window().ok_or("no global window")?;
+
+    let resp_value = wasm_bindgen_futures::JsFuture::from(
+        window.fetch_with_str("/api/project/info"),
+    )
+    .await
+    .map_err(|e| format!("fetch error: {:?}", e))?;
+
+    let resp: web_sys::Response = resp_value
+        .dyn_into()
+        .map_err(|_| "response is not a Response object")?;
+
+    if !resp.ok() {
+        return Err(format!("HTTP {}", resp.status()));
+    }
+
+    let json = wasm_bindgen_futures::JsFuture::from(
+        resp.text().map_err(|e| format!("text() error: {:?}", e))?,
+    )
+    .await
+    .map_err(|e| format!("text() promise error: {:?}", e))?;
+
+    let text = json.as_string().ok_or("response text is not a string")?;
+
+    // Parse the ProjectInfo response from the server
+    #[derive(Deserialize)]
+    struct ServerProjectInfo {
+        lake_project: crate::data::lake_project::LakeProject,
+        tier: crate::data::lake_project::FeatureTier,
+        #[allow(dead_code)]
+        generic_sorry_count: usize,
+    }
+
+    let server_info: ServerProjectInfo = serde_json::from_str(&text)
+        .map_err(|e| format!("JSON parse error: {}", e))?;
+
+    Ok(StartupProjectInfo {
+        name: server_info.lake_project.name.clone(),
+        path: String::new(), // Server does not expose full path (T-09-11)
+        lake_project: Some(server_info.lake_project),
+        tier: Some(server_info.tier),
+    })
 }
