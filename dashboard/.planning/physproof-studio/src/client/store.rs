@@ -97,6 +97,7 @@ pub enum SelectedItem {
     Contagion(usize),       // index into ContagionDb.chains
     Audit(usize),           // index into AuditDb.findings
     GraphNode(String),      // fully qualified declaration name
+    Experiment(usize),      // index into ExperimentalData.entries (Phase 8)
 }
 
 /// Build status from lake build streaming. Per D-13.
