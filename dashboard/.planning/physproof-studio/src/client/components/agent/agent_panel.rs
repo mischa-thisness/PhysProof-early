@@ -15,12 +15,13 @@ use leptos::prelude::*;
 use crate::client::store::{
     AgentStatusSignal, ChatMessagesSignal, AgentSubTabSignal,
     AgentTargetSorry, AgentCurrentRetry, AgentRetryLimit,
-    AgentToolName,
+    AgentToolName, SelectedItem, TabId,
 };
 use crate::data::agent_types::{AgentStatus, AgentSubTab};
 use crate::client::components::agent::chat_message::ChatMessageView;
 use crate::client::components::agent::chat_input::ChatInput;
 use crate::client::components::agent::retry_controls::RetryControls;
+use crate::client::components::agent::decomposition::DecompositionTree;
 use crate::client::components::editor::InfoViewIsland;
 
 /// Root agent panel component. Replaces the right panel content when Agent tab is active.
@@ -33,6 +34,31 @@ pub fn AgentPanel() -> impl IntoView {
     let current_retry = expect_context::<AgentCurrentRetry>().0;
     let retry_limit = expect_context::<AgentRetryLimit>().0;
     let tool_name = expect_context::<AgentToolName>().0;
+    let selected_item = expect_context::<RwSignal<Option<SelectedItem>>>();
+    let active_tab = expect_context::<RwSignal<TabId>>();
+
+    // Entry Point A: When user selects a sorry in the editor while Agent tab is active,
+    // populate the AgentTargetSorry signal so the sorry context strip appears.
+    Effect::new(move || {
+        let item = selected_item.get();
+        let tab = active_tab.get();
+        if tab == TabId::Agent {
+            if let Some(SelectedItem::Sorry(_idx)) = item {
+                // The sorry index is selected; in a real implementation we would
+                // look up the sorry name from the SorryDb. For now, we set the
+                // target based on the selection existing.
+                // Note: The actual name resolution happens via the SorryDb context.
+                let sorry_db = use_context::<RwSignal<Option<crate::data::sorry_db::SorryDb>>>();
+                if let Some(db_signal) = sorry_db {
+                    if let Some(db) = db_signal.get_untracked() {
+                        if let Some(entry) = db.sorrys.get(_idx) {
+                            target_sorry.set(Some(entry.name.clone()));
+                        }
+                    }
+                }
+            }
+        }
+    });
 
     // Auto-scroll state: track whether user is near bottom
     let scroll_container = NodeRef::<leptos::html::Div>::new();
@@ -195,20 +221,63 @@ pub fn AgentPanel() -> impl IntoView {
                             }}
 
                             // Sorry context strip (visible when targeting a sorry)
+                            // Per D-05: shows sorry metadata + "Attempt Proof" button
                             {move || {
                                 target_sorry.get().map(|sorry_name| {
                                     let retry = current_retry.get();
                                     let limit = retry_limit.get();
+                                    let sorry_name_btn = sorry_name.clone();
+                                    let show_attempt_btn = !is_busy() && status_signal.get() != AgentStatus::Complete;
                                     view! {
                                         <div class="bg-[#141420] px-4 py-2 border-b border-[#1e1e30] flex-shrink-0" aria-live="polite">
-                                            <div class="flex items-baseline gap-2">
-                                                <span class="text-[11px] font-semibold text-[#666666]">"Target:"</span>
-                                                <span class="text-[13px] font-normal text-[#00d4ff]">{sorry_name.clone()}</span>
-                                            </div>
-                                            <div class="flex items-center gap-2 mt-1">
-                                                <span class="text-[11px] font-semibold text-[#666666]">
-                                                    {format!("Attempt {}/{}", retry, limit)}
-                                                </span>
+                                            <div class="flex items-center justify-between">
+                                                <div>
+                                                    <div class="flex items-baseline gap-2">
+                                                        <span class="text-[11px] font-semibold text-[#666666]">"Target:"</span>
+                                                        <span class="text-[13px] font-normal text-[#00d4ff]">{sorry_name.clone()}</span>
+                                                    </div>
+                                                    <div class="flex items-center gap-2 mt-1">
+                                                        <span class="text-[11px] font-semibold text-[#666666]">
+                                                            {format!("Attempt {}/{}", retry, limit)}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                // "Attempt Proof" button (Entry Point A completion)
+                                                {if show_attempt_btn {
+                                                    let btn_name = sorry_name_btn.clone();
+                                                    Some(view! {
+                                                        <button
+                                                            class="h-[28px] px-3 text-[11px] font-semibold text-[#00d4ff] bg-[#141420] border border-[#00d4ff] rounded cursor-pointer hover:bg-[#1e1e30] transition-colors duration-150 flex-shrink-0"
+                                                            aria-label=format!("Attempt to prove {} with AI agent", btn_name)
+                                                            on:click=move |_| {
+                                                                // POST to /api/agent/prove will be handled by the
+                                                                // WebSocket message handler. For now, create a user
+                                                                // message to trigger the flow.
+                                                                let name = sorry_name_btn.clone();
+                                                                let id = format!("msg-{}", js_sys::Date::now() as u64);
+                                                                let timestamp = {
+                                                                    let date = js_sys::Date::new_0();
+                                                                    format!("{:02}:{:02}", date.get_hours(), date.get_minutes())
+                                                                };
+                                                                let user_msg = crate::data::agent_types::ChatMessage {
+                                                                    id,
+                                                                    role: crate::data::agent_types::ChatRole::User,
+                                                                    content: format!("/prove {}", name),
+                                                                    timestamp,
+                                                                    sorry_name: Some(name),
+                                                                    tool_name: None,
+                                                                    tool_input: None,
+                                                                    tool_output: None,
+                                                                };
+                                                                messages_signal.update(|msgs| msgs.push(user_msg));
+                                                            }
+                                                        >
+                                                            "Attempt Proof"
+                                                        </button>
+                                                    })
+                                                } else {
+                                                    None
+                                                }}
                                             </div>
                                         </div>
                                     }
@@ -256,6 +325,9 @@ pub fn AgentPanel() -> impl IntoView {
                                         }.into_any()
                                     }
                                 }}
+
+                                // Decomposition tree (visible when agent has decomposed a sorry)
+                                <DecompositionTree />
 
                                 // "New messages" pill
                                 {move || {

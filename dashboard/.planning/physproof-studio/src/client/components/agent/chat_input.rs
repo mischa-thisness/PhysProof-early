@@ -1,8 +1,11 @@
-//! Chat input component with /prove detection and send button.
+//! Chat input component with /prove detection, SorryPicker autocomplete, and send button.
 //!
 //! Per UI-SPEC: textarea with min-height 44px, max-height 120px, auto-grows
 //! with content. Disabled when agent is busy. /prove prefix routes to the
 //! prove endpoint with the sorry name extracted.
+//!
+//! Entry Point C: When user types `/prove `, the SorryPicker autocomplete
+//! dropdown appears. Selecting a sorry auto-submits the prove command.
 //!
 //! Accessibility: aria-label on textarea and send button.
 
@@ -11,8 +14,9 @@ use web_sys::KeyboardEvent;
 
 use crate::client::store::{AgentStatusSignal, ChatMessagesSignal, AgentTargetSorry};
 use crate::data::agent_types::{AgentStatus, ChatMessage, ChatRole};
+use crate::client::components::agent::sorry_picker::SorryPicker;
 
-/// Multiline chat input with send button and /prove detection.
+/// Multiline chat input with send button, /prove detection, and SorryPicker autocomplete.
 #[component]
 pub fn ChatInput() -> impl IntoView {
     let status_signal = expect_context::<AgentStatusSignal>().0;
@@ -21,6 +25,28 @@ pub fn ChatInput() -> impl IntoView {
 
     let input_value = RwSignal::new(String::new());
     let textarea_ref = NodeRef::<leptos::html::Textarea>::new();
+
+    // Track whether the SorryPicker is visible
+    let show_picker = RwSignal::new(false);
+
+    // Derived signal: extract the query text after "/prove "
+    let prove_query = Signal::derive(move || {
+        let val = input_value.get();
+        if val.starts_with("/prove ") {
+            val.strip_prefix("/prove ").unwrap_or("").to_string()
+        } else {
+            String::new()
+        }
+    });
+
+    // Effect: show/hide picker based on /prove prefix
+    Effect::new(move || {
+        let val = input_value.get();
+        let has_prove_prefix = val.starts_with("/prove ");
+        let query_after = val.strip_prefix("/prove ").unwrap_or("");
+        // Show picker when /prove prefix detected and query is non-empty
+        show_picker.set(has_prove_prefix && !query_after.is_empty());
+    });
 
     // Check if agent is busy
     let is_busy = move || {
@@ -77,13 +103,15 @@ pub fn ChatInput() -> impl IntoView {
             let sorry_name = text.strip_prefix("/prove ").unwrap_or("").trim().to_string();
             if !sorry_name.is_empty() {
                 target_sorry.set(Some(sorry_name.clone()));
-                // POST to prove endpoint will be handled by Plan 04
-                // For now, the signal update triggers the UI changes
+                // POST to /api/agent/prove is handled by the WebSocket message handler
             }
         }
+        // Regular submit (no /prove prefix): POST to /api/agent/explain
+        // for general questions -- handled by WebSocket message handler
 
-        // Clear input
+        // Clear input and hide picker
         input_value.set(String::new());
+        show_picker.set(false);
 
         // Reset textarea height
         if let Some(el) = textarea_ref.get() {
@@ -92,8 +120,58 @@ pub fn ChatInput() -> impl IntoView {
         }
     };
 
-    // Key handler: Enter sends, Shift+Enter adds newline
+    // Callback when a sorry is selected from SorryPicker
+    let on_sorry_select = Callback::new(move |name: String| {
+        // Complete the input and auto-submit
+        input_value.set(format!("/prove {}", name));
+        show_picker.set(false);
+        // Set target and submit
+        target_sorry.set(Some(name.clone()));
+
+        // Create user message
+        let id = format!("msg-{}", js_sys::Date::now() as u64);
+        let timestamp = {
+            let date = js_sys::Date::new_0();
+            format!("{:02}:{:02}", date.get_hours(), date.get_minutes())
+        };
+        let user_msg = ChatMessage {
+            id,
+            role: ChatRole::User,
+            content: format!("/prove {}", name),
+            timestamp,
+            sorry_name: Some(name),
+            tool_name: None,
+            tool_input: None,
+            tool_output: None,
+        };
+        messages_signal.update(|msgs| msgs.push(user_msg));
+
+        // Clear input
+        input_value.set(String::new());
+        if let Some(el) = textarea_ref.get() {
+            let el: &web_sys::HtmlElement = el.as_ref();
+            let _ = el.style().set_property("height", "44px");
+        }
+    });
+
+    // Callback when SorryPicker is dismissed
+    let on_picker_dismiss = Callback::new(move |_: ()| {
+        show_picker.set(false);
+    });
+
+    // Key handler: Enter sends, Shift+Enter adds newline, arrow keys for picker
     let on_keydown = move |ev: KeyboardEvent| {
+        if show_picker.get_untracked() {
+            // When picker is visible, Up/Down/Escape are handled by the picker
+            match ev.key().as_str() {
+                "Escape" => {
+                    ev.prevent_default();
+                    show_picker.set(false);
+                    return;
+                }
+                _ => {}
+            }
+        }
         if ev.key() == "Enter" && !ev.shift_key() {
             ev.prevent_default();
             submit();
@@ -122,7 +200,22 @@ pub fn ChatInput() -> impl IntoView {
     };
 
     view! {
-        <div class="flex items-end gap-2 px-4 py-3 bg-[#0a0a0f] border-t border-[#1e1e30] flex-shrink-0">
+        <div class="relative flex items-end gap-2 px-4 py-3 bg-[#0a0a0f] border-t border-[#1e1e30] flex-shrink-0">
+            // SorryPicker autocomplete dropdown (positioned above input)
+            {move || {
+                if show_picker.get() {
+                    Some(view! {
+                        <SorryPicker
+                            query=prove_query
+                            on_select=on_sorry_select
+                            on_dismiss=on_picker_dismiss
+                        />
+                    })
+                } else {
+                    None
+                }
+            }}
+
             <textarea
                 node_ref=textarea_ref
                 class=move || {

@@ -7,7 +7,11 @@
 
 use leptos::prelude::*;
 use crate::data::sorry_db::{SorryDb, SorryEntry};
-use crate::client::store::SelectedItem;
+use crate::client::store::{
+    SelectedItem, TabId,
+    AgentTargetSorry, AgentSubTabSignal, ChatMessagesSignal,
+};
+use crate::data::agent_types::{AgentSubTab, ChatMessage, ChatRole};
 use crate::client::components::dashboard::filter_chips::{
     StatusFilter, DifficultyFilter, ModuleFilter, BlockerFilter,
 };
@@ -67,6 +71,10 @@ impl SortDirection {
 pub fn SorryTable() -> impl IntoView {
     let sorry_db = expect_context::<RwSignal<Option<SorryDb>>>();
     let selected_item = expect_context::<RwSignal<Option<SelectedItem>>>();
+    let active_tab = expect_context::<RwSignal<TabId>>();
+    let agent_target = expect_context::<AgentTargetSorry>().0;
+    let agent_sub_tab = expect_context::<AgentSubTabSignal>().0;
+    let messages_signal = expect_context::<ChatMessagesSignal>().0;
 
     // Filter signals from FilterChips (may not be provided if FilterChips is above us).
     let status_filter = use_context::<StatusFilter>()
@@ -261,6 +269,12 @@ pub fn SorryTable() -> impl IntoView {
                                                     let is_selected = move || {
                                                         matches!(selected_item.get(), Some(SelectedItem::Sorry(i)) if i == idx_click)
                                                     };
+                                                    // Entry Point B: show gear icon for open/stuck sorrys
+                                                    let entry_status = effective_status(&entry).to_string();
+                                                    let show_agent_icon = entry_status == "open"
+                                                        || entry_status == "stuck"
+                                                        || entry_status == "ready";
+                                                    let agent_sorry_name = entry.name.clone();
                                                     view! {
                                                         <div
                                                             class=move || {
@@ -276,8 +290,8 @@ pub fn SorryTable() -> impl IntoView {
                                                             role="row"
                                                             aria-selected=move || is_selected()
                                                         >
-                                                            // Name (30%)
-                                                            <div class="w-[30%] flex-shrink-0 truncate text-[13px] font-normal leading-normal text-text-primary" role="cell">
+                                                            // Name (28%)
+                                                            <div class="w-[28%] flex-shrink-0 truncate text-[13px] font-normal leading-normal text-text-primary" role="cell">
                                                                 {entry.name.clone()}
                                                             </div>
                                                             // File (20%)
@@ -296,9 +310,54 @@ pub fn SorryTable() -> impl IntoView {
                                                             <div class="w-[8%] flex-shrink-0 text-right text-[13px] font-normal leading-normal text-text-primary" role="cell">
                                                                 {entry.attempts.to_string()}
                                                             </div>
-                                                            // Strategy (18%)
-                                                            <div class="w-[18%] flex-shrink-0 truncate text-[13px] font-normal leading-normal text-text-dim" role="cell">
+                                                            // Strategy (16%)
+                                                            <div class="w-[16%] flex-shrink-0 truncate text-[13px] font-normal leading-normal text-text-dim" role="cell">
                                                                 {entry.strategy.clone()}
+                                                            </div>
+                                                            // Agent action (4%) -- gear icon for Entry Point B
+                                                            <div class="w-[4%] flex-shrink-0 flex items-center justify-center" role="cell">
+                                                                {if show_agent_icon {
+                                                                    let click_name = agent_sorry_name.clone();
+                                                                    Some(view! {
+                                                                        <button
+                                                                            class="text-[13px] text-text-dim hover:text-text-muted transition-colors duration-150 bg-transparent border-none cursor-pointer outline-none p-0"
+                                                                            aria-label=format!("Start AI agent proof attempt for {}", click_name)
+                                                                            title="Attempt proof with AI agent"
+                                                                            on:click=move |ev: web_sys::MouseEvent| {
+                                                                                ev.stop_propagation();
+                                                                                let name = click_name.clone();
+                                                                                // a. Switch to Agent tab
+                                                                                active_tab.set(TabId::Agent);
+                                                                                // b. Set AgentTargetSorry
+                                                                                agent_target.set(Some(name.clone()));
+                                                                                // c. Set AgentSubTabSignal to Chat
+                                                                                agent_sub_tab.set(AgentSubTab::Chat);
+                                                                                // d. Create a User ChatMessage with /prove
+                                                                                let id = format!("msg-{}", js_sys::Date::now() as u64);
+                                                                                let timestamp = {
+                                                                                    let date = js_sys::Date::new_0();
+                                                                                    format!("{:02}:{:02}", date.get_hours(), date.get_minutes())
+                                                                                };
+                                                                                let user_msg = ChatMessage {
+                                                                                    id,
+                                                                                    role: ChatRole::User,
+                                                                                    content: format!("/prove {}", name),
+                                                                                    timestamp,
+                                                                                    sorry_name: Some(name),
+                                                                                    tool_name: None,
+                                                                                    tool_input: None,
+                                                                                    tool_output: None,
+                                                                                };
+                                                                                // e. POST to /api/agent/prove handled by WS
+                                                                                messages_signal.update(|msgs| msgs.push(user_msg));
+                                                                            }
+                                                                        >
+                                                                            "\u{2699}"
+                                                                        </button>
+                                                                    })
+                                                                } else {
+                                                                    None
+                                                                }}
                                                             </div>
                                                         </div>
                                                     }

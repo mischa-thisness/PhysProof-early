@@ -25,7 +25,7 @@ use crate::client::theme;
 use crate::client::components::tabs::Tabs;
 use crate::client::components::sidebar::Sidebar;
 use crate::client::components::status_bar::StatusBar;
-use crate::client::components::placeholder::AgentPlaceholder;
+use crate::client::components::agent::AgentPanel;
 use crate::client::components::editor::{
     EditorIsland, EditorFileTabs, EditorEmptyState, LspStatusBanner,
     InfoViewIsland, FileTree,
@@ -253,7 +253,7 @@ pub fn Layout() -> impl IntoView {
                                     }}
                                 </div>
                             }.into_any()),
-                            TabId::Agent => Some(view! { <AgentPlaceholder /> }.into_any()),
+                            TabId::Agent => Some(view! { <AgentPanel /> }.into_any()),
                             TabId::Graph => None,
                         }
                     }}
@@ -353,6 +353,10 @@ fn RightPanelContent() -> impl IntoView {
     view! {
         <div class="flex flex-col h-full overflow-auto">
             {move || {
+                // When Agent tab is active, show AgentPanel in right panel
+                if active_tab.get() == TabId::Agent {
+                    return view! { <AgentPanel /> }.into_any();
+                }
                 // When Editor tab is active, show InfoView in right panel (per D-01)
                 if active_tab.get() == TabId::Editor {
                     return view! { <InfoViewIsland /> }.into_any();
