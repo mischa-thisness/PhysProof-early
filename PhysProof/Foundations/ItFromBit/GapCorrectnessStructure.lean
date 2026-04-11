@@ -2226,5 +2226,7 @@ namespace PhysProof
 assert_no_sorry noInputBool_go_imp
 assert_no_sorry scanBodyPrefix_run
 assert_no_sorry scanBody_postState_single
+assert_no_sorry scanBody_inputBuf_ext
+assert_no_sorry scanBody_stateEq
 end PhysProof
 -- ============================================================

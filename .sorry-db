@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-11T10:31:55.995176",
+  "generated": "2026-04-11T12:42:48.982700",
   "stats": {
-    "total": 111,
-    "total_sorry_tokens": 146,
-    "done": 570,
+    "total": 106,
+    "total_sorry_tokens": 142,
+    "done": 575,
     "vacuous": 0,
-    "ready": 104,
+    "ready": 99,
     "blocked": 0,
     "stuck": 7,
     "in_progress": 0,
@@ -23,15 +23,15 @@
         "done_tokens": 128
       },
       "2": {
-        "open": 10,
-        "done": 137,
-        "open_tokens": 10,
-        "done_tokens": 137
+        "open": 7,
+        "done": 140,
+        "open_tokens": 7,
+        "done_tokens": 140
       },
       "3": {
         "open": 26,
         "done": 82,
-        "open_tokens": 51,
+        "open_tokens": 52,
         "done_tokens": 82
       },
       "4": {
@@ -6739,7 +6739,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2354,
+      "line": 2342,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6775,7 +6775,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2399,
+      "line": 2387,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6810,7 +6810,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2611,
+      "line": 2599,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6845,7 +6845,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2644,
+      "line": 2632,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -9552,7 +9552,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1077,
+      "line": 1120,
       "name": "theorem scanBody_postState_single",
       "kind": "theorem",
       "decl_name": "scanBody_postState_single",
@@ -9581,7 +9581,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1368,
+      "line": 1411,
       "name": "theorem scanBodyPrefix_run",
       "kind": "theorem",
       "decl_name": "scanBodyPrefix_run",
@@ -9610,13 +9610,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1410,
+      "line": 1576,
       "name": "theorem scanBody_stateEq",
       "kind": "theorem",
       "decl_name": "scanBody_stateEq",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The single-byte bfRun on scanBody gives the EXACT expected state. Uses scanBody_tapeCheck for tape equality at cells 0-20, scanBody_fullCheck for pointer/outputBuf, and the frame property that cells o",
       "strategy": "",
       "reference": "",
@@ -9624,7 +9624,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-11T12:42:48.893483",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9639,13 +9639,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1432,
+      "line": 1746,
       "name": "theorem scanBody_inputBuf_ext",
       "kind": "theorem",
       "decl_name": "scanBody_inputBuf_ext",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -9653,7 +9653,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-11T12:42:48.893498",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9668,7 +9668,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1778,
+      "line": 2067,
       "name": "theorem bitmapScanLoop_postState",
       "kind": "theorem",
       "decl_name": "bitmapScanLoop_postState",
@@ -9697,7 +9697,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1790,
+      "line": 2079,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -9726,7 +9726,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1813,
+      "line": 2102,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -13058,13 +13058,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 618,
+      "line": 678,
       "name": "theorem horizontalLift_exists",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Existence of horizontal lifts: given a connection \u03c9, a path \u03b3 in M, and a starting point p\u2080 in the fiber over \u03b3(0), there exists a horizontal lift starting at p\u2080.  This is the fundamental existence th",
       "strategy": "Solve the horizontal lift ODE: find \u03b3\u0303 with",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -13078,7 +13078,7 @@
         "gauge_transform"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt": "2026-04-11T12:42:48.894123",
       "last_attempt_notes": "[session 78] [success] +5 cascade",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13093,13 +13093,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 647,
+      "line": 696,
       "name": "theorem horizontalLift_unique",
       "kind": "theorem",
       "decl_name": "horizontalLift_unique",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Uniqueness of horizontal lifts: if two horizontal paths lift the same base path and start at the same point, they agree everywhere.  This follows from the same ODE uniqueness theory as `horizontalLift",
       "strategy": "Apply Picard-Lindel\u00f6f uniqueness to the horizontal lift ODE.",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -13113,7 +13113,7 @@
         "gauge_transform"
       ],
       "attempts": 2,
-      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt": "2026-04-11T12:42:48.894134",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13128,7 +13128,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 689,
+      "line": 727,
       "name": "def parallelTransport",
       "kind": "def",
       "decl_name": "parallelTransport",
@@ -13173,7 +13173,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 742,
+      "line": 780,
       "name": "def holonomy",
       "kind": "def",
       "decl_name": "holonomy",
@@ -13218,7 +13218,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 770,
+      "line": 808,
       "name": "def holonomyGroup",
       "kind": "def",
       "decl_name": "holonomyGroup",
@@ -13263,13 +13263,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 792,
+      "line": 829,
       "name": "theorem parallelTransport_const_loop",
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -13283,7 +13283,7 @@
         "gauge_transform"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-03T10:21:36.451655",
+      "last_attempt": "2026-04-11T12:42:48.894172",
       "last_attempt_notes": "Depends on sorry'd horizontalLift_unique \u2014 not trivial. Requires ODE theory for horizontal lift of constant path.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13298,7 +13298,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 819,
+      "line": 867,
       "name": "theorem holonomyGroup_one_mem",
       "kind": "theorem",
       "decl_name": "holonomyGroup_one_mem",
@@ -21778,7 +21778,7 @@
       "decl_name": "freeScalarField_massGap",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "**The free scalar field has mass gap m.**  The spectrum of H is \u03c3(H) = {0} \u222a [m, \u221e).",
       "strategy": "--   1. Show H|0\u27e9 = 0 (vacuum has zero energy)",
       "reference": "[Reed & Simon Vol. II, Prop X.45](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -21806,7 +21806,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1117,
+      "line": 1122,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
@@ -30000,9 +30000,9 @@
           "type": "textbook"
         }
       ],
-      "axiom_count": 2,
-      "status": "ready",
-      "sorry_count": 3
+      "axiom_count": 4,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -30162,7 +30162,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -32858,7 +32858,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 17
+      "sorry_count": 18
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
@@ -35244,5 +35244,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 700
+  }
 }
