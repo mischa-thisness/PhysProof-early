@@ -169,7 +169,13 @@ Plans:
   1. User can point Studio at any Lean4 git repository and it auto-discovers lakefile structure, builds the dependency graph, and surfaces sorry tracking -- even without PhysProof-specific DB files
   2. PhysProof ships as the pre-loaded reference project demonstrating all features at scale (500+ declarations, 111 sorrys, 541 proofs)
   3. Docker image builds reproducibly via multi-stage build and starts within 60 seconds on a fresh machine with cached Mathlib oleans
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 09-01-PLAN.md -- Any-repo backend: lakefile parser (TOML + Lean), generic sorry scanner, generalized graph builder, feature tier detection, project manager API
+- [ ] 09-02-PLAN.md -- Welcome screen + repo management: first-run wizard, recent repos, PhysProof demo clone, project state machine
+- [ ] 09-03-PLAN.md -- Docker production hardening: optimized Dockerfiles with BuildKit, parameterized Lean4 version, olean caching, parallel startup
+- [ ] 09-04-PLAN.md -- CI/CD + integration testing: GitHub Actions, cargo test + vitest, Docker build matrix, GHCR push, human verification
+**UI hint**: yes
 
 ## Progress
 
@@ -188,4 +194,4 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 | 6. Editor Advanced Features | 0/4 | Planning complete | - |
 | 7. AI Agent Integration | 0/4 | Planning complete | - |
 | 8. Physics & Experimental Data | 0/4 | Planning complete | - |
-| 9. Deployment & Any-Repo Support | 0/0 | Not started | - |
+| 9. Deployment & Any-Repo Support | 0/4 | Planning complete | - |
