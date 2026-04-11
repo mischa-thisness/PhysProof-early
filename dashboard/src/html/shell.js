@@ -6816,26 +6816,50 @@ function renderSessionVitals() {
 function renderInverterWidget() {
   var inv = appData && appData.inverter;
   if (!inv) return '';
+  // Battery bar (22V-28V)
   var vMin = 22, vMax = 28;
   var v = inv.battery_v || 0;
-  var pct = Math.max(0, Math.min(100, Math.round((v - vMin) / (vMax - vMin) * 100)));
-  var barColor = pct > 50 ? 'var(--green)' : pct > 25 ? 'var(--amber)' : 'var(--red)';
+  var batPct = Math.max(0, Math.min(100, Math.round((v - vMin) / (vMax - vMin) * 100)));
+  var batColor = batPct > 50 ? 'var(--green)' : batPct > 25 ? 'var(--amber)' : 'var(--red)';
+  var batTemp = inv.bat_temp != null ? Math.round(inv.bat_temp) + '\u00b0F' : '--';
+  // Solar bar (0W-1200W)
+  var solarW = inv.solar_w != null ? Math.round(inv.solar_w) : 0;
+  var solarPct = Math.max(0, Math.min(100, Math.round(solarW / 1200 * 100)));
+  var solarColor = solarPct > 50 ? 'var(--green)' : solarPct > 15 ? 'var(--amber)' : 'var(--text3)';
+  var solarV = inv.solar_v != null ? Math.round(inv.solar_v * 10) / 10 + 'V' : '--';
+  // Inverter
+  var loadW = inv.load_w != null ? Math.round(inv.load_w) : '--';
+  var invTemp = inv.temp_f != null ? Math.round(inv.temp_f) + '\u00b0F' : '--';
+  // Staleness
   var staleMs = inv.updated_at ? Date.now() - new Date(inv.updated_at).getTime() : Infinity;
   var staleClass = staleMs > 600000 ? ' inverter-stale' : '';
-  var age = staleMs < 60000 ? 'now' : staleMs < 3600000 ? Math.round(staleMs / 60000) + 'm ago' : staleMs < 86400000 ? Math.round(staleMs / 3600000) + 'h ago' : Math.round(staleMs / 86400000) + 'd ago';
-  var loadW = inv.load_w != null ? inv.load_w : '--';
-  var outV = inv.output_v != null ? inv.output_v : '--';
-  var tempF = inv.temp_f != null ? inv.temp_f : '--';
+  var age = staleMs < 60000 ? 'now' : staleMs < 3600000 ? Math.round(staleMs / 60000) + 'm' : staleMs < 86400000 ? Math.round(staleMs / 3600000) + 'h' : Math.round(staleMs / 86400000) + 'd';
+  // Line 2: forecast + light
+  var fcNow = inv.forecast_now != null ? Math.round(inv.forecast_now) + 'W' : '--';
+  var fcToday = inv.forecast_today != null ? (inv.forecast_today / 1000).toFixed(1) + 'kWh' : '--';
+  var fcTomorrow = inv.forecast_tomorrow != null ? (inv.forecast_tomorrow / 1000).toFixed(1) + 'kWh' : '--';
+  var lightClear = inv.light_clear != null ? Math.round(inv.light_clear) : 0;
+  var lightPct = Math.max(0, Math.min(100, Math.round(lightClear / 8700 * 100)));
+  var lightColor = lightPct > 60 ? 'var(--green)' : lightPct > 20 ? 'var(--amber)' : 'var(--text3)';
   return '<div class="inverter-widget' + staleClass + '">'
-    + '<div class="inverter-title">Renogy 2000W Inverter <span>Powering the Proof</span> <span class="inverter-source">via Home Assistant \u2192 BT \u00b7 ' + age + '</span></div>'
-    + '<div class="inverter-row">'
-    + '<span class="inverter-label">Battery</span>'
-    + '<span style="font-weight:600;min-width:38px">' + v.toFixed(1) + 'V</span>'
-    + '<div class="inverter-bar-track"><div class="inverter-bar-fill" style="width:' + pct + '%;background:' + barColor + '"></div></div>'
-    + '<span class="inverter-bar-range">(' + vMin + 'V empty \u2192 ' + vMax + 'V full)</span>'
+    + '<div class="inverter-line1">'
+    + '<span class="inv-group">Bat <b>' + v.toFixed(1) + 'V</b> ' + batTemp + ' </span>'
+    + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + batPct + '%;background:' + batColor + '"></div></div>'
+    + '<span class="inv-sep">\u2502</span>'
+    + '<span class="inv-group">Solar <b>' + (solarW || '--') + 'W</b> ' + solarV + ' </span>'
+    + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + solarPct + '%;background:' + solarColor + '"></div></div>'
+    + '<span class="inv-sep">\u2502</span>'
+    + '<span class="inv-group">Load <b>' + loadW + 'W</b></span>'
+    + '<span class="inv-sep">\u2502</span>'
+    + '<span class="inv-group">Inv <b>' + invTemp + '</b></span>'
+    + '<span class="inv-age">' + age + '</span>'
     + '</div>'
-    + '<div class="inverter-stats">Load: <span>' + loadW + 'W</span> | Output: <span>' + outV + 'V AC</span> | Inverter: <span>' + tempF + '\u00b0F</span></div>'
-    + '<div class="inverter-landauer">Landauer cost of type-checking PhysProof: ' + loadW + 'W \u00d7 session hours = real joules bounded by Bekenstein</div>'
+    + '<div class="inverter-line2">'
+    + '<span class="inv-group">Forecast: now <b>' + fcNow + '</b> today <b>' + fcToday + '</b> tomorrow <b>' + fcTomorrow + '</b></span>'
+    + '<span class="inv-sep">\u2502</span>'
+    + '<span class="inv-group">Light <b>' + (lightClear || '--') + '</b> </span>'
+    + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + lightPct + '%;background:' + lightColor + '"></div></div>'
+    + '</div>'
     + '</div>';
 }
 
