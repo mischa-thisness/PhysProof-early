@@ -29,9 +29,12 @@ pub struct Declaration {
 /// `structure`, and `opaque` declarations using regex. Returns a `Declaration`
 /// for each match with the kind, name, and originating file path.
 pub fn scan_declarations(content: &str, file_path: &str) -> Vec<Declaration> {
-    let decl_re = Regex::new(
+    // WR-02: Compile regex once via OnceLock instead of on every invocation
+    use std::sync::OnceLock;
+    static DECL_RE: OnceLock<Regex> = OnceLock::new();
+    let decl_re = DECL_RE.get_or_init(|| Regex::new(
         r"(?m)^(theorem|def|lemma|instance|axiom|structure|opaque)\s+([\w.']+)"
-    ).unwrap();
+    ).unwrap());
 
     decl_re.captures_iter(content)
         .map(|cap| Declaration {
@@ -47,7 +50,9 @@ pub fn scan_declarations(content: &str, file_path: &str) -> Vec<Declaration> {
 /// Only captures `import PhysProof.*` lines; Mathlib and other external
 /// imports are filtered out.
 pub fn scan_imports(content: &str) -> Vec<String> {
-    let import_re = Regex::new(r"(?m)^import\s+(PhysProof\.\S+)").unwrap();
+    use std::sync::OnceLock;
+    static IMPORT_RE: OnceLock<Regex> = OnceLock::new();
+    let import_re = IMPORT_RE.get_or_init(|| Regex::new(r"(?m)^import\s+(PhysProof\.\S+)").unwrap());
     import_re.captures_iter(content)
         .map(|cap| cap[1].to_string())
         .collect()
@@ -63,7 +68,9 @@ pub fn scan_imports(content: &str) -> Vec<String> {
 /// Per D-08: extends Phase 3's scanner to also parse Mathlib import lines.
 /// Per T-04-01: regex anchored to line start, only captures `Mathlib.\S+`.
 pub fn scan_mathlib_imports(content: &str) -> Vec<String> {
-    let re = Regex::new(r"(?m)^import\s+(Mathlib\.\S+)").unwrap();
+    use std::sync::OnceLock;
+    static MATHLIB_RE: OnceLock<Regex> = OnceLock::new();
+    let re = MATHLIB_RE.get_or_init(|| Regex::new(r"(?m)^import\s+(Mathlib\.\S+)").unwrap());
     re.captures_iter(content)
         .map(|cap| cap[1].to_string())
         .filter(|m| m != "Mathlib.Util.AssertNoSorry")
@@ -86,7 +93,9 @@ pub enum ImportKind {
 /// Returns every `import X.Y.Z` module path found. Use `classify_import` to
 /// determine whether each import is internal, Mathlib, or external.
 pub fn scan_all_imports(content: &str) -> Vec<String> {
-    let import_re = Regex::new(r"(?m)^import\s+(\S+)").unwrap();
+    use std::sync::OnceLock;
+    static ALL_IMPORT_RE: OnceLock<Regex> = OnceLock::new();
+    let import_re = ALL_IMPORT_RE.get_or_init(|| Regex::new(r"(?m)^import\s+(\S+)").unwrap());
     import_re.captures_iter(content)
         .map(|cap| cap[1].to_string())
         .collect()

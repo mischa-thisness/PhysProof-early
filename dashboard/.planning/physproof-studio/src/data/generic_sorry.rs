@@ -70,9 +70,12 @@ pub fn scan_sorrys_in_file(content: &str, file_path: &str) -> Vec<GenericSorry> 
 
 /// Build a map of declarations from the source content.
 fn build_declaration_map(content: &str) -> Vec<DeclInfo> {
-    let decl_re = Regex::new(
+    // WR-02: Compile regex once via OnceLock instead of on every invocation
+    use std::sync::OnceLock;
+    static DECL_RE: OnceLock<Regex> = OnceLock::new();
+    let decl_re = DECL_RE.get_or_init(|| Regex::new(
         r"(?m)^(theorem|def|lemma|instance|axiom|structure|opaque)\s+([\w.']+)"
-    ).unwrap();
+    ).unwrap());
 
     let mut decls = Vec::new();
     for cap in decl_re.captures_iter(content) {
@@ -218,6 +221,11 @@ fn find_enclosing_decl(decls: &[DeclInfo], sorry_line: u32) -> (Option<String>, 
 
 /// Check if a sorry at a given line is inside a `by` proof block.
 fn check_in_proof_block(content: &str, decls: &[DeclInfo], sorry_line: u32) -> bool {
+    // WR-01: Compile regex once via OnceLock instead of on every loop iteration
+    use std::sync::OnceLock;
+    static BY_RE: OnceLock<Regex> = OnceLock::new();
+    let by_re = BY_RE.get_or_init(|| Regex::new(r"\bby\b").unwrap());
+
     // Find the enclosing declaration's line
     let decl_line = decls.iter()
         .filter(|d| d.line <= sorry_line)
@@ -236,7 +244,6 @@ fn check_in_proof_block(content: &str, decls: &[DeclInfo], sorry_line: u32) -> b
     for line_idx in start..end {
         if let Some(line_content) = lines.get(line_idx) {
             // Look for standalone "by" keyword (not inside identifiers)
-            let by_re = Regex::new(r"\bby\b").unwrap();
             if by_re.is_match(line_content) {
                 return true;
             }
