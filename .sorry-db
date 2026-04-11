@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-10T23:11:01.069261",
+  "generated": "2026-04-11T10:26:05.078240",
   "stats": {
     "total": 111,
     "total_sorry_tokens": 146,
@@ -36,9 +36,9 @@
       },
       "4": {
         "open": 16,
-        "done": 66,
+        "done": 65,
         "open_tokens": 17,
-        "done_tokens": 66
+        "done_tokens": 65
       },
       "5": {
         "open": 3,
@@ -4277,7 +4277,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 520,
+      "line": 521,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -4310,7 +4310,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 632,
+      "line": 638,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -4343,7 +4343,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1886,
+      "line": 1891,
       "name": "theorem weighted_stepFun_L2_convergence",
       "kind": "theorem",
       "decl_name": "weighted_stepFun_L2_convergence",
@@ -4376,7 +4376,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2334,
+      "line": 2339,
       "name": "theorem cauchySeq_stepApprox_measurable",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_measurable",
@@ -4409,7 +4409,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2599,
+      "line": 2604,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4442,7 +4442,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2818,
+      "line": 2823,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -4475,7 +4475,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3027,
+      "line": 3032,
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_in_domain",
@@ -4508,7 +4508,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3133,
+      "line": 3138,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -6709,7 +6709,7 @@
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "Norm bound for integralBounded: \u2016(\u222b f dE) x\u2016 \u2264 C * \u2016x\u2016 where C bounds f. Derived from step approximation convergence and norm_stepApprox_le.",
-      "strategy": "Either (1) prove directly from pvmIntegralMap definition, or",
+      "strategy": "STRUCTURALLY COMPLETE (session 150): proof chains integralBounded -> pvmIntegralOp -> pvmIntegralMap -> norm_pvmIntegralMap_le. Only sorry is transitive: hconv (stepApprox convergence) re-asserts the same sorry embedded in integralBounded definition. Cannot be eliminated without proving stepApprox_convergence for general bounded measurable f.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6721,10 +6721,12 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-04T10:11:57.349453",
-      "last_attempt_notes": "proved session 150: pvmIntegralMap def equality + norm_pvmIntegralMap_le",
-      "tags": [],
+      "attempts": 1,
+      "last_attempt": "2026-04-10T12:00:00.000000",
+      "last_attempt_notes": "Session 183 analysis: proof body complete (lines 2299-2350), only sorry is transitive hconv at line 2328 (same as stepApprox_convergence in integralBounded def). Cannot eliminate without proving inner CauchySeq for non-continuous bounded f in PVMIntegration.lean.",
+      "tags": [
+        "transitive-sorry"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -9550,13 +9552,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1033,
+      "line": 1077,
       "name": "theorem scanBody_postState_single",
       "kind": "theorem",
       "decl_name": "scanBody_postState_single",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Extract individual post-state properties from the comprehensive check. For the single-byte case (inputBuf = [v]): bfRun scanBody terminates and the post-state has all expected field values.",
       "strategy": "",
       "reference": "",
@@ -9564,7 +9566,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-11T10:26:05.003679",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9579,7 +9581,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1273,
+      "line": 1368,
       "name": "theorem scanBodyPrefix_run",
       "kind": "theorem",
       "decl_name": "scanBodyPrefix_run",
@@ -9608,7 +9610,36 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1314,
+      "line": 1410,
+      "name": "theorem scanBody_stateEq",
+      "kind": "theorem",
+      "decl_name": "scanBody_stateEq",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "The single-byte bfRun on scanBody gives the EXACT expected state. Uses scanBody_tapeCheck for tape equality at cells 0-20, scanBody_fullCheck for pointer/outputBuf, and the frame property that cells o",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 1432,
       "name": "theorem scanBody_inputBuf_ext",
       "kind": "theorem",
       "decl_name": "scanBody_inputBuf_ext",
@@ -9637,7 +9668,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1589,
+      "line": 1778,
       "name": "theorem bitmapScanLoop_postState",
       "kind": "theorem",
       "decl_name": "bitmapScanLoop_postState",
@@ -9666,7 +9697,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1601,
+      "line": 1790,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -9695,7 +9726,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1624,
+      "line": 1813,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -13886,7 +13917,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 172,
+      "line": 176,
       "name": "def GaugeTransformation.inv'",
       "kind": "def",
       "decl_name": "GaugeTransformation.inv'",
@@ -13919,7 +13950,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 231,
+      "line": 235,
       "name": "theorem GaugeTransformation.ext'",
       "kind": "theorem",
       "decl_name": "GaugeTransformation.ext'",
@@ -13952,7 +13983,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 372,
+      "line": 376,
       "name": "def gaugeActionOnConnection",
       "kind": "def",
       "decl_name": "gaugeActionOnConnection",
@@ -13985,7 +14016,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 437,
+      "line": 441,
       "name": "theorem yangMills_gauge_invariant_bundle",
       "kind": "theorem",
       "decl_name": "yangMills_gauge_invariant_bundle",
@@ -14028,7 +14059,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 463,
+      "line": 467,
       "name": "theorem gaugeEquivalent_equiv",
       "kind": "theorem",
       "decl_name": "gaugeEquivalent_equiv",
@@ -14061,7 +14092,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 584,
+      "line": 588,
       "name": "theorem gribov_no_global_gauge",
       "kind": "theorem",
       "decl_name": "gribov_no_global_gauge",
@@ -23968,7 +23999,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 615,
+      "line": 646,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -24000,7 +24031,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 647,
+      "line": 678,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -24032,7 +24063,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 686,
+      "line": 719,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -24074,7 +24105,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 738,
+      "line": 771,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -24106,7 +24137,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 771,
+      "line": 804,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -24138,7 +24169,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 804,
+      "line": 837,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -24180,7 +24211,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 877,
+      "line": 910,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -24222,7 +24253,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 907,
+      "line": 940,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -24254,39 +24285,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 940,
-      "name": "theorem transferMatrix_eigenvalues_bddAbove",
-      "kind": "theorem",
-      "decl_name": "transferMatrix_eigenvalues_bddAbove",
-      "status": "done",
-      "difficulty": "medium",
-      "sorry_count": 0,
-      "description": "The eigenvalue set of the transfer matrix is bounded above.  For any bounded operator T on a Hilbert space, eigenvalues are bounded by the operator norm: if T \u03c8 = \u03bb \u03c8 with \u03c8 \u2260 0, then |\u03bb| \u2264 \u2016T\u2016. For t",
-      "strategy": "(1) Equip TimesliceHilbert with InnerProductSpace (Haar measure).",
-      "reference": "Reed & Simon, Vol. I, Prop. VI.1",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [
-        "digital_physics",
-        "ym_mass_gap"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T20:22:36.881481",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 970,
+      "line": 1003,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -24318,7 +24317,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1019,
+      "line": 1052,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -24350,7 +24349,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1071,
+      "line": 1104,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -24382,7 +24381,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1190,
+      "line": 1223,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -24414,7 +24413,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1243,
+      "line": 1276,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -24869,16 +24868,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 183,
-          "strategy": "Assessed tractability. Hard: requires piecewise-linear approximation + ReLU decomposition infrastructure.",
-          "result": "fail",
-          "reason": "Hard: needs ~200 lines of new infrastructure (piecewise-linear + ReLU decomposition)",
-          "timestamp": "2026-04-11T00:08:56.623745"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -24960,20 +24950,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 183,
-          "strategy": "Searched Mathlib v4.30 for eigenvalue continuity, confirmed still missing. Checked Matrix.continuous_det, CFC, sort_roots_charpoly_eq_eigenvalues0. No route exists.",
-          "result": "fail",
-          "reason": "Mathlib-blocked: no eigenvalue continuity, no sorted-root continuity for polynomials",
-          "timestamp": "2026-04-11T00:08:44.741184"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 596,
+      "line": 601,
       "name": "theorem neural_extends_bf_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detection",
@@ -25004,16 +24985,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 183,
-          "strategy": "Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).",
-          "result": "fail",
-          "reason": "Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
-          "timestamp": "2026-04-11T00:08:57.996075"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
@@ -33860,7 +33832,7 @@
       "blockedBy": [],
       "desc": "Lattice approach to proving the Yang-Mills mass gap via discrete approximation",
       "relevance": "One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.",
-      "diffRationale": "Hard. 6 open sorrys. transferMatrix is a genuine Bochner integral kernel (temporalPlaquetteAction now sorry-free). temporalPlaquetteHolonomy is sorry-free group algebra. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.",
+      "diffRationale": "Hard. 8 sorry locations (9 sorry tokens). transferMatrix_memLp has kernel norm bound proved (hkernel_le), needs AEStronglyMeasurable + integral bound connection. 4 spectral sorrys blocked on transferMatrix as ContinuousLinearMap (Schur test not in Mathlib). operatorLogTransferMatrix blocked on same. lattice_massGap_uniform + lattice_to_wightman are millennium-level.",
       "integrity": "45",
       "findings": "0",
       "contagion": "0",

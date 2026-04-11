@@ -1936,5 +1936,6 @@ namespace PhysProof
 -- skip: transitive sorry via bitmap_nonzero_tail_eq_canonical (session 160)
 assert_no_sorry noInputBool_go_imp
 assert_no_sorry scanBodyPrefix_run
+assert_no_sorry scanBody_postState_single
 end PhysProof
 -- ============================================================

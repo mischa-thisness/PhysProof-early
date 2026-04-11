@@ -393,7 +393,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .inverter-stats { color: var(--text2); font-size: 10px; }
 .inverter-stats span { color: var(--text); font-weight: 600; }
 .inverter-landauer { font-size: 9px; color: var(--text3); margin-top: 4px; font-style: italic; }
-.inverter-source { font-size: 8px; color: var(--text-muted); margin-top: 2px; }
+.inverter-source { font-size: 8px; color: var(--text-muted); margin-left: 6px; }
 .inverter-stale { opacity: 0.5; }
 
 .feed { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; flex: 2; }

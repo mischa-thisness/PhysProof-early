@@ -92,7 +92,7 @@ Plans:
 - [x] 04-01-PLAN.md -- Server-side data pipeline: Mathlib imports, BFS critical paths, contagion enrichment
 - [x] 04-02-PLAN.md -- 3D force-directed rendering engine with clustering and overlay functions
 - [x] 04-03-PLAN.md -- Leptos integration: 2D/3D toggle, toolbar, overlay signals, detail panel extensions
-- [ ] 04-04-PLAN.md -- Human verification of all Phase 4 features
+- [x] 04-04-PLAN.md -- Human verification of all Phase 4 features
 **UI hint**: yes
 
 ### Phase 5: Lean4 Editor Core

@@ -6827,7 +6827,7 @@ function renderInverterWidget() {
   var outV = inv.output_v != null ? inv.output_v : '--';
   var tempF = inv.temp_f != null ? inv.temp_f : '--';
   return '<div class="inverter-widget' + staleClass + '">'
-    + '<div class="inverter-title">Renogy 2000W Inverter <span>Powering the Proof</span></div>'
+    + '<div class="inverter-title">Renogy 2000W Inverter <span>Powering the Proof</span> <span class="inverter-source">via Home Assistant \u2192 BT \u00b7 ' + age + '</span></div>'
     + '<div class="inverter-row">'
     + '<span class="inverter-label">Battery</span>'
     + '<span style="font-weight:600;min-width:38px">' + v.toFixed(1) + 'V</span>'
@@ -6836,7 +6836,6 @@ function renderInverterWidget() {
     + '</div>'
     + '<div class="inverter-stats">Load: <span>' + loadW + 'W</span> | Output: <span>' + outV + 'V AC</span> | Inverter: <span>' + tempF + '\u00b0F</span></div>'
     + '<div class="inverter-landauer">Landauer cost of type-checking PhysProof: ' + loadW + 'W \u00d7 session hours = real joules bounded by Bekenstein</div>'
-    + '<div class="inverter-source">Source: Home Assistant \u2192 Renogy ONE Core \u2192 BT \u2192 2000W Inverter | the universe IS the computation. \u00b7 ' + age + '</div>'
     + '</div>';
 }
 
