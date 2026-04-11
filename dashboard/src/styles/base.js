@@ -385,6 +385,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .inverter-widget { padding: 6px 16px; border-bottom: 1px solid var(--border); font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace; font-size: 10px; line-height: 1.6; background: light-dark(#eef1f4, #0a0a0a); }
 .inverter-line1, .inverter-line2 { display: flex; align-items: center; gap: 6px; color: var(--text2); }
 .inverter-line2 { font-size: 9px; color: var(--text3); }
+.spec-bar-track { display: flex; height: 16px; flex: 0 0 auto; border-radius: 3px; overflow: hidden; border: 1px solid var(--border); background: var(--bg2); }
+.spec-band { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 22px; transition: opacity .5s ease; }
+.spec-pct { font-size: 7px; font-weight: 600; color: #fff; text-shadow: 0 0 2px rgba(0,0,0,0.8); line-height: 1; }
 .inv-group { white-space: nowrap; }
 .inv-group b { color: var(--text); font-weight: 600; }
 .inv-sep { color: var(--border); margin: 0 2px; }

@@ -6813,6 +6813,42 @@ function renderSessionVitals() {
   return '';
 }
 
+function renderSpectrum(inv) {
+  // AS7341 spectral channels: F1-F8 + NIR
+  var bands = [
+    {key:'f1', nm:415, label:'F1', color:'#7b2fff'},
+    {key:'f2', nm:445, label:'F2', color:'#4b4bff'},
+    {key:'f3', nm:480, label:'F3', color:'#0088ff'},
+    {key:'f4', nm:515, label:'F4', color:'#00c8c8'},
+    {key:'f5', nm:555, label:'F5', color:'#30d030'},
+    {key:'f6', nm:590, label:'F6', color:'#e8b020'},
+    {key:'f7', nm:630, label:'F7', color:'#e05020'},
+    {key:'f8', nm:680, label:'F8', color:'#b01818'},
+    {key:'light_nir', nm:850, label:'NIR', color:'#701010'}
+  ];
+  var hasAny = false;
+  for (var i = 0; i < bands.length; i++) {
+    if (inv[bands[i].key] != null) { hasAny = true; break; }
+  }
+  if (!hasAny) return '';
+  // Find max for relative scaling
+  var maxVal = 0;
+  for (var i = 0; i < bands.length; i++) {
+    var val = inv[bands[i].key];
+    if (val != null && val > maxVal) maxVal = val;
+  }
+  if (maxVal === 0) maxVal = 1;
+  // Each band: colored cell with % label, opacity faded by intensity
+  var specBar = '';
+  for (var i = 0; i < bands.length; i++) {
+    var val = inv[bands[i].key];
+    var pct = val != null ? Math.round(val / maxVal * 100) : 0;
+    var opacity = Math.max(0.12, pct / 100);
+    specBar += '<div class="spec-band" title="' + bands[i].label + ' ' + bands[i].nm + 'nm: ' + (val != null ? Math.round(val) : '--') + '" style="background:' + bands[i].color + ';opacity:' + opacity.toFixed(2) + '"><span class="spec-pct">' + pct + '</span></div>';
+  }
+  return '<div class="spec-bar-track">' + specBar + '</div>';
+}
+
 function renderInverterWidget() {
   var inv = appData && appData.inverter;
   if (!inv) return '';
@@ -6834,13 +6870,10 @@ function renderInverterWidget() {
   var staleMs = inv.updated_at ? Date.now() - new Date(inv.updated_at).getTime() : Infinity;
   var staleClass = staleMs > 600000 ? ' inverter-stale' : '';
   var age = staleMs < 60000 ? 'now' : staleMs < 3600000 ? Math.round(staleMs / 60000) + 'm' : staleMs < 86400000 ? Math.round(staleMs / 3600000) + 'h' : Math.round(staleMs / 86400000) + 'd';
-  // Line 2: forecast + light
-  var fcNow = inv.forecast_now != null ? Math.round(inv.forecast_now) + 'W' : '--';
-  var fcToday = inv.forecast_today != null ? (inv.forecast_today / 1000).toFixed(1) + 'kWh' : '--';
-  var fcTomorrow = inv.forecast_tomorrow != null ? (inv.forecast_tomorrow / 1000).toFixed(1) + 'kWh' : '--';
-  var lightClear = inv.light_clear != null ? Math.round(inv.light_clear) : 0;
-  var lightPct = Math.max(0, Math.min(100, Math.round(lightClear / 8700 * 100)));
-  var lightColor = lightPct > 60 ? 'var(--green)' : lightPct > 20 ? 'var(--amber)' : 'var(--text3)';
+  // Line 2: forecast
+  var fcNow = inv.forecast_now != null ? inv.forecast_now.toFixed(1) + 'kWh' : '--';
+  var fcToday = inv.forecast_today != null ? inv.forecast_today.toFixed(1) + 'kWh' : '--';
+  var fcTomorrow = inv.forecast_tomorrow != null ? inv.forecast_tomorrow.toFixed(1) + 'kWh' : '--';
   return '<div class="inverter-widget' + staleClass + '">'
     + '<div class="inverter-line1">'
     + '<span class="inv-group">Bat <b>' + v.toFixed(1) + 'V</b> ' + batTemp + ' </span>'
@@ -6849,16 +6882,12 @@ function renderInverterWidget() {
     + '<span class="inv-group">Solar <b>' + (solarW || '--') + 'W</b> ' + solarV + ' </span>'
     + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + solarPct + '%;background:' + solarColor + '"></div></div>'
     + '<span class="inv-sep">\u2502</span>'
-    + '<span class="inv-group">Load <b>' + loadW + 'W</b></span>'
-    + '<span class="inv-sep">\u2502</span>'
-    + '<span class="inv-group">Inv <b>' + invTemp + '</b></span>'
+    + '<span class="inv-group">Load <b>' + loadW + 'W</b> ' + invTemp + '</span>'
     + '<span class="inv-age">' + age + '</span>'
     + '</div>'
     + '<div class="inverter-line2">'
-    + '<span class="inv-group">Forecast: now <b>' + fcNow + '</b> today <b>' + fcToday + '</b> tomorrow <b>' + fcTomorrow + '</b></span>'
-    + '<span class="inv-sep">\u2502</span>'
-    + '<span class="inv-group">Light <b>' + (lightClear || '--') + '</b> </span>'
-    + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + lightPct + '%;background:' + lightColor + '"></div></div>'
+    + renderSpectrum(inv)
+    + '<span class="inv-group">Forecast: remaining <b>' + fcNow + '</b> today <b>' + fcToday + '</b> tomorrow <b>' + fcTomorrow + '</b></span>'
     + '</div>'
     + '</div>';
 }
