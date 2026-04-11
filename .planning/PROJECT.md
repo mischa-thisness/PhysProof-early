@@ -32,7 +32,21 @@ All 35 v1 requirements satisfied at the integration level. WASM client compilati
 
 ### Active
 
-(Fresh for next milestone -- see /gsd-new-milestone)
+- [ ] Fix WASM client Send/Sync compilation issues so Leptos UI builds and renders in browser
+- [ ] Deploy Axum server serving WASM client with PhysProof project data
+- [ ] Set up Cloudflare DNS for phystudio.thisness.us
+- [ ] Serve sorry table, dependency graphs (2D + 3D), health grading, charts, experimental data views
+- [ ] Bake PhysProof project data into deployment (static snapshots or bundled DB files)
+
+## Current Milestone: v1.1 Studio Live
+
+**Goal:** Deploy PhysProof Studio as a live observatory at phystudio.thisness.us -- observatory mode, no Lean4 LSP or Agent sidecar.
+
+**Target features:**
+- Fix WASM Send/Sync compilation to make the Leptos client renderable
+- Deploy observatory-mode Studio on Cloudflare infrastructure
+- Serve PhysProof proof state (sorry table, graphs, charts, health grading, experimental data)
+- phystudio.thisness.us DNS and routing
 
 ### Out of Scope
 
@@ -103,4 +117,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-11 after v1.0 milestone*
+*Last updated: 2026-04-11 after v1.1 milestone start*
