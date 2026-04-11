@@ -24857,9 +24857,9 @@
       "blocks": [
         "neural_approx"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-11T00:08:56.623745",
+      "last_attempt_notes": "[fail] Assessed tractability. Hard: requires piecewise-linear approximation + ReLU decomposition infrastructure.: Hard: needs ~200 lines of new infrastructure (piecewise-linear + ReLU decomposition)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24869,7 +24869,16 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 183,
+          "strategy": "Assessed tractability. Hard: requires piecewise-linear approximation + ReLU decomposition infrastructure.",
+          "result": "fail",
+          "reason": "Hard: needs ~200 lines of new infrastructure (piecewise-linear + ReLU decomposition)",
+          "timestamp": "2026-04-11T00:08:56.623745"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -24923,7 +24932,7 @@
       "kind": "theorem",
       "decl_name": "spectralGapMatrix_continuous",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "mathlib-blocker",
       "sorry_count": 1,
       "description": "The spectral gap function is continuous on the space of Hermitian matrices.  This follows from the fact that eigenvalues of Hermitian matrices depend continuously on the matrix entries (Weyl's perturb",
       "strategy": "Use Weyl's inequality: |\u03bb\u1d62(A) - \u03bb\u1d62(B)| \u2264 \u2016A - B\u2016_op,",
@@ -24938,9 +24947,11 @@
         "neural_approx"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
-      "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "tags": [],
+      "last_attempt": "2026-04-11T00:08:44.741184",
+      "last_attempt_notes": "[fail] Searched Mathlib v4.30 for eigenvalue continuity, confirmed still missing. Checked Matrix.continuous_det, CFC, sort_roots_charpoly_eq_eigenvalues0. No route exists.: Mathlib-blocked: no eigenvalue continuity, no sorted-root continuity for polynomials",
+      "tags": [
+        "mathlib-blocker"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -24949,7 +24960,16 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 183,
+          "strategy": "Searched Mathlib v4.30 for eigenvalue continuity, confirmed still missing. Checked Matrix.continuous_det, CFC, sort_roots_charpoly_eq_eigenvalues0. No route exists.",
+          "result": "fail",
+          "reason": "Mathlib-blocked: no eigenvalue continuity, no sorted-root continuity for polynomials",
+          "timestamp": "2026-04-11T00:08:44.741184"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -24972,9 +24992,9 @@
       "blocks": [
         "neural_approx"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-11T00:08:57.996075",
+      "last_attempt_notes": "[fail] Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).: Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24984,7 +25004,16 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 183,
+          "strategy": "Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).",
+          "result": "fail",
+          "reason": "Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
+          "timestamp": "2026-04-11T00:08:57.996075"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",

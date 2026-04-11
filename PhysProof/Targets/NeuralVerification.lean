@@ -531,20 +531,25 @@ theorem spectralGapMatrix_continuous (n : ℕ) :
   by_cases h : 2 ≤ n
   · -- The hard case: n ≥ 2, need eigenvalue continuity (Kato perturbation theory)
     sorry
-    -- SORRY STATUS: Continuity of spectral gap for n ≥ 2
-    -- DIFFICULTY: Hard (Mathlib-blocked)
+    -- SORRY STATUS: Continuity of spectral gap for n >= 2
+    -- DIFFICULTY: Hard (Mathlib-blocked, confirmed Lean v4.30 + Mathlib v4.30)
     -- BLOCKER: Mathlib has no eigenvalue continuity for Hermitian matrices.
-    --   Investigated in sessions 076 and 157:
+    --   Investigated in sessions 076, 157, and 183:
     --   - Mathlib has CFC continuity (continuousOn_cfc), but that gives continuity
-    --     of A ↦ cfc f A (a matrix), not A ↦ eigenvalue_i(A) (a scalar).
+    --     of A -> cfc f A (a matrix), not A -> eigenvalue_i(A) (a scalar).
     --   - Matrix.IsHermitian has instContinuousFunctionalCalculus and
     --     ClosedEmbeddingContinuousFunctionalCalculus, but extracting individual
     --     sorted eigenvalues from the CFC requires additional infrastructure.
-    --   - eigenvalues₀ is defined via LinearMap.IsSymmetric.eigenvalues
+    --   - eigenvalues0 is defined via LinearMap.IsSymmetric.eigenvalues
     --     (subordinateOrthonormalBasis + Tuple.sort), with no continuity API.
-    --   - sort_roots_charpoly_eq_eigenvalues₀ links eigenvalues to charpoly roots,
+    --   - sort_roots_charpoly_eq_eigenvalues0 links eigenvalues to charpoly roots,
     --     but "sorted real roots of a polynomial depend continuously on coefficients"
     --     is not in Mathlib either.
+    --   - [session 183] Confirmed: Continuous.matrix_det exists (det is continuous
+    --     in matrix entries), so charpoly coefficients are continuous. But the
+    --     missing piece is "sorted real roots of a monic polynomial with all
+    --     real roots are continuous functions of the coefficients." No such
+    --     lemma exists in Mathlib v4.30.
     -- WHAT MATHLIB NEEDS: Either (a) eigenvalue perturbation theory (Weyl's inequality),
     --   or (b) continuity of sorted roots of a real-rooted polynomial, or
     --   (c) a bridge from CFC continuity to individual eigenvalue continuity.
