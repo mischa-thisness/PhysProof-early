@@ -262,6 +262,20 @@ pub struct AgentToolName(pub RwSignal<Option<String>>);
 #[derive(Debug, Clone)]
 pub struct AgentFileLocked(pub RwSignal<Option<String>>);
 
+// ===// Phase 8: Experimental data, narrative, and density signal wrappers
+
+/// Parsed experimental data from @experiment blocks in .lean files.
+#[derive(Debug, Clone)]
+pub struct ExperimentalDataSignal(pub RwSignal<Option<crate::data::experimental_data::ExperimentalData>>);
+
+/// Parsed narrative documents from NARRATIVE/REFERENCES blocks in .lean files.
+#[derive(Debug, Clone)]
+pub struct NarrativeDocumentsSignal(pub RwSignal<Option<Vec<crate::data::narrative::NarrativeDocument>>>);
+
+/// Kolmogorov density metrics computed via gzip compression per-file.
+#[derive(Debug, Clone)]
+pub struct DensityMetricsSignal(pub RwSignal<Option<crate::data::kolmogorov_density::DensityMetrics>>);
+
 // ===// Phase 6: Statement verification types and signal wrappers
 
 /// Result of a single verification check.
@@ -377,4 +391,9 @@ pub fn provide_app_store() {
     provide_context(AgentSubTabSignal(RwSignal::new(crate::data::agent_types::AgentSubTab::Chat)));
     provide_context(AgentToolName(RwSignal::new(None)));
     provide_context(AgentFileLocked(RwSignal::new(None)));
+
+    // Phase 8: Experimental data, narrative, and density signals
+    provide_context(ExperimentalDataSignal(RwSignal::new(None)));
+    provide_context(NarrativeDocumentsSignal(RwSignal::new(None)));
+    provide_context(DensityMetricsSignal(RwSignal::new(None)));
 }

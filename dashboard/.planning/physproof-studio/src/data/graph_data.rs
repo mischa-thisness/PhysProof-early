@@ -62,6 +62,14 @@ pub struct GraphNode {
     /// Only set on sorry'd defs that are contagion roots. Per D-14.
     #[serde(default)]
     pub contagion_downstream_count: Option<usize>,
+    /// Kolmogorov density in bits per line (file-level, assigned to all decls in file).
+    /// Per PHYS-04 / D-07: computed via gzip compression, displayed as color gradient.
+    #[serde(default)]
+    pub density_bpl: Option<f64>,
+    /// Indices into ExperimentalData entries for this node's source file.
+    /// Per PHYS-01 / D-03: links graph nodes to experimental measurements.
+    #[serde(default)]
+    pub experimental_entries: Vec<usize>,
 }
 
 /// A directed edge in the dependency graph.

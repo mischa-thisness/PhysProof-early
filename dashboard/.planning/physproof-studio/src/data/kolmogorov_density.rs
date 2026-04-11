@@ -71,7 +71,7 @@ fn count_declarations(content: &str) -> usize {
 ///
 /// Uses `flate2::write::GzEncoder` at default compression level.
 /// Per RESEARCH.md: gzip is a standard Kolmogorov complexity approximation.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(feature = "server")]
 fn compute_file_density(content: &str, file_path: &str) -> FileDensity {
     use flate2::write::GzEncoder;
     use flate2::Compression;
@@ -123,7 +123,7 @@ fn compute_file_density(content: &str, file_path: &str) -> FileDensity {
 /// gzip, and computes density metrics.
 ///
 /// Per T-08-04: path validation ensures all scanned files are within project_dir.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(feature = "server")]
 pub fn compute_density_metrics(project_dir: &Path) -> Result<DensityMetrics, DataError> {
     let pattern = format!("{}/**/*.lean", project_dir.display());
     let mut files = Vec::new();
