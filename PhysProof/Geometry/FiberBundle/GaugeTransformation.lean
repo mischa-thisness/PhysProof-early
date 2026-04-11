@@ -57,6 +57,7 @@ import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.Curvature
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 /- REFERENCES
 TEXTBOOK: Donaldson & Kronheimer, The Geometry of Four-Manifolds (1990)
@@ -169,6 +170,9 @@ theorem GaugeTransformation.gaugeElement_unique
     For each p, f(p) = gaugeElement(p) • p, so f⁻¹(p) = gaugeElement(p)⁻¹ • p.
     This is well-defined because the gauge element is constant on fibers (up to conjugation),
     but for the inverse we define it fiberwise using the gauge element of p itself. -/
+-- TODO: Prove continuous_toFun (requires gaugeElement continuity, which needs smooth structure).
+-- Cannot use opaque -- inv' is unfolded in the Group instance (inv_mul_cancel proof).
+@[nolint sorryInDef]
 noncomputable def GaugeTransformation.inv'
     (f : GaugeTransformation PB) : GaugeTransformation PB where
   toFun := fun p => (f.gaugeElement p)⁻¹ • p

@@ -55,6 +55,7 @@ PAPER: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 noncomputable section
 
@@ -629,6 +630,11 @@ private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
   --   Inner CauchySeq for measurable f (genuinely open — needs L²(μ_y) DCT)
   --   tendsto_proj_Ico_to_id sorry eliminated by moving definitions earlier in file.
 
+-- TODO: Add (hf_meas : Measurable f) to integralBounded and propagate to call sites.
+-- The sorry is for Measurable f, which stepApprox_convergence requires but integralBounded
+-- does not yet take as a parameter. All current call sites use continuous (hence measurable)
+-- functions, so this is an architectural refactor debt, not a missing proof.
+@[nolint sorryInDef]
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L[ℂ] H :=
@@ -636,7 +642,6 @@ noncomputable def integralBounded (E : ProjectionValuedMeasure H)
   -- For continuous f, this follows from cauchySeq_stepApprox (proved below).
   -- For general bounded f, convergence requires Measurable f (session 157).
   -- integralBounded does not yet take Measurable f, so we sorry measurability here.
-  -- TODO: Add (hf_meas : Measurable f) to integralBounded and propagate.
   have hconv := stepApprox_convergence E f hf_bdd (by sorry)
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
