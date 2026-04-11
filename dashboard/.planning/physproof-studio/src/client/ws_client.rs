@@ -76,18 +76,20 @@ pub enum WsMessage {
         done: bool,
     },
     /// Agent called a tool. Renders as a collapsible tool disclosure.
+    /// WR-07: Use serde_json::Value to match server-side type (was String, causing deser failure).
     #[serde(rename = "agent_tool_call")]
     AgentToolCall {
         session_id: String,
         tool_name: String,
-        tool_input: String,
+        tool_input: serde_json::Value,
     },
     /// Tool returned a result. Updates the tool disclosure with output.
+    /// WR-07: Use serde_json::Value to match server-side type (was String, causing deser failure).
     #[serde(rename = "agent_tool_result")]
     AgentToolResult {
         session_id: String,
         tool_name: String,
-        result: String,
+        result: serde_json::Value,
     },
     /// Agent completed its task (proof attempt finished).
     #[serde(rename = "agent_complete")]
@@ -359,6 +361,9 @@ fn connect_with_retry(retry_count: u32) {
                         log::debug!("Agent tool call: {} (session={})", tool_name, session_id);
                         agent_status_signal.set(AgentStatus::UsingTool);
                         agent_tool_name_signal.set(Some(tool_name.clone()));
+                        // WR-07: Convert serde_json::Value to String for ChatMessage storage
+                        let tool_input_str = serde_json::to_string_pretty(&tool_input)
+                            .unwrap_or_else(|_| tool_input.to_string());
 
                         chat_messages_signal.update(|msgs| {
                             let id = format!("tool-call-{}", js_sys::Date::now() as u64);
@@ -373,7 +378,7 @@ fn connect_with_retry(retry_count: u32) {
                                 timestamp,
                                 sorry_name: Some(session_id),
                                 tool_name: Some(tool_name),
-                                tool_input: Some(tool_input),
+                                tool_input: Some(tool_input_str),
                                 tool_output: None,
                             });
                         });
@@ -382,6 +387,9 @@ fn connect_with_retry(retry_count: u32) {
                         log::debug!("Agent tool result: {} (session={})", tool_name, session_id);
                         agent_status_signal.set(AgentStatus::Thinking);
                         agent_tool_name_signal.set(None);
+                        // WR-07: Convert serde_json::Value to String for ChatMessage storage
+                        let result_str = serde_json::to_string_pretty(&result)
+                            .unwrap_or_else(|_| result.to_string());
 
                         chat_messages_signal.update(|msgs| {
                             let id = format!("tool-result-{}", js_sys::Date::now() as u64);
@@ -397,7 +405,7 @@ fn connect_with_retry(retry_count: u32) {
                                 sorry_name: Some(session_id),
                                 tool_name: Some(tool_name),
                                 tool_input: None,
-                                tool_output: Some(result),
+                                tool_output: Some(result_str),
                             });
                         });
                     }
