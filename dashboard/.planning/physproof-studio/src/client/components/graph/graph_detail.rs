@@ -16,6 +16,7 @@ use leptos::prelude::*;
 use crate::client::store::{
     SelectedItem, GraphViewMode, GraphViewModeSignal,
     CriticalPathVisibleSignal, MathlibVisibleSignal, ContagionHighlightSignal,
+    ExperimentalDataSignal, DensityMetricsSignal,
 };
 use crate::data::graph_data::DependencyGraph;
 use crate::data::sorry_db::SorryDb;
@@ -76,6 +77,21 @@ fn kind_bg_style(kind: &str) -> &'static str {
     }
 }
 
+/// Compute density color from bits-per-line value.
+/// Mirrors the densityColorScale in graph-island.js:
+/// domain [0.3, 0.8, 1.5, 3.0] -> range ["#22c55e", "#3b82f6", "#eab308", "#ef4444"]
+fn density_color(bpl: f64) -> &'static str {
+    if bpl <= 0.55 {
+        "#22c55e" // green (elegant)
+    } else if bpl <= 1.15 {
+        "#3b82f6" // blue (normal)
+    } else if bpl <= 2.25 {
+        "#eab308" // yellow (moderate)
+    } else {
+        "#ef4444" // red (verbose)
+    }
+}
+
 /// Check if a tag represents a blocker classification.
 fn is_blocker_tag(tag: &str) -> bool {
     matches!(
@@ -109,6 +125,9 @@ pub fn GraphNodeDetail(
     let critical_path_visible = expect_context::<CriticalPathVisibleSignal>().0;
     let mathlib_visible = expect_context::<MathlibVisibleSignal>().0;
     let contagion_highlight = expect_context::<ContagionHighlightSignal>().0;
+    // Phase 8: experimental data and density metrics signals
+    let experimental_data = expect_context::<ExperimentalDataSignal>().0;
+    let density_metrics = expect_context::<DensityMetricsSignal>().0;
 
     // Look up the node from graph data (Signal::derive instead of Memo -- GraphNode lacks PartialEq)
     let node_name = name.clone();
@@ -547,6 +566,133 @@ pub fn GraphNodeDetail(
                         } else {
                             None
                         }}
+
+                        // Section 10: Experimental Data (Phase 8, D-03, UI-SPEC C-04)
+                        // Only render if this node has linked experimental entries
+                        {
+                            let exp_indices = node.experimental_entries.clone();
+                            let exp_data = experimental_data.get();
+                            if !exp_indices.is_empty() {
+                                if let Some(ref data) = exp_data {
+                                    let entries: Vec<_> = exp_indices.iter()
+                                        .filter_map(|&idx| data.entries.get(idx).cloned())
+                                        .collect();
+                                    if !entries.is_empty() {
+                                        Some(view! {
+                                            <div class="h-px bg-border-dim my-3"></div>
+                                            <span class="text-[11px] font-semibold text-text-muted">"Experimental Data"</span>
+                                            <div class="mt-1">
+                                                {entries.into_iter().map(|entry| {
+                                                    let pass_class = if entry.pass { "text-status-proved" } else { "text-status-blocked" };
+                                                    let pass_bg = if entry.pass {
+                                                        "background-color: rgba(34, 197, 94, 0.1);"
+                                                    } else {
+                                                        "background-color: rgba(239, 68, 68, 0.1);"
+                                                    };
+                                                    let pass_label = if entry.pass { "PASS" } else { "FAIL" };
+                                                    let doi = entry.doi.clone();
+                                                    let doi_link = format!("https://doi.org/{}", doi);
+                                                    let doi_display = format!("doi:{}", doi);
+                                                    let doi_aria = format!("Open {} in new tab", doi_display);
+                                                    view! {
+                                                        <div class="py-2 border-b border-border-dim">
+                                                            // Top line: display name + PASS/FAIL badge
+                                                            <div class="flex items-center justify-between">
+                                                                <span class="text-[13px] font-normal text-text-primary">
+                                                                    {entry.display_name.clone()}
+                                                                </span>
+                                                                <span
+                                                                    class=format!("px-2 py-0.5 rounded-sm text-[11px] font-semibold leading-snug inline-block {}", pass_class)
+                                                                    style=pass_bg
+                                                                >
+                                                                    {pass_label}
+                                                                </span>
+                                                            </div>
+                                                            // Second line: value +/- uncertainty unit
+                                                            <div class="text-[13px] font-normal text-text-muted mt-0.5">
+                                                                {format!("{} +/- {} {}", entry.value, entry.uncertainty, entry.unit)}
+                                                            </div>
+                                                            // Third line: DOI link
+                                                            {if !doi.is_empty() {
+                                                                Some(view! {
+                                                                    <a
+                                                                        href=doi_link
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        class="text-[13px] text-accent-cyan hover:underline mt-0.5 inline-block"
+                                                                        aria-label=doi_aria
+                                                                    >
+                                                                        {doi_display}
+                                                                    </a>
+                                                                })
+                                                            } else {
+                                                                None
+                                                            }}
+                                                        </div>
+                                                    }
+                                                }).collect::<Vec<_>>()}
+                                            </div>
+                                        })
+                                    } else {
+                                        None
+                                    }
+                                } else {
+                                    None
+                                }
+                            } else {
+                                None
+                            }
+                        }
+
+                        // Section 11: Information Density (Phase 8, UI-SPEC C-04)
+                        // Render if node has density_bpl data
+                        {
+                            if let Some(bpl) = node.density_bpl {
+                                let color = density_color(bpl);
+                                let dot_style = format!("display:inline-block;width:8px;height:8px;border-radius:50%;background:{};", color);
+                                // Look up compression ratio from DensityMetrics by matching node.file
+                                let compression = density_metrics.get()
+                                    .and_then(|dm| {
+                                        dm.files.iter()
+                                            .find(|f| node.file.ends_with(&f.file) || f.file.ends_with(&node.file))
+                                            .map(|f| f.compression_ratio)
+                                    })
+                                    .unwrap_or(0.0);
+                                let compression_pct = (compression * 100.0) as u32;
+                                let bar_width = (compression * 60.0) as u32;
+                                let bar_fill_style = format!("width:{}px;", bar_width);
+                                // Extract filename from path
+                                let filename = node.file.rsplit('/').next().unwrap_or(&node.file).to_string();
+
+                                Some(view! {
+                                    <div class="h-px bg-border-dim my-3"></div>
+                                    <span class="text-[11px] font-semibold text-text-muted">"Information Density"</span>
+                                    <div class="mt-1 space-y-1">
+                                        // Bits/line with color indicator dot
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-[13px] font-normal text-text-primary">
+                                                {format!("Bits/line: {:.1}", bpl)}
+                                            </span>
+                                            <span style=dot_style></span>
+                                        </div>
+                                        // Compression ratio
+                                        <div class="text-[13px] font-normal text-text-muted">
+                                            {format!("Compression: {}%", compression_pct)}
+                                        </div>
+                                        // Visual compression bar
+                                        <div class="h-1 bg-border-dim rounded-full relative" style="width:60px;">
+                                            <div class="h-1 bg-accent-cyan rounded-full absolute left-0 top-0" style=bar_fill_style></div>
+                                        </div>
+                                        // File name
+                                        <div class="text-[11px] font-semibold text-text-dim">
+                                            {format!("File: {}", filename)}
+                                        </div>
+                                    </div>
+                                })
+                            } else {
+                                None
+                            }
+                        }
                     </div>
                 }.into_any()
             }}
