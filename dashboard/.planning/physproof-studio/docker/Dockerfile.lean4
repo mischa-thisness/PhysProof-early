@@ -1,5 +1,7 @@
 FROM ubuntu:24.04
 
+ARG LEAN_VERSION=v4.30.0-rc1
+
 # Install required system packages
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
@@ -21,10 +23,15 @@ RUN curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init
 # Add elan to PATH
 ENV PATH="/home/lean/.elan/bin:${PATH}"
 
-# Install specific Lean4 toolchain
-RUN elan toolchain install leanprover/lean4:v4.29.0-rc6
+# Install specific Lean4 toolchain (parameterized, not hardcoded)
+RUN elan toolchain install leanprover/lean4:${LEAN_VERSION}
+
+# Copy entrypoint script
+COPY --chown=lean:lean docker/entrypoint-lean4.sh /home/lean/entrypoint.sh
+RUN chmod +x /home/lean/entrypoint.sh
 
 EXPOSE 8081
 
-# Run Lean in LSP server mode
+# Use entrypoint that validates olean cache before starting LSP
+ENTRYPOINT ["/home/lean/entrypoint.sh"]
 CMD ["lean", "--server"]

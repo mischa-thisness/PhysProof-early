@@ -7,9 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl && \
     rm -rf /var/lib/apt/lists/*
 
 # Copy package manifests and install dependencies
-# SDK: @anthropic-ai/claude-agent-sdk (replaces legacy agent-os@0.1.1)
 COPY docker/agent-sidecar/package.json docker/agent-sidecar/package-lock.json* ./
-RUN npm install --production=false
+RUN npm ci --omit=dev
 
 # Copy TypeScript config and source
 COPY docker/agent-sidecar/tsconfig.json ./
