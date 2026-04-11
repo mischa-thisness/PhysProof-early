@@ -551,11 +551,18 @@ noncomputable def TimesliceHilbert.toFun {G : Type*}
     {N : ℕ} (ψ : TimesliceHilbert G N) : SpatialGaugeConfig G N → ℂ :=
   (show MeasureTheory.Lp ℂ 2 (spatialHaarMeasure G N) from ψ)
 
-@[nolint sorryInDef]
+-- NOTE: transferMatrix_memLp requires two physical hypotheses beyond CompactSimpleLieGroup:
+--   (1) SecondCountableTopology G -- compact Lie groups are locally Euclidean, hence 2nd countable
+--   (2) Continuous trace -- trace of the fundamental representation is continuous
+-- These are mathematical facts about compact simple Lie groups, not open problems.
+-- Once CompactSimpleLieGroup is extended with a continuous faithful representation,
+-- both become derivable from the class. For now, they are explicit hypotheses.
 theorem transferMatrix_memLp {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
     [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
     {N : ℕ} (_β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
     (ψ : TimesliceHilbert G N) :
     MeasureTheory.MemLp
       (transferMatrixFun _β trace n ψ.toFun)
@@ -564,46 +571,38 @@ theorem transferMatrix_memLp {G : Type*}
   haveI hfin : MeasureTheory.IsFiniteMeasure (spatialHaarMeasure G N) := by
     unfold spatialHaarMeasure
     exact MeasureTheory.Measure.pi.instIsFiniteMeasure _
-  -- Use MemLp.of_bound: AEStronglyMeasurable + pointwise bound → MemLp.
-  -- Both sub-goals require physical hypotheses not yet in CompactSimpleLieGroup:
-  --   (i)  SecondCountableTopology G (compact Lie groups are locally Euclidean)
-  --   (ii) Continuous trace (trace of fundamental representation is continuous)
-  -- These are mathematical facts about compact Lie groups, not open problems.
-  -- Once CompactSimpleLieGroup is extended with a continuous faithful representation,
-  -- both hypotheses become derivable.
+  -- NOTE: With SecondCountableTopology G, we get Pi.borelSpace on SpatialGaugeConfig G N
+  -- (since SpatialLink N is Fintype hence Countable). This gives OpensMeasurableSpace,
+  -- so continuous functions are measurable.
   -- Sub-goal (A): AEStronglyMeasurable
   have hmeas : MeasureTheory.AEStronglyMeasurable
       (transferMatrixFun _β trace n ψ.toFun) (spatialHaarMeasure G N) := by
     sorry
-    -- NOTE: Requires two physical hypotheses:
-    --   (1) SecondCountableTopology G — gives Pi.borelSpace on SpatialGaugeConfig G N,
-    --       hence OpensMeasurableSpace, so continuous functions are measurable
-    --   (2) Continuous trace — makes temporalPlaquetteAction continuous in (U,U',V),
-    --       hence exp(-beta*S) continuous, hence kernel K(U,U') strongly measurable
-    --       (via StronglyMeasurable.integral_prod_right on the V-integral)
-    -- Given these, the chain:
-    --   K strongly measurable + psi AE strongly measurable (from L2)
-    --   → K * psi AE strongly measurable on product (by AEStronglyMeasurable.mul)
-    --   → AEStronglyMeasurable.integral_prod_right' gives the result
-    -- DIFFICULTY: Hard (many Mathlib API steps, each standard)
-  -- Sub-goal (B): Pointwise bound (the integral is bounded by a constant AE)
+    -- NOTE: Remaining steps with the hypotheses now available:
+    --   SecondCountableTopology G gives Pi.borelSpace on SpatialGaugeConfig G N
+    --   (via Countable (SpatialLink N) from Fintype), hence OpensMeasurableSpace.
+    --   Continuous trace makes temporalPlaquetteAction continuous in all arguments,
+    --   hence exp(-beta*S) continuous, hence the V-integral kernel K(U,U') is
+    --   strongly measurable (via Continuous.stronglyMeasurable).
+    --   Then K * psi is AEStronglyMeasurable on the product, and
+    --   AEStronglyMeasurable.integral_prod_right' gives the result.
+    -- DIFFICULTY: Hard (many Mathlib API steps for product measure chain)
+  -- Sub-goal (B): Pointwise bound
+  -- With Continuous trace on compact G, trace is bounded (by compactness).
+  -- This gives a uniform bound on the kernel, hence on the integral.
   have hbound : ∃ C : ℝ, ∀ᵐ U ∂(spatialHaarMeasure G N),
       ‖transferMatrixFun _β trace n ψ.toFun U‖ ≤ C := by
     sorry
-    -- NOTE: Requires Continuous trace (for trace boundedness on compact G).
-    -- Given htrace : Continuous trace, the proof is:
-    --   Step 1: Trace bounded — isCompact_univ.exists_isMaxOn gives M with |trace g| ≤ M
-    --   Step 2: Kernel bounded — |temporalPlaquetteAction| ≤ |β| * 3N³ * (1 + M/n),
-    --     so ‖exp(-(β : ℂ) * ↑S)‖ ≤ exp(β² * 3N³ * (1 + M/n)) =: B
-    --     (using Complex.norm_exp, real-valued exponent ≤ |exponent|)
-    --   Step 3: Inner integral bounded — ‖∫_V exp dμ_temporal‖ ≤ B * μ_temporal(univ)
-    --     (by norm_integral_le_of_norm_le + IsFiniteMeasure for temporal Haar)
-    --   Step 4: Outer integral bounded — by norm_integral_le_of_norm_le:
-    --     ‖∫ K(U,U') ψ(U') dμ(U')‖ ≤ ∫ ‖K‖ * ‖ψ(U')‖ dμ ≤ K_max * ‖ψ‖_{L¹}
-    --   Step 5: L2 → L1 — ‖ψ‖_{L¹} ≤ ‖ψ‖_{L²} * μ_spatial(X)^{1/2} by Holder
-    --     (via MemLp.integrable or snorm_le_snorm_mul_rpow_measure_univ)
-    --   Step 6: C = B * μ_temporal(X) * ‖ψ‖_{L²} * μ_spatial(X)^{1/2} is finite
-    -- DIFFICULTY: Medium (chain of standard Mathlib inequalities, ~50 lines)
+    -- NOTE: Proof strategy with Continuous trace available:
+    --   Step 1: Trace bounded -- htrace.isCompact_range gives M with |trace g| <= M
+    --   Step 2: Kernel bounded -- temporalPlaquetteAction_abs_le gives
+    --     |S| <= |beta| * card(SpatialSite N) * 3 * (1 + M/n)
+    --     so ||exp(-(beta:C) * S)|| = exp(Re(-(beta:C) * S)) <= exp(|beta| * ...)
+    --   Step 3: Inner integral bounded -- norm_integral_le_of_norm_le + IsFiniteMeasure
+    --   Step 4: Outer integral bounded -- norm_integral_le_of_norm_le
+    --   Step 5: L2 -> L1 via Holder (MemLp.integrable or snorm embedding)
+    --   Step 6: C = B * mu_temporal(X) * ||psi||_L2 * mu_spatial(X)^{1/2}
+    -- DIFFICULTY: Medium (~50 lines of standard Mathlib inequalities)
   obtain ⟨C, hC⟩ := hbound
   exact MeasureTheory.MemLp.of_bound hmeas C hC
 
@@ -616,9 +615,11 @@ theorem transferMatrix_memLp {G : Type*}
 noncomputable def transferMatrix {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
     [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (_β : ℝ) (trace : G → ℝ) (n : ℕ) :
+    [SecondCountableTopology G]
+    {N : ℕ} (_β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace) :
     TimesliceHilbert G N → TimesliceHilbert G N :=
-  fun ψ => (transferMatrix_memLp _β trace n ψ).toLp _
+  fun ψ => (transferMatrix_memLp _β trace n htrace ψ).toLp _
 
 /-! ### Operator logarithm (sub-sorry for lattice Hamiltonian) -/
 
@@ -708,10 +709,12 @@ noncomputable def latticeHamiltonian {G : Type*}
 noncomputable def transferMatrix_eigenvalues {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ) : Set ℝ :=
+    [SecondCountableTopology G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace) : Set ℝ :=
   {r : ℝ | ∃ ψ : TimesliceHilbert G N,
     ψ ≠ 0 ∧
-    transferMatrix (N := N) β trace n ψ = (r : ℂ) • ψ}
+    transferMatrix (N := N) β trace n htrace ψ = (r : ℂ) • ψ}
 
 /-- The largest eigenvalue λ₀ of the transfer matrix T.
 
@@ -735,8 +738,10 @@ noncomputable def transferMatrix_eigenvalues {G : Type*}
 noncomputable def transferMatrix_largestEigenvalue {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ) : ℝ :=
-  sSup (transferMatrix_eigenvalues (N := N) β trace n)
+    [SecondCountableTopology G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace) : ℝ :=
+  sSup (transferMatrix_eigenvalues (N := N) β trace n htrace)
   -- The supremum is well-defined when:
   --   1. The eigenvalue set is nonempty (T is a nonzero compact operator
   --      on a separable Hilbert space, so it has eigenvalues)
@@ -766,9 +771,11 @@ noncomputable def transferMatrix_largestEigenvalue {G : Type*}
 noncomputable def transferMatrix_secondEigenvalue {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ) : ℝ :=
-  sSup (transferMatrix_eigenvalues (N := N) β trace n \
-        {transferMatrix_largestEigenvalue (N := N) β trace n})
+    [SecondCountableTopology G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace) : ℝ :=
+  sSup (transferMatrix_eigenvalues (N := N) β trace n htrace \
+        {transferMatrix_largestEigenvalue (N := N) β trace n htrace})
   -- The second eigenvalue is the supremum of all eigenvalues strictly
   -- below the largest. For the Wilson transfer matrix (positivity-
   -- improving compact operator), Perron-Frobenius guarantees λ₀ is
@@ -797,9 +804,11 @@ noncomputable def transferMatrix_secondEigenvalue {G : Type*}
 noncomputable def latticeMassGap {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (_β _a : ℝ) (trace : G → ℝ) (n : ℕ) : ℝ :=
-  -(1 / _a) * Real.log (transferMatrix_secondEigenvalue (G := G) (N := N) _β trace n /
-                         transferMatrix_largestEigenvalue (G := G) (N := N) _β trace n)
+    [SecondCountableTopology G]
+    {N : ℕ} (_β _a : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace) : ℝ :=
+  -(1 / _a) * Real.log (transferMatrix_secondEigenvalue (G := G) (N := N) _β trace n htrace /
+                         transferMatrix_largestEigenvalue (G := G) (N := N) _β trace n htrace)
 
 /-! ### Transfer matrix spectral helper lemmas
 
@@ -898,9 +907,11 @@ theorem transferMatrix_bounded (G : Type*)
 theorem transferMatrix_eigenvalue_le_one {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
     (hβ : 0 < β) (r : ℝ)
-    (hr : r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n) :
+    (hr : r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace) :
     r ≤ 1 := by
   sorry
   -- NOTE: Individual eigenvalue bound r <= 1 for the transfer matrix.
@@ -929,9 +940,11 @@ theorem transferMatrix_eigenvalue_le_one {G : Type*}
 theorem transferMatrix_eigenvalues_bddAbove {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
     (hβ : 0 < β) :
-    BddAbove (transferMatrix_eigenvalues (G := G) (N := N) β trace n) := by
+    BddAbove (transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace) := by
   -- We show eigenvalues are bounded above by the operator norm of T.
   -- For the Wilson transfer matrix (integral of exp(-β·S) over compact Haar),
   -- the kernel is bounded by 1, giving ‖T‖_op ≤ 1. Any eigenvalue r satisfies
@@ -939,7 +952,7 @@ theorem transferMatrix_eigenvalues_bddAbove {G : Type*}
   --
   -- The proof reduces to: ∃ M, ∀ r ∈ eigenvalues, r ≤ M.
   -- We use M = 1 from the contraction bound transferMatrix_eigenvalue_le_one.
-  exact ⟨1, fun r hr => transferMatrix_eigenvalue_le_one β trace n hβ r hr⟩
+  exact ⟨1, fun r hr => transferMatrix_eigenvalue_le_one β trace n htrace hβ r hr⟩
 
 /-- The largest eigenvalue of the transfer matrix is strictly positive.
 
@@ -957,9 +970,11 @@ theorem transferMatrix_eigenvalues_bddAbove {G : Type*}
 theorem transferMatrix_largestEigenvalue_pos {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
     (hβ : 0 < β) (hN : 0 < N) :
-    0 < transferMatrix_largestEigenvalue (G := G) (N := N) β trace n := by
+    0 < transferMatrix_largestEigenvalue (G := G) (N := N) β trace n htrace := by
   -- Decomposition: this reduces to showing the eigenvalue set
   -- (a) is nonempty, (b) is bounded above, and (c) contains a positive element.
   -- All three require Hilbert space infrastructure on TimesliceHilbert.
@@ -971,7 +986,7 @@ theorem transferMatrix_largestEigenvalue_pos {G : Type*}
   -- configuration space G^{3N³}. This implies T ≠ 0 (as an operator on L²), and
   -- for a nonzero positive compact operator, ‖T‖ = λ₀ > 0 is an eigenvalue.
   -- The Perron-Frobenius eigenvector (ground state) has eigenvalue ‖T‖ > 0.
-  have hspec : ∃ r : ℝ, r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n ∧ 0 < r := by
+  have hspec : ∃ r : ℝ, r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace ∧ 0 < r := by
     sorry
     -- NOTE: Eigenvalue set contains positive element.
     -- DIFFICULTY: Hard
@@ -985,7 +1000,7 @@ theorem transferMatrix_largestEigenvalue_pos {G : Type*}
     -- REFERENCE: Reed & Simon, Vol. I, Thm VI.15; Glimm & Jaffe, Quantum Physics 3.4
   -- Spectral hypothesis (B): the eigenvalue set is bounded above.
   -- This is a shared prerequisite factored into transferMatrix_eigenvalues_bddAbove.
-  have hbdd := transferMatrix_eigenvalues_bddAbove (G := G) (N := N) β trace n hβ
+  have hbdd := transferMatrix_eigenvalues_bddAbove (G := G) (N := N) β trace n htrace hβ
   -- Real analysis conclusion: apply the helper
   obtain ⟨r, hr, hrpos⟩ := hspec
   exact sSup_pos_of_mem_pos hbdd hr hrpos
@@ -1004,15 +1019,17 @@ theorem transferMatrix_largestEigenvalue_pos {G : Type*}
 theorem transferMatrix_secondEigenvalue_pos {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
     (hβ : 0 < β) (hN : 0 < N) :
-    0 < transferMatrix_secondEigenvalue (G := G) (N := N) β trace n := by
+    0 < transferMatrix_secondEigenvalue (G := G) (N := N) β trace n htrace := by
   -- Decomposition: the second eigenvalue sSup (S \ {sSup S}) > 0 reduces to
   -- showing S \ {sSup S} contains a positive element and is bounded above.
   -- Physically: T restricted to (span{Ω})⊥ (orthogonal complement of the
   -- Perron-Frobenius eigenvector) is still a nonzero positive compact operator,
   -- so it has a positive eigenvalue λ₁ > 0.
-  let S := transferMatrix_eigenvalues (G := G) (N := N) β trace n
+  let S := transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace
   -- Spectral hypothesis: S \ {sSup S} contains a positive element
   have hspec : ∃ r : ℝ, r ∈ S \ {sSup S} ∧ 0 < r := by
     sorry
@@ -1030,7 +1047,7 @@ theorem transferMatrix_secondEigenvalue_pos {G : Type*}
   -- BddAbove (S \ {sSup S}) follows from BddAbove S since S \ {sSup S} ⊆ S
   have hbdd : BddAbove (S \ {sSup S}) :=
     BddAbove.mono Set.diff_subset
-      (transferMatrix_eigenvalues_bddAbove (G := G) (N := N) β trace n hβ)
+      (transferMatrix_eigenvalues_bddAbove (G := G) (N := N) β trace n htrace hβ)
   -- Real analysis conclusion
   obtain ⟨r, hr, hrpos⟩ := hspec
   have hrne : r ≠ sSup S := by
@@ -1054,10 +1071,12 @@ theorem transferMatrix_secondEigenvalue_pos {G : Type*}
 theorem transferMatrix_eigenvalue_gap {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
     (hβ : 0 < β) (hN : 0 < N) :
-    transferMatrix_secondEigenvalue (G := G) (N := N) β trace n <
-    transferMatrix_largestEigenvalue (G := G) (N := N) β trace n := by
+    transferMatrix_secondEigenvalue (G := G) (N := N) β trace n htrace <
+    transferMatrix_largestEigenvalue (G := G) (N := N) β trace n htrace := by
   -- Decomposition: the Perron-Frobenius spectral gap λ₁ < λ₀ reduces to
   -- sSup (S \ {sSup S}) < sSup S, which by sSup_sdiff_singleton_lt_of_bound
   -- needs a strict upper bound c < sSup S on elements of S \ {sSup S}.
@@ -1065,7 +1084,7 @@ theorem transferMatrix_eigenvalue_gap {G : Type*}
   -- This strict bound is THE core content of Perron-Frobenius: the positivity-
   -- improving property of exp(-S) > 0 makes the largest eigenvalue simple,
   -- which combined with eigenvalue isolation for compact operators gives a gap.
-  let S := transferMatrix_eigenvalues (G := G) (N := N) β trace n
+  let S := transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace
   -- Spectral hypothesis: there exists a strict bound on non-maximal eigenvalues
   -- and S \ {sSup S} is nonempty
   have hgap : ∃ c : ℝ, c < sSup S ∧ (S \ {sSup S}).Nonempty ∧
@@ -1135,15 +1154,17 @@ theorem massGap_pos_of_eigenvalue_gap {ev₀ ev₁ a : ℝ}
 theorem lattice_massGap_pos {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
     (_N : ℕ) (_hN : 0 < _N) (_β _a : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
     (_hβ : 0 < _β) (_ha : 0 < _a) :
-    0 < latticeMassGap (G := G) (N := _N) _β _a trace n := by
+    0 < latticeMassGap (G := G) (N := _N) _β _a trace n htrace := by
   -- Unfold the mass gap definition
   unfold latticeMassGap
   -- Apply the real analysis lemma with the spectral facts
   exact massGap_pos_of_eigenvalue_gap
-    (transferMatrix_secondEigenvalue_pos (G := G) _β trace n _hβ _hN)
-    (transferMatrix_eigenvalue_gap (G := G) _β trace n _hβ _hN)
+    (transferMatrix_secondEigenvalue_pos (G := G) _β trace n htrace _hβ _hN)
+    (transferMatrix_eigenvalue_gap (G := G) _β trace n htrace _hβ _hN)
     _ha
 
 /-- The lattice mass gap is uniform in the lattice spacing a.
@@ -1169,9 +1190,11 @@ theorem lattice_massGap_pos {G : Type*}
 theorem lattice_massGap_uniform {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
-    (_N : ℕ) (_β : ℝ) (trace : G → ℝ) (n : ℕ) :
+    [SecondCountableTopology G]
+    (_N : ℕ) (_β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace) :
     ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ a : ℝ, 0 < a →
-      latticeMassGap (G := G) (N := _N) _β a trace n ≥ Δ₀ := by
+      latticeMassGap (G := G) (N := _N) _β a trace n htrace ≥ Δ₀ := by
   sorry
   -- SORRY STATUS: Uniform lattice mass gap -- KEY UNSOLVED PART
   -- DIFFICULTY: Very hard (this is essentially the millennium

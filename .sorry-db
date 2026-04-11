@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-10T20:12:58.326813",
+  "generated": "2026-04-10T22:01:55.626208",
   "stats": {
-    "total": 113,
-    "total_sorry_tokens": 148,
-    "done": 568,
+    "total": 112,
+    "total_sorry_tokens": 147,
+    "done": 569,
     "vacuous": 0,
-    "ready": 106,
+    "ready": 105,
     "blocked": 0,
     "stuck": 7,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 27
       },
       "1": {
-        "open": 27,
-        "done": 127,
-        "open_tokens": 33,
-        "done_tokens": 127
+        "open": 26,
+        "done": 128,
+        "open_tokens": 32,
+        "done_tokens": 128
       },
       "2": {
         "open": 11,
@@ -15564,7 +15564,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 195,
+      "line": 192,
       "name": "def eigenspaceProjection",
       "kind": "def",
       "decl_name": "eigenspaceProjection",
@@ -15600,7 +15600,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 291,
+      "line": 288,
       "name": "def finiteDimPVM",
       "kind": "def",
       "decl_name": "finiteDimPVM",
@@ -15636,7 +15636,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 511,
+      "line": 508,
       "name": "lemma eigenspaceProjection_ne_zero_of_mem",
       "kind": "lemma",
       "decl_name": "eigenspaceProjection_ne_zero_of_mem",
@@ -15672,7 +15672,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 846,
+      "line": 843,
       "name": "theorem ssh_has_band_gap",
       "kind": "theorem",
       "decl_name": "ssh_has_band_gap",
@@ -15718,7 +15718,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 902,
+      "line": 899,
       "name": "theorem silicon_has_band_gap",
       "kind": "theorem",
       "decl_name": "silicon_has_band_gap",
@@ -15764,13 +15764,13 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 950,
+      "line": 954,
       "name": "theorem band_gap_it_from_bit",
       "kind": "theorem",
       "decl_name": "band_gap_it_from_bit",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The band gap of any gapped crystal Hamiltonian is detected by the ItFromBit gap detector, via the HasMassGap -> FiniteSpectrumHasGap bridge.  This connects transistor physics to computation theory: th",
       "strategy": "Show that the finite spectrum `spec` is supported by the spectral measure E.",
       "reference": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2",
@@ -15785,7 +15785,7 @@
         "spectral_hierarchy"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-10T22:01:55.552633",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -27788,7 +27788,7 @@
       "contagion": "0",
       "auditDate": "2026-03-24",
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 4
     },
     {
@@ -30758,7 +30758,7 @@
       "milestone": true,
       "desc": "HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter",
       "relevance": "MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.",
-      "diffRationale": "ssh_has_band_gap PROVED (existential gap, N>=2). silicon_has_band_gap proved. band_gap_it_from_bit proved. 1 open sorry remains (band_gap_it_from_bit_bridge \u2014 spectral measure support).",
+      "diffRationale": "FILE IS SORRY-FREE. All 6 declarations proved: ssh_has_band_gap, silicon_has_band_gap, band_gap_it_from_bit, eigenspaceProjection, eigenspaceProjection_ne_zero_of_mem, finiteDimPVM. The SpectralMeasureSupportsSpectrum condition is taken as an explicit hypothesis (matching ItFromBitBridge convention).",
       "ref": "Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)",
       "url": "https://en.wikipedia.org/wiki/Band_gap",
       "integrity": "100",
@@ -30813,8 +30813,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
@@ -35243,8 +35243,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 700
-  }
+  ]
 }

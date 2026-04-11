@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-10T20:12:57.807163",
+  "generated": "2026-04-10T22:01:55.845220",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -12281,220 +12281,220 @@
     },
     "eigenspaceProjectionCLM": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 186,
+      "line": 183,
       "kind": "def",
       "signature": "private def eigenspaceProjectionCLM {A : Matrix n n \u2102} (hA : A.IsHermitian) (S : Set \u211d) : EuclideanSpace \u2102 n \u2192L[\u2102] EuclideanSpace \u2102 n",
       "hash": "69ff988485430ddf"
     },
     "eigenspaceProjection": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 195,
+      "line": 192,
       "kind": "def",
       "signature": "private def eigenspaceProjection {A : Matrix n n \u2102} (hA : A.IsHermitian) (S : Set \u211d) : OrthogonalProjection (EuclideanSpace \u2102 n) where toClm",
       "hash": "964672543b722188"
     },
     "eigenspaceProjection_eq_zero_of_disjoint": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 271,
+      "line": 268,
       "kind": "lemma",
       "signature": "private lemma eigenspaceProjection_eq_zero_of_disjoint {A : Matrix n n \u2102} (hA : A.IsHermitian) (S : Set \u211d) (hS : \u2200 i : n, hA.eigenvalues i \u2209 S) : eigenspaceProjection hA S = OrthogonalProjection.zero",
       "hash": "6e2bab52c7ee446c"
     },
     "finiteDimPVM": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 291,
+      "line": 288,
       "kind": "def",
       "signature": "private def finiteDimPVM {A : Matrix n n \u2102} (hA : A.IsHermitian) : ProjectionValuedMeasure (EuclideanSpace \u2102 n) where proj",
       "hash": "760e39fdd23cc29b"
     },
     "tbSpectralMeasure": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 503,
+      "line": 500,
       "kind": "def",
       "signature": "private def tbSpectralMeasure {N : \u2115} (H_tb : TightBindingHamiltonian N) [Fact (0 < N)] (hsa : H_tb.toUnboundedOperator.IsSelfAdjoint) : SpectralMeasure H_tb.toUnboundedOperator hsa where pvm",
       "hash": "f2881c1f27224763"
     },
     "eigenspaceProjection_ne_zero_of_mem": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 511,
+      "line": 508,
       "kind": "lemma",
       "signature": "private lemma eigenspaceProjection_ne_zero_of_mem {A : Matrix n n \u2102} (hA : A.IsHermitian) (S : Set \u211d) (i : n) (hi : hA.eigenvalues i \u2208 S) : eigenspaceProjection hA S \u2260 OrthogonalProjection.zero",
       "hash": "5d626f5291954b55"
     },
     "ssh1Matrix": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 586,
+      "line": 583,
       "kind": "def",
       "signature": "private def ssh1Matrix (t : \u211d) : Matrix (Fin 2) (Fin 2) \u2102 := (sshModel 1 t 0).toMatrix set_option maxHeartbeats 400000 in",
       "hash": "9126b6aec0b3ed53"
     },
     "ssh1Matrix_trace": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 591,
+      "line": 588,
       "kind": "lemma",
       "signature": "private lemma ssh1Matrix_trace (t : \u211d) : Matrix.trace (ssh1Matrix t) = 0 := by rw [ssh1Matrix, Matrix.trace_fin_two] simp [sshModel, TightBindingHamiltonian.toMatrix, Matrix.of_apply] set_option maxHeartbeats 400000 in",
       "hash": "d69da5cb4aba7e70"
     },
     "ssh1Matrix_det": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 598,
+      "line": 595,
       "kind": "lemma",
       "signature": "private lemma ssh1Matrix_det (t : \u211d) : Matrix.det (ssh1Matrix t) = -((t : \u2102)) ^ 2 := by rw [ssh1Matrix, Matrix.det_fin_two] simp [sshModel, TightBindingHamiltonian.toMatrix, Matrix.of_apply] ring /",
       "hash": "be5ad2ab8db88b27"
     },
     "ssh1Herm": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 604,
+      "line": 601,
       "kind": "def",
       "signature": "private def ssh1Herm (t : \u211d) : (ssh1Matrix t).IsHermitian := (sshModel 1 t 0).matrix_isHermitian set_option maxHeartbeats 800000 in",
       "hash": "874982e1ee13762e"
     },
     "ssh1_eigenvalues_prod_real": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 620,
+      "line": 617,
       "kind": "lemma",
       "signature": "private lemma ssh1_eigenvalues_prod_real (t : \u211d) : (ssh1Herm t).eigenvalues 0 * (ssh1Herm t).eigenvalues 1 = -(t ^ 2)",
       "hash": "141938e21bed7dfc"
     },
     "ssh1_eigenvalue_sq": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 631,
+      "line": 628,
       "kind": "lemma",
       "signature": "private lemma ssh1_eigenvalue_sq (t : \u211d) (i : Fin 2) : (ssh1Herm t).eigenvalues i ^ 2 = t ^ 2",
       "hash": "d764a536a131d1ab"
     },
     "ssh1_eigenvalue_not_in_Ioo": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 649,
+      "line": 646,
       "kind": "lemma",
       "signature": "private lemma ssh1_eigenvalue_not_in_Ioo (t : \u211d) (_ht : 0 < t) (i : Fin 2) : (ssh1Herm t).eigenvalues i \u2209 Set.Ioo 0 t",
       "hash": "e18d04b51552706a"
     },
     "ssh1_eigenvalue_ge_t": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 660,
+      "line": 657,
       "kind": "lemma",
       "signature": "private lemma ssh1_eigenvalue_ge_t (t : \u211d) (_ht : 0 < t) : \u2203 i : Fin 2, (ssh1Herm t).eigenvalues i \u2265 t",
       "hash": "fd77ebb718c00cfa"
     },
     "ssh_entry_01": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 682,
+      "line": 679,
       "kind": "lemma",
       "signature": "private lemma ssh_entry_01 (N : \u2115) (t1 t2 : \u211d) (_hN : 1 < N) : (sshModel N t1 t2).toMatrix \u27e80, by omega\u27e9 \u27e81, by omega\u27e9 = (t1 : \u2102)",
       "hash": "8c2365ac777005af"
     },
     "ssh_entry_12": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 687,
+      "line": 684,
       "kind": "lemma",
       "signature": "private lemma ssh_entry_12 (N : \u2115) (t1 t2 : \u211d) (_hN : 1 < N) : (sshModel N t1 t2).toMatrix \u27e81, by omega\u27e9 \u27e82, by omega\u27e9 = (t2 : \u2102)",
       "hash": "43fc6b883c0d1d6c"
     },
     "ssh_matrix_ne_zero": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 694,
+      "line": 691,
       "kind": "lemma",
       "signature": "private lemma ssh_matrix_ne_zero (N : \u2115) (t1 t2 : \u211d) (hN : 1 < N) (hne : t1 \u2260 t2) : (sshModel N t1 t2).toMatrix \u2260 0",
       "hash": "021a78f099112aaa"
     },
     "hermitian_ne_zero_has_nonzero_eigenvalue": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 711,
+      "line": 708,
       "kind": "lemma",
       "signature": "private lemma hermitian_ne_zero_has_nonzero_eigenvalue {m : Type*} [Fintype m] [DecidableEq m] {A : Matrix m m \u2102} (hA : A.IsHermitian) (hne : A \u2260 0) : \u2203 i : m, hA.eigenvalues i \u2260 0",
       "hash": "b9112662f3b6df4c"
     },
     "exists_pos_of_sum_zero_ne_zero": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 722,
+      "line": 719,
       "kind": "lemma",
       "signature": "private lemma exists_pos_of_sum_zero_ne_zero {m : Type*} [Fintype m] (f : m \u2192 \u211d) (hsum : \u2211 i, f i = 0) (i : m) (hi : f i \u2260 0) : \u2203 j : m, f j > 0",
       "hash": "b24a33269a16cd86"
     },
     "posEigenvalueIndices": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 741,
+      "line": 738,
       "kind": "def",
       "signature": "private def posEigenvalueIndices {m : Type*} [Fintype m] [DecidableEq m] {A : Matrix m m \u2102} (hA : A.IsHermitian) : Finset m",
       "hash": "52dfa89aed259219"
     },
     "minPosEigenvalue": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 747,
+      "line": 744,
       "kind": "def",
       "signature": "private def minPosEigenvalue {m : Type*} [Fintype m] [DecidableEq m] {A : Matrix m m \u2102} (hA : A.IsHermitian) (hpos : (posEigenvalueIndices hA).Nonempty) : \u211d",
       "hash": "6fd121ac2166fc7a"
     },
     "minPosEigenvalue_pos": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 755,
+      "line": 752,
       "kind": "lemma",
       "signature": "private lemma minPosEigenvalue_pos {m : Type*} [Fintype m] [DecidableEq m] {A : Matrix m m \u2102} (hA : A.IsHermitian) (hpos : (posEigenvalueIndices hA).Nonempty) : 0 < minPosEigenvalue hA hpos",
       "hash": "5a1755449cd49eef"
     },
     "no_eigenvalue_in_gap": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 768,
+      "line": 765,
       "kind": "lemma",
       "signature": "private lemma no_eigenvalue_in_gap {m : Type*} [Fintype m] [DecidableEq m] {A : Matrix m m \u2102} (hA : A.IsHermitian) (hpos : (posEigenvalueIndices hA).Nonempty) (i : m) : hA.eigenvalues i \u2209 Set.Ioo 0 (minPosEigenvalue hA hpos)",
       "hash": "b738e3606b17c3de"
     },
     "exists_eigenvalue_ge_min": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 779,
+      "line": 776,
       "kind": "lemma",
       "signature": "private lemma exists_eigenvalue_ge_min {m : Type*} [Fintype m] [DecidableEq m] {A : Matrix m m \u2102} (hA : A.IsHermitian) (hpos : (posEigenvalueIndices hA).Nonempty) : \u2203 i : m, hA.eigenvalues i \u2208 Set.Ici (minPosEigenvalue hA hpos)",
       "hash": "3856a13c551a852e"
     },
     "ssh_eigenvalues_sum_zero_\u2102": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 791,
+      "line": 788,
       "kind": "lemma",
       "signature": "private lemma ssh_eigenvalues_sum_zero_\u2102 (N : \u2115) (t1 t2 : \u211d) : \u2211 i : Fin (2 * N), ((sshModel N t1 t2).matrix_isHermitian.eigenvalues i : \u2102) = 0",
       "hash": "752d872ae735c45c"
     },
     "ssh_eigenvalues_sum_zero": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 803,
+      "line": 800,
       "kind": "lemma",
       "signature": "private lemma ssh_eigenvalues_sum_zero (N : \u2115) (t1 t2 : \u211d) : \u2211 i : Fin (2 * N), (sshModel N t1 t2).matrix_isHermitian.eigenvalues i = 0",
       "hash": "8fd8710bde3b71c9"
     },
     "HasBandGap": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 825,
+      "line": 822,
       "kind": "abbrev",
       "signature": "abbrev HasBandGap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) : Prop",
       "hash": "36aac1ad12645899"
     },
     "ssh_has_band_gap": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 846,
+      "line": 843,
       "kind": "theorem",
       "signature": "theorem ssh_has_band_gap (N : \u2115) (t1 t2 : \u211d) (_hN : 1 < N) (_hne : t1 \u2260 t2) [Fact (0 < 2 * N)] : let H",
       "hash": "563e9b2a5b1d3a84"
     },
     "SiliconParams": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 888,
+      "line": 885,
       "kind": "structure",
       "signature": "structure SiliconParams where /",
       "hash": "af86258fac301a9d"
     },
     "silicon_has_band_gap": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 902,
+      "line": 899,
       "kind": "theorem",
       "signature": "theorem silicon_has_band_gap (params : SiliconParams) :",
       "hash": "040df71f46c20186"
     },
     "band_gap_it_from_bit": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 950,
+      "line": 954,
       "kind": "theorem",
-      "signature": "theorem band_gap_it_from_bit {H_space : Type*} [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (H_crystal : UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint) (E : SpectralMeasure H_crystal hsa) (\u0394 : \u211d) (hgap : HasBandGap H_crystal hsa E \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec H_crystal) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) : \u2203 (\u0394_fin : \u2115), FiniteSpectrumHasGap spec \u0394_fin",
-      "hash": "27a56e787cc568da"
+      "signature": "theorem band_gap_it_from_bit {H_space : Type*} [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (H_crystal : UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint) (E : SpectralMeasure H_crystal hsa) (\u0394 : \u211d) (hgap : HasBandGap H_crystal hsa E \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec H_crystal) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) (hE_support : SpectralMeasureSupportsSpectrum E) : \u2203 (\u0394_fin :",
+      "hash": "8774769b3c6e7cb4"
     },
     "BlochWave": {
       "file": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
