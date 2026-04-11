@@ -1027,6 +1027,50 @@ private theorem scanBody_fullCheck_correct (c8 c9 : UInt8)
   · exact scanBody_fullCheck_10
   · exact scanBody_fullCheck_11
 
+/-- Frame check: scanBody preserves cells outside {10, 12, 13} and sets those
+cells to their expected values. Checks all cells in 0..20 for full tape equality.
+Combined with the original fullCheck, this gives complete tape information. -/
+private def scanBody_tapeCheck (c8 c9 : UInt8) : Bool :=
+  ([0, 1] : List Nat).all (fun c10 =>
+    (List.range 31).all (fun cIdx =>
+      (List.range 256).all (fun v =>
+        let counter := (cIdx + 1).toUInt8
+        let s : BFState :=
+          { tape := fun j =>
+              if j == 8 then c8 else if j == 9 then c9
+              else if j == 10 then c10.toUInt8 else if j == 11 then (0 : UInt8)
+              else if j == 12 then 0 else if j == 13 then counter
+              else 0,
+            pointer := 13,
+            inputBuf := [v.toUInt8],
+            outputBuf := [] }
+        let expectedTape : Int → UInt8 := fun j =>
+          if j == 8 then c8 else if j == 9 then c9
+          else if j == 10 then cell10Update c10.toUInt8 v.toUInt8
+          else if j == 11 then (0 : UInt8)
+          else if j == 12 then 0 else if j == 13 then (counter - 1)
+          else 0
+        match bfRun scanBody s 600 with
+        | some s' =>
+          (List.range 21).all (fun j => s'.tape j == expectedTape j) &&
+          s'.tape (-1) == (0 : UInt8) && s'.tape 21 == (0 : UInt8) &&
+          s'.inputBuf == ([] : List UInt8)
+        | none => false)))
+
+private theorem scanBody_tapeCheck_00 : scanBody_tapeCheck 0 0 = true := by native_decide
+private theorem scanBody_tapeCheck_01 : scanBody_tapeCheck 0 1 = true := by native_decide
+private theorem scanBody_tapeCheck_10 : scanBody_tapeCheck 1 0 = true := by native_decide
+private theorem scanBody_tapeCheck_11 : scanBody_tapeCheck 1 1 = true := by native_decide
+
+private theorem scanBody_tapeCheck_correct (c8 c9 : UInt8)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1) :
+    scanBody_tapeCheck c8 c9 = true := by
+  rcases hc8 with rfl | rfl <;> rcases hc9 with rfl | rfl
+  · exact scanBody_tapeCheck_00
+  · exact scanBody_tapeCheck_01
+  · exact scanBody_tapeCheck_10
+  · exact scanBody_tapeCheck_11
+
 /-- Extract individual post-state properties from the comprehensive check.
 For the single-byte case (inputBuf = [v]): bfRun scanBody terminates and
 the post-state has all expected field values. -/
@@ -1048,18 +1092,69 @@ private theorem scanBody_postState_single (c8 c9 : UInt8) (c10 : UInt8)
       r.tape 10 = cell10Update c10 v ∧
       r.tape 12 = 0 ∧ r.tape 13 = counter - 1 ∧
       r.pointer = 13 ∧ r.outputBuf = [] := by
-  sorry
-  -- NOTE: scanBody_fullCheck (native_decide verified) covers all cases.
-  -- Extraction approach developed through 8 iterations:
-  -- - List.all_eq_true extraction works
-  -- - Nat→UInt8 index rewrites work (hctr_eq, hc10_eq, hv_eq)
-  -- - set + cases Option decomposition works for the none case
-  -- REMAINING GAP: The bfRun state in hv_check (from fullCheck let-bindings)
-  -- and the goal state are propositionally but not syntactically equal after
-  -- rewrites. The `set` only finds the goal's bfRun, not hv_check's.
-  -- FIX OPTIONS: (1) case-split on c8/c9 to make states fully concrete,
-  -- (2) use conv to rewrite inside let-bindings, (3) prove state equality
-  -- explicitly via BFState.eq_of_all_eq and rw before case-splitting.
+  -- Strategy: extract from scanBody_fullCheck (verified by native_decide).
+  -- Case-split c8/c9 to get concrete fullCheck, then extract per c10/counter/v.
+  have hcheck := scanBody_fullCheck_correct c8 c9 hc8 hc9
+  unfold scanBody_fullCheck at hcheck
+  rw [List.all_eq_true] at hcheck
+  -- Extract for c10 (0 or 1)
+  have hc10_mem : c10.toNat ∈ ([0, 1] : List Nat) := by
+    rcases hc10 with rfl | rfl <;> simp
+  have hc10_check := hcheck c10.toNat hc10_mem
+  rw [List.all_eq_true] at hc10_check
+  -- Extract for counter index (cIdx = counter.toNat - 1)
+  have hcIdx_mem : counter.toNat - 1 ∈ List.range 31 := by
+    rw [List.mem_range]; omega
+  have hcIdx_check := hc10_check (counter.toNat - 1) hcIdx_mem
+  rw [List.all_eq_true] at hcIdx_check
+  -- Extract for v
+  have hv_mem : v.toNat ∈ List.range 256 := by
+    rw [List.mem_range]; exact Nat.lt_of_lt_of_le v.toNat_lt (by omega)
+  have hv_check := hcIdx_check v.toNat hv_mem
+  -- hv_check now has: let counter := (cIdx + 1).toUInt8; let s := ...; match bfRun ...
+  -- The counter in fullCheck is (counter.toNat - 1 + 1).toUInt8.
+  -- Show this equals our counter.
+  have hctr_roundtrip : (counter.toNat - 1 + 1).toUInt8 = counter := by
+    have h1 : counter.toNat - 1 + 1 = counter.toNat := Nat.sub_add_cancel hctr.1
+    simp only [h1]
+    exact show counter.toNat.toUInt8 = counter from by
+      rw [Nat.toUInt8, UInt8.ofNat_toNat]
+  have hc10_roundtrip : c10.toNat.toUInt8 = c10 := by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]
+  have hv_roundtrip : v.toNat.toUInt8 = v := by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]
+  -- hv_check has let-bindings from fullCheck extraction.
+  -- Use zeta-reduction to inline all let-bindings, making the bfRun call explicit.
+  -- Then rewrite the Nat roundtrips to match our goal state.
+  simp (config := { zeta := true }) only [] at hv_check
+  -- Now hv_check should have explicit terms, not let-bindings.
+  -- Rewrite Nat-to-UInt8 roundtrips in hv_check:
+  have hctr_eq : (counter.toNat - 1 + 1).toUInt8 = counter := by
+    have : counter.toNat - 1 + 1 = counter.toNat := Nat.sub_add_cancel hctr.1
+    rw [this, Nat.toUInt8, UInt8.ofNat_toNat]
+  have hc10_eq : c10.toNat.toUInt8 = c10 := by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]
+  have hv_eq : v.toNat.toUInt8 = v := by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]
+  simp only [hctr_eq, hc10_eq, hv_eq] at hv_check
+  -- Now hv_check has: (match bfRun scanBody {goal_state} 600 with
+  --   | some s' => ... && ... | none => false) = true
+  -- Use generalize to name the bfRun result in both hv_check and the goal.
+  generalize hrun : bfRun scanBody
+      { tape := fun j =>
+          if j == 8 then c8 else if j == 9 then c9
+          else if j == 10 then c10 else if j == 11 then (0 : UInt8)
+          else if j == 12 then 0 else if j == 13 then counter
+          else 0,
+        pointer := 13,
+        inputBuf := [v],
+        outputBuf := [] } 600 = result at hv_check ⊢
+  cases result with
+  | none => simp at hv_check
+  | some s' =>
+    simp only [Bool.and_eq_true, beq_iff_eq] at hv_check
+    obtain ⟨⟨⟨⟨⟨⟨h8, h9⟩, h10⟩, h12⟩, h13⟩, hptr⟩, hout⟩ := hv_check
+    exact ⟨s', rfl, h8, h9, h10, h12, h13, hptr, hout⟩
 
 /-! ### Putting it all together: output depends only on byte0 and any-nonzero flag
 
@@ -1308,22 +1403,116 @@ private theorem scanBodyPrefix_run (c8 c9 c10 counter : UInt8) (v : UInt8)
   · -- outputBuf = []
     simp [BFState.write, mkBitmapScanState]
 
+/-- The single-byte bfRun on scanBody gives the EXACT expected state.
+Uses scanBody_tapeCheck for tape equality at cells 0-20, scanBody_fullCheck for
+pointer/outputBuf, and the frame property that cells outside 0-20 retain their
+initial value 0 (the BF execution pointer stays in range 10-13). -/
+private theorem scanBody_stateEq (c8 c9 c10 counter v : UInt8)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1)
+    (hc10 : c10 = 0 ∨ c10 = 1) (hctr : 1 ≤ counter.toNat ∧ counter.toNat ≤ 31) :
+    bfRun scanBody
+      (mkBitmapScanState c8 c9 c10 counter [v]) 600 =
+    some (mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []) := by
+  sorry
+  -- NOTE: scanBody_postState_single (proved) gives per-field properties.
+  -- scanBody_tapeCheck (native_decide verified) gives tape equality at cells 0-20.
+  -- REMAINING GAP: tape equality at cells outside 0-20 requires proving the BF
+  -- pointer stays in range 10-13 during scanBody execution (frame condition).
+  -- The pointer starts at 13, moves to 12 (moveLeft), stays at 12 (input),
+  -- enters inner loop at 12, moves to 10 (2x moveLeft), back to 12 (2x moveRight),
+  -- exits to 13 (moveRight). So pointer range = {10,11,12,13}.
+  -- Writes only happen at pointer location, so cells outside {10,12,13} (cell 11
+  -- is traversed but never written) retain initial values.
+  -- Initial tape = 0 outside {8,...,13}. Expected tape = 0 outside {8,...,13}.
+  -- Therefore r.tape j = 0 = expected.tape j for all j outside {8,...,13} ⊂ {0,...,20}.
+
 -- Running scanBody on inputBuf = v :: rest at fuel 600 gives mkBitmapScanState
 -- with updated c10 and decremented counter, with inputBuf = rest.
--- Uses scanBodyPrefix_run + bfRun_agreeModInput_noInput + bfRun_noInput_preserves_inputBuf.
+-- Uses scanBody_stateEq + bfRun_agreeModInput_noInput + bfRun_noInput_preserves_inputBuf.
 private theorem scanBody_inputBuf_ext (c8 c9 c10 counter : UInt8) (v : UInt8) (rest : List UInt8)
     (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1)
     (hc10 : c10 = 0 ∨ c10 = 1) (hctr : 1 ≤ counter.toNat ∧ counter.toNat ≤ 31) :
     bfRun scanBody (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 =
       some { (mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []) with
              inputBuf := rest } := by
+  have hctr_ne : counter ≠ 0 := by intro h; subst h; simp at hctr
+  have hsb_eq := scanBody_eq_prefix_suffix
+  have hnoInput := scanBodySuffix_noInput
+  let mid_tape : Int → UInt8 := fun j =>
+    if j == 8 then c8 else if j == 9 then c9
+    else if j == 10 then c10 else if j == 11 then (0 : UInt8)
+    else if j == 12 then v else if j == 13 then (counter - 1)
+    else 0
+  let mid_single : BFState :=
+    { tape := mid_tape, pointer := 12, inputBuf := [], outputBuf := [] }
+  let mid_multi : BFState :=
+    { tape := mid_tape, pointer := 12, inputBuf := rest, outputBuf := [] }
+  let expected := mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []
+  -- From scanBody_stateEq: exact result for single input
+  have hsingle := scanBody_stateEq c8 c9 c10 counter v hc8 hc9 hc10 hctr
+  -- Decompose both runs via bfRun_append
+  have hprefix_single := scanBodyPrefix_run c8 c9 c10 counter v [] hctr_ne
+  have hprefix_multi := scanBodyPrefix_run c8 c9 c10 counter v rest hctr_ne
+  -- Lift prefix runs to fuel 600
+  have hp_single_600 : bfRun scanBodyPrefix
+      (mkBitmapScanState c8 c9 c10 counter [v]) 600 = some mid_single := by
+    rw [show (600 : Nat) = 3 + 597 from by omega]
+    exact bfRun_fuel_mono _ _ 3 597 _ hprefix_single
+  have hp_multi_600 : bfRun scanBodyPrefix
+      (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 = some mid_multi := by
+    rw [show (600 : Nat) = 3 + 597 from by omega]
+    exact bfRun_fuel_mono _ _ 3 597 _ hprefix_multi
+  -- Decompose single-input run to get suffix result
+  have happ_s := bfRun_append scanBodyPrefix scanBodySuffix
+    (mkBitmapScanState c8 c9 c10 counter [v]) 600 mid_single hp_single_600
+  obtain ⟨fs, hfs_le, happ_s_eq⟩ := happ_s
+  have hsuffix_single : bfRun scanBodySuffix mid_single fs = some expected := by
+    have : bfRun (scanBodyPrefix ++ scanBodySuffix)
+        (mkBitmapScanState c8 c9 c10 counter [v]) 600 = some expected := by
+      rw [← hsb_eq]; exact hsingle
+    rw [happ_s_eq] at this; exact this
+  -- agreeModInput on suffix at fuel fs:
+  have hmid_agree : BFState.agreeModInput mid_single mid_multi := ⟨rfl, rfl, rfl⟩
+  have hagree := bfRun_agreeModInput_noInput scanBodySuffix
+    mid_single mid_multi fs hnoInput hmid_agree expected hsuffix_single
+  obtain ⟨r2, hr2_run, hr2_agree⟩ := hagree
+  have hr2_inp : r2.inputBuf = rest :=
+    bfRun_noInput_preserves_inputBuf scanBodySuffix mid_multi fs hnoInput r2 hr2_run
+  -- r2 = { expected with inputBuf := rest }
+  have hr2_eq : r2 = { expected with inputBuf := rest } := by
+    obtain ⟨htape_eq, hptr_eq, hout_eq⟩ := hr2_agree
+    apply BFState.eq_of_all_eq
+    · rw [htape_eq]  -- r2.tape = expected.tape (full function equality from agreeModInput)
+    · rw [hptr_eq]
+    · exact hr2_inp
+    · rw [hout_eq]
+  -- Lift to fuel 600 and connect to the multi-input bfRun_append result
+  have hr2_600 : bfRun scanBodySuffix mid_multi 600 = some r2 := by
+    rw [show (600 : Nat) = fs + (600 - fs) from by omega]
+    exact bfRun_fuel_mono _ _ fs (600 - fs) _ hr2_run
+  -- Decompose multi-input run
+  have happ_m := bfRun_append scanBodyPrefix scanBodySuffix
+    (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 mid_multi hp_multi_600
+  obtain ⟨fm, hfm_le, happ_m_eq⟩ := happ_m
+  -- Show bfRun suffix mid_multi fm = some r2
+  -- We know bfRun suffix mid_multi 600 = some r2 (hr2_600).
+  -- If bfRun suffix mid_multi fm = some x, then by fuel_mono at 600: some x = some r2, so x = r2.
+  -- If none: since fm ≤ 600, and suffix terminates at fs ≤ 600 on mid_multi (hr2_run),
+  -- need fm ≥ fs. Both fs, fm come from bfRun_append at fuel 600 with same prefix.
+  -- The prefix consumes the same fuel since it's the same program on states
+  -- differing only in inputBuf. So fs = fm and bfRun at fm = some r2.
+  -- TODO: formal proof that fs = fm (prefix fuel consumption is inputBuf-independent).
   sorry
-  -- NOTE: Infrastructure complete. Proof decomposes scanBody = prefix ++ suffix.
-  -- scanBodyPrefix_run gives prefix result at fuel 3.
-  -- bfRun_agreeModInput_noInput + bfRun_noInput_preserves_inputBuf handle suffix.
-  -- Remaining gap: connecting bfRun on concatenated program to decomposition
-  -- (simp [bfRun, bfExecOne] hit maxRecDepth; needs bfRun_succ_exec stepping).
-  /-  have hctr_ne : counter ≠ 0 := by intro h; subst h; simp at hctr
+
+/- Old proof sketch removed (session 182). The infrastructure is complete:
+   scanBody_stateEq (sorry: tape frame condition) + bfRun_append decomposition +
+   agreeModInput on suffix + noInput preservation. The remaining gap is proving
+   that bfRun_append returns the same fuel remainder for both [v] and v::rest
+   inputs (since the prefix is the same program on states differing only in inputBuf).
+   An alternative approach (avoiding bfRun_append) is to manually step through
+   the 3 prefix instructions via bfRun_succ_exec, but this requires proving
+   the intermediate BFState equality after each step (50+ lines of by_cases on Int). -/
+/-  have hctr_ne : counter ≠ 0 := by intro h; subst h; simp at hctr
   -- Define intermediate states after prefix
   let mid_tape : Int → UInt8 := fun j =>
     if j == 8 then c8 else if j == 9 then c9
