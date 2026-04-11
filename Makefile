@@ -302,7 +302,7 @@ ifdef STREAM
 	@echo "Starting system metrics monitor (Ctrl+C to stop)..."
 	@python3 scripts/emit-sysmetrics.py --interval 5
 else
-	@bash scripts/emit-stats.sh
+	@bash scripts/emit.sh --stats
 endif
 
 sync-srht:

@@ -25,7 +25,9 @@ except ImportError:
     sys.exit(1)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
 EMIT_SH = os.path.join(SCRIPT_DIR, "emit.sh")
+PID_FILE = os.path.join(PROJECT_DIR, ".sysmetrics.pid")
 
 # Disk I/O rate tracking (need previous sample to compute delta)
 _prev_disk = None
@@ -38,6 +40,60 @@ def _handle_signal(sig, frame):
     _running = False
 signal.signal(signal.SIGINT, _handle_signal)
 signal.signal(signal.SIGTERM, _handle_signal)
+
+
+def write_pid():
+    """Write current PID to file for lifecycle management."""
+    try:
+        with open(PID_FILE, "w") as f:
+            f.write(str(os.getpid()))
+    except OSError:
+        pass
+
+
+def cleanup_pid():
+    """Remove PID file on exit."""
+    try:
+        if os.path.exists(PID_FILE):
+            with open(PID_FILE) as f:
+                stored = int(f.read().strip())
+            if stored == os.getpid():
+                os.unlink(PID_FILE)
+    except (OSError, ValueError):
+        pass
+
+
+def kill_stale_daemon():
+    """Kill any existing sysmetrics daemon via PID file."""
+    if not os.path.exists(PID_FILE):
+        return
+    try:
+        with open(PID_FILE) as f:
+            old_pid = int(f.read().strip())
+        if old_pid == os.getpid():
+            return
+        os.kill(old_pid, signal.SIGTERM)
+        # Wait up to 7s for graceful shutdown (0.5s cpu_percent + 5s curl + margin)
+        for _ in range(14):
+            try:
+                os.kill(old_pid, 0)
+                time.sleep(0.5)
+            except OSError:
+                break
+        # Force kill if still alive
+        try:
+            os.kill(old_pid, 0)
+            os.kill(old_pid, signal.SIGKILL)
+            print(f"emit-sysmetrics: force-killed stale daemon pid={old_pid}", file=sys.stderr)
+        except OSError:
+            pass
+    except (OSError, ValueError):
+        pass
+    # Remove stale PID file regardless
+    try:
+        os.unlink(PID_FILE)
+    except OSError:
+        pass
 
 
 def collect_metrics():
@@ -313,10 +369,16 @@ def main():
         if idx + 1 < len(args):
             interval = max(2, int(args[idx + 1]))
 
-    stats_interval = 60  # run emit-stats.sh every 60s
-    stats_script = os.path.join(SCRIPT_DIR, "emit-stats.sh")
+    stats_interval = 60  # run emit.sh --stats every 60s
+    stats_script = os.path.join(SCRIPT_DIR, "emit.sh")
 
-    print(f"emit-sysmetrics: collecting every {interval}s, stats every {stats_interval}s (Ctrl+C to stop)", file=sys.stderr)
+    # PID file lifecycle: kill stale daemon, write ours, clean up on exit
+    kill_stale_daemon()
+    write_pid()
+    import atexit
+    atexit.register(cleanup_pid)
+
+    print(f"emit-sysmetrics: pid={os.getpid()}, collecting every {interval}s, stats every {stats_interval}s (Ctrl+C to stop)", file=sys.stderr)
 
     elapsed_since_stats = stats_interval  # emit immediately on first loop
 
@@ -330,13 +392,13 @@ def main():
         except Exception as e:
             print(f"collection error: {e}", file=sys.stderr)
 
-        # Periodically run emit-stats.sh for usage limit gauges
+        # Periodically run emit.sh --stats for usage limit gauges
         elapsed_since_stats += interval
         if elapsed_since_stats >= stats_interval and not once:
             elapsed_since_stats = 0
             try:
                 subprocess.run(
-                    [stats_script],
+                    [stats_script, "--stats"],
                     timeout=15,
                     capture_output=True,
                     text=True,

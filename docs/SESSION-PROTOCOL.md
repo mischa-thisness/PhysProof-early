@@ -131,7 +131,7 @@ The session close-out runs autonomously with retry up to 2 times on failure:
 | 2. Build verification | `lake build` | Zero errors | Read errors, fix, rebuild |
 | 3. Journal generation | Write `JOURNAL/session-NNN.md` | File exists, all required sections, no placeholder text | Regenerate missing sections |
 | 4. Run `make end` | `make end MSG="session NNN: ..."` | Exit 0 | Read error, fix, retry |
-| 5. Dashboard stats | `emit-stats.sh` + `push-dashboard.sh` | HTTP 200 | Retry sync |
+| 5. Dashboard stats | `emit.sh --stats` + `push-dashboard.sh` | HTTP 200 | Retry sync |
 | 6. Push origin | `git push origin main` | Exit 0 | Retry |
 | 7. Push sr.ht mirror | `make sync-srht` | Exit 0 | If SSH auth fails, **log and continue** (non-blocking) |
 | 8. Deploy + verify | `make deploy` then `curl -sf https://physproof.thisness.us/` | HTTP 200 + non-empty body | Retry deploy |

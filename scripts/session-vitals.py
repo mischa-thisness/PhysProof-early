@@ -12,8 +12,10 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROJECT_ROOT = Path("/home/mischa/projects/PhysProof")
-CLAUDE_PROJECT_DIR = Path.home() / ".claude" / "projects" / "-home-mischa-projects-PhysProof"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+CLAUDE_PROJECT_DIR = Path.home() / ".claude" / "projects" / (
+    "-" + str(PROJECT_ROOT).replace("/", "-").lstrip("-")
+)
 SORRY_DB = PROJECT_ROOT / ".sorry-db"
 CONTAGION_DB = PROJECT_ROOT / ".contagion-db"
 ACTIVITY_LOG = PROJECT_ROOT / "JOURNAL" / "activity.log"

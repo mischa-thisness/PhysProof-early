@@ -875,7 +875,7 @@ PID_EMIT_END=$!
 ) > "$TMPDIR_END/universe-metrics" &
 PID_UNIV=$!
 
-bash scripts/emit-stats.sh 2>/dev/null &
+bash scripts/emit.sh --stats &
 PID_EMIT_STATS=$!
 
 # Emit individual proved events
@@ -918,8 +918,23 @@ wait $PID_EMIT_STATS || true
 
 echo "  Live feed: $SESSION_RECAP"
 
-# Kill sysmetrics daemon
-pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped" || true
+# Kill sysmetrics daemon via PID file (fallback to pkill)
+SYSMETRICS_PID_FILE=".sysmetrics.pid"
+if [ -f "$SYSMETRICS_PID_FILE" ]; then
+    SYSM_PID=$(cat "$SYSMETRICS_PID_FILE" 2>/dev/null)
+    if [ -n "$SYSM_PID" ] && kill -0 "$SYSM_PID" 2>/dev/null; then
+        kill "$SYSM_PID" 2>/dev/null
+        for i in $(seq 1 12); do
+            kill -0 "$SYSM_PID" 2>/dev/null || break
+            sleep 0.5
+        done
+        kill -0 "$SYSM_PID" 2>/dev/null && kill -9 "$SYSM_PID" 2>/dev/null
+        echo "  Sysmetrics: daemon stopped (pid $SYSM_PID)"
+    fi
+    rm -f "$SYSMETRICS_PID_FILE"
+else
+    pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped (pkill)" || true
+fi
 
 mark_phase "H_emit" "PASS" "recap + ${NEW_PROOFS} proved events"
 

@@ -254,6 +254,92 @@ All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rat
 
 Never overwrite hand-crafted SVG files with auto-generated ones. Check if a file was manually created before writing. Verify visibility (opacity, z-index, contrast) in the first pass.
 
+## Telemetry Pipeline
+
+The live feed receives two classes of data: **activity events** (proof work, emitted by Claude during sessions) and **metrics** (system telemetry, emitted automatically by daemons).
+
+### Architecture
+
+```
+make session
+  └─ start-session.sh
+       ├─ emit.sh --health              → verify dashboard reachable
+       ├─ emit.sh --context 0 1000000   → POST /api/event (context reset)
+       ├─ emit.sh --stats               → POST /api/event (limits + vitals)
+       ├─ emit.sh build <id> "..."      → POST /api/event (build status)
+       └─ emit-sysmetrics.py (daemon)   → POST /api/event every 5s
+             └─ emit.sh --stats (60s)   → POST /api/event (limits + vitals)
+
+[session work]
+  └─ emit.sh <type> <target> <msg>      → POST /api/event (activity events)
+       ├─ on success: flush .emit-queue
+       └─ on failure: queue to .emit-queue
+
+make end
+  └─ end-session.sh
+       ├─ emit.sh session_end <id> "..."→ POST /api/event (session recap)
+       ├─ emit.sh --stats               → POST /api/event (final stats)
+       ├─ emit.sh --flush               → replay any queued events
+       └─ kill sysmetrics daemon        → via .sysmetrics.pid
+```
+
+### Scripts (4 total)
+
+| Script | Purpose | Trigger |
+|--------|---------|---------|
+| `emit.sh` | Unified CLI: activity events + subcommands (`--stats`, `--context`, `--limits`, `--vitals`, `--health`, `--flush`) | All emission entry point |
+| `emit-sysmetrics.py` | System metrics daemon: CPU, memory, disk I/O, RAPL energy, Lean/lake processes, Claude agents | Background (5s interval) |
+| `session-vitals.py` | Session metrics: proofs, agents, sorry trajectory, build status, token efficiency | Called by `emit.sh --stats` |
+| `usage-stats.sh` | Claude API usage query (cookie primary, OAuth fallback) | Called by `emit.sh --stats` |
+
+### emit.sh Subcommands
+
+| Subcommand | Replaces | Purpose |
+|-----------|----------|---------|
+| `--stats` | `emit-stats.sh` | Orchestrate: context + limits + vitals in one call |
+| `--context [used total]` | `emit-context.sh` | Context window (auto-detect from JSONL if no args) |
+| `--limits 5h_u 5h_t 5h_r 7d_u 7d_t 7d_r` | `emit-limits.sh` | Usage limit gauges |
+| `--vitals` | (inline) | Session-level metrics from session-vitals.py |
+| `--health` | (new) | Validate .env + dashboard connectivity |
+| `--flush` | (new) | Replay events from `.emit-queue` |
+
+### Event Queue
+
+Failed emissions are queued to `.emit-queue` (one JSON payload per line). On every successful emission, the queue is automatically flushed. Use `emit.sh --flush` to manually replay. `make end` flushes before exit.
+
+### Metrics Event Types
+
+Auto-tagged `channel: "metrics"`, filtered from activity feed:
+
+| Type | Payload | Source |
+|------|---------|--------|
+| `context` | `used/total` (tokens) | `emit.sh --context` |
+| `limits` | `5h:used/total/reset,7d:used/total/reset` | `emit.sh --limits` |
+| `sysmetrics` | JSON: cpu, mem, disk, lean procs, agents, energy, temp | `emit-sysmetrics.py` |
+| `vitals` | JSON: proofs, sorrys, build, trajectory, velocity | `emit.sh --vitals` |
+
+### Auto-Enrichment
+
+- **Proved events**: Auto-appends `[rated DIFFICULTY | N attempts | unblocks: name1, name2, ...]` from `.sorry-db`
+- **Cascade detection**: When a proved sorry unblocks 3+ downstream, auto-emits a `discovery` event with the cascade
+
+### Daemon Lifecycle
+
+Managed via `.sysmetrics.pid`:
+- **Start**: `start-session.sh` kills stale daemon (PID file), starts fresh
+- **Run**: System metrics every 5s, `emit.sh --stats` every 60s
+- **Stop**: `end-session.sh` / `superend-session.sh` via PID file (fallback: `pkill`)
+- **Manual**: `make monitor` (foreground) or `make emit` (one-shot) or `make emit STREAM=1`
+
+### Security
+
+- `emit.sh` passes sync key via stdin (`-H @-`) — not visible in `ps aux`
+- `usage-stats.sh` passes cookie and Bearer token via stdin (`-H @-`)
+- All scripts reject non-HTTPS dashboard URLs
+- `.env` credentials are git-ignored
+- API responses parsed via stdin pipe (no shell interpolation)
+- `--stats` API vars validated with `^[A-Z0-9_]+=\d+$` regex before sourcing
+
 ## Related Documentation
 
 - **[SESSION-PROTOCOL.md](SESSION-PROTOCOL.md)** — Session lifecycle, `make session`/`make end` pipeline, database persistence

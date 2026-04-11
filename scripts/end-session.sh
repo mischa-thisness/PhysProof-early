@@ -745,7 +745,7 @@ PID_EMIT_END=$!
 ) > "$TMPDIR_END/universe-metrics" &
 PID_UNIV=$!
 
-bash scripts/emit-stats.sh 2>/dev/null &
+bash scripts/emit.sh --stats &
 PID_EMIT_STATS=$!
 
 # If proofs were made, emit individual proved events for the feed
@@ -809,8 +809,25 @@ fi
 
 echo "  Live feed: $SESSION_RECAP"
 
-# Kill sysmetrics daemon (no longer needed after session ends)
-pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped" || true
+# Kill sysmetrics daemon via PID file (fallback to pkill)
+# Daemon may take up to 6s to finish current cycle (0.5s cpu_percent + 5s curl)
+SYSMETRICS_PID_FILE=".sysmetrics.pid"
+if [ -f "$SYSMETRICS_PID_FILE" ]; then
+    SYSM_PID=$(cat "$SYSMETRICS_PID_FILE" 2>/dev/null)
+    if [ -n "$SYSM_PID" ] && kill -0 "$SYSM_PID" 2>/dev/null; then
+        kill "$SYSM_PID" 2>/dev/null
+        for i in $(seq 1 12); do
+            kill -0 "$SYSM_PID" 2>/dev/null || break
+            sleep 0.5
+        done
+        # Force kill if still alive after 6s
+        kill -0 "$SYSM_PID" 2>/dev/null && kill -9 "$SYSM_PID" 2>/dev/null
+        echo "  Sysmetrics: daemon stopped (pid $SYSM_PID)"
+    fi
+    rm -f "$SYSMETRICS_PID_FILE"
+else
+    pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped (pkill)" || true
+fi
 
 fi  # end COMMIT_OK gate for Phase E
 

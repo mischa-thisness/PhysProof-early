@@ -644,8 +644,9 @@ fi
 
 # Emit ALL stats to live dashboard: context (reset to 0), usage limits, build status
 echo "-> Emitting stats to live dashboard..."
-bash scripts/emit-context.sh 0 1000000 2>/dev/null || true
-bash scripts/emit-stats.sh 2>/dev/null || true
+bash scripts/emit.sh --health 2>/dev/null || echo "   (dashboard unreachable — emissions will queue)"
+bash scripts/emit.sh --context 0 1000000
+bash scripts/emit.sh --stats
 if [ "$ERRORS" -eq 0 ]; then
     BUILD_LINES=$(wc -l < .last-build-output 2>/dev/null || echo 0)
     BUILD_SORRYS=$(grep -c "uses 'sorry'" .last-build-output 2>/dev/null || echo 0)
@@ -655,8 +656,20 @@ else
     bash scripts/emit.sh build "$SESSION_ID" "session start: $ERRORS build errors: $ERR_SAMPLE" 2>/dev/null || true
 fi
 
-# Start sysmetrics emitter in background (if not already running)
-if ! pgrep -f 'emit-sysmetrics.py' > /dev/null 2>&1; then
+# Start sysmetrics emitter in background (kill stale daemon first via PID file)
+SYSMETRICS_PID_FILE=".sysmetrics.pid"
+STALE_KILLED=false
+if [ -f "$SYSMETRICS_PID_FILE" ]; then
+    OLD_PID=$(cat "$SYSMETRICS_PID_FILE" 2>/dev/null)
+    if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then
+        kill "$OLD_PID" 2>/dev/null
+        sleep 0.2
+        kill -0 "$OLD_PID" 2>/dev/null && kill -9 "$OLD_PID" 2>/dev/null || true
+        STALE_KILLED=true
+    fi
+    rm -f "$SYSMETRICS_PID_FILE"
+fi
+if $STALE_KILLED || ! pgrep -f 'emit-sysmetrics.py' > /dev/null 2>&1; then
     echo "-> Starting sysmetrics monitor (background)..."
     nohup python3 scripts/emit-sysmetrics.py --interval 5 > /dev/null 2>&1 &
     echo "   PID $! — sends CPU/mem/agent count to dashboard every 5s"
@@ -683,6 +696,6 @@ echo ""
 echo "  Start Claude Code, then:"
 echo "  1. Ingest briefing (read .session-briefing.md)"
 echo "  2. bash scripts/mark-briefing-ingested.sh"
-echo "  3. ./scripts/emit-stats.sh  (auto-creates .emit-stats-done)"
+echo "  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)"
 echo "  4. Pick targets and go"
 echo ""

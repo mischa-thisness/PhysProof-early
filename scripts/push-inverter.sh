@@ -13,10 +13,11 @@
 #   HA_TOKEN          — Long-lived access token from Home Assistant
 #
 # Optional env vars:
-#   HA_BATTERY_V      — Entity ID for battery voltage    (default: sensor.renogy_battery_voltage)
-#   HA_LOAD_W         — Entity ID for load watts         (default: sensor.renogy_load_power)
-#   HA_OUTPUT_V       — Entity ID for AC output voltage  (default: sensor.renogy_ac_output_voltage)
-#   HA_TEMP_F         — Entity ID for inverter temp      (default: sensor.renogy_inverter_temperature)
+#   HA_BATTERY_V      — Entity ID for battery voltage    (default: sensor.2000w_battery_voltage)
+#   HA_LOAD_W         — Entity ID for load watts         (default: sensor.2000w_load_active_watts)
+#   HA_OUTPUT_V       — Entity ID for AC output voltage  (default: sensor.2000w_output_voltage)
+#   HA_TEMP_F         — Entity ID for inverter temp      (default: sensor.2000w_temperature)
+#   HA_SOLAR_W        — Entity ID for solar power        (default: sensor.rover_current_solar_watts)
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -37,10 +38,17 @@ if [ -z "$HA_URL" ] || [ -z "$HA_TOKEN" ]; then
 fi
 
 # Entity IDs (override via env)
-E_BATTERY="${HA_BATTERY_V:-sensor.renogy_battery_voltage}"
-E_LOAD="${HA_LOAD_W:-sensor.renogy_load_power}"
-E_OUTPUT="${HA_OUTPUT_V:-sensor.renogy_ac_output_voltage}"
-E_TEMP="${HA_TEMP_F:-sensor.renogy_inverter_temperature}"
+E_BATTERY="${HA_BATTERY_V:-sensor.2000w_battery_voltage}"
+E_LOAD="${HA_LOAD_W:-sensor.2000w_load_active_watts}"
+E_OUTPUT="${HA_OUTPUT_V:-sensor.2000w_output_voltage}"
+E_TEMP="${HA_TEMP_F:-sensor.2000w_temperature}"
+E_SOLAR="${HA_SOLAR_W:-sensor.rover_current_solar_watts}"
+E_SOLAR_V="${HA_SOLAR_V:-sensor.rover_solar_charging_voltage}"
+E_BAT_TEMP="${HA_BAT_TEMP:-sensor.rover_aux_battery_temperature}"
+E_LIGHT="${HA_LIGHT:-sensor.light_clear_channel}"
+E_FORECAST_NOW="${HA_FORECAST_NOW:-sensor.energy_production_this_hour}"
+E_FORECAST_TODAY="${HA_FORECAST_TODAY:-sensor.energy_production_today}"
+E_FORECAST_TOMORROW="${HA_FORECAST_TOMORROW:-sensor.energy_production_tomorrow}"
 
 ha_get() {
     curl -sf -H "Authorization: Bearer $HA_TOKEN" \
@@ -49,11 +57,18 @@ ha_get() {
 }
 
 push_once() {
-    local battery_v load_w output_v temp_f
+    local battery_v load_w output_v temp_f solar_w solar_v bat_temp light_clear forecast_now forecast_today forecast_tomorrow
     battery_v=$(ha_get "$E_BATTERY")
     load_w=$(ha_get "$E_LOAD")
     output_v=$(ha_get "$E_OUTPUT")
     temp_f=$(ha_get "$E_TEMP")
+    solar_w=$(ha_get "$E_SOLAR")
+    solar_v=$(ha_get "$E_SOLAR_V")
+    bat_temp=$(ha_get "$E_BAT_TEMP")
+    light_clear=$(ha_get "$E_LIGHT")
+    forecast_now=$(ha_get "$E_FORECAST_NOW")
+    forecast_today=$(ha_get "$E_FORECAST_TODAY")
+    forecast_tomorrow=$(ha_get "$E_FORECAST_TOMORROW")
 
     if [ -z "$battery_v" ] && [ -z "$load_w" ]; then
         echo "No data from Home Assistant"
@@ -64,7 +79,7 @@ push_once() {
     payload=$(python3 -c "
 import json
 d = {}
-for k,v in [('battery_v','$battery_v'),('load_w','$load_w'),('output_v','$output_v'),('temp_f','$temp_f')]:
+for k,v in [('battery_v','$battery_v'),('load_w','$load_w'),('output_v','$output_v'),('temp_f','$temp_f'),('solar_w','$solar_w'),('solar_v','$solar_v'),('bat_temp','$bat_temp'),('light_clear','$light_clear'),('forecast_now','$forecast_now'),('forecast_today','$forecast_today'),('forecast_tomorrow','$forecast_tomorrow')]:
     try:
         d[k] = float(v) if v else None
     except ValueError:
@@ -73,7 +88,7 @@ print(json.dumps(d))
 ")
 
     bash "$SCRIPT_DIR/emit.sh" inverter "" "$payload"
-    echo "Inverter: ${battery_v}V ${load_w}W ${output_v}VAC ${temp_f}F"
+    echo "Inverter: ${battery_v}V ${load_w}W ${output_v}VAC ${temp_f}F Solar:${solar_w}W"
 }
 
 # Main

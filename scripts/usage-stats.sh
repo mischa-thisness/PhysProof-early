@@ -34,7 +34,7 @@ if [ -f "$(dirname "$0")/../.env" ]; then
 fi
 
 CREDS_FILE="$HOME/.claude/.credentials.json"
-STATS_FILE="$HOME/.claude/stats-cache.json"
+export STATS_FILE="$HOME/.claude/stats-cache.json"
 CACHE_TTL=60  # seconds
 
 SESSION_KEY="${CLAUDE_SESSION_KEY:-}"
@@ -98,7 +98,9 @@ query_cookie_api() {
         fi
     fi
 
-    RESULT=$(curl -s --max-time 5 \
+    # Pass cookie via stdin (@-) to avoid leaking sessionKey in ps aux
+    RESULT=$(printf 'Cookie: sessionKey=%s\n' "$SESSION_KEY" | \
+        curl -s --max-time 5 \
         -H "Accept: */*" \
         -H "Content-Type: application/json" \
         -H "anthropic-client-platform: web_claude_ai" \
@@ -108,7 +110,7 @@ query_cookie_api() {
         -H "sec-fetch-dest: empty" \
         -H "sec-fetch-mode: cors" \
         -H "sec-fetch-site: same-origin" \
-        -H "Cookie: sessionKey=${SESSION_KEY}" \
+        -H @- \
         -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
         "https://claude.ai/api/organizations/${ORG_ID}/usage" 2>/dev/null)
 
@@ -144,10 +146,12 @@ with open('$CREDS_FILE') as f:
         return 1
     fi
 
-    RESULT=$(curl -s --max-time 5 \
+    # Pass Bearer token via stdin (@-) to avoid leaking in ps aux
+    RESULT=$(printf 'Authorization: Bearer %s\n' "$TOKEN" | \
+        curl -s --max-time 5 \
         -H "Accept: application/json" \
         -H "Content-Type: application/json" \
-        -H "Authorization: Bearer $TOKEN" \
+        -H @- \
         -H "anthropic-beta: oauth-2025-04-20" \
         -H "User-Agent: physproof-usage/1.0" \
         "https://api.anthropic.com/api/oauth/usage" 2>/dev/null)
@@ -169,12 +173,13 @@ with open('$CREDS_FILE') as f:
 
 # --- Parse usage data ---
 parse_usage() {
-    python3 -c "
-import json, sys, datetime
+    # Pipe API response via stdin to avoid shell interpolation injection
+    echo "$1" | python3 -c "
+import json, sys, datetime, os, glob
 
-# Parse API response
+# Parse API response from stdin (safe — no shell interpolation)
 try:
-    api = json.loads('''$1''')
+    api = json.load(sys.stdin)
 except:
     api = {}
 
@@ -187,20 +192,21 @@ five_reset = five_h.get('resets_at', '') if five_h else ''
 seven_reset = seven_d.get('resets_at', '') if seven_d else ''
 
 # Today's tokens from stats-cache
+stats_file = os.environ.get('STATS_FILE', '')
 today_tokens = 0
-try:
-    with open('$STATS_FILE') as f:
-        data = json.load(f)
-    today = datetime.date.today().isoformat()
-    for entry in data.get('dailyModelTokens', []):
-        if entry.get('date') == today:
-            for model, count in entry.get('tokensByModel', {}).items():
-                today_tokens = count
-except:
-    pass
+if stats_file:
+    try:
+        with open(stats_file) as f:
+            data = json.load(f)
+        today = datetime.date.today().isoformat()
+        for entry in data.get('dailyModelTokens', []):
+            if entry.get('date') == today:
+                for model, count in entry.get('tokensByModel', {}).items():
+                    today_tokens = count
+    except:
+        pass
 
 # Session elapsed
-import os, glob
 session_dirs = sorted(glob.glob('/tmp/claude-1000/-home-mischa-projects-PhysProof/*/'), key=os.path.getmtime)
 elapsed_min = 0
 if session_dirs:
@@ -213,6 +219,10 @@ if five_util >= 0:
 else:
     budget_remaining = max(0, 100 - (elapsed_min * 100 / 300))
 
+fmt = sys.argv[1] if len(sys.argv) > 1 else 'pretty'
+source = sys.argv[2] if len(sys.argv) > 2 else 'unknown'
+acct = sys.argv[3] if len(sys.argv) > 3 else ''
+
 result = {
     'five_hour_pct': round(five_util, 1),
     'seven_day_pct': round(seven_util, 1),
@@ -221,24 +231,21 @@ result = {
     'seven_day_resets': seven_reset,
     'today_tokens': today_tokens,
     'elapsed_min': elapsed_min,
-    'source': sys.argv[2] if len(sys.argv) > 2 else 'unknown',
-    'account': sys.argv[3] if len(sys.argv) > 3 else ''
+    'source': source,
+    'account': acct,
 }
 
-fmt = sys.argv[1] if len(sys.argv) > 1 else 'pretty'
-
-acct = result.get('account', '')
 acct_short = acct.split('@')[0] if acct else ''
 
 if fmt == 'json':
     print(json.dumps(result))
 elif fmt == 'oneline':
-    src = '(' + result['source'] + ')'
+    src = '(' + source + ')'
     acct_tag = f' [{acct_short}]' if acct_short else ''
     print(f\"[5h: {result['five_hour_pct']:.0f}% used, {result['budget_remaining_pct']:.0f}% left {src}{acct_tag} | 7d: {result['seven_day_pct']:.0f}% | {elapsed_min}m elapsed | {today_tokens:,} tokens today]\")
 else:
     print('=== PhysProof Usage Stats ===')
-    src = '(' + result['source'] + ')'
+    src = '(' + source + ')'
     if acct:
         print(f\"Account:            {acct}\")
     print(f\"5-hour utilization: {result['five_hour_pct']:.1f}% {src}\")
