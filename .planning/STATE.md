@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-07)
 
 **Core value:** Physics researchers can see every theorem's full story -- dependencies, attempts, blockers, experimental data, AI activity -- in a single live observatory, then act on it with an embedded editor and AI agent.
-**Current focus:** Phase 06 — Editor Advanced Features
+**Current focus:** Phase 08 — physics-experimental-data
 
 ## Current Position
 
-Phase: 8
-Plan: Not started
-Status: Executing Phase 06
+Phase: 08 (physics-experimental-data) — EXECUTING
+Plan: 2 of 4
+Status: Executing Phase 08
 Last activity: 2026-04-11
 
-Progress: [..........] 0%
+Progress: [=====.....] 50%
 
 ## Performance Metrics
 
@@ -58,7 +58,11 @@ Progress: [..........] 0%
 
 *Updated after each plan completion*
 | Phase 08 P01 | 22min | 2 tasks | 13 files |
+<<<<<<< HEAD
 | Phase 08 P03 | 11min | 2 tasks | 7 files |
+=======
+| Phase 08 P02 | 9min | 2 tasks | 7 files |
+>>>>>>> worktree-agent-ac29550f
 
 ## Accumulated Context
 
@@ -71,7 +75,11 @@ Recent decisions affecting current work:
 - [Roadmap]: Phases 2, 3, 5 can run in parallel after Phase 1 (independent dependencies).
 - [Roadmap]: Lean4 editor (Phase 5) isolated as own phase due to highest-risk Monaco/LSP integration.
 - [Phase 08]: Used cfg(feature=server) instead of cfg(not(target_arch=wasm32)) for parser function gating
+<<<<<<< HEAD
 - [Phase 08]: Density overlay uses midpoint thresholds in Rust helper to approximate d3 scaleLinear
+=======
+- [Phase 08]: Passed RwSignal directly to ExperimentRow instead of impl Fn() closure to avoid Leptos 0.8 move errors
+>>>>>>> worktree-agent-ac29550f
 
 ### Pending Todos
 
@@ -85,6 +93,11 @@ None yet.
 
 ## Session Continuity
 
+<<<<<<< HEAD
 Last session: 2026-04-11T03:25:35.288Z
 Stopped at: Completed 08-03-PLAN.md
+=======
+Last session: 2026-04-11T03:21:56Z
+Stopped at: Completed 08-02-PLAN.md
+>>>>>>> worktree-agent-ac29550f
 Resume file: None

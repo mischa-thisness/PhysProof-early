@@ -277,6 +277,7 @@ pub struct NarrativeDocumentsSignal(pub RwSignal<Option<Vec<crate::data::narrati
 #[derive(Debug, Clone)]
 pub struct DensityMetricsSignal(pub RwSignal<Option<crate::data::kolmogorov_density::DensityMetrics>>);
 
+<<<<<<< HEAD
 /// Whether the density color gradient overlay is active on graph nodes.
 /// Per D-07: off by default.
 #[derive(Debug, Clone)]
@@ -287,6 +288,8 @@ pub struct DensityOverlaySignal(pub RwSignal<bool>);
 #[derive(Debug, Clone)]
 pub struct DensityBadgesSignal(pub RwSignal<bool>);
 
+=======
+>>>>>>> worktree-agent-ac29550f
 // ===// Phase 6: Statement verification types and signal wrappers
 
 /// Result of a single verification check.
@@ -407,6 +410,9 @@ pub fn provide_app_store() {
     provide_context(ExperimentalDataSignal(RwSignal::new(None)));
     provide_context(NarrativeDocumentsSignal(RwSignal::new(None)));
     provide_context(DensityMetricsSignal(RwSignal::new(None)));
+<<<<<<< HEAD
     provide_context(DensityOverlaySignal(RwSignal::new(false)));
     provide_context(DensityBadgesSignal(RwSignal::new(false)));
+=======
+>>>>>>> worktree-agent-ac29550f
 }

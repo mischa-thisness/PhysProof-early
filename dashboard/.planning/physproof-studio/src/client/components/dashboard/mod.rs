@@ -34,6 +34,8 @@ pub mod health_grade;
 pub mod sparkline;
 pub mod charts;
 pub mod terminal;
+pub mod experimental_panel;
+pub mod narrative_browser;
 
 use leptos::prelude::*;
 use summary_strip::SummaryStrip;
@@ -44,6 +46,8 @@ use audit_panel::AuditPanel;
 use health_grade::HealthSummary;
 use sparkline::ProgressSparkline;
 use charts::ChartGrid;
+use experimental_panel::ExperimentalPanel;
+use narrative_browser::NarrativeBrowser;
 
 /// Root Dashboard component. Composes all Phase 2 panels in the full
 /// UI-SPEC layout: summary strip, filter chips, two-column content
@@ -87,6 +91,16 @@ pub fn Dashboard() -> impl IntoView {
             // Chart grid (3 charts in responsive grid)
             <div class="flex-shrink-0">
                 <ChartGrid />
+            </div>
+
+            // Phase 8: Experimental data panel (full width)
+            <div class="flex-shrink-0">
+                <ExperimentalPanel />
+            </div>
+
+            // Phase 8: Proof narratives browser (full width)
+            <div class="flex-shrink-0">
+                <NarrativeBrowser />
             </div>
         </div>
     }
