@@ -97,6 +97,7 @@ pub enum SelectedItem {
     Contagion(usize),       // index into ContagionDb.chains
     Audit(usize),           // index into AuditDb.findings
     GraphNode(String),      // fully qualified declaration name
+    Experiment(usize),      // index into ExperimentalData.entries (Phase 8)
 }
 
 /// Build status from lake build streaming. Per D-13.
@@ -276,6 +277,16 @@ pub struct NarrativeDocumentsSignal(pub RwSignal<Option<Vec<crate::data::narrati
 #[derive(Debug, Clone)]
 pub struct DensityMetricsSignal(pub RwSignal<Option<crate::data::kolmogorov_density::DensityMetrics>>);
 
+/// Whether the density color gradient overlay is active on graph nodes.
+/// Per D-07: off by default.
+#[derive(Debug, Clone)]
+pub struct DensityOverlaySignal(pub RwSignal<bool>);
+
+/// Whether numeric density badges (bits/line) are visible on graph nodes.
+/// Per D-07: off by default, only available when density overlay is active.
+#[derive(Debug, Clone)]
+pub struct DensityBadgesSignal(pub RwSignal<bool>);
+
 // ===// Phase 6: Statement verification types and signal wrappers
 
 /// Result of a single verification check.
@@ -396,4 +407,6 @@ pub fn provide_app_store() {
     provide_context(ExperimentalDataSignal(RwSignal::new(None)));
     provide_context(NarrativeDocumentsSignal(RwSignal::new(None)));
     provide_context(DensityMetricsSignal(RwSignal::new(None)));
+    provide_context(DensityOverlaySignal(RwSignal::new(false)));
+    provide_context(DensityBadgesSignal(RwSignal::new(false)));
 }

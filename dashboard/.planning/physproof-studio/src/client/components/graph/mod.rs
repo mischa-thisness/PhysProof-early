@@ -21,7 +21,7 @@ use wasm_bindgen_futures::JsFuture;
 use crate::data::graph_data::DependencyGraph;
 use crate::client::store::{
     GraphViewMode, GraphViewModeSignal, MathlibVisibleSignal,
-    CriticalPathVisibleSignal, TabId,
+    CriticalPathVisibleSignal, DensityOverlaySignal, DensityBadgesSignal, TabId,
 };
 
 use graph_island::GraphIsland;
@@ -51,6 +51,9 @@ pub fn Graph() -> impl IntoView {
     let mathlib_visible = expect_context::<MathlibVisibleSignal>().0;
     let critical_path = expect_context::<CriticalPathVisibleSignal>().0;
     let active_tab = expect_context::<RwSignal<TabId>>();
+    // Phase 8: density overlay signals
+    let density_overlay = expect_context::<DensityOverlaySignal>().0;
+    let density_badges = expect_context::<DensityBadgesSignal>().0;
 
     // Fetch graph data from /api/graph on mount
     Effect::new(move |_| {
@@ -102,6 +105,14 @@ pub fn Graph() -> impl IntoView {
             "p" | "P" => {
                 let current = critical_path.get_untracked();
                 critical_path.set(!current);
+            }
+            "d" | "D" => {
+                let current = density_overlay.get_untracked();
+                density_overlay.set(!current);
+                if current {
+                    // Turning off overlay also hides badges
+                    density_badges.set(false);
+                }
             }
             _ => {}
         }

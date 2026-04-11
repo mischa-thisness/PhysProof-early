@@ -47,6 +47,12 @@ const ZOOM_SCALE_EXTENT = [0.1, 4];
 const ACCENT_MAGENTA = "#ff00d4";
 const WARNING_COLOR = "#eab308";
 
+// ===// Phase 8: Kolmogorov density overlay color scale
+var densityColorScale = scaleLinear()
+  .domain([0.3, 0.8, 1.5, 3.0])
+  .range(["#22c55e", "#3b82f6", "#eab308", "#ef4444"])
+  .clamp(true);
+
 // ===// Global graph state
 let state = {
   svg: null,
@@ -76,6 +82,8 @@ let state = {
   contagionSource: null,
   contagionInfected: new Set(),
   mathlibVisible: false,
+  densityOverlayActive: false,
+  densityBadgesVisible: false,
 };
 
 // ===// Callbacks registered by Rust via wasm-bindgen
@@ -844,6 +852,7 @@ function applyFullLayout(data, isUpdate) {
       type_signature: originalData.type_signature,
       difficulty: originalData.difficulty,
       tags: originalData.tags || [],
+      density_bpl: originalData.density_bpl || null,
       x: dagNode.x,
       y: dagNode.y,
       isNew: isUpdate && !oldNameSet.has(originalData.name),
@@ -1092,6 +1101,7 @@ function renderFallback(data) {
       type_signature: n.type_signature,
       difficulty: n.difficulty,
       tags: n.tags || [],
+      density_bpl: n.density_bpl || null,
       x: (i % cols) * 80 + 40,
       y: Math.floor(i / cols) * 60 + 30,
     };
@@ -1193,6 +1203,34 @@ function renderGraph() {
         .attr("font-size", "8px")
         .attr("fill", SURFACE_VOID)
         .text("\u26A0");
+    }
+
+    // Phase 8: density overlay on initial render (if already active)
+    if (state.densityOverlayActive && d.density_bpl != null) {
+      g.select(".node-shape")
+        .style("stroke", densityColorScale(d.density_bpl))
+        .style("stroke-width", "2px")
+        .style("stroke-dasharray", "none");
+
+      if (state.densityBadgesVisible) {
+        var dbG = g.append("g")
+          .attr("class", "density-badge")
+          .attr("transform", "translate(" + (size / 2 + 2) + "," + (-size / 2 - 2) + ")");
+        dbG.append("rect")
+          .attr("x", -12).attr("y", -6)
+          .attr("width", 24).attr("height", 12)
+          .attr("rx", 2)
+          .attr("fill", SURFACE_MID)
+          .attr("stroke", densityColorScale(d.density_bpl))
+          .attr("stroke-width", 1);
+        dbG.append("text")
+          .attr("text-anchor", "middle")
+          .attr("dominant-baseline", "central")
+          .attr("font-size", "7px")
+          .attr("font-family", "JetBrains Mono, monospace")
+          .attr("fill", TEXT_PRIMARY)
+          .text(d.density_bpl.toFixed(1));
+      }
     }
   });
 
@@ -1838,4 +1876,136 @@ export function setMathlib(visible) {
       .style("opacity", "0")
       .on("end", function() { select(this).style("display", "none"); });
   }
+}
+
+// ===// Phase 8: Toggle Kolmogorov density color overlay on node borders (D-07)
+export function setDensityOverlay(active) {
+  if (!state.graphGroup) return;
+  state.densityOverlayActive = active;
+  updateDensityRendering();
+}
+
+// ===// Phase 8: Toggle numeric density badges on graph nodes (D-07)
+export function setDensityBadges(visible) {
+  if (!state.graphGroup) return;
+  state.densityBadgesVisible = visible;
+  updateDensityRendering();
+}
+
+// ===// Phase 8: Apply density overlay rendering (color gradient + optional badges + legend)
+function updateDensityRendering() {
+  if (!state.graphGroup) return;
+
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+
+  if (state.densityOverlayActive) {
+    // Apply density color to node borders with 300ms transition
+    nodesGroup.selectAll(".node-group").each(function(d) {
+      var g = select(this);
+      var shape = g.select(".node-shape");
+
+      if (d.density_bpl != null) {
+        shape.transition().duration(300).ease(easeOut)
+          .style("stroke", densityColorScale(d.density_bpl))
+          .style("stroke-width", "2px")
+          .style("stroke-dasharray", "none");
+      }
+
+      // Handle density badges
+      g.select(".density-badge").remove();
+      if (state.densityBadgesVisible && d.density_bpl != null) {
+        var size = getNodeSize(d.dependent_count);
+        var badgeG = g.append("g")
+          .attr("class", "density-badge")
+          .attr("transform", "translate(" + (size / 2 + 2) + "," + (-size / 2 - 2) + ")");
+        badgeG.append("rect")
+          .attr("x", -12).attr("y", -6)
+          .attr("width", 24).attr("height", 12)
+          .attr("rx", 2)
+          .attr("fill", SURFACE_MID)
+          .attr("stroke", densityColorScale(d.density_bpl))
+          .attr("stroke-width", 1);
+        badgeG.append("text")
+          .attr("text-anchor", "middle")
+          .attr("dominant-baseline", "central")
+          .attr("font-size", "7px")
+          .attr("font-family", "JetBrains Mono, monospace")
+          .attr("fill", TEXT_PRIMARY)
+          .text(d.density_bpl.toFixed(1));
+      }
+    });
+
+    // Show density legend
+    showDensityLegend();
+  } else {
+    // Revert stroke to default status-based color with 300ms transition
+    nodesGroup.selectAll(".node-group").each(function(d) {
+      var g = select(this);
+      var shape = g.select(".node-shape");
+      var borderStyle = getNodeStroke(d.status);
+
+      if (borderStyle.stroke !== "none") {
+        shape.transition().duration(300).ease(easeOut)
+          .style("stroke", borderStyle.stroke)
+          .style("stroke-dasharray", borderStyle.dasharray)
+          .style("stroke-width", borderStyle.width + "px");
+      } else {
+        shape.transition().duration(300).ease(easeOut)
+          .style("stroke", null)
+          .style("stroke-dasharray", null)
+          .style("stroke-width", null);
+      }
+
+      // Remove density badges
+      g.select(".density-badge").remove();
+    });
+
+    // Remove density legend
+    hideDensityLegend();
+  }
+}
+
+// ===// Phase 8: Show density gradient legend in toolbar area
+function showDensityLegend() {
+  if (!state.container) return;
+  // Remove existing legend if any
+  var existing = state.container.querySelector(".density-legend");
+  if (existing) existing.remove();
+
+  var legend = document.createElement("div");
+  legend.className = "density-legend";
+  legend.style.cssText =
+    "position:absolute;top:8px;right:16px;display:flex;align-items:center;gap:8px;" +
+    "font-family:JetBrains Mono,monospace;z-index:50;pointer-events:none;";
+  legend.setAttribute("aria-label", "Kolmogorov density scale from 0.3 (elegant) to 3.0 (verbose) bits per line");
+
+  var labelLeft = document.createElement("span");
+  labelLeft.style.cssText = "font-size:11px;font-weight:600;color:" + TEXT_DIM + ";";
+  labelLeft.textContent = "0.3";
+
+  var bar = document.createElement("div");
+  bar.style.cssText =
+    "width:80px;height:8px;border-radius:2px;" +
+    "background:linear-gradient(to right, #22c55e, #3b82f6, #eab308, #ef4444);";
+
+  var labelRight = document.createElement("span");
+  labelRight.style.cssText = "font-size:11px;font-weight:600;color:" + TEXT_DIM + ";";
+  labelRight.textContent = "3.0";
+
+  var unit = document.createElement("span");
+  unit.style.cssText = "font-size:11px;font-weight:600;color:" + TEXT_MUTED + ";";
+  unit.textContent = "bits/line";
+
+  legend.appendChild(labelLeft);
+  legend.appendChild(bar);
+  legend.appendChild(labelRight);
+  legend.appendChild(unit);
+  state.container.appendChild(legend);
+}
+
+// ===// Phase 8: Remove density legend
+function hideDensityLegend() {
+  if (!state.container) return;
+  var existing = state.container.querySelector(".density-legend");
+  if (existing) existing.remove();
 }

@@ -11,6 +11,7 @@
 use leptos::prelude::*;
 use crate::client::store::{
     GraphViewMode, GraphViewModeSignal, MathlibVisibleSignal, CriticalPathVisibleSignal,
+    DensityOverlaySignal, DensityBadgesSignal,
 };
 
 /// Inactive toggle button style (Phase 4 toolbar).
@@ -29,6 +30,8 @@ pub fn GraphToolbar() -> impl IntoView {
     let view_mode = expect_context::<GraphViewModeSignal>().0;
     let mathlib_visible = expect_context::<MathlibVisibleSignal>().0;
     let critical_path = expect_context::<CriticalPathVisibleSignal>().0;
+    let density_overlay = expect_context::<DensityOverlaySignal>().0;
+    let density_badges = expect_context::<DensityBadgesSignal>().0;
 
     // Live region text for screen reader announcements
     let announcement = RwSignal::new(String::new());
@@ -63,6 +66,24 @@ pub fn GraphToolbar() -> impl IntoView {
         } else {
             announcement.set("Critical path hidden".to_string());
         }
+    };
+
+    // Density overlay toggle handler (Phase 8, D-07)
+    let toggle_density = move |_| {
+        let current = density_overlay.get_untracked();
+        density_overlay.set(!current);
+        if current {
+            // Turning off overlay also hides badges
+            density_badges.set(false);
+        }
+        announcement.set(if !current { "Density overlay enabled".to_string() } else { "Density overlay disabled".to_string() });
+    };
+
+    // Density badges sub-toggle handler (Phase 8, D-07)
+    let toggle_density_badges = move |_| {
+        let current = density_badges.get_untracked();
+        density_badges.set(!current);
+        announcement.set(if !current { "Density badges visible".to_string() } else { "Density badges hidden".to_string() });
     };
 
     view! {
@@ -111,8 +132,34 @@ pub fn GraphToolbar() -> impl IntoView {
                 "Critical Path"
             </button>
 
+            // Density overlay toggle (Phase 8, D-07)
+            <button
+                class=move || if density_overlay.get() { BTN_ACTIVE } else { BTN_INACTIVE }
+                on:click=toggle_density
+                aria-pressed=move || if density_overlay.get() { "true" } else { "false" }
+                title="Toggle Kolmogorov density overlay (D)"
+            >
+                "Density"
+            </button>
+
+            // Sub-toggle: numeric badges, only visible when density overlay active
+            {move || density_overlay.get().then(|| view! {
+                <button
+                    class=move || if density_badges.get() {
+                        "px-2 py-0.5 rounded-sm text-[11px] font-semibold border border-accent-cyan bg-space-light text-text-bright cursor-pointer"
+                    } else {
+                        "px-2 py-0.5 rounded-sm text-[11px] font-semibold border border-border-dim bg-space-dark text-text-muted cursor-pointer transition-colors duration-150"
+                    }
+                    on:click=toggle_density_badges
+                    aria-pressed=move || if density_badges.get() { "true" } else { "false" }
+                    title="Toggle numeric density badges"
+                >
+                    "123"
+                </button>
+            })}
+
             // Right-aligned shortcut hint
-            <span class="ml-auto text-[11px] text-text-dim">"? shortcuts: V M P"</span>
+            <span class="ml-auto text-[11px] text-text-dim">"? shortcuts: V M P D"</span>
         </div>
     }
 }

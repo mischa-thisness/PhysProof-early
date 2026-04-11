@@ -375,6 +375,19 @@ fn RightPanelContent() -> impl IntoView {
                     Some(SelectedItem::GraphNode(ref name)) => {
                         view! { <GraphNodeDetail name=name.clone() /> }.into_any()
                     }
+                    Some(SelectedItem::Experiment(_)) => {
+                        // Phase 8: experiment detail -- rendered in GraphNodeDetail
+                        view! {
+                            <div class="flex flex-col h-full">
+                                <div class="p-4">
+                                    <h2 class="text-[16px] font-semibold text-text-bright leading-tight">"Experimental Data"</h2>
+                                </div>
+                                <div class="flex-1 flex items-center justify-center p-4">
+                                    <p class="text-text-muted text-[13px] font-normal leading-normal">"Select an experiment to view details"</p>
+                                </div>
+                            </div>
+                        }.into_any()
+                    }
                     None => {
                         view! {
                             <div class="flex flex-col h-full">

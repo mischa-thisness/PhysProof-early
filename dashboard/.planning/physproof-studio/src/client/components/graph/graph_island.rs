@@ -12,6 +12,7 @@ use wasm_bindgen::prelude::*;
 use web_sys::HtmlDivElement;
 use crate::client::store::{
     SelectedItem, MathlibVisibleSignal, CriticalPathVisibleSignal, ContagionHighlightSignal,
+    DensityOverlaySignal, DensityBadgesSignal,
 };
 use crate::data::graph_data::DependencyGraph;
 
@@ -59,6 +60,13 @@ extern "C" {
 
     #[wasm_bindgen(js_name = setMathlib)]
     pub fn set_mathlib(visible: bool);
+
+    // Phase 8: density overlay interop functions
+    #[wasm_bindgen(js_name = setDensityOverlay)]
+    pub fn set_density_overlay(active: bool);
+
+    #[wasm_bindgen(js_name = setDensityBadges)]
+    pub fn set_density_badges(visible: bool);
 }
 
 /// JS Island component wrapping the d3-dag graph renderer.
@@ -164,6 +172,24 @@ pub fn GraphIsland(
                 Some(name) => highlight_contagion(&name),
                 None => highlight_contagion(""), // empty string = clear
             }
+        }
+    });
+
+    // Phase 8: sync density overlay signals to JS engine
+    let density_overlay = expect_context::<DensityOverlaySignal>().0;
+    let density_badges = expect_context::<DensityBadgesSignal>().0;
+
+    Effect::new(move |_| {
+        let active = density_overlay.get();
+        if initialized.get_untracked() {
+            set_density_overlay(active);
+        }
+    });
+
+    Effect::new(move |_| {
+        let visible = density_badges.get();
+        if initialized.get_untracked() {
+            set_density_badges(visible);
         }
     });
 
