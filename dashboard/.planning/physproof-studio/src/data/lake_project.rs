@@ -174,15 +174,17 @@ pub fn parse_lakefile_toml(content: &str) -> Result<LakeProject, DataError> {
 /// Dynamic config (`meta if`, `run_io`) will not be captured.
 #[cfg(feature = "server")]
 pub fn parse_lakefile_lean(content: &str) -> Result<LakeProject, DataError> {
-    let pkg_re = Regex::new(r#"(?m)^package\s+[«]?(\w+)[»]?"#).unwrap();
-    let lib_re = Regex::new(r#"(?m)^(?:@\[.*\]\s*)?lean_lib\s+[«]?(\w+)[»]?"#).unwrap();
+    // WR-05: Support guillemet-wrapped names (e.g. «My-Package») by alternating
+    // between a guillemet-wrapped capture and a plain \w+ capture.
+    let pkg_re = Regex::new(r#"(?m)^package\s+(?:«([^»]+)»|(\w+))"#).unwrap();
+    let lib_re = Regex::new(r#"(?m)^(?:@\[.*\]\s*)?lean_lib\s+(?:«([^»]+)»|(\w+))"#).unwrap();
     let req_re = Regex::new(
         r#"(?m)^require\s+(\w+)\s+from\s+git\s+"([^"]+)"(?:\s+@\s+"([^"]+)")?"#
     ).unwrap();
     let src_re = Regex::new(r#"(?m)srcDir\s*:=\s*"([^"]+)""#).unwrap();
 
     let name = pkg_re.captures(content)
-        .and_then(|cap| cap.get(1))
+        .and_then(|cap| cap.get(1).or_else(|| cap.get(2)))
         .map(|m| m.as_str().to_string())
         .ok_or_else(|| DataError::Format("No package declaration found in lakefile.lean".into()))?;
 
@@ -193,7 +195,9 @@ pub fn parse_lakefile_lean(content: &str) -> Result<LakeProject, DataError> {
 
     let lean_libs: Vec<LeanLib> = lib_re.captures_iter(content)
         .map(|cap| {
-            let lib_name = cap[1].to_string();
+            let lib_name = cap.get(1).or_else(|| cap.get(2))
+                .map(|m| m.as_str().to_string())
+                .unwrap_or_default();
             LeanLib {
                 roots: vec![lib_name.clone()],
                 name: lib_name,
