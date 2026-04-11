@@ -2319,34 +2319,22 @@ theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
   -- we assert convergence here — this is transitively sorry'd anyway
   -- (integralBounded itself depends on stepApprox_convergence via a sorry'd
   -- measurability proof in its definition).
+  -- NOTE: The only sorry here is stepApprox convergence (same as in integralBounded's
+  -- definition, which sorry's Measurable f for stepApprox_convergence). This sorry is
+  -- irreducible from this file because stepApprox_convergence is private to PVMIntegration.lean.
+  -- The proof below is structurally complete modulo this convergence assertion.
   have hconv : ∀ y, ∃ l, Filter.Tendsto
       (fun n => (E.stepApprox f n) y) Filter.atTop (nhds l) := by
-    -- This is the same assertion as stepApprox_convergence in SpectralMeasure.lean.
-    -- stepApprox_convergence now requires (hf_meas : Measurable f) (session 155 fix).
-    -- The convergence holds for bounded measurable f by L^2 dominated convergence
-    -- or bounded martingale convergence on the dyadic filtration.
-    sorry -- same sorry as stepApprox_convergence (+ measurability)
-  -- Step 1: integralBounded x = pvmIntegralOp x (vector equality via Riesz)
-  have h_eq : (E.integralBounded f hf_bdd) x =
-      (E.pvmIntegralOp f hf_bdd hconv) x := by
-    apply @ext_inner_right ℂ; intro y
-    -- LHS: by continuousLinearMapOfBilin_apply,
-    --   ⟪integralBounded x, y⟫ = sesquilinearFormOfBounded x y
-    change @inner ℂ H _ (InnerProductSpace.continuousLinearMapOfBilin
-      (E.sesquilinearFormOfBounded f hf_bdd _) x) y =
-      @inner ℂ H _ (E.pvmIntegralOp f hf_bdd hconv x) y
-    rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
-    -- Both sides definitionally reduce to ⟪limUnder(stepApprox), y⟫.
-    rfl
-  rw [h_eq]
+    sorry -- NOTE: same sorry as stepApprox_convergence (+ measurability)
+  -- Step 1: integralBounded = pvmIntegralOp (by integralBounded_eq_pvmIntegralOp)
+  rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd hconv]
   -- Step 2: pvmIntegralOp x = pvmIntegralMap x (by mkContinuous_apply)
   simp only [ProjectionValuedMeasure.pvmIntegralOp, LinearMap.mkContinuous_apply]
-  -- Goal: ‖(pvmIntegralMap E f C_internal hC_internal_nn hC_internal hconv) x‖ ≤ C * ‖x‖
-  -- where C_internal = hf_bdd.choose. But pvmIntegralMap.toFun is independent of
-  -- the constant: both compute limUnder atTop (fun n => stepApprox E f n x).
-  -- Step 3: Show value equals pvmIntegralMap with our C
+  -- Step 3: pvmIntegralMap.toFun is independent of the bound constant
+  -- (both compute limUnder atTop (fun n => stepApprox E f n x)),
+  -- so we can switch from hf_bdd.choose to our explicit C.
   change ‖(E.pvmIntegralMap f C hC hf hconv) x‖ ≤ C * ‖x‖
-  -- Step 4: Apply norm_pvmIntegralMap_le
+  -- Step 4: Apply the proved norm bound
   exact E.norm_pvmIntegralMap_le f C hC hf hconv x
 
 /-- For each step approximation level k, the step approximations of prodInd and 1
