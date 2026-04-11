@@ -19,22 +19,11 @@ mod server_main {
             env_logger::Env::default().default_filter_or("info"),
         );
 
-        // Read project directory from env var (default to current dir)
-        let project_dir = std::env::var("PHYSPROOF_PROJECT_DIR")
-            .map(PathBuf::from)
-            .unwrap_or_else(|_| {
-                let cwd = std::env::current_dir().expect("Failed to get current directory");
-                log::info!(
-                    "PHYSPROOF_PROJECT_DIR not set, using current directory: {}",
-                    cwd.display()
-                );
-                cwd
-            });
-
-        log::info!("PhysProof Studio starting with project dir: {}", project_dir.display());
-
-        // Parse initial data from all 4 DB files
-        let project_data = Arc::new(RwLock::new(api::load_project_data(&project_dir)));
+        // Per D-02: Read project directory from env var.
+        // If not set, server starts with no project -- welcome screen handles onboarding.
+        let project_dir_opt = std::env::var("PHYSPROOF_PROJECT_DIR")
+            .ok()
+            .map(PathBuf::from);
 
         // Initialize WebSocket broadcaster
         let broadcaster = ws::init_broadcaster();
@@ -42,21 +31,72 @@ mod server_main {
         // Create mpsc channel for watcher events
         let (watcher_tx, watcher_rx) = tokio::sync::mpsc::channel(256);
 
-        // Spawn file watcher in background
-        let watcher_dir = project_dir.clone();
-        let _watcher_handle = tokio::spawn(async move {
-            match watcher::start_file_watcher(watcher_dir, watcher_tx).await {
-                Ok(_debouncer) => {
-                    log::info!("File watcher started");
-                    // Keep the debouncer alive by holding it in this task
-                    // It will be dropped when the server shuts down
-                    tokio::signal::ctrl_c().await.ok();
+        // If a project dir is configured, load data and start watcher.
+        // Otherwise, start with empty data (welcome screen will handle onboarding).
+        let (project_data, project_dir, lake_project, feature_tier, generic_sorrys) = if let Some(ref dir) = project_dir_opt {
+            log::info!("PhysProof Studio starting with project dir: {}", dir.display());
+
+            let data = Arc::new(RwLock::new(api::load_project_data(dir)));
+
+            // Spawn file watcher in background
+            let watcher_dir = dir.clone();
+            let watcher_tx_clone = watcher_tx.clone();
+            let _watcher_handle = tokio::spawn(async move {
+                match watcher::start_file_watcher(watcher_dir, watcher_tx_clone).await {
+                    Ok(_debouncer) => {
+                        log::info!("File watcher started");
+                        tokio::signal::ctrl_c().await.ok();
+                    }
+                    Err(e) => {
+                        log::error!("Failed to start file watcher: {}", e);
+                    }
                 }
-                Err(e) => {
-                    log::error!("Failed to start file watcher: {}", e);
+            });
+
+            // Discover lake project and feature tier
+            let (lp, ft, gs) = {
+                use physproof_studio::data::lake_project::{discover_lake_project, detect_feature_tier};
+                use physproof_studio::data::generic_sorry::scan_project_sorrys;
+
+                match discover_lake_project(dir) {
+                    Ok(lp) => {
+                        let tier = detect_feature_tier(dir);
+                        let gs = if tier.level <= 1 {
+                            scan_project_sorrys(dir, &lp)
+                        } else {
+                            vec![]
+                        };
+                        log::info!("Discovered lake project: {} (tier {})", lp.name, tier.level);
+                        (Some(lp), Some(tier), gs)
+                    }
+                    Err(e) => {
+                        log::warn!("No lake project found at startup: {}", e);
+                        (None, None, vec![])
+                    }
                 }
-            }
-        });
+            };
+
+            (data, dir.clone(), lp, ft, gs)
+        } else {
+            log::info!("PhysProof Studio starting without project -- welcome screen will show");
+
+            // Empty project data -- server starts in no-project mode
+            let empty_data = physproof_studio::server::api::ProjectData {
+                sorry: None,
+                contagion: None,
+                audit: None,
+                metrics: None,
+                experimental: None,
+                narratives: None,
+                density: None,
+                files_parsed: 0,
+                last_updated: String::new(),
+            };
+            let data = Arc::new(RwLock::new(empty_data));
+            let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+
+            (data, cwd, None, None, vec![])
+        };
 
         // Spawn update loop (watcher events -> re-parse -> broadcast)
         let update_data = project_data.clone();
@@ -65,29 +105,6 @@ mod server_main {
         tokio::spawn(async move {
             ws::run_update_loop(watcher_rx, update_data, update_broadcaster, update_dir).await;
         });
-
-        // Discover lake project and feature tier on startup
-        let (lake_project, feature_tier, generic_sorrys) = {
-            use physproof_studio::data::lake_project::{discover_lake_project, detect_feature_tier};
-            use physproof_studio::data::generic_sorry::scan_project_sorrys;
-
-            match discover_lake_project(&project_dir) {
-                Ok(lp) => {
-                    let tier = detect_feature_tier(&project_dir);
-                    let gs = if tier.level <= 1 {
-                        scan_project_sorrys(&project_dir, &lp)
-                    } else {
-                        vec![]
-                    };
-                    log::info!("Discovered lake project: {} (tier {})", lp.name, tier.level);
-                    (Some(lp), Some(tier), gs)
-                }
-                Err(e) => {
-                    log::warn!("No lake project found at startup: {}", e);
-                    (None, None, vec![])
-                }
-            }
-        };
 
         // Build application state
         let state = AppState {

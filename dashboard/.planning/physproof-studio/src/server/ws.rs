@@ -133,6 +133,19 @@ pub enum WsMessage {
     DensityUpdate {
         data: DensityMetrics,
     },
+    /// Project changed notification (Phase 9: project switching).
+    /// Per T-09-11: only broadcasts project name and tier level, not full filesystem path.
+    #[serde(rename = "project_changed")]
+    ProjectChanged {
+        name: String,
+        path: String,
+        tier: u8,
+    },
+    /// Demo clone progress update (Phase 9: demo onboarding).
+    #[serde(rename = "demo_progress")]
+    DemoProgress {
+        message: String,
+    },
 }
 
 /// Manages WebSocket client connections for broadcasting updates.
@@ -373,6 +386,38 @@ pub async fn broadcast_density_update(
     data: &DensityMetrics,
 ) {
     let msg = WsMessage::DensityUpdate { data: data.clone() };
+    if let Ok(json) = serde_json::to_string(&msg) {
+        broadcaster.broadcast(&json).await;
+    }
+}
+
+/// Broadcast a project changed notification to all connected WebSocket clients.
+///
+/// Per T-09-11: only broadcasts project name and tier, not full filesystem path.
+pub async fn broadcast_project_changed(
+    broadcaster: &WsBroadcaster,
+    name: &str,
+    path: &str,
+    tier: u8,
+) {
+    let msg = WsMessage::ProjectChanged {
+        name: name.to_string(),
+        path: path.to_string(),
+        tier,
+    };
+    if let Ok(json) = serde_json::to_string(&msg) {
+        broadcaster.broadcast(&json).await;
+    }
+}
+
+/// Broadcast a demo clone progress message to all connected WebSocket clients.
+pub async fn broadcast_demo_progress(
+    broadcaster: &WsBroadcaster,
+    message: &str,
+) {
+    let msg = WsMessage::DemoProgress {
+        message: message.to_string(),
+    };
     if let Ok(json) = serde_json::to_string(&msg) {
         broadcaster.broadcast(&json).await;
     }

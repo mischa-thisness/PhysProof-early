@@ -95,6 +95,7 @@ pub fn api_router() -> Router<AppState> {
         .route("/api/narratives", get(get_narratives))
         .route("/api/density", get(get_density))
         .route("/api/project/open", post(project_manager::open_project))
+        .route("/api/project/demo", post(project_manager::clone_demo_project))
         .route("/api/project/info", get(project_manager::project_info))
         .route("/api/project/tier", get(project_manager::project_tier))
 }
