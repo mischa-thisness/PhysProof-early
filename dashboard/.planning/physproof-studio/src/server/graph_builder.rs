@@ -436,6 +436,8 @@ pub fn build_dependency_graph(
                 mathlib_module: None,
                 contagion_source: None,
                 contagion_downstream_count: None,
+                density_bpl: None,
+                experimental_entries: vec![],
             });
         }
     }
@@ -476,6 +478,8 @@ pub fn build_dependency_graph(
             mathlib_module: Some(mathlib_module.clone()),
             contagion_source: None,
             contagion_downstream_count: None,
+            density_bpl: None,
+            experimental_entries: vec![],
         });
     }
 
@@ -667,6 +671,7 @@ mod tests {
                 dependent_count: 0, tags: vec![],
                 is_mathlib: false, mathlib_module: None,
                 contagion_source: None, contagion_downstream_count: None,
+                density_bpl: None, experimental_entries: vec![],
             },
             GraphNode {
                 name: "B".into(), file: "".into(), kind: "def".into(),
@@ -674,6 +679,7 @@ mod tests {
                 dependent_count: 0, tags: vec![],
                 is_mathlib: false, mathlib_module: None,
                 contagion_source: None, contagion_downstream_count: None,
+                density_bpl: None, experimental_entries: vec![],
             },
             GraphNode {
                 name: "CmassGap".into(), file: "".into(), kind: "theorem".into(),
@@ -681,6 +687,7 @@ mod tests {
                 dependent_count: 0, tags: vec![],
                 is_mathlib: false, mathlib_module: None,
                 contagion_source: None, contagion_downstream_count: None,
+                density_bpl: None, experimental_entries: vec![],
             },
         ];
         // Edges: CmassGap depends on B, B depends on A
@@ -702,6 +709,7 @@ mod tests {
                 dependent_count: 0, tags: vec![],
                 is_mathlib: false, mathlib_module: None,
                 contagion_source: None, contagion_downstream_count: None,
+                density_bpl: None, experimental_entries: vec![],
             },
         ];
         let edges = vec![];
@@ -719,6 +727,7 @@ mod tests {
                 dependent_count: 0, tags: vec![],
                 is_mathlib: false, mathlib_module: None,
                 contagion_source: None, contagion_downstream_count: None,
+                density_bpl: None, experimental_entries: vec![],
             },
             GraphNode {
                 name: "TargetMassGap".into(), file: "".into(), kind: "theorem".into(),
@@ -726,6 +735,7 @@ mod tests {
                 dependent_count: 0, tags: vec![],
                 is_mathlib: false, mathlib_module: None,
                 contagion_source: None, contagion_downstream_count: None,
+                density_bpl: None, experimental_entries: vec![],
             },
         ];
         let edges = vec![]; // No edges -> disconnected
@@ -834,6 +844,8 @@ mod tests {
             mathlib_module: None,
             contagion_source: None,
             contagion_downstream_count: None,
+            density_bpl: None,
+            experimental_entries: vec![],
         }
     }
 
@@ -853,6 +865,8 @@ mod tests {
             mathlib_module: Some("Mathlib.Analysis.NormedSpace".into()),
             contagion_source: None,
             contagion_downstream_count: None,
+            density_bpl: None,
+            experimental_entries: vec![],
         };
         assert!(node.is_mathlib);
         assert_eq!(node.kind, "mathlib");

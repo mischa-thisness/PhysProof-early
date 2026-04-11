@@ -186,7 +186,7 @@ fn title_from_path(file_path: &str) -> String {
 /// NARRATIVE blocks are skipped.
 ///
 /// Per T-08-04: path validation ensures all scanned files are within project_dir.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(feature = "server")]
 pub fn parse_narratives(project_dir: &Path) -> Result<Vec<NarrativeDocument>, DataError> {
     let pattern = format!("{}/**/*.lean", project_dir.display());
     let mut documents = Vec::new();

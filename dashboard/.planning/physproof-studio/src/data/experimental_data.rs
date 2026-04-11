@@ -198,7 +198,7 @@ fn build_entry(
 /// into an `ExperimentalData` result.
 ///
 /// Per T-08-04: path validation ensures all scanned files are within project_dir.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(feature = "server")]
 pub fn parse_experimental_data(project_dir: &Path) -> Result<ExperimentalData, DataError> {
     let pattern = format!("{}/**/*.lean", project_dir.display());
     let mut entries = Vec::new();
