@@ -50,11 +50,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PHYS-01**: User sees an experimental data panel linking theorems to real physics measurements (PDG particle masses, CODATA constants, LHC cross-sections) with PASS/FAIL verification badges
 - [x] **PHYS-02**: Experimental data includes citation/source tracking (DOI, arXiv links) and measurement uncertainty bars
 - [x] **PHYS-03**: User can browse literate proof documents rendered from NARRATIVE blocks in Lean source, with KaTeX math, embedded goal states, and citation links
-<<<<<<< HEAD
 - [x] **PHYS-04**: User sees Kolmogorov density metrics (bits-per-declaration after compression) displayed as badges on graph nodes
-=======
-- [ ] **PHYS-04**: User sees Kolmogorov density metrics (bits-per-declaration after compression) displayed as badges on graph nodes
->>>>>>> worktree-agent-ac29550f
 
 ### Infrastructure
 
@@ -142,11 +138,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PHYS-01 | Phase 8 | Complete |
 | PHYS-02 | Phase 8 | Complete |
 | PHYS-03 | Phase 8 | Complete |
-<<<<<<< HEAD
 | PHYS-04 | Phase 8 | Complete |
-=======
-| PHYS-04 | Phase 8 | Pending |
->>>>>>> worktree-agent-ac29550f
 | INFRA-01 | Phase 1 | Pending |
 | INFRA-02 | Phase 9 | Pending |
 | INFRA-03 | Phase 1 | Pending |
