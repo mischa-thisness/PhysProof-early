@@ -5,7 +5,7 @@ edition = "2024"
 
 [features]
 default = []
-server = ["dep:axum", "dep:tokio", "dep:rusqlite", "dep:notify", "dep:notify-debouncer-full", "dep:tower-http", "dep:tokio-tungstenite", "dep:glob", "dep:env_logger", "dep:reqwest", "dep:uuid", "dep:urlencoding", "dep:tokio-stream"]
+server = ["dep:axum", "dep:tokio", "dep:rusqlite", "dep:notify", "dep:notify-debouncer-full", "dep:tower-http", "dep:tokio-tungstenite", "dep:glob", "dep:env_logger", "dep:reqwest", "dep:uuid", "dep:urlencoding", "dep:tokio-stream", "dep:flate2"]
 client = ["dep:leptos", "dep:leptos_router", "dep:reactive_stores", "dep:wasm-bindgen", "dep:web-sys", "dep:console_error_panic_hook", "dep:console_log", "dep:wasm-bindgen-futures", "dep:js-sys", "dep:ansi-to-html"]
 
 [dependencies]
@@ -29,6 +29,7 @@ reqwest = { version = "0.12", features = ["json", "stream"], optional = true }
 uuid = { version = "1", features = ["v4"], optional = true }
 urlencoding = { version = "2", optional = true }
 tokio-stream = { version = "0.1", optional = true }
+flate2 = { version = "1.1", optional = true }
 
 # Client-only
 leptos = { version = "0.8", features = ["csr"], optional = true }

@@ -19,11 +19,15 @@ use crate::client::store::{
     BuildStatus, ConnectionStatus, EditorLspStatus, LspStatus,
     AgentStatusSignal, ChatMessagesSignal, AgentSessionId,
     AgentToolName, AgentFileLocked,
+    ExperimentalDataSignal, NarrativeDocumentsSignal, DensityMetricsSignal,
 };
 use crate::data::agent_types::{AgentStatus, ChatMessage, ChatRole};
 use crate::data::audit_db::AuditDb;
 use crate::data::contagion_db::{ContagionDb, ContagionStats};
+use crate::data::experimental_data::ExperimentalData;
 use crate::data::graph_data::DependencyGraph;
+use crate::data::kolmogorov_density::DensityMetrics;
+use crate::data::narrative::NarrativeDocument;
 use crate::data::proof_metrics_db::ProofMetrics;
 use crate::data::sorry_db::{SorryDb, SorryStats};
 
@@ -104,6 +108,21 @@ pub enum WsMessage {
         locked: bool,
         session_id: String,
     },
+    /// Experimental data update (Phase 8: parsed @experiment blocks).
+    #[serde(rename = "experimental_update")]
+    ExperimentalUpdate {
+        data: ExperimentalData,
+    },
+    /// Narrative documents update (Phase 8: parsed NARRATIVE/REFERENCES blocks).
+    #[serde(rename = "narrative_update")]
+    NarrativeUpdate {
+        data: Vec<NarrativeDocument>,
+    },
+    /// Kolmogorov density metrics update (Phase 8: gzip compression per-file).
+    #[serde(rename = "density_update")]
+    DensityUpdate {
+        data: DensityMetrics,
+    },
 }
 
 /// Full project data payload. Now carries full DB structs, not just stats.
@@ -116,6 +135,9 @@ pub struct ProjectDataMessage {
     pub contagion: Option<ContagionDb>,
     pub audit: Option<AuditDb>,
     pub metrics: Option<ProofMetrics>,
+    pub experimental: Option<ExperimentalData>,
+    pub narratives: Option<Vec<NarrativeDocument>>,
+    pub density: Option<DensityMetrics>,
     pub files_parsed: u32,
     pub last_updated: String,
 }
@@ -171,6 +193,11 @@ fn connect_with_retry(retry_count: u32) {
     let agent_session_signal = expect_context::<AgentSessionId>().0;
     let agent_tool_name_signal = expect_context::<AgentToolName>().0;
     let agent_file_locked_signal = expect_context::<AgentFileLocked>().0;
+
+    // Phase 8: Experimental data, narrative, and density signals
+    let experimental_signal = expect_context::<ExperimentalDataSignal>().0;
+    let narratives_signal = expect_context::<NarrativeDocumentsSignal>().0;
+    let density_signal = expect_context::<DensityMetricsSignal>().0;
 
     // Determine WebSocket URL from current page location
     let ws_url = {
@@ -229,6 +256,9 @@ fn connect_with_retry(retry_count: u32) {
                             contagion_db_signal,
                             audit_db_signal,
                             metrics_signal,
+                            experimental_signal,
+                            narratives_signal,
+                            density_signal,
                         );
                     }
                     Ok(WsMessage::BuildLine { line, .. }) => {
@@ -421,6 +451,18 @@ fn connect_with_retry(retry_count: u32) {
                             agent_file_locked_signal.set(None);
                         }
                     }
+                    Ok(WsMessage::ExperimentalUpdate { data }) => {
+                        log::debug!("Received experimental update: {} entries", data.total_count);
+                        experimental_signal.set(Some(data));
+                    }
+                    Ok(WsMessage::NarrativeUpdate { data }) => {
+                        log::debug!("Received narrative update: {} documents", data.len());
+                        narratives_signal.set(Some(data));
+                    }
+                    Ok(WsMessage::DensityUpdate { data }) => {
+                        log::debug!("Received density update: {} files", data.files.len());
+                        density_signal.set(Some(data));
+                    }
                     Err(e) => {
                         log::warn!("Failed to parse WebSocket message: {}", e);
                     }
@@ -472,12 +514,20 @@ fn apply_data_update(
     contagion_db_signal: RwSignal<Option<ContagionDb>>,
     audit_db_signal: RwSignal<Option<AuditDb>>,
     metrics_signal: RwSignal<Option<ProofMetrics>>,
+    experimental_signal: RwSignal<Option<ExperimentalData>>,
+    narratives_signal: RwSignal<Option<Vec<NarrativeDocument>>>,
+    density_signal: RwSignal<Option<DensityMetrics>>,
 ) {
     // Update full DB signals (Phase 2 dashboard)
     sorry_db_signal.set(data.sorry.clone());
     contagion_db_signal.set(data.contagion.clone());
     audit_db_signal.set(data.audit.clone());
     metrics_signal.set(data.metrics.clone());
+
+    // Phase 8: Update experimental, narrative, and density signals
+    experimental_signal.set(data.experimental.clone());
+    narratives_signal.set(data.narratives.clone());
+    density_signal.set(data.density.clone());
 
     // Update legacy stats signals (backward compat with status bar)
     if let Some(ref sorry_db) = data.sorry {
@@ -538,6 +588,11 @@ pub fn fetch_initial_data() {
     let audit_db_signal = expect_context::<RwSignal<Option<AuditDb>>>();
     let metrics_signal = expect_context::<RwSignal<Option<ProofMetrics>>>();
 
+    // Phase 8 signals
+    let experimental_signal = expect_context::<ExperimentalDataSignal>().0;
+    let narratives_signal = expect_context::<NarrativeDocumentsSignal>().0;
+    let density_signal = expect_context::<DensityMetricsSignal>().0;
+
     wasm_bindgen_futures::spawn_local(async move {
         match fetch_project_data().await {
             Ok(data) => {
@@ -552,6 +607,9 @@ pub fn fetch_initial_data() {
                     contagion_db_signal,
                     audit_db_signal,
                     metrics_signal,
+                    experimental_signal,
+                    narratives_signal,
+                    density_signal,
                 );
             }
             Err(e) => {

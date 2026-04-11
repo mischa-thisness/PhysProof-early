@@ -20,7 +20,10 @@ use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::{mpsc, RwLock};
 
+use crate::data::experimental_data::ExperimentalData;
 use crate::data::graph_data::DependencyGraph;
+use crate::data::kolmogorov_density::DensityMetrics;
+use crate::data::narrative::NarrativeDocument;
 use crate::server::api::{AppState, ProjectData};
 use crate::server::graph_builder;
 use crate::server::watcher::FileChangeEvent;
@@ -114,6 +117,21 @@ pub enum WsMessage {
         file: String,
         locked: bool,
         session_id: String,
+    },
+    /// Experimental data update (Phase 8: parsed @experiment blocks from .lean files).
+    #[serde(rename = "experimental_update")]
+    ExperimentalUpdate {
+        data: ExperimentalData,
+    },
+    /// Narrative documents update (Phase 8: parsed NARRATIVE/REFERENCES blocks).
+    #[serde(rename = "narrative_update")]
+    NarrativeUpdate {
+        data: Vec<NarrativeDocument>,
+    },
+    /// Kolmogorov density metrics update (Phase 8: gzip compression per-file).
+    #[serde(rename = "density_update")]
+    DensityUpdate {
+        data: DensityMetrics,
     },
 }
 
@@ -327,6 +345,39 @@ pub async fn broadcast_graph_update(
     }
 }
 
+/// Broadcast updated experimental data to all connected WebSocket clients.
+pub async fn broadcast_experimental_update(
+    broadcaster: &WsBroadcaster,
+    data: &ExperimentalData,
+) {
+    let msg = WsMessage::ExperimentalUpdate { data: data.clone() };
+    if let Ok(json) = serde_json::to_string(&msg) {
+        broadcaster.broadcast(&json).await;
+    }
+}
+
+/// Broadcast updated narrative documents to all connected WebSocket clients.
+pub async fn broadcast_narrative_update(
+    broadcaster: &WsBroadcaster,
+    data: &[NarrativeDocument],
+) {
+    let msg = WsMessage::NarrativeUpdate { data: data.to_vec() };
+    if let Ok(json) = serde_json::to_string(&msg) {
+        broadcaster.broadcast(&json).await;
+    }
+}
+
+/// Broadcast updated Kolmogorov density metrics to all connected WebSocket clients.
+pub async fn broadcast_density_update(
+    broadcaster: &WsBroadcaster,
+    data: &DensityMetrics,
+) {
+    let msg = WsMessage::DensityUpdate { data: data.clone() };
+    if let Ok(json) = serde_json::to_string(&msg) {
+        broadcaster.broadcast(&json).await;
+    }
+}
+
 /// Build the dependency graph from the current project state.
 ///
 /// Helper shared by the file-change handlers. Reads sorry-db and contagion-db
@@ -499,8 +550,9 @@ pub async fn run_update_loop(
             }
             FileChangeEvent::LeanFileChanged(path) => {
                 // D-19: Rebuild graph on .lean file changes (structural updates)
+                // Phase 8: Also broadcast experimental, narrative, and density updates
                 log::info!(
-                    "Lean file changed -- rebuilding graph: {}",
+                    "Lean file changed -- rebuilding graph + Phase 8 data: {}",
                     path
                 );
                 let now = Instant::now();
@@ -508,6 +560,16 @@ pub async fn run_update_loop(
                     let data = project_data.read().await;
                     let graph = rebuild_graph(&project_dir, &data);
                     broadcast_graph_update(&broadcaster, &graph).await;
+                    // Phase 8: Broadcast cached experimental/narrative/density data
+                    if let Some(ref exp) = data.experimental {
+                        broadcast_experimental_update(&broadcaster, exp).await;
+                    }
+                    if let Some(ref narr) = data.narratives {
+                        broadcast_narrative_update(&broadcaster, narr).await;
+                    }
+                    if let Some(ref dens) = data.density {
+                        broadcast_density_update(&broadcaster, dens).await;
+                    }
                     last_broadcast = now;
                     pending_graph_rebuild = false;
                 } else {

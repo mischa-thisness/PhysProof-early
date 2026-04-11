@@ -6,6 +6,9 @@ pub mod proof_metrics_db;
 pub mod graph_data;
 pub mod journal;
 pub mod schema;
+pub mod experimental_data;
+pub mod narrative;
+pub mod kolmogorov_density;
 
 /// Location of a build error/warning, parsed from lake build output.
 ///

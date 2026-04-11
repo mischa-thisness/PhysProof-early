@@ -13,6 +13,9 @@ use tokio::sync::RwLock;
 
 use crate::data::audit_db::{parse_audit_db, AuditDb};
 use crate::data::contagion_db::{parse_contagion_db, ContagionDb};
+use crate::data::experimental_data::{parse_experimental_data, ExperimentalData};
+use crate::data::kolmogorov_density::{compute_density_metrics, DensityMetrics};
+use crate::data::narrative::{parse_narratives, NarrativeDocument};
 use crate::data::proof_metrics_db::{parse_proof_metrics, ProofMetrics};
 use crate::data::sorry_db::{parse_sorry_db, SorryDb};
 use crate::server::graph_builder;
@@ -27,12 +30,15 @@ pub struct ProjectData {
     pub contagion: Option<ContagionDb>,
     pub audit: Option<AuditDb>,
     pub metrics: Option<ProofMetrics>,
+    pub experimental: Option<ExperimentalData>,
+    pub narratives: Option<Vec<NarrativeDocument>>,
+    pub density: Option<DensityMetrics>,
     pub files_parsed: u32,
     pub last_updated: String,
 }
 
 impl ProjectData {
-    /// Count how many DB files were successfully parsed.
+    /// Count how many data sources were successfully parsed.
     pub fn count_parsed(&self) -> u32 {
         let mut count = 0u32;
         if self.sorry.is_some() {
@@ -45,6 +51,15 @@ impl ProjectData {
             count += 1;
         }
         if self.metrics.is_some() {
+            count += 1;
+        }
+        if self.experimental.is_some() {
+            count += 1;
+        }
+        if self.narratives.is_some() {
+            count += 1;
+        }
+        if self.density.is_some() {
             count += 1;
         }
         count
@@ -67,6 +82,9 @@ pub fn api_router() -> Router<AppState> {
         .route("/api/health", get(health))
         .route("/api/graph", get(get_graph))
         .route("/api/build", post(trigger_build))
+        .route("/api/experimental", get(get_experimental))
+        .route("/api/narratives", get(get_narratives))
+        .route("/api/density", get(get_density))
 }
 
 /// GET /api/data -- returns all parsed project data as JSON.
@@ -82,6 +100,24 @@ async fn health(State(state): State<AppState>) -> Json<serde_json::Value> {
         "status": "ok",
         "uptime_secs": uptime
     }))
+}
+
+/// GET /api/experimental -- returns parsed experimental data as JSON.
+async fn get_experimental(State(state): State<AppState>) -> Json<Option<ExperimentalData>> {
+    let data = state.project_data.read().await;
+    Json(data.experimental.clone())
+}
+
+/// GET /api/narratives -- returns parsed narrative documents as JSON.
+async fn get_narratives(State(state): State<AppState>) -> Json<Option<Vec<NarrativeDocument>>> {
+    let data = state.project_data.read().await;
+    Json(data.narratives.clone())
+}
+
+/// GET /api/density -- returns Kolmogorov density metrics as JSON.
+async fn get_density(State(state): State<AppState>) -> Json<Option<DensityMetrics>> {
+    let data = state.project_data.read().await;
+    Json(data.density.clone())
 }
 
 /// Maximum number of nodes allowed in a graph response (T-03-02: DoS protection).
@@ -212,18 +248,53 @@ pub fn load_project_data(project_dir: &Path) -> ProjectData {
     let audit = load_db(project_dir, ".audit-db", |p| parse_audit_db(p));
     let metrics = load_db(project_dir, ".proof-metrics-db", |p| parse_proof_metrics(p));
 
+    // Parse experimental data, narratives, and density from .lean files
+    let experimental = match parse_experimental_data(project_dir) {
+        Ok(d) => {
+            log::info!("Parsed {} experimental entries", d.total_count);
+            Some(d)
+        }
+        Err(e) => {
+            log::warn!("Failed to parse experimental data: {}", e);
+            None
+        }
+    };
+    let narratives = match parse_narratives(project_dir) {
+        Ok(d) => {
+            log::info!("Parsed {} narrative documents", d.len());
+            Some(d)
+        }
+        Err(e) => {
+            log::warn!("Failed to parse narratives: {}", e);
+            None
+        }
+    };
+    let density = match compute_density_metrics(project_dir) {
+        Ok(d) => {
+            log::info!("Computed density for {} files", d.files.len());
+            Some(d)
+        }
+        Err(e) => {
+            log::warn!("Failed to compute density metrics: {}", e);
+            None
+        }
+    };
+
     let mut data = ProjectData {
         sorry,
         contagion,
         audit,
         metrics,
+        experimental,
+        narratives,
+        density,
         files_parsed: 0,
         last_updated: chrono::Utc::now().to_rfc3339(),
     };
     data.files_parsed = data.count_parsed();
 
     log::info!(
-        "Initial data load: {}/4 DB files parsed from {}",
+        "Initial data load: {}/7 sources parsed from {}",
         data.files_parsed,
         project_dir.display()
     );

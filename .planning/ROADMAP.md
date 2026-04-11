@@ -155,7 +155,7 @@ Plans:
   4. User sees Kolmogorov density metrics (bits-per-declaration after compression) displayed as badges on dependency graph nodes
 **Plans**: 4 plans
 Plans:
-- [ ] 08-01-PLAN.md -- Server-side data layer: parsers (experimental, narrative, density), static JSON reference data, REST endpoints, WebSocket message types
+- [x] 08-01-PLAN.md -- Server-side data layer: parsers (experimental, narrative, density), static JSON reference data, REST endpoints, WebSocket message types
 - [ ] 08-02-PLAN.md -- Client-side store signals, WebSocket routing, ExperimentalPanel and NarrativeBrowser dashboard components
 - [ ] 08-03-PLAN.md -- Graph density overlay (color gradient + badges), graph detail panel extensions (experimental data + density sections)
 - [ ] 08-04-PLAN.md -- Vitest integration tests and human visual verification of all Phase 8 features

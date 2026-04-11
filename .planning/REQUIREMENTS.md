@@ -47,10 +47,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Physics & Experimental Data
 
-- [ ] **PHYS-01**: User sees an experimental data panel linking theorems to real physics measurements (PDG particle masses, CODATA constants, LHC cross-sections) with PASS/FAIL verification badges
-- [ ] **PHYS-02**: Experimental data includes citation/source tracking (DOI, arXiv links) and measurement uncertainty bars
-- [ ] **PHYS-03**: User can browse literate proof documents rendered from NARRATIVE blocks in Lean source, with KaTeX math, embedded goal states, and citation links
-- [ ] **PHYS-04**: User sees Kolmogorov density metrics (bits-per-declaration after compression) displayed as badges on graph nodes
+- [x] **PHYS-01**: User sees an experimental data panel linking theorems to real physics measurements (PDG particle masses, CODATA constants, LHC cross-sections) with PASS/FAIL verification badges
+- [x] **PHYS-02**: Experimental data includes citation/source tracking (DOI, arXiv links) and measurement uncertainty bars
+- [x] **PHYS-03**: User can browse literate proof documents rendered from NARRATIVE blocks in Lean source, with KaTeX math, embedded goal states, and citation links
+- [x] **PHYS-04**: User sees Kolmogorov density metrics (bits-per-declaration after compression) displayed as badges on graph nodes
 
 ### Infrastructure
 
@@ -135,10 +135,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AGENT-04 | Phase 7 | Pending |
 | AGENT-05 | Phase 7 | Pending |
 | AGENT-06 | Phase 7 | Pending |
-| PHYS-01 | Phase 8 | Pending |
-| PHYS-02 | Phase 8 | Pending |
-| PHYS-03 | Phase 8 | Pending |
-| PHYS-04 | Phase 8 | Pending |
+| PHYS-01 | Phase 8 | Complete |
+| PHYS-02 | Phase 8 | Complete |
+| PHYS-03 | Phase 8 | Complete |
+| PHYS-04 | Phase 8 | Complete |
 | INFRA-01 | Phase 1 | Pending |
 | INFRA-02 | Phase 9 | Pending |
 | INFRA-03 | Phase 1 | Pending |
