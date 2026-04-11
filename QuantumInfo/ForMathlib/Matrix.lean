@@ -687,22 +687,7 @@ theorem PosDef.kron {d₁ d₂ 𝕜 : Type*} [Fintype d₁] [DecidableEq d₁] [
     use (star hA.left.eigenvectorUnitary.val) ⊗ₖ (star hB.left.eigenvectorUnitary.val)
     simp [← Matrix.mul_kronecker_mul]
 
-theorem PosDef.submatrix {d₁ d₂ 𝕜 : Type*} [Fintype d₁] [DecidableEq d₁] [Fintype d₂] [DecidableEq d₂] [RCLike 𝕜]
-    {M : Matrix d₁ d₁ 𝕜} (hM : M.PosDef) {e : d₂ → d₁} (he : Function.Injective e) : (M.submatrix e e).PosDef := by
-  rw [Matrix.posDef_iff_dotProduct_mulVec] at hM ⊢
-  use hM.left.submatrix e
-  intro x hx
-  let y : d₁ → 𝕜 := fun i ↦ ∑ j ∈ { j | e j = i}, x j
-  have hy : y ≠ 0 := by
-    contrapose! hx
-    simp only [funext_iff] at hx ⊢
-    intro i
-    simpa [y, he.eq_iff, Finset.sum_eq_single_of_mem] using hx (e i)
-  convert @hM.right y hy
-  dsimp [Matrix.mulVec, dotProduct, y]
-  simp only [map_sum]
-  simp only [Finset.sum_mul, Finset.sum_filter, Finset.mul_sum]
-  simp [← Finset.mul_sum, Finset.sum_comm]
+-- PosDef.submatrix now in Mathlib
 
 theorem PosDef.reindex {d₁ d₂ 𝕜 : Type*} [Fintype d₁] [DecidableEq d₁] [Fintype d₂] [DecidableEq d₂] [RCLike 𝕜]
     {M : Matrix d₁ d₁ 𝕜} (hM : M.PosDef) (e : d₁ ≃ d₂) : (M.reindex e e).PosDef :=
@@ -876,14 +861,14 @@ theorem cfc_diagonal (g : d → ℝ) (f : ℝ → ℝ) :
       )⟩
     · simp
     · simp [diagonal, ← Matrix.ext_iff, mul_apply]
-      grind
+      aesop
     · simp
     · simp [diagonal, funext_iff]
-      grind [add_zero]
+      aesop
     · simp [← ext_iff, diagonal]
       exact fun r i j ↦ rfl
     · simp [← ext_iff, diagonal]
-      grind [RCLike.conj_ofReal]
+      aesop
   · dsimp [diagonal]
     continuity
   · simp [diagonal]
@@ -1555,7 +1540,14 @@ theorem PosSemidef.piProd [RCLike R] (hA : ∀ i, (A i).PosSemidef) :
     have h_decomp : ∀ i, ∃ B : Matrix (d i) (d i) R, A i = B * star B := by
       intro i
       obtain ⟨B, hB⟩ : ∃ B : Matrix (d i) (d i) R, A i = B.conjTranspose * B := by
-        exact Matrix.posSemidef_iff_eq_conjTranspose_mul_self.mp (hA i)
+        classical
+        open scoped MatrixOrder in
+        exact ⟨CFC.sqrt (A i), by
+          have h1 : CFC.sqrt (A i) * CFC.sqrt (A i) = A i := by
+            have := CFC.sq_sqrt (A i) (hA i).nonneg; rwa [sq] at this
+          have hpsd := nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg (A i))
+          conv at h1 => lhs; lhs; rw [show CFC.sqrt (A i) = (CFC.sqrt (A i))ᴴ from hpsd.isHermitian.eq.symm]
+          exact h1.symm⟩
       use B.conjTranspose;
       convert hB using 1;
       simp [ Matrix.star_eq_conjTranspose ];

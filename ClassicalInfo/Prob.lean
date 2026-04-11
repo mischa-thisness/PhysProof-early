@@ -145,7 +145,7 @@ theorem toNNReal_one : (1 : Prob) = (1 : ℝ≥0) :=
   rfl
 
 theorem ofNNReal_toNNReal : ENNReal.ofNNReal (toNNReal p) = ENNReal.ofReal (p : ℝ) := by
-  simp [toNNReal, ENNReal.ofReal_eq_coe_nnreal]
+  simp [toNNReal, ENNReal.ofReal_eq_coe_nnreal, NNReal.mk]
 
 def NNReal.asProb (p : ℝ≥0) (hp : p ≤ 1) : Prob :=
   ⟨p, ⟨p.2, hp⟩⟩
@@ -397,7 +397,7 @@ theorem negLog_Antitone : Antitone negLog := by
     have hle : (x : ℝ) ≤ 0 := h
     linarith
   · exact OrderTop.le_top _
-  · rw [ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_mk, coe_mk, neg_le_neg_iff]
+  · rw [ENNReal.coe_le_coe, ← NNReal.coe_le_coe]; change -Real.log ↑y ≤ -Real.log ↑x; rw [neg_le_neg_iff]
     apply (Real.log_le_log_iff _ _).mpr h
     <;> exact zero_lt_coe (by assumption)
 
@@ -427,7 +427,7 @@ theorem negLog_pos_Real {p : Prob} : (—log p).toReal = -Real.log p := by
   rw [negLog]
   split_ifs with hp
   · simp [hp]
-  · simp
+  · norm_cast
 
 theorem le_negLog_of_le_exp {p : Prob} {x : ℝ} (h : p ≤ Real.exp (-x)) : ENNReal.ofReal x ≤ —log p := by
   by_cases hx : 0 ≤ x
@@ -444,7 +444,8 @@ theorem le_negLog_of_le_exp {p : Prob} {x : ℝ} (h : p ≤ Real.exp (-x)) : ENN
         simpa using lt_neg_of_lt_neg h
       · apply le_of_eq
         rw [← ENNReal.toReal_eq_toReal_iff' ofReal_ne_top coe_ne_top,
-          coe_toReal, coe_mk, h, Real.log_exp, neg_neg, toReal_ofReal hx]
+          coe_toReal]
+        simp only [h, Real.log_exp, neg_neg, toReal_ofReal hx]; norm_cast
   · trans 0
     · simp only [nonpos_iff_eq_zero, ofReal_eq_zero, le_of_not_ge hx]
     · exact _root_.zero_le _
@@ -482,7 +483,7 @@ theorem zero_lt_negLog {p : Prob} : 0 < —log p ↔ p ≠ 1 := by
     rw [negLog]
     split_ifs with h
     · exact ENNReal.zero_lt_top
-    · rw [ENNReal.coe_pos, ← NNReal.coe_pos, NNReal.coe_mk]
+    · rw [ENNReal.coe_pos, ← NNReal.coe_pos]; change 0 < -Real.log ↑p
       exact neg_pos.mpr (Real.log_neg (zero_lt_coe h) (by
         rcases lt_or_eq_of_le coe_le_one with h' | h'
         · exact h'
@@ -501,7 +502,8 @@ theorem Continuous_negLog : Continuous negLog := by
     rw [Subtype.dist_eq, coe_zero, dist_zero_right, Real.norm_eq_abs] at ha'
     split_ifs with h; · simp
     rw [Subtype.mk_eq_mk, coe_zero] at h
-    simp only [ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, NNReal.coe_mk]
+    simp only [ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe]
+    change (x : ℝ) < -Real.log ↑a
     replace ha' := Real.log_lt_log (by positivity) ((le_abs_self _).trans_lt ha')
     simp only [Real.log_exp] at ha'
     linarith
