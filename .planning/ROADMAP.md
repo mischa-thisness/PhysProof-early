@@ -138,10 +138,10 @@ Plans:
   4. Agent can explain theorems and proof strategies in natural language with LaTeX-rendered math, decompose complex sorrys into sub-lemmas, and maintain a strategy library that prevents re-attempting known dead ends
 **Plans**: 4 plans
 Plans:
-- [ ] 07-01-PLAN.md -- Agent SDK sidecar: Dockerfile, MCP tools, shared types, Docker Compose update
-- [ ] 07-02-PLAN.md -- Server-side agent proxy: Axum routes, dossier assembly, SSE-to-WS bridge, file lock
-- [ ] 07-03-PLAN.md -- Client-side chat UI: store signals, KaTeX JS island, AgentPanel, ChatMessage, WebSocket routing
-- [ ] 07-04-PLAN.md -- Entry points (editor/dashboard/chat), decomposition tree, layout wiring, human verification
+- [x] 07-01-PLAN.md -- Agent SDK sidecar: Dockerfile, MCP tools, shared types, Docker Compose update
+- [x] 07-02-PLAN.md -- Server-side agent proxy: Axum routes, dossier assembly, SSE-to-WS bridge, file lock
+- [x] 07-03-PLAN.md -- Client-side chat UI: store signals, KaTeX JS island, AgentPanel, ChatMessage, WebSocket routing
+- [x] 07-04-PLAN.md -- Entry points (editor/dashboard/chat), decomposition tree, layout wiring, human verification
 **UI hint**: yes
 
 ### Phase 8: Physics & Experimental Data
