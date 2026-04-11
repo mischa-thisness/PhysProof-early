@@ -171,10 +171,10 @@ Plans:
   3. Docker image builds reproducibly via multi-stage build and starts within 60 seconds on a fresh machine with cached Mathlib oleans
 **Plans**: 4 plans
 Plans:
-- [ ] 09-01-PLAN.md -- Any-repo backend: lakefile parser (TOML + Lean), generic sorry scanner, generalized graph builder, feature tier detection, project manager API
-- [ ] 09-02-PLAN.md -- Welcome screen + repo management: first-run wizard, recent repos, PhysProof demo clone, project state machine
-- [ ] 09-03-PLAN.md -- Docker production hardening: optimized Dockerfiles with BuildKit, parameterized Lean4 version, olean caching, parallel startup
-- [ ] 09-04-PLAN.md -- CI/CD + integration testing: GitHub Actions, cargo test + vitest, Docker build matrix, GHCR push, human verification
+- [x] 09-01-PLAN.md -- Any-repo backend: lakefile parser (TOML + Lean), generic sorry scanner, generalized graph builder, feature tier detection, project manager API
+- [x] 09-02-PLAN.md -- Welcome screen + repo management: first-run wizard, recent repos, PhysProof demo clone, project state machine
+- [x] 09-03-PLAN.md -- Docker production hardening: optimized Dockerfiles with BuildKit, parameterized Lean4 version, olean caching, parallel startup
+- [x] 09-04-PLAN.md -- CI/CD + integration testing: GitHub Actions, cargo test + vitest, Docker build matrix, GHCR push, human verification
 **UI hint**: yes
 
 ## Progress
