@@ -32,7 +32,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **PROOF-02**: User sees build status and streaming error output from `lake build`
 - [ ] **PROOF-03**: User can view per-sorry attempt history: which session, which strategy, why it failed, difficulty recalibrations over time
 - [ ] **PROOF-04**: User can view and filter by blocker classification: architectural, circular, false statement, mathlib-blocked
-- [ ] **PROOF-05**: User sees proof burndown charts showing sorry count over time, proofs-per-session, and difficulty calibration accuracy
+- [x] **PROOF-05**: User sees proof burndown charts showing sorry count over time, proofs-per-session, and difficulty calibration accuracy
 - [ ] **PROOF-06**: User sees health grading (A-F) per module with composite score from sorry count, contagion depth, audit findings, and experimental validation
 - [ ] **PROOF-07**: User sees difficulty calibration history per sorry -- how ratings changed across sessions as understanding improved
 
@@ -126,7 +126,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROOF-02 | Phase 2 | Pending |
 | PROOF-03 | Phase 2 | Pending |
 | PROOF-04 | Phase 2 | Pending |
-| PROOF-05 | Phase 2 | Pending |
+| PROOF-05 | Phase 2 | Complete |
 | PROOF-06 | Phase 2 | Pending |
 | PROOF-07 | Phase 2 | Pending |
 | AGENT-01 | Phase 7 | Pending |
