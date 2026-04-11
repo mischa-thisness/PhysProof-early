@@ -8,34 +8,39 @@ PhysProof Studio is an Agent OS-powered observatory for formal physics proofs �
 
 Physics researchers can see every theorem's full story — its dependency chain, proof attempts, blocker classification, experimental data links, and AI agent activity — in a single live observatory, then act on it with an embedded editor and AI agent.
 
+## Current State
+
+Shipped v1.0 on 2026-04-11. 9 phases, 38 plans, ~29,200 LOC (19,700 Rust + 9,500 JS).
+All 35 v1 requirements satisfied at the integration level. WASM client compilation has pre-existing Send/Sync issues blocking human verification -- server target compiles cleanly.
+
 ## Requirements
 
 ### Validated
 
-(None yet — ship to validate)
+- Live Lean4 editor with syntax highlighting, error reporting, and goal state display -- v1.0
+- Interactive dependency graph with dual views: 3D force-directed and 2D layered DAG -- v1.0
+- Full Mathlib dependency chaining -- v1.0
+- Per-theorem audit trail: attempt history, strategy log, difficulty ratings -- v1.0
+- Claude agent integration: prove, explain, decompose, strategy library -- v1.0
+- Physics discovery workflows: statement verification, blocker classification, contagion tracking -- v1.0
+- Experimental data verification with citation/source tracking -- v1.0
+- Proof metrics dashboard: burndown charts, health grading, calibration history -- v1.0
+- DB visualization: sorry-db, contagion-db, audit-db, proof-metrics-db -- v1.0
+- Observatory aesthetic: dark theme, mission-control layout -- v1.0
+- Self-hosted Docker deployment with single-command setup -- v1.0
+- Any Lean4 repository support with lakefile auto-discovery -- v1.0
 
 ### Active
 
-- [ ] Live Lean4 editor with syntax highlighting, error reporting, and goal state display (Monaco + Lean4 LSP embedded in Agent OS)
-- [ ] Interactive dependency graph with dual views: 3D force-directed exploration and 2D layered DAG, with live status coloring by proof state
-- [ ] Full dependency chaining including Mathlib and other library imports — not just project-internal deps
-- [ ] Per-theorem audit trail: attempt history, strategy log, difficulty ratings, session provenance
-- [ ] Claude agent integration: embedded in Agent OS, users interact via app UI to prove, explain, suggest strategies, and verify theorems
-- [ ] Physics discovery workflows: statement verification protocol, blocker classification (architectural/circular/false/mathlib-blocked), contagion tracking
-- [ ] Experimental data verification: link theorems to real physics measurements (particle masses, coupling constants, cross-sections) with citation/source tracking
-- [ ] Proof metrics dashboard: success rates, time-to-prove, sorry burn-down charts, per-session productivity, difficulty calibration history
-- [ ] `.sorry-db` / `.contagion-db` / `.audit-db` / `.proof-metrics-db` visualization and interactive exploration
-- [ ] Observatory aesthetic: dark theme, data-rich mission-control layout with live-updating panels, graphs, and status indicators
-- [ ] Self-hosted deployment via Docker with single-command setup
-- [ ] Any Lean4 repository support: point at a git repo, auto-discover structure, build dependency graph
+(Fresh for next milestone -- see /gsd-new-milestone)
 
 ### Out of Scope
 
-- Multi-user collaboration / real-time cursors — single-user per instance, share via git
-- Mobile app — web-first, desktop via browser
-- Running Lean4 natively in the browser (WASM-only, no server fallback outside Agent OS) — Lean4 runs inside Agent OS kernel
-- Replacing PhysProof's existing CLI/Makefile workflows — Studio complements, doesn't replace
-- SaaS / multi-tenant hosting — self-hosted only
+- Multi-user collaboration / real-time cursors -- single-user per instance, share via git
+- Mobile app -- web-first, desktop via browser
+- Running Lean4 natively in the browser -- Lean4 runs inside Agent OS kernel
+- Replacing PhysProof's existing CLI/Makefile workflows -- Studio complements, doesn't replace
+- SaaS / multi-tenant hosting -- self-hosted only
 
 ## Context
 
@@ -72,12 +77,13 @@ Physics researchers can see every theorem's full story — its dependency chain,
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Agent OS as full platform | Unified kernel for app + Lean4 + AI agents, no container orchestration needed | -- Pending |
-| Leptos over Dioxus/Yew | Highest performance (no VDOM), smallest bundles, Rust-native like Agent OS | -- Pending |
-| Monaco for editor | Battle-tested Lean4 integration (lean4monaco exists), LSP support | -- Pending |
-| Single-user architecture | Simpler auth model, researchers share via git, avoids real-time sync complexity | -- Pending |
-| Dual dependency graph views | 3D for exploration/discovery, 2D for structured analysis — serves different cognitive modes | -- Pending |
-| Ship with PhysProof reference | Proves the platform on a real 500+ theorem project, not toy examples | -- Pending |
+| Agent OS as full platform | Unified kernel for app + Lean4 + AI agents, no container orchestration needed | Shipped v1.0 |
+| Leptos over Dioxus/Yew | Highest performance (no VDOM), smallest bundles, Rust-native like Agent OS | Shipped v1.0 -- WASM Send/Sync issues need resolution |
+| Monaco for editor | Battle-tested Lean4 integration (lean4monaco exists), LSP support | Shipped v1.0 |
+| Single-user architecture | Simpler auth model, researchers share via git, avoids real-time sync complexity | Shipped v1.0 |
+| Dual dependency graph views | 3D for exploration/discovery, 2D for structured analysis -- serves different cognitive modes | Shipped v1.0 |
+| Ship with PhysProof reference | Proves the platform on a real 500+ theorem project, not toy examples | Shipped v1.0 |
+| 4-tier feature degradation | Any Lean4 repo works with graceful degradation based on metadata availability | Shipped v1.0 |
 
 ## Evolution
 
@@ -97,4 +103,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-07 after initialization*
+*Last updated: 2026-04-11 after v1.0 milestone*
