@@ -12,6 +12,8 @@ use regex::Regex;
 use crate::data::graph_data::{DependencyGraph, GraphEdge, GraphNode};
 use crate::data::sorry_db::SorryDb;
 use crate::data::contagion_db::{ContagionChain, ContagionDb};
+use crate::data::lake_project::LakeProject;
+use crate::data::generic_sorry::GenericSorry;
 
 /// A raw declaration extracted from a .lean file by regex scanning.
 #[derive(Debug, Clone)]
@@ -66,6 +68,46 @@ pub fn scan_mathlib_imports(content: &str) -> Vec<String> {
         .map(|cap| cap[1].to_string())
         .filter(|m| m != "Mathlib.Util.AssertNoSorry")
         .collect()
+}
+
+/// Classification of an import line relative to a project.
+#[derive(Debug, Clone, PartialEq)]
+pub enum ImportKind {
+    /// Import belongs to one of the project's own lean_libs.
+    Internal,
+    /// Import from Mathlib.
+    Mathlib,
+    /// Import from an external package (not internal, not Mathlib).
+    External,
+}
+
+/// Scan ALL import lines from Lean4 source content (not filtered by package name).
+///
+/// Returns every `import X.Y.Z` module path found. Use `classify_import` to
+/// determine whether each import is internal, Mathlib, or external.
+pub fn scan_all_imports(content: &str) -> Vec<String> {
+    let import_re = Regex::new(r"(?m)^import\s+(\S+)").unwrap();
+    import_re.captures_iter(content)
+        .map(|cap| cap[1].to_string())
+        .collect()
+}
+
+/// Classify an import as Internal, Mathlib, or External based on LakeProject metadata.
+///
+/// An import is Internal if it starts with any root module name from any lean_lib
+/// in the project. Mathlib imports start with "Mathlib.". Everything else is External.
+pub fn classify_import(import: &str, project: &LakeProject) -> ImportKind {
+    for lib in &project.lean_libs {
+        for root in &lib.roots {
+            if import == root || import.starts_with(&format!("{}.", root)) {
+                return ImportKind::Internal;
+            }
+        }
+    }
+    if import.starts_with("Mathlib.") {
+        return ImportKind::Mathlib;
+    }
+    ImportKind::External
 }
 
 /// Compute BFS critical paths from mass gap targets backward to open sorrys.
@@ -298,8 +340,10 @@ pub fn derive_proof_status(
 #[cfg(not(target_arch = "wasm32"))]
 pub fn build_dependency_graph(
     project_dir: &std::path::Path,
+    lake_project: &LakeProject,
     sorry_db: &SorryDb,
     contagion_db: &ContagionDb,
+    generic_sorrys: Option<&[GenericSorry]>,
 ) -> DependencyGraph {
     // Build lookup maps from sorry-db.
     // Key on both `decl_name` (fully qualified, e.g. "PhysProof.YangMills.massGap")
@@ -385,20 +429,40 @@ pub fn build_dependency_graph(
         };
 
         let declarations = scan_declarations(&content, &relative_path);
-        let imports = scan_imports(&content);
 
-        // Phase 4 (D-08): Also scan for Mathlib imports
-        let mathlib_imports = scan_mathlib_imports(&content);
-        for mi in &mathlib_imports {
-            all_mathlib_imports.insert(mi.clone());
+        // Generalized import scanning: capture all imports, classify by LakeProject
+        let all_imports = scan_all_imports(&content);
+        let mut internal_imports = Vec::new();
+        let mut mathlib_imports_for_module = Vec::new();
+
+        for imp in &all_imports {
+            match classify_import(imp, lake_project) {
+                ImportKind::Internal => internal_imports.push(imp.clone()),
+                ImportKind::Mathlib => {
+                    // Filter out utility imports per original behavior
+                    if imp != "Mathlib.Util.AssertNoSorry" {
+                        all_mathlib_imports.insert(imp.clone());
+                        mathlib_imports_for_module.push(imp.clone());
+                    }
+                }
+                ImportKind::External => {} // Ignored for graph building
+            }
         }
-        if !mathlib_imports.is_empty() {
-            module_mathlib_imports.insert(module_path.clone(), mathlib_imports);
+
+        if !mathlib_imports_for_module.is_empty() {
+            module_mathlib_imports.insert(module_path.clone(), mathlib_imports_for_module);
         }
 
         module_declarations.insert(module_path.clone(), declarations);
-        module_imports.insert(module_path, imports);
+        module_imports.insert(module_path, internal_imports);
     }
+
+    // Build generic sorry lookup for Tier 1 fallback
+    let generic_sorry_by_decl: HashMap<String, &GenericSorry> = generic_sorrys
+        .unwrap_or(&[])
+        .iter()
+        .filter_map(|gs| gs.enclosing_decl.as_ref().map(|d| (d.clone(), gs)))
+        .collect();
 
     // Build nodes: one per declaration, merged with sorry-db metadata
     let mut nodes: Vec<GraphNode> = Vec::new();
@@ -412,8 +476,11 @@ pub fn build_dependency_graph(
                     Some(entry.difficulty.clone())
                 };
                 (status, difficulty, entry.tags.clone())
+            } else if generic_sorry_by_decl.contains_key(&decl.name) {
+                // Tier 1 fallback: GenericSorry found for this declaration
+                ("sorry".to_string(), None, vec![])
             } else {
-                // Declaration not in sorry-db -- assume proved (no sorry)
+                // Declaration not in sorry-db and no generic sorry -- assume proved
                 ("proved".to_string(), None, vec![])
             };
 
@@ -890,5 +957,95 @@ mod tests {
         assert_eq!(dependent_counts.get("A"), Some(&2), "A has 2 dependents");
         assert_eq!(dependent_counts.get("B"), Some(&1), "B has 1 dependent");
         assert_eq!(dependent_counts.get("C"), None, "C has 0 dependents");
+    }
+
+    // === Phase 9 Tests: scan_all_imports + classify_import ===
+
+    #[test]
+    fn test_scan_all_imports_captures_everything() {
+        let content = "import PhysProof.Foundations.Basic\nimport Mathlib.Topology.Defs\nimport Init\nimport Std.Lean.Expr";
+        let imports = scan_all_imports(content);
+        assert_eq!(imports.len(), 4);
+        assert!(imports.contains(&"PhysProof.Foundations.Basic".to_string()));
+        assert!(imports.contains(&"Mathlib.Topology.Defs".to_string()));
+        assert!(imports.contains(&"Init".to_string()));
+        assert!(imports.contains(&"Std.Lean.Expr".to_string()));
+    }
+
+    #[test]
+    fn test_classify_import_internal() {
+        use crate::data::lake_project::{LakeProject, LeanLib, LakefileFormat};
+        let project = LakeProject {
+            name: "PhysProof".into(),
+            version: None,
+            src_dir: ".".into(),
+            lean_libs: vec![LeanLib {
+                name: "PhysProof".into(),
+                src_dir: None,
+                roots: vec!["PhysProof".into()],
+            }],
+            dependencies: vec![],
+            lean_toolchain: None,
+            format: LakefileFormat::Toml,
+        };
+
+        assert_eq!(classify_import("PhysProof.Foundations.Basic", &project), ImportKind::Internal);
+        assert_eq!(classify_import("PhysProof", &project), ImportKind::Internal);
+        assert_eq!(classify_import("Mathlib.Data.List", &project), ImportKind::Mathlib);
+        assert_eq!(classify_import("Init", &project), ImportKind::External);
+        assert_eq!(classify_import("Std.Lean.Expr", &project), ImportKind::External);
+    }
+
+    #[test]
+    fn test_classify_import_multi_lib() {
+        use crate::data::lake_project::{LakeProject, LeanLib, LakefileFormat};
+        let project = LakeProject {
+            name: "MultiLib".into(),
+            version: None,
+            src_dir: ".".into(),
+            lean_libs: vec![
+                LeanLib {
+                    name: "LibA".into(),
+                    src_dir: None,
+                    roots: vec!["LibA".into()],
+                },
+                LeanLib {
+                    name: "LibB".into(),
+                    src_dir: None,
+                    roots: vec!["LibB".into(), "LibB.Extra".into()],
+                },
+            ],
+            dependencies: vec![],
+            lean_toolchain: None,
+            format: LakefileFormat::Toml,
+        };
+
+        assert_eq!(classify_import("LibA.Foo", &project), ImportKind::Internal);
+        assert_eq!(classify_import("LibB.Bar", &project), ImportKind::Internal);
+        assert_eq!(classify_import("LibB.Extra.Baz", &project), ImportKind::Internal);
+        assert_eq!(classify_import("LibC.Qux", &project), ImportKind::External);
+    }
+
+    #[test]
+    fn test_classify_import_no_false_prefix_match() {
+        use crate::data::lake_project::{LakeProject, LeanLib, LakefileFormat};
+        let project = LakeProject {
+            name: "Lib".into(),
+            version: None,
+            src_dir: ".".into(),
+            lean_libs: vec![LeanLib {
+                name: "Lib".into(),
+                src_dir: None,
+                roots: vec!["Lib".into()],
+            }],
+            dependencies: vec![],
+            lean_toolchain: None,
+            format: LakefileFormat::Toml,
+        };
+
+        // "LibExtra.Foo" should NOT match root "Lib" (no dot separator)
+        assert_eq!(classify_import("LibExtra.Foo", &project), ImportKind::External);
+        // "Lib.Foo" should match
+        assert_eq!(classify_import("Lib.Foo", &project), ImportKind::Internal);
     }
 }

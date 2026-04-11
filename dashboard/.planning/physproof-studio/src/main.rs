@@ -66,11 +66,37 @@ mod server_main {
             ws::run_update_loop(watcher_rx, update_data, update_broadcaster, update_dir).await;
         });
 
+        // Discover lake project and feature tier on startup
+        let (lake_project, feature_tier, generic_sorrys) = {
+            use physproof_studio::data::lake_project::{discover_lake_project, detect_feature_tier};
+            use physproof_studio::data::generic_sorry::scan_project_sorrys;
+
+            match discover_lake_project(&project_dir) {
+                Ok(lp) => {
+                    let tier = detect_feature_tier(&project_dir);
+                    let gs = if tier.level <= 1 {
+                        scan_project_sorrys(&project_dir, &lp)
+                    } else {
+                        vec![]
+                    };
+                    log::info!("Discovered lake project: {} (tier {})", lp.name, tier.level);
+                    (Some(lp), Some(tier), gs)
+                }
+                Err(e) => {
+                    log::warn!("No lake project found at startup: {}", e);
+                    (None, None, vec![])
+                }
+            }
+        };
+
         // Build application state
         let state = AppState {
             project_data: project_data.clone(),
             start_time: Instant::now(),
-            project_dir: project_dir.clone(),
+            project_dir: Arc::new(RwLock::new(project_dir.clone())),
+            lake_project: Arc::new(RwLock::new(lake_project)),
+            feature_tier: Arc::new(RwLock::new(feature_tier)),
+            generic_sorrys: Arc::new(RwLock::new(generic_sorrys)),
         };
 
         // Build Axum router

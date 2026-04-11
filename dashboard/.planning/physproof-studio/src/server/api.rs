@@ -14,11 +14,14 @@ use tokio::sync::RwLock;
 use crate::data::audit_db::{parse_audit_db, AuditDb};
 use crate::data::contagion_db::{parse_contagion_db, ContagionDb};
 use crate::data::experimental_data::{parse_experimental_data, ExperimentalData};
+use crate::data::generic_sorry::GenericSorry;
 use crate::data::kolmogorov_density::{compute_density_metrics, DensityMetrics};
+use crate::data::lake_project::{FeatureTier, LakeProject};
 use crate::data::narrative::{parse_narratives, NarrativeDocument};
 use crate::data::proof_metrics_db::{parse_proof_metrics, ProofMetrics};
 use crate::data::sorry_db::{parse_sorry_db, SorryDb};
 use crate::server::graph_builder;
+use crate::server::project_manager;
 
 /// All parsed project data, served via REST and pushed via WebSocket.
 ///
@@ -71,11 +74,17 @@ impl ProjectData {
 pub struct AppState {
     pub project_data: Arc<RwLock<ProjectData>>,
     pub start_time: Instant,
-    /// Path to the Lean project directory (for lake build execution).
-    pub project_dir: PathBuf,
+    /// Path to the Lean project directory (supports project switching).
+    pub project_dir: Arc<RwLock<PathBuf>>,
+    /// Parsed lakefile metadata for the current project.
+    pub lake_project: Arc<RwLock<Option<LakeProject>>>,
+    /// Feature tier for the current project.
+    pub feature_tier: Arc<RwLock<Option<FeatureTier>>>,
+    /// Generic sorry data for Tier 1 repos without .sorry-db.
+    pub generic_sorrys: Arc<RwLock<Vec<GenericSorry>>>,
 }
 
-/// Build the API router with `/api/data`, `/api/health`, `/api/graph`, and `/api/build` endpoints.
+/// Build the API router with all endpoints.
 pub fn api_router() -> Router<AppState> {
     Router::new()
         .route("/api/data", get(get_data))
@@ -85,6 +94,9 @@ pub fn api_router() -> Router<AppState> {
         .route("/api/experimental", get(get_experimental))
         .route("/api/narratives", get(get_narratives))
         .route("/api/density", get(get_density))
+        .route("/api/project/open", post(project_manager::open_project))
+        .route("/api/project/info", get(project_manager::project_info))
+        .route("/api/project/tier", get(project_manager::project_tier))
 }
 
 /// GET /api/data -- returns all parsed project data as JSON.
@@ -170,10 +182,39 @@ async fn get_graph(
     let sorry_db = data.sorry.as_ref().unwrap_or(&empty_sorry);
     let contagion_db = data.contagion.as_ref().unwrap_or(&empty_contagion);
 
+    let project_dir = state.project_dir.read().await;
+    let lake_project_guard = state.lake_project.read().await;
+    let generic_sorrys_guard = state.generic_sorrys.read().await;
+
+    // Build a default LakeProject if none is loaded yet (backward compat)
+    let default_lake_project = crate::data::lake_project::LakeProject {
+        name: "PhysProof".into(),
+        version: None,
+        src_dir: ".".into(),
+        lean_libs: vec![crate::data::lake_project::LeanLib {
+            name: "PhysProof".into(),
+            src_dir: None,
+            roots: vec!["PhysProof".into()],
+        }],
+        dependencies: vec![],
+        lean_toolchain: None,
+        format: crate::data::lake_project::LakefileFormat::Toml,
+    };
+    let lake_project = lake_project_guard.as_ref().unwrap_or(&default_lake_project);
+
+    let generic_sorrys_slice: Option<&[crate::data::generic_sorry::GenericSorry]> =
+        if generic_sorrys_guard.is_empty() {
+            None
+        } else {
+            Some(&generic_sorrys_guard)
+        };
+
     let mut graph = graph_builder::build_dependency_graph(
-        &state.project_dir,
+        &project_dir,
+        lake_project,
         sorry_db,
         contagion_db,
+        generic_sorrys_slice,
     );
 
     // T-03-02: Cap node count to prevent oversized response DoS
@@ -214,7 +255,7 @@ async fn get_graph(
 /// Per T-02-10: Only executes `lake build` with hardcoded command; no user-supplied
 /// arguments. The project_dir is set at server startup from PHYSPROOF_PROJECT_DIR.
 async fn trigger_build(State(state): State<AppState>) -> Json<serde_json::Value> {
-    let project_dir = state.project_dir.clone();
+    let project_dir = state.project_dir.read().await.clone();
 
     // Spawn build in a background task so the HTTP response returns immediately
     tokio::spawn(async move {

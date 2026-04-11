@@ -423,10 +423,27 @@ fn rebuild_graph(
     let sorry_db = data.sorry.as_ref().unwrap_or(&empty_sorry);
     let contagion_db = data.contagion.as_ref().unwrap_or(&empty_contagion);
 
+    // Default LakeProject for backward compatibility in watcher context
+    let default_lake_project = crate::data::lake_project::LakeProject {
+        name: "PhysProof".into(),
+        version: None,
+        src_dir: ".".into(),
+        lean_libs: vec![crate::data::lake_project::LeanLib {
+            name: "PhysProof".into(),
+            src_dir: None,
+            roots: vec!["PhysProof".into()],
+        }],
+        dependencies: vec![],
+        lean_toolchain: None,
+        format: crate::data::lake_project::LakefileFormat::Toml,
+    };
+
     let mut graph = graph_builder::build_dependency_graph(
         project_dir,
+        &default_lake_project,
         sorry_db,
         contagion_db,
+        None,
     );
 
     // T-03-02: Cap at 5000 nodes (same limit as GET /api/graph)

@@ -964,7 +964,8 @@ async fn execute_tactic(
     State(state): State<AppState>,
     Json(request): Json<TacticRequest>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, Json<ErrorResponse>)> {
-    let validated_path = validate_file_path(&request.file, &state.project_dir)?;
+    let project_dir = state.project_dir.read().await;
+    let validated_path = validate_file_path(&request.file, &project_dir)?;
     let session_id = request
         .session_id
         .unwrap_or_else(|| "system".to_string());
@@ -1046,7 +1047,8 @@ async fn edit_file(
     State(state): State<AppState>,
     Json(request): Json<EditRequest>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, Json<ErrorResponse>)> {
-    let validated_path = validate_file_path(&request.file, &state.project_dir)?;
+    let project_dir = state.project_dir.read().await;
+    let validated_path = validate_file_path(&request.file, &project_dir)?;
     let session_id = request
         .session_id
         .unwrap_or_else(|| "system".to_string());
@@ -1122,7 +1124,8 @@ async fn get_diagnostics(
     State(state): State<AppState>,
     Query(query): Query<DiagnosticsQuery>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, Json<ErrorResponse>)> {
-    let validated_path = validate_file_path(&query.file, &state.project_dir)?;
+    let project_dir = state.project_dir.read().await;
+    let validated_path = validate_file_path(&query.file, &project_dir)?;
 
     // Forward diagnostics request to sidecar
     let client = reqwest::Client::new();
@@ -1173,8 +1176,9 @@ async fn record_attempt(
     }
 
     // T-07-07: Use Command::new with args array to prevent injection
+    let project_dir = state.project_dir.read().await;
     let output = tokio::process::Command::new("python3")
-        .arg(state.project_dir.join("scripts/attempt-log.py"))
+        .arg(project_dir.join("scripts/attempt-log.py"))
         .arg(&request.sorry_name)
         .arg("--session")
         .arg(request.session.to_string())
@@ -1184,7 +1188,7 @@ async fn record_attempt(
         .arg(&request.result)
         .arg("--reason")
         .arg(&request.reason)
-        .current_dir(&state.project_dir)
+        .current_dir(&*project_dir)
         .output()
         .await
         .map_err(|e| {

@@ -55,7 +55,8 @@ async fn handle_lsp_connection(mut socket: WebSocket, state: AppState) {
     log::info!("LSP WebSocket connection established");
 
     // Get or spawn the shared Lean4 process
-    let process = match lean_process::get_or_spawn_lean_process(&state.project_dir).await {
+    let project_dir_owned = state.project_dir.read().await.clone();
+    let process = match lean_process::get_or_spawn_lean_process(&project_dir_owned).await {
         Ok(p) => p,
         Err(e) => {
             log::error!("Failed to get/spawn Lean4 process: {}", e);
@@ -101,7 +102,7 @@ async fn handle_lsp_connection(mut socket: WebSocket, state: AppState) {
     // the main loop sends them through the WebSocket.
     let (lsp_tx, mut lsp_rx) = tokio::sync::mpsc::channel::<String>(64);
 
-    let project_dir_for_stdout = state.project_dir.clone();
+    let project_dir_for_stdout = project_dir_owned.clone();
 
     // Spawn Lean4 stdout reader task
     let stdout_handle = tokio::spawn(async move {
@@ -125,7 +126,7 @@ async fn handle_lsp_connection(mut socket: WebSocket, state: AppState) {
         }
     });
 
-    let project_dir = state.project_dir.clone();
+    let project_dir = project_dir_owned.clone();
 
     // Main loop: multiplex WebSocket recv and LSP channel recv
     loop {
