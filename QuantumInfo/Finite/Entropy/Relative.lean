@@ -938,8 +938,9 @@ private lemma rpow_slope_tendsto_uniformly (K : ℝ) :
         · rw [ ← abs_inv, ← abs_mul ] ; ring_nf;
           by_cases hh : h = 0 <;> aesop;
         · simp [ sq, mul_assoc, mul_comm, mul_left_comm, h_pos.ne' ];
-      convert mul_le_mul_of_nonneg_left h_mean_value ( show 0 ≤ x by linarith [ hx.1 ] ) using 1 <;> ring_nf
-      rw [ show x ^ ( 1 + h ) * h⁻¹ + ( - ( x * h⁻¹ ) - x * Real.log x ) = x * ( -h⁻¹ + ( h⁻¹ * x ^ h - Real.log x ) ) by rw [ Real.rpow_add ( by linarith [ hx.1 ] ), Real.rpow_one ] ; ring ] ; rw [ abs_mul, abs_of_nonneg ( by linarith [ hx.1 ] : 0 ≤ x ) ] ;
+      convert mul_le_mul_of_nonneg_left h_mean_value ( show 0 ≤ x by linarith [ hx.1 ] ) using 1
+      · rw [ show ( x ^ ( 1 + h ) - x ) / h - x * Real.log x = x * ( ( x ^ h - 1 ) / h - Real.log x ) by rw [ Real.rpow_add ( by linarith [ hx.1 ] ), Real.rpow_one ] ; ring ] ; rw [ abs_mul, abs_of_nonneg ( by linarith [ hx.1 ] : 0 ≤ x ) ]
+      · ring
     -- Choose δ₂ such that |h| * x * (Real.log x) ^ 2 * Real.exp (|h| * |Real.log x|) < ε / 4 for all x ∈ [δ₁, K] and |h| < δ₂.
     obtain ⟨δ₂, δ₂_pos, hδ₂⟩ : ∃ δ₂ > 0, ∀ x ∈ Set.Icc δ₁ K, ∀ h, 0 < |h| → |h| < δ₂ → |h| * x * (Real.log x) ^ 2 * Real.exp (|h| * |Real.log x|) < ε / 4 := by
       -- Since $x * (\log x)^2 * \exp(|h| * |\log x|)$ is continuous on the compact interval $[\delta₁, K]$, it is bounded.
@@ -1576,10 +1577,10 @@ theorem sandwichedRelRentropy_self (hα : 0 < α) (ρ : MState d) :
   --Technically this holds for all α except for `-1` and `0`. But those are stupid.
   --TODO: Maybe SandwichedRelRentropy should actually be defined differently for α = 0?
     D̃_ α(ρ‖ρ) = 0 := by
-  simp? [SandwichedRelRentropy, NNReal.eq_iff] says
-    simp only [SandwichedRelRentropy, hα, ↓reduceDIte, le_refl, sub_self, inner_zero_right,
-    ENNReal.coe_eq_zero, NNReal.eq_iff, NNReal.coe_mk, NNReal.coe_zero, ite_eq_left_iff,
-    div_eq_zero_iff, Real.log_eq_zero]
+  simp only [SandwichedRelRentropy, hα, ↓reduceDIte, le_refl, sub_self, inner_zero_right,
+    ENNReal.coe_eq_zero, NNReal.eq_iff, NNReal.coe_zero]
+  change (if α = 1 then _ else _) = 0
+  simp only [ite_eq_left_iff, div_eq_zero_iff, Real.log_eq_zero]
   intro hα
   left; right; left
   rw [HermitianMat.rpow_eq_cfc, HermitianMat.rpow_eq_cfc]
@@ -1655,8 +1656,7 @@ private theorem sandwichedRelRentropy.continuousOn_Ioi_1 (ρ σ : MState d) :
     ContinuousOn (fun α => D̃_ α(ρ‖σ)) (Set.Ioi 1) := by
   dsimp [SandwichedRelRentropy]
   split_ifs with hρ
-  · simp [← ENNReal.ofReal_eq_coe_nnreal]
-    rw [continuousOn_congr (f := fun α ↦ ENNReal.ofReal
+  · rw [continuousOn_congr (f := fun α ↦ ENNReal.ofReal
       (Real.log ((HermitianMat.conj (σ.M ^ ((1 - α) / (2 * α))).mat) ρ.M ^ α).trace / (α - 1)))]
     · apply (ENNReal.continuous_ofReal).comp_continuousOn
       apply ContinuousOn.div₀
@@ -1671,7 +1671,9 @@ private theorem sandwichedRelRentropy.continuousOn_Ioi_1 (ρ σ : MState d) :
       · clear hρ; grind
     · intro α (hα : 1 < α)
       dsimp only
-      rw [if_pos (zero_lt_one.trans hα), if_neg hα.ne']
+      rw [dif_pos (zero_lt_one.trans hα)]
+      simp only [hα.ne', ↓reduceIte]
+      exact (ENNReal.ofReal_eq_coe_nnreal (sandwichedRelRentropy_nonneg_α_gt_1 hρ hα)).symm
   · rw [continuousOn_congr (f := fun α ↦ ⊤)]
     · fun_prop
     · clear ρ σ hρ;
@@ -1699,8 +1701,7 @@ private theorem sandwichedRelRentropy.continuousOn_Ioo_0_1 (ρ σ : MState d) :
     ContinuousOn (fun α => D̃_ α(ρ‖σ)) (Set.Ioo 0 1) := by
   dsimp [SandwichedRelRentropy]
   split_ifs with hρ
-  · simp [← ENNReal.ofReal_eq_coe_nnreal]
-    rw [continuousOn_congr (f := fun α ↦ ENNReal.ofReal
+  · rw [continuousOn_congr (f := fun α ↦ ENNReal.ofReal
       (Real.log ((HermitianMat.conj (σ.M ^ ((1 - α) / (2 * α))).mat) ρ.M ^ α).trace / (α - 1)))]
     · apply (ENNReal.continuous_ofReal).comp_continuousOn
       apply ContinuousOn.div₀
@@ -1713,7 +1714,9 @@ private theorem sandwichedRelRentropy.continuousOn_Ioo_0_1 (ρ σ : MState d) :
       · intro x hx; exact sub_ne_zero.mpr (ne_of_lt hx.2)
     · intro α hα
       dsimp only
-      rw [if_pos hα.1, if_neg (ne_of_lt hα.2)]
+      rw [dif_pos hα.1]
+      simp only [ne_of_lt hα.2, ↓reduceIte]
+      exact (ENNReal.ofReal_eq_coe_nnreal (sandwichedRelRentropy_nonneg_α_lt_1 hρ hα.1 hα.2)).symm
   · rw [continuousOn_congr (f := fun α ↦ ⊤)]
     · fun_prop
     · intro x hx
@@ -1764,7 +1767,7 @@ theorem sandwichedRelRentropy.continuousOn (ρ σ : MState d) :
 /-- Quantum relative entropy as `Tr[ρ (log ρ - log σ)]` when supports are contained. -/
 theorem qRelativeEnt_ker {ρ σ : MState d} (h : σ.M.ker ≤ ρ.M.ker) :
     𝐃(ρ‖σ).toEReal = ⟪ρ.M, ρ.M.log - σ.M.log⟫ := by
-  simp [qRelativeEnt, SandwichedRelRentropy, h, EReal.coe_nnreal_eq_coe_real]
+  simp [qRelativeEnt, SandwichedRelRentropy, h, EReal.coe_nnreal_eq_coe_real]; norm_cast
 
 open Classical in
 theorem qRelativeEnt_eq_neg_Sᵥₙ_add (ρ σ : MState d) :
@@ -1786,7 +1789,7 @@ theorem sandwichedRelRentropy_of_unique [Unique d] (ρ σ : MState d) :
     D̃_α(ρ‖σ) = 0 := by
   rcases Subsingleton.allEq ρ default
   rcases Subsingleton.allEq σ default
-  simp [SandwichedRelRentropy]
+  simp [SandwichedRelRentropy]; intro; rfl
 
 @[simp]
 theorem qRelEntropy_of_unique [Unique d] (ρ σ : MState d) :

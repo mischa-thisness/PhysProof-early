@@ -443,7 +443,7 @@ theorem LinearMap.apply_A_sharedEigenbasis {A B : EuclideanSpace 𝕜 d →ₗ[�
     mul_one, ← RCLike.conj_eq_iff_re, ← RCLike.star_def]
   have h₃ : (sharedEigenbasis hA hB hAB) i ≠ 0 := by
     have := (sharedEigenbasis hA hB hAB).orthonormal.1 i
-    grind [norm_zero, zero_ne_one]
+    exact norm_ne_zero_iff.mp (by simp [this])
   simpa [inner_smul_left, inner_smul_right, h₂, h₃] using
     hA ((sharedEigenbasis hA hB hAB) i) ((sharedEigenbasis hA hB hAB) i)
 
@@ -459,7 +459,7 @@ theorem LinearMap.apply_B_sharedEigenbasis {A B : EuclideanSpace 𝕜 d →ₗ[�
     mul_one, ← RCLike.conj_eq_iff_re, ← RCLike.star_def]
   have h₃ : (sharedEigenbasis hA hB hAB) i ≠ 0 := by
     have := (sharedEigenbasis hA hB hAB).orthonormal.1 i
-    grind [norm_zero, zero_ne_one]
+    exact norm_ne_zero_iff.mp (by simp [this])
   simpa [inner_smul_left, inner_smul_right, h₂, h₃] using
     hB ((sharedEigenbasis hA hB hAB) i) ((sharedEigenbasis hA hB hAB) i)
 

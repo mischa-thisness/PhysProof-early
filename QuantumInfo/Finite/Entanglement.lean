@@ -46,6 +46,9 @@ noncomputable section
 open ENNReal
 open NNReal
 open MState
+
+-- Lean 4.30 workaround: NNReal.coe_mk no longer matches anonymous constructors
+@[simp] private theorem NNReal.coe_anon {a : ℝ} {ha : 0 ≤ a} : ((⟨a, ha⟩ : ℝ≥0) : ℝ) = a := rfl
 open Ensemble
 
 /-- Convex roof extension of a function `g : KetUpToPhase d → ℝ≥0`, defined as the infimum of all pure-state
@@ -165,21 +168,19 @@ theorem convex_roof_of_pure (ψ : Ket d) : convex_roof g (pure ψ) = g (KetUpToP
     use 1; simp only [gt_iff_lt, zero_lt_one, true_and]; use trivial_pEnsemble ψ 0
     constructor
     · exact trivial_pEnsemble_mix ψ 0
-    · simp only [pure_average_NNReal, Fin.isValue, ← NNReal.coe_le_coe, coe_mk]
-      rw [trivial_pEnsemble_average ψ _ 0]
-      rfl
+    · simp only [pure_average_NNReal, Fin.isValue]
+      exact Subtype.mk_le_mk.mpr (le_of_eq (trivial_pEnsemble_average ψ _ 0))
   · apply le_convex_roof
     intro n hnpos e hmix
     apply le_of_eq
-    simp only [pure_average_NNReal, ← NNReal.coe_inj, coe_mk]
+    simp only [pure_average_NNReal]
     have hphase_inv : ∀ a b, Ket.PhaseEquiv.r a b →
         (NNReal.toReal ∘ g ∘ KetUpToPhase.mk) a = (NNReal.toReal ∘ g ∘ KetUpToPhase.mk) b := by
       intro a b hab
       simp only [Function.comp_apply]
       congr 1
       exact congrArg g (Quotient.sound hab)
-    rw [mix_pEnsemble_pure_average (NNReal.toReal ∘ g ∘ KetUpToPhase.mk) hphase_inv hmix]
-    rfl
+    exact Subtype.ext (mix_pEnsemble_pure_average _ hphase_inv hmix) |>.symm
 
 omit [Nonempty d] in
 /-- The mixed convex roof extension of `f : MState d → ℝ≥0` applied to a pure state `ψ` is `f (pure ψ)`. -/
@@ -190,14 +191,15 @@ theorem mixed_convex_roof_of_pure (ψ : Ket d) : mixed_convex_roof f (pure ψ) =
     use 1; simp only [gt_iff_lt, zero_lt_one, true_and]; use trivial_mEnsemble (pure ψ) 0
     constructor
     · exact trivial_mEnsemble_mix (pure ψ) 0
-    · simp only [average_NNReal, Fin.isValue, ← NNReal.coe_le_coe, coe_mk]
-      rw [trivial_mEnsemble_average _ (pure ψ) 0]
-      rfl
+    · simp only [average_NNReal, Fin.isValue]
+      exact Subtype.mk_le_mk.mpr (le_of_eq (trivial_mEnsemble_average _ (pure ψ) 0))
   · apply le_mixed_convex_roof
     intro n hnpos e hmix
     replace hpure := mix_mEnsemble_pure_iff_pure.mp hmix
     apply le_of_eq
-    simp only [average_NNReal, ← NNReal.coe_inj, coe_mk]
+    simp only [average_NNReal]
+    apply Subtype.ext
+    simp only [NNReal.val_eq_coe, NNReal.coe_mk]
     rw [mix_mEnsemble_pure_average (toReal ∘ f) hmix, Function.comp_apply]
 
 /-- Entanglement of Formation of bipartite systems. It is the convex roof extension of the
@@ -280,6 +282,6 @@ theorem EoF_of_MES : EoF (pure <| Ket.MES d) = Real.log (Finset.card Finset.univ
   -- The von Neumann entropy of the maximally mixed state is log(d).
   have h_von_neumann : Sᵥₙ (MState.uniform : MState d) = Real.log (Fintype.card d) := by
     rw [MState.uniform, Sᵥₙ_ofClassical ProbDistribution.uniform, Hₛ_uniform, Finset.card_univ]
-  simp only [NNReal.coe_mk]
+  change Sᵥₙ (MState.pure (Ket.MES d)).traceRight = _
   rw [traceRight_pure_MES]
   exact h_von_neumann

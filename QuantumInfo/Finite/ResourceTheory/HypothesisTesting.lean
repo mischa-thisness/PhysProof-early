@@ -39,6 +39,9 @@ open Topology
 open Prob
 open scoped RealInnerProductSpace InnerProductSpace
 
+-- Lean 4.30 workaround: NNReal.coe_mk no longer matches anonymous constructors
+@[simp] private theorem NNReal.coe_anon {a : ℝ} {ha : 0 ≤ a} : ((⟨a, ha⟩ : ℝ≥0) : ℝ) = a := rfl
+
 variable {d : Type*} [Fintype d] [DecidableEq d]
 
 /-- The optimal hypothesis testing rate, for a tolerance ε: given a state ρ and a set of states S,
@@ -447,15 +450,16 @@ theorem Ref81Lem5 (ρ σ : MState d) (ε : Prob) (hε : ε < 1) (α : ℝ) (hα 
 
   --Turn the ENNReal problem into a Real problem
   have hα₂ : Subtype.mk _ pf2 ≠ 0 := by
-    change ¬(_ = Subtype.mk 0 _)
-    simp only [mk_zero, Nonneg.mk_eq_zero]
+    simp only [ne_eq, Nonneg.mk_eq_zero]
     linarith
   rw [← ENNReal.coe_mul, ← ENNReal.coe_div hα₂, ← ENNReal.coe_add, ENNReal.coe_le_coe]
   clear hα₂
-  simp only [← coe_le_coe, coe_mk, NNReal.coe_add, NNReal.coe_div, NNReal.coe_mul, neg_mul]
-  clear pf1 pf2
+  rw [← NNReal.coe_le_coe]
+  simp only [NNReal.coe_add, NNReal.coe_div, NNReal.coe_mul, neg_mul]
+  -- Lean 4.30: NNReal.coe_mk no longer fires on anonymous constructors; use change
+  change -Real.log ↑q ≤ _ / _ + -Real.log ↑(1 - ε) * α / (α - 1)
 
-  rw [← add_div, ← sub_eq_add_neg]
+  rw [← add_div]; simp only [neg_mul, ← sub_eq_add_neg]
   conv =>
     enter [2,1,1,1]
     equals (p^α * q^(1-α) + (1-p)^α * (1-q)^(1-α) : ℝ) =>
