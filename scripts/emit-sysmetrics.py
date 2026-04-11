@@ -369,8 +369,9 @@ def main():
         if idx + 1 < len(args):
             interval = max(2, int(args[idx + 1]))
 
-    stats_interval = 60  # run emit.sh --stats every 60s
+    stats_interval = 60  # run emit.sh --stats + inverter every 60s
     stats_script = os.path.join(SCRIPT_DIR, "emit.sh")
+    inverter_script = os.path.join(SCRIPT_DIR, "push-inverter.sh")
 
     # PID file lifecycle: kill stale daemon, write ours, clean up on exit
     kill_stale_daemon()
@@ -405,6 +406,15 @@ def main():
                 )
             except Exception as e:
                 print(f"emit-stats error: {e}", file=sys.stderr)
+            try:
+                subprocess.run(
+                    ["bash", inverter_script],
+                    timeout=30,
+                    capture_output=True,
+                    text=True,
+                )
+            except Exception as e:
+                print(f"emit-inverter error: {e}", file=sys.stderr)
 
         if not once:
             # Sleep in small increments for responsive shutdown

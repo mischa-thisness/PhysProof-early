@@ -46,9 +46,24 @@ E_SOLAR="${HA_SOLAR_W:-sensor.rover_current_solar_watts}"
 E_SOLAR_V="${HA_SOLAR_V:-sensor.rover_solar_charging_voltage}"
 E_BAT_TEMP="${HA_BAT_TEMP:-sensor.rover_aux_battery_temperature}"
 E_LIGHT="${HA_LIGHT:-sensor.light_clear_channel}"
-E_FORECAST_NOW="${HA_FORECAST_NOW:-sensor.energy_production_this_hour}"
+E_LIGHT_NIR="${HA_LIGHT_NIR:-sensor.light_nir_channel}"
+E_F1="${HA_F1:-sensor.light_f1_415nm_violet}"
+E_F2="${HA_F2:-sensor.light_f2_445nm_indigo}"
+E_F3="${HA_F3:-sensor.light_f3_480nm_blue}"
+E_F4="${HA_F4:-sensor.light_f4_515nm_cyan}"
+E_F5="${HA_F5:-sensor.light_f5_555nm_green}"
+E_F6="${HA_F6:-sensor.light_f6_590nm_orange}"
+E_F7="${HA_F7:-sensor.light_f7_630nm_red}"
+E_F8="${HA_F8:-sensor.light_f8_680nm_deep_red}"
+E_FORECAST_NOW="${HA_FORECAST_NOW:-sensor.energy_production_today_remaining}"
 E_FORECAST_TODAY="${HA_FORECAST_TODAY:-sensor.energy_production_today}"
 E_FORECAST_TOMORROW="${HA_FORECAST_TOMORROW:-sensor.energy_production_tomorrow}"
+E_SOC="${HA_SOC:-sensor.rover_state_of_charge}"
+E_TOTAL_ENERGY="${HA_TOTAL_ENERGY:-sensor.rover_total_energy_generated}"
+E_BIRDS="${HA_BIRDS:-sensor.detections_today}"
+E_SPECIES="${HA_SPECIES:-sensor.species_today}"
+E_LAST_BIRD="${HA_LAST_BIRD:-sensor.last_detection}"
+ENERGY_BASELINE=1489  # kWh at first commit (2026-03-12)
 
 ha_get() {
     curl -sf -H "Authorization: Bearer $HA_TOKEN" \
@@ -57,7 +72,9 @@ ha_get() {
 }
 
 push_once() {
-    local battery_v load_w output_v temp_f solar_w solar_v bat_temp light_clear forecast_now forecast_today forecast_tomorrow
+    local battery_v load_w output_v temp_f solar_w solar_v bat_temp light_clear light_nir forecast_now forecast_today forecast_tomorrow
+    local f1 f2 f3 f4 f5 f6 f7 f8
+    local soc total_energy birds species last_bird
     battery_v=$(ha_get "$E_BATTERY")
     load_w=$(ha_get "$E_LOAD")
     output_v=$(ha_get "$E_OUTPUT")
@@ -66,9 +83,23 @@ push_once() {
     solar_v=$(ha_get "$E_SOLAR_V")
     bat_temp=$(ha_get "$E_BAT_TEMP")
     light_clear=$(ha_get "$E_LIGHT")
+    light_nir=$(ha_get "$E_LIGHT_NIR")
     forecast_now=$(ha_get "$E_FORECAST_NOW")
     forecast_today=$(ha_get "$E_FORECAST_TODAY")
     forecast_tomorrow=$(ha_get "$E_FORECAST_TOMORROW")
+    f1=$(ha_get "$E_F1")
+    f2=$(ha_get "$E_F2")
+    f3=$(ha_get "$E_F3")
+    f4=$(ha_get "$E_F4")
+    f5=$(ha_get "$E_F5")
+    f6=$(ha_get "$E_F6")
+    f7=$(ha_get "$E_F7")
+    f8=$(ha_get "$E_F8")
+    soc=$(ha_get "$E_SOC")
+    total_energy=$(ha_get "$E_TOTAL_ENERGY")
+    birds=$(ha_get "$E_BIRDS")
+    species=$(ha_get "$E_SPECIES")
+    last_bird=$(ha_get "$E_LAST_BIRD")
 
     if [ -z "$battery_v" ] && [ -z "$load_w" ]; then
         echo "No data from Home Assistant"
@@ -76,14 +107,18 @@ push_once() {
     fi
 
     local payload
-    payload=$(python3 -c "
-import json
+    payload=$(LAST_BIRD="$last_bird" python3 -c "
+import json, os
 d = {}
-for k,v in [('battery_v','$battery_v'),('load_w','$load_w'),('output_v','$output_v'),('temp_f','$temp_f'),('solar_w','$solar_w'),('solar_v','$solar_v'),('bat_temp','$bat_temp'),('light_clear','$light_clear'),('forecast_now','$forecast_now'),('forecast_today','$forecast_today'),('forecast_tomorrow','$forecast_tomorrow')]:
+for k,v in [('battery_v','$battery_v'),('load_w','$load_w'),('output_v','$output_v'),('temp_f','$temp_f'),('solar_w','$solar_w'),('solar_v','$solar_v'),('bat_temp','$bat_temp'),('light_clear','$light_clear'),('light_nir','$light_nir'),('forecast_now','$forecast_now'),('forecast_today','$forecast_today'),('forecast_tomorrow','$forecast_tomorrow'),('f1','$f1'),('f2','$f2'),('f3','$f3'),('f4','$f4'),('f5','$f5'),('f6','$f6'),('f7','$f7'),('f8','$f8'),('soc','$soc'),('total_energy','$total_energy'),('birds','$birds'),('species','$species')]:
     try:
         d[k] = float(v) if v else None
     except ValueError:
         d[k] = None
+# Project energy = total - baseline at first commit
+if d.get('total_energy') is not None:
+    d['project_energy'] = round(d['total_energy'] - $ENERGY_BASELINE, 1)
+d['last_bird'] = os.environ.get('LAST_BIRD') or None
 print(json.dumps(d))
 ")
 

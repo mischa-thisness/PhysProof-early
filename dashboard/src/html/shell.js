@@ -2244,7 +2244,7 @@ function renderStats() {
   }
   extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
-  // 4. Last activity + build status
+  // 4. Last activity + build status + birds
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
   var activityTime = appData.lastActivity;
   var latestTime = syncTime;
@@ -2254,8 +2254,16 @@ function renderStats() {
   var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
   if (latestTime) {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
+    var birdStr = '';
+    var birdInv = appData.inverter;
+    if (birdInv && birdInv.birds != null && birdInv.birds > 0) {
+      var bCount = Math.round(birdInv.birds);
+      var bSpecies = birdInv.species != null ? Math.round(birdInv.species) : 0;
+      var bLast = birdInv.last_bird || '';
+      birdStr = ' | \uD83D\uDC26 ' + bCount + ' detections, ' + bSpecies + ' species today' + (bLast ? ' \u00b7 last heard: ' + esc(bLast) : '');
+    }
     extraHtml += sep;
-    extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span></div></div>';
+    extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span>' + birdStr + '</div></div>';
   }
 
   extraHtml += '</div>';
@@ -6336,6 +6344,53 @@ function gaugeAgeLabel(updatedAt, src) {
   return '<span class="gauge-age' + (stale ? ' gauge-stale' : '') + '"' + dataSrc + '>' + fmtDuration(ageMs) + ' ago</span>';
 }
 
+function fmtTokens(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+  if (n >= 1000) return Math.round(n / 1000) + 'K';
+  return '' + n;
+}
+
+function renderContextSpectralBar() {
+  var ctx = appData && appData.contextUsage;
+  var stale = !ctx || !ctx.updated_at || (Date.now() - new Date(ctx.updated_at).getTime() > 300000);
+  if (!ctx || !ctx.total || stale) {
+    return '<div class="ctx-spectral-wrap">'
+      + '<div class="feed-ctx-title">Colony context</div>'
+      + '<div class="ctx-spectral-bar"><div class="ctx-spectral-track"></div></div>'
+      + '<div class="ctx-spectral-label gauge-stale">no data</div>'
+      + '</div>';
+  }
+  var pct = ctx.pct || Math.round(ctx.used / ctx.total * 100);
+  var clampPct = Math.max(0, Math.min(100, pct));
+  // Spectral color: cyan < 40%, yellow 40-70%, red > 70%
+  var fillColor = clampPct < 40 ? 'var(--cyan)'
+    : clampPct < 70 ? 'var(--amber)'
+    : 'var(--red)';
+  // Glow intensity scales with usage
+  var glowAlpha = Math.max(0.15, clampPct / 100);
+  var ageLabel = gaugeAgeLabel(ctx.updated_at, 'context');
+  // Mass gap effect: gap visible when usage is low
+  var gapWidth = Math.max(0, 20 - clampPct * 0.2);
+  return '<div class="ctx-spectral-wrap">'
+    + '<div class="feed-ctx-title">Colony context</div>'
+    + '<div class="ctx-spectral-bar">'
+    + '<div class="ctx-spectral-track">'
+    // Filled region with gradient
+    + '<div class="ctx-spectral-fill" style="width:' + clampPct + '%;background:linear-gradient(90deg,color-mix(in srgb,' + fillColor + ' 30%,transparent),' + fillColor + ')"></div>'
+    // Emission line at current position
+    + (clampPct > 2 ? '<div class="ctx-spectral-line" style="left:' + clampPct + '%;background:' + fillColor + ';box-shadow:0 0 6px ' + fillColor + '"></div>' : '')
+    // Mass gap indicator (visible gap in the spectrum when usage is low)
+    + (gapWidth > 2 ? '<div class="ctx-spectral-gap" style="left:' + clampPct + '%;width:' + gapWidth + 'px"></div>' : '')
+    + '</div>'
+    + '</div>'
+    + '<div class="ctx-spectral-label">'
+    + '<span style="color:' + fillColor + ';font-weight:700">' + fmtTokens(ctx.used) + '</span>'
+    + '<span style="color:var(--text3)"> / ' + fmtTokens(ctx.total) + '</span>'
+    + '</div>'
+    + ageLabel
+    + '</div>';
+}
+
 function renderInlineLimit(label, used, total, resetsAt) {
   if (!total || total <= 0) return '';
   var remainPct = 100 - Math.round(used / total * 100);
@@ -6809,8 +6864,138 @@ function renderSysmetricsWidget() {
   return html;
 }
 
+function renderProjectArt(db, sessions, events) {
+  var stats = (db && db.stats) ? db.stats : {};
+  var done = stats.done || 0;
+  var open = stats.total || 0;
+  var stuck = stats.stuck || 0;
+  var total = done + open;
+  var pct = total > 0 ? done / total : 0;
+  var sessionCount = sessions.length;
+  if (sessionCount === 0) return '';
+  // Seed RNG from session count so art is stable until next session
+  var seed = sessionCount * 2654435761;
+  function rng() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  // Dimensions
+  var W = 600, H = 160;
+  // Sky gradient: shifts from deep indigo (early) to dawn gold as progress grows
+  var skyTop = 'hsl(' + Math.round(240 - pct * 60) + ',40%,' + Math.round(6 + pct * 8) + '%)';
+  var skyBot = 'hsl(' + Math.round(260 - pct * 80) + ',30%,' + Math.round(10 + pct * 12) + '%)';
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
+  svg += '<defs>';
+  svg += '<linearGradient id="pa-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + skyTop + '"/><stop offset="100%" stop-color="' + skyBot + '"/></linearGradient>';
+  svg += '<linearGradient id="pa-glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="hsl(35,80%,60%)" stop-opacity="0.3"/><stop offset="100%" stop-color="transparent"/></linearGradient>';
+  svg += '</defs>';
+  // Sky
+  svg += '<rect width="' + W + '" height="' + H + '" fill="url(#pa-sky)"/>';
+  // Horizon glow — brighter as progress increases
+  if (pct > 0.3) {
+    var glowY = H * 0.55;
+    svg += '<ellipse cx="' + W * 0.5 + '" cy="' + glowY + '" rx="' + (W * 0.6) + '" ry="' + (H * 0.3) + '" fill="url(#pa-glow)" opacity="' + (pct * 0.6).toFixed(2) + '"/>';
+  }
+  // Stars — each proved sorry is a star, placed by hash of session count
+  var starCount = Math.min(done, 80);
+  for (var i = 0; i < starCount; i++) {
+    var sx = rng() * W;
+    var sy = rng() * H * 0.55;
+    var sr = 0.3 + rng() * 1.2;
+    var so = 0.3 + rng() * 0.7;
+    var twinkle = rng() > 0.85 ? ' class="pa-twinkle"' : '';
+    svg += '<circle' + twinkle + ' cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + sr.toFixed(1) + '" fill="#fff" opacity="' + so.toFixed(2) + '"/>';
+  }
+  // Mountain range — represents the remaining work terrain
+  // Back range (lighter, distant)
+  var backPath = 'M0,' + H;
+  for (var x = 0; x <= W; x += 30) {
+    var peak = H * (0.35 + rng() * 0.25);
+    backPath += ' L' + x + ',' + peak.toFixed(0);
+  }
+  backPath += ' L' + W + ',' + H + ' Z';
+  svg += '<path d="' + backPath + '" fill="hsl(250,20%,15%)" opacity="0.6"/>';
+  // Front range (darker, closer — height inversely proportional to progress)
+  var frontBase = H * (0.5 + pct * 0.2);
+  var frontPath = 'M0,' + H;
+  for (var x = 0; x <= W; x += 20) {
+    var fPeak = frontBase + (rng() - 0.5) * H * 0.3 * (1 - pct);
+    fPeak = Math.max(H * 0.3, Math.min(H * 0.85, fPeak));
+    frontPath += ' L' + x + ',' + fPeak.toFixed(0);
+  }
+  frontPath += ' L' + W + ',' + H + ' Z';
+  svg += '<path d="' + frontPath + '" fill="hsl(250,15%,10%)"/>';
+  // Open sorrys as dim embers along the mountain ridge
+  var emberCount = Math.min(open, 30);
+  for (var i = 0; i < emberCount; i++) {
+    var ex = rng() * W;
+    var ey = frontBase + (rng() - 0.3) * H * 0.2;
+    var eColor = stuck > 0 && i < stuck ? '#c04030' : '#806040';
+    svg += '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="' + (0.8 + rng() * 0.8).toFixed(1) + '" fill="' + eColor + '" opacity="' + (0.3 + rng() * 0.4).toFixed(2) + '"/>';
+  }
+  // Recent session energy — streaks of light for recent proofs
+  var recentProofs = 0;
+  for (var i = 0; i < Math.min(events.length, 50); i++) {
+    if (events[i] && events[i].type === 'proved') recentProofs++;
+  }
+  for (var i = 0; i < Math.min(recentProofs, 5); i++) {
+    var mx = W * (0.2 + rng() * 0.6);
+    var my = H * (0.1 + rng() * 0.3);
+    var ml = 15 + rng() * 30;
+    var angle = -20 + rng() * 40;
+    svg += '<line x1="' + mx.toFixed(0) + '" y1="' + my.toFixed(0) + '" x2="' + (mx + ml).toFixed(0) + '" y2="' + (my + ml * Math.sin(angle * Math.PI / 180)).toFixed(0) + '" stroke="#fff" stroke-width="0.5" opacity="' + (0.2 + rng() * 0.3).toFixed(2) + '"/>';
+  }
+  // Text overlay — progress inscription
+  var textY = H - 12;
+  svg += '<text x="8" y="' + textY + '" font-family="monospace" font-size="7" fill="#fff" opacity="0.25">' + done + ' proved / ' + open + ' remain / ' + sessionCount + ' sessions</text>';
+  // Poetic fragment — rotates based on session count
+  var fragments = [
+    'every sorry is a question the universe is asking',
+    'the mountain does not know how tall it is',
+    'information is the fire, physics the shadow on the wall',
+    'each proof is a foothold above the fog',
+    'the bit becomes the atom becomes the thought',
+    'what typechecks, exists',
+    'between Yang and Mills, a gap where light enters',
+    'the proof is the territory',
+    'computation is physics is information is computation',
+    'formalize what you cannot yet see'
+  ];
+  var frag = fragments[sessionCount % fragments.length];
+  svg += '<text x="' + (W - 8) + '" y="' + (H - 4) + '" font-family="monospace" font-size="6" fill="#fff" opacity="0.15" text-anchor="end" font-style="italic">' + frag + '</text>';
+  svg += '</svg>';
+  return '<div class="project-art" style="border-bottom:1px solid var(--border);overflow:hidden;line-height:0">' + svg + '</div>';
+}
+
 function renderSessionVitals() {
   return '';
+}
+
+function renderSpectrum(inv) {
+  // AS7341 spectral channels: F1-F8 + NIR, absolute max ~10000 (F) / 4000 (NIR)
+  var bands = [
+    {key:'light_clear', nm:0, label:'CLR', color:'#ffffff', max:12000},
+    {key:'f1', nm:415, label:'F1', color:'#7b2fff', max:10000},
+    {key:'f2', nm:445, label:'F2', color:'#4b4bff', max:10000},
+    {key:'f3', nm:480, label:'F3', color:'#0088ff', max:10000},
+    {key:'f4', nm:515, label:'F4', color:'#00c8c8', max:10000},
+    {key:'f5', nm:555, label:'F5', color:'#30d030', max:10000},
+    {key:'f6', nm:590, label:'F6', color:'#e8b020', max:10000},
+    {key:'f7', nm:630, label:'F7', color:'#e05020', max:10000},
+    {key:'f8', nm:680, label:'F8', color:'#b01818', max:10000},
+    {key:'light_nir', nm:850, label:'NIR', color:'#701010', max:4000}
+  ];
+  var hasAny = false;
+  for (var i = 0; i < bands.length; i++) {
+    if (inv[bands[i].key] != null) { hasAny = true; break; }
+  }
+  if (!hasAny) return '';
+  var specBar = '';
+  for (var i = 0; i < bands.length; i++) {
+    var val = inv[bands[i].key];
+    var pct = val != null ? Math.min(99, Math.round(val / bands[i].max * 100)) : 0;
+    var opacity = Math.max(0.1, pct / 100);
+    var textColor = bands[i].key === 'light_clear' ? 'color:#000;text-shadow:none' : '';
+    specBar += '<div class="spec-band" title="' + bands[i].label + (bands[i].nm ? ' ' + bands[i].nm + 'nm' : '') + ': ' + (val != null ? Math.round(val) : '--') + '" style="background:' + bands[i].color + ';opacity:' + opacity.toFixed(2) + '"><span class="spec-pct" style="' + textColor + '">' + pct + '</span></div>';
+  }
+  return '<div class="spec-bar-track">' + specBar + '</div>';
 }
 
 function renderInverterWidget() {
@@ -6822,6 +7007,14 @@ function renderInverterWidget() {
   var batPct = Math.max(0, Math.min(100, Math.round((v - vMin) / (vMax - vMin) * 100)));
   var batColor = batPct > 50 ? 'var(--green)' : batPct > 25 ? 'var(--amber)' : 'var(--red)';
   var batTemp = inv.bat_temp != null ? Math.round(inv.bat_temp) + '\u00b0F' : '--';
+  // SOC — use rover SOC if available, otherwise fall back to voltage estimate
+  var soc = inv.soc != null ? Math.round(inv.soc) + '%' : null;
+  // Project energy since first commit
+  var projEnergy = inv.project_energy != null ? inv.project_energy.toFixed(1) + 'kWh' : null;
+  // Birds
+  var birds = inv.birds != null ? Math.round(inv.birds) : 0;
+  var species = inv.species != null ? Math.round(inv.species) : 0;
+  var lastBird = inv.last_bird || '';
   // Solar bar (0W-1200W)
   var solarW = inv.solar_w != null ? Math.round(inv.solar_w) : 0;
   var solarPct = Math.max(0, Math.min(100, Math.round(solarW / 1200 * 100)));
@@ -6834,31 +7027,20 @@ function renderInverterWidget() {
   var staleMs = inv.updated_at ? Date.now() - new Date(inv.updated_at).getTime() : Infinity;
   var staleClass = staleMs > 600000 ? ' inverter-stale' : '';
   var age = staleMs < 60000 ? 'now' : staleMs < 3600000 ? Math.round(staleMs / 60000) + 'm' : staleMs < 86400000 ? Math.round(staleMs / 3600000) + 'h' : Math.round(staleMs / 86400000) + 'd';
-  // Line 2: forecast + light
-  var fcNow = inv.forecast_now != null ? Math.round(inv.forecast_now) + 'W' : '--';
-  var fcToday = inv.forecast_today != null ? (inv.forecast_today / 1000).toFixed(1) + 'kWh' : '--';
-  var fcTomorrow = inv.forecast_tomorrow != null ? (inv.forecast_tomorrow / 1000).toFixed(1) + 'kWh' : '--';
-  var lightClear = inv.light_clear != null ? Math.round(inv.light_clear) : 0;
-  var lightPct = Math.max(0, Math.min(100, Math.round(lightClear / 8700 * 100)));
-  var lightColor = lightPct > 60 ? 'var(--green)' : lightPct > 20 ? 'var(--amber)' : 'var(--text3)';
+  // Line 2: spectrum + forecast
+  var fcRemaining = inv.forecast_now != null ? '~' + inv.forecast_now.toFixed(1) + 'kWh' : '--';
+  var fcTomorrow = inv.forecast_tomorrow != null ? '~' + inv.forecast_tomorrow.toFixed(1) + 'kWh' : '--';
   return '<div class="inverter-widget' + staleClass + '">'
     + '<div class="inverter-line1">'
-    + '<span class="inv-group">Bat <b>' + v.toFixed(1) + 'V</b> ' + batTemp + ' </span>'
+    + '<span class="inv-group">Bat <b>' + v.toFixed(1) + 'V</b>' + (soc ? ' <b>' + soc + '</b>' : '') + ' ' + batTemp + '</span>'
     + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + batPct + '%;background:' + batColor + '"></div></div>'
+    + '<span class="inv-group">Load <b>' + loadW + 'W</b> ' + invTemp + '</span>'
     + '<span class="inv-sep">\u2502</span>'
-    + '<span class="inv-group">Solar <b>' + (solarW || '--') + 'W</b> ' + solarV + ' </span>'
+    + '<span class="inv-group">Solar <b>' + (solarW || '--') + 'W</b> ' + solarV + '</span>'
     + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + solarPct + '%;background:' + solarColor + '"></div></div>'
-    + '<span class="inv-sep">\u2502</span>'
-    + '<span class="inv-group">Load <b>' + loadW + 'W</b></span>'
-    + '<span class="inv-sep">\u2502</span>'
-    + '<span class="inv-group">Inv <b>' + invTemp + '</b></span>'
+    + renderSpectrum(inv)
+    + '<span class="inv-group">today rem. <b>' + fcRemaining + '</b> tmrw fore. <b>' + fcTomorrow + '</b></span>'
     + '<span class="inv-age">' + age + '</span>'
-    + '</div>'
-    + '<div class="inverter-line2">'
-    + '<span class="inv-group">Forecast: now <b>' + fcNow + '</b> today <b>' + fcToday + '</b> tomorrow <b>' + fcTomorrow + '</b></span>'
-    + '<span class="inv-sep">\u2502</span>'
-    + '<span class="inv-group">Light <b>' + (lightClear || '--') + '</b> </span>'
-    + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + lightPct + '%;background:' + lightColor + '"></div></div>'
     + '</div>'
     + '</div>';
 }
@@ -6886,7 +7068,7 @@ function renderLiveView() {
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
 ;
-  html += renderInverterWidget();
+  html += renderProjectArt(db, sessions, events);
   if (sessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
   } else {
@@ -6920,31 +7102,9 @@ function renderLiveView() {
   }
   html += '</div>'; // close journal-panel
 
-  var ctxBar = '';
-  var ctx = appData && appData.contextUsage;
-  // Hide context bar if data is stale (>5 min) — it's no longer meaningful
-  var ctxStale = ctx && ctx.updated_at && (Date.now() - new Date(ctx.updated_at).getTime() > 300000);
-  if (ctx && ctx.total && !ctxStale) {
-    var ctxPct = ctx.pct || Math.round(ctx.used / ctx.total * 100);
-    var ctxColor = 'var(--ant-cargo)';
-    var ctxAge = gaugeAgeLabel(ctx.updated_at, 'context');
-    ctxBar = '<div class="feed-header-sep">|</div>'
-      + '<div class="feed-ctx-title" id="swarm-ctx-title">Colony context</div>'
-      + '<div class="feed-ctx">'
-      + '<div class="feed-ctx-bar" id="bar-swarmctx"><div class="context-meter-fill" style="width:' + ctxPct + '%;background:' + ctxColor + '"></div></div>'
-      + '<span class="feed-ctx-pct">' + ctxPct + '% <span class="feed-ctx-title">used</span></span>'
-      + '</div>'
-      + ctxAge
-      + '<div class="feed-header-sep">|</div>';
-  } else {
-    ctxBar = '<div class="feed-header-sep">|</div>'
-      + '<div class="feed-ctx-title" id="swarm-ctx-title">Colony context</div>'
-      + '<div class="feed-ctx">'
-      + '<div class="feed-ctx-bar" id="bar-swarmctx"><div class="context-meter-fill" style="width:0%;background:var(--text-muted)"></div></div>'
-      + '<span class="feed-ctx-pct gauge-stale">-- <span class="feed-ctx-title">used</span></span>'
-      + '</div>'
-      + '<div class="feed-header-sep">|</div>';
-  }
+  var ctxBar = '<div class="feed-header-sep">|</div>'
+    + renderContextSpectralBar()
+    + '<div class="feed-header-sep">|</div>';
   html += '<div class="right-col">';
   html += '<div class="feed">'
     + '<div class="feed-header">'
@@ -6971,8 +7131,10 @@ function renderLiveView() {
         return parts;
       })()
     + ctxBar
+    + '<span style="flex:1"></span>'
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">last ' + evts.length + ' events</div>'
     + '</div>'
+    + renderInverterWidget()
     + renderSysmetricsWidget()
     + '<div id="event-filters" style="padding:6px 16px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
     + '<button class="nav-link event-filter-btn active" data-filter="all" style="font-size:8px;padding:2px 8px">all</button>'
@@ -9952,6 +10114,7 @@ async function fetchData(retries) {
       appData.contextUsage = newData.contextUsage;
       appData.usageLimits = newData.usageLimits;
       appData.sessionVitals = newData.sessionVitals;
+      appData.inverter = newData.inverter;
     }
 
     // Session vitals: patch in-place like sysmetrics
@@ -9998,6 +10161,28 @@ async function fetchData(retries) {
           var filtersEl = document.getElementById('event-filters');
           if (filtersEl) {
             filtersEl.parentNode.insertBefore(tmp.firstChild, filtersEl);
+          }
+        }
+      }
+    }
+
+    // Inverter: always patch in-place
+    var newInv = newData.inverter;
+    if (newInv) {
+      var existingInv = document.querySelector('.inverter-widget');
+      var savedInv = appData ? appData.inverter : null;
+      if (appData) appData.inverter = newInv;
+      var newInvHtml = renderInverterWidget();
+      if (appData) appData.inverter = savedInv || newInv;
+      if (newInvHtml) {
+        var itmp = document.createElement('div');
+        itmp.innerHTML = newInvHtml;
+        if (existingInv) {
+          existingInv.replaceWith(itmp.firstChild);
+        } else {
+          var smAnchor = document.querySelector('.sysmetrics-widget') || document.getElementById('event-filters');
+          if (smAnchor) {
+            smAnchor.parentNode.insertBefore(itmp.firstChild, smAnchor);
           }
         }
       }

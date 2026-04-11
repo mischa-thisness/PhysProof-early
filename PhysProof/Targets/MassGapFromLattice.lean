@@ -624,16 +624,52 @@ theorem transferMatrix_memLp {G : Type*}
         _ = |_β| * |temporalPlaquetteAction _β trace n U U' V| := abs_mul _ _
         _ ≤ |_β| * Sbound := by
             apply mul_le_mul_of_nonneg_left (hS_le U U' V) (abs_nonneg _)
-    -- Step 5: The bound does not depend on U, so ∀ᵐ is trivially ∀.
-    -- Remaining: connect hkernel_le to bound on transferMatrixFun via integral bounds.
-    sorry
-    -- NOTE: With hkernel_le proved, remaining steps:
-    --   (a) Inner integral bounded: norm_integral_le_of_norm_le_const + hkernel_le
-    --       gives ||K(U,U')|| <= Kbound * mu_temporal.real univ
-    --   (b) Outer integral bounded: triangle inequality + inner bound * ||psi(U')||
-    --   (c) Cauchy-Schwarz: integral ||psi|| <= ||psi||_L2 * sqrt(mu_spatial(univ))
-    --   (d) Wrap as exists C, forall^ae U, ... <= C using Eventually.of_forall
-    -- DIFFICULTY: Medium (remaining ~30 lines)
+    -- Step 5: Temporal measure is finite (compact group)
+    haveI hfin_temp : MeasureTheory.IsFiniteMeasure
+        (MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
+          (MeasureTheory.Measure.haar : MeasureTheory.Measure G))) :=
+      MeasureTheory.Measure.pi.instIsFiniteMeasure _
+    -- Step 6: ψ ∈ L² on finite measure → ψ ∈ L¹ (integrable)
+    have hψ_int : MeasureTheory.Integrable ψ.toFun (spatialHaarMeasure G N) :=
+      (MeasureTheory.Lp.memLp
+        (show MeasureTheory.Lp ℂ 2 (spatialHaarMeasure G N) from ψ)).integrable
+        (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    -- Step 7: Inner integral norm bound: ‖∫V K(U,U',V)‖ ≤ Kbound * μ_temp(univ)
+    set Ckernel := Kbound * (MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
+      (MeasureTheory.Measure.haar : MeasureTheory.Measure G))).real Set.univ with hCkernel_def
+    have hinner_le : ∀ (U U' : SpatialGaugeConfig G N),
+        ‖∫ (V : SpatialSite N → G),
+          Complex.exp (-((_β : ℂ) * ↑(temporalPlaquetteAction _β trace n U U' V)))
+        ∂(MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
+          (MeasureTheory.Measure.haar : MeasureTheory.Measure G)))‖
+        ≤ Ckernel := by
+      intro U U'
+      calc _ ≤ ∫ V, ‖Complex.exp (-((_β : ℂ) *
+              ↑(temporalPlaquetteAction _β trace n U U' V)))‖
+              ∂(MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
+                MeasureTheory.Measure.haar)) :=
+              MeasureTheory.norm_integral_le_integral_norm _
+        _ ≤ ∫ _, Kbound ∂(MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
+              (MeasureTheory.Measure.haar : MeasureTheory.Measure G))) := by
+            apply MeasureTheory.integral_mono_of_nonneg
+            · exact Filter.Eventually.of_forall fun _ => norm_nonneg _
+            · exact MeasureTheory.integrable_const _
+            · exact Filter.Eventually.of_forall fun V => hkernel_le U U' V
+        _ = Ckernel := by rw [MeasureTheory.integral_const, smul_eq_mul]
+    -- Step 8: Overall pointwise bound: ‖(Tψ)(U)‖ ≤ Ckernel * ∫ ‖ψ‖
+    -- The bound is independent of U, so ∀ᵐ = ∀ via Eventually.of_forall.
+    refine ⟨Ckernel * (∫ U', ‖ψ.toFun U'‖ ∂(spatialHaarMeasure G N)),
+      Filter.Eventually.of_forall fun U => ?_⟩
+    -- Unfold transferMatrixFun to expose the double integral
+    unfold transferMatrixFun
+    -- Apply norm bound: ‖∫ F‖ ≤ ∫ g when ‖F(x)‖ ≤ g(x) a.e. and g integrable
+    apply le_trans (MeasureTheory.norm_integral_le_of_norm_le
+      (hψ_int.norm.const_mul Ckernel)
+      (Filter.Eventually.of_forall fun U' =>
+        le_trans (norm_mul_le _ _)
+          (mul_le_mul_of_nonneg_right (hinner_le U U') (norm_nonneg _))))
+    -- ∫ Ckernel * ‖ψ(U')‖ = Ckernel * ∫ ‖ψ(U')‖
+    exact le_of_eq (MeasureTheory.integral_mul_left _ _)
   obtain ⟨C, hC⟩ := hbound
   exact MeasureTheory.MemLp.of_bound hmeas C hC
 

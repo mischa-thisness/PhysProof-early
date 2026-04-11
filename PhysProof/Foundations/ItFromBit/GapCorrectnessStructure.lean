@@ -5,6 +5,7 @@ PAPER: GapDetector.lean lines 484-504 (scan loop body)
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
+import PhysProof.Foundations.ItFromBit.GapCorrectnessFrames
 import Mathlib.Util.AssertNoSorry
 
 /-!
@@ -1459,27 +1460,26 @@ private theorem bfExecOne_pointer_shift {prog : List BFInstruction} {s : BFState
       simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]
     | moveLeft =>
       simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs, Int.sub_sub]
-      omega
     | increment =>
       simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h
-      simp [BFState.write, Int.natAbs]; omega
+      simp [BFState.write, Int.natAbs]
     | decrement =>
       simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h
-      simp [BFState.write, Int.natAbs]; omega
+      simp [BFState.write, Int.natAbs]
     | output =>
-      simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]; omega
+      simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]
     | input =>
       simp only [bfExecOne] at h
       cases hs : s.inputBuf with
       | nil => rw [hs] at h; simp at h; obtain ⟨_, rfl⟩ := h
-               simp [BFState.write, Int.natAbs]; omega
+               simp [BFState.write, Int.natAbs]
       | cons b bs => rw [hs] at h; simp at h; obtain ⟨_, rfl⟩ := h
-                     simp [BFState.write, Int.natAbs]; omega
+                     simp [BFState.write, Int.natAbs]
     | loop body =>
       simp only [bfExecOne] at h
       split at h
-      · simp at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]; omega
-      · simp at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]; omega
+      · simp at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]
+      · simp at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]
 
 /-- Tape at cells far from the initial pointer is preserved by bfRun.
 If `(i - s.pointer).natAbs > fuel`, then the result tape at i equals the initial tape. -/
@@ -1492,7 +1492,7 @@ private theorem bfRun_tape_far (prog : List BFInstruction) (s : BFState) (fuel :
     simp only [bfRun] at hr
     by_cases hempty : prog.isEmpty
     · rw [if_pos hempty] at hr; simp only [Option.some.injEq] at hr; subst hr; rfl
-    · rw [if_neg hempty] at hr; exact absurd hr (Option.noConfusion)
+    · rw [if_neg hempty] at hr; exact absurd hr (by simp)
   | succ n ih =>
     simp only [bfRun] at hr
     match hexec : bfExecOne prog s with
@@ -1606,6 +1606,8 @@ private theorem scanBody_stateEq (c8 c9 c10 counter v : UInt8)
   simp (config := { zeta := true }) only [] at hv_check
   simp only [hctr_eq, hc10_eq, hv_eq] at hv_check
   -- Generalize the bfRun result to connect tapeCheck with postState
+  -- Unfold mkBitmapScanState in the goal so generalize can match the literal struct
+  simp only [mkBitmapScanState]
   generalize hgen : bfRun scanBody
       { tape := fun j =>
           if j == 8 then c8 else if j == 9 then c9
@@ -2208,5 +2210,6 @@ namespace PhysProof
 assert_no_sorry noInputBool_go_imp
 assert_no_sorry scanBodyPrefix_run
 assert_no_sorry scanBody_postState_single
+assert_no_sorry scanBody_stateEq
 end PhysProof
 -- ============================================================

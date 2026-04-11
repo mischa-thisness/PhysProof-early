@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-11T10:31:55.995176",
+  "generated": "2026-04-11T16:59:13.651680",
   "stats": {
-    "total": 111,
-    "total_sorry_tokens": 146,
-    "done": 570,
+    "total": 107,
+    "total_sorry_tokens": 141,
+    "done": 574,
     "vacuous": 0,
-    "ready": 104,
+    "ready": 100,
     "blocked": 0,
     "stuck": 7,
     "in_progress": 0,
@@ -23,10 +23,10 @@
         "done_tokens": 128
       },
       "2": {
-        "open": 10,
-        "done": 137,
-        "open_tokens": 10,
-        "done_tokens": 137
+        "open": 7,
+        "done": 140,
+        "open_tokens": 7,
+        "done_tokens": 140
       },
       "3": {
         "open": 26,
@@ -37,7 +37,7 @@
       "4": {
         "open": 16,
         "done": 65,
-        "open_tokens": 17,
+        "open_tokens": 16,
         "done_tokens": 65
       },
       "5": {
@@ -9465,7 +9465,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 185,
+      "line": 186,
       "name": "theorem generalized_pair_verified",
       "kind": "theorem",
       "decl_name": "generalized_pair_verified",
@@ -9494,7 +9494,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 245,
+      "line": 246,
       "name": "theorem suffix_independence_verified",
       "kind": "theorem",
       "decl_name": "suffix_independence_verified",
@@ -9523,7 +9523,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 823,
+      "line": 824,
       "name": "theorem noInputBool_go_imp",
       "kind": "theorem",
       "decl_name": "noInputBool_go_imp",
@@ -9552,7 +9552,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1077,
+      "line": 1121,
       "name": "theorem scanBody_postState_single",
       "kind": "theorem",
       "decl_name": "scanBody_postState_single",
@@ -9581,7 +9581,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1368,
+      "line": 1412,
       "name": "theorem scanBodyPrefix_run",
       "kind": "theorem",
       "decl_name": "scanBodyPrefix_run",
@@ -9610,13 +9610,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1410,
+      "line": 1576,
       "name": "theorem scanBody_stateEq",
       "kind": "theorem",
       "decl_name": "scanBody_stateEq",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The single-byte bfRun on scanBody gives the EXACT expected state. Uses scanBody_tapeCheck for tape equality at cells 0-20, scanBody_fullCheck for pointer/outputBuf, and the frame property that cells o",
       "strategy": "",
       "reference": "",
@@ -9624,7 +9624,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-11T13:08:43.147689",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9639,7 +9639,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1432,
+      "line": 1705,
       "name": "theorem scanBody_inputBuf_ext",
       "kind": "theorem",
       "decl_name": "scanBody_inputBuf_ext",
@@ -9668,7 +9668,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1778,
+      "line": 2051,
       "name": "theorem bitmapScanLoop_postState",
       "kind": "theorem",
       "decl_name": "bitmapScanLoop_postState",
@@ -9697,7 +9697,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1790,
+      "line": 2063,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -9726,7 +9726,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1813,
+      "line": 2086,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -13058,13 +13058,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 618,
+      "line": 678,
       "name": "theorem horizontalLift_exists",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Existence of horizontal lifts: given a connection \u03c9, a path \u03b3 in M, and a starting point p\u2080 in the fiber over \u03b3(0), there exists a horizontal lift starting at p\u2080.  This is the fundamental existence th",
       "strategy": "Solve the horizontal lift ODE: find \u03b3\u0303 with",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -13078,7 +13078,7 @@
         "gauge_transform"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt": "2026-04-11T13:08:43.148316",
       "last_attempt_notes": "[session 78] [success] +5 cascade",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13093,13 +13093,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 647,
+      "line": 696,
       "name": "theorem horizontalLift_unique",
       "kind": "theorem",
       "decl_name": "horizontalLift_unique",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Uniqueness of horizontal lifts: if two horizontal paths lift the same base path and start at the same point, they agree everywhere.  This follows from the same ODE uniqueness theory as `horizontalLift",
       "strategy": "Apply Picard-Lindel\u00f6f uniqueness to the horizontal lift ODE.",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -13113,7 +13113,7 @@
         "gauge_transform"
       ],
       "attempts": 2,
-      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt": "2026-04-11T13:08:43.148327",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13128,7 +13128,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 689,
+      "line": 727,
       "name": "def parallelTransport",
       "kind": "def",
       "decl_name": "parallelTransport",
@@ -13173,7 +13173,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 742,
+      "line": 780,
       "name": "def holonomy",
       "kind": "def",
       "decl_name": "holonomy",
@@ -13218,7 +13218,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 770,
+      "line": 808,
       "name": "def holonomyGroup",
       "kind": "def",
       "decl_name": "holonomyGroup",
@@ -13263,13 +13263,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 792,
+      "line": 829,
       "name": "theorem parallelTransport_const_loop",
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -13283,7 +13283,7 @@
         "gauge_transform"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-03T10:21:36.451655",
+      "last_attempt": "2026-04-11T13:08:43.148366",
       "last_attempt_notes": "Depends on sorry'd horizontalLift_unique \u2014 not trivial. Requires ODE theory for horizontal lift of constant path.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13298,7 +13298,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 819,
+      "line": 867,
       "name": "theorem holonomyGroup_one_mem",
       "kind": "theorem",
       "decl_name": "holonomyGroup_one_mem",
@@ -23973,7 +23973,7 @@
       "decl_name": "transferMatrix_memLp",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 2,
+      "sorry_count": 1,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -23999,7 +23999,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 646,
+      "line": 682,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -24031,7 +24031,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 678,
+      "line": 714,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -24063,7 +24063,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 719,
+      "line": 755,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -24105,7 +24105,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 771,
+      "line": 807,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -24137,7 +24137,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 804,
+      "line": 840,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -24169,7 +24169,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 837,
+      "line": 873,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -24211,7 +24211,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 910,
+      "line": 946,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -24253,7 +24253,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 940,
+      "line": 976,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -24285,7 +24285,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1003,
+      "line": 1039,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -24317,7 +24317,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1052,
+      "line": 1088,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -24349,7 +24349,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1104,
+      "line": 1140,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -24381,7 +24381,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1223,
+      "line": 1259,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -24413,7 +24413,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1276,
+      "line": 1312,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -30000,9 +30000,9 @@
           "type": "textbook"
         }
       ],
-      "axiom_count": 2,
-      "status": "ready",
-      "sorry_count": 3
+      "axiom_count": 4,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -30162,7 +30162,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -33883,7 +33883,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 9
+      "sorry_count": 8
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -35244,5 +35244,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 700
+  }
 }
