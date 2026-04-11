@@ -153,7 +153,12 @@ Plans:
   2. Experimental data entries include DOI/arXiv citation links and measurement uncertainty bars
   3. User can browse literate proof documents rendered from NARRATIVE blocks in Lean source with KaTeX math, embedded goal states, and citation links
   4. User sees Kolmogorov density metrics (bits-per-declaration after compression) displayed as badges on dependency graph nodes
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 08-01-PLAN.md -- Server-side data layer: parsers (experimental, narrative, density), static JSON reference data, REST endpoints, WebSocket message types
+- [ ] 08-02-PLAN.md -- Client-side store signals, WebSocket routing, ExperimentalPanel and NarrativeBrowser dashboard components
+- [ ] 08-03-PLAN.md -- Graph density overlay (color gradient + badges), graph detail panel extensions (experimental data + density sections)
+- [ ] 08-04-PLAN.md -- Vitest integration tests and human visual verification of all Phase 8 features
 **UI hint**: yes
 
 ### Phase 9: Deployment & Any-Repo Support
@@ -182,5 +187,5 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 | 5. Lean4 Editor Core | 0/4 | Gap closure planned | - |
 | 6. Editor Advanced Features | 0/4 | Planning complete | - |
 | 7. AI Agent Integration | 0/4 | Planning complete | - |
-| 8. Physics & Experimental Data | 0/0 | Not started | - |
+| 8. Physics & Experimental Data | 0/4 | Planning complete | - |
 | 9. Deployment & Any-Repo Support | 0/0 | Not started | - |
