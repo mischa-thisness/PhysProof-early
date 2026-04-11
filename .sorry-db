@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-10T22:01:55.626208",
+  "generated": "2026-04-10T23:11:01.069261",
   "stats": {
-    "total": 112,
-    "total_sorry_tokens": 147,
-    "done": 569,
+    "total": 111,
+    "total_sorry_tokens": 146,
+    "done": 570,
     "vacuous": 0,
-    "ready": 105,
+    "ready": 104,
     "blocked": 0,
     "stuck": 7,
     "in_progress": 0,
@@ -23,10 +23,10 @@
         "done_tokens": 128
       },
       "2": {
-        "open": 11,
-        "done": 136,
-        "open_tokens": 11,
-        "done_tokens": 136
+        "open": 10,
+        "done": 137,
+        "open_tokens": 10,
+        "done_tokens": 137
       },
       "3": {
         "open": 26,
@@ -12957,13 +12957,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 531,
+      "line": 549,
       "name": "def pathVelocity",
       "kind": "def",
       "decl_name": "pathVelocity",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Placeholder for the tangent vector (velocity) of a path in P at a point.  Mathematically, for a smooth path \u03c3 : [0,1] \u2192 P, the velocity at time t is d\u03c3/dt(t) \u2208 T_{\u03c3(t)}P. In the placeholder framework ",
       "strategy": "Define as mfderiv (fun s => \u03c3 s) t applied to the unit tangent of [0,1]",
       "reference": "Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves)",
@@ -12977,7 +12977,7 @@
         "gauge_transform"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-10T23:11:00.994039",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -12992,7 +12992,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 552,
+      "line": 589,
       "name": "structure HorizontalPath",
       "kind": "structure",
       "decl_name": "HorizontalPath",
@@ -13027,7 +13027,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 580,
+      "line": 618,
       "name": "theorem horizontalLift_exists",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists",
@@ -13062,7 +13062,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 610,
+      "line": 647,
       "name": "theorem horizontalLift_unique",
       "kind": "theorem",
       "decl_name": "horizontalLift_unique",
@@ -13097,7 +13097,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 654,
+      "line": 689,
       "name": "def parallelTransport",
       "kind": "def",
       "decl_name": "parallelTransport",
@@ -13142,7 +13142,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 707,
+      "line": 742,
       "name": "def holonomy",
       "kind": "def",
       "decl_name": "holonomy",
@@ -13187,7 +13187,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 735,
+      "line": 770,
       "name": "def holonomyGroup",
       "kind": "def",
       "decl_name": "holonomyGroup",
@@ -13232,7 +13232,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 757,
+      "line": 792,
       "name": "theorem parallelTransport_const_loop",
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
@@ -13267,7 +13267,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 781,
+      "line": 819,
       "name": "theorem holonomyGroup_one_mem",
       "kind": "theorem",
       "decl_name": "holonomyGroup_one_mem",
@@ -23936,7 +23936,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 555,
+      "line": 560,
       "name": "theorem transferMatrix_memLp",
       "kind": "theorem",
       "decl_name": "transferMatrix_memLp",
@@ -23968,7 +23968,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 616,
+      "line": 615,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -24000,7 +24000,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 646,
+      "line": 647,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -24032,7 +24032,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 685,
+      "line": 686,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -24074,7 +24074,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 735,
+      "line": 738,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -24106,7 +24106,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 766,
+      "line": 771,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -24138,7 +24138,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 797,
+      "line": 804,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -24180,7 +24180,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 868,
+      "line": 877,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -24222,7 +24222,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 898,
+      "line": 907,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -24254,7 +24254,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 929,
+      "line": 940,
       "name": "theorem transferMatrix_eigenvalues_bddAbove",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalues_bddAbove",
@@ -24286,7 +24286,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 957,
+      "line": 970,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -24318,7 +24318,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1004,
+      "line": 1019,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -24350,7 +24350,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1054,
+      "line": 1071,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -24382,7 +24382,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1169,
+      "line": 1190,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -24414,7 +24414,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1220,
+      "line": 1243,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -29999,9 +29999,9 @@
           "type": "textbook"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 2,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -35243,5 +35243,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 700
+  }
 }
