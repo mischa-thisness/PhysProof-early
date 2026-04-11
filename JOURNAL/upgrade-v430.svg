@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" style="background:#0a0a1a">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#4fc3f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb74d" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffb74d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="bigblur"><feGaussianBlur stdDeviation="8"/></filter>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#4fc3f7" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#fff" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#4fc3f7" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#4fc3f7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stars background -->
+  <g opacity="0.4">
+    <circle cx="120" cy="80" r="1" fill="#fff"><animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="680" cy="120" r="1.2" fill="#fff"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="340" cy="50" r="0.8" fill="#fff"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="560" cy="90" r="1" fill="#fff"><animate attributeName="opacity" values="0.4;1;0.4" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="520" r="0.8" fill="#fff"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="650" cy="480" r="1" fill="#fff"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="80" cy="350" r="0.6" fill="#fff"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="720" cy="300" r="0.9" fill="#fff"><animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.7s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- The 568 proof nodes - a constellation that holds steady through the storm -->
+  <!-- They pulse gently but never move - the invariant -->
+  <g id="proofs" filter="url(#blur)">
+    <!-- Ring 1: inner ring of proofs -->
+    <g transform="translate(400,280)">
+      <animateTransform attributeName="transform" type="translate" values="400,280;400,278;400,280" dur="6s" repeatCount="indefinite"/>
+      <circle cx="0" cy="-80" r="3" fill="#4fc3f7" opacity="0.8"><animate attributeName="r" values="3;4;3" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="56" cy="-56" r="2.5" fill="#4fc3f7" opacity="0.7"><animate attributeName="r" values="2.5;3.5;2.5" dur="2.3s" repeatCount="indefinite"/></circle>
+      <circle cx="80" cy="0" r="3" fill="#4fc3f7" opacity="0.8"><animate attributeName="r" values="3;4;3" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="56" cy="56" r="2.5" fill="#4fc3f7" opacity="0.7"><animate attributeName="r" values="2.5;3.5;2.5" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="0" cy="80" r="3" fill="#4fc3f7" opacity="0.8"><animate attributeName="r" values="3;4;3" dur="2.1s" repeatCount="indefinite"/></circle>
+      <circle cx="-56" cy="56" r="2.5" fill="#4fc3f7" opacity="0.7"><animate attributeName="r" values="2.5;3.5;2.5" dur="1.9s" repeatCount="indefinite"/></circle>
+      <circle cx="-80" cy="0" r="3" fill="#4fc3f7" opacity="0.8"><animate attributeName="r" values="3;4;3" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="-56" cy="-56" r="2.5" fill="#4fc3f7" opacity="0.7"><animate attributeName="r" values="2.5;3.5;2.5" dur="2.2s" repeatCount="indefinite"/></circle>
+    </g>
+    <!-- Ring 2: outer ring -->
+    <g transform="translate(400,280)">
+      <animateTransform attributeName="transform" type="translate" values="400,280;400,282;400,280" dur="7s" repeatCount="indefinite"/>
+      <circle cx="0" cy="-140" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="70" cy="-121" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="2.8s" repeatCount="indefinite"/></circle>
+      <circle cx="121" cy="-70" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="3.2s" repeatCount="indefinite"/></circle>
+      <circle cx="140" cy="0" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="2.6s" repeatCount="indefinite"/></circle>
+      <circle cx="121" cy="70" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="3.4s" repeatCount="indefinite"/></circle>
+      <circle cx="70" cy="121" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="2.9s" repeatCount="indefinite"/></circle>
+      <circle cx="0" cy="140" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="3.1s" repeatCount="indefinite"/></circle>
+      <circle cx="-70" cy="121" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="2.7s" repeatCount="indefinite"/></circle>
+      <circle cx="-121" cy="70" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="3.3s" repeatCount="indefinite"/></circle>
+      <circle cx="-140" cy="0" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="-121" cy="-70" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="3.5s" repeatCount="indefinite"/></circle>
+      <circle cx="-70" cy="-121" r="2" fill="#81d4fa" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="2.4s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
+
+  <!-- Central core: the transformation -->
+  <g transform="translate(400,280)">
+    <!-- Old version fading out -->
+    <text text-anchor="middle" y="-5" font-family="monospace" font-size="28" fill="#e57373" opacity="0">
+      v4.29
+      <animate attributeName="opacity" values="0.8;0;0;0" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="-5;-15;-15;-15" dur="8s" repeatCount="indefinite"/>
+    </text>
+    <!-- New version appearing -->
+    <text text-anchor="middle" y="-5" font-family="monospace" font-size="28" fill="#81c784" opacity="0" font-weight="bold">
+      v4.30
+      <animate attributeName="opacity" values="0;0;1;1" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="15;15;-5;-5" dur="8s" repeatCount="indefinite"/>
+    </text>
+    <!-- Glow pulse at transition moment -->
+    <circle r="30" fill="url(#glow)" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.8;0" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="30;30;120;180" dur="8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- The storm of errors: particles that appear chaotic then resolve -->
+  <!-- Error particles fly in then get absorbed -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0.8;0.8;0" dur="8s" repeatCount="indefinite"/>
+    <circle cx="100" cy="150" r="4" fill="#ef5350" filter="url(#blur)">
+      <animate attributeName="cx" values="100;350;400" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="150;250;280" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;3;0" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="700" cy="100" r="3" fill="#ef5350" filter="url(#blur)">
+      <animate attributeName="cx" values="700;450;400" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="100;200;280" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="3;2;0" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="50" cy="400" r="5" fill="#ff7043" filter="url(#blur)">
+      <animate attributeName="cx" values="50;300;400" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="400;320;280" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="5;3;0" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="750" cy="450" r="3.5" fill="#ef5350" filter="url(#blur)">
+      <animate attributeName="cx" values="750;500;400" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="450;350;280" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="3.5;2;0" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="400" cy="30" r="4" fill="#ff7043" filter="url(#blur)">
+      <animate attributeName="cx" values="400;400;400" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="30;180;280" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;2;0" dur="8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Triumph ring: expands outward after transformation -->
+  <circle cx="400" cy="280" r="0" fill="none" stroke="#4fc3f7" stroke-width="1" opacity="0">
+    <animate attributeName="r" values="0;0;0;200" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.6;0" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-width" values="3;3;3;0.5" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="400" cy="280" r="0" fill="none" stroke="#81c784" stroke-width="1" opacity="0">
+    <animate attributeName="r" values="0;0;0;160" dur="8s" repeatCount="indefinite" begin="0.3s"/>
+    <animate attributeName="opacity" values="0;0;0.4;0" dur="8s" repeatCount="indefinite" begin="0.3s"/>
+    <animate attributeName="stroke-width" values="2;2;2;0.3" dur="8s" repeatCount="indefinite" begin="0.3s"/>
+  </circle>
+
+  <!-- Counter: 568/568 preserved -->
+  <g transform="translate(400,470)" opacity="0">
+    <animate attributeName="opacity" values="0;0;0;1" dur="8s" repeatCount="indefinite"/>
+    <rect x="-120" y="-22" width="240" height="44" rx="22" fill="#0a0a1a" stroke="#4fc3f7" stroke-width="1" opacity="0.8"/>
+    <text text-anchor="middle" y="8" font-family="monospace" font-size="20" fill="#4fc3f7" font-weight="bold">568 / 568</text>
+    <text text-anchor="middle" y="38" font-family="monospace" font-size="11" fill="#81d4fa" opacity="0.6">proofs preserved</text>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="555" text-anchor="middle" font-family="monospace" font-size="13" fill="#546e7a" opacity="0.5">
+    the invariant holds
+  </text>
+
+  <!-- Subtle connection lines between proof nodes -->
+  <g stroke="#4fc3f7" stroke-width="0.3" opacity="0.15" transform="translate(400,280)">
+    <line x1="0" y1="-80" x2="56" y2="-56"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="4s" repeatCount="indefinite"/></line>
+    <line x1="56" y1="-56" x2="80" y2="0"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="4.5s" repeatCount="indefinite"/></line>
+    <line x1="80" y1="0" x2="56" y2="56"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="3.8s" repeatCount="indefinite"/></line>
+    <line x1="56" y1="56" x2="0" y2="80"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="4.2s" repeatCount="indefinite"/></line>
+    <line x1="0" y1="80" x2="-56" y2="56"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="3.6s" repeatCount="indefinite"/></line>
+    <line x1="-56" y1="56" x2="-80" y2="0"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="4.8s" repeatCount="indefinite"/></line>
+    <line x1="-80" y1="0" x2="-56" y2="-56"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="3.4s" repeatCount="indefinite"/></line>
+    <line x1="-56" y1="-56" x2="0" y2="-80"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="4.6s" repeatCount="indefinite"/></line>
+    <!-- Cross connections -->
+    <line x1="0" y1="-80" x2="0" y2="80"><animate attributeName="opacity" values="0.05;0.2;0.05" dur="5s" repeatCount="indefinite"/></line>
+    <line x1="-80" y1="0" x2="80" y2="0"><animate attributeName="opacity" values="0.05;0.2;0.05" dur="5.5s" repeatCount="indefinite"/></line>
+  </g>
+</svg>
