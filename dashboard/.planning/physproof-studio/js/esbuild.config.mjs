@@ -30,6 +30,15 @@ const configs = [
     minify: !isWatch,
     sourcemap: isWatch,
   },
+  {
+    entryPoints: ["./narrative-island.js"],
+    bundle: true,
+    format: "iife",
+    globalName: "NarrativeIsland",
+    outfile: "./dist/narrative-island.bundle.js",
+    minify: !isWatch,
+    sourcemap: isWatch,
+  },
 ];
 
 for (const config of configs) {
