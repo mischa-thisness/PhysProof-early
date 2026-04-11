@@ -9,6 +9,8 @@ pub mod schema;
 pub mod experimental_data;
 pub mod narrative;
 pub mod kolmogorov_density;
+pub mod lake_project;
+pub mod generic_sorry;
 
 /// Location of a build error/warning, parsed from lake build output.
 ///
