@@ -47,6 +47,11 @@ ansi-to-html = { version = "0.2", optional = true }
 [dev-dependencies]
 tempfile = "3"
 
+[[test]]
+name = "any_repo_test"
+path = "tests/integration/any_repo_test.rs"
+required-features = ["server"]
+
 [profile.release]
 opt-level = 'z'
 lto = true
