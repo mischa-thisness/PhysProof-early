@@ -6813,6 +6813,33 @@ function renderSessionVitals() {
   return '';
 }
 
+function renderInverterWidget() {
+  var inv = appData && appData.inverter;
+  if (!inv) return '';
+  var vMin = 22, vMax = 28;
+  var v = inv.battery_v || 0;
+  var pct = Math.max(0, Math.min(100, Math.round((v - vMin) / (vMax - vMin) * 100)));
+  var barColor = pct > 50 ? 'var(--green)' : pct > 25 ? 'var(--amber)' : 'var(--red)';
+  var staleMs = inv.updated_at ? Date.now() - new Date(inv.updated_at).getTime() : Infinity;
+  var staleClass = staleMs > 600000 ? ' inverter-stale' : '';
+  var age = staleMs < 60000 ? 'now' : staleMs < 3600000 ? Math.round(staleMs / 60000) + 'm ago' : staleMs < 86400000 ? Math.round(staleMs / 3600000) + 'h ago' : Math.round(staleMs / 86400000) + 'd ago';
+  var loadW = inv.load_w != null ? inv.load_w : '--';
+  var outV = inv.output_v != null ? inv.output_v : '--';
+  var tempF = inv.temp_f != null ? inv.temp_f : '--';
+  return '<div class="inverter-widget' + staleClass + '">'
+    + '<div class="inverter-title">Renogy 2000W Inverter <span>Powering the Proof</span></div>'
+    + '<div class="inverter-row">'
+    + '<span class="inverter-label">Battery</span>'
+    + '<span style="font-weight:600;min-width:38px">' + v.toFixed(1) + 'V</span>'
+    + '<div class="inverter-bar-track"><div class="inverter-bar-fill" style="width:' + pct + '%;background:' + barColor + '"></div></div>'
+    + '<span class="inverter-bar-range">(' + vMin + 'V empty \u2192 ' + vMax + 'V full)</span>'
+    + '</div>'
+    + '<div class="inverter-stats">Load: <span>' + loadW + 'W</span> | Output: <span>' + outV + 'V AC</span> | Inverter: <span>' + tempF + '\u00b0F</span></div>'
+    + '<div class="inverter-landauer">Landauer cost of type-checking PhysProof: ' + loadW + 'W \u00d7 session hours = real joules bounded by Bekenstein</div>'
+    + '<div class="inverter-source">Source: Home Assistant \u2192 Renogy ONE Core \u2192 BT \u2192 2000W Inverter | the universe IS the computation. \u00b7 ' + age + '</div>'
+    + '</div>';
+}
+
 function renderLiveView() {
   if (!appData) return;
   var state = appData.state;
@@ -6836,6 +6863,7 @@ function renderLiveView() {
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
 ;
+  html += renderInverterWidget();
   if (sessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
   } else {

@@ -56,7 +56,7 @@ DEPTH="${4:-2}"  # 1=general audience, 2=math-literate (default), 3=Lean/Mathlib
 
 # Determine channel: gauge/telemetry events → metrics, everything else → activity
 case "$EVENT_TYPE" in
-    context|limits|sysmetrics|vitals) CHANNEL="metrics" ;;
+    context|limits|sysmetrics|vitals|inverter) CHANNEL="metrics" ;;
     *) CHANNEL="activity" ;;
 esac
 

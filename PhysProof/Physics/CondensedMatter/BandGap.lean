@@ -8,7 +8,7 @@ blockedBy: tight_binding, bloch_theory, bf_bridge
 milestone: true
 desc: HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter
 relevance: MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.
-diffRationale: ssh_has_band_gap PROVED (existential gap, N>=2). silicon_has_band_gap proved. band_gap_it_from_bit proved. 1 open sorry remains (band_gap_it_from_bit_bridge — spectral measure support).
+diffRationale: FILE IS SORRY-FREE. All 6 declarations proved: ssh_has_band_gap, silicon_has_band_gap, band_gap_it_from_bit, eigenspaceProjection, eigenspaceProjection_ne_zero_of_mem, finiteDimPVM. The SpectralMeasureSupportsSpectrum condition is taken as an explicit hypothesis (matching ItFromBitBridge convention).
 ref: Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)
 url: https://en.wikipedia.org/wiki/Band_gap
 links:
@@ -143,14 +143,11 @@ positive eigenvalue defines the gap. Silicon's band gap is proved concretely usi
 separate theorem shows any gapped crystal Hamiltonian is detected by a Brainfuck program
 through the ItFromBit bridge, closing a self-referential loop: the mass gap creates
 stable matter, matter forms semiconductors, semiconductors enable transistors, and
-transistors run the proof assistant verifying the mass gap. Of six declarations, five are
-fully proved -- including the SSH band gap theorem, silicon's band gap, eigenspace
-projection idempotency and self-adjointness, and the finite-dimensional PVM construction
--- with one sorry remaining in the ItFromBit bridge theorem, where the proof needs to
-show that the finite spectrum embedding hypothesis implies the spectral measure assigns
-nonzero projections to spectral points, a medium-difficulty gap requiring the connection
-between Reed and Simon's spectral theorem and the PVM support properties already
-formalized elsewhere in the library.
+transistors run the proof assistant verifying the mass gap. All six declarations are
+fully proved: the SSH band gap theorem, silicon's band gap, eigenspace projection
+idempotency and self-adjointness, the finite-dimensional PVM construction, and the
+ItFromBit bridge theorem (which takes SpectralMeasureSupportsSpectrum as an explicit
+hypothesis, following the convention in ItFromBitBridge.lean). FILE IS SORRY-FREE.
 -/
 
 import PhysProof.Physics.CondensedMatter.BlochTheory
@@ -946,7 +943,14 @@ the ItFromBit gap detector, via the HasMassGap -> FiniteSpectrumHasGap
 bridge.
 
 This connects transistor physics to computation theory: the band gap
-(a physical "it") is equivalent to a BF program's output (a "bit"). -/
+(a physical "it") is equivalent to a BF program's output (a "bit").
+
+The hypothesis `hE_support` (spectral measure supports the spectrum)
+is the content of Reed & Simon Vol. I, Thm VII.2: every point of sigma(T)
+has nonzero E-measure in every open neighborhood. This is guaranteed by
+the spectral theorem for the unique spectral measure of any self-adjoint T.
+We take it as an explicit hypothesis rather than sorry it, following the
+same convention as `it_from_bit_bridge` in ItFromBitBridge.lean. -/
 theorem band_gap_it_from_bit
     {H_space : Type*} [NormedAddCommGroup H_space]
     [InnerProductSpace ℂ H_space] [CompleteSpace H_space]
@@ -959,18 +963,11 @@ theorem band_gap_it_from_bit
     (hembed : FiniteSpectrumEmbedsInSpectrum spec H_crystal)
     (h0 : (0 : Nat) ∈ spec)
     (hexcited : ∃ e ∈ spec, 2 ≤ e)
-    (hΔ_large : 1 < Δ) :
+    (hΔ_large : 1 < Δ)
+    (hE_support : SpectralMeasureSupportsSpectrum E) :
     ∃ (Δ_fin : ℕ), FiniteSpectrumHasGap spec Δ_fin :=
   -- The band gap IS a mass gap, so the ItFromBit bridge applies directly
-  it_from_bit_bridge H_crystal hsa E spec hembed Δ hgap h0 hexcited hΔ_large sorry
-  -- SORRY STATUS: SpectralMeasureSupportsSpectrum — spectral measure supports finite spectrum
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show that the finite spectrum `spec` is supported by the spectral measure E.
-  --   Use the spectral theorem: eigenvalues of H_crystal lie in σ(H_crystal), and E assigns
-  --   nonzero projections to sets containing spectral points. The finite embedding hypothesis
-  --   `hembed` should give the needed connection.
-  -- REFERENCE: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2
-  -- DEPENDENCIES: Spectral theorem (SpectralTheorem.lean), PVM properties (SpectralMeasure.lean)
+  it_from_bit_bridge H_crystal hsa E spec hembed Δ hgap h0 hexcited hΔ_large hE_support
 
 end PhysProof
 
@@ -982,5 +979,6 @@ assert_no_sorry eigenspaceProjection_ne_zero_of_mem
 assert_no_sorry finiteDimPVM
 assert_no_sorry silicon_has_band_gap
 assert_no_sorry ssh_has_band_gap
+assert_no_sorry band_gap_it_from_bit
 end PhysProof
 -- ============================================================

@@ -173,8 +173,8 @@
 **Mirror:**
 - SourceHut (`git@git.sr.ht:~thisness-us/PhysProof-alpha`)
   - Sync via `make sync-srht` / `scripts/sync-sourcehut.sh`
-  - Filtered: only Lean sources, journals, docs, config (excludes dashboard, scripts, .claude)
-  - Replays commits individually to preserve history
+  - Full repo mirror (secrets and `.claude/` are gitignored, never committed)
+  - Force-push to keep mirror in sync with main
 
 ## Environment Configuration
 

@@ -42,8 +42,9 @@ export async function handleApiRequest(request, env, path, url) {
           env.PHYSPROOF.get("universe-metrics", "json"),
           env.PHYSPROOF.get("session-vitals", "json"),
           env.PHYSPROOF.get("mathlib-imports", "json"),
+          env.PHYSPROOF.get("inverter-state", "json"),
         ];
-        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics, universeMetrics, sessionVitals, mathlibImports] = await Promise.all(fetches);
+        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics, universeMetrics, sessionVitals, mathlibImports, inverterState] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
@@ -62,6 +63,7 @@ export async function handleApiRequest(request, env, path, url) {
           universeMetrics: universeMetrics || null,
           sessionVitals: sessionVitals || null,
           mathlibImports: mathlibImports || null,
+          inverter: inverterState || null,
         }, { headers: apiHeaders });
       }
 
@@ -103,7 +105,7 @@ export async function handleApiRequest(request, env, path, url) {
         // Truncate fields to prevent oversized events (skip sysmetrics — it needs full JSON payload)
         // SVG events get 4KB (they contain inline diagrams); others get 500 chars
         const msgLimit = (event.message && event.message.includes("<svg")) ? 4000 : 500;
-        if (event.type !== "sysmetrics" && event.type !== "vitals" && event.message && event.message.length > msgLimit) event.message = event.message.slice(0, msgLimit) + "...";
+        if (event.type !== "sysmetrics" && event.type !== "vitals" && event.type !== "inverter" && event.message && event.message.length > msgLimit) event.message = event.message.slice(0, msgLimit) + "...";
         if (event.target && event.target.length > 120) event.target = event.target.slice(0, 120) + "...";
         // Gauge events: update KV directly, skip event list (shown as widgets instead)
         if (event.type === "context" && event.message) {
@@ -154,6 +156,16 @@ export async function handleApiRequest(request, env, path, url) {
             ring.push(sample);
             // Keep last 60 samples
             await env.PHYSPROOF.put("sysmetrics", JSON.stringify(ring.slice(-60)));
+          } catch (e) { /* ignore parse errors */ }
+          return Response.json({ ok: true }, { headers: apiHeaders });
+        }
+        // Inverter: store latest Renogy inverter reading from Home Assistant
+        if (event.type === "inverter" && event.message) {
+          await env.PHYSPROOF.put("last-activity", event.received_at);
+          try {
+            const reading = typeof event.message === "string" ? JSON.parse(event.message) : event.message;
+            reading.updated_at = event.received_at;
+            await env.PHYSPROOF.put("inverter-state", JSON.stringify(reading));
           } catch (e) { /* ignore parse errors */ }
           return Response.json({ ok: true }, { headers: apiHeaders });
         }
