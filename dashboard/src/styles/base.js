@@ -383,7 +383,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .journal-empty { padding: 20px 16px; font-size: 10px; color: var(--text3); text-align: center; line-height: 1.6; }
 
 .inverter-widget { padding: 6px 16px; border-bottom: 1px solid var(--border); font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace; font-size: 10px; line-height: 1.6; background: light-dark(#eef1f4, #0a0a0a); }
-.inverter-line1 { display: flex; align-items: center; gap: 6px; color: var(--text2); flex-wrap: wrap; }
+.inverter-line1, .inverter-line2 { display: flex; align-items: center; gap: 6px; color: var(--text2); }
+.inverter-line2 { font-size: 9px; color: var(--text3); }
+.spec-bar-track { display: flex; height: 16px; flex: 0 0 auto; border-radius: 3px; overflow: hidden; border: 1px solid var(--border); background: var(--bg2); }
+.spec-band { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 22px; transition: opacity .5s ease; }
+.spec-pct { font-size: 7px; font-weight: 600; color: #fff; text-shadow: 0 0 2px rgba(0,0,0,0.8); line-height: 1; }
 .inv-group { white-space: nowrap; }
 .inv-group b { color: var(--text); font-weight: 600; }
 .inv-sep { color: var(--border); margin: 0 2px; }
@@ -392,11 +396,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .inverter-bar-track { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
 .inverter-bar-fill { height: 100%; border-radius: 2px; transition: width .5s ease; }
 .inverter-stale { opacity: 0.5; }
-.spec-bar-track { display: flex; height: 16px; flex: 0 0 auto; border-radius: 3px; overflow: hidden; border: 1px solid var(--border); background: var(--bg2); }
-.spec-band { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 22px; transition: opacity .5s ease; }
-.spec-pct { font-size: 7px; font-weight: 600; color: #fff; text-shadow: 0 0 2px rgba(0,0,0,0.8); line-height: 1; }
-@keyframes pa-twinkle { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
-.pa-twinkle { animation: pa-twinkle 3s ease-in-out infinite; }
 
 .feed { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; flex: 2; }
 .feed-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; position: sticky; top: 0; background: var(--bg1); z-index: 1; flex-wrap: wrap; }
@@ -409,15 +408,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .feed::-webkit-scrollbar { width: 4px; }
 .feed::-webkit-scrollbar-track { background: transparent; }
 .feed::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-/* === Spectral Context Bar === */
-.ctx-spectral-wrap { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.ctx-spectral-bar { width: 120px; height: 6px; position: relative; }
-.ctx-spectral-track { position: absolute; inset: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
-.ctx-spectral-fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 3px 0 0 3px; transition: width .5s ease, background .5s ease; }
-.ctx-spectral-line { position: absolute; top: -1px; width: 2px; height: calc(100% + 2px); border-radius: 1px; transform: translateX(-1px); transition: left .5s ease; }
-.ctx-spectral-gap { position: absolute; top: 0; height: 100%; background: repeating-linear-gradient(90deg, transparent, transparent 2px, color-mix(in srgb, var(--text3) 15%, transparent) 2px, color-mix(in srgb, var(--text3) 15%, transparent) 4px); opacity: 0.6; }
-.ctx-spectral-label { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* === System Metrics Widget === */
 .sysmetrics-widget { padding: 6px 16px; border-bottom: 1px solid var(--border); background: var(--bg1); font-size: 9px; }

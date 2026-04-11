@@ -5,7 +5,6 @@ PAPER: GapDetector.lean lines 484-504 (scan loop body)
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
-import PhysProof.Foundations.ItFromBit.GapCorrectnessFrames
 import Mathlib.Util.AssertNoSorry
 
 /-!
@@ -1460,26 +1459,27 @@ private theorem bfExecOne_pointer_shift {prog : List BFInstruction} {s : BFState
       simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]
     | moveLeft =>
       simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs, Int.sub_sub]
+      omega
     | increment =>
       simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h
-      simp [BFState.write, Int.natAbs]
+      simp [BFState.write, Int.natAbs]; omega
     | decrement =>
       simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h
-      simp [BFState.write, Int.natAbs]
+      simp [BFState.write, Int.natAbs]; omega
     | output =>
-      simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]
+      simp [bfExecOne] at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]; omega
     | input =>
       simp only [bfExecOne] at h
       cases hs : s.inputBuf with
       | nil => rw [hs] at h; simp at h; obtain ⟨_, rfl⟩ := h
-               simp [BFState.write, Int.natAbs]
+               simp [BFState.write, Int.natAbs]; omega
       | cons b bs => rw [hs] at h; simp at h; obtain ⟨_, rfl⟩ := h
-                     simp [BFState.write, Int.natAbs]
+                     simp [BFState.write, Int.natAbs]; omega
     | loop body =>
       simp only [bfExecOne] at h
       split at h
-      · simp at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]
-      · simp at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]
+      · simp at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]; omega
+      · simp at h; obtain ⟨_, rfl⟩ := h; simp [Int.natAbs]; omega
 
 /-- Tape at cells far from the initial pointer is preserved by bfRun.
 If `(i - s.pointer).natAbs > fuel`, then the result tape at i equals the initial tape. -/
@@ -1492,7 +1492,7 @@ private theorem bfRun_tape_far (prog : List BFInstruction) (s : BFState) (fuel :
     simp only [bfRun] at hr
     by_cases hempty : prog.isEmpty
     · rw [if_pos hempty] at hr; simp only [Option.some.injEq] at hr; subst hr; rfl
-    · rw [if_neg hempty] at hr; exact absurd hr (by simp)
+    · rw [if_neg hempty] at hr; exact absurd hr (Option.noConfusion)
   | succ n ih =>
     simp only [bfRun] at hr
     match hexec : bfExecOne prog s with
@@ -1606,8 +1606,6 @@ private theorem scanBody_stateEq (c8 c9 c10 counter v : UInt8)
   simp (config := { zeta := true }) only [] at hv_check
   simp only [hctr_eq, hc10_eq, hv_eq] at hv_check
   -- Generalize the bfRun result to connect tapeCheck with postState
-  -- Unfold mkBitmapScanState in the goal so generalize can match the literal struct
-  simp only [mkBitmapScanState]
   generalize hgen : bfRun scanBody
       { tape := fun j =>
           if j == 8 then c8 else if j == 9 then c9
@@ -1699,9 +1697,52 @@ private theorem scanBody_stateEq (c8 c9 c10 counter v : UInt8)
     · -- outputBuf
       rw [hr_out]; rfl
 
+/-- Stepping through the 3 prefix instructions of scanBody reduces to scanBodySuffix
+at fuel n. For any `buf` (the remaining inputBuf after reading `v`):
+  bfRun scanBody (mkBitmapScanState c8 c9 c10 counter (v :: buf)) (n + 3) =
+  bfRun scanBodySuffix mid_state n
+where mid_state has tape updated by decrement+input, pointer at 12, inputBuf = buf. -/
+private theorem scanBody_prefix_step (c8 c9 c10 counter v : UInt8) (buf : List UInt8)
+    (hctr : counter ≠ 0) (n : Nat) :
+    bfRun scanBody (mkBitmapScanState c8 c9 c10 counter (v :: buf)) (n + 3) =
+    bfRun scanBodySuffix
+      { tape := fun j =>
+          if j == 8 then c8 else if j == 9 then c9
+          else if j == 10 then c10 else if j == 11 then (0 : UInt8)
+          else if j == 12 then v else if j == 13 then (counter - 1)
+          else 0,
+        pointer := 12, inputBuf := buf, outputBuf := [] } n := by
+  -- Unfold scanBody to expose the 3 prefix instructions
+  unfold scanBody
+  -- Step 1: .decrement at pointer 13 -> tape[13] := counter - 1
+  rw [show n + 3 = (n + 2) + 1 from by omega,
+      bfRun_succ_exec _ _ (n + 2) _ _ rfl]
+  -- Step 2: .moveLeft -> pointer := 12
+  rw [show n + 2 = (n + 1) + 1 from by omega,
+      bfRun_succ_exec _ _ (n + 1) _ _ rfl]
+  -- Step 3: .input reads v from inputBuf -> tape[12] := v, inputBuf := buf
+  rw [show n + 1 = n + 1 from rfl,
+      bfRun_succ_exec _ _ n _ _ rfl]
+  -- Now goal: bfRun scanBodySuffix computed_state n = bfRun scanBodySuffix target_state n
+  -- The computed state after 3 steps should match the target state.
+  -- The remaining program after 3 steps is [.loop [...], .moveRight] = scanBodySuffix
+  change bfRun scanBodySuffix _ n = bfRun scanBodySuffix _ n
+  congr 1
+  apply BFState.eq_of_all_eq
+  · -- tape equality: nested writes at 12, 13 over mkBitmapScanState = flat if-chain
+    funext j
+    simp only [BFState.write, BFState.current, mkBitmapScanState]
+    split_ifs <;> simp_all [beq_iff_eq]
+  · -- pointer = 12
+    simp [BFState.write, mkBitmapScanState]
+  · -- inputBuf = buf
+    simp [BFState.write, mkBitmapScanState]
+  · -- outputBuf = []
+    simp [BFState.write, mkBitmapScanState]
+
 -- Running scanBody on inputBuf = v :: rest at fuel 600 gives mkBitmapScanState
 -- with updated c10 and decremented counter, with inputBuf = rest.
--- Uses scanBody_stateEq + bfRun_agreeModInput_noInput + bfRun_noInput_preserves_inputBuf.
+-- Uses scanBody_prefix_step + scanBody_stateEq + bfRun_agreeModInput_noInput.
 private theorem scanBody_inputBuf_ext (c8 c9 c10 counter : UInt8) (v : UInt8) (rest : List UInt8)
     (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1)
     (hc10 : c10 = 0 ∨ c10 = 1) (hctr : 1 ≤ counter.toNat ∧ counter.toNat ≤ 31) :
@@ -1709,7 +1750,6 @@ private theorem scanBody_inputBuf_ext (c8 c9 c10 counter : UInt8) (v : UInt8) (r
       some { (mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []) with
              inputBuf := rest } := by
   have hctr_ne : counter ≠ 0 := by intro h; subst h; simp at hctr
-  have hsb_eq := scanBody_eq_prefix_suffix
   have hnoInput := scanBodySuffix_noInput
   let mid_tape : Int → UInt8 := fun j =>
     if j == 8 then c8 else if j == 9 then c9
@@ -1723,59 +1763,35 @@ private theorem scanBody_inputBuf_ext (c8 c9 c10 counter : UInt8) (v : UInt8) (r
   let expected := mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []
   -- From scanBody_stateEq: exact result for single input
   have hsingle := scanBody_stateEq c8 c9 c10 counter v hc8 hc9 hc10 hctr
-  -- Decompose both runs via bfRun_append
-  have hprefix_single := scanBodyPrefix_run c8 c9 c10 counter v [] hctr_ne
-  have hprefix_multi := scanBodyPrefix_run c8 c9 c10 counter v rest hctr_ne
-  -- Lift prefix runs to fuel 600
-  have hp_single_600 : bfRun scanBodyPrefix
-      (mkBitmapScanState c8 c9 c10 counter [v]) 600 = some mid_single := by
-    rw [show (600 : Nat) = 3 + 597 from by omega]
-    exact bfRun_fuel_mono _ _ 3 597 _ hprefix_single
-  have hp_multi_600 : bfRun scanBodyPrefix
-      (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 = some mid_multi := by
-    rw [show (600 : Nat) = 3 + 597 from by omega]
-    exact bfRun_fuel_mono _ _ 3 597 _ hprefix_multi
-  -- Decompose single-input run to get suffix result
-  have happ_s := bfRun_append scanBodyPrefix scanBodySuffix
-    (mkBitmapScanState c8 c9 c10 counter [v]) 600 mid_single hp_single_600
-  obtain ⟨fs, hfs_le, happ_s_eq⟩ := happ_s
-  have hsuffix_single : bfRun scanBodySuffix mid_single fs = some expected := by
-    have : bfRun (scanBodyPrefix ++ scanBodySuffix)
-        (mkBitmapScanState c8 c9 c10 counter [v]) 600 = some expected := by
-      rw [← hsb_eq]; exact hsingle
-    rw [happ_s_eq] at this; exact this
-  -- agreeModInput on suffix at fuel fs:
+  -- Step through prefix for single-input case: fuel 600 = 597 + 3
+  have hstep_single : bfRun scanBody (mkBitmapScanState c8 c9 c10 counter [v]) 600 =
+      bfRun scanBodySuffix mid_single 597 := by
+    exact scanBody_prefix_step c8 c9 c10 counter v [] hctr_ne 597
+  -- Derive suffix result on single input at exact fuel 597
+  have hsuffix_597 : bfRun scanBodySuffix mid_single 597 = some expected := by
+    rw [← hstep_single]; exact hsingle
+  -- Step through prefix for multi-input case
+  have hstep_multi : bfRun scanBody (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 =
+      bfRun scanBodySuffix mid_multi 597 := by
+    exact scanBody_prefix_step c8 c9 c10 counter v rest hctr_ne 597
+  -- agreeModInput: single and multi mid-states agree on tape, pointer, outputBuf
   have hmid_agree : BFState.agreeModInput mid_single mid_multi := ⟨rfl, rfl, rfl⟩
+  -- Apply agreeModInput at the exact fuel 597
   have hagree := bfRun_agreeModInput_noInput scanBodySuffix
-    mid_single mid_multi fs hnoInput hmid_agree expected hsuffix_single
+    mid_single mid_multi 597 hnoInput hmid_agree expected hsuffix_597
   obtain ⟨r2, hr2_run, hr2_agree⟩ := hagree
   have hr2_inp : r2.inputBuf = rest :=
-    bfRun_noInput_preserves_inputBuf scanBodySuffix mid_multi fs hnoInput r2 hr2_run
-  -- r2 = { expected with inputBuf := rest }
-  have hr2_eq : r2 = { expected with inputBuf := rest } := by
-    obtain ⟨htape_eq, hptr_eq, hout_eq⟩ := hr2_agree
-    apply BFState.eq_of_all_eq
-    · rw [htape_eq]  -- r2.tape = expected.tape (full function equality from agreeModInput)
-    · rw [hptr_eq]
-    · exact hr2_inp
-    · rw [hout_eq]
-  -- Lift to fuel 600 and connect to the multi-input bfRun_append result
-  have hr2_600 : bfRun scanBodySuffix mid_multi 600 = some r2 := by
-    rw [show (600 : Nat) = fs + (600 - fs) from by omega]
-    exact bfRun_fuel_mono _ _ fs (600 - fs) _ hr2_run
-  -- Decompose multi-input run
-  have happ_m := bfRun_append scanBodyPrefix scanBodySuffix
-    (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 mid_multi hp_multi_600
-  obtain ⟨fm, hfm_le, happ_m_eq⟩ := happ_m
-  -- Show bfRun suffix mid_multi fm = some r2
-  -- We know bfRun suffix mid_multi 600 = some r2 (hr2_600).
-  -- If bfRun suffix mid_multi fm = some x, then by fuel_mono at 600: some x = some r2, so x = r2.
-  -- If none: since fm ≤ 600, and suffix terminates at fs ≤ 600 on mid_multi (hr2_run),
-  -- need fm ≥ fs. Both fs, fm come from bfRun_append at fuel 600 with same prefix.
-  -- The prefix consumes the same fuel since it's the same program on states
-  -- differing only in inputBuf. So fs = fm and bfRun at fm = some r2.
-  -- TODO: formal proof that fs = fm (prefix fuel consumption is inputBuf-independent).
-  sorry
+    bfRun_noInput_preserves_inputBuf scanBodySuffix mid_multi 597 hnoInput r2 hr2_run
+  -- Combine: bfRun scanBody s_multi 600 = bfRun suffix mid_multi 597 = some r2
+  rw [hstep_multi, hr2_run]
+  -- Show r2 = { expected with inputBuf := rest }
+  congr 1
+  obtain ⟨htape_eq, hptr_eq, hout_eq⟩ := hr2_agree
+  apply BFState.eq_of_all_eq
+  · rw [htape_eq]
+  · rw [hptr_eq]
+  · exact hr2_inp
+  · rw [hout_eq]
 
 /- Old proof sketch removed (session 182). The infrastructure is complete:
    scanBody_stateEq (sorry: tape frame condition) + bfRun_append decomposition +
@@ -2210,6 +2226,7 @@ namespace PhysProof
 assert_no_sorry noInputBool_go_imp
 assert_no_sorry scanBodyPrefix_run
 assert_no_sorry scanBody_postState_single
+assert_no_sorry scanBody_inputBuf_ext
 assert_no_sorry scanBody_stateEq
 end PhysProof
 -- ============================================================

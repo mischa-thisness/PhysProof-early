@@ -1078,7 +1078,11 @@ theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
     The spectrum of H is σ(H) = {0} ∪ [m, ∞). -/
 theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
     (freeScalarField m hm).hasMassGap m := by
-  sorry
+  -- NOTE: HasMassGap unfolds to (0 < m) ∧ (spectral measure vanishes on (0,m))
+  --   ∧ (spectral measure nonzero on [m,∞)). The first conjunct is immediate.
+  --   The remaining two are blocked by sorry'd energyMomentumOp and spectralMeasureH.
+  unfold WightmanTheory.hasMassGap HasMassGap
+  exact ⟨hm, sorry, sorry⟩
   -- SORRY STATUS: Free scalar field has mass gap m
   -- DIFFICULTY: medium (once energyMomentumOp and spectralMeasureH are filled)
   -- STRATEGY:
@@ -1091,6 +1095,7 @@ theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
   --      INFRASTRUCTURE READY: `onShellEnergy_eq_mass_iff` proves ω_p = m ↔ p = 0
   --   5. Conclude σ(H) = {0} ∪ [m, ∞) so E((0,m)) = 0 and E([m,∞)) ≠ 0
   -- BLOCKED BY: energyMomentumOp (sorry'd), spectralMeasureH (sorry'd)
+  -- NOTE: 0 < m proved from hm; spectral measure conditions blocked by sorry'd defs
   -- REFERENCE: Reed & Simon Vol. II, Prop X.45
 
 set_option maxHeartbeats 800000 in

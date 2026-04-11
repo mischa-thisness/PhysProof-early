@@ -369,7 +369,7 @@ def main():
         if idx + 1 < len(args):
             interval = max(2, int(args[idx + 1]))
 
-    stats_interval = 60  # run emit.sh --stats + inverter every 60s
+    stats_interval = 60  # run emit.sh --stats every 60s
     stats_script = os.path.join(SCRIPT_DIR, "emit.sh")
     inverter_script = os.path.join(SCRIPT_DIR, "push-inverter.sh")
 
@@ -393,7 +393,7 @@ def main():
         except Exception as e:
             print(f"collection error: {e}", file=sys.stderr)
 
-        # Periodically run emit.sh --stats for usage limit gauges
+        # Periodically run emit.sh --stats + inverter push
         elapsed_since_stats += interval
         if elapsed_since_stats >= stats_interval and not once:
             elapsed_since_stats = 0
@@ -409,7 +409,7 @@ def main():
             try:
                 subprocess.run(
                     ["bash", inverter_script],
-                    timeout=30,
+                    timeout=15,
                     capture_output=True,
                     text=True,
                 )

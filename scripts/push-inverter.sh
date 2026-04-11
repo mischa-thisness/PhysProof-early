@@ -58,12 +58,6 @@ E_F8="${HA_F8:-sensor.light_f8_680nm_deep_red}"
 E_FORECAST_NOW="${HA_FORECAST_NOW:-sensor.energy_production_today_remaining}"
 E_FORECAST_TODAY="${HA_FORECAST_TODAY:-sensor.energy_production_today}"
 E_FORECAST_TOMORROW="${HA_FORECAST_TOMORROW:-sensor.energy_production_tomorrow}"
-E_SOC="${HA_SOC:-sensor.rover_state_of_charge}"
-E_TOTAL_ENERGY="${HA_TOTAL_ENERGY:-sensor.rover_total_energy_generated}"
-E_BIRDS="${HA_BIRDS:-sensor.detections_today}"
-E_SPECIES="${HA_SPECIES:-sensor.species_today}"
-E_LAST_BIRD="${HA_LAST_BIRD:-sensor.last_detection}"
-ENERGY_BASELINE=1489  # kWh at first commit (2026-03-12)
 
 ha_get() {
     curl -sf -H "Authorization: Bearer $HA_TOKEN" \
@@ -74,7 +68,6 @@ ha_get() {
 push_once() {
     local battery_v load_w output_v temp_f solar_w solar_v bat_temp light_clear light_nir forecast_now forecast_today forecast_tomorrow
     local f1 f2 f3 f4 f5 f6 f7 f8
-    local soc total_energy birds species last_bird
     battery_v=$(ha_get "$E_BATTERY")
     load_w=$(ha_get "$E_LOAD")
     output_v=$(ha_get "$E_OUTPUT")
@@ -95,11 +88,6 @@ push_once() {
     f6=$(ha_get "$E_F6")
     f7=$(ha_get "$E_F7")
     f8=$(ha_get "$E_F8")
-    soc=$(ha_get "$E_SOC")
-    total_energy=$(ha_get "$E_TOTAL_ENERGY")
-    birds=$(ha_get "$E_BIRDS")
-    species=$(ha_get "$E_SPECIES")
-    last_bird=$(ha_get "$E_LAST_BIRD")
 
     if [ -z "$battery_v" ] && [ -z "$load_w" ]; then
         echo "No data from Home Assistant"
@@ -107,18 +95,14 @@ push_once() {
     fi
 
     local payload
-    payload=$(LAST_BIRD="$last_bird" python3 -c "
-import json, os
+    payload=$(python3 -c "
+import json
 d = {}
-for k,v in [('battery_v','$battery_v'),('load_w','$load_w'),('output_v','$output_v'),('temp_f','$temp_f'),('solar_w','$solar_w'),('solar_v','$solar_v'),('bat_temp','$bat_temp'),('light_clear','$light_clear'),('light_nir','$light_nir'),('forecast_now','$forecast_now'),('forecast_today','$forecast_today'),('forecast_tomorrow','$forecast_tomorrow'),('f1','$f1'),('f2','$f2'),('f3','$f3'),('f4','$f4'),('f5','$f5'),('f6','$f6'),('f7','$f7'),('f8','$f8'),('soc','$soc'),('total_energy','$total_energy'),('birds','$birds'),('species','$species')]:
+for k,v in [('battery_v','$battery_v'),('load_w','$load_w'),('output_v','$output_v'),('temp_f','$temp_f'),('solar_w','$solar_w'),('solar_v','$solar_v'),('bat_temp','$bat_temp'),('light_clear','$light_clear'),('light_nir','$light_nir'),('forecast_now','$forecast_now'),('forecast_today','$forecast_today'),('forecast_tomorrow','$forecast_tomorrow'),('f1','$f1'),('f2','$f2'),('f3','$f3'),('f4','$f4'),('f5','$f5'),('f6','$f6'),('f7','$f7'),('f8','$f8')]:
     try:
         d[k] = float(v) if v else None
     except ValueError:
         d[k] = None
-# Project energy = total - baseline at first commit
-if d.get('total_energy') is not None:
-    d['project_energy'] = round(d['total_energy'] - $ENERGY_BASELINE, 1)
-d['last_bird'] = os.environ.get('LAST_BIRD') or None
 print(json.dumps(d))
 ")
 

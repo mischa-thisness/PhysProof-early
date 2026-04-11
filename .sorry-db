@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-11T16:59:13.651680",
+  "generated": "2026-04-11T12:42:48.982700",
   "stats": {
-    "total": 107,
-    "total_sorry_tokens": 141,
-    "done": 574,
+    "total": 106,
+    "total_sorry_tokens": 142,
+    "done": 575,
     "vacuous": 0,
-    "ready": 100,
+    "ready": 99,
     "blocked": 0,
     "stuck": 7,
     "in_progress": 0,
@@ -31,13 +31,13 @@
       "3": {
         "open": 26,
         "done": 82,
-        "open_tokens": 51,
+        "open_tokens": 52,
         "done_tokens": 82
       },
       "4": {
         "open": 16,
         "done": 65,
-        "open_tokens": 16,
+        "open_tokens": 17,
         "done_tokens": 65
       },
       "5": {
@@ -6739,7 +6739,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2354,
+      "line": 2342,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6775,7 +6775,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2399,
+      "line": 2387,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6810,7 +6810,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2611,
+      "line": 2599,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6845,7 +6845,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2644,
+      "line": 2632,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -9465,7 +9465,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 186,
+      "line": 185,
       "name": "theorem generalized_pair_verified",
       "kind": "theorem",
       "decl_name": "generalized_pair_verified",
@@ -9494,7 +9494,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 246,
+      "line": 245,
       "name": "theorem suffix_independence_verified",
       "kind": "theorem",
       "decl_name": "suffix_independence_verified",
@@ -9523,7 +9523,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 824,
+      "line": 823,
       "name": "theorem noInputBool_go_imp",
       "kind": "theorem",
       "decl_name": "noInputBool_go_imp",
@@ -9552,7 +9552,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1121,
+      "line": 1120,
       "name": "theorem scanBody_postState_single",
       "kind": "theorem",
       "decl_name": "scanBody_postState_single",
@@ -9581,7 +9581,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1412,
+      "line": 1411,
       "name": "theorem scanBodyPrefix_run",
       "kind": "theorem",
       "decl_name": "scanBodyPrefix_run",
@@ -9624,7 +9624,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": "2026-04-11T13:08:43.147689",
+      "last_attempt": "2026-04-11T12:42:48.893483",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9639,13 +9639,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1705,
+      "line": 1746,
       "name": "theorem scanBody_inputBuf_ext",
       "kind": "theorem",
       "decl_name": "scanBody_inputBuf_ext",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -9653,7 +9653,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-11T12:42:48.893498",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9668,7 +9668,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 2051,
+      "line": 2067,
       "name": "theorem bitmapScanLoop_postState",
       "kind": "theorem",
       "decl_name": "bitmapScanLoop_postState",
@@ -9697,7 +9697,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 2063,
+      "line": 2079,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -9726,7 +9726,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 2086,
+      "line": 2102,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -13078,7 +13078,7 @@
         "gauge_transform"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-11T13:08:43.148316",
+      "last_attempt": "2026-04-11T12:42:48.894123",
       "last_attempt_notes": "[session 78] [success] +5 cascade",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13113,7 +13113,7 @@
         "gauge_transform"
       ],
       "attempts": 2,
-      "last_attempt": "2026-04-11T13:08:43.148327",
+      "last_attempt": "2026-04-11T12:42:48.894134",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13283,7 +13283,7 @@
         "gauge_transform"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-11T13:08:43.148366",
+      "last_attempt": "2026-04-11T12:42:48.894172",
       "last_attempt_notes": "Depends on sorry'd horizontalLift_unique \u2014 not trivial. Requires ODE theory for horizontal lift of constant path.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -21778,7 +21778,7 @@
       "decl_name": "freeScalarField_massGap",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "**The free scalar field has mass gap m.**  The spectrum of H is \u03c3(H) = {0} \u222a [m, \u221e).",
       "strategy": "--   1. Show H|0\u27e9 = 0 (vacuum has zero energy)",
       "reference": "[Reed & Simon Vol. II, Prop X.45](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -21806,7 +21806,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1117,
+      "line": 1122,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
@@ -23973,7 +23973,7 @@
       "decl_name": "transferMatrix_memLp",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -23999,7 +23999,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 682,
+      "line": 646,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -24031,7 +24031,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 714,
+      "line": 678,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -24063,7 +24063,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 755,
+      "line": 719,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -24105,7 +24105,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 807,
+      "line": 771,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -24137,7 +24137,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 840,
+      "line": 804,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -24169,7 +24169,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 873,
+      "line": 837,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -24211,7 +24211,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 946,
+      "line": 910,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -24253,7 +24253,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 976,
+      "line": 940,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -24285,7 +24285,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1039,
+      "line": 1003,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -24317,7 +24317,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1088,
+      "line": 1052,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -24349,7 +24349,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1140,
+      "line": 1104,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -24381,7 +24381,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1259,
+      "line": 1223,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -24413,7 +24413,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1312,
+      "line": 1276,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -32858,7 +32858,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 17
+      "sorry_count": 18
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
@@ -33883,7 +33883,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 8
+      "sorry_count": 9
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
