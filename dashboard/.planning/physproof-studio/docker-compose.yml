@@ -1,3 +1,8 @@
+# PhysProof Studio: 3-service Docker Compose configuration
+# Per D-04: startup speed > image size > CI/CD
+# Usage: docker compose up (no PROJECT_DIR required -- welcome screen handles first run)
+#        docker compose up -e PROJECT_DIR=/path/to/repo (headless/CI mode)
+
 services:
   studio:
     build:
@@ -6,39 +11,52 @@ services:
     ports:
       - "${STUDIO_PORT:-8080}:8080"
     volumes:
-      - ${PROJECT_DIR:-.}:/repo:rw
+      # Project directory (optional -- if not set, welcome screen handles project selection)
+      - ${PROJECT_DIR:-/dev/null}:/repo:rw
+      # Demo repo volume for PhysProof clone-on-demand (D-03)
+      - demo-repo:/root/.physproof-studio/demo
     environment:
       - PHYSPROOF_STUDIO_PORT=8080
-      - PHYSPROOF_PROJECT_DIR=/repo
+      # Only set PROJECT_DIR if provided (headless/CI mode per D-02)
+      - PHYSPROOF_PROJECT_DIR=${PROJECT_DIR:-}
+      - PHYSPROOF_DEMO_DIR=/root/.physproof-studio/demo
       - RUST_LOG=info
       - AGENT_SIDECAR_URL=http://agent:8082
+      - LEAN4_SERVICE_URL=http://lean4:8081
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
       interval: 10s
       timeout: 5s
       retries: 3
-    depends_on:
-      lean4:
-        condition: service_started
-      agent:
-        condition: service_started
+      start_period: 10s
+    # Parallel startup: studio does NOT depend_on lean4/agent starting first
+    # Per D-04: studio starts immediately, LSP connects lazily when user opens editor
+    # Agent connects lazily when user opens agent panel
+    restart: unless-stopped
 
   lean4:
     build:
       context: .
       dockerfile: docker/Dockerfile.lean4
+      args:
+        LEAN_VERSION: ${LEAN_VERSION:-v4.30.0-rc1}
     volumes:
-      - ${PROJECT_DIR:-.}:/repo:ro
+      # Project directory -- needs :rw for .lake/ directory (Pitfall 6)
+      - ${PROJECT_DIR:-.}:/repo:rw
+      # Olean cache volume -- persists across container restarts
       - mathlib-cache:/home/lean/.elan/toolchains
+      # Demo repo volume (shared with studio for LSP access)
+      - demo-repo:/home/lean/.physproof-studio/demo
     environment:
       - LEAN4_LSP_PORT=8081
     mem_limit: 12g
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "test", "-f", "/home/lean/.elan/toolchains/leanprover-lean4-v4.29.0-rc6/bin/lean"]
+      test: ["CMD", "which", "lean"]
       interval: 30s
       timeout: 10s
       retries: 5
+      start_period: 30s
 
   agent:
     build:
@@ -47,6 +65,7 @@ services:
     volumes:
       - ${PROJECT_DIR:-.}:/repo:ro
       - agent-sessions:/root/.claude
+      - demo-repo:/root/.physproof-studio/demo:ro
     environment:
       - AGENT_SIDECAR_PORT=8082
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
@@ -56,7 +75,13 @@ services:
       interval: 15s
       timeout: 5s
       retries: 3
+      start_period: 10s
+    restart: unless-stopped
 
 volumes:
   mathlib-cache:
+    name: physproof-mathlib-cache
   agent-sessions:
+    name: physproof-agent-sessions
+  demo-repo:
+    name: physproof-demo-repo
