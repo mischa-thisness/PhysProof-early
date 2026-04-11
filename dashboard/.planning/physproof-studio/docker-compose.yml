@@ -53,11 +53,12 @@ services:
     mem_limit: 12g
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "which", "lean"]
+      # WR-04: Check lean --version (validates binary works) instead of just `which lean`
+      test: ["CMD-SHELL", "lean --version || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 5
-      start_period: 30s
+      start_period: 60s
 
   agent:
     build:
