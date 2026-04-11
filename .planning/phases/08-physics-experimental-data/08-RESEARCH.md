@@ -471,19 +471,19 @@ if (state.densityOverlayActive && d.density_bpl != null) {
 | A3 | gzip via flate2 is the right compression for Kolmogorov density (vs zstd) | Standard Stack | LOW -- both approximate Kolmogorov complexity; gzip is simpler and already transitively available |
 | A4 | Li & Vitanyi NCD paper is the correct citation for gzip-based complexity approximation | Don't Hand-Roll | VERY LOW -- well-known result, exact citation details may vary |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Density computation granularity: file-level vs declaration-level**
+1. **RESOLVED: Density computation granularity: file-level vs declaration-level**
    - What we know: The graph shows declaration-level nodes, but compression works best on file-level text. Per-declaration compression of individual function bodies yields noisy results (too small for meaningful compression).
    - What's unclear: Should density be computed per-file and assigned uniformly to all declarations in that file? Or should individual declaration bodies be compressed?
    - Recommendation: Compute per-file density, assign to all declarations in that file. Display as "file-level" in tooltip. This matches what Kolmogorov complexity means at a meaningful scale. Per-declaration would produce noise.
 
-2. **Static JSON reference data scope for v1**
+2. **RESOLVED: Static JSON reference data scope for v1**
    - What we know: D-01 says static JSON for PDG/CODATA/LHC data. The Lean source already has 25+ measurement entries with all needed metadata.
    - What's unclear: Should v1 include a comprehensive PDG JSON file (~hundreds of particles), or just the ~25 measurements already referenced in the Lean source?
    - Recommendation: For v1, generate the static JSON from what the @experiment blocks already reference. A comprehensive PDG dump is v2 work. The Lean file IS the database (per Measurement.lean design philosophy).
 
-3. **NARRATIVE rendering: inline goal states**
+3. **RESOLVED: NARRATIVE rendering: inline goal states**
    - What we know: PHYS-03 spec says "embedded goal states". NARRATIVE blocks are prose text, not Lean tactic blocks. Goal states would need to come from the LSP or from pre-computed snapshots.
    - What's unclear: How to get goal states into NARRATIVE documents. The LSP provides goal states for cursor positions, but NARRATIVEs are documentation, not code.
    - Recommendation: For v1, render NARRATIVE blocks as rich markdown with KaTeX math and citation links. Goal state embedding is deferred to when the LSP integration (Phase 5) can provide them. Flag this as a v1 limitation.
