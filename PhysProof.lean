@@ -134,6 +134,8 @@ import PhysProof.Foundations.ItFromBit.RegisterMachine
 import PhysProof.Foundations.ItFromBit.Compiler
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
+import PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative
+import PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Foundations.ItFromBit.HardwareInTheLoop
