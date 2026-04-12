@@ -166,7 +166,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-12T13:39:59-06:00 -->
+<!-- Last updated: 2026-04-12T13:49:17-06:00 -->
 
 ## Current Project State
 
@@ -196,18 +196,18 @@ Build completed successfully.
 - `singleStepSimulation` — session 153
 
 ### Sessions Completed
-       187 sessions
+       188 sessions
 
 ### Next Priority
 Top 3 proof targets
-  Total: 106 open | 577 done | 7 stuck
- → 1. theorem norm_integralBounded_le
-      PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2299
-      Difficulty: medium  |  Unblocks: 4  |  Attempts: 1
-      Strategy: STRUCTURALLY COMPLETE (session 150): proof chains integralBounded -> pvmIntegralOp -> pvmI...
+  Total: 104 open | 579 done | 7 stuck
+ → 1. theorem pushforward_stepApprox_unfold
+      PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:620
+      Difficulty: unknown  |  Unblocks: 4  |  Attempts: 0
+      Strategy: RHS is literally `sorry` (no statement to prove).
 
 ### Previous predictions
 (How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
 
 ### Predictions for next session
-(Format: `t
+(Format: `target` (file): DIFFICULTY — approach, 

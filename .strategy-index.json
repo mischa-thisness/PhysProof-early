@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T13:39:59.484554",
+  "generated": "2026-04-12T13:49:17.804127",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10313,6 +10313,16 @@
       "type": "strategy",
       "context": "transferMatrix_eigenvalues",
       "description": "found 2 potential quick wins in MassGapFromLattice.lean: transferMatrix_eigenvalues_bddAbove (trivial, 2-3 lines) and transferMatrix_eigenvalue_le_one (easy, ~10 lines). Investigating."
+    },
+    {
+      "type": "discovery",
+      "context": "bitmap_nonzero_any_tail",
+      "description": "key insight: bitmapScanLoop_postState (just proved) was the MISSING PIECE for the algebraic resolution of bitmap_nonzero_any_tail. The scan loop sets cell10=1 for any nonzero tail. If we can decompose the full BF program into phases, this unlocks the whole chain!"
+    },
+    {
+      "type": "pattern",
+      "context": "bitmap_nonzero_any_tail",
+      "description": "pattern: phase-independence algebraic proof. With bitmapScanLoop_postState proved, the scan loop is solved. Phase 6 only reads cells 8,9,10. For any nonzero tail: cells 8,9 = same as canonical (byte0-dependent), cell 10 = 1 (scan loop). Phase 6 output = bitmapExpected byte0 true. Need to verify cell"
     }
   ],
   "stats": {
@@ -10320,7 +10330,7 @@
     "journal_insights": 1145,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 12
+    "activity_events": 14
   },
   "by_module": {
     "Analysis/UnboundedOperator": {
