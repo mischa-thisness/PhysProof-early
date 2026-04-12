@@ -989,6 +989,20 @@ export function fit3DToView() {
   }
 }
 
+// ===// Resize 3D graph to match container dimensions (called on view mode switch)
+export function resize3DGraph() {
+  if (!state.graph || !state.container) return;
+  var w = state.container.clientWidth;
+  var h = state.container.clientHeight;
+  if (w > 0 && h > 0) {
+    state.graph.width(w).height(h);
+    // Re-fit after resize so the graph is visible
+    setTimeout(function() {
+      state.graph.zoomToFit(300);
+    }, 100);
+  }
+}
+
 // ===// Focus camera on a specific node and its 1-hop neighborhood
 export function focus3DNode(nodeName) {
   if (!state.graph) return;

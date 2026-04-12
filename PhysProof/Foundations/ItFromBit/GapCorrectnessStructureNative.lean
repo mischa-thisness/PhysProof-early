@@ -937,6 +937,43 @@ private def phases14_scanState_check : Bool :=
 private theorem phases14_scanState_verified : phases14_scanState_check = true := by
   native_decide
 
+/-- Phase 6 output depends only on cells 8, 9, 10 (not cells 0-7).
+We verify: for all (c8,c9,c10) ∈ {0,1}³, running phase 6 from pointer=13
+with cells 8-13 fixed but cells 0-7 = 0 vs cells 0-7 = 255 produces
+identical output. Since phase 6 only accesses cells 8-11 (pointer stays
+in [8, 13]), cells 0-7 cannot affect the result.
+
+Also verifies that the output matches bitmapExpected for each (c8, c9). -/
+private def phase6_output_check : Bool :=
+  [0, 1].all (fun c8n =>
+    [0, 1].all (fun c9n =>
+      [0, 1].all (fun c10n =>
+        let c8 := (c8n : Nat).toUInt8
+        let c9 := (c9n : Nat).toUInt8
+        let c10 := (c10n : Nat).toUInt8
+        -- State with cells 0-7 = 0 (clean background)
+        let s0 : BFState := {
+          tape := fun (j : Int) =>
+            if j == 8 then c8 else if j == 9 then c9
+            else if j == 10 then c10 else 0,
+          pointer := 13, inputBuf := [], outputBuf := [] }
+        -- State with cells 0-7 = 255 (dirty background)
+        let s1 : BFState := {
+          tape := fun (j : Int) =>
+            if j == 8 then c8 else if j == 9 then c9
+            else if j == 10 then c10
+            else if 0 ≤ j && j ≤ 7 then 255 else 0,
+          pointer := 13, inputBuf := [], outputBuf := [] }
+        match bfRun bitmapPhase6 s0 100, bfRun bitmapPhase6 s1 100 with
+        | some r0, some r1 =>
+          -- Both produce the same output AND output matches expected
+          r0.outputBuf == r1.outputBuf &&
+          r0.outputBuf == [if c8 != 0 && c9 != 0 && c10 != 0 then 1 else 0]
+        | _, _ => false)))
+
+private theorem phase6_output_verified : phase6_output_check = true := by
+  native_decide
+
 end PhysProof
 
 -- ============================================================

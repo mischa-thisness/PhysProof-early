@@ -16,6 +16,7 @@ use web_sys::HtmlDivElement;
 use crate::client::store::{
     SelectedItem, MathlibVisibleSignal, CriticalPathVisibleSignal,
     ContagionHighlightSignal, FlyThroughActiveSignal,
+    GraphViewMode, GraphViewModeSignal, TabId,
 };
 use crate::data::graph_data::DependencyGraph;
 
@@ -59,6 +60,9 @@ extern "C" {
     #[wasm_bindgen(js_name = set3DFlyThrough)]
     pub fn set_3d_fly_through(active: bool);
 
+    #[wasm_bindgen(js_name = resize3DGraph)]
+    pub fn resize_3d_graph();
+
     #[wasm_bindgen(js_name = register3DCallbacks)]
     fn register_3d_callbacks(
         on_select: &js_sys::Function,
@@ -86,11 +90,18 @@ pub fn GraphIsland3D(
     let critical_path_visible = expect_context::<CriticalPathVisibleSignal>().0;
     let contagion_highlight = expect_context::<ContagionHighlightSignal>().0;
     let fly_through_active = expect_context::<FlyThroughActiveSignal>().0;
+    let view_mode = expect_context::<GraphViewModeSignal>().0;
+    let active_tab = expect_context::<RwSignal<TabId>>();
     let initialized = RwSignal::new(false);
 
-    // Effect: initialize the 3D graph when the container mounts and data is available
+    // Effect: initialize the 3D graph when it first becomes visible (not on mount,
+    // because the container has zero dimensions while display:none).
     Effect::new(move |_| {
         if initialized.get_untracked() {
+            return;
+        }
+        // Only init when 3D view is active (container has real dimensions)
+        if view_mode.get() != GraphViewMode::ThreeD {
             return;
         }
         let Some(el) = container_ref.get() else { return };
@@ -182,6 +193,25 @@ pub fn GraphIsland3D(
         let active = fly_through_active.get();
         if initialized.get_untracked() {
             set_3d_fly_through(active);
+        }
+    });
+
+    // Effect: resize 3D graph when view switches to 3D or Graph tab becomes active.
+    // The container has zero dimensions while hidden (display:none), so the Three.js
+    // renderer needs explicit resize when it becomes visible.
+    Effect::new(move |_| {
+        let mode = view_mode.get();
+        let tab = active_tab.get();
+        if mode == GraphViewMode::ThreeD && tab == TabId::Graph && initialized.get_untracked() {
+            // Small delay to let CSS display:block take effect before measuring
+            let window = web_sys::window().unwrap();
+            let cb = wasm_bindgen::closure::Closure::<dyn FnMut()>::new(move || {
+                resize_3d_graph();
+            });
+            let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(
+                cb.as_ref().unchecked_ref(), 50,
+            );
+            cb.forget();
         }
     });
 

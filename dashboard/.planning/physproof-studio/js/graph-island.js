@@ -838,7 +838,7 @@ function applyFullLayout(data, isUpdate) {
   }
   var clusterKeys = Object.keys(clusters).sort();
   var clusterCenters = {};
-  var ringRadius = Math.max(500, clusterKeys.length * 60);
+  var ringRadius = Math.max(800, clusterKeys.length * 100);
   for (var ki = 0; ki < clusterKeys.length; ki++) {
     var angle = (2 * Math.PI * ki) / clusterKeys.length - Math.PI / 2;
     clusterCenters[clusterKeys[ki]] = {
@@ -849,16 +849,16 @@ function applyFullLayout(data, isUpdate) {
 
   // Run force simulation synchronously (tick to completion)
   var sim = forceSimulation(simNodes)
-    .force("link", forceLink(simLinks).id(function(d) { return d.id; }).distance(55).strength(0.25))
-    .force("charge", forceManyBody().strength(-80).distanceMax(400))
+    .force("link", forceLink(simLinks).id(function(d) { return d.id; }).distance(120).strength(0.1))
+    .force("charge", forceManyBody().strength(-400))
     .force("center", forceCenter(0, 0))
-    .force("collide", forceCollide(function(d) { return getNodeSize(d.dependent_count) / 2 + 10; }))
-    .force("clusterX", forceX(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].x : 0; }).strength(0.2))
-    .force("clusterY", forceY(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].y : 0; }).strength(0.2))
+    .force("collide", forceCollide(function(d) { return getNodeSize(d.dependent_count) / 2 + 35; }).iterations(3))
+    .force("clusterX", forceX(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].x : 0; }).strength(0.04))
+    .force("clusterY", forceY(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].y : 0; }).strength(0.04))
     .stop();
 
-  // Run 200 ticks synchronously (more ticks needed for stronger repulsion to settle)
-  for (var t = 0; t < 200; t++) sim.tick();
+  // Run 300 ticks synchronously
+  for (var t = 0; t < 300; t++) sim.tick();
 
   // Compute bounds
   var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
