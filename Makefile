@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data knowledge query-history reclassify strategies metrics
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor
 
@@ -46,6 +46,10 @@ help:
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make calibrate         Deadends + difficulty calibration from journals"
 	@echo "  make guards            Generate assert_no_sorry guards (CHECK=1 for report)"
+	@echo "  make knowledge         Per-target knowledge bundles from prior sessions"
+	@echo "  make query-history     Query activity log (ARGS='--target X' or --stats)"
+	@echo "  make reclassify        Auto-unblock sorrys whose blockers are done"
+	@echo "  make strategies        Show strategy index summary"
 	@echo ""
 	@echo "  Dashboard & publishing"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -53,6 +57,7 @@ help:
 	@echo "  make deploy            Deploy dashboard to physproof.thisness.us"
 	@echo "  make docs              Fetch Hypothesis annotations + push reports"
 	@echo "  make emit              Emit stats (STREAM=1 for continuous monitoring)"
+	@echo "  make metrics           Start metric daemons (sysmetrics + inverter)"
 	@echo "  make paradigm-data     Extract paradigm page data from codebase"
 	@echo "  make sync-srht         Sync to SourceHut"
 	@echo ""
@@ -64,6 +69,11 @@ help:
 
 session:
 	@bash scripts/start-session.sh
+	@echo "-> Starting metric daemons..."
+	@bash scripts/start-daemons.sh
+
+metrics:
+	@bash scripts/start-daemons.sh
 
 supersession:
 	@echo "╔══════════════════════════════════════════════════════════════╗"
@@ -259,6 +269,19 @@ calibrate:
 	@python3 scripts/attempt-log.py --deadends
 	@echo ""
 	@python3 scripts/calibrate-difficulty.py --apply
+	@python3 scripts/strategy-index.py --rebuild --summary 2>/dev/null || true
+
+knowledge:
+	@python3 scripts/target-knowledge.py --top 9
+
+query-history:
+	@python3 scripts/query-history.py $(ARGS)
+
+reclassify:
+	@python3 scripts/reclassify-unblocked.py
+
+strategies:
+	@python3 scripts/strategy-index.py --summary 2>/dev/null || echo "(strategy index not yet built — run make calibrate)"
 
 guards:
 ifdef CHECK

@@ -107,6 +107,7 @@ These patterns appear across multiple sessions. Use them before reinventing:
 
 Practical limits from 10+ parallel sessions:
 - **4-6 agents is the sweet spot.** 8+ agents hit API rate limits (8/12 throttled in one session).
+- **Agents editing Lean files MUST use `isolation: "worktree"`.** Without isolation, agents edit in the shared worktree. Each edit invalidates .olean cache, each `lake build` spawns a fresh compilation of all dependencies. Lake doesn't lock — you get N concurrent compilations of the same .olean. Session 187: 9 concurrent ScanChecks compilations (16 min each) from one agent.
 - **Never mix infrastructure and proof agents.** Dashboard/docs agents context-switch and bleed proof velocity.
 - **After proving sorrys, regenerate guards:** `python3 scripts/generate-guards.py` (run `make contagion` first).
 - See `docs/PARALLEL-SESSIONS.md` for full protocol.

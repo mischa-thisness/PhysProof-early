@@ -29,6 +29,8 @@ Read only when orchestrating a parallel session.
 ## Scaling Limits
 
 - **4-6 agents is the sweet spot.** 8+ agents hit API rate limits (session 150: 8/12 throttled).
+- **ALWAYS use `isolation: "worktree"` for agents editing Lean files.** Without isolation, agents edit in the shared worktree. Each edit invalidates the .olean cache, and each `lake build` spawns a fresh compilation of all dependencies. Lake does NOT lock — multiple lake instances compile the same .olean concurrently (last writer wins). Session 187: one agent spawned 9+ concurrent ScanChecks compilations (16 min each) because it fired `lake build` faster than builds completed, each invalidating the previous one's cache.
+- **Tell agents to wait for builds.** Even with worktree isolation, agents should explicitly wait for `lake build` to finish before editing and rebuilding. Fire-and-forget builds waste CPU.
 - **Never mix infrastructure and proof agents.** Dashboard/docs agents context-switch and bleed proof velocity.
 - **Build cache is critical.** Worktree setup copies `.lake/` via btrfs reflink — without this, each agent recompiles Mathlib (~2 hours).
 
