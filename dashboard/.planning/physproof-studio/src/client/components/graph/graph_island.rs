@@ -175,6 +175,23 @@ pub fn GraphIsland(
         }
     });
 
+    // Re-fit when Graph tab becomes visible (container has zero dims while hidden)
+    let active_tab = expect_context::<RwSignal<crate::client::store::TabId>>();
+    Effect::new(move |_| {
+        let tab = active_tab.get();
+        if tab == crate::client::store::TabId::Graph && initialized.get_untracked() {
+            // Small delay to let CSS display:flex take effect before measuring
+            let window = web_sys::window().unwrap();
+            let cb = wasm_bindgen::closure::Closure::<dyn FnMut()>::new(move || {
+                fit_to_view();
+            });
+            let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(
+                cb.as_ref().unchecked_ref(), 50,
+            );
+            cb.forget();
+        }
+    });
+
     // Phase 8: sync density overlay signals to JS engine
     let density_overlay = expect_context::<DensityOverlaySignal>().0;
     let density_badges = expect_context::<DensityBadgesSignal>().0;
@@ -196,8 +213,8 @@ pub fn GraphIsland(
     view! {
         <div
             node_ref=container_ref
-            class="relative flex-1 overflow-hidden"
-            style="background: #0a0a0f; min-height: 0;"
+            class="overflow-hidden"
+            style="background: #0a0a0f; width: 100%; height: 100%;"
             role="img"
             aria-label="Dependency graph of project declarations"
         />

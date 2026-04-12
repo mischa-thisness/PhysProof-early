@@ -407,7 +407,13 @@ pub fn build_dependency_graph(
     let mut all_mathlib_imports: HashSet<String> = HashSet::new();
     let mut module_mathlib_imports: HashMap<String, Vec<String>> = HashMap::new();
 
+    let lake_dir = canonical_project_dir.join(".lake");
     for lean_file in &lean_files {
+        // Skip .lake/ dependency tree (Mathlib alone is 18k+ files)
+        if lean_file.starts_with(&lake_dir) {
+            continue;
+        }
+
         // T-03-01: Path traversal protection
         let canonical_path = match lean_file.canonicalize() {
             Ok(p) => p,
@@ -415,6 +421,9 @@ pub fn build_dependency_graph(
         };
         if !canonical_path.starts_with(&canonical_project_dir) {
             log::warn!("Skipping file outside project dir: {}", lean_file.display());
+            continue;
+        }
+        if canonical_path.starts_with(&lake_dir) {
             continue;
         }
 
@@ -437,7 +446,12 @@ pub fn build_dependency_graph(
             }
         };
 
-        let declarations = scan_declarations(&content, &relative_path);
+        let raw_declarations = scan_declarations(&content, &relative_path);
+        // Qualify declaration names with module path to ensure uniqueness
+        let declarations: Vec<Declaration> = raw_declarations.into_iter().map(|mut d| {
+            d.name = format!("{}.{}", module_path, d.name);
+            d
+        }).collect();
 
         // Generalized import scanning: capture all imports, classify by LakeProject
         let all_imports = scan_all_imports(&content);
@@ -477,7 +491,11 @@ pub fn build_dependency_graph(
     let mut nodes: Vec<GraphNode> = Vec::new();
     for (_module, decls) in &module_declarations {
         for decl in decls {
-            let (status, difficulty, tags) = if let Some(entry) = sorry_by_name.get(decl.name.as_str()) {
+            // Try fully-qualified name first, then bare name (last segment)
+            let bare_name = decl.name.rsplit('.').next().unwrap_or(&decl.name);
+            let sorry_entry = sorry_by_name.get(decl.name.as_str())
+                .or_else(|| sorry_by_name.get(bare_name));
+            let (status, difficulty, tags) = if let Some(entry) = sorry_entry {
                 let status = derive_proof_status(&entry.status, &entry.blocked_by, &done_topics);
                 let difficulty = if entry.difficulty.is_empty() {
                     None
@@ -485,7 +503,7 @@ pub fn build_dependency_graph(
                     Some(entry.difficulty.clone())
                 };
                 (status, difficulty, entry.tags.clone())
-            } else if generic_sorry_by_decl.contains_key(&decl.name) {
+            } else if generic_sorry_by_decl.contains_key(bare_name) {
                 // Tier 1 fallback: GenericSorry found for this declaration
                 ("sorry".to_string(), None, vec![])
             } else {
@@ -495,7 +513,7 @@ pub fn build_dependency_graph(
 
             let mut node_tags = tags;
             // Add contagion tag if this declaration is poisoned
-            if poisoned.contains(decl.name.as_str()) {
+            if poisoned.contains(decl.name.as_str()) || poisoned.contains(bare_name) {
                 node_tags.push("contagion-poisoned".to_string());
             }
 
@@ -519,21 +537,27 @@ pub fn build_dependency_graph(
     }
 
     // Build edges: file-level import granularity (one edge per import pair).
-    // Phase 3 represents "module A imports module B" as a single edge between
-    // the modules' first declarations, NOT a cross-product of all declarations.
-    // True declaration-level edges deferred to Phase 4 (GRAPH-04).
+    // Uses the first declaration in each module as the representative node,
+    // ensuring edges reference actual node names (not module names).
     let mut edges: Vec<GraphEdge> = Vec::new();
 
     for (importing_module, imports) in &module_imports {
-        for imported_module in imports {
-            // Only emit the edge if both modules have declarations
-            if module_declarations.contains_key(importing_module)
-                && module_declarations.contains_key(imported_module)
-            {
-                edges.push(GraphEdge {
-                    source: imported_module.clone(),
-                    target: importing_module.clone(),
-                });
+        let importing_decl = module_declarations.get(importing_module)
+            .and_then(|decls| decls.first())
+            .map(|d| d.name.clone());
+
+        if let Some(ref target_name) = importing_decl {
+            for imported_module in imports {
+                let imported_decl = module_declarations.get(imported_module)
+                    .and_then(|decls| decls.first())
+                    .map(|d| d.name.clone());
+
+                if let Some(source_name) = imported_decl {
+                    edges.push(GraphEdge {
+                        source: source_name,
+                        target: target_name.clone(),
+                    });
+                }
             }
         }
     }
@@ -560,14 +584,32 @@ pub fn build_dependency_graph(
     }
 
     // Phase 4: Create edges from PhysProof modules to Mathlib modules.
-    // Direction: Mathlib module (source/dependency) -> PhysProof module (target/dependent).
+    // Direction: Mathlib module (source/dependency) -> PhysProof first declaration (target).
     for (module_path, mathlib_imports) in &module_mathlib_imports {
-        for mathlib_module in mathlib_imports {
-            if all_mathlib_imports.contains(mathlib_module) {
-                edges.push(GraphEdge {
-                    source: mathlib_module.clone(),
-                    target: module_path.clone(),
-                });
+        let target_decl = module_declarations.get(module_path)
+            .and_then(|decls| decls.first())
+            .map(|d| d.name.clone());
+
+        if let Some(ref target_name) = target_decl {
+            for mathlib_module in mathlib_imports {
+                if all_mathlib_imports.contains(mathlib_module) {
+                    edges.push(GraphEdge {
+                        source: mathlib_module.clone(),
+                        target: target_name.clone(),
+                    });
+                }
+            }
+        }
+    }
+
+    // Deduplicate nodes: append suffix for duplicate names within same module
+    {
+        let mut name_counts: HashMap<String, usize> = HashMap::new();
+        for node in &mut nodes {
+            let count = name_counts.entry(node.name.clone()).or_insert(0);
+            *count += 1;
+            if *count > 1 {
+                node.name = format!("{}#{}", node.name, count);
             }
         }
     }

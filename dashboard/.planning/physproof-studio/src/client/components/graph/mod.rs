@@ -148,15 +148,15 @@ pub fn Graph() -> impl IntoView {
                     // Per Phase 3 tab switching pattern: hidden via display:none, not
                     // conditional rendering, to keep d3 zoom state and Three.js scene.
                     view! {
-                        <div class="flex-1 flex flex-col" style="min-height: 0;">
+                        <div class="flex-1 relative" style="min-height: 0;">
                             <div
-                                class="flex-1"
+                                class="absolute inset-0"
                                 style:display=move || if view_mode.get() == GraphViewMode::TwoD { "block" } else { "none" }
                             >
                                 <GraphIsland graph_data=graph_signal />
                             </div>
                             <div
-                                class="flex-1"
+                                class="absolute inset-0"
                                 style:display=move || if view_mode.get() == GraphViewMode::ThreeD { "block" } else { "none" }
                             >
                                 <GraphIsland3D graph_data=graph_signal />

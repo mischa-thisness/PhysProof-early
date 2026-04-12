@@ -1088,27 +1088,82 @@ function renderGraphAnimated(oldPositions) {
 
 // ===// Fallback rendering when d3-dag layout fails (e.g., cycles in data)
 function renderFallback(data) {
-  // Simple grid layout
-  var cols = Math.ceil(Math.sqrt(data.nodes.length));
-  state.nodesData = data.nodes.map(function(n, i) {
-    return {
-      name: n.name,
-      file: n.file,
-      kind: n.kind,
-      status: n.status,
-      dependent_count: n.dependent_count || 0,
-      dependencies: [],
-      type_signature: n.type_signature,
-      difficulty: n.difficulty,
-      tags: n.tags || [],
-      density_bpl: n.density_bpl || null,
-      x: (i % cols) * 80 + 40,
-      y: Math.floor(i / cols) * 60 + 30,
-    };
-  });
+  // Cluster layout: group nodes by module (file directory), arrange in concentric rings
+  var modules = {};
+  for (var i = 0; i < data.nodes.length; i++) {
+    var n = data.nodes[i];
+    // Extract module from file path (e.g., "PhysProof/Physics/QFT" from "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean")
+    var parts = (n.file || "unknown").split("/");
+    var mod = parts.length > 2 ? parts.slice(0, 3).join("/") : parts.slice(0, 2).join("/") || "root";
+    if (!modules[mod]) modules[mod] = [];
+    modules[mod].push(n);
+  }
+
+  var moduleKeys = Object.keys(modules).sort();
+  var nodeIndex = {};
+  var centerX = 800;
+  var centerY = 600;
+  var moduleRadius = 200;
+
+  state.nodesData = [];
+  for (var mi = 0; mi < moduleKeys.length; mi++) {
+    var modNodes = modules[moduleKeys[mi]];
+    // Place module center in a ring
+    var modAngle = (2 * Math.PI * mi) / moduleKeys.length - Math.PI / 2;
+    var modCx = centerX + moduleRadius * Math.cos(modAngle) * (1 + moduleKeys.length / 10);
+    var modCy = centerY + moduleRadius * Math.sin(modAngle) * (1 + moduleKeys.length / 10);
+
+    for (var ni = 0; ni < modNodes.length; ni++) {
+      var nd = modNodes[ni];
+      // Spread nodes within module cluster
+      var nodeAngle = (2 * Math.PI * ni) / modNodes.length;
+      var nodeRadius = 20 + modNodes.length * 3;
+      var x = modCx + nodeRadius * Math.cos(nodeAngle);
+      var y = modCy + nodeRadius * Math.sin(nodeAngle);
+
+      var entry = {
+        name: nd.name,
+        file: nd.file,
+        kind: nd.kind,
+        status: nd.status,
+        dependent_count: nd.dependent_count || 0,
+        dependencies: nd.dependencies || [],
+        type_signature: nd.type_signature,
+        difficulty: nd.difficulty,
+        tags: nd.tags || [],
+        density_bpl: nd.density_bpl || null,
+        x: x,
+        y: y,
+      };
+      state.nodesData.push(entry);
+      nodeIndex[nd.name] = entry;
+    }
+  }
+
+  // Preserve edges with computed point arrays
   state.edgesData = [];
-  state.layoutWidth = cols * 80;
-  state.layoutHeight = Math.ceil(data.nodes.length / cols) * 60;
+  if (data.edges) {
+    for (var ei = 0; ei < data.edges.length; ei++) {
+      var edge = data.edges[ei];
+      var src = nodeIndex[edge.source];
+      var tgt = nodeIndex[edge.target];
+      if (src && tgt) {
+        state.edgesData.push({
+          source: edge.source,
+          target: edge.target,
+          points: [[src.x, src.y], [tgt.x, tgt.y]],
+        });
+      }
+    }
+  }
+
+  var maxX = 0, maxY = 0;
+  for (var si = 0; si < state.nodesData.length; si++) {
+    if (state.nodesData[si].x > maxX) maxX = state.nodesData[si].x;
+    if (state.nodesData[si].y > maxY) maxY = state.nodesData[si].y;
+  }
+  state.layoutWidth = maxX + 100;
+  state.layoutHeight = maxY + 100;
   renderGraph();
   fitToView();
   updateMinimap();

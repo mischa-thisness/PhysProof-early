@@ -607,13 +607,12 @@ fn schedule_reconnect(retry_count: u32) {
     callback.forget();
 }
 
-/// Fetch initial data from the REST API and update signals.
+/// Fetch initial data from the REST API, then connect WebSocket.
 ///
-/// Called once on app startup to populate signals before the WebSocket
-/// connects and starts receiving live updates. The REST endpoint returns
-/// raw `ProjectDataMessage` (NOT wrapped in WsMessage), so we deserialize
-/// directly and use `apply_data_update` to populate all signals.
-pub fn fetch_initial_data() {
+/// Sequenced to avoid RefCell race: REST populates all signals first,
+/// then WebSocket connects for live updates. Prevents the simultaneous
+/// signal writes that caused RefCell already borrowed panics.
+pub fn fetch_initial_data_then_connect_ws() {
     // Legacy stats signals
     let sorry_signal = expect_context::<RwSignal<Option<SorryStats>>>();
     let contagion_signal = expect_context::<RwSignal<Option<ContagionStats>>>();
@@ -654,6 +653,8 @@ pub fn fetch_initial_data() {
                 log::warn!("Failed to fetch initial data: {}", e);
             }
         }
+        // Connect WebSocket AFTER initial data is loaded
+        connect_websocket();
     });
 }
 

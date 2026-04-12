@@ -24,14 +24,10 @@ pub mod client_app {
     pub fn App() -> impl IntoView {
         provide_app_store();
 
-        // Connect WebSocket for live data updates from file watcher
-        ws_client::connect_websocket();
-
-        // Fetch initial data from REST API (populates signals before WS delivers)
-        ws_client::fetch_initial_data();
-
-        // Check server for current project state on startup
+        // Fetch initial data then connect WebSocket (sequenced to avoid RefCell race).
+        // check_project_state also runs first so the UI doesn't flash NoProject.
         ws_client::check_project_state();
+        ws_client::fetch_initial_data_then_connect_ws();
 
         let project_state = expect_context::<ProjectStateSignal>().0;
 
