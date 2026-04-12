@@ -428,22 +428,13 @@ pub mod agent;
 | A2 | Trunk respects `data-cargo-features` attribute on `<link data-trunk rel="rust">` | Architecture Patterns, Trunk Configuration Fix | Medium -- if Trunk uses a different mechanism, the build would fail. Easily tested. |
 | A3 | `app.rs` `client_app::main()` is the intended WASM entry point but is currently disconnected | Architecture Patterns, WASM Entry Point Wiring | High -- if this is intentional and there's another entry mechanism, the wiring fix could break things. However, currently `main.rs` non-server main() is empty so there IS no working entry point. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **WASM Entry Point Wiring**
-   - What we know: `app.rs` defines `client_app::main()` with `console_error_panic_hook::set_once()`, `console_log::init()`, and `leptos::mount::mount_to_body(App)`. But `app.rs` is not a declared module in `lib.rs` or `main.rs`.
-   - What's unclear: Was this an oversight, or is there a planned wiring mechanism?
-   - Recommendation: Wire the entry point by either (a) moving the bootstrap code into `main.rs` under `#[cfg(feature = "client")]`, or (b) adding `pub mod app;` to `lib.rs` and annotating with `#[wasm_bindgen(start)]`. Option (a) is simplest.
+1. **WASM Entry Point Wiring** -- RESOLVED: Plan 10-01 Task 2 wires the entry point by adding `pub mod app;` to `lib.rs` and calling `client_app::main()` from `main.rs` under `#[cfg(feature = "client")]`.
 
-2. **Observatory Layout Fallback**
-   - What we know: `layout.rs` imports editor and agent components. With observatory feature, these are gated out.
-   - What's unclear: What should the layout render in place of Editor/Agent tabs?
-   - Recommendation: The tab bar should only show Dashboard + Graph tabs. Layout should not render editor/agent panels. This is Claude's discretion per CONTEXT.md.
+2. **Observatory Layout Fallback** -- RESOLVED: Plan 10-02 Task 1 gates editor/agent modules with `#[cfg(not(feature = "observatory"))]`. Tab bar shows only Dashboard + Graph in observatory mode. Claude's discretion per CONTEXT.md.
 
-3. **Warning Cleanup Scope**
-   - What we know: 13 warnings exist (unused imports in data modules, unused variable, unnecessary parens). All are trivial.
-   - What's unclear: Whether fixing them is in scope or not.
-   - Recommendation: Fix all 13 warnings since they are trivial (remove unused imports, add `_` prefix to unused vars, remove parens). This is Claude's discretion per CONTEXT.md.
+3. **Warning Cleanup Scope** -- RESOLVED: Claude's discretion per CONTEXT.md. Plans fix warnings as encountered during error fixes.
 
 ## Sources
 
