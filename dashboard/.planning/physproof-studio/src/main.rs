@@ -156,8 +156,12 @@ async fn main() {
     server_main::run().await;
 }
 
-#[cfg(not(feature = "server"))]
+#[cfg(all(not(feature = "server"), feature = "client"))]
 fn main() {
-    // Client entry point is in app.rs via wasm-bindgen
-    // This main() exists only to satisfy cargo check without features
+    physproof_studio::app::client_app::main();
+}
+
+#[cfg(all(not(feature = "server"), not(feature = "client")))]
+fn main() {
+    // No-op: cargo check without features
 }
