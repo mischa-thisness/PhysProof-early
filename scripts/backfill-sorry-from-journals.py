@@ -414,6 +414,79 @@ def backfill(db: dict, journals: list[dict], dry_run: bool = False) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Legacy migration: attempts > 0 but empty attempt_history
+# ---------------------------------------------------------------------------
+
+def migrate_legacy_attempts(db: dict, dry_run: bool = False) -> dict:
+    """Migrate orphan entries that have attempts > 0 but empty attempt_history.
+
+    Parses last_attempt_notes to synthesize attempt_history entries.
+    Handles formats:
+      [session N] [success/fail] (reason)
+      [fail] reason
+      proved: description (session N)
+      Session N analysis: description
+      Plain text descriptions
+    """
+    sorrys = db.get('sorrys', [])
+    stats = {'migrated': 0, 'changes': []}
+
+    for sorry in sorrys:
+        attempts = sorry.get('attempts', 0)
+        history = sorry.get('attempt_history', [])
+        if attempts == 0 or history:
+            continue  # skip: no legacy data or already has history
+
+        notes = sorry.get('last_attempt_notes', '')
+        last_ts = sorry.get('last_attempt', '')
+        if not notes:
+            continue
+
+        # Parse session number from notes
+        session = None
+        m = re.search(r'\[session[- ](\d+)\]|[Ss]ession\s+(\d+)', notes)
+        if m:
+            session = int(m.group(1) or m.group(2))
+
+        # Parse outcome
+        outcome = 'unknown'
+        if re.search(r'\[success\]|\bproved\b|\bsuccess\b|\bsorry-free\b', notes, re.IGNORECASE):
+            outcome = 'success'
+        elif re.search(r'\[fail\]|\bfail\b|\bstuck\b|\bblocked\b|\bFALSE\b|\bDeprecated\b', notes, re.IGNORECASE):
+            outcome = 'fail'
+
+        # Parse strategy: strip [session N], [success/fail], leading noise
+        strategy = notes
+        strategy = re.sub(r'\[session[- ]\d+\]\s*', '', strategy)
+        strategy = re.sub(r'\[(?:success|fail)\]\s*', '', strategy)
+        strategy = re.sub(r'^\(from journal\)\s*', '', strategy)
+        strategy = strategy.strip()
+        if not strategy:
+            strategy = '(migrated from legacy notes)'
+
+        attempt = {
+            'session': session,
+            'strategy': strategy,
+            'result': outcome,
+            'reason': strategy if outcome == 'fail' else '',
+            'timestamp': last_ts or datetime.now().isoformat(),
+            'source': 'legacy_migration',
+        }
+
+        if not dry_run:
+            sorry['attempt_history'] = [attempt]
+
+        name = sorry.get('decl_name', sorry.get('name', '?'))
+        stats['migrated'] += 1
+        stats['changes'].append(
+            f"  {name}: migrated legacy attempt "
+            f"(session {session}, {outcome}, \"{strategy[:60]}\")"
+        )
+
+    return stats
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -464,13 +537,19 @@ def main():
     # Run backfill
     stats = backfill(db, journals, dry_run=args.dry_run)
 
+    # Migrate legacy orphans (attempts > 0, no attempt_history)
+    legacy_stats = migrate_legacy_attempts(db, dry_run=args.dry_run)
+    stats['legacy_migrated'] = legacy_stats['migrated']
+    stats['changes'].extend(legacy_stats['changes'])
+
     # Summary mode
     if args.summary:
+        legacy_note = f", {legacy_stats['migrated']} legacy migrated" if legacy_stats['migrated'] else ''
         print(
             f"Backfilled {stats['sorrys_updated']} sorrys from "
             f"{stats['journals_used']} journals "
             f"({stats['new_attempts']} new attempts, "
-            f"{stats['strategy_fills']} strategy fills)"
+            f"{stats['strategy_fills']} strategy fills{legacy_note})"
         )
         return
 
@@ -505,7 +584,8 @@ def main():
     print(f"Scanned {total_journals} journals, {journals_with_data} had extractable sorry data")
 
     # Write unless dry-run
-    if not args.dry_run and (stats['new_attempts'] > 0 or stats['strategy_fills'] > 0):
+    has_changes = stats['new_attempts'] > 0 or stats['strategy_fills'] > 0 or stats.get('legacy_migrated', 0) > 0
+    if not args.dry_run and has_changes:
         save_db(db, args.sorry_db)
         print(f"Wrote updated {args.sorry_db}")
     elif not args.dry_run:

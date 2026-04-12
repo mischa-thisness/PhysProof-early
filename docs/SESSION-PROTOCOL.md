@@ -42,6 +42,13 @@ make quick                 # quick session: build + scan + commit + push (no ful
 make status                # project status at a glance (~2 seconds)
 make backfill              # backfill sorry-db strategy/attempts from journal history
 
+# Autonomous proof loop
+make loop-start            # cold start autonomous loop (writes protocol + briefing)
+make loop-end MSG="..."    # clean teardown of loop state
+# Mid-loop (called by Claude, not by human):
+# bash scripts/session-loop.sh resume "summary"   # warm end→start, auto-stops on budget
+# bash scripts/session-loop.sh budget              # check 5h budget remaining
+
 # Build & query
 make build                 # build + error analysis
 make check F=...           # build single module
@@ -58,6 +65,10 @@ make lint                  # run env_linters + compile custom linter
 # Continuous learning
 make calibrate             # show deadends + apply difficulty calibrations from journals
 make guards                # generate assert_no_sorry guards (CHECK=1 for report only)
+make knowledge             # per-target knowledge bundles from prior sessions
+make query-history ARGS="--target X"  # query activity log + attempt history
+make reclassify            # auto-unblock sorrys whose blockers are done
+make strategies            # show strategy index summary (successes + failures)
 
 # Dashboard & publishing
 make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
@@ -87,7 +98,7 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
    - Wave 1 (17 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint, nolint-audit
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
-   - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
+   - Steps 5-8 (targets, target knowledge bundles, reclassify unblocked, git context, hypothesis, history) run concurrently with Wave 1
 5. **Lean file index** — compact table of all `.lean` files with line counts and open sorry counts (Claude reads file contents on-demand via Read/Grep/Glob)
 6. **Integrity summary** — `integrity-summary.py` classifies each check as PASS/WARNING/CRITICAL, only expanding detail for findings
 7. **History synthesis** — last 5 sessions' context + activity log highlights (no full archive)
@@ -102,7 +113,7 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
 ### `make end MSG="session NNN: what was done"`
 
 Pipeline:
-- **Phase A (11 parallel integrity jobs):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`)
+- **Phase A (11 parallel integrity jobs + learning loop):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Then: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`
@@ -152,6 +163,72 @@ Session NNN Close-Out:
   8. Deploy + verify     ✅ (HTTP 200, 42KB body)
   Proofs: 5 merged | Sorrys: 107 open, 398 done | Build: clean
 ```
+
+## Autonomous Proof Loop (`make loop-start`)
+
+For unattended proving that maximizes the 5-hour token budget. No human in the loop.
+
+### How it works
+
+```
+Human: make loop-start          # one command, walk away
+Claude: [reads protocol + briefing, picks targets, proves, emits 40-50 events]
+Claude: session-loop.sh resume  # warm end→start cycle, auto-stops on budget
+Claude: [reads new briefing, picks next targets, proves, emits]
+Claude: session-loop.sh resume  # budget check: 87% used → AUTO-STOP
+```
+
+### Pipeline per iteration
+
+| Phase | Script | Time | Events |
+|-------|--------|------|--------|
+| Warm end | `end-session.sh --warm` | ~15s | 12 pipeline events |
+| Learning loop | backfill + reclassify + strategy rebuild | ~5s | 1 learning event |
+| Auto-journal | `generate-auto-journal.py` | ~2s | (writes journal from artifacts) |
+| Git commit+push | Phase D+E | ~10s | 2 events (commit, sync) |
+| Warm start | `start-session.sh --warm` | ~10s | 6 pipeline events |
+| Proof work | Claude autonomous | ~20-40min | 25-40 events |
+| Budget check | `session-loop.sh budget` | <1s | 1 event |
+
+### Budget management
+
+The loop reads the `limits` event from `JOURNAL/activity.log` (format: `5h:USED/CAP/SECS`). Auto-stops when:
+- **5h usage >= 85%** — leaves headroom for the end-session pipeline
+- **< 10 minutes remaining** in the 5h window
+
+Check manually: `bash scripts/session-loop.sh budget`
+
+### Auto-journal generation
+
+In loop mode, `generate-auto-journal.py` produces complete journals from:
+1. `.session-start-sorry-db` vs `.sorry-db` → sorry status changes
+2. `JOURNAL/activity.log` → proved/stuck/insight events from this session
+3. `git log` → files modified, commit messages
+4. `.strategy-index.json` → proof patterns and what worked
+
+Fills all 12 required journal sections. Not as rich as human-written journals, but ensures every loop iteration is documented and published to the dashboard.
+
+### Key files
+
+| File | Purpose |
+|------|---------|
+| `.session-loop-protocol.md` | Autonomous instructions Claude follows (written by `session-loop.sh start`) |
+| `.session-loop-state.json` | Loop iteration, last session ID, build status (warm-start optimization) |
+| `.session-start-sorry-db` | Sorry-db snapshot for auto-journal diffing |
+| `scripts/session-loop.sh` | Loop orchestrator (start/resume/end/budget) |
+| `scripts/generate-auto-journal.py` | Auto-journal generator |
+| `scripts/_session-lib.sh` | Shared functions (daemon mgmt, git staging, emissions, loop state) |
+| `scripts/session_helpers.py` | Extracted inline Python (file index, batch targets, journal validation) |
+
+### New learning scripts (wired into make end automatically)
+
+| Script | Purpose | Makefile target |
+|--------|---------|----------------|
+| `reclassify-unblocked.py` | Auto-promote blocked→ready when blockers proved | `make reclassify` |
+| `query-history.py` | Query activity log + attempt history | `make query-history` |
+| `strategy-index.py` | Cross-session strategy memory (1,150+ patterns) | `make strategies` |
+| `target-knowledge.py` | Per-target knowledge bundles | `make knowledge` |
+| `backfill-sorry-from-journals.py` | Populate attempt_history from journals | `make backfill` |
 
 ## Session Journal Requirements
 

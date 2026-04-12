@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""
+generate-auto-journal.py — Auto-generate session journals from artifacts.
+
+For autonomous loop mode: produces complete journals from sorry-db diffs,
+activity log events, git history, and strategy index — no human input needed.
+
+Sources:
+  1. .session-start-sorry-db vs .sorry-db → sorry status changes
+  2. JOURNAL/activity.log → proved/stuck/insight/strategy events
+  3. git log → files modified, commit messages
+  4. .strategy-index.json → proof patterns
+  5. scripts/next-target.py → what should happen next
+
+Usage:
+  python3 scripts/generate-auto-journal.py --session 188
+  python3 scripts/generate-auto-journal.py --session 188 --dry-run
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime
+
+
+def load_json(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def diff_sorry_db(before_path, after_path):
+    """Diff two sorry-db snapshots to find status changes."""
+    before = load_json(before_path)
+    after = load_json(after_path)
+
+    before_sorrys = {s.get('name', ''): s for s in before.get('sorrys', [])}
+    after_sorrys = {s.get('name', ''): s for s in after.get('sorrys', [])}
+
+    changes = {'proved': [], 'new_sorry': [], 'status_change': []}
+
+    for name, after_s in after_sorrys.items():
+        before_s = before_sorrys.get(name)
+        if not before_s:
+            if after_s.get('status') != 'done':
+                changes['new_sorry'].append(after_s)
+            continue
+        if before_s.get('status') != 'done' and after_s.get('status') == 'done':
+            changes['proved'].append(after_s)
+        elif before_s.get('status') != after_s.get('status'):
+            changes['status_change'].append({
+                'name': name,
+                'from': before_s.get('status'),
+                'to': after_s.get('status'),
+            })
+
+    # Stats
+    before_done = sum(1 for s in before.get('sorrys', []) if s.get('status') == 'done')
+    after_done = sum(1 for s in after.get('sorrys', []) if s.get('status') == 'done')
+    before_open = sum(1 for s in before.get('sorrys', []) if s.get('status') != 'done')
+    after_open = sum(1 for s in after.get('sorrys', []) if s.get('status') != 'done')
+
+    changes['stats'] = {
+        'before_done': before_done, 'after_done': after_done,
+        'before_open': before_open, 'after_open': after_open,
+        'net_proved': after_done - before_done,
+    }
+    return changes
+
+
+def extract_session_events(activity_path, session_start_time=None):
+    """Extract relevant events from activity.log for this session."""
+    events = {'proved': [], 'stuck': [], 'insight': [], 'strategy': [],
+              'discovery': [], 'attempt': [], 'error': [], 'other': []}
+
+    if not os.path.exists(activity_path):
+        return events
+
+    line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*(.*?)\s*\|\s*(.*)')
+
+    with open(activity_path) as f:
+        for line in f:
+            m = line_re.match(line.rstrip())
+            if not m:
+                continue
+            time_str, event_type, context, payload = m.groups()
+            if event_type in events:
+                events[event_type].append({
+                    'time': time_str,
+                    'context': context.strip(),
+                    'payload': payload.strip()[:200],
+                })
+            elif event_type not in ('vitals', 'context', 'limits', 'inverter',
+                                     'sysmetrics', 'pipeline_step', 'lakebuild'):
+                events['other'].append({
+                    'time': time_str,
+                    'type': event_type,
+                    'context': context.strip(),
+                    'payload': payload.strip()[:200],
+                })
+
+    return events
+
+
+def get_git_context():
+    """Get git log and files modified since last session commit."""
+    try:
+        last_commit = subprocess.run(
+            ['git', 'log', '--all', '--oneline',
+             '--grep=^session\\|^agent:\\|^chore: session\\|make end',
+             '--format=%H', '-1'],
+            capture_output=True, text=True, timeout=10
+        ).stdout.strip()
+
+        if not last_commit:
+            return {'log': [], 'files': []}
+
+        log = subprocess.run(
+            ['git', 'log', '--oneline', f'{last_commit}..HEAD'],
+            capture_output=True, text=True, timeout=10
+        ).stdout.strip().split('\n')
+
+        files = subprocess.run(
+            ['git', 'diff', '--name-only', f'{last_commit}..HEAD'],
+            capture_output=True, text=True, timeout=10
+        ).stdout.strip().split('\n')
+
+        return {'log': [l for l in log if l], 'files': [f for f in files if f]}
+    except Exception:
+        return {'log': [], 'files': []}
+
+
+def get_next_targets():
+    """Get top targets for 'What should happen next' section."""
+    try:
+        result = subprocess.run(
+            ['python3', 'scripts/next-target.py', '--top', '5'],
+            capture_output=True, text=True, timeout=30
+        )
+        return result.stdout.strip() if result.returncode == 0 else ''
+    except Exception:
+        return ''
+
+
+def generate_journal(session_num, dry_run=False):
+    """Generate a complete session journal from artifacts."""
+    session_id = f'{session_num:03d}'
+    date_str = datetime.now().strftime('%Y-%m-%d')
+    output_path = f'JOURNAL/session-{session_id}.md'
+
+    if os.path.exists(output_path) and not dry_run:
+        print(f"Journal {output_path} already exists — skipping")
+        return
+
+    # Gather data
+    changes = diff_sorry_db('.session-start-sorry-db', '.sorry-db')
+    events = extract_session_events('JOURNAL/activity.log')
+    git = get_git_context()
+    next_targets = get_next_targets()
+
+    stats = changes['stats']
+    proved = changes['proved']
+
+    # Build journal sections
+    sections = []
+    sections.append(f'# Session {session_id} — {date_str}\n')
+
+    # Goal
+    goal = ''
+    for e in events.get('strategy', []) + events.get('other', []):
+        if 'session_start' in e.get('type', '') or 'strategy' in str(e):
+            goal = e.get('payload', '')[:200]
+            break
+    sections.append(f'## Goal\n\n{goal or "(auto-session — targets selected by next-target.py)"}\n')
+
+    # What we proved
+    sections.append('## What we proved\n')
+    if proved:
+        for s in proved:
+            name = s.get('decl_name', s.get('name', '?'))
+            sections.append(f'- `{name}` — PROVED')
+    elif stats['net_proved'] > 0:
+        sections.append(f'{stats["net_proved"]} sorrys proved (names not in snapshot diff)')
+    else:
+        sections.append('No sorrys proved this session.')
+    sections.append('')
+
+    # What we advanced
+    sections.append('## What we advanced\n')
+    attempts = events.get('attempt', []) + events.get('stuck', [])
+    if attempts:
+        for a in attempts[:10]:
+            sections.append(f'- `{a["context"]}`: {a["payload"][:100]}')
+    else:
+        sections.append('(no partial progress recorded)')
+    sections.append('')
+
+    # What worked
+    sections.append('## What worked\n')
+    if proved:
+        for s in proved[:5]:
+            history = s.get('attempt_history', [])
+            last = history[-1] if history else {}
+            strategy = last.get('strategy', s.get('strategy', ''))
+            sections.append(f'- `{s.get("decl_name", "?")}`: {strategy[:100]}')
+    elif events.get('insight'):
+        for e in events['insight'][:5]:
+            sections.append(f'- {e["payload"][:100]}')
+    else:
+        sections.append('(no successful strategies recorded)')
+    sections.append('')
+
+    # Proof patterns discovered
+    sections.append('## Proof patterns discovered\n')
+    discoveries = events.get('discovery', []) + [e for e in events.get('insight', [])
+                                                    if 'pattern' in e.get('payload', '').lower()]
+    if discoveries:
+        for d in discoveries[:5]:
+            sections.append(f'- {d["payload"][:150]}')
+    else:
+        sections.append('(no new patterns this session)')
+    sections.append('')
+
+    # Difficulty calibration
+    sections.append('## Difficulty calibration\n')
+    if proved:
+        for s in proved:
+            diff = s.get('difficulty', '?')
+            sections.append(f'- `{s.get("decl_name", "?")}`: rated {diff}')
+    else:
+        sections.append('(no calibration data this session)')
+    sections.append('')
+
+    # Literature
+    sections.append('## Literature\n')
+    sections.append('(auto-generated — no literature search performed)\n')
+
+    # Formalization insights
+    sections.append('## Formalization insights\n')
+    insights = events.get('insight', [])
+    if insights:
+        for i in insights[:5]:
+            sections.append(f'- {i["payload"][:150]}')
+    else:
+        sections.append('(no formalization insights recorded)')
+    sections.append('')
+
+    # How this connects to the mass gap
+    sections.append('## How this connects to the mass gap\n')
+    if proved:
+        blocked_count = sum(len(s.get('blocks', [])) for s in proved)
+        sections.append(f'{len(proved)} sorrys proved, unblocking {blocked_count} downstream declarations.')
+    else:
+        sections.append('(no progress toward mass gap this session)')
+    sections.append('')
+
+    # What should happen next
+    sections.append('## What should happen next\n')
+    if next_targets:
+        sections.append(next_targets)
+    else:
+        sections.append('Run `make targets` to see ranked proof targets.')
+    sections.append('')
+
+    # Sorry status changes
+    sections.append('## Sorry status changes\n')
+    sections.append(f'- Open: {stats["before_open"]} -> {stats["after_open"]}')
+    sections.append(f'- Done: {stats["before_done"]} -> {stats["after_done"]} (+{stats["net_proved"]})')
+    if changes.get('new_sorry'):
+        for s in changes['new_sorry']:
+            sections.append(f'- `{s.get("name", "?")}`: NEW sorry')
+    for c in changes.get('status_change', []):
+        sections.append(f'- `{c["name"]}`: {c["from"]} -> {c["to"]}')
+    sections.append('')
+
+    # Session audit
+    sections.append('## Session audit\n')
+    sections.append(f'- Proved: {stats["net_proved"]}')
+    sections.append(f'- Open: {stats["after_open"]}')
+    sections.append(f'- Done: {stats["after_done"]}')
+    sections.append(f'- Files modified: {len(git["files"])}')
+    sections.append(f'- Activity events: {sum(len(v) for v in events.values())}')
+    sections.append(f'- Auto-generated: yes')
+    sections.append('')
+
+    content = '\n'.join(sections)
+
+    if dry_run:
+        print(content)
+        return
+
+    with open(output_path, 'w') as f:
+        f.write(content)
+    print(f"Auto-journal written to {output_path} ({len(content)} bytes)")
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Auto-generate session journal from artifacts')
+    parser.add_argument('--session', type=int, required=True, help='Session number')
+    parser.add_argument('--dry-run', action='store_true', help='Print to stdout instead of writing')
+    args = parser.parse_args()
+    generate_journal(args.session, dry_run=args.dry_run)
+
+
+if __name__ == '__main__':
+    main()

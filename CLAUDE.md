@@ -127,14 +127,37 @@ Never overwrite hand-crafted SVG files. Check if manually created before writing
 
 ## Continuous Learning
 
-Each session builds on prior sessions. The session journal, sorry-db, contagion-db, and audit protocol are the institutional memory. After every session, recalibrate difficulty ratings and document what worked/failed.
+Each session builds on prior sessions. The learning loop runs automatically in `make end`:
+
+1. **Backfill attempt history** (`backfill-sorry-from-journals.py`) — extracts attempt data from 186+ session journals into `.sorry-db`
+2. **Reclassify unblocked** (`reclassify-unblocked.py`) — auto-promotes sorrys from blocked→ready when blockers are proved
+3. **Extract session errors** (`extract-session-errors.py`) — mines build errors and journal blockers into sorry metadata
+4. **Rebuild strategy index** (`strategy-index.py`) — cross-session index of proof strategies (1,150+ patterns, successes, failures)
+
+Query tools:
+- `make knowledge` — per-target knowledge bundles (dead ends, related patterns, Mathlib lemmas)
+- `make query-history ARGS="--target NAME"` — query activity log + attempt history
+- `make strategies` — strategy index summary
+- `make reclassify` — show/apply blocker reclassification
+- `python3 scripts/query-history.py --deadends` — sorrys with 2+ failed attempts (avoid these strategies)
+
+## Autonomous Proof Loop
+
+For unattended proving sessions that maximize the 5-hour token budget:
+
+- `make loop-start` — cold start + writes autonomous protocol to `.session-loop-protocol.md`
+- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle (auto-stops when budget >85% or <10min remaining)
+- `make loop-end MSG="final"` — clean teardown
+- `bash scripts/session-loop.sh budget` — check remaining budget
+
+The loop auto-generates journals (`generate-auto-journal.py`), uses warm-start to skip redundant integrity checks (~10s vs ~90s), and emits 40-50 dashboard events per iteration. See `.session-loop-protocol.md` for the full autonomous protocol.
 
 ## Reference Documents
 
 Detailed reference material in `docs/`. Read on demand:
 
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Directory tree, conceptual architecture (3 layers + bootstrap), build order (8 parallel tracks), phase descriptions (0-9)
-- **[docs/SESSION-PROTOCOL.md](docs/SESSION-PROTOCOL.md)** — Session lifecycle (`make session`/`end`/`superend`), close-out protocol, journal requirements (3 acts + reference), workflow commands, hooks
+- **[docs/SESSION-PROTOCOL.md](docs/SESSION-PROTOCOL.md)** — Session lifecycle (`make session`/`end`/`superend`/`loop-start`/`loop-end`), close-out protocol, journal requirements (3 acts + reference), workflow commands, hooks, autonomous loop protocol
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
 - **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 21-dimension integrity system, audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)

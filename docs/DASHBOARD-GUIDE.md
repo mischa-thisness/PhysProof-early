@@ -158,6 +158,9 @@ The live feed at `physproof.thisness.us/live` shows real-time session activity. 
 | `wrong` | Was wrong, learned | `"Assumed norm_sq_stepApprox_diff_le was standard. Found counterexample at n=2. Statement is literally false."` |
 | `question` | Right question | `"Why does Mathlib define spectrum as Set but resolvent as function? 6 sorrys fight this mismatch."` |
 | `calibration` | Prediction vs reality | `"Predicted bitmap_nonzero_tail mechanical (200 lines). Actual: fuel bookkeeping at phase boundaries is the real blocker."` |
+| `pipeline_step` | Infrastructure event | `"end: phase A scan complete — 97 open, 580 done (+3), 92 ready"` |
+
+**Pipeline events (`pipeline_step`):** Emitted automatically by `start-session.sh` (~16 events) and `end-session.sh` (~12 events) at every major pipeline stage: build, scan, integrity waves, learning loop, commit, sync, briefing. In autonomous loop mode, these provide continuous proof-of-life to dashboard viewers between proof work events. Depth is always 1 (infrastructure).
 
 **Depth parameter** (optional 4th arg to emit.sh): `1` = general audience, `2` = math-literate (default), `3` = Lean/Mathlib-specific.
 Example: `./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Gleason's theorem: it's the ONLY consistent assignment." 1`

@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data knowledge query-history reclassify strategies metrics
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor
 
@@ -18,6 +18,8 @@ help:
 	@echo "  make superend          EVERYTHING: end + full integrity + calibrate + regen + deploy"
 	@echo "  make parallel          Prepare parallel session (N sub-agents)"
 	@echo "  make quick             Quick session: build + prove + commit (no full scan)"
+	@echo "  make loop-start        Start autonomous proof loop (cold start)"
+	@echo "  make loop-end          End proof loop (final teardown)"
 	@echo "  make status            Project status at a glance (2s)"
 	@echo "  make backfill          Backfill sorry-db from journal history"
 	@echo ""
@@ -74,6 +76,36 @@ session:
 
 metrics:
 	@bash scripts/start-daemons.sh
+
+loop:
+	@bash scripts/session-loop.sh $(ACTION) "$(MSG)"
+
+loop-start:
+	@bash scripts/session-loop.sh start
+	@echo ""
+	@echo "════════════════════════════════════════════════════════════════"
+	@echo "AUTONOMOUS PROOF LOOP — ACTIVE"
+	@echo "════════════════════════════════════════════════════════════════"
+	@echo ""
+	@echo "You are now in an autonomous proof loop. No human is available."
+	@echo "Your full operating protocol is in .session-loop-protocol.md"
+	@echo "Your session context and ranked targets are in .session-briefing.md"
+	@echo ""
+	@echo "BEGIN NOW: Read .session-loop-protocol.md, then .session-briefing.md,"
+	@echo "then execute the protocol. Pick the top-ranked target, prove it,"
+	@echo "emit events throughout (15-25 per iteration), check budget with"
+	@echo "'bash scripts/session-loop.sh budget', and when done or stuck cycle"
+	@echo "with 'bash scripts/session-loop.sh resume \"summary of work\"'."
+	@echo "The loop auto-stops when the 5h budget is exhausted."
+	@echo "If budget check shows >85% used or <10m remaining, run"
+	@echo "'bash scripts/session-loop.sh end \"final summary\"' instead."
+	@echo ""
+	@echo "Key rules: NEVER fake a proof. Emit often. Trust the target ranking."
+	@echo "When stuck, classify why and move to the next target."
+	@echo "════════════════════════════════════════════════════════════════"
+
+loop-end:
+	@bash scripts/session-loop.sh end "$(MSG)"
 
 supersession:
 	@echo "╔══════════════════════════════════════════════════════════════╗"

@@ -11,6 +11,21 @@
 
 set -euo pipefail
 
+# Source shared library
+. "$(dirname "$0")/_session-lib.sh"
+
+# Parse flags
+WARM_START=false
+if [ "${1:-}" = "--warm" ]; then
+    WARM_START=true
+    # Check if warm start is valid (loop state exists and is fresh)
+    if read_loop_state 2>/dev/null && [ "${LOOP_AGE_S:-9999}" -lt 300 ]; then
+        echo "(warm start — skipping redundant checks)"
+    else
+        WARM_START=false  # state too old, fall back to cold
+    fi
+fi
+
 mkdir -p JOURNAL
 
 # ── Temp file cleanup ─────────────────────────────────────────────────
@@ -36,8 +51,14 @@ echo "+==========================================+"
 # The cache marker is .build-clean-stamp — touched after each clean build.
 # ══════════════════════════════════════════════════════════════════════
 echo "-> [1/10] Building project..."
+emit_pipeline "build" "session $SESSION_ID: building project"
 
+# Warm start: skip build if loop state says last build was clean and no .lean changes
 BUILD_CACHED=false
+if $WARM_START && [ "$LOOP_BUILD_CLEAN" = "true" ] && ! check_lean_changes .build-clean-stamp; then
+    BUILD_CACHED=true
+    echo "   Warm start — build skipped (loop state: clean, no .lean changes)"
+fi
 if [ -f .build-clean-stamp ]; then
     STAMP_MTIME=$(stat -c %Y .build-clean-stamp 2>/dev/null || stat -f %m .build-clean-stamp 2>/dev/null || echo 0)
     NEWEST_LEAN=$(find PhysProof/ -name '*.lean' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
@@ -66,6 +87,7 @@ else
     BUILD_OUT="(cached — skipped)"
 fi
 echo "   Build: $([ "$ERRORS" -eq 0 ] && echo "clean" || echo "$ERRORS errors")"
+emit_pipeline "build" "session $SESSION_ID: $([ "$ERRORS" -eq 0 ] && echo 'build clean' || echo "$ERRORS build errors")"
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 2: SORRY SCAN (fast, needed for stats + targets)
@@ -109,8 +131,25 @@ WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" 
 #
 # All jobs write output to $TMPDIR_SESSION/<name> temp files.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4-8] Running integrity checks (21) + data gathering in parallel..."
+if $WARM_START; then
+    echo "-> [4-8] Warm start — skipping integrity checks, running data gathering only..."
+    emit_pipeline "integrity" "session $SESSION_ID: warm start — integrity skipped"
 
+    # Write skip markers so integrity-summary.py knows these were skipped
+    for check in audit vacuous contagion deps sig-drift sorry-docs csimp imports \
+                 noncomputable struct-fields tautologies instance-sorrys vacuous-axioms \
+                 citation-lint dashboard-yaml-lint proof-chain-lint nolint-audit lint \
+                 axiom-trace axiom-audit envcheck proof-metrics; do
+        echo "(skipped — warm start)" > "$TMPDIR_SESSION/$check.out"
+    done
+    PARALLEL_FAILURES=0
+else
+echo "-> [4-8] Running integrity checks (21) + data gathering in parallel..."
+emit_pipeline "integrity" "session $SESSION_ID: launching 21 parallel integrity checks"
+fi  # warm-start gate for integrity header
+
+# Data gathering jobs run in BOTH cold and warm modes
+if ! $WARM_START; then
 # ── Wave 1 (no build dependency) + Steps 5-8 — all launched together ──
 
 # 4a. Audit scan (@audit tags → .audit-db)
@@ -220,12 +259,25 @@ PID_NOLINT=$!
     bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)"
 ) > "$TMPDIR_SESSION/lint.out" &
 PID_LINT=$!
+fi  # end of: if ! $WARM_START (integrity checks)
 
-# 5. Top targets (9)
+# 5. Top targets (9) — runs in both cold and warm modes
 (
     python3 scripts/next-target.py --top 9 2>/dev/null || echo "(run sorry-scan first)"
 ) > "$TMPDIR_SESSION/targets.md" &
 PID_TARGETS=$!
+
+# 5b. Per-target knowledge bundles (accumulated learning from 186+ sessions)
+(
+    python3 scripts/target-knowledge.py --top 9 2>/dev/null || echo "(target knowledge unavailable)"
+) > "$TMPDIR_SESSION/target-knowledge.md" &
+PID_KNOWLEDGE=$!
+
+# 5c. Reclassify unblocked sorrys (resolve done blockers)
+(
+    python3 scripts/reclassify-unblocked.py --summary 2>/dev/null || echo "(reclassify unavailable)"
+) > "$TMPDIR_SESSION/reclassify.out" &
+PID_RECLASSIFY=$!
 
 # 6. Git context (commits + file changes since last session)
 (
@@ -264,10 +316,11 @@ PID_HYPOTHESIS=$!
 ) > "$TMPDIR_SESSION/history.md" &
 PID_HISTORY=$!
 
-# ── Wait for Wave 1 + Steps 5-8 ──────────────────────────────────────
+# ── Wait for all parallel jobs ────────────────────────────────────────
 PARALLEL_FAILURES=0
 
-# Wave 1 integrity checks
+if ! $WARM_START; then
+# Wave 1 integrity checks (skipped in warm mode)
 wait $PID_AUDIT       || { echo "   (audit scan failed)";    PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_VACUOUS     || { echo "   (vacuous scan failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_CONTAGION   || { echo "   (contagion failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -287,6 +340,7 @@ wait $PID_PROOF_CHAIN    || { echo "   (proof chain lint failed)"; PARALLEL_FAIL
 wait $PID_NOLINT         || { echo "   (nolint audit failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
 echo "   Wave 1 complete (${PARALLEL_FAILURES:-0} failures)"
+emit_pipeline "integrity" "session $SESSION_ID: wave 1 complete (${PARALLEL_FAILURES:-0} failures)"
 
 # Stamp scan completion — end-session.sh uses this to skip redundant re-scans
 touch .session-scan-stamp
@@ -297,9 +351,12 @@ if [ -s "$TMPDIR_SESSION/audit-errors" ] && [ ! -s "$TMPDIR_SESSION/audit.out" ]
 fi
 # Note: integrity check outputs stay in $TMPDIR_SESSION/*.out files.
 # The integrity-summary.py script reads them directly — no shell variables needed.
+fi  # end of: if ! $WARM_START (wave 1 wait)
 
-# Steps 5-8 data gathering
+# Steps 5-8 data gathering (runs in both cold and warm modes)
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_KNOWLEDGE   || echo "   (target knowledge failed)"
+wait $PID_RECLASSIFY  || echo "   (reclassify failed)"
 wait $PID_GIT         || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HYPOTHESIS  || { echo "   (hypothesis failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HISTORY     || { echo "   (history failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -311,6 +368,8 @@ fi
 
 # Read steps 5-8 results into variables
 TARGETS=$(cat "$TMPDIR_SESSION/targets.md")
+TARGET_KNOWLEDGE=$(cat "$TMPDIR_SESSION/target-knowledge.md" 2>/dev/null || echo "")
+RECLASSIFY_OUT=$(cat "$TMPDIR_SESSION/reclassify.out" 2>/dev/null || echo "")
 GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
 HYPOTHESIS_MD=$(cat "$TMPDIR_SESSION/hypothesis.md")
 HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
@@ -318,7 +377,9 @@ HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
 echo "   Data gathering complete"
 
 # ── Wave 2 (build-dependent checks — parallel) ───────────────────────
-if [ "$ERRORS" -eq 0 ]; then
+if $WARM_START; then
+    echo "   Wave 2+3: skipped (warm start)"
+elif [ "$ERRORS" -eq 0 ]; then
     echo "   Wave 2: build-dependent checks (4 in parallel)..."
 
     # 4c. Axiom trace on milestone theorems
@@ -403,11 +464,14 @@ else
     echo "(skipped — build is broken)" > "$TMPDIR_SESSION/proof-metrics.out"
 fi
 
+if ! $WARM_START; then
 # ── Wave 3: #lint (started with Wave 1, wait for it now) ─────────────
 echo "   Waiting for #lint..."
 wait $PID_LINT || { echo "   (lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+fi
 
 echo "   Integrity checks complete ($PARALLEL_FAILURES failures)"
+emit_pipeline "integrity" "session $SESSION_ID: all checks complete ($PARALLEL_FAILURES failures)"
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 9: LEAN FILE INDEX (compact — Claude reads files on-demand)
@@ -417,54 +481,7 @@ echo "   Integrity checks complete ($PARALLEL_FAILURES failures)"
 # Claude has Read/Grep/Glob tools to access file contents when needed.
 # ══════════════════════════════════════════════════════════════════════
 echo "-> [9/10] Building Lean file index..."
-LEAN_FILE_INDEX=$(python3 -c "
-import glob, json, os, sys
-
-files = sorted(glob.glob('PhysProof/**/*.lean', recursive=True))
-if not files:
-    print('FATAL: No .lean files found in PhysProof/', file=sys.stderr)
-    sys.exit(1)
-
-# Load sorry-db for per-file sorry counts
-sorry_by_file = {}
-try:
-    with open('.sorry-db') as f:
-        db = json.load(f)
-    for s in db.get('sorrys', []):
-        if s.get('status') != 'done':
-            fpath = s.get('file', '')
-            sorry_by_file[fpath] = sorry_by_file.get(fpath, 0) + s.get('sorry_count', 1)
-except Exception:
-    pass
-
-total_bytes = 0
-total_lines = 0
-rows = []
-for f in files:
-    try:
-        with open(f, encoding='utf-8', errors='replace') as fh:
-            content = fh.read()
-        nbytes = len(content)
-        nlines = content.count('\n') + 1
-        total_bytes += nbytes
-        total_lines += nlines
-        sorrys = sorry_by_file.get(f, 0)
-        rows.append((f, nlines, sorrys))
-    except OSError as e:
-        rows.append((f, 0, 0))
-
-print(f'## Lean file index ({len(files)} files, {total_bytes // 1024}KB, ~{total_lines} lines)')
-print()
-print('Use \`Read\`, \`Grep\`, \`Glob\` to access file contents on demand.')
-print()
-print('| File | Lines | Open sorrys |')
-print('|------|------:|------------:|')
-for f, nlines, sorrys in rows:
-    sorry_col = str(sorrys) if sorrys > 0 else ''
-    print(f'| \`{f}\` | {nlines} | {sorry_col} |')
-
-print(f'\n_Index complete: {len(files)} files, {total_bytes:,} bytes total._', file=sys.stderr)
-" 2>/dev/null)
+LEAN_FILE_INDEX=$(python3 scripts/session_helpers.py file-index 2>/dev/null)
 
 if [ -z "$LEAN_FILE_INDEX" ]; then
     echo "   WARNING: File index generation failed"
@@ -501,84 +518,18 @@ $(python3 scripts/integrity-summary.py "$TMPDIR_SESSION" 2>/dev/null || echo "(i
 ## Top proof targets (ranked by impact)
 $TARGETS
 
+## Target knowledge (accumulated learning from prior sessions)
+$TARGET_KNOWLEDGE
+
+$([ -n "$RECLASSIFY_OUT" ] && echo "**Blocker reclassification:** $RECLASSIFY_OUT" || true)
+
 ## Batch targets (easy/trivial sorrys grouped by file)
 
-$(python3 -c "
-import json, os
-try:
-    with open('.sorry-db') as f:
-        db = json.load(f)
-    sorrys = db.get('sorrys', [])
-    easy = [s for s in sorrys
-            if s.get('status') != 'done'
-            and s.get('difficulty') in ('trivial', 'easy')]
-    if not easy:
-        print('No trivial/easy sorrys remaining.')
-    else:
-        by_file = {}
-        for s in easy:
-            basename = os.path.basename(s.get('file', ''))
-            by_file.setdefault(basename, []).append(s)
-        clusters = sorted(by_file.items(), key=lambda x: -len(x[1]))
-        print(f'{len(easy)} easy/trivial sorrys across {len(clusters)} files:')
-        print()
-        print('| File | Line | Sorry | Difficulty |')
-        print('|------|------|-------|------------|')
-        # Show ALL easy/trivial targets — no truncation with 1M context
-        for fname, group in clusters:
-            for s in sorted(group, key=lambda x: x.get('line', 0)):
-                decl = s.get('decl_name', s.get('name', '?'))
-                print(f'| \`{fname}\` | {s.get(\"line\",\"?\")} | {decl} | {s.get(\"difficulty\",\"?\")} |')
-except Exception as e:
-    print(f'(batch target generation failed: {e})')
-" 2>/dev/null || echo "(sorry-db not available — run make scan)")
+$(python3 scripts/session_helpers.py batch-targets 2>/dev/null || echo "(sorry-db not available — run make scan)")
 
 ## Codebase audit (dynamic)
 
-$(python3 -c "
-import json, os
-try:
-    with open('.sorry-db') as f:
-        db = json.load(f)
-    sorrys = db.get('sorrys', [])
-    open_s = [s for s in sorrys if s.get('status') != 'done']
-    done_s = [s for s in sorrys if s.get('status') == 'done']
-
-    # Definition sorrys (cascade risk)
-    def_sorrys = [s for s in open_s if s.get('kind') in ('def', 'structure', 'class', 'instance')]
-    thm_sorrys = [s for s in open_s if s.get('kind') in ('theorem', 'lemma')]
-
-    # Group by difficulty
-    by_diff = {}
-    for s in open_s:
-        d = s.get('difficulty', 'unknown')
-        by_diff[d] = by_diff.get(d, 0) + 1
-
-    # ALL files by sorry count (not just top 8)
-    by_file = {}
-    for s in open_s:
-        f = os.path.basename(s.get('file', ''))
-        by_file[f] = by_file.get(f, 0) + s.get('sorry_count', 1)
-    top_files = sorted(by_file.items(), key=lambda x: -x[1])
-
-    print('### Sorry breakdown')
-    print()
-    print('| Difficulty | Count |')
-    print('|-----------|-------|')
-    for d in ['trivial', 'easy', 'medium', 'hard', 'very-hard', 'unknown']:
-        if d in by_diff:
-            print(f'| {d} | {by_diff[d]} |')
-    print()
-    print(f'Definition/instance sorrys (cascade risk): {len(def_sorrys)}')
-    print(f'Theorem/lemma sorrys: {len(thm_sorrys)}')
-    print()
-    print('### Files by open sorry tokens')
-    print()
-    for f, c in top_files:
-        print(f'- \`{f}\`: {c} tokens')
-except Exception as e:
-    print(f'(audit generation failed: {e})')
-" 2>/dev/null || echo "(sorry-db not available — run make scan)")
+$(python3 scripts/session_helpers.py codebase-audit 2>/dev/null || echo "(sorry-db not available — run make scan)")
 
 ## Changes since last session
 $GIT_CONTEXT
@@ -617,6 +568,7 @@ $LEAN_FILE_INDEX
 BRIEF
 
 BRIEFING_SIZE=$(stat -c%s .session-briefing.md 2>/dev/null || stat -f%z .session-briefing.md 2>/dev/null || echo 0)
+emit_pipeline "briefing" "session $SESSION_ID: briefing written ($((BRIEFING_SIZE / 1024))KB)"
 
 # ── Briefing size guard ───────────────────────────────────────────────
 # Compact briefing should be ~200-400KB. Warn if it exceeds 500KB.
@@ -656,26 +608,7 @@ else
     bash scripts/emit.sh build "$SESSION_ID" "session start: $ERRORS build errors: $ERR_SAMPLE" 2>/dev/null || true
 fi
 
-# Start sysmetrics emitter in background (kill stale daemon first via PID file)
-SYSMETRICS_PID_FILE=".sysmetrics.pid"
-STALE_KILLED=false
-if [ -f "$SYSMETRICS_PID_FILE" ]; then
-    OLD_PID=$(cat "$SYSMETRICS_PID_FILE" 2>/dev/null)
-    if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then
-        kill "$OLD_PID" 2>/dev/null
-        sleep 0.2
-        kill -0 "$OLD_PID" 2>/dev/null && kill -9 "$OLD_PID" 2>/dev/null || true
-        STALE_KILLED=true
-    fi
-    rm -f "$SYSMETRICS_PID_FILE"
-fi
-if $STALE_KILLED || ! pgrep -f 'emit-sysmetrics.py' > /dev/null 2>&1; then
-    echo "-> Starting sysmetrics monitor (background)..."
-    nohup python3 scripts/emit-sysmetrics.py --interval 5 > /dev/null 2>&1 &
-    echo "   PID $! — sends CPU/mem/agent count to dashboard every 5s"
-else
-    echo "-> Sysmetrics monitor already running"
-fi
+# Daemons (sysmetrics + inverter) are now started by `make session` via start-daemons.sh
 
 # ══════════════════════════════════════════════════════════════════════
 # TERMINAL SUMMARY

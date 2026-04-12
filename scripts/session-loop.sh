@@ -1,0 +1,278 @@
+#!/bin/bash
+# session-loop.sh — Autonomous session loop orchestrator
+#
+# Chains start→(yield for proof work)→end→start→... until budget exhausted.
+#
+# The loop doesn't keep a shell process alive during proof work. It:
+#   1. Runs start-session (cold or warm)
+#   2. Writes .session-loop-yield sentinel
+#   3. Exits 0 — Claude Code does proof work
+#   4. Claude re-invokes with "resume" to run end→start→yield
+#
+# Usage:
+#   bash scripts/session-loop.sh start              # cold start, yield
+#   bash scripts/session-loop.sh resume "msg"       # end --warm, start --warm, yield
+#   bash scripts/session-loop.sh end "msg"          # final end (no restart)
+#
+# The Makefile wires this as: make loop
+
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+. "$(dirname "$0")/_session-lib.sh"
+
+ACTION="${1:-start}"
+MSG="${2:-"loop session"}"
+
+# ── Budget check ─────────────────────────────────────────────────────
+# Parses the latest limits event from activity.log to determine if
+# there's enough budget for another loop iteration.
+#
+# Returns: 0 = budget available, 1 = budget exhausted
+# Prints: budget status line
+#
+# Format in activity.log: [HH:MM:SS] limits |  | 5h:USED/CAP/SECS,7d:USED/CAP/SECS
+check_budget() {
+    local max_pct="${1:-85}"  # stop when 5h usage exceeds this %
+
+    local latest
+    latest=$(grep '^\[.*\] limits' JOURNAL/activity.log 2>/dev/null | tail -1)
+    if [ -z "$latest" ]; then
+        echo "  Budget: unknown (no limits data in activity.log)"
+        return 0  # assume OK if no data
+    fi
+
+    # Extract 5h window: "5h:USED/CAP/SECS_REMAINING"
+    local five_h
+    five_h=$(echo "$latest" | grep -oP '5h:\K[0-9]+/[0-9]+/[0-9]+')
+    if [ -z "$five_h" ]; then
+        echo "  Budget: unknown (could not parse limits)"
+        return 0
+    fi
+
+    local used cap secs_left
+    IFS='/' read -r used cap secs_left <<< "$five_h"
+
+    local pct_used=0
+    if [ "$cap" -gt 0 ] 2>/dev/null; then
+        pct_used=$((used * 100 / cap))
+    fi
+    local mins_left=$((secs_left / 60))
+
+    echo "  Budget: ${pct_used}% used (${used}/${cap}), ${mins_left}m remaining in 5h window"
+
+    # Stop conditions:
+    # 1. Usage exceeds threshold (leave room for make end)
+    if [ "$pct_used" -ge "$max_pct" ]; then
+        echo "  !! Budget threshold reached (${pct_used}% >= ${max_pct}%) — stop looping"
+        return 1
+    fi
+
+    # 2. Less than 10 minutes remaining in window (not enough for a useful iteration)
+    if [ "$secs_left" -lt 600 ] 2>/dev/null; then
+        echo "  !! Less than 10m remaining in 5h window — stop looping"
+        return 1
+    fi
+
+    return 0
+}
+
+case "$ACTION" in
+    start)
+        # Cold start: first iteration of a loop
+        echo "╔══════════════════════════════════════════════════════════════╗"
+        echo "║  SESSION LOOP — iteration 1 (cold start)                   ║"
+        echo "╚══════════════════════════════════════════════════════════════╝"
+
+        # Emit immediately — dashboard shows loop is alive before anything else runs
+        bash scripts/emit.sh pipeline_step "loop" "autonomous proof loop starting (cold start, iteration 1)" 1 2>/dev/null &
+
+        # Snapshot sorry-db for auto-journal diffing
+        cp .sorry-db .session-start-sorry-db 2>/dev/null || true
+
+        bash scripts/start-session.sh
+        bash scripts/start-daemons.sh 2>/dev/null || true
+
+        # Write loop state
+        write_loop_state "$(printf '%03d' "$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)")" "true" 1
+
+        # Write autonomous loop protocol for Claude to follow
+        cat > .session-loop-protocol.md << 'PROTOCOL'
+# Autonomous Proof Loop Protocol
+
+You are running in a fully autonomous proof loop. No human is in the loop.
+People are watching the live dashboard. EMIT CONSTANTLY — your reasoning,
+decisions, discoveries, and progress are the content that attracts viewers.
+
+Every action you take should produce a visible event on the dashboard.
+
+## EMISSION RULES (non-negotiable)
+
+Emit using: `bash scripts/emit.sh TYPE TARGET "message" [depth]`
+
+**Emit IMMEDIATELY when you:**
+- Acknowledge the loop: `emit.sh session_start SESSION_ID "autonomous loop: [your strategy]"`
+- Choose a target: `emit.sh strategy TARGET "selected because: [reasoning]"`
+- Form a plan: `emit.sh strategy TARGET "approach: [what you will try and why]"`
+- Read a file and understand it: `emit.sh insight TARGET "file structure: [what you see]"`
+- Start an attempt: `emit.sh attempt TARGET "trying: [specific tactic/approach]"`
+- Write code: `emit.sh code TARGET "key change: [what and why]"`
+- Hit an error: `emit.sh error TARGET "build error: [what went wrong]"`
+- Learn something: `emit.sh discovery TARGET "learned: [reusable insight]"`
+- Find a pattern: `emit.sh pattern TARGET "pattern: [what generalizes]"`
+- Succeed: `emit.sh proved TARGET "proved via [method]. [lines] lines."`
+- Get stuck: `emit.sh stuck TARGET "blocked: [why]. classified: [type]"`
+- Pivot to new target: `emit.sh pivot TARGET "moving on because: [reason]. next: [new target]"`
+- Recalibrate difficulty: `emit.sh difficulty_revision TARGET "was [old], actually [new] because [why]"`
+- Check budget: `emit.sh pipeline_step budget "N% used, Nm remaining"`
+- Start a cycle: `emit.sh pipeline_step loop "cycling: [summary of iteration]"`
+
+**Audience events (3-5 per iteration, depth=1, write for a general audience):**
+- `emit.sh explain TARGET "what this theorem means in physics: [plain language]" 1`
+- `emit.sh connection TARGET "this connects to [bigger picture] because [why]" 1`
+- `emit.sh struggle TARGET "the hard part is [what] because [why it matters]" 1`
+
+**Target: 25-40 events per iteration.** Every 2-3 minutes of work should produce an event.
+
+## PROTOCOL (follow for each iteration)
+
+### 1. Orient + Emit
+- Read `.session-briefing.md` — the targets, knowledge, integrity, sorry breakdown
+- EMIT your session strategy immediately after reading
+- EMIT which targets you're considering and why (explain the ranking to viewers)
+
+### 2. Select target
+Priority order:
+1. Top-ranked ready sorry from briefing (highest impact score)
+2. Skip targets with 2+ failed attempts in "Target knowledge" dead ends
+3. Prefer targets where nearby sorrys were recently proved (momentum)
+4. Prefer files with 3+ open sorrys (batch opportunity)
+- EMIT your selection with reasoning: why this target, what you know about it
+
+### 3. Investigate + Emit
+- Read the target file and surrounding context
+- Check `.sorry-db`: `python3 -c "import json; s=[x for x in json.load(open('.sorry-db'))['sorrys'] if 'TARGET_NAME' in x.get('name','')]; print(json.dumps(s[0], indent=2) if s else 'not found')"`
+- EMIT what you see: file structure, dependencies, what's needed
+- EMIT your approach before writing any code
+- If the statement looks wrong (vacuous, circular, false), EMIT that finding
+
+### 4. Prove + Emit
+- Edit the file, try the approach
+- Use `lake build PhysProof.Module.Name` for fast iteration (NOT full `lake build`)
+- EMIT after each build attempt: what happened, what you learned
+- On success: `emit.sh proved TARGET "method"` + `python3 scripts/update-sorry.py TARGET --status done`
+- On stuck after genuine effort: EMIT why, classify (architectural/circular/false/mathlib-blocked), pivot
+- NEVER spend more than ~15 minutes on one target. Emit stuck + pivot.
+
+### 5. Budget check
+Run: `bash scripts/session-loop.sh budget`
+- EMIT the result
+- If OK and you have energy for another target: go back to step 2
+- If > 70% used or < 20min remaining: proceed to step 6
+
+### 6. Cycle
+Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
+- This auto-generates your journal, warm-ends, budget-checks, warm-starts
+- If budget exhausted: it auto-stops cleanly. You're done.
+- If budget OK: new briefing is ready. Go back to step 1.
+
+## KEY RULES
+- NEVER fake a proof. `sorry` is always better than weakening a statement.
+- NEVER go silent. If you're thinking, emit what you're thinking.
+- Trust the target ranking — it accounts for impact, difficulty, dependencies.
+- When you learn something reusable, emit it as `pattern` or `discovery`.
+- Build errors are content too — emit them, viewers learn from the process.
+- The dashboard is your audience. Make every session tell a story.
+PROTOCOL
+
+        echo ""
+        echo "  Autonomous loop ready. Protocol: .session-loop-protocol.md"
+        ;;
+
+    resume)
+        # Warm restart: end current session, check budget, start next
+        read_loop_state || true
+        ITER=$((LOOP_ITERATION + 1))
+
+        echo "╔══════════════════════════════════════════════════════════════╗"
+        echo "║  SESSION LOOP — iteration $ITER (warm restart)                ║"
+        echo "╚══════════════════════════════════════════════════════════════╝"
+
+        # Auto-generate journal if none exists for current session
+        CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)
+        EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SESSION").md"
+        if [ ! -f "$EXPECTED_JOURNAL" ]; then
+            echo "-> Auto-generating journal for session $CURRENT_SESSION..."
+            python3 scripts/generate-auto-journal.py --session "$CURRENT_SESSION" 2>&1 | sed 's/^/   /'
+        fi
+
+        # End current session (warm = skip redundant integrity checks)
+        bash scripts/end-session.sh --warm "$MSG"
+
+        # Check budget before starting another iteration
+        if ! check_budget 85; then
+            emit_pipeline "loop" "loop stopping: budget exhausted after $ITER iterations"
+            rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
+            echo ""
+            echo "  Loop stopped after $ITER iterations (budget exhausted)."
+            echo "  Final end-session already ran. All work committed and pushed."
+            exit 0
+        fi
+
+        # Snapshot sorry-db for next session's auto-journal
+        cp .sorry-db .session-start-sorry-db 2>/dev/null || true
+
+        # Start next session (warm = skip build/integrity if unchanged)
+        bash scripts/start-session.sh --warm
+        bash scripts/start-daemons.sh 2>/dev/null || true
+
+        # Update loop state
+        write_loop_state "$(printf '%03d' "$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)")" "true" "$ITER"
+
+        echo ""
+        echo "  Loop iteration $ITER ready — do proof work, then: bash scripts/session-loop.sh resume \"what you did\""
+        ;;
+
+    end)
+        # Final end: close the loop cleanly
+        read_loop_state || true
+
+        echo "╔══════════════════════════════════════════════════════════════╗"
+        echo "║  SESSION LOOP — final end (iteration $LOOP_ITERATION)            ║"
+        echo "╚══════════════════════════════════════════════════════════════╝"
+
+        # Auto-generate journal if needed
+        CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)
+        EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SESSION").md"
+        if [ ! -f "$EXPECTED_JOURNAL" ]; then
+            echo "-> Auto-generating journal for session $CURRENT_SESSION..."
+            python3 scripts/generate-auto-journal.py --session "$CURRENT_SESSION" 2>&1 | sed 's/^/   /'
+        fi
+
+        # Full end (cold = all integrity checks)
+        bash scripts/end-session.sh "$MSG"
+
+        # Clean up loop state
+        rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
+        echo ""
+        echo "  Loop complete after $LOOP_ITERATION iterations."
+        ;;
+
+    budget)
+        # Check budget without taking any action
+        # Second arg is threshold % (default 85)
+        BUDGET_THRESHOLD="${2:-85}"
+        [[ "$BUDGET_THRESHOLD" =~ ^[0-9]+$ ]] || BUDGET_THRESHOLD=85
+        check_budget "$BUDGET_THRESHOLD"
+        exit $?
+        ;;
+
+    *)
+        echo "Usage: session-loop.sh [start|resume|end|budget] [message]"
+        echo ""
+        echo "  start          Cold start first session, yield for proof work"
+        echo "  resume MSG     Warm end→start, yield (auto-stops if budget exhausted)"
+        echo "  end MSG        Final end, teardown loop state"
+        echo "  budget [PCT]   Check if budget allows another iteration (default: 85%)"
+        exit 1
+        ;;
+esac

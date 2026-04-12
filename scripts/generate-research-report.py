@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# STATUS: DORMANT — not in automated workflow (Makefile/start-session/end-session)
+# Last active: ~session 50. Keep for potential reactivation of Hypothesis research pipeline.
 """generate-research-report.py — Orchestrate research report generation from phys-docs annotations.
 
 Reads .hypothesis-docs-inbox.json, runs 5 parallel research agents per annotation,

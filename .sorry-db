@@ -100,9 +100,9 @@
         "principal_bundle",
         "ym_mass_gap"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-03-17T00:00:00",
-      "last_attempt_notes": "[session 45] [success] (from journal)",
+      "attempts": 2,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 113] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -120,6 +120,14 @@
           "result": "success",
           "reason": "",
           "timestamp": "2026-03-17T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 113,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
           "source": "backfill"
         }
       ]
@@ -145,9 +153,9 @@
         "principal_bundle",
         "ym_mass_gap"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-03-18T00:00:00",
-      "last_attempt_notes": "[session 62] [success] 1 line, exact hG.simple",
+      "attempts": 2,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 113] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -165,6 +173,14 @@
           "result": "success",
           "reason": "",
           "timestamp": "2026-03-18T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 113,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
           "source": "backfill"
         }
       ]
@@ -225,9 +241,9 @@
         "principal_bundle",
         "ym_mass_gap"
       ],
-      "attempts": 4,
-      "last_attempt": "2026-03-25T00:00:00",
-      "last_attempt_notes": "[session 98] [success] 50 lines. Replaced vacuous `smooth_structure : True` with No Small Subgroups axiom (Gleason-Yamabe). Proof chain: NSS + center_totallyDisconnected + van Dantzig \u2192 DiscreteTopology \u2192 Finite. Net +1 sorry (NSS instances for SU(n), SO(n) \u2014 alongside existing `simple` sorrys).",
+      "attempts": 5,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 113] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -269,6 +285,14 @@
           "result": "success",
           "reason": "",
           "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 113,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
           "source": "backfill"
         }
       ]
@@ -528,9 +552,9 @@
         "sm_gauge_group",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T17:23:33.534323",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] 8 lines. Givens rotation trace = 1 + 2cos(\u03b8) via Fin 3 diagonal sum + ring.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -540,7 +564,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 118,
+          "strategy": "8 lines. Givens rotation trace = 1 + 2cos(\u03b8) via Fin 3 diagonal sum + ring.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -567,9 +601,9 @@
         "sm_gauge_group",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-01T21:49:36.162033",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-01T00:00:00",
+      "last_attempt_notes": "[session 126] [success] SORRY-FREE \u2014 Givens elimination",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -579,7 +613,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 125,
+          "strategy": "modulo transitivity",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 126,
+          "strategy": "SORRY-FREE \u2014 Givens elimination",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -606,9 +658,9 @@
         "sm_gauge_group",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T09:22:43.549968",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 128] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -618,7 +670,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 128,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -684,9 +746,9 @@
         "sm_gauge_group",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.394622",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -696,7 +758,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -723,9 +795,9 @@
         "sm_gauge_group",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.394632",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] Chebyshev doubling",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -735,7 +807,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 129,
+          "strategy": "Partially proved. cos \u2264 0 case handled. cos > 0 needs Chebyshev doubling.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 130,
+          "strategy": "Chebyshev doubling",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -922,7 +1012,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 51,
+          "strategy": "(migrated from legacy notes)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T22:17:29.718081",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -996,7 +1096,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 51,
+          "strategy": "(migrated from legacy notes)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T22:17:29.718093",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1444,9 +1554,23 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 102: - `simply_connected`: rated very-hard, confirmed **blocked** (Mathlib gap)",
+        "session 133: - `simply_connected` \u2014 Mathlib blocker: zero instances of SimplyConnectedSpace for non-contractible spaces. Missing: pi1(Sn)=0, fibration LES, van Kam",
+        "session 133: - `simply_connected`: rated very-hard, actual mathlib-blocker (no amount of effort suffices)"
+      ],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 102,
+          "strategy": "(migrated from legacy notes)",
+          "result": "fail",
+          "reason": "(migrated from legacy notes)",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -1576,9 +1700,9 @@
         "digital_physics",
         "representations"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-03-19T00:00:00",
-      "last_attempt_notes": "[session 73] [success] placeholder-level (matches LieAlgebraOf abstraction)",
+      "attempts": 2,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 113] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -1596,6 +1720,14 @@
           "result": "success",
           "reason": "",
           "timestamp": "2026-03-19T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 113,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
           "source": "backfill"
         }
       ]
@@ -2420,9 +2552,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-03T20:22:53.307793",
-      "last_attempt_notes": "proved: averaged intertwiner + Schur's lemma + Haar invariance (session 149)",
+      "attempts": 2,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 149] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -2432,7 +2564,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 79,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 149,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
@@ -2534,7 +2684,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 153: - `psu_simple`: rated TRIVIAL, actually HARD (needs Lie algebra simplicity, 200+ lines, circular import blocker); session 159: - `psu_simple`: recalibrated trivial \u2192 hard (200+ lines, circular import)",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -2559,9 +2709,9 @@
         "principal_bundle",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-10T13:57:47.585803",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-17T00:00:00",
+      "last_attempt_notes": "[session 51] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -2571,7 +2721,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 51,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-17T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
@@ -2627,9 +2787,9 @@
         "principal_bundle",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-10T13:57:47.585814",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-17T00:00:00",
+      "last_attempt_notes": "[session 51] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -2639,7 +2799,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 51,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-17T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -2697,9 +2867,9 @@
         "digital_physics",
         "wightman"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 110] [success] restructured to match Wightman's convention (adjoint as data). Double adjoint proved via `Dense.eq_of_inner_right`.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -2709,7 +2879,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 110,
+          "strategy": "restructured to match Wightman's convention (adjoint as data). Double adjoint proved via `Dense.eq_of_inner_right`.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -3018,9 +3198,9 @@
         "digital_physics",
         "refl_pos"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T18:35:57.300358",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 134] [success] (4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner product. Added SecondCountableTopology hypothesis.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3030,7 +3210,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 134,
+          "strategy": "(4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner product. Added SecondCountableTopology hypothesis.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
@@ -3650,9 +3840,9 @@
         "digital_physics",
         "lattice_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T22:19:35.053373",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 109] [success] 8 lines. **STATEMENT BUG FIXED**: SpatialSeparation was disconnected from dynamics. Introduced `ExcitedDecayBound` predicate packaging Lieb-Robinson consequence.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3662,7 +3852,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 109,
+          "strategy": "8 lines. **STATEMENT BUG FIXED**: SpatialSeparation was disconnected from dynamics. Introduced `ExcitedDecayBound` predicate packaging Lieb-Robinson consequence.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -3762,9 +3962,9 @@
         "digital_physics",
         "lattice_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-04T15:54:17.865264",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] DirichletFormLink bridge",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3774,7 +3974,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 153,
+          "strategy": "DirichletFormLink bridge",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -4336,7 +4546,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 98: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -4369,10 +4579,20 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 161: The structural proof of `weighted_stepFun_L2_convergence` reveals a tautology hiding inside the problem statement. The weighted sum `\u2211 \u2016f(val_k) - ste",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": null,
+          "strategy": "Continuous interpolation via stepApprox_congr + cauchySeq_stepApprox_fixed: Modulus of continuity of g_n degrades with n: K_{g_m} ~ m + O(1) > m >= n, so Cauchy threshold exceeds level. Also: at level-m sample points g_m = f by construction, so Pythagorean coefficients identical to original. Fundamental obstacle: sup-norm approximation fails for measurable functions; only L^2(mu_y)-norm approximation works, requiring measure-theoretic DCT pipeline.",
+          "result": "fail",
+          "reason": "Continuous interpolation via stepApprox_congr + cauchySeq_stepApprox_fixed: Modulus of continuity of g_n degrades with n: K_{g_m} ~ m + O(1) > m >= n, so Cauchy threshold exceeds level. Also: at level-m sample points g_m = f by construction, so Pythagorean coefficients identical to original. Fundamental obstacle: sup-norm approximation fails for measurable functions; only L^2(mu_y)-norm approximation works, requiring measure-theoretic DCT pipeline.",
+          "timestamp": "2026-04-08T21:20:42.555881",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -4492,9 +4712,9 @@
       "blocks": [
         "pvm_bridge"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 149] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4504,7 +4724,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 149,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -4570,7 +4800,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": null,
+          "strategy": "domain_dense proved via Pazy 1.2.4 approximate identities. 3 sorrys remain in file.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-18T22:13:09.612230",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -4736,9 +4976,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-25T21:29:27.107722",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-25T00:00:00",
+      "last_attempt_notes": "[session 103] [success] The Yosida approximation on domain elements: A_r x = -rR(r)(Ax). The proof was 90% done (resolvent identity + \u211d/\u2102 scalar conversion helpers already in place). Closed with `sub_eq_add_neg` + `congr 1 <;> exact congrArg Neg.neg \u2039_\u203a`. 2 lines.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4748,7 +4988,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 103,
+          "strategy": "The Yosida approximation on domain elements: A_r x = -rR(r)(Ax). The proof was 90% done (resolvent identity + \u211d/\u2102 scalar conversion helpers already in place). Closed with `sub_eq_add_neg` + `congr 1 <;> exact congrArg Neg.neg \u2039_\u203a`. 2 lines.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -4769,9 +5019,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T17:23:33.534676",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] 89 lines. \u03b5/3 density argument: -rR(r)x-x = -R(r)(Ax) gives \u2016\u00b7\u2016\u2264(1/r)\u00b7\u2016Ax\u2016\u21920 on D(A), extend by density with \u2016J_r\u2016\u22641.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4781,7 +5031,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 104,
+          "strategy": "J_r y \u2192 y as r\u2192\u221e. Density-based 3-epsilon argument (~100 lines)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 118,
+          "strategy": "89 lines. \u03b5/3 density argument: -rR(r)x-x = -R(r)(Ax) gives \u2016\u00b7\u2016\u2264(1/r)\u00b7\u2016Ax\u2016\u21920 on D(A), extend by density with \u2016J_r\u2016\u22641.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -4802,9 +5070,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T17:23:33.534682",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] 22 lines. Direct reduction: A_r(x) = -r\u00b7R(Ax), so A_r(x)-Ax = J_r(Ax)-Ax \u2192 0.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4814,7 +5082,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 104,
+          "strategy": "A_r x \u2192 Ax, reduction to identity applied to y=Ax (~15 lines)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 118,
+          "strategy": "22 lines. Direct reduction: A_r(x) = -r\u00b7R(Ax), so A_r(x)-Ax = J_r(Ax)-Ax \u2192 0.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -4868,9 +5154,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-01T18:04:19.516015",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-01T00:00:00",
+      "last_attempt_notes": "[session 122] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4880,7 +5166,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 110,
+          "strategy": "80 lines. Pazy Thm 1.3.1 step 3. FTC on G(s) = exp((t-s)B)\u00b7exp(sC)x.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 122,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -4901,9 +5205,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T22:19:35.053473",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 109] [success] 30 lines. Commutativity sorry eliminated via CLM ring algebra + `module` tactic.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4913,7 +5217,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 109,
+          "strategy": "30 lines. Commutativity sorry eliminated via CLM ring algebra + `module` tactic.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -4934,9 +5248,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T15:04:06.136248",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 106] [success] **PROVED** (~90 lines). 3-epsilon density argument: uniform contraction (exp_contraction), approximate x\u2208H by y\u2208D(A) with \u2016x-y\u2016<\u03b5/3, Cauchy on D(A) from converges_on_domain. New helper: `exp_diff_bound_of_contraction_commute` (FTC-based bound).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4946,7 +5260,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 106,
+          "strategy": "**PROVED** (~90 lines). 3-epsilon density argument: uniform contraction (exp_contraction), approximate x\u2208H by y\u2208D(A) with \u2016x-y\u2016<\u03b5/3, Cauchy on D(A) from converges_on_domain. New helper: `exp_diff_bound_of_contraction_commute` (FTC-based bound).",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -4967,9 +5291,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-01T21:49:36.107984",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-01T00:00:00",
+      "last_attempt_notes": "[session 126] [success] SORRY-FREE \u2014 all 7 steps complete!",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4979,7 +5303,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 125,
+          "strategy": "\u03b5/3 modulo derivative",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 126,
+          "strategy": "SORRY-FREE \u2014 all 7 steps complete!",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -5000,9 +5342,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.394946",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] statement fixed + assembled!",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5012,7 +5354,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "statement fixed + assembled!",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -5033,9 +5385,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-02T11:03:21.053638",
-      "last_attempt_notes": "transitively sorry'd via hille_yosida (line 3343)",
+      "attempts": 3,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] fixed via new hille_yosida",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5045,7 +5397,33 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 79,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 122,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 130,
+          "strategy": "fixed via new hille_yosida",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5057,7 +5435,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "",
-      "strategy": "",
+      "strategy": "~20 lines. `Set.Ico_disjoint_Ico` + integer case analysis.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5071,9 +5449,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T15:15:21.836683",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 117] [success] ~20 lines. `Set.Ico_disjoint_Ico` + integer case analysis.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5083,7 +5461,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 117,
+          "strategy": "~20 lines. `Set.Ico_disjoint_Ico` + integer case analysis.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5095,7 +5483,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "",
-      "strategy": "",
+      "strategy": "~40 lines. Bessel inequality via self-adjoint+idempotent telescope + Cauchy-Schwarz.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5109,9 +5497,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T15:15:21.836698",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 117] [success] ~40 lines. Bessel inequality via self-adjoint+idempotent telescope + Cauchy-Schwarz.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5121,7 +5509,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 117,
+          "strategy": "~40 lines. Bessel inequality via self-adjoint+idempotent telescope + Cauchy-Schwarz.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5133,7 +5531,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "",
-      "strategy": "",
+      "strategy": "~80 lines. Orthogonal scaled projections + Bessel bound. Required `ico_interval_eq` and `stepApprox_apply` helpers.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5147,9 +5545,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T15:15:21.836705",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 117] [success] ~80 lines. Orthogonal scaled projections + Bessel bound. Required `ico_interval_eq` and `stepApprox_apply` helpers.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5159,7 +5557,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 117,
+          "strategy": "~80 lines. Orthogonal scaled projections + Bessel bound. Required `ico_interval_eq` and `stepApprox_apply` helpers.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5185,9 +5593,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T17:23:33.534733",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5197,7 +5605,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 74,
+          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-19T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 118,
+          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5223,9 +5649,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-04T15:54:17.865563",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] triangle inequality replacement",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5235,7 +5661,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 74,
+          "strategy": "Cauchy bound via Pythagorean theorem (sorry-free)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-19T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 153,
+          "strategy": "triangle inequality replacement",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5247,7 +5691,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "",
-      "strategy": "",
+      "strategy": "Structurally blocked: convergence sorrys inside def that precedes cauchySeq_stepApprox. Needs file restructuring.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5261,9 +5705,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T14:12:11.224433",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 129] [success] Structurally blocked: convergence sorrys inside def that precedes cauchySeq_stepApprox. Needs file restructuring.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5273,7 +5717,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 129,
+          "strategy": "Structurally blocked: convergence sorrys inside def that precedes cauchySeq_stepApprox. Needs file restructuring.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5285,7 +5739,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "",
-      "strategy": "",
+      "strategy": "Depends on pvmIntegralMap.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5299,9 +5753,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T14:12:11.224438",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5311,7 +5765,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 129,
+          "strategy": "Depends on pvmIntegralMap.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 131,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5447,7 +5919,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "Helper: disjoint intervals covering \u211d. g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k).",
-      "strategy": "",
+      "strategy": "Pairwise disjoint covering intervals via injective integer left-endpoint map + unit_Ico_disjoint. 4 cases (even/odd \u00d7 even/odd).",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5461,9 +5933,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T20:01:10.672596",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 119] [success] Pairwise disjoint covering intervals via injective integer left-endpoint map + unit_Ico_disjoint. 4 cases (even/odd \u00d7 even/odd).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5474,7 +5946,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "key_symbols": []
+      "key_symbols": [],
+      "attempt_history": [
+        {
+          "session": 119,
+          "strategy": "Pairwise disjoint covering intervals via injective integer left-endpoint map + unit_Ico_disjoint. 4 cases (even/odd \u00d7 even/odd).",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5486,7 +5968,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "Helper: disjoint intervals covering \u211d. g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k).",
-      "strategy": "",
+      "strategy": "Union of all covering intervals = Set.univ via floor function.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5500,9 +5982,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T20:01:10.672609",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 119] [success] Union of all covering intervals = Set.univ via floor function.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5513,7 +5995,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "key_symbols": []
+      "key_symbols": [],
+      "attempt_history": [
+        {
+          "session": 119,
+          "strategy": "Union of all covering intervals = Set.univ via floor function.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5525,7 +6017,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "Partial sum of covering family gives [-n, n).",
-      "strategy": "",
+      "strategy": "First 2n covering projections sum to E([-n,n)) via restricted family + proj_finite_sum.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5539,9 +6031,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T20:01:10.672616",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 119] [success] First 2n covering projections sum to E([-n,n)) via restricted family + proj_finite_sum.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5552,7 +6044,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "key_symbols": []
+      "key_symbols": [],
+      "attempt_history": [
+        {
+          "session": 119,
+          "strategy": "First 2n covering projections sum to E([-n,n)) via restricted family + proj_finite_sum.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5578,9 +6080,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-01T20:49:58.342576",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-01T00:00:00",
+      "last_attempt_notes": "[session 125] [success] Orchestrator, linearity trick",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5590,7 +6092,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 125,
+          "strategy": "Orchestrator, linearity trick",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5616,9 +6128,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 129] [success] critical path!",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5628,7 +6140,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 128,
+          "strategy": "partial",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 129,
+          "strategy": "critical path!",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5776,6 +6306,16 @@
           "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
           "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
         }
+      ],
+      "attempt_history": [
+        {
+          "session": 74,
+          "strategy": "CRITICAL PATH",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T18:04:19.516069",
+          "source": "legacy_migration"
+        }
       ]
     },
     {
@@ -5814,7 +6354,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 75,
+          "strategy": "(migrated from legacy notes)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T17:23:33.534760",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5841,8 +6391,8 @@
         "spectral_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-02T17:39:30.060770",
-      "last_attempt_notes": "[session 75] [success] (from journal)",
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 133] [success] PVM integral multiplicativity: (integral f dE) composed with (integral g dE) = integral (f*g) dE. Diagonal limit argument: a_n = stepApprox(f,n)(stepApprox(g,n)(x)) converges to both sides by stepApprox_comp + norm bound + limit uniqueness. ~60 lines.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5852,7 +6402,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 133,
+          "strategy": "PVM integral multiplicativity: (integral f dE) composed with (integral g dE) = integral (f*g) dE. Diagonal limit argument: a_n = stepApprox(f,n)(stepApprox(g,n)(x)) converges to both sides by stepApprox_comp + norm bound + limit uniqueness. ~60 lines.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5879,8 +6439,8 @@
         "spectral_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-02T17:39:30.060776",
-      "last_attempt_notes": "[session 74] [success] (from journal)",
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 133] [success] PVM integral adjoint identity: inner(integral f dE x, y) = inner(x, integral conj(f) dE y). Passes inner_stepApprox_adjoint through limits via Filter.Tendsto.inner + uniqueness. ~30 lines.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5890,7 +6450,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 133,
+          "strategy": "PVM integral adjoint identity: inner(integral f dE x, y) = inner(x, integral conj(f) dE y). Passes inner_stepApprox_adjoint through limits via Filter.Tendsto.inner + uniqueness. ~30 lines.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5928,7 +6498,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 69,
+          "strategy": "truncation characterization",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T17:23:33.534769",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5992,9 +6572,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-03T20:22:53.422709",
-      "last_attempt_notes": "proved: truncation via indicatorBdd + proof_irrel discovery (session 149)",
+      "attempts": 3,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 149] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6004,7 +6584,33 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 76,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 78,
+          "strategy": "FILE SORRY-FREE!",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 149,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -6068,9 +6674,9 @@
         "pvm_bridge",
         "spectral_thm"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-03T21:28:24.672841",
-      "last_attempt_notes": "proved: monotone+bounded \u2016T_n x\u2016\u00b2 \u2192 Cauchy via norm_sq_truncIntegral_diff (session 150)",
+      "attempts": 2,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 150] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6080,7 +6686,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 78,
+          "strategy": "FILE SORRY-FREE!",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 150,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -6118,7 +6742,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 76,
+          "strategy": "definition filled",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T18:35:57.300659",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -6168,7 +6802,7 @@
       "difficulty": "unknown",
       "sorry_count": 2,
       "description": "",
-      "strategy": "",
+      "strategy": "RHS is literally `sorry` (no statement to prove).",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6225,7 +6859,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 157: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -6261,7 +6895,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 155: false statement detected; session 159: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -6395,9 +7029,9 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-07T17:10:49.936516",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-07T00:00:00",
+      "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6407,7 +7041,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 99,
+          "strategy": "**PROVED**. If two PVMs agree on integer-aligned projections, step approximations agree.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 157,
+          "strategy": "hypothesis generalization + Finset.sum_congr",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-07T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6431,9 +7083,9 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 129] [success] rfl",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6443,7 +7095,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 79,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 129,
+          "strategy": "rfl",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6455,7 +7125,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "For N \u2264 n, the step approximations of (rz * tfc id\u2102 n) and h = 1 + z*rz agree: stepApprox(rz * tfc id\u2102 n, N) = stepApprox(h, N)  because all sample points j \u2208 {-N, ..., N-1} satisfy |j| \u2264 N \u2264 n, and r",
-      "strategy": "",
+      "strategy": "dyadic sample points",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6467,9 +7137,9 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 129] [success] dyadic sample points",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6479,7 +7149,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 129,
+          "strategy": "dyadic sample points",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6515,7 +7195,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 129: false statement detected; session 129: false statement detected; session 129: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -6542,19 +7222,29 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T02:36:19.580873",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 110] [success] SpectralTheorem, THE GATEWAY",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 108: - **Critical discovery**: Session 106 strategy for `ib_resolvent_left_inverse` was CIRCULAR. Correct non-circular approach: step decomposition of h(t); session 108: 1. **`ib_resolvent_left_inverse`** (SpectralTheorem): File restructuring needed \u2014 move theorem past tfc section. Non-circular proof strategy now clear; session 108: The most striking finding was that the session 106 strategy for `ib_resolvent_left_inverse` \u2014 which looked completely sound \u2014 was **circular**. The Sp",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 110,
+          "strategy": "SpectralTheorem, THE GATEWAY",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6686,8 +7376,8 @@
         "stones_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-04T15:54:17.865919",
-      "last_attempt_notes": "[session 85] [success] extensionality + decomposition",
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] structure extensionality",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6697,7 +7387,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 153,
+          "strategy": "structure extensionality",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6721,9 +7421,9 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-10T12:00:00.000000",
-      "last_attempt_notes": "Session 183 analysis: proof body complete (lines 2299-2350), only sorry is transitive hconv at line 2328 (same as stepApprox_convergence in integralBounded def). Cannot eliminate without proving inner CauchySeq for non-continuous bounded f in PVMIntegration.lean.",
+      "attempts": 2,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 150] [success] (from journal)",
       "tags": [
         "transitive-sorry"
       ],
@@ -6735,7 +7435,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 129,
+          "strategy": "Blocked by SpectralMeasure sorry.",
+          "result": "fail",
+          "reason": "Blocked by SpectralMeasure sorry.",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 150,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6759,9 +7477,9 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T14:12:11.224547",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6771,7 +7489,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 131,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6806,7 +7534,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 80,
+          "strategy": "~400 lines",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6841,7 +7579,33 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 79,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 80,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 81,
+          "strategy": "critical path!",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -7230,8 +7994,8 @@
         "schrodinger"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-09T17:59:40.245791",
-      "last_attempt_notes": "[session 74] [success] (from journal)",
+      "last_attempt": "2026-04-01T00:00:00",
+      "last_attempt_notes": "[session 121] [success] weak\u2192strong: \u2016U(h)x-x\u2016\u00b2 = 2\u2016x\u2016\u00b2 - 2Re\u27e8x,U(h)x\u27e9 \u2192 0. **PROVED.**",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -7241,7 +8005,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 121,
+          "strategy": "weak\u2192strong: \u2016U(h)x-x\u2016\u00b2 = 2\u2016x\u2016\u00b2 - 2Re\u27e8x,U(h)x\u27e9 \u2192 0. **PROVED.**",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
@@ -7276,7 +8050,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 75,
+          "strategy": "(migrated from legacy notes)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T15:54:17.866058",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
@@ -8362,7 +9146,7 @@
       "difficulty": "medium",
       "sorry_count": 0,
       "description": "Each Mathlib eigenvalue of a RatHermitian is in the real spectrum of the complex matrix. Direct application of Mathlib's eigenvalues_mem_spectrum_real.",
-      "strategy": "",
+      "strategy": "antitone composition",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -8372,9 +9156,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-10T15:58:50.660591",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-10T00:00:00",
+      "last_attempt_notes": "[session 179] [success] antitone composition",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -8384,7 +9168,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 179,
+          "strategy": "antitone composition",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-10T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
@@ -8493,7 +9287,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 120: - `RatHermitian.gapDetector_agrees`: attempted by norm_num \u2014 succeeds but theorem is vacuous (True conclusion)",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -9072,9 +9866,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395397",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9084,7 +9878,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9101,9 +9905,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395404",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9113,7 +9917,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9130,9 +9944,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395411",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9142,7 +9956,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9159,9 +9983,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395418",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9171,7 +9995,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9188,9 +10022,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395425",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9200,7 +10034,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9217,9 +10061,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395433",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9229,7 +10073,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9246,9 +10100,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.107266",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 114] [success] native_decide, 256 BF runs",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9258,7 +10112,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 114,
+          "strategy": "native_decide, 256 BF runs",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9275,9 +10139,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.107278",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 114] [success] native_decide, 256 BF runs",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9287,7 +10151,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 114,
+          "strategy": "native_decide, 256 BF runs",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9391,9 +10265,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T16:04:06.159633",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 147] [success] statement bug fixed + proved, Workstream A",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9403,7 +10277,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 147,
+          "strategy": "statement bug fixed + proved, Workstream A",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9420,9 +10304,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-04T13:24:14.407003",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [fail] Blocked by above bug.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9432,7 +10316,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "Blocked by above bug.",
+          "result": "fail",
+          "reason": "Blocked by above bug.",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -9449,9 +10343,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-29T12:54:51.385064",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-29T00:00:00",
+      "last_attempt_notes": "[session 116] [success] skeleton provided via inductive invariant",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9461,7 +10355,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 116,
+          "strategy": "skeleton provided via inductive invariant",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-29T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
@@ -9734,14 +10638,14 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "The scan body suffix has no input instructions.",
-      "strategy": "",
+      "strategy": "bfRun_succ_exec + BFState.eq_of_all_eq",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-10T15:58:50.660753",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-10T00:00:00",
+      "last_attempt_notes": "[session 179] [success] bfRun_succ_exec + BFState.eq_of_all_eq",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9751,7 +10655,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 179,
+          "strategy": "bfRun_succ_exec + BFState.eq_of_all_eq",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-10T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
@@ -10218,10 +11132,20 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 133: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": null,
+          "strategy": "FALSE for invalid-PC case. Deprecated.",
+          "result": "fail",
+          "reason": "FALSE for invalid-PC case. Deprecated.",
+          "timestamp": "2026-04-08T20:52:23.988695",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -10524,9 +11448,9 @@
         "kolmogorov_complexity",
         "metatheory_soundness"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-04T13:24:14.407108",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 152] [success] BF determinism trick",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10536,7 +11460,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 152,
+          "strategy": "BF determinism trick",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -10559,9 +11493,9 @@
         "gap_undecidability",
         "kolmogorov_complexity"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395549",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10571,7 +11505,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 110,
+          "strategy": "fixed statement bug (regs < 256 hypothesis), remaining sorry trivial via omega.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 130,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -10596,9 +11548,9 @@
         "kolmogorov_complexity",
         "metatheory_soundness"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-04T15:54:17.866492",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] determinism trick, 8 lines",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10608,7 +11560,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 153,
+          "strategy": "determinism trick, 8 lines",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -10620,7 +11582,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "Process all dispatch blocks for a decBranch instruction at `decIdx`. Blocks before `decIdx` are non-matching, the block at `decIdx` is a matching decBranch, and blocks after `decIdx` are non-matching.",
-      "strategy": "",
+      "strategy": "**PROVED** by induction on instruction list (+361 lines).",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -10633,9 +11595,9 @@
         "kolmogorov_complexity",
         "metatheory_soundness"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395556",
-      "last_attempt_notes": "",
+      "attempts": 3,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] now sorry-free",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10645,7 +11607,33 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 106,
+          "strategy": "**PROVED** by induction on instruction list (+361 lines).",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 130,
+          "strategy": "with hsmall_regs",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 153,
+          "strategy": "now sorry-free",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -10713,9 +11701,9 @@
         "gap_undecidability",
         "kolmogorov_complexity"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-04T10:55:49.848025",
-      "last_attempt_notes": "[session 102] [success] (from journal)",
+      "attempts": 3,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] now sorry-free",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10725,7 +11713,33 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 100,
+          "strategy": ", but ~300 lines of new infrastructure:",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 102,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 153,
+          "strategy": "now sorry-free",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -10795,9 +11809,9 @@
         "kolmogorov_complexity",
         "metatheory_soundness"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T17:39:30.061258",
-      "last_attempt_notes": "",
+      "attempts": 3,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] now sorry-free",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10807,7 +11821,33 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 85,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-21T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 133,
+          "strategy": "Introduced `rmTraceSmall` invariant to handle register overflow. Old `hRegsSmall` only bounded s0 registers; inc can overflow UInt8. New predicate bounds registers at every step of the trace. Unblocks 5 downstream deps.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 153,
+          "strategy": "now sorry-free",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -10839,7 +11879,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 133: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -10864,9 +11904,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 129] [success] Cantor pairing",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10876,7 +11916,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 129,
+          "strategy": "Cantor pairing",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -10898,9 +11948,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395589",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] weak existential",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10910,7 +11960,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "weak existential",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -10932,9 +11992,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395596",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] weak existential",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10944,7 +12004,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "weak existential",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
@@ -10963,9 +12033,9 @@
       "blocks": [
         "metatheory_soundness"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 129] [success] outOfFuel stub",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10975,7 +12045,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 129,
+          "strategy": "outOfFuel stub",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
@@ -10994,9 +12074,9 @@
       "blocks": [
         "metatheory_soundness"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T12:58:14.395610",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 130] [success] Set.ncard",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11006,7 +12086,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 130,
+          "strategy": "Set.ncard",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
@@ -11403,7 +12493,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 130: false statement detected; session 130: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -11428,18 +12518,28 @@
         "born_rule_from_bits"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-03T21:28:24.783212",
-      "last_attempt_notes": "backward direction is FALSE \u2014 MLRandom always false but isIncompressible satisfiable (session 150)",
+      "last_attempt": "2026-03-24T00:00:00",
+      "last_attempt_notes": "[session 94] [success] compressibilityTest",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 133: - `martin_lof_random_incompressible` backward \u2014 FALSE: MLRandom s is vacuously false for ALL sequences (singletonTest). Forward direction simplified t",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 94,
+          "strategy": "compressibilityTest",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-24T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
@@ -11689,9 +12789,9 @@
         "qd_redundancy",
         "tensor_network"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-25T21:51:12.113829",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-25T00:00:00",
+      "last_attempt_notes": "[session 103] [success] off-diagonal identity + product ONB",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11701,7 +12801,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 103,
+          "strategy": "off-diagonal identity + product ONB",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
@@ -11726,9 +12836,9 @@
         "qd_redundancy",
         "tensor_network"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-25T21:51:12.172467",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-25T00:00:00",
+      "last_attempt_notes": "[session 103] [success] analogous with tmul_sum",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11738,7 +12848,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 103,
+          "strategy": "analogous with tmul_sum",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
@@ -12022,7 +13142,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 108: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -12046,9 +13166,9 @@
       "blocks": [
         "born_rule_from_bits"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T19:12:52.159259",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 108] [success] 166 lines, 3 sorrys eliminated. Key insight: use d = #{nonzero eigenvalues of \u03c1_E} instead of dim(H_E). Zero-eigenvalue terms vanish since T(vb k) = 0 when eigenvalue \u03bb_k = 0. Full bipartite quantum state decomposition.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -12058,7 +13178,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 108,
+          "strategy": "166 lines, 3 sorrys eliminated. Key insight: use d = #{nonzero eigenvalues of \u03c1_E} instead of dim(H_E). Zero-eigenvalue terms vanish since T(vb k) = 0 when eigenvalue \u03bb_k = 0. Full bipartite quantum state decomposition.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
@@ -12196,9 +13326,9 @@
       "blocks": [
         "qd_density_operator"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T14:12:11.225065",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -12208,7 +13338,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 131,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
@@ -13147,7 +14287,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 78,
+          "strategy": "+5 cascade",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-11T12:42:48.894123",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -13171,7 +14321,7 @@
         "gauge_transform"
       ],
       "attempts": 2,
-      "last_attempt": "2026-04-11T12:42:48.894134",
+      "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13182,7 +14332,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 78,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 80,
+          "strategy": "(from journal)",
+          "result": "fail",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -13341,8 +14509,8 @@
         "gauge_transform"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-11T12:42:48.894172",
-      "last_attempt_notes": "Depends on sorry'd horizontalLift_unique \u2014 not trivial. Requires ODE theory for horizontal lift of constant path.",
+      "last_attempt": "2026-03-19T00:00:00",
+      "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -13352,7 +14520,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 73,
+          "strategy": "via constant horizontal path + lift uniqueness",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-19T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -16514,9 +17692,9 @@
         "gut_anomaly",
         "grand_unification"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T17:23:33.536310",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] SM \u21aa SU(5) membership: block diagonal unitarity via scaled_unitary_ct_mul + det via zpow arithmetic.",
       "tags": [
         "phase9",
         "gut"
@@ -16529,7 +17707,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 118,
+          "strategy": "SM \u21aa SU(5) membership: block diagonal unitarity via scaled_unitary_ct_mul + det via zpow arithmetic.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
@@ -16557,9 +17745,9 @@
         "gut_spin10",
         "gut_symmetry_breaking"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.108166",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 114] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -16569,7 +17757,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 114,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
@@ -16633,9 +17831,9 @@
         "gut_spin10",
         "gut_symmetry_breaking"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-01T18:54:38.346104",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-01T00:00:00",
+      "last_attempt_notes": "[session 123] [success] cardinality squeeze",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -16645,7 +17843,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 123,
+          "strategy": "cardinality squeeze",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
@@ -16709,9 +17917,9 @@
         "grand_unification",
         "gut_spin10"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T15:15:21.838577",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 117] [success] 19 lines. Block diagonal unitarity via `conjTranspose_reindex` + `det_fromBlocks_zero\u2082\u2081`.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -16721,7 +17929,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 117,
+          "strategy": "19 lines. Block diagonal unitarity via `conjTranspose_reindex` + `det_fromBlocks_zero\u2082\u2081`.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
@@ -16733,7 +17951,7 @@
       "difficulty": "easy",
       "sorry_count": 0,
       "description": "",
-      "strategy": "",
+      "strategy": "22 lines. **STATEMENT BUG FIXED**: `inclSM_PS_SU2R` was `diag(\u03b1,\u03b1)` [det=\u03b1\u00b2\u22601], corrected to `diag(\u03b1,\u03b1\u207b\u00b9)`. `Circle.coe_inv_eq_conj` is key.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -16745,9 +17963,9 @@
         "grand_unification",
         "gut_spin10"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T15:15:21.838593",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 117] [success] 22 lines. **STATEMENT BUG FIXED**: `inclSM_PS_SU2R` was `diag(\u03b1,\u03b1)` [det=\u03b1\u00b2\u22601], corrected to `diag(\u03b1,\u03b1\u207b\u00b9)`. `Circle.coe_inv_eq_conj` is key.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -16757,7 +17975,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 117,
+          "strategy": "22 lines. **STATEMENT BUG FIXED**: `inclSM_PS_SU2R` was `diag(\u03b1,\u03b1)` [det=\u03b1\u00b2\u22601], corrected to `diag(\u03b1,\u03b1\u207b\u00b9)`. `Circle.coe_inv_eq_conj` is key.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
@@ -16781,9 +18009,9 @@
         "grand_unification",
         "gut_spin10"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.108178",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 114] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -16793,7 +18021,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 114,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
@@ -16925,9 +18163,9 @@
         "gut_georgi_glashow",
         "grand_unification"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.108196",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 114] [success] 35 lines: Complex.exp_conj + exp_add for unitarity, exp(2pi)=1 for det",
       "tags": [
         "phase9",
         "gut"
@@ -16940,7 +18178,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 114,
+          "strategy": "35 lines: Complex.exp_conj + exp_add for unitarity, exp(2pi)=1 for det",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
@@ -17002,9 +18250,9 @@
         "gut_georgi_glashow",
         "grand_unification"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-01T14:36:38.174818",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-01T00:00:00",
+      "last_attempt_notes": "[session 121] [success] Nat.card SMKernel = 6 via orderOf=6. gen^6=1 by exp_int_mul_two_pi_mul_I, gen^3\u22601 by Circle.exp_pi_ne_one, gen^2\u22601 by Complex.exp_eq_one_iff + omega. **PROVED.**",
       "tags": [
         "phase9",
         "gut"
@@ -17017,7 +18265,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 121,
+          "strategy": "Nat.card SMKernel = 6 via orderOf=6. gen^6=1 by exp_int_mul_two_pi_mul_I, gen^3\u22601 by Circle.exp_pi_ne_one, gen^2\u22601 by Complex.exp_eq_one_iff + omega. **PROVED.**",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-01T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
@@ -17040,9 +18298,9 @@
       "blocks": [
         "gut_symmetry_breaking"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.108214",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 114] [success] 3 lines: Matrix.trace_diagonal + Fin.sum_univ_five + ring",
       "tags": [
         "phase9",
         "gut"
@@ -17055,7 +18313,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 114,
+          "strategy": "3 lines: Matrix.trace_diagonal + Fin.sum_univ_five + ring",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
@@ -17078,9 +18346,9 @@
       "blocks": [
         "grand_unification"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.108222",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-27T00:00:00",
+      "last_attempt_notes": "[session 114] [success] 8 lines: ext + diagonal/off-diagonal split + RCLike.star_def",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17090,7 +18358,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 114,
+          "strategy": "8 lines: ext + diagonal/off-diagonal split + RCLike.star_def",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-27T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
@@ -17253,9 +18531,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T10:03:34.851299",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 141] [success] 5 lines. Antiunitary gives inner(\u0398x,\u0398x)=inner(x,x), then inner_self_eq_norm_sq_to_K converts to \u2102, exact_mod_cast to \u211d, pow_left_inj\u2080 extracts equality.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17265,7 +18543,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 141,
+          "strategy": "5 lines. Antiunitary gives inner(\u0398x,\u0398x)=inner(x,x), then inner_self_eq_norm_sq_to_K converts to \u2102, exact_mod_cast to \u211d, pow_left_inj\u2080 extracts equality.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
@@ -17319,9 +18607,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-04T15:54:17.867532",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17331,7 +18619,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 153,
+          "strategy": "restructured cpt_theorem conclusion",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
@@ -17352,9 +18650,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T14:36:30.117473",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 145] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17364,7 +18662,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 145,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -18369,9 +19677,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T15:04:06.137733",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 106] [success] **PROVED** (50 lines). Induction squaring hypothesis at each step via OS_contraction_sq_le at time 2^n\u00b7\u03c4. Key: pow_mul/pow_succ chaining + nat arithmetic (2^n-1)\u00b72+1=2^{n+1}-1.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -18381,7 +19689,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 104,
+          "strategy": "B(f,T_sf)\u00b2 \u2264 B(f,f)\u00b7B(f,T_{2s}f), core of Glimm-Jaffe iteration",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 106,
+          "strategy": "**PROVED** (50 lines). Induction squaring hypothesis at each step via OS_contraction_sq_le at time 2^n\u00b7\u03c4. Key: pow_mul/pow_succ chaining + nat arithmetic (2^n-1)\u00b72+1=2^{n+1}-1.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -18404,9 +19730,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T17:23:33.536633",
-      "last_attempt_notes": "",
+      "attempts": 3,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] OS contraction \u2016T_\u03c4 f\u2016\u00b2 \u2264 \u2016f\u2016\u00b2. Added OS0' temperedness axiom to OSTheory structure.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -18416,7 +19742,33 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 106,
+          "strategy": "(from journal)",
+          "result": "fail",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 110,
+          "strategy": "30 lines. Added `temperedness_S2` axiom to OSTheory. Bridge via `euclideanTimeShift_eq_euclideanTimeTranslation`.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 118,
+          "strategy": "OS contraction \u2016T_\u03c4 f\u2016\u00b2 \u2264 \u2016f\u2016\u00b2. Added OS0' temperedness axiom to OSTheory structure.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -18440,8 +19792,8 @@
         "digital_physics"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-04T19:08:24.587949",
-      "last_attempt_notes": "[session 49] [success] trivial on PUnit",
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 154] [success] UniformSpace diamond resolved",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -18451,7 +19803,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 154,
+          "strategy": "UniformSpace diamond resolved",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -18928,9 +20290,9 @@
         "os_recon",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T16:57:11.532902",
-      "last_attempt_notes": "encoding fix: replaced sorry Prop with structured SD condition (session 148)",
+      "attempts": 2,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 148] [success] encoding fix \u2014 replaced sorry Prop",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -18940,7 +20302,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 110,
+          "strategy": "sorry'd Prop \u2192 real Prop. Schwinger-Dyson equation formalized.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 148,
+          "strategy": "encoding fix \u2014 replaced sorry Prop",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -19653,9 +21033,9 @@
         "transfer",
         "wilson"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T14:52:35.071398",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 145] [success] limit of Creutz ratio along diagonal. Eliminated def-sorry contagion, unblocks 8 downstream theorems. Removed `@[nolint sorryInDef]`.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19665,7 +21045,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 145,
+          "strategy": "limit of Creutz ratio along diagonal. Eliminated def-sorry contagion, unblocks 8 downstream theorems. Removed `@[nolint sorryInDef]`.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -19902,9 +21292,9 @@
         "lattice_limit",
         "renormalization_group"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T10:03:34.851739",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 141] [success] 29 lines. Telescoping via dist_le_Ico_sum_dist + geometric partial sum bound via geom_sum_Ico_le_of_lt_one. Key: exp(-mk) = exp(-m)^k via exp_nsmul factoring.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19914,7 +21304,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 141,
+          "strategy": "29 lines. Telescoping via dist_le_Ico_sum_dist + geometric partial sum bound via geom_sum_Ico_le_of_lt_one. Key: exp(-mk) = exp(-m)^k via exp_nsmul factoring.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
@@ -19938,9 +21338,9 @@
         "lattice_limit",
         "renormalization_group"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T14:36:29.997953",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 145] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19950,7 +21350,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 145,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
@@ -19974,9 +21384,9 @@
         "lattice_limit",
         "renormalization_group"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T14:36:30.058421",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 145] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19986,7 +21396,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 145,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
@@ -20131,9 +21551,53 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 135: 3. **TransferMatrix `transferMatrix_positive`** \u2014 with OS decomposition now proved at kernel level, the remaining gap is L\u00b2(G^N, Haar) Hilbert space s"
+      ],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 53,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-17T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 77,
+          "strategy": "(from journal)",
+          "result": "fail",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 80,
+          "strategy": "(from journal)",
+          "result": "fail",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 83,
+          "strategy": "4 strategies analyzed, all blocked: half-exponent fails (composition\u2260pointwise), OS decomposition needs signature change, spectral sqrt needs Mercer's theorem, Perron-Frobenius is wrong notion. Difficulty revised medium\u2192hard.",
+          "result": "fail",
+          "reason": "4 strategies analyzed, all blocked: half-exponent fails (composition\u2260pointwise), OS decomposition needs signature change, spectral sqrt needs Mercer's theorem, Perron-Frobenius is wrong notion. Difficulty revised medium\u2192hard.",
+          "timestamp": "2026-03-21T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 100,
+          "strategy": "Needs L2(G^N,Haar) as Hilbert space + compact operator spectral theory, neither in Mathlib.",
+          "result": "fail",
+          "reason": "Needs L2(G^N,Haar) as Hilbert space + compact operator spectral theory, neither in Mathlib.",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -20189,9 +21653,9 @@
       "blocks": [
         "os_recon"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T10:03:34.851785",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 141] [success] 5 lines. Factors through Wightman_massGap_implies_OS_massGap from Reconstruction.lean. Note: transitively depends on sorry'd upstream theorem.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -20201,7 +21665,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 141,
+          "strategy": "5 lines. Factors through Wightman_massGap_implies_OS_massGap from Reconstruction.lean. Note: transitively depends on sorry'd upstream theorem.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
@@ -20267,9 +21741,9 @@
       "blocks": [
         "os_recon"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-04T19:08:24.588263",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 154] [success] statement fix + proved",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -20279,7 +21753,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 154,
+          "strategy": "statement fix + proved",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
@@ -21185,7 +22669,9 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 157: - `annihilationComponent_adjoint`: documented as Mathlib-blocked (Sym^n InnerProductSpace)"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -21747,8 +23233,8 @@
         "digital_physics"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-17T00:00:00",
-      "last_attempt_notes": "[session 45] [success] partially \u2014 6 fields resolved",
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 154] [fail] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -21758,7 +23244,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 154,
+          "strategy": "(from journal)",
+          "result": "fail",
+          "reason": "",
+          "timestamp": "2026-04-04T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -21780,9 +23276,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T19:12:52.160519",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 108] [success] 96 lines. Bump function at (m,0,0,0) via `exists_contDiff_tsupport_subset` + Fourier CLE on Schwartz space. New infrastructure: `massShellMeasure_isOpenPosMeasure`, `exists_schwartz_ne_zero_at`. Unblocks free field nontriviality.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -21792,7 +23288,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 108,
+          "strategy": "96 lines. Bump function at (m,0,0,0) via `exists_contDiff_tsupport_subset` + Fourier CLE on Schwartz space. New infrastructure: `massShellMeasure_isOpenPosMeasure`, `exists_schwartz_ne_zero_at`. Unblocks free field nontriviality.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -21860,7 +23366,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 48,
+          "strategy": "decomposed: 0 < m proved, 2 spectral sorrys remain",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-17T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 78,
+          "strategy": "(from journal)",
+          "result": "fail",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -21882,9 +23406,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T22:19:35.055839",
-      "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 109] [success] 124 lines. W\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{L\u00b2(d\u03a9_m)}. **CONVENTION FIX**: segalFieldFn had star bug (a(f\u0303)+a\u2020(\u22c6f\u0303) \u2192 a(f\u0303)+a\u2020(f\u0303)). Reed & Simon Vol II X.7 confirms.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -21894,7 +23418,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 109,
+          "strategy": "124 lines. W\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{L\u00b2(d\u03a9_m)}. **CONVENTION FIX**: segalFieldFn had star bug (a(f\u0303)+a\u2020(\u22c6f\u0303) \u2192 a(f\u0303)+a\u2020(f\u0303)). Reed & Simon Vol II X.7 confirms.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
@@ -22195,9 +23729,9 @@
       "blocks": [
         "lattice_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T14:14:20.763591",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 145] [success] direct",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22207,7 +23741,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 145,
+          "strategy": "direct",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
@@ -22739,9 +24283,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T22:19:35.055980",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 109] [success] 40 lines. \u222bx\u00b2e^{-x\u00b2}dx = \u221a\u03c0/2 via even symmetry \u2192 half-line \u2192 `integral_rpow_mul_exp_neg_rpow` + `Gamma(3/2) = \u221a\u03c0/2`. Key bridge: `rpow_ofNat`.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22751,7 +24295,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 109,
+          "strategy": "40 lines. \u222bx\u00b2e^{-x\u00b2}dx = \u221a\u03c0/2 via even symmetry \u2192 half-line \u2192 `integral_rpow_mul_exp_neg_rpow` + `Gamma(3/2) = \u221a\u03c0/2`. Key bridge: `rpow_ofNat`.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -22772,9 +24326,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-31T15:15:21.839816",
-      "last_attempt_notes": "",
+      "attempts": 3,
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 117] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22784,7 +24338,33 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 109,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 110,
+          "strategy": "HarmonicOscillator",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 117,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-31T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -22805,9 +24385,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 104] [success] structurally proved with O(n^{1/4}) polynomial bound (modulo 2 helper sorrys: deriv_L2_sq_le ~60 lines, pointwise_sq_le ~80 lines)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22817,7 +24397,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 104,
+          "strategy": "structurally proved with O(n^{1/4}) polynomial bound (modulo 2 helper sorrys: deriv_L2_sq_le ~60 lines, pointwise_sq_le ~80 lines)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -22838,9 +24428,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T15:04:06.138324",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 106] [success] **PROVED** (18 lines). Comparison test: \u221a(n+1)\u22642^n, bound by (2r)^n/\u221a(n!).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22850,7 +24440,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 106,
+          "strategy": "**PROVED** (18 lines). Comparison test: \u221a(n+1)\u22642^n, bound by (2r)^n/\u221a(n!).",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -22883,7 +24483,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 79,
+          "strategy": "(migrated from legacy notes)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -23104,9 +24714,9 @@
       "blocks": [
         "pregeometry_target"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-08T20:24:03.190512",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 133] [success] ! Einstein equations from thermodynamics (Jacobson 1995). File completely restructured from vacuous 4-Prop axioms to genuine formalization: SymBilinForm on R^4, Minkowski metric eta=diag(-1,1,1,1), ClausiusOnAllHorizons = R(k,k) = 8piG*T(k,k) for all null k. Proof: D := R - 8piG*T, Clausius gives D(k,k) = 0 for null k, null_determines_tensor gives D = f*eta. 14 new proved declarations including polarization identity, null_orthogonal_vanish, vacuum corollary.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -23116,7 +24726,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 133,
+          "strategy": "! Einstein equations from thermodynamics (Jacobson 1995). File completely restructured from vacuous 4-Prop axioms to genuine formalization: SymBilinForm on R^4, Minkowski metric eta=diag(-1,1,1,1), ClausiusOnAllHorizons = R(k,k) = 8piG*T(k,k) for all null k. Proof: D := R - 8piG*T, Clausius gives D(k,k) = 0 for null k, null_determines_tensor gives D = f*eta. 14 new proved declarations including polarization identity, null_orthogonal_vanish, vacuum corollary.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
@@ -23337,9 +24957,9 @@
       "blocks": [
         "pregeometry_target"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T19:12:52.160769",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-26T00:00:00",
+      "last_attempt_notes": "[session 108] [success] 8 lines. Algebraic: V(a) = a\u00b2 - (\u039b/3)a\u2074 vanishes at a = \u221a(3/\u039b). Used `Real.sq_sqrt` + `field_simp` + `ring`.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -23349,7 +24969,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 108,
+          "strategy": "8 lines. Algebraic: V(a) = a\u00b2 - (\u039b/3)a\u2074 vanishes at a = \u221a(3/\u039b). Used `Real.sq_sqrt` + `field_simp` + `ring`.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
@@ -23365,7 +24995,6 @@
       "reference": "Church-Turing thesis + TuringComplete.lean",
       "estimated_lines": 0,
       "blocked_by": [
-        "adjoint",
         "associated_bundle",
         "band_gap",
         "bf_bridge",
@@ -23458,7 +25087,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "",
-      "strategy": "",
+      "strategy": "type bridge to CompactSimple",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -23471,9 +25100,9 @@
         "ym_mass_gap"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T10:40:09.157327",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 142] [success] type bridge to CompactSimple",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -23483,7 +25112,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 142,
+          "strategy": "type bridge to CompactSimple",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
@@ -23495,7 +25134,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "",
-      "strategy": "",
+      "strategy": "type bridge to CompactSimple",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -23508,9 +25147,9 @@
         "ym_mass_gap"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-03T10:40:09.157340",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 142] [success] type bridge to CompactSimple",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -23520,7 +25159,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 142,
+          "strategy": "type bridge to CompactSimple",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-03T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
@@ -23903,9 +25552,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-10T12:19:03.512904",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-10T00:00:00",
+      "last_attempt_notes": "[session 178] [success] unfold + inferInstance",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -23915,7 +25564,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 178,
+          "strategy": "unfold + inferInstance",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-10T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -23935,9 +25594,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-10T12:19:03.512923",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-10T00:00:00",
+      "last_attempt_notes": "[session 178] [success] unfold + L2.innerProductSpace",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -23947,7 +25606,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 178,
+          "strategy": "unfold + L2.innerProductSpace",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-10T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -23967,9 +25636,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-10T12:19:03.512936",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-10T00:00:00",
+      "last_attempt_notes": "[session 178] [success] unfold + Lp.instCompleteSpace",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -23979,7 +25648,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 178,
+          "strategy": "unfold + Lp.instCompleteSpace",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-10T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -24179,9 +25858,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T14:12:11.226847",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24191,7 +25870,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 104,
+          "strategy": "def-sorry eliminated, genuine sSup definition",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 131,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -24211,9 +25908,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T14:12:11.226860",
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24223,7 +25920,25 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 104,
+          "strategy": "def-sorry eliminated",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-26T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 131,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -24593,9 +26308,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T17:39:30.063463",
-      "last_attempt_notes": "Recalibrated: easy \u2192 very-hard. Part of the millennium problem",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 133] [success] def-sorry eliminated (replaced with zero measure honest stub). Kills axiom contagion.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24605,7 +26320,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 133,
+          "strategy": "def-sorry eliminated (replaced with zero measure honest stub). Kills axiom contagion.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -24741,9 +26466,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T18:35:57.303631",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 134] [success] (4 lines). Trivial vacuum S\u2082=0 makes exponential decay immediate.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24753,7 +26478,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 134,
+          "strategy": "(4 lines). Trivial vacuum S\u2082=0 makes exponential decay immediate.",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -24926,7 +26661,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": null,
+          "strategy": "Assessed tractability. Hard: requires piecewise-linear approximation + ReLU decomposition infrastructure.: Hard: needs ~200 lines of new infrastructure (piecewise-linear + ReLU decomposition)",
+          "result": "fail",
+          "reason": "Assessed tractability. Hard: requires piecewise-linear approximation + ReLU decomposition infrastructure.: Hard: needs ~200 lines of new infrastructure (piecewise-linear + ReLU decomposition)",
+          "timestamp": "2026-04-11T00:08:56.623745",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -24995,8 +26740,8 @@
         "neural_approx"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-11T00:08:44.741184",
-      "last_attempt_notes": "[fail] Searched Mathlib v4.30 for eigenvalue continuity, confirmed still missing. Checked Matrix.continuous_det, CFC, sort_roots_charpoly_eq_eigenvalues0. No route exists.: Mathlib-blocked: no eigenvalue continuity, no sorted-root continuity for polynomials",
+      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt_notes": "[session 76] [fail] (from journal)",
       "tags": [
         "mathlib-blocker"
       ],
@@ -25006,9 +26751,23 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 76: - `spectralGapMatrix_continuous` blocked \u2014 Mathlib has no eigenvalue continuity (Weyl's inequality absent).",
+        "session 76: 6. `spectralGapMatrix_continuous` \u2014 blocked by Mathlib (no eigenvalue continuity)",
+        "session 157: - `spectralGapMatrix_continuous`: reclassified medium \u2192 hard (Mathlib-blocked, Weyl perturbation theory)"
+      ],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 76,
+          "strategy": "(from journal)",
+          "result": "fail",
+          "reason": "",
+          "timestamp": "2026-03-20T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -25043,7 +26802,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": null,
+          "strategy": "Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).: Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
+          "result": "fail",
+          "reason": "Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).: Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
+          "timestamp": "2026-04-11T00:08:57.996075",
+          "source": "legacy_migration"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
@@ -25635,7 +27404,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 56: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -25767,8 +27536,8 @@
         "spectral_hierarchy"
       ],
       "attempts": 2,
-      "last_attempt": "2026-04-03T10:22:07.945034",
-      "last_attempt_notes": "5 Mathlib v4.29 blockers: no Primcodable for Polynomial Q, no Computable Matrix ops, Matrix.charpoly is noncomputable, no Sturm chain, no Computable polynomial GCD. Effectively a mathlib-blocker.",
+      "last_attempt": "2026-03-25T00:00:00",
+      "last_attempt_notes": "[session 98] [fail] Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isolation, not in Mathlib. Blocked by `computableEigenvalues`. Documentation enriched. Difficulty recalibrated: easy \u2192 hard.",
       "tags": [
         "mathlib-blocker"
       ],
@@ -25778,9 +27547,30 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 98: - `finite_lattice_gap_decidable` \u2014 STUCK. Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isola",
+        "session 111: - `finite_lattice_gap_decidable`: rated easy in sorry-db \u2192 actually hard (5 Mathlib blockers: no computable polynomial ops, no Sturm chains). Was alre"
+      ],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 67,
+          "strategy": "(from journal)",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-03-18T00:00:00",
+          "source": "backfill"
+        },
+        {
+          "session": 98,
+          "strategy": "Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isolation, not in Mathlib. Blocked by `computableEigenvalues`. Documentation enriched. Difficulty recalibrated: easy \u2192 hard.",
+          "result": "fail",
+          "reason": "Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isolation, not in Mathlib. Blocked by `computableEigenvalues`. Documentation enriched. Difficulty recalibrated: easy \u2192 hard.",
+          "timestamp": "2026-03-25T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -25817,7 +27607,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 46: We have 96 proved sorrys. We have a build that passes with 8193 jobs. We have a theorem called `yang_mills_existence_and_mass_gap` that looks impressi",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -25952,7 +27742,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "Minimal SU(5) is falsified by proton decay experiments.  Minimal SU(5) predicts \u03c4(p \u2192 e\u207a\u03c0\u2070) ~ 10\u00b3\u00b9 years (Georgi-Glashow 1974). Super-Kamiokande measures \u03c4 > 2.4 \u00d7 10\u00b3\u2074 years. The prediction is incons",
-      "strategy": "",
+      "strategy": "GUT falsification",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -25963,9 +27753,9 @@
       "blocks": [
         "grand_unification"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 132] [success] GUT falsification",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25975,7 +27765,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 132,
+          "strategy": "GUT falsification",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     },
     {
       "file": "PhysProof/Validation/QCDTest.lean",
@@ -25987,7 +27787,7 @@
       "difficulty": "unknown",
       "sorry_count": 0,
       "description": "TestablePrediction for the proton mass: theory predicts it is strictly positive.",
-      "strategy": "",
+      "strategy": "QCD validation",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -25998,9 +27798,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 132] [success] QCD validation",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -26010,7 +27810,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 132,
+          "strategy": "QCD validation",
+          "result": "success",
+          "reason": "",
+          "timestamp": "2026-04-02T00:00:00",
+          "source": "backfill"
+        }
+      ]
     }
   ],
   "nodes": [

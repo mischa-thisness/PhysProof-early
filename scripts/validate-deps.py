@@ -18,6 +18,7 @@ Usage:
 
 import json
 import os
+import re
 import sys
 import argparse
 from collections import defaultdict, deque
@@ -54,24 +55,59 @@ def levenshtein(s1, s2):
 # ============================================================
 
 def check_dangling(sorrys, name_set):
-    """Find blocked_by/blocks refs that don't exist in the DB."""
+    """Find blocked_by/blocks refs that don't exist in the DB.
+
+    Distinguishes between:
+      - Category labels (snake_case topic tags like 'matrix_lie', 'wightman')
+        used as informational blockers → severity 'info'
+      - Actual dangling sorry references (typos or removed sorrys)
+        → severity 'high' with Levenshtein suggestions
+    """
+    # Collect all blocker refs to identify category labels (used by 3+ sorrys)
+    ref_usage_count = defaultdict(int)
+    for s in sorrys:
+        for field in ('blocked_by', 'blocks'):
+            for ref in s.get(field, []):
+                if ref not in name_set:
+                    ref_usage_count[ref] += 1
+
     findings = []
     for s in sorrys:
         for field in ('blocked_by', 'blocks'):
             for ref in s.get(field, []):
                 if ref not in name_set:
-                    # Suggest closest match
-                    candidates = sorted(name_set, key=lambda n: levenshtein(ref, n))
-                    suggestion = candidates[0] if candidates and levenshtein(ref, candidates[0]) <= 3 else None
-                    findings.append({
-                        'type': 'dangling_ref',
-                        'severity': 'high',
-                        'sorry': s['name'],
-                        'file': s.get('file', '?'),
-                        'field': field,
-                        'ref': ref,
-                        'suggestion': suggestion,
-                    })
+                    # Category labels: used by 3+ sorrys, or all-lowercase with underscores
+                    is_category = (
+                        ref_usage_count[ref] >= 3
+                        or (re.match(r'^[a-z][a-z0-9_]+$', ref)
+                            and not any(ref == n.split()[-1] for n in list(name_set)[:100]))
+                    )
+
+                    if is_category:
+                        # Informational — this is a milestone/topic tag, not a sorry name
+                        findings.append({
+                            'type': 'dangling_ref',
+                            'severity': 'info',
+                            'sorry': s['name'],
+                            'file': s.get('file', '?'),
+                            'field': field,
+                            'ref': ref,
+                            'suggestion': None,
+                            'note': f'category label (used by {ref_usage_count[ref]} sorrys)',
+                        })
+                    else:
+                        # Likely a typo or removed sorry — flag for attention
+                        candidates = sorted(name_set, key=lambda n: levenshtein(ref, n))
+                        suggestion = candidates[0] if candidates and levenshtein(ref, candidates[0]) <= 3 else None
+                        findings.append({
+                            'type': 'dangling_ref',
+                            'severity': 'high',
+                            'sorry': s['name'],
+                            'file': s.get('file', '?'),
+                            'field': field,
+                            'ref': ref,
+                            'suggestion': suggestion,
+                        })
     return findings
 
 
@@ -339,14 +375,19 @@ def main():
         return
 
     if args.summary:
-        if not all_findings:
+        actionable = sum(sev.get(s, 0) for s in ('critical', 'high', 'medium', 'low'))
+        info_count = sev.get('info', 0)
+        if actionable == 0 and info_count == 0:
             print("Deps: graph clean, no issues found")
+        elif actionable == 0:
+            print(f"Deps: clean ({info_count} category label refs)")
         else:
             parts = []
             for s in ['critical', 'high', 'medium', 'low']:
                 if sev.get(s, 0) > 0:
                     parts.append(f"{sev[s]} {s}")
-            print(f"Deps: {len(all_findings)} issues ({', '.join(parts)})")
+            info_note = f", {info_count} info" if info_count else ""
+            print(f"Deps: {actionable} issues ({', '.join(parts)}{info_note})")
         return
 
     # Full report

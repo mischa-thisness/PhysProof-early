@@ -45,12 +45,22 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
+# Source shared library
+. "$(dirname "$0")/_session-lib.sh"
+
 # Verify we're on main — never run make end from a worktree branch
 CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
 if [ "$CURRENT_BRANCH" != "main" ]; then
     echo "ERROR: You are on branch '$CURRENT_BRANCH', not main"
     echo "       Switch to main first: git checkout main"
     exit 1
+fi
+
+# Parse flags
+WARM_END=false
+if [ "${1:-}" = "--warm" ]; then
+    WARM_END=true
+    shift
 fi
 
 MSG=${1:-"session update"}
@@ -77,6 +87,7 @@ trap 'rm -rf "$TMPDIR_END"; cleanup_on_exit' EXIT
 echo "+==========================================+"
 echo "|   Session End — Full Pipeline            |"
 echo "+==========================================+"
+emit_pipeline "session_end" "end pipeline starting"
 
 # Capture before-counts for diff summary
 BEFORE_DONE=$(python3 -c "
@@ -98,9 +109,11 @@ except: print(-1)
 " 2>/dev/null || echo "-1")
 BEFORE_VACUOUS="${BEFORE_VACUOUS//[!0-9-]/}"; BEFORE_VACUOUS="${BEFORE_VACUOUS:--1}"
 
-# Check if scans can be skipped (no .lean changes since make session)
+# Check if scans can be skipped (no .lean changes since make session, or warm mode)
 SKIP_REDUNDANT=false
-if [ -f .session-scan-stamp ]; then
+if $WARM_END; then
+    SKIP_REDUNDANT=true
+elif [ -f .session-scan-stamp ]; then
     LEAN_CHANGES=$(find PhysProof/ -name '*.lean' -newer .session-scan-stamp -print -quit 2>/dev/null || true)
     if [ -z "$LEAN_CHANGES" ]; then
         SKIP_REDUNDANT=true
@@ -274,6 +287,18 @@ wait $PID_TAUTOLOGIES || echo "  (tautology audit failed)"
 wait $PID_VACUOUS_AXIOMS || echo "  (vacuous axiom audit failed)"
 wait $PID_NOLINT         || echo "  (nolint audit failed)"
 
+# Post-scan learning: backfill attempt history, reclassify unblocked, extract errors, rebuild strategy index
+# These run after sorry-scan completes and update .sorry-db with accumulated knowledge
+echo "  Learning loop:"
+emit_pipeline "learning" "end: learning loop starting (backfill + reclassify + strategies)"
+BACKFILL_OUT=$(python3 scripts/backfill-sorry-from-journals.py --summary 2>/dev/null || echo "(backfill unavailable)")
+echo "    $BACKFILL_OUT"
+RECLASS_OUT=$(python3 scripts/reclassify-unblocked.py --summary 2>/dev/null || echo "(reclassify unavailable)")
+echo "    $RECLASS_OUT"
+python3 scripts/extract-session-errors.py --apply --from-journals 2>/dev/null || true
+STRAT_OUT=$(python3 scripts/strategy-index.py --rebuild --summary 2>/dev/null || echo "(strategy index unavailable)")
+echo "    $STRAT_OUT"
+
 # Read Phase A results
 IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
 TOTAL="${TOTAL//[!0-9]/}"; TOTAL="${TOTAL:-0}"
@@ -297,6 +322,7 @@ NOLINT_AUDIT_OUT=$(cat "$TMPDIR_END/nolint-audit" 2>/dev/null || echo "")
 
 NEW_PROOFS=$((DONE - BEFORE_DONE))
 echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
+emit_pipeline "phase_a" "end: scan complete — $TOTAL open, $DONE done (+$NEW_PROOFS), $READY ready"
 echo "  References: $REF_STATS"
 
 # ── Integrity gate: halt on CRITICAL regressions ──
@@ -393,6 +419,7 @@ except: pass
 # Generate guards, update docs, validate journal quality.
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase B: Documentation + artifacts..."
+emit_pipeline "phase_b" "end: generating guards, updating docs, validating journal"
 
 # 7. Sorry regression guards
 (
@@ -412,103 +439,7 @@ PID_CLAUDE=$!
     if [ -z "$LATEST" ]; then
         echo "NO_JOURNAL"
     else
-        python3 -c "
-import re, sys
-
-# Required sections — must match JOURNAL/TEMPLATE.md
-# Grouped: Act 1 (happened), Act 2 (means), Act 3 (next), Reference (bookkeeping)
-REQUIRED = [
-    'Goal',
-    'What we proved',
-    'What we advanced',
-    'What worked',
-    'Proof patterns discovered',
-    'Difficulty calibration',
-    'Literature',
-    'Formalization insights',
-    'How this connects to the mass gap',
-    'What should happen next',
-    'Sorry status changes',
-    'Session audit',
-]
-
-# Optional sections — checked but not flagged as MISSING
-OPTIONAL = [
-    'Open questions',
-    'Files modified',
-    'Activity log highlights',
-]
-
-with open('$LATEST') as f:
-    content = f.read()
-
-found = []
-missing = []
-for section in REQUIRED:
-    pattern = r'^## ' + re.escape(section)
-    if re.search(pattern, content, re.MULTILINE | re.IGNORECASE):
-        found.append(section)
-    else:
-        variants = {
-            'What we proved': ['What I proved', 'Progress'],
-            'What we advanced': ['What we advanced but didn', 'What I advanced'],
-            'Session audit': ['Session audit (22 dimensions)', 'Session audit (17 dimensions)', 'Session audit (14 dimensions)', 'Session audit (13 dimensions)', 'Integrity'],
-            'What should happen next': ['Next session should', 'Next session'],
-            'What worked': [\"What worked / what didn't\", \"What didn't work\"],
-            'Sorry status changes': ['Sorry status'],
-            'Literature': ['References', 'Citations'],
-            'Formalization insights': ['What was strange', 'What was strange or interesting', 'The strange thing', 'What was interesting', 'It from Bit', 'Formalization vs. textbook', 'Formalization vs textbook', 'Formalization versus textbook', 'Lean vs textbook'],
-        }
-        matched = False
-        for v in variants.get(section, []):
-            if re.search(r'^## ' + re.escape(v), content, re.MULTILINE | re.IGNORECASE):
-                found.append(section)
-                matched = True
-                break
-        if not matched:
-            missing.append(section)
-
-print(f'{len(found)}/{len(REQUIRED)} sections present')
-if missing:
-    print('MISSING: ' + ', '.join(missing))
-
-# Detect unfilled placeholder text in intelligence sections
-INTELLIGENCE_SECTIONS = [
-    'Goal', 'What worked', 'Proof patterns', 'Difficulty calibration',
-    'Literature', 'Formalization insights', 'How this connects',
-]
-PLACEHOLDER_PATTERNS = [
-    r'\(Auto-generated from session artifacts',
-    r'\(Review agent transcripts',
-    r'\(Partial progress with SPECIFIC blockers',
-    r'\(Approaches that succeeded vs failed',
-    r'\(Name the pattern, state when',
-    r'\(Expected vs actual',
-    r'\(Citations for each theorem',
-    r'\(What did formalization reveal',
-    r'\(How does today.s work pull',
-    r'\(Edit with the session.s actual objective',
-    r'\(What does Lean force',
-    r'\(What was surprising, counterintuitive',
-    r'\(Every proof builds toward',
-    r'\(Compare expected difficulty',
-    r'\(Extract reusable patterns',
-    r'\(Include rejected alternatives',
-]
-unfilled = []
-for pat in PLACEHOLDER_PATTERNS:
-    if re.search(pat, content):
-        unfilled.append(pat.strip(r'\\(').split('.')[0][:40])
-if unfilled:
-    print(f'UNFILLED PLACEHOLDERS: {len(unfilled)} sections still have stub text')
-    for u in unfilled[:5]:
-        print(f'  - {u}')
-
-if not missing and not unfilled:
-    print('COMPLETE')
-elif not missing and unfilled:
-    print('HEADERS COMPLETE — fill placeholder sections')
-" 2>/dev/null || echo "(journal check failed)"
+        python3 scripts/session_helpers.py validate-journal "$LATEST" 2>/dev/null || echo "(journal check failed)"
     fi
 ) > "$TMPDIR_END/journal-check" &
 PID_JOURNAL=$!
@@ -642,14 +573,8 @@ fi
 # PHASE D: Commit + push
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Committing + pushing..."
-git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .contagion-db \
-    .signature-registry .proof-metrics-db JOURNAL/ JOURNAL/session-*.md scripts/ \
-    dashboard/ dashboard-v2/ \
-    Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
-    .claude/sessions/ docs/ .devlog/ Linter.lean tests/ 2>/dev/null || true
-
-# Safety net: also add any tracked files that are modified but not yet staged
-git diff --name-only | xargs -r git add 2>/dev/null || true
+emit_pipeline "phase_d" "end: committing and pushing to Forgejo"
+git_add_tracked
 
 COMMIT_OK=0
 COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
@@ -665,6 +590,7 @@ COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1;
 if [ "$COMMIT_OK" -eq 1 ]; then
     if git push origin main 2>&1; then
         echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
+        emit_pipeline "phase_d" "end: pushed $(git rev-parse --short HEAD) to Forgejo"
     else
         echo "  Forgejo: push failed"
     fi
@@ -685,45 +611,13 @@ if [ "$COMMIT_OK" -eq 0 ]; then
     echo "-> Phase E: SKIPPED (commit failed — not emitting session_end)"
 else
 echo "-> Phase E: Syncing + emitting..."
+emit_pipeline "phase_e" "end: syncing dashboard + sourcehut + live feed"
 
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 
 # Build a rich session recap message for the live feed
-SESSION_RECAP=$(python3 -c "
-import sys, os, glob
-sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
-from journal_utils import extract_proved_names, extract_goal
-
-new_proofs = $NEW_PROOFS
-total_done = $DONE
-total_open = $TOTAL
-
-journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
-proved_names = []
-goal = ''
-if journals:
-    with open(journals[0]) as f:
-        content = f.read()
-    proved_names = extract_proved_names(content)
-    goal = extract_goal(content)
-
-parts = []
-if new_proofs > 0:
-    parts.append(f'{new_proofs} proved')
-    if proved_names:
-        named = proved_names[:5]
-        parts.append(': ' + ', '.join(named))
-        if len(proved_names) > 5:
-            parts.append(f' (+{len(proved_names) - 5} more)')
-elif goal:
-    parts.append(goal)
-else:
-    parts.append('session complete')
-
-parts.append(f'. {total_open} open, {total_done} done')
-
-print(''.join(parts)[:500])
-" 2>/dev/null || echo "$MSG")
+SESSION_RECAP=$(python3 scripts/session_helpers.py session-recap \
+    --new-proofs "$NEW_PROOFS" --done "$DONE" --total "$TOTAL" 2>/dev/null || echo "$MSG")
 
 # Parallel: dashboard sync, SourceHut sync, session recap emit, usage stats
 (
@@ -809,25 +703,7 @@ fi
 
 echo "  Live feed: $SESSION_RECAP"
 
-# Kill sysmetrics daemon via PID file (fallback to pkill)
-# Daemon may take up to 6s to finish current cycle (0.5s cpu_percent + 5s curl)
-SYSMETRICS_PID_FILE=".sysmetrics.pid"
-if [ -f "$SYSMETRICS_PID_FILE" ]; then
-    SYSM_PID=$(cat "$SYSMETRICS_PID_FILE" 2>/dev/null)
-    if [ -n "$SYSM_PID" ] && kill -0 "$SYSM_PID" 2>/dev/null; then
-        kill "$SYSM_PID" 2>/dev/null
-        for i in $(seq 1 12); do
-            kill -0 "$SYSM_PID" 2>/dev/null || break
-            sleep 0.5
-        done
-        # Force kill if still alive after 6s
-        kill -0 "$SYSM_PID" 2>/dev/null && kill -9 "$SYSM_PID" 2>/dev/null
-        echo "  Sysmetrics: daemon stopped (pid $SYSM_PID)"
-    fi
-    rm -f "$SYSMETRICS_PID_FILE"
-else
-    pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped (pkill)" || true
-fi
+sysmetrics_stop
 
 fi  # end COMMIT_OK gate for Phase E
 
@@ -836,6 +712,12 @@ fi  # end COMMIT_OK gate for Phase E
 # ══════════════════════════════════════════════════════════════════════
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
+
+# Write loop state for warm-start optimization
+write_loop_state "$SID" "$([ "$PHASE_FAILURES" -eq 0 ] && echo true || echo false)" \
+    "$(python3 -c "import json; print(json.load(open('.session-loop-state.json')).get('loop_iteration',0))" 2>/dev/null || echo 0)"
+
+emit_pipeline "complete" "session $SID complete: +$NEW_PROOFS proofs, $DONE done, ${ELAPSED}s"
 
 echo ""
 echo "+==========================================+"
