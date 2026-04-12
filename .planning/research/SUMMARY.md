@@ -1,198 +1,178 @@
 # Project Research Summary
 
-**Project:** PhysProof Studio
-**Domain:** Interactive theorem proving observatory / formal proof management tool
-**Researched:** 2026-04-07
-**Confidence:** MEDIUM-HIGH
+**Project:** PhysProof Studio v1.1 -- Observatory Mode on Cloudflare
+**Domain:** Static SPA deployment of Rust/Leptos WASM application to Cloudflare edge
+**Researched:** 2026-04-11
+**Confidence:** HIGH
 
 ## Executive Summary
 
-PhysProof Studio is a Rust/WASM observatory for managing and navigating the PhysProof Lean4 formalization project. The central finding across all four research tracks is an architecture pivot: **Agent OS cannot host the web application** and **Lean4 cannot run in the browser via WASM**. The viable architecture is a three-service Docker Compose setup: (1) an Axum server that serves the Leptos CSR SPA and proxies WebSocket connections, (2) a native Lean4 LSP process following lean4web's proven architecture, and (3) Agent OS running exclusively as the Claude AI agent sandbox. This is not a simplification -- it is the only architecture that works for Mathlib-scale projects where Lean4 routinely consumes 4-14GB of RAM.
+PhysProof Studio v1.1 is a deployment project, not a feature project. The goal is to take the existing v1.0 Studio (Leptos WASM client + Axum server, built for Docker) and deploy it as a read-only public observatory at phystudio.thisness.us on Cloudflare. All four research tracks converge on the same architecture: a pure static SPA with pre-baked JSON data served from Cloudflare Workers Static Assets. No server-side compute, no database, no WebSockets. The Axum server, rusqlite, tokio, notify, and WebSocket code are all fundamentally incompatible with Cloudflare Workers and must be completely bypassed -- not adapted.
 
-The recommended approach is Leptos 0.8 (finest-grained reactivity in the Rust WASM ecosystem, ~200KB bundles) with Monaco editor loaded lazily via wasm-bindgen interop, lean4monaco for LSP integration, 3d-force-graph for 3D dependency visualization, and d3-dag for 2D layered DAG views. The MVP should prioritize the dependency graph with status coloring and the sorry tracking dashboard -- these are the features that make Studio worth using over VS Code + LeanBlueprint. The Lean4 editor is table stakes but HIGH complexity; it should come in Phase 3 after the data layer proves the architecture.
+The recommended approach is straightforward but has one hard blocker: the Leptos WASM client cannot currently compile for `wasm32-unknown-unknown` due to Send/Sync trait violations in Leptos 0.8 reactive primitives. This is documented in PROJECT.md and confirmed via Leptos GitHub issue #3664. Fixing this is the critical path -- every other task (data baking, build pipeline, deployment config, DNS) depends on producing a working `dist/` directory from `trunk build --release`. The fix involves replacing `Action::new()` with `Action::new_unsync()`, `Resource::new()` with `LocalResource::new()`, and auditing all closures for non-Send captures.
 
-The top risks are: Lean4 LSP memory leaks killing long-running Docker processes (mitigation: watchdog with RSS monitoring and auto-restart), Monaco bundle size blowing past acceptable load times (mitigation: lazy-load as separate JS chunk, never compile into WASM binary), and Leptos-Monaco JS interop being uncharted territory with no production examples (mitigation: thin JS bridge file, budget 2-3 weeks not 2-3 days). Agent OS at v0.1.1 is a secondary risk -- treat it as a replaceable AI agent runtime, not a platform dependency.
+The key risks are: (1) the Send/Sync fix has uncertain scope and could touch many components; (2) the 13.8 MB editor-island bundle must be explicitly excluded or observatory load times will be catastrophic; and (3) DNS/Worker configuration must use distinct names to avoid overwriting the existing physproof.thisness.us dashboard. The good news: the existing dashboard already proves this deployment model works on the same Cloudflare account, and the incremental cost is $0 beyond the already-paid $5/month Workers plan.
 
 ## Key Findings
 
 ### Recommended Stack
 
-Leptos 0.8.17 CSR SPA built with Trunk, served by Axum 0.8 which also provides the REST API and WebSocket proxy to Lean4 LSP. Monaco editor via wasm-bindgen JS interop (no Leptos crate exists -- custom bridge required). All three JS libraries (Monaco, 3d-force-graph, d3-dag) use the same "JS Island" pattern: Leptos owns a container div via NodeRef, JS library owns everything inside it, communication via wasm-bindgen function calls.
+The stack is minimal because this is a static deployment. No new runtime dependencies are introduced -- the project reuses existing build tooling (Trunk, esbuild, Tailwind CSS 4.1) and deployment infrastructure (Cloudflare Workers, Wrangler CLI). The only new artifact is a Python data-baking script that extracts project state from .sorry-db, .contagion-db, .audit-db, .proof-metrics-db, and other DB files into static JSON.
 
 **Core technologies:**
-- **Leptos 0.8 (CSR):** UI framework -- finest-grained reactivity, smallest WASM bundles, signal-based model matches real-time updates
-- **Axum 0.8:** Backend server -- serves SPA static files, REST API for data, WebSocket proxy to Lean4 LSP
-- **Monaco + lean4monaco:** Code editor -- industry standard, lean4monaco provides Lean4 LSP glue (syntax, errors, infoview)
-- **3d-force-graph + d3-dag:** Graph visualization -- 3D exploration (WebGL, handles 4K nodes) + 2D structured DAG (Sugiyama layout)
-- **Agent OS 0.1.1:** AI agent sandbox only -- Claude agent with Lean4 tool use, NOT application hosting
-- **Docker Compose:** Orchestration -- three services (Axum app, Lean4 LSP, Agent OS)
+- **Cloudflare Workers Static Assets**: Serves WASM, JS, CSS, and JSON from CDN edge with zero Worker invocations for static files. SPA routing via `not_found_handling = "single-page-application"`.
+- **Trunk (latest)**: Compiles Leptos WASM in CSR mode, produces `dist/` directory with fingerprinted assets. Already configured in Trunk.toml with `opt-level = 'z'`, LTO, and `codegen-units = 1`.
+- **Wrangler CLI 4.x**: Deploys Worker + static assets. Single command: `npx wrangler deploy`.
+- **Python 3.10+ data baking script**: Extracts all project DB data into `baked-data.json` and `graph-data.json`. Reuses logic from existing `push-dashboard.sh`.
+- **Leptos 0.8 (CSR mode)**: Existing reactive UI framework, unchanged. Needs Send/Sync fixes for WASM target.
 
-### Critical Architecture Insight
+**Critical version requirement:** `wasm-bindgen-cli` must exactly match the `wasm-bindgen` crate version in `Cargo.lock`. Even patch mismatches cause cryptic import errors.
 
-**Agent OS is an agent sandbox, not a web server.** It provides V8 isolates for running AI agents with virtual filesystems and network control. It does NOT support serving HTTP, hosting frontends, or running arbitrary web applications. The PROJECT.md assumption that the app runs inside Agent OS's WASM/V8 kernel is architecturally unsound. This is the single biggest finding that changes the original plan.
+### Expected Features
 
-**Lean4 WASM is not production-viable.** Lean4's Emscripten build is experimental, has no thread support, and WASM's 4GB memory limit is insufficient for Mathlib-scale projects (Lean4 routinely uses 4-14GB). Every production Lean4 web tool (lean4web, live.lean-lang.org) runs Lean4 server-side and proxies LSP over WebSocket. PhysProof Studio must do the same.
+**Must have (table stakes):**
+- SPA fallback routing (direct URL access, page refresh)
+- Static data baking from all project DBs
+- Sorry table with client-side filtering/sorting
+- 2D dependency graph (d3-dag island, 163 KB)
+- 3D force-directed graph (Three.js island, 1.3 MB, lazy-loaded)
+- Health grading and integrity scores
+- Proof metrics burndown charts
+- Loading states (two-phase: WASM hydration, then data fetch)
+- Asset fingerprinting with cache headers
+- HTTPS with security headers
+- Observatory-mode tab filtering (exclude Editor and Agent tabs)
+- WebSocket graceful degradation (show "Snapshot from [date]" instead of connection errors)
+- Mobile-responsive layout
+- DNS routing to phystudio.thisness.us
 
-### Table Stakes Features
+**Should have (differentiators):**
+- Interactive graph exploration (click nodes, see details) -- already built
+- Deep-link to specific sorry (URL query parameters)
+- Data snapshot timestamp with git commit hash
+- Proof narrative browser with KaTeX rendering -- already built
+- Kolmogorov density visualization -- already built
+- Contagion visualization -- already built
+- Embeddable status badge (SVG for GitHub README)
 
-Features that must be in v1 or the tool is unusable for the target audience:
+**Defer (v2+):**
+- Lean4 editor / Monaco (13.8 MB bundle, no LSP server on Cloudflare)
+- Agent/Claude integration (requires server-side API keys)
+- Live WebSocket updates (requires Durable Objects, adds cost and complexity)
+- Build triggering / terminal (requires Lean4 toolchain)
+- Automatic KV data refresh pipeline
+- Multi-project support
 
-- **Live Lean4 editor with LSP** -- researchers will not switch to a tool that cannot edit proofs
-- **Proof goal state display (Infoview)** -- THE Lean4 interaction paradigm; without it the editor is useless
-- **Syntax highlighting + error squiggles** -- every IDE has them, LSP provides natively
-- **Dependency graph with status coloring** -- LeanBlueprint's killer feature, proven essential by Tao's PFR project
-- **Sorry tracking / progress dashboard** -- PhysProof's .sorry-db is the gold standard; wrap in interactive UI
-- **Go-to-definition / hover / autocomplete** -- LSP standard, comes free with lean4monaco
-- **Build status / error reporting** -- stream `lake build` output, show per-file status
-- **Dark theme / data-rich layout** -- "observatory aesthetic" is a core design requirement
+### Architecture Approach
 
-### Differentiating Features
+Pure static CSR SPA with pre-baked JSON data. The architecture has exactly 5 components: (1) a build pipeline that bakes DB files into JSON and compiles WASM; (2) the Leptos WASM client running in the browser, modified to fetch from bundled JSON instead of API endpoints; (3) unchanged JS islands for graph rendering; (4) a thin Worker shim (~20 lines) for SPA routing; (5) Cloudflare Workers Static Assets serving everything from CDN. No server-side compute exists at runtime.
 
-Features that make PhysProof Studio worth using over VS Code + LeanBlueprint:
+**Major components:**
+1. **Build pipeline** -- Bakes project data to JSON, compiles Leptos WASM via Trunk, bundles JS islands via esbuild (excluding editor-island and agent-island), produces `dist/`
+2. **Leptos WASM client** -- Renders observatory UI; data source switched from `/api/data` to `/data/baked-data.json`; WebSocket code disabled; Editor/Agent tabs excluded via `#[cfg(feature)]` flags
+3. **Worker + Static Assets** -- Minimal JS Worker serves `index.html` for all non-asset paths; static assets (WASM, JS, CSS, JSON) served directly from CDN at zero cost
+4. **DNS** -- CNAME for `phystudio.thisness.us` pointing to the `physproof-studio` Worker, distinct from existing `physproof-dash` Worker
 
-- **3D force-directed dependency graph** -- no existing tool offers 3D interactive exploration of proofs
-- **Per-sorry attempt history with strategy log** -- no tool tracks what was tried and why it failed
-- **AI agent with structured feedback loop** -- Claude sees attempt history + dependency context + goal state, not just the current goal
-- **Contagion tracking visualization** -- click a sorry'd def, see the 34 things it silently poisons downstream
-- **Blocker classification system** -- triage sorrys as architectural/circular/false/mathlib-blocked
-- **Experimental data verification panel** -- link theorems to PDG/CODATA/LHC measurements with PASS/FAIL badges
-- **Critical path highlighting** -- BFS from any node to the millennium prize targets
+### Critical Pitfalls
 
-**Defer to v2+:**
-- 3D force-directed graph (2D DAG is more useful for planning; 3D is impressive but not essential)
-- Literate proof documents (high complexity, parse NARRATIVE blocks first)
-- Statement verification protocol UI (researchers can do this manually)
-- Mobile-responsive views (physics proof work requires large screens)
-- Plugin/extension system (premature abstraction)
-
-### Top 5 Pitfalls
-
-Ranked by impact:
-
-1. **Lean4 cannot run in-browser WASM** -- Accept server-side LSP from day one. Follow lean4web's WebSocket proxy architecture. Every downstream decision depends on this. (HIGH confidence)
-
-2. **Agent OS v0.1.1 is too immature for full app platform** -- Use ONLY for Claude agent sandbox. Build the web UI as a standard Leptos SPA served from Axum/Docker. Keep a clean abstraction boundary so Agent OS can be replaced. (MEDIUM confidence)
-
-3. **Monaco editor bundle size (15MB uncompressed)** -- Lazy-load Monaco as a separate JS bundle, never compile into the Leptos WASM binary. Target: WASM core < 2MB, Monaco lazy chunk < 4MB gzipped. (HIGH confidence)
-
-4. **Lean4 LSP memory leaks exhaust RAM in hours** -- Process watchdog monitoring RSS, auto-restart at 8GB threshold, pre-cached Mathlib oleans for fast cold start, Docker memory limits with restart policy. (HIGH confidence)
-
-5. **Leptos-Monaco JS interop is uncharted** -- No production examples exist. Use a thin JS bridge file (monaco-bridge.js) exposing minimal API, not full wasm-bindgen for Monaco's large API surface. Budget 2-3 weeks. (MEDIUM confidence)
+1. **WASM Send/Sync compilation failure** -- The single blocker preventing any progress. Fix by replacing `Action::new()` with `Action::new_unsync()` and `Resource::new()` with `LocalResource::new()`. Audit all closures for non-Send captures. Must be resolved before any other work.
+2. **Axum server is fundamentally incompatible with Workers** -- rusqlite, tokio, notify, filesystem access all impossible. Do not attempt to port. Use static data + baked JSON. If you find yourself writing `#[cfg(target_arch = "wasm32")]` in server code, stop.
+3. **Editor island bundle leak (13.8 MB)** -- Observatory build must explicitly exclude `editor-island.bundle.js`. Create observatory-specific esbuild config or index.html. Target: initial load under 1 MB gzipped.
+4. **Worker name collision** -- Using `name = "physproof-dash"` instead of `name = "physproof-studio"` in wrangler.toml will overwrite the existing dashboard. Verify before first deploy.
+5. **SPA routing 404s on direct URL access** -- Must configure `not_found_handling = "single-page-application"` in wrangler.toml. Without this, bookmarks and shared links all return 404.
 
 ## Implications for Roadmap
 
-### Phase 1: Foundation + Architecture Spike
-**Rationale:** All four research files agree that Phase 1 must resolve the architecture pivot (Agent OS role, Lean4 server-side, Docker services). Data parsing is independent and can proceed in parallel.
-**Delivers:** Leptos app scaffold with routing and dark theme, data parser crate for all 4 DB formats + Lean source scanning, Docker Compose skeleton with 3 services, JSON Schema definitions for all data files.
-**Addresses:** Build status display, dark theme, project structure.
-**Avoids:** Pitfall 1 (Lean4 WASM assumption), Pitfall 2 (Agent OS over-reliance), Pitfall 9 (schema instability), Pitfall 10 (COOP/COEP -- decide threading model early).
+Based on research, the project decomposes into 4 sequential phases plus a fast-follow. The ordering is dictated by a strict dependency chain: nothing works until WASM compiles, nothing deploys until the build pipeline works, and the site is not public until DNS is configured.
 
-### Phase 2: Data Layer + Dashboard
-**Rationale:** Once parsing works and reactive store exists, all read-only dashboard views can be built without the editor or agent. This gives immediate visual value and proves the architecture.
-**Delivers:** Leptos Store with fine-grained reactivity, sorry burndown charts, contagion map, audit findings panel, dependency graph data model, metrics dashboard.
-**Uses:** Leptos signals, leptos-chartistry, serde_json, Data Parser crate.
-**Implements:** Data Store component, Dashboard panels, Graph data model.
-**Avoids:** Pitfall 9 (parser handles malformed entries gracefully).
+### Phase 1: Fix WASM Send/Sync Compilation
+**Rationale:** This is the hard blocker on the critical path. Every other phase depends on `trunk build --release` producing a working `dist/` directory. Zero parallel work is possible until this is resolved.
+**Delivers:** A Leptos WASM binary that compiles for `wasm32-unknown-unknown` and renders in a browser.
+**Addresses:** Table-stakes prerequisite for all features.
+**Avoids:** Pitfall 1 (Send/Sync), Pitfall 4 (rusqlite leaking into client build).
+**Estimated effort:** 8-16 hours (uncertain scope -- may touch many components).
 
-### Phase 3: Dependency Graph Visualization
-**Rationale:** The dependency graph with status coloring is the #1 reason to use Studio over VS Code. 2D DAG first (more useful for planning), 3D force-directed as a stretch goal.
-**Delivers:** Interactive 2D layered DAG (d3-dag), status coloring (5 colors from LeanBlueprint), click-to-inspect nodes, critical path highlighting, contagion overlay.
-**Uses:** d3-dag, wasm-bindgen JS interop, Data Store.
-**Avoids:** Pitfall 5 (force-graph scaling -- start with 2D DAG which is deterministic O(n), not iterative O(n^2)).
+### Phase 2: Observatory Mode Adaptation
+**Rationale:** With WASM compiling, adapt the client for read-only observatory mode. This is the feature work -- stripping server-dependent features and switching data sources.
+**Delivers:** Leptos client that loads data from static JSON, excludes Editor/Agent tabs, handles WebSocket absence gracefully, shows loading states.
+**Addresses:** Observatory tab filtering, WebSocket degradation, sidebar adaptation, loading states, data source switch.
+**Avoids:** Pitfall 3 (editor bundle leak), Pitfall 5 (file watcher dependency), Pitfall 6 (WebSocket/Durable Objects).
+**Estimated effort:** 8-16 hours.
 
-### Phase 4: Lean4 Editor Integration
-**Rationale:** Highest complexity component. Requires WebSocket proxy, Monaco JS interop, and lean4monaco integration. Build after Phases 1-3 prove the architecture works end-to-end.
-**Delivers:** Monaco editor with Lean4 syntax highlighting, LSP diagnostics, Infoview panel, go-to-definition, autocomplete, search.
-**Uses:** Monaco, lean4monaco, @leanprover/infoview, tokio-tungstenite WebSocket proxy, wasm-bindgen.
-**Implements:** Monaco Editor component, WebSocket Bridge, Lean4 Server process management.
-**Avoids:** Pitfall 3 (lazy-load Monaco), Pitfall 4 (watchdog for memory leaks), Pitfall 6 (thin JS bridge), Pitfall 12 (WebSocket heartbeat + reconnect), Pitfall 13 (read lean-toolchain, elan-managed versions).
+### Phase 3: Build Pipeline and Data Baking
+**Rationale:** With the client adapted, create the end-to-end build pipeline: data baking script, observatory esbuild config, Trunk build, and asset assembly into `dist/`.
+**Delivers:** A complete `dist/` directory with WASM, JS islands (excluding editor), CSS, baked JSON data, `_headers` file, and `index.html` with correct script tags.
+**Addresses:** Static data baking, asset fingerprinting, cache headers, security headers, WASM compression, bundle size optimization.
+**Avoids:** Pitfall 9 (Worker bundle size confusion), Pitfall 10 (WASM Content-Type), Pitfall 12 (wasm-bindgen mismatch), Pitfall 13 (inline data bloat), Pitfall 16 (build timeout), Pitfall 17 (JS island race condition).
+**Estimated effort:** 8-16 hours.
 
-### Phase 5: AI Agent Integration
-**Rationale:** Capstone feature. Needs the Lean4 server (Phase 4) for tool use and the Data Store (Phase 2) for sorry context. Start with simple chat interface, add sophisticated feedback loop.
-**Delivers:** Claude agent session via Agent OS, Lean4 tools (check, goal, read, write), streaming response UI, sorry context injection, attempt history awareness.
-**Uses:** Agent OS V8 isolate, Anthropic API, lean4 tools via kernel IPC.
-**Implements:** Claude Agent component, Agent Tool Loop pattern.
-**Avoids:** Pitfall 8 (sliding context window, 5-attempt budget, human review gate).
+### Phase 4: Cloudflare Deployment and DNS
+**Rationale:** With `dist/` ready, deploy to Cloudflare and configure DNS. This is the final step because it depends on everything above.
+**Delivers:** Public observatory live at phystudio.thisness.us with SPA routing, CDN caching, HTTPS, and security headers.
+**Addresses:** DNS routing, SPA fallback, HTTPS, Open Graph meta tags, mobile responsiveness verification.
+**Avoids:** Pitfall 7 (SPA 404s), Pitfall 8 (DNS ordering), Pitfall 11 (CORS), Pitfall 15 (Worker name collision).
+**Estimated effort:** 4-8 hours.
 
-### Phase 6: Polish + Deployment
-**Rationale:** Production hardening after all features work.
-**Delivers:** File watching for auto-refresh, Docker packaging (multi-stage build, <4GB base image), any-repo support (graceful degradation without PhysProof DBs), CI gates for bundle size.
-**Uses:** Docker multi-stage builds, inotify/polling, elan.
-**Avoids:** Pitfall 7 (Docker image size), Pitfall 14 (WASM binary size creep).
+### Phase 5 (Fast-Follow): Polish and Data Refresh
+**Rationale:** After launch, add refinements that do not block the initial deployment.
+**Delivers:** Deep-link to specific sorry, automatic KV data refresh, embeddable status badge, 3D graph lazy-loading optimization.
+**Addresses:** Differentiator features, data freshness automation.
+**Estimated effort:** 8-16 hours.
 
 ### Phase Ordering Rationale
 
-- Phases 1-2 before 3-4: The data layer and dashboard prove the architecture without the highest-risk component (Monaco/Lean4 integration). If the architecture pivot is wrong, you discover it early on cheap work.
-- Phase 3 before 4: The graph is the primary differentiator and lower risk than the editor. It delivers unique value with only the data layer as a dependency.
-- Phase 4 before 5: The AI agent needs the Lean4 server for its tools. Building the agent without a working LSP is impossible.
-- Phase 6 last: Deployment polish is wasted effort if the architecture changes.
+- **Strict sequential dependency chain:** Phases 1 through 4 cannot be parallelized. Phase 1 output (compiled WASM) is input to Phase 2. Phase 2 output (adapted client) is input to Phase 3. Phase 3 output (`dist/` directory) is input to Phase 4.
+- **Risk-first ordering:** Phase 1 carries the most uncertainty (Send/Sync scope is unknown). Tackling it first surfaces the hardest problem earliest.
+- **Incremental verification:** Each phase produces a testable artifact. Phase 1: WASM loads in browser. Phase 2: observatory UI renders with mock data. Phase 3: full data renders from baked JSON. Phase 4: public URL works.
+- **Phase 5 is decoupled:** All fast-follow features are independent of each other and of the core deployment.
 
 ### Research Flags
 
 Phases likely needing deeper research during planning:
-- **Phase 1:** Agent OS empirical testing -- verify WebSocket support, CPU/memory limits, virtual FS performance. Sparse docs.
-- **Phase 4:** Leptos-Monaco interop -- zero production examples. Needs a prototype spike before committing to timeline.
-- **Phase 4:** lean4monaco API surface -- need to validate that its WebSocket URL is configurable for the Axum proxy setup.
-- **Phase 5:** Agent OS session API for Claude integration -- documentation is minimal on streaming events and tool_use patterns.
+- **Phase 1 (WASM Send/Sync):** The scope is uncertain. The Leptos 0.8 Send/Sync issue may affect 5 components or 50. Need to compile first, assess the error list, then plan fixes. Consider checking if Leptos 0.9 or a newer 0.8.x patch resolves this upstream.
+- **Phase 2 (Observatory Mode):** Moderate uncertainty around Cargo feature flag interaction. The `observatory` feature must correctly exclude Editor/Agent while preserving all graph, sorry table, and metrics components.
 
 Phases with standard patterns (skip research-phase):
-- **Phase 2:** Leptos Store + dashboard panels -- well-documented in Leptos book, standard reactive pattern.
-- **Phase 3:** d3-dag for 2D graph -- mature library, many examples, straightforward wasm-bindgen integration.
-- **Phase 6:** Docker multi-stage builds -- extensively documented, no novel patterns.
+- **Phase 3 (Build Pipeline):** Well-documented patterns. Trunk build, esbuild config, Python scripting, `_headers` file -- all have clear precedent in the existing codebase and Cloudflare docs.
+- **Phase 4 (Deployment):** Fully standard. The existing physproof.thisness.us dashboard proves the pattern. Copy, adapt, deploy.
 
 ## Confidence Assessment
 
 | Area | Confidence | Notes |
 |------|------------|-------|
-| Stack | HIGH | Leptos 0.8 stable, verified versions. lean4monaco and lean4web proven. 3d-force-graph battle-tested. |
-| Features | HIGH | Anchored by direct analysis of LeanBlueprint, Lean Copilot, LeanDojo, lean4monaco, existing PhysProof dashboard. |
-| Architecture | MEDIUM | Core pattern (server-side Lean4 + WebSocket) is proven. Agent OS integration is novel and untested. Leptos-Monaco interop has no precedent. |
-| Pitfalls | HIGH | Top pitfalls verified against Lean4 GitHub issues, WASM spec limits, lean4web architecture, and published benchmarks. |
+| Stack | HIGH | Minimal stack; all tools already in use or officially documented by Cloudflare/Leptos |
+| Features | HIGH | Most features already built in v1.0; this is deployment adaptation, not new development |
+| Architecture | HIGH | Pattern proven by existing physproof.thisness.us dashboard; three independent sources confirm static SPA is correct |
+| Pitfalls | HIGH | Critical pitfalls verified against official docs, crate dependency analysis, and PROJECT.md known issues |
 
-**Overall confidence:** MEDIUM-HIGH
-
-The high-confidence areas (stack choices, feature priorities, pitfalls) provide a solid foundation. The medium-confidence areas (Agent OS integration, Leptos-Monaco interop) are contained to specific phases and can be validated with early spikes.
+**Overall confidence:** HIGH
 
 ### Gaps to Address
 
-- **Agent OS actual limits:** Documentation is sparse. Need empirical testing of WebSocket support, CPU/memory limits, and virtual FS performance in Phase 1.
-- **Leptos-Monaco integration pattern:** No production example exists. A 1-week prototype spike in Phase 1 would validate the JS bridge approach before committing.
-- **lean4monaco WebSocket configuration:** Need to verify the library accepts a custom WebSocket URL pointing at the Axum proxy rather than a co-located server.
-- **Lean4 `lake serve` vs `lean --server`:** Which command is appropriate for the LSP process in Docker? lean4web uses `lean --server` with custom flags.
-- **Mathlib olean caching strategy:** Docker volume mount vs baked-into-image vs `lake exe cache get` at first run. Need to benchmark cold-start times.
-- **Multi-user preparedness:** Research recommends adding user_id fields and SQLite even for single-user. Validate whether this adds meaningful complexity to Phase 1.
-
-## Open Questions
-
-These need early spikes or explicit decisions before Phase 2:
-
-1. **Agent OS boundary validation:** Can Agent OS maintain long-lived WebSocket connections to the Lean4 process? What are actual CPU/memory limits per isolate? (Spike: 2-3 days in Phase 1)
-2. **Monaco lazy-loading strategy:** iframe isolation vs same-document lazy chunk vs Web Component? Each has different implications for Leptos interop. (Decision: Phase 1)
-3. **Data schema versioning:** Add schema_version fields to .sorry-db et al. now (requiring changes to PhysProof's Python scripts) or handle in the parser with heuristics? (Decision: Phase 1)
-4. **COOP/COEP header policy:** Decide whether to use SharedArrayBuffer (better performance) or avoid it (simpler cross-origin story) before any CDN/worker decisions. (Decision: Phase 1)
-5. **Graph clustering threshold:** At what node count does the 2D DAG need hierarchical clustering? Test with PhysProof's actual 650-node graph. (Spike: Phase 3)
+- **Send/Sync fix scope:** Cannot be determined without attempting compilation. Plan for 8-16 hours but could exceed this if the issue is deeply entangled with component architecture. Mitigation: compile first, count errors, estimate from there.
+- **Leptos 0.8.x upstream fixes:** Check if a newer 0.8.x release has addressed Send/Sync issues. The Leptos team is actively working on this per issue #3664.
+- **Observatory feature flag completeness:** The existing `client`/`server` feature split may not cleanly map to `observatory`/`full` modes. The Editor and Agent components may have dependencies that are not fully feature-gated. Validate during Phase 2.
+- **baked-data.json schema:** The JSON structure must exactly match what the Leptos client expects. The Axum API response types define the schema. Need to verify the Python baking script produces identical structure.
+- **Three.js 3D graph lazy loading:** Currently unknown whether the graph-3d-island can be loaded lazily without modification. May need a Leptos `create_effect` wrapper. Low risk but unverified.
 
 ## Sources
 
 ### Primary (HIGH confidence)
-- [lean4web architecture](https://deepwiki.com/leanprover-community/lean4web/2.2-backend-services) -- proven server-side Lean4 LSP pattern
-- [lean4monaco GitHub](https://github.com/hhu-adam/lean4monaco) -- Monaco + Lean4 LSP integration
-- [Leptos 0.8.17 on crates.io](https://crates.io/crates/leptos) -- current stable version
-- [Lean4 GitHub Issue #6753](https://github.com/leanprover/lean4/issues/6753) -- memory leak documentation (14-18GB)
-- [3d-force-graph](https://github.com/vasturiano/3d-force-graph) -- 3D graph visualization benchmarks
-- [LeanBlueprint](https://github.com/PatrickMassot/leanblueprint) -- dependency graph status coloring reference
-- [Tao: Formalizing PFR](https://terrytao.wordpress.com/2023/11/18/formalizing-the-proof-of-pfr-in-lean4-using-blueprint-a-short-tour/) -- LeanBlueprint in practice
+- [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) -- SPA routing, static asset config, limits
+- [Cloudflare Workers Limits](https://developers.cloudflare.com/workers/platform/limits/) -- bundle size, memory, CPU time
+- [Leptos CSR Deployment Guide](https://book.leptos.dev/deployment/csr.html) -- Trunk build, dist/ output
+- [Leptos Issue #3664](https://github.com/leptos-rs/leptos/issues/3664) -- Send/Sync WASM fix (Action::new_unsync)
+- [Wrangler Configuration Reference](https://developers.cloudflare.com/workers/wrangler/configuration/) -- wrangler.toml format
+- Existing codebase: `dashboard/wrangler.toml`, `scripts/push-dashboard.sh`, studio `Cargo.toml` feature flags
 
 ### Secondary (MEDIUM confidence)
-- [Agent OS GitHub](https://github.com/rivet-dev/agent-os) -- v0.1.1, sparse documentation
-- [rust-monaco](https://github.com/siku2/rust-monaco) -- Yew bindings only, no Leptos precedent
-- [MA-LoT multi-agent framework](https://arxiv.org/html/2503.03205v2) -- AI agent architecture reference
-- [COPRA agent](https://openreview.net/forum?id=V7HRrxXUhN) -- feedback loop for theorem proving
+- [Leptos Binary Size Optimization](https://book.leptos.dev/deployment/binary_size.html) -- wasm-opt, regex avoidance
+- [axum-cloudflare-adapter](https://github.com/logankeenan/axum-cloudflare-adapter) -- confirmed insufficient for full Axum port
+- [Workers Cold Start Performance](https://community.cloudflare.com/t/fixed-cloudflare-workers-slow-with-moderate-sized-webassembly-bindings/184668) -- 2.5-3s observed (post-v1.1 concern)
 
 ### Tertiary (LOW confidence)
-- Agent OS actual performance limits -- inferred from V8 isolate analogues, not measured
-- Leptos-Monaco integration feasibility -- no production examples, estimated from analogous Yew/Dioxus reports
+- [Deploy Leptos CSR on Cloudflare Pages](https://tpbabparn.medium.com/deploy-leptos-csr-on-cloudflare-pages-with-github-actions-8da6f87da07a) -- GitHub Actions workflow (community guide, may be outdated given Pages-to-Workers migration)
 
 ---
-*Research completed: 2026-04-07*
+*Research completed: 2026-04-11*
 *Ready for roadmap: yes*

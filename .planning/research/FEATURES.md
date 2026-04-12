@@ -1,235 +1,219 @@
-# Feature Landscape
+# Feature Landscape: Cloudflare Observatory Deployment
 
-**Domain:** Interactive theorem proving observatory / formal proof management tool
-**Researched:** 2026-04-07
-**Overall confidence:** HIGH (anchored by direct analysis of LeanBlueprint, Lean Copilot, LeanDojo, Isabelle/PIDE, lean4monaco, and PhysProof's existing dashboard)
+**Domain:** Deploying PhysProof Studio as a public-facing proof observatory on Cloudflare
+**Researched:** 2026-04-11
+**Overall confidence:** HIGH (anchored by existing physproof.thisness.us CF Workers deployment, Cloudflare docs, studio codebase analysis)
 
 ## Table Stakes
 
-Features users expect from a proof management/observatory tool. Missing any of these = product feels incomplete for the target audience (physics researchers doing formal proofs in Lean4).
+Features the observatory deployment must have. Missing any = site feels broken or unfinished for public visitors.
 
 | Feature | Why Expected | Complexity | Notes |
 |---------|--------------|------------|-------|
-| **Live Lean4 editor with LSP** | lean4web/lean4monaco already exist; VS Code extension is the daily tool. Researchers won't switch to a tool that can't edit proofs. | High | lean4monaco provides the Monaco+LSP glue. Architecture: server-side Lean process, WebSocket to browser. Proven pattern from lean4web (HHU Dusseldorf). |
-| **Syntax highlighting + error squiggles** | Every IDE has them. LSP provides diagnostics natively. | Medium | Monaco handles rendering; LSP provides data. Bundle lean4monaco. |
-| **Proof goal state display (Infoview)** | The Lean4 InfoView is THE interaction paradigm. Researchers navigate by goal state, not by code. Without it the editor is useless. | High | lean4-infoview is a React component. Needs JS interop from Leptos. Wojciech Nawrocki's extensible widget system (ITP 2023) is the reference architecture. |
-| **Go-to-definition / hover / autocomplete** | LSP standard features. Every Monaco editor supports these via the language server. Users will rage-quit without them. | Medium | Comes free with LSP integration via lean4monaco. |
-| **Dependency graph with status coloring** | LeanBlueprint's killer feature. Every Lean formalization project uses colored dependency graphs (green=proved, blue=ready, red=blocked). Tao's PFR project proved this is essential for coordination. | Medium | LeanBlueprint uses 5 colors. PhysProof's existing dashboard already has this for ~150 nodes. Scale to 500+ requires WebGL (see Architecture notes). |
-| **Sorry tracking / progress dashboard** | PhysProof's existing .sorry-db is the gold standard, but sorry tracking is expected in any proof management tool. LeanBlueprint has \leanok tags; doc-gen4 shows declaration status. | Medium | Already have: .sorry-db, .audit-db, .contagion-db, .proof-metrics-db. Studio wraps these in interactive UI. |
-| **Build status / error reporting** | `lake build` status is essential. Researchers need to know: does the project compile? What broke? | Low | Run `lake build` server-side, stream output. Show per-file status. |
-| **Search across definitions and theorems** | Mathlib has 120K+ theorems. Finding the right one is 50% of the job. `exact?`, `apply?`, `rw?` are essential. | Medium | LSP provides basic search. `exact?` and friends need the Lean process running. Surface in UI as a search panel. |
-| **Documentation rendering (docstrings)** | doc-gen4 generates browsable docs. Researchers expect rendered docstrings with LaTeX math, hyperlinks to definitions. | Medium | Parse docstrings from Lean source. Render LaTeX via KaTeX. Link to Mathlib docs. |
-| **Dark theme / data-rich layout** | Every developer tool is dark-themed. Researchers work late. "Observatory aesthetic" is literally in the requirements. | Low | CSS concern. Leptos supports CSS-in-Rust or standard stylesheets. |
+| **SPA fallback routing** | WASM SPA uses `leptos_router` for client-side routing; direct URL access or page refresh returns 404 without fallback | Low | `not_found_handling = "single-page-application"` in wrangler.toml `[assets]` section. Cloudflare serves `/index.html` with 200 for unmatched navigation requests |
+| **Static data baking** | Observatory needs project data (sorry-db, contagion-db, audit-db, proof-metrics-db, experimental, narratives, graph) without a running Axum server | Medium | Bake JSON into `dist/data/` as static files fetched at client init. Reuse extraction logic from existing `scripts/push-dashboard.sh`. Client replaces `fetch("/api/data")` with `fetch("/data/project-data.json")` |
+| **Sorry table with filtering/sorting** | Core observatory data; most-viewed feature on existing physproof.thisness.us dashboard | Low | Already built in Leptos. Needs data source switch from API to baked JSON; all filtering/sorting runs client-side in WASM |
+| **2D dependency graph (d3-dag)** | Visual proof architecture is Studio's primary differentiator over LeanBlueprint's static SVGs | Low | JS island already built (~163 KB). Mount unchanged. Needs graph data baked as `dist/data/graph-data.json` |
+| **3D force-directed graph (Three.js)** | Exploration view; no other Lean4 project has this publicly accessible | Low | JS island already built (~1.3 MB). Mount unchanged. Lazy-load to avoid blocking initial render |
+| **Health grading / integrity scores** | Observatory mode's purpose is showing project health at a glance | Low | Already computed client-side from sorry-db + contagion-db data. Render in Leptos as-is |
+| **Proof metrics / burndown charts** | Trend visualization shows project trajectory over time | Low | SVG charts already built. Data from .proof-metrics-db baked into static JSON |
+| **Loading states** | WASM binary loads async (2-5MB compressed), then data loads async. Blank screen without indicators | Low | Inline CSS spinner in `index.html` `<body>` appears before WASM initializes. Leptos `Suspense` or signal-driven skeletons for data panels. Two-phase: WASM hydration then data fetch |
+| **Asset fingerprinting + cache headers** | WASM binary and JS bundles are large; stale versions break the app | Low | Trunk already fingerprints outputs (`physproof-studio-{hash}_bg.wasm`). Add `_headers` file in dist: fingerprinted assets get `Cache-Control: public, max-age=31536000, immutable`; `index.html` gets `Cache-Control: no-cache` to pick up new hashes |
+| **WASM compression** | Uncompressed WASM can be 2-5MB; critical for first-load performance | Low | Cloudflare automatically applies Brotli compression at the edge. Trunk release profile already configured: `opt-level = 'z'`, `lto = true`, `codegen-units = 1` |
+| **HTTPS + security headers** | Public site must enforce HTTPS, prevent clickjacking, disable MIME sniffing | Low | Cloudflare provides TLS automatically. Add `_headers` file: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`. Copies existing dashboard pattern |
+| **DNS routing to phystudio.thisness.us** | Domain must resolve and serve the observatory | Low | CNAME record in thisness.us zone. Same Cloudflare account as existing physproof.thisness.us. Wrangler `routes` config or CF dashboard custom domain binding |
+| **Observatory-mode tab filtering** | Editor and Agent tabs must not appear; 4-tab becomes 2-tab (Dashboard, Graph) | Medium | Compile-time feature flag: `#[cfg(not(feature = "observatory"))]` guards Editor/Agent in `TabId::ALL`, Layout, and component imports. `TabId::ALL` becomes `[Dashboard, Graph]` |
+| **WebSocket graceful degradation** | Client connects to `ws://` for live updates from Axum. No server in observatory mode; must not show persistent disconnect errors | Medium | `ConnectionStatus` enum needs `StaticMode` variant. Client detects no WS server and shows "Snapshot from [date]" in status bar. Data loads from baked JSON only |
+| **Open Graph / social meta tags** | Sharing links on social media must show meaningful preview with project stats | Low | OG meta tags in `index.html`: `og:title`, `og:description`, `og:image`. Reuse dynamic SVG OG image pattern from existing physproof.thisness.us, or bake static PNG |
+| **Mobile-responsive layout** | Public visitors may use mobile; IDE panel layout breaks on small screens | Low | Existing dashboard has responsive breakpoints (`flex-col lg:flex-row`). Default sidebar and bottom panel to collapsed on mobile. Two-column layout collapses at `< 1024px` already |
+| **Dark theme / observatory aesthetic** | Visual identity already implemented. Must carry through to deployment | Low | Tailwind CSS already configured. No changes needed |
+| **Sidebar adaptation** | Sidebar shows "File tree will appear here" placeholder without Editor tab; needs meaningful content | Low | Replace placeholder with: project name, sorry stats summary, health grade badge, last-updated timestamp, links to GitHub repo and existing physproof.thisness.us |
 
 ## Differentiators
 
-Features that set PhysProof Studio apart from LeanBlueprint, VS Code, and other tools. Not expected, but valued. These are the reasons to use Studio instead of VS Code + LeanBlueprint.
+Features that elevate the observatory beyond a static status page. Not expected, but create a "this is a real research tool" impression.
 
 | Feature | Value Proposition | Complexity | Notes |
 |---------|-------------------|------------|-------|
-| **3D force-directed dependency graph** | LeanBlueprint only has 2D static SVG. No existing tool offers 3D interactive graph exploration for proofs. At 500+ nodes, 3D navigation with fly-through is genuinely useful for discovering clusters and hidden dependencies. | High | vasturiano/3d-force-graph (Three.js/WebGL) handles ~4K nodes. PhysProof has ~150 targets + potential expansion to individual sorry-level granularity (~650 nodes). Well within range. |
-| **Dual graph views (3D force + 2D DAG)** | 3D for exploration/discovery (serendipity), 2D layered DAG for structured analysis (planning). Serves different cognitive modes. No existing tool offers both. | High | 3D: 3d-force-graph. 2D: dagre/ELK layout via Cytoscape.js or d3-dag. Switching between views on same data. |
-| **Per-sorry attempt history with strategy log** | No existing tool tracks proof attempts. LeanBlueprint only knows proved/not-proved. Studio shows EVERY attempt: which session, which strategy, why it failed, difficulty recalibrations. This is a research journal for proofs. | Medium | PhysProof's .sorry-db already has this data. UI is the new part: timeline view per sorry, strategy tagging, dead-end warnings. |
-| **AI agent integration (Claude) with structured feedback loop** | Lean Copilot does tactic suggestion. LeanDojo does batch proof search. Neither provides a conversational agent embedded in an observatory that can see attempt history, blocker classifications, and dependency context. The agent knows what was already tried and WHY it failed. | Very High | MA-LoT (multi-agent) and COPRA (feedback loop) are the reference architectures. Key: agent gets .sorry-db context (attempt history, failed strategies, dependency chain) as structured input, not just the goal state. |
-| **Blocker classification system** | No existing tool classifies WHY a sorry exists (architectural/circular/false/mathlib-blocked). This is PhysProof's innovation. Studio surfaces it as a first-class filter and triage UI. | Medium | Data already in .sorry-db. UI: filter by blocker type, show blocked-by chains, highlight circular dependencies. |
-| **Contagion tracking and visualization** | No existing tool tracks transitive sorry poisoning. A sorry in a `def` silently poisons all downstream declarations. Studio shows the poison graph — click a sorry'd def, see everything it infects. | Medium | .contagion-db already has the data. Visualize as a sub-graph overlay on the dependency graph. Color edges by poison depth. |
-| **Experimental data verification panel** | UNIQUE to physics formalization. Link theorems to PDG/CODATA/LHC measurements. Show PASS/FAIL against real experimental data. No other proof tool does this because no other proof project needs it. | High | PhysProof already has 20+ Validation/ files with Measurement structures. Studio renders measurement tables with uncertainty bars, citation links, PASS/FAIL badges. |
-| **Proof metrics and burndown charts** | No existing tool shows sorry burndown over time, proofs-per-session, difficulty calibration accuracy, or proof entropy. This is project management for proofs. | Medium | .proof-metrics-db has session-over-session data. Render as time-series charts. D3 or a lightweight charting library (uPlot for performance). |
-| **Critical path highlighting** | Show the longest dependency chain from any node to the millennium prize targets. No existing tool computes or displays critical path analysis for proof dependencies. | Medium | BFS/DFS on the dependency DAG. Highlight edges. Already partially implemented in existing dashboard ("Critical path" section in node inspect). |
-| **Literate proof documents (physics narrative)** | Alectryon-style interleaving of prose and proof, but physics-native: equations, diagrams, experimental context. PhysProof already has /- NARRATIVE -/ blocks and AI-generated papers. Studio renders these as browsable documents alongside the graph. | High | Parse NARRATIVE blocks from Lean source. Render as HTML with LaTeX math (KaTeX), citation links, embedded goal states. Different from Alectryon: physics-specific, AI-generated, integrated with observatory. |
-| **Statement verification protocol UI** | Guided workflow: vacuity check, circularity check, type constraint check, counterexample search. Before attempting a sorry, verify the STATEMENT is correct. PhysProof found a 12% false/circular rate. No other tool has this. | Medium | Structured checklist UI. Integrate with `decide`, `norm_num`, `#check` invocations via LSP. Flag results in .sorry-db. |
-| **Kolmogorov density / information-theoretic metrics** | Unique to PhysProof: measure proof complexity as bits-per-declaration after gzip compression. Surface as a metric on each node. No other tool measures this. | Low | Already computed. Display as a badge/tooltip on graph nodes. |
-| **Health grading (A-F) with contagion trace** | Composite health score combining sorry count, contagion depth, audit findings, experimental validation. No other tool provides a letter-grade health assessment for proof modules. | Medium | Algorithm already exists in dashboard. Port to Studio with interactive drill-down. |
-| **RSS/Atom feed of proof activity** | Already exists in PhysProof dashboard. Enables external tooling to subscribe to proof progress. | Low | Trivial to implement. Already done. |
+| **Interactive graph exploration** | Click nodes, see sorry details, navigate dependencies. LeanBlueprint has only static SVGs | Low (already built) | Works as-is in CSR mode. Both 2D and 3D views functional |
+| **Client-side search/filter** | Filter sorrys by status, difficulty, file, strategy without page reload. Instant responsiveness | Low (already built) | Runs in WASM. No server round-trip. Already implemented |
+| **Deep-link to specific sorry** | Visitors share URLs pointing to specific proof obligations for collaboration and academic citation | Medium | URL query parameter parsing in WASM router, scroll-to-row in SorryTable. High collaboration value |
+| **Data snapshot timestamp** | Show when observatory data was last updated, with git commit hash | Low | Bake `last_updated` and `git_hash` into static JSON. Display in status bar. Visitors know data freshness |
+| **Automatic data refresh pipeline** | CI/CD pushes new data snapshots without redeploying full WASM binary | Medium | Use existing KV namespace for data. Thin Worker route reads KV for fresh data, falls back to static JSON. Matches `push-dashboard.sh` pattern |
+| **Proof narrative browser with KaTeX** | Public visitors read the formalization journey narrative with rendered math | Low (already built) | NarrativeBrowser component exists. Bake narrative data into deployment |
+| **Kolmogorov density visualization** | Unique information-density metric not found in any other project | Low (already built) | Component exists. Bake density metrics JSON |
+| **Experimental data with DOI/arXiv links** | Shows connection between formal proofs and empirical physics data | Low (already built) | ExperimentalPanel exists. Bake experimental data JSON |
+| **Contagion visualization** | Shows sorry "poison" propagation through dependency graph; unique to PhysProof | Low (already built) | ContagionPanel exists. Requires graph data enrichment in baked JSON |
+| **Instant load after first visit** | WASM + JSON cached at CDN edge globally. Sub-second repeat loads | Low | Automatic with Cloudflare CDN and fingerprinted asset caching |
+| **Embeddable status badge** | SVG badge showing "575 proved / 106 open" for GitHub README | Low | Render dynamic SVG in Worker from KV data. shields.io pattern |
 
 ## Anti-Features
 
-Features to explicitly NOT build. These are tempting but wrong for the project.
+Features to explicitly NOT build for v1.1 observatory deployment.
 
 | Anti-Feature | Why Avoid | What to Do Instead |
 |--------------|-----------|-------------------|
-| **Multi-user real-time collaboration (Google Docs-style)** | Massive complexity (CRDTs, conflict resolution, presence). Single-user is in the requirements. Physics proof research is deep individual work, not pair programming. Real-time sync adds latency to the editor that researchers won't tolerate. | Git-based sharing. Export snapshots. Session journals for async communication. Studio is single-user per instance. |
-| **Running Lean4 in the browser (WASM compilation)** | Lean4 is a ~1GB toolchain. WASM compilation is theoretically possible but impractical: huge download, slow startup, limited memory. lean4web tried server-side Lean for good reason. | Server-side Lean process inside Agent OS kernel. WebSocket to browser. Proven architecture from lean4web. |
-| **Replacing VS Code** | VS Code has 10+ years of polish, thousands of extensions, and is deeply embedded in researchers' workflows. Trying to replace it is hubris. | Complement VS Code. Studio is for observatory/navigation/AI-agent work. Researchers edit in VS Code AND explore in Studio. Deep-link between them (open file in VS Code from Studio). |
-| **General-purpose project management (Kanban, sprints)** | Proof management is fundamentally different from software project management. Sorry burndown is NOT a sprint burndown. Don't cargo-cult agile tools. | Proof-native project management: sorry tracking, dependency-driven priority, blocker classification, contagion analysis. These are the right abstractions for formal proofs. |
-| **Automated proof generation without human review** | DeepSeek-Prover-V2 can auto-prove 88.9% of MiniF2F, but PhysProof's CLAUDE.md is emphatic: "NEVER fake a proof." Auto-generated proofs that humans don't understand are worse than sorrys. | AI suggests, human verifies. Agent proposes tactics; Studio shows them with goal state diffs. Human approves or rejects. All attempts logged. |
-| **Mobile-native app** | Physics proof work requires a large screen, keyboard, and focused attention. Mobile is for checking status, not editing proofs. | Responsive web design that degrades gracefully on mobile for read-only status checking. No mobile-specific features. |
-| **SaaS / multi-tenant hosting** | Security (exposing a Lean4 process), billing complexity, performance isolation. Single-user self-hosted is the right model for a research tool. | Docker single-command setup. `docker run physproof-studio`. Zero configuration. |
-| **Plugin/extension system** | Premature abstraction. Build the right features first. Extension systems add API stability burden before the API is known. | Monolithic first. If patterns emerge for extensibility (e.g., custom metrics, custom visualizations), factor them out in v2. |
-| **Theorem prover kernel reimplementation** | Lean4's kernel is trusted, verified by Lean4Lean. Reimplementing it introduces bugs. | Use Lean4's kernel via LSP. Trust the official toolchain. |
-| **Full Mathlib browser** | Mathlib has 120K+ declarations. Building a full browser is a separate project (doc-gen4 exists). | Link to doc-gen4 / Mathlib docs. Show only the Mathlib declarations that the current project imports, with hover docs. |
+| **Lean4 editor / Monaco** | ~200KB+ bundle for zero functionality (observatory is read-only). Requires LSP server | Exclude Editor tab via compile-time flag. Remove `editor-island.bundle.js` from dist. Add "Open in VS Code" deep links |
+| **Agent/Claude integration** | Requires server-side API keys, compute resources. Security risk on public deployment | Remove Agent tab. Show agent activity logs from baked data if desired; no live agent |
+| **Live WebSocket updates** | No server to push from. Connection attempts waste resources and show error states | Static data fetch at init. Show "Snapshot from [date]". Redeploy or KV sync for updates |
+| **Build triggering / terminal** | `/api/build` requires Lean4 toolchain; impossible on Cloudflare | Remove build button. Remove bottom panel or collapse by default. Show build status from baked data |
+| **Project switching / onboarding** | Observatory shows ONE project (PhysProof); no filesystem access on Cloudflare | Hardcode PhysProof as the project. Remove WelcomeScreen project picker |
+| **SSR / server rendering** | No SEO benefit for technical observatory (d3/Three.js graphs are inherently client-side). Adds Worker invocation cost | CSR-only. WASM app renders everything client-side. Free static asset serving |
+| **Tactic finder / Statement verifier** | Editor-only tools, meaningless without LSP connection | Remove with Editor tab via compile-time flag |
+| **Write endpoints / sync API** | Observatory is read-only. Exposing mutation endpoints on public site is a security risk | No write endpoints. If Worker exists, only serve reads |
+| **Full Axum server** | Too heavy for static observatory. Requires persistent compute, Docker | Cloudflare Workers (serverless) + static assets. Zero infrastructure |
+| **Multi-project support** | Observatory mode serves single baked dataset. Multi-project is Docker-mode feature | Single-project baked JSON |
 
 ## Feature Dependencies
 
 ```
-Live Lean4 Editor (LSP)
-  +-- Proof Goal State (Infoview)
-  |     +-- Statement Verification Protocol UI
-  |     +-- AI Agent integration (needs goal state for context)
-  +-- Search (exact?/apply?/rw?)
-  +-- Go-to-definition / hover / autocomplete
+WASM Send/Sync fix (critical path blocker)
+    |
+    v
+Trunk build produces working dist/
+    |
+    +---> index.html + physproof-studio-{hash}_bg.wasm
+    +---> tailwind-{hash}.css
+    +---> js/dist/ bundles (graph-island, graph-3d-island, narrative-island)
+    |
+    v
+bake-studio-data script --> dist/data/project-data.json + graph-data.json
+    |
+    v
+SPA fallback routing --> All client-side navigation works
+    |
+    v
+WASM loads --> Loading states visible during hydration
+    |
+    v
+Static data fetched --> All panels populate
+    |
+    +---> Sorry table renders (sorry-db JSON)
+    +---> Dependency graph renders (graph JSON)
+    +---> Health grades calculate (sorry-db + contagion-db)
+    +---> Charts render (proof-metrics-db)
+    +---> Experimental panel renders (experimental JSON)
+    +---> Narrative browser renders (narratives JSON)
+    +---> Kolmogorov density renders (density JSON)
 
-Dependency Graph (2D DAG)
-  +-- Status coloring (needs sorry-db data)
-  +-- Critical path highlighting
-  +-- Contagion overlay
-  +-- 3D force-directed view (same data, different renderer)
+Observatory-mode tab filtering --> Layout simplification
+    +---> Sidebar adaptation (project info replaces file tree)
+    +---> Right panel adaptation (no InfoView, no AgentPanel)
+    +---> Bottom panel hidden/collapsed (no build terminal)
 
-Sorry Tracking Dashboard
-  +-- Attempt history timeline
-  +-- Blocker classification UI
-  +-- Burndown charts (needs historical data)
-  +-- Health grading (composite of sorry + contagion + audit)
+WebSocket degradation --> ConnectionStatus shows "Static snapshot"
+    v
+Data snapshot timestamp --> Visitors know data freshness
 
-AI Agent Integration
-  +-- Attempt history context (needs sorry-db)
-  +-- Dependency context (needs graph data)
-  +-- Feedback loop (needs LSP for tactic execution)
-  +-- Strategy library (needs attempt history for "don't try this again")
-
-Experimental Data Panel
-  +-- Measurement rendering (standalone)
-  +-- PASS/FAIL verification (needs theorem connection)
-  +-- Citation links (needs reference enrichment)
-
-Literate Proof Documents
-  +-- NARRATIVE block parsing (standalone)
-  +-- KaTeX rendering (standalone)
-  +-- Goal state embedding (needs LSP)
+DNS routing --> phystudio.thisness.us accessible
+    v
+_headers + security --> Production-ready public site
 ```
+
+**Critical path**: WASM Send/Sync fix must happen BEFORE Trunk can produce a working `dist/`. This is the blocking dependency for all downstream work.
 
 ## MVP Recommendation
 
-Prioritize in this order for a first usable release:
+Prioritize (in build order):
+1. **Fix WASM Send/Sync compilation** -- without this, nothing renders in browser. Critical path blocker.
+2. **Observatory feature flags** -- compile-time exclusion of Editor/Agent tabs, components, and JS islands
+3. **Data baking script** -- produce `dist/data/project-data.json` + `graph-data.json` from project DBs. Reuse `push-dashboard.sh` extraction logic
+4. **Leptos data source switch** -- change `fetch("/api/data")` to `fetch("/data/project-data.json")`, add loading states, handle WS absence
+5. **Wrangler config + DNS** -- deploy `dist/` to phystudio.thisness.us with SPA routing, `_headers`, security headers
+6. **Verify all panels render** -- sorry table, graphs, health grades, charts, experimental data, narratives
 
-1. **Dependency graph with status coloring** (2D DAG) -- This is the #1 reason to use Studio over VS Code. Visual navigation of proof landscape with live status. Already have the data; need the interactive UI.
+Defer to fast-follow:
+- **3D graph view**: 1.3 MB bundle. Include but lazy-load after initial render
+- **Deep-link to specific sorry**: High value but not blocking launch
+- **Automatic KV data refresh**: Initial deploy uses manual data baking. Automated sync is fast-follow
+- **Embeddable status badge**: Nice-to-have
+- **Bottom panel repurpose**: Simply hide/collapse initially
 
-2. **Sorry tracking dashboard** with attempt history, blocker classification, and burndown charts -- The "mission control" view. Researchers open Studio to answer: "What should I work on next?" The existing PhysProof dashboard proves this is the most-used feature.
+## Data Baking Strategy
 
-3. **Live Lean4 editor with Infoview** -- Table stakes but HIGH complexity. Defer to phase 2 if needed. lean4monaco provides the core; integration with Agent OS WASM kernel is the hard part.
+The most critical deployment decision: serving project data without the Axum server.
 
-4. **Contagion tracking visualization** -- Unique, high-value, moderate complexity. No other tool has this. Researchers discover "oh, THAT sorry is why 34 things downstream are broken."
+**Recommended: Static JSON baked at build time, with optional KV overlay for updates**
 
-5. **AI agent integration** -- The marquee differentiator but VERY HIGH complexity. Build the feedback loop architecture (agent sees attempt history + dependency context + goal state) but start with a simple chat interface. Sophisticated multi-agent orchestration comes later.
+1. **Build time**: Data extraction script (reusing `push-dashboard.sh` logic) outputs to `dist/data/project-data.json` and `dist/data/graph-data.json`. Same JSON shape as Axum API responses.
+2. **Client adaptation**: Replace API endpoint URLs. `fetch("/api/data")` becomes `fetch("/data/project-data.json")`. Same deserialization code.
+3. **Update path (fast-follow)**: For data updates without redeploying WASM, add thin Worker checking KV first (fresh data via sync script), falling back to static JSON. Matches existing `push-dashboard.sh` KV pattern.
+4. **Data size**: Current payload capped at 5MB. Static JSON in dist is fine (CF limit: 25MB per file, 100K files per Worker version on paid plan).
 
-**Defer to later phases:**
-- 3D force-directed graph: Cool but not essential. 2D DAG is more useful for planning.
-- Literate proof documents: High value but high complexity. Parse NARRATIVE blocks first, full Alectryon-style later.
-- Statement verification protocol UI: Medium value. Researchers can do this manually for now.
-- Experimental data panel: Unique but niche. Only matters once the main workflow is solid.
+**Why not pure KV**: KV reads are billable Worker invocations. Static asset serving is free. Baking into `dist/` makes common page loads cost nothing.
 
-## Ecosystem Comparison Matrix
+**Why not pure static only**: Data updates require redeploying entire Worker version. KV overlay lets you update data independently of WASM binary.
 
-| Capability | LeanBlueprint | VS Code + lean4 | Lean Copilot | LeanDojo | Isabelle/PIDE | PhysProof Studio (planned) |
-|------------|---------------|------------------|--------------|----------|---------------|---------------------------|
-| Dependency graph | Static SVG, 5 colors | None | None | None | None | Interactive 2D+3D, live status |
-| Proof editing | None | Full LSP | Full LSP | None (batch) | Full PIDE | Full LSP (Monaco) |
-| Goal state display | None | InfoView | InfoView | None | Continuous | InfoView (embedded) |
-| AI tactic suggestion | None | None | suggest_tactics, search_proof | Batch proof search | Sledgehammer (ATP) | Claude agent + history context |
-| Sorry tracking | \leanok tags (binary) | None | None | None | None | Per-sorry metadata, attempts, strategies |
-| Attempt history | None | None | None | None | None | Full timeline with dead-end warnings |
-| Blocker classification | None | None | None | None | None | 4-type classification + triage UI |
-| Contagion tracking | None | None | None | None | None | Full poison graph visualization |
-| Experimental data | None | None | None | None | None | PDG/CODATA/LHC with PASS/FAIL |
-| Burndown metrics | None | None | None | None | None | Sorry burndown, proofs/session, entropy |
-| Async proof checking | Build-time | Continuous | Continuous | Batch | Continuous (PIDE) | Continuous (via LSP) |
-| Physics-specific | None | None | None | None | None | Units, constants, measurements, narratives |
-| Literate documents | LaTeX blueprints | None | None | None | Document-oriented | NARRATIVE blocks + AI papers |
-| Critical path | None | None | None | None | None | BFS to millennium targets |
-| Health grading | None | None | None | None | None | A-F composite score |
-| Git integration | GitHub Pages deploy | Built-in (VS Code) | None | Git clone + trace | None | Git-native, session journals |
-| Self-hosted | Static site | Desktop app | Extension | Python server | Desktop app | Docker single-command |
+## Wrangler Configuration
 
-## Key Insights from Research
+```toml
+name = "physproof-studio"
+compatibility_date = "2025-12-01"
+workers_dev = false
+account_id = "0e9177e2217d7e43ef702b28ef906314"
 
-### LeanBlueprint's Success and Gaps
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+# Optional: binding for KV data overlay
+# binding = "ASSETS"
+# run_worker_first = ["/api/*"]
 
-LeanBlueprint (Patrick Massot) is the de facto standard for Lean4 formalization project management. Tao's PFR project proved its value. Its strengths: dependency graph with status coloring, LaTeX-to-HTML pipeline, GitHub Pages deployment. Its critical gaps that Studio addresses:
+# Optional: KV for data updates without WASM redeploy
+# [[kv_namespaces]]
+# binding = "PHYSSTUDIO"
+# id = "<namespace-id>"
+```
 
-1. **No interactivity** -- Static HTML. Can't click a node and see its proof state, attempt history, or dependencies in detail.
-2. **No AI** -- No tactic suggestion, no proof search, no agent.
-3. **No attempt tracking** -- Binary proved/not-proved. No history of what was tried and failed.
-4. **Manual synchronization** -- Tao noted "manually update the blueprint" when proofs complete. Half-hour rebuild times.
-5. **No experimental data** -- Pure math tool. No physics measurements.
-6. **GitHub-only** -- Assumes GitHub hosting and GitHub Pages. Not self-hosted.
+## _headers File (in dist/)
 
-### Isabelle/PIDE's Architectural Innovation
+```
+/*.wasm
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/wasm
 
-Isabelle/PIDE's asynchronous document model (Wenzel 2012-2025) is the most sophisticated proof IDE architecture. Key lesson: the editor and prover are connected asynchronously without locking. The prover checks the formal text in parallel on multiple cores and provides feedback via markup. This is the right model for Studio's LSP integration -- never block the editor waiting for the prover.
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
 
-### AI Agent Design Lessons
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
 
-From MA-LoT, COPRA, Lean Copilot, and DeepSeek-Prover-V2:
+/index.html
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-1. **Feedback loop is essential**: Agent proposes tactic -> execute in Lean -> feed error back to agent -> agent refines. COPRA showed this outperforms single-shot generation.
-2. **Subgoal decomposition works**: DeepSeek-Prover-V2's cold-start procedure decomposes complex problems into subgoals. Studio should support this workflow.
-3. **Attempt history prevents loops**: The #1 waste in AI proving is re-trying strategies that already failed. Studio's .sorry-db attempt history is a competitive advantage for the agent.
-4. **Human-in-the-loop > fully automatic**: Lean Copilot's 2.08 manual steps (vs 3.86 for aesop) shows that AI assistance reduces human work but doesn't eliminate it. Studio should optimize for human+AI collaboration, not full automation.
+/data/*
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+```
 
-### Physics-Specific Features: Uncharted Territory
+## Complexity Assessment
 
-No existing formal proof tool addresses physics-specific needs:
+| Feature Area | Estimated Effort | Reasoning |
+|-------------|-----------------|-----------|
+| WASM Send/Sync fix | 8-16 hours | Pre-existing Leptos compilation blocker. Uncertain scope. May require Leptos version pin or Send marker workarounds |
+| Observatory feature flags | 4-8 hours | Rust `#[cfg(feature)]` to exclude Editor/Agent components, adapt TabId, Layout, Sidebar, bottom panel |
+| Static data baking pipeline | 4-8 hours | Python/bash script extracting from .sorry-db, .contagion-db, etc. JSON shape must match client expectations |
+| Client data fetch adaptation | 2-4 hours | Replace API URLs, add loading states, handle WebSocket absence gracefully |
+| Cloudflare deployment config | 2-4 hours | wrangler.toml, _headers, DNS -- well-understood from existing physproof.thisness.us |
+| Build pipeline (Trunk + deploy) | 4-8 hours | Trunk builds WASM + Tailwind, esbuild for JS islands, output to dist/, wrangler deploy |
+| Testing and polish | 4-8 hours | Verify all panels render, check mobile, test cache behavior, security headers, load performance |
 
-1. **Dimensional analysis** -- PhysLib (leanprover-community) defines SI units and dimensional casting in Lean4. Studio could validate dimensional consistency visually.
-2. **Experimental data linking** -- PhysProof's Validation/ directory with 20+ files linking theorems to PDG/CODATA/LHC data is unique in the entire formalization ecosystem.
-3. **Physical realism checking** -- Does the formalization match the physics? This is a human judgment that Studio surfaces via audit findings, but no tool automates it.
-
-### Graph Visualization at Scale
-
-Performance benchmarks from research:
-
-| Technology | Max nodes at 30+ FPS | Best for |
-|------------|---------------------|----------|
-| SVG (D3) | ~2K | Small graphs, rich interactivity |
-| Canvas (D3) | ~5K | Medium graphs, event handling |
-| WebGL (D3/Three.js) | ~7K+ | Large graphs, 3D |
-| Cytoscape.js (Canvas) | ~1K | Bio-network layouts |
-| 3d-force-graph (WebGL) | ~4K demonstrated | 3D exploration |
-
-For PhysProof's ~650 nodes (150 targets + 500 individual sorrys), Canvas is sufficient for 2D DAG and WebGL (3d-force-graph) for 3D. No need for exotic optimization. dagre or ELK for 2D layered layout; d3-force-3d for 3D force-directed.
+**Total estimated**: 28-56 hours (excluding WASM Send/Sync fix uncertainty)
 
 ## Sources
 
-### LeanBlueprint
-- [GitHub: PatrickMassot/leanblueprint](https://github.com/PatrickMassot/leanblueprint)
-- [Tao: Formalizing PFR using Blueprint](https://terrytao.wordpress.com/2023/11/18/formalizing-the-proof-of-pfr-in-lean4-using-blueprint-a-short-tour/) -- HIGH confidence
-- [Zulip: Blueprint dependency graph discussion](https://leanprover-community.github.io/archive/stream/113488-general/topic/lean.20blueprint.20dependency.20graph.html)
-
-### Lean Copilot / LeanDojo
-- [Lean Copilot paper (NeuS 2025)](https://arxiv.org/abs/2404.12534) -- HIGH confidence
-- [LeanDojo-v2 (OpenReview)](https://openreview.net/forum?id=tnx1VvrcAn) -- HIGH confidence
-- [LeanDojo homepage](https://leandojo.org/) -- HIGH confidence
-
-### AI Theorem Proving
-- [DeepSeek-Prover-V2](https://github.com/deepseek-ai/DeepSeek-Prover-V2) -- HIGH confidence
-- [MA-LoT multi-agent framework](https://arxiv.org/html/2503.03205v2) -- MEDIUM confidence
-- [COPRA agent](https://openreview.net/forum?id=V7HRrxXUhN) -- MEDIUM confidence
-- [lean4-skills agent workflow](https://github.com/cameronfreer/lean4-skills) -- MEDIUM confidence
-
-### Lean4 IDE / Editor
-- [lean4monaco (npm)](https://www.npmjs.com/package/lean4monaco) -- HIGH confidence
-- [lean4web (GitHub)](https://github.com/leanprover-community/lean4web) -- HIGH confidence
-- [Nawrocki: Extensible User Interface for Lean 4 (ITP 2023)](https://drops.dagstuhl.de/storage/00lipics/lipics-vol268-itp2023/LIPIcs.ITP.2023.24/LIPIcs.ITP.2023.24.pdf) -- HIGH confidence
-- [ProofWidgets4](https://github.com/EdAyers/ProofWidgets4) -- HIGH confidence
-
-### Other Proof Assistants
-- [Isabelle/PIDE architecture](https://link.springer.com/chapter/10.1007/978-3-319-08970-6_33) -- HIGH confidence
-- [Alectryon literate tool](https://github.com/cpitclaudel/alectryon) -- HIGH confidence
-- [Agda emacs-mode](https://agda.readthedocs.io/en/latest/tools/emacs-mode.html) -- HIGH confidence
-- [Coq LSP (successor to SerAPI)](https://github.com/rocq-archive/coq-serapi) -- MEDIUM confidence
-
-### Physics Formalization
-- [PhysLib (leanprover-community)](https://github.com/leanprover-community/physlib) -- HIGH confidence
-- [Lean4Physics framework](https://arxiv.org/abs/2510.26094) -- MEDIUM confidence
-- [PhysLean homepage](https://physlean.com/) -- HIGH confidence
-
-### Graph Visualization
-- [vasturiano/3d-force-graph](https://github.com/vasturiano/3d-force-graph) -- HIGH confidence
-- [dagre-d3](https://github.com/dagrejs/dagre-d3) -- HIGH confidence
-- [d3-dag](https://github.com/erikbrinkman/d3-dag) -- HIGH confidence
-- [Graph visualization performance comparison (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12061801/) -- HIGH confidence
-- [WebGL optimization strategies](https://medium.com/@dhiashakiry/60-to-1500-fps-optimising-a-webgl-visualisation-d79705b33af4) -- MEDIUM confidence
-
-### LLM Agent Workflows
-- [Addy Osmani: LLM coding workflow 2026](https://addyosmani.com/blog/ai-coding-workflow/) -- MEDIUM confidence
-- [Complete Guide to Agentic Coding 2026](https://www.teamday.ai/blog/complete-guide-agentic-coding-2026) -- LOW confidence
+- [Cloudflare Workers Static Assets docs](https://developers.cloudflare.com/workers/static-assets/) -- HIGH confidence
+- [Cloudflare SPA routing config](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/) -- HIGH confidence
+- [Cloudflare Workers _headers docs](https://developers.cloudflare.com/workers/static-assets/headers/) -- HIGH confidence
+- [Cloudflare Pages deprecation / migration to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/) -- HIGH confidence
+- [Cloudflare static asset limits (100K files, 25MB per file)](https://developers.cloudflare.com/changelog/2025-09-02-increased-static-asset-limits/) -- HIGH confidence
+- [Cloudflare Workers KV docs](https://developers.cloudflare.com/kv/) -- HIGH confidence
+- [Trunk build tool](https://trunkrs.dev/) -- HIGH confidence
+- [Leptos CSR deployment guide](https://book.leptos.dev/deployment/csr.html) -- HIGH confidence
+- [Deploy Leptos CSR on Cloudflare](https://tpbabparn.medium.com/deploy-leptos-csr-on-cloudflare-pages-with-github-actions-8da6f87da07a) -- MEDIUM confidence
+- [LeanBlueprint](https://github.com/PatrickMassot/leanblueprint) -- competitor reference
+- Existing codebase: `dashboard/wrangler.toml`, `scripts/push-dashboard.sh`, studio `src/` tree -- HIGH confidence (direct analysis)

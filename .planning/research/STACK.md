@@ -1,255 +1,215 @@
-# Technology Stack
+# Technology Stack: Cloudflare Deployment
 
-**Project:** PhysProof Studio
-**Researched:** 2026-04-07
+**Project:** PhysProof Studio v1.1 (Observatory Mode on Cloudflare)
+**Researched:** 2026-04-11
 
-## Critical Architecture Pivot
+## Architecture Decision: Static SPA vs. Container
 
-**Agent OS cannot host a web application.** Research confirms Agent OS (rivet-dev/agent-os v0.1.1) is an agent sandbox, not an application server. It provides V8 isolates + WASM for running AI agents (Claude Code, Pi, etc.) with virtual filesystems and network control. It does **not** support serving HTTP, hosting frontends, or running arbitrary web applications inside its kernel. The PROJECT.md assumption that "the app runs entirely inside Agent OS's WASM/V8 kernel" is architecturally unsound.
+Two viable deployment models exist. The decision hinges on one question: does the observatory need the Axum server, or can all data be pre-baked?
 
-**Revised architecture:** Leptos CSR SPA served from a standard web server (Axum or static file server), with Agent OS running as a **sidecar service** for the Claude AI agent component only. The Lean4 LSP runs as a separate managed process (following lean4web's proven architecture). Docker Compose orchestrates all three services.
+### RECOMMENDED: Static SPA with Pre-Baked Data (Workers Static Assets)
 
-Confidence: HIGH -- verified against Agent OS docs, GitHub README, and rivet.dev marketing. No evidence of HTTP serving capability.
+Deploy the Leptos WASM client as a static SPA on Cloudflare Workers Static Assets. All project data (sorry-db, contagion-db, audit-db, proof-metrics-db, dependency graph, experimental data, density metrics) is pre-computed at build time and served as static JSON files from the CDN.
+
+**Why this wins for observatory mode:**
+1. **No server to maintain.** The observatory is read-only -- data changes only when a new deployment is made. Zero operational complexity.
+2. **Free or near-free.** Workers Static Assets for static files costs nothing beyond the $5/month Workers Paid plan (already paid for physproof.thisness.us). No container billing.
+3. **Instant load.** CDN-edge delivery worldwide. No cold start.
+4. **Proven pattern.** The existing physproof.thisness.us dashboard already uses this model (Worker + KV).
+5. **No Axum rewrite needed.** The Axum server stays as-is for local Docker development. Observatory mode just replaces the server data source with pre-baked JSON.
+
+**What changes in the client:**
+- `fetch_initial_data()` in ws_client.rs loads `/data/baked-data.json` instead of `/api/data`
+- WebSocket code is disabled (no server to connect to)
+- Project state starts in `Loaded` directly (skip welcome screen)
+- Graph data loaded from `/data/graph.json` instead of `/api/graph`
+
+### ALTERNATIVE: Hybrid Containers + Static Assets
+
+Run the Axum server in a Cloudflare Container, with WASM client as static assets.
+
+**When to use:** Only if you later want live WebSocket updates, live file watching, or the ability to trigger builds from the UI. Not needed for observatory mode.
+
+**Cost:** ~$5-7/month base ($5 Workers plan + container CPU/RAM). Scale-to-zero with `sleepAfter` keeps idle costs minimal.
+
+**How it works:** Worker routes `/api/*` and `/ws` to the Container via `Container.fetch(request)`, everything else to static assets. WebSocket proxying works natively. Container runs existing Dockerfile.studio with observatory-mode environment variable.
+
+**Reserved for future consideration.** This approach becomes relevant if v1.2 adds live data refresh or multi-user features.
 
 ## Recommended Stack
 
-### Core Framework
+### Build Tooling
 
 | Technology | Version | Purpose | Why |
 |------------|---------|---------|-----|
-| Leptos | 0.8.17 | UI framework (CSR SPA) | Finest-grained reactivity in Rust WASM ecosystem. No VDOM overhead. Smallest WASM bundles (~200KB gzipped). Signal-based model matches real-time observatory updates. Stable API since 0.8.0 (May 2025). |
-| leptos_router | 0.8.x | Client-side routing | Ships with Leptos core. Isomorphic router with nested routes, type-safe params. No alternative needed. |
-| Trunk | latest | WASM build tool | Official Leptos CSR build tool. Compiles to wasm32-unknown-unknown, serves dev server, handles asset pipeline. Use Trunk (not cargo-leptos) for CSR-only apps. |
+| Trunk | latest | Compile Leptos WASM, produce dist/ | Already configured (Trunk.toml exists), standard Leptos CSR build tool |
+| wasm-opt | via Trunk | Optimize WASM binary size (opt-level z) | Trunk runs it automatically on `trunk build --release`. Profile already configured: `opt-level = 'z'`, `lto = true`, `codegen-units = 1` |
+| Tailwind CSS 4.1 | via Trunk | Styling | Already configured in Trunk.toml |
+| Python 3 | 3.10+ | Bake project data to JSON at build time | Reuse logic from existing push-dashboard.sh, no new dependencies |
 
-### State Management
-
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Leptos signals (built-in) | 0.8.x | Core reactive state | Signal<T>, Memo, Effect are first-class. No external state library needed for 90% of cases. |
-| leptos-use | 0.18.0 | Reactive hooks/utilities | 85 feature flags, WebSocket hook (`use_websocket`), mouse/keyboard/scroll hooks. VueUse-inspired. Essential companion crate. |
-| leptos-fetch | latest | Async data fetching + cache | TanStack Query-inspired. Fetch, cache, invalidate. Use for all API calls to Lean4 LSP proxy and sorry-db. |
-
-### Real-Time Communication
+### Deployment Infrastructure
 
 | Technology | Version | Purpose | Why |
 |------------|---------|---------|-----|
-| leptos-use `use_websocket` | 0.18.0 | WebSocket client | Built into leptos-use. Handles reconnect, codecs, binary/text modes. Connects to Lean4 LSP WebSocket proxy. |
-| leptos_server_signal | latest | Server-pushed reactivity | Keeps Leptos signals in sync with server via WebSocket. Use for live proof status, sorry-db changes, build output streaming. |
+| Cloudflare Workers | latest | SPA routing + static asset hosting | Unified platform (Pages converging into Workers). Consistent with existing physproof.thisness.us |
+| Workers Static Assets | latest | Serve WASM, JS, CSS, JSON from CDN edge | `not_found_handling = "single-page-application"` returns index.html for all routes. Free for static content. |
+| Wrangler CLI | 4.x | Deploy Worker + static assets | Official Cloudflare CLI. `npx wrangler deploy` uploads everything. |
+| Cloudflare DNS | N/A | phystudio.thisness.us | Already managing thisness.us zone. Add custom domain route in wrangler.toml. |
 
-### Editor (Lean4 Integration)
+### Client Runtime (unchanged from v1.0 -- these are already built)
 
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Monaco Editor | latest (via CDN/npm) | Code editor | Industry standard. lean4monaco built on it. VS Code-grade editing experience. |
-| lean4monaco | latest | Lean4 language support | Provides Lean4 syntax highlighting, error reporting, infoview integration via LSP. Built by HHU Adam (Lean community). |
-| @leanprover/infoview | latest | Goal state display | Official Lean infoview component. Shows proof state, expected types, etc. |
-| wasm-bindgen | 0.2.x | Rust<->JS FFI | Required for Monaco integration. Leptos NodeRef + wasm-bindgen extern blocks for JS calls. |
-| web-sys | 0.3.x | Browser API bindings | DOM manipulation for Monaco container element. |
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Leptos | 0.8 | Reactive UI framework (CSR mode) |
+| leptos_router | 0.8 | Client-side routing |
+| wasm-bindgen | 0.2 | Rust-JS interop |
+| web-sys | 0.3 | Browser API bindings |
+| serde / serde_json | 1.x | Data deserialization |
 
-**Monaco Integration Pattern (critical):**
-Monaco is a DOM-manipulating JS library that conflicts with Leptos's declarative rendering. The correct pattern:
-1. Create a `<div>` with `NodeRef` in Leptos
-2. Use `create_effect` to initialize Monaco on the raw DOM element via wasm-bindgen
-3. Let Monaco own its subtree entirely -- Leptos manages everything else
-4. Communicate state changes via Leptos signals (not DOM events)
-5. Never let Leptos re-render the Monaco container div
+### Data Layer (Observatory Mode)
 
-### Charting & Data Visualization
+| Approach | Technology | Details |
+|----------|-----------|---------|
+| Pre-baked JSON bundle | Python build script | Single `baked-data.json` containing sorry-db, contagion-db, audit-db, proof-metrics-db, experimental data, narratives, density metrics. Generated by adapting push-dashboard.sh logic. |
+| Pre-computed graph | Python build script | `graph.json` containing the DependencyGraph structure. Replaces runtime graph_builder scanning. |
+| Static file serving | Workers Static Assets | Both JSON files served from `/data/` alongside WASM/JS/CSS. CDN-cached globally. |
 
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| leptos-chartistry | latest | SVG charts (2D) | Pure Leptos, no JS dependency. Line, bar, scatter charts. Use for sorry burn-down, proof velocity, session metrics. |
-| 3d-force-graph (JS) | 1.x | 3D dependency graph | vasturiano's ThreeJS-based force-directed graph. 3.7k GitHub stars, actively maintained. Best-in-class for interactive 3D graphs. Integrate via wasm-bindgen (same pattern as Monaco). |
-| d3-dag (JS) | latest | 2D layered DAG layout | Sugiyama algorithm for structured dependency views. Replace deprecated dagre. Use for 2D DAG mode. |
+## Fixing the WASM Send/Sync Compilation Issue
 
-**NOT leptos-helios.** Despite claiming "production ready," it has only 15 GitHub stars, 4k total downloads, and 71 commits. The "enterprise features" (OAuth2, SAML, RBAC) in a charting library are red flags for scope confusion. leptos-chartistry is more focused and battle-tested for SVG charts.
+This is the most critical technical problem. The Leptos client fails to compile for `wasm32-unknown-unknown` because several Leptos APIs require `Send` bounds, but browser types (`JsFuture`, `WebSocket`, `Rc<RefCell<...>>`) are `!Send`.
 
-**NOT kiss3d.** Recently revived (Jan 2026) with wgpu backend, but it's a "keep it simple stupid" 3D engine for geometric primitives, not data visualization. Wrong tool for force-directed graphs.
+### Root Cause
 
-**NOT Bevy.** Full game engine (18k stars) with WASM support, but massive overkill for graph visualization. Would add 10MB+ to bundle size.
+Browser WASM is single-threaded. JavaScript types from `wasm-bindgen` and `web-sys` explicitly do not implement `Send`. Leptos signals use `Rc` internally in CSR mode, making them `!Send`. Any API requiring `Send` on the future (like `Action::new()`, `Resource::new()`) fails to compile.
 
-### 3D Graph Architecture
+### Fix Strategy
 
-The 3D force-directed graph uses the **hybrid JS+WASM pattern:**
-- `3d-force-graph` handles rendering (ThreeJS/WebGL) in JS
-- Physics simulation can optionally be offloaded to WASM via SharedArrayBuffer for large graphs (1000+ nodes)
-- Leptos manages the surrounding UI and feeds graph data via wasm-bindgen
-- This is the same architecture used by Webcola's WASM speedup (proven pattern)
+| Problem | Solution | Confidence |
+|---------|----------|------------|
+| `Action::new()` requires `Send` future | Replace with `Action::new_unsync()` | HIGH -- documented fix in Leptos issue #3664, confirmed by core maintainer |
+| `Resource::new()` requires `Send` | Replace with `LocalResource::new()` | HIGH -- official Leptos 0.8 API for browser-only resources |
+| `Box<dyn Error + Send + Sync>` in error types | Use `Box<dyn Error>` without `Send + Sync` bounds in client code, or use `String` for error types | MEDIUM -- may require rethinking error type hierarchy |
+| Custom types wrapping `RwSignal` with `Send` bounds | Remove `Send` bounds from signal-wrapping types in client code | HIGH -- signals are inherently !Send in CSR mode |
+| `tokio::spawn` in client code | Replace with `wasm_bindgen_futures::spawn_local` | HIGH -- already used in ws_client.rs |
+| `regex` crate in shared code compiled to WASM | Feature-gate or replace with browser-native regex via js-sys | MEDIUM -- regex adds ~500KB to WASM binary; consider browser API for client-side filtering |
 
-### Data Persistence
-
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Server-side filesystem | N/A | Primary storage | PhysProof's .sorry-db, .contagion-db, .audit-db are text files. Read/write via Axum API endpoints. Simplest correct approach. |
-| SQLite (server-side) | latest | Structured queries | For complex queries across sorry history, metrics aggregation. Run server-side via rusqlite, expose via REST API. |
-| IndexedDB (client-side) | Browser API | Client cache | Cache fetched data client-side for offline exploration. Use via web-sys bindings. |
-
-**NOT SQLite-in-WASM.** OPFS-backed SQLite (wa-sqlite OPFSCoopSyncVFS) is impressive but adds architectural complexity (Web Workers, COOP/COEP headers) for marginal benefit. PhysProof's data is small (< 1MB for all DBs). Server-side SQLite + REST is simpler and correct.
-
-### Backend / API Server
-
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Axum | 0.8.x | HTTP API + static file server | Rust-native, tokio-based. Serves the Leptos SPA as static files AND provides REST API for data access. Same language as the frontend. |
-| tower-http | latest | Middleware (CORS, compression, static files) | Standard middleware stack for Axum. Enable WASM compression (brotli) for production. |
-| tokio-tungstenite | latest | WebSocket proxy | Proxy WebSocket connections from browser to Lean4 LSP server. Follow lean4web's pattern. |
-
-### Lean4 LSP Service
-
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Lean4 (via elan) | Matching PhysProof's toolchain | Theorem prover + LSP | Runs as managed process, NOT in WASM. Lean4 has experimental Emscripten builds but they're not production-ready for browser use. Server-side is the only viable path (proven by lean4web). |
-| lean4web architecture | N/A | Reference implementation | Fork/adapt the WebSocket proxy pattern: browser -> WS -> URI transform -> Lean4 LSP process. Per-connection process isolation. |
-| bubblewrap | latest | Process sandboxing | lean4web's security model. Isolate each Lean4 process (filesystem, network, PID namespace). Critical for untrusted code execution. |
-
-**Architecture: Browser <-> Axum WebSocket proxy <-> Lean4 LSP process (one per connection)**
-
-### AI Agent Integration
-
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Agent OS | 0.1.1 | Claude agent sandbox | Use ONLY for running the Claude AI agent. Not for app hosting. Agent OS provides secure V8 isolate with virtual filesystem, perfect for sandboxed AI execution. |
-| Anthropic API | latest | Claude integration | Agent OS connects to Claude. The app communicates with Agent OS via its npm API from the Axum backend. |
-
-### Styling
-
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Tailwind CSS | 4.x | Utility-first CSS | Dark theme observatory aesthetic. JIT compilation. Trunk integrates with Tailwind via PostCSS. |
-| Stylance | latest | Scoped CSS modules | For component-specific styles that Tailwind can't handle (complex animations, graph styling). |
-
-### Infrastructure
-
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Docker | latest | Container orchestration | Multi-stage builds. Separate services for app, Lean4 LSP, Agent OS. |
-| Docker Compose | latest | Service orchestration | Define 3 services: (1) Axum app server, (2) Lean4 LSP service, (3) Agent OS for Claude. Single `docker compose up`. |
-
-## Docker Deployment Architecture
-
-```
-docker-compose.yml
-  |
-  +-- studio (Axum + Leptos SPA static files)
-  |     Port 8080 (HTTP/WS)
-  |     Volumes: project git repo, .sorry-db, etc.
-  |
-  +-- lean4-lsp (Lean4 + elan + Mathlib oleans)
-  |     Internal only (no exposed port)
-  |     WebSocket from studio service
-  |     Volumes: project sources (read-only), Mathlib cache
-  |
-  +-- agent (Agent OS + Claude config)
-        Internal only
-        Volumes: project sources (read-only)
-```
-
-### Dockerfile Strategy (Lean4 Service)
-
-Multi-stage build:
-1. **Builder stage:** Install elan, download Lean4 toolchain matching project, `lake exe cache get` for Mathlib oleans
-2. **Runtime stage:** Copy built toolchain + cached oleans, minimal runtime deps
-3. **Key optimization:** Mathlib oleans are ~2GB. Cache them in a Docker volume, not the image layer.
-
-The official `leanprovercommunity/lean4` Docker image exists on Docker Hub and can serve as a base.
-
-## Alternatives Considered
-
-| Category | Recommended | Alternative | Why Not |
-|----------|-------------|-------------|---------|
-| UI Framework | Leptos 0.8 | Dioxus 0.6, Yew 0.21 | Leptos has finest reactivity, smallest bundles, most active ecosystem. Dioxus is React-like (VDOM). Yew is older, slower development. |
-| Build Tool | Trunk | cargo-leptos | cargo-leptos is for SSR apps. Trunk is the correct tool for CSR-only SPAs. |
-| Charts | leptos-chartistry | leptos-helios | Helios is immature (15 stars, unverified claims). Chartistry is focused and community-endorsed. |
-| 3D Graphs | 3d-force-graph (JS) | kiss3d, Bevy | JS library is battle-tested for this exact use case. Pure-Rust alternatives are either too simple (kiss3d) or too heavy (Bevy). |
-| 2D DAG | d3-dag | dagre-d3 | dagre is abandoned (2015, no updates). d3-dag is maintained with Sugiyama, Zherebko, Grid layouts. |
-| Editor | Monaco (via wasm-bindgen) | CodeMirror 6 | Monaco is required -- lean4monaco is built on it. CodeMirror would need a ground-up Lean4 integration. |
-| Lean4 runtime | Server-side process | WASM (Emscripten) | Lean4 Emscripten build is WIP, not production-ready. Browser WASM requires full Mathlib in memory. Lean4web proves server-side works. |
-| Data storage | Server-side SQLite + REST | SQLite WASM + OPFS | OPFS adds Web Worker complexity for small data. Server SQLite is simpler and enables shared state across components. |
-| App platform | Axum (standalone) | Agent OS (full platform) | Agent OS is an agent sandbox, not a web server. Cannot serve HTTP or host frontends. |
-| Component library | Custom + Tailwind | Thaw UI 0.5-beta | Thaw follows Fluent Design (Microsoft aesthetic). Observatory needs custom dark theme, not a design system. |
-| Monaco bindings | Direct wasm-bindgen | rust-monaco crate | rust-monaco (v0.4.0) has Yew components but no Leptos support. Easier to write minimal wasm-bindgen bindings directly. |
-
-## Installation
+### Compilation Target Configuration
 
 ```bash
-# Rust toolchain
-rustup target add wasm32-unknown-unknown
-cargo install trunk
+# Build client WASM (CSR only -- no server features)
+cargo build --target wasm32-unknown-unknown --features client --no-default-features
 
-# Core Leptos app
-cargo add leptos@0.8 --features csr
-cargo add leptos_router@0.8
-cargo add leptos-use@0.18 --features use_websocket
-cargo add leptos-fetch
-cargo add leptos-chartistry
-cargo add wasm-bindgen@0.2
-cargo add web-sys@0.3 --features "HtmlDivElement,HtmlElement,Document,Window"
-cargo add serde@1 --features derive
-cargo add serde_json@1
-
-# Backend (Axum API server -- separate crate in workspace)
-cargo add axum@0.8
-cargo add tokio@1 --features full
-cargo add tower-http --features "cors,compression-br,fs"
-cargo add tokio-tungstenite
-cargo add rusqlite --features bundled
-cargo add serde@1 --features derive
-cargo add serde_json@1
-
-# Dev dependencies
-cargo add --dev wasm-bindgen-test
-
-# Frontend JS dependencies (via npm/CDN for Monaco)
-# monaco-editor (CDN or bundled)
-# lean4monaco (npm)
-# @leanprover/infoview (npm)
-# 3d-force-graph (npm)
-# d3-dag (npm)
-
-# Tailwind CSS
-npm install -D tailwindcss@4
+# Or via Trunk (handles target automatically)
+trunk build --release
 ```
 
-## Workspace Structure
+The `client` and `server` feature flags in Cargo.toml already separate the dependency trees. Server-only crates (axum, tokio, rusqlite, notify) are gated behind `--features server` and will not be compiled for the WASM target.
 
+## Deployment Configuration
+
+### wrangler.toml (for phystudio.thisness.us)
+
+```toml
+name = "physproof-studio"
+main = "src/worker.js"
+compatibility_date = "2025-12-01"
+workers_dev = false
+
+# Same account as existing physproof.thisness.us dashboard
+account_id = "0e9177e2217d7e43ef702b28ef906314"
+
+# Static assets: Leptos WASM client + pre-baked data
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+[env.production]
+routes = [{ pattern = "phystudio.thisness.us", custom_domain = true }]
 ```
-physproof-studio/
-  Cargo.toml (workspace)
-  studio-app/          # Leptos CSR SPA (wasm32-unknown-unknown)
-    Cargo.toml
-    src/
-    index.html         # Trunk entry point
-    Trunk.toml
-  studio-server/       # Axum API + WS proxy (native)
-    Cargo.toml
-    src/
-  studio-shared/       # Shared types (sorry-db models, etc.)
-    Cargo.toml
-    src/
-  docker/
-    Dockerfile.app
-    Dockerfile.lean4
-    docker-compose.yml
-  js/                  # Monaco, 3d-force-graph, lean4monaco
-    package.json
+
+### Worker Script (src/worker.js)
+
+Minimal -- static assets handle everything. Worker only needed if adding API routes later.
+
+```javascript
+export default {
+  async fetch(request, env) {
+    // All requests served from static assets
+    // Workers Static Assets handles SPA routing automatically
+    return env.ASSETS.fetch(request);
+  },
+};
 ```
+
+### Build Pipeline
+
+```bash
+# 1. Fix Send/Sync issues in Leptos client code
+#    (one-time refactor, see Fix Strategy above)
+
+# 2. Build JS islands (d3-dag graph, three.js 3D graph)
+cd dashboard/.planning/physproof-studio/js
+node esbuild.config.mjs  # Skip editor-island for observatory
+
+# 3. Bake project data from PhysProof repo
+python3 scripts/bake-studio-data.py \
+  --sorry-db .sorry-db \
+  --contagion-db .contagion-db \
+  --audit-db .audit-db \
+  --proof-metrics-db .proof-metrics-db \
+  --output dashboard/.planning/physproof-studio/dist/data/
+
+# 4. Build Leptos WASM client
+cd dashboard/.planning/physproof-studio
+trunk build --release
+# Output: dist/ with WASM + JS + HTML + CSS
+
+# 5. Deploy to Cloudflare
+npx wrangler deploy
+```
+
+## Pricing Estimate
+
+| Resource | Usage | Monthly Cost |
+|----------|-------|-------------|
+| Workers Paid plan | Base (shared with existing dashboard) | $5.00 (already paid) |
+| Static asset requests | <100K/month | Included |
+| Worker invocations | <100K/month | Included |
+| Egress | <10 GB/month | Included (1TB free) |
+| **Total incremental** | | **$0** (within existing plan) |
+
+No additional cost beyond the $5/month Workers Paid plan already in use for physproof.thisness.us.
+
+## Explicitly Excluded
+
+| Technology | Why Excluded |
+|------------|-------------|
+| Cloudflare Containers | Not needed for static observatory. Reserved for future live-data mode. Adds $5+ cost and cold-start latency. |
+| Cloudflare D1 | No database needed. All data is pre-baked static JSON. |
+| Cloudflare KV | Existing dashboard uses KV for sync. Studio uses pre-baked JSON instead. Keep them independent. |
+| Cloudflare R2 | No large binary storage needs. All data <5MB. |
+| rusqlite (in deployment) | Cannot compile to WASM. Not needed when data is pre-baked. Stays in server feature for Docker mode. |
+| tokio (in deployment) | Single-threaded browser WASM. Not needed. Stays in server feature. |
+| notify / file watcher | No filesystem in browser. Not needed. Stays in server feature. |
+| tokio-tungstenite | No WebSocket server needed for read-only observatory. |
+| axum (in deployment) | No server in static SPA mode. Stays for Docker local development. |
+| lean4monaco | 13.8 MB bundle. No Lean4 editing in observatory mode. |
+| `containerflare` crate | Only needed if deploying Axum in Cloudflare Containers. Not needed for static SPA. |
+| `cargo-leptos` | For SSR apps. This is CSR-only. Trunk is correct. |
+| `workers-rs` crate | Only needed if running Rust code in Workers V8 runtime. Static SPA does not execute Rust on the server. |
 
 ## Sources
 
-- [Leptos 0.8.17 on crates.io](https://crates.io/crates/leptos) -- current stable version verified
-- [Leptos Book: JS Interop](https://book.leptos.dev/web_sys.html) -- NodeRef + wasm-bindgen pattern
-- [Leptos Book: CSR Deployment](https://book.leptos.dev/deployment/csr.html) -- Trunk build process
-- [Agent OS GitHub](https://github.com/rivet-dev/agent-os) -- v0.1.1, 63% Rust, agent-only platform
-- [Agent OS Official Site](https://rivet.dev/agent-os/) -- confirms agent sandbox, no HTTP serving
-- [lean4monaco GitHub](https://github.com/hhu-adam/lean4monaco) -- WebSocket to Lean4 LSP, requires server backend
-- [lean4web GitHub](https://github.com/leanprover-community/lean4web) -- Express.js + WS proxy + bubblewrap architecture
-- [lean4web Backend Architecture](https://deepwiki.com/leanprover-community/lean4web/2.2-backend-services) -- detailed process management
-- [leptos-use 0.18.0](https://docs.rs/crate/leptos-use/latest/features) -- 85 feature flags
-- [3d-force-graph](https://github.com/vasturiano/3d-force-graph) -- ThreeJS 3D force-directed graph
-- [d3-dag](https://github.com/erikbrinkman/d3-dag) -- Sugiyama DAG layout
-- [leptos-chartistry](https://github.com/feral-dot-io/leptos-chartistry) -- extensible Leptos charts
-- [SQLite WASM persistence state 2025](https://www.powersync.com/blog/sqlite-persistence-on-the-web) -- OPFS vs IndexedDB analysis
-- [rust-monaco v0.4.0](https://github.com/siku2/rust-monaco) -- Yew-only components, no Leptos
-- [kiss3d revival blog](https://dimforge.com/blog/2026/01/09/reviving-kiss3d-a-simple-3d-and-2d-graphics-engine/) -- now wgpu-based
-- [leanprovercommunity/lean4 Docker](https://hub.docker.com/r/leanprovercommunity/lean4) -- official Docker image
-- [awesome-leptos ecosystem](https://github.com/leptos-rs/awesome-leptos) -- full ecosystem catalog
+- [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) -- SPA routing, `not_found_handling`, `run_worker_first`
+- [Workers Static Assets SPA Routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/) -- `not_found_handling = "single-page-application"` config
+- [Wrangler Configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) -- full wrangler.toml reference
+- [Leptos CSR Deployment](https://book.leptos.dev/deployment/csr.html) -- Trunk build, dist/ output, static hosting
+- [Leptos WASM Binary Size](https://book.leptos.dev/deployment/binary_size.html) -- opt-level z, lto, wasm-opt, regex avoidance
+- [Leptos LocalResource](https://docs.rs/leptos/latest/leptos/prelude/struct.LocalResource.html) -- non-Send data fetching for WASM
+- [Leptos Issue #3664](https://github.com/leptos-rs/leptos/issues/3664) -- `Action::new_unsync()` for WASM Send fix
+- [Cloudflare Containers Overview](https://developers.cloudflare.com/containers/) -- reserved for future hybrid deployment
+- [Cloudflare Containers Pricing](https://developers.cloudflare.com/containers/pricing/) -- instance types, scale-to-zero billing
+- [Cloudflare Containers WebSocket Example](https://developers.cloudflare.com/containers/examples/websocket/) -- `Container.fetch()` WebSocket proxy
+- [containerflare 0.2.0](https://docs.rs/crate/containerflare/latest/source/README.md) -- Axum-first Container runtime (for future use)
+- [Cloudflare Workers Migrate from Pages](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/) -- Pages deprecation direction
+- [Cloudflare Blog: Containers Public Beta](https://blog.cloudflare.com/containers-are-available-in-public-beta-for-simple-global-and-programmable/) -- Container cold start 180-320ms
