@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T13:55:11.663532",
+  "generated": "2026-04-12T14:23:02.012224",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -8434,6 +8434,66 @@
         "hi",
         "(prog s : _) (hr : ...) (hi : ...)"
       ]
+    },
+    {
+      "description": "**Worked:** Uncommenting the session 186 proof of scanBody_stateEq \u2014 the Lean 4.30 regression that motivated commenting it out was apparently resolved.",
+      "session": 188,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** `simp [Nat.toUInt8]` for UInt8 subtraction proofs \u2014 Lean 4.30's BitVec-based UInt8 makes `simp [Nat.toUInt8]` close goals that previously needed manual Fin arithmetic.",
+      "session": 188,
+      "heading": "What worked",
+      "sorry_refs": [
+        "simp [Nat.toUInt8]",
+        "simp [Nat.toUInt8]"
+      ]
+    },
+    {
+      "description": "**Didn't work:** `omega` on UInt8/BitVec terms in context \u2014 hits max recursion. Workaround: `set_option maxRecDepth 4096` or `clear` UInt8 terms before omega.",
+      "session": 188,
+      "heading": "What worked",
+      "sorry_refs": [
+        "omega",
+        "set_option maxRecDepth 4096",
+        "clear"
+      ]
+    },
+    {
+      "description": "**Didn't work:** Attempting SpectralTheorem targets \u2014 ALL are transitively blocked by the same root cause (stepApprox_convergence needs Measurable f, integralBounded doesn't take it as parameter). 108",
+      "session": 188,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**UInt8 subtraction in Lean 4.30:** `simp [Nat.toUInt8]` handles `Nat.toUInt8 (m+1) - 1 = Nat.toUInt8 m` automatically (BitVec simp lemmas). No need for manual Fin arithmetic.",
+      "session": 188,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "simp [Nat.toUInt8]",
+        "Nat.toUInt8 (m+1) - 1 = Nat.toUInt8 m"
+      ]
+    },
+    {
+      "description": "**Omega + UInt8 context explosion:** When `omega` sees BitVec/UInt8 terms, it tries to reason about them and hits maxRecDepth. Fix: either `set_option maxRecDepth 4096` or `clear` the UInt8 hypotheses",
+      "session": 188,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "omega",
+        "set_option maxRecDepth 4096",
+        "clear"
+      ]
+    },
+    {
+      "description": "**Phase-independence for BF programs:** If a BF subprogram has `noInput` (no `.input` instructions), then `bfRun_agreeModInput_noInput` shows two runs from states differing only in inputBuf produce st",
+      "session": 188,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "noInput",
+        ".input",
+        "bfRun_agreeModInput_noInput"
+      ]
     }
   ],
   "successful_strategies": [
@@ -10307,7 +10367,7 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1145,
+    "journal_insights": 1152,
     "successful_attempts": 256,
     "failed_attempts": 3,
     "activity_events": 10

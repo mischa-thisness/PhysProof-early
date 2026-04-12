@@ -166,7 +166,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-12T13:55:11-06:00 -->
+<!-- Last updated: 2026-04-12T14:23:02-06:00 -->
 
 ## Current Project State
 
@@ -199,15 +199,6 @@ Build completed successfully.
        188 sessions
 
 ### Next Priority
-Top 3 proof targets
-  Total: 104 open | 579 done | 7 stuck
- → 1. theorem pushforward_stepApprox_unfold
-      PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:620
-      Difficulty: unknown  |  Unblocks: 4  |  Attempts: 0
-      Strategy: RHS is literally `sorry` (no statement to prove).
-
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
-### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, 
+1. **Prove `bitmap_nonzero_tail_eq_canonical`** — strategy documented, ~120 lines. Needs stronger `bitmapScanLoop_postState` (full state equality) + phase decomposition + agreeModInput. This unblocks `bitmap_nonzero_any_tail` -> `scan_loop_full_invariance` -> `bitmap_any_nonzero_tail_eq`.
+2. **Architectural refactor: add `Measurable f` to `integralBounded`** — unblocks ~10 transitive sorrys in SpectralTheorem + PVMIntegration. 108 call sites across 3 files. High impact but high effort.
+3. **Cont
