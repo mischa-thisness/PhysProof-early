@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-12T11:36:20.179657",
+  "generated": "2026-04-12T13:39:59.136773",
   "stats": {
-    "total": 106,
-    "total_sorry_tokens": 141,
-    "done": 577,
+    "total": 104,
+    "total_sorry_tokens": 139,
+    "done": 579,
     "vacuous": 0,
-    "ready": 99,
+    "ready": 97,
     "blocked": 0,
     "stuck": 7,
     "in_progress": 0,
@@ -1560,17 +1560,7 @@
         "session 133: - `simply_connected`: rated very-hard, actual mathlib-blocker (no amount of effort suffices)"
       ],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 102,
-          "strategy": "(migrated from legacy notes)",
-          "result": "fail",
-          "reason": "(migrated from legacy notes)",
-          "timestamp": "2026-03-25T00:00:00",
-          "source": "legacy_migration"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -2879,17 +2869,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 110,
-          "strategy": "restructured to match Wightman's convention (adjoint as data). Double adjoint proved via `Dense.eq_of_inner_right`.",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-26T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -4582,17 +4562,7 @@
       "known_elaborator_errors": "session 161: The structural proof of `weighted_stepFun_L2_convergence` reveals a tautology hiding inside the problem statement. The weighted sum `\u2211 \u2016f(val_k) - ste",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": null,
-          "strategy": "Continuous interpolation via stepApprox_congr + cauchySeq_stepApprox_fixed: Modulus of continuity of g_n degrades with n: K_{g_m} ~ m + O(1) > m >= n, so Cauchy threshold exceeds level. Also: at level-m sample points g_m = f by construction, so Pythagorean coefficients identical to original. Fundamental obstacle: sup-norm approximation fails for measurable functions; only L^2(mu_y)-norm approximation works, requiring measure-theoretic DCT pipeline.",
-          "result": "fail",
-          "reason": "Continuous interpolation via stepApprox_congr + cauchySeq_stepApprox_fixed: Modulus of continuity of g_n degrades with n: K_{g_m} ~ m + O(1) > m >= n, so Cauchy threshold exceeds level. Also: at level-m sample points g_m = f by construction, so Pythagorean coefficients identical to original. Fundamental obstacle: sup-norm approximation fails for measurable functions; only L^2(mu_y)-norm approximation works, requiring measure-theoretic DCT pipeline.",
-          "timestamp": "2026-04-08T21:20:42.555881",
-          "source": "legacy_migration"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -4724,17 +4694,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 149,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-04-03T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -7234,17 +7194,7 @@
       "known_elaborator_errors": "session 108: - **Critical discovery**: Session 106 strategy for `ib_resolvent_left_inverse` was CIRCULAR. Correct non-circular approach: step decomposition of h(t); session 108: 1. **`ib_resolvent_left_inverse`** (SpectralTheorem): File restructuring needed \u2014 move theorem past tfc section. Non-circular proof strategy now clear; session 108: The most striking finding was that the session 106 strategy for `ib_resolvent_left_inverse` \u2014 which looked completely sound \u2014 was **circular**. The Sp",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 110,
-          "strategy": "SpectralTheorem, THE GATEWAY",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-26T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -7435,25 +7385,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 129,
-          "strategy": "Blocked by SpectralMeasure sorry.",
-          "result": "fail",
-          "reason": "Blocked by SpectralMeasure sorry.",
-          "timestamp": "2026-04-02T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 150,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-04-03T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -7534,17 +7466,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 80,
-          "strategy": "~400 lines",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "legacy_migration"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -7579,33 +7501,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 79,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 80,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 81,
-          "strategy": "critical path!",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -10373,9 +10269,9 @@
       "name": "theorem scanBody_stateEq",
       "kind": "theorem",
       "decl_name": "scanBody_stateEq",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The single-byte bfRun on scanBody gives the EXACT expected state. Combines three sources: - scanBody_tapeCheck: tape equality at cells {-1, ..., 21} - scanBody_wideTapeCheck: tape = 0 at cells {-601, ",
       "strategy": "",
       "reference": "",
@@ -10383,7 +10279,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": "2026-04-11T12:42:48.893483",
+      "last_attempt": "2026-04-12T13:14:12.766899",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10441,7 +10337,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": "2026-04-11T12:42:48.893498",
+      "last_attempt": "2026-04-12T13:15:04.256888",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10489,9 +10385,9 @@
       "name": "theorem bitmapScanLoop_postState",
       "kind": "theorem",
       "decl_name": "bitmapScanLoop_postState",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The scan loop produces the expected post-state after processing n bytes. By induction on n: each iteration runs scanBody (which produces a determined post-state by scanBody_stateEq), then re-enters th",
       "strategy": "",
       "reference": "",
@@ -10499,7 +10395,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-12T13:34:30.899941",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10514,7 +10410,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 558,
+      "line": 607,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -10543,7 +10439,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 581,
+      "line": 630,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -11135,17 +11031,7 @@
       "known_elaborator_errors": "session 133: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": null,
-          "strategy": "FALSE for invalid-PC case. Deprecated.",
-          "result": "fail",
-          "reason": "FALSE for invalid-PC case. Deprecated.",
-          "timestamp": "2026-04-08T20:52:23.988695",
-          "source": "legacy_migration"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -12529,17 +12415,7 @@
       "known_elaborator_errors": "session 133: - `martin_lof_random_incompressible` backward \u2014 FALSE: MLRandom s is vacuously false for ALL sequences (singletonTest). Forward direction simplified t",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 94,
-          "strategy": "compressibilityTest",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-24T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
@@ -21555,49 +21431,7 @@
         "session 135: 3. **TransferMatrix `transferMatrix_positive`** \u2014 with OS decomposition now proved at kernel level, the remaining gap is L\u00b2(G^N, Haar) Hilbert space s"
       ],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 53,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-17T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 77,
-          "strategy": "(from journal)",
-          "result": "fail",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 80,
-          "strategy": "(from journal)",
-          "result": "fail",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 83,
-          "strategy": "4 strategies analyzed, all blocked: half-exponent fails (composition\u2260pointwise), OS decomposition needs signature change, spectral sqrt needs Mercer's theorem, Perron-Frobenius is wrong notion. Difficulty revised medium\u2192hard.",
-          "result": "fail",
-          "reason": "4 strategies analyzed, all blocked: half-exponent fails (composition\u2260pointwise), OS decomposition needs signature change, spectral sqrt needs Mercer's theorem, Perron-Frobenius is wrong notion. Difficulty revised medium\u2192hard.",
-          "timestamp": "2026-03-21T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 100,
-          "strategy": "Needs L2(G^N,Haar) as Hilbert space + compact operator spectral theory, neither in Mathlib.",
-          "result": "fail",
-          "reason": "Needs L2(G^N,Haar) as Hilbert space + compact operator spectral theory, neither in Mathlib.",
-          "timestamp": "2026-03-25T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -23244,17 +23078,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 154,
-          "strategy": "(from journal)",
-          "result": "fail",
-          "reason": "",
-          "timestamp": "2026-04-04T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -23366,25 +23190,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 48,
-          "strategy": "decomposed: 0 < m proved, 2 spectral sorrys remain",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-17T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 78,
-          "strategy": "(from journal)",
-          "result": "fail",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -24397,17 +24203,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 104,
-          "strategy": "structurally proved with O(n^{1/4}) polynomial bound (modulo 2 helper sorrys: deriv_L2_sq_le ~60 lines, pointwise_sq_le ~80 lines)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-26T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -24483,17 +24279,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 79,
-          "strategy": "(migrated from legacy notes)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "legacy_migration"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -25736,7 +25522,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 742,
+      "line": 741,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -25768,7 +25554,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 774,
+      "line": 773,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -25800,7 +25586,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 815,
+      "line": 814,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -25842,7 +25628,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 867,
+      "line": 866,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -25892,7 +25678,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 900,
+      "line": 899,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -25942,7 +25728,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 933,
+      "line": 932,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -25984,7 +25770,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1006,
+      "line": 1005,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -26026,7 +25812,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1036,
+      "line": 1035,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -26058,7 +25844,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1099,
+      "line": 1098,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -26090,7 +25876,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1148,
+      "line": 1147,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -26122,7 +25908,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1200,
+      "line": 1199,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -26154,7 +25940,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1319,
+      "line": 1318,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -26186,7 +25972,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1372,
+      "line": 1371,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -26661,17 +26447,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": null,
-          "strategy": "Assessed tractability. Hard: requires piecewise-linear approximation + ReLU decomposition infrastructure.: Hard: needs ~200 lines of new infrastructure (piecewise-linear + ReLU decomposition)",
-          "result": "fail",
-          "reason": "Assessed tractability. Hard: requires piecewise-linear approximation + ReLU decomposition infrastructure.: Hard: needs ~200 lines of new infrastructure (piecewise-linear + ReLU decomposition)",
-          "timestamp": "2026-04-11T00:08:56.623745",
-          "source": "legacy_migration"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -26754,20 +26530,11 @@
       "required_mathlib_imports": [
         "session 76: - `spectralGapMatrix_continuous` blocked \u2014 Mathlib has no eigenvalue continuity (Weyl's inequality absent).",
         "session 76: 6. `spectralGapMatrix_continuous` \u2014 blocked by Mathlib (no eigenvalue continuity)",
-        "session 157: - `spectralGapMatrix_continuous`: reclassified medium \u2192 hard (Mathlib-blocked, Weyl perturbation theory)"
+        "session 157: - `spectralGapMatrix_continuous`: reclassified medium \u2192 hard (Mathlib-blocked, Weyl perturbation theory)",
+        "session 165: - **`spectralGapMatrix_continuous`** (NeuralVerification.lean) \u2014 Blocked by Mathlib: no eigenvalue continuity for Hermitian matrices."
       ],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 76,
-          "strategy": "(from journal)",
-          "result": "fail",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -26802,17 +26569,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": null,
-          "strategy": "Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).: Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
-          "result": "fail",
-          "reason": "Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).: Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
-          "timestamp": "2026-04-11T00:08:57.996075",
-          "source": "legacy_migration"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
@@ -27552,25 +27309,7 @@
         "session 111: - `finite_lattice_gap_decidable`: rated easy in sorry-db \u2192 actually hard (5 Mathlib blockers: no computable polynomial ops, no Sturm chains). Was alre"
       ],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 67,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-18T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 98,
-          "strategy": "Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isolation, not in Mathlib. Blocked by `computableEigenvalues`. Documentation enriched. Difficulty recalibrated: easy \u2192 hard.",
-          "result": "fail",
-          "reason": "Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isolation, not in Mathlib. Blocked by `computableEigenvalues`. Documentation enriched. Difficulty recalibrated: easy \u2192 hard.",
-          "timestamp": "2026-03-25T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -37114,6 +36853,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 700
+    "vacuous_count": 0
   }
 }

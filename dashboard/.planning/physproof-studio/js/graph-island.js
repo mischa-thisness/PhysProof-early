@@ -1,9 +1,10 @@
-// graph-island.js -- d3-dag graph rendering engine for PhysProof Studio
-// Implements Sugiyama layout with coordGreedy, progressive disclosure,
-// minimap, tooltips, selection highlighting, and keyboard navigation.
+// graph-island.js -- force-directed graph rendering engine for PhysProof Studio
+// Uses d3-force for layout (handles cycles, large graphs, clusters).
+// Progressive disclosure, minimap, tooltips, selection, keyboard nav.
 // Exports 8 interop functions for wasm-bindgen bridge from Leptos.
 
 import { graphStratify, sugiyama, coordGreedy, decrossTwoLayer, layeringSimplex } from "d3-dag";
+import { forceSimulation, forceLink, forceManyBody, forceCenter, forceCollide, forceX, forceY } from "d3-force";
 import { zoom, zoomIdentity } from "d3-zoom";
 import { select } from "d3-selection";
 import { scaleLinear } from "d3-scale";
@@ -757,124 +758,133 @@ function applyStatusUpdate(data, statusChanges) {
   updateMinimap();
 }
 
-// ===// Full layout with optional animation for structural changes (D-19, C-10)
+// ===// Full layout using d3-force (handles cycles, large graphs, clusters)
 function applyFullLayout(data, isUpdate) {
-  // Build lookup of edges for parentIds
-  var edgesByTarget = {};
+  // Build node index
+  var nodeMap = {};
+  var simNodes = [];
+  for (var j = 0; j < data.nodes.length; j++) {
+    var n = data.nodes[j];
+    // Extract module cluster from file path for grouping
+    var parts = (n.file || "").split("/");
+    var cluster = parts.length > 2 ? parts.slice(0, 3).join("/") : parts[0] || "root";
+    var simNode = {
+      id: n.name,
+      name: n.name,
+      file: n.file,
+      kind: n.kind,
+      status: n.status,
+      dependent_count: n.dependent_count || 0,
+      dependencies: [],
+      type_signature: n.type_signature,
+      difficulty: n.difficulty,
+      tags: n.tags || [],
+      density_bpl: n.density_bpl || null,
+      cluster: cluster,
+    };
+    simNodes.push(simNode);
+    nodeMap[n.name] = simNode;
+  }
+
+  // Build edge list (only edges where both endpoints exist)
+  var simLinks = [];
   if (data.edges) {
     for (var i = 0; i < data.edges.length; i++) {
       var e = data.edges[i];
-      if (!edgesByTarget[e.target]) edgesByTarget[e.target] = [];
-      edgesByTarget[e.target].push(e.source);
+      if (nodeMap[e.source] && nodeMap[e.target]) {
+        simLinks.push({ source: e.source, target: e.target });
+        if (nodeMap[e.target]) {
+          nodeMap[e.target].dependencies = nodeMap[e.target].dependencies || [];
+          nodeMap[e.target].dependencies.push(e.source);
+        }
+      }
     }
   }
 
-  // Prepare node data for d3-dag stratify
-  var nodeMap = {};
-  var stratifyData = [];
-  for (var j = 0; j < data.nodes.length; j++) {
-    var n = data.nodes[j];
-    nodeMap[n.name] = n;
-    n.dependencies = edgesByTarget[n.name] || [];
-    stratifyData.push({
-      id: n.name,
-      parentIds: n.dependencies.filter(function(dep) { return nodeMap[dep] !== undefined || data.nodes.some(function(nd) { return nd.name === dep; }); }),
-      nodeData: n,
-    });
+  // Assign cluster centers for grouped layout
+  var clusters = {};
+  for (var ci = 0; ci < simNodes.length; ci++) {
+    if (!clusters[simNodes[ci].cluster]) clusters[simNodes[ci].cluster] = [];
+    clusters[simNodes[ci].cluster].push(simNodes[ci]);
+  }
+  var clusterKeys = Object.keys(clusters).sort();
+  var clusterCenters = {};
+  var ringRadius = Math.max(300, clusterKeys.length * 40);
+  for (var ki = 0; ki < clusterKeys.length; ki++) {
+    var angle = (2 * Math.PI * ki) / clusterKeys.length - Math.PI / 2;
+    clusterCenters[clusterKeys[ki]] = {
+      x: ringRadius * Math.cos(angle),
+      y: ringRadius * Math.sin(angle),
+    };
   }
 
-  // Filter parentIds to only existing nodes (DAG requires all referenced nodes exist)
-  var nodeNames = new Set(data.nodes.map(function(n) { return n.name; }));
-  for (var k = 0; k < stratifyData.length; k++) {
-    stratifyData[k].parentIds = stratifyData[k].parentIds.filter(function(pid) {
-      return nodeNames.has(pid);
-    });
+  // Run force simulation synchronously (tick to completion)
+  var sim = forceSimulation(simNodes)
+    .force("link", forceLink(simLinks).id(function(d) { return d.id; }).distance(30).strength(0.3))
+    .force("charge", forceManyBody().strength(-15).distanceMax(200))
+    .force("center", forceCenter(0, 0))
+    .force("collide", forceCollide(8))
+    .force("clusterX", forceX(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].x : 0; }).strength(0.3))
+    .force("clusterY", forceY(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].y : 0; }).strength(0.3))
+    .stop();
+
+  // Run 120 ticks synchronously
+  for (var t = 0; t < 120; t++) sim.tick();
+
+  // Compute bounds
+  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (var bi = 0; bi < simNodes.length; bi++) {
+    if (simNodes[bi].x < minX) minX = simNodes[bi].x;
+    if (simNodes[bi].y < minY) minY = simNodes[bi].y;
+    if (simNodes[bi].x > maxX) maxX = simNodes[bi].x;
+    if (simNodes[bi].y > maxY) maxY = simNodes[bi].y;
   }
+  // Shift to positive coordinates with padding
+  var padX = -minX + 50;
+  var padY = -minY + 50;
 
-  // Build DAG using graphStratify
-  var dagBuilder = graphStratify()
-    .id(function(d) { return d.id; })
-    .parentIds(function(d) { return d.parentIds; });
+  state.nodesData = simNodes.map(function(sn) {
+    return {
+      name: sn.name,
+      file: sn.file,
+      kind: sn.kind,
+      status: sn.status,
+      dependent_count: sn.dependent_count,
+      dependencies: sn.dependencies,
+      type_signature: sn.type_signature,
+      difficulty: sn.difficulty,
+      tags: sn.tags,
+      density_bpl: sn.density_bpl,
+      x: sn.x + padX,
+      y: sn.y + padY,
+    };
+  });
 
-  try {
-    state.dag = dagBuilder(stratifyData);
-  } catch (e) {
-    // If stratify fails (e.g., cycles), fall back to rendering without layout
-    console.warn("d3-dag stratify failed:", e.message);
-    renderFallback(data);
-    return;
+  // Build edge data with straight-line points
+  var finalNodeMap = {};
+  for (var fi = 0; fi < state.nodesData.length; fi++) {
+    finalNodeMap[state.nodesData[fi].name] = state.nodesData[fi];
   }
-
-  // Configure Sugiyama layout with FAST coordinate assignment
-  // CRITICAL: coordGreedy() not coordQuad() -- 300x faster for 500+ nodes (T-03-05)
-  var layout = sugiyama()
-    .layering(layeringSimplex())
-    .decross(decrossTwoLayer())
-    .coord(coordGreedy())
-    .nodeSize(function() { return [60, 40]; })
-    .gap([20, 30]);
-
-  var result;
-  try {
-    result = layout(state.dag);
-  } catch (e) {
-    console.warn("d3-dag sugiyama layout failed:", e.message);
-    renderFallback(data);
-    return;
-  }
-
-  // Save old positions for animation (only for structural updates)
-  var oldPositions = {};
-  if (isUpdate) {
-    for (var m = 0; m < state.nodesData.length; m++) {
-      var oldN = state.nodesData[m];
-      oldPositions[oldN.name] = { x: oldN.x, y: oldN.y };
-    }
-  }
-
-  state.layoutWidth = result.width;
-  state.layoutHeight = result.height;
-
-  // Track which nodes are new (for fade-in animation)
-  var oldNameSet = new Set(state.nodesData.map(function(nd) { return nd.name; }));
-
-  // Collect positioned node data
-  state.nodesData = [];
-  for (var dagNode of state.dag.nodes()) {
-    var originalData = dagNode.data.nodeData;
-    state.nodesData.push({
-      name: originalData.name,
-      file: originalData.file,
-      kind: originalData.kind,
-      status: originalData.status,
-      dependent_count: originalData.dependent_count || 0,
-      dependencies: originalData.dependencies || [],
-      type_signature: originalData.type_signature,
-      difficulty: originalData.difficulty,
-      tags: originalData.tags || [],
-      density_bpl: originalData.density_bpl || null,
-      x: dagNode.x,
-      y: dagNode.y,
-      isNew: isUpdate && !oldNameSet.has(originalData.name),
-    });
-  }
-
-  // Collect edge data with control points
   state.edgesData = [];
-  for (var dagLink of state.dag.links()) {
-    state.edgesData.push({
-      source: dagLink.source.data.nodeData.name,
-      target: dagLink.target.data.nodeData.name,
-      points: dagLink.points,
-    });
+  for (var ei = 0; ei < simLinks.length; ei++) {
+    var srcId = typeof simLinks[ei].source === "object" ? simLinks[ei].source.id : simLinks[ei].source;
+    var tgtId = typeof simLinks[ei].target === "object" ? simLinks[ei].target.id : simLinks[ei].target;
+    var src = finalNodeMap[srcId];
+    var tgt = finalNodeMap[tgtId];
+    if (src && tgt) {
+      state.edgesData.push({
+        source: srcId,
+        target: tgtId,
+        points: [[src.x, src.y], [tgt.x, tgt.y]],
+      });
+    }
   }
 
-  if (isUpdate) {
-    renderGraphAnimated(oldPositions);
-  } else {
-    renderGraph();
-    fitToView();
-  }
+  state.layoutWidth = (maxX - minX) + 100;
+  state.layoutHeight = (maxY - minY) + 100;
+
+  renderGraph();
+  fitToView();
   updateMinimap();
 }
 

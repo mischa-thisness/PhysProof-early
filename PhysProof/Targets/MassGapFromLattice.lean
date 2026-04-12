@@ -692,8 +692,7 @@ theorem transferMatrix_memLp {G : Type*}
     -- Step 6: ψ ∈ L² on finite measure → ψ ∈ L¹ (integrable)
     have hψ_int : MeasureTheory.Integrable ψ.toFun (spatialHaarMeasure G N) :=
       (MeasureTheory.Lp.memLp
-        (show MeasureTheory.Lp ℂ 2 (spatialHaarMeasure G N) from ψ)).integrable
-        (show (1 : ℝ≥0∞) ≤ 2 by norm_num)
+        (show MeasureTheory.Lp ℂ 2 (spatialHaarMeasure G N) from ψ)).integrable one_le_two
     -- Step 7: Inner integral norm bound: ‖∫V K(U,U',V)‖ ≤ Kbound * μ_temp(univ)
     set Ckernel := Kbound * (MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
       (MeasureTheory.Measure.haar : MeasureTheory.Measure G))).real Set.univ with hCkernel_def
@@ -715,7 +714,7 @@ theorem transferMatrix_memLp {G : Type*}
             · exact Filter.Eventually.of_forall fun _ => norm_nonneg _
             · exact MeasureTheory.integrable_const _
             · exact Filter.Eventually.of_forall fun V => hkernel_le U U' V
-        _ = Ckernel := by rw [MeasureTheory.integral_const, smul_eq_mul]
+        _ = Ckernel := by rw [MeasureTheory.integral_const, smul_eq_mul, mul_comm]
     -- Step 8: Overall pointwise bound: ‖(Tψ)(U)‖ ≤ Ckernel * ∫ ‖ψ‖
     -- The bound is independent of U, so ∀ᵐ = ∀ via Eventually.of_forall.
     refine ⟨Ckernel * (∫ U', ‖ψ.toFun U'‖ ∂(spatialHaarMeasure G N)),
@@ -729,7 +728,7 @@ theorem transferMatrix_memLp {G : Type*}
         le_trans (norm_mul_le _ _)
           (mul_le_mul_of_nonneg_right (hinner_le U U') (norm_nonneg _))))
     -- ∫ Ckernel * ‖ψ(U')‖ = Ckernel * ∫ ‖ψ(U')‖
-    exact le_of_eq (MeasureTheory.integral_mul_left _ _)
+    exact le_of_eq (MeasureTheory.integral_const_mul _ _)
   obtain ⟨C, hC⟩ := hbound
   exact MeasureTheory.MemLp.of_bound hmeas C hC
 

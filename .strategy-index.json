@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T11:59:17.881980",
+  "generated": "2026-04-12T13:39:59.484554",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -8571,13 +8571,6 @@
       "difficulty": "trivial"
     },
     {
-      "sorry": "adjointFieldMap_exists",
-      "module": "Analysis/Distribution/OperatorValuedDistribution",
-      "session": 110,
-      "strategy": "restructured to match Wightman's convention (adjoint as data). Double adjoint proved via `Dense.eq_of_inner_right`.",
-      "difficulty": "hard"
-    },
-    {
       "sorry": "ofFunction_integrable",
       "module": "Analysis/Distribution/TemperedDistribution",
       "session": 49,
@@ -8935,31 +8928,10 @@
       "difficulty": "unknown"
     },
     {
-      "sorry": "ib_resolvent_left_inverse",
-      "module": "Analysis/UnboundedOperator/SpectralTheorem",
-      "session": 110,
-      "strategy": "SpectralTheorem, THE GATEWAY",
-      "difficulty": "hard"
-    },
-    {
       "sorry": "spectralMeasure_unique",
       "module": "Analysis/UnboundedOperator/SpectralTheorem",
       "session": 153,
       "strategy": "structure extensionality",
-      "difficulty": "hard"
-    },
-    {
-      "sorry": "tendsto_product_tfc",
-      "module": "Analysis/UnboundedOperator/SpectralTheorem",
-      "session": 80,
-      "strategy": "~400 lines",
-      "difficulty": "hard"
-    },
-    {
-      "sorry": "functionalCalculus_comp",
-      "module": "Analysis/UnboundedOperator/SpectralTheorem",
-      "session": 81,
-      "strategy": "critical path!",
       "difficulty": "hard"
     },
     {
@@ -9374,13 +9346,6 @@
       "session": 98,
       "strategy": "definition filled. `edgeFinset.prod` of `Sym2.lift`'d bondDim. Key: `Classical.decRel` for DecidableRel instance needed by edgeFinset.",
       "difficulty": "easy"
-    },
-    {
-      "sorry": "martin_lof_random_incompressible",
-      "module": "Foundations/Probability/MartinLofRandomness",
-      "session": 94,
-      "strategy": "compressibilityTest",
-      "difficulty": "medium"
     },
     {
       "sorry": "vonNeumannEntropy",
@@ -9971,13 +9936,6 @@
       "difficulty": "medium"
     },
     {
-      "sorry": "freeScalarField_massGap",
-      "module": "Physics/QFT/FreeField/ScalarField",
-      "session": 48,
-      "strategy": "decomposed: 0 < m proved, 2 spectral sorrys remain",
-      "difficulty": "medium"
-    },
-    {
       "sorry": "freeScalarField_twoPoint",
       "module": "Physics/QFT/FreeField/ScalarField",
       "session": 109,
@@ -10053,13 +10011,6 @@
       "session": 110,
       "strategy": "HarmonicOscillator",
       "difficulty": "medium"
-    },
-    {
-      "sorry": "hermiteFunction_pointwise_bound",
-      "module": "Physics/Quantum/HarmonicOscillator",
-      "session": 104,
-      "strategy": "structurally proved with O(n^{1/4}) polynomial bound (modulo 2 helper sorrys: deriv_L2_sq_le ~60 lines, pointwise_sq_le ~80 lines)",
-      "difficulty": "hard"
     },
     {
       "sorry": "summable_sqrt_rpow_div_sqrt_factorial",
@@ -10288,20 +10239,6 @@
       "difficulty": "hard"
     },
     {
-      "sorry": "weighted_stepFun_L2_convergence",
-      "module": "Analysis/UnboundedOperator/PVMIntegration",
-      "session": null,
-      "strategy": "Continuous interpolation via stepApprox_congr + cauchySeq_stepApprox_fixed: Modulus of continuity of g_n degrades with n: K_{g_m} ~ m + O(1) > m >= n, so Cauchy threshold exceeds level. Also: at level",
-      "difficulty": "hard"
-    },
-    {
-      "sorry": "norm_integralBounded_le",
-      "module": "Analysis/UnboundedOperator/SpectralTheorem",
-      "session": 129,
-      "strategy": "Blocked by SpectralMeasure sorry.",
-      "difficulty": "medium"
-    },
-    {
       "sorry": "scan_loop_full_invariance",
       "module": "Foundations/ItFromBit/GapCorrectnessComputation",
       "session": 130,
@@ -10309,53 +10246,11 @@
       "difficulty": "unknown"
     },
     {
-      "sorry": "haltSimulation",
-      "module": "Foundations/ItFromBit/TuringComplete",
-      "session": null,
-      "strategy": "FALSE for invalid-PC case. Deprecated.",
-      "difficulty": "hard"
-    },
-    {
-      "sorry": "transferMatrix_positive",
-      "module": "Physics/QFT/Constructive/TransferMatrix",
-      "session": 83,
-      "strategy": "4 strategies analyzed, all blocked: half-exponent fails (composition\u2260pointwise), OS decomposition needs signature change, spectral sqrt needs Mercer's theorem, Perron-Frobenius is wrong notion. Diffic",
-      "difficulty": "medium"
-    },
-    {
-      "sorry": "transferMatrix_positive",
-      "module": "Physics/QFT/Constructive/TransferMatrix",
-      "session": 100,
-      "strategy": "Needs L2(G^N,Haar) as Hilbert space + compact operator spectral theory, neither in Mathlib.",
-      "difficulty": "medium"
-    },
-    {
       "sorry": "massShellRestriction",
       "module": "Physics/QFT/FreeField/ScalarField",
       "session": 48,
       "strategy": "(needs 4D Fourier transform infrastructure)",
       "difficulty": "easy"
-    },
-    {
-      "sorry": "universal_approximation_scalar",
-      "module": "Targets/NeuralVerification",
-      "session": null,
-      "strategy": "Assessed tractability. Hard: requires piecewise-linear approximation + ReLU decomposition infrastructure.: Hard: needs ~200 lines of new infrastructure (piecewise-linear + ReLU decomposition)",
-      "difficulty": "hard"
-    },
-    {
-      "sorry": "neural_extends_bf_gap_detection",
-      "module": "Targets/NeuralVerification",
-      "session": null,
-      "strategy": "Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).: Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
-      "difficulty": "hard"
-    },
-    {
-      "sorry": "finite_lattice_gap_decidable",
-      "module": "Targets/SpectralGapUndecidability",
-      "session": 98,
-      "strategy": "Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isolation, not in Mathlib. Blocked by `computableEigenvalues`. Documentation enriched. Difficulty",
-      "difficulty": "hard"
     }
   ],
   "activity_strategies": [
@@ -10378,14 +10273,54 @@
       "type": "discovery",
       "context": "norm_integralBounded_le",
       "description": "TRANSITIVE SORRY confirmed. The hconv sorry is the SAME root cause as integralBounded's definition: missing Measurable f parameter. Proof body is structurally complete \u2014 all 4 steps after sorry verified by build. Resolution: add hf_meas to integralBounded signature, propagate to call sites. Both sor"
+    },
+    {
+      "type": "strategy",
+      "context": "SESSION_188",
+      "description": "strategy: fix build errors first (GapCorrectnessStructure linter rejection), then SpectralTheorem chain \u2014 3 targets all unblock 4 downstream, highest leverage in the project"
+    },
+    {
+      "type": "strategy",
+      "context": "pushforward_stepApprox_unfold",
+      "description": "selected: top-ranked target, unblocks 4 downstream sorrys. Briefing says RHS is literally sorry \u2014 investigating what the statement actually requires"
+    },
+    {
+      "type": "discovery",
+      "context": "pushforward_stepApprox_unfold",
+      "description": "PLACEHOLDER: RHS is literally sorry (type-level). Audit note says 'not useful in current form'. Also pushforward_integralBounded_eq is marked FALSE (session 095, 097). Both unblock-4 rankings are misleading \u2014 skipping both."
+    },
+    {
+      "type": "strategy",
+      "context": "norm_integralBounded_le",
+      "description": "pivoting to rank-2 target: medium difficulty, structurally complete from session 150, unblocks 4. Reading SpectralTheorem.lean around line 2299."
+    },
+    {
+      "type": "strategy",
+      "context": "scanBody_stateEq",
+      "description": "investigating: proof is commented out (sorry /- ... -/) \u2014 full proof structure exists but broke in Lean 4.30 regression. Checking if helpers still exist and if the proof can be restored."
+    },
+    {
+      "type": "strategy",
+      "context": "SESSION_188",
+      "description": "scanning for next targets. 3 sorrys in GapCorrectnessStructure files: bitmap_nonzero_tail_eq_canonical (circular), generalized_pair_verified, suffix_independence_verified. Checking the Native file targets."
+    },
+    {
+      "type": "strategy",
+      "context": "SESSION_188",
+      "description": "searching medium-difficulty targets near sorry-free files. Checking freeScalarField_massGap (medium, B1, 2 attempts) and transferMatrix_positive (medium, B2, 5 attempts)."
+    },
+    {
+      "type": "strategy",
+      "context": "transferMatrix_eigenvalues",
+      "description": "found 2 potential quick wins in MassGapFromLattice.lean: transferMatrix_eigenvalues_bddAbove (trivial, 2-3 lines) and transferMatrix_eigenvalue_le_one (easy, ~10 lines). Investigating."
     }
   ],
   "stats": {
     "curated": 5,
     "journal_insights": 1145,
-    "successful_attempts": 263,
-    "failed_attempts": 11,
-    "activity_events": 4
+    "successful_attempts": 256,
+    "failed_attempts": 3,
+    "activity_events": 12
   },
   "by_module": {
     "Analysis/UnboundedOperator": {
@@ -10606,24 +10541,9 @@
           "session": 129
         },
         {
-          "sorry": "ib_resolvent_left_inverse",
-          "strategy": "SpectralTheorem, THE GATEWAY",
-          "session": 110
-        },
-        {
           "sorry": "spectralMeasure_unique",
           "strategy": "structure extensionality",
           "session": 153
-        },
-        {
-          "sorry": "tendsto_product_tfc",
-          "strategy": "~400 lines",
-          "session": 80
-        },
-        {
-          "sorry": "functionalCalculus_comp",
-          "strategy": "critical path!",
-          "session": 81
         },
         {
           "sorry": "closed_bijective_boundedInverse",
@@ -10661,18 +10581,7 @@
           "session": 94
         }
       ],
-      "failures": [
-        {
-          "sorry": "weighted_stepFun_L2_convergence",
-          "strategy": "Continuous interpolation via stepApprox_congr + cauchySeq_stepApprox_fixed: Modu",
-          "session": null
-        },
-        {
-          "sorry": "norm_integralBounded_le",
-          "strategy": "Blocked by SpectralMeasure sorry.",
-          "session": 129
-        }
-      ],
+      "failures": [],
       "patterns": [
         "monotone_bounded_cauchy",
         "sorry_proof_irrelevance",
@@ -10838,11 +10747,6 @@
           "sorry": "scan_loop_full_invariance",
           "strategy": "Blocked by above bug.",
           "session": 130
-        },
-        {
-          "sorry": "haltSimulation",
-          "strategy": "FALSE for invalid-PC case. Deprecated.",
-          "session": null
         }
       ],
       "patterns": [
@@ -10958,11 +10862,6 @@
     },
     "Analysis/Distribution": {
       "successes": [
-        {
-          "sorry": "adjointFieldMap_exists",
-          "strategy": "restructured to match Wightman's convention (adjoint as data). Double adjoint pr",
-          "session": 110
-        },
         {
           "sorry": "ofFunction_integrable",
           "strategy": "**PROVED!** Schwartz \u00d7 polynomially-bounded is integrable.",
@@ -11166,17 +11065,6 @@
           "sorry": "TensorNetwork.totalBondDim",
           "strategy": "definition filled. `edgeFinset.prod` of `Sym2.lift`'d bondDim. Key: `Classical.d",
           "session": 98
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Foundations/Probability": {
-      "successes": [
-        {
-          "sorry": "martin_lof_random_incompressible",
-          "strategy": "compressibilityTest",
-          "session": 94
         }
       ],
       "failures": [],
@@ -11647,11 +11535,6 @@
           "session": 108
         },
         {
-          "sorry": "freeScalarField_massGap",
-          "strategy": "decomposed: 0 < m proved, 2 spectral sorrys remain",
-          "session": 48
-        },
-        {
           "sorry": "freeScalarField_twoPoint",
           "strategy": "124 lines. W\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{L\u00b2(d\u03a9_m)}. **CONVENTION FIX**: segalFieldFn had st",
           "session": 109
@@ -11668,16 +11551,6 @@
         }
       ],
       "failures": [
-        {
-          "sorry": "transferMatrix_positive",
-          "strategy": "4 strategies analyzed, all blocked: half-exponent fails (composition\u2260pointwise),",
-          "session": 83
-        },
-        {
-          "sorry": "transferMatrix_positive",
-          "strategy": "Needs L2(G^N,Haar) as Hilbert space + compact operator spectral theory, neither ",
-          "session": 100
-        },
         {
           "sorry": "massShellRestriction",
           "strategy": "(needs 4D Fourier transform infrastructure)",
@@ -11727,11 +11600,6 @@
           "sorry": "hermiteFunction_deriv_L2_sq",
           "strategy": "HarmonicOscillator",
           "session": 110
-        },
-        {
-          "sorry": "hermiteFunction_pointwise_bound",
-          "strategy": "structurally proved with O(n^{1/4}) polynomial bound (modulo 2 helper sorrys: de",
-          "session": 104
         },
         {
           "sorry": "summable_sqrt_rpow_div_sqrt_factorial",
@@ -11894,18 +11762,7 @@
           "session": 76
         }
       ],
-      "failures": [
-        {
-          "sorry": "universal_approximation_scalar",
-          "strategy": "Assessed tractability. Hard: requires piecewise-linear approximation + ReLU deco",
-          "session": null
-        },
-        {
-          "sorry": "neural_extends_bf_gap_detection",
-          "strategy": "Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_app",
-          "session": null
-        }
-      ],
+      "failures": [],
       "patterns": []
     },
     "Targets/SpectralGapHierarchy": {
@@ -11932,13 +11789,7 @@
           "session": 69
         }
       ],
-      "failures": [
-        {
-          "sorry": "finite_lattice_gap_decidable",
-          "strategy": "Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for ra",
-          "session": 98
-        }
-      ],
+      "failures": [],
       "patterns": []
     },
     "Validation/GUTTest": {
