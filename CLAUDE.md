@@ -166,7 +166,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-12T16:24:31-06:00 -->
+<!-- Last updated: 2026-04-12T17:01:37-06:00 -->
 
 ## Current Project State
 
@@ -196,9 +196,8 @@ Build completed successfully.
 - `singleStepSimulation` — session 153
 
 ### Sessions Completed
-       188 sessions
+       189 sessions
 
 ### Next Priority
-1. **Prove `bitmap_nonzero_tail_eq_canonical`** — strategy documented, ~120 lines. Needs stronger `bitmapScanLoop_postState` (full state equality) + phase decomposition + agreeModInput. This unblocks `bitmap_nonzero_any_tail` -> `scan_loop_full_invariance` -> `bitmap_any_nonzero_tail_eq`.
-2. **Architectural refactor: add `Measurable f` to `integralBounded`** — unblocks ~10 transitive sorrys in SpectralTheorem + PVMIntegration. 108 call sites across 3 files. High impact but high effort.
-3. **Cont
+1. **Prove `bitmap_nonzero_tail_eq_canonical`** — assembly proof connecting proved infrastructure. Two approaches: (a) write `scanBody_general` that works for arbitrary cell 0-7 backgrounds (~50 lines, by tracing 5-instruction execution), or (b) use `allPositions_single1_verified` + algebraic argument that any nonzero tail reduces to a single-1 tail.
+2. **Explore other hard sorrys** — all remaining 104 sorrys are hard/very-hard/blocked. Consider the `integralBounded` Measurable f refactor (108 c

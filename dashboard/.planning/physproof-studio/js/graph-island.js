@@ -847,18 +847,26 @@ function applyFullLayout(data, isUpdate) {
     };
   }
 
-  // Run force simulation synchronously (tick to completion)
+  // Pre-compute collision radii (avoid per-tick function calls)
+  var collideRadii = new Float64Array(simNodes.length);
+  for (var ri = 0; ri < simNodes.length; ri++) {
+    collideRadii[ri] = getNodeSize(simNodes[ri].dependent_count) / 2 + 35;
+    simNodes[ri]._collideR = collideRadii[ri];
+  }
+
+  // Force simulation: distanceMax caps the O(n^2) charge to nearby nodes only.
+  // alphaDecay 0.03 converges in ~100 ticks. Single collision iteration.
   var sim = forceSimulation(simNodes)
     .force("link", forceLink(simLinks).id(function(d) { return d.id; }).distance(120).strength(0.1))
-    .force("charge", forceManyBody().strength(-400))
+    .force("charge", forceManyBody().strength(-400).distanceMax(400))
     .force("center", forceCenter(0, 0))
-    .force("collide", forceCollide(function(d) { return getNodeSize(d.dependent_count) / 2 + 35; }).iterations(3))
+    .force("collide", forceCollide(function(d) { return d._collideR || 25; }))
     .force("clusterX", forceX(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].x : 0; }).strength(0.04))
     .force("clusterY", forceY(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].y : 0; }).strength(0.04))
+    .alphaDecay(0.03)
     .stop();
 
-  // Run 300 ticks synchronously
-  for (var t = 0; t < 300; t++) sim.tick();
+  for (var t = 0; t < 120; t++) sim.tick();
 
   // Compute bounds
   var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -868,7 +876,6 @@ function applyFullLayout(data, isUpdate) {
     if (simNodes[bi].x > maxX) maxX = simNodes[bi].x;
     if (simNodes[bi].y > maxY) maxY = simNodes[bi].y;
   }
-  // Shift to positive coordinates with padding
   var padX = -minX + 50;
   var padY = -minY + 50;
 

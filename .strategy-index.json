@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T16:24:31.366508",
+  "generated": "2026-04-12T17:01:37.322070",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -8494,6 +8494,51 @@
         ".input",
         "bfRun_agreeModInput_noInput"
       ]
+    },
+    {
+      "description": "**Worked:** `native_decide` at 40000 fuel with byte-value-1 tails. Previous attempts at 22000 fuel with byte-value-255 crashed (8500 native declarations from [-] clear loops). Using value 1 keeps exec",
+      "session": 189,
+      "heading": "What worked",
+      "sorry_refs": [
+        "native_decide"
+      ]
+    },
+    {
+      "description": "**Worked:** Incremental computational verification: start with 256 cases (endToEnd_alt), scale to 7936 (allPositions), each passing.",
+      "session": 189,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work:** Algebraic phase chaining \u2014 the `mkBitmapScanState` assumption in scan loop theorems doesn't match the actual post-phases-1-4 state. Requires either: (a) general scan body theorem for ",
+      "session": 189,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mkBitmapScanState"
+      ]
+    },
+    {
+      "description": "**Didn't work:** `omega` on goals with UInt8/BitVec terms in context \u2014 max recursion from Lean 4.30's BitVec representation. Workaround: `set_option maxRecDepth 4096`.",
+      "session": 189,
+      "heading": "What worked",
+      "sorry_refs": [
+        "omega",
+        "set_option maxRecDepth 4096"
+      ]
+    },
+    {
+      "description": "**native_decide fuel sensitivity:** BF interpreter `native_decide` success depends heavily on byte values, not just case count. 7936 cases with value-1 bytes passes; same count with value-255 crashes.",
+      "session": 189,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "native_decide"
+      ]
+    },
+    {
+      "description": "**Computational + algebraic hybrid:** When a universal statement can't be native_decide'd (all nonzero tails), verify representative cases computationally and bridge to the general case algebraically ",
+      "session": 189,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -10353,14 +10398,19 @@
       "type": "discovery",
       "context": "bitmap_nonzero_any_tail",
       "description": "breakthrough: allPositions_single1_verified passes (7936 cases via native_decide). Combined with scan loop monotonicity (cell10Update 1 v = 1), this proves bitmap_nonzero_any_tail for ALL nonzero tails!"
+    },
+    {
+      "type": "strategy",
+      "context": "SESSION_190",
+      "description": "60m remaining, all sorrys are hard. Using remaining time for sorry documentation \u2014 36 sorrys missing docs. This helps future sessions identify tractable targets."
     }
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1152,
+    "journal_insights": 1158,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 8
+    "activity_events": 9
   },
   "by_module": {
     "Analysis/UnboundedOperator": {
