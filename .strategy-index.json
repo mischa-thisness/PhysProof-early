@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T13:49:17.804127",
+  "generated": "2026-04-12T13:55:11.663532",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10256,26 +10256,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "scanBody_stateEq",
-      "description": "All field proofs complete (tape, pointer, inputBuf, outputBuf). Blocked on BFState.eq_of_all_eq unification after subst in Lean 4.30. Goal type changes after subst eliminates Option.some \u2014 need to debug exact shape and manually apply eq_of_all_eq."
-    },
-    {
-      "type": "strategy",
-      "context": "norm_integralBounded_le",
-      "description": "Structurally complete since session 150. Only sorry: stepApprox convergence (transitive, same as integralBounded def). Proof chains: integralBounded \u2192 pvmIntegralOp \u2192 pvmIntegralMap \u2192 norm bound. Need to verify the sorry is truly irreducible from this file."
-    },
-    {
-      "type": "strategy",
-      "context": "transferMatrix_memLp",
-      "description": "Kernel bound proved (exp(-\u03b2*S) \u2264 exp(|\u03b2|*Sbound)). Missing: AEStronglyMeasurable of the V-integral. Path: SecondCountableTopology G \u2192 Pi.borelSpace \u2192 Continuous.stronglyMeasurable \u2192 integral_prod_right'. Many Mathlib API steps."
-    },
-    {
-      "type": "discovery",
-      "context": "norm_integralBounded_le",
-      "description": "TRANSITIVE SORRY confirmed. The hconv sorry is the SAME root cause as integralBounded's definition: missing Measurable f parameter. Proof body is structurally complete \u2014 all 4 steps after sorry verified by build. Resolution: add hf_meas to integralBounded signature, propagate to call sites. Both sor"
-    },
-    {
-      "type": "strategy",
       "context": "SESSION_188",
       "description": "strategy: fix build errors first (GapCorrectnessStructure linter rejection), then SpectralTheorem chain \u2014 3 targets all unblock 4 downstream, highest leverage in the project"
     },
@@ -10330,7 +10310,7 @@
     "journal_insights": 1145,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 14
+    "activity_events": 10
   },
   "by_module": {
     "Analysis/UnboundedOperator": {
