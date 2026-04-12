@@ -136,6 +136,8 @@ Explicitly excluded. Documented to prevent scope creep.
 
 Which phases cover which requirements. Updated during roadmap creation.
 
+### v1.0 Requirements
+
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | EDIT-01 | Phase 5 | Pending |
@@ -174,11 +176,29 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFRA-04 | Phase 1 | Pending |
 | INFRA-05 | Phase 9 | Pending |
 
+### v1.1 Requirements
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| WASM-01 | Phase 10 | Pending |
+| WASM-02 | Phase 10 | Pending |
+| OBS-01 | Phase 11 | Pending |
+| OBS-02 | Phase 11 | Pending |
+| OBS-03 | Phase 11 | Pending |
+| OBS-04 | Phase 11 | Pending |
+| DATA-01 | Phase 11 | Pending |
+| DATA-02 | Phase 11 | Pending |
+| DATA-03 | Phase 11 | Pending |
+| DEPLOY-01 | Phase 13 | Pending |
+| DEPLOY-02 | Phase 13 | Pending |
+| DEPLOY-03 | Phase 13 | Pending |
+| DEPLOY-04 | Phase 13 | Pending |
+
 **Coverage:**
-- v1 requirements: 35 total
-- Mapped to phases: 35
+- v1 requirements: 35 total, mapped to Phases 1-9
+- v1.1 requirements: 13 total, mapped to Phases 10-13
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-07*
-*Last updated: 2026-04-07 after roadmap creation*
+*Last updated: 2026-04-11 after v1.1 roadmap creation*

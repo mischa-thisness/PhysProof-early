@@ -7,7 +7,7 @@ stopped_at: null
 last_updated: "2026-04-11"
 last_activity: 2026-04-11
 progress:
-  total_phases: 0
+  total_phases: 4
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -18,17 +18,17 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-04-07)
+See: .planning/PROJECT.md (updated 2026-04-11)
 
 **Core value:** Physics researchers can see every theorem's full story -- dependencies, attempts, blockers, experimental data, AI activity -- in a single live observatory, then act on it with an embedded editor and AI agent.
-**Current focus:** Phase 02 complete — next: Phase 9 (Deployment & Any-Repo Support)
+**Current focus:** v1.1 Studio Live -- Phase 10 (WASM Compilation Fix)
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: --
-Status: Defining requirements
-Last activity: 2026-04-11 -- Milestone v1.1 started
+Phase: 10 of 13 (WASM Compilation Fix)
+Plan: -- (not yet planned)
+Status: Ready to plan
+Last activity: 2026-04-11 -- Roadmap created for v1.1
 
 Progress: [..........] 0%
 
@@ -36,26 +36,19 @@ Progress: [..........] 0%
 
 **Velocity:**
 
-- Total plans completed: 31
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 38 (v1.0)
+- Average duration: ~12min (Phase 08 measured)
+- Total execution time: ~7.6 hours (v1.0)
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 4 | - | - |
-| 03 | 4 | - | - |
-| 04 | 3 | - | - |
-| 05 | 4 | - | - |
-| 06 | 4 | - | - |
-| 07 | 4 | - | - |
-| 08 | 4 | ~46min | ~12min |
-| 09 | 4 | - | - |
+| 01-09 (v1.0) | 38 | ~7.6h | ~12min |
 
 **Recent Trend:**
 
-- Phase 08: 4 plans in 3 waves, ~46min total execution
+- v1.0 shipped in 9 phases, 38 plans
 - Trend: stable
 
 *Updated after each plan completion*
@@ -67,10 +60,10 @@ Progress: [..........] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- [Roadmap]: Architecture pivot confirmed -- Agent OS is agent sandbox only, not app platform. 3-service Docker Compose (Axum + Lean4 + Agent OS).
-- [Roadmap]: Phases 2, 3, 5 can run in parallel after Phase 1 (independent dependencies).
-- [Roadmap]: Lean4 editor (Phase 5) isolated as own phase due to highest-risk Monaco/LSP integration.
-- [Phase 08]: Self-contained vitest tests with inline implementations for Phase 8 rendering contracts, mirroring source module logic without browser dependencies
+- [v1.1 Research]: Pure static SPA with pre-baked JSON -- no server-side compute on Cloudflare
+- [v1.1 Research]: Send/Sync fix via Action::new_unsync() and LocalResource::new() -- not upstream Leptos patch
+- [v1.1 Research]: Distinct Worker name (physproof-studio) to avoid overwriting physproof-dash
+- [v1.1 Research]: Exclude editor-island.bundle.js (13.8 MB) from observatory build
 
 ### Pending Todos
 
@@ -78,12 +71,12 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Research]: Leptos-Monaco JS interop has zero production precedent -- budget extra time in Phase 5
-- [Research]: Agent OS v0.1.1 documentation is sparse -- empirical validation needed in Phase 1
-- [Research]: Lean4 LSP memory leaks (14-18GB) require watchdog process in Docker
+- [Phase 10]: WASM Send/Sync scope is uncertain -- may touch 5 components or 50. Compile first, count errors, then plan.
+- [Phase 11]: Observatory feature flag interaction with Cargo features needs validation
+- [Phase 12]: wasm-bindgen-cli version must exactly match wasm-bindgen crate version in Cargo.lock
 
 ## Session Continuity
 
-Last session: 2026-04-11T03:35:02.291Z
-Stopped at: Completed 08-04-PLAN.md (Task 1 automated tests; Task 2 human verification pending)
+Last session: 2026-04-11
+Stopped at: Roadmap created for v1.1 milestone (4 phases, 13 requirements mapped)
 Resume file: None

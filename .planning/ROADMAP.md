@@ -1,28 +1,24 @@
 # Roadmap: PhysProof Studio
 
-## Overview
+## Milestones
 
-PhysProof Studio delivers a live observatory for formal physics proofs in 9 phases, ordered by dependency and risk. Foundation and data parsing come first (Phase 1), enabling the proof dashboard (Phase 2) and dependency graph (Phases 3-4) without touching the highest-risk component. The Lean4 editor (Phases 5-6) is isolated to contain Monaco/LSP integration risk. The AI agent (Phase 7) lands only after both the data layer and editor are working. Physics-specific features (Phase 8) and deployment hardening (Phase 9) close out v1.
+- ✅ **v1.0 PhysProof Studio** - Phases 1-9 (shipped 2026-04-11)
+- 🚧 **v1.1 Studio Live** - Phases 10-13 (in progress)
 
 ## Phases
 
-**Phase Numbering:**
-- Integer phases (1, 2, 3): Planned milestone work
-- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+<details>
+<summary>v1.0 PhysProof Studio (Phases 1-9) - SHIPPED 2026-04-11</summary>
 
-Decimal phases appear between their surrounding integers in numeric order.
-
-- [ ] **Phase 1: Foundation & Data Layer** - Docker Compose scaffold, Leptos SPA with dark theme, parsers for all 4 DB formats
-- [ ] **Phase 2: Proof Dashboard** - Sorry tracking, burndown charts, build status, health grading, and proof management panels
-- [ ] **Phase 3: Core Dependency Graph** - Interactive 2D layered DAG with status coloring and node inspection
-- [ ] **Phase 4: Advanced Graph Features** - 3D force-directed view, Mathlib dependency chaining, critical path, contagion overlay, and WebGL performance
-- [ ] **Phase 5: Lean4 Editor Core** - Monaco editor with Lean4 LSP integration, syntax highlighting, error diagnostics, and InfoView panel
-- [ ] **Phase 6: Editor Advanced Features** - Tactic search UI, statement verification workflow, and VS Code deep-linking
-- [ ] **Phase 7: AI Agent Integration** - Claude agent via Agent OS with structured prove/explain/decompose feedback loop
-- [ ] **Phase 8: Physics & Experimental Data** - Experimental verification panel, citation tracking, literate proof narratives, and Kolmogorov density metrics
-- [ ] **Phase 9: Deployment & Any-Repo Support** - Any Lean4 repository auto-discovery, PhysProof reference project, and production hardening
-
-## Phase Details
+- [x] **Phase 1: Foundation & Data Layer** - Docker Compose scaffold, Leptos SPA with dark theme, parsers for all 4 DB formats
+- [x] **Phase 2: Proof Dashboard** - Sorry tracking, burndown charts, build status, health grading, and proof management panels
+- [x] **Phase 3: Core Dependency Graph** - Interactive 2D layered DAG with status coloring and node inspection
+- [x] **Phase 4: Advanced Graph Features** - 3D force-directed view, Mathlib dependency chaining, critical path, contagion overlay, and WebGL performance
+- [x] **Phase 5: Lean4 Editor Core** - Monaco editor with Lean4 LSP integration, syntax highlighting, error diagnostics, and InfoView panel
+- [x] **Phase 6: Editor Advanced Features** - Tactic search UI, statement verification workflow, and VS Code deep-linking
+- [x] **Phase 7: AI Agent Integration** - Claude agent via Agent OS with structured prove/explain/decompose feedback loop
+- [x] **Phase 8: Physics & Experimental Data** - Experimental verification panel, citation tracking, literate proof narratives, and Kolmogorov density metrics
+- [x] **Phase 9: Deployment & Any-Repo Support** - Any Lean4 repository auto-discovery, PhysProof reference project, and production hardening
 
 ### Phase 1: Foundation & Data Layer
 **Goal**: Developers have a running 3-service Docker environment with a routed Leptos SPA and reactive data store parsing all PhysProof metadata formats
@@ -39,7 +35,6 @@ Plans:
 - [x] 01-02-PLAN.md -- Data parsers for all 4 DB formats, SQLite schema for Studio state
 - [x] 01-03-PLAN.md -- Leptos SPA shell: resizable panels, tabs, sidebar, status bar, placeholders
 - [x] 01-04-PLAN.md -- Server pipeline: REST API, file watcher, WebSocket broadcast, client signal updates
-**UI hint**: yes
 
 ### Phase 2: Proof Dashboard
 **Goal**: Users can monitor proof progress, triage sorrys by blocker type, and track productivity trends from a live mission-control dashboard
@@ -59,7 +54,6 @@ Plans:
 - [x] 02-04-PLAN.md -- SVG burndown charts and progress sparkline
 - [x] 02-05-PLAN.md -- Build terminal with ANSI rendering and streaming
 - [x] 02-06-PLAN.md -- Dashboard assembly and visual verification
-**UI hint**: yes
 
 ### Phase 3: Core Dependency Graph
 **Goal**: Users can navigate the project's declaration structure through an interactive 2D dependency graph with proof-state coloring
@@ -75,7 +69,6 @@ Plans:
 - [x] 03-02-PLAN.md -- d3-dag JS rendering engine: Sugiyama layout, shapes, colors, zoom, minimap
 - [x] 03-03-PLAN.md -- Leptos graph components: JS island wrapper, search/filter, detail panel
 - [x] 03-04-PLAN.md -- Live updates via WebSocket with animation and visual verification
-**UI hint**: yes
 
 ### Phase 4: Advanced Graph Features
 **Goal**: Users can explore dependencies in 3D, trace full Mathlib dependency chains, highlight critical paths to millennium targets, and visualize sorry contagion
@@ -93,7 +86,6 @@ Plans:
 - [x] 04-02-PLAN.md -- 3D force-directed rendering engine with clustering and overlay functions
 - [x] 04-03-PLAN.md -- Leptos integration: 2D/3D toggle, toolbar, overlay signals, detail panel extensions
 - [x] 04-04-PLAN.md -- Human verification of all Phase 4 features
-**UI hint**: yes
 
 ### Phase 5: Lean4 Editor Core
 **Goal**: Users can edit Lean4 files in an embedded editor with full LSP support -- syntax highlighting, live error diagnostics, and proof goal state display
@@ -109,7 +101,6 @@ Plans:
 - [x] 05-02-PLAN.md -- Editor JS bundle: lean4monaco installation, Vite build config, editor-island.js interop bridge
 - [x] 05-03-PLAN.md -- Leptos integration: editor components, store signals, layout wiring, cross-navigation
 - [x] 05-04-PLAN.md -- Gap closure: fix open_file visibility and wire EditorLspStatus to WebSocket messages
-**UI hint**: yes
 
 ### Phase 6: Editor Advanced Features
 **Goal**: Users can discover tactics, run the statement verification protocol, and jump between Studio and VS Code seamlessly
@@ -122,10 +113,9 @@ Plans:
 **Plans**: 4 plans
 Plans:
 - [x] 06-00-PLAN.md -- Wave 0: vitest installation, test configuration, three test stub files for EDIT-04/05/06
-- [x] 06-01-PLAN.md -- Tactic discovery: JS bridge (runTacticSearch, cancelTacticSearch, previewTacticSuggestion, applyTacticSuggestion), store types, TacticFinder sidebar component with goal-state preview
-- [x] 06-02-PLAN.md -- Statement verification: JS bridge (runVerificationCheck, getStatementAtCursor), store types, StatementVerifier sidebar component
-- [x] 06-03-PLAN.md -- VS Code deep-linking: gutter decorations (getDeclarationLines, addGutterDecorations, setupGutterClickHandler), CSS, fallback tooltip, human verification
-**UI hint**: yes
+- [x] 06-01-PLAN.md -- Tactic discovery: JS bridge, store types, TacticFinder sidebar component with goal-state preview
+- [x] 06-02-PLAN.md -- Statement verification: JS bridge, store types, StatementVerifier sidebar component
+- [x] 06-03-PLAN.md -- VS Code deep-linking: gutter decorations, CSS, fallback tooltip, human verification
 
 ### Phase 7: AI Agent Integration
 **Goal**: Users can interact with an embedded Claude agent that proves sorrys, explains theorems, decomposes subgoals, and learns from past attempts
@@ -142,7 +132,6 @@ Plans:
 - [x] 07-02-PLAN.md -- Server-side agent proxy: Axum routes, dossier assembly, SSE-to-WS bridge, file lock
 - [x] 07-03-PLAN.md -- Client-side chat UI: store signals, KaTeX JS island, AgentPanel, ChatMessage, WebSocket routing
 - [x] 07-04-PLAN.md -- Entry points (editor/dashboard/chat), decomposition tree, layout wiring, human verification
-**UI hint**: yes
 
 ### Phase 8: Physics & Experimental Data
 **Goal**: Users can connect formal theorems to real physics measurements, browse literate proof narratives, and see information-theoretic metrics on declarations
@@ -159,7 +148,6 @@ Plans:
 - [x] 08-02-PLAN.md -- Client-side store signals, WebSocket routing, ExperimentalPanel and NarrativeBrowser dashboard components
 - [x] 08-03-PLAN.md -- Graph density overlay (color gradient + badges), graph detail panel extensions (experimental data + density sections)
 - [x] 08-04-PLAN.md -- Vitest integration tests and human visual verification of all Phase 8 features
-**UI hint**: yes
 
 ### Phase 9: Deployment & Any-Repo Support
 **Goal**: Any Lean4 researcher can point Studio at their repository and get a working observatory, with PhysProof pre-loaded as the reference demonstration
@@ -175,23 +163,88 @@ Plans:
 - [x] 09-02-PLAN.md -- Welcome screen + repo management: first-run wizard, recent repos, PhysProof demo clone, project state machine
 - [x] 09-03-PLAN.md -- Docker production hardening: optimized Dockerfiles with BuildKit, parameterized Lean4 version, olean caching, parallel startup
 - [x] 09-04-PLAN.md -- CI/CD + integration testing: GitHub Actions, cargo test + vitest, Docker build matrix, GHCR push, human verification
+
+</details>
+
+### 🚧 v1.1 Studio Live (In Progress)
+
+**Milestone Goal:** Deploy PhysProof Studio as a live read-only observatory at phystudio.thisness.us -- fix WASM compilation, bake project data to static JSON, deploy to Cloudflare edge.
+
+**Phase Numbering:**
+- Integer phases (10, 11, 12, 13): Planned milestone work
+- Decimal phases (10.1, 10.2): Urgent insertions (marked with INSERTED)
+
+- [ ] **Phase 10: WASM Compilation Fix** - Resolve Leptos Send/Sync trait violations so the client compiles and renders in a browser
+- [ ] **Phase 11: Observatory Mode & Data Pipeline** - Strip editor/agent features, handle WebSocket absence, bake all project data to static JSON
+- [ ] **Phase 12: Build Pipeline Assembly** - End-to-end Trunk build producing a deployable dist/ with WASM, JS islands, CSS, and baked data
+- [ ] **Phase 13: Cloudflare Deployment** - Worker config, DNS routing, cache/security headers, and public launch at phystudio.thisness.us
+
+## Phase Details
+
+### Phase 10: WASM Compilation Fix
+**Goal**: The Leptos WASM client compiles for wasm32-unknown-unknown and renders in a browser
+**Depends on**: Phase 9 (v1.0 complete)
+**Requirements**: WASM-01, WASM-02
+**Success Criteria** (what must be TRUE):
+  1. `cargo build --target wasm32-unknown-unknown` completes with zero Send/Sync errors in the Leptos client crate
+  2. `trunk build` produces a dist/ directory containing a WASM binary, CSS, and index.html
+  3. Opening the dist/index.html in a browser renders the Leptos SPA shell (routes load, dark theme visible, no console panics)
+**Plans**: TBD
 **UI hint**: yes
+
+### Phase 11: Observatory Mode & Data Pipeline
+**Goal**: The Leptos client runs as a read-only observatory -- no editor, no agent, no WebSocket dependency -- fed by pre-baked static JSON from all project databases
+**Depends on**: Phase 10
+**Requirements**: OBS-01, OBS-02, OBS-03, OBS-04, DATA-01, DATA-02, DATA-03
+**Success Criteria** (what must be TRUE):
+  1. Observatory build shows only Dashboard and Graph tabs -- Editor and Agent tabs are excluded at compile time or hidden at runtime
+  2. No WebSocket connection errors appear in the browser console; the UI displays a "Snapshot from [date]" indicator instead of live-update status
+  3. A build script extracts sorry-db, contagion-db, audit-db, and proof-metrics-db into JSON files, plus dependency graph data for 2D and 3D views
+  4. Leptos components render data from the baked JSON files -- sorry table, health grading, burndown charts, dependency graphs all display real PhysProof data
+  5. The observatory layout renders responsively on mobile and tablet viewports (no horizontal overflow, touch-navigable)
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 12: Build Pipeline Assembly
+**Goal**: A single build command produces a complete, optimized dist/ directory ready for static hosting -- WASM, JS islands (excluding editor), CSS, baked JSON, and correct index.html
+**Depends on**: Phase 11
+**Requirements**: (no direct requirement mapping -- this phase assembles outputs of Phases 10-11 into a deployable artifact)
+**Success Criteria** (what must be TRUE):
+  1. A single build script (or Makefile target) runs data baking, Trunk WASM compilation, esbuild JS island bundling, and asset assembly without manual steps
+  2. The dist/ directory excludes editor-island.bundle.js (13.8 MB) and agent-island code -- total initial load is under 2 MB uncompressed
+  3. Opening dist/index.html via a local static file server renders the full observatory with real PhysProof data (sorry table populated, graphs rendering, charts visible)
+**Plans**: TBD
+
+### Phase 13: Cloudflare Deployment
+**Goal**: PhysProof Studio observatory is publicly accessible at phystudio.thisness.us with proper caching, security headers, and SPA routing
+**Depends on**: Phase 12
+**Requirements**: DEPLOY-01, DEPLOY-02, DEPLOY-03, DEPLOY-04
+**Success Criteria** (what must be TRUE):
+  1. phystudio.thisness.us loads the observatory SPA over HTTPS -- sorry table, dependency graphs, health grading, and charts all render with real PhysProof data
+  2. Direct URL access to any route (e.g., phystudio.thisness.us/graph) returns the SPA, not a 404 -- SPA fallback routing works
+  3. Fingerprinted assets (WASM, JS, CSS) return Cache-Control: immutable; index.html returns no-cache
+  4. Response headers include CSP, HSTS, and X-Frame-Options security headers
+  5. The Worker uses a distinct name (physproof-studio) that does not collide with the existing physproof-dash dashboard Worker
+**Plans**: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
+Phases execute in strict sequential order: 10 -> 11 -> 12 -> 13
+No parallelization possible -- each phase's output is the next phase's input.
 
-Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel after Phase 1 completes.
-
-| Phase | Plans Complete | Status | Completed |
-|-------|----------------|--------|-----------|
-| 1. Foundation & Data Layer | 0/4 | Planning complete | - |
-| 2. Proof Dashboard | 0/6 | Planning complete | - |
-| 3. Core Dependency Graph | 0/4 | Planning complete | - |
-| 4. Advanced Graph Features | 0/4 | Planning complete | - |
-| 5. Lean4 Editor Core | 0/4 | Gap closure planned | - |
-| 6. Editor Advanced Features | 0/4 | Planning complete | - |
-| 7. AI Agent Integration | 0/4 | Planning complete | - |
-| 8. Physics & Experimental Data | 0/4 | Planning complete | - |
-| 9. Deployment & Any-Repo Support | 0/4 | Planning complete | - |
+| Phase | Milestone | Plans Complete | Status | Completed |
+|-------|-----------|----------------|--------|-----------|
+| 1. Foundation & Data Layer | v1.0 | 4/4 | Complete | 2026-04-11 |
+| 2. Proof Dashboard | v1.0 | 6/6 | Complete | 2026-04-11 |
+| 3. Core Dependency Graph | v1.0 | 4/4 | Complete | 2026-04-11 |
+| 4. Advanced Graph Features | v1.0 | 4/4 | Complete | 2026-04-11 |
+| 5. Lean4 Editor Core | v1.0 | 4/4 | Complete | 2026-04-11 |
+| 6. Editor Advanced Features | v1.0 | 4/4 | Complete | 2026-04-11 |
+| 7. AI Agent Integration | v1.0 | 4/4 | Complete | 2026-04-11 |
+| 8. Physics & Experimental Data | v1.0 | 4/4 | Complete | 2026-04-11 |
+| 9. Deployment & Any-Repo Support | v1.0 | 4/4 | Complete | 2026-04-11 |
+| 10. WASM Compilation Fix | v1.1 | 0/0 | Not started | - |
+| 11. Observatory Mode & Data Pipeline | v1.1 | 0/0 | Not started | - |
+| 12. Build Pipeline Assembly | v1.1 | 0/0 | Not started | - |
+| 13. Cloudflare Deployment | v1.1 | 0/0 | Not started | - |
