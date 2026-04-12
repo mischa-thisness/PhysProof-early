@@ -228,25 +228,23 @@ pub fn TacticFinder() -> impl IntoView {
                             {["exact?", "apply?", "rw?"].into_iter().map(|tactic| {
                                 let is_active = {
                                     let tactic = tactic.to_string();
-                                    move || active.get().as_deref() == Some(&tactic)
+                                    Signal::derive(move || active.get().as_deref() == Some(&tactic))
                                 };
-                                let is_disabled = move || {
-                                    loading.get() && !is_active()
-                                };
+                                let is_disabled = Signal::derive(move || loading.get() && !is_active.get());
 
                                 view! {
                                     <button
                                         class=move || {
                                             let base = "px-2 py-1 text-[11px] font-semibold border rounded";
-                                            if is_active() {
+                                            if is_active.get() {
                                                 format!("{} bg-space-mid border-accent-cyan text-accent-cyan", base)
-                                            } else if is_disabled() {
+                                            } else if is_disabled.get() {
                                                 format!("{} bg-space-mid border-border-dim text-text-dim cursor-not-allowed", base)
                                             } else {
                                                 format!("{} bg-space-mid border-border-dim text-text-primary hover:bg-space-light", base)
                                             }
                                         }
-                                        disabled=is_disabled
+                                        disabled=move || is_disabled.get()
                                         aria-label=format!("Search with {}", tactic)
                                         on:click=on_search(tactic)
                                     >

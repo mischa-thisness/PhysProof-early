@@ -185,7 +185,7 @@ pub fn ChatInput() -> impl IntoView {
             if let Ok(textarea) = target.dyn_into::<web_sys::HtmlTextAreaElement>() {
                 input_value.set(textarea.value());
                 // Auto-grow: reset to min, then set to scrollHeight (capped at 120px)
-                let style = textarea.style();
+                let style: web_sys::CssStyleDeclaration = web_sys::HtmlElement::style(&textarea);
                 let _ = style.set_property("height", "44px");
                 let scroll_height = textarea.scroll_height();
                 let new_height = scroll_height.min(120);

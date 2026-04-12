@@ -58,7 +58,7 @@ pub fn GraphSearchBar() -> impl IntoView {
     let debounce_handle = RwSignal::new(Option::<i32>::None);
     // Hold the debounce Closure so it lives until the timer fires, then drops
     // when replaced by the next keystroke (WR-04: avoids .forget() leak).
-    let debounce_closure: RwSignal<Option<Closure<dyn Fn()>>> = RwSignal::new(None);
+    let debounce_closure: RwSignal<Option<Closure<dyn Fn()>>, LocalStorage> = RwSignal::new_local(None);
 
     // Derive unique module options from graph data (top 8 by node count)
     let module_options = Memo::new(move |_| {

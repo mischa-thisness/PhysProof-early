@@ -160,4 +160,5 @@ fn DecompositionNodeView(
             }}
         </div>
     }
+    .into_any()
 }
