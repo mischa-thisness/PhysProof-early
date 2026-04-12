@@ -218,8 +218,8 @@ pub fn GraphIsland3D(
     view! {
         <div
             node_ref=container_ref
-            class="relative flex-1 overflow-hidden"
-            style="background: #0a0a0f; min-height: 0;"
+            class="overflow-hidden"
+            style="background: #0a0a0f; width: 100%; height: 100%;"
             role="img"
             aria-label="3D dependency graph of project declarations"
         />

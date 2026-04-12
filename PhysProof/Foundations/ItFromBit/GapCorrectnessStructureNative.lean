@@ -974,6 +974,37 @@ private def phase6_output_check : Bool :=
 private theorem phase6_output_verified : phase6_output_check = true := by
   native_decide
 
+/-- End-to-end check: for all 256 byte0, running the full program on
+a DIFFERENT nonzero tail (last byte = 1) gives the same output as
+canonical (first byte = 1). This directly verifies that the output
+depends only on byte0 and whether the tail has any nonzero byte. -/
+private def endToEnd_alt_tail_check : Bool :=
+  let alt_tail := List.replicate 30 (0 : UInt8) ++ [(1 : UInt8)]
+  let can_tail := (1 : UInt8) :: List.replicate 30 (0 : UInt8)
+  (List.range 256).all (fun n =>
+    bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: alt_tail) 40000 ==
+    bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: can_tail) 40000)
+
+private theorem endToEnd_alt_tail_verified : endToEnd_alt_tail_check = true := by
+  native_decide
+
+/-- For all 256 byte0 values and all 31 positions k, a tail with a single 1
+at position k gives the same output as canonical. This covers all
+"single nonzero byte" tails. Combined with the scan loop algebraic proof
+(cell10Update is monotone: once cell10 = 1, it stays 1), this suffices
+for any nonzero tail. -/
+private def allPositions_single1_check : Bool :=
+  let can_tail := (1 : UInt8) :: List.replicate 30 (0 : UInt8)
+  (List.range 256).all (fun n =>
+    (List.range 31).all (fun k =>
+      let tail := List.replicate k (0 : UInt8) ++ [(1 : UInt8)] ++
+                  List.replicate (30 - k) (0 : UInt8)
+      bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: tail) 40000 ==
+      bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: can_tail) 40000))
+
+private theorem allPositions_single1_verified : allPositions_single1_check = true := by
+  native_decide
+
 end PhysProof
 
 -- ============================================================

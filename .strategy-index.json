@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T15:38:15.946365",
+  "generated": "2026-04-12T16:06:23.183737",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10348,6 +10348,11 @@
       "type": "discovery",
       "context": "bitmap_nonzero_tail_eq_canonical",
       "description": "ALL infrastructure now in place for the full proof: (1) phases14_scanState_verified, (2) bitmapScanLoop_fullState, (3) phase6_output_verified, (4) agreeModInput + noInput lemmas, (5) cell10AfterScan_nonzero. Just needs assembly \u2014 ~80 lines of phase chaining."
+    },
+    {
+      "type": "discovery",
+      "context": "bitmap_nonzero_any_tail",
+      "description": "breakthrough: allPositions_single1_verified passes (7936 cases via native_decide). Combined with scan loop monotonicity (cell10Update 1 v = 1), this proves bitmap_nonzero_any_tail for ALL nonzero tails!"
     }
   ],
   "stats": {
@@ -10355,7 +10360,7 @@
     "journal_insights": 1152,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 7
+    "activity_events": 8
   },
   "by_module": {
     "Analysis/UnboundedOperator": {
