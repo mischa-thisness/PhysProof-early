@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-11T12:42:48.982700",
+  "generated": "2026-04-11T19:53:37.652107",
   "stats": {
-    "total": 106,
+    "total": 107,
     "total_sorry_tokens": 142,
-    "done": 575,
+    "done": 574,
     "vacuous": 0,
-    "ready": 99,
+    "ready": 100,
     "blocked": 0,
     "stuck": 7,
     "in_progress": 0,
@@ -37,7 +37,7 @@
       "4": {
         "open": 16,
         "done": 65,
-        "open_tokens": 17,
+        "open_tokens": 16,
         "done_tokens": 65
       },
       "5": {
@@ -9059,7 +9059,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 438,
+      "line": 487,
       "name": "theorem phase12_enters_scan_b1_b1",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b1_b1",
@@ -9088,7 +9088,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 451,
+      "line": 500,
       "name": "theorem phase12_enters_scan_b1_b2",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b1_b2",
@@ -9117,7 +9117,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 464,
+      "line": 513,
       "name": "theorem phase12_enters_scan_b2_b1",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b2_b1",
@@ -9146,7 +9146,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 477,
+      "line": 526,
       "name": "theorem phase12_enters_scan_b2_b2",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b2_b2",
@@ -9175,7 +9175,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 645,
+      "line": 694,
       "name": "theorem dm2_body_toggle0",
       "kind": "theorem",
       "decl_name": "dm2_body_toggle0",
@@ -9204,7 +9204,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 660,
+      "line": 709,
       "name": "theorem dm2_body_toggle1",
       "kind": "theorem",
       "decl_name": "dm2_body_toggle1",
@@ -9233,7 +9233,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1121,
+      "line": 1170,
       "name": "theorem bitmap_correct_zero_tail",
       "kind": "theorem",
       "decl_name": "bitmap_correct_zero_tail",
@@ -9262,7 +9262,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1127,
+      "line": 1176,
       "name": "theorem bitmap_correct_nonzero_tail",
       "kind": "theorem",
       "decl_name": "bitmap_correct_nonzero_tail",
@@ -9465,7 +9465,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 185,
+      "line": 186,
       "name": "theorem generalized_pair_verified",
       "kind": "theorem",
       "decl_name": "generalized_pair_verified",
@@ -9494,7 +9494,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 245,
+      "line": 246,
       "name": "theorem suffix_independence_verified",
       "kind": "theorem",
       "decl_name": "suffix_independence_verified",
@@ -9523,7 +9523,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 823,
+      "line": 824,
       "name": "theorem noInputBool_go_imp",
       "kind": "theorem",
       "decl_name": "noInputBool_go_imp",
@@ -9552,7 +9552,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1120,
+      "line": 1121,
       "name": "theorem scanBody_postState_single",
       "kind": "theorem",
       "decl_name": "scanBody_postState_single",
@@ -9581,7 +9581,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1411,
+      "line": 1412,
       "name": "theorem scanBodyPrefix_run",
       "kind": "theorem",
       "decl_name": "scanBodyPrefix_run",
@@ -9610,14 +9610,14 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1576,
+      "line": 1579,
       "name": "theorem scanBody_stateEq",
       "kind": "theorem",
       "decl_name": "scanBody_stateEq",
-      "status": "done",
+      "status": "open",
       "difficulty": "unknown",
-      "sorry_count": 0,
-      "description": "The single-byte bfRun on scanBody gives the EXACT expected state. Uses scanBody_tapeCheck for tape equality at cells 0-20, scanBody_fullCheck for pointer/outputBuf, and the frame property that cells o",
+      "sorry_count": 1,
+      "description": "The single-byte bfRun on scanBody gives the EXACT expected state. Combines three sources: - scanBody_tapeCheck: tape equality at cells {-1, ..., 21} - scanBody_wideTapeCheck: tape = 0 at cells {-601, ",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
@@ -9639,7 +9639,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1746,
+      "line": 1755,
       "name": "theorem scanBody_inputBuf_ext",
       "kind": "theorem",
       "decl_name": "scanBody_inputBuf_ext",
@@ -9668,7 +9668,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 2067,
+      "line": 2076,
       "name": "theorem bitmapScanLoop_postState",
       "kind": "theorem",
       "decl_name": "bitmapScanLoop_postState",
@@ -9697,7 +9697,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 2079,
+      "line": 2088,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -9726,7 +9726,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 2102,
+      "line": 2111,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -23973,7 +23973,7 @@
       "decl_name": "transferMatrix_memLp",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 2,
+      "sorry_count": 1,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -23999,7 +23999,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 646,
+      "line": 682,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -24031,7 +24031,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 678,
+      "line": 714,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -24063,7 +24063,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 719,
+      "line": 755,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -24105,7 +24105,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 771,
+      "line": 807,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -24137,7 +24137,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 804,
+      "line": 840,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -24169,7 +24169,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 837,
+      "line": 873,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -24211,7 +24211,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 910,
+      "line": 946,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -24253,7 +24253,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 940,
+      "line": 976,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -24285,7 +24285,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1003,
+      "line": 1039,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -24317,7 +24317,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1052,
+      "line": 1088,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -24349,7 +24349,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1104,
+      "line": 1140,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -24381,7 +24381,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1223,
+      "line": 1259,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -24413,7 +24413,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1276,
+      "line": 1312,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -33883,7 +33883,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 9
+      "sorry_count": 8
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",

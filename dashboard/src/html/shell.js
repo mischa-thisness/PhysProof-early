@@ -2244,7 +2244,7 @@ function renderStats() {
   }
   extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
-  // 4. Last activity + build status
+  // 4. Last activity + build status + birds
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
   var activityTime = appData.lastActivity;
   var latestTime = syncTime;
@@ -2254,8 +2254,16 @@ function renderStats() {
   var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
   if (latestTime) {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
+    var birdStr = '';
+    var birdInv = appData.inverter;
+    if (birdInv && birdInv.birds != null && birdInv.birds > 0) {
+      var bCount = Math.round(birdInv.birds);
+      var bSpecies = birdInv.species != null ? Math.round(birdInv.species) : 0;
+      var bLast = birdInv.last_bird || '';
+      birdStr = ' | \uD83D\uDC26 ' + bCount + ' detections, ' + bSpecies + ' species today' + (bLast ? ' \u00b7 last heard: ' + esc(bLast) : '');
+    }
     extraHtml += sep;
-    extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span></div></div>';
+    extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span>' + birdStr + '</div></div>';
   }
 
   extraHtml += '</div>';
@@ -6831,22 +6839,85 @@ function renderSpectrum(inv) {
     if (inv[bands[i].key] != null) { hasAny = true; break; }
   }
   if (!hasAny) return '';
-  // Find max for relative scaling
-  var maxVal = 0;
-  for (var i = 0; i < bands.length; i++) {
-    var val = inv[bands[i].key];
-    if (val != null && val > maxVal) maxVal = val;
+  // Use clear channel as the scaling reference (broadband total)
+  var maxVal = inv.light_clear != null ? inv.light_clear : 0;
+  if (maxVal === 0) {
+    for (var i = 0; i < bands.length; i++) {
+      var val = inv[bands[i].key];
+      if (val != null && val > maxVal) maxVal = val;
+    }
   }
   if (maxVal === 0) maxVal = 1;
-  // Each band: colored cell with % label, opacity faded by intensity
+  // Each band: colored cell with % of clear, rgba background fades while text stays opaque
   var specBar = '';
   for (var i = 0; i < bands.length; i++) {
     var val = inv[bands[i].key];
-    var pct = val != null ? Math.round(val / maxVal * 100) : 0;
-    var opacity = Math.max(0.12, pct / 100);
-    specBar += '<div class="spec-band" title="' + bands[i].label + ' ' + bands[i].nm + 'nm: ' + (val != null ? Math.round(val) : '--') + '" style="background:' + bands[i].color + ';opacity:' + opacity.toFixed(2) + '"><span class="spec-pct">' + pct + '</span></div>';
+    var pct = val != null ? Math.min(99, Math.round(val / maxVal * 100)) : 0;
+    var alpha = Math.max(0.1, pct / 100);
+    var hex = bands[i].color;
+    var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+    var bg = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(2) + ')';
+    specBar += '<div class="spec-band" title="' + bands[i].label + ' ' + bands[i].nm + 'nm: ' + (val != null ? Math.round(val) : '--') + '" style="background:' + bg + '"><span class="spec-pct">' + pct + '</span></div>';
   }
   return '<div class="spec-bar-track">' + specBar + '</div>';
+}
+
+function renderProjectArt(db, sessions, events) {
+  var stats = (db && db.stats) ? db.stats : {};
+  var done = stats.done || 0;
+  var open = stats.total || 0;
+  var stuck = stats.stuck || 0;
+  var total = done + open;
+  var pct = total > 0 ? done / total : 0;
+  var sessionCount = sessions.length;
+  if (sessionCount === 0) return '';
+  var seed = sessionCount * 2654435761;
+  function rng() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  var W = 600, H = 160;
+  var skyTop = 'hsl(' + Math.round(240 - pct * 60) + ',40%,' + Math.round(6 + pct * 8) + '%)';
+  var skyBot = 'hsl(' + Math.round(260 - pct * 80) + ',30%,' + Math.round(10 + pct * 12) + '%)';
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
+  svg += '<defs><linearGradient id="pa-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + skyTop + '"/><stop offset="100%" stop-color="' + skyBot + '"/></linearGradient>';
+  svg += '<linearGradient id="pa-glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="hsl(35,80%,60%)" stop-opacity="0.3"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>';
+  svg += '<rect width="' + W + '" height="' + H + '" fill="url(#pa-sky)"/>';
+  if (pct > 0.3) {
+    svg += '<ellipse cx="' + W * 0.5 + '" cy="' + H * 0.55 + '" rx="' + W * 0.6 + '" ry="' + H * 0.3 + '" fill="url(#pa-glow)" opacity="' + (pct * 0.6).toFixed(2) + '"/>';
+  }
+  var starCount = Math.min(done, 80);
+  for (var i = 0; i < starCount; i++) {
+    var sx = rng() * W, sy = rng() * H * 0.55, sr = 0.3 + rng() * 1.2, so = 0.3 + rng() * 0.7;
+    var twinkle = rng() > 0.85 ? ' class="pa-twinkle"' : '';
+    svg += '<circle' + twinkle + ' cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + sr.toFixed(1) + '" fill="#fff" opacity="' + so.toFixed(2) + '"/>';
+  }
+  var backPath = 'M0,' + H;
+  for (var x = 0; x <= W; x += 30) { backPath += ' L' + x + ',' + (H * (0.35 + rng() * 0.25)).toFixed(0); }
+  backPath += ' L' + W + ',' + H + ' Z';
+  svg += '<path d="' + backPath + '" fill="hsl(250,20%,15%)" opacity="0.6"/>';
+  var frontBase = H * (0.5 + pct * 0.2);
+  var frontPath = 'M0,' + H;
+  for (var x = 0; x <= W; x += 20) {
+    var fPeak = Math.max(H * 0.3, Math.min(H * 0.85, frontBase + (rng() - 0.5) * H * 0.3 * (1 - pct)));
+    frontPath += ' L' + x + ',' + fPeak.toFixed(0);
+  }
+  frontPath += ' L' + W + ',' + H + ' Z';
+  svg += '<path d="' + frontPath + '" fill="hsl(250,15%,10%)"/>';
+  var emberCount = Math.min(open, 30);
+  for (var i = 0; i < emberCount; i++) {
+    var ex = rng() * W, ey = frontBase + (rng() - 0.3) * H * 0.2;
+    var eColor = stuck > 0 && i < stuck ? '#c04030' : '#806040';
+    svg += '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="' + (0.8 + rng() * 0.8).toFixed(1) + '" fill="' + eColor + '" opacity="' + (0.3 + rng() * 0.4).toFixed(2) + '"/>';
+  }
+  var recentProofs = 0;
+  for (var i = 0; i < Math.min(events.length, 50); i++) { if (events[i] && events[i].type === 'proved') recentProofs++; }
+  for (var i = 0; i < Math.min(recentProofs, 5); i++) {
+    var mx = W * (0.2 + rng() * 0.6), my = H * (0.1 + rng() * 0.3), ml = 15 + rng() * 30;
+    svg += '<line x1="' + mx.toFixed(0) + '" y1="' + my.toFixed(0) + '" x2="' + (mx + ml).toFixed(0) + '" y2="' + (my + ml * 0.3).toFixed(0) + '" stroke="#fff" stroke-width="0.5" opacity="' + (0.2 + rng() * 0.3).toFixed(2) + '"/>';
+  }
+  svg += '<text x="8" y="' + (H - 12) + '" font-family="monospace" font-size="7" fill="#fff" opacity="0.25">' + done + ' proved / ' + open + ' remain / ' + sessionCount + ' sessions</text>';
+  var fragments = ['every sorry is a question the universe is asking','the mountain does not know how tall it is','information is the fire, physics the shadow on the wall','each proof is a foothold above the fog','the bit becomes the atom becomes the thought','what typechecks, exists','between Yang and Mills, a gap where light enters','the proof is the territory','computation is physics is information is computation','formalize what you cannot yet see'];
+  svg += '<text x="' + (W - 8) + '" y="' + (H - 4) + '" font-family="monospace" font-size="6" fill="#fff" opacity="0.15" text-anchor="end" font-style="italic">' + fragments[sessionCount % fragments.length] + '</text>';
+  svg += '</svg>';
+  return '<div class="project-art" style="border-bottom:1px solid var(--border);overflow:hidden;line-height:0">' + svg + '</div>';
 }
 
 function renderInverterWidget() {
@@ -6858,6 +6929,7 @@ function renderInverterWidget() {
   var batPct = Math.max(0, Math.min(100, Math.round((v - vMin) / (vMax - vMin) * 100)));
   var batColor = batPct > 50 ? 'var(--green)' : batPct > 25 ? 'var(--amber)' : 'var(--red)';
   var batTemp = inv.bat_temp != null ? Math.round(inv.bat_temp) + '\u00b0F' : '--';
+  var soc = inv.soc != null ? Math.round(inv.soc) + '%' : null;
   // Solar bar (0W-1200W)
   var solarW = inv.solar_w != null ? Math.round(inv.solar_w) : 0;
   var solarPct = Math.max(0, Math.min(100, Math.round(solarW / 1200 * 100)));
@@ -6870,24 +6942,20 @@ function renderInverterWidget() {
   var staleMs = inv.updated_at ? Date.now() - new Date(inv.updated_at).getTime() : Infinity;
   var staleClass = staleMs > 600000 ? ' inverter-stale' : '';
   var age = staleMs < 60000 ? 'now' : staleMs < 3600000 ? Math.round(staleMs / 60000) + 'm' : staleMs < 86400000 ? Math.round(staleMs / 3600000) + 'h' : Math.round(staleMs / 86400000) + 'd';
-  // Line 2: forecast
-  var fcNow = inv.forecast_now != null ? inv.forecast_now.toFixed(1) + 'kWh' : '--';
-  var fcToday = inv.forecast_today != null ? inv.forecast_today.toFixed(1) + 'kWh' : '--';
-  var fcTomorrow = inv.forecast_tomorrow != null ? inv.forecast_tomorrow.toFixed(1) + 'kWh' : '--';
+  // Forecast
+  var fcRemaining = inv.forecast_now != null ? '~' + inv.forecast_now.toFixed(1) + 'kWh' : '--';
+  var fcTomorrow = inv.forecast_tomorrow != null ? '~' + inv.forecast_tomorrow.toFixed(1) + 'kWh' : '--';
   return '<div class="inverter-widget' + staleClass + '">'
     + '<div class="inverter-line1">'
-    + '<span class="inv-group">Bat <b>' + v.toFixed(1) + 'V</b> ' + batTemp + ' </span>'
+    + '<span class="inv-group">Bat <b>' + v.toFixed(1) + 'V</b>' + (soc ? ' <b>' + soc + '</b>' : '') + ' ' + batTemp + '</span>'
     + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + batPct + '%;background:' + batColor + '"></div></div>'
-    + '<span class="inv-sep">\u2502</span>'
-    + '<span class="inv-group">Solar <b>' + (solarW || '--') + 'W</b> ' + solarV + ' </span>'
-    + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + solarPct + '%;background:' + solarColor + '"></div></div>'
-    + '<span class="inv-sep">\u2502</span>'
     + '<span class="inv-group">Load <b>' + loadW + 'W</b> ' + invTemp + '</span>'
-    + '<span class="inv-age">' + age + '</span>'
-    + '</div>'
-    + '<div class="inverter-line2">'
+    + '<span class="inv-sep">\u2502</span>'
+    + '<span class="inv-group">Solar <b>' + (solarW || '--') + 'W</b> ' + solarV + '</span>'
+    + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + solarPct + '%;background:' + solarColor + '"></div></div>'
     + renderSpectrum(inv)
-    + '<span class="inv-group">Forecast: remaining <b>' + fcNow + '</b> today <b>' + fcToday + '</b> tomorrow <b>' + fcTomorrow + '</b></span>'
+    + '<span class="inv-group">today rem. <b>' + fcRemaining + '</b> tmrw fore. <b>' + fcTomorrow + '</b></span>'
+    + '<span class="inv-age">' + age + '</span>'
     + '</div>'
     + '</div>';
 }
@@ -6915,7 +6983,7 @@ function renderLiveView() {
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
 ;
-  html += renderInverterWidget();
+  html += renderProjectArt(db, sessions, events);
   if (sessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
   } else {
@@ -7000,8 +7068,9 @@ function renderLiveView() {
         return parts;
       })()
     + ctxBar
-    + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">last ' + evts.length + ' events</div>'
+    + '<div style="font-size:9px;color:var(--text3);white-space:nowrap;margin-left:auto">last ' + evts.length + ' events</div>'
     + '</div>'
+    + renderInverterWidget()
     + renderSysmetricsWidget()
     + '<div id="event-filters" style="padding:6px 16px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
     + '<button class="nav-link event-filter-btn active" data-filter="all" style="font-size:8px;padding:2px 8px">all</button>'
@@ -9981,6 +10050,7 @@ async function fetchData(retries) {
       appData.contextUsage = newData.contextUsage;
       appData.usageLimits = newData.usageLimits;
       appData.sessionVitals = newData.sessionVitals;
+      appData.inverter = newData.inverter;
     }
 
     // Session vitals: patch in-place like sysmetrics
@@ -10028,6 +10098,26 @@ async function fetchData(retries) {
           if (filtersEl) {
             filtersEl.parentNode.insertBefore(tmp.firstChild, filtersEl);
           }
+        }
+      }
+    }
+
+    // Inverter: always patch in-place
+    var newInv = newData.inverter;
+    if (newInv) {
+      var existingInv = document.querySelector('.inverter-widget');
+      var savedInv = appData ? appData.inverter : null;
+      if (appData) appData.inverter = newInv;
+      var newInvHtml = renderInverterWidget();
+      if (appData) appData.inverter = savedInv || newInv;
+      if (newInvHtml) {
+        var itmp = document.createElement('div');
+        itmp.innerHTML = newInvHtml;
+        if (existingInv) {
+          existingInv.replaceWith(itmp.firstChild);
+        } else {
+          var smAnchor = document.querySelector('.sysmetrics-widget') || document.getElementById('event-filters');
+          if (smAnchor) smAnchor.parentNode.insertBefore(itmp.firstChild, smAnchor);
         }
       }
     }

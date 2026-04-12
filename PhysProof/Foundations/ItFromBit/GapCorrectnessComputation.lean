@@ -237,6 +237,55 @@ theorem bfRun_append (prog rest : List BFInstruction) (s : BFState)
       obtain ⟨fuel', hle, hrec⟩ := ih prog'' s'' hrun'
       exact ⟨fuel', Nat.le_succ_of_le hle, hrec⟩
 
+/-- Stronger version of bfRun_append with fuel lower bound.
+If `bfRun prog s k = some s'`, then running `prog ++ rest` with fuel `k + extra`
+gives `bfRun rest s' fuel'` with `extra ≤ fuel'`. -/
+theorem bfRun_append_fuel_ge (prog rest : List BFInstruction) (s : BFState)
+    (k extra : Nat) (s' : BFState)
+    (h : bfRun prog s k = some s') :
+    ∃ fuel', extra ≤ fuel' ∧
+      bfRun (prog ++ rest) s (k + extra) = bfRun rest s' fuel' := by
+  induction k generalizing prog s with
+  | zero =>
+    simp only [bfRun] at h
+    by_cases hempty : prog.isEmpty
+    · rw [if_pos hempty] at h
+      have hprog : prog = [] := by cases prog <;> simp_all [List.isEmpty]
+      subst hprog
+      simp only [Option.some.injEq] at h; subst h
+      simp only [List.nil_append, Nat.zero_add]
+      exact ⟨extra, le_refl _, rfl⟩
+    · rw [if_neg hempty] at h; simp at h
+  | succ n ih =>
+    simp only [bfRun] at h
+    match hexec : bfExecOne prog s with
+    | none =>
+      rw [hexec] at h
+      have hprog : prog = [] := by
+        cases prog with
+        | nil => rfl
+        | cons i is =>
+          cases i <;> simp [bfExecOne] at hexec
+          · split at hexec <;> simp at hexec
+          · split at hexec <;> simp at hexec
+      subst hprog
+      simp only [Option.some.injEq] at h; subst h
+      simp only [List.nil_append]
+      exact ⟨n + 1 + extra, by omega, rfl⟩
+    | some (prog'', s'') =>
+      rw [hexec] at h
+      have hprog_ne : prog ≠ [] := by
+        intro heq; subst heq; simp [bfExecOne] at hexec
+      obtain ⟨i, is, rfl⟩ : ∃ i is, prog = i :: is := by
+        cases prog with | nil => simp at hprog_ne | cons i is => exact ⟨i, is, rfl⟩
+      have hexec_app := bfExecOne_append i is rest s
+      rw [hexec] at hexec_app
+      simp at hexec_app
+      simp only [bfRun, List.cons_append, hexec_app,
+        show n + 1 + extra = (n + extra) + 1 from by omega]
+      have hrun' : bfRun prog'' s'' n = some s' := by simpa using h
+      exact ih prog'' s'' hrun'
+
 /-! ## Scan Loop Infrastructure -/
 
 /-- The scan loop program (loop body). -/
