@@ -820,8 +820,10 @@ function addCriticalPathLights() {
 
 // ===// Initialize 3D graph (main entry point)
 export function init3DGraph(container, graphDataJson) {
+  console.log("[3D] init3DGraph called, container:", container.clientWidth + "x" + container.clientHeight);
   state.container = container;
   state.graphData = JSON.parse(graphDataJson);
+  console.log("[3D] parsed", state.graphData.nodes.length, "nodes,", (state.graphData.edges || []).length, "edges");
 
   // Build cluster map
   buildClusterMap(state.graphData.nodes);
@@ -841,9 +843,9 @@ export function init3DGraph(container, graphDataJson) {
   state.graph = ForceGraph3D({ controlType: "orbit", extraRenderers: [cssRenderer] })
     (container)
     .backgroundColor(SURFACE_VOID)
-    .warmupTicks(200)
-    .cooldownTicks(300)
-    .cooldownTime(5000)
+    .warmupTicks(50)
+    .cooldownTicks(200)
+    .cooldownTime(8000)
     .nodeThreeObject(buildNodeGeometry)
     .nodeThreeObjectExtend(false)
     .nodeId("name")
@@ -859,6 +861,9 @@ export function init3DGraph(container, graphDataJson) {
     .onNodeHover(handleNodeHover)
     .onNodeDblClick(handleNodeDoubleClick)
     .graphData(filteredData);
+
+  console.log("[3D] ForceGraph3D created, renderer:", state.graph.renderer() ? "ok" : "MISSING");
+  console.log("[3D] filtered data:", filteredData.nodes.length, "nodes,", filteredData.links.length, "links");
 
   // Set up scene lighting
   var scene = state.graph.scene();

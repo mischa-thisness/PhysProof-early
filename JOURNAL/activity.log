@@ -2999,3 +2999,53 @@
 [17:19:02] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [17:19:02] inverter |  | {"battery_v": 24.299999, "load_w": 313.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 204.777008, "solar_v": 54.900002, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 56.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
 [17:19:03] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[17:19:09] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[17:19:09] pipeline_step | phase_d | end: pushed f30d4167 to Forgejo
+[17:19:09] session_end | 189 | Build all computational infrastructure needed to prove `bitmap_nonzero_tail_eq_canonical` — the theorem that any nonzero 31-byte tail produces the same BF program output as the canonical tail [1, 0, .. 0 open, 0 done
+[17:19:09] context |  | 374239/1000000
+[17:19:10] limits |  | 5h:67/100/2450,7d:75/100/416450
+[17:19:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 3311,
+  "tokens_per_proof": 401253,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 2,
+  "max_agent_name": "a5c00b849d24",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 302,
+  "ts": "2026-04-12T17:19:10"
+}
+[17:19:25] inverter |  | {"battery_v": 24.299999, "load_w": 313.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 204.777008, "solar_v": 54.900002, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 56.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:19:43] inverter |  | {"battery_v": 24.200001, "load_w": 331.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 251.991013, "solar_v": 54.900002, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 56.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:19:52] pipeline_step | complete | session 189 complete: +-579 proofs, 0 done, 51s
+[17:20:26] inverter |  | {"battery_v": 24.200001, "load_w": 323.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 251.991013, "solar_v": 54.900002, "bat_temp": 75.2, "light_clear": 7841.0, "light_nir": 991.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1106.0, "f2": 874.0, "f3": 1006.0, "f4": 1004.0, "f5": 878.0, "f6": 847.0, "f7": 943.0, "f8": 704.0, "soc": 56.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:21:27] inverter |  | {"battery_v": 24.200001, "load_w": 344.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 196.621002, "solar_v": 55.700001, "bat_temp": 75.2, "light_clear": 7841.0, "light_nir": 991.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1106.0, "f2": 874.0, "f3": 1006.0, "f4": 1004.0, "f5": 878.0, "f6": 847.0, "f7": 943.0, "f8": 704.0, "soc": 56.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:22:28] inverter |  | {"battery_v": 24.1, "load_w": 321.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 179.52301, "solar_v": 54.900002, "bat_temp": 75.2, "light_clear": 6345.0, "light_nir": 785.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 944.0, "f2": 739.0, "f3": 838.0, "f4": 845.0, "f5": 724.0, "f6": 710.0, "f7": 774.0, "f8": 580.0, "soc": 54.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:23:29] inverter |  | {"battery_v": 24.200001, "load_w": 254.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 175.455002, "solar_v": 55.700001, "bat_temp": 75.2, "light_clear": 5867.0, "light_nir": 698.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 879.0, "f2": 690.0, "f3": 782.0, "f4": 784.0, "f5": 668.0, "f6": 655.0, "f7": 711.0, "f8": 535.0, "soc": 55.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:24:30] inverter |  | {"battery_v": 24.200001, "load_w": 257.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 169.770996, "solar_v": 55.299999, "bat_temp": 75.2, "light_clear": 5867.0, "light_nir": 698.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 879.0, "f2": 690.0, "f3": 782.0, "f4": 784.0, "f5": 668.0, "f6": 655.0, "f7": 711.0, "f8": 535.0, "soc": 55.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:25:30] inverter |  | {"battery_v": 24.200001, "load_w": 242.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 161.736008, "solar_v": 55.299999, "bat_temp": 75.2, "light_clear": 5867.0, "light_nir": 698.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 879.0, "f2": 690.0, "f3": 782.0, "f4": 784.0, "f5": 668.0, "f6": 655.0, "f7": 711.0, "f8": 535.0, "soc": 54.0, "total_energy": 1585.924, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:26:31] inverter |  | {"battery_v": 24.200001, "load_w": 265.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 145.768005, "solar_v": 54.799999, "bat_temp": 75.2, "light_clear": 5220.0, "light_nir": 615.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 802.0, "f2": 622.0, "f3": 701.0, "f4": 705.0, "f5": 593.0, "f6": 589.0, "f7": 629.0, "f8": 475.0, "soc": 54.0, "total_energy": 1585.924, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:27:33] inverter |  | {"battery_v": 24.200001, "load_w": 283.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 141.931992, "solar_v": 54.799999, "bat_temp": 75.2, "light_clear": 4216.0, "light_nir": 494.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 668.0, "f2": 524.0, "f3": 595.0, "f4": 572.0, "f5": 487.0, "f6": 467.0, "f7": 501.0, "f8": 374.0, "soc": 54.0, "total_energy": 1585.924, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:28:34] inverter |  | {"battery_v": 24.200001, "load_w": 249.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 132.863998, "solar_v": 51.900002, "bat_temp": 75.2, "light_clear": 4216.0, "light_nir": 494.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 668.0, "f2": 524.0, "f3": 595.0, "f4": 572.0, "f5": 487.0, "f6": 467.0, "f7": 501.0, "f8": 374.0, "soc": 54.0, "total_energy": 1585.924, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:29:35] inverter |  | {"battery_v": 24.200001, "load_w": 251.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 133.712006, "solar_v": 54.799999, "bat_temp": 75.2, "light_clear": 4216.0, "light_nir": 494.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 668.0, "f2": 524.0, "f3": 595.0, "f4": 572.0, "f5": 487.0, "f6": 467.0, "f7": 501.0, "f8": 374.0, "soc": 54.0, "total_energy": 1585.924, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:30:36] inverter |  | {"battery_v": 24.1, "load_w": 274.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 118.984009, "solar_v": 55.599998, "bat_temp": 75.2, "light_clear": 4348.0, "light_nir": 522.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 662.0, "f2": 512.0, "f3": 586.0, "f4": 563.0, "f5": 481.0, "f6": 461.0, "f7": 497.0, "f8": 370.0, "soc": 53.0, "total_energy": 1585.924, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:30:48] pipeline_step | session_end | end pipeline starting
+[17:30:49] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[17:30:49] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
+[17:30:49] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[17:30:50] pipeline_step | phase_d | end: committing and pushing to Forgejo

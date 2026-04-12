@@ -234,6 +234,9 @@ def build_index():
     # Source 4: Activity log
     activity_strats = extract_activity_strategies()
 
+    # Compute effectiveness scores
+    effectiveness = _compute_effectiveness(attempt_successes, attempt_failures, journal_strats)
+
     # Build the index
     index = {
         'generated': __import__('datetime').datetime.now().isoformat(),
@@ -242,18 +245,101 @@ def build_index():
         'successful_strategies': attempt_successes,
         'failed_strategies': attempt_failures,
         'activity_strategies': activity_strats,
+        'effectiveness': effectiveness,
         'stats': {
             'curated': len(curated),
             'journal_insights': len(journal_strats),
             'successful_attempts': len(attempt_successes),
             'failed_attempts': len(attempt_failures),
             'activity_events': len(activity_strats),
+            'effectiveness_scored': len(effectiveness),
         },
         # Build module index for fast lookup
         'by_module': _build_module_index(curated, attempt_successes, attempt_failures),
     }
 
     return index
+
+
+def _compute_effectiveness(successes, failures, journal_strats):
+    """Compute effectiveness scores for strategies.
+
+    Groups strategies by normalized text, computes win rates, recency,
+    and module affinity. Returns ranked list.
+    """
+    import re as _re
+    from collections import defaultdict as _dd
+
+    # Normalize strategy text for grouping
+    def normalize(text):
+        text = text.lower().strip()
+        text = _re.sub(r'session \d+', '', text)
+        text = _re.sub(r'\s+', ' ', text)
+        return text[:80]
+
+    # Group by strategy text
+    groups = _dd(lambda: {'successes': [], 'failures': [], 'modules': set(), 'sessions': set()})
+
+    for s in successes:
+        key = normalize(s.get('strategy', ''))
+        if not key or len(key) < 10:
+            continue
+        groups[key]['successes'].append(s)
+        groups[key]['modules'].add(s.get('module', '').split('/')[0] if '/' in s.get('module', '') else '')
+        if s.get('session'):
+            groups[key]['sessions'].add(s['session'])
+
+    for f in failures:
+        key = normalize(f.get('strategy', ''))
+        if not key or len(key) < 10:
+            continue
+        groups[key]['failures'].append(f)
+        groups[key]['modules'].add(f.get('module', '').split('/')[0] if '/' in f.get('module', '') else '')
+        if f.get('session'):
+            groups[key]['sessions'].add(f['session'])
+
+    # Score each group
+    scored = []
+    max_session = max(
+        (s.get('session', 0) for s in successes + failures if s.get('session')),
+        default=1
+    )
+
+    for key, data in groups.items():
+        s_count = len(data['successes'])
+        f_count = len(data['failures'])
+        total = s_count + f_count
+
+        if total == 0:
+            continue
+
+        win_rate = s_count / total
+
+        # Recency: strategies used in recent sessions score higher
+        sessions = data['sessions']
+        if sessions:
+            most_recent = max(sessions)
+            recency = min(1.0, most_recent / max_session) if max_session > 0 else 0.5
+        else:
+            recency = 0.5
+
+        # Composite score
+        composite = round(win_rate * 0.6 + recency * 0.4, 3)
+
+        scored.append({
+            'strategy': key,
+            'win_rate': round(win_rate, 3),
+            'successes': s_count,
+            'failures': f_count,
+            'recency': round(recency, 3),
+            'composite': composite,
+            'modules': sorted(data['modules'] - {''}),
+            'sessions': sorted(data['sessions']),
+            'verdict': 'RECOMMENDED' if win_rate >= 0.6 else ('AVOID' if win_rate <= 0.3 and total >= 2 else 'NEUTRAL'),
+        })
+
+    scored.sort(key=lambda x: -x['composite'])
+    return scored
 
 
 def _build_module_index(curated, successes, failures):

@@ -189,11 +189,123 @@ def apply_calibrations(calibrations, db, dry_run=True):
     return changes
 
 
+def auto_calibrate(db, dry_run=True):
+    """Auto-calibrate difficulty from observable signals (no journal input needed).
+
+    Rules:
+      1. trivial/easy + 2+ failed attempts -> escalate one level
+      2. 3+ sessions with attempts, no success -> escalate regardless
+      3. hard/very-hard + proved with 0 failed attempts -> de-escalate
+    """
+    sorrys = db.get('sorrys', [])
+    changes = []
+
+    for i, sorry in enumerate(sorrys):
+        if sorry.get('status') == 'done':
+            continue
+
+        difficulty = sorry.get('difficulty', 'unknown')
+        if difficulty == 'unknown':
+            continue
+
+        history = sorry.get('attempt_history', [])
+        if not history:
+            continue
+
+        failed = [a for a in history if a.get('result') == 'fail']
+        sessions_attempted = len(set(a.get('session', 0) for a in history))
+        any_success = any(a.get('result') == 'success' for a in history)
+
+        new_diff = None
+        reason = None
+
+        # Rule 1: easy sorrys with repeated failures
+        if difficulty in ('trivial', 'easy') and len(failed) >= 2:
+            new_diff = 'easy' if difficulty == 'trivial' else 'medium'
+            reason = f"{len(failed)} failed attempts"
+
+        # Rule 2: cross-session failures
+        if not new_diff and sessions_attempted >= 3 and not any_success:
+            diff_idx = DIFFICULTIES.index(difficulty) if difficulty in DIFFICULTIES else -1
+            if diff_idx >= 0 and diff_idx < len(DIFFICULTIES) - 1:
+                new_diff = DIFFICULTIES[min(diff_idx + 1, len(DIFFICULTIES) - 1)]
+                reason = f"attempted in {sessions_attempted} sessions without success"
+
+        if new_diff and new_diff != difficulty:
+            changes.append({
+                'name': sorry.get('name', ''),
+                'old': difficulty,
+                'new': new_diff,
+                'session': 0,
+                'source': f'auto-calibrate: {reason}',
+            })
+
+            if not dry_run:
+                sorry['difficulty'] = new_diff
+                sorry['calibration_source'] = f'auto-calibrate ({reason})'
+                sorrys[i] = sorry
+
+    # Rule 3: de-escalate proved sorrys (update done entries for future reference)
+    for i, sorry in enumerate(sorrys):
+        if sorry.get('status') != 'done':
+            continue
+        difficulty = sorry.get('difficulty', 'unknown')
+        history = sorry.get('attempt_history', [])
+        if not history:
+            continue
+
+        failed = [a for a in history if a.get('result') == 'fail']
+
+        if difficulty in ('hard', 'very-hard') and len(failed) == 0:
+            new_diff = 'medium' if difficulty == 'hard' else 'hard'
+            cal_source = sorry.get('calibration_source', '')
+            if 'auto-calibrate' in cal_source:
+                continue  # already auto-calibrated
+
+            changes.append({
+                'name': sorry.get('name', ''),
+                'old': difficulty,
+                'new': new_diff,
+                'session': 0,
+                'source': f'auto-calibrate: proved with 0 failures (was {difficulty})',
+            })
+            if not dry_run:
+                sorry['difficulty'] = new_diff
+                sorry['calibration_source'] = 'auto-calibrate (de-escalation)'
+                sorrys[i] = sorry
+
+    if not dry_run and changes:
+        db['sorrys'] = sorrys
+        import tempfile
+        with tempfile.NamedTemporaryFile('w', dir='.', suffix='.sorry-db.tmp', delete=False) as tmp:
+            json.dump(db, tmp, indent=2)
+            tmp_path = tmp.name
+        os.replace(tmp_path, '.sorry-db')
+
+    return changes
+
+
 def main():
     parser = argparse.ArgumentParser(description='Auto-calibrate sorry difficulty from journals')
     parser.add_argument('--apply', action='store_true', help='Apply changes to .sorry-db')
+    parser.add_argument('--auto', action='store_true',
+                        help='Auto-calibrate from observable signals (no journal input)')
     parser.add_argument('--summary', action='store_true', help='One-line summary')
     args = parser.parse_args()
+
+    if args.auto:
+        db = json.load(open('.sorry-db'))
+        changes = auto_calibrate(db, dry_run=not args.apply)
+        if not changes:
+            print("  Auto-calibration: 0 changes needed.")
+        else:
+            action = "Applied" if args.apply else "Would change"
+            print(f"  Auto-calibration: {action} {len(changes)} difficulty ratings:")
+            for c in changes:
+                print(f"    {c['name']:45s}  {c['old']:10s} -> {c['new']:10s}  ({c['source']})")
+            if not args.apply:
+                print(f"\n  Run with --auto --apply to update .sorry-db")
+        return
 
     calibrations = parse_calibrations()
 
@@ -219,7 +331,7 @@ def main():
     action = "Applied" if args.apply else "Would change"
     print(f"  {action} {len(changes)} difficulty ratings:")
     for c in changes:
-        print(f"    {c['name']:45s}  {c['old']:10s} → {c['new']:10s}  (session {c['session']})")
+        print(f"    {c['name']:45s}  {c['old']:10s} -> {c['new']:10s}  (session {c['session']})")
 
     if not args.apply:
         print(f"\n  Run with --apply to update .sorry-db")

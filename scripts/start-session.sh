@@ -50,6 +50,11 @@ echo "+==========================================+"
 # BUILD CACHE: Skip if no .lean files changed since last clean build.
 # The cache marker is .build-clean-stamp — touched after each clean build.
 # ══════════════════════════════════════════════════════════════════════
+# ── Step 0: Freshness watchdog (quick, pre-build) ──
+echo "-> [0/10] Freshness check..."
+FRESHNESS_OUT=$(python3 scripts/freshness-watchdog.py --repair 2>/dev/null | tail -15 || echo "(freshness check unavailable)")
+echo "   $(python3 scripts/freshness-watchdog.py --summary 2>/dev/null || echo '(unavailable)')"
+
 echo "-> [1/10] Building project..."
 emit_pipeline "build" "session $SESSION_ID: building project"
 
@@ -538,6 +543,13 @@ $GIT_CONTEXT
 $HYPOTHESIS_MD
 
 $HISTORY_SYNTHESIS
+
+## Intelligence summary
+
+$(python3 scripts/emission-compliance.py --summary 2>/dev/null || echo "(compliance data unavailable)")
+$(python3 scripts/retrospective.py --summary 2>/dev/null || echo "(retrospective data unavailable)")
+$(python3 scripts/journal-quality.py --summary 2>/dev/null || echo "(journal quality data unavailable)")
+$(python3 scripts/emission-analytics.py --summary 2>/dev/null || echo "(analytics unavailable)")
 
 $LEAN_FILE_INDEX
 

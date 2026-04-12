@@ -179,36 +179,75 @@ def generate_journal(session_num, dry_run=False):
             break
     sections.append(f'## Goal\n\n{goal or "(auto-session — targets selected by next-target.py)"}\n')
 
-    # What we proved
+    # What we proved — enriched with strategy and attempt history
     sections.append('## What we proved\n')
     if proved:
         for s in proved:
             name = s.get('decl_name', s.get('name', '?'))
-            sections.append(f'- `{name}` — PROVED')
+            diff = s.get('difficulty', '?')
+            history = s.get('attempt_history', [])
+            failed_count = sum(1 for a in history if a.get('result') == 'fail')
+
+            # Strategy from last successful attempt or sorry-db
+            strategy_text = ''
+            for a in reversed(history):
+                if a.get('result') == 'success' and a.get('strategy'):
+                    strategy_text = a['strategy'][:120]
+                    break
+            if not strategy_text:
+                strategy_text = s.get('strategy', '')[:120]
+
+            line = f'- `{name}` — PROVED (rated {diff}'
+            if failed_count > 0:
+                line += f', {failed_count} prior failed attempts'
+            line += ')'
+            if strategy_text:
+                line += f'. {strategy_text}'
+
+            # Note what it unblocks
+            blocks = s.get('blocks', [])
+            if blocks:
+                line += f'. Unblocks: {", ".join(blocks[:3])}'
+                if len(blocks) > 3:
+                    line += f' (+{len(blocks)-3} more)'
+            sections.append(line)
     elif stats['net_proved'] > 0:
         sections.append(f'{stats["net_proved"]} sorrys proved (names not in snapshot diff)')
     else:
         sections.append('No sorrys proved this session.')
     sections.append('')
 
-    # What we advanced
-    sections.append('## What we advanced\n')
+    # What we advanced — enriched with blocker chains
+    sections.append('## What we advanced but didn\'t complete\n')
     attempts = events.get('attempt', []) + events.get('stuck', [])
     if attempts:
         for a in attempts[:10]:
-            sections.append(f'- `{a["context"]}`: {a["payload"][:100]}')
+            sections.append(f'- `{a["context"]}`: {a["payload"][:120]}')
     else:
         sections.append('(no partial progress recorded)')
     sections.append('')
 
-    # What worked
-    sections.append('## What worked\n')
+    # What worked — enriched with effectiveness data
+    sections.append('## What worked / what didn\'t\n')
     if proved:
         for s in proved[:5]:
             history = s.get('attempt_history', [])
             last = history[-1] if history else {}
             strategy = last.get('strategy', s.get('strategy', ''))
-            sections.append(f'- `{s.get("decl_name", "?")}`: {strategy[:100]}')
+            sessions_tried = len(set(a.get('session', 0) for a in history))
+            if sessions_tried > 1:
+                sections.append(f'- `{s.get("decl_name", "?")}`: **Worked** after {sessions_tried} sessions — {strategy[:100]}')
+            else:
+                sections.append(f'- `{s.get("decl_name", "?")}`: **Worked** — {strategy[:100]}')
+
+        # Show what didn't work (failed attempts from this session)
+        failed_targets = set()
+        for a in events.get('attempt', []):
+            target = a.get('context', '')
+            if target and target not in {s.get('decl_name', '') for s in proved}:
+                failed_targets.add(target)
+        for t in list(failed_targets)[:3]:
+            sections.append(f'- `{t}`: **Didn\'t work** — attempted but not proved')
     elif events.get('insight'):
         for e in events['insight'][:5]:
             sections.append(f'- {e["payload"][:100]}')
@@ -216,56 +255,134 @@ def generate_journal(session_num, dry_run=False):
         sections.append('(no successful strategies recorded)')
     sections.append('')
 
-    # Proof patterns discovered
+    # Proof patterns discovered — enriched with grouped themes
     sections.append('## Proof patterns discovered\n')
     discoveries = events.get('discovery', []) + [e for e in events.get('insight', [])
                                                     if 'pattern' in e.get('payload', '').lower()]
     if discoveries:
-        for d in discoveries[:5]:
-            sections.append(f'- {d["payload"][:150]}')
+        # Group by theme keywords
+        seen = set()
+        for d in discoveries[:8]:
+            payload = d["payload"][:150]
+            if payload not in seen:
+                seen.add(payload)
+                sections.append(f'- {payload}')
     else:
         sections.append('(no new patterns this session)')
     sections.append('')
 
-    # Difficulty calibration
+    # Difficulty calibration — enriched with actual vs expected
     sections.append('## Difficulty calibration\n')
     if proved:
         for s in proved:
             diff = s.get('difficulty', '?')
-            sections.append(f'- `{s.get("decl_name", "?")}`: rated {diff}')
+            history = s.get('attempt_history', [])
+            failed = sum(1 for a in history if a.get('result') == 'fail')
+            sessions_tried = len(set(a.get('session', 0) for a in history))
+
+            # Infer actual difficulty
+            if failed == 0 and sessions_tried <= 1:
+                actual = 'trivial/easy'
+            elif failed <= 1:
+                actual = 'easy/medium'
+            elif failed <= 3:
+                actual = 'medium/hard'
+            else:
+                actual = 'hard/very-hard'
+
+            line = f'- `{s.get("decl_name", "?")}`: rated {diff}'
+            if diff in ('hard', 'very-hard') and failed == 0:
+                line += f', actually easier (proved with 0 failures)'
+            elif diff in ('trivial', 'easy') and failed >= 2:
+                line += f', actually harder ({failed} failures across {sessions_tried} sessions)'
+            else:
+                line += f', consistent ({failed} failures, {sessions_tried} sessions)'
+            sections.append(line)
     else:
         sections.append('(no calibration data this session)')
     sections.append('')
 
-    # Literature
+    # Literature — note the gap explicitly
     sections.append('## Literature\n')
-    sections.append('(auto-generated — no literature search performed)\n')
+    if proved:
+        sections.append('Literature references for proved theorems (fill manually with WebSearch):')
+        for s in proved[:5]:
+            ref = s.get('reference', '')
+            name = s.get('decl_name', '?')
+            if ref:
+                sections.append(f'- `{name}`: {ref}')
+            else:
+                sections.append(f'- `{name}`: (needs citation)')
+    else:
+        sections.append('(no proofs this session — no literature to cite)')
+    sections.append('')
 
-    # Formalization insights
+    # Formalization insights — cluster by theme
     sections.append('## Formalization insights\n')
     insights = events.get('insight', [])
     if insights:
-        for i in insights[:5]:
-            sections.append(f'- {i["payload"][:150]}')
+        # Try to cluster by target
+        by_target = {}
+        for i in insights:
+            target = i.get('context', 'general')
+            by_target.setdefault(target, []).append(i['payload'][:150])
+
+        if len(by_target) > 1:
+            for target, payloads in by_target.items():
+                sections.append(f'**{target}:**')
+                for p in payloads[:3]:
+                    sections.append(f'- {p}')
+                sections.append('')
+        else:
+            for i in insights[:5]:
+                sections.append(f'- {i["payload"][:150]}')
     else:
         sections.append('(no formalization insights recorded)')
     sections.append('')
 
-    # How this connects to the mass gap
+    # How this connects to the mass gap — trace the unblock chain
     sections.append('## How this connects to the mass gap\n')
     if proved:
         blocked_count = sum(len(s.get('blocks', [])) for s in proved)
         sections.append(f'{len(proved)} sorrys proved, unblocking {blocked_count} downstream declarations.')
+        # Trace toward milestones
+        all_blocks = []
+        for s in proved:
+            for b in s.get('blocks', []):
+                all_blocks.append(b)
+        if all_blocks:
+            sections.append(f'Unblocked: {", ".join(all_blocks[:8])}')
+            if len(all_blocks) > 8:
+                sections.append(f'(+{len(all_blocks)-8} more)')
     else:
-        sections.append('(no progress toward mass gap this session)')
+        # Even without proofs, note infrastructure progress
+        if events.get('attempt'):
+            targets = set(a['context'] for a in events['attempt'] if a.get('context'))
+            sections.append(f'No proofs this session, but {len(targets)} targets attempted: {", ".join(list(targets)[:5])}')
+        else:
+            sections.append('(no progress toward mass gap this session)')
     sections.append('')
 
-    # What should happen next
+    # What should happen next — enriched with dead ends to avoid
     sections.append('## What should happen next\n')
     if next_targets:
         sections.append(next_targets)
     else:
         sections.append('Run `make targets` to see ranked proof targets.')
+
+    # Add dead ends warning from strategy index
+    try:
+        idx_path = os.path.join(os.path.dirname(__file__), '..', '.strategy-index.json')
+        if os.path.exists(idx_path):
+            with open(idx_path) as f:
+                idx = json.load(f)
+            avoid = [e for e in idx.get('effectiveness', []) if e.get('verdict') == 'AVOID']
+            if avoid:
+                sections.append('\n**Strategies to AVOID** (from effectiveness index):')
+                for a in avoid[:5]:
+                    sections.append(f'- {a["strategy"][:80]} (win rate: {a["win_rate"]:.0%}, {a["failures"]} failures)')
+    except Exception:
+        pass
     sections.append('')
 
     # Sorry status changes

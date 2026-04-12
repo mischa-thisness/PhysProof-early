@@ -299,6 +299,13 @@ python3 scripts/extract-session-errors.py --apply --from-journals 2>/dev/null ||
 STRAT_OUT=$(python3 scripts/strategy-index.py --rebuild --summary 2>/dev/null || echo "(strategy index unavailable)")
 echo "    $STRAT_OUT"
 
+# Intelligence loop: auto-calibrate difficulty, auto-emit thinking events, emission analytics
+echo "  Intelligence loop:"
+AUTOCAL_OUT=$(python3 scripts/calibrate-difficulty.py --auto --apply 2>/dev/null || echo "(auto-calibrate unavailable)")
+echo "    $AUTOCAL_OUT"
+python3 scripts/auto-emit-thinking.py --session-end 2>/dev/null | sed 's/^/    /' || true
+python3 scripts/emission-analytics.py --summary 2>/dev/null | sed 's/^/    /' || true
+
 # Read Phase A results
 IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
 TOTAL="${TOTAL//[!0-9]/}"; TOTAL="${TOTAL:-0}"
@@ -450,7 +457,23 @@ PID_JOURNAL=$!
 ) > "$TMPDIR_END/sorry-docs" &
 PID_SORRY_DOCS=$!
 
-# 10a. Sync @[nolint] registry (auto-snapshot so make end doesn't warn on next session)
+# 10a. Journal quality scoring
+(
+    LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+    if [ -n "$LATEST_J" ]; then
+        python3 scripts/journal-quality.py "$LATEST_J" 2>/dev/null || echo "(journal quality scorer failed)"
+    fi
+) > "$TMPDIR_END/journal-quality" &
+PID_JOURNAL_QUALITY=$!
+
+# 10b. Emission compliance recording
+(
+    SID_NUM=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+    python3 scripts/emission-compliance.py --record "$SID_NUM" --summary 2>/dev/null || echo "(compliance recording failed)"
+) > "$TMPDIR_END/compliance" &
+PID_COMPLIANCE=$!
+
+# 10c. Sync @[nolint] registry (auto-snapshot so make end doesn't warn on next session)
 bash scripts/nolint-audit.sh --snapshot 2>/dev/null || true
 
 # 10b. Extract paradigm page data (feeds into push-dashboard.sh in Phase E)
@@ -465,6 +488,18 @@ wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"
 wait $PID_JOURNAL   || echo "  (journal check failed)"
 wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
 wait $PID_PARADIGM  || echo "  (paradigm data extraction failed)"
+wait $PID_JOURNAL_QUALITY || echo "  (journal quality scoring failed)"
+wait $PID_COMPLIANCE || echo "  (compliance recording failed)"
+
+# Report intelligence results
+JOURNAL_QUALITY_OUT=$(cat "$TMPDIR_END/journal-quality" 2>/dev/null || echo "")
+if [ -n "$JOURNAL_QUALITY_OUT" ]; then
+    echo "  $JOURNAL_QUALITY_OUT"
+fi
+COMPLIANCE_OUT=$(cat "$TMPDIR_END/compliance" 2>/dev/null || echo "")
+if [ -n "$COMPLIANCE_OUT" ]; then
+    echo "  $COMPLIANCE_OUT"
+fi
 
 # 10c. Generate session SVG visualization
 ## SVG generation disabled — existing SVGs kept as archive
@@ -642,6 +677,12 @@ PID_UNIV=$!
 bash scripts/emit.sh --stats &
 PID_EMIT_STATS=$!
 
+# Retrospective learning loop: record session predictions vs outcomes
+(
+    python3 scripts/retrospective.py --session "$SID" 2>&1
+) > "$TMPDIR_END/retrospective" &
+PID_RETRO=$!
+
 # If proofs were made, emit individual proved events for the feed
 if [ "$NEW_PROOFS" -gt 0 ]; then
     python3 -c "
@@ -672,6 +713,7 @@ wait $PID_UNIV       || echo "  (universe metrics failed)"
 wait $PID_EMIT_END   || true
 wait $PID_EMIT_STATS || true
 [ -n "${PID_EMIT_PROOFS:-}" ] && wait $PID_EMIT_PROOFS 2>/dev/null || true
+[ -n "${PID_RETRO:-}" ] && wait $PID_RETRO 2>/dev/null || true
 
 # Report Phase E
 DASH_OUTPUT=$(cat "$TMPDIR_END/dashboard-sync" 2>/dev/null || echo "")

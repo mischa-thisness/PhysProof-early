@@ -6,42 +6,147 @@
 #
 # Safe to call multiple times — kills existing daemons first.
 # Called by `make session` and `make metrics`.
+#
+# Uses .daemon-registry.json for lifecycle management:
+#   - Tracks PID, start time, interval, heartbeat
+#   - Detects stale heartbeats (3x interval = dead)
+#   - Auto-restarts dead daemons
 
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+REGISTRY="$PROJECT_DIR/.daemon-registry.json"
 
-# Kill existing daemons
-if [ -f "$PROJECT_DIR/.sysmetrics.pid" ]; then
-    pid=$(cat "$PROJECT_DIR/.sysmetrics.pid" 2>/dev/null)
-    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
-        kill "$pid" 2>/dev/null
+# ── Registry helpers ──────────────────────────────────────────────
+update_registry() {
+    local name="$1" pid="$2" interval="$3"
+    local now
+    now=$(date +%s)
+
+    # Read existing or create new
+    if [ -f "$REGISTRY" ]; then
+        local tmp
+        tmp=$(python3 -c "
+import json, sys
+r = json.load(open('$REGISTRY'))
+r.setdefault('daemons', {})['$name'] = {
+    'pid': $pid, 'interval': $interval,
+    'started': $now, 'heartbeat': $now
+}
+json.dump(r, sys.stdout, indent=2)
+" 2>/dev/null)
+        if [ -n "$tmp" ]; then
+            echo "$tmp" > "$REGISTRY"
+        fi
+    else
+        python3 -c "
+import json, sys
+r = {'daemons': {'$name': {
+    'pid': $pid, 'interval': $interval,
+    'started': $now, 'heartbeat': $now
+}}}
+json.dump(r, sys.stdout, indent=2)
+" > "$REGISTRY"
     fi
-    rm -f "$PROJECT_DIR/.sysmetrics.pid"
-fi
+}
 
-if [ -f "$PROJECT_DIR/.inverter.pid" ]; then
-    pid=$(cat "$PROJECT_DIR/.inverter.pid" 2>/dev/null)
-    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
-        kill "$pid" 2>/dev/null
+check_daemon_alive() {
+    local name="$1"
+    if [ ! -f "$REGISTRY" ]; then
+        return 1
     fi
-    rm -f "$PROJECT_DIR/.inverter.pid"
+
+    local pid
+    pid=$(python3 -c "
+import json
+r = json.load(open('$REGISTRY'))
+d = r.get('daemons', {}).get('$name', {})
+print(d.get('pid', 0))
+" 2>/dev/null)
+
+    if [ -z "$pid" ] || [ "$pid" = "0" ]; then
+        return 1
+    fi
+
+    if kill -0 "$pid" 2>/dev/null; then
+        # Check heartbeat freshness
+        local stale
+        stale=$(python3 -c "
+import json, time
+r = json.load(open('$REGISTRY'))
+d = r.get('daemons', {}).get('$name', {})
+hb = d.get('heartbeat', 0)
+interval = d.get('interval', 60)
+stale = (time.time() - hb) > (interval * 3)
+print('stale' if stale else 'fresh')
+" 2>/dev/null)
+        if [ "$stale" = "stale" ]; then
+            echo "   $name: PID $pid alive but heartbeat stale — restarting"
+            kill "$pid" 2>/dev/null
+            sleep 1
+            return 1
+        fi
+        echo "   $name: already running (PID $pid, heartbeat fresh)"
+        return 0
+    fi
+
+    return 1
+}
+
+kill_daemon() {
+    local name="$1"
+
+    # Try registry first
+    if [ -f "$REGISTRY" ]; then
+        local pid
+        pid=$(python3 -c "
+import json
+r = json.load(open('$REGISTRY'))
+print(r.get('daemons', {}).get('$name', {}).get('pid', 0))
+" 2>/dev/null)
+        if [ -n "$pid" ] && [ "$pid" != "0" ] && kill -0 "$pid" 2>/dev/null; then
+            kill "$pid" 2>/dev/null
+        fi
+    fi
+
+    # Also try legacy PID file
+    local pid_file="$PROJECT_DIR/.${name}.pid"
+    if [ -f "$pid_file" ]; then
+        local pid
+        pid=$(cat "$pid_file" 2>/dev/null)
+        if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+            kill "$pid" 2>/dev/null
+        fi
+        rm -f "$pid_file"
+    fi
+}
+
+# ── Kill existing daemons ──────────────────────────────────────────
+kill_daemon sysmetrics
+kill_daemon inverter
+
+# ── Start sysmetrics ──────────────────────────────────────────────
+if ! check_daemon_alive sysmetrics; then
+    if command -v python3 &>/dev/null && python3 -c "import psutil" 2>/dev/null; then
+        python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 &
+        SYSPID=$!
+        echo $SYSPID > "$PROJECT_DIR/.sysmetrics.pid"
+        update_registry sysmetrics "$SYSPID" 30
+        echo "   Sysmetrics daemon: PID $SYSPID (30s interval)"
+    else
+        echo "   Sysmetrics: skipped (psutil not installed)"
+    fi
 fi
 
-# Start sysmetrics
-if command -v python3 &>/dev/null && python3 -c "import psutil" 2>/dev/null; then
-    python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 &
-    echo $! > "$PROJECT_DIR/.sysmetrics.pid"
-    echo "   Sysmetrics daemon: PID $! (30s interval)"
-else
-    echo "   Sysmetrics: skipped (psutil not installed)"
-fi
-
-# Start inverter (needs .env with HA_URL/HA_TOKEN)
-if [ -f "$PROJECT_DIR/.env" ] && grep -q "HA_URL" "$PROJECT_DIR/.env" 2>/dev/null; then
-    bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 &
-    echo $! > "$PROJECT_DIR/.inverter.pid"
-    echo "   Inverter daemon: PID $! (60s interval)"
-else
-    echo "   Inverter: skipped (no .env or HA_URL)"
+# ── Start inverter ──────────────────────────────────────────────
+if ! check_daemon_alive inverter; then
+    if [ -f "$PROJECT_DIR/.env" ] && grep -q "HA_URL" "$PROJECT_DIR/.env" 2>/dev/null; then
+        bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 &
+        INVPID=$!
+        echo $INVPID > "$PROJECT_DIR/.inverter.pid"
+        update_registry inverter "$INVPID" 60
+        echo "   Inverter daemon: PID $INVPID (60s interval)"
+    else
+        echo "   Inverter: skipped (no .env or HA_URL)"
+    fi
 fi

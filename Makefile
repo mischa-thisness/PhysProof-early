@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics journal-quality retro knowledge-query auto-calibrate
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor
 
@@ -47,11 +47,21 @@ help:
 	@echo "  Continuous learning"
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make calibrate         Deadends + difficulty calibration from journals"
+	@echo "  make auto-calibrate    Auto-calibrate difficulty from attempt signals"
 	@echo "  make guards            Generate assert_no_sorry guards (CHECK=1 for report)"
 	@echo "  make knowledge         Per-target knowledge bundles from prior sessions"
+	@echo "  make knowledge-query   Unified query: ARGS='--target X'"
 	@echo "  make query-history     Query activity log (ARGS='--target X' or --stats)"
 	@echo "  make reclassify        Auto-unblock sorrys whose blockers are done"
 	@echo "  make strategies        Show strategy index summary"
+	@echo ""
+	@echo "  Intelligence"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make compliance        Emission compliance report (live feed quality)"
+	@echo "  make freshness         Freshness watchdog (REPAIR=1 to auto-fix)"
+	@echo "  make analytics         Emission analytics (trends, anomalies)"
+	@echo "  make journal-quality   Score journal quality (ALL=1 for all)"
+	@echo "  make retro             Retrospective learning loop"
 	@echo ""
 	@echo "  Dashboard & publishing"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -301,6 +311,7 @@ calibrate:
 	@python3 scripts/attempt-log.py --deadends
 	@echo ""
 	@python3 scripts/calibrate-difficulty.py --apply
+	@python3 scripts/calibrate-difficulty.py --auto --apply
 	@python3 scripts/strategy-index.py --rebuild --summary 2>/dev/null || true
 
 knowledge:
@@ -314,6 +325,37 @@ reclassify:
 
 strategies:
 	@python3 scripts/strategy-index.py --summary 2>/dev/null || echo "(strategy index not yet built — run make calibrate)"
+
+auto-calibrate:
+	@python3 scripts/calibrate-difficulty.py --auto --apply
+
+# ── Intelligence ────────────────────────────────────────────
+
+compliance:
+	@python3 scripts/emission-compliance.py
+
+freshness:
+ifdef REPAIR
+	@python3 scripts/freshness-watchdog.py --repair
+else
+	@python3 scripts/freshness-watchdog.py
+endif
+
+analytics:
+	@python3 scripts/emission-analytics.py
+
+journal-quality:
+ifdef ALL
+	@python3 scripts/journal-quality.py --all
+else
+	@python3 scripts/journal-quality.py --summary
+endif
+
+retro:
+	@python3 scripts/retrospective.py
+
+knowledge-query:
+	@python3 scripts/knowledge-query.py $(ARGS)
 
 guards:
 ifdef CHECK

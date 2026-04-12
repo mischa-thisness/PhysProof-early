@@ -67,11 +67,8 @@ check_budget() {
         return 1
     fi
 
-    # 2. Less than 10 minutes remaining in window (not enough for a useful iteration)
-    if [ "$secs_left" -lt 600 ] 2>/dev/null; then
-        echo "  !! Less than 10m remaining in 5h window — stop looping"
-        return 1
-    fi
+    # No time-based cutoff — only stop when usage % exceeds threshold.
+    # The 5h window resets automatically; remaining minutes are informational only.
 
     return 0
 }
