@@ -1,205 +1,192 @@
-//! Recursive file tree component for the editor sidebar (per UI-SPEC File Tree).
+//! Dynamic file tree component fetched from GET /api/files.
 //!
-//! Renders a hierarchical project structure with expand/collapse directories,
-//! file selection highlighting, and keyboard navigation. Currently uses a
-//! hardcoded tree structure representing the PhysProof project; dynamic loading
-//! from the server API is a future enhancement.
+//! Renders the real project structure from the server. Files are clickable
+//! to open in the Monaco editor. Directories expand/collapse.
 
 use leptos::prelude::*;
-use crate::client::store::{EditorActiveFile, EditorOpenFiles, OpenFile};
+use serde::Deserialize;
+use wasm_bindgen::JsCast;
+use crate::client::store::{EditorActiveFile, EditorOpenFiles, OpenFile, TabId};
 use super::editor_island;
 
-/// Represents a node in the file tree.
-#[derive(Debug, Clone)]
-pub enum FileTreeEntry {
-    File {
-        name: String,
-        path: String,
-    },
-    Directory {
-        name: String,
-        path: String,
-        children: Vec<FileTreeEntry>,
-        expanded: RwSignal<bool>,
-    },
+/// JSON shape from GET /api/files.
+#[derive(Deserialize, Debug, Clone)]
+pub struct ApiFileNode {
+    pub name: String,
+    pub path: String,
+    #[serde(rename = "type")]
+    pub node_type: String,
+    #[serde(default)]
+    pub children: Option<Vec<ApiFileNode>>,
 }
 
-/// Build the hardcoded PhysProof project tree structure.
-///
-/// This will be replaced by dynamic loading from the server API in a future phase.
-fn build_project_tree() -> Vec<FileTreeEntry> {
-    vec![
-        FileTreeEntry::Directory {
-            name: "PhysProof".to_string(),
-            path: "/project".to_string(),
-            expanded: RwSignal::new(true),
-            children: vec![
-                FileTreeEntry::Directory {
-                    name: "Lib".to_string(),
-                    path: "/project/Lib".to_string(),
-                    expanded: RwSignal::new(true),
-                    children: vec![
-                        FileTreeEntry::File {
-                            name: "Spectral.lean".to_string(),
-                            path: "/project/Lib/Spectral.lean".to_string(),
-                        },
-                        FileTreeEntry::File {
-                            name: "PVMIntegration.lean".to_string(),
-                            path: "/project/Lib/PVMIntegration.lean".to_string(),
-                        },
-                        FileTreeEntry::File {
-                            name: "GapCorrectness.lean".to_string(),
-                            path: "/project/Lib/GapCorrectness.lean".to_string(),
-                        },
-                        FileTreeEntry::File {
-                            name: "ConstructorTheory.lean".to_string(),
-                            path: "/project/Lib/ConstructorTheory.lean".to_string(),
-                        },
-                        FileTreeEntry::File {
-                            name: "BekensteinBound.lean".to_string(),
-                            path: "/project/Lib/BekensteinBound.lean".to_string(),
-                        },
-                        FileTreeEntry::File {
-                            name: "ComputableAnalysis.lean".to_string(),
-                            path: "/project/Lib/ComputableAnalysis.lean".to_string(),
-                        },
-                    ],
-                },
-                FileTreeEntry::File {
-                    name: "lakefile.lean".to_string(),
-                    path: "/project/lakefile.lean".to_string(),
-                },
-            ],
-        },
-    ]
+/// Fetch file tree from server.
+async fn fetch_file_tree() -> Result<Vec<ApiFileNode>, String> {
+    let window = web_sys::window().ok_or("no window")?;
+    let resp = wasm_bindgen_futures::JsFuture::from(
+        window.fetch_with_str("/api/files"),
+    ).await.map_err(|e| format!("fetch error: {:?}", e))?;
+
+    let resp: web_sys::Response = resp.dyn_into()
+        .map_err(|_| "not a Response")?;
+
+    if !resp.ok() {
+        return Err(format!("HTTP {}", resp.status()));
+    }
+
+    let text = wasm_bindgen_futures::JsFuture::from(
+        resp.text().map_err(|e| format!("{:?}", e))?,
+    ).await.map_err(|e| format!("{:?}", e))?;
+
+    let json = text.as_string().ok_or("not a string")?;
+    serde_json::from_str(&json).map_err(|e| format!("parse error: {}", e))
 }
 
-/// Root file tree component for the editor sidebar.
-///
-/// Renders the section header and recursive tree structure.
-/// Per UI-SPEC: 28px item height, chevron toggles, selected file highlighting,
-/// 16px indentation per nesting level.
+/// Fetch file content from GET /api/file?path=...
+async fn fetch_file_content(path: &str) -> Result<String, String> {
+    let window = web_sys::window().ok_or("no window")?;
+    let encoded = js_sys::encode_uri_component(path);
+    let url = format!("/api/file?path={}", String::from(encoded));
+    let resp = wasm_bindgen_futures::JsFuture::from(
+        window.fetch_with_str(&url),
+    ).await.map_err(|e| format!("fetch error: {:?}", e))?;
+
+    let resp: web_sys::Response = resp.dyn_into()
+        .map_err(|_| "not a Response")?;
+
+    if !resp.ok() {
+        return Err(format!("HTTP {}", resp.status()));
+    }
+
+    let text = wasm_bindgen_futures::JsFuture::from(
+        resp.text().map_err(|e| format!("{:?}", e))?,
+    ).await.map_err(|e| format!("{:?}", e))?;
+
+    text.as_string().ok_or("not a string".to_string())
+}
+
+/// Root file tree component.
 #[component]
 pub fn FileTree() -> impl IntoView {
-    let tree = build_project_tree();
+    let tree_data = RwSignal::<Option<Vec<ApiFileNode>>>::new(None);
+
+    wasm_bindgen_futures::spawn_local(async move {
+        match fetch_file_tree().await {
+            Ok(entries) => tree_data.set(Some(entries)),
+            Err(e) => log::error!("Failed to load file tree: {}", e),
+        }
+    });
 
     view! {
         <div class="flex flex-col h-full overflow-y-auto" role="tree" aria-label="Project files">
-            // Section header
             <div class="text-[11px] font-semibold leading-snug text-text-dim pl-4 py-2">
                 "PROJECT FILES"
             </div>
-            // Tree items
             <div class="flex-1">
-                {tree.into_iter().map(|entry| {
-                    view! { <FileTreeItem entry=entry depth=0 /> }
-                }).collect::<Vec<_>>()}
+                {move || match tree_data.get() {
+                    None => view! {
+                        <div class="text-text-muted text-[11px] pl-4 py-2">"Loading..."</div>
+                    }.into_any(),
+                    Some(entries) if entries.is_empty() => view! {
+                        <div class="text-text-muted text-[11px] pl-4 py-2">"No files found"</div>
+                    }.into_any(),
+                    Some(entries) => view! {
+                        <div>
+                            {entries.into_iter().map(|node| {
+                                view! { <TreeNode node=node depth=0 /> }
+                            }).collect::<Vec<_>>()}
+                        </div>
+                    }.into_any(),
+                }}
             </div>
         </div>
     }
 }
 
-/// Recursive tree item component for files and directories.
-///
-/// Directories render a chevron toggle and recursively render children.
-/// Files are clickable to open in the editor.
+/// A single tree node — creates its own expand signal locally.
 #[component]
-fn FileTreeItem(
-    /// The file tree entry to render.
-    entry: FileTreeEntry,
-    /// Current nesting depth (0 = root level).
-    depth: usize,
-) -> impl IntoView {
-    let active_file = expect_context::<EditorActiveFile>().0;
-    let open_files = expect_context::<EditorOpenFiles>().0;
+fn TreeNode(node: ApiFileNode, depth: usize) -> impl IntoView {
     let padding_left = 16 + depth * 16;
 
-    match entry {
-        FileTreeEntry::File { name, path } => {
-            let path_click = path.clone();
-            let name_click = name.clone();
-            let path_class = path.clone();
+    if node.node_type == "directory" {
+        let expanded = RwSignal::new(depth == 0); // top-level expanded
+        let children = node.children.unwrap_or_default();
+        let name = node.name;
 
-            let on_click = move |_| {
-                let file_path = path_click.clone();
-                let file_name = name_click.clone();
-
-                // Set as active file
-                active_file.set(Some(file_path.clone()));
-
-                // Add to open files if not already there
-                open_files.update(|files| {
-                    if !files.iter().any(|f| f.path == file_path) {
-                        files.push(OpenFile {
-                            path: file_path.clone(),
-                            modified: false,
-                        });
-                    }
-                });
-
-                // Open file in JS editor
-                let fp = file_path.clone();
-                wasm_bindgen_futures::spawn_local(async move {
-                    editor_island::open_file(&fp, "").await;
-                });
-                let _ = file_name; // used for future tab label
-            };
-
-            view! {
+        view! {
+            <div>
                 <div
-                    class=move || {
-                        let is_active = active_file.get().as_deref() == Some(&path_class);
-                        if is_active {
-                            "flex items-center h-[28px] cursor-pointer bg-space-light text-text-bright hover:bg-space-light transition-colors duration-150"
-                        } else {
-                            "flex items-center h-[28px] cursor-pointer text-text-primary hover:bg-space-light transition-colors duration-150"
-                        }
-                    }
+                    class="flex items-center h-[28px] cursor-pointer text-text-muted hover:bg-space-light transition-colors duration-150"
                     style=format!("padding-left: {}px;", padding_left)
-                    on:click=on_click
-                    role="treeitem"
-                    tabindex="0"
+                    on:click=move |_| expanded.update(|v| *v = !*v)
                 >
-                    <span class="text-[13px] font-normal leading-normal truncate">{name}</span>
+                    <span class="text-[11px] mr-1 w-3 flex-shrink-0 text-center">
+                        {move || if expanded.get() { "\u{25BE}" } else { "\u{25B8}" }}
+                    </span>
+                    <span class="text-[13px] font-semibold leading-normal truncate">{name}</span>
                 </div>
-            }.into_any()
-        }
-        FileTreeEntry::Directory { name, path: _, children, expanded } => {
-            let on_toggle = move |_| {
-                expanded.update(|v| *v = !*v);
-            };
-
-            view! {
-                <div role="treeitem" aria-expanded=move || expanded.get().to_string()>
-                    <div
-                        class="flex items-center h-[28px] cursor-pointer text-text-muted hover:bg-space-light transition-colors duration-150"
-                        style=format!("padding-left: {}px;", padding_left)
-                        on:click=on_toggle
-                    >
-                        // Chevron: right-pointing when collapsed, down-pointing when expanded
-                        <span class="text-[11px] mr-1 w-3 flex-shrink-0 text-center">
-                            {move || if expanded.get() { "\u{25BE}" } else { "\u{25B8}" }}
-                        </span>
-                        <span class="text-[13px] font-semibold leading-normal truncate">{name}</span>
+                <Show when=move || expanded.get()>
+                    <div>
+                        {children.clone().into_iter().map(|child| {
+                            view! { <TreeNode node=child depth=depth+1 /> }
+                        }).collect::<Vec<_>>()}
                     </div>
-                    // Children (only rendered when expanded)
-                    {move || {
-                        if expanded.get() {
-                            let items = children.clone();
-                            let next_depth = depth + 1;
-                            Some(view! {
-                                <div role="group">
-                                    {items.into_iter().map(|child| {
-                                        view! { <FileTreeItem entry=child depth=next_depth /> }
-                                    }).collect::<Vec<_>>()}
-                                </div>
-                            })
-                        } else {
-                            None
-                        }
-                    }}
-                </div>
-            }.into_any()
-        }
+                </Show>
+            </div>
+        }.into_any()
+    } else {
+        let active_file = expect_context::<EditorActiveFile>().0;
+        let open_files = expect_context::<EditorOpenFiles>().0;
+        let active_tab = expect_context::<RwSignal<TabId>>();
+        let name = node.name.clone();
+        let path = node.path.clone();
+        let path_click = path.clone();
+        let name_click = name.clone();
+        let path_class = path.clone();
+
+        let on_click = move |_| {
+            let file_path = path_click.clone();
+            let file_name = name_click.clone();
+
+            // Switch to Editor tab
+            active_tab.set(TabId::Editor);
+            active_file.set(Some(file_path.clone()));
+
+            open_files.update(|files| {
+                if !files.iter().any(|f| f.path == file_path) {
+                    files.push(OpenFile { path: file_path.clone(), modified: false });
+                }
+            });
+
+            let fp = file_path.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                match fetch_file_content(&fp).await {
+                    Ok(content) => { editor_island::open_file(&fp, &content).await; }
+                    Err(e) => {
+                        log::error!("Failed to load {}: {}", fp, e);
+                        editor_island::open_file(&fp, &format!("-- Error loading file: {}", e)).await;
+                    }
+                }
+            });
+            let _ = file_name;
+        };
+
+        view! {
+            <div
+                class=move || {
+                    if active_file.get().as_deref() == Some(&path_class) {
+                        "flex items-center h-[28px] cursor-pointer bg-space-light text-text-bright hover:bg-space-light transition-colors duration-150"
+                    } else {
+                        "flex items-center h-[28px] cursor-pointer text-text-primary hover:bg-space-light transition-colors duration-150"
+                    }
+                }
+                style=format!("padding-left: {}px;", padding_left)
+                on:click=on_click
+                role="treeitem"
+                tabindex="0"
+            >
+                <span class="text-[13px] font-normal leading-normal truncate">{name}</span>
+            </div>
+        }.into_any()
     }
 }

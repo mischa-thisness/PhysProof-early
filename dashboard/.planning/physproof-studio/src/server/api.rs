@@ -98,6 +98,113 @@ pub fn api_router() -> Router<AppState> {
         .route("/api/project/demo", post(project_manager::clone_demo_project))
         .route("/api/project/info", get(project_manager::project_info))
         .route("/api/project/tier", get(project_manager::project_tier))
+        .route("/api/files", get(get_file_tree))
+        .route("/api/file", get(get_file_content))
+}
+
+/// A node in the file tree returned by GET /api/files.
+#[derive(Serialize, Debug, Clone)]
+struct FileTreeNode {
+    name: String,
+    path: String,
+    #[serde(rename = "type")]
+    node_type: String, // "file" or "directory"
+    #[serde(skip_serializing_if = "Option::is_none")]
+    children: Option<Vec<FileTreeNode>>,
+}
+
+/// GET /api/files -- returns the project file tree as JSON.
+///
+/// Scans the project's source directories (from LakeProject) and returns
+/// a recursive tree of .lean files. Skips .lake/ and hidden directories.
+async fn get_file_tree(
+    State(state): State<AppState>,
+) -> Json<Vec<FileTreeNode>> {
+    let project_dir = state.project_dir.read().await;
+    let tree = build_file_tree_from_dir(&project_dir, &project_dir, 0);
+    Json(tree)
+}
+
+/// Recursively build file tree from a directory, skipping hidden dirs and .lake.
+fn build_file_tree_from_dir(
+    dir: &Path,
+    project_root: &Path,
+    depth: usize,
+) -> Vec<FileTreeNode> {
+    if depth > 10 { return vec![]; } // prevent runaway recursion
+
+    let mut entries: Vec<FileTreeNode> = Vec::new();
+    let read_dir = match std::fs::read_dir(dir) {
+        Ok(rd) => rd,
+        Err(_) => return vec![],
+    };
+
+    let mut items: Vec<_> = read_dir
+        .filter_map(|e| e.ok())
+        .collect();
+    items.sort_by_key(|e| e.file_name());
+
+    for entry in items {
+        let name = entry.file_name().to_string_lossy().to_string();
+
+        // Skip hidden files/dirs, .lake, target, node_modules
+        if name.starts_with('.') || name == "target" || name == "node_modules" {
+            continue;
+        }
+
+        let path = entry.path();
+        let rel_path = path.strip_prefix(project_root)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .to_string();
+
+        if path.is_dir() {
+            let children = build_file_tree_from_dir(&path, project_root, depth + 1);
+            // Only include directories that contain .lean files (directly or nested)
+            if !children.is_empty() {
+                entries.push(FileTreeNode {
+                    name,
+                    path: rel_path,
+                    node_type: "directory".to_string(),
+                    children: Some(children),
+                });
+            }
+        } else if name.ends_with(".lean") || name == "lakefile.toml" || name == "lean-toolchain" {
+            entries.push(FileTreeNode {
+                name,
+                path: rel_path,
+                node_type: "file".to_string(),
+                children: None,
+            });
+        }
+    }
+
+    entries
+}
+
+/// GET /api/file?path=PhysProof/Foo.lean -- returns file content as plain text.
+async fn get_file_content(
+    State(state): State<AppState>,
+    axum::extract::Query(params): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<String, (axum::http::StatusCode, String)> {
+    let rel_path = params.get("path")
+        .ok_or((axum::http::StatusCode::BAD_REQUEST, "missing path parameter".to_string()))?;
+
+    // Path traversal protection
+    if rel_path.contains("..") {
+        return Err((axum::http::StatusCode::BAD_REQUEST, "path traversal not allowed".to_string()));
+    }
+
+    let project_dir = state.project_dir.read().await;
+    let full_path = project_dir.join(rel_path);
+
+    // Verify path is within project directory
+    if !full_path.starts_with(&*project_dir) {
+        return Err((axum::http::StatusCode::FORBIDDEN, "path outside project".to_string()));
+    }
+
+    std::fs::read_to_string(&full_path)
+        .map_err(|e| (axum::http::StatusCode::NOT_FOUND, format!("file not found: {}", e)))
 }
 
 /// GET /api/data -- returns all parsed project data as JSON.

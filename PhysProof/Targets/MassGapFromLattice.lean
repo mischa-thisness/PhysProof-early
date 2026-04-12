@@ -577,16 +577,75 @@ theorem transferMatrix_memLp {G : Type*}
   -- Sub-goal (A): AEStronglyMeasurable
   have hmeas : MeasureTheory.AEStronglyMeasurable
       (transferMatrixFun _β trace n ψ.toFun) (spatialHaarMeasure G N) := by
-    sorry
-    -- NOTE: Remaining steps with the hypotheses now available:
-    --   SecondCountableTopology G gives Pi.borelSpace on SpatialGaugeConfig G N
-    --   (via Countable (SpatialLink N) from Fintype), hence OpensMeasurableSpace.
-    --   Continuous trace makes temporalPlaquetteAction continuous in all arguments,
-    --   hence exp(-beta*S) continuous, hence the V-integral kernel K(U,U') is
-    --   strongly measurable (via Continuous.stronglyMeasurable).
-    --   Then K * psi is AEStronglyMeasurable on the product, and
-    --   AEStronglyMeasurable.integral_prod_right' gives the result.
-    -- DIFFICULTY: Hard (many Mathlib API steps for product measure chain)
+    -- Strategy: transferMatrixFun β trace n ψ U = ∫ U', K(U,U') * ψ(U') dμ(U')
+    -- where K(U,U') = ∫ V, exp(-β*S(U,U',V)) dμ_temp(V).
+    -- Show K is StronglyMeasurable via continuity of the exponential kernel,
+    -- then multiply by AEStronglyMeasurable ψ, and apply integral_prod_right'.
+    --
+    -- Key: SpatialGaugeConfig G N is a `def` (not `abbrev`), so TC synthesis
+    -- doesn't unfold it. We use (SpatialLink N → G) directly in types that
+    -- need topology/measurability instances.
+    unfold transferMatrixFun
+    -- Abbreviations for the measures
+    set μ_sp := MeasureTheory.Measure.pi (fun (_ : SpatialLink N) =>
+      (MeasureTheory.Measure.haar : MeasureTheory.Measure G)) with hμ_sp_def
+    set μ_temp := MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
+      (MeasureTheory.Measure.haar : MeasureTheory.Measure G)) with hμ_temp_def
+    haveI hfin_temp : MeasureTheory.IsFiniteMeasure μ_temp :=
+      MeasureTheory.Measure.pi.instIsFiniteMeasure _
+    -- Step 1: Continuity of the exponential kernel.
+    -- Use unfolded Pi type (SpatialLink N → G) so TC synthesis finds
+    -- TopologicalSpace, OpensMeasurableSpace, SecondCountableTopology.
+    have hcont_kernel : Continuous
+        (fun (p : (SpatialLink N → G) ×
+            (SpatialLink N → G) × (SpatialSite N → G)) =>
+          Complex.exp (-((_β : ℂ) *
+            ↑(temporalPlaquetteAction _β trace n
+              p.1 p.2.1 p.2.2)))) := by
+      apply Complex.continuous_exp.comp
+      apply Continuous.neg
+      apply Continuous.mul continuous_const
+      apply Complex.continuous_ofReal.comp
+      unfold temporalPlaquetteAction
+      apply Continuous.mul continuous_const
+      apply continuous_finset_sum _ (fun x _ => ?_)
+      apply continuous_finset_sum _ (fun i _ => ?_)
+      apply Continuous.sub continuous_const
+      apply Continuous.mul continuous_const
+      exact htrace.comp (by
+        unfold temporalPlaquetteHolonomy
+        fun_prop)
+    -- Step 2: K(U,U') = ∫ V, exp(-β*S(U,U',V)) dμ_temp is StronglyMeasurable.
+    have hK : MeasureTheory.StronglyMeasurable
+        (fun (p : (SpatialLink N → G) × (SpatialLink N → G)) =>
+          ∫ V : SpatialSite N → G,
+            Complex.exp (-((_β : ℂ) *
+              ↑(temporalPlaquetteAction _β trace n
+                p.1 p.2 V)))
+          ∂μ_temp) := by
+      apply MeasureTheory.StronglyMeasurable.integral_prod_right
+        (ν := μ_temp)
+      exact (hcont_kernel.comp (by fun_prop :
+        Continuous (fun (q : ((SpatialLink N → G) ×
+          (SpatialLink N → G)) × (SpatialSite N → G)) =>
+          (q.1.1, q.1.2, q.2)))).stronglyMeasurable
+    -- Step 3: ψ.toFun is AEStronglyMeasurable (from L² membership)
+    have hψ_meas : MeasureTheory.AEStronglyMeasurable ψ.toFun μ_sp :=
+      (MeasureTheory.Lp.memLp
+        (show MeasureTheory.Lp ℂ 2 μ_sp from ψ)).aestronglyMeasurable
+    -- Step 4: K(U,U') * ψ(U') is AEStronglyMeasurable on μ.prod μ
+    have hprod : MeasureTheory.AEStronglyMeasurable
+        (fun (p : (SpatialLink N → G) × (SpatialLink N → G)) =>
+          (∫ V : SpatialSite N → G,
+            Complex.exp (-((_β : ℂ) *
+              ↑(temporalPlaquetteAction _β trace n
+                p.1 p.2 V)))
+          ∂μ_temp) * ψ.toFun p.2)
+        (μ_sp.prod μ_sp) :=
+      hK.aestronglyMeasurable.mul hψ_meas.comp_snd
+    -- Step 5: integral_prod_right' gives AEStronglyMeasurable of the
+    -- outer integral
+    exact hprod.integral_prod_right'
   -- Sub-goal (B): Pointwise bound
   -- With Continuous trace on compact G, trace is bounded (by compactness).
   -- This gives a uniform bound on the kernel, hence on the integral.
@@ -617,10 +676,11 @@ theorem transferMatrix_memLp {G : Type*}
       rw [Complex.norm_exp]
       apply Real.exp_le_exp_of_le
       -- Re(-(beta:C) * (S:C)) = -beta * S (both beta and S are real)
-      simp only [neg_mul, neg_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero]
+      simp only [neg_mul, Complex.neg_re, Complex.mul_re, Complex.ofReal_re,
+        Complex.ofReal_im, mul_zero, sub_zero]
       -- -(_beta * S) <= |_beta * S| = |_beta| * |S| <= |_beta| * Sbound
       calc -(_β * temporalPlaquetteAction _β trace n U U' V)
-          ≤ |_β * temporalPlaquetteAction _β trace n U U' V| := neg_abs_le _
+          ≤ |_β * temporalPlaquetteAction _β trace n U U' V| := neg_le_abs _
         _ = |_β| * |temporalPlaquetteAction _β trace n U U' V| := abs_mul _ _
         _ ≤ |_β| * Sbound := by
             apply mul_le_mul_of_nonneg_left (hS_le U U' V) (abs_nonneg _)
@@ -633,7 +693,7 @@ theorem transferMatrix_memLp {G : Type*}
     have hψ_int : MeasureTheory.Integrable ψ.toFun (spatialHaarMeasure G N) :=
       (MeasureTheory.Lp.memLp
         (show MeasureTheory.Lp ℂ 2 (spatialHaarMeasure G N) from ψ)).integrable
-        (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+        (show (1 : ℝ≥0∞) ≤ 2 by norm_num)
     -- Step 7: Inner integral norm bound: ‖∫V K(U,U',V)‖ ≤ Kbound * μ_temp(univ)
     set Ckernel := Kbound * (MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
       (MeasureTheory.Measure.haar : MeasureTheory.Measure G))).real Set.univ with hCkernel_def

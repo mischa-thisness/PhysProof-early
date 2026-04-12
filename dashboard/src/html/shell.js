@@ -2260,10 +2260,10 @@ function renderStats() {
       var bCount = Math.round(birdInv.birds);
       var bSpecies = birdInv.species != null ? Math.round(birdInv.species) : 0;
       var bLast = birdInv.last_bird || '';
-      birdStr = ' | \uD83D\uDC26 ' + bCount + ' detections, ' + bSpecies + ' species today' + (bLast ? ' \u00b7 last heard: ' + esc(bLast) : '');
+      birdStr = ' | \uD83D\uDC26 ' + bCount + ' detections, ' + bSpecies + ' species (24h)' + (bLast ? ' \u00b7 last heard: ' + esc(bLast) : '');
     }
     extraHtml += sep;
-    extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span>' + birdStr + '</div></div>';
+    extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span><span id="bird-status">' + birdStr + '</span></div></div>';
   }
 
   extraHtml += '</div>';
@@ -6824,40 +6824,34 @@ function renderSessionVitals() {
 function renderSpectrum(inv) {
   // AS7341 spectral channels: F1-F8 + NIR
   var bands = [
-    {key:'f1', nm:415, label:'F1', color:'#7b2fff'},
-    {key:'f2', nm:445, label:'F2', color:'#4b4bff'},
-    {key:'f3', nm:480, label:'F3', color:'#0088ff'},
-    {key:'f4', nm:515, label:'F4', color:'#00c8c8'},
-    {key:'f5', nm:555, label:'F5', color:'#30d030'},
-    {key:'f6', nm:590, label:'F6', color:'#e8b020'},
-    {key:'f7', nm:630, label:'F7', color:'#e05020'},
-    {key:'f8', nm:680, label:'F8', color:'#b01818'},
-    {key:'light_nir', nm:850, label:'NIR', color:'#701010'}
+    {key:'light_clear', nm:null, label:'CLR', color:'#D4E4F7', max:8771, dark:true},
+    {key:'f1', nm:415, label:'F1', color:'#7b2fff', max:4000},
+    {key:'f2', nm:445, label:'F2', color:'#4b4bff', max:4000},
+    {key:'f3', nm:480, label:'F3', color:'#0088ff', max:4000},
+    {key:'f4', nm:515, label:'F4', color:'#00c8c8', max:4000},
+    {key:'f5', nm:555, label:'F5', color:'#30d030', max:4000},
+    {key:'f6', nm:590, label:'F6', color:'#e8b020', max:4000},
+    {key:'f7', nm:630, label:'F7', color:'#e05020', max:4000},
+    {key:'f8', nm:680, label:'F8', color:'#b01818', max:4000},
+    {key:'light_nir', nm:850, label:'NIR', color:'#701010', max:2420}
   ];
   var hasAny = false;
   for (var i = 0; i < bands.length; i++) {
     if (inv[bands[i].key] != null) { hasAny = true; break; }
   }
   if (!hasAny) return '';
-  // Use clear channel as the scaling reference (broadband total)
-  var maxVal = inv.light_clear != null ? inv.light_clear : 0;
-  if (maxVal === 0) {
-    for (var i = 0; i < bands.length; i++) {
-      var val = inv[bands[i].key];
-      if (val != null && val > maxVal) maxVal = val;
-    }
-  }
-  if (maxVal === 0) maxVal = 1;
-  // Each band: colored cell with % of clear, rgba background fades while text stays opaque
+  // Each band scaled as % of its physical max range
   var specBar = '';
   for (var i = 0; i < bands.length; i++) {
     var val = inv[bands[i].key];
-    var pct = val != null ? Math.min(99, Math.round(val / maxVal * 100)) : 0;
-    var alpha = Math.max(0.1, pct / 100);
+    var pct = val != null ? Math.min(100, Math.round(val / bands[i].max * 100)) : 0;
+    var alpha = Math.max(0.08, pct / 100);
     var hex = bands[i].color;
     var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
     var bg = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(2) + ')';
-    specBar += '<div class="spec-band" title="' + bands[i].label + ' ' + bands[i].nm + 'nm: ' + (val != null ? Math.round(val) : '--') + '" style="background:' + bg + '"><span class="spec-pct">' + pct + '</span></div>';
+    var tipNm = bands[i].nm != null ? ' ' + bands[i].nm + 'nm' : ' broadband';
+    var txtStyle = bands[i].dark ? 'color:#334;text-shadow:none' : '';
+    specBar += '<div class="spec-band" title="' + bands[i].label + tipNm + ': ' + (val != null ? Math.round(val) : '--') + ' / ' + bands[i].max + '" style="background:' + bg + '"><span class="spec-pct"' + (txtStyle ? ' style="' + txtStyle + '"' : '') + '>' + pct + '</span></div>';
   }
   return '<div class="spec-bar-track">' + specBar + '</div>';
 }
@@ -6944,7 +6938,6 @@ function renderInverterWidget() {
   var age = staleMs < 60000 ? 'now' : staleMs < 3600000 ? Math.round(staleMs / 60000) + 'm' : staleMs < 86400000 ? Math.round(staleMs / 3600000) + 'h' : Math.round(staleMs / 86400000) + 'd';
   // Forecast
   var fcRemaining = inv.forecast_now != null ? '~' + inv.forecast_now.toFixed(1) + 'kWh' : '--';
-  var fcTomorrow = inv.forecast_tomorrow != null ? '~' + inv.forecast_tomorrow.toFixed(1) + 'kWh' : '--';
   return '<div class="inverter-widget' + staleClass + '">'
     + '<div class="inverter-line1">'
     + '<span class="inv-group">Bat <b>' + v.toFixed(1) + 'V</b>' + (soc ? ' <b>' + soc + '</b>' : '') + ' ' + batTemp + '</span>'
@@ -6954,7 +6947,7 @@ function renderInverterWidget() {
     + '<span class="inv-group">Solar <b>' + (solarW || '--') + 'W</b> ' + solarV + '</span>'
     + '<div class="inverter-bar-track inv-bar"><div class="inverter-bar-fill" style="width:' + solarPct + '%;background:' + solarColor + '"></div></div>'
     + renderSpectrum(inv)
-    + '<span class="inv-group">today rem. <b>' + fcRemaining + '</b> tmrw fore. <b>' + fcTomorrow + '</b></span>'
+    + '<span class="inv-group">today rem. <b>' + fcRemaining + '</b></span>'
     + '<span class="inv-age">' + age + '</span>'
     + '</div>'
     + '</div>';
@@ -10119,6 +10112,18 @@ async function fetchData(retries) {
           var smAnchor = document.querySelector('.sysmetrics-widget') || document.getElementById('event-filters');
           if (smAnchor) smAnchor.parentNode.insertBefore(itmp.firstChild, smAnchor);
         }
+      }
+      // Patch bird status in header (not part of inverter widget DOM)
+      var birdEl = document.getElementById('bird-status');
+      if (birdEl) {
+        var bs = '';
+        if (newInv.birds != null && newInv.birds > 0) {
+          var bc = Math.round(newInv.birds);
+          var bsp = newInv.species != null ? Math.round(newInv.species) : 0;
+          var bl = newInv.last_bird || '';
+          bs = ' | \uD83D\uDC26 ' + bc + ' detections, ' + bsp + ' species (24h)' + (bl ? ' \u00b7 last heard: ' + esc(bl) : '');
+        }
+        birdEl.innerHTML = bs;
       }
     }
 

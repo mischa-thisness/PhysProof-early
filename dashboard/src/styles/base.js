@@ -391,7 +391,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .inv-group b { color: var(--text); font-weight: 600; }
 .inv-sep { color: var(--border); margin: 0 2px; }
 .inv-age { margin-left: auto; color: var(--text-muted); font-size: 9px; }
-.inv-bar { flex: 0 0 60px; max-width: 60px; }
+.inv-bar { flex: 1 1 0; min-width: 40px; }
 .inverter-bar-track { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
 .inverter-bar-fill { height: 100%; border-radius: 2px; transition: width .5s ease; }
 .inverter-stale { opacity: 0.5; }

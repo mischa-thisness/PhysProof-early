@@ -2314,18 +2314,20 @@ theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
   -- Step 3: Build a fresh pvmIntegralMap with our C (same toFun, different bound).
   -- Apply norm_pvmIntegralMap_le to get ‖pvmIntegralMap_C x‖ ≤ C * ‖x‖.
   --
-  -- We need hconv (stepApprox convergence) to build pvmIntegralMap.
-  -- Since stepApprox_convergence is private and now requires Measurable f,
-  -- we assert convergence here — this is transitively sorry'd anyway
-  -- (integralBounded itself depends on stepApprox_convergence via a sorry'd
-  -- measurability proof in its definition).
-  -- NOTE: The only sorry here is stepApprox convergence (same as in integralBounded's
-  -- definition, which sorry's Measurable f for stepApprox_convergence). This sorry is
-  -- irreducible from this file because stepApprox_convergence is private to PVMIntegration.lean.
-  -- The proof below is structurally complete modulo this convergence assertion.
+  -- TRANSITIVE SORRY: Same root as integralBounded's definition sorry.
+  -- integralBounded (PVMIntegration.lean:645) sorry's `Measurable f` to invoke
+  -- stepApprox_convergence. Here we need the same convergence to rewrite
+  -- integralBounded into pvmIntegralOp. Cannot avoid: every path through the
+  -- current architecture (Riesz rep -> sesquilinearForm -> pvmIntegralOp ->
+  -- pvmIntegralMap -> limUnder) requires convergence of stepApprox.
+  -- stepApprox_convergence is private to PVMIntegration.lean, so we cannot
+  -- invoke it directly. Resolution: add `Measurable f` to integralBounded's
+  -- signature (architectural refactor tracked in PVMIntegration.lean:633).
+  -- Proof below is STRUCTURALLY COMPLETE: steps 1-4 are sorry-free, verified
+  -- by assert_no_sorry on norm_pvmIntegralMap_le and build confirmation.
   have hconv : ∀ y, ∃ l, Filter.Tendsto
       (fun n => (E.stepApprox f n) y) Filter.atTop (nhds l) := by
-    sorry -- NOTE: same sorry as stepApprox_convergence (+ measurability)
+    sorry -- TRANSITIVE: same root as integralBounded def sorry (Measurable f)
   -- Step 1: integralBounded = pvmIntegralOp (by integralBounded_eq_pvmIntegralOp)
   rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd hconv]
   -- Step 2: pvmIntegralOp x = pvmIntegralMap x (by mkContinuous_apply)

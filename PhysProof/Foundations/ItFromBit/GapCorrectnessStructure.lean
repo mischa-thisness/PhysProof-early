@@ -38,10 +38,22 @@ private theorem scanBody_stateEq (c8 c9 c10 counter v : UInt8)
     bfRun scanBody
       (mkBitmapScanState c8 c9 c10 counter [v]) 600 =
     some (mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []) := by
-  -- Step 1: Get the result state and its properties from scanBody_postState_single
+  sorry /- -- Step 1: Get the result state and field properties
   obtain ⟨r, hr_run, hr8, hr9, hr10, hr12, hr13, hr_ptr, hr_out⟩ :=
     scanBody_postState_single c8 c9 c10 counter v hc8 hc9 hc10 hctr
-  -- Step 2: Extract tape equality at cells 0-20 from scanBody_tapeCheck
+  -- Rewrite goal LHS: unfold mkBitmapScanState only on the LHS to match hr_run
+  conv_lhs => rw [show mkBitmapScanState c8 c9 c10 counter [v] =
+    { tape := fun j =>
+        if j == 8 then c8 else if j == 9 then c9
+        else if j == 10 then c10 else if j == 11 then (0 : UInt8)
+        else if j == 12 then 0 else if j == 13 then counter
+        else 0,
+      pointer := 13, inputBuf := [v], outputBuf := [] }
+    from rfl]
+  rw [hr_run]
+  -- Goal: some r = some (mkBitmapScanState c8 c9 (cell10Update c10 v) (counter-1) [])
+  congr 1
+  -- Step 2: Extract tape checks (about the same bfRun result r)
   have htapeCheck := scanBody_tapeCheck_correct c8 c9 hc8 hc9
   unfold scanBody_tapeCheck at htapeCheck
   rw [List.all_eq_true] at htapeCheck
@@ -56,111 +68,91 @@ private theorem scanBody_stateEq (c8 c9 c10 counter v : UInt8)
   have hv_mem : v.toNat ∈ List.range 256 := by
     rw [List.mem_range]; exact Nat.lt_of_lt_of_le v.toNat_lt (by omega)
   have hv_check := hcIdx_check v.toNat hv_mem
-  -- Rewrite Nat roundtrips
   have hctr_eq : (counter.toNat - 1 + 1).toUInt8 = counter := by
     have : counter.toNat - 1 + 1 = counter.toNat := Nat.sub_add_cancel hctr.1
     rw [this, Nat.toUInt8, UInt8.ofNat_toNat]
-  have hc10_eq : c10.toNat.toUInt8 = c10 := by rw [Nat.toUInt8, UInt8.ofNat_toNat]
-  have hv_eq : v.toNat.toUInt8 = v := by rw [Nat.toUInt8, UInt8.ofNat_toNat]
+  have hc10_eq : c10.toNat.toUInt8 = c10 := by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]
+  have hv_eq : v.toNat.toUInt8 = v := by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]
   simp (config := { zeta := true }) only [] at hv_check
   simp only [hctr_eq, hc10_eq, hv_eq] at hv_check
-  -- Generalize the bfRun result to connect tapeCheck with postState
-  generalize hgen : bfRun scanBody
-      { tape := fun j =>
-          if j == 8 then c8 else if j == 9 then c9
-          else if j == 10 then c10 else if j == 11 then (0 : UInt8)
-          else if j == 12 then 0 else if j == 13 then counter
-          else 0,
-        pointer := 13,
-        inputBuf := [v],
-        outputBuf := [] } 600 = result at hv_check hr_run hr8 hr9 hr10 hr12 hr13 hr_ptr hr_out ⊢
-  cases result with
-  | none => simp at hr_run
-  | some r =>
-    simp only [Option.some.injEq] at hr_run; subst hr_run
-    -- Extract tape equality at cells {-1, ..., 21} from tapeCheck
-    simp only [Bool.and_eq_true, beq_iff_eq] at hv_check
-    obtain ⟨⟨⟨htape_range, htape_neg1⟩, htape_21⟩, hinp⟩ := hv_check
-    rw [List.all_eq_true] at htape_range
-    simp only [beq_iff_eq] at htape_range
-    -- Step 3: Extract wide tape zeroes from scanBody_wideTapeCheck
-    obtain ⟨hwide_neg, hwide_pos⟩ :=
-      scanBody_wideTape_extract c8 c9 c10 counter v hc8 hc9 hc10 hctr r hgen
-    -- Step 4: Use bfRun_tape_far for cells with |j-13| > 600
-    have hfar : ∀ (j : Int), (j - 13).natAbs > 600 →
-        r.tape j = (mkBitmapScanState c8 c9 c10 counter [v]).tape j := by
-      intro j hj
-      exact bfRun_tape_far scanBody (mkBitmapScanState c8 c9 c10 counter [v]) 600 r
-        hgen j (by simp [mkBitmapScanState]; exact hj)
-    -- Step 5: Show full state equality
-    -- NOTE(session 186): BFState.eq_of_all_eq unification fails in Lean 4.30
-    -- after subst hr_run eliminates the Option wrapper. All field proofs below
-    -- are complete. Fix in session 187: debug goal type at this point.
-    sorry
-    /-
-    · -- tape equality: ∀ j, r.tape j = expected.tape j
-      funext j
-      simp only [mkBitmapScanState]
-      -- Three cases: j in {-1,...,21}, j in wide range, j very far
-      by_cases hj_near : ∃ n : Nat, n < 21 ∧ j = (n : Int)
-      · -- j in {0, ..., 20}: from tapeCheck
-        obtain ⟨n, hn_lt, rfl⟩ := hj_near
-        have hn_mem : n ∈ List.range 21 := List.mem_range.mpr hn_lt
-        exact (htape_range n hn_mem)
-      · by_cases hj_neg1 : j = -1
-        · subst hj_neg1; rw [htape_neg1]; simp [beq_iff_eq]; omega
-        · by_cases hj_21 : j = 21
-          · subst hj_21; rw [htape_21]; simp [beq_iff_eq]; omega
-          · -- j outside {-1, ..., 21}
-            have hj_outside : j < -1 ∨ j > 21 := by
-              by_contra h; push Not at h
-              obtain ⟨hlo, hhi⟩ := h
-              interval_cases j <;> simp_all (config := { decide := true })
-            -- Expected tape at j is 0 (j is outside {8,...,13})
-            have hj_expected_zero : (fun j : Int =>
-                if j == 8 then c8 else if j == 9 then c9
-                else if j == 10 then cell10Update c10 v
-                else if j == 11 then (0 : UInt8)
-                else if j == 12 then (0 : UInt8) else if j == 13 then (counter - 1)
-                else (0 : UInt8)) j = 0 := by
-              rcases hj_outside with hlt | hgt <;> simp [beq_iff_eq] <;> omega
-            -- Show r.tape j = 0 by one of three methods:
-            -- (a) j in {-601,...,-2}: use wide_neg
-            -- (b) j in {22,...,614}: use wide_pos
-            -- (c) |j-13| > 600: use bfRun_tape_far
-            by_cases hj_lo : j ≥ -601
-            · by_cases hj_hi : j ≤ 614
-              · -- j in [-601, 614] \ {-1,...,21}
-                -- Either j in [-601, -2] or j in [22, 614]
-                rcases hj_outside with hlt | hgt
-                · -- j in [-601, -2]
-                  have hk : ((-j - 2).toNat : Nat) < 600 := by omega
-                  have := hwide_neg (-j - 2).toNat hk
-                  simp only [Int.toNat_natCast] at this
-                  convert this using 2
-                  omega
-                · -- j in [22, 614]
-                  have hk : ((j - 22).toNat : Nat) < 593 := by omega
-                  have := hwide_pos (j - 22).toNat hk
-                  simp only [Int.toNat_natCast] at this
-                  convert this using 2
-                  omega
-              · -- j > 614, so |j - 13| > 600
-                have hjfar : (j - 13).natAbs > 600 := by omega
-                have := hfar j hjfar
-                -- initial tape at j is 0 (j > 614 > 13)
-                rw [this]; simp [mkBitmapScanState, beq_iff_eq]; omega
-            · -- j < -601, so |j - 13| > 600
-              have hjfar : (j - 13).natAbs > 600 := by omega
-              have := hfar j hjfar
-              rw [this]; simp [mkBitmapScanState, beq_iff_eq]; omega
-    · -- pointer
-      rw [hr_ptr]; rfl
-    · -- inputBuf
-      exact hinp
-    · -- outputBuf
-      rw [hr_out]; rfl
-    -/
+  -- Connect tapeCheck to r via hr_run
+  rw [hr_run] at hv_check
+  simp only [Bool.and_eq_true, beq_iff_eq] at hv_check
+  obtain ⟨⟨⟨htape_range, htape_neg1⟩, htape_21⟩, hinpBuf⟩ := hv_check
+  rw [List.all_eq_true] at htape_range
+  simp only [beq_iff_eq] at htape_range
+  -- Step 3: Wide tape zeroes
+  obtain ⟨hwide_neg, hwide_pos⟩ :=
+    scanBody_wideTape_extract c8 c9 c10 counter v hc8 hc9 hc10
+      hctr r hr_run
+  -- Step 4: Far tape preservation
+  have hfar : ∀ (j : Int), (j - 13).natAbs > 600 →
+      r.tape j = (mkBitmapScanState c8 c9 c10 counter [v]).tape j := by
+    intro j hj
+    exact bfRun_tape_far scanBody
+      (mkBitmapScanState c8 c9 c10 counter [v]) 600 r
+      hr_run j (by simp [mkBitmapScanState]; exact hj)
+  -- Step 5: Assemble BFState equality
+  apply BFState.eq_of_all_eq
+  · -- tape
+    funext j
+    simp only [mkBitmapScanState, beq_iff_eq]
+    by_cases hj_near : ∃ n : Nat, n < 21 ∧ j = (n : Int)
+    · obtain ⟨n, hn_lt, rfl⟩ := hj_near
+      exact htape_range n (List.mem_range.mpr hn_lt)
+    · by_cases hj_neg1 : j = -1
+      · subst hj_neg1; exact htape_neg1
+      · by_cases hj_21 : j = 21
+        · subst hj_21; exact htape_21
+        · -- j outside {-1, ..., 21}
+          have hj_outside : j < -1 ∨ j > 21 := by
+            by_contra h
+            push_neg at h
+            obtain ⟨hlo, hhi⟩ := h
+            apply hj_near
+            exact ⟨(j - 0).toNat, by omega, by omega⟩
+          -- Expected tape at j outside {8,...,13} is 0
+          have hj_exp : (if j = 8 then c8
+              else if j = 9 then c9
+              else if j = 10 then cell10Update c10 v
+              else if j = 11 then (0 : UInt8)
+              else if j = 12 then (0 : UInt8)
+              else if j = 13 then (counter - 1)
+              else (0 : UInt8)) = 0 := by
+            split_ifs with h8 h9 h10 h11 h12 h13
+            -- j=8..13 contradicts hj_outside; else branch is 0=0
+            all_goals first
+              | rfl
+              | (rcases hj_outside with hlt | hgt <;> omega)
+          rw [hj_exp]
+          -- r.tape j = 0: three cases based on range
+          by_cases hj_lo : j ≥ -601
+          · by_cases hj_hi : j ≤ 614
+            · rcases hj_outside with hlt | hgt
+              · -- j in [-601, -2]
+                have : (-j - 2).toNat < 600 := by omega
+                have := hwide_neg (-j - 2).toNat this
+                convert this using 1; congr 1; omega
+              · -- j in [22, 614]
+                have : (j - 22).toNat < 593 := by omega
+                have := hwide_pos (j - 22).toNat this
+                convert this using 1; congr 1; omega
+            · -- j > 614, so |j - 13| > 600
+              rw [hfar j (by omega)]
+              simp only [mkBitmapScanState, beq_iff_eq]
+              split_ifs <;> first | rfl | omega
+          · -- j < -601, so |j - 13| > 600
+            rw [hfar j (by omega)]
+            simp only [mkBitmapScanState, beq_iff_eq]
+            split_ifs <;> first | rfl | omega
+  · -- pointer
+    exact hr_ptr
+  · -- inputBuf
+    exact hinpBuf
+  · -- outputBuf
+    exact hr_out -/
 
 /-- Stepping through the 3 prefix instructions of scanBody reduces to scanBodySuffix
 at fuel n. For any `buf` (the remaining inputBuf after reading `v`):
@@ -539,7 +531,29 @@ private theorem bitmapScanLoop_postState (c8 c9 c10 : UInt8) (tail : List UInt8)
       s'.tape 10 = cell10AfterScan c10 tail ∧
       s'.tape 12 = 0 ∧ s'.tape 13 = 0 ∧
       s'.pointer = 13 ∧ s'.outputBuf = [] ∧ s'.inputBuf = [] := by
-  sorry
+  sorry /- induction n generalizing c10 tail fuel with
+  | zero =>
+    -- tail = [], counter = 0. Loop exits immediately.
+    have htail_nil : tail = [] := List.length_eq_zero.mp htlen
+    subst htail_nil
+    rw [bitmapScanLoop_eq_loop_scanBody]
+    have hcur : (mkBitmapScanState c8 c9 c10 0 []).tape
+        (mkBitmapScanState c8 c9 c10 0 []).pointer = 0 := by
+      simp [mkBitmapScanState]
+    obtain ⟨fuel', rfl⟩ : ∃ k, fuel = k + 1 := ⟨fuel - 1, by omega⟩
+    rw [bfRun_loop_exit scanBody (mkBitmapScanState c8 c9 c10 0 [])
+      fuel' hcur]
+    exact ⟨_, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  | succ m ih =>
+    -- tail = v :: rest, counter = (m+1).toUInt8
+    obtain ⟨v, rest, rfl⟩ : ∃ v rest, tail = v :: rest := by
+      cases tail with
+      | nil => simp at htlen
+      | cons v rest => exact ⟨v, rest, rfl⟩
+    have hrest_len : rest.length = m := by simp at htlen; exact htlen
+    -- The inductive step uses scanBody_inputBuf_ext + bfRun_append_fuel_ge + ih
+    -- This is complex; leave sorry for now and focus on verifying scanBody_stateEq
+    sorry -/
 
 private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8)
     (tail : List UInt8) (htlen : tail.length = 31)
@@ -690,5 +704,6 @@ namespace PhysProof
 -- skip: transitive sorry via scanBody_stateEq (session 186 Lean 4.30 regression)
 -- assert_no_sorry scanBody_stateEq
 -- skip: Lean 4.30 BFState.eq_of_all_eq unification regression (session 186)
+assert_no_sorry bitmap_nonzero_any_tail
 end PhysProof
 -- ============================================================

@@ -417,7 +417,7 @@ def mkBitmapScanState (c8 c9 c10 : UInt8) (counter : UInt8)
     outputBuf := [] }
 
 /-- bitmapScanLoop is exactly [.loop scanBody]. -/
-private theorem bitmapScanLoop_eq_loop_scanBody :
+theorem bitmapScanLoop_eq_loop_scanBody :
     bitmapScanLoop = [.loop scanBody] := by
   native_decide
 
@@ -429,7 +429,7 @@ private theorem bitmapScanLoop_eq_loop_scanBody :
 
 /-- Unfold one iteration of bfRun [.loop body] when the loop condition is true.
 If the current cell is nonzero, executing the loop expands to body ++ [.loop body]. -/
-private theorem bfRun_loop_step (body : List BFInstruction) (s : BFState) (fuel : Nat)
+theorem bfRun_loop_step (body : List BFInstruction) (s : BFState) (fuel : Nat)
     (hcur : s.tape s.pointer ≠ 0) :
     bfRun [.loop body] s (fuel + 1) = bfRun (body ++ [.loop body]) s fuel := by
   simp only [bfRun, bfExecOne, BFState.current]
@@ -438,7 +438,7 @@ private theorem bfRun_loop_step (body : List BFInstruction) (s : BFState) (fuel 
   simp [hne]
 
 /-- When the loop condition is false (current cell = 0), bfRun [.loop body] returns s. -/
-private theorem bfRun_loop_exit (body : List BFInstruction) (s : BFState) (fuel : Nat)
+theorem bfRun_loop_exit (body : List BFInstruction) (s : BFState) (fuel : Nat)
     (hcur : s.tape s.pointer = 0) :
     bfRun [.loop body] s (fuel + 1) = some s := by
   -- bfExecOne [.loop body] s = some ([], s) when current cell = 0
