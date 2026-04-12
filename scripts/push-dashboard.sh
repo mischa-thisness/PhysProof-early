@@ -57,7 +57,7 @@ fi
 GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 
 # Build payload to temp file to avoid shell quoting issues with large JSON
-PAYLOAD_FILE=$(mktemp /tmp/physproof-sync-XXXXXX.json)
+PAYLOAD_FILE=$(umask 077 && mktemp /tmp/physproof-sync-XXXXXX.json)
 CLEANUP_FILES="$PAYLOAD_FILE"
 trap 'rm -f $CLEANUP_FILES' EXIT
 
@@ -418,7 +418,7 @@ fi
 echo "-> Pushing session journals..."
 # Use a temp file for the Python script to avoid bash double-quote escaping
 # issues with embedded \\n in curl -w and split() arguments.
-PUSH_SCRIPT=$(mktemp /tmp/physproof-push-XXXXXX.py)
+PUSH_SCRIPT=$(umask 077 && mktemp /tmp/physproof-push-XXXXXX.py)
 CLEANUP_FILES="$CLEANUP_FILES $PUSH_SCRIPT"
 cat > "$PUSH_SCRIPT" << 'PUSH_PY'
 import json, glob, re, os, subprocess, sys

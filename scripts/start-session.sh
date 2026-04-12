@@ -29,7 +29,7 @@ fi
 mkdir -p JOURNAL
 
 # ── Temp file cleanup ─────────────────────────────────────────────────
-TMPDIR_SESSION=$(mktemp -d /tmp/physproof-session-XXXXXX)
+TMPDIR_SESSION=$(umask 077 && mktemp -d /tmp/physproof-session-XXXXXX)
 trap 'rm -rf "$TMPDIR_SESSION"' EXIT
 
 # ── Determine session number ──────────────────────────────────────────

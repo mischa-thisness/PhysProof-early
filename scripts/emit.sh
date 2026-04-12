@@ -206,8 +206,8 @@ print(f'{colony_ctx}/{colony_max}')
     D7_USED="${D7_USED:-0}"; D7_TOTAL="${D7_TOTAL:-0}"; D7_RESET="${D7_RESET:-0}"
     if [ "$H5_TOTAL" -eq 0 ] 2>/dev/null && [ "$D7_TOTAL" -eq 0 ] 2>/dev/null; then
         if [ -x "$DIR/usage-stats.sh" ]; then
-            API_FILE=$(mktemp /tmp/physproof-api-XXXXXX.json)
-            VARS_FILE=$(mktemp /tmp/physproof-vars-XXXXXX.sh)
+            API_FILE=$(umask 077 && mktemp /tmp/physproof-api-XXXXXX.json)
+            VARS_FILE=$(umask 077 && mktemp /tmp/physproof-vars-XXXXXX.sh)
             trap "rm -f '$API_FILE' '$VARS_FILE'" EXIT
             "$DIR/usage-stats.sh" --json > "$API_FILE" 2>/dev/null || echo '{}' > "$API_FILE"
             python3 -c "

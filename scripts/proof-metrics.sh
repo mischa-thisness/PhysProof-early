@@ -13,7 +13,7 @@ set -euo pipefail
 SUMMARY_MODE=false
 [ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
 
-TMPFILE=$(mktemp /tmp/physproof-metrics-XXXXXX.lean)
+TMPFILE=$(umask 077 && mktemp /tmp/physproof-metrics-XXXXXX.lean)
 trap "rm -f $TMPFILE" EXIT
 
 cat > "$TMPFILE" << 'LEANEOF'

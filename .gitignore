@@ -46,3 +46,20 @@ tests/node_modules/
 !.env.example
 .audit-cache.json
 .paradigm-data.json
+
+# Generated databases (tracked content, not secrets — but cause repo bloat)
+.sorry-db
+.papers-db
+.signature-registry
+.contagion-db
+
+# Session state (transient, per-session)
+.session-loop-state.json
+.session-loop-protocol.md
+.session-start-sorry-db
+
+# Process PID files
+.inverter.pid
+
+# Generated reports
+report.html

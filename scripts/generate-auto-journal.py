@@ -118,7 +118,7 @@ def get_git_context():
             capture_output=True, text=True, timeout=10
         ).stdout.strip()
 
-        if not last_commit:
+        if not last_commit or not re.match(r'^[0-9a-f]{40}$', last_commit):
             return {'log': [], 'files': []}
 
         log = subprocess.run(

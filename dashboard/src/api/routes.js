@@ -439,10 +439,13 @@ export async function handleApiRequest(request, env, path, url) {
           return Response.json(cached, { headers: apiHeaders });
         }
         if (!env.CF_ANALYTICS_TOKEN) {
-          return Response.json({ error: "CF_ANALYTICS_TOKEN not configured. Add it via: wrangler secret put CF_ANALYTICS_TOKEN" }, { status: 500, headers: apiHeaders });
+          return Response.json({ error: "Analytics unavailable" }, { status: 500, headers: apiHeaders });
         }
-        const accountTag = env.CF_ACCOUNT_TAG || "0e9177e2217d7e43ef702b28ef906314";
-        const siteTag = env.CF_SITE_TAG || "d57e276361b840ab9bb2ad1c453dc732";
+        if (!env.CF_ACCOUNT_TAG || !env.CF_SITE_TAG) {
+          return Response.json({ error: "Analytics not configured" }, { status: 500, headers: apiHeaders });
+        }
+        const accountTag = env.CF_ACCOUNT_TAG;
+        const siteTag = env.CF_SITE_TAG;
         const now = new Date();
         const from = new Date(now.getTime() - days * 86400000);
         const gql = `query ($accountTag: string!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
@@ -523,7 +526,8 @@ export async function handleApiRequest(request, env, path, url) {
           const desc = escXml(s.summary || s.result || s.goal || "");
           const pubDate = s.timestamp ? new Date(s.timestamp).toUTCString() : "";
           const body = s.markdown || "";
-          const contentEncoded = body ? `\n      <content:encoded><![CDATA[<pre style="white-space:pre-wrap;font-family:monospace;font-size:13px;line-height:1.6">${escXml(body)}</pre>]]></content:encoded>` : "";
+          const safeBody = escXml(body).replace(/\]\]>/g, ']]]]><![CDATA[>');
+          const contentEncoded = body ? `\n      <content:encoded><![CDATA[<pre style="white-space:pre-wrap;font-family:monospace;font-size:13px;line-height:1.6">${safeBody}</pre>]]></content:encoded>` : "";
           return `    <item>
       <title>${title}</title>
       <link>https://physproof.thisness.us/live</link>

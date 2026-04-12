@@ -18,7 +18,7 @@ SUMMARY_MODE=false
 [ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
 
 # Create temporary Lean file to run #lint
-TMPFILE=$(mktemp /tmp/physproof-lint-XXXXXX.lean)
+TMPFILE=$(umask 077 && mktemp /tmp/physproof-lint-XXXXXX.lean)
 trap "rm -f $TMPFILE" EXIT
 
 # Import the root module PhysProof (which imports everything that compiled)

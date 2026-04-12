@@ -81,7 +81,7 @@ START_TIME=$(date +%s)
 MAX_RETRIES=2
 
 # Temp dir for parallel output
-TMPDIR_END=$(mktemp -d /tmp/physproof-superend-XXXXXX)
+TMPDIR_END=$(umask 077 && mktemp -d /tmp/physproof-superend-XXXXXX)
 
 # Ensure cleanup + emergency session_end on any failure
 cleanup_on_exit() {

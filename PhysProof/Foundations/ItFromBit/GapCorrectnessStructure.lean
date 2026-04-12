@@ -604,6 +604,73 @@ private theorem bitmapScanLoop_postState (c8 c9 c10 : UInt8) (tail : List UInt8)
     have hfuel_ih : m * 602 + 1 ≤ fuel'' := by omega
     exact ih (cell10Update c10 v) rest hc10' hrest_len hm_le fuel'' hfuel_ih
 
+/-- Full-state version: the scan loop maps mkBitmapScanState to mkBitmapScanState.
+Direct induction proof — same structure as bitmapScanLoop_postState but gives
+exact BFState equality (not just individual cell values). -/
+private theorem bitmapScanLoop_fullState (c8 c9 c10 : UInt8) (tail : List UInt8) (n : Nat)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1)
+    (hc10 : c10 = 0 ∨ c10 = 1) (htlen : tail.length = n) (hn : n ≤ 31)
+    (fuel : Nat) (hfuel : n * 602 + 1 ≤ fuel) :
+    bfRun bitmapScanLoop
+      (mkBitmapScanState c8 c9 c10 n.toUInt8 tail) fuel =
+    some (mkBitmapScanState c8 c9 (cell10AfterScan c10 tail) 0 []) := by
+  induction n generalizing c10 tail fuel with
+  | zero =>
+    have htail_nil : tail = [] := by
+      cases tail with | nil => rfl | cons _ _ => simp at htlen
+    subst htail_nil
+    have h0 : Nat.toUInt8 0 = (0 : UInt8) := by decide
+    rw [h0, bitmapScanLoop_eq_loop_scanBody]
+    have hcur : (mkBitmapScanState c8 c9 c10 0 []).tape
+        (mkBitmapScanState c8 c9 c10 0 []).pointer = 0 := by
+      simp [mkBitmapScanState]
+    obtain ⟨fuel', rfl⟩ : ∃ k, fuel = k + 1 := ⟨fuel - 1, by omega⟩
+    rw [bfRun_loop_exit scanBody (mkBitmapScanState c8 c9 c10 0 []) fuel' hcur]
+    simp [cell10AfterScan]
+  | succ m ih =>
+    obtain ⟨v, rest, rfl⟩ : ∃ v rest, tail = v :: rest := by
+      cases tail with | nil => simp at htlen | cons v rest => exact ⟨v, rest, rfl⟩
+    have hrest_len : rest.length = m := by simp at htlen; exact htlen
+    have hc10' : cell10Update c10 v = 0 ∨ cell10Update c10 v = 1 := by
+      unfold cell10Update; split_ifs <;> [exact hc10; exact Or.inr rfl]
+    set counter := Nat.toUInt8 (m + 1) with hcounter_def
+    have hctr_toNat : counter.toNat = m + 1 :=
+      Nat.mod_eq_of_lt (by omega : m + 1 < 256)
+    have hctr_ne : counter ≠ 0 := by
+      intro h; have : counter.toNat = 0 := by rw [h]; rfl
+      omega
+    have hctr_range : 1 ≤ counter.toNat ∧ counter.toNat ≤ 31 := by
+      rw [hctr_toNat]; omega
+    have hctr_pred : counter - 1 = Nat.toUInt8 m := by
+      show Nat.toUInt8 (m + 1) - 1 = Nat.toUInt8 m
+      simp [Nat.toUInt8]
+    rw [bitmapScanLoop_eq_loop_scanBody]
+    obtain ⟨fuel', rfl⟩ : ∃ k, fuel = k + 1 := ⟨fuel - 1, by omega⟩
+    have htape_ptr : (mkBitmapScanState c8 c9 c10 counter (v :: rest)).tape
+        (mkBitmapScanState c8 c9 c10 counter (v :: rest)).pointer ≠ 0 := by
+      simp [mkBitmapScanState]; exact hctr_ne
+    rw [bfRun_loop_step scanBody _ _ htape_ptr]
+    have hscan := scanBody_inputBuf_ext c8 c9 c10 counter v rest hc8 hc9 hc10 hctr_range
+    obtain ⟨fuel'', hfuel''_ge, happend⟩ := bfRun_append_fuel_ge scanBody [.loop scanBody]
+      (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 (fuel' - 600)
+      _ hscan
+    rw [show 600 + (fuel' - 600) = fuel' from by omega] at happend
+    rw [happend]
+    have hs_mid_eq :
+        { (mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []) with
+          inputBuf := rest } =
+        mkBitmapScanState c8 c9 (cell10Update c10 v) (Nat.toUInt8 m) rest := by
+      simp [mkBitmapScanState, hctr_pred]
+    rw [← bitmapScanLoop_eq_loop_scanBody, hs_mid_eq]
+    have hc10_scan : cell10AfterScan c10 (v :: rest) =
+        cell10AfterScan (cell10Update c10 v) rest := by
+      simp [cell10AfterScan, List.foldl]
+    rw [hc10_scan]
+    have hm_le : m ≤ 31 := by omega
+    set_option maxRecDepth 4096 in
+    have hfuel_ih : m * 602 + 1 ≤ fuel'' := by omega
+    exact ih (cell10Update c10 v) rest hc10' hrest_len hm_le fuel'' hfuel_ih
+
 private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8)
     (tail : List UInt8) (htlen : tail.length = 31)
     (htany : tail.any (· != 0) = true) :

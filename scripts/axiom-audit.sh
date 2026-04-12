@@ -14,7 +14,7 @@ set -euo pipefail
 SUMMARY_MODE=false
 [ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
 
-TMPFILE=$(mktemp /tmp/physproof-axioms-XXXXXX.lean)
+TMPFILE=$(umask 077 && mktemp /tmp/physproof-axioms-XXXXXX.lean)
 trap "rm -f $TMPFILE" EXIT
 
 cat > "$TMPFILE" << 'LEANEOF'
@@ -88,7 +88,7 @@ SORRY_DECLS=$(echo "$AUDIT_OUT" | sed -n '/^SORRY_DECLS_START$/,/^SORRY_DECLS_EN
 # Write sorry decl names to temp file, then cross-reference in Python
 FALSE_DONE="(cross-reference skipped)"
 if [ -f .sorry-db ] && [ -n "$SORRY_DECLS" ]; then
-    SORRY_DECLS_FILE=$(mktemp /tmp/physproof-sorry-decls-XXXXXX.txt)
+    SORRY_DECLS_FILE=$(umask 077 && mktemp /tmp/physproof-sorry-decls-XXXXXX.txt)
     echo "$SORRY_DECLS" > "$SORRY_DECLS_FILE"
     FALSE_DONE=$(python3 -c "
 import json

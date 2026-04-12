@@ -96,7 +96,7 @@ def arxiv_search(query, max_results=20, categories=None):
         cat_filter = " OR ".join(f"cat:{c}" for c in categories)
         search_query = f"({search_query}) AND ({cat_filter})"
 
-    url = (f"http://export.arxiv.org/api/query?"
+    url = (f"https://export.arxiv.org/api/query?"
            f"search_query={urllib.parse.quote(search_query)}"
            f"&start=0&max_results={max_results}"
            f"&sortBy=relevance&sortOrder=descending")
@@ -112,7 +112,7 @@ def arxiv_lookup(arxiv_id):
     """Look up a specific arXiv paper by ID."""
     _rate_limit("arxiv")
     clean_id = arxiv_id.replace("arXiv:", "").strip()
-    url = f"http://export.arxiv.org/api/query?id_list={clean_id}"
+    url = f"https://export.arxiv.org/api/query?id_list={clean_id}"
     data = _get(url, timeout=15)
     if isinstance(data, dict) and "error" in data:
         return data

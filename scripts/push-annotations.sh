@@ -49,7 +49,7 @@ fi
 
 
 # Build payload
-PAYLOAD_FILE=$(mktemp /tmp/physproof-ann-XXXXXX.json)
+PAYLOAD_FILE=$(umask 077 && mktemp /tmp/physproof-ann-XXXXXX.json)
 export PAYLOAD_FILE
 trap "rm -f '$PAYLOAD_FILE'" EXIT
 

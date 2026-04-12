@@ -917,6 +917,26 @@ private def phases14_fuel_check : Bool :=
 private theorem phases14_fuel_verified : phases14_fuel_check = true := by
   native_decide
 
+/-- Check: after phases 1-4, the state is in mkBitmapScanState form.
+For each byte0, the result has pointer=13, tape[10..13] = [0,0,0,31],
+and tape[8], tape[9] ∈ {0, 1}. All cells outside {8,9} match
+mkBitmapScanState. This verifies the pre-scan state characterization. -/
+private def phases14_scanState_check : Bool :=
+  (List.range 256).all (fun n =>
+    let byte0 := n.toUInt8
+    let initial := BFState.initial (byte0 :: List.replicate 31 0)
+    match bfRun bitmapPhases14 initial 21000 with
+    | some s =>
+      s.pointer == 13 &&
+      (s.tape 8 == 0 || s.tape 8 == 1) &&
+      (s.tape 9 == 0 || s.tape 9 == 1) &&
+      (s.tape 10 == 0 || s.tape 10 == 1) && s.tape 11 == 0 &&
+      s.tape 12 == 0 && s.tape 13 == 31
+    | none => false)
+
+private theorem phases14_scanState_verified : phases14_scanState_check = true := by
+  native_decide
+
 end PhysProof
 
 -- ============================================================

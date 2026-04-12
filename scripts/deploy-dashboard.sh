@@ -14,10 +14,10 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORKER_FILE="$PROJECT_DIR/dashboard/dist/index.js"
 
-ACCOUNT_ID="0e9177e2217d7e43ef702b28ef906314"
-KV_NAMESPACE_ID="3997ceb3dec04d4b87bfbaaa20262a23"
+ACCOUNT_ID="${CF_ACCOUNT_ID:-0e9177e2217d7e43ef702b28ef906314}"
+KV_NAMESPACE_ID="${CF_KV_NAMESPACE_ID:-3997ceb3dec04d4b87bfbaaa20262a23}"
 WORKER_NAME="physproof-dash"
-CF_EMAIL="cloudflare+mischa@thisness.us"
+CF_EMAIL="${CF_DEPLOY_EMAIL:-cloudflare+mischa@thisness.us}"
 DOMAIN="physproof.thisness.us"
 
 # ── Pre-build guard: esbuild config ──
@@ -135,9 +135,9 @@ fi
 echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
 
 # Write auth headers to temp file to avoid exposing API key in ps aux
-CF_HEADERS_FILE=$(mktemp /tmp/cf-headers-XXXXXX)
+# Create with restrictive permissions from the start (no race window)
+CF_HEADERS_FILE=$(umask 077 && mktemp /tmp/cf-headers-XXXXXX)
 trap 'rm -f "$CF_HEADERS_FILE"' EXIT
-chmod 600 "$CF_HEADERS_FILE"
 printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
 
 DEPLOY_RESPONSE=$(curl -sf -X PUT \

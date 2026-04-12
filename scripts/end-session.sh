@@ -81,7 +81,7 @@ cleanup_on_exit() {
 trap cleanup_on_exit EXIT
 
 # Temp dir for parallel output
-TMPDIR_END=$(mktemp -d /tmp/physproof-end-XXXXXX)
+TMPDIR_END=$(umask 077 && mktemp -d /tmp/physproof-end-XXXXXX)
 trap 'rm -rf "$TMPDIR_END"; cleanup_on_exit' EXIT
 
 echo "+==========================================+"

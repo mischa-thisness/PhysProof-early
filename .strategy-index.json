@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T14:23:02.012224",
+  "generated": "2026-04-12T15:00:22.257227",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10363,6 +10363,11 @@
       "type": "pattern",
       "context": "bitmap_nonzero_any_tail",
       "description": "pattern: phase-independence algebraic proof. With bitmapScanLoop_postState proved, the scan loop is solved. Phase 6 only reads cells 8,9,10. For any nonzero tail: cells 8,9 = same as canonical (byte0-dependent), cell 10 = 1 (scan loop). Phase 6 output = bitmapExpected byte0 true. Need to verify cell"
+    },
+    {
+      "type": "strategy",
+      "context": "bitmap_nonzero_tail_eq_canonical",
+      "description": "approach: write bitmapScanLoop_fullState (full mkBitmapScanState equality), then prove bitmap_nonzero_any_tail directly via phase comparison + agreeModInput. Infrastructure all proved."
     }
   ],
   "stats": {
@@ -10370,7 +10375,7 @@
     "journal_insights": 1152,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 10
+    "activity_events": 11
   },
   "by_module": {
     "Analysis/UnboundedOperator": {

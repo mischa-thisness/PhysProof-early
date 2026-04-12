@@ -17,7 +17,7 @@ MODULES=$(find PhysProof -name '*.lean' -not -path '*/Test/*' | \
 MODULE_COUNT=$(echo "$MODULES" | wc -l)
 
 # Generate a temporary Lean file that checks redundant imports for each module
-TMPFILE=$(mktemp /tmp/physproof-imports-XXXXXX.lean)
+TMPFILE=$(umask 077 && mktemp /tmp/physproof-imports-XXXXXX.lean)
 trap "rm -f $TMPFILE" EXIT
 
 cat > "$TMPFILE" << 'LEANEOF'

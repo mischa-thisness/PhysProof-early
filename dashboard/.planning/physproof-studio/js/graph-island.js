@@ -40,9 +40,18 @@ const nodeSizeScale = scaleLinear()
   .clamp(true);
 
 // ===// Zoom thresholds for progressive disclosure (D-13, UI-SPEC C-05)
-const ZOOM_OVERVIEW_MAX = 0.3;
+// Thresholds are fractions of ZOOM_SCALE_EXTENT[1] (maxZoom).
+// Overview (< 0.2): dots only, no labels or edges.
+// Summary (0.2 - 0.4): edges fade in, labels for high-degree nodes only (>= 5 deps).
+// Mid-zoom (0.4 - 0.65): truncated labels for all nodes.
+// Detail (>= 0.65): full labels and pattern fills.
+const ZOOM_OVERVIEW_MAX = 0.2;
+const ZOOM_SUMMARY_MAX = 0.4;
 const ZOOM_MID_MAX = 0.65;
-const ZOOM_SCALE_EXTENT = [0.1, 4];
+const ZOOM_SCALE_EXTENT = [0.05, 5];
+
+// Minimum dependent_count to show label at summary zoom level
+const SUMMARY_LABEL_MIN_DEPS = 5;
 
 // ===// Phase 4 accent colors
 const ACCENT_MAGENTA = "#ff00d4";
@@ -444,20 +453,40 @@ function applyProgressiveDisclosure(k) {
         el.attr("data-overview", "true");
       });
     renderOverviewDots(nodesGroup, true);
+  } else if (normalizedScale < ZOOM_SUMMARY_MAX) {
+    // Summary: edges fade in, labels only for high-degree nodes
+    var edgeOpacity = 0.3 + 0.3 * ((normalizedScale - ZOOM_OVERVIEW_MAX) / (ZOOM_SUMMARY_MAX - ZOOM_OVERVIEW_MAX));
+    labelsGroup.selectAll("text")
+      .each(function() {
+        var el = select(this);
+        var name = el.attr("data-name") || "";
+        var deps = parseInt(el.attr("data-deps") || "0", 10);
+        if (deps >= SUMMARY_LABEL_MIN_DEPS) {
+          el.style("opacity", "0.8")
+            .style("pointer-events", "auto")
+            .style("font-size", "10px");
+          el.text(name.length > 18 ? name.substring(0, 18) + "..." : name);
+        } else {
+          el.style("opacity", "0")
+            .style("pointer-events", "none");
+        }
+      });
+    edgesGroup.selectAll("path")
+      .style("opacity", String(edgeOpacity));
+    renderOverviewDots(nodesGroup, false);
   } else if (normalizedScale < ZOOM_MID_MAX) {
-    // Mid-zoom: shapes + sizes, truncated labels, edges fading in
-    var edgeOpacity = 0.6;
+    // Mid-zoom: shapes + sizes, truncated labels for all nodes, edges visible
     labelsGroup.selectAll("text")
       .style("opacity", "1")
       .style("pointer-events", "auto")
       .style("font-size", "11px")
-      .each(function(d) {
+      .each(function() {
         var el = select(this);
         var name = el.attr("data-name") || "";
         el.text(name.length > 24 ? name.substring(0, 24) + "..." : name);
       });
     edgesGroup.selectAll("path")
-      .style("opacity", String(edgeOpacity));
+      .style("opacity", "0.6");
     renderOverviewDots(nodesGroup, false);
   } else {
     // Detail: full labels, full edges, pattern encoding visible
@@ -465,7 +494,7 @@ function applyProgressiveDisclosure(k) {
       .style("opacity", "1")
       .style("pointer-events", "auto")
       .style("font-size", "13px")
-      .each(function(d) {
+      .each(function() {
         var el = select(this);
         el.text(el.attr("data-name") || "");
       });
@@ -809,7 +838,7 @@ function applyFullLayout(data, isUpdate) {
   }
   var clusterKeys = Object.keys(clusters).sort();
   var clusterCenters = {};
-  var ringRadius = Math.max(300, clusterKeys.length * 40);
+  var ringRadius = Math.max(500, clusterKeys.length * 60);
   for (var ki = 0; ki < clusterKeys.length; ki++) {
     var angle = (2 * Math.PI * ki) / clusterKeys.length - Math.PI / 2;
     clusterCenters[clusterKeys[ki]] = {
@@ -820,16 +849,16 @@ function applyFullLayout(data, isUpdate) {
 
   // Run force simulation synchronously (tick to completion)
   var sim = forceSimulation(simNodes)
-    .force("link", forceLink(simLinks).id(function(d) { return d.id; }).distance(30).strength(0.3))
-    .force("charge", forceManyBody().strength(-15).distanceMax(200))
+    .force("link", forceLink(simLinks).id(function(d) { return d.id; }).distance(55).strength(0.25))
+    .force("charge", forceManyBody().strength(-80).distanceMax(400))
     .force("center", forceCenter(0, 0))
-    .force("collide", forceCollide(8))
-    .force("clusterX", forceX(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].x : 0; }).strength(0.3))
-    .force("clusterY", forceY(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].y : 0; }).strength(0.3))
+    .force("collide", forceCollide(function(d) { return getNodeSize(d.dependent_count) / 2 + 10; }))
+    .force("clusterX", forceX(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].x : 0; }).strength(0.2))
+    .force("clusterY", forceY(function(d) { return clusterCenters[d.cluster] ? clusterCenters[d.cluster].y : 0; }).strength(0.2))
     .stop();
 
-  // Run 120 ticks synchronously
-  for (var t = 0; t < 120; t++) sim.tick();
+  // Run 200 ticks synchronously (more ticks needed for stronger repulsion to settle)
+  for (var t = 0; t < 200; t++) sim.tick();
 
   // Compute bounds
   var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -1077,6 +1106,7 @@ function renderGraphAnimated(oldPositions) {
       return d.y + size / 2 + 14;
     })
     .attr("data-name", function(d) { return d.name; })
+    .attr("data-deps", function(d) { return String(d.dependent_count || 0); })
     .text(function(d) { return d.name; })
     .transition().duration(300)
     .style("opacity", null);
@@ -1088,6 +1118,7 @@ function renderGraphAnimated(oldPositions) {
       var size = getNodeSize(d.dependent_count);
       return d.y + size / 2 + 14;
     })
+    .attr("data-deps", function(d) { return String(d.dependent_count || 0); })
     .text(function(d) { return d.name; });
 
   labels.exit()
@@ -1393,6 +1424,7 @@ function renderGraph() {
       return d.y + size / 2 + 14;
     })
     .attr("data-name", function(d) { return d.name; })
+    .attr("data-deps", function(d) { return String(d.dependent_count || 0); })
     .text(function(d) { return d.name; });
 
   labels.exit().remove();

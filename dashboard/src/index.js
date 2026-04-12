@@ -16,6 +16,7 @@ const securityHeaders = {
   "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com; img-src 'self' data: https:; frame-src https://www.youtube.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is",
 };
 
 function withSecurityHeaders(headers) {
@@ -64,10 +65,10 @@ export default {
           + '<text x="800" y="498" text-anchor="middle" fill="#BA7517" font-family="monospace" font-size="28" font-weight="bold">' + open + ' open</text>'
           + '</svg>';
         return new Response(ogSvg, {
-          headers: {
+          headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"
-          }
+          })
         });
       }
 
@@ -80,7 +81,7 @@ export default {
             headers: {
               "Content-Type": "font/woff2",
               "Cache-Control": "public, max-age=31536000, immutable",
-              "Access-Control-Allow-Origin": "*"
+              "Access-Control-Allow-Origin": "https://physproof.thisness.us"
             }
           });
         }
@@ -89,10 +90,10 @@ export default {
       // Mascot SVG (animated fox-hedgehog)
       if (path === "/mascot.svg") {
         return new Response(MASCOT_SVG, {
-          headers: {
+          headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=86400"
-          }
+          })
         });
       }
 
@@ -116,7 +117,7 @@ export default {
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${shortName} \u2014 PhysProof Paper</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
 <style>
 :root{--text:#e6e6e6;--text3:#888;--heading-color:#ccc;--bg2:#1a1a1a;--border3:#6366f1;--amber:#f59e0b;--red:#ef4444}
@@ -150,13 +151,13 @@ a.paper-xref:hover{color:var(--text);border-bottom-color:var(--text)}
 .difficulty-badge{float:right;font-size:10px;padding:2px 8px;border-radius:3px;background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
 </style></head><body>
 <div class="paper-body">${content}</div>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"><\/script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"><\/script>
 <script>document.addEventListener("DOMContentLoaded",function(){
 var pb=document.querySelector(".paper-body");
 renderMathInElement(pb,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
 pb.querySelectorAll(".thm-proof").forEach(function(p){if(p.innerHTML.length>400){var d=document.createElement("details");d.className="proof-collapsible";var s=document.createElement("summary");s.textContent="";var c=document.createElement("div");c.className="proof-content";c.innerHTML=p.innerHTML;d.appendChild(s);d.appendChild(c);p.replaceWith(d)}});
-pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var f=a.getAttribute("data-file");if(f)window.location="/paper?path="+encodeURIComponent(f)})});
+pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var f=a.getAttribute("data-file");if(f&&/^[a-zA-Z0-9\\/_.\\-]+$/.test(f))window.location="/paper?path="+encodeURIComponent(f)})});
 });<\/script>
 </body></html>`;
         return new Response(paperHtml, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8" }) });
