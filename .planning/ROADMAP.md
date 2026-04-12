@@ -189,7 +189,10 @@ Plans:
   1. `cargo build --target wasm32-unknown-unknown` completes with zero Send/Sync errors in the Leptos client crate
   2. `trunk build` produces a dist/ directory containing a WASM binary, CSS, and index.html
   3. Opening the dist/index.html in a browser renders the Leptos SPA shell (routes load, dark theme visible, no console panics)
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 10-01-PLAN.md -- Fix all 9 compilation errors (Send/Sync, ownership, recursive type, API mismatch) and wire WASM entry point + Trunk config
+- [ ] 10-02-PLAN.md -- Add observatory feature flag with cfg gates on editor/agent modules, verify both builds, browser render check
 **UI hint**: yes
 
 ### Phase 11: Observatory Mode & Data Pipeline
@@ -244,7 +247,7 @@ No parallelization possible -- each phase's output is the next phase's input.
 | 7. AI Agent Integration | v1.0 | 4/4 | Complete | 2026-04-11 |
 | 8. Physics & Experimental Data | v1.0 | 4/4 | Complete | 2026-04-11 |
 | 9. Deployment & Any-Repo Support | v1.0 | 4/4 | Complete | 2026-04-11 |
-| 10. WASM Compilation Fix | v1.1 | 0/0 | Not started | - |
+| 10. WASM Compilation Fix | v1.1 | 0/2 | Planned | - |
 | 11. Observatory Mode & Data Pipeline | v1.1 | 0/0 | Not started | - |
 | 12. Build Pipeline Assembly | v1.1 | 0/0 | Not started | - |
 | 13. Cloudflare Deployment | v1.1 | 0/0 | Not started | - |
