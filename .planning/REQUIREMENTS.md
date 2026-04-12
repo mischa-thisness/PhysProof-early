@@ -60,6 +60,35 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **INFRA-04**: Reactive data pipeline: changes to .lean files trigger incremental re-parsing of sorry-db, contagion-db, and dependency graph without full rebuild
 - [ ] **INFRA-05**: Ships with PhysProof as the pre-loaded reference project demonstrating all features at scale (500+ declarations, 111 sorrys, 541 proofs)
 
+## v1.1 Requirements
+
+Requirements for observatory deployment at phystudio.thisness.us.
+
+### WASM Compilation
+
+- [ ] **WASM-01**: Leptos client compiles to WASM without Send/Sync errors
+- [ ] **WASM-02**: Trunk produces a working dist/ with WASM binary, CSS, and index.html
+
+### Observatory Mode
+
+- [ ] **OBS-01**: Observatory build excludes Editor and Agent tabs (Dashboard + Graph only)
+- [ ] **OBS-02**: Client handles WebSocket absence gracefully (no connection errors in console)
+- [ ] **OBS-03**: Loading states shown while WASM initializes and data loads
+- [ ] **OBS-04**: Observatory renders responsively on mobile and tablet
+
+### Data Pipeline
+
+- [ ] **DATA-01**: Build script bakes sorry-db, contagion-db, audit-db, proof-metrics-db to JSON
+- [ ] **DATA-02**: Build script bakes dependency graph data for 2D and 3D views
+- [ ] **DATA-03**: Leptos components read from baked JSON instead of API endpoints
+
+### Deployment
+
+- [ ] **DEPLOY-01**: Cloudflare Worker serves observatory as static SPA with correct routing
+- [ ] **DEPLOY-02**: phystudio.thisness.us resolves to the Worker via DNS CNAME
+- [ ] **DEPLOY-03**: Cache headers configured (immutable for fingerprinted assets, no-cache for index.html)
+- [ ] **DEPLOY-04**: Security headers configured (CSP, HSTS, X-Frame-Options)
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
