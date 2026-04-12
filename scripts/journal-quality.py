@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""
+journal-quality.py — Score journal quality on multiple dimensions.
+
+Distinguishes rich manual journals (session-181: 19KB, genuine analysis)
+from auto-generated stubs (session-187: 3.4KB, placeholder text).
+
+Dimensions:
+  - Content density: bytes per section excluding markdown formatting
+  - Specificity: ratio of backtick-quoted identifiers to total words
+  - Strategy depth: strategy descriptions >50 chars
+  - Literature fill: non-placeholder content
+  - Calibration data: "rated X, actually Y" patterns
+  - Originality: % content NOT matching template placeholders
+
+Usage:
+  python3 scripts/journal-quality.py JOURNAL/session-189.md      # score one
+  python3 scripts/journal-quality.py --all                       # score all
+  python3 scripts/journal-quality.py --summary                   # one-line latest
+  python3 scripts/journal-quality.py --top 10                    # top 10 exemplars
+  python3 scripts/journal-quality.py --json JOURNAL/session-189.md
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# Template placeholder patterns (from session_helpers.py + TEMPLATE.md)
+PLACEHOLDER_PATTERNS = [
+    r'\(Edit with',
+    r'\(auto-generated',
+    r'\(Partial progress with SPECIFIC',
+    r'\(Approaches that succeeded',
+    r'\(Name the pattern',
+    r'\(Expected vs actual',
+    r'\(Citations for each',
+    r'\(What did formalization reveal',
+    r'\(How does today.s work pull',
+    r'\(Concrete next steps',
+    r'\(How did last session',
+    r'\(Format:.*DIFFICULTY',
+    r'\(Things you noticed',
+    r'\(One paragraph',
+    r'\(N/M targets proved',
+    r'Run `make integrity`',
+    r'no literature search performed',
+    r'no calibration data',
+    r'no formalization insights recorded',
+    r'no successful strategies recorded',
+    r'no new patterns this session',
+    r'no progress toward mass gap',
+]
+
+# Required sections (12)
+REQUIRED_SECTIONS = [
+    'Goal', 'What we proved', 'What we advanced',
+    'What worked', 'Proof patterns', 'Difficulty calibration',
+    'Literature', 'Formalization insights', 'How this connects',
+    'What should happen next', 'Sorry status changes', 'Session audit',
+]
+
+
+def extract_sections(content):
+    """Extract sections from journal markdown."""
+    sections = {}
+    current_heading = None
+    current_lines = []
+
+    for line in content.split('\n'):
+        heading_match = re.match(r'^##\s+(.+)', line)
+        if heading_match:
+            if current_heading is not None:
+                sections[current_heading] = '\n'.join(current_lines).strip()
+            current_heading = heading_match.group(1).strip()
+            current_lines = []
+        elif current_heading is not None:
+            current_lines.append(line)
+
+    if current_heading is not None:
+        sections[current_heading] = '\n'.join(current_lines).strip()
+
+    return sections
+
+
+def score_journal(filepath):
+    """Score a journal file on quality dimensions. Returns dict with scores."""
+    content = Path(filepath).read_text(errors='replace')
+    sections = extract_sections(content)
+    total_bytes = len(content)
+
+    # ── Dimension 1: Content density (0-20 pts) ──
+    section_bytes = {}
+    for name, text in sections.items():
+        # Strip markdown formatting
+        clean = re.sub(r'[#*`\-\[\]()]', '', text)
+        clean = re.sub(r'\s+', ' ', clean).strip()
+        section_bytes[name] = len(clean)
+
+    # Sections with >100 bytes of content
+    dense_sections = sum(1 for b in section_bytes.values() if b > 100)
+    density_score = min(20, int(20 * dense_sections / 10))
+
+    # ── Dimension 2: Specificity (0-15 pts) ──
+    # Ratio of backtick-quoted identifiers to total words
+    backtick_count = len(re.findall(r'`[^`]+`', content))
+    word_count = len(content.split())
+    specificity = backtick_count / word_count if word_count > 0 else 0
+    # Target: ~5% backtick density = very specific
+    specificity_score = min(15, int(15 * specificity / 0.05))
+
+    # ── Dimension 3: Strategy depth (0-15 pts) ──
+    # Strategy descriptions >50 chars in analysis sections
+    strategy_sections = ['What worked', 'Proof patterns discovered',
+                         'Proof patterns', 'What we proved']
+    strategy_count = 0
+    for sec_name in strategy_sections:
+        for name, text in sections.items():
+            if any(s.lower() in name.lower() for s in [sec_name]):
+                # Count substantive bullet points
+                for line in text.split('\n'):
+                    line = line.strip()
+                    if line.startswith('-') and len(line) > 60:
+                        strategy_count += 1
+    strategy_score = min(15, int(15 * strategy_count / 5))
+
+    # ── Dimension 4: Literature fill (0-10 pts) ──
+    lit_score = 0
+    for name, text in sections.items():
+        if 'literature' in name.lower():
+            is_placeholder = any(re.search(p, text, re.IGNORECASE) for p in PLACEHOLDER_PATTERNS)
+            if not is_placeholder and len(text) > 50:
+                # Has actual literature content
+                has_citation = bool(re.search(r'\d{4}|DOI|arxiv|ISBN|http', text, re.IGNORECASE))
+                lit_score = 10 if has_citation else 5
+            break
+
+    # ── Dimension 5: Calibration data (0-10 pts) ──
+    cal_score = 0
+    for name, text in sections.items():
+        if 'calibration' in name.lower() or 'difficulty' in name.lower():
+            cal_patterns = re.findall(r'rated\s+\w+.*actual|expected\s+\w+.*actual|[→→]\s*\w+', text, re.IGNORECASE)
+            if cal_patterns:
+                cal_score = min(10, len(cal_patterns) * 3)
+            break
+
+    # ── Dimension 6: Originality (0-15 pts) ──
+    placeholder_hits = 0
+    total_sections_checked = 0
+    for name, text in sections.items():
+        if not text:
+            continue
+        total_sections_checked += 1
+        for pat in PLACEHOLDER_PATTERNS:
+            if re.search(pat, text, re.IGNORECASE):
+                placeholder_hits += 1
+                break
+
+    if total_sections_checked > 0:
+        originality = 1.0 - (placeholder_hits / total_sections_checked)
+    else:
+        originality = 0
+    originality_score = int(15 * originality)
+
+    # ── Dimension 7: Section coverage (0-15 pts) ──
+    found_sections = 0
+    for req in REQUIRED_SECTIONS:
+        for name in sections:
+            if req.lower() in name.lower():
+                found_sections += 1
+                break
+    coverage_score = min(15, int(15 * found_sections / len(REQUIRED_SECTIONS)))
+
+    # ── Total ──
+    total_score = (density_score + specificity_score + strategy_score +
+                   lit_score + cal_score + originality_score + coverage_score)
+
+    if total_score >= 75:
+        grade = 'EXCELLENT'
+    elif total_score >= 55:
+        grade = 'GOOD'
+    elif total_score >= 40:
+        grade = 'FAIR'
+    elif total_score >= 25:
+        grade = 'STUB'
+    else:
+        grade = 'EMPTY'
+
+    return {
+        'file': str(filepath),
+        'total_score': total_score,
+        'grade': grade,
+        'total_bytes': total_bytes,
+        'section_count': len(sections),
+        'dimensions': {
+            'density': {'score': density_score, 'max': 20, 'dense_sections': dense_sections},
+            'specificity': {'score': specificity_score, 'max': 15, 'backtick_pct': round(specificity * 100, 1)},
+            'strategy_depth': {'score': strategy_score, 'max': 15, 'strategy_items': strategy_count},
+            'literature': {'score': lit_score, 'max': 10},
+            'calibration': {'score': cal_score, 'max': 10},
+            'originality': {'score': originality_score, 'max': 15, 'placeholder_pct': round((1 - originality) * 100, 1)},
+            'coverage': {'score': coverage_score, 'max': 15, 'sections_found': found_sections, 'sections_required': len(REQUIRED_SECTIONS)},
+        },
+    }
+
+
+def format_score(result):
+    """Format a quality score for display."""
+    r = result
+    d = r['dimensions']
+    lines = [
+        f"  {Path(r['file']).name}: {r['total_score']}/100 ({r['grade']}) — {r['total_bytes']:,} bytes, {r['section_count']} sections",
+        f"    density={d['density']['score']}/{d['density']['max']}  "
+        f"specificity={d['specificity']['score']}/{d['specificity']['max']}  "
+        f"strategy={d['strategy_depth']['score']}/{d['strategy_depth']['max']}  "
+        f"lit={d['literature']['score']}/{d['literature']['max']}  "
+        f"cal={d['calibration']['score']}/{d['calibration']['max']}  "
+        f"orig={d['originality']['score']}/{d['originality']['max']}  "
+        f"coverage={d['coverage']['score']}/{d['coverage']['max']}",
+    ]
+    if d['originality'].get('placeholder_pct', 0) > 30:
+        lines.append(f"    WARNING: {d['originality']['placeholder_pct']:.0f}% of sections still have placeholder text")
+    return '\n'.join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Journal quality scorer')
+    parser.add_argument('file', nargs='?', help='Journal file to score')
+    parser.add_argument('--all', action='store_true', help='Score all journals')
+    parser.add_argument('--summary', action='store_true', help='One-line latest journal')
+    parser.add_argument('--top', type=int, default=0, help='Show top N exemplars')
+    parser.add_argument('--json', action='store_true', help='JSON output')
+    parser.add_argument('--threshold', type=int, default=40, help='Warn below this score')
+    args = parser.parse_args()
+
+    journal_dir = PROJECT_ROOT / "JOURNAL"
+
+    if args.all or args.top > 0:
+        journals = sorted(journal_dir.glob('session-*.md'))
+        results = []
+        for j in journals:
+            try:
+                results.append(score_journal(j))
+            except Exception as e:
+                print(f"  Error scoring {j.name}: {e}", file=sys.stderr)
+
+        if args.top > 0:
+            results.sort(key=lambda r: -r['total_score'])
+            results = results[:args.top]
+            print(f"  Top {args.top} journal exemplars:")
+            print(f"  {'='*60}")
+            for r in results:
+                print(format_score(r))
+        elif args.json:
+            json.dump(results, sys.stdout, indent=2)
+            print()
+        else:
+            for r in results:
+                print(format_score(r))
+            # Summary stats
+            scores = [r['total_score'] for r in results]
+            if scores:
+                avg = sum(scores) / len(scores)
+                below = sum(1 for s in scores if s < args.threshold)
+                print(f"\n  Average: {avg:.0f}/100 | Below {args.threshold}: {below}/{len(scores)}")
+        return
+
+    if args.summary:
+        journals = sorted(journal_dir.glob('session-*.md'))
+        if journals:
+            result = score_journal(journals[-1])
+            r = result
+            print(f"  Journal quality: {r['total_score']}/100 ({r['grade']}) — {Path(r['file']).name}")
+        else:
+            print("  No journals found")
+        return
+
+    if args.file:
+        result = score_journal(args.file)
+        if args.json:
+            json.dump(result, sys.stdout, indent=2)
+            print()
+        else:
+            print(format_score(result))
+            if result['total_score'] < args.threshold:
+                print(f"\n  BELOW THRESHOLD ({args.threshold}): Consider enriching this journal")
+        return
+
+    parser.print_help()
+
+
+if __name__ == '__main__':
+    main()

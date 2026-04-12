@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""
+auto-emit-thinking.py — Auto-generate thinking events from observable signals.
+
+Fills the live feed with intelligence events (pivot, stuck, calibration,
+difficulty_revision, discovery) that Claude usually forgets to emit manually.
+Derives events from activity.log patterns:
+
+  - Auto-pivot: attempt X then attempt Y without proving X
+  - Auto-stuck: 60+ min without a proved event while attempts exist
+  - Auto-difficulty-revision: "easy" sorry with 2+ failed attempts
+  - Auto-calibration: proved sorry timing vs difficulty rating mismatch
+  - Auto-discovery: proved sorry referenced by 5+ other sorry strategies
+
+Usage:
+  python3 scripts/auto-emit-thinking.py                  # analyze + emit
+  python3 scripts/auto-emit-thinking.py --dry-run        # show what would emit
+  python3 scripts/auto-emit-thinking.py --session-end    # end-of-session calibrations
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+ACTIVITY_LOG = PROJECT_ROOT / "JOURNAL" / "activity.log"
+SORRY_DB = PROJECT_ROOT / ".sorry-db"
+EMIT_SCRIPT = PROJECT_ROOT / "scripts" / "emit.sh"
+# Track what we've already auto-emitted to avoid duplicates
+AUTO_EMIT_STATE = PROJECT_ROOT / ".auto-emit-state.json"
+
+
+def load_state():
+    if AUTO_EMIT_STATE.is_file():
+        try:
+            return json.loads(AUTO_EMIT_STATE.read_text())
+        except Exception:
+            pass
+    return {'emitted': [], 'last_check': None}
+
+
+def save_state(state):
+    state['last_check'] = datetime.now().isoformat()
+    AUTO_EMIT_STATE.write_text(json.dumps(state, indent=2))
+
+
+def load_sorry_db():
+    if not SORRY_DB.is_file():
+        return {}
+    try:
+        return json.loads(SORRY_DB.read_text())
+    except Exception:
+        return {}
+
+
+def parse_recent_events(minutes=120):
+    """Parse activity.log events from the current session."""
+    if not ACTIVITY_LOG.is_file():
+        return []
+
+    events = []
+    line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*(.*?)\s*\|\s*(.*)')
+    session_start_idx = -1
+
+    lines = ACTIVITY_LOG.read_text().splitlines()
+
+    # Find last session_start
+    for i, line in enumerate(lines):
+        if 'session_start' in line:
+            session_start_idx = i
+
+    # Parse from session start
+    start = max(0, session_start_idx)
+    for line in lines[start:]:
+        m = line_re.match(line.rstrip())
+        if not m:
+            continue
+        time_str, event_type, context, payload = m.groups()
+        events.append({
+            'time': time_str,
+            'type': event_type.strip(),
+            'target': context.strip(),
+            'message': payload.strip()[:200],
+            'line': line.rstrip(),
+        })
+
+    return events
+
+
+def emit_event(event_type, target, message, dry_run=False):
+    """Emit an event via emit.sh."""
+    if dry_run:
+        print(f"  [DRY RUN] {event_type} | {target} | {message}")
+        return True
+
+    try:
+        subprocess.run(
+            ['bash', str(EMIT_SCRIPT), event_type, target, message],
+            capture_output=True, timeout=10, cwd=str(PROJECT_ROOT)
+        )
+        return True
+    except Exception as e:
+        print(f"  Emit failed: {e}", file=sys.stderr)
+        return False
+
+
+def detect_auto_pivots(events, state):
+    """Detect pivot patterns: attempt X then attempt Y without proving X."""
+    emitted = set(state.get('emitted', []))
+    new_events = []
+
+    attempts = [e for e in events if e['type'] == 'attempt']
+    proved = {e['target'] for e in events if e['type'] == 'proved'}
+
+    for i in range(len(attempts) - 1):
+        curr = attempts[i]
+        next_a = attempts[i + 1]
+
+        if curr['target'] and next_a['target'] and curr['target'] != next_a['target']:
+            if curr['target'] not in proved:
+                key = f"pivot:{curr['target']}:{next_a['target']}"
+                if key not in emitted:
+                    new_events.append({
+                        'type': 'pivot',
+                        'target': curr['target'],
+                        'message': f"[auto] Switched from {curr['target']} to {next_a['target']} without proving",
+                        'key': key,
+                    })
+
+    return new_events
+
+
+def detect_auto_stuck(events, state):
+    """Detect stuck patterns: 60+ min without proved, attempts exist."""
+    emitted = set(state.get('emitted', []))
+    new_events = []
+
+    attempts = [e for e in events if e['type'] in ('attempt', 'strategy')]
+    proved = [e for e in events if e['type'] == 'proved']
+
+    if not attempts:
+        return []
+
+    # If we have attempts but no proved events in the session, that's stuck
+    last_proved_idx = -1
+    for i, e in enumerate(events):
+        if e['type'] == 'proved':
+            last_proved_idx = i
+
+    # Count events after last proved (or from session start)
+    events_since_proved = events[last_proved_idx + 1:] if last_proved_idx >= 0 else events
+    attempts_since = [e for e in events_since_proved if e['type'] in ('attempt', 'strategy')]
+
+    if len(attempts_since) >= 3 and not any(e['type'] == 'proved' for e in events_since_proved):
+        # Multiple attempts without success
+        targets = [e['target'] for e in attempts_since if e['target']]
+        if targets:
+            current_target = targets[-1]
+            key = f"stuck:{current_target}:session"
+            if key not in emitted:
+                new_events.append({
+                    'type': 'stuck',
+                    'target': current_target,
+                    'message': f"[auto] {len(attempts_since)} attempts since last proof, current target: {current_target}",
+                    'key': key,
+                })
+
+    return new_events
+
+
+def detect_difficulty_revisions(events, state):
+    """Detect difficulty mismatches from sorry-db + attempt history."""
+    emitted = set(state.get('emitted', []))
+    new_events = []
+
+    db = load_sorry_db()
+    sorrys = {s.get('decl_name', ''): s for s in db.get('sorrys', [])}
+
+    # Find sorrys with multiple failed attempts that are rated easy/trivial
+    for name, sorry in sorrys.items():
+        if sorry.get('status') == 'done':
+            continue
+
+        difficulty = sorry.get('difficulty', '')
+        attempts = sorry.get('attempt_history', [])
+        failed = [a for a in attempts if a.get('result') == 'fail']
+
+        if difficulty in ('trivial', 'easy') and len(failed) >= 2:
+            key = f"difficulty_revision:{name}:{len(failed)}"
+            if key not in emitted:
+                new_diff = 'medium' if difficulty == 'trivial' else 'hard'
+                new_events.append({
+                    'type': 'difficulty_revision',
+                    'target': name,
+                    'message': f"[auto] Rated {difficulty} but {len(failed)} failed attempts across {len(set(a.get('session', 0) for a in failed))} sessions -- suggests {new_diff}",
+                    'key': key,
+                })
+
+    return new_events
+
+
+def detect_session_end_calibrations(events, state):
+    """End-of-session: calibrate proved sorrys against difficulty ratings."""
+    emitted = set(state.get('emitted', []))
+    new_events = []
+
+    db = load_sorry_db()
+    sorrys = {s.get('decl_name', ''): s for s in db.get('sorrys', [])}
+
+    # Find proved events in this session
+    proved_events = [e for e in events if e['type'] == 'proved']
+    attempt_events = [e for e in events if e['type'] == 'attempt']
+
+    for pe in proved_events:
+        target = pe['target']
+        sorry = sorrys.get(target, {})
+        difficulty = sorry.get('difficulty', 'unknown')
+
+        # Count attempts for this target in this session
+        target_attempts = [a for a in attempt_events if a['target'] == target]
+
+        # Simple calibration heuristics
+        if difficulty in ('hard', 'very-hard') and len(target_attempts) == 0:
+            key = f"calibration:{target}:easier"
+            if key not in emitted:
+                new_events.append({
+                    'type': 'calibration',
+                    'target': target,
+                    'message': f"[auto] Rated {difficulty} but proved with no recorded failed attempts -- may be easier than rated",
+                    'key': key,
+                })
+
+    return new_events
+
+
+def detect_discoveries(events, state):
+    """Detect discovery events: proved sorry referenced by many strategies."""
+    emitted = set(state.get('emitted', []))
+    new_events = []
+
+    db = load_sorry_db()
+    sorrys = db.get('sorrys', [])
+
+    # Find targets proved this session
+    proved_targets = {e['target'] for e in events if e['type'] == 'proved'}
+
+    for target in proved_targets:
+        # Count how many other sorrys reference this target in their strategy
+        ref_count = 0
+        for s in sorrys:
+            if s.get('decl_name') == target:
+                continue
+            strategy = s.get('strategy', '') + ' '.join(
+                a.get('strategy', '') for a in s.get('attempt_history', [])
+            )
+            if target in strategy:
+                ref_count += 1
+
+        # Also check blocks field
+        for s in sorrys:
+            if target in s.get('blocked_by', []):
+                ref_count += 1
+
+        if ref_count >= 3:
+            key = f"discovery:{target}:refs{ref_count}"
+            if key not in emitted:
+                new_events.append({
+                    'type': 'discovery',
+                    'target': target,
+                    'message': f"[auto] Key lemma -- referenced by {ref_count} other sorrys in strategies or blockers",
+                    'key': key,
+                })
+
+    return new_events
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Auto-emit thinking events')
+    parser.add_argument('--dry-run', action='store_true', help='Show what would emit')
+    parser.add_argument('--session-end', action='store_true', help='End-of-session calibrations')
+    args = parser.parse_args()
+
+    state = load_state()
+    events = parse_recent_events()
+
+    if not events:
+        if not args.dry_run:
+            save_state(state)
+        return
+
+    all_new = []
+
+    # Always run these detections
+    all_new.extend(detect_auto_pivots(events, state))
+    all_new.extend(detect_auto_stuck(events, state))
+    all_new.extend(detect_difficulty_revisions(events, state))
+    all_new.extend(detect_discoveries(events, state))
+
+    # Session-end only
+    if args.session_end:
+        all_new.extend(detect_session_end_calibrations(events, state))
+
+    if not all_new:
+        if args.dry_run:
+            print("  No thinking events to auto-emit")
+        return
+
+    print(f"  Auto-emit: {len(all_new)} thinking events detected")
+
+    for event in all_new:
+        success = emit_event(event['type'], event['target'], event['message'],
+                             dry_run=args.dry_run)
+        if success and not args.dry_run:
+            state.setdefault('emitted', []).append(event['key'])
+
+    if not args.dry_run:
+        # Keep last 200 keys to prevent unbounded growth
+        state['emitted'] = state['emitted'][-200:]
+        save_state(state)
+
+    print(f"  Done: {len(all_new)} events {'would be ' if args.dry_run else ''}emitted")
+
+
+if __name__ == '__main__':
+    main()

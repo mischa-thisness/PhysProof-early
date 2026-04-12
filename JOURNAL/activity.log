@@ -1,2478 +1,3 @@
-[13:33:57] inverter |  | {"battery_v": 24.6, "load_w": 168.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 234.674988, "solar_v": 52.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 1232.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 1755.0, "f2": 1454.0, "f3": 1618.0, "f4": 1591.0, "f5": 1397.0, "f6": 1372.0, "f7": 1477.0, "f8": 1130.0, "soc": 63.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:34:05] inverter |  | {"battery_v": 24.5, "load_w": 163.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 239.925003, "solar_v": 52.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 1232.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 1755.0, "f2": 1454.0, "f3": 1618.0, "f4": 1591.0, "f5": 1397.0, "f6": 1372.0, "f7": 1477.0, "f8": 1130.0, "soc": 62.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:34:10] context |  | 211317/1000000
-[13:34:11] limits |  | 5h:5/100/15949,7d:67/100/429949
-[13:34:12] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 4,
-  "sorrys_open": 105,
-  "sorrys_done": 578,
-  "build_status": "clean",
-  "build_age_s": 1568,
-  "tokens_per_proof": 48651,
-  "proof_velocity_h": 3.1,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 77,
-  "ts": "2026-04-12T13:34:12"
-}
-[13:34:13] inverter |  | {"battery_v": 24.5, "load_w": 163.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 239.925003, "solar_v": 52.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 1232.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 1755.0, "f2": 1454.0, "f3": 1618.0, "f4": 1591.0, "f5": 1397.0, "f6": 1372.0, "f7": 1477.0, "f8": 1130.0, "soc": 62.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:34:41] explain | bitmapScanLoop_postState | the bitmap scan loop is part of a BF program that checks if a 32-byte input has specific bit patterns. This proof shows the loop correctly processes each byte: it reads one byte per iteration, updates a flag cell (cell 10) if any byte is nonzero, and terminates with the right state after all 31 tail bytes.
-[13:34:58] inverter |  | {"battery_v": 24.4, "load_w": 184.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 239.925003, "solar_v": 52.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 1232.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 1755.0, "f2": 1454.0, "f3": 1618.0, "f4": 1591.0, "f5": 1397.0, "f6": 1372.0, "f7": 1477.0, "f8": 1130.0, "soc": 62.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:34:58] pipeline_step | budget | 5% used, 265m remaining. Continuing — plenty of budget for more targets.
-[13:35:06] inverter |  | {"battery_v": 24.4, "load_w": 184.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 239.925003, "solar_v": 52.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 1232.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 1755.0, "f2": 1454.0, "f3": 1618.0, "f4": 1591.0, "f5": 1397.0, "f6": 1372.0, "f7": 1477.0, "f8": 1130.0, "soc": 62.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:35:16] context |  | 212203/1000000
-[13:35:17] strategy | SESSION_188 | scanning for next targets. 3 sorrys in GapCorrectnessStructure files: bitmap_nonzero_tail_eq_canonical (circular), generalized_pair_verified, suffix_independence_verified. Checking the Native file targets.
-[13:35:17] limits |  | 5h:5/100/15882,7d:67/100/429882
-[13:35:18] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 54,
-  "tokens_per_proof": 49124,
-  "proof_velocity_h": 3.1,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 78,
-  "ts": "2026-04-12T13:35:18"
-}
-[13:35:19] inverter |  | {"battery_v": 24.5, "load_w": 228.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 311.997009, "solar_v": 53.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 1226.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 1802.0, "f2": 1498.0, "f3": 1698.0, "f4": 1654.0, "f5": 1467.0, "f6": 1449.0, "f7": 1534.0, "f8": 1195.0, "soc": 61.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:35:37] pivot | SESSION_188 | GapCorrectnessStructure: 2 proved (scanBody_stateEq, bitmapScanLoop_postState), 3 remaining all blocked by native_decide limits. Scanning project for tractable medium-difficulty targets.
-[13:35:59] inverter |  | {"battery_v": 24.700001, "load_w": 187.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 333.47702, "solar_v": 53.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 1226.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 1802.0, "f2": 1498.0, "f3": 1698.0, "f4": 1654.0, "f5": 1467.0, "f6": 1449.0, "f7": 1534.0, "f8": 1195.0, "soc": 61.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:36:07] inverter |  | {"battery_v": 24.700001, "load_w": 187.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 333.47702, "solar_v": 53.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 1226.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 1802.0, "f2": 1498.0, "f3": 1698.0, "f4": 1654.0, "f5": 1467.0, "f6": 1449.0, "f7": 1534.0, "f8": 1195.0, "soc": 61.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:36:22] context |  | 216970/1000000
-[13:36:23] limits |  | 5h:5/100/15817,7d:67/100/429817
-[13:36:23] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 120,
-  "tokens_per_proof": 50098,
-  "proof_velocity_h": 3.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 79,
-  "ts": "2026-04-12T13:36:23"
-}
-[13:36:24] inverter |  | {"battery_v": 25.299999, "load_w": 227.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 980.990051, "solar_v": 52.599998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 83.0, "total_energy": 1583.175875, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:37:00] inverter |  | {"battery_v": 25.5, "load_w": 176.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 964.516052, "solar_v": 51.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 85.0, "total_energy": 1583.201, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:37:02] strategy | SESSION_188 | searching medium-difficulty targets near sorry-free files. Checking freeScalarField_massGap (medium, B1, 2 attempts) and transferMatrix_positive (medium, B2, 5 attempts).
-[13:37:08] inverter |  | {"battery_v": 25.5, "load_w": 176.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 964.516052, "solar_v": 51.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 85.0, "total_energy": 1583.201, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:37:27] context |  | 221924/1000000
-[13:37:28] limits |  | 5h:5/100/15751,7d:67/100/429751
-[13:37:29] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 185,
-  "tokens_per_proof": 51043,
-  "proof_velocity_h": 3.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 80,
-  "ts": "2026-04-12T13:37:29"
-}
-[13:37:30] inverter |  | {"battery_v": 25.5, "load_w": 246.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 973.529968, "solar_v": 52.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 87.0, "total_energy": 1583.201, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:38:01] inverter |  | {"battery_v": 25.6, "load_w": 174.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 972.570007, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 90.0, "total_energy": 1583.201, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:38:09] inverter |  | {"battery_v": 25.6, "load_w": 174.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 972.570007, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 90.0, "total_energy": 1583.201, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:38:18] strategy | transferMatrix_eigenvalues | found 2 potential quick wins in MassGapFromLattice.lean: transferMatrix_eigenvalues_bddAbove (trivial, 2-3 lines) and transferMatrix_eigenvalue_le_one (easy, ~10 lines). Investigating.
-[13:38:33] context |  | 254457/2000000
-[13:38:34] limits |  | 5h:5/100/15686,7d:67/100/429686
-[13:38:35] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 251,
-  "tokens_per_proof": 52237,
-  "proof_velocity_h": 3.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 81,
-  "ts": "2026-04-12T13:38:35"
-}
-[13:38:35] inverter |  | {"battery_v": 25.5, "load_w": 220.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 882.538025, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 86.0, "total_energy": 1583.227, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:39:02] inverter |  | {"battery_v": 25.5, "load_w": 185.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 910.52002, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 86.0, "total_energy": 1583.227, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:39:10] inverter |  | {"battery_v": 25.5, "load_w": 185.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 910.52002, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 4391.0, "f2": 3685.0, "f3": 4201.0, "f4": 4074.0, "f5": 3773.0, "f6": 3817.0, "f7": 3857.0, "f8": 3383.0, "soc": 86.0, "total_energy": 1583.227, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:39:36] pipeline_step | loop | cycling: 2 sorrys proved (scanBody_stateEq, bitmapScanLoop_postState), 3 build errors fixed (MassGapFromLattice API, GapCorrectnessStructure guards). Remaining sorrys are all hard/blocked. Cycling for fresh briefing.
-[13:39:38] context |  | 259125/2000000
-[13:39:39] limits |  | 5h:5/100/15620,7d:67/100/429620
-[13:39:40] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 316,
-  "tokens_per_proof": 53536,
-  "proof_velocity_h": 2.9,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 82,
-  "ts": "2026-04-12T13:39:40"
-}
-[13:39:41] inverter |  | {"battery_v": 25.299999, "load_w": 178.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 840.942017, "solar_v": 52.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 3598.0, "f2": 3120.0, "f3": 3478.0, "f4": 3401.0, "f5": 3125.0, "f6": 3191.0, "f7": 3148.0, "f8": 2853.0, "soc": 83.0, "total_energy": 1583.227, "birds": 197.0, "species": 8.0, "project_energy": 94.2, "last_bird": "Northern Flicker"}
-[13:39:47] connection | SESSION_188 | the scan loop proof connects Wheeler's 'It from Bit' thesis to formal verification: we proved that a BF program correctly detects bit patterns in 32-byte inputs. Each byte represents physical information; the program checks for a spectral gap signature. This bridges digital physics to the Yang-Mills mass gap.
-[13:39:58] pipeline_step | session_end | end pipeline starting
-[13:39:59] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
-[13:39:59] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
-[13:39:59] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
-[13:40:00] pipeline_step | phase_d | end: committing and pushing to Forgejo
-[13:40:03] inverter |  | {"battery_v": 25.4, "load_w": 185.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 844.599976, "solar_v": 51.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 3598.0, "f2": 3120.0, "f3": 3478.0, "f4": 3401.0, "f5": 3125.0, "f6": 3191.0, "f7": 3148.0, "f8": 2853.0, "soc": 84.0, "total_energy": 1583.253, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:40:10] inverter |  | {"battery_v": 25.4, "load_w": 185.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 844.599976, "solar_v": 51.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 5.153, "forecast_today": 7.938, "f1": 3598.0, "f2": 3120.0, "f3": 3478.0, "f4": 3401.0, "f5": 3125.0, "f6": 3191.0, "f7": 3148.0, "f8": 2853.0, "soc": 84.0, "total_energy": 1583.253, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:40:43] context |  | 259507/2000000
-[13:40:45] limits |  | 5h:5/100/15555,7d:67/100/429555
-[13:40:45] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 382,
-  "tokens_per_proof": 53610,
-  "proof_velocity_h": 2.9,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 84,
-  "ts": "2026-04-12T13:40:45"
-}
-[13:40:46] inverter |  | {"battery_v": 25.5, "load_w": 185.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 875.690979, "solar_v": 51.299999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3346.0, "f2": 2890.0, "f3": 3228.0, "f4": 3174.0, "f5": 2912.0, "f6": 2926.0, "f7": 2957.0, "f8": 2648.0, "soc": 85.0, "total_energy": 1583.253, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:41:00] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
-[13:41:00] session_end | 188 | **Outcome:** (N/M targets proved, K false statements found, J restructured.). 0 open, 0 done
-[13:41:00] context |  | 259507/2000000
-[13:41:02] limits |  | 5h:5/100/15538,7d:67/100/429538
-[13:41:02] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 399,
-  "tokens_per_proof": 53610,
-  "proof_velocity_h": 2.9,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 84,
-  "ts": "2026-04-12T13:41:02"
-}
-[13:41:04] inverter |  | {"battery_v": 25.5, "load_w": 171.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 896.930054, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3346.0, "f2": 2890.0, "f3": 3228.0, "f4": 3174.0, "f5": 2912.0, "f6": 2926.0, "f7": 2957.0, "f8": 2648.0, "soc": 86.0, "total_energy": 1583.253, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:41:11] inverter |  | {"battery_v": 25.5, "load_w": 171.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 896.930054, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3346.0, "f2": 2890.0, "f3": 3228.0, "f4": 3174.0, "f5": 2912.0, "f6": 2926.0, "f7": 2957.0, "f8": 2648.0, "soc": 86.0, "total_energy": 1583.253, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:41:49] context |  | 259507/2000000
-[13:41:51] limits |  | 5h:5/100/15489,7d:67/100/429489
-[13:41:52] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 448,
-  "tokens_per_proof": 53610,
-  "proof_velocity_h": 2.8,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 85,
-  "ts": "2026-04-12T13:41:52"
-}
-[13:41:53] inverter |  | {"battery_v": 25.299999, "load_w": 228.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 896.930054, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3346.0, "f2": 2890.0, "f3": 3228.0, "f4": 3174.0, "f5": 2912.0, "f6": 2926.0, "f7": 2957.0, "f8": 2648.0, "soc": 86.0, "total_energy": 1583.253, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:42:03] pipeline_step | complete | session 188 complete: +-579 proofs, 0 done, 125s
-[13:42:03] pipeline_step | build | session 189: building project
-[13:42:05] inverter |  | {"battery_v": 25.4, "load_w": 101.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 950.807983, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3346.0, "f2": 2890.0, "f3": 3228.0, "f4": 3174.0, "f5": 2912.0, "f6": 2926.0, "f7": 2957.0, "f8": 2648.0, "soc": 88.0, "total_energy": 1583.278, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:42:09] pipeline_step | build | session 189: build clean
-[13:42:10] pipeline_step | integrity | session 189: warm start — integrity skipped
-[13:42:10] pipeline_step | integrity | session 189: all checks complete (0 failures)
-[13:42:11] pipeline_step | briefing | session 189: briefing written (65KB)
-[13:42:15] context |  | 0/1000000
-[13:42:15] context |  | 259507/2000000
-[13:42:17] limits |  | 5h:5/100/15463,7d:67/100/429463
-[13:42:18] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 474,
-  "tokens_per_proof": 53610,
-  "proof_velocity_h": 2.8,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 85,
-  "ts": "2026-04-12T13:42:18"
-}
-[13:42:18] build | 189 | session start: build clean (1 lines, 0
-0 sorry)
-[13:42:19] inverter |  | {"battery_v": 25.4, "load_w": 101.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 950.807983, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3346.0, "f2": 2890.0, "f3": 3228.0, "f4": 3174.0, "f5": 2912.0, "f6": 2926.0, "f7": 2957.0, "f8": 2648.0, "soc": 88.0, "total_energy": 1583.278, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:42:20] context |  | 259507/2000000
-[13:42:21] limits |  | 5h:5/100/15458,7d:67/100/429458
-[13:42:22] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 4,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 478,
-  "tokens_per_proof": 53610,
-  "proof_velocity_h": 2.8,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 85,
-  "ts": "2026-04-12T13:42:22"
-}
-[13:42:23] inverter |  | {"battery_v": 25.4, "load_w": 101.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 950.807983, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3346.0, "f2": 2890.0, "f3": 3228.0, "f4": 3174.0, "f5": 2912.0, "f6": 2926.0, "f7": 2957.0, "f8": 2648.0, "soc": 88.0, "total_energy": 1583.278, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:43:05] inverter |  | {"battery_v": 25.5, "load_w": 150.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 882.819031, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3346.0, "f2": 2890.0, "f3": 3228.0, "f4": 3174.0, "f5": 2912.0, "f6": 2926.0, "f7": 2957.0, "f8": 2648.0, "soc": 87.0, "total_energy": 1583.278, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:43:08] session_start | SESSION_189 | session 189 iteration 2: all medium and easy sorrys are blocked or transitive. 104 open sorrys are all hard+. Attempting to find a hard sorry that's actually closer to done than rated.
-[13:43:20] inverter |  | {"battery_v": 25.4, "load_w": 108.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 789.996033, "solar_v": 51.599998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3592.0, "f2": 3063.0, "f3": 3433.0, "f4": 3361.0, "f5": 3081.0, "f6": 3142.0, "f7": 3156.0, "f8": 2799.0, "soc": 85.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:43:26] context |  | 265155/2000000
-[13:43:27] limits |  | 5h:5/100/15392,7d:67/100/429392
-[13:43:28] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 544,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 86,
-  "ts": "2026-04-12T13:43:28"
-}
-[13:43:29] inverter |  | {"battery_v": 25.4, "load_w": 108.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 789.996033, "solar_v": 51.599998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3592.0, "f2": 3063.0, "f3": 3433.0, "f4": 3361.0, "f5": 3081.0, "f6": 3142.0, "f7": 3156.0, "f8": 2799.0, "soc": 85.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:44:06] inverter |  | {"battery_v": 25.5, "load_w": 121.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 881.588013, "solar_v": 50.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3592.0, "f2": 3063.0, "f3": 3433.0, "f4": 3361.0, "f5": 3081.0, "f6": 3142.0, "f7": 3156.0, "f8": 2799.0, "soc": 88.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:44:21] inverter |  | {"battery_v": 25.6, "load_w": 159.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 964.000061, "solar_v": 50.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3592.0, "f2": 3063.0, "f3": 3433.0, "f4": 3361.0, "f5": 3081.0, "f6": 3142.0, "f7": 3156.0, "f8": 2799.0, "soc": 91.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:44:31] context |  | 268573/2000000
-[13:44:33] limits |  | 5h:5/100/15327,7d:67/100/429327
-[13:44:33] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 610,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 87,
-  "ts": "2026-04-12T13:44:33"
-}
-[13:44:34] inverter |  | {"battery_v": 25.6, "load_w": 159.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 964.000061, "solar_v": 50.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3592.0, "f2": 3063.0, "f3": 3433.0, "f4": 3361.0, "f5": 3081.0, "f6": 3142.0, "f7": 3156.0, "f8": 2799.0, "soc": 91.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:44:58] attempt | generalized_pair_verified | trying: kernel-mode decide instead of native_decide for the 119,040-case bitmap check. native_decide crashes at 8,500 declarations; decide avoids native code generation.
-[13:45:07] inverter |  | {"battery_v": 25.4, "load_w": 139.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 918.791992, "solar_v": 50.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 90.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:45:21] inverter |  | {"battery_v": 25.5, "load_w": 118.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 886.78894, "solar_v": 50.299999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 89.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:45:35] discovery | bitmap_nonzero_any_tail | key insight: bitmapScanLoop_postState (just proved) was the MISSING PIECE for the algebraic resolution of bitmap_nonzero_any_tail. The scan loop sets cell10=1 for any nonzero tail. If we can decompose the full BF program into phases, this unlocks the whole chain!
-[13:45:37] context |  | 271577/2000000
-[13:45:38] limits |  | 5h:5/100/15262,7d:67/100/429262
-[13:45:39] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 675,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 88,
-  "ts": "2026-04-12T13:45:39"
-}
-[13:45:39] inverter |  | {"battery_v": 25.5, "load_w": 118.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 886.78894, "solar_v": 50.299999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 89.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:46:08] inverter |  | {"battery_v": 25.5, "load_w": 121.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 850.899963, "solar_v": 50.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 87.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:46:22] inverter |  | {"battery_v": 25.4, "load_w": 114.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 792.987976, "solar_v": 50.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 85.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:46:42] context |  | 276092/2000000
-[13:46:43] limits |  | 5h:5/100/15196,7d:67/100/429196
-[13:46:44] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 740,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 90,
-  "ts": "2026-04-12T13:46:44"
-}
-[13:46:45] inverter |  | {"battery_v": 25.4, "load_w": 114.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 792.987976, "solar_v": 50.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 85.0, "total_energy": 1583.303875, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:47:09] inverter |  | {"battery_v": 25.4, "load_w": 130.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 794.640015, "solar_v": 51.599998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 85.0, "total_energy": 1583.33, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:47:23] inverter |  | {"battery_v": 25.5, "load_w": 94.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 857.600037, "solar_v": 51.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 88.0, "total_energy": 1583.33, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:47:48] context |  | 276411/2000000
-[13:47:49] limits |  | 5h:5/100/15131,7d:67/100/429131
-[13:47:49] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 806,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 91,
-  "ts": "2026-04-12T13:47:49"
-}
-[13:47:50] inverter |  | {"battery_v": 25.5, "load_w": 94.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 857.600037, "solar_v": 51.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 88.0, "total_energy": 1583.33, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:48:07] pattern | bitmap_nonzero_any_tail | pattern: phase-independence algebraic proof. With bitmapScanLoop_postState proved, the scan loop is solved. Phase 6 only reads cells 8,9,10. For any nonzero tail: cells 8,9 = same as canonical (byte0-dependent), cell 10 = 1 (scan loop). Phase 6 output = bitmapExpected byte0 true. Need to verify cell 11 = 0 post-scan.
-[13:48:10] inverter |  | {"battery_v": 25.5, "load_w": 103.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 830.624023, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2385.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3625.0, "f2": 3069.0, "f3": 3446.0, "f4": 3334.0, "f5": 3066.0, "f6": 3139.0, "f7": 3122.0, "f8": 2786.0, "soc": 87.0, "total_energy": 1583.33, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:48:24] inverter |  | {"battery_v": 25.5, "load_w": 103.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 830.624023, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3538.0, "f2": 2980.0, "f3": 3380.0, "f4": 3296.0, "f5": 3026.0, "f6": 3051.0, "f7": 3182.0, "f8": 2642.0, "soc": 87.0, "total_energy": 1583.33, "birds": 197.0, "species": 8.0, "project_energy": 94.3, "last_bird": "Northern Flicker"}
-[13:48:51] difficulty_revision | bitmap_nonzero_tail_eq_canonical | was unknown, actually MEDIUM-HARD (not hard): algebraic approach is now viable with bitmapScanLoop_postState proved. Main work: phase decomposition + cell agreement proof.
-[13:48:53] context |  | 282824/2000000
-[13:48:55] limits |  | 5h:5/100/15065,7d:67/100/429065
-[13:48:55] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 872,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 92,
-  "ts": "2026-04-12T13:48:55"
-}
-[13:48:56] inverter |  | {"battery_v": 25.5, "load_w": 122.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 830.624023, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3538.0, "f2": 2980.0, "f3": 3380.0, "f4": 3296.0, "f5": 3026.0, "f6": 3051.0, "f7": 3182.0, "f8": 2642.0, "soc": 87.0, "total_energy": 1583.356, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:49:09] pipeline_step | loop | cycling iteration 2: identified bitmap_nonzero_tail_eq_canonical as next target. bitmapScanLoop_postState (proved this session) unlocks the algebraic approach. Fresh start for the ~100-line phase decomposition proof.
-[13:49:10] inverter |  | {"battery_v": 25.6, "load_w": 122.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 918.0, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3538.0, "f2": 2980.0, "f3": 3380.0, "f4": 3296.0, "f5": 3026.0, "f6": 3051.0, "f7": 3182.0, "f8": 2642.0, "soc": 90.0, "total_energy": 1583.356, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:49:16] pipeline_step | session_end | end pipeline starting
-[13:49:17] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
-[13:49:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
-[13:49:17] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
-[13:49:18] pipeline_step | phase_d | end: committing and pushing to Forgejo
-[13:49:25] inverter |  | {"battery_v": 25.6, "load_w": 122.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 918.0, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3647.0, "f2": 3007.0, "f3": 3443.0, "f4": 3345.0, "f5": 3076.0, "f6": 3103.0, "f7": 3222.0, "f8": 2610.0, "soc": 90.0, "total_energy": 1583.356, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:49:59] context |  | 283328/2000000
-[13:50:01] limits |  | 5h:5/100/14999,7d:67/100/428999
-[13:50:01] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 938,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 93,
-  "ts": "2026-04-12T13:50:01"
-}
-[13:50:02] inverter |  | {"battery_v": 25.700001, "load_w": 140.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 948.77301, "solar_v": 49.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3647.0, "f2": 3007.0, "f3": 3443.0, "f4": 3345.0, "f5": 3076.0, "f6": 3103.0, "f7": 3222.0, "f8": 2610.0, "soc": 92.0, "total_energy": 1583.356, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:50:11] inverter |  | {"battery_v": 25.6, "load_w": 173.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 948.77301, "solar_v": 49.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3647.0, "f2": 3007.0, "f3": 3443.0, "f4": 3345.0, "f5": 3076.0, "f6": 3103.0, "f7": 3222.0, "f8": 2610.0, "soc": 92.0, "total_energy": 1583.382, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:50:18] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
-[13:50:18] session_end | 188 | **Outcome:** (N/M targets proved, K false statements found, J restructured.). 0 open, 0 done
-[13:50:18] context |  | 283328/2000000
-[13:50:20] limits |  | 5h:5/100/14980,7d:67/100/428980
-[13:50:20] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 957,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 93,
-  "ts": "2026-04-12T13:50:20"
-}
-[13:50:25] inverter |  | {"battery_v": 25.6, "load_w": 173.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 948.77301, "solar_v": 49.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3647.0, "f2": 3007.0, "f3": 3443.0, "f4": 3345.0, "f5": 3076.0, "f6": 3103.0, "f7": 3222.0, "f8": 2610.0, "soc": 92.0, "total_energy": 1583.382, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:51:05] context |  | 283328/2000000
-[13:51:06] limits |  | 5h:5/100/14934,7d:67/100/428934
-[13:51:07] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1003,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 94,
-  "ts": "2026-04-12T13:51:06"
-}
-[13:51:07] inverter |  | {"battery_v": 25.5, "load_w": 141.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 873.76001, "solar_v": 50.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3647.0, "f2": 3007.0, "f3": 3443.0, "f4": 3345.0, "f5": 3076.0, "f6": 3103.0, "f7": 3222.0, "f8": 2610.0, "soc": 88.0, "total_energy": 1583.382, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:51:12] inverter |  | {"battery_v": 25.5, "load_w": 141.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 873.76001, "solar_v": 50.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3647.0, "f2": 3007.0, "f3": 3443.0, "f4": 3345.0, "f5": 3076.0, "f6": 3103.0, "f7": 3222.0, "f8": 2610.0, "soc": 88.0, "total_energy": 1583.382, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:51:20] pipeline_step | complete | session 188 complete: +-579 proofs, 0 done, 124s
-[13:51:20] pipeline_step | build | session 189: building project
-[13:51:20] pipeline_step | build | session 189: build clean
-[13:51:21] pipeline_step | integrity | session 189: warm start — integrity skipped
-[13:51:22] pipeline_step | integrity | session 189: all checks complete (0 failures)
-[13:51:22] pipeline_step | briefing | session 189: briefing written (66KB)
-[13:51:24] context |  | 0/1000000
-[13:51:24] context |  | 283328/2000000
-[13:51:25] limits |  | 5h:5/100/14914,7d:67/100/428914
-[13:51:26] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1022,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 94,
-  "ts": "2026-04-12T13:51:26"
-}
-[13:51:26] build | 189 | session start: build clean (1 lines, 0
-0 sorry)
-[13:51:27] inverter |  | {"battery_v": 25.5, "load_w": 141.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 873.76001, "solar_v": 50.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3647.0, "f2": 3007.0, "f3": 3443.0, "f4": 3345.0, "f5": 3076.0, "f6": 3103.0, "f7": 3222.0, "f8": 2610.0, "soc": 88.0, "total_energy": 1583.382, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:51:28] context |  | 283328/2000000
-[13:51:29] limits |  | 5h:5/100/14911,7d:67/100/428911
-[13:51:30] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1026,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 94,
-  "ts": "2026-04-12T13:51:30"
-}
-[13:51:30] inverter |  | {"battery_v": 25.5, "load_w": 141.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 873.76001, "solar_v": 50.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3647.0, "f2": 3007.0, "f3": 3443.0, "f4": 3345.0, "f5": 3076.0, "f6": 3103.0, "f7": 3222.0, "f8": 2610.0, "soc": 88.0, "total_energy": 1583.382, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:51:35] session_start | SESSION_189_IT3 | iteration 3: attacking bitmap_nonzero_tail_eq_canonical via phase decomposition. bitmapScanLoop_postState provides the scan loop result. Need to chain phases 1-4 + scan + phase 6 via bfRun_append.
-[13:52:13] inverter |  | {"battery_v": 25.6, "load_w": 112.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 885.660034, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4199.0, "f2": 3476.0, "f3": 4008.0, "f4": 3931.0, "f5": 3606.0, "f6": 3600.0, "f7": 3845.0, "f8": 3015.0, "soc": 90.0, "total_energy": 1583.408, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:52:28] inverter |  | {"battery_v": 25.6, "load_w": 112.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 885.660034, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4199.0, "f2": 3476.0, "f3": 4008.0, "f4": 3931.0, "f5": 3606.0, "f6": 3600.0, "f7": 3845.0, "f8": 3015.0, "soc": 90.0, "total_energy": 1583.408, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:52:33] context |  | 287602/2000000
-[13:52:34] limits |  | 5h:5/100/14845,7d:67/100/428845
-[13:52:35] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1091,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 95,
-  "ts": "2026-04-12T13:52:35"
-}
-[13:52:36] inverter |  | {"battery_v": 25.6, "load_w": 112.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 885.660034, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4199.0, "f2": 3476.0, "f3": 4008.0, "f4": 3931.0, "f5": 3606.0, "f6": 3600.0, "f7": 3845.0, "f8": 3015.0, "soc": 90.0, "total_energy": 1583.408, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:53:14] inverter |  | {"battery_v": 25.6, "load_w": 153.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 866.696045, "solar_v": 52.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4199.0, "f2": 3476.0, "f3": 4008.0, "f4": 3931.0, "f5": 3606.0, "f6": 3600.0, "f7": 3845.0, "f8": 3015.0, "soc": 90.0, "total_energy": 1583.408, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:53:29] inverter |  | {"battery_v": 25.6, "load_w": 95.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 934.61908, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4199.0, "f2": 3476.0, "f3": 4008.0, "f4": 3931.0, "f5": 3606.0, "f6": 3600.0, "f7": 3845.0, "f8": 3015.0, "soc": 91.0, "total_energy": 1583.434, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:53:38] context |  | 287602/2000000
-[13:53:40] limits |  | 5h:5/100/14780,7d:67/100/428780
-[13:53:40] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1156,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 96,
-  "ts": "2026-04-12T13:53:40"
-}
-[13:53:41] inverter |  | {"battery_v": 25.6, "load_w": 95.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 934.61908, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4199.0, "f2": 3476.0, "f3": 4008.0, "f4": 3931.0, "f5": 3606.0, "f6": 3600.0, "f7": 3845.0, "f8": 3015.0, "soc": 91.0, "total_energy": 1583.434, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:54:14] inverter |  | {"battery_v": 25.799999, "load_w": 114.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 999.984009, "solar_v": 50.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4199.0, "f2": 3476.0, "f3": 4008.0, "f4": 3931.0, "f5": 3606.0, "f6": 3600.0, "f7": 3845.0, "f8": 3015.0, "soc": 94.0, "total_energy": 1583.434, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:54:30] inverter |  | {"battery_v": 25.6, "load_w": 127.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 999.984009, "solar_v": 50.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4150.0, "f2": 3391.0, "f3": 3929.0, "f4": 3852.0, "f5": 3527.0, "f6": 3521.0, "f7": 3765.0, "f8": 2934.0, "soc": 94.0, "total_energy": 1583.434, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:54:44] context |  | 287602/2000000
-[13:54:44] stuck | bitmap_nonzero_tail_eq_canonical | classified: MEDIUM-HARD (not blocked). Strategy clear: need stronger bitmapScanLoop_postState returning full mkBitmapScanState equality, then phase decomposition + agreeModInput. ~120 lines. Deferring to next iteration.
-[13:54:45] limits |  | 5h:5/100/14715,7d:67/100/428715
-[13:54:46] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1222,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 98,
-  "ts": "2026-04-12T13:54:46"
-}
-[13:54:46] inverter |  | {"battery_v": 25.6, "load_w": 127.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 999.984009, "solar_v": 50.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4150.0, "f2": 3391.0, "f3": 3929.0, "f4": 3852.0, "f5": 3527.0, "f6": 3521.0, "f7": 3765.0, "f8": 2934.0, "soc": 94.0, "total_energy": 1583.434, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:55:03] pipeline_step | loop | ending loop: 2 sorrys proved across session (scanBody_stateEq, bitmapScanLoop_postState), 3 build errors fixed (MassGapFromLattice Lean 4.30 API, GapCorrectnessStructure guards), clear algebraic strategy documented for bitmap_nonzero_tail_eq_canonical. 104 open, 579 done.
-[13:55:10] pipeline_step | session_end | end pipeline starting
-[13:55:11] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
-[13:55:11] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
-[13:55:11] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
-[13:55:12] pipeline_step | phase_d | end: committing and pushing to Forgejo
-[13:55:15] inverter |  | {"battery_v": 25.5, "load_w": 144.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 806.812012, "solar_v": 50.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4150.0, "f2": 3391.0, "f3": 3929.0, "f4": 3852.0, "f5": 3527.0, "f6": 3521.0, "f7": 3765.0, "f8": 2934.0, "soc": 88.0, "total_energy": 1583.434, "birds": 197.0, "species": 8.0, "project_energy": 94.4, "last_bird": "Common Raven"}
-[13:55:30] inverter |  | {"battery_v": 25.4, "load_w": 118.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 697.497986, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 4150.0, "f2": 3391.0, "f3": 3929.0, "f4": 3852.0, "f5": 3527.0, "f6": 3521.0, "f7": 3765.0, "f8": 2934.0, "soc": 84.0, "total_energy": 1583.46, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:55:49] context |  | 295434/2000000
-[13:55:50] limits |  | 5h:5/100/14649,7d:67/100/428649
-[13:55:51] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1287,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 99,
-  "ts": "2026-04-12T13:55:51"
-}
-[13:55:52] inverter |  | {"battery_v": 25.4, "load_w": 118.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 697.497986, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3479.0, "f2": 2840.0, "f3": 3298.0, "f4": 3220.0, "f5": 2940.0, "f6": 2887.0, "f7": 3134.0, "f8": 2408.0, "soc": 84.0, "total_energy": 1583.46, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:56:12] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
-[13:56:12] session_end | 188 | **Outcome:** (N/M targets proved, K false statements found, J restructured.). 0 open, 0 done
-[13:56:12] context |  | 295434/2000000
-[13:56:14] limits |  | 5h:5/100/14626,7d:67/100/428626
-[13:56:14] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1311,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 99,
-  "ts": "2026-04-12T13:56:14"
-}
-[13:56:18] inverter |  | {"battery_v": 25.299999, "load_w": 119.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 699.773987, "solar_v": 52.299999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3479.0, "f2": 2840.0, "f3": 3298.0, "f4": 3220.0, "f5": 2940.0, "f6": 2887.0, "f7": 3134.0, "f8": 2408.0, "soc": 83.0, "total_energy": 1583.46, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:56:31] inverter |  | {"battery_v": 25.299999, "load_w": 122.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 702.726013, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3479.0, "f2": 2840.0, "f3": 3298.0, "f4": 3220.0, "f5": 2940.0, "f6": 2887.0, "f7": 3134.0, "f8": 2408.0, "soc": 83.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:56:54] context |  | 295434/2000000
-[13:56:56] limits |  | 5h:5/100/14584,7d:67/100/428584
-[13:56:56] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1353,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 100,
-  "ts": "2026-04-12T13:56:56"
-}
-[13:56:58] inverter |  | {"battery_v": 25.299999, "load_w": 122.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 702.726013, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3479.0, "f2": 2840.0, "f3": 3298.0, "f4": 3220.0, "f5": 2940.0, "f6": 2887.0, "f7": 3134.0, "f8": 2408.0, "soc": 83.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:57:14] pipeline_step | complete | session 188 complete: +-579 proofs, 0 done, 124s
-[13:57:14] pipeline_step | build | session 189: building project
-[13:57:14] pipeline_step | build | session 189: build clean
-[13:57:15] pipeline_step | integrity | session 189: warm start — integrity skipped
-[13:57:16] pipeline_step | integrity | session 189: all checks complete (0 failures)
-[13:57:16] pipeline_step | briefing | session 189: briefing written (66KB)
-[13:57:18] context |  | 0/1000000
-[13:57:18] inverter |  | {"battery_v": 25.4, "load_w": 126.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 759.719971, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3479.0, "f2": 2840.0, "f3": 3298.0, "f4": 3220.0, "f5": 2940.0, "f6": 2887.0, "f7": 3134.0, "f8": 2408.0, "soc": 85.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:57:19] context |  | 295434/2000000
-[13:57:20] limits |  | 5h:5/100/14560,7d:67/100/428560
-[13:57:20] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1377,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 100,
-  "ts": "2026-04-12T13:57:20"
-}
-[13:57:21] build | 189 | session start: build clean (1 lines, 0
-0 sorry)
-[13:57:22] inverter |  | {"battery_v": 25.4, "load_w": 126.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 759.719971, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3479.0, "f2": 2840.0, "f3": 3298.0, "f4": 3220.0, "f5": 2940.0, "f6": 2887.0, "f7": 3134.0, "f8": 2408.0, "soc": 85.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:57:23] context |  | 295434/2000000
-[13:57:24] limits |  | 5h:5/100/14556,7d:67/100/428556
-[13:57:25] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1381,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 100,
-  "ts": "2026-04-12T13:57:25"
-}
-[13:57:25] inverter |  | {"battery_v": 25.4, "load_w": 126.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 759.719971, "solar_v": 51.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3479.0, "f2": 2840.0, "f3": 3298.0, "f4": 3220.0, "f5": 2940.0, "f6": 2887.0, "f7": 3134.0, "f8": 2408.0, "soc": 85.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:58:19] inverter |  | {"battery_v": 25.799999, "load_w": 167.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 919.60498, "solar_v": 50.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3773.0, "f2": 3093.0, "f3": 3586.0, "f4": 3524.0, "f5": 3214.0, "f6": 3169.0, "f7": 3451.0, "f8": 2643.0, "soc": 90.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:58:23] inverter |  | {"battery_v": 25.799999, "load_w": 167.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 919.60498, "solar_v": 50.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3773.0, "f2": 3093.0, "f3": 3586.0, "f4": 3524.0, "f5": 3214.0, "f6": 3169.0, "f7": 3451.0, "f8": 2643.0, "soc": 90.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:58:28] context |  | 297168/2000000
-[13:58:30] limits |  | 5h:5/100/14490,7d:67/100/428490
-[13:58:30] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1447,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 101,
-  "ts": "2026-04-12T13:58:30"
-}
-[13:58:31] inverter |  | {"battery_v": 25.799999, "load_w": 167.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 919.60498, "solar_v": 50.5, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3773.0, "f2": 3093.0, "f3": 3586.0, "f4": 3524.0, "f5": 3214.0, "f6": 3169.0, "f7": 3451.0, "f8": 2643.0, "soc": 90.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:59:20] inverter |  | {"battery_v": 25.700001, "load_w": 107.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 915.768005, "solar_v": 50.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3773.0, "f2": 3093.0, "f3": 3586.0, "f4": 3524.0, "f5": 3214.0, "f6": 3169.0, "f7": 3451.0, "f8": 2643.0, "soc": 93.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:59:24] inverter |  | {"battery_v": 25.700001, "load_w": 107.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 915.768005, "solar_v": 50.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3773.0, "f2": 3093.0, "f3": 3586.0, "f4": 3524.0, "f5": 3214.0, "f6": 3169.0, "f7": 3451.0, "f8": 2643.0, "soc": 93.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[13:59:34] context |  | 297168/2000000
-[13:59:35] limits |  | 5h:5/100/14425,7d:67/100/428425
-[13:59:36] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1512,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 102,
-  "ts": "2026-04-12T13:59:36"
-}
-[13:59:36] inverter |  | {"battery_v": 25.700001, "load_w": 107.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 915.768005, "solar_v": 50.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3773.0, "f2": 3093.0, "f3": 3586.0, "f4": 3524.0, "f5": 3214.0, "f6": 3169.0, "f7": 3451.0, "f8": 2643.0, "soc": 93.0, "total_energy": 1583.485, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:00:21] inverter |  | {"battery_v": 25.4, "load_w": 106.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 778.710022, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3467.0, "f2": 2876.0, "f3": 3311.0, "f4": 3297.0, "f5": 2990.0, "f6": 2907.0, "f7": 3221.0, "f8": 2435.0, "soc": 87.0, "total_energy": 1583.511, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:00:24] inverter |  | {"battery_v": 25.4, "load_w": 106.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 778.710022, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3467.0, "f2": 2876.0, "f3": 3311.0, "f4": 3297.0, "f5": 2990.0, "f6": 2907.0, "f7": 3221.0, "f8": 2435.0, "soc": 87.0, "total_energy": 1583.511, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:00:39] context |  | 297168/2000000
-[14:00:40] limits |  | 5h:5/100/14359,7d:67/100/428359
-[14:00:41] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1577,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 103,
-  "ts": "2026-04-12T14:00:41"
-}
-[14:00:42] inverter |  | {"battery_v": 25.4, "load_w": 106.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 778.710022, "solar_v": 51.400002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3467.0, "f2": 2876.0, "f3": 3311.0, "f4": 3297.0, "f5": 2990.0, "f6": 2907.0, "f7": 3221.0, "f8": 2435.0, "soc": 87.0, "total_energy": 1583.511, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:01:22] inverter |  | {"battery_v": 25.6, "load_w": 120.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 895.840027, "solar_v": 50.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3467.0, "f2": 2876.0, "f3": 3311.0, "f4": 3297.0, "f5": 2990.0, "f6": 2907.0, "f7": 3221.0, "f8": 2435.0, "soc": 88.0, "total_energy": 1583.511, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:01:25] inverter |  | {"battery_v": 25.6, "load_w": 120.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 895.840027, "solar_v": 50.900002, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3467.0, "f2": 2876.0, "f3": 3311.0, "f4": 3297.0, "f5": 2990.0, "f6": 2907.0, "f7": 3221.0, "f8": 2435.0, "soc": 88.0, "total_energy": 1583.511, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:01:45] context |  | 297168/2000000
-[14:01:46] limits |  | 5h:5/100/14294,7d:67/100/428294
-[14:01:46] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1643,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 105,
-  "ts": "2026-04-12T14:01:46"
-}
-[14:01:47] inverter |  | {"battery_v": 25.6, "load_w": 146.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 789.507019, "solar_v": 51.299999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3467.0, "f2": 2876.0, "f3": 3311.0, "f4": 3297.0, "f5": 2990.0, "f6": 2907.0, "f7": 3221.0, "f8": 2435.0, "soc": 86.0, "total_energy": 1583.537, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:02:23] inverter |  | {"battery_v": 25.6, "load_w": 112.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 986.886047, "solar_v": 50.299999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3467.0, "f2": 2876.0, "f3": 3311.0, "f4": 3297.0, "f5": 2990.0, "f6": 2907.0, "f7": 3221.0, "f8": 2435.0, "soc": 95.0, "total_energy": 1583.537, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:02:26] inverter |  | {"battery_v": 25.6, "load_w": 112.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 986.886047, "solar_v": 50.299999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3467.0, "f2": 2876.0, "f3": 3311.0, "f4": 3297.0, "f5": 2990.0, "f6": 2907.0, "f7": 3221.0, "f8": 2435.0, "soc": 95.0, "total_energy": 1583.537, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:02:50] context |  | 297168/2000000
-[14:02:51] limits |  | 5h:5/100/14228,7d:67/100/428228
-[14:02:52] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1708,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 106,
-  "ts": "2026-04-12T14:02:52"
-}
-[14:02:53] inverter |  | {"battery_v": 25.700001, "load_w": 103.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 941.880005, "solar_v": 50.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3927.0, "f2": 3240.0, "f3": 3738.0, "f4": 3732.0, "f5": 3398.0, "f6": 3312.0, "f7": 3663.0, "f8": 2742.0, "soc": 93.0, "total_energy": 1583.537, "birds": 197.0, "species": 8.0, "project_energy": 94.5, "last_bird": "Common Raven"}
-[14:03:23] inverter |  | {"battery_v": 25.799999, "load_w": 104.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 874.832092, "solar_v": 51.099998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3927.0, "f2": 3240.0, "f3": 3738.0, "f4": 3732.0, "f5": 3398.0, "f6": 3312.0, "f7": 3663.0, "f8": 2742.0, "soc": 90.0, "total_energy": 1583.563, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:03:27] inverter |  | {"battery_v": 25.799999, "load_w": 104.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 874.832092, "solar_v": 51.099998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3927.0, "f2": 3240.0, "f3": 3738.0, "f4": 3732.0, "f5": 3398.0, "f6": 3312.0, "f7": 3663.0, "f8": 2742.0, "soc": 90.0, "total_energy": 1583.563, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:03:55] context |  | 297168/2000000
-[14:03:57] limits |  | 5h:5/100/14163,7d:67/100/428163
-[14:03:57] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1774,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 107,
-  "ts": "2026-04-12T14:03:57"
-}
-[14:03:58] inverter |  | {"battery_v": 25.799999, "load_w": 126.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 968.934082, "solar_v": 50.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3927.0, "f2": 3240.0, "f3": 3738.0, "f4": 3732.0, "f5": 3398.0, "f6": 3312.0, "f7": 3663.0, "f8": 2742.0, "soc": 96.0, "total_energy": 1583.563, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:04:24] inverter |  | {"battery_v": 25.799999, "load_w": 126.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 968.934082, "solar_v": 50.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3664.0, "f2": 3009.0, "f3": 3460.0, "f4": 3452.0, "f5": 3110.0, "f6": 3047.0, "f7": 3355.0, "f8": 2520.0, "soc": 96.0, "total_energy": 1583.563, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:04:28] inverter |  | {"battery_v": 25.6, "load_w": 107.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 774.700012, "solar_v": 50.799999, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3664.0, "f2": 3009.0, "f3": 3460.0, "f4": 3452.0, "f5": 3110.0, "f6": 3047.0, "f7": 3355.0, "f8": 2520.0, "soc": 88.0, "total_energy": 1583.563, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:05:01] context |  | 297168/2000000
-[14:05:02] limits |  | 5h:5/100/14098,7d:67/100/428098
-[14:05:03] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1839,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 108,
-  "ts": "2026-04-12T14:05:03"
-}
-[14:05:03] inverter |  | {"battery_v": 25.5, "load_w": 100.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 794.580017, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3664.0, "f2": 3009.0, "f3": 3460.0, "f4": 3452.0, "f5": 3110.0, "f6": 3047.0, "f7": 3355.0, "f8": 2520.0, "soc": 87.0, "total_energy": 1583.563, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:05:25] inverter |  | {"battery_v": 25.5, "load_w": 100.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 794.580017, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3664.0, "f2": 3009.0, "f3": 3460.0, "f4": 3452.0, "f5": 3110.0, "f6": 3047.0, "f7": 3355.0, "f8": 2520.0, "soc": 87.0, "total_energy": 1583.563, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:05:29] inverter |  | {"battery_v": 25.5, "load_w": 100.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 794.580017, "solar_v": 51.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3664.0, "f2": 3009.0, "f3": 3460.0, "f4": 3452.0, "f5": 3110.0, "f6": 3047.0, "f7": 3355.0, "f8": 2520.0, "soc": 87.0, "total_energy": 1583.563, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:06:06] context |  | 297168/2000000
-[14:06:08] limits |  | 5h:5/100/14032,7d:67/100/428032
-[14:06:08] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1904,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 109,
-  "ts": "2026-04-12T14:06:08"
-}
-[14:06:09] inverter |  | {"battery_v": 25.299999, "load_w": 108.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 666.596008, "solar_v": 53.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3319.0, "f2": 2734.0, "f3": 3136.0, "f4": 3132.0, "f5": 2822.0, "f6": 2771.0, "f7": 3059.0, "f8": 2311.0, "soc": 83.0, "total_energy": 1583.589, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:06:26] inverter |  | {"battery_v": 25.299999, "load_w": 108.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 666.596008, "solar_v": 53.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3319.0, "f2": 2734.0, "f3": 3136.0, "f4": 3132.0, "f5": 2822.0, "f6": 2771.0, "f7": 3059.0, "f8": 2311.0, "soc": 83.0, "total_energy": 1583.589, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:06:29] inverter |  | {"battery_v": 25.299999, "load_w": 108.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 666.596008, "solar_v": 53.200001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3319.0, "f2": 2734.0, "f3": 3136.0, "f4": 3132.0, "f5": 2822.0, "f6": 2771.0, "f7": 3059.0, "f8": 2311.0, "soc": 83.0, "total_energy": 1583.589, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:07:12] context |  | 297168/2000000
-[14:07:13] limits |  | 5h:5/100/13966,7d:67/100/427966
-[14:07:14] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 1970,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 110,
-  "ts": "2026-04-12T14:07:14"
-}
-[14:07:15] inverter |  | {"battery_v": 25.299999, "load_w": 137.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 681.922974, "solar_v": 51.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3319.0, "f2": 2734.0, "f3": 3136.0, "f4": 3132.0, "f5": 2822.0, "f6": 2771.0, "f7": 3059.0, "f8": 2311.0, "soc": 82.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:07:27] inverter |  | {"battery_v": 25.299999, "load_w": 137.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 681.922974, "solar_v": 51.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3276.0, "f2": 2704.0, "f3": 3109.0, "f4": 3098.0, "f5": 2795.0, "f6": 2740.0, "f7": 3027.0, "f8": 2284.0, "soc": 82.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:07:30] inverter |  | {"battery_v": 25.299999, "load_w": 137.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 681.922974, "solar_v": 51.700001, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3276.0, "f2": 2704.0, "f3": 3109.0, "f4": 3098.0, "f5": 2795.0, "f6": 2740.0, "f7": 3027.0, "f8": 2284.0, "soc": 82.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:08:18] context |  | 267505/1000000
-[14:08:19] limits |  | 5h:5/100/13901,7d:67/100/427901
-[14:08:19] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2036,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 111,
-  "ts": "2026-04-12T14:08:19"
-}
-[14:08:20] inverter |  | {"battery_v": 25.299999, "load_w": 129.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 652.600037, "solar_v": 52.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3276.0, "f2": 2704.0, "f3": 3109.0, "f4": 3098.0, "f5": 2795.0, "f6": 2740.0, "f7": 3027.0, "f8": 2284.0, "soc": 81.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:08:28] inverter |  | {"battery_v": 25.299999, "load_w": 129.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 652.600037, "solar_v": 52.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3276.0, "f2": 2704.0, "f3": 3109.0, "f4": 3098.0, "f5": 2795.0, "f6": 2740.0, "f7": 3027.0, "f8": 2284.0, "soc": 81.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:08:31] inverter |  | {"battery_v": 25.299999, "load_w": 129.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 652.600037, "solar_v": 52.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3276.0, "f2": 2704.0, "f3": 3109.0, "f4": 3098.0, "f5": 2795.0, "f6": 2740.0, "f7": 3027.0, "f8": 2284.0, "soc": 81.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:09:23] context |  | 267505/1000000
-[14:09:25] limits |  | 5h:5/100/13835,7d:67/100/427835
-[14:09:25] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2102,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 112,
-  "ts": "2026-04-12T14:09:25"
-}
-[14:09:26] inverter |  | {"battery_v": 25.5, "load_w": 114.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 783.584045, "solar_v": 52.099998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3624.0, "f2": 3003.0, "f3": 3459.0, "f4": 3458.0, "f5": 3112.0, "f6": 3071.0, "f7": 3378.0, "f8": 2560.0, "soc": 86.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:09:28] inverter |  | {"battery_v": 25.5, "load_w": 114.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 783.584045, "solar_v": 52.099998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3624.0, "f2": 3003.0, "f3": 3459.0, "f4": 3458.0, "f5": 3112.0, "f6": 3071.0, "f7": 3378.0, "f8": 2560.0, "soc": 86.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:09:32] inverter |  | {"battery_v": 25.5, "load_w": 114.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 783.584045, "solar_v": 52.099998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3624.0, "f2": 3003.0, "f3": 3459.0, "f4": 3458.0, "f5": 3112.0, "f6": 3071.0, "f7": 3378.0, "f8": 2560.0, "soc": 86.0, "total_energy": 1583.615, "birds": 197.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:10:29] context |  | 267505/1000000
-[14:10:29] inverter |  | {"battery_v": 25.4, "load_w": 114.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 734.610046, "solar_v": 52.099998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3624.0, "f2": 3003.0, "f3": 3459.0, "f4": 3458.0, "f5": 3112.0, "f6": 3071.0, "f7": 3378.0, "f8": 2560.0, "soc": 86.0, "total_energy": 1583.641, "birds": 194.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:10:30] limits |  | 5h:5/100/13769,7d:67/100/427769
-[14:10:31] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2167,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 113,
-  "ts": "2026-04-12T14:10:31"
-}
-[14:10:32] inverter |  | {"battery_v": 25.4, "load_w": 114.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 734.610046, "solar_v": 52.099998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3624.0, "f2": 3003.0, "f3": 3459.0, "f4": 3458.0, "f5": 3112.0, "f6": 3071.0, "f7": 3378.0, "f8": 2560.0, "soc": 86.0, "total_energy": 1583.641, "birds": 194.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:10:33] inverter |  | {"battery_v": 25.4, "load_w": 114.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 734.610046, "solar_v": 52.099998, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3624.0, "f2": 3003.0, "f3": 3459.0, "f4": 3458.0, "f5": 3112.0, "f6": 3071.0, "f7": 3378.0, "f8": 2560.0, "soc": 86.0, "total_energy": 1583.641, "birds": 194.0, "species": 8.0, "project_energy": 94.6, "last_bird": "Common Raven"}
-[14:11:30] inverter |  | {"battery_v": 25.299999, "load_w": 228.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 799.76001, "solar_v": 52.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3487.0, "f2": 2872.0, "f3": 3310.0, "f4": 3294.0, "f5": 2965.0, "f6": 2946.0, "f7": 3198.0, "f8": 2456.0, "soc": 84.0, "total_energy": 1583.666, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:11:34] inverter |  | {"battery_v": 25.299999, "load_w": 228.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 799.76001, "solar_v": 52.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3487.0, "f2": 2872.0, "f3": 3310.0, "f4": 3294.0, "f5": 2965.0, "f6": 2946.0, "f7": 3198.0, "f8": 2456.0, "soc": 84.0, "total_energy": 1583.666, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:11:34] context |  | 267505/1000000
-[14:11:36] limits |  | 5h:5/100/13703,7d:67/100/427703
-[14:11:37] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2233,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 114,
-  "ts": "2026-04-12T14:11:37"
-}
-[14:11:38] inverter |  | {"battery_v": 25.299999, "load_w": 228.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 799.76001, "solar_v": 52.0, "bat_temp": 71.6, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3487.0, "f2": 2872.0, "f3": 3310.0, "f4": 3294.0, "f5": 2965.0, "f6": 2946.0, "f7": 3198.0, "f8": 2456.0, "soc": 84.0, "total_energy": 1583.666, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:12:31] inverter |  | {"battery_v": 25.200001, "load_w": 219.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 682.484985, "solar_v": 51.900002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3335.0, "f2": 2738.0, "f3": 3150.0, "f4": 3143.0, "f5": 2825.0, "f6": 2787.0, "f7": 3050.0, "f8": 2319.0, "soc": 80.0, "total_energy": 1583.666, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:12:35] inverter |  | {"battery_v": 25.200001, "load_w": 219.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 682.484985, "solar_v": 51.900002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3335.0, "f2": 2738.0, "f3": 3150.0, "f4": 3143.0, "f5": 2825.0, "f6": 2787.0, "f7": 3050.0, "f8": 2319.0, "soc": 80.0, "total_energy": 1583.666, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:12:41] context |  | 267505/1000000
-[14:12:42] limits |  | 5h:5/100/13638,7d:67/100/427638
-[14:12:43] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2299,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 116,
-  "ts": "2026-04-12T14:12:43"
-}
-[14:12:43] inverter |  | {"battery_v": 25.200001, "load_w": 219.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 682.484985, "solar_v": 51.900002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3335.0, "f2": 2738.0, "f3": 3150.0, "f4": 3143.0, "f5": 2825.0, "f6": 2787.0, "f7": 3050.0, "f8": 2319.0, "soc": 80.0, "total_energy": 1583.666, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:13:32] inverter |  | {"battery_v": 25.299999, "load_w": 196.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 828.911011, "solar_v": 52.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3335.0, "f2": 2738.0, "f3": 3150.0, "f4": 3143.0, "f5": 2825.0, "f6": 2787.0, "f7": 3050.0, "f8": 2319.0, "soc": 85.0, "total_energy": 1583.692, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:13:35] inverter |  | {"battery_v": 25.299999, "load_w": 196.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 828.911011, "solar_v": 52.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3335.0, "f2": 2738.0, "f3": 3150.0, "f4": 3143.0, "f5": 2825.0, "f6": 2787.0, "f7": 3050.0, "f8": 2319.0, "soc": 85.0, "total_energy": 1583.692, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:13:46] context |  | 307855/1000000
-[14:13:47] limits |  | 5h:5/100/13572,7d:67/100/427572
-[14:13:48] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 2,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2364,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "a5ff23893128",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106,
-    104
-  ],
-  "session_elapsed_min": 262,
-  "ts": "2026-04-12T14:13:48"
-}
-[14:13:49] inverter |  | {"battery_v": 25.299999, "load_w": 196.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 828.911011, "solar_v": 52.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3335.0, "f2": 2738.0, "f3": 3150.0, "f4": 3143.0, "f5": 2825.0, "f6": 2787.0, "f7": 3050.0, "f8": 2319.0, "soc": 85.0, "total_energy": 1583.692, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:14:33] inverter |  | {"battery_v": 25.200001, "load_w": 238.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 700.875, "solar_v": 52.5, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3335.0, "f2": 2738.0, "f3": 3150.0, "f4": 3143.0, "f5": 2825.0, "f6": 2787.0, "f7": 3050.0, "f8": 2319.0, "soc": 80.0, "total_energy": 1583.692, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:14:36] inverter |  | {"battery_v": 25.299999, "load_w": 222.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 791.554993, "solar_v": 51.5, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3335.0, "f2": 2738.0, "f3": 3150.0, "f4": 3143.0, "f5": 2825.0, "f6": 2787.0, "f7": 3050.0, "f8": 2319.0, "soc": 83.0, "total_energy": 1583.692, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:14:52] context |  | 309123/1000000
-[14:14:53] limits |  | 5h:5/100/13507,7d:67/100/427507
-[14:14:53] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 2,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2430,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "a5ff23893128",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 263,
-  "ts": "2026-04-12T14:14:53"
-}
-[14:14:54] inverter |  | {"battery_v": 25.299999, "load_w": 222.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 791.554993, "solar_v": 51.5, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3566.0, "f2": 2933.0, "f3": 3394.0, "f4": 3390.0, "f5": 3055.0, "f6": 2992.0, "f7": 3309.0, "f8": 2492.0, "soc": 83.0, "total_energy": 1583.692, "birds": 194.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:15:34] inverter |  | {"battery_v": 25.200001, "load_w": 237.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 757.740051, "solar_v": 51.900002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3566.0, "f2": 2933.0, "f3": 3394.0, "f4": 3390.0, "f5": 3055.0, "f6": 2992.0, "f7": 3309.0, "f8": 2492.0, "soc": 83.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:15:37] inverter |  | {"battery_v": 25.200001, "load_w": 237.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 757.740051, "solar_v": 51.900002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3566.0, "f2": 2933.0, "f3": 3394.0, "f4": 3390.0, "f5": 3055.0, "f6": 2992.0, "f7": 3309.0, "f8": 2492.0, "soc": 83.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:15:57] context |  | 272033/1000000
-[14:15:58] limits |  | 5h:5/100/13442,7d:67/100/427442
-[14:15:58] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2495,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 119,
-  "ts": "2026-04-12T14:15:58"
-}
-[14:15:59] inverter |  | {"battery_v": 25.299999, "load_w": 233.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 750.892029, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3566.0, "f2": 2933.0, "f3": 3394.0, "f4": 3390.0, "f5": 3055.0, "f6": 2992.0, "f7": 3309.0, "f8": 2492.0, "soc": 81.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:16:35] inverter |  | {"battery_v": 25.299999, "load_w": 231.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 732.552002, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3366.0, "f2": 2773.0, "f3": 3196.0, "f4": 3202.0, "f5": 2863.0, "f6": 2837.0, "f7": 3092.0, "f8": 2352.0, "soc": 81.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:16:38] inverter |  | {"battery_v": 25.299999, "load_w": 231.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 732.552002, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3366.0, "f2": 2773.0, "f3": 3196.0, "f4": 3202.0, "f5": 2863.0, "f6": 2837.0, "f7": 3092.0, "f8": 2352.0, "soc": 81.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:17:02] context |  | 272033/1000000
-[14:17:03] limits |  | 5h:5/100/13377,7d:67/100/427377
-[14:17:04] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2560,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 120,
-  "ts": "2026-04-12T14:17:04"
-}
-[14:17:05] inverter |  | {"battery_v": 25.200001, "load_w": 270.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 768.906006, "solar_v": 52.200001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3366.0, "f2": 2773.0, "f3": 3196.0, "f4": 3202.0, "f5": 2863.0, "f6": 2837.0, "f7": 3092.0, "f8": 2352.0, "soc": 81.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:17:36] inverter |  | {"battery_v": 25.200001, "load_w": 258.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 711.592041, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3366.0, "f2": 2773.0, "f3": 3196.0, "f4": 3202.0, "f5": 2863.0, "f6": 2837.0, "f7": 3092.0, "f8": 2352.0, "soc": 80.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:17:39] inverter |  | {"battery_v": 25.200001, "load_w": 258.0, "output_v": 119.800003, "temp_f": 107.6, "solar_w": 711.592041, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3366.0, "f2": 2773.0, "f3": 3196.0, "f4": 3202.0, "f5": 2863.0, "f6": 2837.0, "f7": 3092.0, "f8": 2352.0, "soc": 80.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:18:07] context |  | 274137/1000000
-[14:18:08] limits |  | 5h:5/100/13311,7d:67/100/427311
-[14:18:09] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2625,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 121,
-  "ts": "2026-04-12T14:18:09"
-}
-[14:18:10] inverter |  | {"battery_v": 25.299999, "load_w": 240.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 716.51001, "solar_v": 52.299999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3501.0, "f2": 2886.0, "f3": 3330.0, "f4": 3329.0, "f5": 2986.0, "f6": 2971.0, "f7": 3225.0, "f8": 2469.0, "soc": 82.0, "total_energy": 1583.718, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:18:36] inverter |  | {"battery_v": 25.299999, "load_w": 206.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 714.736023, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3501.0, "f2": 2886.0, "f3": 3330.0, "f4": 3329.0, "f5": 2986.0, "f6": 2971.0, "f7": 3225.0, "f8": 2469.0, "soc": 81.0, "total_energy": 1583.743, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:18:40] inverter |  | {"battery_v": 25.299999, "load_w": 206.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 714.736023, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3501.0, "f2": 2886.0, "f3": 3330.0, "f4": 3329.0, "f5": 2986.0, "f6": 2971.0, "f7": 3225.0, "f8": 2469.0, "soc": 81.0, "total_energy": 1583.743, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:19:12] context |  | 274625/1000000
-[14:19:14] limits |  | 5h:5/100/13246,7d:67/100/427246
-[14:19:14] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2691,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 122,
-  "ts": "2026-04-12T14:19:14"
-}
-[14:19:15] inverter |  | {"battery_v": 25.299999, "load_w": 200.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 723.570984, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3501.0, "f2": 2886.0, "f3": 3330.0, "f4": 3329.0, "f5": 2986.0, "f6": 2971.0, "f7": 3225.0, "f8": 2469.0, "soc": 82.0, "total_energy": 1583.743, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:19:37] inverter |  | {"battery_v": 25.200001, "load_w": 202.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 643.994019, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3308.0, "f2": 2722.0, "f3": 3138.0, "f4": 3157.0, "f5": 2838.0, "f6": 2781.0, "f7": 3069.0, "f8": 2319.0, "soc": 79.0, "total_energy": 1583.743, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:19:40] inverter |  | {"battery_v": 25.200001, "load_w": 202.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 643.994019, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3308.0, "f2": 2722.0, "f3": 3138.0, "f4": 3157.0, "f5": 2838.0, "f6": 2781.0, "f7": 3069.0, "f8": 2319.0, "soc": 79.0, "total_energy": 1583.743, "birds": 189.0, "species": 8.0, "project_energy": 94.7, "last_bird": "Common Raven"}
-[14:20:18] context |  | 274625/1000000
-[14:20:19] limits |  | 5h:5/100/13181,7d:67/100/427181
-[14:20:19] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2756,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 123,
-  "ts": "2026-04-12T14:20:19"
-}
-[14:20:20] inverter |  | {"battery_v": 25.200001, "load_w": 200.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 701.711975, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3308.0, "f2": 2722.0, "f3": 3138.0, "f4": 3157.0, "f5": 2838.0, "f6": 2781.0, "f7": 3069.0, "f8": 2319.0, "soc": 81.0, "total_energy": 1583.769, "birds": 189.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:20:38] inverter |  | {"battery_v": 25.299999, "load_w": 205.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 757.966003, "solar_v": 52.599998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3308.0, "f2": 2722.0, "f3": 3138.0, "f4": 3157.0, "f5": 2838.0, "f6": 2781.0, "f7": 3069.0, "f8": 2319.0, "soc": 82.0, "total_energy": 1583.769, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:20:41] inverter |  | {"battery_v": 25.299999, "load_w": 205.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 757.966003, "solar_v": 52.599998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3308.0, "f2": 2722.0, "f3": 3138.0, "f4": 3157.0, "f5": 2838.0, "f6": 2781.0, "f7": 3069.0, "f8": 2319.0, "soc": 82.0, "total_energy": 1583.769, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:21:23] context |  | 274625/1000000
-[14:21:24] limits |  | 5h:5/100/13115,7d:67/100/427115
-[14:21:25] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2821,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 124,
-  "ts": "2026-04-12T14:21:25"
-}
-[14:21:26] inverter |  | {"battery_v": 25.299999, "load_w": 224.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 803.616028, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 84.0, "total_energy": 1583.769, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:21:39] inverter |  | {"battery_v": 25.299999, "load_w": 213.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 753.643005, "solar_v": 52.299999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 83.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:21:42] inverter |  | {"battery_v": 25.299999, "load_w": 213.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 753.643005, "solar_v": 52.299999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 83.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:22:29] context |  | 274723/1000000
-[14:22:30] limits |  | 5h:5/100/13050,7d:67/100/427050
-[14:22:31] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2887,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 125,
-  "ts": "2026-04-12T14:22:30"
-}
-[14:22:32] inverter |  | {"battery_v": 25.299999, "load_w": 205.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 689.843018, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 81.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:22:40] inverter |  | {"battery_v": 25.200001, "load_w": 232.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 657.695984, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 79.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:22:43] inverter |  | {"battery_v": 25.200001, "load_w": 232.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 657.695984, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 79.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:23:01] pipeline_step | session_end | end pipeline starting
-[14:23:01] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
-[14:23:02] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
-[14:23:02] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
-[14:23:02] pipeline_step | phase_d | end: committing and pushing to Forgejo
-[14:23:08] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
-[14:23:08] pipeline_step | phase_d | end: pushed 248001ad to Forgejo
-[14:23:08] session_end | 188 | Fix 3 build errors (GapCorrectnessStructure linter guard, MassGapFromLattice Lean 4.30 API), then prove sorrys from the ranked target list. Autonomous loop iteration 1.. 0 open, 0 done
-[14:23:08] context |  | 275033/1000000
-[14:23:09] limits |  | 5h:5/100/13010,7d:67/100/427010
-[14:23:10] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2927,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 126,
-  "ts": "2026-04-12T14:23:10"
-}
-[14:23:34] context |  | 275033/1000000
-[14:23:35] limits |  | 5h:5/100/12984,7d:67/100/426984
-[14:23:36] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2952,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 126,
-  "ts": "2026-04-12T14:23:36"
-}
-[14:23:37] inverter |  | {"battery_v": 25.200001, "load_w": 251.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 643.824036, "solar_v": 52.599998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 78.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:23:41] inverter |  | {"battery_v": 25.1, "load_w": 235.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 613.83606, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 77.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:23:44] inverter |  | {"battery_v": 25.1, "load_w": 235.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 613.83606, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3298.0, "f2": 2713.0, "f3": 3127.0, "f4": 3145.0, "f5": 2814.0, "f6": 2771.0, "f7": 3042.0, "f8": 2300.0, "soc": 77.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:23:50] pipeline_step | complete | session 188 complete: +-579 proofs, 0 done, 49s
-[14:23:50] pipeline_step | build | session 189: building project
-[14:23:50] pipeline_step | build | session 189: build clean
-[14:23:51] pipeline_step | integrity | session 189: warm start — integrity skipped
-[14:23:52] pipeline_step | integrity | session 189: all checks complete (0 failures)
-[14:23:52] pipeline_step | briefing | session 189: briefing written (69KB)
-[14:23:55] context |  | 0/1000000
-[14:23:56] context |  | 275033/1000000
-[14:23:57] limits |  | 5h:5/100/12963,7d:67/100/426963
-[14:23:58] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2974,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 127,
-  "ts": "2026-04-12T14:23:58"
-}
-[14:23:58] build | 189 | session start: build clean (1 lines, 0
-0 sorry)
-[14:23:59] inverter |  | {"battery_v": 25.1, "load_w": 235.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 613.83606, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 77.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:24:00] context |  | 275033/1000000
-[14:24:01] limits |  | 5h:5/100/12959,7d:67/100/426959
-[14:24:02] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 2978,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 127,
-  "ts": "2026-04-12T14:24:02"
-}
-[14:24:03] inverter |  | {"battery_v": 25.1, "load_w": 235.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 613.83606, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 77.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:24:08] session_start | SESSION_189_IT5 | iteration 5: proving bitmap_nonzero_tail_eq_canonical via algebraic phase decomposition. Infrastructure ready: bitmapScanLoop_postState + gapDetectorBitmapAST_full_decomp + agreeModInput.
-[14:24:41] inverter |  | {"battery_v": 25.200001, "load_w": 228.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 708.885071, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 79.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:25:00] inverter |  | {"battery_v": 25.200001, "load_w": 230.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 701.708008, "solar_v": 53.200001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 80.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:25:06] context |  | 281322/1000000
-[14:25:07] limits |  | 5h:5/100/12893,7d:67/100/426893
-[14:25:07] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3044,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 128,
-  "ts": "2026-04-12T14:25:07"
-}
-[14:25:08] inverter |  | {"battery_v": 25.200001, "load_w": 230.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 701.708008, "solar_v": 53.200001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 80.0, "total_energy": 1583.794, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:25:36] strategy | bitmap_nonzero_tail_eq_canonical | approach: write bitmapScanLoop_fullState (full mkBitmapScanState equality), then prove bitmap_nonzero_any_tail directly via phase comparison + agreeModInput. Infrastructure all proved.
-[14:25:44] inverter |  | {"battery_v": 25.299999, "load_w": 218.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 710.752014, "solar_v": 53.200001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 80.0, "total_energy": 1583.82, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:26:01] inverter |  | {"battery_v": 25.299999, "load_w": 239.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 763.578064, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 83.0, "total_energy": 1583.82, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:26:11] context |  | 285351/1000000
-[14:26:12] limits |  | 5h:5/100/12828,7d:67/100/426828
-[14:26:13] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3109,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 129,
-  "ts": "2026-04-12T14:26:13"
-}
-[14:26:13] inverter |  | {"battery_v": 25.299999, "load_w": 239.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 763.578064, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 83.0, "total_energy": 1583.82, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:26:45] inverter |  | {"battery_v": 25.4, "load_w": 228.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 771.935974, "solar_v": 52.799999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2325.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2949.0, "f2": 2412.0, "f3": 2771.0, "f4": 2794.0, "f5": 2487.0, "f6": 2462.0, "f7": 2692.0, "f8": 2040.0, "soc": 84.0, "total_energy": 1583.846, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:27:01] inverter |  | {"battery_v": 25.5, "load_w": 200.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 825.76001, "solar_v": 52.0, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2267.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2924.0, "f2": 2385.0, "f3": 2741.0, "f4": 2762.0, "f5": 2455.0, "f6": 2441.0, "f7": 2652.0, "f8": 2016.0, "soc": 85.0, "total_energy": 1583.846, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:27:16] context |  | 291625/1000000
-[14:27:18] limits |  | 5h:5/100/12762,7d:67/100/426762
-[14:27:18] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3174,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 130,
-  "ts": "2026-04-12T14:27:18"
-}
-[14:27:19] inverter |  | {"battery_v": 25.5, "load_w": 200.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 825.76001, "solar_v": 52.0, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2267.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2924.0, "f2": 2385.0, "f3": 2741.0, "f4": 2762.0, "f5": 2455.0, "f6": 2441.0, "f7": 2652.0, "f8": 2016.0, "soc": 85.0, "total_energy": 1583.846, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:27:46] inverter |  | {"battery_v": 25.5, "load_w": 200.0, "output_v": 119.800003, "temp_f": 109.4, "solar_w": 883.679993, "solar_v": 52.599998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2267.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2924.0, "f2": 2385.0, "f3": 2741.0, "f4": 2762.0, "f5": 2455.0, "f6": 2441.0, "f7": 2652.0, "f8": 2016.0, "soc": 89.0, "total_energy": 1583.846, "birds": 187.0, "species": 8.0, "project_energy": 94.8, "last_bird": "Common Raven"}
-[14:28:02] inverter |  | {"battery_v": 25.4, "load_w": 250.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 817.970032, "solar_v": 52.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2267.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2924.0, "f2": 2385.0, "f3": 2741.0, "f4": 2762.0, "f5": 2455.0, "f6": 2441.0, "f7": 2652.0, "f8": 2016.0, "soc": 85.0, "total_energy": 1583.871, "birds": 187.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:28:21] context |  | 310544/1000000
-[14:28:23] limits |  | 5h:5/100/12697,7d:67/100/426697
-[14:28:23] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 2,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3240,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "a5ff23893128",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 277,
-  "ts": "2026-04-12T14:28:23"
-}
-[14:28:24] inverter |  | {"battery_v": 25.4, "load_w": 250.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 817.970032, "solar_v": 52.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2267.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2924.0, "f2": 2385.0, "f3": 2741.0, "f4": 2762.0, "f5": 2455.0, "f6": 2441.0, "f7": 2652.0, "f8": 2016.0, "soc": 85.0, "total_energy": 1583.871, "birds": 187.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:28:47] inverter |  | {"battery_v": 25.299999, "load_w": 250.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 743.847961, "solar_v": 51.799999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2267.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2924.0, "f2": 2385.0, "f3": 2741.0, "f4": 2762.0, "f5": 2455.0, "f6": 2441.0, "f7": 2652.0, "f8": 2016.0, "soc": 82.0, "total_energy": 1583.871, "birds": 187.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:29:03] inverter |  | {"battery_v": 25.299999, "load_w": 282.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 766.640015, "solar_v": 51.799999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3370.0, "f2": 2739.0, "f3": 3169.0, "f4": 3191.0, "f5": 2843.0, "f6": 2839.0, "f7": 3072.0, "f8": 2344.0, "soc": 81.0, "total_energy": 1583.871, "birds": 187.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:29:27] context |  | 295503/1000000
-[14:29:28] limits |  | 5h:5/100/12632,7d:67/100/426632
-[14:29:29] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3305,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 132,
-  "ts": "2026-04-12T14:29:29"
-}
-[14:29:29] inverter |  | {"battery_v": 25.299999, "load_w": 282.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 766.640015, "solar_v": 51.799999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3370.0, "f2": 2739.0, "f3": 3169.0, "f4": 3191.0, "f5": 2843.0, "f6": 2839.0, "f7": 3072.0, "f8": 2344.0, "soc": 81.0, "total_energy": 1583.871, "birds": 187.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:29:48] inverter |  | {"battery_v": 25.299999, "load_w": 342.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 804.780029, "solar_v": 52.599998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3370.0, "f2": 2739.0, "f3": 3169.0, "f4": 3191.0, "f5": 2843.0, "f6": 2839.0, "f7": 3072.0, "f8": 2344.0, "soc": 83.0, "total_energy": 1583.871, "birds": 187.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:30:04] inverter |  | {"battery_v": 25.200001, "load_w": 320.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 733.600037, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3370.0, "f2": 2739.0, "f3": 3169.0, "f4": 3191.0, "f5": 2843.0, "f6": 2839.0, "f7": 3072.0, "f8": 2344.0, "soc": 80.0, "total_energy": 1583.871, "birds": 187.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:30:32] context |  | 300383/1000000
-[14:30:34] limits |  | 5h:5/100/12566,7d:67/100/426566
-[14:30:34] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3371,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 133,
-  "ts": "2026-04-12T14:30:34"
-}
-[14:30:35] inverter |  | {"battery_v": 25.1, "load_w": 286.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 755.608032, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3370.0, "f2": 2739.0, "f3": 3169.0, "f4": 3191.0, "f5": 2843.0, "f6": 2839.0, "f7": 3072.0, "f8": 2344.0, "soc": 80.0, "total_energy": 1583.871, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:30:49] inverter |  | {"battery_v": 25.1, "load_w": 286.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 755.608032, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3370.0, "f2": 2739.0, "f3": 3169.0, "f4": 3191.0, "f5": 2843.0, "f6": 2839.0, "f7": 3072.0, "f8": 2344.0, "soc": 80.0, "total_energy": 1583.871, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:31:05] inverter |  | {"battery_v": 25.1, "load_w": 286.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 755.608032, "solar_v": 52.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3370.0, "f2": 2739.0, "f3": 3169.0, "f4": 3191.0, "f5": 2843.0, "f6": 2839.0, "f7": 3072.0, "f8": 2344.0, "soc": 80.0, "total_energy": 1583.871, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:31:38] context |  | 310605/1000000
-[14:31:39] limits |  | 5h:5/100/12501,7d:67/100/426501
-[14:31:40] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 2,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3436,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "a5ff23893128",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 280,
-  "ts": "2026-04-12T14:31:40"
-}
-[14:31:41] inverter |  | {"battery_v": 25.200001, "load_w": 326.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 765.548035, "solar_v": 53.200001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 79.0, "total_energy": 1583.897, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:31:49] inverter |  | {"battery_v": 25.200001, "load_w": 326.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 765.548035, "solar_v": 53.200001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 79.0, "total_energy": 1583.897, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:32:06] inverter |  | {"battery_v": 25.200001, "load_w": 326.0, "output_v": 119.800003, "temp_f": 111.2, "solar_w": 765.548035, "solar_v": 53.200001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 79.0, "total_energy": 1583.897, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:32:43] context |  | 69769/2000000
-[14:32:44] limits |  | 5h:5/100/12435,7d:67/100/426435
-[14:32:45] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3501,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0,
-  "max_agent_ctx_pct": 4,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 0,
-  "ts": "2026-04-12T14:32:45"
-}
-[14:32:46] inverter |  | {"battery_v": 25.200001, "load_w": 312.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 781.559998, "solar_v": 52.0, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 80.0, "total_energy": 1583.897, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:32:50] inverter |  | {"battery_v": 25.200001, "load_w": 312.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 781.559998, "solar_v": 52.0, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 80.0, "total_energy": 1583.897, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:33:07] inverter |  | {"battery_v": 25.200001, "load_w": 312.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 781.559998, "solar_v": 52.0, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 80.0, "total_energy": 1583.897, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:33:48] context |  | 89763/2000000
-[14:33:50] limits |  | 5h:5/100/12370,7d:67/100/426370
-[14:33:50] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3567,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 1,
-  "ts": "2026-04-12T14:33:50"
-}
-[14:33:51] inverter |  | {"battery_v": 25.1, "load_w": 317.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 674.669983, "solar_v": 52.299999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 76.0, "total_energy": 1583.922, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:33:51] inverter |  | {"battery_v": 25.1, "load_w": 317.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 674.669983, "solar_v": 52.299999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 76.0, "total_energy": 1583.922, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:34:08] inverter |  | {"battery_v": 25.1, "load_w": 317.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 674.669983, "solar_v": 52.299999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 76.0, "total_energy": 1583.922, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:34:52] inverter |  | {"battery_v": 25.1, "load_w": 330.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 760.941956, "solar_v": 51.799999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3374.0, "f2": 2768.0, "f3": 3181.0, "f4": 3227.0, "f5": 2866.0, "f6": 2861.0, "f7": 3112.0, "f8": 2371.0, "soc": 77.0, "total_energy": 1583.948, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:34:54] context |  | 117901/2000000
-[14:34:55] limits |  | 5h:5/100/12305,7d:67/100/426305
-[14:34:56] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3632,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 2,
-  "ts": "2026-04-12T14:34:56"
-}
-[14:34:57] inverter |  | {"battery_v": 25.1, "load_w": 330.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 760.941956, "solar_v": 51.799999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2379.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3034.0, "f2": 2469.0, "f3": 2832.0, "f4": 2863.0, "f5": 2539.0, "f6": 2543.0, "f7": 2753.0, "f8": 2105.0, "soc": 77.0, "total_energy": 1583.948, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:35:08] inverter |  | {"battery_v": 25.1, "load_w": 330.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 760.941956, "solar_v": 51.799999, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2379.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3034.0, "f2": 2469.0, "f3": 2832.0, "f4": 2863.0, "f5": 2539.0, "f6": 2543.0, "f7": 2753.0, "f8": 2105.0, "soc": 77.0, "total_energy": 1583.948, "birds": 184.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:35:53] inverter |  | {"battery_v": 25.0, "load_w": 320.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 556.512024, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2379.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3034.0, "f2": 2469.0, "f3": 2832.0, "f4": 2863.0, "f5": 2539.0, "f6": 2543.0, "f7": 2753.0, "f8": 2105.0, "soc": 73.0, "total_energy": 1583.948, "birds": 179.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:35:59] context |  | 123080/2000000
-[14:36:01] limits |  | 5h:5/100/12239,7d:67/100/426239
-[14:36:01] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3698,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 4,
-  "ts": "2026-04-12T14:36:01"
-}
-[14:36:02] inverter |  | {"battery_v": 24.9, "load_w": 306.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 554.930969, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2379.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3034.0, "f2": 2469.0, "f3": 2832.0, "f4": 2863.0, "f5": 2539.0, "f6": 2543.0, "f7": 2753.0, "f8": 2105.0, "soc": 71.0, "total_energy": 1583.948, "birds": 179.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:36:09] inverter |  | {"battery_v": 24.9, "load_w": 306.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 554.930969, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2379.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3034.0, "f2": 2469.0, "f3": 2832.0, "f4": 2863.0, "f5": 2539.0, "f6": 2543.0, "f7": 2753.0, "f8": 2105.0, "soc": 71.0, "total_energy": 1583.948, "birds": 179.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:36:54] inverter |  | {"battery_v": 24.9, "load_w": 312.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 633.483032, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2379.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3034.0, "f2": 2469.0, "f3": 2832.0, "f4": 2863.0, "f5": 2539.0, "f6": 2543.0, "f7": 2753.0, "f8": 2105.0, "soc": 73.0, "total_energy": 1583.948, "birds": 179.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:37:05] context |  | 128022/2000000
-[14:37:06] limits |  | 5h:5/100/12173,7d:67/100/426173
-[14:37:07] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3763,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 5,
-  "ts": "2026-04-12T14:37:07"
-}
-[14:37:08] inverter |  | {"battery_v": 24.9, "load_w": 294.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 600.779968, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2379.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3034.0, "f2": 2469.0, "f3": 2832.0, "f4": 2863.0, "f5": 2539.0, "f6": 2543.0, "f7": 2753.0, "f8": 2105.0, "soc": 73.0, "total_energy": 1583.948, "birds": 179.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:37:10] inverter |  | {"battery_v": 24.9, "load_w": 294.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 600.779968, "solar_v": 52.700001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2379.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 3034.0, "f2": 2469.0, "f3": 2832.0, "f4": 2863.0, "f5": 2539.0, "f6": 2543.0, "f7": 2753.0, "f8": 2105.0, "soc": 73.0, "total_energy": 1583.948, "birds": 179.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:37:55] inverter |  | {"battery_v": 25.0, "load_w": 262.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 627.642029, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2229.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2798.0, "f2": 2280.0, "f3": 2612.0, "f4": 2651.0, "f5": 2350.0, "f6": 2334.0, "f7": 2556.0, "f8": 1931.0, "soc": 74.0, "total_energy": 1583.948, "birds": 179.0, "species": 8.0, "project_energy": 94.9, "last_bird": "Common Raven"}
-[14:38:10] context |  | 131265/2000000
-[14:38:11] inverter |  | {"battery_v": 25.0, "load_w": 267.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 595.944031, "solar_v": 53.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2229.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2798.0, "f2": 2280.0, "f3": 2612.0, "f4": 2651.0, "f5": 2350.0, "f6": 2334.0, "f7": 2556.0, "f8": 1931.0, "soc": 75.0, "total_energy": 1583.973, "birds": 179.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:38:12] limits |  | 5h:5/100/12108,7d:67/100/426108
-[14:38:12] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3829,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 6,
-  "ts": "2026-04-12T14:38:12"
-}
-[14:38:13] inverter |  | {"battery_v": 25.0, "load_w": 267.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 595.944031, "solar_v": 53.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2229.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2798.0, "f2": 2280.0, "f3": 2612.0, "f4": 2651.0, "f5": 2350.0, "f6": 2334.0, "f7": 2556.0, "f8": 1931.0, "soc": 75.0, "total_energy": 1583.973, "birds": 179.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:38:56] inverter |  | {"battery_v": 25.0, "load_w": 272.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 647.88501, "solar_v": 53.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2208.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2768.0, "f2": 2259.0, "f3": 2582.0, "f4": 2633.0, "f5": 2326.0, "f6": 2313.0, "f7": 2533.0, "f8": 1911.0, "soc": 77.0, "total_energy": 1583.973, "birds": 179.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:39:12] inverter |  | {"battery_v": 25.200001, "load_w": 237.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 695.802002, "solar_v": 53.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2208.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2768.0, "f2": 2259.0, "f3": 2582.0, "f4": 2633.0, "f5": 2326.0, "f6": 2313.0, "f7": 2533.0, "f8": 1911.0, "soc": 78.0, "total_energy": 1583.973, "birds": 179.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:39:16] context |  | 134600/2000000
-[14:39:17] limits |  | 5h:5/100/12043,7d:67/100/426043
-[14:39:17] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3894,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 7,
-  "ts": "2026-04-12T14:39:17"
-}
-[14:39:18] inverter |  | {"battery_v": 25.200001, "load_w": 237.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 695.802002, "solar_v": 53.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2208.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2768.0, "f2": 2259.0, "f3": 2582.0, "f4": 2633.0, "f5": 2326.0, "f6": 2313.0, "f7": 2533.0, "f8": 1911.0, "soc": 78.0, "total_energy": 1583.973, "birds": 179.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:39:56] inverter |  | {"battery_v": 25.200001, "load_w": 241.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 674.976013, "solar_v": 53.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2208.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2768.0, "f2": 2259.0, "f3": 2582.0, "f4": 2633.0, "f5": 2326.0, "f6": 2313.0, "f7": 2533.0, "f8": 1911.0, "soc": 78.0, "total_energy": 1583.998, "birds": 179.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:40:13] inverter |  | {"battery_v": 25.299999, "load_w": 282.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 798.624023, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2208.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2768.0, "f2": 2259.0, "f3": 2582.0, "f4": 2633.0, "f5": 2326.0, "f6": 2313.0, "f7": 2533.0, "f8": 1911.0, "soc": 82.0, "total_energy": 1583.998, "birds": 179.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:40:21] context |  | 306861/1000000
-[14:40:22] limits |  | 5h:5/100/11978,7d:67/100/425978
-[14:40:23] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 3959,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 2,
-  "max_agent_name": "a5c00b849d24",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 143,
-  "ts": "2026-04-12T14:40:22"
-}
-[14:40:23] inverter |  | {"battery_v": 25.299999, "load_w": 282.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 798.624023, "solar_v": 53.099998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2208.0, "forecast_now": 4.103, "forecast_today": 7.938, "f1": 2768.0, "f2": 2259.0, "f3": 2582.0, "f4": 2633.0, "f5": 2326.0, "f6": 2313.0, "f7": 2533.0, "f8": 1911.0, "soc": 82.0, "total_energy": 1583.998, "birds": 179.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:40:57] inverter |  | {"battery_v": 25.700001, "load_w": 258.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 1062.911987, "solar_v": 51.200001, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2295.0, "forecast_now": 3.053, "forecast_today": 7.938, "f1": 2914.0, "f2": 2362.0, "f3": 2702.0, "f4": 2763.0, "f5": 2429.0, "f6": 2445.0, "f7": 2648.0, "f8": 2014.0, "soc": 95.0, "total_energy": 1583.998, "birds": 156.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:41:14] inverter |  | {"battery_v": 25.299999, "load_w": 237.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 835.778015, "solar_v": 50.900002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2295.0, "forecast_now": 3.053, "forecast_today": 7.938, "f1": 2914.0, "f2": 2362.0, "f3": 2702.0, "f4": 2763.0, "f5": 2429.0, "f6": 2445.0, "f7": 2648.0, "f8": 2014.0, "soc": 87.0, "total_energy": 1583.998, "birds": 156.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:41:26] context |  | 140263/2000000
-[14:41:27] limits |  | 5h:5/100/11913,7d:67/100/425913
-[14:41:28] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 4024,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 9,
-  "ts": "2026-04-12T14:41:28"
-}
-[14:41:29] inverter |  | {"battery_v": 25.299999, "load_w": 237.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 835.778015, "solar_v": 50.900002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2295.0, "forecast_now": 3.053, "forecast_today": 7.938, "f1": 2914.0, "f2": 2362.0, "f3": 2702.0, "f4": 2763.0, "f5": 2429.0, "f6": 2445.0, "f7": 2648.0, "f8": 2014.0, "soc": 87.0, "total_energy": 1583.998, "birds": 156.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:41:58] inverter |  | {"battery_v": 25.200001, "load_w": 239.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 666.968018, "solar_v": 52.599998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2295.0, "forecast_now": 3.053, "forecast_today": 7.938, "f1": 2914.0, "f2": 2362.0, "f3": 2702.0, "f4": 2763.0, "f5": 2429.0, "f6": 2445.0, "f7": 2648.0, "f8": 2014.0, "soc": 80.0, "total_energy": 1584.024125, "birds": 156.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:42:14] inverter |  | {"battery_v": 25.200001, "load_w": 239.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 666.968018, "solar_v": 52.599998, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2295.0, "forecast_now": 3.053, "forecast_today": 7.938, "f1": 2914.0, "f2": 2362.0, "f3": 2702.0, "f4": 2763.0, "f5": 2429.0, "f6": 2445.0, "f7": 2648.0, "f8": 2014.0, "soc": 80.0, "total_energy": 1584.024125, "birds": 156.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
-[14:42:31] context |  | 142441/2000000
-[14:42:33] limits |  | 5h:5/100/11847,7d:67/100/425847
-[14:42:33] vitals |  | {
-  "active_agents": 1,
-  "total_agents": 1,
-  "session_proofs": 0,
-  "sorrys_open": 104,
-  "sorrys_done": 579,
-  "build_status": "clean",
-  "build_age_s": 4090,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 6,
-  "max_agent_name": "ae0fc33b39a5",
-  "compressions": 0,
-  "contagion_count": 25,
-  "sorry_trajectory": [
-    113,
-    113,
-    113,
-    111,
-    111,
-    106,
-    107,
-    106
-  ],
-  "session_elapsed_min": 10,
   "ts": "2026-04-12T14:42:33"
 }
 [14:42:34] inverter |  | {"battery_v": 25.200001, "load_w": 244.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 649.878052, "solar_v": 53.400002, "bat_temp": 73.4, "light_clear": 8771.0, "light_nir": 2295.0, "forecast_now": 3.053, "forecast_today": 7.938, "f1": 2914.0, "f2": 2362.0, "f3": 2702.0, "f4": 2763.0, "f5": 2429.0, "f6": 2445.0, "f7": 2648.0, "f8": 2014.0, "soc": 79.0, "total_energy": 1584.024125, "birds": 156.0, "species": 8.0, "project_energy": 95.0, "last_bird": "Common Raven"}
@@ -4872,3 +2397,605 @@
 [17:01:37] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
 [17:01:37] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [17:01:38] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[17:01:39] pipeline_step | phase_d | end: pushed 1b3e39bb to Forgejo
+[17:01:39] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[17:01:39] session_end | 189 | Build all computational infrastructure needed to prove `bitmap_nonzero_tail_eq_canonical` — the theorem that any nonzero 31-byte tail produces the same BF program output as the canonical tail [1, 0, .. 0 open, 0 done
+[17:01:39] context |  | 163773/1000000
+[17:01:40] limits |  | 5h:57/100/3500,7d:74/100/417500
+[17:01:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2261,
+  "tokens_per_proof": 170518,
+  "proof_velocity_h": 0.4,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ae0fc33b39a5",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 149,
+  "ts": "2026-04-12T17:01:41"
+}
+[17:02:05] context |  | 163904/1000000
+[17:02:07] limits |  | 5h:58/100/3473,7d:74/100/417473
+[17:02:07] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2288,
+  "tokens_per_proof": 172330,
+  "proof_velocity_h": 0.4,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ae0fc33b39a5",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 150,
+  "ts": "2026-04-12T17:02:07"
+}
+[17:02:08] inverter |  | {"battery_v": 24.700001, "load_w": 280.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 366.768005, "solar_v": 56.599998, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1043.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1359.0, "f2": 1014.0, "f3": 1183.0, "f4": 1200.0, "f5": 1016.0, "f6": 1061.0, "f7": 1102.0, "f8": 856.0, "soc": 67.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:02:11] inverter |  | {"battery_v": 24.700001, "load_w": 280.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 366.768005, "solar_v": 56.599998, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1043.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1359.0, "f2": 1014.0, "f3": 1183.0, "f4": 1200.0, "f5": 1016.0, "f6": 1061.0, "f7": 1102.0, "f8": 856.0, "soc": 67.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:02:21] inverter |  | {"battery_v": 24.700001, "load_w": 280.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 366.768005, "solar_v": 56.599998, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1269.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1563.0, "f2": 1208.0, "f3": 1415.0, "f4": 1403.0, "f5": 1224.0, "f6": 1236.0, "f7": 1317.0, "f8": 1023.0, "soc": 67.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:02:22] pipeline_step | complete | session 189 complete: +-579 proofs, 0 done, 46s
+[17:02:22] pipeline_step | build | session 190: building project
+[17:02:22] pipeline_step | build | session 190: build clean
+[17:02:23] pipeline_step | integrity | session 190: warm start — integrity skipped
+[17:02:23] pipeline_step | integrity | session 190: all checks complete (0 failures)
+[17:02:23] pipeline_step | briefing | session 190: briefing written (66KB)
+[17:02:26] context |  | 0/1000000
+[17:02:26] context |  | 164982/1000000
+[17:02:27] limits |  | 5h:58/100/3453,7d:74/100/417453
+[17:02:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2308,
+  "tokens_per_proof": 172607,
+  "proof_velocity_h": 0.4,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ae0fc33b39a5",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 150,
+  "ts": "2026-04-12T17:02:27"
+}
+[17:02:28] build | 190 | session start: build clean (1 lines, 0
+0 sorry)
+[17:02:29] inverter |  | {"battery_v": 24.700001, "load_w": 267.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 389.973999, "solar_v": 56.599998, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1269.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1563.0, "f2": 1208.0, "f3": 1415.0, "f4": 1403.0, "f5": 1224.0, "f6": 1236.0, "f7": 1317.0, "f8": 1023.0, "soc": 67.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:02:30] context |  | 271658/4000000
+[17:02:31] limits |  | 5h:58/100/3449,7d:74/100/417449
+[17:02:31] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2312,
+  "tokens_per_proof": 20493,
+  "proof_velocity_h": 15.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "af336a129deb",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-12T17:02:31"
+}
+[17:02:32] inverter |  | {"battery_v": 24.700001, "load_w": 267.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 389.973999, "solar_v": 56.599998, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1269.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1563.0, "f2": 1208.0, "f3": 1415.0, "f4": 1403.0, "f5": 1224.0, "f6": 1236.0, "f7": 1317.0, "f8": 1023.0, "soc": 67.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:03:12] inverter |  | {"battery_v": 24.700001, "load_w": 240.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 352.618011, "solar_v": 56.599998, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1269.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1563.0, "f2": 1208.0, "f3": 1415.0, "f4": 1403.0, "f5": 1224.0, "f6": 1236.0, "f7": 1317.0, "f8": 1023.0, "soc": 67.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:03:30] inverter |  | {"battery_v": 24.700001, "load_w": 240.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 352.618011, "solar_v": 56.599998, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1269.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1563.0, "f2": 1208.0, "f3": 1415.0, "f4": 1403.0, "f5": 1224.0, "f6": 1236.0, "f7": 1317.0, "f8": 1023.0, "soc": 67.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:03:35] context |  | 310862/4000000
+[17:03:36] limits |  | 5h:59/100/3383,7d:74/100/417384
+[17:03:37] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2377,
+  "tokens_per_proof": 43082,
+  "proof_velocity_h": 12.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "af336a129deb",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 5,
+  "ts": "2026-04-12T17:03:37"
+}
+[17:03:38] inverter |  | {"battery_v": 24.6, "load_w": 280.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 326.958984, "solar_v": 55.700001, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1269.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1563.0, "f2": 1208.0, "f3": 1415.0, "f4": 1403.0, "f5": 1224.0, "f6": 1236.0, "f7": 1317.0, "f8": 1023.0, "soc": 65.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:04:13] inverter |  | {"battery_v": 24.6, "load_w": 272.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 396.968018, "solar_v": 57.200001, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1269.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1563.0, "f2": 1208.0, "f3": 1415.0, "f4": 1403.0, "f5": 1224.0, "f6": 1236.0, "f7": 1317.0, "f8": 1023.0, "soc": 66.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:04:30] inverter |  | {"battery_v": 24.6, "load_w": 272.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 396.968018, "solar_v": 57.200001, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 66.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:04:42] context |  | 369899/1000000
+[17:04:44] limits |  | 5h:60/100/3316,7d:74/100/417316
+[17:04:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2445,
+  "tokens_per_proof": 394384,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 2,
+  "max_agent_name": "a5c00b849d24",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 288,
+  "ts": "2026-04-12T17:04:44"
+}
+[17:04:45] inverter |  | {"battery_v": 24.700001, "load_w": 283.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 418.949982, "solar_v": 57.0, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 67.0, "total_energy": 1585.799875, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:05:14] inverter |  | {"battery_v": 24.799999, "load_w": 286.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 538.607971, "solar_v": 58.799999, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 71.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:05:31] inverter |  | {"battery_v": 24.799999, "load_w": 286.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 538.607971, "solar_v": 58.799999, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 71.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:05:48] context |  | 370355/1000000
+[17:05:49] limits |  | 5h:60/100/3250,7d:74/100/417250
+[17:05:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2510,
+  "tokens_per_proof": 394688,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 2,
+  "max_agent_name": "a5c00b849d24",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 289,
+  "ts": "2026-04-12T17:05:50"
+}
+[17:05:51] inverter |  | {"battery_v": 24.799999, "load_w": 264.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 484.623016, "solar_v": 57.900002, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 72.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:06:14] inverter |  | {"battery_v": 24.799999, "load_w": 267.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 572.711975, "solar_v": 58.799999, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 74.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:06:32] inverter |  | {"battery_v": 24.799999, "load_w": 267.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 572.711975, "solar_v": 58.799999, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 74.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:06:53] context |  | 370355/1000000
+[17:06:55] limits |  | 5h:61/100/3185,7d:74/100/417185
+[17:06:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2576,
+  "tokens_per_proof": 394688,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 2,
+  "max_agent_name": "a5c00b849d24",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 290,
+  "ts": "2026-04-12T17:06:56"
+}
+[17:06:56] inverter |  | {"battery_v": 24.9, "load_w": 269.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 422.564026, "solar_v": 59.599998, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 74.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:07:15] inverter |  | {"battery_v": 24.9, "load_w": 265.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 388.511993, "solar_v": 56.799999, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1335.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1294.0, "f2": 1000.0, "f3": 1154.0, "f4": 1175.0, "f5": 1035.0, "f6": 996.0, "f7": 1120.0, "f8": 826.0, "soc": 71.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:07:33] inverter |  | {"battery_v": 24.9, "load_w": 265.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 388.511993, "solar_v": 56.799999, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1271.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1226.0, "f2": 943.0, "f3": 1089.0, "f4": 1108.0, "f5": 969.0, "f6": 940.0, "f7": 1048.0, "f8": 774.0, "soc": 71.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:07:59] context |  | 370355/1000000
+[17:08:01] limits |  | 5h:61/100/3119,7d:74/100/417119
+[17:08:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2642,
+  "tokens_per_proof": 394688,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 2,
+  "max_agent_name": "a5c00b849d24",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 291,
+  "ts": "2026-04-12T17:08:02"
+}
+[17:08:02] inverter |  | {"battery_v": 24.799999, "load_w": 264.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 371.676025, "solar_v": 56.400002, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1271.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1226.0, "f2": 943.0, "f3": 1089.0, "f4": 1108.0, "f5": 969.0, "f6": 940.0, "f7": 1048.0, "f8": 774.0, "soc": 69.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:08:16] inverter |  | {"battery_v": 24.799999, "load_w": 264.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 371.676025, "solar_v": 56.400002, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1271.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1226.0, "f2": 943.0, "f3": 1089.0, "f4": 1108.0, "f5": 969.0, "f6": 940.0, "f7": 1048.0, "f8": 774.0, "soc": 69.0, "total_energy": 1585.825, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:08:34] inverter |  | {"battery_v": 24.9, "load_w": 258.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 444.64801, "solar_v": 58.200001, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1167.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1364.0, "f2": 1062.0, "f3": 1228.0, "f4": 1238.0, "f5": 1070.0, "f6": 1067.0, "f7": 1159.0, "f8": 880.0, "soc": 70.0, "total_energy": 1585.85, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:09:05] context |  | 431860/5000000
+[17:09:07] limits |  | 5h:62/100/3053,7d:75/100/417053
+[17:09:07] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2708,
+  "tokens_per_proof": 63124,
+  "proof_velocity_h": 5.5,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a91860a3d70c",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-12T17:09:07"
+}
+[17:09:08] inverter |  | {"battery_v": 24.9, "load_w": 260.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 412.638, "solar_v": 58.200001, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1167.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1364.0, "f2": 1062.0, "f3": 1228.0, "f4": 1238.0, "f5": 1070.0, "f6": 1067.0, "f7": 1159.0, "f8": 880.0, "soc": 71.0, "total_energy": 1585.85, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:09:17] inverter |  | {"battery_v": 24.9, "load_w": 260.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 412.638, "solar_v": 58.200001, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1167.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1364.0, "f2": 1062.0, "f3": 1228.0, "f4": 1238.0, "f5": 1070.0, "f6": 1067.0, "f7": 1159.0, "f8": 880.0, "soc": 71.0, "total_energy": 1585.85, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Common Raven"}
+[17:09:35] inverter |  | {"battery_v": 24.700001, "load_w": 264.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 342.653992, "solar_v": 57.299999, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1167.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1364.0, "f2": 1062.0, "f3": 1228.0, "f4": 1238.0, "f5": 1070.0, "f6": 1067.0, "f7": 1159.0, "f8": 880.0, "soc": 68.0, "total_energy": 1585.85, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:10:11] context |  | 433934/5000000
+[17:10:13] limits |  | 5h:62/100/2987,7d:75/100/416987
+[17:10:13] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2774,
+  "tokens_per_proof": 65203,
+  "proof_velocity_h": 5.0,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a91860a3d70c",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 12,
+  "ts": "2026-04-12T17:10:13"
+}
+[17:10:14] inverter |  | {"battery_v": 24.6, "load_w": 288.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 295.710999, "solar_v": 55.900002, "bat_temp": 75.2, "light_clear": 8366.0, "light_nir": 1041.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1212.0, "f2": 950.0, "f3": 1087.0, "f4": 1098.0, "f5": 948.0, "f6": 943.0, "f7": 1024.0, "f8": 776.0, "soc": 66.0, "total_energy": 1585.85, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:10:18] inverter |  | {"battery_v": 24.6, "load_w": 288.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 295.710999, "solar_v": 55.900002, "bat_temp": 75.2, "light_clear": 8366.0, "light_nir": 1041.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1212.0, "f2": 950.0, "f3": 1087.0, "f4": 1098.0, "f5": 948.0, "f6": 943.0, "f7": 1024.0, "f8": 776.0, "soc": 66.0, "total_energy": 1585.85, "birds": 167.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:10:35] inverter |  | {"battery_v": 24.6, "load_w": 253.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 298.506012, "solar_v": 55.900002, "bat_temp": 75.2, "light_clear": 8366.0, "light_nir": 1041.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1212.0, "f2": 950.0, "f3": 1087.0, "f4": 1098.0, "f5": 948.0, "f6": 943.0, "f7": 1024.0, "f8": 776.0, "soc": 65.0, "total_energy": 1585.85, "birds": 170.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:11:17] context |  | 433934/5000000
+[17:11:19] limits |  | 5h:62/100/2921,7d:75/100/416921
+[17:11:19] inverter |  | {"battery_v": 24.6, "load_w": 278.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 293.475006, "solar_v": 55.900002, "bat_temp": 75.2, "light_clear": 8366.0, "light_nir": 1041.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1212.0, "f2": 950.0, "f3": 1087.0, "f4": 1098.0, "f5": 948.0, "f6": 943.0, "f7": 1024.0, "f8": 776.0, "soc": 64.0, "total_energy": 1585.85, "birds": 170.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:11:19] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2840,
+  "tokens_per_proof": 65203,
+  "proof_velocity_h": 4.6,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a91860a3d70c",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 13,
+  "ts": "2026-04-12T17:11:19"
+}
+[17:11:20] inverter |  | {"battery_v": 24.6, "load_w": 278.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 293.475006, "solar_v": 55.900002, "bat_temp": 75.2, "light_clear": 8366.0, "light_nir": 1041.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1212.0, "f2": 950.0, "f3": 1087.0, "f4": 1098.0, "f5": 948.0, "f6": 943.0, "f7": 1024.0, "f8": 776.0, "soc": 64.0, "total_energy": 1585.85, "birds": 170.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:11:36] inverter |  | {"battery_v": 24.6, "load_w": 270.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 437.943024, "solar_v": 57.700001, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1105.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1233.0, "f2": 971.0, "f3": 1120.0, "f4": 1117.0, "f5": 974.0, "f6": 963.0, "f7": 1046.0, "f8": 800.0, "soc": 67.0, "total_energy": 1585.85, "birds": 170.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:12:20] inverter |  | {"battery_v": 24.6, "load_w": 242.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 297.826996, "solar_v": 56.299999, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1105.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1233.0, "f2": 971.0, "f3": 1120.0, "f4": 1117.0, "f5": 974.0, "f6": 963.0, "f7": 1046.0, "f8": 800.0, "soc": 65.0, "total_energy": 1585.85, "birds": 170.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:12:23] context |  | 440437/5000000
+[17:12:25] limits |  | 5h:62/100/2855,7d:75/100/416855
+[17:12:25] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2906,
+  "tokens_per_proof": 70338,
+  "proof_velocity_h": 4.3,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a91860a3d70c",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 14,
+  "ts": "2026-04-12T17:12:25"
+}
+[17:12:26] inverter |  | {"battery_v": 24.6, "load_w": 242.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 297.826996, "solar_v": 56.299999, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1105.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1233.0, "f2": 971.0, "f3": 1120.0, "f4": 1117.0, "f5": 974.0, "f6": 963.0, "f7": 1046.0, "f8": 800.0, "soc": 65.0, "total_energy": 1585.85, "birds": 170.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:12:37] inverter |  | {"battery_v": 24.6, "load_w": 257.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 349.762024, "solar_v": 58.099998, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1105.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1233.0, "f2": 971.0, "f3": 1120.0, "f4": 1117.0, "f5": 974.0, "f6": 963.0, "f7": 1046.0, "f8": 800.0, "soc": 65.0, "total_energy": 1585.85, "birds": 170.0, "species": 9.0, "project_energy": 96.8, "last_bird": "Steller's Jay"}
+[17:13:20] inverter |  | {"battery_v": 24.6, "load_w": 289.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 311.73999, "solar_v": 57.200001, "bat_temp": 75.2, "light_clear": 8771.0, "light_nir": 1105.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1233.0, "f2": 971.0, "f3": 1120.0, "f4": 1117.0, "f5": 974.0, "f6": 963.0, "f7": 1046.0, "f8": 800.0, "soc": 65.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:13:29] context |  | 440437/5000000
+[17:13:31] limits |  | 5h:63/100/2789,7d:75/100/416789
+[17:13:31] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 2972,
+  "tokens_per_proof": 70338,
+  "proof_velocity_h": 4.0,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a91860a3d70c",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 15,
+  "ts": "2026-04-12T17:13:31"
+}
+[17:13:32] inverter |  | {"battery_v": 24.6, "load_w": 289.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 311.73999, "solar_v": 57.200001, "bat_temp": 75.2, "light_clear": 8036.0, "light_nir": 976.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1165.0, "f2": 906.0, "f3": 1042.0, "f4": 1045.0, "f5": 902.0, "f6": 901.0, "f7": 971.0, "f8": 740.0, "soc": 65.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:13:38] inverter |  | {"battery_v": 24.6, "load_w": 289.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 311.73999, "solar_v": 57.200001, "bat_temp": 75.2, "light_clear": 8036.0, "light_nir": 976.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1165.0, "f2": 906.0, "f3": 1042.0, "f4": 1045.0, "f5": 902.0, "f6": 901.0, "f7": 971.0, "f8": 740.0, "soc": 65.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:14:21] inverter |  | {"battery_v": 24.5, "load_w": 316.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 355.783997, "solar_v": 57.200001, "bat_temp": 75.2, "light_clear": 8036.0, "light_nir": 976.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1165.0, "f2": 906.0, "f3": 1042.0, "f4": 1045.0, "f5": 902.0, "f6": 901.0, "f7": 971.0, "f8": 740.0, "soc": 62.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:14:35] context |  | 444524/5000000
+[17:14:37] limits |  | 5h:63/100/2723,7d:75/100/416723
+[17:14:37] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 3038,
+  "tokens_per_proof": 75248,
+  "proof_velocity_h": 3.8,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a91860a3d70c",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 16,
+  "ts": "2026-04-12T17:14:37"
+}
+[17:14:38] inverter |  | {"battery_v": 24.5, "load_w": 316.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 355.783997, "solar_v": 57.200001, "bat_temp": 75.2, "light_clear": 8036.0, "light_nir": 976.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1165.0, "f2": 906.0, "f3": 1042.0, "f4": 1045.0, "f5": 902.0, "f6": 901.0, "f7": 971.0, "f8": 740.0, "soc": 62.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:14:39] inverter |  | {"battery_v": 24.5, "load_w": 316.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 355.783997, "solar_v": 57.200001, "bat_temp": 75.2, "light_clear": 8036.0, "light_nir": 976.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1165.0, "f2": 906.0, "f3": 1042.0, "f4": 1045.0, "f5": 902.0, "f6": 901.0, "f7": 971.0, "f8": 740.0, "soc": 62.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:15:22] inverter |  | {"battery_v": 24.5, "load_w": 328.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 366.912018, "solar_v": 57.599998, "bat_temp": 75.2, "light_clear": 8036.0, "light_nir": 976.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1165.0, "f2": 906.0, "f3": 1042.0, "f4": 1045.0, "f5": 902.0, "f6": 901.0, "f7": 971.0, "f8": 740.0, "soc": 62.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:15:39] inverter |  | {"battery_v": 24.5, "load_w": 328.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 366.912018, "solar_v": 57.599998, "bat_temp": 75.2, "light_clear": 8036.0, "light_nir": 976.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1165.0, "f2": 906.0, "f3": 1042.0, "f4": 1045.0, "f5": 902.0, "f6": 901.0, "f7": 971.0, "f8": 740.0, "soc": 62.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:15:41] context |  | 444524/5000000
+[17:15:42] limits |  | 5h:63/100/2657,7d:75/100/416657
+[17:15:43] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 3103,
+  "tokens_per_proof": 75248,
+  "proof_velocity_h": 3.5,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a91860a3d70c",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 17,
+  "ts": "2026-04-12T17:15:43"
+}
+[17:15:44] inverter |  | {"battery_v": 24.5, "load_w": 328.0, "output_v": 119.800003, "temp_f": 113.0, "solar_w": 366.912018, "solar_v": 57.599998, "bat_temp": 75.2, "light_clear": 8036.0, "light_nir": 976.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1165.0, "f2": 906.0, "f3": 1042.0, "f4": 1045.0, "f5": 902.0, "f6": 901.0, "f7": 971.0, "f8": 740.0, "soc": 62.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:16:23] inverter |  | {"battery_v": 24.4, "load_w": 329.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 289.728027, "solar_v": 57.599998, "bat_temp": 75.2, "light_clear": 7420.0, "light_nir": 980.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1066.0, "f2": 809.0, "f3": 935.0, "f4": 940.0, "f5": 807.0, "f6": 797.0, "f7": 862.0, "f8": 648.0, "soc": 60.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:16:40] inverter |  | {"battery_v": 24.4, "load_w": 329.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 289.728027, "solar_v": 57.599998, "bat_temp": 75.2, "light_clear": 7420.0, "light_nir": 980.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1066.0, "f2": 809.0, "f3": 935.0, "f4": 940.0, "f5": 807.0, "f6": 797.0, "f7": 862.0, "f8": 648.0, "soc": 60.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:16:47] context |  | 449122/5000000
+[17:16:49] limits |  | 5h:64/100/2590,7d:75/100/416591
+[17:16:49] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 3170,
+  "tokens_per_proof": 129848,
+  "proof_velocity_h": 3.3,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a91860a3d70c",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 18,
+  "ts": "2026-04-12T17:16:49"
+}
+[17:16:50] inverter |  | {"battery_v": 24.4, "load_w": 329.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 289.728027, "solar_v": 57.599998, "bat_temp": 75.2, "light_clear": 7420.0, "light_nir": 980.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1066.0, "f2": 809.0, "f3": 935.0, "f4": 940.0, "f5": 807.0, "f6": 797.0, "f7": 862.0, "f8": 648.0, "soc": 60.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:17:24] inverter |  | {"battery_v": 24.4, "load_w": 313.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 306.899994, "solar_v": 55.799999, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 59.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:17:41] inverter |  | {"battery_v": 24.4, "load_w": 313.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 306.899994, "solar_v": 55.799999, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 59.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:17:53] context |  | 371798/1000000
+[17:17:55] limits |  | 5h:66/100/2525,7d:75/100/416525
+[17:17:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 3236,
+  "tokens_per_proof": 397696,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 2,
+  "max_agent_name": "a5c00b849d24",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 301,
+  "ts": "2026-04-12T17:17:55"
+}
+[17:17:56] inverter |  | {"battery_v": 24.4, "load_w": 303.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 334.984985, "solar_v": 56.299999, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 60.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:18:25] inverter |  | {"battery_v": 24.4, "load_w": 303.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 334.984985, "solar_v": 56.299999, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 60.0, "total_energy": 1585.875, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:18:42] inverter |  | {"battery_v": 24.299999, "load_w": 328.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 282.644989, "solar_v": 57.099998, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 59.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:18:52] pipeline_step | budget | 66% used, 42m remaining. All 104 remaining sorrys are hard/very-hard/blocked. No tractable targets found. Session productive: 2 proved, 6 infrastructure lemmas, 3 build errors fixed.
+[17:18:59] context |  | 460244/5000000
+[17:19:01] limits |  | 5h:67/100/2459,7d:75/100/416459
+[17:19:01] pipeline_step | session_end | end pipeline starting
+[17:19:01] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 104,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 3302,
+  "tokens_per_proof": 401253,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 2,
+  "max_agent_name": "a5c00b849d24",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    113,
+    113,
+    111,
+    111,
+    106,
+    107,
+    106
+  ],
+  "session_elapsed_min": 302,
+  "ts": "2026-04-12T17:19:01"
+}
+[17:19:01] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[17:19:02] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
+[17:19:02] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[17:19:02] inverter |  | {"battery_v": 24.299999, "load_w": 313.0, "output_v": 119.800003, "temp_f": 114.8, "solar_w": 204.777008, "solar_v": 54.900002, "bat_temp": 75.2, "light_clear": 8689.0, "light_nir": 1117.0, "forecast_now": 0.994, "forecast_today": 7.938, "f1": 1200.0, "f2": 936.0, "f3": 1089.0, "f4": 1073.0, "f5": 943.0, "f6": 921.0, "f7": 1008.0, "f8": 766.0, "soc": 56.0, "total_energy": 1585.9, "birds": 170.0, "species": 9.0, "project_energy": 96.9, "last_bird": "Steller's Jay"}
+[17:19:03] pipeline_step | phase_d | end: committing and pushing to Forgejo

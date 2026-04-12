@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""
+emission-schema.py — Event payload schema validation for emit.sh.
+
+Defines required/optional fields per event type and validates payloads.
+Called by emit.sh before pushing events. On violation, returns exit 1
+and prints a warning (event still emits for backward compatibility).
+
+Usage:
+  echo '{"type":"proved","target":"foo","message":"bar"}' | python3 scripts/emission-schema.py
+  python3 scripts/emission-schema.py --list          # list all event types
+  python3 scripts/emission-schema.py --docs          # schema documentation
+"""
+
+import argparse
+import json
+import sys
+
+# ── Schema definitions ──────────────────────────────────────────────
+# Each type: { required: [fields], optional: [fields], constraints: {field: rule} }
+
+EVENT_SCHEMAS = {
+    # ── Manual activity events ──
+    'proved': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'target': {'min_len': 1, 'max_len': 120},
+            'message': {'min_len': 10, 'max_len': 500,
+                        'hint': 'Include the key insight, not just the name'},
+        },
+    },
+    'strategy': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10, 'max_len': 500,
+                        'hint': 'Name the approach, not just "working on X"'},
+        },
+    },
+    'pivot': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10, 'max_len': 500,
+                        'hint': 'Explain WHY you pivoted and what you switched to'},
+        },
+    },
+    'stuck': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 5, 'max_len': 500},
+        },
+    },
+    'insight': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10, 'max_len': 4096},  # SVG can be large
+        },
+    },
+    'discovery': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10, 'max_len': 500},
+        },
+    },
+    'milestone': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 5, 'max_len': 500},
+        },
+    },
+    'pattern': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10, 'max_len': 500,
+                        'hint': 'Name the pattern and when it applies'},
+        },
+    },
+    'translation': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'counterexample': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'axiom_alarm': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'difficulty_revision': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'attempt': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'code': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'dependency': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'struggle': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10, 'max_len': 500,
+                        'hint': 'Show the friction, make it real'},
+        },
+    },
+    'explain': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10, 'max_len': 4096},  # SVG
+        },
+    },
+    'connection': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'wrong': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10, 'max_len': 500,
+                        'hint': 'Say what you got wrong and what you learned'},
+        },
+    },
+    'question': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'calibration': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'hypothesis': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {},
+    },
+    'note': {
+        'required': ['message'],
+        'optional': ['target', 'depth'],
+        'constraints': {},
+    },
+
+    # ── Auto/pipeline events ──
+    'session_start': {
+        'required': ['message'],
+        'optional': ['target', 'depth'],
+        'constraints': {},
+    },
+    'session_end': {
+        'required': ['message'],
+        'optional': ['target', 'depth'],
+        'constraints': {},
+    },
+    'build': {
+        'required': ['message'],
+        'optional': ['target', 'depth'],
+        'constraints': {},
+    },
+    'error': {
+        'required': ['message'],
+        'optional': ['target', 'depth'],
+        'constraints': {},
+    },
+    'lakebuild': {
+        'required': ['message'],
+        'optional': ['target', 'depth'],
+        'constraints': {},
+    },
+    'pipeline_step': {
+        'required': ['message'],
+        'optional': ['target', 'depth'],
+        'constraints': {},
+    },
+
+    # ── Gauge/telemetry events ──
+    'context': {
+        'required': ['message'],
+        'optional': ['target'],
+        'constraints': {},
+    },
+    'limits': {
+        'required': ['message'],
+        'optional': ['target'],
+        'constraints': {},
+    },
+    'sysmetrics': {
+        'required': ['message'],
+        'optional': ['target'],
+        'constraints': {},
+    },
+    'vitals': {
+        'required': ['message'],
+        'optional': ['target'],
+        'constraints': {},
+    },
+    'inverter': {
+        'required': ['message'],
+        'optional': ['target'],
+        'constraints': {},
+    },
+
+    # ── New system events ──
+    'compliance': {
+        'required': ['message'],
+        'optional': ['target'],
+        'constraints': {},
+    },
+    'freshness': {
+        'required': ['message'],
+        'optional': ['target'],
+        'constraints': {},
+    },
+}
+
+
+def validate_event(payload):
+    """Validate an event payload against its schema.
+
+    Returns (is_valid, warnings: list[str], errors: list[str]).
+    """
+    warnings = []
+    errors = []
+
+    if not isinstance(payload, dict):
+        return False, [], ["Payload is not a JSON object"]
+
+    event_type = payload.get('type', '')
+    if not event_type:
+        return False, [], ["Missing 'type' field"]
+
+    schema = EVENT_SCHEMAS.get(event_type)
+    if schema is None:
+        warnings.append(f"Unknown event type '{event_type}' -- no schema defined")
+        return True, warnings, []
+
+    # Check required fields
+    for field in schema['required']:
+        val = payload.get(field, '')
+        if not val and val != 0:
+            errors.append(f"Missing required field '{field}' for type '{event_type}'")
+
+    # Check constraints
+    for field, rules in schema.get('constraints', {}).items():
+        val = payload.get(field, '')
+        if not val:
+            continue
+
+        if 'min_len' in rules and len(str(val)) < rules['min_len']:
+            hint = rules.get('hint', '')
+            msg = f"Field '{field}' too short ({len(str(val))} < {rules['min_len']})"
+            if hint:
+                msg += f" -- {hint}"
+            warnings.append(msg)
+
+        if 'max_len' in rules and len(str(val)) > rules['max_len']:
+            warnings.append(f"Field '{field}' too long ({len(str(val))} > {rules['max_len']})")
+
+    is_valid = len(errors) == 0
+    return is_valid, warnings, errors
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Event payload schema validation')
+    parser.add_argument('--list', action='store_true', help='List all event types')
+    parser.add_argument('--docs', action='store_true', help='Schema documentation')
+    args = parser.parse_args()
+
+    if args.list:
+        for t in sorted(EVENT_SCHEMAS.keys()):
+            s = EVENT_SCHEMAS[t]
+            print(f"  {t:25s}  required: {', '.join(s['required'])}")
+        return
+
+    if args.docs:
+        for t in sorted(EVENT_SCHEMAS.keys()):
+            s = EVENT_SCHEMAS[t]
+            print(f"\n  {t}:")
+            print(f"    Required: {', '.join(s['required'])}")
+            print(f"    Optional: {', '.join(s.get('optional', []))}")
+            for field, rules in s.get('constraints', {}).items():
+                parts = []
+                if 'min_len' in rules:
+                    parts.append(f"min={rules['min_len']}")
+                if 'max_len' in rules:
+                    parts.append(f"max={rules['max_len']}")
+                if 'hint' in rules:
+                    parts.append(rules['hint'])
+                print(f"    {field}: {', '.join(parts)}")
+        return
+
+    # Read payload from stdin
+    try:
+        raw = sys.stdin.read().strip()
+        if not raw:
+            sys.exit(0)
+        payload = json.loads(raw)
+    except json.JSONDecodeError as e:
+        print(f"SCHEMA_ERROR: Invalid JSON: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    is_valid, warnings, errors = validate_event(payload)
+
+    for w in warnings:
+        print(f"SCHEMA_WARN: {w}", file=sys.stderr)
+    for e in errors:
+        print(f"SCHEMA_ERROR: {e}", file=sys.stderr)
+
+    sys.exit(0 if is_valid else 1)
+
+
+if __name__ == '__main__':
+    main()
