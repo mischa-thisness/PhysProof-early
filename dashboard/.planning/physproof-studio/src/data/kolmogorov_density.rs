@@ -129,12 +129,18 @@ pub fn compute_density_metrics(project_dir: &Path) -> Result<DensityMetrics, Dat
     let mut files = Vec::new();
     let mut total_original: usize = 0;
     let mut total_compressed: usize = 0;
+    let lake_dir = project_dir.join(".lake");
 
     for path_result in glob::glob(&pattern).map_err(|e| DataError::Format(e.to_string()))? {
         let path = path_result.map_err(|e| DataError::Io(e.into_error()))?;
 
         // T-08-04: Validate path is within project directory
         if !path.starts_with(project_dir) {
+            continue;
+        }
+
+        // Skip .lake/ dependency tree (Mathlib alone is 18k+ files)
+        if path.starts_with(&lake_dir) {
             continue;
         }
 

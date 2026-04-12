@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PhysProof Studio</title>
+    <script type="importmap">
+    {
+      "imports": {
+        "katex": "/dist/katex.mjs"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="/dist/katex.min.css" />
     <link data-trunk rel="tailwind-css" href="tailwind.css" />
     <link data-trunk rel="copy-dir" href="js/dist" />
     <link data-trunk rel="rust" data-wasm-opt="z" data-cargo-features="client" />
@@ -33,9 +41,9 @@
       opacity: 0.8;
     }
     </style>
-    <script src="/js/dist/graph-island.bundle.js"></script>
-    <script defer src="/js/dist/graph-3d-island.bundle.js"></script>
-    <script defer src="/js/dist/editor-island.bundle.js"></script>
+    <script src="/dist/graph-island.bundle.js"></script>
+    <script defer src="/dist/graph-3d-island.bundle.js"></script>
+    <script defer src="/dist/editor-island.bundle.js"></script>
 </head>
 <body class="bg-space-void text-text-primary font-mono min-h-screen overflow-hidden">
 </body>

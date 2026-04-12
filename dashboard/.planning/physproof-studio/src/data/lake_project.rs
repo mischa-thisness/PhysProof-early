@@ -364,6 +364,7 @@ pub fn detect_feature_tier(project_dir: &std::path::Path) -> FeatureTier {
 }
 
 /// Quick scan for @experiment blocks in .lean files (limited to first 5000 files).
+/// Skips .lake/ directory to avoid scanning all of Mathlib (18k+ files).
 #[cfg(feature = "server")]
 fn has_experimental_blocks(project_dir: &std::path::Path) -> bool {
     let pattern = format!("{}/**/*.lean", project_dir.display());
@@ -372,9 +373,11 @@ fn has_experimental_blocks(project_dir: &std::path::Path) -> bool {
         Err(_) => return false,
     };
 
+    let lake_dir = project_dir.join(".lake");
     for (i, entry) in files.enumerate() {
         if i >= 5000 { break; } // DoS protection (T-09-03)
         if let Ok(path) = entry {
+            if path.starts_with(&lake_dir) { continue; }
             if let Ok(content) = std::fs::read_to_string(&path) {
                 if content.contains("@[experiment") {
                     return true;

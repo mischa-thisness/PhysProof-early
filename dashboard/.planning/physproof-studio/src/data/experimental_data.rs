@@ -202,12 +202,18 @@ fn build_entry(
 pub fn parse_experimental_data(project_dir: &Path) -> Result<ExperimentalData, DataError> {
     let pattern = format!("{}/**/*.lean", project_dir.display());
     let mut entries = Vec::new();
+    let lake_dir = project_dir.join(".lake");
 
     for path_result in glob::glob(&pattern).map_err(|e| DataError::Format(e.to_string()))? {
         let path = path_result.map_err(|e| DataError::Io(e.into_error()))?;
 
         // T-08-04: Validate path is within project directory
         if !path.starts_with(project_dir) {
+            continue;
+        }
+
+        // Skip .lake/ dependency tree
+        if path.starts_with(&lake_dir) {
             continue;
         }
 

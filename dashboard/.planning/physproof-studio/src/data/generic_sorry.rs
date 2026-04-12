@@ -281,6 +281,7 @@ pub fn scan_project_sorrys(
         }).collect()
     };
 
+    let lake_dir = project_dir.join(".lake");
     for src_dir in &src_dirs {
         let scan_dir = if src_dir == "." {
             project_dir.to_path_buf()
@@ -296,6 +297,7 @@ pub fn scan_project_sorrys(
         for entry in files {
             if file_count >= MAX_FILES { break; }
             if let Ok(path) = entry {
+                if path.starts_with(&lake_dir) { continue; }
                 if let Ok(content) = std::fs::read_to_string(&path) {
                     let rel_path = path.strip_prefix(project_dir)
                         .unwrap_or(&path)

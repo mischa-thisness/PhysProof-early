@@ -28,7 +28,7 @@ pub struct MetricsSnapshot {
     pub noncomputable_defs: Option<String>,
 }
 
-/// Custom deserializer that maps `"?"` to `None` and any other string to `Some(s)`.
+/// Custom deserializer that maps `"?"` and `null` to `None` and any other string to `Some(s)`.
 ///
 /// This handles the proof-metrics-db format where early entries (before the
 /// metrics system was fully operational) use `"?"` as a placeholder.
@@ -38,11 +38,11 @@ fn deserialize_optional_string_or_question<'de, D>(
 where
     D: serde::Deserializer<'de>,
 {
-    let s: String = String::deserialize(deserializer)?;
-    if s == "?" {
-        Ok(None)
-    } else {
-        Ok(Some(s))
+    let opt: Option<String> = Option::deserialize(deserializer)?;
+    match opt {
+        None => Ok(None),
+        Some(s) if s == "?" => Ok(None),
+        Some(s) => Ok(Some(s)),
     }
 }
 
