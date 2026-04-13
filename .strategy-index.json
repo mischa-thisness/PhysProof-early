@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T09:00:34.290274",
+  "generated": "2026-04-13T10:04:09.687940",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -8724,6 +8724,101 @@
       "sorry_refs": [
         "bfRun_agreeModInput_noInput"
       ]
+    },
+    {
+      "description": "`@[implemented_by]` is the perfect tool for this: zero proof changes, zero API changes, only the",
+      "session": 191,
+      "heading": "What worked",
+      "sorry_refs": [
+        "@[implemented_by]"
+      ]
+    },
+    {
+      "description": "ByteArray operations instead of closure chains: generated C code dropped from likely 50K+ lines",
+      "session": 191,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Lean 4's `ByteArray.set` API handles the proof obligation via autoparam.",
+      "session": 191,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ByteArray.set"
+      ]
+    },
+    {
+      "description": "**Didn't work (initially):**",
+      "session": 191,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "`Array.mkArray` doesn't exist in Lean v4.30 \u2014 needed `Array.replicate` instead.",
+      "session": 191,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Array.mkArray",
+        "Array.replicate"
+      ]
+    },
+    {
+      "description": "`ByteArray.set` signature takes `(i : Nat)` with autoparam proof, not `Fin` \u2014 required adjusting",
+      "session": 191,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ByteArray.set",
+        "(i : Nat)",
+        "Fin"
+      ]
+    },
+    {
+      "description": "**@[implemented_by] for native_decide optimization:** When a function creates expensive runtime",
+      "session": 191,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "`Complex.re_le_norm (\u2191r : \u2102)` + `rwa [Complex.ofReal_re]` cleanly gives `r \u2264 \u2016\u2191r\u2016` \u2014",
+      "session": 192,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Complex.re_le_norm (\u2191r : \u2102)",
+        "rwa [Complex.ofReal_re]",
+        "r \u2264 \u2016\u2191r\u2016"
+      ]
+    },
+    {
+      "description": "`suffices` pattern to factor real analysis from algebraic manipulation.",
+      "session": 192,
+      "heading": "What worked",
+      "sorry_refs": [
+        "suffices"
+      ]
+    },
+    {
+      "description": "`Complex.norm_real` rewrite: Lean 4's coercion syntax for `\u2191r : \u2102` doesn't match what",
+      "session": 192,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Complex.norm_real",
+        "\u2191r : \u2102"
+      ]
+    },
+    {
+      "description": "Edit tool's file state tracking diverged from disk \u2014 edits reported success but weren't",
+      "session": 192,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Complex norm bound for real eigenvalues:** To show `r \u2264 C` where `r : \u211d` and you have",
+      "session": 192,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "r \u2264 C",
+        "r : \u211d"
+      ]
     }
   ],
   "successful_strategies": [
@@ -10588,6 +10683,16 @@
       "type": "discovery",
       "context": "fast_bf_interpreter",
       "description": "GapCorrectness build time comparison: BEFORE @[implemented_by]: ~45 min for full chain. AFTER: 12m39s. 3.5x speedup. C code size dropped from likely 50K+ lines to 6,815 lines total across 6 files. All 97 native_decide proofs pass. Full project build clean (0 linter errors, 101 open sorrys, 579 done)"
+    },
+    {
+      "type": "strategy",
+      "context": "transferMatrix_eigenvalue_le_one",
+      "description": "selected because: root of 5-sorry chain in MassGapFromLattice. InnerProductSpace on TimesliceHilbert is now available (session 178). Plan: bypass full Schur's test by proving the contraction bound directly for each eigenvector via Cauchy-Schwarz + kernel bound. Need to unwrap Lp norms and transferMa"
+    },
+    {
+      "type": "strategy",
+      "context": "SESSION_192",
+      "description": "next target search: transferMatrix factored (sorry narrowed). Looking for targets where the sorry-db might underrate tractability. Checking recently-proved infrastructure that unblocks downstream sorrys."
     }
   ],
   "effectiveness": [
@@ -14068,10 +14173,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1186,
+    "journal_insights": 1198,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 9,
+    "activity_events": 11,
     "effectiveness_scored": 231
   },
   "by_module": {

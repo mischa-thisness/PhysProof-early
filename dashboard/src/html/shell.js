@@ -6857,7 +6857,7 @@ function renderSpectrum(inv) {
     var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
     var bg = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(2) + ')';
     var tipNm = bands[i].nm != null ? ' ' + bands[i].nm + 'nm' : ' broadband';
-    var txtStyle = bands[i].dark ? 'color:#334;text-shadow:none' : '';
+    var txtStyle = bands[i].dark ? 'color:#000;text-shadow:0 0 3px rgba(0,0,0,0.6)' : '';
     specBar += '<div class="spec-band" title="' + bands[i].label + tipNm + ': ' + (val != null ? Math.round(val) : '--') + ' / ' + bands[i].max + '" style="background:' + bg + '"><span class="spec-pct"' + (txtStyle ? ' style="' + txtStyle + '"' : '') + '>' + pct + '</span></div>';
   }
   return '<div class="spec-bar-track">' + specBar + '</div>';

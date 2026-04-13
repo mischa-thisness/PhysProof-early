@@ -186,7 +186,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-13T09:00:34-06:00 -->
+<!-- Last updated: 2026-04-13T10:04:09-06:00 -->
 
 ## Current Project State
 
@@ -202,6 +202,8 @@ Build completed successfully.
 - Stuck: 7
 
 ### Recently Proven
+- `generalized_pair_verified` — session 191
+- `suffix_independence_verified` — session 191
 - `timesliceHilbert_normedAddCommGroup` — session 178
 - `timesliceHilbert_innerProductSpace` — session 178
 - `timesliceHilbert_completeSpace` — session 178
@@ -212,22 +214,16 @@ Build completed successfully.
 - `massGap_equivalence` — session 154
 - `OS_timeSemigroup` — session 154
 - `dispatchBlock_matching_decBranch_otherCells` — session 153
-- `processAllDispatchBlocks_dec` — session 153
-- `singleStepSimulation` — session 153
 
 ### Sessions Completed
-       191 sessions
+       192 sessions
 
 ### Next Priority
-Top 3 proof targets
-  Total: 101 open | 579 done | 7 stuck
- → 1. theorem pushforward_stepApprox_unfold
-      PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:620
-      Difficulty: unknown  |  Unblocks: 4  |  Attempts: 0
-      Strategy: RHS is literally `sorry` (no statement to prove).
-
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
+1. **Prove the contraction bound** `‖T ψ‖ ≤ ‖ψ‖` for the transfer matrix — needs Cauchy-Schwarz
+   on the integral kernel + exp(-βS) ≤ 1 bound. ~200-300 lines. Unblocks 5 sorrys.
+2. **Explore stuck sorrys** — some might be closable by restructuring (false → fix statement).
+3. **Continue build optimization** — split ScanChecks for parallel compilation.
 
 ### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, 
+- Transfer matrix contraction bound: HARD (200-300 lines, integral analysis)
+- No easy targets remain — all 101 
