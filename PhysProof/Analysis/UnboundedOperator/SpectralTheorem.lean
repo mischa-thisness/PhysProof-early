@@ -8,7 +8,7 @@ blockedBy: spectral_measure
 milestone: true
 desc: T = ∫ λ dE(λ) — the spectral theorem for unbounded self-adjoint operators
 relevance: THE central theorem. Without it, the mass gap of the Yang-Mills Hamiltonian cannot be rigorously defined. Every physical observable's measurement theory rests on this theorem.
-diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant. 2 open sorrys remain (spectral_theorem, functionalCalculus_comp).
+diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant. 1 open sorry remains (spectral_theorem). functionalCalculus_comp removed session 194 (placeholder with sorry in RHS).
 integrity: 100
 findings: 0
 contagion: 0
@@ -2547,21 +2547,12 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
     _ < ε / 2 + ε / 2 := add_lt_add h_an h_fn
     _ = ε := by ring
 
-/- The functional calculus preserves multiplication: (fg)(T) = f(T)g(T) on appropriate domains.
-Proof via inner product + density: for z in D(f(T)), inner(LHS, z) = inner(RHS, z) using
-the adjoint identity and convergence of both y_n and w_n. -/
-/-- Composition of functional calculus: `(fg)(T) x = f(T)(g(T) x)` on appropriate domains.
-
--- @audit severity:low type:placeholder target:functionalCalculus_comp session:179
--- PLACEHOLDER: The RHS is literally `sorry` (type-level sorry). The correct statement
--- should equate (borelFunctionalCalculus T hsa E (f * g)).toFun with a composition
--- of f(T) and g(T) on appropriate domains, but this requires operator composition
--- infrastructure that does not yet exist. Not useful in its current form. -/
-theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) (hrep : E.Represents T hsa)
-    (f g : ℝ → ℂ) (hf_meas : Measurable f) (hg_meas : Measurable g) :
-    (borelFunctionalCalculus T hsa E (f * g) (hf_meas.mul hg_meas)).toFun = sorry := by
-  sorry
+-- NOTE (session 194): functionalCalculus_comp was removed because the RHS was
+-- literally `sorry` (type-level sorry, not a proof sorry). The correct statement
+-- should equate (fg)(T) with f(T) composed with g(T) on appropriate domains,
+-- but requires operator composition infrastructure that does not yet exist.
+-- Re-add when UnboundedOperator.comp is available.
+-- Reference: Reed & Simon Vol. I, Thm VIII.5 (functional calculus multiplicativity)
 
 /-- Evaluate a real polynomial p ∈ ℝ[X] as a complex-valued function ℝ → ℂ.
 This is the function t ↦ p(t) viewed in ℂ, which is the integrand for the
@@ -2617,7 +2608,7 @@ end PhysProof
 namespace PhysProof
 -- assert_no_sorry functionalCalculus_polynomial  -- skip: transitive sorry
 -- assert_no_sorry tendsto_product_tfc  -- skip: sorry from PVM discretization fix (session 117)
--- assert_no_sorry functionalCalculus_comp  -- skip: sorry from PVM discretization fix (session 117)
+-- functionalCalculus_comp removed session 194 (RHS was type-level sorry)
 -- assert_no_sorry integralUnbounded_idℂ_eq_of_represents  -- skip: transitive sorry
 -- assert_no_sorry norm_tfc_idℂ_eq_of_represents  -- skip: transitive sorry
 -- assert_no_sorry spectral_theorem  -- skip: transitive sorry (bounded_spectral_theorem)
