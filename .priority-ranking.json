@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T11:44:39.239898",
+  "generated": "2026-04-13T12:18:12.202089",
   "total_scored": 97,
   "frontier_count": 15,
   "targets": [
@@ -246,7 +246,7 @@
     {
       "name": "spectralGenerator_extends",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1303,
+      "line": 1330,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 31,
@@ -382,26 +382,6 @@
       "cascade_count": 1,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "wightman_to_haagKastler",
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 607,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 20,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 10,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.6,
-      "triage_verdict": "LIKELY_TRUE"
     },
     {
       "name": "Wightman_massGap_implies_OS_massGap",
@@ -744,6 +724,26 @@
       "triage_verdict": "UNKNOWN"
     },
     {
+      "name": "wightman_to_haagKastler",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 607,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 10,
+      "components": {
+        "base": -5,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_TRUE"
+    },
+    {
       "name": "kernel_simulable_by_bf",
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
       "line": 362,
@@ -886,7 +886,7 @@
     {
       "name": "stones_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1989,
+      "line": 2016,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 6,
@@ -922,26 +922,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "LIKELY_FALSE"
-    },
-    {
-      "name": "spectralGapMatrix_continuous",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 528,
-      "kind": "theorem",
-      "difficulty": "mathlib-blocker",
-      "score": 6,
-      "components": {
-        "base": -4,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 10,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.67,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "psu_simple",
@@ -1249,6 +1229,26 @@
       "line": 530,
       "kind": "theorem",
       "difficulty": "very-hard",
+      "score": -4,
+      "components": {
+        "base": -4,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "spectralGapMatrix_continuous",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 528,
+      "kind": "theorem",
+      "difficulty": "mathlib-blocker",
       "score": -4,
       "components": {
         "base": -4,

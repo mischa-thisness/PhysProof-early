@@ -1,101 +1,14 @@
 {
-  "generated": "2026-04-13T11:44:38.991368",
-  "total_triaged": 97,
+  "generated": "2026-04-13T13:19:29.683848",
+  "total_triaged": 90,
   "verdicts": {
-    "LIKELY_FALSE": 7,
+    "LIKELY_FALSE": 2,
     "POISONED": 5,
     "SUSPICIOUS": 14,
-    "UNKNOWN": 60,
+    "UNKNOWN": 58,
     "LIKELY_TRUE": 11
   },
   "results": [
-    {
-      "name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 933,
-      "status": "stuck",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "contagion",
-          "verdict": "POISONED",
-          "reason": "Transitively poisoned by sorry'd def 'smearedWightmanFunction' (high severity)"
-        },
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 10
-    },
-    {
-      "name": "pushforward_stepApprox_unfold",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 622,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 4
-    },
-    {
-      "name": "pushforward_integralBounded_eq",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 650,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [
-        "has measurability condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
-    },
-    {
-      "name": "stepApprox_succ",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1446,
-      "status": "stuck",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
-    },
     {
       "name": "kraft_counting_lemma",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
@@ -121,24 +34,6 @@
       "status": "stuck",
       "difficulty": "medium",
       "attempts": 1,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "tensorToLinearMap_basis_indep",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 578,
-      "status": "stuck",
-      "difficulty": "N/A",
-      "attempts": 0,
       "verdict": "LIKELY_FALSE",
       "findings": [
         {
@@ -262,7 +157,7 @@
     {
       "name": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 731,
+      "line": 689,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -284,7 +179,7 @@
     {
       "name": "constructSpectralPVM_inner_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 778,
+      "line": 736,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -306,7 +201,7 @@
     {
       "name": "constructSpectralPVM_domain_scalarMeasure",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 884,
+      "line": 842,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -327,7 +222,7 @@
     {
       "name": "ib_resolvent_left_inverse",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1549,
+      "line": 1468,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -354,7 +249,7 @@
     {
       "name": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2002,
+      "line": 1921,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -381,7 +276,7 @@
     {
       "name": "norm_integralBounded_le",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2328,
+      "line": 2247,
       "status": "open",
       "difficulty": "medium",
       "attempts": 2,
@@ -402,7 +297,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2418,
+      "line": 2337,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -423,7 +318,7 @@
     {
       "name": "functionalCalculus_comp",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2641,
+      "line": 2560,
       "status": "open",
       "difficulty": "hard",
       "attempts": 3,
@@ -445,7 +340,7 @@
     {
       "name": "spectralGenerator_extends",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1303,
+      "line": 1330,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -458,6 +353,7 @@
         }
       ],
       "good_patterns": [
+        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 3
@@ -465,7 +361,7 @@
     {
       "name": "stones_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1989,
+      "line": 2016,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -620,30 +516,6 @@
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 3
-    },
-    {
-      "name": "haltSimulation",
-      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 498,
-      "status": "stuck",
-      "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 3
-    },
-    {
-      "name": "brainfuck_simulates_register_machine",
-      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4412,
-      "status": "stuck",
-      "difficulty": "hard",
-      "attempts": 0,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
@@ -1354,7 +1226,7 @@
     {
       "name": "scalarMeasure_eq_of_bounded_integrals_agree",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2099,
+      "line": 2018,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
