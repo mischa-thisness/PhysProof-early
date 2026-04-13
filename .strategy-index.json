@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T10:04:09.687940",
+  "generated": "2026-04-13T10:09:18.981943",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10640,26 +10640,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_190",
-      "description": "scanning unknown/medium difficulty targets. 14 candidates: 4 in PVMIntegration (SpectralTheorem cluster), 2 GapCorrectness, 1 WightmanAxioms, 1 TransferMatrix, 1 ScalarField, 1 RiemannHypothesis. Key: generalized_pair_verified and suffix_independence_verified in GapCorrectnessStructureNative.lean \u2014 "
-    },
-    {
-      "type": "strategy",
-      "context": "session_190",
-      "description": "SpectralTheorem/PVM targets ALL blocked by Measurable f refactor (108 call sites). FockSpace blocked by Mathlib. Focusing on: (1) bitmap_nonzero_tail_eq_canonical \u2014 2 sessions of infra built, (2) scan other hard sorrys for approachable ones. FiniteDimSpectral has 4 hard sorrys (bisect algorithm). St"
-    },
-    {
-      "type": "strategy",
-      "context": "bitmap_nonzero_tail_eq_canonical",
-      "description": "selected as primary target. Sessions 188-189 built 5 computational lemmas (phases14_scanState_verified, phase6_output_verified, endToEnd_alt_tail_verified, allPositions_single1_verified, bitmapScanLoop_fullState). Goal: prove LHS = some (bitmapExpected byte0 true) for arbitrary nonzero tail."
-    },
-    {
-      "type": "strategy",
-      "context": "bitmap_nonzero_tail_eq_canonical",
-      "description": "proof plan crystallized: (1) add dirty-bg native_decide check in ScanChecks (cells 0-7 = 255), (2) two-value argument: bg=0 + bg=255 \u27f9 cells 0-7 preserved for ALL bg, (3) chain: agreeModInput through phases 2-4, cell10AfterScan_nonzero through scan loop, frame condition for cells 0-7, phase6 output."
-    },
-    {
       "type": "discovery",
       "context": "bitmap_nonzero_tail_eq_canonical",
       "description": "key discovery: after phases 1-4 (divmod2 \u00d7 2 + bit extraction), cells 0-7 are ALL cleaned to 0. The BF program's scratch space is fully reclaimed. This means the post-phases14 state IS exactly mkBitmapScanState \u2014 no 'dirty background' issue at all. The frame condition for cells 0-7 was never needed "
@@ -14176,7 +14156,7 @@
     "journal_insights": 1198,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 11,
+    "activity_events": 7,
     "effectiveness_scored": 231
   },
   "by_module": {

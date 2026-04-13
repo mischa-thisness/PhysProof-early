@@ -2999,3 +2999,84 @@
 [10:04:09] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
 [10:04:09] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [10:04:10] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[10:04:12] pipeline_step | phase_d | end: pushed 6dc15ae4 to Forgejo
+[10:04:12] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[10:04:12] session_end | 192 | Investigate and attempt proof targets from the 17 unblocked sorrys (all hard+). Focus on. 0 open, 0 done
+[10:04:12] context |  | 280403/1000000
+[10:04:12] limits |  | 5h:19/100/14147,7d:91/100/356147
+[10:04:13] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 7,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 4056,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a1f3840d9f08",
+  "compressions": 3,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 122,
+  "ts": "2026-04-13T10:04:13"
+}
+[10:04:42] context |  | 280403/1000000
+[10:04:44] limits |  | 5h:19/100/14116,7d:91/100/356117
+[10:04:44] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 7,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 4087,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a1f3840d9f08",
+  "compressions": 3,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 122,
+  "ts": "2026-04-13T10:04:44"
+}
+[10:04:45] inverter |  | {"battery_v": 24.5, "load_w": 220.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 408.73999, "solar_v": 53.5, "bat_temp": 68.0, "light_clear": 5211.0, "light_nir": 570.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1255.0, "f2": 971.0, "f3": 1131.0, "f4": 1026.0, "f5": 943.0, "f6": 870.0, "f7": 859.0, "f8": 751.0, "soc": 65.0, "total_energy": 1587.081, "birds": 149.0, "species": 7.0, "project_energy": 98.1, "last_bird": "Mountain Chickadee"}
+[10:04:53] pipeline_step | complete | session 192 complete: +-579 proofs, 0 done, 45s
+[10:04:54] inverter |  | {"battery_v": 24.5, "load_w": 220.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 408.73999, "solar_v": 53.5, "bat_temp": 68.0, "light_clear": 5211.0, "light_nir": 570.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1255.0, "f2": 971.0, "f3": 1131.0, "f4": 1026.0, "f5": 943.0, "f6": 870.0, "f7": 859.0, "f8": 751.0, "soc": 65.0, "total_energy": 1587.081, "birds": 149.0, "species": 7.0, "project_energy": 98.1, "last_bird": "Mountain Chickadee"}
+[10:04:55] context |  | 280403/1000000
+[10:04:56] limits |  | 5h:19/100/14104,7d:91/100/356105
+[10:04:56] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 7,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 4099,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a1f3840d9f08",
+  "compressions": 3,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 122,
+  "ts": "2026-04-13T10:04:56"
+}
+[10:04:57] inverter |  | {"battery_v": 24.5, "load_w": 220.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 408.73999, "solar_v": 53.5, "bat_temp": 68.0, "light_clear": 5211.0, "light_nir": 570.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1255.0, "f2": 971.0, "f3": 1131.0, "f4": 1026.0, "f5": 943.0, "f6": 870.0, "f7": 859.0, "f8": 751.0, "soc": 65.0, "total_energy": 1587.081, "birds": 149.0, "species": 7.0, "project_energy": 98.1, "last_bird": "Mountain Chickadee"}
+[10:05:24] inverter |  | {"battery_v": 24.5, "load_w": 257.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 508.800018, "solar_v": 53.0, "bat_temp": 68.0, "light_clear": 5211.0, "light_nir": 570.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1255.0, "f2": 971.0, "f3": 1131.0, "f4": 1026.0, "f5": 943.0, "f6": 870.0, "f7": 859.0, "f8": 751.0, "soc": 61.0, "total_energy": 1587.081, "birds": 149.0, "species": 7.0, "project_energy": 98.1, "last_bird": "Mountain Chickadee"}
+[10:05:54] pipeline_step | build | session 193: building project
+[10:06:25] inverter |  | {"battery_v": 24.700001, "load_w": 247.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 744.59198, "solar_v": 53.799999, "bat_temp": 68.0, "light_clear": 5211.0, "light_nir": 570.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1255.0, "f2": 971.0, "f3": 1131.0, "f4": 1026.0, "f5": 943.0, "f6": 870.0, "f7": 859.0, "f8": 751.0, "soc": 66.0, "total_energy": 1587.081, "birds": 149.0, "species": 7.0, "project_energy": 98.1, "last_bird": "Mountain Chickadee"}
+[10:09:17] pipeline_step | session_end | end pipeline starting
+[10:09:18] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[10:09:19] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
+[10:09:19] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[10:09:20] pipeline_step | phase_d | end: committing and pushing to Forgejo
