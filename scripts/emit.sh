@@ -371,3 +371,53 @@ fi
 if [ -n "$CASCADE_EMIT" ]; then
     "$0" discovery "$TARGET" "$CASCADE_EMIT" &
 fi
+
+# ── Auto-emit celebration SVG for high-impact proved events ──────────
+if [ "$EVENT_TYPE" = "proved" ] && [ -n "$TARGET" ]; then
+    UNBLOCK_COUNT=$(python3 -c "
+import json, sys
+try:
+    with open(sys.argv[1]) as f:
+        db = json.load(f)
+    t = sys.argv[2]
+    for e in db.get('sorrys', []):
+        dn = e.get('decl_name', '')
+        if dn == t or dn.endswith('.' + t):
+            print(len(e.get('blocks', [])))
+            break
+    else:
+        print(0)
+except Exception:
+    print(0)
+" "$PROJECT_DIR/.sorry-db" "$TARGET" 2>/dev/null || echo 0)
+    if [ "${UNBLOCK_COUNT:-0}" -ge 2 ]; then
+        DIFF_LABEL=$(python3 -c "
+import json, sys
+try:
+    with open(sys.argv[1]) as f:
+        db = json.load(f)
+    t = sys.argv[2]
+    for e in db.get('sorrys', []):
+        dn = e.get('decl_name', '')
+        if dn == t or dn.endswith('.' + t):
+            print(e.get('difficulty', 'UNKNOWN'))
+            break
+except Exception:
+    print('UNKNOWN')
+" "$PROJECT_DIR/.sorry-db" "$TARGET" 2>/dev/null || echo "UNKNOWN")
+        STAR_R=$((4 + UNBLOCK_COUNT))
+        [ "$STAR_R" -gt 12 ] && STAR_R=12
+        CELEBRATION_SVG="<svg viewBox=\"0 0 900 70\" xmlns=\"http://www.w3.org/2000/svg\">
+<rect width=\"900\" height=\"70\" fill=\"#0d1117\" rx=\"4\"/>
+<circle cx=\"40\" cy=\"35\" r=\"${STAR_R}\" fill=\"#50fa7b\" opacity=\"0.9\">
+<animate attributeName=\"r\" values=\"${STAR_R};$((STAR_R+3));${STAR_R}\" dur=\"2s\" repeatCount=\"indefinite\"/>
+</circle>
+<text x=\"65\" y=\"24\" fill=\"#50fa7b\" font-size=\"9\" font-family=\"monospace\" font-weight=\"bold\">PROVED</text>
+<text x=\"65\" y=\"40\" fill=\"#f8f8f2\" font-size=\"8\" font-family=\"monospace\">${TARGET}</text>
+<text x=\"65\" y=\"55\" fill=\"#bd93f9\" font-size=\"7\" font-family=\"monospace\">${DIFF_LABEL} | unblocks ${UNBLOCK_COUNT} sorrys</text>
+<line x1=\"450\" y1=\"10\" x2=\"450\" y2=\"60\" stroke=\"#6272a4\" stroke-width=\"0.5\" opacity=\"0.3\"/>
+<text x=\"470\" y=\"40\" fill=\"#8be9fd\" font-size=\"7\" font-family=\"monospace\" opacity=\"0.7\">cascade ripple</text>
+</svg>"
+        "$0" insight "$TARGET" "$CELEBRATION_SVG" 1 &
+    fi
+fi

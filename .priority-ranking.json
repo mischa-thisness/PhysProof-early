@@ -1,28 +1,8 @@
 {
-  "generated": "2026-04-13T10:49:24.511215",
-  "total_scored": 101,
-  "frontier_count": 16,
+  "generated": "2026-04-13T11:44:39.239898",
+  "total_scored": 97,
+  "frontier_count": 15,
   "targets": [
-    {
-      "name": "integralBounded",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 638,
-      "kind": "def",
-      "difficulty": "unknown",
-      "score": 208,
-      "components": {
-        "base": -2,
-        "contagion_frontier": 150,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 60
-      },
-      "is_frontier": true,
-      "cascade_count": 20,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
-    },
     {
       "name": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -46,7 +26,7 @@
     {
       "name": "ib_resolvent_left_inverse",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1526,
+      "line": 1549,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 63,
@@ -66,7 +46,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2389,
+      "line": 2418,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 53,
@@ -121,6 +101,26 @@
       "is_frontier": false,
       "cascade_count": 0,
       "sketch_pct": 0.86,
+      "triage_verdict": "LIKELY_TRUE"
+    },
+    {
+      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2099,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 40,
+      "components": {
+        "base": 25,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
       "triage_verdict": "LIKELY_TRUE"
     },
     {
@@ -186,7 +186,7 @@
     {
       "name": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1982,
+      "line": 2002,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 35,
@@ -226,7 +226,7 @@
     {
       "name": "weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1891,
+      "line": 1886,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 33,
@@ -306,7 +306,7 @@
     {
       "name": "norm_integralBounded_le",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2299,
+      "line": 2328,
       "kind": "theorem",
       "difficulty": "medium",
       "score": 27,
@@ -326,7 +326,7 @@
     {
       "name": "stepApprox_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 521,
+      "line": 523,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 26,
@@ -342,26 +342,6 @@
       "cascade_count": 0,
       "sketch_pct": 0.96,
       "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2079,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 25,
-      "components": {
-        "base": 25,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "SpacelikeSeparated",
@@ -401,26 +381,6 @@
       "is_frontier": true,
       "cascade_count": 1,
       "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "integralBounded_indicatorBdd_in_domain",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3032,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 21,
-      "components": {
-        "base": -4,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 25,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.8,
       "triage_verdict": "UNKNOWN"
     },
     {
@@ -546,7 +506,7 @@
     {
       "name": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 728,
+      "line": 731,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -566,7 +526,7 @@
     {
       "name": "constructSpectralPVM_inner_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 775,
+      "line": 778,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -586,7 +546,7 @@
     {
       "name": "constructSpectralPVM_domain_scalarMeasure",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 881,
+      "line": 884,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -806,7 +766,7 @@
     {
       "name": "functionalCalculus_comp",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2601,
+      "line": 2641,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 9,
@@ -1366,7 +1326,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3138,
+      "line": 3152,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -5,
@@ -1664,46 +1624,6 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "integralBounded_comp",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2604,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": -12,
-      "components": {
-        "base": -2,
-        "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 25,
-        "triage_adjustment": -15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.89,
-      "triage_verdict": "POISONED"
-    },
-    {
-      "name": "integralBounded_adjoint",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2823,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": -12,
-      "components": {
-        "base": -2,
-        "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 25,
-        "triage_adjustment": -15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.83,
-      "triage_verdict": "POISONED"
-    },
-    {
       "name": "grand_unified_proof_su5",
       "file": "PhysProof/Targets/GrandUnification.lean",
       "line": 320,
@@ -1846,7 +1766,7 @@
     {
       "name": "pushforward_stepApprox_unfold",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 620,
+      "line": 622,
       "kind": "theorem",
       "difficulty": "unknown",
       "score": -22,
@@ -1866,7 +1786,7 @@
     {
       "name": "pushforward_integralBounded_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 648,
+      "line": 650,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -25,
@@ -1886,7 +1806,7 @@
     {
       "name": "stepApprox_succ",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1423,
+      "line": 1446,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -25,

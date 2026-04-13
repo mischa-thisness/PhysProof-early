@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-13T10:39:13.952745",
-  "total_triaged": 101,
+  "generated": "2026-04-13T11:44:38.991368",
+  "total_triaged": 97,
   "verdicts": {
     "LIKELY_FALSE": 7,
-    "POISONED": 7,
-    "SUSPICIOUS": 15,
-    "UNKNOWN": 62,
-    "LIKELY_TRUE": 10
+    "POISONED": 5,
+    "SUSPICIOUS": 14,
+    "UNKNOWN": 60,
+    "LIKELY_TRUE": 11
   },
   "results": [
     {
@@ -37,7 +37,7 @@
     {
       "name": "pushforward_stepApprox_unfold",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 620,
+      "line": 622,
       "status": "open",
       "difficulty": "unknown",
       "attempts": 0,
@@ -58,7 +58,7 @@
     {
       "name": "pushforward_integralBounded_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 648,
+      "line": 650,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -71,6 +71,7 @@
         }
       ],
       "good_patterns": [
+        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 4
@@ -78,7 +79,7 @@
     {
       "name": "stepApprox_succ",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1423,
+      "line": 1446,
       "status": "stuck",
       "difficulty": "hard",
       "attempts": 0,
@@ -223,46 +224,6 @@
       "blocks_count": 2
     },
     {
-      "name": "integralBounded_comp",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2604,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "POISONED",
-      "findings": [
-        {
-          "check": "contagion",
-          "verdict": "POISONED",
-          "reason": "Transitively poisoned by sorry'd def 'integralBounded' (critical severity)"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
-      "name": "integralBounded_adjoint",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2823,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "POISONED",
-      "findings": [
-        {
-          "check": "contagion",
-          "verdict": "POISONED",
-          "reason": "Transitively poisoned by sorry'd def 'integralBounded' (critical severity)"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "line": 751,
@@ -301,7 +262,7 @@
     {
       "name": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 728,
+      "line": 731,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -315,6 +276,7 @@
       ],
       "good_patterns": [
         "has self-adjoint condition",
+        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 4
@@ -322,7 +284,7 @@
     {
       "name": "constructSpectralPVM_inner_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 775,
+      "line": 778,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -336,6 +298,7 @@
       ],
       "good_patterns": [
         "has self-adjoint condition",
+        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 4
@@ -343,7 +306,7 @@
     {
       "name": "constructSpectralPVM_domain_scalarMeasure",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 881,
+      "line": 884,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -364,7 +327,7 @@
     {
       "name": "ib_resolvent_left_inverse",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1526,
+      "line": 1549,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -383,6 +346,7 @@
       ],
       "good_patterns": [
         "has self-adjoint condition",
+        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 4
@@ -390,7 +354,7 @@
     {
       "name": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1982,
+      "line": 2002,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -409,6 +373,7 @@
       ],
       "good_patterns": [
         "has self-adjoint condition",
+        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 4
@@ -416,7 +381,7 @@
     {
       "name": "norm_integralBounded_le",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2299,
+      "line": 2328,
       "status": "open",
       "difficulty": "medium",
       "attempts": 2,
@@ -437,7 +402,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2389,
+      "line": 2418,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -450,6 +415,7 @@
         }
       ],
       "good_patterns": [
+        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 3
@@ -457,7 +423,7 @@
     {
       "name": "functionalCalculus_comp",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2601,
+      "line": 2641,
       "status": "open",
       "difficulty": "hard",
       "attempts": 3,
@@ -471,6 +437,7 @@
       ],
       "good_patterns": [
         "has self-adjoint condition",
+        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 3
@@ -544,7 +511,7 @@
     {
       "name": "stepApprox_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 521,
+      "line": 523,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -564,31 +531,9 @@
       "blocks_count": 1
     },
     {
-      "name": "integralBounded",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 638,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Limit statement but no explicit topology condition visible"
-        }
-      ],
-      "good_patterns": [
-        "has measurability condition",
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3138,
+      "line": 3152,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -655,20 +600,6 @@
         "has completeness condition"
       ],
       "blocks_count": 6
-    },
-    {
-      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2079,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
     },
     {
       "name": "compact_simple_classification",
@@ -1139,20 +1070,6 @@
       "blocks_count": 1
     },
     {
-      "name": "integralBounded_indicatorBdd_in_domain",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3032,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
       "name": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "line": 533,
@@ -1435,6 +1352,21 @@
       "blocks_count": 0
     },
     {
+      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2099,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
       "name": "cameron_martin_withDensity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
       "line": 383,
@@ -1527,7 +1459,7 @@
     {
       "name": "weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1891,
+      "line": 1886,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,

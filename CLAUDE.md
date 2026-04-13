@@ -136,6 +136,10 @@ Each session builds on prior sessions. The learning loop runs automatically in `
 5. **Auto-calibrate difficulty** (`calibrate-difficulty.py --auto`) — adjusts difficulty ratings from observable signals (failed attempts, cross-session patterns)
 6. **Auto-emit thinking events** (`auto-emit-thinking.py --session-end`) — generates pivot/stuck/calibration events from session behavior
 7. **Emission analytics** (`emission-analytics.py`) — tracks proved-per-session trends, stuck-to-proved conversion, signal-to-noise ratio
+8. **Statement triage** (`triage-statements.py`) — 6-dimension sorry analysis: vacuity, circularity, contagion, fatigue, false patterns, type constraints. Outputs `.triage-report.json`
+9. **Sketch extraction** (`extract-sketches.py`) — finds near-complete partial proofs (implicit sketches). Outputs `.sketch-db.json`
+10. **Priority ranking** (`contagion-priority.py`) — contagion-aware target scoring with frontier boost, poison penalty, sketch bonus. Outputs `.priority-ranking.json` + `.contagion-heatmap.json`
+11. **Axiom debt** (`axiom-debt.py`) — tracks Mathlib axiom debt (principled axioms vs sorry'd defs)
 
 Query tools:
 - `make knowledge` — per-target knowledge bundles (dead ends, related patterns, Mathlib lemmas)
@@ -144,6 +148,12 @@ Query tools:
 - `make strategies` — strategy index summary (now with effectiveness scores)
 - `make reclassify` — show/apply blocker reclassification
 - `python3 scripts/query-history.py --deadends` — sorrys with 2+ failed attempts (avoid these strategies)
+- `make triage` — statement triage report (LIKELY_FALSE/POISONED/SUSPICIOUS/LIKELY_TRUE)
+- `make sketches` — proof sketch progress (near-complete partial proofs)
+- `make priority` — contagion-aware target ranking (use BEFORE choosing targets)
+- `make obligations TARGET=X` — unified proof obligation extraction (6 data stores)
+- `make axiom-debt` — Mathlib axiom debt tracker
+- `make prove TARGET=X` — parallel multi-strategy proof search (3 agents)
 
 ## Intelligence Layer
 
@@ -212,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-13T10:09:19-06:00 -->
+<!-- Last updated: 2026-04-13T11:44:40-06:00 -->
 
 ## Current Project State
 
@@ -220,10 +230,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 101
-- Done: 579 (genuine proofs)
+- Open: 97
+- Done: 583 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 94
+- Ready: 90
 - Blocked: 0
 - Stuck: 7
 
@@ -250,6 +260,4 @@ Build completed successfully.
 2. **Explore stuck sorrys** — some might be closable by restructuring (false → fix statement).
 3. **Continue build optimization** — split ScanChecks for parallel compilation.
 
-### Predictions for next session
-- Transfer matrix contraction bound: HARD (200-300 lines, integral analysis)
-- No easy targets remain — all 101 
+---

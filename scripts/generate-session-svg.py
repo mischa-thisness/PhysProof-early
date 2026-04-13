@@ -802,10 +802,12 @@ def generate_svg(info: dict) -> str:
     # the edges without competing for attention.
     canvas_w = 900
     canvas_h = 300  # landscape strip
+    # Safe margin: all visible content stays within this boundary
+    SAFE = 15
 
-    ring_r_target = 90  # fit in 300px height
-    # Center: shifted right to leave room for snail on left
-    ring_cx = canvas_w // 2 + 80
+    ring_r_target = 80  # smaller to keep labels inside canvas
+    # Center: shifted right to leave room for gauges on left
+    ring_cx = canvas_w // 2 + 60
     ring_cy = canvas_h // 2
 
     # ---- Build SVG ----
@@ -1119,7 +1121,7 @@ def generate_svg(info: dict) -> str:
         start_deg = i * (360 / len(domains_all)) - 90
         end_deg = start_deg + seg_span
         active = domain in info['domains_touched']
-        opacity = 0.55 if active else 0.1
+        opacity = 0.55 if active else 0.15
         stroke_w = 2.5 if active else 1
         color = domain_colors[domain]
 
@@ -1128,13 +1130,16 @@ def generate_svg(info: dict) -> str:
                      f' stroke="{color}" stroke-width="{stroke_w}" opacity="{opacity}"'
                      f' stroke-linecap="round"/>')
 
-        # Label at midpoint of arc
+        # Label at midpoint of arc — clamped to stay within canvas
         mid_deg = (start_deg + end_deg) / 2
         mid_rad = mid_deg * math.pi / 180
-        label_r = topo_r + 8
+        label_r = topo_r + 10
         lx = ring_cx + label_r * math.cos(mid_rad)
         ly = ring_cy + label_r * math.sin(mid_rad)
-        label_opacity = 0.5 if active else 0.15
+        # Clamp labels inside safe zone
+        lx = max(SAFE + 15, min(canvas_w - SAFE - 15, lx))
+        ly = max(SAFE + 10, min(canvas_h - SAFE - 10, ly))
+        label_opacity = 0.6 if active else 0.3
         # Short domain names
         short_domain = {'Analysis': 'ANA', 'Geometry': 'GEO', 'QFT': 'QFT',
                         'Computation': 'CMP', 'Information': 'INF',
@@ -1225,9 +1230,11 @@ def generate_svg(info: dict) -> str:
         parts.append(f'\n  <!-- Contagion Tendrils: {info["contagion_depth"]} poisoned -->')
         for i in range(n_tendrils):
             edge_angle = tend_float(i, 0, 2 * math.pi)
-            # Start from edge
-            sx = ring_cx + 170 * math.cos(edge_angle)
-            sy = ring_cy + 120 * math.sin(edge_angle)
+            # Start from edge — clamped to stay within canvas
+            sx = ring_cx + 140 * math.cos(edge_angle)
+            sy = ring_cy + 100 * math.sin(edge_angle)
+            sx = max(SAFE, min(canvas_w - SAFE, sx))
+            sy = max(SAFE, min(canvas_h - SAFE, sy))
             # Control points curl toward center
             c1x = sx + tend_float(i + 4, -40, 40)
             c1y = sy + tend_float(i + 5, -40, 40)
@@ -1315,15 +1322,16 @@ def generate_svg(info: dict) -> str:
             if i in top_5_indices:
                 label = abbrev_name(name)
                 label_y = sy + star_r + 4
-                label_x = max(100, min(sx, 820))
+                label_x = max(SAFE + 30, min(sx, canvas_w - SAFE - 30))
                 max_label_y = ring_cy + topo_r - 2
                 min_label_y = ring_cy - topo_r + 2
                 if label_y > max_label_y:
                     label_y = sy - star_r - 2
                 if label_y < min_label_y:
                     label_y = sy + star_r + 4
+                label_y = max(SAFE + 5, min(canvas_h - SAFE - 5, label_y))
                 parts.append(f'  <text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="middle"'
-                             f' font-family="monospace" font-size="14" fill="{star_color}" opacity="0.7"'
+                             f' font-family="monospace" font-size="11" fill="{star_color}" opacity="0.75"'
                              f' font-weight="500">{label}</text>')
     else:
         parts.append(f'''
@@ -1403,25 +1411,27 @@ def generate_svg(info: dict) -> str:
     # ---- Token Stream (right side, falls through insight glyph like a water wheel) ----
     lean_symbols = ['∀', '∃', '→', '←', 'ℝ', 'ℂ', 'λ', 'σ', '∫', '∧', '∨', '¬', '⊢', '□', 'sorry']
     density = min(20, 4 + proved * 2 + info['lines_added'] // 200)
-    rain_x_min = 790
-    rain_x_max = 845
+    rain_x_min = 770
+    rain_x_max = canvas_w - SAFE - 20  # stay inside safe margin
 
     parts.append(f'\n  <!-- Token Stream -->')
     parts.append(f'  <text x="{rain_x_max}" y="32" text-anchor="end"'
-                 f' font-family="monospace" font-size="14" fill="{primary_dim}" opacity="0.5">TOKEN STREAM</text>')
+                 f' font-family="monospace" font-size="11" fill="{primary_dim}" opacity="0.5">TOKEN STREAM</text>')
     for i in range(density):
         sym = lean_symbols[i % len(lean_symbols)]
         rx = int(rng_float(i + 70, rain_x_min, rain_x_max))
         dur = 6 + rng_float(i + 80, 0, 8)
         delay = rng_float(i + 90, 0, 12)
-        size = rng_float(i + 120, 14, 18)
+        size = rng_float(i + 120, 11, 15)
         parts.append(f'  <text x="{rx}" y="0" font-family="monospace" font-size="{size:.0f}"'
                      f' fill="{primary}" opacity="0"'
                      f' style="animation: tokenFall {dur:.1f}s linear {delay:.1f}s infinite">'
                      f'{sym}</text>')
 
     # ---- Session Activity Wave (bottom area, data-driven) ----
-    wave_y = canvas_h - 22
+    # Leave room below for fossils (up to 3 rows of 14px)
+    fossil_rows = min(len(info.get('failed_strategies', [])), 3)
+    wave_y = canvas_h - 30 - (fossil_rows * 14)
     # Wave shape driven by session data: proved count, agents, lines, difficulty
     base_amp = 3 + min(proved * 1, 8)
     # Build per-domain amplitude contributions so the wave reflects WHERE work happened
@@ -1485,19 +1495,23 @@ def generate_svg(info: dict) -> str:
             parts.append(f'  <line x1="{tick_x}" y1="{wave_y + base_amp + 1}" x2="{tick_x}" y2="{wave_y + base_amp + 4}"'
                          f' stroke="{dc}" stroke-width="0.7" opacity="0.5"/>')
 
-    # ---- Strategy Fossils (below activity wave, visible) ----
+    # ---- Strategy Fossils (below activity wave, capped to fit canvas) ----
     if has_fossils:
-        fossil_y_start = wave_y + base_amp + 7
+        fossil_y_start = wave_y + base_amp + 6
+        max_fossils = min(len(info['failed_strategies']), 3)
         parts.append(f'\n  <!-- Strategy Fossils: {len(info["failed_strategies"])} failed approaches -->')
         parts.append(f'  <text x="48" y="{fossil_y_start - 1}" text-anchor="end"'
-                     f' font-family="monospace" font-size="14" fill="#ff6644" opacity="0.6" font-weight="600">FOSSILS</text>')
+                     f' font-family="monospace" font-size="11" fill="#ff6644" opacity="0.6" font-weight="600">FOSSILS</text>')
 
-        for i, strategy in enumerate(info['failed_strategies'][:4]):
-            fy = fossil_y_start + i * 18
+        for i, strategy in enumerate(info['failed_strategies'][:max_fossils]):
+            fy = fossil_y_start + i * 14
+            # Don't render if it would exceed canvas
+            if fy + 4 > canvas_h - SAFE:
+                break
             # Stratum line — jagged, colored by depth
             strata_points = []
             for sx in range(55, wave_end_x, 6):
-                jitter = mt_float((i * 20 + sx // 6) % 16, -2, 2)
+                jitter = mt_float((i * 20 + sx // 6) % 16, -1.5, 1.5)
                 strata_points.append(f"{sx},{fy + jitter:.1f}")
             strata_path = ' '.join(strata_points)
             # Deeper = redder, all visible
@@ -1506,9 +1520,9 @@ def generate_svg(info: dict) -> str:
             parts.append(f'  <polyline points="{strata_path}" fill="none"'
                          f' stroke="{strata_color}" stroke-width="0.8" opacity="{opacity:.2f}"/>')
             # Struck-through label — readable
-            label = strategy[:55]
-            parts.append(f'  <text x="55" y="{fy - 1}" font-family="monospace" font-size="14"'
-                         f' fill="{strata_color}" opacity="{opacity + 0.1:.2f}"'
+            label = strategy[:50]
+            parts.append(f'  <text x="55" y="{fy - 1}" font-family="monospace" font-size="11"'
+                         f' fill="{strata_color}" opacity="{opacity + 0.15:.2f}"'
                          f' text-decoration="line-through">{label}</text>')
 
     # ---- Moment of Surprise glyph (bottom right, larger + brighter) ----
@@ -1575,28 +1589,31 @@ def generate_svg(info: dict) -> str:
     # (quotes removed — landscape format has no room)
 
     # ---- Copperslug (Claude Code buddy snail) ----
-    # Bottom-left, fills bottom portion of the frame
-    slug_scale = 50
-    # Position so the shell sits in the bottom-left with the head/eyes peeking up-right.
-    # Local body center is ~(3, 4.5), eyes at ~(9, 1). At scale 50:
-    #   shell center canvas = (slug_x + 1*50, slug_y + 2*50) — we want this near bottom-left
-    #   eyes canvas = (slug_x + 9*50, slug_y + 1*50) — should be visible
-    slug_x = -120  # shell partially off-screen left, body/eyes visible
-    slug_y = canvas_h - 260  # body fills bottom half
+    # Bottom-left corner, compact and fully within canvas
+    # Local coords: shell(1,2), body(3,4.5), eyes(9,1), label(1,8.5), slime(-5,5.5)
+    # At scale S, translate(tx,ty): canvas = (tx + local*S, ty + local*S)
+    # Constraints: all elements within SAFE..canvas-SAFE
+    slug_scale = 16
+    # Canvas positions at scale 16:
+    #   slime start: tx + (-5)*16 = tx - 80 → tx >= SAFE + 80 = 95
+    #   label bottom: ty + 8.5*16 = ty + 136 → ty <= 300 - SAFE - 136 = 149
+    #   eyes right: tx + 9.5*16 = tx + 152
+    slug_x = 95
+    slug_y = canvas_h - 155  # = 145, label at 145+136=281 (within 285)
     quote = copperslug_quote(info)
-    # Bubble positioned near the snail's eyes (outside the scale group, in canvas coords relative to slug_x/y)
-    bubble_w = max(len(quote) * 7.5 + 20, 140)
-    bubble_h = 28
-    # Eyes are at local (9, 1) → canvas offset (9*50, 1*50) = (450, 50) from slug_x/y
-    bubble_x = 430  # near the eyes
-    bubble_y = -10  # above the eye line
+    # Bubble: positioned to the right of the snail eyes
+    # Eyes at canvas: (95 + 9*16, 145 + 1*16) = (239, 161)
+    bubble_w = min(max(len(quote) * 6.5 + 16, 120), 350)
+    bubble_h = 22
+    bubble_x = 155  # right of eyes in local group coords
+    bubble_y = -10
     # Shell copper tone, body dim blue, trail shimmers
     parts.append(f'''
   <!-- Copperslug -->
   <g transform="translate({slug_x}, {slug_y})">
   <g transform="scale({slug_scale})" style="animation: slugCrawl 8s ease-in-out infinite">
     <!-- Slime trail -->
-    <line x1="-18" y1="5.5" x2="-2" y2="5.5" stroke="#cc8844" stroke-width="0.8" opacity="0.4"
+    <line x1="-4" y1="5.5" x2="-1" y2="5.5" stroke="#cc8844" stroke-width="0.8" opacity="0.4"
           stroke-dasharray="2 2" style="animation: slugTrail 3s linear infinite"/>
     <!-- Body -->
     <ellipse cx="3" cy="4.5" rx="5" ry="2.2" fill="#3d5577" opacity="0.85"/>
@@ -1622,17 +1639,17 @@ def generate_svg(info: dict) -> str:
     <polygon points="{bubble_x + 10},{bubble_y + bubble_h} {bubble_x + 5},{bubble_y + bubble_h + 8} {bubble_x + 18},{bubble_y + bubble_h}"
              fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
     <text x="{bubble_x + bubble_w / 2:.0f}" y="{bubble_y + bubble_h - 7}" text-anchor="middle"
-          font-family="monospace" font-size="12" fill="#cc8844" font-style="italic">{quote}</text>
+          font-family="monospace" font-size="11" fill="#cc8844" font-style="italic" opacity="0.85">{quote}</text>
   </g>
   </g>''')
 
     # ---- Popup system ----
     parts.append(f'''
   <!-- Interactive popup -->
-  <g class="svg-popup-btn" transform="translate(888, 10)" style="cursor:pointer">
+  <g class="svg-popup-btn" transform="translate({canvas_w - SAFE - 6}, {SAFE + 6})" style="cursor:pointer">
     <circle cx="0" cy="0" r="6" fill="#0a0c1e" stroke="{accent}" stroke-width="0.5" opacity="0.6"/>
-    <text x="0" y="2.5" text-anchor="middle" font-family="monospace" font-size="14"
-          fill="{accent}" opacity="0.6">?</text>
+    <text x="0" y="2.5" text-anchor="middle" font-family="monospace" font-size="11"
+          fill="{accent}" opacity="0.7">?</text>
   </g>
 ''')
 

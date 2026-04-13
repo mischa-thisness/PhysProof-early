@@ -284,6 +284,24 @@ PID_KNOWLEDGE=$!
 ) > "$TMPDIR_SESSION/reclassify.out" &
 PID_RECLASSIFY=$!
 
+# 5d. Statement triage (vacuity, contagion, false patterns — from session 192 innovation)
+(
+    python3 scripts/triage-statements.py --summary 2>/dev/null || echo "(triage unavailable)"
+) > "$TMPDIR_SESSION/triage.out" &
+PID_TRIAGE=$!
+
+# 5e. Proof sketch progress (near-complete partial proofs)
+(
+    python3 scripts/extract-sketches.py --near-complete --summary 2>/dev/null || echo "(sketches unavailable)"
+) > "$TMPDIR_SESSION/sketches.out" &
+PID_SKETCHES=$!
+
+# 5f. Contagion-aware priority ranking (integrates triage + sketches + contagion)
+(
+    python3 scripts/contagion-priority.py --top 10 2>/dev/null || echo "(priority ranking unavailable)"
+) > "$TMPDIR_SESSION/priority.out" &
+PID_PRIORITY=$!
+
 # 6. Git context (commits + file changes since last session)
 (
     LAST_SESSION_COMMIT=$(git log --all --oneline --grep="^session\|^agent:\|^chore: session\|make end" --format="%H" -1 2>/dev/null || echo "")
@@ -362,6 +380,9 @@ fi  # end of: if ! $WARM_START (wave 1 wait)
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_KNOWLEDGE   || echo "   (target knowledge failed)"
 wait $PID_RECLASSIFY  || echo "   (reclassify failed)"
+wait $PID_TRIAGE      || echo "   (triage failed)"
+wait $PID_SKETCHES    || echo "   (sketches failed)"
+wait $PID_PRIORITY    || echo "   (priority failed)"
 wait $PID_GIT         || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HYPOTHESIS  || { echo "   (hypothesis failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HISTORY     || { echo "   (history failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -375,6 +396,9 @@ fi
 TARGETS=$(cat "$TMPDIR_SESSION/targets.md")
 TARGET_KNOWLEDGE=$(cat "$TMPDIR_SESSION/target-knowledge.md" 2>/dev/null || echo "")
 RECLASSIFY_OUT=$(cat "$TMPDIR_SESSION/reclassify.out" 2>/dev/null || echo "")
+TRIAGE_OUT=$(cat "$TMPDIR_SESSION/triage.out" 2>/dev/null || echo "")
+SKETCHES_OUT=$(cat "$TMPDIR_SESSION/sketches.out" 2>/dev/null || echo "")
+PRIORITY_OUT=$(cat "$TMPDIR_SESSION/priority.out" 2>/dev/null || echo "")
 GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
 HYPOTHESIS_MD=$(cat "$TMPDIR_SESSION/hypothesis.md")
 HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
@@ -523,6 +547,15 @@ $(python3 scripts/integrity-summary.py "$TMPDIR_SESSION" 2>/dev/null || echo "(i
 ## Top proof targets (ranked by impact)
 $TARGETS
 
+## Contagion-aware priority ranking
+$PRIORITY_OUT
+
+## Statement triage (false/poisoned/suspicious/likely-true)
+$TRIAGE_OUT
+
+## Near-complete proof sketches (>70% done)
+$SKETCHES_OUT
+
 ## Target knowledge (accumulated learning from prior sessions)
 $TARGET_KNOWLEDGE
 
@@ -550,6 +583,41 @@ $(python3 scripts/emission-compliance.py --summary 2>/dev/null || echo "(complia
 $(python3 scripts/retrospective.py --summary 2>/dev/null || echo "(retrospective data unavailable)")
 $(python3 scripts/journal-quality.py --summary 2>/dev/null || echo "(journal quality data unavailable)")
 $(python3 scripts/emission-analytics.py --summary 2>/dev/null || echo "(analytics unavailable)")
+
+## Emission health
+
+$(
+# Daemon status
+SYSMETRICS_PID=""
+if [ -f "$PROJECT_DIR/.sysmetrics.pid" ]; then
+    SYSMETRICS_PID=$(cat "$PROJECT_DIR/.sysmetrics.pid" 2>/dev/null)
+    if [ -n "$SYSMETRICS_PID" ] && kill -0 "$SYSMETRICS_PID" 2>/dev/null; then
+        echo "- Sysmetrics daemon: RUNNING (pid $SYSMETRICS_PID)"
+    else
+        echo "- Sysmetrics daemon: DEAD (stale pid $SYSMETRICS_PID) -- will restart via start-daemons.sh"
+    fi
+else
+    echo "- Sysmetrics daemon: NOT RUNNING -- will start via start-daemons.sh"
+fi
+# Queue depth
+if [ -f "$PROJECT_DIR/.emit-queue" ]; then
+    QUEUE_DEPTH=$(wc -l < "$PROJECT_DIR/.emit-queue" 2>/dev/null || echo 0)
+    if [ "$QUEUE_DEPTH" -gt 0 ] 2>/dev/null; then
+        echo "- Emit queue: $QUEUE_DEPTH events pending (dashboard may be unreachable)"
+    else
+        echo "- Emit queue: empty (all events delivered)"
+    fi
+else
+    echo "- Emit queue: empty (all events delivered)"
+fi
+# Last activity log entry age
+if [ -f "$PROJECT_DIR/JOURNAL/activity.log" ]; then
+    LAST_LINE=$(tail -1 "$PROJECT_DIR/JOURNAL/activity.log" 2>/dev/null | grep -oP '^\[\K[0-9:]+' || echo "")
+    if [ -n "$LAST_LINE" ]; then
+        echo "- Last emission: $LAST_LINE today"
+    fi
+fi
+)
 
 $LEAN_FILE_INDEX
 
@@ -619,6 +687,29 @@ else
     ERR_SAMPLE=$(grep "error:" .last-build-output 2>/dev/null | head -3 | tr '\n' ' | ' | head -c 300)
     bash scripts/emit.sh build "$SESSION_ID" "session start: $ERRORS build errors: $ERR_SAMPLE" 2>/dev/null || true
 fi
+
+# Emit session briefing SVG — visual anchor for the feed at session start
+COMPLETION_PCT=$(( DONE * 100 / (TOTAL + DONE + 1) ))
+BAR_W=$(( COMPLETION_PCT * 5 ))  # max 500px wide
+LAST_SCORE=$(python3 -c "
+import json, pathlib
+db = json.loads(pathlib.Path('.emission-compliance.json').read_text()) if pathlib.Path('.emission-compliance.json').exists() else {}
+sessions = db.get('sessions', [])
+print(sessions[-1].get('score', '?') if sessions else '?')
+" 2>/dev/null || echo "?")
+BUILD_LABEL=$([ "$ERRORS" -eq 0 ] && echo "CLEAN" || echo "BROKEN")
+BUILD_COLOR=$([ "$ERRORS" -eq 0 ] && echo "#50fa7b" || echo "#ff5555")
+bash scripts/emit.sh insight "session_$SESSION_ID" "<svg viewBox=\"0 0 900 70\" xmlns=\"http://www.w3.org/2000/svg\">
+<rect width=\"900\" height=\"70\" fill=\"#1a1a2e\" rx=\"4\"/>
+<text x=\"10\" y=\"14\" fill=\"#8be9fd\" font-size=\"8\" font-family=\"monospace\">SESSION $SESSION_ID</text>
+<text x=\"130\" y=\"14\" fill=\"$BUILD_COLOR\" font-size=\"7\" font-family=\"monospace\">BUILD: $BUILD_LABEL</text>
+<text x=\"10\" y=\"30\" fill=\"#bd93f9\" font-size=\"7\" font-family=\"monospace\">open: $TOTAL | done: $DONE | ready: $READY | stuck: $STUCK</text>
+<rect x=\"10\" y=\"38\" width=\"500\" height=\"8\" fill=\"#2a2a3e\" rx=\"2\"/>
+<rect x=\"10\" y=\"38\" width=\"$BAR_W\" height=\"8\" fill=\"#50fa7b\" rx=\"2\" opacity=\"0.8\"/>
+<text x=\"520\" y=\"45\" fill=\"#6272a4\" font-size=\"7\" font-family=\"monospace\">${COMPLETION_PCT}% complete</text>
+<text x=\"700\" y=\"14\" fill=\"#6272a4\" font-size=\"7\" font-family=\"monospace\">compliance: $LAST_SCORE/100</text>
+<text x=\"10\" y=\"62\" fill=\"#f8f8f2\" font-size=\"7\" font-family=\"monospace\" opacity=\"0.6\">$(date '+%Y-%m-%d %H:%M')</text>
+</svg>" 1 2>/dev/null || true
 
 # Daemons (sysmetrics + inverter) are now started by `make session` via start-daemons.sh
 

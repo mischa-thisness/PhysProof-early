@@ -370,8 +370,10 @@ def main():
             interval = max(2, int(args[idx + 1]))
 
     stats_interval = 60  # run emit.sh --stats every 60s
+    thinking_interval = 900  # run auto-emit-thinking every 15min
     stats_script = os.path.join(SCRIPT_DIR, "emit.sh")
     inverter_script = os.path.join(SCRIPT_DIR, "push-inverter.sh")
+    thinking_script = os.path.join(SCRIPT_DIR, "auto-emit-thinking.py")
 
     # PID file lifecycle: kill stale daemon, write ours, clean up on exit
     kill_stale_daemon()
@@ -382,6 +384,8 @@ def main():
     print(f"emit-sysmetrics: pid={os.getpid()}, collecting every {interval}s, stats every {stats_interval}s (Ctrl+C to stop)", file=sys.stderr)
 
     elapsed_since_stats = stats_interval  # emit immediately on first loop
+    elapsed_since_thinking = 0  # don't run thinking on startup — wait 15min
+    actual_sleep = interval  # adaptive: updated each iteration
 
     while _running:
         try:
@@ -394,7 +398,7 @@ def main():
             print(f"collection error: {e}", file=sys.stderr)
 
         # Periodically run emit.sh --stats + inverter push
-        elapsed_since_stats += interval
+        elapsed_since_stats += actual_sleep
         if elapsed_since_stats >= stats_interval and not once:
             elapsed_since_stats = 0
             try:
@@ -416,9 +420,47 @@ def main():
             except Exception as e:
                 print(f"emit-inverter error: {e}", file=sys.stderr)
 
+            # Watchdog: flush emit queue if backlog > 50
+            queue_file = os.path.join(PROJECT_DIR, ".emit-queue")
+            if os.path.isfile(queue_file):
+                try:
+                    with open(queue_file) as qf:
+                        queue_depth = sum(1 for _ in qf)
+                    if queue_depth > 50:
+                        print(f"watchdog: emit queue has {queue_depth} entries, flushing", file=sys.stderr)
+                        subprocess.run(
+                            [stats_script, "--flush"],
+                            timeout=30,
+                            capture_output=True,
+                            text=True,
+                        )
+                except Exception as e:
+                    print(f"watchdog-flush error: {e}", file=sys.stderr)
+
+        # Periodically run auto-emit-thinking (mid-session, not just at end)
+        elapsed_since_thinking += actual_sleep
+        if elapsed_since_thinking >= thinking_interval and not once:
+            elapsed_since_thinking = 0
+            try:
+                subprocess.run(
+                    [sys.executable, thinking_script],
+                    timeout=30,
+                    capture_output=True,
+                    text=True,
+                )
+            except Exception as e:
+                print(f"auto-emit-thinking error: {e}", file=sys.stderr)
+
         if not once:
+            # Adaptive interval: 5s during builds, 30s when idle
+            building = False
+            try:
+                building = metrics.get("lean_count", 0) > 0 or metrics.get("lake_count", 0) > 0
+            except Exception:
+                pass
+            actual_sleep = interval if building else min(30, max(interval, 30))
             # Sleep in small increments for responsive shutdown
-            for _ in range(interval * 10):
+            for _ in range(actual_sleep * 10):
                 if not _running:
                     break
                 time.sleep(0.1)

@@ -1,27 +1,6 @@
 {
   "nodes": [
     {
-      "id": "integralBounded",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "heat": 1.0,
-      "score": 208,
-      "is_frontier": true,
-      "cascade": 20,
-      "poisoned_by": [],
-      "poisons": [
-        "integralBounded_eq_pvmIntegralOp",
-        "integralBounded_tendsto_stepApprox",
-        "integralBounded_one",
-        "integralBounded_comp",
-        "integralBounded_comp_continuous",
-        "integralBounded_adjoint",
-        "integralBounded_adjoint_continuous",
-        "extensionality",
-        "for",
-        "OrthogonalProjection.ext_of_diag_inner"
-      ]
-    },
-    {
       "id": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "heat": 0.59,
@@ -78,25 +57,13 @@
       "poisons": []
     },
     {
-      "id": "pushforward_stepApprox_unfold",
+      "id": "scalarMeasure_eq_of_bounded_integrals_agree",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.465,
-      "score": 43,
+      "heat": 0.45,
+      "score": 40,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "WightmanTheory.isNonGaussian_implies_isNontrivial",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "heat": 0.455,
-      "score": 41,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [
-        "smearedWightmanFunction"
-      ],
       "poisons": []
     },
     {
@@ -221,36 +188,6 @@
       "poisons": []
     },
     {
-      "id": "pushforward_integralBounded_eq",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.375,
-      "score": 25,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "stepApprox_succ",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.375,
-      "score": 25,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "scalarMeasure_eq_of_bounded_integrals_agree",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.375,
-      "score": 25,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "SpacelikeSeparated",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "heat": 0.375,
@@ -275,10 +212,10 @@
       ]
     },
     {
-      "id": "integralBounded_indicatorBdd_in_domain",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "heat": 0.355,
-      "score": 21,
+      "id": "wightman_to_haagKastler",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "heat": 0.35,
+      "score": 20,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -464,16 +401,6 @@
       "poisons": []
     },
     {
-      "id": "wightman_to_haagKastler",
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "heat": 0.3,
-      "score": 10,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "kernel_simulable_by_bf",
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
       "heat": 0.3,
@@ -546,6 +473,28 @@
     {
       "id": "stones_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "heat": 0.28,
+      "score": 6,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "WightmanTheory.isNonGaussian_implies_isNontrivial",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "heat": 0.28,
+      "score": 6,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "smearedWightmanFunction"
+      ],
+      "poisons": []
+    },
+    {
+      "id": "spectralGapMatrix_continuous",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
       "heat": 0.28,
       "score": 6,
       "is_frontier": false,
@@ -654,26 +603,6 @@
       "poisons": []
     },
     {
-      "id": "martin_lof_random_incompressible",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "heat": 0.245,
-      "score": -1,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "tensorToLinearMap_basis_indep",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "heat": 0.24,
-      "score": -2,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "heat": 0.24,
@@ -726,16 +655,6 @@
     {
       "id": "os_reconstruction_with_mass_gap",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "heat": 0.23,
-      "score": -4,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "spectralGapMatrix_continuous",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
       "heat": 0.23,
       "score": -4,
       "is_frontier": false,
@@ -844,16 +763,6 @@
       "poisons": []
     },
     {
-      "id": "kraft_counting_lemma",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "heat": 0.225,
-      "score": -5,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "stabilizer_le_inclSM_range",
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
       "heat": 0.225,
@@ -936,30 +845,6 @@
       "poisons": []
     },
     {
-      "id": "integralBounded_comp",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "heat": 0.19,
-      "score": -12,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [
-        "integralBounded"
-      ],
-      "poisons": []
-    },
-    {
-      "id": "integralBounded_adjoint",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "heat": 0.19,
-      "score": -12,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [
-        "integralBounded"
-      ],
-      "poisons": []
-    },
-    {
       "id": "grand_unified_proof_su5",
       "file": "PhysProof/Targets/GrandUnification.lean",
       "heat": 0.19,
@@ -1030,6 +915,36 @@
       "poisons": []
     },
     {
+      "id": "pushforward_stepApprox_unfold",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.14,
+      "score": -22,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "pushforward_integralBounded_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.125,
+      "score": -25,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "stepApprox_succ",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.125,
+      "score": -25,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "transferMatrix_positive",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
       "heat": 0.08,
@@ -1064,7 +979,37 @@
         "spectralPVM"
       ],
       "poisons": []
+    },
+    {
+      "id": "martin_lof_random_incompressible",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "heat": 0.0,
+      "score": -51,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "tensorToLinearMap_basis_indep",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "heat": 0.0,
+      "score": -52,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "kraft_counting_lemma",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "heat": 0.0,
+      "score": -55,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
     }
   ],
-  "generated": "2026-04-13T10:37:08.599146"
+  "generated": "2026-04-13T11:44:39.241125"
 }

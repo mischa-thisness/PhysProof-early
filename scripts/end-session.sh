@@ -311,6 +311,14 @@ python3 scripts/extract-session-errors.py --apply --from-journals 2>/dev/null ||
 STRAT_OUT=$(python3 scripts/strategy-index.py --rebuild --summary 2>/dev/null || echo "(strategy index unavailable)")
 echo "    $STRAT_OUT"
 
+# Innovation intelligence: triage, sketches, priority ranking (session 192+)
+echo "  Innovation intelligence:"
+python3 scripts/triage-statements.py --json > /dev/null 2>&1 && echo "    Triage: updated .triage-report.json" || echo "    (triage unavailable)"
+python3 scripts/extract-sketches.py --json > /dev/null 2>&1 && echo "    Sketches: updated .sketch-db.json" || echo "    (sketches unavailable)"
+python3 scripts/contagion-priority.py --json > /dev/null 2>&1 && echo "    Priority: updated .priority-ranking.json" || echo "    (priority unavailable)"
+python3 scripts/contagion-priority.py --heatmap > /dev/null 2>&1 || true
+python3 scripts/axiom-debt.py --summary 2>/dev/null | sed 's/^/    /' || true
+
 # Intelligence loop: auto-calibrate difficulty, auto-emit thinking events, emission analytics
 echo "  Intelligence loop:"
 AUTOCAL_OUT=$(python3 scripts/calibrate-difficulty.py --auto --apply 2>/dev/null || echo "(auto-calibrate unavailable)")
@@ -514,11 +522,10 @@ if [ -n "$COMPLIANCE_OUT" ]; then
 fi
 
 # 10c. Generate session SVG visualization
-## SVG generation disabled — existing SVGs kept as archive
-# LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-# if [ -n "$LATEST_J" ]; then
-#     python3 scripts/generate-session-svg.py "$LATEST_J" 2>/dev/null | sed 's/^/  /' || true
-# fi
+LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+if [ -n "$LATEST_J" ]; then
+    python3 scripts/generate-session-svg.py "$LATEST_J" 2>/dev/null | sed 's/^/  /' || true
+fi
 
 # Report Phase B
 GUARD_OUTPUT=$(cat "$TMPDIR_END/guard-output" 2>/dev/null || echo "")

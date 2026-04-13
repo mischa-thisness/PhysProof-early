@@ -167,6 +167,8 @@ The domain of the integral ∫ λ dE(λ) equals D(T) = {x | ∫ |λ|² d⟨x,E(�
 which is precisely the domain of T. -/
 def idℂ : ℝ → ℂ := fun t => (t : ℂ)
 
+theorem idℂ_measurable : Measurable idℂ := Complex.continuous_ofReal.measurable
+
 /-- Predicate asserting that a spectral measure E represents the self-adjoint
 operator T via the spectral integral: for all x ∈ D(T) and all y ∈ H,
 
@@ -188,14 +190,14 @@ Thm 5.8. -/
 def SpectralMeasure.Represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) : Prop :=
   -- Domain equality: D(T) = D(∫ λ dE(λ))
-  (T.domain : Set H) = ((E.pvm.integralUnbounded idℂ).domain : Set H) ∧
+  (T.domain : Set H) = ((E.pvm.integralUnbounded idℂ idℂ_measurable).domain : Set H) ∧
   -- Representation: T and ∫ λ dE(λ) agree on D(T) via inner products.
   -- We quantify over x : H with explicit membership hypotheses for both
   -- domains to avoid dependent-type coercion issues.
   ∀ (x : H) (hxT : x ∈ T.domain)
-    (hxE : x ∈ (E.pvm.integralUnbounded idℂ).domain) (y : H),
+    (hxE : x ∈ (E.pvm.integralUnbounded idℂ idℂ_measurable).domain) (y : H),
     @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
-    @inner ℂ H _ ((E.pvm.integralUnbounded idℂ).toFun ⟨x, hxE⟩) y
+    @inner ℂ H _ ((E.pvm.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE⟩) y
 
 /-- The inverse bounded transform map: `ψ(λ) = λ / √(1 + λ²)`.
 
@@ -648,9 +650,10 @@ Reference: Schmüdgen, *Unbounded Self-adjoint Operators*, Prop. 5.9.
 private theorem pushforward_integralBounded_eq
     (E_B : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     (hf : ∃ C, ∀ t, ‖f t‖ ≤ C)
-    (hfψ : ∃ C, ∀ t, ‖(f ∘ invBoundedTransformFun) t‖ ≤ C) :
-    (pushforwardPVM E_B).integralBounded f hf =
-    E_B.integralBounded (f ∘ invBoundedTransformFun) hfψ := by
+    (hfψ : ∃ C, ∀ t, ‖(f ∘ invBoundedTransformFun) t‖ ≤ C)
+    {hf_meas : Measurable f} {hfψ_meas : Measurable (f ∘ invBoundedTransformFun)} :
+    (pushforwardPVM E_B).integralBounded f hf hf_meas =
+    E_B.integralBounded (f ∘ invBoundedTransformFun) hfψ hfψ_meas := by
   sorry
 
 /-- The composition `idℂ ∘ invBoundedTransformFun` has values bounded by 1.
@@ -728,7 +731,7 @@ Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
 private theorem constructSpectralPVM_domain_eq (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) :
     (T.domain : Set H) =
-    (((constructSpectralPVM T hsa).integralUnbounded idℂ).domain : Set H) := by
+    (((constructSpectralPVM T hsa).integralUnbounded idℂ idℂ_measurable).domain : Set H) := by
   -- NOTE (session 148): This statement equates D(T) with D(integralUnbounded E_T id).
   -- For the pushforward PVM, D(integralUnbounded E_T id) = H due to the integer-grid
   -- collapse issue documented in the @audit block above. The proof needs the scalar
@@ -775,12 +778,12 @@ Schmüdgen, Prop. 5.9. -/
 private theorem constructSpectralPVM_inner_eq (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (hdom : (T.domain : Set H) =
-      (((constructSpectralPVM T hsa).integralUnbounded idℂ).domain : Set H)) :
+      (((constructSpectralPVM T hsa).integralUnbounded idℂ idℂ_measurable).domain : Set H)) :
     ∀ (x : H) (hxT : x ∈ T.domain)
-      (hxE : x ∈ ((constructSpectralPVM T hsa).integralUnbounded idℂ).domain)
+      (hxE : x ∈ ((constructSpectralPVM T hsa).integralUnbounded idℂ idℂ_measurable).domain)
       (y : H),
       @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
-      @inner ℂ H _ (((constructSpectralPVM T hsa).integralUnbounded idℂ).toFun
+      @inner ℂ H _ (((constructSpectralPVM T hsa).integralUnbounded idℂ idℂ_measurable).toFun
         ⟨x, hxE⟩) y := by
   intro x hxT hxE y
   sorry
@@ -981,8 +984,8 @@ private theorem integralBounded_inner_eq_of_stepApprox_eq
     (hfc : Continuous f)
     (h_step : ∀ n x, (E₁.stepApprox f n) x = (E₂.stepApprox f n) x)
     (x y : H) :
-    @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
-    @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y := by
+    @inner ℂ H _ ((E₁.integralBounded f hf₁ hfc.measurable) x) y =
+    @inner ℂ H _ ((E₂.integralBounded f hf₂ hfc.measurable) x) y := by
   -- Both integralBounded values are limits of the same step approximation sequence
   have h₁ := E₁.integralBounded_tendsto_stepApprox f hf₁ hfc x
   have h₂ := E₂.integralBounded_tendsto_stepApprox f hf₂ hfc x
@@ -992,10 +995,10 @@ private theorem integralBounded_inner_eq_of_stepApprox_eq
   -- h₂ with the same terms converges to the E₂ limit
   have h₂' : Filter.Tendsto
       (fun n => (E₁.stepApprox f n) x) Filter.atTop
-      (nhds ((E₂.integralBounded f hf₂) x)) :=
+      (nhds ((E₂.integralBounded f hf₂ hfc.measurable) x)) :=
     Filter.Tendsto.congr (fun n => (h_eq n).symm) h₂
   -- Both limits equal, so inner products equal
-  have h_lim : (E₁.integralBounded f hf₁) x = (E₂.integralBounded f hf₂) x :=
+  have h_lim : (E₁.integralBounded f hf₁ hfc.measurable) x = (E₂.integralBounded f hf₂ hfc.measurable) x :=
     tendsto_nhds_unique h₁ h₂'
   rw [h_lim]
 
@@ -1011,10 +1014,10 @@ private theorem integralUnbounded_idℂ_eq_of_represents (T : UnboundedOperator 
     (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
     (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
     (x : H) (hxT : x ∈ T.domain)
-    (hxE₁ : x ∈ (E₁.integralUnbounded idℂ).domain)
-    (hxE₂ : x ∈ (E₂.integralUnbounded idℂ).domain) :
-    (E₁.integralUnbounded idℂ).toFun ⟨x, hxE₁⟩ =
-    (E₂.integralUnbounded idℂ).toFun ⟨x, hxE₂⟩ := by
+    (hxE₁ : x ∈ (E₁.integralUnbounded idℂ idℂ_measurable).domain)
+    (hxE₂ : x ∈ (E₂.integralUnbounded idℂ idℂ_measurable).domain) :
+    (E₁.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE₁⟩ =
+    (E₂.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE₂⟩ := by
   -- Both sides equal Tx by Represents
   apply @ext_inner_right ℂ
   intro y
@@ -1052,6 +1055,17 @@ theorem resolventFun_bdd {z : ℂ} (hz : z.im ≠ 0) :
   -- ‖w⁻¹‖ = ‖w‖⁻¹ ≤ |Im(z)|⁻¹ when ‖w‖ ≥ |Im(z)| > 0
   exact inv_anti₀ him_pos h_im_le
 
+/-- The resolvent function is continuous when Im(z) != 0. -/
+theorem resolventFun_continuous {z : ℂ} (hz : z.im ≠ 0) : Continuous (resolventFun z) := by
+  show Continuous (fun t : ℝ => ((t : ℂ) - z)⁻¹)
+  apply Continuous.inv₀ (Complex.continuous_ofReal.sub continuous_const)
+  intro t; simp only [sub_ne_zero]
+  exact ne_of_apply_ne Complex.im (by simp; exact hz.symm)
+
+/-- The resolvent function is measurable when Im(z) != 0. -/
+theorem resolventFun_measurable {z : ℂ} (hz : z.im ≠ 0) : Measurable (resolventFun z) :=
+  (resolventFun_continuous hz).measurable
+
 -- ============================================================
 -- Truncation infrastructure (tfc) — moved before resolvent left-inverse
 -- to resolve the structural dependency: ib_resolvent_left_inverse needs
@@ -1081,6 +1095,12 @@ theorem tfc_bdd (f : ℝ → ℂ) (n : ℕ) :
     split_ifs with h
     · exact h
     · simp [Nat.cast_nonneg]⟩
+
+/-- The truncated function `tfc f n` is measurable when f is measurable. -/
+theorem tfc_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable f) :
+    Measurable (tfc f n) := by
+  show Measurable (fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0)
+  exact Measurable.ite (measurableSet_preimage (Measurable.norm hf) measurableSet_Iic) hf measurable_const
 
 /-- The product resolventFun(z) * tfc(idℂ, n) is bounded. -/
 private theorem resolventFun_mul_tfc_bdd {z : ℂ} (hz : z.im ≠ 0) (n : ℕ) :
@@ -1133,11 +1153,11 @@ definitionally equal to the private `truncFun` used inside `integralUnbounded`.
 This is the key bridge that allows us to reason about `integralUnbounded`
 from outside SpectralMeasure.lean. -/
 theorem integralUnbounded_eq_limUnder
-    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (x : (E.integralUnbounded f).domain) :
-    (E.integralUnbounded f).toFun x =
+    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {hf_meas : Measurable f}
+    (x : (E.integralUnbounded f hf_meas).domain) :
+    (E.integralUnbounded f hf_meas).toFun x =
     Filter.limUnder Filter.atTop (fun n =>
-      (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H)) := rfl
+      (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) (x : H)) := rfl
 
 /-- Witness independence for `integralBounded`: the result depends only on
 the function f, not on the specific boundedness witness.
@@ -1147,8 +1167,8 @@ approximations), which only depends on f and not on the bound constant.
 Both witnesses produce sequences converging to the same step approximation
 limit, so by uniqueness of limits the operators are equal. -/
 theorem ib_indep (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (hf₁ hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) :
-    E.integralBounded f hf₁ = E.integralBounded f hf₂ := by
+    (hf₁ hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) {hf_meas : Measurable f} :
+    E.integralBounded f hf₁ hf_meas = E.integralBounded f hf₂ hf_meas := by
   -- The integralBounded value depends only on f and E, not on the bound witness.
   -- Both paths go through pvmIntegralMap whose toFun is
   -- fun x => limUnder atTop (fun n => stepApprox E f n x),
@@ -1172,8 +1192,9 @@ theorem ib_indep (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
 /-- Extensional version: if f₁ = f₂ pointwise, their bounded integrals are
 equal regardless of the specific boundedness witnesses. -/
 private theorem ib_fun_indep (E : ProjectionValuedMeasure H) {f₁ f₂ : ℝ → ℂ}
-    (hf : f₁ = f₂) (hf₁ : ∃ C, ∀ t, ‖f₁ t‖ ≤ C) (hf₂ : ∃ C, ∀ t, ‖f₂ t‖ ≤ C) :
-    E.integralBounded f₁ hf₁ = E.integralBounded f₂ hf₂ := by
+    (hf : f₁ = f₂) (hf₁ : ∃ C, ∀ t, ‖f₁ t‖ ≤ C) (hf₂ : ∃ C, ∀ t, ‖f₂ t‖ ≤ C)
+    {hf₁_meas : Measurable f₁} {hf₂_meas : Measurable f₂} :
+    E.integralBounded f₁ hf₁ hf₁_meas = E.integralBounded f₂ hf₂ hf₂_meas := by
   subst hf; exact ib_indep E _ _ _
 
 /-- Key algebraic identity for truncations: for m ≥ n,
@@ -1195,35 +1216,39 @@ for m ≥ n. This is the key orthogonality property driving the Pythagorean argu
 
 Proof chain: adjoint → comp → conj_tfc_mul_eq → comp⁻¹ → adjoint⁻¹. -/
 private theorem inner_tfc_eq (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    {m n : ℕ} (hmn : n ≤ m) (x : H) :
+    {m n : ℕ} (hmn : n ≤ m) {hf_meas : Measurable f} (x : H) :
     @inner ℂ H _
-      ((E.integralBounded (tfc f m) (tfc_bdd f m)) x)
-      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x) =
+      ((E.integralBounded (tfc f m) (tfc_bdd f m) (tfc_measurable f m hf_meas)) x)
+      ((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) =
     @inner ℂ H _
-      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x)
-      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x) := by
-  set Tn := E.integralBounded (tfc f n) (tfc_bdd f n)
+      ((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x)
+      ((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) := by
+  set Tn := E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)
   set cBm := ProjectionValuedMeasure.conj_bdd (tfc_bdd f m)
   set cBn := ProjectionValuedMeasure.conj_bdd (tfc_bdd f n)
-  have h_key : (E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm) (Tn x) =
-      (E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn) (Tn x) := by
-    change ((E.integralBounded _ cBm).comp Tn) x = ((E.integralBounded _ cBn).comp Tn) x
-    rw [E.integralBounded_comp _ _ cBm (tfc_bdd f n),
-        E.integralBounded_comp _ _ cBn (tfc_bdd f n)]
+  have h_key : (E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas))) (Tn x) =
+      (E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn (hf_meas := continuous_star.measurable.comp (tfc_measurable f n hf_meas))) (Tn x) := by
+    change ((E.integralBounded _ cBm (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas))).comp Tn) x = ((E.integralBounded _ cBn (hf_meas := continuous_star.measurable.comp (tfc_measurable f n hf_meas))).comp Tn) x
+    rw [E.integralBounded_comp _ _ cBm (tfc_bdd f n) (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas)) (hg_meas := tfc_measurable f n hf_meas),
+        E.integralBounded_comp _ _ cBn (tfc_bdd f n) (hf_meas := continuous_star.measurable.comp (tfc_measurable f n hf_meas)) (hg_meas := tfc_measurable f n hf_meas)]
     exact congr_fun (congr_arg DFunLike.coe
-      (ib_fun_indep E (conj_tfc_mul_eq f hmn) _ _)) x
-  calc @inner ℂ H _ ((E.integralBounded (tfc f m) (tfc_bdd f m)) x) (Tn x)
-      = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm) (Tn x)) := by
-        rw [E.integralBounded_adjoint]
-    _ = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn) (Tn x)) := by
+      (ib_fun_indep E (conj_tfc_mul_eq f hmn) _ _
+        (hf₁_meas := (continuous_star.measurable.comp (tfc_measurable f m hf_meas)).mul
+          (tfc_measurable f n hf_meas))
+        (hf₂_meas := (continuous_star.measurable.comp (tfc_measurable f n hf_meas)).mul
+          (tfc_measurable f n hf_meas)))) x
+  calc @inner ℂ H _ ((E.integralBounded (tfc f m) (tfc_bdd f m) (tfc_measurable f m hf_meas)) x) (Tn x)
+      = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas))) (Tn x)) := by
+        rw [E.integralBounded_adjoint (hf_meas := tfc_measurable f m hf_meas)]
+    _ = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn (hf_meas := continuous_star.measurable.comp (tfc_measurable f n hf_meas))) (Tn x)) := by
         rw [h_key]
     _ = @inner ℂ H _ (Tn x) (Tn x) := by
-        rw [← E.integralBounded_adjoint]
+        rw [← E.integralBounded_adjoint (hf_meas := tfc_measurable f n hf_meas)]
 
 theorem cauchySeq_tfc (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (x : H) (hx : x ∈ (E.integralUnbounded f).domain) :
-    CauchySeq (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) x) := by
-  set T := fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) x
+    (f : ℝ → ℂ) {hf_meas : Measurable f} (x : H) (hx : x ∈ (E.integralUnbounded f hf_meas).domain) :
+    CauchySeq (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) := by
+  set T := fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x
   obtain ⟨M, hM⟩ := hx
   have hT_bdd : ∀ n, ‖T n‖ ≤ M := fun n => hM ⟨n, rfl⟩
   -- Pythagoras from orthogonality
@@ -1231,7 +1256,7 @@ theorem cauchySeq_tfc (E : ProjectionValuedMeasure H)
       ‖T m - T n‖ * ‖T m - T n‖ = ‖T m‖ * ‖T m‖ - ‖T n‖ * ‖T n‖ := by
     intro m n hmn
     have h_ortho : @inner ℂ H _ (T m - T n) (T n) = 0 := by
-      rw [inner_sub_left, inner_tfc_eq E f hmn x, sub_self]
+      rw [inner_sub_left, inner_tfc_eq E f hmn (hf_meas := hf_meas) x, sub_self]
     have := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
       (T m - T n) (T n) h_ortho
     rw [sub_add_cancel] at this; linarith
@@ -1268,10 +1293,11 @@ to `(∫ f dE)(x)` in the norm topology of H. This follows from `cauchySeq_tfc`
 (Cauchy in complete space → convergent) plus the definitional equality
 `integralUnbounded_eq_limUnder`. -/
 theorem tendsto_tfc (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (x : (E.integralUnbounded f).domain) :
+    {hf_meas : Measurable f}
+    (x : (E.integralUnbounded f hf_meas).domain) :
     Filter.Tendsto
-      (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H))
-      Filter.atTop (nhds ((E.integralUnbounded f).toFun x)) := by
+      (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) (x : H))
+      Filter.atTop (nhds ((E.integralUnbounded f hf_meas).toFun x)) := by
   obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete (cauchySeq_tfc E f x x.prop)
   rw [integralUnbounded_eq_limUnder, hL.limUnder_eq]
   exact hL
@@ -1305,15 +1331,12 @@ by linearity of step approximation. Taking limits:
 using integralBounded_one. -/
 private theorem integralBounded_one_plus_z_resolvent (E : ProjectionValuedMeasure H)
     {z : ℂ} (hz : z.im ≠ 0) (x : H) :
-    (E.integralBounded (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz)) x =
-    x + z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz)) x := by
+    (E.integralBounded (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz)
+      ((continuous_const.add (continuous_const.mul (resolventFun_continuous hz))).measurable)) x =
+    x + z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x := by
   -- Step approximations converge to the integralBounded value
   -- Continuity proofs for the involved functions
-  have hc_rz : Continuous (resolventFun z) := by
-    show Continuous (fun t : ℝ => ((t : ℂ) - z)⁻¹)
-    apply Continuous.inv₀ (Complex.continuous_ofReal.sub continuous_const)
-    intro t; simp only [sub_ne_zero]
-    exact ne_of_apply_ne Complex.im (by simp; exact hz.symm)
+  have hc_rz : Continuous (resolventFun z) := resolventFun_continuous hz
   have hc_h : Continuous (fun t => 1 + z * resolventFun z t) :=
     continuous_const.add (continuous_const.mul hc_rz)
   have h_conv := E.integralBounded_tendsto_stepApprox
@@ -1330,8 +1353,8 @@ private theorem integralBounded_one_plus_z_resolvent (E : ProjectionValuedMeasur
   have h_rhs_conv : Filter.Tendsto
       (fun n => (E.stepApprox (fun _ => (1 : ℂ)) n) x + z • (E.stepApprox (resolventFun z) n) x)
       Filter.atTop
-      (nhds ((E.integralBounded (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd) x +
-        z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz)) x)) :=
+      (nhds ((E.integralBounded (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd measurable_const) x +
+        z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x)) :=
     h_one_conv.add (h_rz_conv.const_smul z)
   -- By uniqueness of limits: h_conv shows stepApprox(h,n)(x) → ib(h)(x),
   -- and h_step_eq gives stepApprox(h,n)(x) = stepApprox(1,n)(x) + z·stepApprox(rz,n)(x),
@@ -1340,8 +1363,8 @@ private theorem integralBounded_one_plus_z_resolvent (E : ProjectionValuedMeasur
   have h_rhs_conv' : Filter.Tendsto
       (fun n => (E.stepApprox (fun t => 1 + z * resolventFun z t) n) x)
       Filter.atTop
-      (nhds ((E.integralBounded (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd) x +
-        z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz)) x)) :=
+      (nhds ((E.integralBounded (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd measurable_const) x +
+        z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x)) :=
     h_rhs_conv.congr (fun n => (h_step_eq n).symm)
   have h_unique := tendsto_nhds_unique h_conv h_rhs_conv'
   rw [h_unique, E.integralBounded_one, ContinuousLinearMap.id_apply]
@@ -1528,26 +1551,26 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     (hE : (SpectralMeasure.mk E).Represents T hsa)
     {z : ℂ} (hz : z.im ≠ 0)
     (x : H) (hxT : x ∈ T.domain)
-    (hxE : x ∈ (E.integralUnbounded idℂ).domain) :
-    (E.integralBounded (resolventFun z) (resolventFun_bdd hz))
+    (hxE : x ∈ (E.integralUnbounded idℂ idℂ_measurable).domain) :
+    (E.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz))
       (T.toFun ⟨x, hxT⟩ - z • x) = x := by
   -- Abbreviations
-  set R := E.integralBounded (resolventFun z) (resolventFun_bdd hz)
+  set R := E.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)
   set Tx := T.toFun ⟨x, hxT⟩
   set h_fun : ℝ → ℂ := fun t => 1 + z * resolventFun z t
   -- The truncated integrals converge to Tx (by Represents + tendsto_tfc)
-  have hTx_eq : Tx = (E.integralUnbounded idℂ).toFun ⟨x, hxE⟩ := by
+  have hTx_eq : Tx = (E.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE⟩ := by
     apply @ext_inner_right ℂ; intro y
     exact (hE.2 x hxT hxE y)
   have h_tfc_conv : Filter.Tendsto
-      (fun n => (E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x)
+      (fun n => (E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) (tfc_measurable idℂ n idℂ_measurable)) x)
       Filter.atTop (nhds Tx) := by
     rw [hTx_eq]; exact tendsto_tfc E idℂ ⟨x, hxE⟩
   -- LIMIT 1: R(Tn(x) - z·x) → R(Tx - z·x) by CLM continuity
   -- R is a CLM, so R(v - z·x) = R(v) - z·R(x) (continuous and linear)
   -- Therefore R(Tn(x)) → R(Tx), and R(Tn(x)) - z·R(x) → R(Tx) - z·R(x)
   have h_limit1 : Filter.Tendsto
-      (fun n => R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x) - z • R x)
+      (fun n => R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) (tfc_measurable idℂ n idℂ_measurable)) x) - z • R x)
       Filter.atTop (nhds (R Tx - z • R x)) :=
     ((R.continuous.tendsto _).comp h_tfc_conv).sub tendsto_const_nhds
   -- R(Tx - z·x) = R(Tx) - z·R(x) by CLM linearity
@@ -1557,10 +1580,10 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
   rw [← hR_linear] at h_limit1
   -- LIMIT 2: R(Tn(x)) - z·R(x) → x
   -- Step A: R(Tn(x)) = ib(rz * tfc(id,n))(x) by integralBounded_comp
-  have h_comp : ∀ n, R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x) =
-      (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x := by
+  have h_comp : ∀ n, R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) (tfc_measurable idℂ n idℂ_measurable)) x) =
+      (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x := by
     intro n
-    have hc := E.integralBounded_comp (resolventFun z) (tfc idℂ n) (resolventFun_bdd hz) (tfc_bdd idℂ n)
+    have hc := E.integralBounded_comp (resolventFun z) (tfc idℂ n) (resolventFun_bdd hz) (tfc_bdd idℂ n) (hf_meas := resolventFun_measurable hz) (hg_meas := tfc_measurable idℂ n idℂ_measurable)
     exact congr_fun (congr_arg DFunLike.coe hc) x
   -- Step B: ib(rz * tfc(id,n))(x) → ib(h)(x)
   -- For each N ≤ n, step approximations of product and h agree (stepApprox_product_eq_h).
@@ -1613,11 +1636,7 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
   --   - stepApprox(h, n)(x) → ib(h)(x) (step approx convergence)
   --   - h(n)·P_n(x) → 0 (bounded function × vanishing projection)
   -- FORMALIZE this as:
-  have hc_rz : Continuous (resolventFun z) := by
-    show Continuous (fun t : ℝ => ((t : ℂ) - z)⁻¹)
-    apply Continuous.inv₀ (Complex.continuous_ofReal.sub continuous_const)
-    intro t; simp only [sub_ne_zero]
-    exact ne_of_apply_ne Complex.im (by simp; exact hz.symm)
+  have hc_rz : Continuous (resolventFun z) := resolventFun_continuous hz
   have hc_h : Continuous h_fun :=
     continuous_const.add (continuous_const.mul hc_rz)
   have h_h_conv := E.integralBounded_tendsto_stepApprox h_fun (one_plus_z_resolvent_bdd hz) hc_h x
@@ -1791,14 +1810,14 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
   -- The difference is the tail contribution h(n)·P_n(x) + vanishing terms.
   -- Formalized: ib(rz * tfc n)(x) = stepApprox(h, n)(x) + correction, correction → 0.
   have h_limit2_pre : Filter.Tendsto
-      (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x)
+      (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x)
       Filter.atTop
-      (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz)) x)) := by
+      (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) (hc_h.measurable)) x)) := by
     -- STEP A: For each n, ib(rz * tfc n)(x) = stepApprox(h, n)(x) + h_fun(n) · P_n(x)
     -- by showing stepApprox(rz * tfc n, K)(x) eventually stabilizes (K ≥ n+1) and using
     -- tendsto_nhds_unique with integralBounded_tendsto_stepApprox.
     have h_ib_decomp : ∀ n : ℕ,
-        (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x =
+        (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x =
         (E.stepApprox h_fun n) x +
           h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
       intro n
@@ -1851,7 +1870,7 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       --   (5) stepApprox_product_eq_h gives stepApprox(fn, K) = stepApprox(h, K) for K ≤ n
       --   Alternatively: use scalar-measure representation ⟨x, E(·)x⟩ and Lebesgue DCT.
       have h_ib_decomp_direct :
-          (E.integralBounded fn (resolventFun_mul_tfc_bdd hz n)) x =
+          (E.integralBounded fn (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x =
           (E.stepApprox h_fun n) x +
             h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
         sorry
@@ -1876,7 +1895,7 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
         (fun n => (E.stepApprox h_fun n) x +
           h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x)
         Filter.atTop
-        (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz)) x)) := by
+        (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) (hc_h.measurable)) x)) := by
       have h1 := h_h_conv  -- stepApprox(h, n)(x) → ib(h)(x)
       have h2 := h_proj_vanish  -- h_fun(n) · P_n(x) → 0
       convert h1.add h2 using 1
@@ -1884,22 +1903,23 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     exact h_sum_conv.congr (fun n => (h_ib_decomp n).symm)
   -- ib(h)(x) = x + z·R(x)
   have h_limit2 : Filter.Tendsto
-      (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x -
+      (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x -
         z • R x)
       Filter.atTop (nhds x) := by
     -- x = ib(h)(x) - z·R(x) by integralBounded_one_plus_z_resolvent
     suffices h :
         Filter.Tendsto
           (fun n => (E.integralBounded (resolventFun z * tfc idℂ n)
-            (resolventFun_mul_tfc_bdd hz n)) x - z • R x)
+            (resolventFun_mul_tfc_bdd hz n)
+            ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x - z • R x)
           Filter.atTop
-          (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz)) x - z • R x)) by
+          (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) hc_h.measurable) x - z • R x)) by
       rwa [h_ib_h_eq, show x + z • R x - z • R x = x from by abel] at h
     exact h_limit2_pre.sub tendsto_const_nhds
   -- The two sequences have the same terms: R(Tn(x)) - z·R(x) = ib(prod n)(x) - z·R(x)
   have h_terms_eq : ∀ n,
-      R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x) - z • R x =
-      (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x -
+      R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) (tfc_measurable idℂ n idℂ_measurable)) x) - z • R x =
+      (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x -
         z • R x := by
     intro n; congr 1; exact h_comp n
   -- By uniqueness of limits
@@ -1912,8 +1932,8 @@ private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
     (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
     {z : ℂ} (hz : z.im ≠ 0) :
     ∀ (x y : H),
-      @inner ℂ H _ ((E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) y =
-      @inner ℂ H _ ((E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) y := by
+      @inner ℂ H _ ((E₁.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x) y =
+      @inner ℂ H _ ((E₂.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x) y := by
   -- Strategy: Show both E.ib(resolventFun z) equal the true resolvent R(z) = (T-z)⁻¹.
   -- Since R(z) depends only on T (not on the PVM), both agree.
   --
@@ -1928,8 +1948,8 @@ private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
   -- Step 3: It suffices to show both ib(rz) agree on all x.
   -- By inner product extensionality, this reduces to showing they agree as operators.
   suffices h_op : ∀ (x : H),
-      (E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x =
-      (E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x by
+      (E₁.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x =
+      (E₂.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x by
     intro x y; rw [h_op x]
   intro x
   -- Step 4: Write x = (T-z)w for some w ∈ D(T) (surjectivity).
@@ -1937,11 +1957,11 @@ private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
   -- hw : T.shiftByScalar z w = x, i.e., T.toFun w - z • ↑w = x
   -- Step 5: Both E.ib(rz) are left inverses of (T-z) on D(T).
   -- Get domain membership for ↑w
-  have hwE₁ : (↑w : H) ∈ (E₁.integralUnbounded idℂ).domain := by
-    change (↑w : H) ∈ ((E₁.integralUnbounded idℂ).domain : Set H)
+  have hwE₁ : (↑w : H) ∈ (E₁.integralUnbounded idℂ idℂ_measurable).domain := by
+    change (↑w : H) ∈ ((E₁.integralUnbounded idℂ idℂ_measurable).domain : Set H)
     rw [← hE₁.1]; exact w.prop
-  have hwE₂ : (↑w : H) ∈ (E₂.integralUnbounded idℂ).domain := by
-    change (↑w : H) ∈ ((E₂.integralUnbounded idℂ).domain : Set H)
+  have hwE₂ : (↑w : H) ∈ (E₂.integralUnbounded idℂ idℂ_measurable).domain := by
+    change (↑w : H) ∈ ((E₂.integralUnbounded idℂ idℂ_measurable).domain : Set H)
     rw [← hE₂.1]; exact w.prop
   -- Apply ib_resolvent_left_inverse for each PVM
   have h₁ := ib_resolvent_left_inverse E₁ T hsa hE₁ hz (↑w) w.prop hwE₁
@@ -1988,8 +2008,8 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C)
     (hfc : Continuous f) :
     ∀ (x y : H),
-      @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
-      @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y := by
+      @inner ℂ H _ ((E₁.integralBounded f hf₁ hfc.measurable) x) y =
+      @inner ℂ H _ ((E₂.integralBounded f hf₂ hfc.measurable) x) y := by
   -- Step 1: Reduce to showing all projections agree.
   -- By integralBounded_inner_eq_of_stepApprox_eq, it suffices to show
   -- step approximations agree at every level.
@@ -2080,8 +2100,8 @@ private theorem scalarMeasure_eq_of_bounded_integrals_agree
     (E₁ E₂ : ProjectionValuedMeasure H)
     (h_agree : ∀ (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
       (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (x y : H),
-      @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
-      @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y) :
+      @inner ℂ H _ ((E₁.integralBounded f hf₁ hfc.measurable) x) y =
+      @inner ℂ H _ ((E₂.integralBounded f hf₂ hfc.measurable) x) y) :
     ∀ (x : H) (S : Set ℝ),
       @inner ℂ H _ x ((E₁.proj S).toClm x) =
       @inner ℂ H _ x ((E₂.proj S).toClm x) := by
@@ -2217,8 +2237,8 @@ measurable function f : ℝ → ℂ, define f(T) = ∫ f(λ) dE(λ).
 - If f is unbounded, f(T) is an unbounded operator with domain
   D(f(T)) = {x | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}. -/
 def borelFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) (f : ℝ → ℂ) : UnboundedOperator H :=
-  E.pvm.integralUnbounded f
+    (E : SpectralMeasure T hsa) (f : ℝ → ℂ) (hf_meas : Measurable f) : UnboundedOperator H :=
+  E.pvm.integralUnbounded f hf_meas
 
 
 /-- For two PVMs both representing T, the norm of E₁'s truncated identity
@@ -2242,12 +2262,12 @@ private theorem norm_tfc_idℂ_eq_of_represents (T : UnboundedOperator H)
     (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
     (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
     (x : H) (hxT : x ∈ T.domain)
-    (hxE₁ : x ∈ (E₁.integralUnbounded idℂ).domain)
-    (hxE₂ : x ∈ (E₂.integralUnbounded idℂ).domain) :
+    (hxE₁ : x ∈ (E₁.integralUnbounded idℂ idℂ_measurable).domain)
+    (hxE₂ : x ∈ (E₂.integralUnbounded idℂ idℂ_measurable).domain) :
     Filter.Tendsto
-      (fun n => ‖(E₁.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x‖)
+      (fun n => ‖(E₁.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) (tfc_measurable idℂ n idℂ_measurable)) x‖)
       Filter.atTop
-      (nhds ‖(E₂.integralUnbounded idℂ).toFun ⟨x, hxE₂⟩‖) := by
+      (nhds ‖(E₂.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE₂⟩‖) := by
   -- Both truncated sequences converge to the same limit
   -- (by integralUnbounded_idℂ_eq_of_represents)
   have h_lim := integralUnbounded_idℂ_eq_of_represents T hsa E₁ E₂ hE₁ hE₂ x hxT hxE₁ hxE₂
@@ -2270,6 +2290,15 @@ private def prodInd (f g : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
 private theorem prodInd_bdd (f g : ℝ → ℂ) (n : ℕ) :
     ∃ (C : ℝ), ∀ (t : ℝ), ‖prodInd f g n t‖ ≤ C := by
   exact ⟨1, fun t => by unfold prodInd; split_ifs <;> simp⟩
+
+/-- The product indicator is measurable when f and g are measurable. -/
+private theorem prodInd_measurable (f g : ℝ → ℂ) (n : ℕ) (hf : Measurable f) (hg : Measurable g) :
+    Measurable (prodInd f g n) := by
+  show Measurable (fun t => if ‖f t‖ ≤ (n : ℝ) ∧ ‖g t‖ ≤ (n : ℝ) then (1 : ℂ) else 0)
+  exact Measurable.ite
+    ((measurableSet_preimage (Measurable.norm hf) measurableSet_Iic).inter
+     (measurableSet_preimage (Measurable.norm hg) measurableSet_Iic))
+    measurable_const measurable_const
 
 /-- Factorization: tfc f n * tfc g n = prodInd f g n * tfc (f*g) (n*n).
 When |f(t)| ≤ n and |g(t)| ≤ n: both sides equal f(t)*g(t).
@@ -2298,8 +2327,8 @@ private theorem product_tfc_factorization (f g : ℝ → ℂ) (n : ℕ) :
 Derived from step approximation convergence and norm_stepApprox_le. -/
 theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
-    (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) (x : H) :
-    ‖(E.integralBounded f hf_bdd) x‖ ≤ C * ‖x‖ := by
+    (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) {hf_meas : Measurable f} (x : H) :
+    ‖(E.integralBounded f hf_bdd hf_meas) x‖ ≤ C * ‖x‖ := by
   -- Strategy: Show integralBounded x equals pvmIntegralMap x (as vectors),
   -- then apply norm_pvmIntegralMap_le with our explicit C bound.
   --
@@ -2329,7 +2358,7 @@ theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
       (fun n => (E.stepApprox f n) y) Filter.atTop (nhds l) := by
     sorry -- TRANSITIVE: same root as integralBounded def sorry (Measurable f)
   -- Step 1: integralBounded = pvmIntegralOp (by integralBounded_eq_pvmIntegralOp)
-  rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd hconv]
+  rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd (hf_meas := hf_meas) hconv]
   -- Step 2: pvmIntegralOp x = pvmIntegralMap x (by mkContinuous_apply)
   simp only [ProjectionValuedMeasure.pvmIntegralOp, LinearMap.mkContinuous_apply]
   -- Step 3: pvmIntegralMap.toFun is independent of the bound constant
@@ -2387,32 +2416,38 @@ private theorem stepApprox_prodInd_eventually_eq
   exact point_eq j hj n (le_trans (Finset.le_sup hj) hn)
 
 private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
-    (x : H) (hx : x ∈ (E.integralUnbounded (f * g)).domain) :
+    {hf_meas : Measurable f} {hg_meas : Measurable g}
+    (x : H) (hx : x ∈ (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).domain) :
     Filter.Tendsto
       (fun n => (E.integralBounded (tfc f n * tfc g n)
-        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))) x)
-      Filter.atTop (nhds ((E.integralUnbounded (f * g)).toFun ⟨x, hx⟩)) := by
+        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
+        ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x)
+      Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩)) := by
   -- Target limit
-  set L := (E.integralUnbounded (f * g)).toFun ⟨x, hx⟩
+  set L := (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩
   -- Standard truncation converges
   have h_std := tendsto_tfc E (f * g) ⟨x, hx⟩
   -- Step 1: Factor P_n = (∫ chi_n dE)((∫ tfc(f*g)(n*n) dE)(x))
   -- where chi_n = prodInd f g n
   have h_factor : ∀ n,
       (E.integralBounded (tfc f n * tfc g n)
-        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))) x =
-      (E.integralBounded (prodInd f g n) (prodInd_bdd f g n))
-        ((E.integralBounded (tfc (f * g) (n * n)) (tfc_bdd (f * g) (n * n))) x) := by
+        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
+        ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x =
+      (E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas))
+        ((E.integralBounded (tfc (f * g) (n * n)) (tfc_bdd (f * g) (n * n)) (tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas))) x) := by
     intro n
     -- By integralBounded_comp: (∫ chi dE) ∘ (∫ h dE) = ∫ (chi * h) dE
     have h_comp := E.integralBounded_comp (prodInd f g n)
       (tfc (f * g) (n * n)) (prodInd_bdd f g n) (tfc_bdd (f * g) (n * n))
+      (hf_meas := prodInd_measurable f g n hf_meas hg_meas) (hg_meas := tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas))
     -- tfc f n * tfc g n = prodInd * tfc(f*g)(n*n) (factorization)
     have h_eq := product_tfc_factorization f g n
     -- The integralBounded values agree (by ib_fun_indep on the function equality)
     have h_ib := ib_fun_indep E h_eq
       (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
       (ProjectionValuedMeasure.mul_bdd (prodInd_bdd f g n) (tfc_bdd (f * g) (n * n)))
+      (hf₁_meas := (tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))
+      (hf₂_meas := (prodInd_measurable f g n hf_meas hg_meas).mul (tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas)))
     rw [h_ib]
     exact (congr_fun (congr_arg DFunLike.coe h_comp) x).symm
   -- Step 2: (∫ tfc(f*g)(n*n) dE)(x) → L (subsequence of standard convergence)
@@ -2421,7 +2456,8 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
     Filter.Tendsto.atTop_mul_atTop Filter.tendsto_id Filter.tendsto_id
   have h_sub : Filter.Tendsto
       (fun n => (E.integralBounded (tfc (f * g) (n * n))
-        (tfc_bdd (f * g) (n * n))) x)
+        (tfc_bdd (f * g) (n * n))
+        (tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas))) x)
       Filter.atTop (nhds L) := by
     exact h_std.comp h_sq_tend
   -- Step 3: (∫ prodInd dE)(y) → y for all y (chi_n → 1 at integer points)
@@ -2523,7 +2559,7 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
   -/
   -- Show ‖F_n(L) - L‖ < ε/2 for n ≥ N_chi
   have h_Fn_close : ∀ n ≥ N_chi,
-      dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L) L < ε / 2 := by
+      dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)) L) L < ε / 2 := by
     intro n hn
     -- F_n(L) is the limit of stepApprox(chi_n, k)(L) as k → ∞
     -- prodInd f g n is an indicator function (0 or 1) and generally not continuous,
@@ -2539,7 +2575,7 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
     -- Bound: dist(F_n(L), L) ≤ dist(F_n(L), stepApprox(chi_n, K₀)(L))
     --                          + dist(stepApprox(1, K₀)(L), L)
     -- First bound: F_n(L) close to stepApprox(chi_n, K₀)(L) via uniform Cauchy
-    have h_approx_bound : dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L)
+    have h_approx_bound : dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)) L)
         ((E.stepApprox (prodInd f g n) K₀) L) ≤ ε / 4 := by
       apply le_of_tendsto
         (Filter.Tendsto.dist h_chi_conv tendsto_const_nhds)
@@ -2551,8 +2587,8 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
         (le_max_right K_conv K_chi)
     -- Use step equality: stepApprox(chi_n, K₀) = stepApprox(1, K₀)
     rw [h_step_eq] at h_approx_bound
-    calc dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L) L
-        ≤ dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L)
+    calc dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)) L) L
+        ≤ dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)) L)
             ((E.stepApprox (fun _ => (1 : ℂ)) K₀) L) +
           dist ((E.stepApprox (fun _ => (1 : ℂ)) K₀) L) L := dist_triangle _ _ _
       _ < ε / 4 + ε / 4 := by
@@ -2565,8 +2601,8 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
   rw [dist_eq_norm]
   -- P_n = F_n(a_n) where a_n = (∫ tfc(f*g)(n*n) dE)(x)
   rw [h_factor n]
-  set F_n := E.integralBounded (prodInd f g n) (prodInd_bdd f g n)
-  set a_n := (E.integralBounded (tfc (f * g) (n * n)) (tfc_bdd (f * g) (n * n))) x
+  set F_n := E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)
+  set a_n := (E.integralBounded (tfc (f * g) (n * n)) (tfc_bdd (f * g) (n * n)) (tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas))) x
   -- ‖F_n(a_n) - L‖ ≤ ‖F_n(a_n) - F_n(L)‖ + ‖F_n(L) - L‖
   -- Step A: triangle inequality
   have h_tri : ‖F_n a_n - L‖ ≤ ‖F_n a_n - F_n L‖ + ‖F_n L - L‖ := by
@@ -2604,8 +2640,8 @@ the adjoint identity and convergence of both y_n and w_n. -/
 -- infrastructure that does not yet exist. Not useful in its current form. -/
 theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (hrep : E.Represents T hsa)
-    (f g : ℝ → ℂ) :
-    (borelFunctionalCalculus T hsa E (f * g)).toFun = sorry := by
+    (f g : ℝ → ℂ) (hf_meas : Measurable f) (hg_meas : Measurable g) :
+    (borelFunctionalCalculus T hsa E (f * g) (hf_meas.mul hg_meas)).toFun = sorry := by
   sorry
 
 /-- Evaluate a real polynomial p ∈ ℝ[X] as a complex-valued function ℝ → ℂ.
@@ -2641,14 +2677,14 @@ theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfA
     -- ∫ t dE(t) and T agree on their common domain.
     ∀ (x : H)
       (hx_T : x ∈ T.domain)
-      (hx_FC : x ∈ (borelFunctionalCalculus T hsa E idℂ).domain)
+      (hx_FC : x ∈ (borelFunctionalCalculus T hsa E idℂ idℂ_measurable).domain)
       (y : H),
       @inner ℂ H _
-        ((borelFunctionalCalculus T hsa E idℂ).toFun ⟨x, hx_FC⟩) y =
+        ((borelFunctionalCalculus T hsa E idℂ idℂ_measurable).toFun ⟨x, hx_FC⟩) y =
       @inner ℂ H _ (T.toFun ⟨x, hx_T⟩) y := by
   intro x hx_T hx_FC y
-  -- hE.2 gives: inner (T.toFun ⟨x, hxT⟩) y = inner ((E.pvm.integralUnbounded idℂ).toFun ⟨x, hxE⟩) y
-  -- borelFunctionalCalculus T hsa E idℂ is definitionally E.pvm.integralUnbounded idℂ
+  -- hE.2 gives: inner (T.toFun ⟨x, hxT⟩) y = inner ((E.pvm.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE⟩) y
+  -- borelFunctionalCalculus T hsa E idℂ idℂ_measurable is definitionally E.pvm.integralUnbounded idℂ idℂ_measurable
   exact (hE.2 x hx_T hx_FC y).symm
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx

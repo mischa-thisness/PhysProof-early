@@ -245,6 +245,18 @@ Fills all 12 required journal sections. Not as rich as human-written journals, b
 | `target-knowledge.py` | Per-target knowledge bundles | `make knowledge` |
 | `backfill-sorry-from-journals.py` | Populate attempt_history from journals | `make backfill` |
 
+### Innovation tooling (session 192+, wired into session lifecycle)
+
+| Script | Purpose | Runs at | Makefile target |
+|--------|---------|---------|----------------|
+| `triage-statements.py` | 6-dim sorry triage: vacuity, circularity, contagion, fatigue, false patterns, types | `make session` Step 5d, `make end` Phase A | `make triage` |
+| `extract-sketches.py` | Detect near-complete partial proofs (implicit sketch progress) | `make session` Step 5e, `make end` Phase A | `make sketches` |
+| `contagion-priority.py` | Contagion-aware target ranking (frontier boost, poison penalty, sketch bonus) | `make session` Step 5f, `make end` Phase A | `make priority` |
+| `proof-obligations.py` | Unified obligation extraction across 6 data stores | (manual) | `make obligations TARGET=X` |
+| `axiom-debt.py` | Track Mathlib axiom debt (principled axioms vs sorry'd defs) | `make end` Phase A | `make axiom-debt` |
+| `parallel-prove.sh` | Multi-strategy parallel proof search (3 agents, first-wins) | (manual) | `make prove TARGET=X` |
+| `watch-build.sh` | File watcher + incremental build + heartbeat monitoring | (manual) | `make watch F=Module` |
+
 ### Intelligence scripts (wired into session lifecycle automatically)
 
 | Script | Purpose | Runs at | Makefile target |
@@ -361,6 +373,10 @@ Lean source files contain three types of structured metadata:
 | `.references-db` | **Ephemeral** | `make session` (scan-references.py) |
 | `.narratives-db` | **Ephemeral** | `make regenerate` (generate-narratives.py) |
 | `.session-scan-stamp` | **Ephemeral** | `make session` (dedup for `make end`) |
+| `.triage-report.json` | **Ephemeral** | `make session` / `make end` (triage-statements.py) |
+| `.sketch-db.json` | **Ephemeral** | `make session` / `make end` (extract-sketches.py) |
+| `.priority-ranking.json` | **Ephemeral** | `make session` / `make end` (contagion-priority.py) |
+| `.contagion-heatmap.json` | **Ephemeral** | `make end` (contagion-priority.py --heatmap) |
 
 Ephemeral databases are gitignored and regenerated from source on each session.
 

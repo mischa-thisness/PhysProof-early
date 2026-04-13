@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T10:09:18.981943",
+  "generated": "2026-04-13T11:44:38.902437",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10673,6 +10673,56 @@
       "type": "strategy",
       "context": "SESSION_192",
       "description": "next target search: transferMatrix factored (sorry narrowed). Looking for targets where the sorry-db might underrate tractability. Checking recently-proved infrastructure that unblocks downstream sorrys."
+    },
+    {
+      "type": "strategy",
+      "context": "integralBounded",
+      "description": "approach: Add Measurable f parameter to integralBounded, propagate to all 20 call sites. Continuous functions are measurable, so all sites can be fixed. This removes the root contagion source poisoning 20 downstream declarations."
+    },
+    {
+      "type": "discovery",
+      "context": "integralBounded",
+      "description": "integralBounded sorry is architectural debt not missing proof: just needs Measurable f parameter added + propagated to 20 call sites. All sites use continuous (hence measurable) functions. This eliminates root contagion poisoning 20 downstream."
+    },
+    {
+      "type": "strategy",
+      "context": "innovation-tooling",
+      "description": "Building 5 new tools in parallel with integralBounded fix: triage-statements.py, extract-sketches.py, contagion-priority.py, parallel-prove.sh, watch-build.sh. Each gets a Makefile target."
+    },
+    {
+      "type": "strategy",
+      "context": "cascade-proofs",
+      "description": "Attacking near-complete proof sketches: ib_resolvent_left_inverse (99%, 72/73 steps), tendsto_product_tfc (98%, 41/42), stepApprox_convergence (96%, 26/27). These are the cheapest proofs remaining."
+    },
+    {
+      "type": "discovery",
+      "context": "smearedWightmanFunction",
+      "description": "smearedWightmanFunction is NOT sorry'd \u2014 contagion DB false positive! The def at WightmanAxioms.lean:796 has a real construction: vac -> applyFieldOps ops vac -> inner. Contagion propagates from WightmanTheory fields upstream, not this function. wightmanFunction (distributional kernel) IS sorry'd \u2014 "
+    },
+    {
+      "type": "pattern",
+      "context": "data-flow",
+      "description": "New data flow: .sorry-db -> triage-statements.py -> .triage-report.json -> contagion-priority.py -> .priority-ranking.json -> proof-obligations.py -> unified view. Plus: .sorry-db -> extract-sketches.py -> .sketch-db.json -> contagion-priority.py (sketch bonus). Six cross-referencing DBs now form a "
+    },
+    {
+      "type": "discovery",
+      "context": "measurability-pattern",
+      "description": "Found the PATTERN: the same sorry (Measurable f) appears at 7+ call sites in PVMIntegration.lean. Lines 645, 3061, and others all have '(by sorry)' filling Measurable hypotheses. The integralBounded refactor (add Measurable f parameter) is confirmed as THE highest-leverage single change \u2014 it elimina"
+    },
+    {
+      "type": "discovery",
+      "context": "false-statements",
+      "description": "Enhanced triage now detects 7 LIKELY_FALSE statements among 101 open sorrys. These are sorrys that should NEVER be attempted \u2014 they include pushforward_integralBounded_eq (false: integer grid collapse), isNonGaussian_implies_isNontrivial (counterexample: 1D Hilbert space). 7% of remaining sorrys are"
+    },
+    {
+      "type": "discovery",
+      "context": "tendsto_product_tfc",
+      "description": "AGENT DISCOVERY: tendsto_product_tfc contains a FALSE sub-statement (h_uniform_cauchy at line 2499). Counterexample: h(t) = 1 if floor(4t) even, -1 otherwise. stepApprox(h,1)L - stepApprox(h,2)L has norm sqrt(2), not small. Root cause: universal quantification over ALL bounded h, but only needed for"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral-propagation",
+      "description": "Launched agent to fix 103 mechanical errors in SpectralTheorem.lean \u2014 all are adding Measurable f arguments to integralBounded calls. Pattern: hfc.measurable for continuous, measurable_const for constants, truncFun_measurable for truncated. When complete, integralBounded contagion chain drops from 3"
     }
   ],
   "effectiveness": [
@@ -14156,7 +14206,7 @@
     "journal_insights": 1198,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 7,
+    "activity_events": 17,
     "effectiveness_scored": 231
   },
   "by_module": {

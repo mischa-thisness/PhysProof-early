@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#04060e"/>
+      <stop offset="50%" stop-color="#080c1a"/>
+      <stop offset="100%" stop-color="#06081a"/>
+    </linearGradient>
+    <linearGradient id="thermoGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#2244aa" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#cc8833" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ee4422" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="contextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22aa44"/>
+      <stop offset="60%" stop-color="#aaaa22"/>
+      <stop offset="100%" stop-color="#cc3322"/>
+    </linearGradient>
+    <linearGradient id="horizonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#892db7" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#892db7" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d382fb" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#b94bf0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#b94bf0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heartbeat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b94bf0" stop-opacity="0.06"/>
+      <stop offset="70%" stop-color="#b94bf0" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#b94bf0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur3"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="blur5"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="blur8"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="glow3"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow5"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow8"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes breathe { 0%,100% { opacity:1 } 50% { opacity:0.6 } }
+      @keyframes starPulse { 0%,100% { r:2; opacity:0.95 } 50% { r:3.5; opacity:0.6 } }
+      @keyframes heartPulse { 0%,100% { r: 60; opacity: 0.04 } 50% { r: 70; opacity: 0.08 } }
+      @keyframes waveFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-1px) } }
+      @keyframes textGlow { 0%,100% { opacity:0.5 } 50% { opacity:0.3 } }
+      @keyframes ringBreathe { 0%,100% { stroke-opacity:0.2 } 50% { stroke-opacity:0.35 } }
+      @keyframes gaugeShine { 0%,100% { opacity:0.7 } 50% { opacity:0.9 } }
+      @keyframes tokenFall {
+        0% { transform: translateY(-20px); opacity: 0; }
+        10% { opacity: 0.7; }
+        90% { opacity: 0.4; }
+        100% { transform: translateY(320px); opacity: 0; }
+      }
+      @keyframes waveformDraw {
+        0% { stroke-dashoffset: 600; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes slugCrawl {
+        0%,100% { transform: translateX(0px); }
+        50% { transform: translateX(3px); }
+      }
+      @keyframes slugGlow {
+        0%,100% { opacity: 0.5; }
+        50% { opacity: 0.7; }
+      }
+      @keyframes slugTrail {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -12; }
+      }
+      .svg-popup { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+      .svg-popup.show { opacity: 1; pointer-events: auto; }
+      .svg-popup-btn { cursor: pointer; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <!-- Session Heartbeat -->
+  <circle cx="510" cy="150" r="50" fill="url(#heartbeat)"
+          style="animation: heartPulse 4s ease-in-out infinite"/>
+
+  <!-- Energy Gauge -->
+  <text x="10" y="28" font-family="monospace" font-size="14"
+        fill="#b94bf0" opacity="0.7" font-weight="600">ENERGY</text>
+  <rect x="10" y="30" width="130" height="8" rx="2"
+        fill="#0e1028" stroke="#892db7" stroke-width="0.5" opacity="0.5"/>
+  <rect x="10" y="30" width="2" height="8" rx="2"
+        fill="url(#thermoGrad)" opacity="0.85"
+        style="animation: gaugeShine 6.0s ease-in-out infinite"/>
+  <text x="150" y="36" font-family="monospace" font-size="14"
+        fill="#ed5ed5" opacity="0.85">0 kJ</text>
+  <text x="10" y="54" font-family="monospace" font-size="14"
+        fill="#ed5ed5" opacity="0.5">10^0 &#215; Landauer</text>
+
+  <!-- Context Window Gauge -->
+  <text x="10" y="70" font-family="monospace" font-size="14"
+        fill="#b94bf0" opacity="0.7" font-weight="600">CONTEXT</text>
+  <rect x="10" y="72" width="130" height="8" rx="2"
+        fill="#0e1028" stroke="#892db7" stroke-width="0.4" opacity="0.5"/>
+  <rect x="10" y="72" width="45" height="8" rx="2"
+        fill="url(#contextGrad)" opacity="0.6"
+        style="animation: gaugeShine 4s ease-in-out infinite"/>
+  <text x="150" y="78" font-family="monospace" font-size="14"
+        fill="#892db7" opacity="0.6">~35% of 1M</text>
+
+  <!-- Proof Depth Waveform -->
+  <text x="10" y="99" font-family="monospace" font-size="14"
+        fill="#b94bf0" opacity="0.5" font-weight="600">SESSION ARC</text>
+  <line x1="10" y1="108" x2="180" y2="108" stroke="#892db7" stroke-width="0.5" opacity="0.2" stroke-dasharray="3 3"/>
+  <circle cx="16" cy="102" r="1" fill="#d382fb" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="25" cy="105" r="0.7" fill="#892db7" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="30" cy="102" r="1" fill="#d382fb" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="36" cy="102" r="1" fill="#d382fb" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="41" cy="105" r="0.7" fill="#892db7" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="47" cy="102" r="1" fill="#d382fb" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="52" cy="102" r="1" fill="#d382fb" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="56" cy="102" r="1" fill="#d382fb" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="65" cy="102" r="1" fill="#d382fb" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="114" cy="104" r="0.7" fill="#44ffaa" opacity="0.7" filter="url(#glow3)"/>
+  <circle cx="161" cy="102" r="1" fill="#d382fb" opacity="0.7" filter="url(#glow3)"/>
+  <polyline points="10,108 16,102 25,105 30,102 36,102 41,105 47,102 52,102 56,102 65,102 114,104 161,102 180,108" fill="none" stroke="#b94bf0" stroke-width="1.5" opacity="0.5" stroke-dasharray="600" style="animation: waveformDraw 3s ease-out forwards"/>
+
+  <!-- Phase Topology Ring -->
+  <path d="M 510.0,58.0 A 92,92 0 0 1 577.8,87.8" fill="none" stroke="#FF4444" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+  <text x="551" y="57" text-anchor="middle" font-family="monospace" font-size="14" fill="#FF4444" opacity="0.6" font-weight="600">ANA</text>
+  <path d="M 581.9,92.6 A 92,92 0 0 1 600.9,164.2" fill="none" stroke="#FF8822" stroke-width="1" opacity="0.15" stroke-linecap="round"/>
+  <text x="609" y="124" text-anchor="middle" font-family="monospace" font-size="14" fill="#FF8822" opacity="0.3" font-weight="400">GEO</text>
+  <path d="M 599.7,170.5 A 92,92 0 0 1 555.6,229.9" fill="none" stroke="#FFCC00" stroke-width="1" opacity="0.15" stroke-linecap="round"/>
+  <text x="592" y="211" text-anchor="middle" font-family="monospace" font-size="14" fill="#FFCC00" opacity="0.3" font-weight="400">QFT</text>
+  <path d="M 549.9,232.9 A 92,92 0 0 1 476.0,235.5" fill="none" stroke="#22DD77" stroke-width="1" opacity="0.15" stroke-linecap="round"/>
+  <text x="514" y="252" text-anchor="middle" font-family="monospace" font-size="14" fill="#22DD77" opacity="0.3" font-weight="400">CMP</text>
+  <path d="M 470.1,232.9 A 92,92 0 0 1 422.0,176.7" fill="none" stroke="#22BBBB" stroke-width="1" opacity="0.15" stroke-linecap="round"/>
+  <text x="433" y="216" text-anchor="middle" font-family="monospace" font-size="14" fill="#22BBBB" opacity="0.3" font-weight="400">INF</text>
+  <path d="M 420.3,170.5 A 92,92 0 0 1 434.2,97.8" fill="none" stroke="#FF5599" stroke-width="1" opacity="0.15" stroke-linecap="round"/>
+  <text x="410" y="131" text-anchor="middle" font-family="monospace" font-size="14" fill="#FF5599" opacity="0.3" font-weight="400">PRE</text>
+  <path d="M 438.1,92.6 A 92,92 0 0 1 503.6,58.2" fill="none" stroke="#AA55FF" stroke-width="1" opacity="0.15" stroke-linecap="round"/>
+  <text x="463" y="60" text-anchor="middle" font-family="monospace" font-size="14" fill="#AA55FF" opacity="0.3" font-weight="400">TGT</text>
+
+  <!-- Completion Ring: 1% -->
+  <path d="M 510.0,75.0 A 75,75 0 0 1 513.7,75.1" fill="none" stroke="#FF4444" stroke-width="2"
+        opacity="0.5" stroke-linecap="round"/>
+  <text x="514" y="67" text-anchor="middle" font-family="monospace" font-size="14" fill="#FF4444" opacity="0.6" font-weight="600">1%</text>
+
+  <!-- Empty constellation (no proofs this session) -->
+  <text x="510" y="150" text-anchor="middle" font-family="serif" font-size="18"
+        fill="#892db7" opacity="0.4" font-style="italic">no stars born this session</text>
+
+  <!-- Token Stream -->
+  <text x="865" y="32" text-anchor="end" font-family="monospace" font-size="11" fill="#892db7" opacity="0.5">TOKEN STREAM</text>
+  <text x="838" y="0" font-family="monospace" font-size="12" fill="#b94bf0" opacity="0" style="animation: tokenFall 10.5s linear 8.1s infinite">∀</text>
+  <text x="793" y="0" font-family="monospace" font-size="12" fill="#b94bf0" opacity="0" style="animation: tokenFall 13.7s linear 4.4s infinite">∃</text>
+  <text x="787" y="0" font-family="monospace" font-size="14" fill="#b94bf0" opacity="0" style="animation: tokenFall 12.9s linear 8.2s infinite">→</text>
+  <text x="799" y="0" font-family="monospace" font-size="12" fill="#b94bf0" opacity="0" style="animation: tokenFall 12.7s linear 8.5s infinite">←</text>
+  <text x="834" y="0" font-family="monospace" font-size="14" fill="#b94bf0" opacity="0" style="animation: tokenFall 13.7s linear 1.0s infinite">ℝ</text>
+  <text x="804" y="0" font-family="monospace" font-size="14" fill="#b94bf0" opacity="0" style="animation: tokenFall 11.9s linear 11.4s infinite">ℂ</text>
+  <text x="834" y="0" font-family="monospace" font-size="11" fill="#b94bf0" opacity="0" style="animation: tokenFall 11.7s linear 6.8s infinite">λ</text>
+  <text x="837" y="0" font-family="monospace" font-size="15" fill="#b94bf0" opacity="0" style="animation: tokenFall 8.0s linear 11.6s infinite">σ</text>
+  <text x="777" y="0" font-family="monospace" font-size="13" fill="#b94bf0" opacity="0" style="animation: tokenFall 7.5s linear 10.3s infinite">∫</text>
+
+  <!-- Session Activity Wave (amplitude = domain activity, frequency = proof intensity) -->
+  <text x="10" y="268" text-anchor="start"
+        font-family="monospace" font-size="14" fill="#b94bf0" opacity="0.6" font-weight="600">ACTIVITY</text>
+  <polyline points="10,268.4 13,268.3 16,268.3 19,268.2 22,268.1 25,268.0 28,268.0 31,267.9 34,267.8 37,267.7 40,267.7 43,267.6 46,267.6 49,267.5 52,267.5 55,267.4 58,267.4 61,267.3 64,267.3 67,269.5 70,269.5 73,269.5 76,269.5 79,269.5 82,269.5 85,269.5 88,269.5 91,269.5 94,269.5 97,269.5 100,269.5 103,269.5 106,269.5 109,269.5 112,269.5 115,269.5 118,269.5 121,269.6 124,269.6 127,269.6 130,269.6 133,269.6 136,269.6 139,269.7 142,269.7 145,269.7 148,269.7 151,269.7 154,269.8 157,269.8 160,269.8 163,269.8 166,269.8 169,269.9 172,269.9 175,269.9 178,269.9 181,269.9 184,270.0 187,270.0 190,270.0 193,270.0 196,270.0 199,270.1 202,270.1 205,270.1 208,270.1 211,270.1 214,270.1 217,270.1 220,270.2 223,270.2 226,270.2 229,270.2 232,270.2 235,270.2 238,270.2 241,270.2 244,270.2 247,270.2 250,270.2 253,270.2 256,270.2 259,270.2 262,270.2 265,270.2 268,270.2 271,270.2 274,270.2 277,270.2 280,270.2 283,270.2 286,270.1 289,270.1 292,270.1 295,270.1 298,270.1 301,270.1 304,270.1 307,270.1 310,270.0 313,270.0 316,270.0 319,270.0 322,270.0 325,270.0 328,270.0 331,269.9 334,269.9 337,269.9 340,269.9 343,269.9 346,269.9 349,269.9 352,269.9 355,269.8 358,269.8 361,269.8 364,269.8 367,269.8 370,269.8 373,269.8 376,269.8 379,269.8 382,269.8 385,269.8 388,269.8 391,269.8 394,269.8 397,269.8" fill="none"
+            stroke="#b94bf0" stroke-width="1.5" opacity="0.35"
+            style="animation: waveFloat 6s ease-in-out infinite"/>
+  <polyline points="10,266.4 13,263.9 16,266.2 19,266.3 22,263.7 25,266.1 28,267.7 31,265.4 34,267.2 37,269.7 40,267.4 43,267.8 46,270.5 49,268.1 52,266.9 55,269.3 58,267.3 61,264.9 64,267.2 67,266.3 70,263.6 73,265.9 76,266.7 79,264.2 82,266.3 85,268.4 88,266.2 91,267.4 94,270.1 97,267.9 100,267.6 103,270.2 106,268.1 109,266.2 112,268.5 115,267.0 118,264.3 121,266.5 124,266.4 127,263.6 130,265.7 133,267.2 136,264.8 139,266.5 142,269.1 145,267.0 148,267.5 151,270.4 154,268.3 157,267.2 160,269.8 163,268.0 166,265.5 169,267.7 172,266.8 175,263.9 178,265.9 181,266.6 184,263.8 187,265.7 190,267.8 193,265.6 196,266.7 199,269.7 202,267.7 205,267.5 208,270.4 211,268.5 214,266.7 217,269.1 220,267.8 223,264.9 226,266.9 229,266.7 232,263.7 235,265.5 238,266.9 241,264.3 244,265.8 247,268.5 250,266.4 253,267.0 256,270.1 259,268.3 262,267.3 265,270.1 268,268.5 271,266.1 274,268.3 277,267.5 280,264.4 283,266.1 286,266.7 289,263.7 292,265.3 295,267.3 298,265.0 301,266.0 304,269.1 307,267.3 310,267.1 313,270.2 316,268.7 319,267.0 322,269.6 325,268.4 328,265.5 331,267.4 334,267.2 337,264.0 340,265.5 343,266.8 346,264.0 349,265.2 352,267.9 355,265.8 358,266.3 361,269.6 364,268.0 367,267.2 370,270.2 373,268.9 376,266.6 379,268.9 382,268.2 385,265.0 388,266.6 391,267.0 394,263.9 397,265.1" fill="none" stroke="#d382fb" stroke-width="0.7" opacity="0.15" style="animation: waveFloat 10s ease-in-out infinite; animation-delay: -4s"/>
+  <line x1="37" y1="274" x2="37" y2="277" stroke="#FF4444" stroke-width="0.7" opacity="0.5"/>
+
+  <!-- Session info -->
+  <text x="10" y="16" font-family="monospace" font-size="14" fill="#44ff88" opacity="0.45">
+    SESSION 091 &#183; parallel &#183; 1 agent &#183; 0 proved &#183; 126 open
+  </text>
+
+  <!-- Copperslug -->
+  <g transform="translate(95, 145)">
+  <g transform="scale(16)" style="animation: slugCrawl 8s ease-in-out infinite">
+    <!-- Slime trail -->
+    <line x1="-4" y1="5.5" x2="-1" y2="5.5" stroke="#cc8844" stroke-width="0.8" opacity="0.4"
+          stroke-dasharray="2 2" style="animation: slugTrail 3s linear infinite"/>
+    <!-- Body -->
+    <ellipse cx="3" cy="4.5" rx="5" ry="2.2" fill="#3d5577" opacity="0.85"/>
+    <!-- Shell (spiral) -->
+    <circle cx="1" cy="2" r="3.8" fill="#1a1a2e" stroke="#cc8844" stroke-width="1.2" opacity="0.9"
+            style="animation: slugGlow 4s ease-in-out infinite"/>
+    <path d="M 1,2 C 2.5,0.5 3.5,1.5 2.5,2.5 C 1.5,3.5 0,3 0.5,2 C 1,1 2,1.5 1.5,2.2"
+          fill="none" stroke="#cc8844" stroke-width="0.8" opacity="0.7"/>
+    <!-- Eye stalks -->
+    <line x1="6" y1="3.5" x2="8.5" y2="1" stroke="#4d6688" stroke-width="0.6" opacity="0.8"/>
+    <line x1="6.5" y1="3" x2="9.5" y2="1.5" stroke="#4d6688" stroke-width="0.6" opacity="0.8"/>
+    <!-- Eyes (glowing dots) -->
+    <circle cx="8.5" cy="1" r="0.7" fill="#d382fb" opacity="0.95" filter="url(#glow5)"/>
+    <circle cx="9.5" cy="1.5" r="0.7" fill="#d382fb" opacity="0.95" filter="url(#glow5)"/>
+    <!-- Label -->
+    <text x="1" y="8.5" text-anchor="middle" font-family="monospace" font-size="1.8"
+          fill="#cc8844" opacity="0.6">copperslug</text>
+  </g>
+  <!-- Speech bubble (outside scale group so text stays crisp) -->
+  <g opacity="0.75">
+    <rect x="155" y="-10" width="263" height="22" rx="6"
+          fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
+    <polygon points="165,12 160,20 173,12"
+             fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
+    <text x="286" y="5" text-anchor="middle"
+          font-family="monospace" font-size="11" fill="#cc8844" font-style="italic" opacity="0.85">the audit sees what the proof doesn't.</text>
+  </g>
+  </g>
+
+  <!-- Interactive popup -->
+  <g class="svg-popup-btn" transform="translate(879, 21)" style="cursor:pointer">
+    <circle cx="0" cy="0" r="6" fill="#0a0c1e" stroke="#44ff88" stroke-width="0.5" opacity="0.6"/>
+    <text x="0" y="2.5" text-anchor="middle" font-family="monospace" font-size="11"
+          fill="#44ff88" opacity="0.7">?</text>
+  </g>
+
+
+  <g class="svg-popup" transform="translate(450, 150)" style="opacity:0;pointer-events:none;transition:opacity 0.3s ease">
+    <rect x="-250" y="-130" width="500" height="259" rx="4"
+          fill="#0a0c1e" stroke="#44ff88" stroke-width="0.5" opacity="0.95"/>
+    <rect x="-246" y="-128" width="492" height="255" rx="3"
+          fill="none" stroke="#b94bf0" stroke-width="0.3" opacity="0.25"/>
+    <!-- Close button -->
+    <g class="svg-popup-close" transform="translate(232, -112)" style="cursor:pointer">
+      <circle cx="0" cy="0" r="10" fill="#0a0c1e" stroke="#44ff88" stroke-width="0.5" opacity="0.8"/>
+      <line x1="-4" y1="-4" x2="4" y2="4" stroke="#44ff88" stroke-width="1.5" opacity="0.8"/>
+      <line x1="4" y1="-4" x2="-4" y2="4" stroke="#44ff88" stroke-width="1.5" opacity="0.8"/>
+    </g>
+    <text x="-235" y="-96" font-family="sans-serif" font-size="14" fill="#aabbcc">Session 091: parallel, analysis, scaffolding</text>
+    <text x="-235" y="-65" font-family="sans-serif" font-size="14" fill="#d382fb">* Inner ring: 0% complete</text>
+    <text x="-235" y="-44" font-family="sans-serif" font-size="14" fill="#d382fb">* Token stream = Lean symbols falling</text>
+    <text x="-235" y="-23" font-family="sans-serif" font-size="14" fill="#d382fb">* Context: ~35% of 1M window</text>
+    <text x="-235" y="-2" font-family="sans-serif" font-size="14" fill="#d382fb">* Phase ring: Analysis</text>
+    <text x="-235" y="19" font-family="sans-serif" font-size="14" fill="#d382fb">* Session Arc: peaks=proofs, dips=stuck</text>
+    <text x="-235" y="40" font-family="sans-serif" font-size="14" fill="#d382fb">* Activity wave = domain work intensity</text>
+    <text x="-235" y="61" font-family="sans-serif" font-size="14" fill="#44ff88">* Progress line: 0/126 sorrys done</text>
+    <text x="-235" y="92" font-family="sans-serif" font-size="14" fill="#44ff88">Progress: 0 proved / 126 open</text>
+  </g>
+
+</svg>

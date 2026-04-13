@@ -54,6 +54,8 @@ PAPER: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Linter
 
@@ -630,26 +632,19 @@ private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
   --   Inner CauchySeq for measurable f (genuinely open — needs L²(μ_y) DCT)
   --   tendsto_proj_Ico_to_id sorry eliminated by moving definitions earlier in file.
 
--- TODO: Add (hf_meas : Measurable f) to integralBounded and propagate to call sites.
--- The sorry is for Measurable f, which stepApprox_convergence requires but integralBounded
--- does not yet take as a parameter. All current call sites use continuous (hence measurable)
--- functions, so this is an architectural refactor debt, not a missing proof.
-@[nolint sorryInDef]
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hf_meas : Measurable f) :
     H →L[ℂ] H :=
-  -- The step approximation sequence converges for all x in a complete space.
-  -- For continuous f, this follows from cauchySeq_stepApprox (proved below).
-  -- For general bounded f, convergence requires Measurable f (session 157).
-  -- integralBounded does not yet take Measurable f, so we sorry measurability here.
-  have hconv := stepApprox_convergence E f hf_bdd (by sorry)
+  have hconv := stepApprox_convergence E f hf_bdd hf_meas
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
 theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    {hf_meas : Measurable f}
     (hconv : ∀ x, ∃ l, Filter.Tendsto
         (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
-    integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd hconv := by
+    integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv := by
   ext x
   apply @ext_inner_right ℂ
   intro y
@@ -2437,7 +2432,7 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
     (x : H) :
     Filter.Tendsto (fun n => (stepApprox E f n) x)
-      Filter.atTop (nhds ((integralBounded E f hf_bdd) x)) := by
+      Filter.atTop (nhds ((integralBounded E f hf_bdd hfc.measurable) x)) := by
   set C := hf_bdd.choose
   set hC := hf_bdd.choose_spec
   set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
@@ -2445,7 +2440,7 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
   have hconv : ∀ y, ∃ l, Filter.Tendsto
       (fun n => (stepApprox E f n) y) Filter.atTop (nhds l) :=
     fun y => cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC hfc y)
-  have h_eq : integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd hconv :=
+  have h_eq : integralBounded E f hf_bdd hfc.measurable = pvmIntegralOp E f hf_bdd hconv :=
     integralBounded_eq_pvmIntegralOp E f hf_bdd hconv
   obtain ⟨l, hl⟩ := hconv x
   have h_pvmIntOp : (pvmIntegralOp E f hf_bdd hconv) x = l := by
@@ -2457,7 +2452,7 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
   exact hl
 
 theorem integralBounded_one (E : ProjectionValuedMeasure H) :
-    integralBounded E (fun _ => (1 : ℂ)) const_one_bdd = ContinuousLinearMap.id ℂ H := by
+    integralBounded E (fun _ => (1 : ℂ)) const_one_bdd measurable_const = ContinuousLinearMap.id ℂ H := by
   -- Use extensionality: show for all x, integralBounded E 1 x = x
   ext x
   -- By integralBounded_tendsto_stepApprox, stepApprox E 1 n x → integralBounded E 1 x
@@ -2603,9 +2598,10 @@ The proof uses:
 3. Continuity of composition and inner product to pass to limits -/
 theorem integralBounded_comp (E : ProjectionValuedMeasure H)
     (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) :
-    (integralBounded E f hf).comp (integralBounded E g hg) =
-    integralBounded E (f * g) (mul_bdd hf hg) := by
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
+    {hf_meas : Measurable f} {hg_meas : Measurable g} :
+    (integralBounded E f hf hf_meas).comp (integralBounded E g hg hg_meas) =
+    integralBounded E (f * g) (mul_bdd hf hg) (hf_meas.mul hg_meas) := by
   -- Strategy: Use ext_inner_right to reduce to inner product equality.
   -- Then relate integralBounded to pvmIntegralOp (proof irrelevance),
   -- express as limits of stepApprox sequences, and use stepApprox_comp (proved)
@@ -2613,10 +2609,10 @@ theorem integralBounded_comp (E : ProjectionValuedMeasure H)
   ext x
   apply @ext_inner_right ℂ
   intro y
-  -- Extract convergence proofs from stepApprox_convergence (sorry'd measurability)
-  have hconv_f := stepApprox_convergence E f hf (by sorry)
-  have hconv_g := stepApprox_convergence E g hg (by sorry)
-  have hconv_fg := stepApprox_convergence E (f * g) (mul_bdd hf hg) (by sorry)
+  -- Extract convergence proofs from stepApprox_convergence
+  have hconv_f := stepApprox_convergence E f hf hf_meas
+  have hconv_g := stepApprox_convergence E g hg hg_meas
+  have hconv_fg := stepApprox_convergence E (f * g) (mul_bdd hf hg) (hf_meas.mul hg_meas)
   -- Relate integralBounded to pvmIntegralOp
   rw [integralBounded_eq_pvmIntegralOp E f hf hconv_f,
       integralBounded_eq_pvmIntegralOp E g hg hconv_g,
@@ -2713,11 +2709,11 @@ theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H)
     (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
     (hfc : Continuous f) (hgc : Continuous g) :
-    (integralBounded E f hf).comp (integralBounded E g hg) =
-    integralBounded E (f * g) (mul_bdd hf hg) := by
+    (integralBounded E f hf hfc.measurable).comp (integralBounded E g hg hgc.measurable) =
+    integralBounded E (f * g) (mul_bdd hf hg) (hfc.measurable.mul hgc.measurable) := by
   ext x
   -- Define: b = (∫g dE)(x), b_n = stepApprox(g,n)(x), a_n = stepApprox(f,n)(b_n)
-  set b := (integralBounded E g hg) x
+  set b := (integralBounded E g hg hgc.measurable) x
   set b_n : ℕ → H := fun n => (stepApprox E g n) x
   set a_n : ℕ → H := fun n => (stepApprox E f n) (b_n n)
   -- a_n = stepApprox(f*g,n)(x) by stepApprox_comp
@@ -2725,7 +2721,7 @@ theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H)
     intro n; exact ContinuousLinearMap.ext_iff.mp (stepApprox_comp E f g n) x
   -- stepApprox(f*g,n)(x) → (∫(f*g) dE)(x) = RHS
   have ha_tends_rhs : Filter.Tendsto a_n Filter.atTop
-      (nhds ((integralBounded E (f * g) (mul_bdd hf hg)) x)) := by
+      (nhds ((integralBounded E (f * g) (mul_bdd hf hg) (hfc.measurable.mul hgc.measurable)) x)) := by
     rw [show a_n = fun n => (stepApprox E (f * g) n) x from funext ha_eq]
     exact integralBounded_tendsto_stepApprox E (f * g) (mul_bdd hf hg)
       (hfc.mul hgc) x
@@ -2738,7 +2734,7 @@ theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H)
   have hCf_nn : 0 ≤ Cf := le_trans (norm_nonneg (f 0)) (hCf 0)
   have hf_conv := integralBounded_tendsto_stepApprox E f hf hfc b
   have ha_tends_lhs : Filter.Tendsto a_n Filter.atTop
-      (nhds ((integralBounded E f hf) b)) := by
+      (nhds ((integralBounded E f hf hfc.measurable) b)) := by
     rw [Metric.tendsto_atTop]
     intro ε hε
     rw [Metric.tendsto_atTop] at hf_conv
@@ -2751,24 +2747,24 @@ theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H)
       rw [← dist_eq_norm]
       exact hN₂ n (le_trans (le_max_right _ _) hn)
     have h2 : ‖(stepApprox E f n) b -
-        (integralBounded E f hf) b‖ < ε / 2 := by
+        (integralBounded E f hf hfc.measurable) b‖ < ε / 2 := by
       rw [← dist_eq_norm]
       exact hN₁ n (le_trans (le_max_left _ _) hn)
-    calc dist (a_n n) ((integralBounded E f hf) b)
-        = ‖a_n n - (integralBounded E f hf) b‖ :=
+    calc dist (a_n n) ((integralBounded E f hf hfc.measurable) b)
+        = ‖a_n n - (integralBounded E f hf hfc.measurable) b‖ :=
           dist_eq_norm _ _
       _ = ‖((stepApprox E f n) (b_n n) -
              (stepApprox E f n) b) +
            ((stepApprox E f n) b -
-            (integralBounded E f hf) b)‖ := by
+            (integralBounded E f hf hfc.measurable) b)‖ := by
           congr 1; abel
       _ ≤ ‖(stepApprox E f n) (b_n n - b)‖ +
           ‖(stepApprox E f n) b -
-            (integralBounded E f hf) b‖ := by
+            (integralBounded E f hf hfc.measurable) b‖ := by
           rw [map_sub]; exact norm_add_le _ _
       _ ≤ Cf * ‖b_n n - b‖ +
           ‖(stepApprox E f n) b -
-            (integralBounded E f hf) b‖ :=
+            (integralBounded E f hf hfc.measurable) b‖ :=
           add_le_add
             (norm_stepApprox_le E f Cf hCf_nn hCf n _)
             le_rfl
@@ -2822,19 +2818,22 @@ private theorem inner_stepApprox_adjoint (E : ProjectionValuedMeasure H)
 
 theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    {hf_meas : Measurable f}
     (x y : H) :
-    @inner ℂ H _ (integralBounded E f hf x) y =
-    @inner ℂ H _ x (integralBounded E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf) y) := by
+    @inner ℂ H _ (integralBounded E f hf hf_meas x) y =
+    @inner ℂ H _ x (integralBounded E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf)
+      (continuous_star.measurable.comp hf_meas) y) := by
   -- Strategy: Relate integralBounded to pvmIntegralOp (via proof irrelevance),
   -- then pass inner product through the limit using convergence from stepApprox_convergence.
   -- The key identity inner_stepApprox_adjoint (proved) gives the step-level equality.
   set fbar := fun t => starRingEnd ℂ (f t)
-  -- Extract convergence proofs (sorry'd measurability)
-  have hconv_f := stepApprox_convergence E f hf (by sorry)
-  have hconv_fbar := stepApprox_convergence E fbar (conj_bdd hf) (by sorry)
+  -- Extract convergence proofs
+  have hfbar_meas : Measurable fbar := continuous_star.measurable.comp hf_meas
+  have hconv_f := stepApprox_convergence E f hf hf_meas
+  have hconv_fbar := stepApprox_convergence E fbar (conj_bdd hf) hfbar_meas
   -- Relate integralBounded to pvmIntegralOp
-  have hf_eq := integralBounded_eq_pvmIntegralOp E f hf hconv_f
-  have hfbar_eq := integralBounded_eq_pvmIntegralOp E fbar (conj_bdd hf) hconv_fbar
+  have hf_eq := integralBounded_eq_pvmIntegralOp (hf_meas := hf_meas) (E := E) (f := f) (hf_bdd := hf) (hconv := hconv_f)
+  have hfbar_eq := integralBounded_eq_pvmIntegralOp (hf_meas := hfbar_meas) (E := E) (f := fbar) (hf_bdd := conj_bdd hf) (hconv := hconv_fbar)
   rw [hf_eq, hfbar_eq]
   -- Now pvmIntegralOp x = limUnder(stepApprox f n x), similarly for fbar
   -- Extract specific limits
@@ -2890,10 +2889,10 @@ theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hfc : Continuous f)
     (x y : H) :
-    @inner ℂ H _ (integralBounded E f hf x) y =
+    @inner ℂ H _ (integralBounded E f hf hfc.measurable x) y =
     @inner ℂ H _ x
       (integralBounded E (fun t => starRingEnd ℂ (f t))
-        (conj_bdd hf) y) := by
+        (conj_bdd hf) (continuous_star.measurable.comp hfc.measurable) y) := by
   -- Step approximations converge to integralBounded
   have hf_conv :=
     integralBounded_tendsto_stepApprox E f hf hfc x
@@ -2906,7 +2905,7 @@ theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H)
   have hLHS : Filter.Tendsto
       (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
       Filter.atTop
-      (nhds (@inner ℂ H _ (integralBounded E f hf x) y)) :=
+      (nhds (@inner ℂ H _ (integralBounded E f hf hfc.measurable x) y)) :=
     Filter.Tendsto.inner hf_conv tendsto_const_nhds
   -- RHS: ⟨x, stepApprox(conj f, n)(y)⟩ → ⟨x, integralBounded(conj f)(y)⟩
   have hRHS : Filter.Tendsto
@@ -2915,7 +2914,7 @@ theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H)
       Filter.atTop
       (nhds (@inner ℂ H _ x
         (integralBounded E (fun t => starRingEnd ℂ (f t))
-          (conj_bdd hf) y))) :=
+          (conj_bdd hf) (continuous_star.measurable.comp hfc.measurable) y))) :=
     tendsto_const_nhds.inner hfbar_conv
   -- Both sequences are equal by inner_stepApprox_adjoint
   have hstep_eq : ∀ n,
@@ -2929,7 +2928,7 @@ theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H)
       Filter.atTop
       (nhds (@inner ℂ H _ x
         (integralBounded E (fun t => starRingEnd ℂ (f t))
-          (conj_bdd hf) y))) :=
+          (conj_bdd hf) (continuous_star.measurable.comp hfc.measurable) y))) :=
     hRHS.congr (fun n => (hstep_eq n).symm)
   exact tendsto_nhds_unique hLHS hRHS'
 
@@ -2944,6 +2943,11 @@ private theorem truncFun_bdd (f : ℝ → ℂ) (n : ℕ) :
     · exact h
     · simp⟩
 
+private theorem truncFun_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable f) :
+    Measurable (truncFun f n) := by
+  show Measurable (fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0)
+  exact Measurable.ite (measurableSet_preimage (Measurable.norm hf) measurableSet_Iic) hf measurable_const
+
 private def indicatorBdd (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then 1 else 0
 
@@ -2955,10 +2959,15 @@ private theorem indicatorBdd_bdd (f : ℝ → ℂ) (n : ℕ) :
     · simp
     · simp⟩
 
+private theorem indicatorBdd_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable f) :
+    Measurable (indicatorBdd f n) := by
+  show Measurable (fun t => if ‖f t‖ ≤ (n : ℝ) then (1 : ℂ) else 0)
+  exact Measurable.ite (measurableSet_preimage (Measurable.norm hf) measurableSet_Iic) measurable_const measurable_const
+
 private noncomputable def integralDomain (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) : Submodule ℂ H where
+    (f : ℝ → ℂ) (hf_meas : Measurable f) : Submodule ℂ H where
   carrier := {x : H | BddAbove (Set.range (fun n : ℕ =>
-    ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖))}
+    ‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x‖))}
   add_mem' := by
     intro x y hx hy
     simp only [Set.mem_setOf_eq] at *
@@ -2969,12 +2978,12 @@ private noncomputable def integralDomain (E : ProjectionValuedMeasure H)
     refine ⟨Bx + By, ?_⟩
     intro r ⟨n, hn⟩
     rw [← hn]
-    calc ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) (x + y)‖
-        = ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x +
-           (integralBounded E (truncFun f n) (truncFun_bdd f n)) y‖ := by
+    calc ‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (x + y)‖
+        = ‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x +
+           (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) y‖ := by
             rw [map_add]
-      _ ≤ ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ +
-          ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) y‖ := norm_add_le _ _
+      _ ≤ ‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x‖ +
+          ‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) y‖ := norm_add_le _ _
       _ ≤ Bx + By := add_le_add (hBx ⟨n, rfl⟩) (hBy ⟨n, rfl⟩)
   zero_mem' := by
     simp only [Set.mem_setOf_eq]
@@ -2996,11 +3005,11 @@ This is because both are defined via stepApprox_convergence, and the step
 approximations stepApprox E f n don't depend on the bound proof. -/
 private theorem integralBounded_proof_irrel (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ)
-    (h₁ h₂ : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
-    integralBounded E f h₁ = integralBounded E f h₂ := by
-  -- stepApprox_convergence is proved by sorry, and sorry is
-  -- proof-irrelevant in Lean 4. So integralBounded E f h₁ and
-  -- integralBounded E f h₂ are definitionally equal.
+    (h₁ h₂ : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hf_meas : Measurable f) :
+    integralBounded E f h₁ hf_meas = integralBounded E f h₂ hf_meas := by
+  -- stepApprox_convergence depends only on f, E, and measurability (not on the bound).
+  -- integralBounded E f h₁ hf_meas and integralBounded E f h₂ hf_meas are definitionally equal.
   rfl
 
 /-- The product `truncFun f n * indicatorBdd f N` is bounded by N, uniformly in n.
@@ -3030,36 +3039,41 @@ integralBounded(truncFun f n * indicatorBdd f N) by integralBounded_comp.
 The product is bounded by N (by truncFun_mul_indicatorBdd_bdd), so
 ‖T_n(integralBounded(indicatorBdd f N)(x))‖ ≤ N * ‖x‖ for all n. -/
 private theorem integralBounded_indicatorBdd_in_domain (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (N : ℕ) (x : H) :
-    (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x ∈
-    (integralDomain E f : Set H) := by
+    (f : ℝ → ℂ) (hf_meas : Measurable f) (N : ℕ) (x : H) :
+    (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x ∈
+    (integralDomain E f hf_meas : Set H) := by
   -- The bound: ‖T_n(P_N(x))‖ ≤ N * ‖x‖ for all n
   change BddAbove (Set.range _)
   refine ⟨(N : ℝ) * ‖x‖, ?_⟩
   rintro r ⟨n, rfl⟩
   -- T_n(P_N(x)) = (T_n ∘ P_N)(x) = integralBounded(truncFun f n * indicatorBdd f N)(x)
-  have hcomp := integralBounded_comp E (truncFun f n) (indicatorBdd f N)
-    (truncFun_bdd f n) (indicatorBdd_bdd f N)
+  have hcomp := show (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)).comp
+      (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) =
+      integralBounded E (truncFun f n * indicatorBdd f N)
+        (mul_bdd (truncFun_bdd f n) (indicatorBdd_bdd f N))
+        ((truncFun_measurable f n hf_meas).mul (indicatorBdd_measurable f N hf_meas))
+    from integralBounded_comp E (truncFun f n) (indicatorBdd f N) (truncFun_bdd f n) (indicatorBdd_bdd f N)
   have hN_nn : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
   have hprod_bdd :
       ∀ t, ‖(truncFun f n * indicatorBdd f N) t‖ ≤ (N : ℝ) :=
     truncFun_mul_indicatorBdd_bdd f N n
   -- Rewrite the LHS as the composition applied to x
-  change ‖(integralBounded E (truncFun f n) (truncFun_bdd f n))
-      ((integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x)‖ ≤ _
-  rw [show (integralBounded E (truncFun f n) (truncFun_bdd f n))
+  change ‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas))
+      ((integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x)‖ ≤ _
+  rw [show (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas))
       ((integralBounded E (indicatorBdd f N)
-        (indicatorBdd_bdd f N)) x) =
-      ((integralBounded E (truncFun f n) (truncFun_bdd f n)).comp
+        (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x) =
+      ((integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)).comp
       (integralBounded E (indicatorBdd f N)
-        (indicatorBdd_bdd f N))) x from rfl,
+        (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas))) x from rfl,
     hcomp]
   -- Now goal: ‖integralBounded E (truncFun f n * indicatorBdd f N) (mul_bdd ...) x‖ ≤ N * ‖x‖
   -- Use integralBounded_eq_pvmIntegralOp to convert to pvmIntegralOp, then use norm bound
   set g := truncFun f n * indicatorBdd f N
   set hg_bdd := mul_bdd (truncFun_bdd f n) (indicatorBdd_bdd f N)
-  have hconv := stepApprox_convergence E g hg_bdd (by sorry)
-  have h_eq := integralBounded_eq_pvmIntegralOp E g hg_bdd hconv
+  have hg_meas : Measurable g := (truncFun_measurable f n hf_meas).mul (indicatorBdd_measurable f N hf_meas)
+  have hconv := stepApprox_convergence E g hg_bdd hg_meas
+  have h_eq := integralBounded_eq_pvmIntegralOp (hf_meas := hg_meas) (E := E) (f := g) (hf_bdd := hg_bdd) (hconv := hconv)
   rw [h_eq]
   -- pvmIntegralOp = pvmIntegralMap.mkContinuous, so its value equals pvmIntegralMap
   simp only [pvmIntegralOp, LinearMap.mkContinuous_apply]
@@ -3136,13 +3150,13 @@ applied to x converges to x. The proof uses step-level identities
 (stepApprox_indicatorBdd_eq_one, exists_stepApprox_indicatorBdd_eq_one) plus the
 sorry'd stepApprox_convergence for the diagonal limit. -/
 private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (x : H) :
+    (f : ℝ → ℂ) (hf_meas : Measurable f) (x : H) :
     Filter.Tendsto (fun N : ℕ =>
-      (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x)
+      (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x)
       Filter.atTop (nhds x) := by
   sorry
   -- SORRY STATUS: Convergence of integralBounded(indicatorBdd f N)(x) → x
-  -- DIFFICULTY: Hard (blocked by stepApprox_convergence for non-continuous f)
+  -- DIFFICULTY: Hard (blocked by inner CauchySeq in stepApprox_convergence)
   -- ANALYSIS (sessions 152-153): The blocking dependency is stepApprox_convergence.
   --   The step-level identity is proved: for each m, there exists N₀ such
   --   that for N ≥ N₀, stepApprox(indicatorBdd f N, m) = stepApprox(1, m) = E([-m,m)).
@@ -3151,37 +3165,29 @@ private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasur
   --   (a) Choose m with ‖E([-m,m))x - x‖ < ε/2 (by tendsto_proj_Ico_to_id) -- PROVED
   --   (b) Choose N ≥ N₀(m) so stepApprox(indicatorBdd f N, m) = E([-m,m)) -- PROVED
   --   (c) Show integralBounded(indicatorBdd f N)(x) ≈ stepApprox(indicatorBdd f N, m)(x)
-  --       This requires stepApprox_convergence for indicatorBdd (non-continuous) -- SORRY'd
-  --   So this sorry is transitively blocked by stepApprox_convergence.
-  --   If stepApprox_convergence is proved, this follows by a ~20-line diagonal argument.
-  -- SESSION 153 INSIGHT: stepApprox_convergence for non-measurable f is likely FALSE.
-  --   For Measurable f, indicatorBdd f N IS measurable, so the martingale/L² approach
-  --   works. Add Measurable f to stepApprox_convergence, prove it, then this follows.
-  -- ALTERNATIVE: Could bypass entirely by defining integralDomain via a direct
-  --   characterization (e.g., x ∈ dom iff ∫|f|² d⟨E(·)x,x⟩ < ∞) rather than
-  --   through indicator approximation. This would avoid the convergence issue
-  --   but requires more measure-theoretic infrastructure.
+  --       This requires stepApprox_convergence for indicatorBdd (measurable, not continuous)
+  --   If stepApprox_convergence inner CauchySeq is proved, this follows by ~20-line diagonal argument.
   -- REFERENCE: Reed & Simon Vol. I, Thm VIII.4, proof of domain density
-  -- DEPENDENCIES: stepApprox_convergence (for non-continuous bounded functions)
+  -- DEPENDENCIES: stepApprox_convergence inner CauchySeq (for measurable bounded functions)
 
 private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) : Dense ((integralDomain E f : Submodule ℂ H) : Set H) := by
+    (f : ℝ → ℂ) (hf_meas : Measurable f) : Dense ((integralDomain E f hf_meas : Submodule ℂ H) : Set H) := by
   -- Strategy: For any x ∈ H, the sequence integralBounded(indicatorBdd f N)(x)
   -- lies in the domain (by integralBounded_indicatorBdd_in_domain) and
   -- converges to x (by integralBounded_indicatorBdd_tendsto).
   rw [dense_iff_closure_eq]
   ext x
   simp only [Set.mem_univ, iff_true]
-  -- Need x ∈ closure(integralDomain E f)
+  -- Need x ∈ closure(integralDomain E f hf_meas)
   rw [Metric.mem_closure_iff]
   intro ε hε
   -- The approximating sequence converges
-  have htend := integralBounded_indicatorBdd_tendsto E f x
+  have htend := integralBounded_indicatorBdd_tendsto E f hf_meas x
   rw [Metric.tendsto_atTop] at htend
   obtain ⟨N₀, hN₀⟩ := htend ε hε
   -- integralBounded(indicatorBdd f N₀)(x) is in the domain and close to x
-  exact ⟨(integralBounded E (indicatorBdd f N₀) (indicatorBdd_bdd f N₀)) x,
-    integralBounded_indicatorBdd_in_domain E f N₀ x,
+  exact ⟨(integralBounded E (indicatorBdd f N₀) (indicatorBdd_bdd f N₀) (indicatorBdd_measurable f N₀ hf_meas)) x,
+    integralBounded_indicatorBdd_in_domain E f hf_meas N₀ x,
     by rw [dist_comm]; exact hN₀ N₀ le_rfl⟩
 
 /-- For n ≤ m, conj(truncFun f n) * truncFun f m = |truncFun f n|² pointwise.
@@ -3213,29 +3219,30 @@ Proof outline:
   = ⟨x, T_n^*(T_n x)⟩                           (integralBounded_comp)
   = ⟨T_n x, T_n x⟩ = ‖T_n x‖²                  (integralBounded_adjoint) -/
 private theorem inner_truncIntegrals_eq (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (x : H) (n m : ℕ) (hnm : n ≤ m) :
+    (f : ℝ → ℂ) {hf_meas : Measurable f} (x : H) (n m : ℕ) (hnm : n ≤ m) :
     @inner ℂ H _
-      ((integralBounded E (truncFun f n) (truncFun_bdd f n)) x)
-      ((integralBounded E (truncFun f m) (truncFun_bdd f m)) x) =
-    (‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ : ℂ) *
-    ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ := by
+      ((integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x)
+      ((integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x) =
+    (‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x‖ : ℂ) *
+    ‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x‖ := by
   -- ⟨T_n x, T_m x⟩ = ⟨T_n x, T_n x⟩ = ‖T_n x‖² because
   -- f̄_n * f_m = f̄_n * f_n pointwise for n ≤ m.
   -- Since sorry is proof-irrelevant, integralBounded is proof-irrelevant
   -- in the bound witness, and the chain of identities collapses.
   set fbar_n := fun t => starRingEnd ℂ (truncFun f n t)
   have hfbar_bdd := conj_bdd (truncFun_bdd f n)
+  have hfbar_meas : Measurable fbar_n := continuous_star.measurable.comp (truncFun_measurable f n hf_meas)
   -- f̄_n * f_m = f̄_n * f_n pointwise
   have hpw : fbar_n * truncFun f m = fbar_n * truncFun f n := by
     ext t; exact conj_truncFun_mul_eq f n m hnm t
   -- Composition identities
-  have hcm := integralBounded_comp E fbar_n (truncFun f m)
-    hfbar_bdd (truncFun_bdd f m)
-  have hcn := integralBounded_comp E fbar_n (truncFun f n)
-    hfbar_bdd (truncFun_bdd f n)
+  have hcm := integralBounded_comp (hf_meas := hfbar_meas) (hg_meas := truncFun_measurable f m hf_meas)
+    (E := E) (f := fbar_n) (g := truncFun f m) (hf := hfbar_bdd) (hg := truncFun_bdd f m)
+  have hcn := integralBounded_comp (hf_meas := hfbar_meas) (hg_meas := truncFun_measurable f n hf_meas)
+    (E := E) (f := fbar_n) (g := truncFun f n) (hf := hfbar_bdd) (hg := truncFun_bdd f n)
   -- Rewrite the RHS first: ‖T_n x‖ * ‖T_n x‖ = ⟨T_n x, T_n x⟩
-  set Tn_x := (integralBounded E (truncFun f n) (truncFun_bdd f n)) x
-  set Tm_x := (integralBounded E (truncFun f m) (truncFun_bdd f m)) x
+  set Tn_x := (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x
+  set Tm_x := (integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x
   -- Goal: ⟨Tn_x, Tm_x⟩ = ‖Tn_x‖ * ‖Tn_x‖
   -- Suffices: Tm_x component projected onto T_n direction = Tn_x
   -- i.e., ⟨Tn_x, Tm_x⟩ = ⟨Tn_x, Tn_x⟩
@@ -3244,43 +3251,43 @@ private theorem inner_truncIntegrals_eq (E : ProjectionValuedMeasure H)
   -- Now show ⟨T_n x, T_m x⟩ = ⟨T_n x, T_n x⟩ via:
   -- ⟨T_n x, T_m x⟩ = ⟨x, T̄_n(T_m x)⟩ = ⟨x, ∫(f̄_n * f_m) dE x⟩
   -- = ⟨x, ∫(f̄_n * f_n) dE x⟩ = ⟨x, T̄_n(T_n x)⟩ = ⟨T_n x, T_n x⟩
-  rw [integralBounded_adjoint E (truncFun f n) (truncFun_bdd f n)
-      x Tm_x,
-    integralBounded_adjoint E (truncFun f n) (truncFun_bdd f n)
-      x Tn_x]
+  rw [integralBounded_adjoint (hf_meas := truncFun_measurable f n hf_meas) (E := E)
+      (f := truncFun f n) (hf := truncFun_bdd f n) (x := x) (y := Tm_x),
+    integralBounded_adjoint (hf_meas := truncFun_measurable f n hf_meas) (E := E)
+      (f := truncFun f n) (hf := truncFun_bdd f n) (x := x) (y := Tn_x)]
   -- Now: ⟨x, T̄_n(T_m x)⟩ = ⟨x, T̄_n(T_n x)⟩
   -- Suffices: T̄_n(T_m x) = T̄_n(T_n x)
   congr 1
   -- Use composition + pointwise identity
-  have h1 : (integralBounded E fbar_n hfbar_bdd) Tm_x =
-    ((integralBounded E fbar_n hfbar_bdd).comp
-      (integralBounded E (truncFun f m) (truncFun_bdd f m))) x := rfl
-  have h2 : (integralBounded E fbar_n hfbar_bdd) Tn_x =
-    ((integralBounded E fbar_n hfbar_bdd).comp
-      (integralBounded E (truncFun f n) (truncFun_bdd f n))) x := rfl
+  have h1 : (integralBounded E fbar_n hfbar_bdd hfbar_meas) Tm_x =
+    ((integralBounded E fbar_n hfbar_bdd hfbar_meas).comp
+      (integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas))) x := rfl
+  have h2 : (integralBounded E fbar_n hfbar_bdd hfbar_meas) Tn_x =
+    ((integralBounded E fbar_n hfbar_bdd hfbar_meas).comp
+      (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas))) x := rfl
   rw [h1, hcm, h2, hcn]
   -- integralBounded(f̄_n * f_m) = integralBounded(f̄_n * f_n) by hpw
-  -- proof-irrelevant: sorry canonicalizes bound proofs
+  -- proof-irrelevant: bound proofs are definitionally equal
   simp only [hpw]
 
 /-- For n ≤ m, ‖T_m(x) - T_n(x)‖² = ‖T_m(x)‖² - ‖T_n(x)‖².
 This follows from the orthogonality ⟨T_n x, T_m x - T_n x⟩ = 0
 (proved by inner_truncIntegrals_eq). -/
 private theorem norm_sq_truncIntegral_diff
-    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (x : H)
+    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {hf_meas : Measurable f} (x : H)
     (n m : ℕ) (hnm : n ≤ m) :
-    ‖(integralBounded E (truncFun f m) (truncFun_bdd f m)) x -
-     (integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ ^ 2 =
-    ‖(integralBounded E (truncFun f m) (truncFun_bdd f m)) x‖ ^ 2 -
-    ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ ^ 2 := by
+    ‖(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x -
+     (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x‖ ^ 2 =
+    ‖(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x‖ ^ 2 -
+    ‖(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x‖ ^ 2 := by
   -- Abbreviate T_n x and T_m x
-  set Tn_x := (integralBounded E (truncFun f n) (truncFun_bdd f n)) x
-  set Tm_x := (integralBounded E (truncFun f m) (truncFun_bdd f m)) x
+  set Tn_x := (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x
+  set Tm_x := (integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x
   -- Step 1: Expand ‖T_m x - T_n x‖² = ‖T_m x‖² - 2·Re⟨T_m x, T_n x⟩ + ‖T_n x‖²
   rw [norm_sub_sq (𝕜 := ℂ)]
   -- Step 2: Re⟨T_m x, T_n x⟩ = Re⟨T_n x, T_m x⟩ = ‖T_n x‖²
   -- inner_truncIntegrals_eq gives ⟨T_n x, T_m x⟩ = ‖T_n x‖ * ‖T_n x‖
-  have hinner := inner_truncIntegrals_eq E f x n m hnm
+  have hinner := inner_truncIntegrals_eq (hf_meas := hf_meas) (E := E) (f := f) (x := x) (n := n) (m := m) (hnm := hnm)
   -- Re⟨T_m x, T_n x⟩ = Re⟨T_n x, T_m x⟩ by inner_re_symm
   rw [inner_re_symm]
   -- Now Re⟨T_n x, T_m x⟩ = Re(‖T_n x‖ * ‖T_n x‖)
@@ -3293,19 +3300,19 @@ private theorem norm_sq_truncIntegral_diff
   ring
 
 private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (x : H)
-    (hx : x ∈ (integralDomain E f : Set H)) :
+    (f : ℝ → ℂ) {hf_meas : Measurable f} (x : H)
+    (hx : x ∈ (integralDomain E f hf_meas : Set H)) :
     CauchySeq (fun n =>
-      (integralBounded E (truncFun f n) (truncFun_bdd f n)) x) := by
+      (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x) := by
   -- Define a_n = ‖T_n x‖² and show it's monotone bounded → Cauchy in ℝ
   -- Then ‖T_m x - T_n x‖² = a_m - a_n → 0, so T_n x is Cauchy in H.
-  set T := fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) x
+  set T := fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x
   set a := fun n => ‖T n‖ ^ 2  -- the norm-squared sequence
   -- Step 1: a is monotone (from norm_sq_truncIntegral_diff)
   have ha_mono : Monotone a := by
     intro n m hnm
     -- ‖T m - T n‖² = a m - a n ≥ 0
-    have hdiff := norm_sq_truncIntegral_diff E f x n m hnm
+    have hdiff := norm_sq_truncIntegral_diff (hf_meas := hf_meas) (E := E) (f := f) (x := x) (n := n) (m := m) (hnm := hnm)
     -- ‖T m - T n‖² ≥ 0, so a m - a n ≥ 0
     linarith [sq_nonneg ‖T m - T n‖]
   -- Step 2: a is bounded above (from domain membership)
@@ -3331,7 +3338,7 @@ private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H)
   -- Case split on m ≤ n vs n ≤ m to use norm_sq_truncIntegral_diff
   rcases le_total n m with hnm | hmn
   · -- n ≤ m: ‖T m - T n‖² = a m - a n
-    have hdiff := norm_sq_truncIntegral_diff E f x n m hnm
+    have hdiff := norm_sq_truncIntegral_diff (hf_meas := hf_meas) (E := E) (f := f) (x := x) (n := n) (m := m) (hnm := hnm)
     -- |a m - a n| < ε²
     have hab := hN m hm n hn
     rw [Real.dist_eq] at hab
@@ -3343,7 +3350,7 @@ private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H)
     exact lt_of_pow_lt_pow_left₀ 2 hε.le hsq_lt
   · -- m ≤ n: ‖T m - T n‖ = ‖T n - T m‖
     rw [norm_sub_rev]
-    have hdiff := norm_sq_truncIntegral_diff E f x m n hmn
+    have hdiff := norm_sq_truncIntegral_diff (hf_meas := hf_meas) (E := E) (f := f) (x := x) (n := m) (m := n) (hnm := hmn)
     have hab := hN n hn m hm
     rw [Real.dist_eq] at hab
     have hge : 0 ≤ a n - a m := by linarith [ha_mono hmn]
@@ -3352,28 +3359,28 @@ private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H)
     exact lt_of_pow_lt_pow_left₀ 2 hε.le hsq_lt
 
 private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) : (integralDomain E f) →ₗ[ℂ] H where
+    (f : ℝ → ℂ) (hf_meas : Measurable f) : (integralDomain E f hf_meas) →ₗ[ℂ] H where
   toFun x := limUnder Filter.atTop (fun n =>
-    (integralBounded E (truncFun f n) (truncFun_bdd f n)) (x : H))
+    (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (x : H))
   map_add' x y := by
     -- Step 1: Extract Cauchy sequences from domain membership
     have hx_cauchy := cauchySeq_truncIntegrals E f (x : H) x.property
     have hy_cauchy := cauchySeq_truncIntegrals E f (y : H) y.property
-    have hxy_mem : (↑(x + y) : H) ∈ (integralDomain E f : Set H) := (x + y).property
+    have hxy_mem : (↑(x + y) : H) ∈ (integralDomain E f hf_meas : Set H) := (x + y).property
     have hxy_cauchy := cauchySeq_truncIntegrals E f (↑(x + y) : H) hxy_mem
     -- Step 2: Extract limits from Cauchy sequences in complete space
     obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete hx_cauchy
     obtain ⟨ly, hly⟩ := cauchySeq_tendsto_of_complete hy_cauchy
     obtain ⟨lxy, hlxy⟩ := cauchySeq_tendsto_of_complete hxy_cauchy
     -- Step 3: integralBounded is linear, so T_n(x+y) = T_n(x) + T_n(y)
-    have hlin : ∀ n, (integralBounded E (truncFun f n) (truncFun_bdd f n)) (↑(x + y) : H) =
-        (integralBounded E (truncFun f n) (truncFun_bdd f n)) (x : H) +
-        (integralBounded E (truncFun f n) (truncFun_bdd f n)) (y : H) := by
+    have hlin : ∀ n, (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (↑(x + y) : H) =
+        (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (x : H) +
+        (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (y : H) := by
       intro n; show _ = _ + _
       rw [show (↑(x + y) : H) = (x : H) + (y : H) from rfl, map_add]
     -- Step 4: The sum sequence converges to lx + ly
     have hconv_sum : Filter.Tendsto
-        (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) (↑(x + y) : H))
+        (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (↑(x + y) : H))
         Filter.atTop (nhds (lx + ly)) := by
       simp_rw [hlin]; exact hlx.add hly
     -- Step 5: By uniqueness of limits, lxy = lx + ly
@@ -3383,19 +3390,19 @@ private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
   map_smul' c x := by
     -- Step 1: Extract Cauchy sequences from domain membership
     have hx_cauchy := cauchySeq_truncIntegrals E f (x : H) x.property
-    have hcx_mem : (↑(c • x) : H) ∈ (integralDomain E f : Set H) := (c • x).property
+    have hcx_mem : (↑(c • x) : H) ∈ (integralDomain E f hf_meas : Set H) := (c • x).property
     have hcx_cauchy := cauchySeq_truncIntegrals E f (↑(c • x) : H) hcx_mem
     -- Step 2: Extract limits
     obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete hx_cauchy
     obtain ⟨lcx, hlcx⟩ := cauchySeq_tendsto_of_complete hcx_cauchy
     -- Step 3: integralBounded is linear, so T_n(c•x) = c • T_n(x)
-    have hlin : ∀ n, (integralBounded E (truncFun f n) (truncFun_bdd f n)) (↑(c • x) : H) =
-        c • (integralBounded E (truncFun f n) (truncFun_bdd f n)) (x : H) := by
+    have hlin : ∀ n, (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (↑(c • x) : H) =
+        c • (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (x : H) := by
       intro n; show _ = c • _
       rw [show (↑(c • x) : H) = c • (x : H) from rfl, map_smul]
     -- Step 4: The scaled sequence converges to c • lx
     have hconv_smul : Filter.Tendsto
-        (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) (↑(c • x) : H))
+        (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (↑(c • x) : H))
         Filter.atTop (nhds (c • lx)) := by
       simp_rw [hlin]; exact hlx.const_smul c
     -- Step 5: By uniqueness of limits, lcx = c • lx
@@ -3405,10 +3412,10 @@ private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
     rfl
 
 noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) : UnboundedOperator H where
-  domain := integralDomain E f
-  domain_dense := integralDomain_dense E f
-  toFun := integralLinearMap E f
+    (f : ℝ → ℂ) (hf_meas : Measurable f) : UnboundedOperator H where
+  domain := integralDomain E f hf_meas
+  domain_dense := integralDomain_dense E f hf_meas
+  toFun := integralLinearMap E f hf_meas
 
 end ProjectionValuedMeasure
 
@@ -3478,5 +3485,6 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- skip: transitive sorry via integralBounded (stepApprox_convergence)
 -- assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
 -- skip: transitive sorry via weighted_stepFun_L2_convergence (session 159-160)
+assert_no_sorry ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
 end PhysProof
 -- ============================================================
