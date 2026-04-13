@@ -1293,6 +1293,13 @@ function inlineMd(s) {
         inlineMd._fileMap[basename] = 'PhysProof/' + n.file;
       }
     });
+    if (appData && appData.leanFileIndex) {
+      Object.keys(appData.leanFileIndex).forEach(function(basename) {
+        if (!inlineMd._fileMap[basename]) {
+          inlineMd._fileMap[basename] = appData.leanFileIndex[basename];
+        }
+      });
+    }
   }
   var leanPathRe = new RegExp('((?:PhysProof)?' + '[A-Z][A-Za-z0-9]*(?:[/\\\\\\\\][A-Za-z0-9]+)*\\\\.lean)', 'g');
   s = s.replace(leanPathRe, function(m, _cap, offset) {

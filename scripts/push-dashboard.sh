@@ -348,6 +348,12 @@ if os.path.isfile('.paradigm-data.json'):
     with open('.paradigm-data.json') as f:
         paradigm_data = json.load(f)
 
+# Build lean file index: basename → full PhysProof/ path for ALL .lean files
+lean_file_index = {}
+for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
+    basename = os.path.basename(lf)
+    lean_file_index[basename] = lf
+
 payload = {
     'sorry_db': sorry_db,
     'audit': audit_db,
@@ -367,6 +373,7 @@ payload = {
     'narratives': narratives,
     'mathlib_imports': mathlib_imports,
     'paradigm_data': paradigm_data,
+    'lean_file_index': lean_file_index,
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)

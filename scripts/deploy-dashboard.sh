@@ -202,7 +202,7 @@ echo "-> Syncing Lean files to KV..."
 LEAN_COUNT=$(find "$PROJECT_DIR/PhysProof" -name '*.lean' -type f | wc -l)
 find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f | while read -r f; do
     rel="${f#$PROJECT_DIR/}"
-    key="lean:${rel}"
+    key="lean-file:${rel}"
     kv_put_file "$key" "$f"
 done
 echo "   $LEAN_COUNT Lean files synced"
