@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T19:14:17.345275",
+  "generated": "2026-04-13T08:58:10.306501",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -8641,6 +8641,89 @@
       "session": 189,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Key insight (session breakthrough):** Cells 0-7 are **zero** after phases 1-4. The divmod2",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Computational verification of full tape state via native_decide (10.7M comparisons)",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "`bfRun_agreeModInput_noInput` for showing arbitrary-tail phases14 state matches canonical",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": [
+        "bfRun_agreeModInput_noInput"
+      ]
+    },
+    {
+      "description": "Phase-chaining via `bfRun_append_fuel_ge` with explicit fuel arithmetic",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": [
+        "bfRun_append_fuel_ge"
+      ]
+    },
+    {
+      "description": "Making 16 private lemmas public in GapCorrectnessStructureNative.lean",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't work:**",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "First agent's worktree changes were lost during `make end` cleanup (worktree merge",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": [
+        "make end"
+      ]
+    },
+    {
+      "description": "The 42003-cell native_decide might be too slow \u2014 previous attempt ran 46+ minutes",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Error pattern:** Worktree merges continue to silently lose code. The agent committed",
+      "session": 190,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"Is it actually dirty?\"** Before spending sessions on frame conditions, computationally",
+      "session": 190,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Phase chaining via `bfRun_append_fuel_ge`:** Decompose `bfRun (A ++ B) s fuel` by",
+      "session": 190,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "bfRun_append_fuel_ge",
+        "bfRun (A ++ B) s fuel"
+      ]
+    },
+    {
+      "description": "**`bfRun_agreeModInput_noInput` for tail-independence:** If a BF program segment has",
+      "session": 190,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "bfRun_agreeModInput_noInput"
+      ]
     }
   ],
   "successful_strategies": [
@@ -10462,21 +10545,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "bitmap_nonzero_tail_eq_canonical",
-      "description": "ALL infrastructure now in place for the full proof: (1) phases14_scanState_verified, (2) bitmapScanLoop_fullState, (3) phase6_output_verified, (4) agreeModInput + noInput lemmas, (5) cell10AfterScan_nonzero. Just needs assembly \u2014 ~80 lines of phase chaining."
-    },
-    {
-      "type": "discovery",
-      "context": "bitmap_nonzero_any_tail",
-      "description": "breakthrough: allPositions_single1_verified passes (7936 cases via native_decide). Combined with scan loop monotonicity (cell10Update 1 v = 1), this proves bitmap_nonzero_any_tail for ALL nonzero tails!"
-    },
-    {
-      "type": "strategy",
-      "context": "SESSION_190",
-      "description": "60m remaining, all sorrys are hard. Using remaining time for sorry documentation \u2014 36 sorrys missing docs. This helps future sessions identify tractable targets."
-    },
-    {
       "type": "strategy",
       "context": "session_190",
       "description": "scanning unknown/medium difficulty targets. 14 candidates: 4 in PVMIntegration (SpectralTheorem cluster), 2 GapCorrectness, 1 WightmanAxioms, 1 TransferMatrix, 1 ScalarField, 1 RiemannHypothesis. Key: generalized_pair_verified and suffix_independence_verified in GapCorrectnessStructureNative.lean \u2014 "
@@ -10500,6 +10568,26 @@
       "type": "discovery",
       "context": "bitmap_nonzero_tail_eq_canonical",
       "description": "key discovery: after phases 1-4 (divmod2 \u00d7 2 + bit extraction), cells 0-7 are ALL cleaned to 0. The BF program's scratch space is fully reclaimed. This means the post-phases14 state IS exactly mkBitmapScanState \u2014 no 'dirty background' issue at all. The frame condition for cells 0-7 was never needed "
+    },
+    {
+      "type": "strategy",
+      "context": "SESSION_191",
+      "description": "17 unblocked sorrys found. Top SpectralTheorem targets all blocked by spectral_measure. Strategy: (1) try generalized_pair_verified + suffix_independence_verified \u2014 may be closable now that bitmap_nonzero_any_tail is proved, (2) investigate FockSpace bosonSymInner \u2014 high impact, blocks 2 downstream,"
+    },
+    {
+      "type": "strategy",
+      "context": "generalized_pair_verified",
+      "description": "investigating: generalized_pair_verified and suffix_independence_verified are blocked by native_decide limit, but bitmap_nonzero_any_tail (which proves the general case for ANY nonzero tail) is already done. Plan: prove these computational checks algebraically using the general theorem, or bypass th"
+    },
+    {
+      "type": "strategy",
+      "context": "generalized_pair_verified",
+      "description": "approach: delete dead sorry code from Native.lean (bitmap_run_pair/worst_case unused), add proved corollaries in Structure.lean using bitmap_nonzero_any_tail. This closes 2 sorrys without weakening any statement."
+    },
+    {
+      "type": "discovery",
+      "context": "fast_bf_interpreter",
+      "description": "GapCorrectness build time comparison: BEFORE @[implemented_by]: ~45 min for full chain. AFTER: 12m39s. 3.5x speedup. C code size dropped from likely 50K+ lines to 6,815 lines total across 6 files. All 97 native_decide proofs pass. Full project build clean (0 linter errors, 101 open sorrys, 579 done)"
     }
   ],
   "effectiveness": [
@@ -13980,10 +14068,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1174,
+    "journal_insights": 1186,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 8,
+    "activity_events": 9,
     "effectiveness_scored": 231
   },
   "by_module": {

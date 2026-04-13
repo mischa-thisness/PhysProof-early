@@ -928,5 +928,6 @@ assert_no_sorry scanBody_stateEq
 -- assert_no_sorry bitmap_nonzero_any_tail
 -- skip: transitive sorry via bitmap_nonzero_tail_eq_canonical (circular dep, session 188)
 assert_no_sorry bitmapScanLoop_postState
+assert_no_sorry bitmap_nonzero_tail_eq_canonical
 end PhysProof
 -- ============================================================

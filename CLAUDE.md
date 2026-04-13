@@ -186,7 +186,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-12T19:14:18-06:00 -->
+<!-- Last updated: 2026-04-13T08:58:10-06:00 -->
 
 ## Current Project State
 
@@ -194,10 +194,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 104
-- Done: 576 (genuine proofs)
+- Open: 101
+- Done: 579 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 97
+- Ready: 94
 - Blocked: 0
 - Stuck: 7
 
@@ -216,8 +216,13 @@ Build completed successfully.
 - `singleStepSimulation` — session 153
 
 ### Sessions Completed
-       189 sessions
+       190 sessions
 
 ### Next Priority
-1. **Prove `bitmap_nonzero_tail_eq_canonical`** — assembly proof connecting proved infrastructure. Two approaches: (a) write `scanBody_general` that works for arbitrary cell 0-7 backgrounds (~50 lines, by tracing 5-instruction execution), or (b) use `allPositions_single1_verified` + algebraic argument that any nonzero tail reduces to a single-1 tail.
-2. **Explore other hard sorrys** — all remaining 104 sorrys are hard/very-hard/blocked. Consider the `integralBounded` Measurable f refactor (108 c
+1. **Verify build passes** — the `phases14_fullTape_check` native_decide is compiling.
+   If it crashes, reduce check range to cells 0-100 and use `bfRun_tape_far` + pointer
+   bound argument for cells 101+.
+2. **Update sorry-db** — mark `bitmap_nonzero_tail_eq_canonical` as done once build passes.
+3. **Prove downstream sorrys** — `bitmap_nonzero_any_tail` should follow immediately
+   (it just calls `bitmap_nonzero_tail_eq_canonical`).
+4. **Close `generalized_pair_verified` and `suffix_independe
