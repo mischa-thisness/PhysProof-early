@@ -308,7 +308,7 @@ private def countInputsFlat : List BFInstruction → Nat
 
 /-- The Phase 1-4 instructions of the bitmap gap detector (everything before the
 scan loop). These consume exactly 1 byte (byte0) from the input buffer. -/
-private def bitmapPhases14 : List BFInstruction :=
+def bitmapPhases14 : List BFInstruction :=
   -- Phase 1: Read byte 0
   [ .input ] ++
   -- Phase 2: First divmod2
@@ -425,7 +425,7 @@ def bitmapScanLoop : List BFInstruction :=
   ] ]
 
 /-- Phase 6: AND + output. -/
-private def bitmapPhase6 : List BFInstruction :=
+def bitmapPhase6 : List BFInstruction :=
   [ .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
     .loop [
       .loop [.decrement],
@@ -448,7 +448,7 @@ private def bitmapPhase6 : List BFInstruction :=
 
 /-- The bitmap gap detector is the concatenation of Phases 1-4, the scan loop,
 and Phase 6. -/
-private theorem gapDetectorBitmapAST_decomp :
+theorem gapDetectorBitmapAST_decomp :
     gapDetectorBitmapAST = bitmapPhases14 ++ bitmapScanLoop ++ bitmapPhase6 := by
   -- NOTE: This is a definitional equality between two concrete lists.
   -- Both sides expand to the same list of BFInstruction constructors.
@@ -677,7 +677,7 @@ private theorem bfRun_deterministic (prog : List BFInstruction) (s : BFState) (f
     bfRun prog s fuel = bfRun prog s fuel := rfl
 
 /-- The phases 2-4 portion of bitmapPhases14 (after removing the initial .input). -/
-private def bitmapPhases24 : List BFInstruction :=
+def bitmapPhases24 : List BFInstruction :=
   -- Phase 2: First divmod2
   [ .loop [
     .decrement,
@@ -777,7 +777,7 @@ private def bitmapPhases24 : List BFInstruction :=
   List.replicate 31 .increment
 
 /-- bitmapPhases14 = [.input] ++ bitmapPhases24 -/
-private theorem bitmapPhases14_split :
+theorem bitmapPhases14_split :
     bitmapPhases14 = [.input] ++ bitmapPhases24 := by
   native_decide
 
@@ -837,11 +837,11 @@ theorem BFProg.noInputBool_imp (prog : List BFInstruction) :
   exact noInputBool_go_imp prog h
 
 /-- bitmapPhases24 has no input instructions (recursive). -/
-private theorem bitmapPhases24_noInput : BFProg.noInput bitmapPhases24 := by
+theorem bitmapPhases24_noInput : BFProg.noInput bitmapPhases24 := by
   apply BFProg.noInputBool_imp; native_decide
 
 /-- bitmapPhase6 has no input instructions (recursive). -/
-private theorem bitmapPhase6_noInput : BFProg.noInput bitmapPhase6 := by
+theorem bitmapPhase6_noInput : BFProg.noInput bitmapPhase6 := by
   apply BFProg.noInputBool_imp; native_decide
 
 /-! ### Phase 1 Input Step
@@ -853,7 +853,7 @@ tape, pointer, outputBuf -- they differ only in inputBuf (tail vs canonical). -/
 /-- Running a single .input instruction that reads the same byte `b` on two
 states that agree modulo input produces post-states that still agree modulo
 input. Both states must have `b` as the head of their input buffer. -/
-private theorem bfRun_input_agreeModInput (b : UInt8) (bs1 bs2 : List UInt8)
+theorem bfRun_input_agreeModInput (b : UInt8) (bs1 bs2 : List UInt8)
     (s1 s2 : BFState)
     (hinp1 : s1.inputBuf = b :: bs1) (hinp2 : s2.inputBuf = b :: bs2)
     (hagree : BFState.agreeModInput s1 s2) :
@@ -875,7 +875,7 @@ private theorem bfRun_input_agreeModInput (b : UInt8) (bs1 bs2 : List UInt8)
 
 /-- After Phase 1, two runs with the same byte0 but different tails
 produce states that agree modulo input. -/
-private theorem phase1_agreeModInput (byte0 : UInt8)
+theorem phase1_agreeModInput (byte0 : UInt8)
     (tail1 tail2 : List UInt8) :
     let s1_post := { tape := fun i => if i == (0 : Int) then byte0 else 0,
                      pointer := (0 : Int),
@@ -896,7 +896,7 @@ The full bitmap program is:
 We decompose the run at each phase boundary using bfRun_append. -/
 
 /-- Full decomposition of the bitmap program. -/
-private theorem gapDetectorBitmapAST_full_decomp :
+theorem gapDetectorBitmapAST_full_decomp :
     gapDetectorBitmapAST =
       [.input] ++ bitmapPhases24 ++ bitmapScanLoop ++ bitmapPhase6 := by
   have h1 := gapDetectorBitmapAST_decomp
@@ -910,18 +910,18 @@ Worst case: byte0=255, where two divmod2 loops each iterate 255 times,
 consuming ~20700 steps total. -/
 
 /-- Check: bitmapPhases14 terminates within 21000 steps for all byte0. -/
-private def phases14_fuel_check : Bool :=
+def phases14_fuel_check : Bool :=
   (List.range 256).all (fun n =>
     (bfRun bitmapPhases14 (BFState.initial (n.toUInt8 :: List.replicate 31 0)) 21000).isSome)
 
-private theorem phases14_fuel_verified : phases14_fuel_check = true := by
+theorem phases14_fuel_verified : phases14_fuel_check = true := by
   native_decide
 
 /-- Check: after phases 1-4, the state is in mkBitmapScanState form.
 For each byte0, the result has pointer=13, tape[10..13] = [0,0,0,31],
 and tape[8], tape[9] ∈ {0, 1}. All cells outside {8,9} match
 mkBitmapScanState. This verifies the pre-scan state characterization. -/
-private def phases14_scanState_check : Bool :=
+def phases14_scanState_check : Bool :=
   (List.range 256).all (fun n =>
     let byte0 := n.toUInt8
     let initial := BFState.initial (byte0 :: List.replicate 31 0)
@@ -934,7 +934,7 @@ private def phases14_scanState_check : Bool :=
       s.tape 12 == 0 && s.tape 13 == 31
     | none => false)
 
-private theorem phases14_scanState_verified : phases14_scanState_check = true := by
+theorem phases14_scanState_verified : phases14_scanState_check = true := by
   native_decide
 
 /-- Phase 6 output depends only on cells 8, 9, 10 (not cells 0-7).
@@ -944,7 +944,7 @@ identical output. Since phase 6 only accesses cells 8-11 (pointer stays
 in [8, 13]), cells 0-7 cannot affect the result.
 
 Also verifies that the output matches bitmapExpected for each (c8, c9). -/
-private def phase6_output_check : Bool :=
+def phase6_output_check : Bool :=
   [0, 1].all (fun c8n =>
     [0, 1].all (fun c9n =>
       [0, 1].all (fun c10n =>
@@ -971,7 +971,7 @@ private def phase6_output_check : Bool :=
           r0.outputBuf == [if c8 != 0 && c9 != 0 && c10 != 0 then 1 else 0]
         | _, _ => false)))
 
-private theorem phase6_output_verified : phase6_output_check = true := by
+theorem phase6_output_verified : phase6_output_check = true := by
   native_decide
 
 /-- End-to-end check: for all 256 byte0, running the full program on

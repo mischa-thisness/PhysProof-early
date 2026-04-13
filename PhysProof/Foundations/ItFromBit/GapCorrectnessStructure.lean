@@ -686,7 +686,114 @@ private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8)
     rw [show (40000 : Nat) = 22000 + 18000 from by omega]
     exact bfRunOnInput_fuel_mono _ _ 22000 18000 _ (bitmap_run_nonzero_tail byte0)
   rw [hRHS]
-  sorry
+  -- Goal: bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 =
+  --       some (bitmapExpected byte0 true)
+  -- Strategy: decompose program into phases14 ++ scanLoop ++ phase6,
+  -- chain through each phase using bfRun_append_fuel_ge.
+
+  -- Step 1: Decompose program
+  have hdecomp := gapDetectorBitmapAST_decomp
+  -- gapDetectorBitmapAST = bitmapPhases14 ++ bitmapScanLoop ++ bitmapPhase6
+
+  -- Step 2: Get post-phases14 state via phases14_eq_mkBitmapScanState
+  obtain ⟨c8, c9, c10, hc8, hc9, hc10, hphases14⟩ :=
+    phases14_eq_mkBitmapScanState byte0 tail
+
+  -- Step 3: Get post-scan state via bitmapScanLoop_fullState
+  have hc10_after := cell10AfterScan_nonzero c10 tail htany
+  have hfuel_scan : 31 * 602 + 1 ≤ 18663 := by omega
+  have hscan := bitmapScanLoop_fullState c8 c9 c10 tail 31 hc8 hc9 hc10
+    htlen (by omega) 18663 hfuel_scan
+  rw [hc10_after] at hscan
+  -- hscan : bfRun bitmapScanLoop (mkBitmapScanState c8 c9 c10 31 tail) 18663 =
+  --         some (mkBitmapScanState c8 c9 1 0 [])
+  -- But we need Nat.toUInt8 31 = 31
+  have h31 : Nat.toUInt8 31 = (31 : UInt8) := by decide
+  rw [h31] at hscan
+
+  -- Step 4: Get phase6 result
+  -- phase6_output_on_scanResult gives bfRun phase6 on mkBitmapScanState c8 c9 1 0 []
+  obtain ⟨r6, hr6_run, hr6_out⟩ := phase6_output_on_scanResult c8 c9 hc8 hc9
+
+  -- Save hphases14 before it gets modified by rewrites in the c_eq proof
+  have hphases14_orig := hphases14
+
+  -- Step 5: Get bitmapExpected correspondence
+  -- Need canonical phases14 result to use phases14_phase6_gives_expected
+  obtain ⟨c8', c9', c10', hc8', hc9', hc10', hphases14_can⟩ :=
+    phases14_eq_mkBitmapScanState_canonical byte0
+
+  -- Save hphases14_can before it gets modified
+  have hphases14_can_orig := hphases14_can
+
+  -- Show c8 = c8', c9 = c9' via agreeModInput
+  have hc_eq : c8 = c8' ∧ c9 = c9' := by
+    rw [bitmapPhases14_split] at hphases14_can hphases14
+    -- Peel .input via bfRun_succ_exec for both (exact fuel 20999)
+    have hexec_tail : bfExecOne ([BFInstruction.input] ++ bitmapPhases24)
+        (BFState.initial (byte0 :: tail)) =
+        some (bitmapPhases24,
+          { tape := fun j => if j == (0 : Int) then byte0 else 0,
+            pointer := 0, inputBuf := tail, outputBuf := [] }) := by
+      simp [bfExecOne, BFState.initial, BFState.write, BFState.current]
+    have hexec_can : bfExecOne ([BFInstruction.input] ++ bitmapPhases24)
+        (BFState.initial (byte0 :: List.replicate 31 0)) =
+        some (bitmapPhases24,
+          { tape := fun j => if j == (0 : Int) then byte0 else 0,
+            pointer := 0, inputBuf := List.replicate 31 0, outputBuf := [] }) := by
+      simp [bfExecOne, BFState.initial, BFState.write, BFState.current]
+    rw [show (21000 : Nat) = 20999 + 1 from by omega,
+        bfRun_succ_exec _ _ 20999 _ _ hexec_tail] at hphases14
+    rw [show (21000 : Nat) = 20999 + 1 from by omega,
+        bfRun_succ_exec _ _ 20999 _ _ hexec_can] at hphases14_can
+    -- Both now at exact fuel 20999
+    let pt : BFState := { tape := fun i => if i == (0 : Int) then byte0 else 0,
+                           pointer := 0, inputBuf := tail, outputBuf := [] }
+    let pc : BFState := { tape := fun i => if i == (0 : Int) then byte0 else 0,
+                           pointer := 0, inputBuf := List.replicate 31 0, outputBuf := [] }
+    have ⟨r, hr_run, hr_agree⟩ := bfRun_agreeModInput_noInput bitmapPhases24
+      pc pt 20999 bitmapPhases24_noInput (⟨rfl, rfl, rfl⟩ : BFState.agreeModInput pc pt)
+      (mkBitmapScanState c8' c9' c10' 31 (List.replicate 31 0)) hphases14_can
+    obtain ⟨htape_eq, _, _⟩ := hr_agree
+    -- hr_run at same fuel as hphases14
+    rw [hr_run] at hphases14
+    have hr_eq := Option.some.inj hphases14
+    rw [hr_eq] at htape_eq
+    constructor
+    · have := congr_fun htape_eq 8; simp [mkBitmapScanState] at this; exact this.symm
+    · have := congr_fun htape_eq 9; simp [mkBitmapScanState] at this; exact this.symm
+  obtain ⟨hc8_eq, hc9_eq⟩ := hc_eq
+  subst hc8_eq; subst hc9_eq
+
+  -- Now use phases14_phase6_gives_expected to link output to bitmapExpected
+  have hout_eq := phases14_phase6_gives_expected byte0 c8 c9 c10' hc8 hc9 hc10' hphases14_can_orig
+  -- hout_eq : [if c8 != 0 && c9 != 0 && 1 != 0 then 1 else 0] = bitmapExpected byte0 true
+  -- hr6_out : r6.outputBuf = [if c8 != 0 && c9 != 0 && 1 != 0 then 1 else 0]
+  have hr6_expected : r6.outputBuf = bitmapExpected byte0 true := by
+    rw [hr6_out, hout_eq]
+
+  -- Step 6: Chain the three phases using bfRun_append_fuel_ge
+  unfold bfRunOnInput
+  rw [hdecomp]
+  rw [show bitmapPhases14 ++ bitmapScanLoop ++ bitmapPhase6 =
+      bitmapPhases14 ++ (bitmapScanLoop ++ bitmapPhase6) from List.append_assoc _ _ _]
+  have happend1 := bfRun_append_fuel_ge bitmapPhases14 (bitmapScanLoop ++ bitmapPhase6)
+    (BFState.initial (byte0 :: tail)) 21000 (40000 - 21000)
+    (mkBitmapScanState c8 c9 c10 31 tail) hphases14_orig
+  rw [show 21000 + (40000 - 21000) = 40000 from by omega] at happend1
+  obtain ⟨fuel1, hfuel1_ge, happend1_eq⟩ := happend1
+  rw [happend1_eq]
+  have happend2 := bfRun_append_fuel_ge bitmapScanLoop bitmapPhase6
+    (mkBitmapScanState c8 c9 c10 31 tail) 18663 (fuel1 - 18663)
+    (mkBitmapScanState c8 c9 1 0 []) hscan
+  rw [show 18663 + (fuel1 - 18663) = fuel1 from by omega] at happend2
+  obtain ⟨fuel2, hfuel2_ge, happend2_eq⟩ := happend2
+  rw [happend2_eq]
+  have hr6_lifted : bfRun bitmapPhase6 (mkBitmapScanState c8 c9 1 0 []) fuel2 = some r6 := by
+    rw [show fuel2 = 100 + (fuel2 - 100) from by omega]
+    exact bfRun_fuel_mono _ _ 100 (fuel2 - 100) r6 hr6_run
+  rw [hr6_lifted]
+  simp [hr6_expected]
 
 /-- Main theorem: any nonzero tail of length 31 produces the canonical output.
 

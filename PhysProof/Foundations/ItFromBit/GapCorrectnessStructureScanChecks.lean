@@ -684,6 +684,319 @@ theorem scanBody_wideTape_extract (c8 c9 c10 counter v : UInt8)
     simp only [beq_iff_eq] at this
     exact this
 
+/-! ### Phases 1-4: full post-state matches mkBitmapScanState
+
+Verify that after phases 1-4 on canonical input (List.replicate 31 0),
+the tape matches mkBitmapScanState exactly at all cells in [-21001, 21001].
+Combined with bfRun_tape_far at fuel 21000 (pointer starts at 0),
+this gives tape = mkBitmapScanState tape for ALL cells.
+
+Then by agreeModInput (phases24 has no input), the same tape holds
+for phases14 on any tail. -/
+
+/-- Check: after phases 1-4 on canonical input, the full tape matches
+mkBitmapScanState at all cells in [0, 21001] and [-1, -21001].
+Also verifies outputBuf = [] and inputBuf = replicate 31 0. -/
+def phases14_fullTape_check : Bool :=
+  (List.range 256).all (fun n =>
+    let byte0 := n.toUInt8
+    let initial := BFState.initial (byte0 :: List.replicate 31 0)
+    match bfRun bitmapPhases14 initial 21000 with
+    | some s =>
+      let c8 := s.tape 8
+      let c9 := s.tape 9
+      let c10 := s.tape 10
+      s.outputBuf == ([] : List UInt8) &&
+      s.inputBuf == (List.replicate 31 (0 : UInt8)) &&
+      -- Check cells [0, 21001]
+      (List.range 21002).all (fun j =>
+        s.tape j == (mkBitmapScanState c8 c9 c10 31 (List.replicate 31 0)).tape j) &&
+      -- Check negative cells [-1, -21001]
+      (List.range 21001).all (fun j =>
+        s.tape (-(j : Int) - 1) == (0 : UInt8))
+    | none => false)
+
+theorem phases14_fullTape_verified : phases14_fullTape_check = true := by
+  native_decide
+
+/-- Extract: after phases 1-4 on canonical input, the state has the right
+pointer, cell values, outputBuf, and inputBuf. -/
+theorem phases14_canonical_state (byte0 : UInt8) :
+    ∃ s, bfRun bitmapPhases14 (BFState.initial (byte0 :: List.replicate 31 0)) 21000 = some s ∧
+    s.pointer = 13 ∧
+    (s.tape 8 = 0 ∨ s.tape 8 = 1) ∧
+    (s.tape 9 = 0 ∨ s.tape 9 = 1) ∧
+    (s.tape 10 = 0 ∨ s.tape 10 = 1) ∧
+    s.tape 11 = 0 ∧ s.tape 12 = 0 ∧ s.tape 13 = 31 ∧
+    s.outputBuf = [] ∧
+    s.inputBuf = List.replicate 31 0 ∧
+    (∀ j : Nat, j < 21002 → s.tape j = (mkBitmapScanState (s.tape 8) (s.tape 9) (s.tape 10)
+        31 (List.replicate 31 0)).tape j) ∧
+    (∀ k : Nat, k < 21001 → s.tape (-(k : Int) - 1) = 0) := by
+  -- Extract from phases14_scanState_verified (for pointer + cells 8-13)
+  have hcheck_scan := phases14_scanState_verified
+  unfold phases14_scanState_check at hcheck_scan
+  rw [List.all_eq_true] at hcheck_scan
+  have hbyte0_mem : byte0.toNat ∈ List.range 256 := by
+    rw [List.mem_range]; exact byte0.toNat_lt
+  have h_scan := hcheck_scan byte0.toNat hbyte0_mem
+  simp (config := { zeta := true }) only [] at h_scan
+  rw [show byte0.toNat.toUInt8 = byte0 from by rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h_scan
+  -- Extract from phases14_fullTape_verified (for full tape + outputBuf + inputBuf)
+  have hcheck_full := phases14_fullTape_verified
+  unfold phases14_fullTape_check at hcheck_full
+  rw [List.all_eq_true] at hcheck_full
+  have h_full := hcheck_full byte0.toNat hbyte0_mem
+  simp (config := { zeta := true }) only [] at h_full
+  rw [show byte0.toNat.toUInt8 = byte0 from by rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h_full
+  -- Generalize the bfRun result in h_scan
+  generalize hrun : bfRun bitmapPhases14
+    (BFState.initial (byte0 :: List.replicate 31 0)) 21000 = result
+    at h_scan h_full
+  cases result with
+  | none => simp at h_scan
+  | some s =>
+    simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at h_scan
+    obtain ⟨⟨⟨⟨⟨⟨hptr, hc8⟩, hc9⟩, hc10⟩, h11⟩, h12⟩, h13⟩ := h_scan
+    -- h_full still has let bindings — need zeta reduction in the some case
+    simp (config := { zeta := true }) only [Bool.and_eq_true, beq_iff_eq] at h_full
+    obtain ⟨⟨⟨hout, hinp⟩, hcells_pos⟩, hcells_neg⟩ := h_full
+    rw [List.all_eq_true] at hcells_pos hcells_neg
+    refine ⟨s, rfl, hptr, ?_, ?_, ?_, h11, h12, h13, hout, hinp, ?_, ?_⟩
+    · rcases hc8 with h | h <;> [exact Or.inl h; exact Or.inr h]
+    · rcases hc9 with h | h <;> [exact Or.inl h; exact Or.inr h]
+    · rcases hc10 with h | h <;> [exact Or.inl h; exact Or.inr h]
+    · intro j hj
+      have := hcells_pos j (List.mem_range.mpr hj)
+      simp only [beq_iff_eq] at this
+      exact this
+    · intro k hk
+      have := hcells_neg k (List.mem_range.mpr hk)
+      simp only [beq_iff_eq] at this
+      exact this
+
+/-- After phases 1-4 on canonical input, the full state equals mkBitmapScanState
+(with tape equality at ALL integer positions). -/
+theorem phases14_eq_mkBitmapScanState_canonical (byte0 : UInt8) :
+    ∃ c8 c9 c10, (c8 = 0 ∨ c8 = 1) ∧ (c9 = 0 ∨ c9 = 1) ∧ (c10 = 0 ∨ c10 = 1) ∧
+    bfRun bitmapPhases14 (BFState.initial (byte0 :: List.replicate 31 0)) 21000 =
+      some (mkBitmapScanState c8 c9 c10 31 (List.replicate 31 0)) := by
+  obtain ⟨s, hrun, hptr, hc8, hc9, hc10, h11, h12, h13, hout, hinp,
+    hcells_pos, hcells_neg⟩ := phases14_canonical_state byte0
+  refine ⟨s.tape 8, s.tape 9, s.tape 10, hc8, hc9, hc10, ?_⟩
+  rw [hrun]
+  congr 1
+  apply BFState.eq_of_all_eq
+  · -- tape equality at all positions
+    funext j
+    by_cases hj_nat : 0 ≤ j ∧ j < 21002
+    · -- j ∈ [0, 21001]: from computational check
+      have hj_toNat : j.toNat < 21002 := by omega
+      have := hcells_pos j.toNat hj_toNat
+      have hcast : (j.toNat : Int) = j := by omega
+      rw [← hcast] at this ⊢
+      exact this
+    · push_neg at hj_nat
+      by_cases hj_neg : j < 0
+      · -- j < 0
+        by_cases hj_neg_range : -21001 ≤ j
+        · -- j ∈ [-21001, -1]: from computational check
+          have hk : (-j - 1).toNat < 21001 := by omega
+          have htape_zero := hcells_neg (-j - 1).toNat hk
+          have hcast : (-((-j - 1).toNat : Int) - 1) = j := by omega
+          rw [hcast] at htape_zero
+          rw [htape_zero]
+          simp only [mkBitmapScanState, beq_iff_eq]
+          split_ifs <;> first | rfl | omega
+        · -- j < -21001: from bfRun_tape_far
+          push_neg at hj_neg_range
+          have hfar : (j - (BFState.initial (byte0 :: List.replicate 31 0)).pointer).natAbs > 21000 := by
+            simp [BFState.initial]; omega
+          have := bfRun_tape_far bitmapPhases14
+            (BFState.initial (byte0 :: List.replicate 31 0)) 21000 s hrun j hfar
+          rw [this]
+          simp only [BFState.initial, mkBitmapScanState, beq_iff_eq]
+          split_ifs <;> first | rfl | omega
+      · -- j ≥ 0 ∧ j ≥ 21002: from bfRun_tape_far
+        push_neg at hj_neg
+        have hj_ge : j ≥ 21002 := by
+          rcases hj_nat (by omega : 0 ≤ j) with h
+          omega
+        have hfar : (j - (BFState.initial (byte0 :: List.replicate 31 0)).pointer).natAbs > 21000 := by
+          simp [BFState.initial]; omega
+        have := bfRun_tape_far bitmapPhases14
+          (BFState.initial (byte0 :: List.replicate 31 0)) 21000 s hrun j hfar
+        rw [this]
+        simp only [BFState.initial, mkBitmapScanState, beq_iff_eq]
+        split_ifs <;> first | rfl | omega
+  · exact hptr
+  · exact hinp
+  · exact hout
+
+/-- After phases 1-4 on ANY tail, the state equals mkBitmapScanState
+(same c8, c9, c10 as canonical, but with inputBuf = tail).
+Uses: agreeModInput from phase1 + noInput from phases24. -/
+theorem phases14_eq_mkBitmapScanState (byte0 : UInt8) (tail : List UInt8) :
+    ∃ c8 c9 c10, (c8 = 0 ∨ c8 = 1) ∧ (c9 = 0 ∨ c9 = 1) ∧ (c10 = 0 ∨ c10 = 1) ∧
+    bfRun bitmapPhases14 (BFState.initial (byte0 :: tail)) 21000 =
+      some (mkBitmapScanState c8 c9 c10 31 tail) := by
+  -- Step 1: Get canonical result
+  obtain ⟨c8, c9, c10, hc8, hc9, hc10, hcan⟩ :=
+    phases14_eq_mkBitmapScanState_canonical byte0
+  refine ⟨c8, c9, c10, hc8, hc9, hc10, ?_⟩
+  -- Step 2: Decompose bitmapPhases14 = [.input] ++ bitmapPhases24
+  rw [bitmapPhases14_split] at hcan ⊢
+  -- Step 3: Use bfRun_succ_exec to peel off [.input] for both runs
+  have hexec_tail : bfExecOne ([BFInstruction.input] ++ bitmapPhases24)
+      (BFState.initial (byte0 :: tail)) =
+      some (bitmapPhases24,
+        { tape := fun j => if j == (0 : Int) then byte0 else 0,
+          pointer := 0, inputBuf := tail, outputBuf := [] }) := by
+    simp [bfExecOne, BFState.initial, BFState.write, BFState.current]
+  have hexec_can : bfExecOne ([BFInstruction.input] ++ bitmapPhases24)
+      (BFState.initial (byte0 :: List.replicate 31 0)) =
+      some (bitmapPhases24,
+        { tape := fun j => if j == (0 : Int) then byte0 else 0,
+          pointer := 0, inputBuf := List.replicate 31 0, outputBuf := [] }) := by
+    simp [bfExecOne, BFState.initial, BFState.write, BFState.current]
+  -- After peeling .input: both run phases24 at fuel 20999
+  rw [show (21000 : Nat) = 20999 + 1 from by omega,
+      bfRun_succ_exec _ _ 20999 _ _ hexec_tail]
+  rw [show (21000 : Nat) = 20999 + 1 from by omega,
+      bfRun_succ_exec _ _ 20999 _ _ hexec_can] at hcan
+  -- Now hcan: bfRun phases24 post_can 20999 = some (mkBitmapScanState ...)
+  -- Goal: bfRun phases24 post_tail 20999 = some (mkBitmapScanState ... tail)
+  let post_tail : BFState :=
+    { tape := fun i => if i == (0 : Int) then byte0 else 0,
+      pointer := 0, inputBuf := tail, outputBuf := [] }
+  let post_can : BFState :=
+    { tape := fun i => if i == (0 : Int) then byte0 else 0,
+      pointer := 0, inputBuf := List.replicate 31 0, outputBuf := [] }
+  have hagree : BFState.agreeModInput post_can post_tail := ⟨rfl, rfl, rfl⟩
+  have ⟨r2, hr2_run, hr2_agree⟩ := bfRun_agreeModInput_noInput bitmapPhases24
+    post_can post_tail 20999 bitmapPhases24_noInput hagree
+    (mkBitmapScanState c8 c9 c10 31 (List.replicate 31 0)) hcan
+  have hr2_inp : r2.inputBuf = tail :=
+    bfRun_noInput_preserves_inputBuf bitmapPhases24 post_tail 20999
+      bitmapPhases24_noInput r2 hr2_run
+  have hr2_eq : r2 = mkBitmapScanState c8 c9 c10 31 tail := by
+    obtain ⟨htape, hptr, hout⟩ := hr2_agree
+    -- htape : r2.tape = (mkBitmapScanState c8 c9 c10 31 (List.replicate 31 0)).tape
+    -- Goal needs r2 = mkBitmapScanState c8 c9 c10 31 tail
+    -- The tape of mkBitmapScanState doesn't depend on the inputBuf argument
+    apply BFState.eq_of_all_eq
+    · -- tape: r2.tape = ref.tape = target.tape (tape doesn't depend on inputBuf)
+      trans (mkBitmapScanState c8 c9 c10 31 (List.replicate 31 0)).tape
+      · exact htape.symm
+      · funext j; simp [mkBitmapScanState]
+    · -- pointer
+      trans (mkBitmapScanState c8 c9 c10 31 (List.replicate 31 0)).pointer
+      · exact hptr.symm
+      · simp [mkBitmapScanState]
+    · exact hr2_inp
+    · -- outputBuf
+      trans (mkBitmapScanState c8 c9 c10 31 (List.replicate 31 0)).outputBuf
+      · exact hout.symm
+      · simp [mkBitmapScanState]
+  rw [hr2_eq] at hr2_run
+  exact hr2_run
+
+/-- Phase 6 on mkBitmapScanState with c10=1 produces bitmapExpected output.
+Verify computationally: phase6 on the post-scan state (pointer=13, c10=1,
+cell 13 = 0 since scan loop consumed all 31 bytes) gives
+outputBuf = [bitmapExpected byte0 true]. -/
+def phase6_on_scanResult_check : Bool :=
+  [0, 1].all (fun c8n =>
+    [0, 1].all (fun c9n =>
+      let c8 := (c8n : Nat).toUInt8
+      let c9 := (c9n : Nat).toUInt8
+      match bfRun bitmapPhase6 (mkBitmapScanState c8 c9 1 0 []) 100 with
+      | some r =>
+        r.outputBuf == [if c8 != 0 && c9 != 0 && (1 : UInt8) != 0 then 1 else 0]
+      | none => false))
+
+theorem phase6_on_scanResult_verified : phase6_on_scanResult_check = true := by
+  native_decide
+
+/-- Extract: running phase6 on mkBitmapScanState c8 c9 1 0 [] produces
+outputBuf = [if c8 != 0 && c9 != 0 then 1 else 0]. -/
+theorem phase6_output_on_scanResult (c8 c9 : UInt8)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1) :
+    ∃ r, bfRun bitmapPhase6 (mkBitmapScanState c8 c9 1 0 []) 100 = some r ∧
+    r.outputBuf = [if c8 != 0 && c9 != 0 && (1 : UInt8) != 0 then 1 else 0] := by
+  have hcheck := phase6_on_scanResult_verified
+  unfold phase6_on_scanResult_check at hcheck
+  simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true] at hcheck
+  obtain ⟨⟨h00, h01⟩, h10, h11⟩ := hcheck
+  rcases hc8 with rfl | rfl <;> rcases hc9 with rfl | rfl
+  · generalize hrun : bfRun bitmapPhase6 (mkBitmapScanState 0 0 1 0 []) 100 = result at h00
+    cases result with
+    | none => simp at h00
+    | some r =>
+      simp only [beq_iff_eq] at h00
+      exact ⟨r, rfl, h00⟩
+  · generalize hrun : bfRun bitmapPhase6 (mkBitmapScanState 0 1 1 0 []) 100 = result at h01
+    cases result with
+    | none => simp at h01
+    | some r =>
+      simp only [beq_iff_eq] at h01
+      exact ⟨r, rfl, h01⟩
+  · generalize hrun : bfRun bitmapPhase6 (mkBitmapScanState 1 0 1 0 []) 100 = result at h10
+    cases result with
+    | none => simp at h10
+    | some r =>
+      simp only [beq_iff_eq] at h10
+      exact ⟨r, rfl, h10⟩
+  · generalize hrun : bfRun bitmapPhase6 (mkBitmapScanState 1 1 1 0 []) 100 = result at h11
+    cases result with
+    | none => simp at h11
+    | some r =>
+      simp only [beq_iff_eq] at h11
+      exact ⟨r, rfl, h11⟩
+
+
+/-- Check: for each (c8, c9) in {0,1}^2 and each byte0, if phases14 produces
+c8 and c9, then [if c8 != 0 && c9 != 0 then 1 else 0] = bitmapExpected byte0 true.
+This is equivalent to showing the phase6 output matches bitmapExpected. -/
+def phases14_c8c9_expected_check : Bool :=
+  (List.range 256).all (fun n =>
+    let byte0 := n.toUInt8
+    let initial := BFState.initial (byte0 :: List.replicate 31 0)
+    match bfRun bitmapPhases14 initial 21000 with
+    | some s =>
+      [if s.tape 8 != 0 && s.tape 9 != 0 && (1 : UInt8) != 0 then (1 : UInt8) else 0] ==
+        bitmapExpected byte0 true
+    | none => false)
+
+theorem phases14_c8c9_expected_verified :
+    phases14_c8c9_expected_check = true := by
+  native_decide
+
+/-- Extract: for any byte0, the phase6 output formula with the phases14 c8/c9
+matches bitmapExpected byte0 true. -/
+theorem phases14_phase6_gives_expected (byte0 : UInt8) (c8 c9 c10 : UInt8)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1) (hc10 : c10 = 0 ∨ c10 = 1)
+    (hphases14 : bfRun bitmapPhases14 (BFState.initial (byte0 :: List.replicate 31 0)) 21000 =
+      some (mkBitmapScanState c8 c9 c10 31 (List.replicate 31 0))) :
+    [if c8 != 0 && c9 != 0 && (1 : UInt8) != 0 then (1 : UInt8) else 0] =
+      bitmapExpected byte0 true := by
+  have hcheck := phases14_c8c9_expected_verified
+  unfold phases14_c8c9_expected_check at hcheck
+  rw [List.all_eq_true] at hcheck
+  have hbyte0_mem : byte0.toNat ∈ List.range 256 := by
+    rw [List.mem_range]; exact byte0.toNat_lt
+  have h := hcheck byte0.toNat hbyte0_mem
+  simp (config := { zeta := true }) only [] at h
+  rw [show byte0.toNat.toUInt8 = byte0 from by rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h
+  rw [hphases14] at h
+  -- s.tape 8 = c8, s.tape 9 = c9 by mkBitmapScanState definition
+  simp only [mkBitmapScanState] at h
+  simp only [show ((8 : Int) == 8) = true from by decide,
+    show ((8 : Int) == 9) = false from by decide,
+    show ((9 : Int) == 8) = false from by decide,
+    show ((9 : Int) == 9) = true from by decide,
+    ite_true, beq_iff_eq] at h
+  exact h
 
 end PhysProof
 
