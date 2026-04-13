@@ -921,23 +921,11 @@ noncomputable def WightmanTheory.isNonGaussian {FI : Type*} [Fintype FI] [Decida
 -- Type-check
 #check @WightmanTheory.isNonGaussian
 
-/-- **FALSE STATEMENT** -- Counterexample: 1D Hilbert space with fieldMap = scalar mult.
-    NOT isNontrivial (everything proportional to Omega) but isNonGaussian holds
-    (connected 4-pt function = -2*c1*c2*c3*c4 != 0 when c_i != 0).
-
-    The correct version is `isNonGaussian_implies_field_nonzero` below (proved). -/
--- @audit severity:high type:false-statement target:isNonGaussian_implies_isNontrivial session:179
--- Counterexample: H = C, vacuum = 1, fieldMap alpha f = (c alpha f) * id.
--- Then NOT isNontrivial (phi(f)|Omega> = c*|Omega>) but isNonGaussian
--- (connected 4-point = -2*c1*c2*c3*c4 != 0). See session 176 analysis.
-theorem WightmanTheory.isNonGaussian_implies_isNontrivial
-    {FI : Type*} [Fintype FI] [DecidableEq FI]
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FI H)
-    (hng : qft.isNonGaussian) : qft.isNontrivial := by
-  sorry
-  -- FALSE STATEMENT -- DO NOT ATTEMPT
-  -- Use isNonGaussian_implies_field_nonzero instead (proved below)
+-- REMOVED (session 193): isNonGaussian_implies_isNontrivial was FALSE.
+-- Counterexample: H = ℂ, vacuum = 1, fieldMap α f = (c α f) • id.
+-- NOT isNontrivial (phi(f)|Omega> ∝ |Omega>) but isNonGaussian
+-- (connected 4-pt = -2c₁c₂c₃c₄ ≠ 0). Sessions 176, 179 confirmed.
+-- The correct version is isNonGaussian_implies_field_nonzero (proved below).
 
 /-- If all fields annihilate the vacuum (phi(f)|Omega> = 0 for all alpha, f),
     then applying any sequence of field operators to the vacuum gives zero.
