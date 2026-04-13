@@ -554,7 +554,7 @@ theorem reducedDensityE_isSymmetric (Ψ : H_S ⊗[ℂ] H_E) :
           ring
   rw [hLHS, hRHS]
 
-/-- **STATEMENT BUG (session 092)**: tensorToLinearMap is NOT basis-independent
+/- **STATEMENT BUG (session 092)**: tensorToLinearMap is NOT basis-independent
 in the bE argument. The definition uses `inner (bE j) e` via rankOne, which
 introduces a conjugation that depends on the basis choice.
 
@@ -573,21 +573,10 @@ by the reduced density operator approach: `gram_eq_reducedDensity` shows
 ⟨T(vb j), T(vb k)⟩ = ⟨bE k, ρ_E(bE j)⟩ without needing T to be basis-free.
 `schmidt_decomposition_exists` is now PROVED using this approach (session 107).
 
-This theorem is kept as a sorry for documentation of the false statement.
-It is NOT needed by any downstream code. -/
-theorem tensorToLinearMap_basis_indep
-    (bE1 bE2 : OrthonormalBasis (Fin (Module.finrank ℂ H_E)) ℂ H_E)
-    (bS : OrthonormalBasis (Fin (Module.finrank ℂ H_S)) ℂ H_S)
-    (Ψ : H_S ⊗[ℂ] H_E) :
-    tensorToLinearMap bE1 bS Ψ = tensorToLinearMap bE2 bS Ψ := by
-  sorry
-  -- SORRY STATUS: FALSE AS STATED — see docstring above
-  -- DIFFICULTY: N/A — statement is incorrect
-  -- STRATEGY: Must fix tensorToLinearMap definition. The correct canonical map
-  --   T_Ψ : H_E → H_S should satisfy ⟨s, T_Ψ(e)⟩ = conj(⟨s ⊗ₜ e, Ψ⟩)
-  --   for all s, e. This requires a conjugate-linear construction or
-  --   composition with complex conjugation. See Nielsen & Chuang Thm 2.7.
-  -- REFERENCE: Session 092 analysis
+REMOVED (session 193): tensorToLinearMap_basis_indep was FALSE — see counterexample above.
+Bypassed by gram_eq_reducedDensity (session 107). No downstream code depends on it.
+The correct canonical map T_Ψ : H_E → H_S should satisfy ⟨s, T_Ψ(e)⟩ = conj(⟨s ⊗ₜ e, Ψ⟩),
+requiring a conjugate-linear construction. See Nielsen & Chuang Thm 2.7. -/
 
 /-- Eigenvalues of ρ_E are non-negative.
 Proof: λ_k = ‖T(vb k)‖² ≥ 0 via `gram_eq_reducedDensity`. -/

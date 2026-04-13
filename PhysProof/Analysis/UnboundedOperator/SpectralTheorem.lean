@@ -607,54 +607,12 @@ private theorem invBoundedTransformFun_preimage_Ico_nonneg :
 --     measure infrastructure.
 -- ============================================================
 
-/-- Unfolding the pushforward PVM step approximation in terms of `E_B`.
-
-This exposes the preimage structure: each term uses `E_B.proj(ψ⁻¹(Ico(k,k+1)))`
-rather than `E_B.proj(Ico(k,k+1))`. This is the correct pointwise unfolding.
-
-**Not** the same as `E_B.stepApprox (f ∘ ψ) n x` — the function values (`f(k)`)
-and projections (`E_B(ψ⁻¹(Ico(k,k+1)))`) both differ from the RHS.
-
--- @audit severity:low type:placeholder target:pushforward_stepApprox_unfold session:179
--- PLACEHOLDER: The RHS is literally `sorry` (type-level sorry). This theorem has no
--- meaningful content — it was intended to be filled in with the actual unfolded
--- expression but was never completed. Not useful in its current form. -/
-private theorem pushforward_stepApprox_unfold (E_B : ProjectionValuedMeasure H) (f : ℝ → ℂ) (n : ℕ) (x : H) : (pushforwardPVM E_B).stepApprox f n x = sorry := by sorry
-
-/-- Change of variables for pushforward PVM bounded integrals (KEY LEMMA).
-
-For the pushforward PVM `E_T(S) = E_B(ψ⁻¹(S))` and a bounded function f:
-  `(pushforward E_B).integralBounded f hf = E_B.integralBounded (f ∘ invBoundedTransformFun) hf'`
-
-where ψ = invBoundedTransformFun.
-
-This is the fundamental change-of-variables identity: integrating f against
-the pushforward measure is the same as integrating f ∘ ψ against the
-original measure. In measure theory: ∫ f dμ_ψ = ∫ (f ∘ ψ) dμ.
-
-For the spectral theorem, this gives: ∫ f(λ) dE_T(λ) = ∫ f(ψ(t)) dE_B(t)
-where ψ(t) = t/√(1+t²). With f = id (the identity function), we get
-∫ λ dE_T(λ) = ∫ ψ(t) dE_B(t), connecting the unbounded integral to
-a bounded one (since |ψ(t)| < 1).
-
-Reference: Schmüdgen, *Unbounded Self-adjoint Operators*, Prop. 5.9.
-
--- @audit severity:critical type:false-statement target:pushforward_integralBounded_eq session:179
--- FALSE (confirmed session 095, 097). The change-of-variables identity is correct for
--- Lebesgue-Stieltjes integrals but FALSE for integer-grid stepApprox-based
--- integralBounded. The LHS uses stepApprox of (pushforwardPVM E_B) which samples f at
--- integers and applies E_B(psi^{-1}(Ico(k,k+1))), while the RHS samples (f o psi)
--- at integers and applies E_B(Ico(k,k+1)). These differ in BOTH the function values
--- and the projections. See the ARCHITECTURAL NOTE block at line ~573 for full analysis.
--- DO NOT ATTEMPT. -/
-private theorem pushforward_integralBounded_eq
-    (E_B : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (hf : ∃ C, ∀ t, ‖f t‖ ≤ C)
-    (hfψ : ∃ C, ∀ t, ‖(f ∘ invBoundedTransformFun) t‖ ≤ C)
-    {hf_meas : Measurable f} {hfψ_meas : Measurable (f ∘ invBoundedTransformFun)} :
-    (pushforwardPVM E_B).integralBounded f hf hf_meas =
-    E_B.integralBounded (f ∘ invBoundedTransformFun) hfψ hfψ_meas := by
-  sorry
+-- REMOVED (session 193): pushforward_stepApprox_unfold was a PLACEHOLDER (RHS = sorry).
+-- REMOVED (session 193): pushforward_integralBounded_eq was FALSE (sessions 095, 097, 179).
+-- The change-of-variables identity ∫f dE_T = ∫(f∘ψ) dE_B is correct for Lebesgue-Stieltjes
+-- integrals but false for the dyadic stepApprox-based integralBounded. Both declarations
+-- were private and unused. See the ARCHITECTURAL NOTE block at line ~573 for full analysis.
+-- Reference: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 5.9.
 
 /-- The composition `idℂ ∘ invBoundedTransformFun` has values bounded by 1.
 
@@ -1422,50 +1380,11 @@ private theorem stepApprox_product_eq_h (E : ProjectionValuedMeasure H)
       nlinarith [hNn_z, h2N_nonneg, hk_z]
     exact_mod_cast hint
 
-/-- stepApprox at level K+1 decomposes into the interior refinement over [-K,K) plus
-  boundary contributions from [-(K+1), -K) and [K, K+1).
-
-  The interior refinement is a sum over [-K,K) with 1/2^(K+1)-width intervals.
-  In general, this is NOT equal to stepApprox(f, K) (which uses 1/2^K-width intervals)
-  unless f is constant on level-K dyadic intervals.
-
-  NOTE: Session 155 identified the original unconditional `stepApprox_succ`
-  (without constancy hypothesis) as FALSE. The dyadic stepApprox changes BOTH the
-  partition granularity (from 1/2^K to 1/2^(K+1)) AND the domain extent (from
-  [-K,K) to [-(K+1),K+1)). The old statement assumed only domain extension mattered.
-
-  This corrected version requires f to be constant on level-K dyadic intervals,
-  which ensures the interior refinement is exact (each level-K interval splits into
-  two level-(K+1) intervals with the same coefficient). Under this hypothesis,
-  the boundary contributions collapse to single terms by PVM finite additivity.
-
-  NOTE: The downstream callers (h_stab, h_step_decomp in ib_resolvent_left_inverse)
-  previously applied this to fn = resolventFun z * tfc idℂ n, which is NOT constant
-  on dyadic intervals. Those callers need restructuring to avoid stepApprox_succ
-  entirely — see the sorry notes in h_ib_decomp for the correct strategy. -/
-private theorem stepApprox_succ (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (K : ℕ) (x : H)
-    (hf_const : ∀ (j : ℤ) (t : ℝ),
-      t ∈ Ico ((j : ℝ) / (2 : ℝ)^K) (((j : ℤ) + 1 : ℝ) / (2 : ℝ)^K) →
-      f t = f ((j : ℝ) / (2 : ℝ)^K)) :
-    (E.stepApprox f (K + 1)) x =
-    (E.stepApprox f K) x +
-      f ((-(K + 1 : ℤ) : ℤ) : ℝ) • (E.proj (Ico ((-(K + 1 : ℤ) : ℤ) : ℝ) ((-(K + 1 : ℤ) : ℤ) + 1 : ℝ))).toClm x +
-      f ((K : ℤ) : ℝ) • (E.proj (Ico ((K : ℤ) : ℝ) ((K : ℤ) + 1 : ℝ))).toClm x := by
-  sorry
-  -- @audit severity:high type:false-statement target:stepApprox_succ session:179
-  -- CONFIRMED FALSE (session 179, upgrading from likely-false in session 176).
-  -- The boundary terms claim a single-interval contribution, but the level-(K+1)
-  -- sum over [-(K+1),-K) is a sum over 2^K sub-intervals, each with potentially
-  -- different f-values. hf_const guarantees constancy WITHIN each level-K interval,
-  -- not ACROSS different level-K intervals in the boundary region [-(K+1),-K).
-  -- Counterexample: K=1, f(-2)=0, f(-3/2)=1 (both constant on their respective
-  -- [j/2,(j+1)/2) intervals). Level-2 sum over [-2,-1) gives:
-  --   0*E([-2,-3/2))x + 1*E([-3/2,-1))x = E([-3/2,-1))x
-  -- but theorem claims f(-2)*E([-2,-1))x = 0*E([-2,-1))x = 0.
-  -- Contradiction when E([-3/2,-1))x != 0 (e.g., any PVM with nontrivial
-  -- spectral mass in [-3/2,-1)).
-  -- DO NOT ATTEMPT. Callers should restructure to avoid this lemma entirely.
+-- REMOVED (session 193): stepApprox_succ was CONFIRMED FALSE (sessions 155, 176, 179).
+-- The boundary terms claimed a single-interval contribution, but the level-(K+1)
+-- sum over [-(K+1),-K) is a sum over 2^K sub-intervals with potentially different
+-- f-values. Counterexample: K=1, f(-2)=0, f(-3/2)=1. Private and unused.
+-- Callers should restructure to avoid this lemma — see h_ib_decomp sorry notes.
 
 /-- Integer-grid Bessel inequality: the sum of squared projection norms on
 disjoint unit intervals is bounded by ‖x‖².
