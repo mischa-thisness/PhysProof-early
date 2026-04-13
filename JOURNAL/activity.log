@@ -3080,3 +3080,194 @@
 [10:09:19] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-579), 0 ready
 [10:09:19] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [10:09:20] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[10:09:20] pipeline_step | phase_d | end: pushed a70cfb75 to Forgejo
+[10:09:20] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[10:09:20] session_end | 192 | Investigate and attempt proof targets from the 17 unblocked sorrys (all hard+). Focus on. 0 open, 0 done
+[10:09:21] context |  | 280677/1000000
+[10:09:23] limits |  | 5h:19/100/13837,7d:91/100/355837
+[10:09:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 7,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 4367,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a1f3840d9f08",
+  "compressions": 3,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 127,
+  "ts": "2026-04-13T10:09:24"
+}
+[10:09:46] pipeline_step | build | session 193: build clean
+[10:09:47] pipeline_step | integrity | session 193: warm start — integrity skipped
+[10:09:47] pipeline_step | integrity | session 193: all checks complete (0 failures)
+[10:09:48] pipeline_step | briefing | session 193: briefing written (67KB)
+[10:09:50] context |  | 0/1000000
+[10:09:51] context |  | 280677/1000000
+[10:09:51] limits |  | 5h:19/100/13809,7d:91/100/355809
+[10:09:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 7,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 6,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a1f3840d9f08",
+  "compressions": 3,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 127,
+  "ts": "2026-04-13T10:09:52"
+}
+[10:09:52] build | 193 | session start: build clean (1 lines, 0
+0 sorry)
+[10:09:53] inverter |  | {"battery_v": 24.700001, "load_w": 260.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 757.503967, "solar_v": 53.799999, "bat_temp": 68.0, "light_clear": 5082.0, "light_nir": 552.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1474.0, "f2": 1082.0, "f3": 1300.0, "f4": 1127.0, "f5": 1044.0, "f6": 1012.0, "f7": 910.0, "f8": 864.0, "soc": 67.0, "total_energy": 1587.131, "birds": 149.0, "species": 7.0, "project_energy": 98.1, "last_bird": "Mountain Chickadee"}
+[10:09:54] context |  | 280677/1000000
+[10:09:55] limits |  | 5h:19/100/13805,7d:91/100/355805
+[10:09:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 7,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 9,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a1f3840d9f08",
+  "compressions": 3,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 127,
+  "ts": "2026-04-13T10:09:56"
+}
+[10:09:57] inverter |  | {"battery_v": 24.700001, "load_w": 260.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 757.503967, "solar_v": 53.799999, "bat_temp": 68.0, "light_clear": 5082.0, "light_nir": 552.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1474.0, "f2": 1082.0, "f3": 1300.0, "f4": 1127.0, "f5": 1044.0, "f6": 1012.0, "f7": 910.0, "f8": 864.0, "soc": 67.0, "total_energy": 1587.131, "birds": 149.0, "species": 7.0, "project_energy": 98.1, "last_bird": "Mountain Chickadee"}
+[10:10:08] pipeline_step | complete | session 192 complete: +-579 proofs, 0 done, 51s
+[10:11:18] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[10:11:18] inverter |  | {"battery_v": 24.700001, "load_w": 219.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 753.473999, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 5082.0, "light_nir": 552.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1474.0, "f2": 1082.0, "f3": 1300.0, "f4": 1127.0, "f5": 1044.0, "f6": 1012.0, "f7": 910.0, "f8": 864.0, "soc": 68.0, "total_energy": 1587.156, "birds": 149.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Mountain Chickadee"}
+[10:11:19] context |  | 49340/1000000
+[10:11:21] limits |  | 5h:19/100/13718,7d:91/100/355719
+[10:11:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 95,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 7,
+  "max_agent_name": "a12d26a2ead7",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 59,
+  "ts": "2026-04-13T10:11:21"
+}
+[10:11:22] inverter |  | {"battery_v": 24.700001, "load_w": 219.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 753.473999, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 5082.0, "light_nir": 552.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1474.0, "f2": 1082.0, "f3": 1300.0, "f4": 1127.0, "f5": 1044.0, "f6": 1012.0, "f7": 910.0, "f8": 864.0, "soc": 68.0, "total_energy": 1587.156, "birds": 149.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Mountain Chickadee"}
+[10:11:48] inverter |  | {"battery_v": 24.700001, "load_w": 238.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 756.859985, "solar_v": 53.299999, "bat_temp": 68.0, "light_clear": 5082.0, "light_nir": 552.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1474.0, "f2": 1082.0, "f3": 1300.0, "f4": 1127.0, "f5": 1044.0, "f6": 1012.0, "f7": 910.0, "f8": 864.0, "soc": 67.0, "total_energy": 1587.156, "birds": 149.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Mountain Chickadee"}
+[10:11:49] context |  | 49340/1000000
+[10:11:50] limits |  | 5h:19/100/13689,7d:91/100/355690
+[10:11:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 124,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 7,
+  "max_agent_name": "a12d26a2ead7",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 59,
+  "ts": "2026-04-13T10:11:50"
+}
+[10:11:51] inverter |  | {"battery_v": 24.700001, "load_w": 238.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 756.859985, "solar_v": 53.299999, "bat_temp": 68.0, "light_clear": 5082.0, "light_nir": 552.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1474.0, "f2": 1082.0, "f3": 1300.0, "f4": 1127.0, "f5": 1044.0, "f6": 1012.0, "f7": 910.0, "f8": 864.0, "soc": 67.0, "total_energy": 1587.156, "birds": 149.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Mountain Chickadee"}
+[10:12:18] pipeline_step | build | session 193: building project
+[10:12:18] pipeline_step | build | session 193: build clean
+[10:12:19] pipeline_step | integrity | session 193: launching 21 parallel integrity checks
+[10:12:21] pipeline_step | integrity | session 193: wave 1 complete (0 failures)
+[10:12:30] pipeline_step | integrity | session 193: all checks complete (0 failures)
+[10:12:30] pipeline_step | briefing | session 193: briefing written (68KB)
+[10:12:33] context |  | 0/1000000
+[10:12:33] context |  | 0/1000000
+[10:12:35] limits |  | 5h:20/100/13644,7d:91/100/355645
+[10:12:36] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 101,
+  "sorrys_done": 579,
+  "build_status": "clean",
+  "build_age_s": 170,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 1,
+  "max_agent_name": "acda008ef951",
+  "compressions": 0,
+  "contagion_count": 25,
+  "sorry_trajectory": [
+    101
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-13T10:12:36"
+}
+[10:12:36] build | 193 | session start: build clean (1 lines, 0
+0 sorry)
+[10:12:37] inverter |  | {"battery_v": 24.700001, "load_w": 309.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 765.756042, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 5260.0, "light_nir": 571.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1623.0, "f2": 1150.0, "f3": 1389.0, "f4": 1217.0, "f5": 1119.0, "f6": 1123.0, "f7": 975.0, "f8": 974.0, "soc": 68.0, "total_energy": 1587.181, "birds": 149.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Steller's Jay"}
+[10:13:38] inverter |  | {"battery_v": 24.700001, "load_w": 233.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 768.960022, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 5260.0, "light_nir": 571.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1623.0, "f2": 1150.0, "f3": 1389.0, "f4": 1217.0, "f5": 1119.0, "f6": 1123.0, "f7": 975.0, "f8": 974.0, "soc": 68.0, "total_energy": 1587.181, "birds": 152.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Steller's Jay"}
+[10:14:39] inverter |  | {"battery_v": 24.799999, "load_w": 231.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 770.880005, "solar_v": 52.799999, "bat_temp": 68.0, "light_clear": 5356.0, "light_nir": 582.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1685.0, "f2": 1186.0, "f3": 1424.0, "f4": 1257.0, "f5": 1147.0, "f6": 1210.0, "f7": 1010.0, "f8": 1039.0, "soc": 68.0, "total_energy": 1587.181, "birds": 152.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Steller's Jay"}
+[10:15:40] inverter |  | {"battery_v": 24.700001, "load_w": 253.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 772.698059, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 5356.0, "light_nir": 582.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1685.0, "f2": 1186.0, "f3": 1424.0, "f4": 1257.0, "f5": 1147.0, "f6": 1210.0, "f7": 1010.0, "f8": 1039.0, "soc": 68.0, "total_energy": 1587.206, "birds": 152.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Steller's Jay"}
+[10:16:41] inverter |  | {"battery_v": 24.799999, "load_w": 246.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 774.834045, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 5709.0, "light_nir": 650.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1737.0, "f2": 1240.0, "f3": 1454.0, "f4": 1310.0, "f5": 1165.0, "f6": 1237.0, "f7": 1047.0, "f8": 1085.0, "soc": 68.0, "total_energy": 1587.206, "birds": 152.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Steller's Jay"}
+[10:17:42] inverter |  | {"battery_v": 24.700001, "load_w": 281.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 776.970032, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 5709.0, "light_nir": 650.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1737.0, "f2": 1240.0, "f3": 1454.0, "f4": 1310.0, "f5": 1165.0, "f6": 1237.0, "f7": 1047.0, "f8": 1085.0, "soc": 68.0, "total_energy": 1587.231, "birds": 152.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Steller's Jay"}
+[10:18:05] context | Session 192 INNOVATION SESSION: 9 proposals executing — cascade unlock (3 critical defs), axiom layer, statement triage, | 
+[10:18:07] strategy | integralBounded | approach: Add Measurable f parameter to integralBounded, propagate to all 20 call sites. Continuous functions are measurable, so all sites can be fixed. This removes the root contagion source poisoning 20 downstream declarations.
+[10:18:45] inverter |  | {"battery_v": 24.799999, "load_w": 253.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 785.514038, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 5709.0, "light_nir": 650.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1737.0, "f2": 1240.0, "f3": 1454.0, "f4": 1310.0, "f5": 1165.0, "f6": 1237.0, "f7": 1047.0, "f8": 1085.0, "soc": 69.0, "total_energy": 1587.231, "birds": 152.0, "species": 7.0, "project_energy": 98.2, "last_bird": "Steller's Jay"}
+[10:19:33] discovery | integralBounded | integralBounded sorry is architectural debt not missing proof: just needs Measurable f parameter added + propagated to 20 call sites. All sites use continuous (hence measurable) functions. This eliminates root contagion poisoning 20 downstream.
+[10:19:46] inverter |  | {"battery_v": 24.799999, "load_w": 247.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 772.548035, "solar_v": 54.099998, "bat_temp": 68.0, "light_clear": 5732.0, "light_nir": 616.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1750.0, "f2": 1260.0, "f3": 1444.0, "f4": 1333.0, "f5": 1151.0, "f6": 1277.0, "f7": 1031.0, "f8": 1059.0, "soc": 68.0, "total_energy": 1587.256125, "birds": 152.0, "species": 7.0, "project_energy": 98.3, "last_bird": "Steller's Jay"}
+[10:20:36] strategy | innovation-tooling | Building 5 new tools in parallel with integralBounded fix: triage-statements.py, extract-sketches.py, contagion-priority.py, parallel-prove.sh, watch-build.sh. Each gets a Makefile target.
+[10:20:47] inverter |  | {"battery_v": 24.799999, "load_w": 234.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 793.5, "solar_v": 52.900002, "bat_temp": 68.0, "light_clear": 5732.0, "light_nir": 616.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1750.0, "f2": 1260.0, "f3": 1444.0, "f4": 1333.0, "f5": 1151.0, "f6": 1277.0, "f7": 1031.0, "f8": 1059.0, "soc": 69.0, "total_energy": 1587.281, "birds": 152.0, "species": 7.0, "project_energy": 98.3, "last_bird": "Steller's Jay"}
+[10:21:48] inverter |  | {"battery_v": 24.799999, "load_w": 247.0, "output_v": 119.800003, "temp_f": 102.2, "solar_w": 791.913025, "solar_v": 52.900002, "bat_temp": 68.0, "light_clear": 5893.0, "light_nir": 636.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1868.0, "f2": 1368.0, "f3": 1554.0, "f4": 1479.0, "f5": 1216.0, "f6": 1438.0, "f7": 1099.0, "f8": 1184.0, "soc": 69.0, "total_energy": 1587.281, "birds": 152.0, "species": 7.0, "project_energy": 98.3, "last_bird": "Steller's Jay"}
+[10:22:13] proved | triage-statements | Built automated statement triage (triage-statements.py): analyzes 101 open sorrys across 6 dimensions — vacuity, circularity, contagion, fatigue, false patterns, type constraints. Found 8 POISONED, 15 SUSPICIOUS, 11 LIKELY_TRUE.
+[10:22:49] inverter |  | {"battery_v": 24.799999, "load_w": 243.0, "output_v": 119.800003, "temp_f": 104.0, "solar_w": 789.797058, "solar_v": 52.900002, "bat_temp": 68.0, "light_clear": 5893.0, "light_nir": 636.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1868.0, "f2": 1368.0, "f3": 1554.0, "f4": 1479.0, "f5": 1216.0, "f6": 1438.0, "f7": 1099.0, "f8": 1184.0, "soc": 70.0, "total_energy": 1587.281, "birds": 152.0, "species": 7.0, "project_energy": 98.3, "last_bird": "Steller's Jay"}
+[10:23:19] proved | extract-sketches | Built proof sketch extraction (extract-sketches.py): found 16 implicit partial proofs. ib_resolvent_left_inverse is 99% done (72/73 steps!), tendsto_product_tfc 98%, stepApprox_convergence 96%. These are the lowest-hanging fruit.
+[10:23:50] inverter |  | {"battery_v": 24.799999, "load_w": 313.0, "output_v": 119.800003, "temp_f": 104.0, "solar_w": 791.874023, "solar_v": 52.900002, "bat_temp": 68.0, "light_clear": 6171.0, "light_nir": 695.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1890.0, "f2": 1379.0, "f3": 1567.0, "f4": 1512.0, "f5": 1238.0, "f6": 1491.0, "f7": 1132.0, "f8": 1220.0, "soc": 69.0, "total_energy": 1587.306, "birds": 152.0, "species": 7.0, "project_energy": 98.3, "last_bird": "Steller's Jay"}
+[10:24:26] proved | contagion-priority | Built contagion-aware priority scorer: integralBounded scores 208 (frontier=150 + cascade=60). 16 contagion frontier defs identified. Sketch progress integrated: ib_resolvent_left_inverse at 99% ranks #3. Heatmap data for dashboard generated.
+[10:24:51] inverter |  | {"battery_v": 24.700001, "load_w": 285.0, "output_v": 119.800003, "temp_f": 104.0, "solar_w": 795.659973, "solar_v": 53.400002, "bat_temp": 68.0, "light_clear": 6171.0, "light_nir": 695.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1890.0, "f2": 1379.0, "f3": 1567.0, "f4": 1512.0, "f5": 1238.0, "f6": 1491.0, "f7": 1132.0, "f8": 1220.0, "soc": 68.0, "total_energy": 1587.306, "birds": 152.0, "species": 7.0, "project_energy": 98.3, "last_bird": "Steller's Jay"}
+[10:25:51] inverter |  | {"battery_v": 24.700001, "load_w": 294.0, "output_v": 119.800003, "temp_f": 104.0, "solar_w": 797.731995, "solar_v": 52.900002, "bat_temp": 68.0, "light_clear": 5924.0, "light_nir": 637.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1918.0, "f2": 1388.0, "f3": 1557.0, "f4": 1562.0, "f5": 1251.0, "f6": 1553.0, "f7": 1143.0, "f8": 1313.0, "soc": 68.0, "total_energy": 1587.331, "birds": 152.0, "species": 7.0, "project_energy": 98.3, "last_bird": "Steller's Jay"}
+[10:26:08] code | Analysis.UnboundedOperator.PVMIntegration | Build OK (1s, 45 sorrys)
+[10:26:17] proved | watch-build | Built predictive compilation (watch-build.sh): inotifywait-based file watcher with structured error parsing, heartbeat monitoring, compilation trend tracking, and dashboard emission. Polling fallback when inotify unavailable.
+[10:26:52] inverter |  | {"battery_v": 24.700001, "load_w": 306.0, "output_v": 119.800003, "temp_f": 104.0, "solar_w": 796.674072, "solar_v": 52.900002, "bat_temp": 68.0, "light_clear": 5924.0, "light_nir": 637.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1918.0, "f2": 1388.0, "f3": 1557.0, "f4": 1562.0, "f5": 1251.0, "f6": 1553.0, "f7": 1143.0, "f8": 1313.0, "soc": 68.0, "total_energy": 1587.331, "birds": 152.0, "species": 7.0, "project_energy": 98.3, "last_bird": "Steller's Jay"}
+[10:27:53] inverter |  | {"battery_v": 24.700001, "load_w": 306.0, "output_v": 119.800003, "temp_f": 104.0, "solar_w": 805.666992, "solar_v": 52.900002, "bat_temp": 68.0, "light_clear": 6028.0, "light_nir": 646.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1886.0, "f2": 1380.0, "f3": 1544.0, "f4": 1586.0, "f5": 1255.0, "f6": 1536.0, "f7": 1177.0, "f8": 1218.0, "soc": 68.0, "total_energy": 1587.356, "birds": 152.0, "species": 7.0, "project_energy": 98.4, "last_bird": "Steller's Jay"}
+[10:28:53] proved | axiom-layer | Built principled axiom layer: PhysProof/Axioms/MathLibDebt.lean declares SymmetricPower IPS axioms (2 axioms). axiom-debt.py tracks downstream usage. When Mathlib ships the infrastructure, axioms become replaceable. Clean separation of known-true from proved-in-Lean.
+[10:28:54] inverter |  | {"battery_v": 24.700001, "load_w": 309.0, "output_v": 119.800003, "temp_f": 104.0, "solar_w": 801.963989, "solar_v": 52.900002, "bat_temp": 68.0, "light_clear": 6028.0, "light_nir": 646.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1886.0, "f2": 1380.0, "f3": 1544.0, "f4": 1586.0, "f5": 1255.0, "f6": 1536.0, "f7": 1177.0, "f8": 1218.0, "soc": 68.0, "total_energy": 1587.381, "birds": 152.0, "species": 7.0, "project_energy": 98.4, "last_bird": "Steller's Jay"}
+[10:29:55] inverter |  | {"battery_v": 24.700001, "load_w": 269.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 806.924988, "solar_v": 52.5, "bat_temp": 68.0, "light_clear": 6175.0, "light_nir": 659.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1846.0, "f2": 1347.0, "f3": 1505.0, "f4": 1547.0, "f5": 1243.0, "f6": 1452.0, "f7": 1209.0, "f8": 1169.0, "soc": 68.0, "total_energy": 1587.381, "birds": 152.0, "species": 7.0, "project_energy": 98.4, "last_bird": "Steller's Jay"}
+[10:30:24] proved | bridge-module | Built PhysProof/Bridge/QuantumInfoBridge.lean: PVMFiniteOutcome (PVM-to-POVM bridge), InformationMassGap (info-theoretic gap formulation), correlationBound_decreasing (proved: correlation decay from mass gap). Zero sorry. Cross-project exchange ready.
+[10:30:56] inverter |  | {"battery_v": 24.700001, "load_w": 312.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 807.975037, "solar_v": 52.5, "bat_temp": 68.0, "light_clear": 6175.0, "light_nir": 659.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1846.0, "f2": 1347.0, "f3": 1505.0, "f4": 1547.0, "f5": 1243.0, "f6": 1452.0, "f7": 1209.0, "f8": 1169.0, "soc": 69.0, "total_energy": 1587.406, "birds": 147.0, "species": 7.0, "project_energy": 98.4, "last_bird": "Steller's Jay"}
+[10:31:45] proved | proof-obligations | Built proof-obligations.py: unified obligation extractor across 6 data stores (sorry-db, contagion, sketch, triage, priority, strategy index). Shows goal, hypotheses, partial proof work, contagion status, sketch progress. Replaces proposed Lean meta-program with faster cross-store approach.
+[10:31:57] inverter |  | {"battery_v": 24.799999, "load_w": 275.0, "output_v": 119.800003, "temp_f": 105.8, "solar_w": 812.871033, "solar_v": 54.299999, "bat_temp": 68.0, "light_clear": 6181.0, "light_nir": 662.0, "forecast_now": 7.621, "forecast_today": 8.024, "f1": 1801.0, "f2": 1298.0, "f3": 1473.0, "f4": 1494.0, "f5": 1217.0, "f6": 1370.0, "f7": 1174.0, "f8": 1099.0, "soc": 70.0, "total_energy": 1587.431, "birds": 147.0, "species": 7.0, "project_energy": 98.4, "last_bird": "Steller's Jay"}

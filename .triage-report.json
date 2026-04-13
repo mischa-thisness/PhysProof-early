@@ -1,0 +1,1546 @@
+{
+  "generated": "2026-04-13T10:22:05.308403",
+  "total_triaged": 101,
+  "verdicts": {
+    "POISONED": 8,
+    "SUSPICIOUS": 15,
+    "UNKNOWN": 67,
+    "LIKELY_TRUE": 11
+  },
+  "results": [
+    {
+      "name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 933,
+      "status": "stuck",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'smearedWightmanFunction' (high severity)"
+        }
+      ],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 10
+    },
+    {
+      "name": "bounded_spectral_theorem",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 363,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'spectralPVM' (medium severity)"
+        },
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        },
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem without explicit domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "transferMatrix_positive",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 333,
+      "status": "open",
+      "difficulty": "medium",
+      "attempts": 5,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'transferMatrix' (medium severity)"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "transferMatrix_eigenvalue_le_one",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1035,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'transferMatrix' (medium severity)"
+        }
+      ],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "integralBounded_comp",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2604,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'integralBounded' (critical severity)"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "integralBounded_adjoint",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2823,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'integralBounded' (critical severity)"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "freeScalarField",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 751,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'segalFieldFn' (high severity)"
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "freeScalarField_massGap",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1079,
+      "status": "open",
+      "difficulty": "medium",
+      "attempts": 2,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'freeScalarField' (medium severity)"
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "constructSpectralPVM_domain_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 728,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "constructSpectralPVM_inner_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 775,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "constructSpectralPVM_domain_scalarMeasure",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 881,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "ib_resolvent_left_inverse",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1526,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        },
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Limit statement but no explicit topology condition visible"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "bounded_integrals_agree_of_represents",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1982,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        },
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem without explicit domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "norm_integralBounded_le",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2299,
+      "status": "open",
+      "difficulty": "medium",
+      "attempts": 2,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Limit statement but no explicit topology condition visible"
+        }
+      ],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "tendsto_product_tfc",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2389,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Limit statement but no explicit topology condition visible"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "functionalCalculus_comp",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2601,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 3,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "spectralGenerator_extends",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1303,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Limit statement but no explicit topology condition visible"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "stones_theorem",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1989,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        },
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem without explicit domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "creation_adjoint",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1546,
+      "status": "open",
+      "difficulty": "mathlib-blocker",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem without explicit domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "stepApprox_convergence",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 521,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Limit statement but no explicit topology condition visible"
+        }
+      ],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "integralBounded",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 638,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Limit statement but no explicit topology condition visible"
+        }
+      ],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "integralBounded_indicatorBdd_tendsto",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 3138,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Limit statement but no explicit topology condition visible"
+        }
+      ],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "hydrogen_hamiltonian_selfadjoint",
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "line": 370,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "WightmanTheory",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 442,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 6
+    },
+    {
+      "name": "wightmanFunction",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 820,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 6
+    },
+    {
+      "name": "pushforward_integralBounded_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 648,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "stepApprox_succ",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1423,
+      "status": "stuck",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2079,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "compact_simple_classification",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 662,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 3
+    },
+    {
+      "name": "simply_connected",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1237,
+      "status": "open",
+      "difficulty": "mathlib-blocker",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 3
+    },
+    {
+      "name": "haltSimulation",
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 498,
+      "status": "stuck",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 3
+    },
+    {
+      "name": "brainfuck_simulates_register_machine",
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 4412,
+      "status": "stuck",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 3
+    },
+    {
+      "name": "strongSubadditivity",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 1007,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 3
+    },
+    {
+      "name": "psu_simple",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 2753,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "son_simple",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3126,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "adjointFieldMap_exists",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 221,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "OSHamiltonian",
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "line": 427,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "spectralPVM",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 344,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "SpacelikeSeparated",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 191,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "IsCauchyMorphism",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 201,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "OS_reconstruction",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1478,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "OS_massGap_implies_Wightman_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1518,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "Wightman_to_OS",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1573,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "yang_mills_continuum_limit",
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 253,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "thermodynamic_limit_full",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 475,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "bosonSymInner",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 602,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "bosonSectorCore",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 702,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "BosonNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 787,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "fermionSectorCore",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 824,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "FermionNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 883,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "annihilationComponent_adjoint",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1309,
+      "status": "open",
+      "difficulty": "mathlib-blocker",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "ccr",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1719,
+      "status": "open",
+      "difficulty": "mathlib-blocker",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "car",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2281,
+      "status": "open",
+      "difficulty": "mathlib-blocker",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "transferMatrix_eigenvalue_gap",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1207,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "lattice_massGap_uniform",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1326,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "lattice_to_wightman",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1379,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "os_reconstruction_with_mass_gap",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 530,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "spectral_gap_undecidable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 560,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "spectral_gap_halting_reduction",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 586,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "finite_lattice_gap_decidable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 649,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 2,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "yang_mills_existence_and_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 239,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "yang_mills_lattice_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 303,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "yang_mills_3d_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 323,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "highest_weight_classification",
+      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "line": 1142,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "integralBounded_indicatorBdd_in_domain",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 3032,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "bisectLimit_is_eigenvalue",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 533,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "bisectNth_converges_to_ith",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 549,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "RatHermitian.computableEigenvalues_agree",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 589,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "RatHermitian.gapDetector_agrees",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 670,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "universal_approximation_certified",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 122,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "physical_predictions_are_computable",
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 144,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "kraft_counting_lemma",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 539,
+      "status": "stuck",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "martin_lof_random_incompressible",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 655,
+      "status": "stuck",
+      "difficulty": "medium",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "tensorToLinearMap_basis_indep",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 578,
+      "status": "stuck",
+      "difficulty": "N/A",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "generic_quantum_darwinism",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+      "line": 394,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "GaugeTransformation.inv'",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 176,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 588,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "baez_huerta_commutative",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 244,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "stabilizer_le_inclSM_range",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 285,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "cpt_theorem",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 323,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 332,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "timeOrderedProduct",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 227,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "hermiteFunction_pointwise_bound",
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 1914,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "csInnerSeries_deriv_summable_bound",
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 2029,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "universal_approximation_scalar",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 383,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "spectralGapMatrix_continuous",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 528,
+      "status": "open",
+      "difficulty": "mathlib-blocker",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "neural_extends_bf_gap_detection",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 601,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "grand_unified_proof_su5",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 320,
+      "status": "open",
+      "difficulty": "millennium",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 0
+    },
+    {
+      "name": "grand_unified_proof_spin10",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 380,
+      "status": "open",
+      "difficulty": "millennium",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 0
+    },
+    {
+      "name": "spectralBridge",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 240,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has self-adjoint condition"
+      ],
+      "blocks_count": 0
+    },
+    {
+      "name": "pushforward_stepApprox_unfold",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 620,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "cameron_martin_withDensity",
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 383,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "OS_timeSemigroup_c0",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1415,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1540,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "operatorLogTransferMatrix",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 773,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "transferMatrix_largestEigenvalue_pos",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1106,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "transferMatrix_secondEigenvalue_pos",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1155,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "weighted_stepFun_L2_convergence",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 1891,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 1,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "wightman_to_haagKastler",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 607,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "kernel_simulable_by_bf",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 362,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "berryKeatingConjecture",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 208,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 0
+    }
+  ]
+}
