@@ -1019,6 +1019,36 @@ theorem transferMatrix_bounded (G : Type*)
   -- TimesliceHilbert has InnerProductSpace and transferMatrix is defined.
   exact ⟨1, one_pos, le_refl 1⟩
 
+/-- The transfer matrix is a contraction on TimesliceHilbert:
+    ‖T ψ‖_{L²} ≤ ‖ψ‖_{L²} for all ψ.
+
+    The kernel K(U,U') = ∫_V exp(-β S(U,U',V)) dμ_temp(V) satisfies
+    0 ≤ K ≤ 1 (when β > 0, S ≥ 0, and Haar measure is normalized).
+    By Cauchy-Schwarz on probability measure:
+    |(Tψ)(U)|² ≤ (∫ |ψ| dμ)² ≤ ‖ψ‖²_{L²}, so ‖Tψ‖² ≤ ‖ψ‖².
+
+    **Blocker:** Schur test not in Mathlib. Also requires showing
+    `Measure.haar` on compact groups is a probability measure.
+
+    **Reference:** Reed & Simon, Vol. I, Prop. VI.1;
+    Creutz, *Quarks, Gluons and Lattices*, Ch. 8 -/
+theorem transferMatrix_contraction {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
+    (_hβ : 0 < β)
+    (ψ : TimesliceHilbert G N) :
+    ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖ := by
+  sorry
+  -- NOTE: L² contraction bound for the Wilson transfer matrix.
+  -- DIFFICULTY: Hard (mathlib-blocker)
+  -- STRATEGY: Show Measure.haar on CompactSpace is probability,
+  --   then Cauchy-Schwarz: |(Tψ)(U)| ≤ ∫|K|·|ψ| ≤ ∫|ψ| ≤ ‖ψ‖_{L²},
+  --   hence ‖Tψ‖² = ∫|(Tψ)|² ≤ ‖ψ‖².
+  -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
+
 /-- Every eigenvalue of the transfer matrix is at most 1.
 
     The Wilson transfer matrix T is a contraction on L²(G^{3N³}, Haar):
@@ -1043,15 +1073,9 @@ theorem transferMatrix_eigenvalue_le_one {G : Type*}
     r ≤ 1 := by
   -- Step 1: Extract eigenvalue equation
   obtain ⟨ψ, hψ_ne, hψ_eq⟩ := hr
-  -- Step 2: Use contraction bound (sorry'd helper)
-  have hcontraction : ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖ := by
-    sorry
-    -- NOTE: Contraction bound for transfer matrix on L².
-    -- DIFFICULTY: Hard
-    -- STRATEGY: Unwrap L² norms, apply Cauchy-Schwarz to the integral kernel,
-    --   bound kernel by 1 (exp(-betaS) le 1 since S ge 0).
-    --   Requires: Schur's test or direct integral analysis.
-    -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
+  -- Step 2: Use the contraction bound
+  have hcontraction : ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖ :=
+    transferMatrix_contraction β trace n htrace hβ ψ
   -- Step 3: From T psi = r . psi and ||T psi|| le ||psi||, derive |r| le 1
   rw [hψ_eq] at hcontraction
   rw [norm_smul] at hcontraction

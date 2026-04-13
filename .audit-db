@@ -1,15 +1,15 @@
 {
-  "generated": "2026-04-13T10:12:19.668354",
+  "generated": "2026-04-13T12:12:19.335362",
   "stats": {
-    "total_findings": 33,
+    "total_findings": 34,
     "critical": 0,
     "high": 0,
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 169,
+    "files_audited": 171,
     "files_with_findings": 16,
-    "files_clean": 153,
+    "files_clean": 155,
     "integrity_avg": 92
   },
   "findings": [
@@ -35,7 +35,7 @@
       "severity": "high",
       "type": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 270,
+      "line": 272,
       "declaration": "constructSpectralPVM"
     },
     {
@@ -44,7 +44,7 @@
       "target": "pushforward_stepApprox_unfold",
       "session": "179",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 616,
+      "line": 618,
       "declaration": "invBoundedTransformFun_preimage_Ico_nonneg"
     },
     {
@@ -53,7 +53,7 @@
       "target": "pushforward_integralBounded_eq",
       "session": "179",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 640,
+      "line": 642,
       "declaration": "pushforward_stepApprox_unfold"
     },
     {
@@ -61,7 +61,7 @@
       "type": "false-statement",
       "target": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 672,
+      "line": 675,
       "declaration": "id"
     },
     {
@@ -70,8 +70,17 @@
       "target": "stepApprox_succ",
       "session": "179",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1433,
+      "line": 1456,
       "declaration": "stepApprox_succ"
+    },
+    {
+      "severity": "high",
+      "type": "false-statement",
+      "target": "h_uniform_cauchy",
+      "session": "192",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2536,
+      "declaration": "tendsto_product_tfc"
     },
     {
       "severity": "low",
@@ -79,14 +88,14 @@
       "target": "functionalCalculus_comp",
       "session": "179",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2596,
+      "line": 2636,
       "declaration": "tendsto_product_tfc"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2650,
+      "line": 2690,
       "declaration": "functionalCalculus_polynomial"
     },
     {
