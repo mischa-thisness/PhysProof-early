@@ -22,9 +22,50 @@ Critical path edges render in blue. Nodes with `status:"planned"` render with da
 
 Top bar shows project-wide metrics (hover for explanations):
 
-`proved/total + progress | unblocked | stuck | validated | N% empirical | energy/proof | proof entropy | sessions`
+`proved/total + progress | unblocked | stuck | validated | N% empirical | energy/proof | proof entropy | sessions | burndown sparkline | intelligence links`
 
 Empirical coverage reads from paradigm data (loaded lazily from `/api/paradigm`).
+
+**Intelligence links** (pill buttons in the extra stats area):
+
+| Button | Modal | Data source |
+|--------|-------|-------------|
+| `burndown` | Stacked area chart: proved (green) vs remaining (amber) over sessions, with milestone markers at 100/200/300/400/500 | `/api/history` or derived from session journals |
+| `calibration` | Scatter plot: predicted difficulty (x) vs actual difficulty from attempts (y). Green = exact, amber = off-by-1, red = off-by-2+ | `.sorry-db` sorrys with difficulty + attempts |
+| `strategies` | Horizontal bar chart: win rate per proof strategy (2+ uses). RECOMMENDED/AVOID verdicts | `.sorry-db` attempt history |
+
+The **burndown sparkline** (dual-line: green ascending, amber descending) appears inline in the stats bar. Click to open the full chart modal.
+
+### Narrative Banner
+
+The live view (`/live`) shows a narrative banner at the top that auto-generates prose from the event stream:
+
+- **Live session**: "3 proofs this session. Latest: spectral_gap. 2 pivots along the way."
+- **Stuck**: "Stuck on transferMatrix_contraction. 5 strategies explored so far."
+- **Idle**: "Resting. 101 sorrys remain. The mountain is 85% climbed." (rotates phrasing)
+
+The banner pulses green/amber when a session is active (last event < 5 min old). Implemented in `generateNarrative()` in `shell.js`.
+
+### Session SVG Gallery
+
+A horizontally scrollable strip of session companion SVG art thumbnails appears above the journal panel on `/live`. Shows the last 24 sessions with SVGs. Click a thumbnail to scroll to and expand that session's journal entry. Implemented in `renderSvgGallery()`.
+
+### Proof Cascade Ripple
+
+When a `proved` event arrives via polling and the user is on the graph view, a visual cascade animates:
+
+1. **Green glow** expands from the proved node (`cascadeRipple` keyframe, 2s)
+2. **Amber echoes** ripple outward to downstream dependent nodes with 350ms staggered delays (`cascadeEcho` keyframe, 1.5s)
+
+Triggered in `fetchData()` incremental event path. Uses SVG DOM manipulation (creates temporary `<rect>` overlays in node `<g>` groups). Both animations respect `prefers-reduced-motion`.
+
+### Self-Referential Footer
+
+Below the Wheeler quote, a subtle footer shows: node count, event count, journal count, verified proof count, and a Landauer principle reference. Updates after first data load. Makes the It-from-Bit meta-loop explicit: the dashboard IS a physical computation about physical computation.
+
+### Auto-Updating Relative Times
+
+A 30-second `setInterval` re-computes all `.event-time` elements via `relTime()`. Prevents stale "2 minutes ago" labels from accumulating during long viewing sessions.
 
 ### Node Inspect Panel
 

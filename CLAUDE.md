@@ -156,6 +156,14 @@ Automated quality monitoring runs at session boundaries. Summaries appear in the
 - `make retro` — retrospective learning loop (target prediction accuracy, difficulty calibration accuracy, trend tracking)
 - `make auto-calibrate` — auto-correct difficulty ratings from attempt signals
 
+**Dashboard intelligence modals** (accessible via pill buttons in the stats bar):
+- **Burndown timeline** — stacked area chart of proved vs remaining sorrys over sessions, milestone markers
+- **Prediction calibration** — scatter plot of difficulty predictions vs actual outcomes from attempt data
+- **Strategy effectiveness** — win rates per proof strategy with RECOMMENDED/AVOID verdicts
+- **Narrative banner** — auto-generated prose on `/live` describing session state (proved/stuck/idle)
+- **Cascade ripple** — green glow + amber echo animation on graph when proved events arrive
+- **SVG gallery** — scrollable session art thumbnails on `/live`, click to jump to journal
+
 **Lifecycle integration:**
 - `make session`: Step 0 runs freshness watchdog with auto-repair; briefing includes intelligence summary
 - `make end`: Phase A learning loop includes auto-calibration + auto-emit thinking + analytics; Phase B scores journal quality + records emission compliance; Phase E runs retrospective

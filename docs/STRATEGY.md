@@ -189,6 +189,17 @@ The project tracks its own "physics":
    poisoning downstream. As sorrys are proved, contagion shrinks. This
    IS decoherence: sorry-superpositions collapse into proofs.
 
+5. **Dashboard as Observable** -- the live dashboard makes these metrics
+   visible in real-time. The burndown timeline is the project's worldline.
+   The calibration scatter plot shows whether difficulty predictions converge
+   to reality (the system learning to predict itself). The cascade ripple
+   animation on the graph IS the spectral gap metaphor rendered literally:
+   proving a blocker sends a green wavefront through dependent nodes.
+   The narrative banner is computation narrating its own state. The
+   self-referential footer counts its own renders. The dashboard does not
+   merely display the project -- it IS part of the computation the project
+   formalizes.
+
 ### The Loop Protocol
 
 Each sub-agent follows:

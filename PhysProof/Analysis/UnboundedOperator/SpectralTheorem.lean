@@ -2497,13 +2497,17 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
       ∀ (p q : ℕ), p ≥ K_chi → q ≥ K_chi →
         dist ((E.stepApprox h p) L) ((E.stepApprox h q) L) ≤ ε / 4 := by
     sorry
-    -- SORRY STATUS: Uniform Cauchy bound for step approximations of bounded functions
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Use norm_stepApprox_diff_le (session 153: replaces the false
-    --   norm_sq_stepApprox_diff_le — old squared bound was unprovable).
-    --   New lemma gives ‖T_m x - T_n x‖ ≤ C*‖x - E_n x‖ + ‖inner refinement‖.
-    --   For continuous h with Cauchy outer bound, combine with cauchySeq_stepApprox_fixed
-    --   on the inner part to get uniform Cauchy.
+    -- @audit severity:high type:false-statement target:h_uniform_cauchy session:192
+    -- SORRY STATUS: FALSE AS STATED for general bounded-by-1 h.
+    -- COUNTEREXAMPLE: On L^2(R) with E = multiplication PVM, L = 1_{[0,1)},
+    --   h(t) = 1 if floor(4t) even else -1 (bounded by 1). Then S is constant
+    --   for k >= 1 (so K_chi = 1 for any epsilon), but
+    --   norm(stepApprox(h,1)L - stepApprox(h,2)L) = sqrt(2) > 0.
+    -- The inner refinement term norm(T_p y - T_q y) for y = E([-q,q))L involves
+    --   |h(val_J^p) - h(val_I^q)| which can be 2 for non-continuous h.
+    -- FIX: Actual usage (line 2544) only needs this for prodInd f g n
+    --   (indicator, 0 or 1). Restrict to simple functions or use
+    --   stepApprox_convergence with Measurable hypothesis.
     -- DEPENDENCIES: norm_stepApprox_diff_le (SpectralMeasure.lean, proved session 153)
     /-
     intro h hh p q hp hq
