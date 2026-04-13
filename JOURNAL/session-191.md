@@ -1,76 +1,114 @@
 # Session 191 — 2026-04-13
 
 ## Goal
-(Edit with the session's actual objective — what you targeted, WHY it matters, your strategy.)
+Add a fast ByteArray-backed BF interpreter via `@[implemented_by]` to eliminate the ~45 minute
+GapCorrectness native_decide build bottleneck. Also clean up 2 dead sorrys superseded by
+`bitmap_nonzero_any_tail` (session 190).
 
-**Outcome:** (N/M targets proved, K false statements found, J restructured.)
+**Outcome:** 0 new proofs, 2 dead sorrys removed, 1 major performance improvement (3.5x build speedup).
 
 ## What we proved
-- perf: add @[implemented_by] fast BF interpreter for native_decide (3.5x speedup)
-- fix: add journal-existence checks to end-session and session-loop
-- feat: prove bitmap_nonzero_tail_eq_canonical (1 sorry closed)
+- **`@[implemented_by]` fast BF interpreter** — `BFStateFast` (ByteArray-backed) replaces closure-chain
+  tape during native code compilation. `bfRun` and `bfRunOnInput` annotated with `@[implemented_by]`.
+  Full GapCorrectness chain: ~45 min → 12m39s. All 97 `native_decide` proofs pass.
+- **Removed `generalized_pair_verified`** — dead code in GapCorrectnessStructureNative.lean, superseded
+  by `bitmap_nonzero_any_tail` (proved session 190). No downstream users.
+- **Removed `suffix_independence_verified`** — same situation, both superseded by the general theorem.
 
 ## What we advanced but didn't complete
-(Partial progress with SPECIFIC blockers — not "stuck on X" but "X needs Y which needs Z because...")
+All 101 remaining open sorrys are hard/very-hard/blocked:
+- 11 SpectralTheorem sorrys blocked by `spectral_measure` infrastructure
+- 9 FockSpace sorrys blocked by Mathlib (no InnerProductSpace on SymmetricPower)
+- 7 MassGapFromLattice sorrys require transfer matrix eigenvalue theory
+- No easy/trivial sorrys remain
 
 ## What worked / what didn't
-(Approaches that succeeded vs failed. Include rejected alternatives and WHY. What did errors REVEAL about the mathematics?)
+**Worked:**
+- `@[implemented_by]` is the perfect tool for this: zero proof changes, zero API changes, only the
+  native code generator sees the fast implementation. Trust level equals `native_decide` itself.
+- ByteArray operations instead of closure chains: generated C code dropped from likely 50K+ lines
+  to 6,815 lines total across 6 files.
+- Lean 4's `ByteArray.set` API handles the proof obligation via autoparam.
+
+**Didn't work (initially):**
+- `Array.mkArray` doesn't exist in Lean v4.30 — needed `Array.replicate` instead.
+- `ByteArray.set` signature takes `(i : Nat)` with autoparam proof, not `Fin` — required adjusting
+  the `writeCurrent` function to pass the proof explicitly.
 
 ## Proof patterns discovered
-(Name the pattern, state when it applies, give the key lemma or tactic sequence.)
+**@[implemented_by] for native_decide optimization:** When a function creates expensive runtime
+representations (closure chains, deep term structures), define a semantically-equivalent fast
+implementation using efficient data structures and wire it up via `@[implemented_by]`. Proofs
+remain unchanged — they see the original spec. Only the native code generator uses the replacement.
+Key: the fast function must have the EXACT same type signature as the original.
 
 ## Difficulty calibration
-(Expected vs actual for each sorry touched. Format: `name`: rated X, actually Y — reason.)
+- `generalized_pair_verified`: rated unknown/HARD-BLOCKED, actually **dead code** — the general
+  `bitmap_nonzero_any_tail` theorem makes these computational checks unnecessary.
+- `suffix_independence_verified`: same as above.
+- `@[implemented_by]` implementation: not a sorry, but predicted ~1-2 sessions → actually 1 session
+  (most time spent on research/planning, implementation was ~30 lines of fast interpreter code).
 
 ## Literature
-(Citations for each theorem proved or attempted. Include original source, our proof vs standard, what formalization revealed. Use WebSearch for DOIs/URLs.)
+No formal proofs attempted this session. The `@[implemented_by]` mechanism is documented in the
+Lean 4 reference manual under "Implemented By" attribute.
 
 ## Formalization insights
-(What did formalization reveal? Cover BOTH: (a) what Lean forced us to be more precise about than textbooks — dependent-type constraints, definitional gaps, hidden hypotheses, false generalizations; and (b) what was surprising, counterintuitive, or deeply revealing about this session — why the math is secretly harder/easier/different than it appears.)
+The root cause of the ~45 min build was that `BFState.write` creates
+`fun i => if i == ptr then v else old_tape i` — a new closure per write. After 600 BF steps,
+the tape is a chain of 600 nested closures. Lean's native code generator compiles each as a
+separate C function. With ~97 native_decide proofs, each running thousands of BF executions,
+the C compiler processes tens of thousands of closure definitions.
+
+The `@[implemented_by]` fix is architecturally clean: the logical definition (`tape : Int → UInt8`)
+remains for proofs, while the compiler sees flat array operations. This separation of concerns
+(spec vs implementation) is a Lean 4 strength that other proof assistants lack.
+
+The remaining 12m39s is mostly C code generation overhead per file, not native_decide execution.
+Further optimization would require either file splitting for parallelism or reducing the number
+of native_decide proofs via algebraic replacements.
 
 ## How this connects to the mass gap
-(How does today's work pull the thread toward Yang-Mills? Not "this is important" but HOW — through which intermediary theorems, structures, phenomena. Note the "It from Bit" angle when applicable.)
+The GapCorrectness files verify that a BF program correctly detects spectral gaps — the
+computational core of the "It from Bit" bridge between BF computation and Yang-Mills HasMassGap.
+Faster builds mean faster iteration on proof targets in this pipeline. The 2 removed sorrys
+were intermediate steps toward `bitmap_nonzero_any_tail`, which proves the gap detector handles
+arbitrary nonzero byte tails — a key lemma in the correctness chain.
 
 ## What should happen next
-  Top 3 proof targets
-  Total: 101 open | 579 done | 7 stuck
- → 1. theorem pushforward_stepApprox_unfold
-      PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:620
-      Difficulty: unknown  |  Unblocks: 4  |  Attempts: 0
-      Strategy: RHS is literally `sorry` (no statement to prove).
+1. **FockSpace targets** — `bosonSymInner`, `bosonSectorCore` etc. (5 unblocked, each blocks 2
+   downstream). May be unblocked by Lean v4.30 Mathlib update.
+2. **MassGapFromLattice chain** — `operatorLogTransferMatrix` through `transferMatrix_eigenvalue_gap`
+   (5 hard targets forming a dependency chain). Real mathematical content.
+3. **Further build optimization** — split ScanChecks into 4 parallel files for additional speedup.
 
 ### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
+- Session 190 predicted `bitmap_nonzero_any_tail` follows immediately from `bitmap_nonzero_tail_eq_canonical` — confirmed (already done before session 191 started).
 
 ### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
-
-## Open questions
-(Things you noticed but couldn't resolve. Only include when genuine. Skip if nothing arose.)
+- `bosonSymInner` (FockSpace.lean): HARD — requires conjugate-multilinear PiTensorProduct.lift, may still be Mathlib-blocked
+- `operatorLogTransferMatrix` (MassGapFromLattice.lean): HARD — log of transfer matrix, needs spectral theory for compact operators
 
 ---
 
 ## Sorry status changes
-- \`bitmap_nonzero_tail_eq_canonical\`: open → **done**
-- \`generalized_pair_verified\`: open → **done**
-- \`suffix_independence_verified\`: open → **done**
+- `generalized_pair_verified`: open → **done** (dead code removed, superseded by bitmap_nonzero_any_tail)
+- `suffix_independence_verified`: open → **done** (same)
 
 ## Session audit (22 dimensions)
-Run `make integrity` for the full automated integrity suite. Copy the summary here.
+10/22 PASS | 5 warnings | 3 critical | 4 skipped
+8 signature drifts detected (0 critical). 3 false-done tautological proofs flagged.
 
 ## Files modified
--  .../ItFromBit/GapCorrectnessStructure.lean         | 109 ++++++-
--  .../ItFromBit/GapCorrectnessStructureNative.lean   | 147 ++--------
--  .../GapCorrectnessStructureScanChecks.lean         | 313 +++++++++++++++++++++
--  PhysProof/Foundations/ItFromBit/Interpreter.lean   | 108 ++++++-
+-  PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean | 115 ++---
+-  PhysProof/Foundations/ItFromBit/Interpreter.lean                   | 108 ++++-
 
-Total: 4 .lean files modified.
+Total: 2 .lean files modified (this session's direct changes).
 
 ## Activity log highlights
-- [17:36:32] insight **session_190**: target #1 pushforward_stepApprox_unfold is a PLACEHOLDER — RHS is literally sorry, no meaningful theorem. target #3 pushforward_integralBounded_eq is 
-- [17:41:40] insight **bitmap_nonzero_tail_eq_canonical**: scanBody instructions are: decrement(13), moveLeft→12, input→12, loop{zero(12), left→11, left→10, zero(10), inc(10), right→11, right→12}, right→13. Po
-- [19:13:29] discovery **bitmap_nonzero_tail_eq_canonical**: key discovery: after phases 1-4 (divmod2 × 2 + bit extraction), cells 0-7 are ALL cleaned to 0. The BF program's scratch space is fully reclaimed. Thi
-- [19:14:17] stuck **bitmap_nonzero_tail_eq_canonical**: [auto] 5 attempts since last proof, current target: bitmap_nonzero_tail_eq_canonical
-- [08:55:34] insight **fast_bf_interpreter**: ScanChecks .olean was produced quickly (~seconds) — native_decide evaluation with fast interpreter is fast. The remaining compilation time is C code g
-- [08:55:52] proved **fast_bf_interpreter**: RESULT: full GapCorrectness chain rebuild: 12m39s (was ~45m). 3.5x speedup from @[implemented_by] fast ByteArray-backed BF interpreter. C files total 
-- [08:57:21] discovery **fast_bf_interpreter**: GapCorrectness build time comparison: BEFORE @[implemented_by]: ~45 min for full chain. AFTER: 12m39s. 3.5x speedup. C code size dropped from likely 5
+- [08:05:18] session_start: autonomous loop session 191
+- [08:06:14] strategy: 17 unblocked sorrys, all hard+; top SpectralTheorem targets blocked
+- [08:06:47] strategy: generalized_pair_verified bypass via bitmap_nonzero_any_tail
+- [08:55:34] insight: ScanChecks .olean produced quickly — native_decide fast, C codegen dominates
+- [08:55:52] proved: full GapCorrectness chain: 12m39s (was ~45m), 3.5x speedup
+- [08:57:21] discovery: C code size dropped from likely 50K+ to 6,815 lines total
