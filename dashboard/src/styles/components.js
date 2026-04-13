@@ -293,6 +293,7 @@ export const COMPONENT_CSS = `
   background: var(--bg2);
 }
 .svg-gallery-thumb svg { max-height: 48px; }
+.journal-svg svg { width: 100%; height: auto; display: block; }
 
 /* === Intelligence Links (burndown, calibration, strategy) === */
 .intel-links {
