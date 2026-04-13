@@ -87,6 +87,18 @@ trap 'rm -rf "$TMPDIR_END"; cleanup_on_exit' EXIT
 echo "+==========================================+"
 echo "|   Session End — Full Pipeline            |"
 echo "+==========================================+"
+
+# Journal existence check: warn if no journal for current session
+CURRENT_SID=$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)
+EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SID").md"
+if [ ! -f "$EXPECTED_JOURNAL" ]; then
+    echo ""
+    echo "  ⚠ WARNING: No journal found at $EXPECTED_JOURNAL"
+    echo "    Write the journal BEFORE calling make end."
+    echo "    Auto-generating stub (will be scored as POOR quality)..."
+    echo ""
+fi
+
 emit_pipeline "session_end" "end pipeline starting"
 
 # Capture before-counts for diff summary
@@ -468,7 +480,7 @@ PID_JOURNAL_QUALITY=$!
 
 # 10b. Emission compliance recording
 (
-    SID_NUM=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+    SID_NUM=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "0")
     python3 scripts/emission-compliance.py --record "$SID_NUM" --summary 2>/dev/null || echo "(compliance recording failed)"
 ) > "$TMPDIR_END/compliance" &
 PID_COMPLIANCE=$!

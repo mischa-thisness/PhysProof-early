@@ -194,12 +194,17 @@ PROTOCOL
         echo "║  SESSION LOOP — iteration $ITER (warm restart)                ║"
         echo "╚══════════════════════════════════════════════════════════════╝"
 
-        # Auto-generate journal if none exists for current session
+        # Check/generate journal for current session
         CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)
         EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SESSION").md"
         if [ ! -f "$EXPECTED_JOURNAL" ]; then
-            echo "-> Auto-generating journal for session $CURRENT_SESSION..."
+            echo ""
+            echo "  ⚠ No journal at $EXPECTED_JOURNAL — auto-generating STUB."
+            echo "    Write real journals BEFORE cycling (feedback: feedback_write_journals.md)"
+            echo ""
             python3 scripts/generate-auto-journal.py --session "$CURRENT_SESSION" 2>&1 | sed 's/^/   /'
+        else
+            echo "-> Journal exists: $EXPECTED_JOURNAL"
         fi
 
         # End current session (warm = skip redundant integrity checks)
@@ -237,12 +242,17 @@ PROTOCOL
         echo "║  SESSION LOOP — final end (iteration $LOOP_ITERATION)            ║"
         echo "╚══════════════════════════════════════════════════════════════╝"
 
-        # Auto-generate journal if needed
+        # Check/generate journal for current session
         CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)
         EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SESSION").md"
         if [ ! -f "$EXPECTED_JOURNAL" ]; then
-            echo "-> Auto-generating journal for session $CURRENT_SESSION..."
+            echo ""
+            echo "  ⚠ No journal at $EXPECTED_JOURNAL — auto-generating STUB."
+            echo "    Write real journals BEFORE ending (feedback: feedback_write_journals.md)"
+            echo ""
             python3 scripts/generate-auto-journal.py --session "$CURRENT_SESSION" 2>&1 | sed 's/^/   /'
+        else
+            echo "-> Journal exists: $EXPECTED_JOURNAL"
         fi
 
         # Full end (cold = all integrity checks)
