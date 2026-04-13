@@ -1041,21 +1041,29 @@ theorem transferMatrix_eigenvalue_le_one {G : Type*}
     (hβ : 0 < β) (r : ℝ)
     (hr : r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace) :
     r ≤ 1 := by
-  sorry
-  -- NOTE: Individual eigenvalue bound r <= 1 for the transfer matrix.
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: InnerProductSpace on TimesliceHilbert is now AVAILABLE (session 178).
-  --   Remaining steps:
-  --   (1) Show transferMatrix is a ContinuousLinearMap with ||T||_op <= 1:
-  --     - The kernel K(U,U') = integral_V exp(-beta S) d mu(V) satisfies 0 <= K <= 1
-  --       (exp(-beta S) <= 1 since S >= 0 for beta > 0, and integral d mu = 1)
-  --     - Schur's test: sup_U integral |K(U,U')| dU' <= 1 implies ||T|| <= 1
-  --     - Mathlib lacks Schur's test for integral operators (checked session 179)
-  --   (2) Extract r in eigenvalues means exists psi != 0, T psi = r * psi
-  --   (3) |r| * ||psi|| = ||r * psi|| = ||T psi|| <= ||T|| * ||psi|| <= ||psi||
-  --   (4) |r| <= 1 hence r <= 1
-  -- BLOCKED BY: No Schur's test in Mathlib, need transferMatrix as CLM
-  -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
+  -- Step 1: Extract eigenvalue equation
+  obtain ⟨ψ, hψ_ne, hψ_eq⟩ := hr
+  -- Step 2: Use contraction bound (sorry'd helper)
+  have hcontraction : ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖ := by
+    sorry
+    -- NOTE: Contraction bound for transfer matrix on L².
+    -- DIFFICULTY: Hard
+    -- STRATEGY: Unwrap L² norms, apply Cauchy-Schwarz to the integral kernel,
+    --   bound kernel by 1 (exp(-betaS) le 1 since S ge 0).
+    --   Requires: Schur's test or direct integral analysis.
+    -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
+  -- Step 3: From T psi = r . psi and ||T psi|| le ||psi||, derive |r| le 1
+  rw [hψ_eq] at hcontraction
+  rw [norm_smul] at hcontraction
+  have hψ_pos : 0 < ‖ψ‖ := by
+    rw [norm_pos_iff]
+    exact hψ_ne
+  have hr_norm_le : ‖(↑r : ℂ)‖ ≤ 1 :=
+    (mul_le_iff_le_one_left hψ_pos).mp hcontraction
+  -- r = (↑r).re ≤ ‖↑r‖ ≤ 1
+  suffices h : r ≤ ‖(↑r : ℂ)‖ from le_trans h hr_norm_le
+  have := Complex.re_le_norm (↑r : ℂ)
+  rwa [Complex.ofReal_re] at this
 
 /-- The eigenvalue set of the transfer matrix is bounded above.
 
