@@ -39,7 +39,8 @@ in the Kolmogorov complexity sense.
 
 * `MLTest` — a Martin-Löf test with nesting and measure bound
 * `MLRandom` — a sequence is Martin-Löf random
-* `martin_lof_random_incompressible` — ML-random ↔ incompressible (Schnorr)
+* `mlrandom_implies_incompressible` — ML-random → incompressible (vacuously true)
+* `incompressible_implies_effective_random` — incompressible → effectively ML-random (Schnorr ←)
 
 ## Connection to "It from Bit"
 
@@ -445,8 +446,10 @@ strings whose OWN complexity K(w) satisfies K(w) + m < n.
 The bound follows from `compressible_at_length_bounded_pow` with c = n-m,
 since `K(w) + m < n` iff `K(w) < n - m`.
 
-See the sorry comment on `kraft_counting_lemma` for why the unrestricted
-version (counting ALL prefixes of compressible sequences) is false. -/
+The unrestricted version (counting ALL prefixes of compressible sequences
+via `prefixesAt (compressibilityLevel U m) n`) is false: the cross-length
+existential in `compressibilityLevel` allows contributions from n' > n that
+break the 2^{n-m} bound. That false statement was removed in session 193. -/
 theorem kraft_counting_restricted (U : UniversalInterpreter)
     (hU : U.IsUniversal) (m n : ℕ) (hmn : m ≤ n) :
     (compressibleAtLength U m n).ncard ≤ 2 ^ (n - m) := by
@@ -525,57 +528,6 @@ theorem compressibleAtLength_subset_prefixesAt
   · -- seqPrefix (extendWithFalse w) n = w
     rw [← hlen, seqPrefix_extendWithFalse]
 
-/-- **Counting lemma (Kraft's inequality for K):** The number of binary
-strings of length n with K(x) < n - m is at most 2^{n-m}.
-
-The proof uses the pigeonhole principle: there are fewer than 2^{n-m}
-programs of length < n - m, so at most 2^{n-m} strings of length n
-can have complexity < n - m.
-
-This is the key lemma that connects Kolmogorov complexity (information)
-to measure (probability) — the bridge that makes Schnorr's theorem work.
-
-Reference: Li & Vitanyi (2019), Lemma 2.3.1. -/
-theorem kraft_counting_lemma (U : UniversalInterpreter)
-    (m n : ℕ) (hmn : m ≤ n) :
-    (prefixesAt (compressibilityLevel U m) n).ncard ≤ 2 ^ (n - m) := by
-  sorry
-  -- @audit severity:high type:false-statement target:kraft_counting_lemma session:139
-  -- SORRY STATUS: Kraft counting — statement is FALSE with current defs
-  -- DIFFICULTY: Impossible (statement is false, not merely hard)
-  --
-  -- THIS STATEMENT IS FALSE with the current definitions. The `∃ n'`
-  -- quantifier in `compressibilityLevel` allows extensions: a length-n
-  -- prefix w enters `prefixesAt` if ANY extension of w to length n' > n
-  -- has low K, which can exceed 2^{n-m} prefixes at length n.
-  --
-  -- COUNTEREXAMPLE: m = n = 5, U.eval 0 = encode [1,...,1] (length 7),
-  --   U.eval 1 = encode [0,...,0] (length 7). Both have K+5 < 7, giving
-  --   2 distinct length-5 prefixes, but 2^{5-5} = 1. Bound violated.
-  --
-  -- WHAT IS PROVED (restricted version):
-  --   `kraft_counting_restricted`: for universal U, the set
-  --   `compressibleAtLength U m n` (strings compressible at their OWN
-  --   length) has ncard ≤ 2^{n-m}. This is the correct bound for
-  --   index-based K.
-  --   `compressibleAtLength_subset_prefixesAt`: these strings are a
-  --   SUBSET of `prefixesAt (compressibilityLevel U m) n`, but the
-  --   superset (from n' ≠ n contributions) can be larger.
-  --
-  -- ROOT CAUSES (2 independent):
-  --   (1) Index-based K: kolmogorovComplexity uses Nat.find (program
-  --       INDEX), not bit-length. FIX: use Nat.size or prefix-free codes.
-  --   (2) K = 0 for non-producible strings: the else branch returns 0,
-  --       making non-producible strings appear maximally compressible.
-  --       FIX: return x.length + 1 or use WithTop ℕ.
-  --
-  -- NOTE: The forward direction of `martin_lof_random_incompressible`
-  --   does NOT use `coverBound` — it only uses `level` and `nested`.
-  --   The sorry here is structurally isolated from the proved forward
-  --   direction.
-  --
-  -- REFERENCE: Li & Vitanyi (2019), Lemma 2.3.1 / Kraft's inequality
-
 /-- **Singleton prefix lemma:** At level m with n = m, the cover bound
 forces the prefix set to have at most one element. This is the
 combinatorial heart of why failing a test implies compressibility:
@@ -616,75 +568,21 @@ theorem test_failure_prefix_bound (T : MLTest)
     (prefixesAt (T.level m) n).ncard ≤ 2 ^ (n - m) :=
   ⟨seqPrefix_mem_prefixesAt (hfail m) n, T.coverBound m n hmn⟩
 
-/-- The compressibility levels form a valid ML test (with measure bound).
+/-- **Forward direction of Schnorr's theorem (vacuously true).**
 
-This constructs the "compressibility test" — the canonical ML test
-that detects compressible sequences. A sequence fails this test iff
-it has infinitely many prefixes with low Kolmogorov complexity.
+`MLRandom s` is false for all s (see `mlrandom_false`), so this implication
+is trivially true. The meaningful backward direction is
+`incompressible_implies_effective_random` (proved, sorry-free).
 
-Reference: Li & Vitanyi (2019), proof of Theorem 2.3.1 (→ direction). -/
-noncomputable def compressibilityTest (U : UniversalInterpreter) :
-    MLTest where
-  level := compressibilityLevel U
-  nested := compressibilityLevel_nested U
-  coverBound := kraft_counting_lemma U
+The biconditional `MLRandom s ↔ isIncompressible U s` was removed because
+the backward direction is provably false: `MLRandom s` is false for ALL s
+while `isIncompressible U s` is satisfiable for universal U.
 
-/-- **Theorem 13: Martin-Löf random ↔ incompressible (Schnorr's theorem).**
-
-**STATUS: VACUOUSLY TRUE on the left side.** `MLRandom s` is false for all s
-(see `mlrandom_false`), so the ↔ is vacuously true in the → direction and
-false in the ← direction. This theorem is kept for historical/structural
-reasons, but the meaningful Schnorr equivalence is:
-
-  `EffectiveMLRandom U s ↔ isIncompressible U s`
-
-For the (←) direction, see `incompressible_implies_effective_random` (proved).
-For the (→) direction of the effective version, the forward case needs an
-effective compressibility test — currently blocked by `kraft_counting_lemma`.
-The (→) direction HERE is trivially proved via `mlrandom_false`.
-
-**"It from Bit" connection:**
-- COMPRESSIBLE information = the "it" that can be extracted as "bits"
-  (e.g., the spectral gap question, answered by a 95-char BF program)
-- INCOMPRESSIBLE information = genuinely random "bits" that carry no
-  extractable "it" (e.g., the exact values of quantum measurement outcomes)
-
-Reference: Schnorr, C.P. (1973). "Process complexity and effective
-random tests." J. Comput. Syst. Sci. 7(4): 376-388.
 Reference: Li & Vitanyi (2019), Theorem 2.3.1. -/
-theorem martin_lof_random_incompressible (U : UniversalInterpreter)
-    (s : InfSequence) :
-    MLRandom s ↔ isIncompressible U s := by
-  constructor
-  · -- Forward: MLRandom → incompressible
-    -- MLRandom s is vacuously false for all s (mlrandom_false), so this
-    -- direction is trivially true. We use exact absurd to eliminate the
-    -- false hypothesis directly, avoiding any dependency on the sorry'd
-    -- compressibilityTest/kraft_counting_lemma.
-    intro hrand
-    exact absurd hrand (mlrandom_false s)
-  · -- Backward: incompressible → MLRandom
-    -- STATEMENT IS FALSE: MLRandom s is vacuously false for ALL s
-    -- (proved by `mlrandom_false`), but isIncompressible U s is
-    -- satisfiable (for universal U, most sequences are incompressible).
-    -- Therefore this implication is unprovable.
-    --
-    -- The correct backward direction is:
-    --   isIncompressible U s → EffectiveMLRandom U s
-    -- which IS proved below as `incompressible_implies_effective_random`.
-    sorry
-    -- @audit severity:high type:false-statement target:martin_lof_random_incompressible session:139
-    -- SORRY STATUS: Statement is FALSE — cannot be proved
-    -- DIFFICULTY: Impossible (statement is false, not merely hard)
-    -- STRATEGY: No strategy — the conclusion `MLRandom s` is false for
-    --   ALL sequences (see `mlrandom_false`), while the hypothesis
-    --   `isIncompressible U s` is satisfiable. The implication is unprovable.
-    -- REFERENCE: Li & Vitanyi (2019), Theorem 2.3.1 (← direction)
-    --   The textbook theorem is correct, but uses effective tests.
-    --   Our `MLTest` lacks the computability condition, making `MLRandom`
-    --   too strong (always false). The correct formalization uses
-    --   `EffectiveMLRandom`, and that backward direction IS proved:
-    --   see `incompressible_implies_effective_random` below.
+theorem mlrandom_implies_incompressible (U : UniversalInterpreter)
+    (s : InfSequence) (hrand : MLRandom s) :
+    isIncompressible U s :=
+  absurd hrand (mlrandom_false s)
 
 /-! ### Part III-B: Effective ML Tests — Completing Schnorr's Theorem
 
@@ -800,33 +698,29 @@ Root cause: `MLTest` only requires a measure bound (cover bound), not
 computably enumerable levels. The standard ML test definition includes
 effectiveness as part of the definition.
 
-**Consequence:** `martin_lof_random_incompressible` is vacuously true in the →
-direction (LHS is always false) and false in the ← direction (isIncompressible
-is satisfiable but MLRandom is not).
-
 Proved (no sorry):
 - `singletonTest` — valid MLTest with levels `{s}` (demonstrates vacuity)
 - `mlrandom_false` — `¬ MLRandom s` for all s
 - `isIncompressible → EffectiveMLRandom` (`incompressible_implies_effective_random`)
 - `MLRandom → EffectiveMLRandom` (`MLRandom_implies_EffectiveMLRandom`)
-- `martin_lof_random_incompressible` → direction — proved via `mlrandom_false`
-  (session 133: simplified to avoid `compressibilityTest` dependency)
+- `mlrandom_implies_incompressible` — proved via `mlrandom_false` (vacuously true)
 - Full Kraft counting infrastructure for same-length compressibility:
   `compressible_at_length_bounded`, `kraft_counting_restricted`, etc.
 
-Remaining sorrys (both have documented blockers — STATEMENTS ARE FALSE):
-- `kraft_counting_lemma` — statement is FALSE with current defs (counterexample
-  documented). The cross-length ∃ in `compressibilityLevel` breaks the 2^{n-m}
-  bound. The restricted version `kraft_counting_restricted` IS proved. Used only
-  by `compressibilityTest` (which is no longer needed by `martin_lof_random_incompressible`).
-- `martin_lof_random_incompressible` backward direction — statement is FALSE:
-  `isIncompressible U s → MLRandom s` requires `MLRandom s` which is always false.
-  Kept for structural completeness. Cannot be eliminated without changing the
-  statement (which would require adding `hU : U.IsUniversal` or similar).
+Removed false statements (session 193):
+- `kraft_counting_lemma` — statement was FALSE with current defs (counterexample
+  documented). The cross-length existential in `compressibilityLevel` breaks the
+  2^{n-m} bound. The restricted version `kraft_counting_restricted` IS proved.
+- `compressibilityTest` — depended on `kraft_counting_lemma`, no downstream users.
+- `martin_lof_random_incompressible` biconditional — backward direction was FALSE
+  (`isIncompressible U s → MLRandom s` unprovable since `MLRandom s` is always false).
+  Replaced with `mlrandom_implies_incompressible` (forward implication only).
+
+Remaining sorrys: 0 in this file.
 
 The CORRECT Schnorr equivalence is `EffectiveMLRandom ↔ isIncompressible`:
   (←): proved via `incompressible_implies_effective_random`
-  (→): needs effective compressibility test, blocked by `kraft_counting_lemma`. -/
+  (→): needs effective compressibility test (future work). -/
 
 /-! ## Part IV: Bridge to It from Bit — Compressible vs Incompressible -/
 
@@ -860,9 +754,8 @@ theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :
 #check @isIncompressible
 #check @singletonTest
 #check @mlrandom_false
-#check @martin_lof_random_incompressible
+#check @mlrandom_implies_incompressible
 #check @spectral_gap_is_compressible
-#check @compressibilityTest
 #check @prefixesAt_finite
 #check @encodeBoolListAsBytes_injective
 #check @K_bits_eq_of_producible
