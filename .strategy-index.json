@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T16:11:33.225860",
+  "generated": "2026-04-13T16:16:23.505687",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10795,6 +10795,11 @@
       "type": "discovery",
       "context": "session_194",
       "description": "SESSION 194 KEY FINDINGS: (1) All 88 remaining sorrys are genuinely hard \u2014 no trivial/easy left. (2) Spectral theorem cluster (14 sorrys) bottlenecked by weighted_stepFun_L2_convergence needing DCT+Mathlib plumbing. (3) stepFun(f,n)(t) = f(left-endpoint) does NOT converge to f(t) a.e. for general me"
+    },
+    {
+      "type": "discovery",
+      "context": "functionalCalculus_comp",
+      "description": "Cascade unlock: functionalCalculus_comp proved, unblocking 3 sorrys (digital_physics,mass_gap_def,stones_thm)"
     }
   ],
   "effectiveness": [
@@ -14278,7 +14283,7 @@
     "journal_insights": 1204,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 23,
+    "activity_events": 24,
     "effectiveness_scored": 231
   },
   "by_module": {

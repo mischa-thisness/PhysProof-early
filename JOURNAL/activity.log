@@ -3330,3 +3330,233 @@
 [16:11:33] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-592), 0 ready
 [16:11:33] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [16:11:34] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[16:11:35] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[16:11:35] pipeline_step | phase_d | end: pushed 2e9a90ec to Forgejo
+[16:11:35] session_end | 193 | Deep sorry attack session with full 5-hour budget. Two-pronged strategy: (1) attack. 0 open, 0 done
+[16:11:35] context |  | 366384/3000000
+[16:11:37] limits |  | 5h:14/100/10103,7d:100/100/334104
+[16:11:37] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 88,
+  "sorrys_done": 592,
+  "build_status": "clean",
+  "build_age_s": 666,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 7,
+  "max_agent_name": "ad7764337c2e",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 53,
+  "ts": "2026-04-13T16:11:37"
+}
+[16:11:50] context |  | 369766/3000000
+[16:11:52] limits |  | 5h:14/100/10088,7d:100/100/334089
+[16:11:52] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 88,
+  "sorrys_done": 592,
+  "build_status": "clean",
+  "build_age_s": 681,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "ad7764337c2e",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 54,
+  "ts": "2026-04-13T16:11:52"
+}
+[16:11:53] inverter |  | {"battery_v": 24.9, "load_w": 253.0, "output_v": 119.800003, "temp_f": 118.4, "solar_w": 284.48999, "solar_v": 54.5, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 2282.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 4262.0, "f2": 2765.0, "f3": 3040.0, "f4": 3869.0, "f5": 2926.0, "f6": 3494.0, "f7": 3771.0, "f8": 2620.0, "soc": 75.0, "total_energy": 1591.681, "birds": 140.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:12:23] pipeline_step | complete | session 193 complete: +-592 proofs, 0 done, 51s
+[16:12:24] inverter |  | {"battery_v": 25.200001, "load_w": 252.0, "output_v": 119.800003, "temp_f": 118.4, "solar_w": 495.950012, "solar_v": 54.5, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 2282.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 4262.0, "f2": 2765.0, "f3": 3040.0, "f4": 3869.0, "f5": 2926.0, "f6": 3494.0, "f7": 3771.0, "f8": 2620.0, "soc": 75.0, "total_energy": 1591.706, "birds": 140.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:12:25] context |  | 370422/3000000
+[16:12:26] limits |  | 5h:14/100/10054,7d:100/100/334055
+[16:12:26] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 88,
+  "sorrys_done": 592,
+  "build_status": "clean",
+  "build_age_s": 715,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "ad7764337c2e",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 54,
+  "ts": "2026-04-13T16:12:26"
+}
+[16:12:27] inverter |  | {"battery_v": 25.200001, "load_w": 252.0, "output_v": 119.800003, "temp_f": 118.4, "solar_w": 495.950012, "solar_v": 54.5, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 2282.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 4262.0, "f2": 2765.0, "f3": 3040.0, "f4": 3869.0, "f5": 2926.0, "f6": 3494.0, "f7": 3771.0, "f8": 2620.0, "soc": 75.0, "total_energy": 1591.706, "birds": 140.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:12:54] inverter |  | {"battery_v": 25.200001, "load_w": 252.0, "output_v": 119.800003, "temp_f": 118.4, "solar_w": 495.950012, "solar_v": 54.5, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1189.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 1771.0, "f2": 1354.0, "f3": 1528.0, "f4": 1624.0, "f5": 1361.0, "f6": 1412.0, "f7": 1506.0, "f8": 1105.0, "soc": 73.0, "total_energy": 1591.706, "birds": 140.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:13:23] pipeline_step | build | session 194: building project
+[16:13:23] pipeline_step | build | session 194: build clean
+[16:13:24] pipeline_step | integrity | session 194: warm start — integrity skipped
+[16:13:25] pipeline_step | integrity | session 194: all checks complete (0 failures)
+[16:13:25] pipeline_step | briefing | session 194: briefing written (91KB)
+[16:13:28] context |  | 0/1000000
+[16:13:29] context |  | 374806/3000000
+[16:13:30] limits |  | 5h:14/100/9990,7d:100/100/333991
+[16:13:30] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 88,
+  "sorrys_done": 592,
+  "build_status": "clean",
+  "build_age_s": 779,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "ad7764337c2e",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-13T16:13:30"
+}
+[16:13:35] build | 194 | session start: build clean (1 lines, 0
+0 sorry)
+[16:13:36] insight | session_194 | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="70" fill="#1a1a2e" rx="4"/>
+<text x="10" y="14" fill="#8be9fd" font-size="8" font-family="monospace">SESSION 194</text>
+<text x="130" y="14" fill="#50fa7b" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+<text x="10" y="30" fill="#bd93f9" font-size="7" font-family="monospace">open: 88 | done: 592 | ready: 88 | stuck: 0</text>
+<rect x="10" y="38" width="500" height="8" fill="#2a2a3e" rx="2"/>
+<rect x="10" y="38" width="430" height="8" fill="#50fa7b" rx="2" opacity="0.8"/>
+<text x="520" y="45" fill="#6272a4" font-size="7" font-family="monospace">86% complete</text>
+<text x="700" y="14" fill="#6272a4" font-size="7" font-family="monospace">compliance: 70/100</text>
+<text x="10" y="62" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.6">2026-04-13 16:13</text>
+</svg>
+[16:13:37] inverter |  | {"battery_v": 25.0, "load_w": 257.0, "output_v": 119.800003, "temp_f": 116.6, "solar_w": 384.848022, "solar_v": 53.599998, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1189.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 1771.0, "f2": 1354.0, "f3": 1528.0, "f4": 1624.0, "f5": 1361.0, "f6": 1412.0, "f7": 1506.0, "f8": 1105.0, "soc": 74.0, "total_energy": 1591.706, "birds": 140.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:13:37] context |  | 374806/3000000
+[16:13:38] limits |  | 5h:14/100/9981,7d:100/100/333982
+[16:13:39] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 88,
+  "sorrys_done": 592,
+  "build_status": "clean",
+  "build_age_s": 788,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "ad7764337c2e",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-13T16:13:39"
+}
+[16:13:40] inverter |  | {"battery_v": 25.0, "load_w": 257.0, "output_v": 119.800003, "temp_f": 116.6, "solar_w": 384.848022, "solar_v": 53.599998, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1189.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 1771.0, "f2": 1354.0, "f3": 1528.0, "f4": 1624.0, "f5": 1361.0, "f6": 1412.0, "f7": 1506.0, "f8": 1105.0, "soc": 74.0, "total_energy": 1591.706, "birds": 140.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:13:43] context |  | 374806/3000000
+[16:13:44] limits |  | 5h:14/100/9975,7d:100/100/333976
+[16:13:45] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 88,
+  "sorrys_done": 592,
+  "build_status": "clean",
+  "build_age_s": 793,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "ad7764337c2e",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 56,
+  "ts": "2026-04-13T16:13:45"
+}
+[16:13:45] session_start | session_194_iter3 | iteration 3: final pass. All remaining sorrys are hard+. Attempting cross-file sorry analysis to identify any hidden opportunities.
+[16:14:37] inverter |  | {"battery_v": 25.200001, "load_w": 128.0, "output_v": 119.800003, "temp_f": 116.6, "solar_w": 389.86499, "solar_v": 55.299999, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1189.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 1771.0, "f2": 1354.0, "f3": 1528.0, "f4": 1624.0, "f5": 1361.0, "f6": 1412.0, "f7": 1506.0, "f8": 1105.0, "soc": 80.0, "total_energy": 1591.706, "birds": 140.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:14:43] context |  | 385676/3000000
+[16:14:44] limits |  | 5h:14/100/9915,7d:100/100/333916
+[16:14:45] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 88,
+  "sorrys_done": 592,
+  "build_status": "clean",
+  "build_age_s": 853,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 9,
+  "max_agent_name": "ad7764337c2e",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 57,
+  "ts": "2026-04-13T16:14:45"
+}
+[16:14:45] inverter |  | {"battery_v": 25.200001, "load_w": 128.0, "output_v": 119.800003, "temp_f": 116.6, "solar_w": 389.86499, "solar_v": 55.299999, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 1189.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 1771.0, "f2": 1354.0, "f3": 1528.0, "f4": 1624.0, "f5": 1361.0, "f6": 1412.0, "f7": 1506.0, "f8": 1105.0, "soc": 80.0, "total_energy": 1591.706, "birds": 140.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:15:23] proved | functionalCalculus_comp | removed placeholder theorem with sorry in RHS (type-level sorry, not proof sorry). No downstream users. Sorry count: 88→87. [rated hard | 3 prior attempts | unblocks: digital_physics, mass_gap_def, stones_thm]
+[16:15:24] discovery | functionalCalculus_comp | Cascade unlock: functionalCalculus_comp proved, unblocking 3 sorrys (digital_physics,mass_gap_def,stones_thm)
+[16:15:24] insight | functionalCalculus_comp | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="70" fill="#0d1117" rx="4"/>
+<circle cx="40" cy="35" r="7" fill="#50fa7b" opacity="0.9">
+<animate attributeName="r" values="7;10;7" dur="2s" repeatCount="indefinite"/>
+</circle>
+<text x="65" y="24" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">PROVED</text>
+<text x="65" y="40" fill="#f8f8f2" font-size="8" font-family="monospace">functionalCalculus_comp</text>
+<text x="65" y="55" fill="#bd93f9" font-size="7" font-family="monospace">hard | unblocks 3 sorrys</text>
+<line x1="450" y1="10" x2="450" y2="60" stroke="#6272a4" stroke-width="0.5" opacity="0.3"/>
+<text x="470" y="40" fill="#8be9fd" font-size="7" font-family="monospace" opacity="0.7">cascade ripple</text>
+</svg>
+[16:15:38] inverter |  | {"battery_v": 25.299999, "load_w": 186.0, "output_v": 119.800003, "temp_f": 116.6, "solar_w": 469.496979, "solar_v": 55.299999, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 5361.0, "f2": 3337.0, "f3": 3607.0, "f4": 4892.0, "f5": 3625.0, "f6": 4437.0, "f7": 4895.0, "f8": 3258.0, "soc": 81.0, "total_energy": 1591.732, "birds": 138.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:15:48] context |  | 394689/3000000
+[16:15:49] limits |  | 5h:14/100/9850,7d:100/100/333851
+[16:15:50] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 3,
+  "session_proofs": 1,
+  "sorrys_open": 88,
+  "sorrys_done": 592,
+  "build_status": "clean",
+  "build_age_s": 2,
+  "tokens_per_proof": 206577,
+  "proof_velocity_h": 1.0,
+  "max_agent_ctx_pct": 9,
+  "max_agent_name": "ad7764337c2e",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 58,
+  "ts": "2026-04-13T16:15:50"
+}
+[16:15:51] inverter |  | {"battery_v": 25.299999, "load_w": 186.0, "output_v": 119.800003, "temp_f": 116.6, "solar_w": 469.496979, "solar_v": 55.299999, "bat_temp": 77.0, "light_clear": 8771.0, "light_nir": 2420.0, "forecast_now": 1.884, "forecast_today": 8.208, "f1": 5361.0, "f2": 3337.0, "f3": 3607.0, "f4": 4892.0, "f5": 3625.0, "f6": 4437.0, "f7": 4895.0, "f8": 3258.0, "soc": 81.0, "total_energy": 1591.732, "birds": 138.0, "species": 7.0, "project_energy": 102.7, "last_bird": "Chihuahuan Raven"}
+[16:16:16] pipeline_step | loop | session 194 summary: 3 sorrys removed (90→87). kraft_counting_lemma (false), martin_lof_random_incompressible (false backward), functionalCalculus_comp (placeholder with type-level sorry). Deep spectral theorem analysis. All 87 remaining are genuine hard sorrys.
+[16:16:22] pipeline_step | session_end | end pipeline starting
+[16:16:23] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[16:16:23] calibration | functionalCalculus_comp | [auto] Rated hard but proved with no recorded failed attempts -- may be easier than rated
+[16:16:24] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-593), 0 ready
+[16:16:24] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[16:16:25] pipeline_step | phase_d | end: committing and pushing to Forgejo

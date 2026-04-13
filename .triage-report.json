@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-13T16:11:33.298468",
-  "total_triaged": 88,
+  "generated": "2026-04-13T16:16:23.572136",
+  "total_triaged": 87,
   "verdicts": {
     "POISONED": 5,
-    "SUSPICIOUS": 14,
+    "SUSPICIOUS": 13,
     "UNKNOWN": 58,
     "LIKELY_TRUE": 11
   },
@@ -273,28 +273,6 @@
         }
       ],
       "good_patterns": [
-        "has measurability condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 3
-    },
-    {
-      "name": "functionalCalculus_comp",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2560,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 3,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem may need domain condition"
-        }
-      ],
-      "good_patterns": [
-        "has self-adjoint condition",
         "has measurability condition",
         "has boundedness condition"
       ],
