@@ -623,6 +623,20 @@ if [ -n "$LATEST_JOURNAL" ]; then
     fi
 fi
 
+# ── Journal stub guard ──────────────────────────────────────────────
+# Warn if the latest journal still contains placeholder markers from the
+# stub template. This prevents auto-publishing unedited stubs.
+if [ -n "$LATEST_JOURNAL" ] && grep -q '(Edit with the session' "$LATEST_JOURNAL" 2>/dev/null; then
+    echo ""
+    echo "  ╔══════════════════════════════════════════════════════════╗"
+    echo "  ║  ⚠  JOURNAL STUB DETECTED — not a real journal         ║"
+    echo "  ║  $LATEST_JOURNAL still has placeholder text.            "
+    echo "  ║  The stub will be committed and pushed as-is.           ║"
+    echo "  ║  Write the real journal BEFORE running make end.        ║"
+    echo "  ╚══════════════════════════════════════════════════════════╝"
+    echo ""
+fi
+
 # ══════════════════════════════════════════════════════════════════════
 # PHASE D: Commit + push
 # ══════════════════════════════════════════════════════════════════════
