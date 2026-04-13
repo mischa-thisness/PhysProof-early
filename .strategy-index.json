@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T16:04:18.777659",
+  "generated": "2026-04-13T16:11:33.225860",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10682,36 +10682,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "bitmap_nonzero_tail_eq_canonical",
-      "description": "key discovery: after phases 1-4 (divmod2 \u00d7 2 + bit extraction), cells 0-7 are ALL cleaned to 0. The BF program's scratch space is fully reclaimed. This means the post-phases14 state IS exactly mkBitmapScanState \u2014 no 'dirty background' issue at all. The frame condition for cells 0-7 was never needed "
-    },
-    {
-      "type": "strategy",
-      "context": "SESSION_191",
-      "description": "17 unblocked sorrys found. Top SpectralTheorem targets all blocked by spectral_measure. Strategy: (1) try generalized_pair_verified + suffix_independence_verified \u2014 may be closable now that bitmap_nonzero_any_tail is proved, (2) investigate FockSpace bosonSymInner \u2014 high impact, blocks 2 downstream,"
-    },
-    {
-      "type": "strategy",
-      "context": "generalized_pair_verified",
-      "description": "investigating: generalized_pair_verified and suffix_independence_verified are blocked by native_decide limit, but bitmap_nonzero_any_tail (which proves the general case for ANY nonzero tail) is already done. Plan: prove these computational checks algebraically using the general theorem, or bypass th"
-    },
-    {
-      "type": "strategy",
-      "context": "generalized_pair_verified",
-      "description": "approach: delete dead sorry code from Native.lean (bitmap_run_pair/worst_case unused), add proved corollaries in Structure.lean using bitmap_nonzero_any_tail. This closes 2 sorrys without weakening any statement."
-    },
-    {
-      "type": "discovery",
-      "context": "fast_bf_interpreter",
-      "description": "GapCorrectness build time comparison: BEFORE @[implemented_by]: ~45 min for full chain. AFTER: 12m39s. 3.5x speedup. C code size dropped from likely 50K+ lines to 6,815 lines total across 6 files. All 97 native_decide proofs pass. Full project build clean (0 linter errors, 101 open sorrys, 579 done)"
-    },
-    {
-      "type": "strategy",
-      "context": "transferMatrix_eigenvalue_le_one",
-      "description": "selected because: root of 5-sorry chain in MassGapFromLattice. InnerProductSpace on TimesliceHilbert is now available (session 178). Plan: bypass full Schur's test by proving the contraction bound directly for each eigenvector via Cauchy-Schwarz + kernel bound. Need to unwrap Lp norms and transferMa"
-    },
-    {
       "type": "strategy",
       "context": "SESSION_192",
       "description": "next target search: transferMatrix factored (sorry narrowed). Looking for targets where the sorry-db might underrate tractability. Checking recently-proved infrastructure that unblocks downstream sorrys."
@@ -10815,6 +10785,16 @@
       "type": "pattern",
       "context": "stepApprox_convergence",
       "description": "pattern: DEFINITION SORRYS in PVM pipeline. The sorry in stepApprox_convergence creates a sorry-free definition that silently depends on sorry. This contagion pattern (sorry in proof feeding noncomputable def) affects 10+ downstream declarations. Check .contagion-db before attempting dependent sorry"
+    },
+    {
+      "type": "strategy",
+      "context": "stepApprox_convergence",
+      "description": "attempt 1: building CauchySeq proof for bounded measurable f on fixed spectral window. Approach: use Lusin's theorem to approximate f by continuous g on a set of large \u03bc_y-measure, then use cauchySeq_stepApprox_fixed for g and bound the error term via Bessel inequality + \u03bc_y finiteness."
+    },
+    {
+      "type": "discovery",
+      "context": "session_194",
+      "description": "SESSION 194 KEY FINDINGS: (1) All 88 remaining sorrys are genuinely hard \u2014 no trivial/easy left. (2) Spectral theorem cluster (14 sorrys) bottlenecked by weighted_stepFun_L2_convergence needing DCT+Mathlib plumbing. (3) stepFun(f,n)(t) = f(left-endpoint) does NOT converge to f(t) a.e. for general me"
     }
   ],
   "effectiveness": [
@@ -14298,7 +14278,7 @@
     "journal_insights": 1204,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 27,
+    "activity_events": 23,
     "effectiveness_scored": 231
   },
   "by_module": {
