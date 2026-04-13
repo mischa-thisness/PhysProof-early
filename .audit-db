@@ -1,15 +1,15 @@
 {
-  "generated": "2026-04-13T12:12:19.335362",
+  "generated": "2026-04-13T15:18:55.644390",
   "stats": {
-    "total_findings": 34,
+    "total_findings": 30,
     "critical": 0,
     "high": 0,
     "medium": 4,
     "weak": 0,
     "low": 0,
     "files_audited": 171,
-    "files_with_findings": 16,
-    "files_clean": 155,
+    "files_with_findings": 15,
+    "files_clean": 156,
     "integrity_avg": 92
   },
   "findings": [
@@ -39,39 +39,12 @@
       "declaration": "constructSpectralPVM"
     },
     {
-      "severity": "low",
-      "type": "placeholder",
-      "target": "pushforward_stepApprox_unfold",
-      "session": "179",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 618,
-      "declaration": "invBoundedTransformFun_preimage_Ico_nonneg"
-    },
-    {
-      "severity": "critical",
-      "type": "false-statement",
-      "target": "pushforward_integralBounded_eq",
-      "session": "179",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 642,
-      "declaration": "pushforward_stepApprox_unfold"
-    },
-    {
       "severity": "critical",
       "type": "false-statement",
       "target": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 675,
+      "line": 633,
       "declaration": "id"
-    },
-    {
-      "severity": "high",
-      "type": "false-statement",
-      "target": "stepApprox_succ",
-      "session": "179",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1456,
-      "declaration": "stepApprox_succ"
     },
     {
       "severity": "high",
@@ -79,7 +52,7 @@
       "target": "h_uniform_cauchy",
       "session": "192",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2536,
+      "line": 2455,
       "declaration": "tendsto_product_tfc"
     },
     {
@@ -88,14 +61,14 @@
       "target": "functionalCalculus_comp",
       "session": "179",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2636,
+      "line": 2555,
       "declaration": "tendsto_product_tfc"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2690,
+      "line": 2609,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -141,15 +114,6 @@
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
       "line": 247,
       "declaration": "LieAlgValued2Form"
-    },
-    {
-      "severity": "high",
-      "type": "false-statement",
-      "target": "isNonGaussian_implies_isNontrivial",
-      "session": "179",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 929,
-      "declaration": "WightmanTheory.isNonGaussian"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -224,7 +188,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1400,
+      "line": 1424,
       "declaration": "lattice_to_wightman"
     },
     {
@@ -1221,8 +1185,7 @@
       "label": "Operator Product Expansion",
       "phase": 5,
       "integrity": 100,
-      "findings": 1,
-      "auditDate": "2026-04-13"
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -1230,8 +1193,7 @@
       "label": "Short-Distance Agreement",
       "phase": 5,
       "integrity": 100,
-      "findings": 1,
-      "auditDate": "2026-04-13"
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -1239,8 +1201,7 @@
       "label": "Local Operator Map",
       "phase": 5,
       "integrity": 100,
-      "findings": 1,
-      "auditDate": "2026-04-13"
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -1248,8 +1209,7 @@
       "label": "Stress-Energy Tensor",
       "phase": 5,
       "integrity": 100,
-      "findings": 1,
-      "auditDate": "2026-04-13"
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -1257,8 +1217,7 @@
       "label": "Clustering Property",
       "phase": 5,
       "integrity": 100,
-      "findings": 1,
-      "auditDate": "2026-04-13"
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",

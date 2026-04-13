@@ -264,7 +264,6 @@ export const COMPONENT_CSS = `
 .svg-gallery {
   border-bottom: 1px solid var(--border);
   padding: 8px 16px 6px;
-  overflow: hidden;
 }
 .svg-gallery-label {
   font-size: 8px;
@@ -277,14 +276,17 @@ export const COMPONENT_CSS = `
   display: flex;
   gap: 6px;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
   padding-bottom: 4px;
+  min-height: 50px;
 }
 .svg-gallery-thumb {
-  flex: 0 0 auto;
+  flex: 0 0 120px;
   width: 120px;
   height: 48px;
+  min-height: 48px;
   border-radius: 4px;
   overflow: hidden;
   cursor: pointer;
@@ -292,7 +294,7 @@ export const COMPONENT_CSS = `
   border: 1px solid var(--border);
   background: var(--bg2);
 }
-.svg-gallery-thumb svg { max-height: 48px; }
+.svg-gallery-thumb svg { width: 100%; height: 48px; display: block; object-fit: cover; }
 .journal-svg svg { width: 100%; height: auto; display: block; }
 
 /* === Intelligence Links (burndown, calibration, strategy) === */
@@ -333,7 +335,9 @@ export const COMPONENT_CSS = `
 
 @media (max-width: 599px) {
   .svg-gallery { padding: 6px 12px 4px; }
-  .svg-gallery-thumb { width: 80px; height: 32px; }
+  .svg-gallery-thumb { flex: 0 0 80px; width: 80px; height: 32px; min-height: 32px; }
+  .svg-gallery-thumb svg { height: 32px; }
+  .svg-gallery-strip { min-height: 34px; }
   .narrative-banner { font-size: 10px; padding: 6px 12px; }
   .intel-links { flex-wrap: wrap; }
 }
