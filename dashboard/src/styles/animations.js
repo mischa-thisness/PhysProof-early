@@ -88,10 +88,6 @@ export const ANIMATION_CSS = `
   50% { border-left-color: var(--green); }
 }
 
-/* Gallery thumb hover */
-.svg-gallery-thumb { transition: transform 150ms ease, opacity 150ms ease; }
-.svg-gallery-thumb:hover { transform: scale(1.08); opacity: 1 !important; }
-
 /* "It from Bit" tooltip (same pattern as logo tooltip) */
 .itfrombit-tooltip {
   display: none; position: fixed; z-index: 1000;

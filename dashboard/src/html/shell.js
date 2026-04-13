@@ -7268,21 +7268,7 @@ function generateNarrative() {
   return 'Session active. Watching the proof space...';
 }
 
-function renderSvgGallery(sessions) {
-  var svgSessions = (sessions || []).filter(function(s) { return s.svg; });
-  if (svgSessions.length < 2) return '';
-  var recent = svgSessions.slice(-24).reverse();
-  return '<div class="svg-gallery">'
-    + '<div class="svg-gallery-label">Session art</div>'
-    + '<div class="svg-gallery-strip">'
-    + recent.map(function(s) {
-        var sid = s.id || s.session_id || '?';
-        return '<div class="svg-gallery-thumb" onclick="scrollToJournal(' + "'" + esc(String(sid)) + "'" + ')" title="Session ' + esc(String(sid)) + '">'
-          + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ')
-          + '</div>';
-      }).join('')
-    + '</div></div>';
-}
+function renderSvgGallery() { return ''; }
 
 function scrollToJournal(sid) {
   var entry = document.getElementById('je-' + sid);
