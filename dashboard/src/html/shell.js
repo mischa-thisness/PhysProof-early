@@ -2605,7 +2605,7 @@ function renderGraphView() {
 
   // Lazy-fetch paradigm data for graph overlays (validation badges, trust bars, health grades)
   if (!paradigmData) {
-    fetch('/api/paradigm').then(function(r) { return r.json(); }).then(function(data) {
+    fetch('/api/paradigm').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data) {
       if (data && !data.error) {
         paradigmData = data;
         // Re-render stats bar (empirical coverage) + graph overlays
@@ -2621,10 +2621,10 @@ function renderGraphView() {
   // Load mascot SVG inline (preserves animations, no white background)
   var mascotEl = document.getElementById('sidebar-mascot');
   if (mascotEl) {
-    fetch('/mascot.svg').then(function(r) { return r.text(); }).then(function(svg) {
+    fetch('/mascot.svg').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function(svg) {
       mascotEl.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(svg, {USE_PROFILES: {svg: true, svgFilters: true}}) : '';
       initMascotInteractions(mascotEl);
-    });
+    }).catch(function() { /* mascot SVG optional */ });
   }
 }
 
@@ -5406,7 +5406,7 @@ function performSearch(query) {
   if (panel) panel.innerHTML = '<div class="detail-empty">Searching\u2026</div>';
 
   fetch(SEARCH_API + '?q=' + encodeURIComponent(query.trim()) + '&limit=15')
-    .then(function(r) { return r.json(); })
+    .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(data) {
       if (data.message && (!data.results || data.results.length === 0)) {
         panel.innerHTML = '<div class="detail-empty">' + esc(data.message) + '</div>';
@@ -10424,7 +10424,7 @@ function loadAnalytics(days) {
   }
   el.innerHTML = '<div style="color:var(--text3);padding:20px 0;text-align:center">Loading analytics...</div>';
   fetch('/api/analytics?days=' + days)
-    .then(function(r) { return r.json(); })
+    .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(data) {
       if (data.error) {
         el.innerHTML = '<div style="color:var(--red);padding:20px 0;text-align:center">' + esc(data.error) + '</div>';

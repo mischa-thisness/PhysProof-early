@@ -129,17 +129,37 @@ Never overwrite hand-crafted SVG files. Check if manually created before writing
 
 Each session builds on prior sessions. The learning loop runs automatically in `make end`:
 
-1. **Backfill attempt history** (`backfill-sorry-from-journals.py`) — extracts attempt data from 186+ session journals into `.sorry-db`
+1. **Backfill attempt history** (`backfill-sorry-from-journals.py`) — extracts attempt data from 188+ session journals into `.sorry-db`
 2. **Reclassify unblocked** (`reclassify-unblocked.py`) — auto-promotes sorrys from blocked→ready when blockers are proved
 3. **Extract session errors** (`extract-session-errors.py`) — mines build errors and journal blockers into sorry metadata
-4. **Rebuild strategy index** (`strategy-index.py`) — cross-session index of proof strategies (1,150+ patterns, successes, failures)
+4. **Rebuild strategy index** (`strategy-index.py`) — cross-session index of proof strategies with effectiveness scoring (win rates, RECOMMENDED/AVOID verdicts)
+5. **Auto-calibrate difficulty** (`calibrate-difficulty.py --auto`) — adjusts difficulty ratings from observable signals (failed attempts, cross-session patterns)
+6. **Auto-emit thinking events** (`auto-emit-thinking.py --session-end`) — generates pivot/stuck/calibration events from session behavior
+7. **Emission analytics** (`emission-analytics.py`) — tracks proved-per-session trends, stuck-to-proved conversion, signal-to-noise ratio
 
 Query tools:
 - `make knowledge` — per-target knowledge bundles (dead ends, related patterns, Mathlib lemmas)
+- `make knowledge-query ARGS="--target NAME"` — unified query across all 6 data stores (sorry-db, strategy index, contagion, activity log, knowledge bundles + cross-store insights)
 - `make query-history ARGS="--target NAME"` — query activity log + attempt history
-- `make strategies` — strategy index summary
+- `make strategies` — strategy index summary (now with effectiveness scores)
 - `make reclassify` — show/apply blocker reclassification
 - `python3 scripts/query-history.py --deadends` — sorrys with 2+ failed attempts (avoid these strategies)
+
+## Intelligence Layer
+
+Automated quality monitoring runs at session boundaries. Summaries appear in the briefing.
+
+- `make compliance` — emission quality report (manual activity events, thinking events, SVGs vs protocol targets of 15/3/1)
+- `make freshness` — staleness check for strategy index, contagion DB, daemons, activity log (REPAIR=1 to auto-fix)
+- `make analytics` — emission trend analysis (proved/session, stuck-to-proved conversion, anomaly detection)
+- `make journal-quality` — score journal quality 0-100 across 7 dimensions (ALL=1 for all journals)
+- `make retro` — retrospective learning loop (target prediction accuracy, difficulty calibration accuracy, trend tracking)
+- `make auto-calibrate` — auto-correct difficulty ratings from attempt signals
+
+**Lifecycle integration:**
+- `make session`: Step 0 runs freshness watchdog with auto-repair; briefing includes intelligence summary
+- `make end`: Phase A learning loop includes auto-calibration + auto-emit thinking + analytics; Phase B scores journal quality + records emission compliance; Phase E runs retrospective
+- `make loop-start`/`loop-end`: inherits all above via start-session.sh and end-session.sh
 
 ## Autonomous Proof Loop
 
@@ -200,4 +220,4 @@ Build completed successfully.
 
 ### Next Priority
 1. **Prove `bitmap_nonzero_tail_eq_canonical`** — assembly proof connecting proved infrastructure. Two approaches: (a) write `scanBody_general` that works for arbitrary cell 0-7 backgrounds (~50 lines, by tracing 5-instruction execution), or (b) use `allPositions_single1_verified` + algebraic argument that any nonzero tail reduces to a single-1 tail.
-2. **Explore other hard sorrys** — all remaining 104 sorrys are hard/very-hard/blocked. Consider the `integralBounded` Measurable f refactor (108 c
+2. **Explore other hard sorrys** — all remaining 104 sorrys are hard/very-hard/blocked. Consider the `integralBounded` contagion chain (poisons 20+ downstream declarations) and near-sorry-free files (HarmonicOscillator 16/18, GrandUnification 2/4, ScalarField 8/10).

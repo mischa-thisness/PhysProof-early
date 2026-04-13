@@ -6,7 +6,7 @@ PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-c
 
 Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven.
 
-**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Reference Docs](docs/)** | **[The First 100 Proofs](FUN-100-DONE.md)** | **[Proofs 101-200](CRAZY-200-DONE.md)** | **[Proofs 201-302](CURIOUS-300-DONE.md)** | **[Proofs 303-400](DEEP-400-DONE.md)**
+**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Reference Docs](docs/)** | **[Strategy](docs/STRATEGY.md)** | **[Architecture](docs/ARCHITECTURE.md)**
 
 ---
 
@@ -131,13 +131,13 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Lines of Lean | 105289 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 104 (precisely typed) |
-| Proven (sorry -> done) | 531 |
+| Proven (sorry -> done) | 579 |
 | Declarations | 3202 (+5557 auto-generated) |
-| Dashboard nodes | 148 (across 10 phases) |
+| Dashboard nodes | 173 (across 10 phases) |
 | Development sessions | 189 |
 | Integrity checks | 21 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8319 jobs) |
-| Lean / Mathlib | 4.29.0-rc6 |
+| Lean / Mathlib | 4.30.0-rc1 |
 
 ## Conceptual architecture
 

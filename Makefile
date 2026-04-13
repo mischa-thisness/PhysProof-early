@@ -224,7 +224,10 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint nolint-audit
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint nolint-audit
+
+integrity:
+	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
 	@echo ""
 	@echo "Full integrity suite complete (21 standalone checks + axiom trace in session)."
 
