@@ -172,6 +172,24 @@ For unattended proving sessions that maximize the 5-hour token budget:
 
 The loop auto-generates journals (`generate-auto-journal.py`), uses warm-start to skip redundant integrity checks (~10s vs ~90s), and emits 40-50 dashboard events per iteration. See `.session-loop-protocol.md` for the full autonomous protocol.
 
+## Innovation Tooling (Session 192)
+
+Seven new analysis tools, two new Lean modules, seven new Makefile targets:
+
+| Command | Script | Purpose |
+|---------|--------|---------|
+| `make triage` | `triage-statements.py` | 6-dimension sorry triage (vacuity, circularity, contagion, fatigue, false patterns, types) |
+| `make sketches` | `extract-sketches.py` | Proof sketch progress tracking (implicit partial proofs) |
+| `make priority` | `contagion-priority.py` | Contagion-aware target ranking (frontier boost, poison penalty, sketch bonus) |
+| `make obligations TARGET=X` | `proof-obligations.py` | Unified obligation extraction across 6 data stores |
+| `make axiom-debt` | `axiom-debt.py` | Track Mathlib debt axioms (principled, not sorry'd) |
+| `make prove TARGET=X` | `parallel-prove.sh` | Multi-strategy parallel proof search (3 agents, first-wins) |
+| `make watch F=Module` | `watch-build.sh` | File watcher + incremental build + heartbeat monitoring |
+
+**Lean modules:**
+- `PhysProof/Axioms/MathLibDebt.lean` — Principled axiom declarations for Mathlib gaps (SymmetricPower IPS)
+- `PhysProof/Bridge/QuantumInfoBridge.lean` — Cross-project exchange (PVM-POVM bridge, info mass gap, 0 sorry)
+
 ## Reference Documents
 
 Detailed reference material in `docs/`. Read on demand:

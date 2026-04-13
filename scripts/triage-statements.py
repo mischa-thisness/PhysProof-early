@@ -157,6 +157,14 @@ def check_attempt_fatigue(sorry_entry):
 
 def check_false_patterns(context):
     """Check against known false patterns from session history."""
+    # Check for explicit @audit false-statement annotations
+    if re.search(r'@audit.*false-statement|FALSE STATEMENT|DO NOT ATTEMPT', context, re.IGNORECASE):
+        return ("LIKELY_FALSE", "Explicitly tagged as false statement (see @audit annotation)")
+
+    # Check for documented counterexamples
+    if re.search(r'[Cc]ounterexample:', context):
+        return ("LIKELY_FALSE", "Has documented counterexample in comments")
+
     for pattern, verdict, reason in FALSE_PATTERNS:
         if re.search(pattern, context):
             return (verdict, reason)

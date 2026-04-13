@@ -179,6 +179,12 @@ PhysProof/
 │   │       └── Renormalization/
 │   │           └── EpsteinGlaser.lean          # Causal perturbation theory
 │   │
+│   ├── Axioms/
+│   │   └── MathLibDebt.lean                    # Principled axiom layer for Mathlib gaps
+│   │
+│   ├── Bridge/
+│   │   └── QuantumInfoBridge.lean              # Cross-project exchange (PVM↔POVM, info mass gap)
+│   │
 │   └── Targets/
 │       ├── YangMillsMassGap.lean                # THE THEOREM STATEMENT
 │       ├── MassGapFromLattice.lean              # Lattice strategy

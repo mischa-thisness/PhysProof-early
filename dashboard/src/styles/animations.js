@@ -69,6 +69,29 @@ export const ANIMATION_CSS = `
 }
 .critical-pulse-edge { animation: criticalGlow 3s ease-in-out infinite; }
 
+/* Cascade ripple: green glow expanding from proved node */
+@keyframes cascadeRipple {
+  0% { stroke-width: 3; opacity: 1; }
+  40% { stroke-width: 6; opacity: 0.8; }
+  100% { stroke-width: 10; opacity: 0; }
+}
+/* Cascade echo: amber pulse on downstream dependents */
+@keyframes cascadeEcho {
+  0% { stroke-width: 2; opacity: 0.7; }
+  30% { stroke-width: 4; opacity: 0.5; }
+  100% { stroke-width: 1; opacity: 0; }
+}
+
+/* Narrative banner subtle pulse when live */
+@keyframes narrativePulse {
+  0%, 100% { border-left-color: var(--amber); }
+  50% { border-left-color: var(--green); }
+}
+
+/* Gallery thumb hover */
+.svg-gallery-thumb { transition: transform 150ms ease, opacity 150ms ease; }
+.svg-gallery-thumb:hover { transform: scale(1.08); opacity: 1 !important; }
+
 /* "It from Bit" tooltip (same pattern as logo tooltip) */
 .itfrombit-tooltip {
   display: none; position: fixed; z-index: 1000;

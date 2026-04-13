@@ -245,4 +245,95 @@ export const COMPONENT_CSS = `
   outline-offset: 2px;
   border-radius: 50%;
 }
+
+/* === Narrative Banner === */
+.narrative-banner {
+  padding: 8px 16px;
+  border-left: 3px solid var(--amber);
+  background: color-mix(in srgb, var(--amber) 4%, var(--bg1));
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.5;
+  font-style: italic;
+  border-bottom: 1px solid var(--border);
+}
+.narrative-banner.live { animation: narrativePulse 6s ease-in-out infinite; }
+.narrative-banner .narrative-text { flex: 1; }
+
+/* === SVG Gallery Strip === */
+.svg-gallery {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px 6px;
+  overflow: hidden;
+}
+.svg-gallery-label {
+  font-size: 8px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.svg-gallery-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  padding-bottom: 4px;
+}
+.svg-gallery-thumb {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 48px;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.7;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+}
+.svg-gallery-thumb svg { max-height: 48px; }
+
+/* === Intelligence Links (burndown, calibration, strategy) === */
+.intel-links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0 2px;
+}
+.intel-link {
+  font-size: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  color: var(--text2);
+  cursor: pointer;
+  background: none;
+  font-family: inherit;
+  transition: border-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+.intel-link:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+/* === Self-Referential Footer === */
+.self-ref-footer {
+  font-size: 8px;
+  color: var(--text3);
+  opacity: 0.5;
+  text-align: center;
+  padding: 4px 12px;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+.self-ref-footer:hover { opacity: 0.8; }
+
+@media (max-width: 599px) {
+  .svg-gallery { padding: 6px 12px 4px; }
+  .svg-gallery-thumb { width: 80px; height: 32px; }
+  .narrative-banner { font-size: 10px; padding: 6px 12px; }
+  .intel-links { flex-wrap: wrap; }
+}
 `;

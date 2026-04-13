@@ -154,6 +154,30 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="burndown-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:720px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('burndown-modal')">&times;</button>
+    <div style="color:var(--amber);font-size:14px;font-weight:600;margin-bottom:8px">Sorry Burndown</div>
+    <div class="modal-body" id="burndown-modal-body">Loading...</div>
+  </div>
+</div>
+
+<div id="calibration-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:560px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('calibration-modal')">&times;</button>
+    <div style="color:var(--purple);font-size:14px;font-weight:600;margin-bottom:8px">Prediction Calibration</div>
+    <div class="modal-body" id="calibration-modal-body">Loading...</div>
+  </div>
+</div>
+
+<div id="strategy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:640px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('strategy-modal')">&times;</button>
+    <div style="color:var(--green);font-size:14px;font-weight:600;margin-bottom:8px">Strategy Effectiveness</div>
+    <div class="modal-body" id="strategy-modal-body">Loading...</div>
+  </div>
+</div>
+
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close" aria-label="Close">&times;</button><div id="alffa-video-content"></div></div>
 <div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close" aria-label="Close">&times;</button><div id="wheeler-video-content"></div></div>
 
@@ -2250,6 +2274,22 @@ function renderStats() {
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;darwinism&quot;)" title="Quantum Darwinism: classical vs quantum nodes"><div class="pp-stat-value" style="color:var(--green)">' + dw.classical_count + '/' + (dw.classical_count + dw.decoherent_count + dw.quantum_count) + '</div><div class="pp-stat-label">classical</div></div>';
   }
   extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
+
+  // 3b. Burndown sparkline + intelligence links
+  var burndownSpark = renderBurndownSpark(100, 16);
+  if (burndownSpark) {
+    extraHtml += sep;
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="renderBurndownModal()" title="Sorry burndown over time (click for full chart)" style="min-width:110px">'
+      + '<div class="pp-stat-label" style="color:var(--amber)">burndown</div>'
+      + burndownSpark
+      + '</div>';
+  }
+  extraHtml += sep;
+  extraHtml += '<div class="intel-links">'
+    + '<button class="intel-link" onclick="renderBurndownModal()" title="Sorry burndown timeline">\u2193 burndown</button>'
+    + '<button class="intel-link" onclick="renderCalibrationModal()" title="Difficulty prediction accuracy">\u25CE calibration</button>'
+    + '<button class="intel-link" onclick="renderStrategyModal()" title="Proof strategy win rates">\u2694 strategies</button>'
+    + '</div>';
 
   // 4. Last activity + build status + birds
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
@@ -6960,6 +7000,380 @@ function renderInverterWidget() {
     + '</div>';
 }
 
+// ===// Innovation Layer: Burndown, Calibration, Strategy, Narrative, Gallery, Cascade
+
+function deriveBurndownHistory() {
+  if (appData && appData.history && appData.history.length > 2) return appData.history;
+  var sessions = (appData && appData.sessions) || [];
+  var db = (appData && appData.state && appData.state.sorry_db) || {};
+  var currentOpen = (db.stats || {}).total || 0;
+  var currentDone = (db.stats || {}).done || 0;
+  if (sessions.length < 2) return [];
+  var points = [];
+  var runOpen = currentOpen, runDone = currentDone;
+  var revSess = sessions.slice().sort(function(a, b) {
+    return parseInt(b.id || b.session_id || 0) - parseInt(a.id || a.session_id || 0);
+  });
+  points.push({ session: parseInt(revSess[0].id || revSess[0].session_id || 0), open: runOpen, done: runDone });
+  for (var i = 0; i < revSess.length; i++) {
+    var proved = parseInt(revSess[i].proved || 0);
+    if (proved > 0) {
+      runOpen += proved;
+      runDone = Math.max(0, runDone - proved);
+    }
+    var sid = parseInt(revSess[i].id || revSess[i].session_id || 0);
+    points.unshift({ session: sid, open: runOpen, done: runDone });
+  }
+  return points;
+}
+
+function renderBurndownSpark(w, h) {
+  var hist = deriveBurndownHistory();
+  if (hist.length < 3) return '';
+  var openCounts = hist.map(function(p) { return p.open; });
+  var doneCounts = hist.map(function(p) { return p.done; });
+  var max = Math.max.apply(null, openCounts.concat(doneCounts)) || 1;
+  function polyline(values, color) {
+    var pts = values.map(function(v, i) {
+      var x = (i / (values.length - 1)) * w;
+      var y = h - (v / max) * (h - 2) - 1;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    return '<polyline fill="none" stroke="' + color + '" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="' + pts + '"/>';
+  }
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" height="' + h + '" style="vertical-align:middle;display:inline-block;width:100%">'
+    + polyline(doneCounts, 'var(--green)')
+    + polyline(openCounts, 'var(--amber)')
+    + '</svg>';
+}
+
+function renderBurndownModal() {
+  var hist = deriveBurndownHistory();
+  if (hist.length < 3) return;
+  var W = 640, H = 320, padT = 20, padR = 20, padB = 40, padL = 50;
+  var pw = W - padL - padR, ph = H - padT - padB;
+  var allVals = [];
+  hist.forEach(function(p) { allVals.push(p.open + p.done, p.open, p.done); });
+  var maxY = Math.max.apply(null, allVals) || 1;
+  var n = hist.length;
+  function sx(i) { return padL + (i / (n - 1)) * pw; }
+  function sy(v) { return padT + ph - (v / maxY) * ph; }
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:monospace">';
+  for (var g = 0; g <= 4; g++) {
+    var gy = padT + (g / 4) * ph;
+    var gv = Math.round(maxY * (1 - g / 4));
+    svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="var(--border)" stroke-width="0.5"/>';
+    svg += '<text x="' + (padL - 6) + '" y="' + (gy + 3) + '" text-anchor="end" fill="var(--text3)" font-size="9">' + gv + '</text>';
+  }
+  var xStep = Math.max(1, Math.floor(n / 10));
+  for (var xi = 0; xi < n; xi += xStep) {
+    svg += '<text x="' + sx(xi) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--text3)" font-size="8">#' + hist[xi].session + '</text>';
+  }
+  // Stacked area: done (green) below, open (amber) above
+  var doneArea = 'M' + sx(0) + ',' + sy(0);
+  for (var i = 0; i < n; i++) doneArea += ' L' + sx(i) + ',' + sy(hist[i].done);
+  doneArea += ' L' + sx(n - 1) + ',' + sy(0) + ' Z';
+  svg += '<path d="' + doneArea + '" fill="var(--green)" opacity="0.15"/>';
+  var openArea = 'M' + sx(0) + ',' + sy(hist[0].done);
+  for (var i = 0; i < n; i++) openArea += ' L' + sx(i) + ',' + sy(hist[i].done + hist[i].open);
+  for (var i = n - 1; i >= 0; i--) openArea += ' L' + sx(i) + ',' + sy(hist[i].done);
+  openArea += ' Z';
+  svg += '<path d="' + openArea + '" fill="var(--amber)" opacity="0.12"/>';
+  var doneLine = '', openLine = '';
+  for (var i = 0; i < n; i++) {
+    doneLine += (i === 0 ? 'M' : ' L') + sx(i) + ',' + sy(hist[i].done);
+    openLine += (i === 0 ? 'M' : ' L') + sx(i) + ',' + sy(hist[i].open);
+  }
+  svg += '<path d="' + doneLine + '" fill="none" stroke="var(--green)" stroke-width="2"/>';
+  svg += '<path d="' + openLine + '" fill="none" stroke="var(--amber)" stroke-width="2"/>';
+  // Milestone markers
+  [100, 200, 300, 400, 500].forEach(function(m) {
+    for (var i = 0; i < n; i++) {
+      if (hist[i].done >= m && (i === 0 || hist[i - 1].done < m)) {
+        svg += '<circle cx="' + sx(i) + '" cy="' + sy(hist[i].done) + '" r="4" fill="var(--green)" stroke="var(--bg1)" stroke-width="1.5"/>';
+        svg += '<text x="' + sx(i) + '" y="' + (sy(hist[i].done) - 8) + '" text-anchor="middle" fill="var(--green)" font-size="8" font-weight="600">' + m + '</text>';
+        break;
+      }
+    }
+  });
+  svg += '<text x="' + (W / 2) + '" y="' + (H - 1) + '" text-anchor="middle" fill="var(--text3)" font-size="9">Session</text>';
+  svg += '<text x="14" y="' + (H / 2) + '" text-anchor="middle" fill="var(--text3)" font-size="9" transform="rotate(-90,14,' + (H / 2) + ')">Sorrys</text>';
+  svg += '<rect x="' + (W - 130) + '" y="6" width="10" height="3" fill="var(--green)"/>';
+  svg += '<text x="' + (W - 116) + '" y="10" fill="var(--green)" font-size="8">proved</text>';
+  svg += '<rect x="' + (W - 130) + '" y="16" width="10" height="3" fill="var(--amber)"/>';
+  svg += '<text x="' + (W - 116) + '" y="20" fill="var(--amber)" font-size="8">remaining</text>';
+  svg += '</svg>';
+  var el = document.getElementById('burndown-modal-body');
+  if (el) el.innerHTML = svg;
+  openModal('burndown-modal');
+}
+
+function renderCalibrationModal() {
+  var sdb = (appData && appData.state && appData.state.sorry_db) || {};
+  var sorrys = sdb.sorrys || [];
+  var DIFF_MAP = { TRIVIAL: 1, EASY: 2, MEDIUM: 3, HARD: 4, RESEARCH: 5 };
+  var DIFF_LABELS = ['', 'TRIVIAL', 'EASY', 'MEDIUM', 'HARD', 'RESEARCH'];
+  var points = [];
+  sorrys.forEach(function(s) {
+    if (s.status !== 'done' || !s.difficulty) return;
+    var predicted = DIFF_MAP[s.difficulty] || 3;
+    var attempts = (s.attempts || []).length || 1;
+    var actual = Math.min(5, Math.max(1, Math.ceil(attempts / 2)));
+    points.push({ name: s.name || '?', predicted: predicted, actual: actual, attempts: attempts });
+  });
+  if (points.length < 3) return;
+  var W = 480, H = 480, pad = 60;
+  var pw = W - pad * 2, ph = H - pad * 2;
+  function sx(v) { return pad + ((v - 0.5) / 5) * pw; }
+  function sy(v) { return pad + ph - ((v - 0.5) / 5) * ph; }
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:480px;height:auto;font-family:monospace">';
+  svg += '<line x1="' + sx(0.5) + '" y1="' + sy(0.5) + '" x2="' + sx(5.5) + '" y2="' + sy(5.5) + '" stroke="var(--text3)" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>';
+  svg += '<text x="' + sx(4.2) + '" y="' + (sy(4.5) - 8) + '" fill="var(--text3)" font-size="8" opacity="0.5">perfect calibration</text>';
+  for (var g = 1; g <= 5; g++) {
+    svg += '<line x1="' + sx(g) + '" y1="' + sy(0.5) + '" x2="' + sx(g) + '" y2="' + sy(5.5) + '" stroke="var(--border)" stroke-width="0.5"/>';
+    svg += '<line x1="' + sx(0.5) + '" y1="' + sy(g) + '" x2="' + sx(5.5) + '" y2="' + sy(g) + '" stroke="var(--border)" stroke-width="0.5"/>';
+    svg += '<text x="' + sx(g) + '" y="' + (H - pad + 16) + '" text-anchor="middle" fill="var(--text3)" font-size="8">' + DIFF_LABELS[g] + '</text>';
+    svg += '<text x="' + (pad - 8) + '" y="' + (sy(g) + 3) + '" text-anchor="end" fill="var(--text3)" font-size="8">' + DIFF_LABELS[g] + '</text>';
+  }
+  var grid = {};
+  points.forEach(function(p) {
+    var key = p.predicted + ',' + p.actual;
+    grid[key] = (grid[key] || 0) + 1;
+  });
+  Object.keys(grid).forEach(function(key) {
+    var parts = key.split(',');
+    var px = parseInt(parts[0]), py = parseInt(parts[1]);
+    var count = grid[key];
+    var r = Math.min(20, 4 + count * 1.5);
+    var onDiag = px === py;
+    var color = onDiag ? 'var(--green)' : Math.abs(px - py) === 1 ? 'var(--amber)' : 'var(--red)';
+    svg += '<circle cx="' + sx(px) + '" cy="' + sy(py) + '" r="' + r + '" fill="' + color + '" opacity="0.35" stroke="' + color + '" stroke-width="1"/>';
+    if (count > 1) svg += '<text x="' + sx(px) + '" y="' + (sy(py) + 3) + '" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="600">' + count + '</text>';
+  });
+  svg += '<text x="' + (W / 2) + '" y="' + (H - 10) + '" text-anchor="middle" fill="var(--text2)" font-size="10">Predicted difficulty</text>';
+  svg += '<text x="14" y="' + (H / 2) + '" text-anchor="middle" fill="var(--text2)" font-size="10" transform="rotate(-90,14,' + (H / 2) + ')">Actual difficulty (from attempts)</text>';
+  var onDiagN = 0, offBy1 = 0, offBy2Plus = 0;
+  points.forEach(function(p) {
+    var diff = Math.abs(p.predicted - p.actual);
+    if (diff === 0) onDiagN++;
+    else if (diff === 1) offBy1++;
+    else offBy2Plus++;
+  });
+  var accuracy = Math.round(onDiagN / points.length * 100);
+  svg += '<text x="' + pad + '" y="18" fill="var(--text2)" font-size="10">'
+    + '<tspan fill="var(--green)">' + accuracy + '% exact</tspan>'
+    + ' \\u00b7 <tspan fill="var(--amber)">' + Math.round(offBy1 / points.length * 100) + '% off-by-1</tspan>'
+    + ' \\u00b7 <tspan fill="var(--red)">' + Math.round(offBy2Plus / points.length * 100) + '% off-by-2+</tspan>'
+    + ' \\u00b7 ' + points.length + ' calibrated</text>';
+  svg += '</svg>';
+  var el = document.getElementById('calibration-modal-body');
+  if (el) el.innerHTML = svg;
+  openModal('calibration-modal');
+}
+
+function renderStrategyModal() {
+  var sdb = (appData && appData.state && appData.state.sorry_db) || {};
+  var sorrys = sdb.sorrys || [];
+  var strategies = {};
+  sorrys.forEach(function(s) {
+    (s.attempts || []).forEach(function(a) {
+      if (!a.strategy) return;
+      var key = a.strategy.substring(0, 40);
+      if (!strategies[key]) strategies[key] = { wins: 0, losses: 0 };
+      if (a.result === 'success' || a.result === 'proved') strategies[key].wins++;
+      else strategies[key].losses++;
+    });
+  });
+  var sorted = Object.keys(strategies).map(function(k) {
+    var s = strategies[k];
+    s.name = k; s.total = s.wins + s.losses;
+    s.rate = s.total > 0 ? s.wins / s.total : 0;
+    return s;
+  }).filter(function(s) { return s.total >= 2; })
+    .sort(function(a, b) { return b.rate - a.rate || b.total - a.total; });
+  if (sorted.length < 2) return;
+  var maxTotal = Math.max.apply(null, sorted.map(function(s) { return s.total; }));
+  var barH = 18, gap = 4, W = 560;
+  var H = (barH + gap) * sorted.length + 40;
+  var labelW = 180, barW = W - labelW - 80;
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:monospace">';
+  svg += '<text x="' + (W / 2) + '" y="14" text-anchor="middle" fill="var(--text2)" font-size="11" font-weight="600">Strategy Effectiveness (' + sorted.length + ' strategies, 2+ uses)</text>';
+  sorted.forEach(function(s, i) {
+    var y = 28 + i * (barH + gap);
+    var bw = (s.total / maxTotal) * barW;
+    var ww = s.rate * bw;
+    var verdict = s.rate >= 0.6 ? 'RECOMMENDED' : s.rate <= 0.2 ? 'AVOID' : '';
+    var verdictColor = s.rate >= 0.6 ? 'var(--green)' : 'var(--red)';
+    svg += '<text x="' + (labelW - 4) + '" y="' + (y + 13) + '" text-anchor="end" fill="var(--text2)" font-size="9">' + esc(s.name) + '</text>';
+    svg += '<rect x="' + labelW + '" y="' + y + '" width="' + bw + '" height="' + barH + '" rx="2" fill="var(--text3)" opacity="0.15"/>';
+    if (ww > 0) svg += '<rect x="' + labelW + '" y="' + y + '" width="' + ww + '" height="' + barH + '" rx="2" fill="var(--green)" opacity="0.5"/>';
+    svg += '<text x="' + (labelW + bw + 4) + '" y="' + (y + 13) + '" fill="var(--text2)" font-size="9">' + Math.round(s.rate * 100) + '% (' + s.wins + '/' + s.total + ')</text>';
+    if (verdict) svg += '<text x="' + (W - 4) + '" y="' + (y + 13) + '" text-anchor="end" fill="' + verdictColor + '" font-size="7" font-weight="600">' + verdict + '</text>';
+  });
+  svg += '</svg>';
+  var el = document.getElementById('strategy-modal-body');
+  if (el) el.innerHTML = svg;
+  openModal('strategy-modal');
+}
+
+function generateNarrative() {
+  var events = appData && appData.events || [];
+  var db = (appData && appData.state && appData.state.sorry_db) || {};
+  var open = (db.stats || {}).total || 0;
+  var done = (db.stats || {}).done || 0;
+  var pct = (done + open) > 0 ? Math.round(done / (done + open) * 100) : 0;
+  if (!events.length) return 'Awaiting first proof session. The mountain stands unclimbed.';
+  var latest = events[events.length - 1];
+  var age = Date.now() - new Date(latest.timestamp || latest.received_at || 0).getTime();
+  if (age > 300000) {
+    var phrases = [
+      'Resting. ' + open + ' sorrys remain. The mountain is ' + pct + '% climbed.',
+      done + ' proofs stand. ' + open + ' questions remain open.',
+      'Between sessions. ' + pct + '% of the path from BF to Yang-Mills is proved.',
+      'Quiet now. ' + open + ' open sorrys wait across ' + (NODES.length || '~150') + ' modules.'
+    ];
+    return phrases[Math.floor(Date.now() / 60000) % phrases.length];
+  }
+  var sessionEvents = [];
+  for (var i = events.length - 1; i >= 0; i--) {
+    if (events[i].type === 'session_end') break;
+    sessionEvents.unshift(events[i]);
+  }
+  var proved = sessionEvents.filter(function(e) { return e.type === 'proved'; });
+  var pivots = sessionEvents.filter(function(e) { return e.type === 'pivot'; });
+  var stucks = sessionEvents.filter(function(e) { return e.type === 'stuck'; });
+  var strategies = sessionEvents.filter(function(e) { return e.type === 'strategy'; });
+  var wrongs = sessionEvents.filter(function(e) { return e.type === 'wrong'; });
+  if (proved.length > 0) {
+    var last = proved[proved.length - 1];
+    var target = esc(last.target || 'a sorry');
+    return proved.length + ' proof' + (proved.length > 1 ? 's' : '') + ' this session. Latest: ' + target + (pivots.length > 0 ? '. ' + pivots.length + ' pivot' + (pivots.length > 1 ? 's' : '') + ' along the way.' : '.');
+  }
+  if (wrongs.length > 0) {
+    var last = wrongs[wrongs.length - 1];
+    return 'Found an error: ' + esc((last.message || last.target || '').substring(0, 80)) + '. Learning.';
+  }
+  if (stucks.length > 0) {
+    var last = stucks[stucks.length - 1];
+    return 'Stuck on ' + esc(last.target || 'a target') + '. ' + strategies.length + ' strategies explored so far.';
+  }
+  if (pivots.length > 0) {
+    var last = pivots[pivots.length - 1];
+    return 'Pivoting: ' + esc((last.message || last.target || '').substring(0, 80));
+  }
+  if (strategies.length > 0) {
+    var last = strategies[strategies.length - 1];
+    return 'Investigating ' + esc(last.target || '...') + '. Strategy: ' + esc((last.message || '').substring(0, 60));
+  }
+  return 'Session active. Watching the proof space...';
+}
+
+function renderSvgGallery(sessions) {
+  var svgSessions = (sessions || []).filter(function(s) { return s.svg; });
+  if (svgSessions.length < 2) return '';
+  var recent = svgSessions.slice(-24).reverse();
+  return '<div class="svg-gallery">'
+    + '<div class="svg-gallery-label">Session art</div>'
+    + '<div class="svg-gallery-strip">'
+    + recent.map(function(s) {
+        var sid = s.id || s.session_id || '?';
+        return '<div class="svg-gallery-thumb" onclick="scrollToJournal(' + "'" + esc(String(sid)) + "'" + ')" title="Session ' + esc(String(sid)) + '">'
+          + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ')
+          + '</div>';
+      }).join('')
+    + '</div></div>';
+}
+
+function scrollToJournal(sid) {
+  var entry = document.getElementById('je-' + sid);
+  if (!entry) return;
+  if (!entry.classList.contains('open')) {
+    entry.classList.add('open');
+    var lazyDiv = entry.querySelector('[data-lazy="' + sid + '"]');
+    if (lazyDiv) {
+      var session = (appData && appData.sessions || []).find(function(s) { return String(s.id || s.session_id) === String(sid); });
+      if (session && session.markdown) {
+        lazyDiv.innerHTML = (session.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + session.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>' : '')
+          + renderMd(session.markdown);
+      }
+    }
+  }
+  entry.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function triggerCascadeRipple(targetName) {
+  if (currentView !== 'graph') return;
+  var node = null;
+  NODES.forEach(function(n) {
+    if (n.id === targetName) { node = n; return; }
+    var clean = targetName.replace(/_/g, '').toLowerCase();
+    var nClean = (n.id || '').replace(/_/g, '').toLowerCase();
+    if (nClean.indexOf(clean) >= 0 || clean.indexOf(nClean) >= 0) node = n;
+  });
+  if (!node) return;
+  var el = document.querySelector('g[data-id="' + node.id + '"]');
+  if (!el) return;
+  var rect = el.querySelector('rect');
+  if (!rect) return;
+  var glow = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  glow.setAttribute('x', parseFloat(rect.getAttribute('x')) - 4);
+  glow.setAttribute('y', parseFloat(rect.getAttribute('y')) - 4);
+  glow.setAttribute('width', parseFloat(rect.getAttribute('width')) + 8);
+  glow.setAttribute('height', parseFloat(rect.getAttribute('height')) + 8);
+  glow.setAttribute('rx', '8');
+  glow.setAttribute('fill', 'none');
+  glow.setAttribute('stroke', 'var(--green)');
+  glow.setAttribute('stroke-width', '3');
+  glow.style.animation = 'cascadeRipple 2s ease-out forwards';
+  el.appendChild(glow);
+  setTimeout(function() { if (glow.parentNode) glow.remove(); }, 2500);
+  var downstream = [];
+  EDGES.forEach(function(e) { if (e.from === node.id) downstream.push(e.to); });
+  downstream.forEach(function(bid, idx) {
+    setTimeout(function() {
+      var bel = document.querySelector('g[data-id="' + bid + '"]');
+      if (!bel) return;
+      var br = bel.querySelector('rect');
+      if (!br) return;
+      var bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bg.setAttribute('x', parseFloat(br.getAttribute('x')) - 3);
+      bg.setAttribute('y', parseFloat(br.getAttribute('y')) - 3);
+      bg.setAttribute('width', parseFloat(br.getAttribute('width')) + 6);
+      bg.setAttribute('height', parseFloat(br.getAttribute('height')) + 6);
+      bg.setAttribute('rx', '7');
+      bg.setAttribute('fill', 'none');
+      bg.setAttribute('stroke', 'var(--amber)');
+      bg.setAttribute('stroke-width', '2');
+      bg.style.animation = 'cascadeEcho 1.5s ease-out forwards';
+      bel.appendChild(bg);
+      setTimeout(function() { if (bg.parentNode) bg.remove(); }, 2000);
+    }, 350 * (idx + 1));
+  });
+}
+
+function updateRelativeTimes() {
+  document.querySelectorAll('.event-time[title]').forEach(function(el) {
+    var ts = el.getAttribute('title');
+    if (ts) el.textContent = relTime(ts);
+  });
+}
+
+function renderSelfRefFooter() {
+  var db = (appData && appData.state && appData.state.sorry_db) || {};
+  var events = appData && appData.events || [];
+  var sessions = appData && appData.sessions || [];
+  var done = (db.stats || {}).done || 0;
+  var open = (db.stats || {}).total || 0;
+  return '<div class="self-ref-footer">'
+    + 'This page renders ' + (NODES.length || 0) + ' nodes, '
+    + events.length + ' events, '
+    + sessions.length + ' journals \\u00b7 '
+    + done + ' proofs verified by the Lean 4 kernel \\u00b7 '
+    + 'Every render is a physical computation bounded by Landauer principle \\u00b7 '
+    + 'The proof is the territory'
+    + '</div>';
+}
+
 function renderLiveView() {
   if (!appData) return;
   var state = appData.state;
@@ -6973,6 +7387,13 @@ function renderLiveView() {
   var content = document.getElementById('content');
   var html = '<div class="live-container">';
 
+  // Narrative banner — the dashboard narrates itself
+  var narrativeText = generateNarrative();
+  var isLiveSession = events.length > 0 && (Date.now() - new Date((events[events.length - 1].timestamp || events[events.length - 1].received_at || 0)).getTime()) < 300000;
+  html += '<div class="narrative-banner' + (isLiveSession ? ' live' : '') + '">'
+    + '<span class="narrative-text">' + narrativeText + '</span>'
+    + '</div>';
+
   // Journal panel (left column)
   html += '<div class="main">';
 
@@ -6983,6 +7404,7 @@ function renderLiveView() {
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
 ;
+  html += renderSvgGallery(sessions);
   html += renderProjectArt(db, sessions, events);
   if (sessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
@@ -10029,6 +10451,15 @@ async function fetchData(retries) {
     if (refResp && refResp.ok) refData = await refResp.json();
     if (narrResp && narrResp.ok) narrativeData = await narrResp.json();
 
+    // Lazy-fetch history for burndown chart (once, not on every poll)
+    if (!newData.history && !(appData && appData.history)) {
+      fetch('/api/history').then(function(r) { return r.ok ? r.json() : []; }).then(function(h) {
+        if (appData && h && h.length > 0) appData.history = h;
+      }).catch(function() {});
+    } else if (appData && appData.history) {
+      newData.history = appData.history;
+    }
+
     // Determine what actually changed (ignore lastActivity — sysmetrics updates it every 5s)
     var syncChanged = !appData || !appData.lastSync || appData.lastSync !== newData.lastSync;
     // Compare latest event timestamp, not just count — events rotate out of the 200-item window
@@ -10193,6 +10624,10 @@ async function fetchData(retries) {
               badge.style.display = '';
             }
           }
+          // Trigger cascade ripple on graph for proved events
+          newOnly.forEach(function(e) {
+            if (e.type === 'proved' && e.target) triggerCascadeRipple(e.target);
+          });
           // Re-apply current filters to new elements
           var applyFn = window._applyEventFilters;
           if (applyFn) applyFn();
@@ -10617,6 +11052,17 @@ if (currentView === 'learn') {
 // Fetch data and render
 fetchData();
 loadClaudeMd();
+
+// Update self-referential footer after first data load
+var _footerTimer = setInterval(function() {
+  if (!appData) return;
+  clearInterval(_footerTimer);
+  var footerEl = document.getElementById('footer');
+  if (footerEl) footerEl.innerHTML = WHEELER_QUOTE + renderSelfRefFooter();
+}, 2000);
+
+// Auto-update relative timestamps every 30s (keeps "2 min ago" fresh)
+setInterval(updateRelativeTimes, 30000);
 
 // Periodic refresh — 5s on live view for real-time feel, 30s elsewhere
 var _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);

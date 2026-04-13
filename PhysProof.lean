@@ -219,6 +219,12 @@ import PhysProof.Targets.RiemannHypothesis
 import PhysProof.Targets.GrandUnification
 import PhysProof.Targets.ConstructiveProofChain
 
+-- Axiom Layer (Mathlib debt tracking)
+import PhysProof.Axioms.MathLibDebt
+
+-- Cross-Project Bridge
+import PhysProof.Bridge.QuantumInfoBridge
+
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
 --   vacuousDecl: catches True conclusions, exists-True bodies, True structure fields

@@ -4,7 +4,7 @@
 
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics journal-quality retro knowledge-query auto-calibrate
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor triage sketches priority obligations axiom-debt prove watch
 
 help:
 	@echo "PhysProof Commands"
@@ -72,6 +72,16 @@ help:
 	@echo "  make metrics           Start metric daemons (sysmetrics + inverter)"
 	@echo "  make paradigm-data     Extract paradigm page data from codebase"
 	@echo "  make sync-srht         Sync to SourceHut"
+	@echo ""
+	@echo "  Innovation tooling"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make triage            Automated statement triage (vacuity, contagion, fatigue)"
+	@echo "  make sketches          Proof sketch progress report (partial proofs)"
+	@echo "  make priority          Contagion-aware priority ranking"
+	@echo "  make obligations       Proof obligations (TARGET=name for single)"
+	@echo "  make axiom-debt        Track Mathlib axiom debt"
+	@echo "  make prove             Parallel prove (TARGET=name or auto)"
+	@echo "  make watch F=...       File watcher + incremental build"
 	@echo ""
 	@echo "  Housekeeping"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -407,6 +417,40 @@ endif
 
 sync-srht:
 	@bash scripts/sync-sourcehut.sh
+
+# ── Innovation tooling (session 192) ─────────────────────────
+
+triage:
+	@python3 scripts/triage-statements.py
+
+sketches:
+	@python3 scripts/extract-sketches.py --summary
+
+priority:
+	@python3 scripts/contagion-priority.py
+
+obligations:
+ifndef TARGET
+	@python3 scripts/proof-obligations.py --top 5
+else
+	@python3 scripts/proof-obligations.py $(TARGET)
+endif
+
+axiom-debt:
+	@python3 scripts/axiom-debt.py
+
+prove:
+ifndef TARGET
+	@bash scripts/parallel-prove.sh --auto --dry-run
+else
+	@bash scripts/parallel-prove.sh $(TARGET)
+endif
+
+watch:
+ifndef F
+	$(error Usage: make watch F=Analysis.UnboundedOperator.PVMIntegration)
+endif
+	@bash scripts/watch-build.sh $(F)
 
 # ── Housekeeping ─────────────────────────────────────────────
 
