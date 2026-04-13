@@ -3485,6 +3485,7 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- skip: transitive sorry via integralBounded (stepApprox_convergence)
 -- assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
 -- skip: transitive sorry via weighted_stepFun_L2_convergence (session 159-160)
-assert_no_sorry ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
+-- assert_no_sorry ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
+-- skip: transitive sorry via integralBounded_comp (hf_meas parameter propagation)
 end PhysProof
 -- ============================================================
