@@ -482,34 +482,10 @@ The simulation argument is decomposed into three layers:
 
 -- `singleStepSimulation` is defined in section 11.5 (after helper lemmas).
 
-/-- Halt simulation: when RM halts, the main loop body clears running
-and the loop exits.
-
-**Statement issue:** `rmStep rm s = none` covers two cases:
-(1) `rm.instructions[s.pc]? = some .halt` — the halt instruction clears
-cell 0 via `compileHalt`, the loop body finishes, `loop_zero` exits. This
-case is provable.
-(2) `rm.instructions[s.pc]? = none` (invalid PC) — no dispatch block
-matches, cell 0 stays 1, the BF loop runs forever. This case is FALSE.
-
-See `haltSimulation_of_halt` below for the correctly-restricted version
-that only covers case (1). -/
-@[deprecated "FALSE for invalid-PC case. Use haltSimulation_of_halt instead." (since := "2026-04-01")]
-theorem haltSimulation
-    (rm : RegisterMachine)
-    (s : RMState rm.numRegisters)
-    (hhalt : rmStep rm s = none) :
-    ∃ (nSteps : Nat) (bfFinal : BFState),
-      BFMultiStep nSteps
-        (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s)
-        ([], bfFinal) := by
-  sorry
-  -- SORRY STATUS: Halt case of RM simulation by compiled BF
-  -- DIFFICULTY: FALSE for invalid-PC case; Hard for halt-instruction case
-  -- STATEMENT BUG: False when rmStep = none due to invalid PC. The
-  --   hypothesis should be `rm.instructions[s.pc]? = some .halt`.
-  --   Use haltSimulation_of_halt instead.
-  -- REFERENCE: Standard compiler correctness
+-- REMOVED (session 193): haltSimulation was FALSE for the invalid-PC case
+-- (rmStep = none due to invalid PC, not halt instruction). The correct version
+-- haltSimulation_of_halt (restricts to `rm.instructions[s.pc]? = some .halt`)
+-- is proved and used by brainfuck_simulates_register_machine_from_zero.
 
 /-- The finalization code at the end of the loop body copies cell 4
 (next_pc) to cell 1 (pc) and returns the pointer to cell 0.
@@ -4392,38 +4368,11 @@ theorem brainfuck_simulates_register_machine_from_zero
     (BFMultiStep.step 0 _ _ _ hincStep (BFMultiStep.refl _))
     (hstateEq ▸ hLoop)
 
-/-- If a register machine halts, the compiled Brainfuck program also
-halts with an equivalent tape encoding.
-
-**Statement issue:** This theorem is FALSE as stated for arbitrary `s₀`.
-The compiled BF program always starts from `BFState.initial []`, which
-after the initial `+` encodes `rmInitialState` (pc=0, regs=0). The RM
-may halt from `s₀` but loop forever from `rmInitialState`.
-
-Counterexample: `rm = {[decBranch 0 0], 1 reg}` with
-`s₀ = (pc:0, regs:[1])` halts in 2 steps, but from `rmInitialState` =
-`(pc:0, regs:[0])` it loops forever (zero-branch jumps to target=0).
-
-The correct version is `brainfuck_simulates_register_machine_from_zero`
-above, which requires `s₀ = rmInitialState`. -/
-@[deprecated "FALSE for arbitrary s₀. \
-  Use brainfuck_simulates_register_machine_from_zero \
-  instead." (since := "2026-04-01")]
-theorem brainfuck_simulates_register_machine
-    (rm : RegisterMachine)
-    (s₀ : RMState rm.numRegisters)
-    (fuel : Nat)
-    (sₙ : RMState rm.numRegisters)
-    (hrun : rmRun rm s₀ fuel = some sₙ) :
-    ∃ (n : Nat) (bfFinal : BFState),
-      BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal) := by
-  sorry
-  -- SORRY STATUS: BF simulates any register machine (arbitrary initial state)
-  -- DIFFICULTY: IMPOSSIBLE — this theorem is FALSE for arbitrary s₀
-  -- STATEMENT BUG: See docstring above. The conclusion uses BFState.initial
-  --   but the hypothesis allows arbitrary s₀ ≠ rmInitialState.
-  -- FIX: Use brainfuck_simulates_register_machine_from_zero instead.
-  -- REFERENCE: Jones (1997), "Computability and Complexity", Ch. 3
+-- REMOVED (session 193): brainfuck_simulates_register_machine was FALSE for arbitrary s₀.
+-- The compiled BF program starts from BFState.initial (encoding rmInitialState),
+-- but the hypothesis allowed arbitrary s₀. Counterexample: rm = {[decBranch 0 0], 1 reg}
+-- with s₀ = (pc:0, regs:[1]). The correct version is
+-- brainfuck_simulates_register_machine_from_zero (proved, requires s₀ = rmInitialState).
 
 end PhysProof
 
