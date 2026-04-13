@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T11:44:38.902437",
+  "generated": "2026-04-13T14:58:18.518767",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10723,6 +10723,11 @@
       "type": "strategy",
       "context": "spectral-propagation",
       "description": "Launched agent to fix 103 mechanical errors in SpectralTheorem.lean \u2014 all are adding Measurable f arguments to integralBounded calls. Pattern: hfc.measurable for continuous, measurable_const for constants, truncFun_measurable for truncated. When complete, integralBounded contagion chain drops from 3"
+    },
+    {
+      "type": "discovery",
+      "context": "integralBounded",
+      "description": "[auto] Key lemma -- referenced by 3 other sorrys in strategies or blockers"
     }
   ],
   "effectiveness": [
@@ -14206,7 +14211,7 @@
     "journal_insights": 1198,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 17,
+    "activity_events": 18,
     "effectiveness_scored": 231
   },
   "by_module": {

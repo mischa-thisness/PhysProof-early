@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-13T12:18:12.202089",
-  "total_scored": 97,
+  "generated": "2026-04-13T14:58:18.824041",
+  "total_scored": 90,
   "frontier_count": 15,
   "targets": [
     {
@@ -26,7 +26,7 @@
     {
       "name": "ib_resolvent_left_inverse",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1549,
+      "line": 1468,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 63,
@@ -46,7 +46,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2418,
+      "line": 2337,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 53,
@@ -86,7 +86,7 @@
     {
       "name": "transferMatrix_secondEigenvalue_pos",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1155,
+      "line": 1179,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 45,
@@ -106,7 +106,7 @@
     {
       "name": "scalarMeasure_eq_of_bounded_integrals_agree",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2099,
+      "line": 2018,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 40,
@@ -186,7 +186,7 @@
     {
       "name": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2002,
+      "line": 1921,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 35,
@@ -286,7 +286,7 @@
     {
       "name": "transferMatrix_largestEigenvalue_pos",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1106,
+      "line": 1130,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 30,
@@ -306,7 +306,7 @@
     {
       "name": "norm_integralBounded_le",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2328,
+      "line": 2247,
       "kind": "theorem",
       "difficulty": "medium",
       "score": 27,
@@ -382,6 +382,26 @@
       "cascade_count": 1,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "wightman_to_haagKastler",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 607,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 20,
+      "components": {
+        "base": -5,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 10,
+        "triage_adjustment": 15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0.6,
+      "triage_verdict": "LIKELY_TRUE"
     },
     {
       "name": "Wightman_massGap_implies_OS_massGap",
@@ -486,7 +506,7 @@
     {
       "name": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 731,
+      "line": 689,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -506,7 +526,7 @@
     {
       "name": "constructSpectralPVM_inner_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 778,
+      "line": 736,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -526,7 +546,7 @@
     {
       "name": "constructSpectralPVM_domain_scalarMeasure",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 884,
+      "line": 842,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -542,26 +562,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "brainfuck_simulates_register_machine",
-      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4412,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 15,
-      "components": {
-        "base": 15,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "strongSubadditivity",
@@ -586,7 +586,7 @@
     {
       "name": "transferMatrix_eigenvalue_gap",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1207,
+      "line": 1231,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 15,
@@ -601,26 +601,6 @@
       "is_frontier": false,
       "cascade_count": 0,
       "sketch_pct": 0.75,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "haltSimulation",
-      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 498,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 13,
-      "components": {
-        "base": 13,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
     },
     {
@@ -724,26 +704,6 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "wightman_to_haagKastler",
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 607,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 10,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_TRUE"
-    },
-    {
       "name": "kernel_simulable_by_bf",
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
       "line": 362,
@@ -766,7 +726,7 @@
     {
       "name": "functionalCalculus_comp",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2641,
+      "line": 2560,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 9,
@@ -904,24 +864,24 @@
       "triage_verdict": "SUSPICIOUS"
     },
     {
-      "name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 933,
+      "name": "spectralGapMatrix_continuous",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 528,
       "kind": "theorem",
-      "difficulty": "very-hard",
+      "difficulty": "mathlib-blocker",
       "score": 6,
       "components": {
-        "base": 76,
+        "base": -4,
         "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 0,
-        "triage_adjustment": -50,
+        "poison_penalty": 0,
+        "sketch_progress": 10,
+        "triage_adjustment": 0,
         "cascade_estimate": 0
       },
       "is_frontier": false,
       "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_FALSE"
+      "sketch_pct": 0.67,
+      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "psu_simple",
@@ -1186,7 +1146,7 @@
     {
       "name": "lattice_massGap_uniform",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1326,
+      "line": 1350,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": -4,
@@ -1206,7 +1166,7 @@
     {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1379,
+      "line": 1403,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": -4,
@@ -1229,26 +1189,6 @@
       "line": 530,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": -4,
-      "components": {
-        "base": -4,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "spectralGapMatrix_continuous",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 528,
-      "kind": "theorem",
-      "difficulty": "mathlib-blocker",
       "score": -4,
       "components": {
         "base": -4,
@@ -1504,26 +1444,6 @@
       "triage_verdict": "SUSPICIOUS"
     },
     {
-      "name": "transferMatrix_eigenvalue_le_one",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1035,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 25,
-        "triage_adjustment": -15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.86,
-      "triage_verdict": "POISONED"
-    },
-    {
       "name": "hermiteFunction_pointwise_bound",
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
       "line": 1914,
@@ -1764,64 +1684,24 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "pushforward_stepApprox_unfold",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 622,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": -22,
-      "components": {
-        "base": 28,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -50,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_FALSE"
-    },
-    {
-      "name": "pushforward_integralBounded_eq",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 650,
+      "name": "transferMatrix_contraction",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1035,
       "kind": "theorem",
       "difficulty": "hard",
-      "score": -25,
+      "score": -30,
       "components": {
-        "base": 25,
+        "base": 5,
         "contagion_frontier": 0,
-        "poison_penalty": 0,
+        "poison_penalty": -20,
         "sketch_progress": 0,
-        "triage_adjustment": -50,
+        "triage_adjustment": -15,
         "cascade_estimate": 0
       },
       "is_frontier": false,
       "cascade_count": 0,
       "sketch_pct": 0,
-      "triage_verdict": "LIKELY_FALSE"
-    },
-    {
-      "name": "stepApprox_succ",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1446,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -25,
-      "components": {
-        "base": 25,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -50,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_FALSE"
+      "triage_verdict": "POISONED"
     },
     {
       "name": "transferMatrix_positive",
@@ -1892,26 +1772,6 @@
       "score": -51,
       "components": {
         "base": -1,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -50,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_FALSE"
-    },
-    {
-      "name": "tensorToLinearMap_basis_indep",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 578,
-      "kind": "theorem",
-      "difficulty": "N/A",
-      "score": -52,
-      "components": {
-        "base": -2,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
