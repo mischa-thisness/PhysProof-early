@@ -2033,22 +2033,48 @@ private theorem weighted_stepFun_L2_convergence
   --   OVERLAP, so Bessel inequality cannot bound the sum over levels.
   --
   -- REQUIRED INFRASTRUCTURE (not yet in codebase):
-  -- - Import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
-  -- - Possibly: Mathlib.Probability.Martingale.Convergence (for a.e. convergence)
-  -- - Connect stepFun to dyadic conditional expectations on scalarPVMMeasure
-  -- - Show scalarPVMMeasure admits a Vitali family of dyadic intervals, OR
-  --   prove a.e. convergence of stepFun directly using martingale theory
+  -- - Import Mathlib.MeasureTheory.Integral.DominatedConvergence
+  --   (tendsto_integral_of_dominated_convergence -- Mathlib has this)
+  -- - Show scalarPVMMeasure is IsLocallyFiniteMeasure (for Vitali families)
+  -- - Build a VitaliFamily for scalarPVMMeasure on R (Besicovitch.vitaliFamily
+  --   works for R with any locally finite Borel measure -- Mathlib has this)
+  -- - Use VitaliFamily.ae_tendsto_average_norm_sub to get a.e. convergence of
+  --   conditional expectations, then relate to stepFun left-endpoint evaluations
+  -- - OR: Use Mathlib Submartingale.ae_tendsto_limitProcess + connect stepFun
+  --   to conditional expectations under scalarPVMMeasure
+  -- - Connect the L2(mu_y) convergence of |f - stepFun f n|^2 to the Pythagorean
+  --   norm ||stepApprox E (f - stepFun f n) m y||^2 (Riemann sum = integral link)
   --
-  -- Estimated effort: ~200-300 lines of Lean plumbing.
+  -- CIRCULAR DEPENDENCY WARNING (session 194 analysis):
+  -- The suffices at line 1933 reduces weighted_stepFun_L2_convergence to CauchySeq.
+  -- But cauchySeq_stepApprox_measurable_fixed (line 2069) calls THIS theorem.
+  -- The circularity is benign (both theorems sorry to the same underlying goal),
+  -- but the resolution requires proving CauchySeq directly WITHOUT going through
+  -- L2 convergence -- or equivalently, proving L2 convergence WITHOUT CauchySeq.
+  --
+  -- FAILED APPROACHES (sessions 164, 194):
+  -- 1. Continuous interpolation: stepApprox_congr + piecewise linear g_n fails
+  --    because modulus of continuity degrades with n (sup-norm approximation)
+  -- 2. Telescoping via orthogonal increments: D_n = a_{n+1} - a_n are orthogonal
+  --    projections, but sum ||D_n||^2 is NOT bounded (cross-level projections overlap)
+  -- 3. Monotonicity of ||a_n||^2: NOT monotone (sign-indefinite increments)
+  -- 4. Summability of ||D_n||: square-summable does not imply summable
+  -- 5. Diagonal argument with cauchySeq_stepApprox_fixed: each continuous h_n gives
+  --    Cauchy b_{n,k}, but L_n = lim_k b_{n,k} doesn't converge without L2 control
+  -- 6. Lebesgue differentiation for left-endpoint evaluations: VitaliFamily gives
+  --    average convergence, not pointwise; stepFun uses left endpoints, not averages
+  --
+  -- Estimated effort: ~200-300 lines of Lean plumbing (Mathlib has the hard parts).
   sorry
   -- NOTE: This sorry is THE bottleneck for the spectral integration pipeline.
   -- Proving it would cascade to 10+ downstream sorrys (stepApprox_convergence,
   -- cauchySeq_stepApprox_measurable, integralBounded properties).
   -- DIFFICULTY: Hard (measure-theoretic infrastructure, not proof difficulty)
-  -- STRATEGY: Build scalarPVMMeasure → Vitali family → DCT pipeline.
-  -- ATTEMPTS: 1 (session 164) -- analyzed continuous interpolation approach,
-  --   found fundamental obstacle (sup-norm vs L²-norm approximation).
-  -- BLOCKED BY: Mathlib DCT + Vitali family integration with scalarPVMMeasure
+  -- STRATEGY: Build scalarPVMMeasure → DCT pipeline using Mathlib's
+  --   tendsto_integral_of_dominated_convergence + VitaliFamily infrastructure.
+  -- ATTEMPTS: 2 (session 164 -- continuous interpolation fails;
+  --   session 194 -- exhaustive analysis of 6 elementary approaches, all fail)
+  -- BLOCKED BY: Missing connection between scalarPVMMeasure and Mathlib DCT/Vitali
 
 /-- Inner CauchySeq for bounded measurable f on a fixed spectral window.
 
