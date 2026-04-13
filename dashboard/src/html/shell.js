@@ -7359,19 +7359,7 @@ function updateRelativeTimes() {
 }
 
 function renderSelfRefFooter() {
-  var db = (appData && appData.state && appData.state.sorry_db) || {};
-  var events = appData && appData.events || [];
-  var sessions = appData && appData.sessions || [];
-  var done = (db.stats || {}).done || 0;
-  var open = (db.stats || {}).total || 0;
-  return '<div class="self-ref-footer">'
-    + 'This page renders ' + (NODES.length || 0) + ' nodes, '
-    + events.length + ' events, '
-    + sessions.length + ' journals \\u00b7 '
-    + done + ' proofs verified by the Lean 4 kernel \\u00b7 '
-    + 'Every render is a physical computation bounded by Landauer principle \\u00b7 '
-    + 'The proof is the territory'
-    + '</div>';
+  return '';
 }
 
 function renderLiveView() {
