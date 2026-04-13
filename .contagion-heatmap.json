@@ -1,0 +1,1070 @@
+{
+  "nodes": [
+    {
+      "id": "integralBounded",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "heat": 1.0,
+      "score": 208,
+      "is_frontier": true,
+      "cascade": 20,
+      "poisoned_by": [],
+      "poisons": [
+        "integralBounded_eq_pvmIntegralOp",
+        "integralBounded_tendsto_stepApprox",
+        "integralBounded_one",
+        "integralBounded_comp",
+        "integralBounded_comp_continuous",
+        "integralBounded_adjoint",
+        "integralBounded_adjoint_continuous",
+        "extensionality",
+        "for",
+        "OrthogonalProjection.ext_of_diag_inner"
+      ]
+    },
+    {
+      "id": "wightmanFunction",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "heat": 0.59,
+      "score": 68,
+      "is_frontier": true,
+      "cascade": 1,
+      "poisoned_by": [],
+      "poisons": [
+        "WightmanTheory.applyFieldOps_cons"
+      ]
+    },
+    {
+      "id": "ib_resolvent_left_inverse",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.565,
+      "score": 63,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "tendsto_product_tfc",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.515,
+      "score": 53,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "bosonSectorCore",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.5,
+      "score": 50,
+      "is_frontier": true,
+      "cascade": 8,
+      "poisoned_by": [],
+      "poisons": [
+        "BosonNParticleSpace",
+        "BosonNParticleSpace.instNormedAddCommGroup",
+        "BosonNParticleSpace.instInnerProductSpace"
+      ]
+    },
+    {
+      "id": "transferMatrix_secondEigenvalue_pos",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "heat": 0.475,
+      "score": 45,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "pushforward_stepApprox_unfold",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.465,
+      "score": 43,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "WightmanTheory.isNonGaussian_implies_isNontrivial",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "heat": 0.455,
+      "score": 41,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "smearedWightmanFunction"
+      ],
+      "poisons": []
+    },
+    {
+      "id": "bosonSymInner",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.45,
+      "score": 40,
+      "is_frontier": true,
+      "cascade": 6,
+      "poisoned_by": [],
+      "poisons": [
+        "BosonNParticleSpace"
+      ]
+    },
+    {
+      "id": "operatorLogTransferMatrix",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "heat": 0.45,
+      "score": 40,
+      "is_frontier": true,
+      "cascade": 1,
+      "poisoned_by": [],
+      "poisons": [
+        "latticeHamiltonian"
+      ]
+    },
+    {
+      "id": "WightmanTheory",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "heat": 0.43,
+      "score": 36,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "bounded_integrals_agree_of_represents",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.425,
+      "score": 35,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "fermionSectorCore",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.425,
+      "score": 35,
+      "is_frontier": true,
+      "cascade": 3,
+      "poisoned_by": [],
+      "poisons": [
+        "FermionNParticleSpace",
+        "FermionNParticleSpace.instNormedAddCommGroup",
+        "FermionNParticleSpace.instInnerProductSpace"
+      ]
+    },
+    {
+      "id": "weighted_stepFun_L2_convergence",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "heat": 0.415,
+      "score": 33,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "spectralGenerator_extends",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "heat": 0.405,
+      "score": 31,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "spectralPVM",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "heat": 0.4,
+      "score": 30,
+      "is_frontier": true,
+      "cascade": 2,
+      "poisoned_by": [],
+      "poisons": [
+        "bounded_spectral_theorem",
+        "for"
+      ]
+    },
+    {
+      "id": "transferMatrix_largestEigenvalue_pos",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "heat": 0.4,
+      "score": 30,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "norm_integralBounded_le",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.385,
+      "score": 27,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "stepApprox_convergence",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "heat": 0.38,
+      "score": 26,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "pushforward_integralBounded_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.375,
+      "score": 25,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "stepApprox_succ",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.375,
+      "score": 25,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.375,
+      "score": 25,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "SpacelikeSeparated",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "heat": 0.375,
+      "score": 25,
+      "is_frontier": true,
+      "cascade": 1,
+      "poisoned_by": [],
+      "poisons": [
+        "LocCovQFTTheory"
+      ]
+    },
+    {
+      "id": "IsCauchyMorphism",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "heat": 0.375,
+      "score": 25,
+      "is_frontier": true,
+      "cascade": 1,
+      "poisoned_by": [],
+      "poisons": [
+        "LocCovQFTTheory"
+      ]
+    },
+    {
+      "id": "integralBounded_indicatorBdd_in_domain",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "heat": 0.355,
+      "score": 21,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.35,
+      "score": 20,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "BosonNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.35,
+      "score": 20,
+      "is_frontier": true,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "FermionNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.35,
+      "score": 20,
+      "is_frontier": true,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "simply_connected",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "heat": 0.33,
+      "score": 16,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "OSHamiltonian",
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "heat": 0.33,
+      "score": 16,
+      "is_frontier": true,
+      "cascade": 1,
+      "poisoned_by": [],
+      "poisons": [
+        "OS_Hamiltonian"
+      ]
+    },
+    {
+      "id": "constructSpectralPVM_domain_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.33,
+      "score": 16,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "constructSpectralPVM_inner_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.33,
+      "score": 16,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "constructSpectralPVM_domain_scalarMeasure",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.33,
+      "score": 16,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "brainfuck_simulates_register_machine",
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "heat": 0.325,
+      "score": 15,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "strongSubadditivity",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "heat": 0.325,
+      "score": 15,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "transferMatrix_eigenvalue_gap",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "heat": 0.325,
+      "score": 15,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "haltSimulation",
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "heat": 0.315,
+      "score": 13,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "freeScalarField",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "heat": 0.315,
+      "score": 13,
+      "is_frontier": true,
+      "cascade": 4,
+      "poisoned_by": [
+        "segalFieldFn"
+      ],
+      "poisons": [
+        "freeScalarField_isWightman",
+        "freeScalarField_massGap",
+        "freeScalarField_twoPoint",
+        "free_scalar_has_mass_gap"
+      ]
+    },
+    {
+      "id": "cameron_martin_withDensity",
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "heat": 0.305,
+      "score": 11,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "OS_timeSemigroup_c0",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.305,
+      "score": 11,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "thermodynamic_limit_full",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "heat": 0.305,
+      "score": 11,
+      "is_frontier": true,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "GaugeTransformation.inv'",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "heat": 0.3,
+      "score": 10,
+      "is_frontier": true,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "wightman_to_haagKastler",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "heat": 0.3,
+      "score": 10,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "kernel_simulable_by_bf",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "heat": 0.3,
+      "score": 10,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "functionalCalculus_comp",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.295,
+      "score": 9,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "annihilationComponent_adjoint",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.29,
+      "score": 8,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "creation_adjoint",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.29,
+      "score": 8,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "ccr",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.29,
+      "score": 8,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "car",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.29,
+      "score": 8,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "compact_simple_classification",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "heat": 0.28,
+      "score": 6,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "stones_theorem",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "heat": 0.28,
+      "score": 6,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "psu_simple",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "heat": 0.275,
+      "score": 5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "son_simple",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "heat": 0.275,
+      "score": 5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "OS_massGap_implies_Wightman_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.275,
+      "score": 5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "Wightman_to_OS",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.275,
+      "score": 5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "spectral_gap_undecidable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "heat": 0.275,
+      "score": 5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "yang_mills_lattice_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "heat": 0.275,
+      "score": 5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "adjointFieldMap_exists",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "heat": 0.265,
+      "score": 3,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "berryKeatingConjecture",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "heat": 0.265,
+      "score": 3,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "timeOrderedProduct",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "heat": 0.255,
+      "score": 1,
+      "is_frontier": true,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "finite_lattice_gap_decidable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "heat": 0.255,
+      "score": 1,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "martin_lof_random_incompressible",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "heat": 0.245,
+      "score": -1,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "tensorToLinearMap_basis_indep",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "heat": 0.24,
+      "score": -2,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "heat": 0.24,
+      "score": -2,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "OS_reconstruction",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "yang_mills_continuum_limit",
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "lattice_massGap_uniform",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "lattice_to_wightman",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "os_reconstruction_with_mass_gap",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "spectralGapMatrix_continuous",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "spectral_gap_halting_reduction",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "yang_mills_existence_and_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "yang_mills_3d_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "heat": 0.23,
+      "score": -4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "integralBounded_indicatorBdd_tendsto",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "bisectLimit_is_eigenvalue",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "bisectNth_converges_to_ith",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "RatHermitian.computableEigenvalues_agree",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "RatHermitian.gapDetector_agrees",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "universal_approximation_certified",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "physical_predictions_are_computable",
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "kraft_counting_lemma",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "stabilizer_le_inclSM_range",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "hydrogen_hamiltonian_selfadjoint",
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "transferMatrix_eigenvalue_le_one",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "heat": 0.225,
+      "score": -5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "transferMatrix"
+      ],
+      "poisons": []
+    },
+    {
+      "id": "hermiteFunction_pointwise_bound",
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "heat": 0.215,
+      "score": -7,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "csInnerSeries_deriv_summable_bound",
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "heat": 0.215,
+      "score": -7,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "universal_approximation_scalar",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "heat": 0.215,
+      "score": -7,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "neural_extends_bf_gap_detection",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "heat": 0.215,
+      "score": -7,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "cpt_theorem",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "heat": 0.195,
+      "score": -11,
+      "is_frontier": false,
+      "cascade": 1,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "integralBounded_comp",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "heat": 0.19,
+      "score": -12,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "integralBounded"
+      ],
+      "poisons": []
+    },
+    {
+      "id": "integralBounded_adjoint",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "heat": 0.19,
+      "score": -12,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "integralBounded"
+      ],
+      "poisons": []
+    },
+    {
+      "id": "grand_unified_proof_su5",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "heat": 0.19,
+      "score": -12,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "grand_unified_proof_spin10",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "heat": 0.19,
+      "score": -12,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "highest_weight_classification",
+      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "heat": 0.18,
+      "score": -14,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "generic_quantum_darwinism",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+      "heat": 0.18,
+      "score": -14,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "heat": 0.18,
+      "score": -14,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "baez_huerta_commutative",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "heat": 0.18,
+      "score": -14,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "spectralBridge",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "heat": 0.165,
+      "score": -17,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "transferMatrix_positive",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "heat": 0.08,
+      "score": -34,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "transferMatrix"
+      ],
+      "poisons": []
+    },
+    {
+      "id": "freeScalarField_massGap",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "heat": 0.06,
+      "score": -38,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "freeScalarField"
+      ],
+      "poisons": []
+    },
+    {
+      "id": "bounded_spectral_theorem",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "heat": 0.055,
+      "score": -39,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "spectralPVM"
+      ],
+      "poisons": []
+    }
+  ],
+  "generated": "2026-04-13T10:37:08.599146"
+}

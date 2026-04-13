@@ -7375,13 +7375,6 @@ function renderLiveView() {
   var content = document.getElementById('content');
   var html = '<div class="live-container">';
 
-  // Narrative banner — the dashboard narrates itself
-  var narrativeText = generateNarrative();
-  var isLiveSession = events.length > 0 && (Date.now() - new Date((events[events.length - 1].timestamp || events[events.length - 1].received_at || 0)).getTime()) < 300000;
-  html += '<div class="narrative-banner' + (isLiveSession ? ' live' : '') + '">'
-    + '<span class="narrative-text">' + narrativeText + '</span>'
-    + '</div>';
-
   // Journal panel (left column)
   html += '<div class="main">';
 

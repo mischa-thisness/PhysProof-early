@@ -1,11 +1,12 @@
 {
-  "generated": "2026-04-13T10:22:05.308403",
+  "generated": "2026-04-13T10:39:13.952745",
   "total_triaged": 101,
   "verdicts": {
-    "POISONED": 8,
+    "LIKELY_FALSE": 7,
+    "POISONED": 7,
     "SUSPICIOUS": 15,
-    "UNKNOWN": 67,
-    "LIKELY_TRUE": 11
+    "UNKNOWN": 62,
+    "LIKELY_TRUE": 10
   },
   "results": [
     {
@@ -15,18 +16,138 @@
       "status": "stuck",
       "difficulty": "very-hard",
       "attempts": 0,
-      "verdict": "POISONED",
+      "verdict": "LIKELY_FALSE",
       "findings": [
         {
           "check": "contagion",
           "verdict": "POISONED",
           "reason": "Transitively poisoned by sorry'd def 'smearedWightmanFunction' (high severity)"
+        },
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
         }
       ],
       "good_patterns": [
         "has completeness condition"
       ],
       "blocks_count": 10
+    },
+    {
+      "name": "pushforward_stepApprox_unfold",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 620,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "pushforward_integralBounded_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 648,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "stepApprox_succ",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1423,
+      "status": "stuck",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
+        }
+      ],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "kraft_counting_lemma",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 539,
+      "status": "stuck",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "martin_lof_random_incompressible",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 655,
+      "status": "stuck",
+      "difficulty": "medium",
+      "attempts": 1,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "tensorToLinearMap_basis_indep",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 578,
+      "status": "stuck",
+      "difficulty": "N/A",
+      "attempts": 0,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 1
     },
     {
       "name": "bounded_spectral_theorem",
@@ -534,34 +655,6 @@
         "has completeness condition"
       ],
       "blocks_count": 6
-    },
-    {
-      "name": "pushforward_integralBounded_eq",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 648,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
-    },
-    {
-      "name": "stepApprox_succ",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1423,
-      "status": "stuck",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
     },
     {
       "name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -1134,42 +1227,6 @@
       "blocks_count": 1
     },
     {
-      "name": "kraft_counting_lemma",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 539,
-      "status": "stuck",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "martin_lof_random_incompressible",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 655,
-      "status": "stuck",
-      "difficulty": "medium",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "tensorToLinearMap_basis_indep",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 578,
-      "status": "stuck",
-      "difficulty": "N/A",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
       "name": "generic_quantum_darwinism",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
       "line": 394,
@@ -1376,21 +1433,6 @@
         "has self-adjoint condition"
       ],
       "blocks_count": 0
-    },
-    {
-      "name": "pushforward_stepApprox_unfold",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 620,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "LIKELY_TRUE",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 4
     },
     {
       "name": "cameron_martin_withDensity",

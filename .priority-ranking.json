@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T10:24:17.420625",
+  "generated": "2026-04-13T10:49:24.511215",
   "total_scored": 101,
   "frontier_count": 16,
   "targets": [
@@ -122,46 +122,6 @@
       "cascade_count": 0,
       "sketch_pct": 0.86,
       "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "pushforward_stepApprox_unfold",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 620,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 43,
-      "components": {
-        "base": 28,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 933,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 41,
-      "components": {
-        "base": 76,
-        "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 0,
-        "triage_adjustment": -15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "POISONED"
     },
     {
       "name": "bosonSymInner",
@@ -382,46 +342,6 @@
       "cascade_count": 0,
       "sketch_pct": 0.96,
       "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "pushforward_integralBounded_eq",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 648,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 25,
-      "components": {
-        "base": 25,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "stepApprox_succ",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1423,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 25,
-      "components": {
-        "base": 25,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -1024,6 +944,26 @@
       "triage_verdict": "SUSPICIOUS"
     },
     {
+      "name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 933,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 6,
+      "components": {
+        "base": 76,
+        "contagion_frontier": 0,
+        "poison_penalty": -20,
+        "sketch_progress": 0,
+        "triage_adjustment": -50,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_FALSE"
+    },
+    {
       "name": "spectralGapMatrix_continuous",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 528,
@@ -1232,46 +1172,6 @@
       "score": 1,
       "components": {
         "base": 1,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "martin_lof_random_incompressible",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 655,
-      "kind": "theorem",
-      "difficulty": "medium",
-      "score": -1,
-      "components": {
-        "base": -1,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "tensorToLinearMap_basis_indep",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 578,
-      "kind": "theorem",
-      "difficulty": "N/A",
-      "score": -2,
-      "components": {
-        "base": -2,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -1587,26 +1487,6 @@
       "name": "physical_predictions_are_computable",
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
       "line": 144,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "kraft_counting_lemma",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 539,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -5,
@@ -1964,6 +1844,66 @@
       "triage_verdict": "UNKNOWN"
     },
     {
+      "name": "pushforward_stepApprox_unfold",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 620,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": -22,
+      "components": {
+        "base": 28,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -50,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_FALSE"
+    },
+    {
+      "name": "pushforward_integralBounded_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 648,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": -25,
+      "components": {
+        "base": 25,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -50,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_FALSE"
+    },
+    {
+      "name": "stepApprox_succ",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1423,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": -25,
+      "components": {
+        "base": 25,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -50,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_FALSE"
+    },
+    {
       "name": "transferMatrix_positive",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
       "line": 333,
@@ -2022,6 +1962,66 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "POISONED"
+    },
+    {
+      "name": "martin_lof_random_incompressible",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 655,
+      "kind": "theorem",
+      "difficulty": "medium",
+      "score": -51,
+      "components": {
+        "base": -1,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -50,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_FALSE"
+    },
+    {
+      "name": "tensorToLinearMap_basis_indep",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 578,
+      "kind": "theorem",
+      "difficulty": "N/A",
+      "score": -52,
+      "components": {
+        "base": -2,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -50,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_FALSE"
+    },
+    {
+      "name": "kraft_counting_lemma",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 539,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": -55,
+      "components": {
+        "base": -5,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -50,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_FALSE"
     }
   ]
 }
