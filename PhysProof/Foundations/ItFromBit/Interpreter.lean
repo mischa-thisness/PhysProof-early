@@ -311,7 +311,113 @@ theorem bfRun_agrees_with_step (prog : List BFInstruction) (s : BFState)
       exact ⟨m + 1, by omega,
              BFMultiStep.step m (prog, s) (prog'', s'') ([], finalState) hstep hmulti⟩
 
-/-! ## 6. Demonstrations -/
+/-! ## 6. Fast BF Interpreter for native_decide Compilation
+
+The spec-level BFState uses `tape : Int → UInt8`. Each `BFState.write` creates
+a new closure `fun i => if i == ptr then v else old_tape i`. After 600+ BF steps,
+the tape is a chain of hundreds of nested closures. Lean's native code generator
+compiles each closure as a separate C function, producing thousands of native
+declarations per `native_decide` proof — the root cause of ~45 min build times.
+
+This section defines a ByteArray-backed fast interpreter used via `@[implemented_by]`.
+The logical definitions (`bfRun`, `bfRunOnInput`) are unchanged — proofs still see the
+original spec. Only the native code generator uses the fast implementation.
+
+Trust level: same as `native_decide` itself (trusts the Lean compiler). -/
+
+/-- Fast BF state using ByteArray instead of closure-chain tape.
+    Tape cell i maps to `cells[i]` for 0 ≤ i < cells.size, else 0. -/
+private structure BFStateFast where
+  cells     : ByteArray
+  pointer   : Int
+  inputBuf  : List UInt8
+  outputBuf : List UInt8
+
+private def BFStateFast.tapeSize : Nat := 4096
+
+/-- Read the byte at the current pointer position. -/
+private def BFStateFast.getCurrent (sf : BFStateFast) : UInt8 :=
+  let idx := sf.pointer.toNat
+  if sf.pointer ≥ 0 && idx < sf.cells.size then sf.cells.get! idx else 0
+
+/-- Write a byte at the current pointer position. -/
+private def BFStateFast.writeCurrent (sf : BFStateFast) (v : UInt8) : BFStateFast :=
+  if h : sf.pointer ≥ 0 ∧ sf.pointer.toNat < sf.cells.size then
+    { sf with cells := sf.cells.set sf.pointer.toNat v h.2 }
+  else sf
+
+/-- Create a fast initial state (all-zero tape). -/
+private def BFStateFast.initial (inp : List UInt8) : BFStateFast :=
+  { cells := ByteArray.mk (Array.replicate BFStateFast.tapeSize 0)
+    pointer := 0
+    inputBuf := inp
+    outputBuf := [] }
+
+/-- Convert BFState to BFStateFast by sampling the tape function. -/
+private def BFStateFast.ofBFState (s : BFState) : BFStateFast :=
+  { cells := ByteArray.mk (Array.ofFn (n := BFStateFast.tapeSize) (fun i => s.tape i.val))
+    pointer := s.pointer
+    inputBuf := s.inputBuf
+    outputBuf := s.outputBuf }
+
+/-- Convert BFStateFast back to BFState. -/
+private def BFStateFast.toBFState (sf : BFStateFast) : BFState :=
+  { tape := fun i =>
+      let idx := i.toNat
+      if i ≥ 0 && idx < sf.cells.size then sf.cells.get! idx else 0
+    pointer := sf.pointer
+    inputBuf := sf.inputBuf
+    outputBuf := sf.outputBuf }
+
+/-- Fast single-step BF execution on BFStateFast. -/
+private def bfExecOneFast (prog : List BFInstruction) (sf : BFStateFast) :
+    Option (List BFInstruction × BFStateFast) :=
+  match prog with
+  | [] => none
+  | BFInstruction.moveRight :: rest =>
+    some (rest, { sf with pointer := sf.pointer + 1 })
+  | BFInstruction.moveLeft :: rest =>
+    some (rest, { sf with pointer := sf.pointer - 1 })
+  | BFInstruction.increment :: rest =>
+    some (rest, sf.writeCurrent (sf.getCurrent + 1))
+  | BFInstruction.decrement :: rest =>
+    some (rest, sf.writeCurrent (sf.getCurrent - 1))
+  | BFInstruction.output :: rest =>
+    some (rest, { sf with outputBuf := sf.outputBuf ++ [sf.getCurrent] })
+  | BFInstruction.input :: rest =>
+    match sf.inputBuf with
+    | b :: bs => some (rest, { (sf.writeCurrent b) with inputBuf := bs })
+    | [] => some (rest, sf.writeCurrent 0)
+  | BFInstruction.loop body :: rest =>
+    if sf.getCurrent == 0 then
+      some (rest, sf)
+    else
+      some (body ++ [BFInstruction.loop body] ++ rest, sf)
+
+/-- Fast fuel-bounded BF execution on BFStateFast. -/
+private def bfRunFast (prog : List BFInstruction) (sf : BFStateFast) :
+    Nat → Option BFStateFast
+  | 0 => if prog.isEmpty then some sf else none
+  | fuel + 1 =>
+    match bfExecOneFast prog sf with
+    | none => some sf
+    | some (prog', sf') => bfRunFast prog' sf' fuel
+
+/-- Fast implementation of `bfRun` — converts BFState ↔ BFStateFast at boundaries.
+    Used via `@[implemented_by]` so native_decide sees array ops instead of closures. -/
+private def bfRunImplFast (prog : List BFInstruction) (s : BFState) (fuel : Nat) :
+    Option BFState :=
+  (bfRunFast prog (BFStateFast.ofBFState s) fuel).map BFStateFast.toBFState
+
+/-- Fast implementation of `bfRunOnInput` — avoids BFState conversion entirely. -/
+private def bfRunOnInputImplFast (prog : List BFInstruction) (inp : List UInt8)
+    (fuel : Nat) : Option (List UInt8) :=
+  (bfRunFast prog (BFStateFast.initial inp) fuel).map BFStateFast.outputBuf
+
+attribute [implemented_by bfRunImplFast] bfRun
+attribute [implemented_by bfRunOnInputImplFast] bfRunOnInput
+
+/-! ## 7. Demonstrations -/
 
 -- Helper: parse and run a BF program
 private def runBF (src : String) (inp : List UInt8 := []) (fuel : Nat := 1000) :

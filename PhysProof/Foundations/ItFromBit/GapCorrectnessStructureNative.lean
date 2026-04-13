@@ -162,114 +162,17 @@ private theorem exists_nonzero_of_any (tail : List UInt8)
   obtain ⟨x, hx_mem, hx_ne⟩ := htany
   exact ⟨x, hx_mem, by simpa [bne_iff_ne] using hx_ne⟩
 
-/-! ### Generalized Pair Check and Suffix Independence
+/-! ### Generalized Pair Check and Suffix Independence — SUPERSEDED
 
-To prove multi-nonzero tails give canonical output, we use induction on the
-number of nonzero bytes. The key check: adding a nonzero byte to ANY
-single-nonzero tail doesn't change the output. -/
+The pair-tail and suffix-independence computational checks below were intermediate
+stepping stones toward proving `bitmap_nonzero_any_tail`. That general theorem
+(proved in GapCorrectnessStructure.lean, session 190) covers ALL nonzero tails,
+making these specific checks unnecessary. The `native_decide` approach here was
+blocked by Lean's native declaration limit (~8500 closures per compilation unit).
 
-/-- Generate a tail with 1s at positions j and k (rest zeros). -/
-private def pairTail (j k : Nat) : List UInt8 :=
-  (List.range 31).map (fun i => if i == j || i == k then (1 : UInt8) else 0)
-
-/-- Computational check: for all 256 byte0 values and all pairs (j, k) with j < k < 31,
-a tail with 1s at positions j and k gives the same BF output as canonical.
-119,040 cases (256 × C(31, 2)). -/
-private def generalizedPairCheck : Bool :=
-  (List.range 256).all (fun n =>
-    (List.range 31).all (fun j =>
-      (List.range 31).all (fun k =>
-        j ≥ k ||
-        (bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: pairTail j k) 22000 ==
-         bfRunOnInput gapDetectorBitmapAST
-           (n.toUInt8 :: ((1 : UInt8) :: List.replicate 30 (0 : UInt8))) 22000))))
-
-private theorem generalized_pair_verified : generalizedPairCheck = true := by
-  sorry
-  -- BLOCKER: native_decide limit. The BF interpreter generates ~8,500 native
-  -- declarations (BFState.write._lam_0 closures from 22,000-step executions),
-  -- exceeding Lean's compiled code limit (exit 134). This is 119,040 cases.
-  -- Approaches tried and failed:
-  --   1. Separate satellite file: same crash (transitive BF infra recompiled)
-  --   2. Import GapCorrectnessComputation: native_decide still recompiles bfRun
-  --   3. Split into 16-case ranges: each range still generates 8,500 decls
-  --   4. Single BF run (bitmapCheckByte0 pattern): still 8,500 decls per native_decide
-  -- The existing native_decide checks (all_positions_match etc.) work because their
-  -- check defs are compiled as regular defs (78 LEAN_EXPORT), and native_decide only
-  -- adds a small wrapper. But adding MORE native_decide checks pushes past the limit.
-  -- RESOLUTION PATH: algebraic proof via scan loop invariant + frame conditions.
-  -- All per-iteration frame conditions are proved in GapCorrectnessFrames.lean.
-  -- Need: loop unrolling lemma + 31-fold composition to lift per-iteration to full scan.
-
-/-- Extract: for any byte0, positions j < k < 31, the pair tail matches canonical. -/
-theorem bitmap_run_pair (byte0 : UInt8) (j k : Nat) (hj : j < 31) (hk : k < 31)
-    (hjk : j < k) :
-    bfRunOnInput gapDetectorBitmapAST (byte0 :: pairTail j k) 22000 =
-    some (bitmapExpected byte0 true) := by
-  have hlt : byte0.toNat < 256 := Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
-  have hmatch := generalized_pair_verified
-  unfold generalizedPairCheck at hmatch
-  rw [List.all_eq_true] at hmatch
-  have h256 := hmatch byte0.toNat (List.mem_range.mpr hlt)
-  rw [List.all_eq_true] at h256
-  have hj_match := h256 j (List.mem_range.mpr hj)
-  rw [List.all_eq_true] at hj_match
-  have hk_match := hj_match k (List.mem_range.mpr hk)
-  rw [show byte0.toNat.toUInt8 = byte0 from by rw [Nat.toUInt8, UInt8.ofNat_toNat]] at hk_match
-  simp only [show decide (j ≥ k) = false from by simp; omega,
-    Bool.false_or] at hk_match
-  have hcanon := bitmap_run_nonzero_tail byte0
-  simp only [beq_eq_decide, decide_eq_true_eq] at hk_match
-  rw [hk_match, hcanon]
-
-/-! ### Suffix Independence
-
-Verify that the bytes AFTER the first nonzero position don't affect the output.
-For each starting position k and byte0, the output is the same regardless of
-what follows the first nonzero byte. We verify this at two extreme suffix
-values (all-0 via value_independence, all-255 below) and for the all-1s case. -/
-
-/-- Generate a tail with 1 at position k and 255s at all subsequent positions.
-This is the "worst case" suffix for the two-value argument. -/
-private def worstCaseTail (k : Nat) : List UInt8 :=
-  List.replicate k 0 ++ [1] ++ List.replicate (30 - k) 255
-
-/-- Computational check: for all 256 byte0 values and all 31 starting positions k,
-the "worst case" tail (1 at k, 255s after) gives the same BF output as canonical.
-7,936 cases (256 × 31). -/
-private def suffixIndependenceCheck : Bool :=
-  (List.range 256).all (fun n =>
-    (List.range 31).all (fun k =>
-      bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: worstCaseTail k) 22000 ==
-      bfRunOnInput gapDetectorBitmapAST
-        (n.toUInt8 :: ((1 : UInt8) :: List.replicate 30 (0 : UInt8))) 22000))
-
-private theorem suffix_independence_verified : suffixIndependenceCheck = true := by
-  sorry
-  -- BLOCKER: same native_decide limit as generalized_pair_verified.
-  -- 7,936 cases (256 x 31), each running bfRunOnInput with 22,000-step BF executions.
-  -- The worstCaseTail uses 255-valued bytes which trigger full inner clear loops ([-]
-  -- takes 255 iterations), making each BF run much longer than zero-tailed cases.
-  -- RESOLUTION PATH: same as generalized_pair_verified — algebraic proof via
-  -- scan loop invariant. Or: directly prove bitmap_nonzero_any_tail (the parent
-  -- theorem) which would make both this and generalized_pair_verified unnecessary.
-
-/-- Extract: for any byte0 and position k < 31, the worst-case tail at k
-produces the canonical nonzero output. -/
-theorem bitmap_run_worst_case (byte0 : UInt8) (k : Nat) (hk : k < 31) :
-    bfRunOnInput gapDetectorBitmapAST (byte0 :: worstCaseTail k) 22000 =
-    some (bitmapExpected byte0 true) := by
-  have hlt : byte0.toNat < 256 := Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
-  have hmatch := suffix_independence_verified
-  unfold suffixIndependenceCheck at hmatch
-  rw [List.all_eq_true] at hmatch
-  have h256 := hmatch byte0.toNat (List.mem_range.mpr hlt)
-  rw [List.all_eq_true] at h256
-  have hk_match := h256 k (List.mem_range.mpr hk)
-  rw [show byte0.toNat.toUInt8 = byte0 from by rw [Nat.toUInt8, UInt8.ofNat_toNat]] at hk_match
-  have hcanon := bitmap_run_nonzero_tail byte0
-  simp only [beq_eq_decide, decide_eq_true_eq] at hk_match
-  rw [hk_match, hcanon]
+The general algebraic proof uses phase decomposition:
+  phases14 → mkBitmapScanState (cells 0-7 clean) → scan loop → phase 6
+which works for arbitrary nonzero tails at fuel 40000. -/
 
 /- Main theorem: any nonzero tail of length 31 produces the canonical output.
 
