@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-13T14:58:20-06:00 -->
+<!-- Last updated: 2026-04-13T16:04:20-06:00 -->
 
 ## Current Project State
 
@@ -230,12 +230,12 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 90
-- Done: 590 (genuine proofs)
+- Open: 88
+- Done: 592 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 88
 - Blocked: 0
-- Stuck: 2
+- Stuck: 0
 
 ### Recently Proven
 - `generalized_pair_verified` — session 191
@@ -252,12 +252,13 @@ Build completed successfully.
 - `dispatchBlock_matching_decBranch_otherCells` — session 153
 
 ### Sessions Completed
-       192 sessions
+       193 sessions
 
 ### Next Priority
-1. **Prove the contraction bound** `‖T ψ‖ ≤ ‖ψ‖` for the transfer matrix — needs Cauchy-Schwarz
-   on the integral kernel + exp(-βS) ≤ 1 bound. ~200-300 lines. Unblocks 5 sorrys.
-2. **Explore stuck sorrys** — some might be closable by restructuring (false → fix statement).
-3. **Continue build optimization** — split ScanChecks for parallel compilation.
-
----
+Top 3 proof targets (from `make priority`):
+  Total: 90 open | 590 done | 2 stuck
+  1. `stepApprox_convergence` (PVMIntegration.lean:523) — blocks 6. Root sorry for the entire
+     PVM integral pipeline. Needs L2(mu_y) dominated convergence for measurable f.
+  2. `transferMatrix_contraction` (MassGapFromLattice.lean:1043) — blocks 2. Needs Schur test
+     or direct Cauchy-Schwarz on probability Haar measure.
+  3. `norm_integralBounded_le` (SpectralTheorem.lean:2247) — blocks 4. STRUCTURALLY COMP

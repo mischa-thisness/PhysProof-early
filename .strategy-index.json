@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-13T15:17:51.788161",
+  "generated": "2026-04-13T16:04:18.777659",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10770,6 +10770,51 @@
       "type": "discovery",
       "context": "integralBounded",
       "description": "[auto] Key lemma -- referenced by 3 other sorrys in strategies or blockers"
+    },
+    {
+      "type": "strategy",
+      "context": "ib_resolvent_left_inverse",
+      "description": "selected as top target: 99% sketch complete (70/71 steps), score 63, unblocks 4 downstream sorrys. The resolvent identity (z-T)^{-1}(z-T)=id on domain is core spectral theory."
+    },
+    {
+      "type": "strategy",
+      "context": "transferMatrix_contraction",
+      "description": "investigating transfer matrix contraction \u2016T \u03c8\u2016 \u2264 \u2016\u03c8\u2016 \u2014 extracted as standalone theorem in session 193, needs Cauchy-Schwarz on integral kernel with exp(-\u03b2S) \u2264 1. Session 193 said Mathlib-blocked but let me verify \u2014 Schur test may have alternatives."
+    },
+    {
+      "type": "strategy",
+      "context": "psu_simple",
+      "description": "found psu_simple in CompactSimple.lean:3433 \u2014 marked TRIVIAL difficulty, 0 attempts. This is about the simplicity of PSU(n). Investigating whether it's actually closable despite the matrix_lie category tag."
+    },
+    {
+      "type": "strategy",
+      "context": "stepApprox_convergence",
+      "description": "attacking the ROOT sorry: stepApprox_convergence (PVMIntegration.lean:523). This is the convergence of dyadic step approximations for bounded MEASURABLE functions. If proved, it unblocks: norm_integralBounded_le, tendsto_product_tfc, ib_resolvent_left_inverse, and their downstream chains. 96% sketch"
+    },
+    {
+      "type": "discovery",
+      "context": "stepApprox_convergence",
+      "description": "KEY FINDING: stepApprox_convergence sorry (L564) exists purely because of FILE ORDERING \u2014 helper cauchySeq_stepApprox_measurable_fixed (L2069) is defined AFTER it. But that helper itself depends on weighted_stepFun_L2_convergence (L1886) which is ALSO sorry'd. True root: weighted_stepFun_L2_converge"
+    },
+    {
+      "type": "discovery",
+      "context": "stepApprox_convergence",
+      "description": "BREAKTHROUGH: Mathlib has ALL required pieces. DCT (tendsto_integral_of_dominated_convergence), martingale convergence (Submartingale.ae_tendsto_limitProcess), conditional expectations (condExp), Vitali families. No Mathlib gap. The 200-300 lines are PLUMBING, not research. This is provable."
+    },
+    {
+      "type": "strategy",
+      "context": "kraft_counting_lemma",
+      "description": "both LIKELY_FALSE sorrys (kraft_counting_lemma, martin_lof_random_incompressible) have zero downstream users outside their own file. Removing confirmed-false statements + the sorry'd compressibilityTest that depends on kraft_counting_lemma. This cleans up the sorry count by 2."
+    },
+    {
+      "type": "strategy",
+      "context": "son_simple",
+      "description": "investigating son_simple (SOConnectivity.lean:3126) \u2014 simplicity of SO(n) for n\u22655. Checking exact statement and whether Mathlib has Lie algebra simplicity or generation by rotations."
+    },
+    {
+      "type": "pattern",
+      "context": "stepApprox_convergence",
+      "description": "pattern: DEFINITION SORRYS in PVM pipeline. The sorry in stepApprox_convergence creates a sorry-free definition that silently depends on sorry. This contagion pattern (sorry in proof feeding noncomputable def) affects 10+ downstream declarations. Check .contagion-db before attempting dependent sorry"
     }
   ],
   "effectiveness": [
@@ -14253,7 +14298,7 @@
     "journal_insights": 1204,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 18,
+    "activity_events": 27,
     "effectiveness_scored": 231
   },
   "by_module": {

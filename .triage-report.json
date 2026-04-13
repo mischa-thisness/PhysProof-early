@@ -1,50 +1,13 @@
 {
-  "generated": "2026-04-13T15:18:55.193335",
-  "total_triaged": 90,
+  "generated": "2026-04-13T16:04:18.854920",
+  "total_triaged": 88,
   "verdicts": {
-    "LIKELY_FALSE": 2,
     "POISONED": 5,
     "SUSPICIOUS": 14,
     "UNKNOWN": 58,
     "LIKELY_TRUE": 11
   },
   "results": [
-    {
-      "name": "kraft_counting_lemma",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 539,
-      "status": "stuck",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "martin_lof_random_incompressible",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 655,
-      "status": "stuck",
-      "difficulty": "medium",
-      "attempts": 1,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
     {
       "name": "bounded_spectral_theorem",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
