@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-12T17:30:49.426482",
+  "generated": "2026-04-12T19:14:17.345275",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -8364,6 +8364,66 @@
       ]
     },
     {
+      "description": "Direct tapeCheck infrastructure approach worked cleanly for scanBody_postState_single",
+      "session": 183,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Kernel norm bound for transferMatrix_memLp used standard L^p interpolation",
+      "session": 183,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Attempting spectralGapMatrix_continuous via ad-hoc eigenvalue bounds failed \u2014 the missing Mathlib infrastructure is fundamental, not circumventable",
+      "session": 183,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "PVM integral norm bound followed the monotone-bounded-Cauchy pattern (session pattern #1)",
+      "session": 184,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "scanBody_inputBuf_ext used structure extensionality via mk.injEq (session pattern #3)",
+      "session": 184,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Attempting freeScalarField_massGap exposed deep dependency chain: needs Fock space + Wightman + spectral condition, all partially sorry'd",
+      "session": 184,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Systematic code review fix cycle (review -> classify -> fix -> commit) worked efficiently for 10 findings",
+      "session": 185,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "OnceLock pattern for regex compilation in hot paths is a Rust idiom worth reusing",
+      "session": 185,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Milestone audit confirmed all 35 requirements met \u2014 no gaps found",
+      "session": 185,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "No formalization work this session \u2014 pure infrastructure and code quality",
+      "session": 185,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
       "description": "**Root cause analysis before fixing:** Identified 4 independent root causes across 25 errors before making any changes. This prevented cascading fix-break-fix cycles.",
       "session": 186,
       "heading": "What worked",
@@ -8434,6 +8494,48 @@
         "hi",
         "(prog s : _) (hr : ...) (hi : ...)"
       ]
+    },
+    {
+      "description": "**File splitting worked dramatically**: 2242 lines -> 3 files, build iteration dropped from ~25 min to ~5 sec for non-computational changes",
+      "session": 187,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Parallel agents without worktree isolation FAILED**: 9 concurrent ScanChecks compilations (16 min each) from agents editing in the shared worktree. Each edit invalidated .olean cache, each `lake bui",
+      "session": 187,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lake build"
+      ]
+    },
+    {
+      "description": "**Lesson learned**: Agents editing Lean files MUST use `isolation: \"worktree\"`. Added to CLAUDE.md as hard rule.",
+      "session": 187,
+      "heading": "What worked",
+      "sorry_refs": [
+        "isolation: \"worktree\""
+      ]
+    },
+    {
+      "description": "**native_decide splitting**: Computational proofs (native_decide on large case analysis) should be isolated in separate files to avoid cache invalidation from unrelated edits. ScanChecks.lean exists s",
+      "session": 187,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Lake's build system has no concurrency control on .olean generation. Multiple `lake build` processes racing on the same target produce redundant work, not errors \u2014 but the 9x slowdown is catastrophic ",
+      "session": 187,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "lake build"
+      ]
+    },
+    {
+      "description": "The 300x iteration speedup from file splitting demonstrates that Lean's incremental compilation is file-granular, not declaration-granular. Architecture decisions (file boundaries) directly determine ",
+      "session": 187,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     },
     {
       "description": "**Worked:** Uncommenting the session 186 proof of scanBody_stateEq \u2014 the Lean 4.30 regression that motivated commenting it out was apparently resolved.",
@@ -8568,28 +8670,28 @@
       "module": "Algebra/LieGroup/CompactSimple",
       "session": 125,
       "strategy": "modulo transitivity",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "so3_pi_rotations_conjugate",
       "module": "Algebra/LieGroup/CompactSimple",
       "session": 126,
       "strategy": "SORRY-FREE \u2014 Givens elimination",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "so3_iterate_to_pi_rotation",
       "module": "Algebra/LieGroup/CompactSimple",
       "session": 129,
       "strategy": "Partially proved. cos \u2264 0 case handled. cos > 0 needs Chebyshev doubling.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "so3_iterate_to_pi_rotation",
       "module": "Algebra/LieGroup/CompactSimple",
       "session": 130,
       "strategy": "Chebyshev doubling",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "expMap",
@@ -8603,7 +8705,7 @@
       "module": "Algebra/LieGroup/MatrixLieGroup",
       "session": 92,
       "strategy": "(~100 lines). Hermitian decomposition: U = A_re + I\u00b7A_im where A_re = (U+U*)/2, A_im = I\u00b7(U*-U)/2. Proved A_re\u00b7A_im = A_im\u00b7A_re from unitarity M\u00b7M*=M*\u00b7M. Applied simultaneous_diag_commuting_hermitian,",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "adjust_angles",
@@ -8638,7 +8740,7 @@
       "module": "Algebra/LieGroup/MatrixLieGroup",
       "session": 73,
       "strategy": "kernel SU(2)->SO(3) subset {+/-I} (re-proved existing)",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "schurs_lemma",
@@ -8701,21 +8803,21 @@
       "module": "Analysis/HilbertSchmidt",
       "session": 87,
       "strategy": "14 lines. K continuous on compact \u2192 bounded \u2192 integral finite",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "spectral_gap_implies_exponential_decay",
       "module": "Analysis/SpectralGap/CorrelationDecay",
       "session": 109,
       "strategy": "8 lines. **STATEMENT BUG FIXED**: SpatialSeparation was disconnected from dynamics. Introduced `ExcitedDecayBound` predicate packaging Lieb-Robinson consequence.",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "logSobolev_implies_spectral_gap",
       "module": "Analysis/SpectralGap/CorrelationDecay",
       "session": 153,
       "strategy": "DirichletFormLink bridge",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "spectrum_real",
@@ -8729,7 +8831,7 @@
       "module": "Analysis/SpectralTheory/PVMBridge",
       "session": 82,
       "strategy": "CRITICAL PATH!",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "generator",
@@ -8743,21 +8845,21 @@
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 70,
       "strategy": "FTC",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "hille_yosida_forward",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 92,
       "strategy": "Cauchy preimage + graph closure",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "hille_yosida_forward",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 93,
       "strategy": "hille_yosida_forward SORRY-FREE",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "yosidaApprox_on_domain",
@@ -8771,35 +8873,35 @@
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 104,
       "strategy": "J_r y \u2192 y as r\u2192\u221e. Density-based 3-epsilon argument (~100 lines)",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "yosida_approx_identity",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 118,
       "strategy": "89 lines. \u03b5/3 density argument: -rR(r)x-x = -R(r)(Ax) gives \u2016\u00b7\u2016\u2264(1/r)\u00b7\u2016Ax\u2016\u21920 on D(A), extend by density with \u2016J_r\u2016\u22641.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "yosida_approx_converges_on_domain",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 104,
       "strategy": "A_r x \u2192 Ax, reduction to identity applied to y=Ax (~15 lines)",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "yosida_approx_converges_on_domain",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 118,
       "strategy": "22 lines. Direct reduction: A_r(x) = -r\u00b7R(Ax), so A_r(x)-Ax = J_r(Ax)-Ax \u2192 0.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "exp_diff_bound_of_contraction_commute",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 110,
       "strategy": "80 lines. Pazy Thm 1.3.1 step 3. FTC on G(s) = exp((t-s)B)\u00b7exp(sC)x.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "yosida_exp_diff_bound_on_domain",
@@ -8813,35 +8915,35 @@
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 106,
       "strategy": "**PROVED** (~90 lines). 3-epsilon density argument: uniform contraction (exp_contraction), approximate x\u2208H by y\u2208D(A) with \u2016x-y\u2016<\u03b5/3, Cauchy on D(A) from converges_on_domain. New helper: `exp_diff_boun",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "hille_yosida_reverse",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 125,
       "strategy": "\u03b5/3 modulo derivative",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "hille_yosida_reverse",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 126,
       "strategy": "SORRY-FREE \u2014 all 7 steps complete!",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "hille_yosida",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 130,
       "strategy": "statement fixed + assembled!",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "lumer_phillips",
       "module": "Analysis/UnboundedOperator/Semigroup",
       "session": 130,
       "strategy": "fixed via new hille_yosida",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "ico_dyadic_disjoint",
@@ -8911,7 +9013,7 @@
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 72,
       "strategy": "now sorry-free via innerSL \u2218 pvmIntegralOp",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "coveringFamily_disjoint",
@@ -8960,14 +9062,14 @@
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 74,
       "strategy": "CRITICAL PATH",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "integralBounded_comp",
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 133,
       "strategy": "PVM integral multiplicativity: (integral f dE) composed with (integral g dE) = integral (f*g) dE. Diagonal limit argument: a_n = stepApprox(f,n)(stepApprox(g,n)(x)) converges to both sides by stepAppr",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "integralBounded_adjoint",
@@ -8995,14 +9097,14 @@
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 78,
       "strategy": "FILE SORRY-FREE!",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "integralLinearMap",
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 76,
       "strategy": "definition filled",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "stepApprox_eq_of_proj_Ico_eq",
@@ -9037,35 +9139,35 @@
       "module": "Analysis/UnboundedOperator/SpectralTheorem",
       "session": 153,
       "strategy": "structure extensionality",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "closed_bijective_boundedInverse",
       "module": "Analysis/UnboundedOperator/Spectrum",
       "session": 48,
       "strategy": "via closed graph theorem",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "spectralUnitaryOp_inner_preserving",
       "module": "Analysis/UnboundedOperator/StonesTheorem",
       "session": 73,
       "strategy": "U(t) preserves inner products",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "spectralUnitaryOp_surjective",
       "module": "Analysis/UnboundedOperator/StonesTheorem",
       "session": 73,
       "strategy": "U(-t) is right inverse",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "spectralUnitaryGroup_map_add",
       "module": "Analysis/UnboundedOperator/StonesTheorem",
       "session": 73,
       "strategy": "group law U(s+t) = U(s)U(t)",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "spectralUnitaryGroup_map_zero",
@@ -9079,35 +9181,35 @@
       "module": "Analysis/UnboundedOperator/StonesTheorem",
       "session": 121,
       "strategy": "weak\u2192strong: \u2016U(h)x-x\u2016\u00b2 = 2\u2016x\u2016\u00b2 - 2Re\u27e8x,U(h)x\u27e9 \u2192 0. **PROVED.**",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "module": "Analysis/UnboundedOperator/StonesTheorem",
       "session": 94,
       "strategy": "65 lines. Time-reversal G'(t)=G(-t), Stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer G'.gen = -G.gen.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "solomonoff_dominance",
       "module": "Foundations/AlgorithmicInfo/AlgorithmicProbability",
       "session": 93,
       "strategy": "statement fix + proof",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "invariance_theorem",
       "module": "Foundations/AlgorithmicInfo/KolmogorovComplexity",
       "session": 94,
       "strategy": "CanSimulate + mutual simulation",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "ComputableReal.toReal_add",
       "module": "Foundations/ComputableAnalysis/ComputableReal",
       "session": 92,
       "strategy": "Real.mk_add + subsequence",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "ComputableReal.toReal_pos_of_eventually_positive",
@@ -9149,14 +9251,14 @@
       "module": "Foundations/ComputableAnalysis/NeuralApproximation",
       "session": 92,
       "strategy": "5 lines. Zero network trivially approximates zero placeholder target function.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "quantum_no_cloning_from_constructors",
       "module": "Foundations/ConstructorTheory/InformationMedium",
       "session": 93,
       "strategy": "statement fix + proof",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "finiteSpectrum_is_classical_info",
@@ -9191,7 +9293,7 @@
       "module": "Foundations/ItFromBit/GapCorrectness",
       "session": 102,
       "strategy": "STRUCTURALLY PROVED (no sorry in body). Zero-tail case complete. 16,000+ cases verified via native_decide (position invariance 256\u00d731, suffix irrelevance 256\u00d730). 1 helper sorry remains: `bitmap_any_n",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "unary_bitmap_agree",
@@ -9226,7 +9328,7 @@
       "module": "Foundations/ItFromBit/GapCorrectnessComputation",
       "session": 116,
       "strategy": "skeleton provided via inductive invariant",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "scanBodyPrefix_run",
@@ -9240,7 +9342,7 @@
       "module": "Foundations/ItFromBit/GapDetector",
       "session": 48,
       "strategy": "200+ instruction BF program for bitmap spectral gap detection. Verified on 9 test cases.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "parse_bitmap",
@@ -9254,49 +9356,49 @@
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 92,
       "strategy": "strong induction + bv_omega",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "dispatchPrefix_nonmatching",
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 95,
       "strategy": "~300 lines. #1 project priority. Cell-by-cell tracking through 16 code segments. Key: UInt8 subtraction pc-idx\u22600 implies idx\u2260pc via group cancellation.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "dispatchBlock_nonmatching",
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 93,
       "strategy": "**THE critical dispatch lemma**: non-matching blocks are no-ops on InterDispatchState. Factored through dispatchPrefix_nonmatching.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "dispatchBlock_nonmatching",
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 95,
       "strategy": "transitively proved.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "dispatchPrefix_matching",
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 95,
       "strategy": "~190 lines. When pc==idx, cell 2=0 after bfDec, both loops skip via loop_zero.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "dispatchBlock_matching_halt",
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 95,
       "strategy": "~100 lines. Traces halt instruction body.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "dispatchBlock_matching_inc",
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 95,
       "strategy": "~150 lines. Traces inc instruction body. Key: simp [List.append_assoc].",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "dispatchBlock_matching_inc_otherCells",
@@ -9310,7 +9412,7 @@
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 110,
       "strategy": "fixed statement bug (regs < 256 hypothesis), remaining sorry trivial via omega.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "dispatchBlock_matching_decBranch_otherCells",
@@ -9352,21 +9454,21 @@
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 100,
       "strategy": ", but ~300 lines of new infrastructure:",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "singleStepSimulation",
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 153,
       "strategy": "now sorry-free",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "haltSimulation_of_halt",
       "module": "Foundations/ItFromBit/TuringComplete",
       "session": 99,
       "strategy": "**PROVED** (~200 lines). When RM halts via explicit halt instruction, compiled BF halts. Chain: mkBFState \u2192 dispatch blocks \u2192 matching halt \u2192 cell0=0 \u2192 loop exits.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "multiStepSimulation",
@@ -9394,14 +9496,14 @@
       "module": "Foundations/Metatheory/Soundness",
       "session": 130,
       "strategy": "weak existential",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "verified_typeCheck_bf_simulable",
       "module": "Foundations/Metatheory/Soundness",
       "session": 130,
       "strategy": "weak existential",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "typeCheck",
@@ -9429,7 +9531,7 @@
       "module": "Foundations/Pregeometry/ReggeCalculus",
       "session": 100,
       "strategy": "Defined as 2\u03c0 - \u03a3(dihedral angles). Enriched Hinge structure with dihedralAngles field.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "simplexVolume",
@@ -9457,7 +9559,7 @@
       "module": "Foundations/QuantumDarwinism/DensityOperator",
       "session": 82,
       "strategy": "def implemented",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "vonNeumannEntropy_zero_iff_pure",
@@ -9485,7 +9587,7 @@
       "module": "Foundations/QuantumDarwinism/Einselection",
       "session": 88,
       "strategy": "FILE SORRY-FREE",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "pointer_states_minimize_entropy",
@@ -9506,21 +9608,21 @@
       "module": "Foundations/QuantumDarwinism/Envariance",
       "session": 108,
       "strategy": "166 lines, 3 sorrys eliminated. Key insight: use d = #{nonzero eigenvalues of \u03c1_E} instead of dim(H_E). Zero-eigenvalue terms vanish since T(vb k) = 0 when eigenvalue \u03bb_k = 0. Full bipartite quantum s",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "fragmentMutualInfo",
       "module": "Foundations/QuantumDarwinism/Redundancy",
       "session": 82,
       "strategy": "def implemented",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "bennett_reversibility",
       "module": "Foundations/ReversibleComputation",
       "session": 102,
       "strategy": "in 1 line. Statement quantifies over all f : \u2115 \u2192 \u2115 (not just computable), so empty steps witness the existential. Documented that stronger version needs Turing machine simulation.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "sections_equiv_equivariant_maps",
@@ -9534,28 +9636,28 @@
       "module": "Geometry/FiberBundle/Connection",
       "session": 78,
       "strategy": "+5 cascade",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "parallelTransport",
       "module": "Geometry/FiberBundle/Connection",
       "session": 68,
       "strategy": "genuine definition",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "holonomy",
       "module": "Geometry/FiberBundle/Connection",
       "session": 68,
       "strategy": "genuine definition",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "parallelTransport_const_loop",
       "module": "Geometry/FiberBundle/Connection",
       "session": 73,
       "strategy": "via constant horizontal path + lift uniqueness",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "holonomyGroup_one_mem",
@@ -9569,14 +9671,14 @@
       "module": "Geometry/FiberBundle/Curvature",
       "session": 82,
       "strategy": "def, FILE SORRY-FREE",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "yangMills_topological_bound",
       "module": "Geometry/FiberBundle/Curvature",
       "session": 82,
       "strategy": "FILE SORRY-FREE",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "yangMills_gauge_invariant_bundle",
@@ -9625,14 +9727,14 @@
       "module": "Physics/Classical/Hamiltonian",
       "session": 95,
       "strategy": "FILE SORRY-FREE",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "first_variation_formula",
       "module": "Physics/Classical/Lagrangian",
       "session": 67,
       "strategy": "Lagrangian.lean sorry-free!",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "first_variation_by_parts",
@@ -9681,28 +9783,28 @@
       "module": "Physics/Classical/YangMillsClassical",
       "session": 102,
       "strategy": "2 definition sorrys ELIMINATED. Now has actual formula A'_\u03bc = Ad(g)A_\u03bc + \u03c9_\u03bc.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "yangMillsAction_gauge_invariant",
       "module": "Physics/Classical/YangMillsClassical",
       "session": 102,
       "strategy": "via pointwise integrand equality + Ad-invariance.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "ssh_has_band_gap",
       "module": "Physics/CondensedMatter/BandGap",
       "session": 76,
       "strategy": "FILE SORRY-FREE",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "silicon_has_band_gap",
       "module": "Physics/CondensedMatter/BandGap",
       "session": 62,
       "strategy": "eigenvalue trace+det characterization",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "hasIndirectBandGap",
@@ -9807,7 +9909,7 @@
       "module": "Physics/QFT/Axioms/CPTTheorem",
       "session": 153,
       "strategy": "restructured cpt_theorem conclusion",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "LocMorphism.comp",
@@ -9821,7 +9923,7 @@
       "module": "Physics/QFT/Axioms/PoincareGroup",
       "session": 76,
       "strategy": "definition filled",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "OSTheory.toReflectionPositive",
@@ -9870,28 +9972,28 @@
       "module": "Physics/QFT/Axioms/Reconstruction",
       "session": 154,
       "strategy": "UniformSpace diamond resolved",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "OS_Hamiltonian",
       "module": "Physics/QFT/Axioms/Reconstruction",
       "session": 49,
       "strategy": "trivial on PUnit",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "schwingerDysonCondition",
       "module": "Physics/QFT/Axioms/WightmanAxioms",
       "session": 110,
       "strategy": "sorry'd Prop \u2192 real Prop. Schwinger-Dyson equation formalized.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "schwingerDysonCondition",
       "module": "Physics/QFT/Axioms/WightmanAxioms",
       "session": 148,
       "strategy": "encoding fix \u2014 replaced sorry Prop",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "WightmanTheory.hasClassicalLimit",
@@ -9905,21 +10007,21 @@
       "module": "Physics/QFT/Constructive/ClusterExpansion",
       "session": 87,
       "strategy": "KP condition + exp(a(\u03b3))\u22651",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "cluster_expansion_exponentialDecay",
       "module": "Physics/QFT/Constructive/ClusterExpansion",
       "session": 87,
       "strategy": "Bridge polymer union bound",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "weakCoupling_massGap",
       "module": "Physics/QFT/Constructive/ClusterExpansion",
       "session": 87,
       "strategy": "\u03b2_c=1, \u0394=\u03b2/2",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "ContinuumLimitExists",
@@ -9968,7 +10070,7 @@
       "module": "Physics/QFT/Constructive/LatticeGaugeTheory",
       "session": 48,
       "strategy": "defined as -log(\u03bb\u2081/\u03bb\u2080)/a from transfer matrix eigenvalues",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "stringTension",
@@ -9982,7 +10084,7 @@
       "module": "Physics/QFT/Constructive/ThermodynamicLimit",
       "session": 87,
       "strategy": "all proved (weak form via L=1 instantiation)",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "geometric_cauchy_bound",
@@ -9996,28 +10098,28 @@
       "module": "Physics/QFT/Constructive/TransferMatrix",
       "session": 53,
       "strategy": "type-level sorry eliminated",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "wick_rotation_wightman_to_schwinger",
       "module": "Physics/QFT/Constructive/WickRotation",
       "session": 141,
       "strategy": "5 lines. Factors through Wightman_massGap_implies_OS_massGap from Reconstruction.lean. Note: transitively depends on sorry'd upstream theorem.",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "schwinger_two_point_decay",
       "module": "Physics/QFT/Constructive/WickRotation",
       "session": 87,
       "strategy": "Extracted exponential decay bound from OSTheory.hasMassGap, evaluated at specific spacetime points",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "massGap_equivalence",
       "module": "Physics/QFT/Constructive/WickRotation",
       "session": 154,
       "strategy": "statement fix + proved",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "vacuum_norm",
@@ -10052,7 +10154,7 @@
       "module": "Physics/QFT/Renormalization/EpsteinGlaser",
       "session": 52,
       "strategy": "with current pointwise types",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "partitionFunction_SU2_summable",
@@ -10066,42 +10168,42 @@
       "module": "Physics/Quantum/HarmonicOscillator",
       "session": 94,
       "strategy": "inductive Gaussian bound",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "hermiteFunction_product_integrable",
       "module": "Physics/Quantum/HarmonicOscillator",
       "session": 93,
       "strategy": "products \u03c6_m\u00b7\u03c6_n are integrable. Gaussian envelope bound + integrable_rpow_mul_exp_neg_mul_sq.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "hermiteFunction_deriv_product_integrable",
       "module": "Physics/Quantum/HarmonicOscillator",
       "session": 93,
       "strategy": "\u03c6_m\u00b7\u03c6_n' integrable. Same framework via derivative relation.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "hermiteFunction_deriv_product_integrable'",
       "module": "Physics/Quantum/HarmonicOscillator",
       "session": 93,
       "strategy": "\u03c6_m'\u00b7\u03c6_n integrable. Symmetric case.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "hermiteFunction_x_product_integrable",
       "module": "Physics/Quantum/HarmonicOscillator",
       "session": 93,
       "strategy": "x\u00b7\u03c6_m\u00b7\u03c6_n integrable. Extra polynomial power absorbed by Gaussian.",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "creation_annihilation_L2_adjoint",
       "module": "Physics/Quantum/HarmonicOscillator",
       "session": 92,
       "strategy": "\u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9. Drop conjugation via hermiteFunction_conj (real-valued), simplify I\u00b7(-I\u00b7z)=z, cancel x-weighted product terms, reduce to IBP: \u222b\u03c6_m\u00b7\u03c6_n' = -\u222b\u03c6_m'\u00b7\u03c6_n via Mathlib's integral_",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "integral_sq_exp_neg_sq",
@@ -10150,7 +10252,7 @@
       "module": "Physics/Quantum/JacobsonDerivation",
       "session": 133,
       "strategy": "! Einstein equations from thermodynamics (Jacobson 1995). File completely restructured from vacuous 4-Prop axioms to genuine formalization: SymBilinForm on R^4, Minkowski metric eta=diag(-1,1,1,1), Cl",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "schrodinger_equation",
@@ -10192,14 +10294,14 @@
       "module": "Targets/ItFromBitBridge",
       "session": 85,
       "strategy": "\u03b5-ball contradiction",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "it_from_bit_bridge",
       "module": "Targets/ItFromBitBridge",
       "session": 83,
       "strategy": "structural, depends on spectrum_avoids_gap",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "wilsonAction",
@@ -10213,7 +10315,7 @@
       "module": "Targets/MassGapFromLattice",
       "session": 80,
       "strategy": "vacuous sig",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "timesliceHilbert_normedAddCommGroup",
@@ -10255,14 +10357,14 @@
       "module": "Targets/MassGapFromLattice",
       "session": 104,
       "strategy": "def-sorry eliminated, genuine sSup definition",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "transferMatrix_secondEigenvalue",
       "module": "Targets/MassGapFromLattice",
       "session": 104,
       "strategy": "def-sorry eliminated",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "latticeMassGap",
@@ -10276,21 +10378,21 @@
       "module": "Targets/MassGapFromLattice",
       "session": 80,
       "strategy": "vacuous sig",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "YMEuclideanMeasure",
       "module": "Targets/MassGapFromOS",
       "session": 133,
       "strategy": "def-sorry eliminated (replaced with zero measure honest stub). Kills axiom contagion.",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "ym_exponential_decay",
       "module": "Targets/MassGapFromOS",
       "session": 134,
       "strategy": "(4 lines). Trivial vacuum S\u2082=0 makes exponential decay immediate.",
-      "difficulty": "very-hard"
+      "difficulty": "hard"
     },
     {
       "sorry": "spectralGapMatrix",
@@ -10373,6 +10475,31 @@
       "type": "strategy",
       "context": "SESSION_190",
       "description": "60m remaining, all sorrys are hard. Using remaining time for sorry documentation \u2014 36 sorrys missing docs. This helps future sessions identify tractable targets."
+    },
+    {
+      "type": "strategy",
+      "context": "session_190",
+      "description": "scanning unknown/medium difficulty targets. 14 candidates: 4 in PVMIntegration (SpectralTheorem cluster), 2 GapCorrectness, 1 WightmanAxioms, 1 TransferMatrix, 1 ScalarField, 1 RiemannHypothesis. Key: generalized_pair_verified and suffix_independence_verified in GapCorrectnessStructureNative.lean \u2014 "
+    },
+    {
+      "type": "strategy",
+      "context": "session_190",
+      "description": "SpectralTheorem/PVM targets ALL blocked by Measurable f refactor (108 call sites). FockSpace blocked by Mathlib. Focusing on: (1) bitmap_nonzero_tail_eq_canonical \u2014 2 sessions of infra built, (2) scan other hard sorrys for approachable ones. FiniteDimSpectral has 4 hard sorrys (bisect algorithm). St"
+    },
+    {
+      "type": "strategy",
+      "context": "bitmap_nonzero_tail_eq_canonical",
+      "description": "selected as primary target. Sessions 188-189 built 5 computational lemmas (phases14_scanState_verified, phase6_output_verified, endToEnd_alt_tail_verified, allPositions_single1_verified, bitmapScanLoop_fullState). Goal: prove LHS = some (bitmapExpected byte0 true) for arbitrary nonzero tail."
+    },
+    {
+      "type": "strategy",
+      "context": "bitmap_nonzero_tail_eq_canonical",
+      "description": "proof plan crystallized: (1) add dirty-bg native_decide check in ScanChecks (cells 0-7 = 255), (2) two-value argument: bg=0 + bg=255 \u27f9 cells 0-7 preserved for ALL bg, (3) chain: agreeModInput through phases 2-4, cell10AfterScan_nonzero through scan loop, frame condition for cells 0-7, phase6 output."
+    },
+    {
+      "type": "discovery",
+      "context": "bitmap_nonzero_tail_eq_canonical",
+      "description": "key discovery: after phases 1-4 (divmod2 \u00d7 2 + bit extraction), cells 0-7 are ALL cleaned to 0. The BF program's scratch space is fully reclaimed. This means the post-phases14 state IS exactly mkBitmapScanState \u2014 no 'dirty background' issue at all. The frame condition for cells 0-7 was never needed "
     }
   ],
   "effectiveness": [
@@ -13853,10 +13980,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1158,
+    "journal_insights": 1174,
     "successful_attempts": 256,
     "failed_attempts": 3,
-    "activity_events": 3,
+    "activity_events": 8,
     "effectiveness_scored": 231
   },
   "by_module": {

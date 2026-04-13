@@ -11,27 +11,32 @@ import { scaleLinear } from "d3-scale";
 import { easeCubicInOut as easeInOut, easeCubicOut as easeOut } from "d3-ease";
 import "d3-transition"; // Activate .transition() on d3 selections
 
-// ===// Status colors (D-20, UI-SPEC Node Status Colors)
+// ===// Status colors — blueprint palette
 const STATUS_COLORS = {
-  proved: "#22c55e",
-  ready: "#3b82f6",
-  blocked: "#ef4444",
-  stuck: "#eab308",
-  sorry: "#6b7280",
+  proved: "#5b9bd5",   // calm blueprint blue
+  ready: "#e8e8e8",    // bright white (ready to prove)
+  blocked: "#d46a6a",  // muted red
+  stuck: "#d4a94a",    // muted amber
+  sorry: "#4a6a8a",    // steel blue-grey
 };
 
-// ===// Accent and surface colors
-const ACCENT_CYAN = "#00d4ff";
-const EDGE_COLOR = "#1e1e30";
-const SURFACE_VOID = "#0a0a0f";
-const SURFACE_DARK = "#0d0d14";
-const SURFACE_MID = "#141420";
-const BORDER_DIM = "#1e1e30";
-const BORDER_BRIGHT = "#2a2a44";
-const TEXT_PRIMARY = "#cccccc";
-const TEXT_BRIGHT = "#eeeeee";
-const TEXT_DIM = "#444444";
-const TEXT_MUTED = "#888888";
+// ===// Blueprint surface and accent colors
+const ACCENT_CYAN = "#7ec8e3";
+const EDGE_COLOR = "#2a4a6a";
+const SURFACE_VOID = "#0d1b2a";
+const SURFACE_DARK = "#0f1f33";
+const SURFACE_MID = "#132840";
+const BORDER_DIM = "#1b3a5c";
+const BORDER_BRIGHT = "#2a5580";
+const TEXT_PRIMARY = "#8ab4d6";
+const TEXT_BRIGHT = "#c0ddf0";
+const TEXT_DIM = "#2a4a6a";
+const TEXT_MUTED = "#5889aa";
+
+// ===// Blueprint grid constants
+const GRID_COLOR = "#162d4a";
+const GRID_SIZE = 50;
+const GRID_MINOR_COLOR = "#11243d";
 
 // ===// Node size scale: dependent_count -> diameter (D-17, UI-SPEC)
 const nodeSizeScale = scaleLinear()
@@ -338,6 +343,46 @@ export function initGraph(containerEl) {
   // Defs block for patterns
   var defs = state.svg.append("defs");
   createPatternDefs(defs);
+
+  // Blueprint grid pattern (minor + major lines)
+  var minorGrid = defs.append("pattern")
+    .attr("id", "bp-grid-minor")
+    .attr("width", GRID_SIZE)
+    .attr("height", GRID_SIZE)
+    .attr("patternUnits", "userSpaceOnUse");
+  minorGrid.append("path")
+    .attr("d", "M " + GRID_SIZE + " 0 L 0 0 0 " + GRID_SIZE)
+    .attr("fill", "none")
+    .attr("stroke", GRID_MINOR_COLOR)
+    .attr("stroke-width", 0.5);
+
+  var majorGrid = defs.append("pattern")
+    .attr("id", "bp-grid-major")
+    .attr("width", GRID_SIZE * 5)
+    .attr("height", GRID_SIZE * 5)
+    .attr("patternUnits", "userSpaceOnUse");
+  majorGrid.append("rect")
+    .attr("width", GRID_SIZE * 5)
+    .attr("height", GRID_SIZE * 5)
+    .attr("fill", "url(#bp-grid-minor)");
+  majorGrid.append("path")
+    .attr("d", "M " + (GRID_SIZE * 5) + " 0 L 0 0 0 " + (GRID_SIZE * 5))
+    .attr("fill", "none")
+    .attr("stroke", GRID_COLOR)
+    .attr("stroke-width", 1);
+
+  // Full-viewport grid background rect (behind everything)
+  state.svg.insert("rect", ":first-child")
+    .attr("width", "100%")
+    .attr("height", "100%")
+    .attr("fill", SURFACE_VOID);
+  state.svg.insert("rect", "g")
+    .attr("class", "bp-grid-bg")
+    .attr("width", "200%")
+    .attr("height", "200%")
+    .attr("x", "-50%")
+    .attr("y", "-50%")
+    .attr("fill", "url(#bp-grid-major)");
 
   // Main graph group that will be transformed by zoom
   state.graphGroup = state.svg.append("g").attr("class", "graph-content");

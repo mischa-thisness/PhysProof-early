@@ -186,7 +186,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-12T17:30:49-06:00 -->
+<!-- Last updated: 2026-04-12T19:14:18-06:00 -->
 
 ## Current Project State
 
@@ -195,8 +195,8 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 104
-- Done: 579 (genuine proofs)
-- Vacuous: 0 (trivial/True — not real proofs)
+- Done: 576 (genuine proofs)
+- Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 97
 - Blocked: 0
 - Stuck: 7
@@ -220,4 +220,4 @@ Build completed successfully.
 
 ### Next Priority
 1. **Prove `bitmap_nonzero_tail_eq_canonical`** — assembly proof connecting proved infrastructure. Two approaches: (a) write `scanBody_general` that works for arbitrary cell 0-7 backgrounds (~50 lines, by tracing 5-instruction execution), or (b) use `allPositions_single1_verified` + algebraic argument that any nonzero tail reduces to a single-1 tail.
-2. **Explore other hard sorrys** — all remaining 104 sorrys are hard/very-hard/blocked. Consider the `integralBounded` contagion chain (poisons 20+ downstream declarations) and near-sorry-free files (HarmonicOscillator 16/18, GrandUnification 2/4, ScalarField 8/10).
+2. **Explore other hard sorrys** — all remaining 104 sorrys are hard/very-hard/blocked. Consider the `integralBounded` Measurable f refactor (108 c

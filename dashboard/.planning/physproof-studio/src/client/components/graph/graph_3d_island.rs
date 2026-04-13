@@ -94,14 +94,11 @@ pub fn GraphIsland3D(
     let active_tab = expect_context::<RwSignal<TabId>>();
     let initialized = RwSignal::new(false);
 
-    // Effect: initialize the 3D graph when it first becomes visible (not on mount,
-    // because the container has zero dimensions while display:none).
+    // Effect: initialize the 3D graph when the container mounts and data is available.
+    // The JS side handles deferred WebGL creation via ResizeObserver (waits for
+    // non-zero container dimensions before creating the Three.js renderer).
     Effect::new(move |_| {
         if initialized.get_untracked() {
-            return;
-        }
-        // Only init when 3D view is active (container has real dimensions)
-        if view_mode.get() != GraphViewMode::ThreeD {
             return;
         }
         let Some(el) = container_ref.get() else { return };

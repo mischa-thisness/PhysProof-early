@@ -63,12 +63,21 @@ make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
 make lint                  # run env_linters + compile custom linter
 
 # Continuous learning
-make calibrate             # show deadends + apply difficulty calibrations from journals
+make calibrate             # show deadends + apply difficulty calibrations from journals + auto-calibrate
+make auto-calibrate        # auto-calibrate difficulty from attempt signals only
 make guards                # generate assert_no_sorry guards (CHECK=1 for report only)
 make knowledge             # per-target knowledge bundles from prior sessions
+make knowledge-query ARGS="--target X"  # unified query across all 6 data stores
 make query-history ARGS="--target X"  # query activity log + attempt history
 make reclassify            # auto-unblock sorrys whose blockers are done
-make strategies            # show strategy index summary (successes + failures)
+make strategies            # show strategy index summary (with effectiveness scores)
+
+# Intelligence (automated quality monitoring)
+make compliance            # emission quality report (activity/thinking/SVG counts vs targets)
+make freshness             # staleness check for indexes, daemons, logs (REPAIR=1 to auto-fix)
+make analytics             # emission trend analysis (proved/session, stuck-to-proved, anomalies)
+make journal-quality       # score journal quality 0-100 (ALL=1 for all journals)
+make retro                 # retrospective learning loop (prediction accuracy, trends)
 
 # Dashboard & publishing
 make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
@@ -91,6 +100,7 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 
 Prepares a session briefing (`.session-briefing.md`). Pipeline:
 
+0. **Freshness check** — `freshness-watchdog.py --repair` auto-repairs stale strategy index, dead daemons, oversized activity log
 1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
@@ -102,7 +112,8 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
 5. **Lean file index** — compact table of all `.lean` files with line counts and open sorry counts (Claude reads file contents on-demand via Read/Grep/Glob)
 6. **Integrity summary** — `integrity-summary.py` classifies each check as PASS/WARNING/CRITICAL, only expanding detail for findings
 7. **History synthesis** — last 5 sessions' context + activity log highlights (no full archive)
-8. **Briefing assembly** — compact `.session-briefing.md` (~200-400KB vs previous ~5.6MB)
+8. **Intelligence summary** — emission compliance score, retrospective trend, journal quality, emission analytics (injected into briefing)
+9. **Briefing assembly** — compact `.session-briefing.md` (~200-400KB vs previous ~5.6MB)
 
 **Post-briefing protocol:**
 - Read the full briefing — it's now compact enough to ingest entirely. Key sections: build status, sorry progress, integrity summary, top proof targets, changes since last session, Hypothesis annotations, recent session context (last 5).
@@ -113,11 +124,11 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
 ### `make end MSG="session NNN: what was done"`
 
 Pipeline:
-- **Phase A (11 parallel integrity jobs + learning loop):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Then: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
-- **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage
-- **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
+- **Phase A (11 parallel integrity jobs + learning loop + intelligence loop):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Then learning loop: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index (with effectiveness scoring). Then intelligence loop: auto-calibrate difficulty from attempt signals, auto-emit thinking events from session behavior, emission analytics update. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
+- **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **journal quality scoring** (0-100 across 7 dimensions), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
+- **Phase C (cleanup):** stale worktree removal + orphan branch cleanup + activity log rotation
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`
-- **Phase E (parallel sync + emit):** dashboard sync, SourceHut sync, session recap emit, proved events
+- **Phase E (parallel sync + emit):** dashboard sync, SourceHut sync, session recap emit, proved events, **retrospective recording** (target prediction accuracy, difficulty calibration accuracy)
 
 Integrity gates in Phase A catch regressions BEFORE commit:
 - `!! VACUOUS REGRESSION` — new True-typed declarations
@@ -182,11 +193,15 @@ Claude: session-loop.sh resume  # budget check: 87% used → AUTO-STOP
 
 | Phase | Script | Time | Events |
 |-------|--------|------|--------|
-| Warm end | `end-session.sh --warm` | ~15s | 12 pipeline events |
+| Warm end | `end-session.sh --warm` | ~18s | 12 pipeline events |
 | Learning loop | backfill + reclassify + strategy rebuild | ~5s | 1 learning event |
-| Auto-journal | `generate-auto-journal.py` | ~2s | (writes journal from artifacts) |
+| Intelligence loop | auto-calibrate + auto-emit thinking + analytics | ~2s | 0-3 thinking events |
+| Phase B intelligence | journal quality + compliance recording | ~1s | (parallel with guards) |
+| Auto-journal | `generate-auto-journal.py` | ~2s | (writes enriched journal) |
 | Git commit+push | Phase D+E | ~10s | 2 events (commit, sync) |
-| Warm start | `start-session.sh --warm` | ~10s | 6 pipeline events |
+| Phase E intelligence | retrospective recording | ~1s | (parallel with dashboard sync) |
+| Warm start | `start-session.sh --warm` | ~12s | 6 pipeline events |
+| Freshness check | `freshness-watchdog.py --repair` | ~2s | (auto-repairs stale indexes/daemons) |
 | Proof work | Claude autonomous | ~20-40min | 25-40 events |
 | Budget check | `session-loop.sh budget` | <1s | 1 event |
 
@@ -220,15 +235,39 @@ Fills all 12 required journal sections. Not as rich as human-written journals, b
 | `scripts/_session-lib.sh` | Shared functions (daemon mgmt, git staging, emissions, loop state) |
 | `scripts/session_helpers.py` | Extracted inline Python (file index, batch targets, journal validation) |
 
-### New learning scripts (wired into make end automatically)
+### Learning scripts (wired into make end automatically)
 
 | Script | Purpose | Makefile target |
 |--------|---------|----------------|
 | `reclassify-unblocked.py` | Auto-promote blocked→ready when blockers proved | `make reclassify` |
 | `query-history.py` | Query activity log + attempt history | `make query-history` |
-| `strategy-index.py` | Cross-session strategy memory (1,150+ patterns) | `make strategies` |
+| `strategy-index.py` | Cross-session strategy memory with effectiveness scoring | `make strategies` |
 | `target-knowledge.py` | Per-target knowledge bundles | `make knowledge` |
 | `backfill-sorry-from-journals.py` | Populate attempt_history from journals | `make backfill` |
+
+### Intelligence scripts (wired into session lifecycle automatically)
+
+| Script | Purpose | Runs at | Makefile target |
+|--------|---------|---------|----------------|
+| `freshness-watchdog.py` | Detect/repair stale indexes, dead daemons, log growth | `make session` Step 0 | `make freshness` |
+| `calibrate-difficulty.py --auto` | Auto-calibrate difficulty from attempt signals | `make end` Phase A | `make auto-calibrate` |
+| `auto-emit-thinking.py` | Auto-generate pivot/stuck/calibration events | `make end` Phase A | (inline) |
+| `emission-analytics.py` | Track proved/session trends, anomaly detection | `make end` Phase A | `make analytics` |
+| `journal-quality.py` | Score journal quality 0-100 across 7 dimensions | `make end` Phase B | `make journal-quality` |
+| `emission-compliance.py` | Track activity/thinking/SVG counts vs protocol | `make end` Phase B | `make compliance` |
+| `retrospective.py` | Meta-learning: target accuracy, difficulty accuracy | `make end` Phase E | `make retro` |
+| `knowledge-query.py` | Unified query across all 6 data stores | (manual) | `make knowledge-query` |
+| `emission-schema.py` | Event payload validation (35 types defined) | (manual) | (inline) |
+
+### Intelligence databases (git-committed via `_session-lib.sh`)
+
+| File | Purpose | Updated by |
+|------|---------|-----------|
+| `.emission-compliance.json` | Emission quality scores per session (last 50) | `emission-compliance.py --record N` |
+| `.emission-analytics.json` | Proved/session trends, stuck-to-proved rates | `emission-analytics.py` |
+| `.retrospective.json` | Target prediction accuracy, difficulty accuracy | `retrospective.py --session N` |
+| `.daemon-registry.json` | Daemon PID, heartbeat, interval tracking | `start-daemons.sh` |
+| `.auto-emit-state.json` | Dedup keys for auto-emitted thinking events | `auto-emit-thinking.py` |
 
 ## Session Journal Requirements
 

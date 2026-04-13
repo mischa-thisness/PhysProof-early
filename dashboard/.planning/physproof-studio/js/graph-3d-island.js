@@ -105,13 +105,7 @@ function buildNodeGeometry(node) {
     });
     trackDisposable(mathlibGeo);
     trackDisposable(mathlibMat);
-    var mathlibMesh = new THREE.Mesh(mathlibGeo, mathlibMat);
-
-    // Label
-    var mathlibLabel = createNodeLabel(node.name, true);
-    mathlibMesh.add(mathlibLabel);
-
-    return mathlibMesh;
+    return new THREE.Mesh(mathlibGeo, mathlibMat);
   }
 
   // PhysProof nodes: shape encodes declaration type
@@ -152,12 +146,8 @@ function buildNodeGeometry(node) {
 
   var mesh = new THREE.Mesh(geometry, material);
 
-  // Node label
-  var label = createNodeLabel(node.name, false);
-  mesh.add(label);
-
-  // Contagion badge (D-12)
-  if (node.tags && node.tags.indexOf("contagion-poisoned") !== -1) {
+  // Contagion badge (D-12) — only for selected node (avoid DOM bloat)
+  if (isSelected && node.tags && node.tags.indexOf("contagion-poisoned") !== -1) {
     var badge = createContagionBadge();
     badge.position.set(radius * 0.8, radius * 0.8, 0);
     mesh.add(badge);
@@ -213,6 +203,11 @@ function createContagionBadge() {
   badgeDiv.textContent = "\u26A0";
   var badge = new CSS2DObject(badgeDiv);
   return badge;
+}
+
+// ===// Escape HTML for safe tooltip rendering
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 // ===// Link color function based on overlay states
@@ -611,11 +606,9 @@ function checkClustering() {
   var cam = state.graph.camera();
   var camDist = cam.position.length();
 
-  if (camDist > CLUSTER_THRESHOLD && !state.clustered) {
-    collapseIntoClusters();
-  } else if (camDist < EXPAND_THRESHOLD && state.clustered) {
-    expandFromClusters();
-  }
+  // Auto-clustering disabled: with 2000+ nodes the cluster spheres
+  // overlap and produce an illegible view. Individual nodes with
+  // hover labels are more useful.
 }
 
 // ===// Collapse nodes into module-level cluster spheres (UI-SPEC C-03)
@@ -831,7 +824,32 @@ export function init3DGraph(container, graphDataJson) {
   // Build critical path data
   buildCriticalPathSets();
 
-  // Filter initial data (Mathlib hidden by default)
+  // If container has dimensions, create immediately. Otherwise defer via
+  // ResizeObserver until the container becomes visible (display:none -> block).
+  if (container.clientWidth > 0 && container.clientHeight > 0) {
+    createGraph();
+  } else {
+    console.log("[3D] container hidden, deferring via ResizeObserver");
+    var observer = new ResizeObserver(function(entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var cr = entries[i].contentRect;
+        if (cr.width > 0 && cr.height > 0) {
+          console.log("[3D] container visible:", cr.width + "x" + cr.height);
+          observer.disconnect();
+          createGraph();
+          break;
+        }
+      }
+    });
+    observer.observe(container);
+  }
+}
+
+// ===// Actually create the ForceGraph3D (called when container has real dimensions)
+function createGraph() {
+  if (state.graph) return; // already created
+
+  var container = state.container;
   var filteredData = getFilteredData();
 
   // Set ARIA attributes (T-04-06 accessibility)
@@ -839,8 +857,7 @@ export function init3DGraph(container, graphDataJson) {
   container.setAttribute("aria-label", "3D dependency graph of project declarations");
 
   // Create ForceGraph3D (per RESEARCH Pattern 1)
-  var cssRenderer = new CSS2DRenderer();
-  state.graph = ForceGraph3D({ controlType: "orbit", extraRenderers: [cssRenderer] })
+  state.graph = ForceGraph3D({ controlType: "orbit" })
     (container)
     .backgroundColor(SURFACE_VOID)
     .warmupTicks(50)
@@ -849,6 +866,15 @@ export function init3DGraph(container, graphDataJson) {
     .nodeThreeObject(buildNodeGeometry)
     .nodeThreeObjectExtend(false)
     .nodeId("name")
+    .nodeLabel(function(node) {
+      var status = node.status || "unknown";
+      var kind = node.kind || "unknown";
+      var deps = node.dependent_count || 0;
+      return "<div style=\"font-family:JetBrains Mono,monospace;font-size:12px;background:rgba(10,10,15,0.9);color:#eee;padding:6px 10px;border-radius:4px;border:1px solid #2a2a44;max-width:400px;\">"
+        + "<b>" + escapeHtml(node.name) + "</b><br>"
+        + "<span style=\"color:#888;\">" + kind + " | " + status + " | " + deps + " deps</span>"
+        + "</div>";
+    })
     .nodeVisibility(function(node) {
       return !node.is_mathlib || state.mathlibVisible;
     })
@@ -859,11 +885,10 @@ export function init3DGraph(container, graphDataJson) {
     .linkTarget("target")
     .onNodeClick(handleNodeClick)
     .onNodeHover(handleNodeHover)
-    .onNodeDblClick(handleNodeDoubleClick)
+    .onNodeRightClick(handleNodeDoubleClick)
     .graphData(filteredData);
 
-  console.log("[3D] ForceGraph3D created, renderer:", state.graph.renderer() ? "ok" : "MISSING");
-  console.log("[3D] filtered data:", filteredData.nodes.length, "nodes,", filteredData.links.length, "links");
+  console.log("[3D] ForceGraph3D created, nodes:", filteredData.nodes.length, "links:", filteredData.links.length);
 
   // Set up scene lighting
   var scene = state.graph.scene();

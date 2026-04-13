@@ -643,7 +643,7 @@ def cell10AfterScan (c10_initial : UInt8) (tail : List UInt8) : UInt8 :=
   tail.foldl cell10Update c10_initial
 
 /-- If the tail has any nonzero byte, cell 10 after scan is 1. -/
-private theorem cell10AfterScan_nonzero (c10 : UInt8) (tail : List UInt8)
+theorem cell10AfterScan_nonzero (c10 : UInt8) (tail : List UInt8)
     (htany : tail.any (· != 0) = true) :
     cell10AfterScan c10 tail = 1 := by
   induction tail generalizing c10 with

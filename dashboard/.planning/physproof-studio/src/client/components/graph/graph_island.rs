@@ -214,7 +214,7 @@ pub fn GraphIsland(
         <div
             node_ref=container_ref
             class="overflow-hidden"
-            style="background: #0a0a0f; width: 100%; height: 100%;"
+            style="background: #0d1b2a; width: 100%; height: 100%;"
             role="img"
             aria-label="Dependency graph of project declarations"
         />
