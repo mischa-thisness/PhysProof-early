@@ -2477,6 +2477,34 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
   rw [h_eq, h_pvmIntOp]
   exact hl
 
+/-- Measurable generalization of `integralBounded_tendsto_stepApprox`: the step
+approximations converge to `integralBounded` for any bounded *measurable* f
+(not just continuous). Uses `cauchySeq_stepApprox_measurable` as the bridge.
+The root sorry in `weighted_stepFun_L2_convergence` is inherited transitively,
+but callers see a clean public API. -/
+theorem integralBounded_tendsto_stepApprox_meas (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hf_meas : Measurable f)
+    (x : H) :
+    Filter.Tendsto (fun n => (stepApprox E f n) x)
+      Filter.atTop (nhds ((integralBounded E f hf_bdd hf_meas) x)) := by
+  set C := hf_bdd.choose
+  set hC := hf_bdd.choose_spec
+  set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
+  have hconv : ∀ y, ∃ l, Filter.Tendsto
+      (fun n => (stepApprox E f n) y) Filter.atTop (nhds l) :=
+    fun y => cauchySeq_tendsto_of_complete
+      (cauchySeq_stepApprox_measurable E f C hC_nn hC hf_meas y)
+  have h_eq : integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv :=
+    integralBounded_eq_pvmIntegralOp E f hf_bdd hconv
+  obtain ⟨l, hl⟩ := hconv x
+  have h_pvmIntOp : (pvmIntegralOp E f hf_bdd hconv) x = l := by
+    change (pvmIntegralMap E f C hC_nn hC hconv).mkContinuous C
+      (norm_pvmIntegralMap_le E f C hC_nn hC hconv) x = l
+    simp only [LinearMap.mkContinuous_apply]
+    exact hl.limUnder_eq
+  rw [h_eq, h_pvmIntOp]
+  exact hl
+
 theorem integralBounded_one (E : ProjectionValuedMeasure H) :
     integralBounded E (fun _ => (1 : ℂ)) const_one_bdd measurable_const = ContinuousLinearMap.id ℂ H := by
   -- Use extensionality: show for all x, integralBounded E 1 x = x

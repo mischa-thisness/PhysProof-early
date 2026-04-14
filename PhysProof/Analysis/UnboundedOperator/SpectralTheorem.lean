@@ -2483,13 +2483,10 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
     intro n hn
     -- F_n(L) is the limit of stepApprox(chi_n, k)(L) as k → ∞
     -- prodInd f g n is an indicator function (0 or 1) and generally not continuous,
-    -- so integralBounded_tendsto_stepApprox (which now requires Continuous f) needs
-    -- a sorry here. The convergence still holds for bounded measurable functions.
-    -- TODO: Restructure via Stieltjes integrals or prove convergence for indicator functions.
-    have h_chi_conv := E.integralBounded_tendsto_stepApprox
+    -- but IS measurable. Use the measurable generalization introduced in session 194.
+    have h_chi_conv := E.integralBounded_tendsto_stepApprox_meas
       (prodInd f g n) (prodInd_bdd f g n)
-      (by sorry -- prodInd f g n is an indicator, not continuous
-      ) L
+      (prodInd_measurable f g n hf_meas hg_meas) L
     -- For k ≥ K₀: stepApprox(chi_n, K₀)(L) = stepApprox(1, K₀)(L)
     have h_step_eq := hN_chi n hn
     -- Bound: dist(F_n(L), L) ≤ dist(F_n(L), stepApprox(chi_n, K₀)(L))
