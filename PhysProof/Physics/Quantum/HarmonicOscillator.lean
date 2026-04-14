@@ -1903,69 +1903,51 @@ private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
     push_cast
     ring
 
-/-- **Agmon squared-bound for Hermite functions (per-n form):**
-    `‖φ_n(x)‖² ≤ 2·√((2n+1)/2)` at every `x`, for every `n`.
+/-! ### Extracted helpers for `hermiteFunction_agmon_squared`
 
-    This is the raw output of the 1D Agmon / Sobolev-embedding inequality
-    `|f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂` applied to `φ_n`, using the proved L² norms
-    `‖φ_n‖₂ = 1` and `‖φ_n'‖₂ = √((2n+1)/2)` (the latter from
-    `hermiteFunction_deriv_L2_sq`).
+The 1D Agmon bound `‖φ_n(x)‖² ≤ 2·‖φ_n‖₂·‖φ_n'‖₂` is proved via
+`g(t) := ‖φ_n(t)‖² = -∫_{Ioi x} g'(t) dt` (FTC) + Cauchy-Schwarz.
+Each step is factored into its own private lemma so the pieces are
+individually closable in iterative sessions. -/
 
-    The downstream `hermiteFunction_pointwise_bound` derives the Agmon
-    consequence `‖φ_n(x)‖ ≤ √2·√(n+1)` from this lemma purely
-    algebraically.  This separation scopes the remaining analytical
-    obligation (FTC on (x,∞) + L² Cauchy-Schwarz) to a single clean
-    per-n statement. -/
-private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
-    ‖hermiteFunction n x‖ ^ 2 ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) := by
-  -- Abbreviations
+/-- **Helper (Step 2b for agmon_squared):** The squared norm of the Hermite
+    function `‖φ_n(t)‖²` tends to zero as `t → ∞`. Follows from the gaussian
+    envelope `hermiteFunction_gaussian_envelope` + a squeeze against
+    `C·(1+|t|)^n·exp(-t²/4)`, which itself decays via
+    `rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg` + `tendsto_exp_atBot`. -/
+private theorem hermiteFunction_norm_sq_tendsto_atTop_zero (n : ℕ) :
+    Filter.Tendsto (fun t => ‖hermiteFunction n t‖ ^ 2) Filter.atTop (nhds 0) := by
   set φ := hermiteFunction n with hφ_def
-  -- Step 0: φ is ContDiff at every level, so differentiable at every point.
-  have h_diff : ∀ t, DifferentiableAt ℝ φ t :=
-    fun t => ((hermiteFunction_contDiff n (k := 1)).differentiable (by decide)).differentiableAt
-  -- Step 1: g(t) := ‖φ(t)‖² has derivative 2·⟪φ(t), φ'(t)⟫_ℝ (Mathlib HasDerivAt.norm_sq)
-  have h_g_deriv : ∀ t, HasDerivAt (fun s => ‖φ s‖^2) (2 * @inner ℝ _ _ (φ t) (deriv φ t)) t :=
-    fun t => (h_diff t).hasDerivAt.norm_sq
-  -- Envelope bounds: obtain the gaussian-polynomial upper bound on ‖φ‖ and ‖φ'‖
-  obtain ⟨C, hC_pos, hf_bound, hdf_bound⟩ := hermiteFunction_gaussian_envelope n
-  -- Step 2a: atTop decay of the raw envelope (t ≥ 0 only needed for Ioi x with large x)
-  -- Key lemma: (fun t => t^s · exp(-(1/4)·t²)) =o[atTop] exp(-(1/2)·t), so → 0 atTop
+  obtain ⟨C, hC_pos, hf_bound, _hdf_bound⟩ := hermiteFunction_gaussian_envelope n
+  -- exp(-(1/2)·t) → 0 atTop
   have h_exp_neg_tendsto : Filter.Tendsto (fun t : ℝ => Real.exp (-(1/2) * t)) Filter.atTop (nhds 0) := by
     have h1 : Filter.Tendsto (fun t : ℝ => -(1/2) * t) Filter.atTop Filter.atBot :=
       Filter.tendsto_id.const_mul_atTop_of_neg (show (-(1/2) : ℝ) < 0 by norm_num)
     exact Real.tendsto_exp_atBot.comp h1
-  -- Polynomial · gaussian → 0 at infinity (for natural power n — rpow form)
+  -- t^(n:ℝ) · exp(-(1/4)·t²) → 0 atTop (rpow form)
   have h_poly_gauss_n :
       Filter.Tendsto (fun t : ℝ => t ^ ((n : ℕ) : ℝ) * Real.exp (-(1/4) * t^2)) Filter.atTop (nhds 0) :=
     (rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg
         (by norm_num : (0:ℝ) < 1/4) ((n : ℕ) : ℝ)).tendsto_zero_of_tendsto h_exp_neg_tendsto
-  -- Convert rpow to nat pow: for t ≥ 0, t^(n:ℝ) = t^n (nat). Then multiply by const 2^n·C.
-  have h_nat_pow_eventually :
-      ∀ᶠ t in Filter.atTop, (t ^ ((n : ℕ) : ℝ) : ℝ) = (t ^ n : ℝ) := by
-    filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with t ht
-    rw [Real.rpow_natCast]
+  -- rpow → nat pow on atTop (t ≥ 0 eventually)
   have h_poly_gauss_nat :
       Filter.Tendsto (fun t : ℝ => (t ^ n : ℝ) * Real.exp (-(1/4) * t^2)) Filter.atTop (nhds 0) := by
     apply h_poly_gauss_n.congr'
-    filter_upwards [h_nat_pow_eventually] with t ht
-    rw [ht]
-  -- Step 2b: ‖φ t‖ → 0 atTop via squeeze with the envelope bound.
-  -- For t ≥ 1, (1+|t|) ≤ 2t, so (1+|t|)^n ≤ (2t)^n = 2^n · t^n.
-  -- Hence C · (1+|t|)^n · exp(-t²/4) ≤ C · 2^n · t^n · exp(-t²/4), which → 0.
+    filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with t _ht
+    rw [Real.rpow_natCast]
+  -- Scaled upper bound: C · 2^n · t^n · exp(-t²/4) → 0
   have h_env_upper_tendsto :
       Filter.Tendsto (fun t : ℝ => C * (2 : ℝ)^n * (t^n) * Real.exp (-(1/4) * t^2))
         Filter.atTop (nhds 0) := by
     have := h_poly_gauss_nat.const_mul (C * (2 : ℝ)^n)
     simpa [mul_comm, mul_left_comm, mul_assoc] using this
+  -- Eventually: ‖φ t‖ ≤ C · 2^n · t^n · exp(-t²/4) for t ≥ 1
   have h_env_bound_eventually :
       ∀ᶠ t in Filter.atTop,
         ‖φ t‖ ≤ C * (2 : ℝ)^n * (t^n) * Real.exp (-(1/4) * t^2) := by
     filter_upwards [Filter.eventually_ge_atTop (1 : ℝ)] with t ht
     have h_abs : |t| = t := abs_of_nonneg (by linarith)
     have h_env := hf_bound t
-    -- ‖φ t‖ ≤ C · (1+|t|)^n · exp(-t²/4)
-    -- Need: C · (1+|t|)^n · exp(-t²/4) ≤ C · 2^n · t^n · exp(-t²/4)
-    -- Equivalently: (1+|t|)^n ≤ 2^n · t^n, i.e., 1+|t| ≤ 2t, i.e., 1 ≤ t (given).
     have h_one_le : (1 + |t|) ≤ 2 * t := by rw [h_abs]; linarith
     have h_1t_nn : (0 : ℝ) ≤ 1 + |t| := by linarith [abs_nonneg t]
     have h_pow_le : (1 + |t|) ^ n ≤ (2 * t) ^ n := pow_le_pow_left₀ h_1t_nn h_one_le n
@@ -1984,16 +1966,63 @@ private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
   have h_norm_tendsto : Filter.Tendsto (fun t => ‖φ t‖) Filter.atTop (nhds 0) := by
     apply squeeze_zero' (Filter.Eventually.of_forall (fun t => norm_nonneg _))
       h_env_bound_eventually h_env_upper_tendsto
-  -- Square: ‖φ t‖² → 0² = 0
-  have h_g_tendsto : Filter.Tendsto (fun t => ‖φ t‖^2) Filter.atTop (nhds 0) := by
-    have := h_norm_tendsto.pow 2
-    simpa using this
-  -- Step 3: Integrability of g'(t) = 2·⟪φ(t), deriv φ(t)⟫_ℝ on Ioi x.
+  have := h_norm_tendsto.pow 2
+  simpa using this
+
+/-- **Helper (Step 3 for agmon_squared):** The derivative of the squared
+    norm `g'(t) = 2·⟪φ_n(t), (deriv φ_n) t⟫_ℝ` is integrable on `Ioi x`.
+    Follows from the gaussian envelope bounds on `‖φ_n‖` and `‖deriv φ_n‖`:
+    `‖g'(t)‖ ≤ 2·C²·(1+|t|)^(2n+1)·exp(-t²/2)`, which is `O(exp(-b·t))` at
+    infinity (via `rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg`) and so
+    integrable by `integrable_of_isBigO_exp_neg`. -/
+private theorem hermiteFunction_inner_deriv_integrableOn_Ioi (n : ℕ) (x : ℝ) :
+    MeasureTheory.IntegrableOn
+      (fun t => 2 * @inner ℝ _ _ (hermiteFunction n t) (deriv (hermiteFunction n) t))
+      (Set.Ioi x) := by
+  sorry
+  -- SORRY STATUS: Step 3 of agmon_squared — integrability of g' on Ioi x
+  -- DIFFICULTY: Hard (~40 lines)
+  -- STRATEGY: Dominator bound `‖g'(t)‖ ≤ 2·C²·(1+|t|)^(2n+1)·exp(-t²/2)` from
+  --   two applications of `hermiteFunction_gaussian_envelope`. Show the
+  --   dominator is `O(exp(-b·t))` at infinity via
+  --   `rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg` applied to each monomial of
+  --   `(1+|t|)^(2n+1)` after `(1+|t|)^k ≤ 2^k·(1+|t|^k)`. Apply
+  --   `integrable_of_isBigO_exp_neg` to conclude, restrict to `Ioi x`.
+  -- DEPENDENCIES: hermiteFunction_gaussian_envelope (proved),
+  --   integrable_of_isBigO_exp_neg (Mathlib),
+  --   rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg (Mathlib).
+
+/-- **Agmon squared-bound for Hermite functions (per-n form):**
+    `‖φ_n(x)‖² ≤ 2·√((2n+1)/2)` at every `x`, for every `n`.
+
+    This is the raw output of the 1D Agmon / Sobolev-embedding inequality
+    `|f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂` applied to `φ_n`, using the proved L² norms
+    `‖φ_n‖₂ = 1` and `‖φ_n'‖₂ = √((2n+1)/2)` (the latter from
+    `hermiteFunction_deriv_L2_sq`).
+
+    The downstream `hermiteFunction_pointwise_bound` derives the Agmon
+    consequence `‖φ_n(x)‖ ≤ √2·√(n+1)` from this lemma purely
+    algebraically.  This separation scopes the remaining analytical
+    obligation (FTC on (x,∞) + L² Cauchy-Schwarz) to a single clean
+    per-n statement. -/
+private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
+    ‖hermiteFunction n x‖ ^ 2 ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) := by
+  -- Abbreviation
+  set φ := hermiteFunction n with hφ_def
+  -- Step 0: φ is ContDiff, hence differentiable at every point.
+  have h_diff : ∀ t, DifferentiableAt ℝ φ t :=
+    fun t => ((hermiteFunction_contDiff n (k := 1)).differentiable (by decide)).differentiableAt
+  -- Step 1: g(t) := ‖φ(t)‖² has derivative 2·⟪φ(t), φ'(t)⟫_ℝ (Mathlib HasDerivAt.norm_sq)
+  have h_g_deriv : ∀ t, HasDerivAt (fun s => ‖φ s‖^2) (2 * @inner ℝ _ _ (φ t) (deriv φ t)) t :=
+    fun t => (h_diff t).hasDerivAt.norm_sq
+  -- Step 2: Tendsto (‖φ ·‖²) atTop (nhds 0) — extracted helper.
+  have h_g_tendsto : Filter.Tendsto (fun t => ‖φ t‖^2) Filter.atTop (nhds 0) :=
+    hermiteFunction_norm_sq_tendsto_atTop_zero n
+  -- Step 3: Integrability of g'(t) on Ioi x — extracted helper (sorry'd).
   have h_g'_integrable : MeasureTheory.IntegrableOn
-      (fun t => 2 * @inner ℝ _ _ (φ t) (deriv φ t)) (Set.Ioi x) := by
-    sorry -- TODO STEP 3: envelope bound + integrable_rpow_mul_exp_neg_mul_sq
-  -- Step 4: Apply FTC on Ioi x. Since g(t) → 0 atTop and g is C¹,
-  -- ∫_{Ioi x} g'(t) dt = 0 - g(x) = -‖φ(x)‖².
+      (fun t => 2 * @inner ℝ _ _ (φ t) (deriv φ t)) (Set.Ioi x) :=
+    hermiteFunction_inner_deriv_integrableOn_Ioi n x
+  -- Step 4: FTC application — ∫_{Ioi x} g'(t) dt = 0 - ‖φ(x)‖² = -‖φ(x)‖².
   have h_ftc : ∫ t in Set.Ioi x, 2 * @inner ℝ _ _ (φ t) (deriv φ t) = -(‖φ x‖^2) := by
     have h_cont : ContinuousWithinAt (fun s => ‖φ s‖^2) (Set.Ici x) x :=
       ((h_diff x).hasDerivAt.norm_sq.continuousAt).continuousWithinAt
@@ -2001,19 +2030,19 @@ private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
       (fun t _ => h_g_deriv t) h_g'_integrable h_g_tendsto
     linarith [h]
   -- Step 5: Triangle bound. ‖φ(x)‖² = -∫_{Ioi x} g'(t) dt ≤ ∫_{Ioi x} |g'(t)| dt
-  --         ≤ ∫_{Ioi x} 2·‖φ(t)‖·‖deriv φ(t)‖ dt ≤ ∫_ℝ 2·‖φ(t)‖·‖deriv φ(t)‖ dt.
-  -- Step 6: L² Cauchy-Schwarz: ∫ 2·‖φ‖·‖φ'‖ ≤ 2·‖φ‖_{L²}·‖φ'‖_{L²}.
+  --         ≤ ∫_ℝ 2·‖φ(t)‖·‖deriv φ(t)‖ dt.
+  -- Step 6: L² Cauchy-Schwarz via integral_mul_le_Lp_mul_Lq_of_nonneg at p=q=2:
+  --         ∫ 2·‖φ‖·‖φ'‖ ≤ 2·‖φ‖_{L²}·‖φ'‖_{L²}.
   -- Step 7: Substitute ‖φ‖_{L²} = 1 (orthonormal), ‖φ'‖_{L²} = √((2n+1)/2).
   sorry
   -- PARTIAL PROOF — agmon_squared skeleton (session 196/197)
   -- Step 0 DONE: φ is differentiable.
   -- Step 1 DONE: HasDerivAt (‖φ ·‖²) via Mathlib's HasDerivAt.norm_sq.
-  -- Step 2a DONE: polynomial · gaussian → 0 at infinity (via isLittleO + exp decay).
-  -- Step 2b DONE: Tendsto (‖φ ·‖²) atTop (nhds 0) via squeeze + Tendsto.pow.
-  -- Step 4 SKETCHED: FTC application via integral_Ioi_of_hasDerivAt_of_tendsto
-  --                   (depends on Step 3 sub-sorry).
-  -- REMAINING SUB-SORRIES: Step 3 (integrability), Step 5-7 (bound chain).
-  -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case
+  -- Step 2 DONE: helper hermiteFunction_norm_sq_tendsto_atTop_zero.
+  -- Step 3 SKELETONIZED: helper hermiteFunction_inner_deriv_integrableOn_Ioi (sorry'd).
+  -- Step 4 DONE: FTC application via integral_Ioi_of_hasDerivAt_of_tendsto.
+  -- REMAINING: Step 5-7 — triangle bound, L² Cauchy-Schwarz, substitute.
+  -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case.
 
 /-- **Agmon-type pointwise bound for Hermite functions:**
     `‖φ_n(x)‖ ≤ √2 · √(n+1)` for all `x`, `n`.
