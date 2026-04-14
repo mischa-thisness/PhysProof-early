@@ -10864,8 +10864,16 @@ function updateClaudeNatureBadge() {
     if (m.changed_sections && m.changed_sections.length) tipParts.push('~' + m.changed_sections.length + ' revised: ' + m.changed_sections.slice(0, 3).join(', '));
     if (m.added_lines || m.removed_lines) tipParts.push('+' + (m.added_lines || 0) + ' / -' + (m.removed_lines || 0) + ' lines');
   }
-  badge.setAttribute('title', tipParts.join('\n'));
-  link.setAttribute('title', tipParts.join(' \u00b7 '));
+  // IMPORTANT: this whole function lives inside the HTML_BODY backtick
+  // template literal. Any backslash+n or backslash+u escape in a string
+  // literal here gets evaluated at build time by esbuild and becomes the
+  // literal unicode character, which in the case of LF produces a raw
+  // newline inside a single-quoted string — a syntax error in the output.
+  // Keep separators to printable ASCII only. Even this comment avoids
+  // typing those escape sequences directly.
+  var tipText = tipParts.join(' | ');
+  badge.setAttribute('title', tipText);
+  link.setAttribute('title', tipText);
 }
 
 var docCache = {};

@@ -251,8 +251,15 @@ if os.path.isfile('CLAUDE.md'):
         claude_md = f.read()[:130000]
 
 # Claude.Nature.md — Claude's self-authored nature doc with hourly heartbeats.
-# Compute a change summary against the previous git HEAD version so the
-# dashboard can show "last update" + what was added / removed / changed.
+# The dashboard shows "last update" + what was added / removed / changed.
+# We compare the CURRENT file against the version that existed BEFORE the most
+# recent commit that touched it. This way:
+#   * If the working tree has uncommitted edits on top of HEAD, we compare
+#     working-tree vs HEAD (visible edits are "new").
+#   * If the working tree matches HEAD (common — file just committed),
+#     we compare HEAD vs HEAD~1-for-that-file (show the delta of the last
+#     commit that touched the file). Without this, a just-committed file
+#     shows an empty diff and the badge never appears.
 claude_nature = ''
 claude_nature_meta = {
     'updated_at': '',
@@ -284,14 +291,39 @@ if os.path.isfile('Claude.Nature.md'):
                 hs.append(('h2', s[3:].strip()))
         return hs
     cur_headings = _headings(claude_nature)
-    # Try to obtain previous version from git HEAD
-    prev_text = ''
+
+    # Obtain previous version to diff against.
+    # Step 1: get HEAD version.
+    head_text = ''
     try:
-        prev_text = subprocess.check_output(
+        head_text = subprocess.check_output(
             ['git', 'show', 'HEAD:Claude.Nature.md'],
             stderr=subprocess.DEVNULL, timeout=5).decode('utf-8', 'replace')
     except Exception:
-        prev_text = ''
+        head_text = ''
+
+    # Step 2: if working tree differs from HEAD, the working edits ARE the delta.
+    #         Otherwise, walk back through git log to find the prior version of
+    #         the file (skip the most recent commit that touched it, since that
+    #         IS our current HEAD).
+    prev_text = ''
+    if head_text and claude_nature.strip() != head_text.strip():
+        prev_text = head_text
+    else:
+        # Find last 2 commits that touched the file; diff against the 2nd.
+        try:
+            log_out = subprocess.check_output(
+                ['git', 'log', '-n', '2', '--pretty=format:%H', '--', 'Claude.Nature.md'],
+                stderr=subprocess.DEVNULL, timeout=5).decode('utf-8', 'replace')
+            commits = [c for c in log_out.strip().split('\n') if c]
+            if len(commits) >= 2:
+                prev_text = subprocess.check_output(
+                    ['git', 'show', f'{commits[1]}:Claude.Nature.md'],
+                    stderr=subprocess.DEVNULL, timeout=5).decode('utf-8', 'replace')
+            # len(commits) == 1 means the file was just introduced — treat as new.
+        except Exception:
+            pass
+
     if not prev_text:
         claude_nature_meta['is_new'] = True
         claude_nature_meta['added_lines'] = len(claude_nature.splitlines())
