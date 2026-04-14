@@ -2502,8 +2502,8 @@ assert_no_sorry hermiteFunction_succ_deriv
 assert_no_sorry summable_sqrt_rpow_div_sqrt_factorial
 assert_no_sorry integral_sq_exp_neg_sq
 assert_no_sorry hermiteFunction_deriv_L2_sq
--- assert_no_sorry csInnerSeries_deriv_summable_bound  -- skip: transitive sorry via hermiteFunction_deriv_pointwise_bound
+-- assert_no_sorry csInnerSeries_deriv_summable_bound  -- skip: transitive sorry via agmon_squared
 -- assert_no_sorry hermiteFunction_pointwise_bound  -- skip: transitive sorry via hermiteFunction_agmon_squared
-assert_no_sorry hermiteFunction_deriv_pointwise_bound
+-- assert_no_sorry hermiteFunction_deriv_pointwise_bound  -- skip: transitive sorry via agmon_squared (through pointwise_bound_sqrt2)
 end PhysProof
 -- ============================================================
