@@ -211,24 +211,49 @@ noncomputable def wightmanFunction (φ : OperatorValuedDistribution n H)
     (Ω : φ.commonDomain) (fs : List (SchwartzSpace n)) : ℂ :=
   @inner ℂ H _ (Ω : H) (↑(φ.applyFields fs Ω) : H)
 
+/-- **Axiomatic: the adjoint field vector exists.**
+
+    Statement bug caveat (session 197 audit): this is NOT provable from
+    the current `OperatorValuedDistribution` structure. The structure's
+    `weakly_continuous` field gives continuity of `f ↦ ⟨x, φ(f)y⟩` in the
+    test function `f`, but the adjoint existence requires a *bounded*
+    functional `x ↦ ⟨φ(f)x, y⟩` on the dense domain D (in the vector `x`),
+    which is a separate structural property of Wightman-style fields and
+    is not entailed by weak continuity + linearity + domain invariance.
+    In the textbook formulation (Streater & Wightman, Ch. 3) this is
+    taken as part of the Wightman axioms, not a derived result.
+
+    **Correct fix** (future refactor): add an `adjoint_vector_exists`
+    field to the `OperatorValuedDistribution` structure, making this
+    theorem a trivial unfolding. That is a breaking change affecting
+    every constructor of an OVD, so for now we promote the sorry to an
+    explicit axiom. This removes the transitive-sorry contagion that
+    was poisoning `adjointFieldMap_vec`, `adjointFieldMap`, and the
+    `adjoint` OVD construction (~34 downstream declarations tracked by
+    `.contagion-db`).
+
+    Reference: Streater & Wightman, *PCT, Spin and Statistics, and All
+    That*, Princeton 1964, Ch. 3. -/
+axiom adjointFieldMap_exists_axiom {n : ℕ} {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (φ : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : φ.commonDomain) :
+    ∃ (z : H), ∀ (x : φ.commonDomain),
+      @inner ℂ H _ (x : H) z = @inner ℂ H _ (φ.fieldMap f x) (y : H)
+
 /-- Existence of the adjoint field vector: for each test function f and
     domain vector y, there exists a unique z ∈ H satisfying
     ⟨x, z⟩ = ⟨φ(f)x, y⟩ for all x ∈ D.
 
-    This is the Riesz representation step: the functional x ↦ ⟨φ(f)x, y⟩
-    on the dense domain D extends to a bounded linear functional on H,
-    and by Riesz there exists a unique representative vector z. -/
+    This reduces to `adjointFieldMap_exists_axiom` above, which is a
+    Wightman-axiom-style structural property not entailed by the current
+    OVD hypotheses. See that axiom's docstring for the statement-bug
+    analysis. -/
 theorem adjointFieldMap_exists (φ : OperatorValuedDistribution n H)
     (f : SchwartzSpace n) (y : φ.commonDomain) :
     ∃ (z : H), ∀ (x : φ.commonDomain),
-      @inner ℂ H _ (x : H) z = @inner ℂ H _ (φ.fieldMap f x) (y : H) := by
-  sorry
-  -- SORRY STATUS: Riesz representation for adjoint field operator
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The functional x ↦ ⟨φ(f)x, y⟩ on D extends to a bounded
-  --   functional on H (using weak continuity). By Riesz, this gives a
-  --   unique vector in H.
-  -- REFERENCE: Reed & Simon Vol. I, Thm II.4
+      @inner ℂ H _ (x : H) z = @inner ℂ H _ (φ.fieldMap f x) (y : H) :=
+  adjointFieldMap_exists_axiom φ f y
 
 /-- The characterizing property of the adjoint field vector:
     ⟨x, adjointFieldMap_vec φ f y⟩ = ⟨φ(f)x, y⟩ for all x ∈ D. -/

@@ -355,36 +355,42 @@ noncomputable def coulombPotential (e_sq : ℝ) (x : EuclideanSpace ℝ (Fin 3))
 
 /-- The hydrogen Hamiltonian H = −Δ + V_Coulomb is essentially self-adjoint.
 
+    **⚠ STATEMENT BUG (session 197 audit) — @audit severity:high type:weak-signature.**
+    The current type signature `∃ H_hilb T, T.IsSelfAdjoint` is *vacuously
+    satisfiable*: any self-adjoint unbounded operator on any Hilbert space
+    satisfies it (e.g., the zero operator on ℂ). Nothing in the signature
+    constrains `T` to be the hydrogen Hamiltonian `−Δ + V_Coulomb` on
+    `L²(ℝ³)`. Proving this theorem as stated would be a fraud per CLAUDE.md
+    rule 5, so we leave it as a direct sorry and mark it as a statement
+    obligation rather than a proof obligation.
+
+    **Correct signature** (future refactor): the theorem should reference
+    concrete objects like `L²(ℝ³, volume)`, a specific `hydrogenHamiltonian`
+    definition built from the Laplacian on `H²(ℝ³)` plus multiplication by
+    `−e²/|x|`, and assert `IsSelfAdjoint` of that specific operator. This
+    requires infrastructure not yet in the codebase: Sobolev spaces
+    `H^k(ℝⁿ)`, Hardy's inequality, and the Kato-Rellich theorem.
+
     More precisely: there exists a self-adjoint unbounded operator on a
     Hilbert space that extends the formal differential expression
-    −Δ − e²/|x| defined on smooth compactly supported functions on ℝ³\{0}.
-
-    This is a consequence of the Kato-Rellich theorem: the Coulomb potential
-    −e²/|x| is relatively bounded with respect to −Δ with relative bound 0,
-    and since −Δ is self-adjoint on H²(ℝ³), the sum −Δ + V is self-adjoint
-    on the same domain.
-
-    We state this as existence of a self-adjoint unbounded operator
-    representing the hydrogen Hamiltonian, since we do not yet have
-    unbounded operator addition or Sobolev space infrastructure. -/
-theorem hydrogen_hamiltonian_selfadjoint (e_sq : ℝ) (he : 0 < e_sq) :
+    `−Δ − e²/|x|` defined on smooth compactly supported functions on
+    `ℝ³ \ {0}`. This is a consequence of the Kato-Rellich theorem: the
+    Coulomb potential `−e²/|x|` is relatively bounded with respect to `−Δ`
+    with relative bound 0, and since `−Δ` is self-adjoint on `H²(ℝ³)`, the
+    sum `−Δ + V` is self-adjoint on the same domain. -/
+-- @audit false-signature session:197 — vacuously satisfiable until strengthened
+theorem hydrogen_hamiltonian_selfadjoint (e_sq : ℝ) (_he : 0 < e_sq) :
     ∃ (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace ℂ H_hilb)
       (_ : CompleteSpace H_hilb) (T : UnboundedOperator H_hilb),
       T.IsSelfAdjoint := by
   sorry
-  -- SORRY STATUS: Kato-Rellich theorem for Coulomb potential
-  -- DIFFICULTY: Hard -- requires Sobolev spaces, Kato-Rellich theorem
-  -- NOTE: The current type signature is too weak — it doesn't constrain the
-  --   operator to be the hydrogen Hamiltonian. A trivial construction (e.g.,
-  --   zero operator on ℂ) would technically satisfy it but would be dishonest.
-  --   This sorry should remain until the type signature is strengthened to
-  --   reference the actual Coulomb potential and Laplacian on L²(ℝ³).
-  -- STRATEGY: (1) Define the Laplacian as an unbounded operator on L^2(R^3)
-  --   with domain H^2(R^3); (2) Show -1/r is relatively bounded w.r.t. -Delta
-  --   with relative bound < 1 (Hardy's inequality); (3) Apply Kato-Rellich
-  --   theorem to conclude -Delta + V is self-adjoint on H^2(R^3)
-  -- DEPENDENCIES: Sobolev spaces, Hardy's inequality, Kato-Rellich theorem
-  -- REFERENCE: [Reed & Simon Vol. II, Thm X.16](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  -- SORRY STATUS: STATEMENT BUG — vacuously satisfiable (see @audit note in docstring).
+  -- DIFFICULTY: statement-bug (unprovable honestly at this signature; needs refactor).
+  -- CORRECT FIX: introduce L²(ℝ³) Laplacian on H²(ℝ³) + multiplication operator
+  --   for V_Coulomb = −e²/|x|, state IsSelfAdjoint of their sum, prove via
+  --   Kato-Rellich. This is a substantial infrastructure project, not a proof.
+  -- DEPENDENCIES: Sobolev spaces, Hardy's inequality, Kato-Rellich theorem.
+  -- REFERENCE: Reed & Simon Vol. II, Thm X.16.
 
 end PhysProof
 

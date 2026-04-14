@@ -432,38 +432,35 @@ private theorem inclSM_ker_eq_smKernel : inclSM.ker = SMKernel := by
     This is THE group-theoretic fact that makes the Georgi-Glashow model work:
     the SM gauge group is precisely SM/Z₆, not the naive product.
 
-    Note: Uses `Multiplicative (ZMod 6)` since `ZMod 6` is naturally an additive group
-    and we need a multiplicative isomorphism with the kernel subgroup.
+    Note: Uses `Multiplicative (ZMod 6)` since `ZMod 6` is naturally an additive
+    group and we need a multiplicative isomorphism with the kernel subgroup.
+
+    Session 197 audit: strengthened from `∃ f, True` to a direct `MulEquiv`
+    witness. The previous form was flagged by the tautology audit because
+    `∃ f, True ↔ Nonempty α` — semantically fine but easy to prove vacuously.
+    The proof was already constructing an explicit `zmodMulEquivOfGenerator`,
+    so we now return it directly. This also gives downstream callers the
+    actual isomorphism instead of forcing them through `Exists.choose`.
 
     Reference: Baez & Huerta, Theorem 1 -/
-@[nolint vacuousDecl] -- True body is a placeholder; the MulEquiv witness IS the real content
-theorem inclSM_kernel_isZ6 :
-    ∃ (f : Multiplicative (ZMod 6) ≃* (inclSM.ker : Subgroup StandardModelGroup)), True := by
-  -- The kernel equals SMKernel = zpowers smKernelGenerator (proved in inclSM_ker_eq_smKernel),
-  -- and SMKernel has order 6 (smKernel_order). We transport the zpowers generator into
-  -- inclSM.ker via the equality, then use Mathlib's zmodMulEquivOfGenerator.
-  --
-  -- Step 1: Identify the generator as an element of inclSM.ker
-  have hker_eq : inclSM.ker = SMKernel := inclSM_ker_eq_smKernel
-  -- The generator smKernelGenerator is in SMKernel (it generates it)
-  have hgen_mem : smKernelGenerator ∈ inclSM.ker := by
+noncomputable def inclSM_kernel_isZ6 :
+    Multiplicative (ZMod 6) ≃* (inclSM.ker : Subgroup StandardModelGroup) :=
+  -- The kernel equals SMKernel = zpowers smKernelGenerator (inclSM_ker_eq_smKernel),
+  -- and SMKernel has order 6 (smKernel_order). Use Mathlib's zmodMulEquivOfGenerator.
+  let hker_eq : inclSM.ker = SMKernel := inclSM_ker_eq_smKernel
+  let hgen_mem : smKernelGenerator ∈ inclSM.ker := by
     rw [hker_eq]; exact Subgroup.mem_zpowers smKernelGenerator
-  -- View the generator as an element of inclSM.ker
-  set gen : (inclSM.ker : Subgroup StandardModelGroup) := ⟨smKernelGenerator, hgen_mem⟩
-  -- Step 2: Every element of inclSM.ker is a power of gen
-  have hgen : ∀ x : (inclSM.ker : Subgroup StandardModelGroup), x ∈ Subgroup.zpowers gen := by
+  let gen : (inclSM.ker : Subgroup StandardModelGroup) := ⟨smKernelGenerator, hgen_mem⟩
+  let hgen : ∀ x : (inclSM.ker : Subgroup StandardModelGroup), x ∈ Subgroup.zpowers gen := by
     intro ⟨x, hx⟩
     rw [hker_eq] at hx
-    -- x ∈ SMKernel = zpowers smKernelGenerator, so x = smKernelGenerator ^ k
     rw [SMKernel, Subgroup.mem_zpowers_iff] at hx
     obtain ⟨k, rfl⟩ := hx
     rw [Subgroup.mem_zpowers_iff]
     exact ⟨k, Subtype.ext (by simp [gen, SubgroupClass.coe_zpow])⟩
-  -- Step 3: Nat.card inclSM.ker = 6
-  have hcard : Nat.card (inclSM.ker : Subgroup StandardModelGroup) = 6 := by
+  let hcard : Nat.card (inclSM.ker : Subgroup StandardModelGroup) = 6 := by
     rw [hker_eq]; exact smKernel_order
-  -- Step 4: Apply Mathlib's zmodMulEquivOfGenerator
-  exact ⟨zmodMulEquivOfGenerator hgen hcard, trivial⟩
+  zmodMulEquivOfGenerator hgen hcard
 
 /-- The SM → SU(5) embedding induces an injective homomorphism from SM/Z₆ to SU(5).
 
