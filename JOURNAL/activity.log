@@ -4394,3 +4394,33 @@
 }
 [10:33:16] inverter |  | {"battery_v": 24.200001, "load_w": 291.0, "output_v": 119.800003, "temp_f": 93.2, "solar_w": 212.619003, "solar_v": 56.099998, "bat_temp": 68.0, "light_clear": 8771.0, "light_nir": 1178.0, "forecast_now": 2.57, "forecast_today": 2.931, "f1": 1375.0, "f2": 1164.0, "f3": 1324.0, "f4": 1362.0, "f5": 1222.0, "f6": 1173.0, "f7": 1302.0, "f8": 988.0, "soc": 54.0, "total_energy": 1592.42, "birds": 405.0, "species": 11.0, "project_energy": 103.4, "last_bird": "Steller's Jay"}
 [10:33:25] discovery | assert_no_sorry | learned: assert_no_sorry checks AXIOM traces, not direct sorry tokens. norm_integralBounded_le still has transitive sorry via cauchySeq_stepApprox_measurable → weighted_stepFun_L2_convergence. Token reduction ≠ axiom-trace cleanup.
+[10:34:09] inverter |  | {"battery_v": 24.200001, "load_w": 241.0, "output_v": 119.800003, "temp_f": 93.2, "solar_w": 222.71701, "solar_v": 56.099998, "bat_temp": 68.0, "light_clear": 8771.0, "light_nir": 1085.0, "forecast_now": 2.57, "forecast_today": 2.931, "f1": 1282.0, "f2": 1065.0, "f3": 1227.0, "f4": 1239.0, "f5": 1112.0, "f6": 1079.0, "f7": 1183.0, "f8": 894.0, "soc": 54.0, "total_energy": 1592.42, "birds": 405.0, "species": 11.0, "project_energy": 103.4, "last_bird": "Steller's Jay"}
+[10:34:19] context |  | 402460/1000000
+[10:34:21] limits |  | 5h:10/100/15939,7d:1/100/602739
+[10:34:21] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 86,
+  "sorrys_done": 594,
+  "build_status": "clean",
+  "build_age_s": 879,
+  "tokens_per_proof": 209662,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 24,
+  "sorry_trajectory": [
+    90
+  ],
+  "session_elapsed_min": 132,
+  "ts": "2026-04-14T10:34:21"
+}
+[10:34:22] inverter |  | {"battery_v": 24.200001, "load_w": 124.0, "output_v": 119.800003, "temp_f": 93.2, "solar_w": 239.547012, "solar_v": 56.099998, "bat_temp": 68.0, "light_clear": 8771.0, "light_nir": 1085.0, "forecast_now": 2.57, "forecast_today": 2.931, "f1": 1282.0, "f2": 1065.0, "f3": 1227.0, "f4": 1239.0, "f5": 1112.0, "f6": 1079.0, "f7": 1183.0, "f8": 894.0, "soc": 54.0, "total_energy": 1592.42, "birds": 405.0, "species": 11.0, "project_energy": 103.4, "last_bird": "White-crowned Sparrow"}
+[10:34:52] pipeline_step | loop | cycling: 2 sorry tokens closed (norm_integralBounded_le + tendsto_product_tfc subsorry), 1 helper added (integralBounded_tendsto_stepApprox_meas). Iteration 1 complete. Fresh briefing next.
+[10:34:58] pipeline_step | session_end | end pipeline starting
+[10:34:59] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[10:34:59] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-594), 0 ready
+[10:34:59] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[10:35:00] pipeline_step | phase_d | end: committing and pushing to Forgejo

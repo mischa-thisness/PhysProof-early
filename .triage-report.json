@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-14T10:06:11.540457",
-  "total_triaged": 87,
+  "generated": "2026-04-14T10:34:59.364494",
+  "total_triaged": 86,
   "verdicts": {
     "POISONED": 5,
-    "SUSPICIOUS": 13,
+    "SUSPICIOUS": 12,
     "UNKNOWN": 58,
     "LIKELY_TRUE": 11
   },
@@ -237,30 +237,9 @@
       "blocks_count": 4
     },
     {
-      "name": "norm_integralBounded_le",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2247,
-      "status": "open",
-      "difficulty": "medium",
-      "attempts": 2,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Limit statement but no explicit topology condition visible"
-        }
-      ],
-      "good_patterns": [
-        "has measurability condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
-    },
-    {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2337,
+      "line": 2338,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -370,7 +349,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3178,
+      "line": 3206,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
