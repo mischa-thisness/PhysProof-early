@@ -1903,26 +1903,86 @@ private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
     push_cast
     ring
 
-/-- Agmon-type pointwise bound for Hermite functions:
-    ‖φ_n(x)‖ ≤ C · (n+1)^{1/2} for all x, n, where C is a universal constant.
+/-- **Agmon squared-bound for Hermite functions (per-n form):**
+    `‖φ_n(x)‖² ≤ 2·√((2n+1)/2)` at every `x`, for every `n`.
 
-    This follows from the 1D Sobolev embedding / Agmon inequality:
-    |f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂, combined with ‖φ_n‖₂ = 1 and ‖φ_n'‖₂ = √((2n+1)/2).
+    This is the raw output of the 1D Agmon / Sobolev-embedding inequality
+    `|f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂` applied to `φ_n`, using the proved L² norms
+    `‖φ_n‖₂ = 1` and `‖φ_n'‖₂ = √((2n+1)/2)` (the latter from
+    `hermiteFunction_deriv_L2_sq`).
 
-    The bound O(n^{1/4}) follows from ‖φ_n(x)‖ ≤ (2·√((2n+1)/2))^{1/2} = (2n+1)^{1/4}·2^{1/4}.
-    We use the coarser but simpler bound √(2(n+1)) which suffices for summability. -/
+    The downstream `hermiteFunction_pointwise_bound` derives the Agmon
+    consequence `‖φ_n(x)‖ ≤ √2·√(n+1)` from this lemma purely
+    algebraically.  This separation scopes the remaining analytical
+    obligation (FTC on (x,∞) + L² Cauchy-Schwarz) to a single clean
+    per-n statement. -/
+private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
+    ‖hermiteFunction n x‖ ^ 2 ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) := by
+  sorry
+  -- SORRY STATUS: per-n Agmon squared-bound — THE analytical core
+  -- DIFFICULTY: Hard — needs FTC on (x,∞) + L² Cauchy-Schwarz
+  -- STRATEGY:
+  --   1. Since φ_n is Schwartz (via hermiteFunction_gaussian_envelope),
+  --      define g(t) := ‖φ_n(t)‖² = Re(conj(φ_n(t))·φ_n(t)) and
+  --      apply `integral_Ioi_of_hasDerivAt_of_tendsto` at a = x with
+  --      limit m = 0 to get g(x) = -∫_{t>x} g'(t) dt.
+  --   2. g'(t) = 2·Re(conj(φ_n'(t))·φ_n(t)) (real product rule).
+  --   3. Bound: g(x) ≤ ∫_{t>x} 2·|φ_n'(t)|·|φ_n(t)| dt
+  --            ≤ 2·∫_ℝ |φ_n'(t)|·|φ_n(t)| dt.
+  --   4. Apply L² Cauchy-Schwarz (MeasureTheory, Hölder at p=q=2):
+  --      2·∫_ℝ |φ_n'|·|φ_n| ≤ 2·‖φ_n'‖₂·‖φ_n‖₂.
+  --   5. Substitute ‖φ_n'‖₂² = (2n+1)/2 from `hermiteFunction_deriv_L2_sq`
+  --      and ‖φ_n‖₂² = 1 from `hermiteFunction_orthonormal n n`.
+  -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case
+
+/-- **Agmon-type pointwise bound for Hermite functions:**
+    `‖φ_n(x)‖ ≤ √2 · √(n+1)` for all `x`, `n`.
+
+    Follows algebraically from `hermiteFunction_agmon_squared`:
+    from `‖φ_n(x)‖² ≤ 2·√((2n+1)/2)`, take sqrt and use
+    `2·√((2n+1)/2) ≤ 2·(n+1)` (since `(2n+1)/2 ≤ (n+1)²`, which is
+    `2n+1 ≤ 2n²+4n+2`, i.e., `0 ≤ 2n²+2n+1`).  Choose `C = √2`.
+
+    The bound is coarser than the optimal `O(n^{1/4})` from Agmon but
+    suffices for `csInnerSeries_summable`. -/
 private theorem hermiteFunction_pointwise_bound (x : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, ‖hermiteFunction n x‖ ≤ C * Real.sqrt (↑(n + 1) : ℝ) := by
-  sorry
-  -- SORRY STATUS: Polynomial pointwise bound for Hermite functions
-  -- DIFFICULTY: Hard — requires Agmon inequality (FTC at infinity + Cauchy-Schwarz)
-  -- STRATEGY:
-  --   1. Use FTC: |f(x)|² = -∫_x^∞ d/dt|f(t)|² dt for Schwartz f
-  --   2. Bound: |f(x)|² ≤ 2 ∫_ℝ |f(t)||f'(t)| dt ≤ 2 ‖f‖₂ ‖f'‖₂
-  --   3. Apply to φ_n: |φ_n(x)|² ≤ 2·√((2n+1)/2)
-  --   4. Coarsen to C·(n+1) (which gives ‖φ_n(x)‖ ≤ √C · √(n+1))
-  -- DEPENDENCIES: hermiteFunction_deriv_L2_sq, Gaussian envelope (for FTC decay)
-  -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case
+  refine ⟨Real.sqrt 2, Real.sqrt_pos.mpr (by norm_num), fun n => ?_⟩
+  -- Let s := ‖φ_n(x)‖.  We want s ≤ √2 · √(n+1).
+  -- Both sides are ≥ 0, so it suffices to show s² ≤ 2·(n+1).
+  have h_nonneg_lhs : (0 : ℝ) ≤ ‖hermiteFunction n x‖ := norm_nonneg _
+  have h_nonneg_rhs : (0 : ℝ) ≤ Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ) :=
+    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  -- Square-compare: ‖φ_n(x)‖² ≤ (√2·√(n+1))² = 2·(n+1)
+  have h_sq_rhs : (Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ)) ^ 2 = 2 * ↑(n + 1) := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),
+        Real.sq_sqrt (by exact_mod_cast Nat.zero_le (n + 1) : (0:ℝ) ≤ ↑(n + 1))]
+  -- Start from the per-n Agmon bound, coarsen to 2·(n+1).
+  have h_agmon : ‖hermiteFunction n x‖ ^ 2 ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) :=
+    hermiteFunction_agmon_squared n x
+  -- Algebra: 2·√((2n+1)/2) ≤ 2·(n+1) iff √((2n+1)/2) ≤ n+1
+  --         iff (2n+1)/2 ≤ (n+1)²  iff 2n+1 ≤ 2(n+1)²  iff 0 ≤ 2n²+2n+1 ✓
+  have h_coarsen : 2 * Real.sqrt ((2 * ↑n + 1) / 2) ≤ 2 * ↑(n + 1) := by
+    have h_n1_nonneg : (0 : ℝ) ≤ ↑(n + 1) := by exact_mod_cast Nat.zero_le (n + 1)
+    have h_inner_nonneg : (0 : ℝ) ≤ (2 * ↑n + 1) / 2 := by
+      have : (0 : ℝ) ≤ 2 * ↑n + 1 := by positivity
+      linarith
+    have h_sqrt_le : Real.sqrt ((2 * ↑n + 1) / 2) ≤ ↑(n + 1) := by
+      rw [show (↑(n + 1) : ℝ) = Real.sqrt ((↑(n + 1) : ℝ) ^ 2) from
+            (Real.sqrt_sq h_n1_nonneg).symm]
+      apply Real.sqrt_le_sqrt
+      -- (2n+1)/2 ≤ (n+1)²   ↔   2n+1 ≤ 2(n+1)² = 2n² + 4n + 2
+      have : (2 * ↑n + 1 : ℝ) ≤ 2 * (↑(n + 1)) ^ 2 := by
+        push_cast; nlinarith [sq_nonneg ((↑n : ℝ) + 1)]
+      linarith
+    linarith
+  have h_sq_le : ‖hermiteFunction n x‖ ^ 2 ≤
+      (Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ)) ^ 2 := by
+    rw [h_sq_rhs]
+    calc ‖hermiteFunction n x‖ ^ 2
+        ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) := h_agmon
+      _ ≤ 2 * ↑(n + 1) := h_coarsen
+  exact le_of_sq_le_sq h_sq_le h_nonneg_rhs
 
 /-- The series ∑ r^n / √(n!) converges for any r ≥ 0.
 
