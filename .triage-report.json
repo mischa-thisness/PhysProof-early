@@ -1,10 +1,10 @@
 {
-  "generated": "2026-04-14T14:47:13.839488",
+  "generated": "2026-04-14T15:16:44.905267",
   "total_triaged": 84,
   "verdicts": {
     "POISONED": 5,
-    "SUSPICIOUS": 12,
-    "UNKNOWN": 56,
+    "SUSPICIOUS": 13,
+    "UNKNOWN": 55,
     "LIKELY_TRUE": 11
   },
   "results": [
@@ -363,6 +363,26 @@
       ],
       "good_patterns": [
         "has measurability condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "hermiteFunction_agmon_squared",
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 1919,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Limit statement but no explicit topology condition visible"
+        }
+      ],
+      "good_patterns": [
         "has boundedness condition"
       ],
       "blocks_count": 1
@@ -1019,20 +1039,6 @@
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "hermiteFunction_agmon_squared",
-      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1919,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
       "blocks_count": 1
     },
     {

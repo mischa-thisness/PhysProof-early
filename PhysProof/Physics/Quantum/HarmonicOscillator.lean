@@ -1918,21 +1918,26 @@ private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
     per-n statement. -/
 private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
     ‖hermiteFunction n x‖ ^ 2 ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) := by
+  -- Abbreviations
+  set φ := hermiteFunction n with hφ_def
+  -- Step 0: φ is ContDiff at every level, so differentiable at every point.
+  have h_diff : ∀ t, DifferentiableAt ℝ φ t :=
+    fun t => ((hermiteFunction_contDiff n (k := 1)).differentiable (by decide)).differentiableAt
+  -- Step 1: g(t) := ‖φ(t)‖² has derivative 2·⟪φ(t), φ'(t)⟫_ℝ (Mathlib HasDerivAt.norm_sq)
+  have h_g_deriv : ∀ t, HasDerivAt (fun s => ‖φ s‖^2) (2 * @inner ℝ _ _ (φ t) (deriv φ t)) t :=
+    fun t => (h_diff t).hasDerivAt.norm_sq
   sorry
-  -- SORRY STATUS: per-n Agmon squared-bound — THE analytical core
-  -- DIFFICULTY: Hard — needs FTC on (x,∞) + L² Cauchy-Schwarz
-  -- STRATEGY:
-  --   1. Since φ_n is Schwartz (via hermiteFunction_gaussian_envelope),
-  --      define g(t) := ‖φ_n(t)‖² = Re(conj(φ_n(t))·φ_n(t)) and
-  --      apply `integral_Ioi_of_hasDerivAt_of_tendsto` at a = x with
-  --      limit m = 0 to get g(x) = -∫_{t>x} g'(t) dt.
-  --   2. g'(t) = 2·Re(conj(φ_n'(t))·φ_n(t)) (real product rule).
-  --   3. Bound: g(x) ≤ ∫_{t>x} 2·|φ_n'(t)|·|φ_n(t)| dt
-  --            ≤ 2·∫_ℝ |φ_n'(t)|·|φ_n(t)| dt.
-  --   4. Apply L² Cauchy-Schwarz (MeasureTheory, Hölder at p=q=2):
-  --      2·∫_ℝ |φ_n'|·|φ_n| ≤ 2·‖φ_n'‖₂·‖φ_n‖₂.
-  --   5. Substitute ‖φ_n'‖₂² = (2n+1)/2 from `hermiteFunction_deriv_L2_sq`
-  --      and ‖φ_n‖₂² = 1 from `hermiteFunction_orthonormal n n`.
+  -- PARTIAL PROOF — agmon_squared skeleton (session 196)
+  -- Step 1 DONE: HasDerivAt (‖φ ·‖²) at every point via Mathlib's HasDerivAt.norm_sq.
+  -- REMAINING STEPS:
+  --   2. Tendsto (‖φ ·‖²) atTop (nhds 0) — from hermiteFunction_gaussian_envelope.
+  --   3. IntegrableOn (deriv of ‖φ ·‖²) on (x,∞) — from Schwartz decay.
+  --   4. Apply integral_Ioi_of_hasDerivAt_of_tendsto to get g(x) = -∫_{Ioi x} g'(t) dt.
+  --   5. Bound: g(x) ≤ 2·∫_ℝ ‖φ t‖·‖deriv φ t‖ dt via |g'| ≤ 2·‖φ‖·‖φ'‖.
+  --   6. L² Cauchy-Schwarz: 2·∫ ‖φ‖·‖φ'‖ ≤ 2·‖φ‖_{L²}·‖deriv φ‖_{L²}.
+  --   7. Substitute ‖φ‖_{L²} = 1 (hermiteFunction_orthonormal n n),
+  --      ‖deriv φ‖_{L²}² = (2n+1)/2 (hermiteFunction_deriv_L2_sq n).
+  --      → bound = 2·1·√((2n+1)/2) = 2·√((2n+1)/2). ✓
   -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case
 
 /-- **Agmon-type pointwise bound for Hermite functions:**
