@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T14:10:44.245996",
+  "generated": "2026-04-14T14:30:35.075491",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10962,6 +10962,21 @@
       "type": "pattern",
       "context": "csInnerSeries_deriv_summable_bound",
       "description": "factor-analytical-core-as-helper is a REPEATABLE pattern: when a theorem body contains both hard analytical work and tractable algebra, extract the hard part into a per-case helper with a clearly-scoped sorry, then close the main theorem via the helper. Works best when the main theorem's envelope is"
+    },
+    {
+      "type": "strategy",
+      "context": "hermiteFunction_deriv_pointwise_bound",
+      "description": "selected because: session 195 identified as lower-hanging fruit of the two helpers; _sqrt2 companion already exists; strategy documented in sorry comment"
+    },
+    {
+      "type": "strategy",
+      "context": "hermiteFunction_deriv_pointwise_bound",
+      "description": "plan: induction on n. case 0: |y|\u00b7exp(-y\u00b2/2)\u22641 via add_one_le_exp + (|y|-1)\u00b2\u22650. case succ m: deriv_neighbors gives 2\u00b7\u03c6'_{m+1}=c\u2081\u00b7\u03c6_m-c\u2082\u00b7\u03c6_{m+2}, bound by pointwise_bound_sqrt2, coarsen via (m+2)(m+3)\u2264(m+3)\u00b2"
+    },
+    {
+      "type": "pattern",
+      "context": "hermiteFunction_deriv_pointwise_bound",
+      "description": "helper-refactor skeleton: proved the full induction structure using a transitively-sorry'd helper (pointwise_bound_sqrt2 \u2192 agmon_squared). Lean accepts this because it tracks only DIRECT sorrys per decl. The analytical core stays isolated; the combinatorial skeleton is honestly closed. 112 lines of "
     }
   ],
   "effectiveness": [
@@ -14460,7 +14475,7 @@
     "journal_insights": 1228,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 22,
+    "activity_events": 25,
     "effectiveness_scored": 232
   },
   "by_module": {

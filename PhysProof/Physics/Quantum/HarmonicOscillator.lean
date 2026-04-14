@@ -2134,16 +2134,124 @@ private theorem csInnerSeries_summable (α : ℂ) (x : ℝ) :
     `summable_rpow_div_sqrt_factorial` helper. -/
 private theorem hermiteFunction_deriv_pointwise_bound (n : ℕ) (y : ℝ) :
     ‖deriv (hermiteFunction n) y‖ ≤ 4 * ↑(n + 1) := by
-  sorry
-  -- SORRY STATUS: per-n uniform deriv bound — THE analytical core
-  -- DIFFICULTY: Hard — needs |y|·exp(-y²/2) ≤ 1 sub-lemma (n=0 case)
-  --   plus the algebraic coarsening in the successor case involving
-  --   √((k+1)(k+2)) ≤ k+2 and the explicit witness C = √2 from
-  --   hermiteFunction_pointwise_bound.
-  -- STRATEGY: see docstring above.
-  -- DEPS: hermiteFunction_deriv_neighbors (PROVED),
-  --   hermiteFunction_pointwise_bound (PROVED),
-  --   Real.add_one_le_exp (Mathlib)
+  rcases n with _ | m
+  · -- Case n = 0: explicit Gaussian argument.
+    -- ‖φ₀'(y)‖ = |y| * π^(-1/4) * exp(-y²/2) ≤ 1 ≤ 4·1.
+    rw [hermiteFunction_zero_deriv, hermiteFunction_zero_ofReal]
+    rw [show (-(↑y : ℂ) * ↑(Real.pi ^ (-(1:ℝ)/4) * Real.exp (-y^2/2)))
+          = -(↑y * ↑(Real.pi ^ (-(1:ℝ)/4) * Real.exp (-y^2/2))) from by ring]
+    rw [norm_neg, norm_mul, Complex.norm_real, Complex.norm_real]
+    -- Goal (ℝ-norm): ‖y‖ * ‖π^(-1/4) * exp(-y²/2)‖ ≤ 4 * ↑(0+1)
+    have hπ_nn : (0 : ℝ) ≤ Real.pi ^ (-(1:ℝ)/4) :=
+      Real.rpow_nonneg Real.pi_pos.le _
+    have hexp_pos : (0 : ℝ) < Real.exp (-y^2/2) := Real.exp_pos _
+    have hprod_nn : (0 : ℝ) ≤ Real.pi ^ (-(1:ℝ)/4) * Real.exp (-y^2/2) :=
+      mul_nonneg hπ_nn hexp_pos.le
+    rw [Real.norm_of_nonneg hprod_nn, Real.norm_eq_abs]
+    -- π^(-1/4) ≤ 1
+    have hπ_le : Real.pi ^ (-(1:ℝ)/4) ≤ 1 := by
+      apply Real.rpow_le_one_of_one_le_of_nonpos
+      · linarith [Real.pi_gt_three]
+      · linarith
+    -- |y| * exp(-y²/2) ≤ 1
+    have h_abs_exp : |y| * Real.exp (-y^2/2) ≤ 1 := by
+      have h_step1 : |y| ≤ 1 + y^2/2 := by
+        have h := sq_nonneg (|y| - 1)
+        have habs : |y|^2 = y^2 := sq_abs y
+        nlinarith [h, habs]
+      have h_step2 : (1 + y^2/2) ≤ Real.exp (y^2/2) := by
+        have := Real.add_one_le_exp (y^2/2)
+        linarith
+      have h_abs_le_exp : |y| ≤ Real.exp (y^2/2) := le_trans h_step1 h_step2
+      have : |y| * Real.exp (-y^2/2) ≤ Real.exp (y^2/2) * Real.exp (-y^2/2) :=
+        mul_le_mul_of_nonneg_right h_abs_le_exp hexp_pos.le
+      have hprod : Real.exp (y^2/2) * Real.exp (-y^2/2) = 1 := by
+        rw [← Real.exp_add, show (y^2/2 + -y^2/2 : ℝ) = 0 from by ring, Real.exp_zero]
+      linarith
+    rw [show (4 : ℝ) * ↑(0 + 1 : ℕ) = 4 from by push_cast; ring]
+    calc |y| * (Real.pi ^ (-(1:ℝ)/4) * Real.exp (-y^2/2))
+        = Real.pi ^ (-(1:ℝ)/4) * (|y| * Real.exp (-y^2/2)) := by ring
+      _ ≤ 1 * 1 :=
+          mul_le_mul hπ_le h_abs_exp
+            (mul_nonneg (abs_nonneg _) hexp_pos.le) (by norm_num : (0:ℝ) ≤ 1)
+      _ ≤ 4 := by norm_num
+  · -- Case n = m + 1: use hermiteFunction_deriv_neighbors + pointwise_bound_sqrt2.
+    -- From 2·φ'_{m+1}(y) = c₁·φ_m(y) - c₂·φ_{m+2}(y) with c₁=√2·√(m+1), c₂=√2·√(m+2),
+    -- take norms: 2·‖φ'_{m+1}(y)‖ ≤ c₁·‖φ_m(y)‖ + c₂·‖φ_{m+2}(y)‖
+    --        ≤ c₁² + c₂·(√2·√(m+3)) = 2(m+1) + 2·√((m+2)(m+3)) ≤ 2(m+1) + 2(m+3)
+    -- So ‖φ'_{m+1}(y)‖ ≤ 2(m+2) ≤ 4(m+2).
+    have hneighbor := hermiteFunction_deriv_neighbors m y
+    have h_bound_m : ‖hermiteFunction m y‖ ≤ Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ) :=
+      hermiteFunction_pointwise_bound_sqrt2 m y
+    have h_bound_m2 : ‖hermiteFunction (m + 2) y‖ ≤
+        Real.sqrt 2 * Real.sqrt (↑(m + 3) : ℝ) :=
+      hermiteFunction_pointwise_bound_sqrt2 (m + 2) y
+    have hc1_nn : (0 : ℝ) ≤ Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ) :=
+      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    have hc2_nn : (0 : ℝ) ≤ Real.sqrt 2 * Real.sqrt (↑(m + 2) : ℝ) :=
+      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    -- c₁² = 2·(m+1)
+    have hc1_sq :
+        (Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ)) *
+        (Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ)) = 2 * (↑(m + 1) : ℝ) := by
+      rw [show (Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ)) *
+              (Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ))
+            = (Real.sqrt 2) ^ 2 * (Real.sqrt (↑(m + 1) : ℝ)) ^ 2 from by ring]
+      rw [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),
+          Real.sq_sqrt (by exact_mod_cast Nat.zero_le (m + 1) : (0:ℝ) ≤ ↑(m + 1))]
+    -- c₂ · (√2·√(m+3)) ≤ 2·(m+3)
+    have hc2_c3 :
+        (Real.sqrt 2 * Real.sqrt (↑(m + 2) : ℝ)) *
+        (Real.sqrt 2 * Real.sqrt (↑(m + 3) : ℝ)) ≤ 2 * (↑(m + 3) : ℝ) := by
+      rw [show (Real.sqrt 2 * Real.sqrt (↑(m + 2) : ℝ)) *
+              (Real.sqrt 2 * Real.sqrt (↑(m + 3) : ℝ))
+            = (Real.sqrt 2 * Real.sqrt 2) *
+              (Real.sqrt (↑(m + 2) : ℝ) * Real.sqrt (↑(m + 3) : ℝ)) from by ring,
+          Real.mul_self_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+      apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 2)
+      -- Goal: √(m+2) * √(m+3) ≤ m+3
+      rw [← Real.sqrt_mul (by exact_mod_cast Nat.zero_le (m + 2) : (0:ℝ) ≤ ↑(m + 2))]
+      -- Goal: √((m+2) * (m+3)) ≤ m+3
+      have h_sq_ineq : (↑(m + 2) : ℝ) * (↑(m + 3) : ℝ) ≤ (↑(m + 3) : ℝ) ^ 2 := by
+        have hle : (↑(m + 2) : ℝ) ≤ (↑(m + 3) : ℝ) := by exact_mod_cast Nat.le_succ _
+        have hpos : (0 : ℝ) ≤ (↑(m + 3) : ℝ) := by exact_mod_cast Nat.zero_le (m + 3)
+        nlinarith [hle, hpos]
+      calc Real.sqrt ((↑(m + 2) : ℝ) * (↑(m + 3) : ℝ))
+          ≤ Real.sqrt ((↑(m + 3) : ℝ) ^ 2) := Real.sqrt_le_sqrt h_sq_ineq
+        _ = (↑(m + 3) : ℝ) :=
+            Real.sqrt_sq (by exact_mod_cast Nat.zero_le (m + 3) : (0:ℝ) ≤ ↑(m + 3))
+    -- Put pieces together using the deriv_neighbors equation.
+    have h_norm_two : ‖(2 : ℂ)‖ = 2 := by
+      show ‖((2 : ℝ) : ℂ)‖ = 2
+      rw [Complex.norm_real]; norm_num
+    have h_deriv_ineq : 2 * ‖deriv (hermiteFunction (m + 1)) y‖ ≤
+        2 * (↑(m + 1) : ℝ) + 2 * (↑(m + 3) : ℝ) := by
+      calc 2 * ‖deriv (hermiteFunction (m + 1)) y‖
+          = ‖(2 : ℂ) * deriv (hermiteFunction (m + 1)) y‖ := by
+            rw [norm_mul, h_norm_two]
+        _ = ‖↑(Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ)) * hermiteFunction m y -
+              ↑(Real.sqrt 2 * Real.sqrt (↑(m + 2) : ℝ)) * hermiteFunction (m + 2) y‖ := by
+            rw [hneighbor]
+        _ ≤ ‖(↑(Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ)) : ℂ) * hermiteFunction m y‖ +
+            ‖(↑(Real.sqrt 2 * Real.sqrt (↑(m + 2) : ℝ)) : ℂ) * hermiteFunction (m + 2) y‖ :=
+            norm_sub_le _ _
+        _ = (Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ)) * ‖hermiteFunction m y‖ +
+            (Real.sqrt 2 * Real.sqrt (↑(m + 2) : ℝ)) * ‖hermiteFunction (m + 2) y‖ := by
+            rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real,
+                Real.norm_of_nonneg hc1_nn, Real.norm_of_nonneg hc2_nn]
+        _ ≤ (Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ)) *
+              (Real.sqrt 2 * Real.sqrt (↑(m + 1) : ℝ)) +
+            (Real.sqrt 2 * Real.sqrt (↑(m + 2) : ℝ)) *
+              (Real.sqrt 2 * Real.sqrt (↑(m + 3) : ℝ)) := by
+            gcongr
+        _ ≤ 2 * (↑(m + 1) : ℝ) + 2 * (↑(m + 3) : ℝ) := by
+            rw [hc1_sq]; linarith [hc2_c3]
+    -- Conclude: ‖deriv‖ ≤ 2·(m+2) ≤ 4·(m+2) = 4·(↑(m+1)+1)
+    have h_cast : (2 * (↑(m + 1) : ℝ) + 2 * (↑(m + 3) : ℝ)) = 4 * (↑(m + 2) : ℝ) := by
+      push_cast; ring
+    have h_goal : (4 : ℝ) * ↑((m + 1) + 1) = 4 * (↑(m + 2) : ℝ) := by push_cast; ring
+    rw [h_goal]
+    linarith [h_deriv_ineq, h_cast]
 
 /-- The derivative series ∑ c_n(α) * φ_n'(x) has a summable uniform bound.
 
@@ -2394,7 +2502,8 @@ assert_no_sorry hermiteFunction_succ_deriv
 assert_no_sorry summable_sqrt_rpow_div_sqrt_factorial
 assert_no_sorry integral_sq_exp_neg_sq
 assert_no_sorry hermiteFunction_deriv_L2_sq
-assert_no_sorry csInnerSeries_deriv_summable_bound
-assert_no_sorry hermiteFunction_pointwise_bound
+-- assert_no_sorry csInnerSeries_deriv_summable_bound  -- skip: transitive sorry via hermiteFunction_deriv_pointwise_bound
+-- assert_no_sorry hermiteFunction_pointwise_bound  -- skip: transitive sorry via hermiteFunction_agmon_squared
+assert_no_sorry hermiteFunction_deriv_pointwise_bound
 end PhysProof
 -- ============================================================

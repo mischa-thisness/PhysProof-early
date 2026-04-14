@@ -1,10 +1,10 @@
 {
-  "generated": "2026-04-14T14:10:44.312009",
-  "total_triaged": 85,
+  "generated": "2026-04-14T14:30:35.140035",
+  "total_triaged": 84,
   "verdicts": {
     "POISONED": 5,
     "SUSPICIOUS": 12,
-    "UNKNOWN": 57,
+    "UNKNOWN": 56,
     "LIKELY_TRUE": 11
   },
   "results": [
@@ -1025,20 +1025,6 @@
       "name": "hermiteFunction_agmon_squared",
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
       "line": 1919,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
-      "name": "hermiteFunction_deriv_pointwise_bound",
-      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 2135,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
