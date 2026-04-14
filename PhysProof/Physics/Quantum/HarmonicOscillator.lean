@@ -1934,22 +1934,75 @@ private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
     have h1 : Filter.Tendsto (fun t : ℝ => -(1/2) * t) Filter.atTop Filter.atBot :=
       Filter.tendsto_id.const_mul_atTop_of_neg (show (-(1/2) : ℝ) < 0 by norm_num)
     exact Real.tendsto_exp_atBot.comp h1
-  -- Polynomial · gaussian → 0 at infinity (for any natural power 2n)
-  have h_poly_gauss_tendsto_rpow :
-      Filter.Tendsto (fun t : ℝ => t ^ ((2*n : ℕ) : ℝ) * Real.exp (-(1/4) * t^2)) Filter.atTop (nhds 0) :=
+  -- Polynomial · gaussian → 0 at infinity (for natural power n — rpow form)
+  have h_poly_gauss_n :
+      Filter.Tendsto (fun t : ℝ => t ^ ((n : ℕ) : ℝ) * Real.exp (-(1/4) * t^2)) Filter.atTop (nhds 0) :=
     (rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg
-        (by norm_num : (0:ℝ) < 1/4) ((2*n : ℕ) : ℝ)).tendsto_zero_of_tendsto h_exp_neg_tendsto
+        (by norm_num : (0:ℝ) < 1/4) ((n : ℕ) : ℝ)).tendsto_zero_of_tendsto h_exp_neg_tendsto
+  -- Convert rpow to nat pow: for t ≥ 0, t^(n:ℝ) = t^n (nat). Then multiply by const 2^n·C.
+  have h_nat_pow_eventually :
+      ∀ᶠ t in Filter.atTop, (t ^ ((n : ℕ) : ℝ) : ℝ) = (t ^ n : ℝ) := by
+    filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with t ht
+    rw [Real.rpow_natCast]
+  have h_poly_gauss_nat :
+      Filter.Tendsto (fun t : ℝ => (t ^ n : ℝ) * Real.exp (-(1/4) * t^2)) Filter.atTop (nhds 0) := by
+    apply h_poly_gauss_n.congr'
+    filter_upwards [h_nat_pow_eventually] with t ht
+    rw [ht]
+  -- Step 2b: ‖φ t‖ → 0 atTop via squeeze with the envelope bound.
+  -- For t ≥ 1, (1+|t|) ≤ 2t, so (1+|t|)^n ≤ (2t)^n = 2^n · t^n.
+  -- Hence C · (1+|t|)^n · exp(-t²/4) ≤ C · 2^n · t^n · exp(-t²/4), which → 0.
+  have h_env_upper_tendsto :
+      Filter.Tendsto (fun t : ℝ => C * (2 : ℝ)^n * (t^n) * Real.exp (-(1/4) * t^2))
+        Filter.atTop (nhds 0) := by
+    have := h_poly_gauss_nat.const_mul (C * (2 : ℝ)^n)
+    simpa [mul_comm, mul_left_comm, mul_assoc] using this
+  have h_env_bound_eventually :
+      ∀ᶠ t in Filter.atTop,
+        ‖φ t‖ ≤ C * (2 : ℝ)^n * (t^n) * Real.exp (-(1/4) * t^2) := by
+    filter_upwards [Filter.eventually_ge_atTop (1 : ℝ)] with t ht
+    have h_abs : |t| = t := abs_of_nonneg (by linarith)
+    have h_env := hf_bound t
+    -- ‖φ t‖ ≤ C · (1+|t|)^n · exp(-t²/4)
+    -- Need: C · (1+|t|)^n · exp(-t²/4) ≤ C · 2^n · t^n · exp(-t²/4)
+    -- Equivalently: (1+|t|)^n ≤ 2^n · t^n, i.e., 1+|t| ≤ 2t, i.e., 1 ≤ t (given).
+    have h_one_le : (1 + |t|) ≤ 2 * t := by rw [h_abs]; linarith
+    have h_1t_nn : (0 : ℝ) ≤ 1 + |t| := by linarith [abs_nonneg t]
+    have h_pow_le : (1 + |t|) ^ n ≤ (2 * t) ^ n := pow_le_pow_left₀ h_1t_nn h_one_le n
+    have h_exp_nn : (0 : ℝ) ≤ Real.exp (-(1/4) * t^2) := (Real.exp_pos _).le
+    have h_C_nn : (0 : ℝ) ≤ C := hC_pos.le
+    have h_bound_step :
+        C * (1 + |t|)^n * Real.exp (-(1/4) * t^2) ≤
+        C * (2 * t)^n * Real.exp (-(1/4) * t^2) := by
+      apply mul_le_mul_of_nonneg_right _ h_exp_nn
+      exact mul_le_mul_of_nonneg_left h_pow_le h_C_nn
+    have h_rewrite :
+        C * (2 * t)^n * Real.exp (-(1/4) * t^2) =
+        C * (2 : ℝ)^n * t^n * Real.exp (-(1/4) * t^2) := by
+      rw [mul_pow]; ring
+    linarith [h_bound_step, h_env, h_rewrite.symm ▸ h_bound_step]
+  have h_norm_tendsto : Filter.Tendsto (fun t => ‖φ t‖) Filter.atTop (nhds 0) := by
+    apply squeeze_zero' (Filter.Eventually.of_forall (fun t => norm_nonneg _))
+      h_env_bound_eventually h_env_upper_tendsto
+  -- Square: ‖φ t‖² → 0² = 0
+  have h_g_tendsto : Filter.Tendsto (fun t => ‖φ t‖^2) Filter.atTop (nhds 0) := by
+    have := h_norm_tendsto.pow 2
+    simpa using this
+  -- Step 3: Integrability of g'(t) = 2·⟪φ(t), deriv φ(t)⟫_ℝ on ℝ (so also on Ioi x).
+  -- From gaussian envelope: |g'(t)| ≤ 2·‖φ(t)‖·‖deriv φ(t)‖
+  --                                ≤ 2·C²·(1+|t|)^(2n+1)·exp(-t²/2).
+  -- Mathlib's integrable_rpow_mul_exp_neg_mul_sq gives this RHS integrable.
   sorry
-  -- PARTIAL PROOF — agmon_squared skeleton (session 196, iter 3)
+  -- PARTIAL PROOF — agmon_squared skeleton (session 196)
   -- Step 0 DONE: φ is differentiable.
   -- Step 1 DONE: HasDerivAt (‖φ ·‖²) via Mathlib's HasDerivAt.norm_sq.
   -- Step 2a DONE: polynomial · gaussian → 0 at infinity (via isLittleO + exp decay).
+  -- Step 2b DONE: Tendsto (‖φ ·‖²) atTop (nhds 0) via squeeze + Tendsto.pow.
   -- REMAINING STEPS:
-  --   2b. Turn h_poly_gauss into Tendsto (‖φ ·‖²) atTop (nhds 0) via gaussian_envelope squeeze.
   --   3. IntegrableOn (g') on (x,∞) from Schwartz decay.
   --   4. Apply integral_Ioi_of_hasDerivAt_of_tendsto.
   --   5. Bound g(x) via |g'| ≤ 2·‖φ‖·‖φ'‖.
-  --   6. L² Cauchy-Schwarz.
+  --   6. L² Cauchy-Schwarz (MeasureTheory.integral_mul_le_L2_norm_mul_L2_norm).
   --   7. Substitute ‖φ‖_{L²} = 1, ‖φ'‖_{L²}² = (2n+1)/2.
   -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case
 
