@@ -1984,6 +1984,38 @@ private theorem hermiteFunction_pointwise_bound (x : ℝ) :
       _ ≤ 2 * ↑(n + 1) := h_coarsen
   exact le_of_sq_le_sq h_sq_le h_nonneg_rhs
 
+/-- **Direct-form companion to `hermiteFunction_pointwise_bound`.**
+    `‖φ_n(x)‖ ≤ √2·√(n+1)` with the constant fixed explicitly in the
+    signature (instead of hidden behind an existential). Useful when a
+    downstream caller needs the witness `C = √2` but can't recover it
+    via `obtain` from the existential form. -/
+private theorem hermiteFunction_pointwise_bound_sqrt2 (n : ℕ) (x : ℝ) :
+    ‖hermiteFunction n x‖ ≤ Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ) := by
+  have h_nonneg_rhs : (0 : ℝ) ≤ Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ) :=
+    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have h_sq_rhs : (Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ)) ^ 2 = 2 * ↑(n + 1) := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),
+        Real.sq_sqrt (by exact_mod_cast Nat.zero_le (n + 1) : (0:ℝ) ≤ ↑(n + 1))]
+  have h_agmon : ‖hermiteFunction n x‖ ^ 2 ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) :=
+    hermiteFunction_agmon_squared n x
+  have h_coarsen : 2 * Real.sqrt ((2 * ↑n + 1) / 2) ≤ 2 * ↑(n + 1) := by
+    have h_n1_nonneg : (0 : ℝ) ≤ ↑(n + 1) := by exact_mod_cast Nat.zero_le (n + 1)
+    have h_sqrt_le : Real.sqrt ((2 * ↑n + 1) / 2) ≤ ↑(n + 1) := by
+      rw [show (↑(n + 1) : ℝ) = Real.sqrt ((↑(n + 1) : ℝ) ^ 2) from
+            (Real.sqrt_sq h_n1_nonneg).symm]
+      apply Real.sqrt_le_sqrt
+      have : (2 * ↑n + 1 : ℝ) ≤ 2 * (↑(n + 1)) ^ 2 := by
+        push_cast; nlinarith [sq_nonneg ((↑n : ℝ) + 1)]
+      linarith
+    linarith
+  have h_sq_le : ‖hermiteFunction n x‖ ^ 2 ≤
+      (Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ)) ^ 2 := by
+    rw [h_sq_rhs]
+    calc ‖hermiteFunction n x‖ ^ 2
+        ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) := h_agmon
+      _ ≤ 2 * ↑(n + 1) := h_coarsen
+  exact le_of_sq_le_sq h_sq_le h_nonneg_rhs
+
 /-- The series ∑ r^n / √(n!) converges for any r ≥ 0.
 
     The ratio of consecutive terms is r^{n+1}/√((n+1)!) ÷ (r^n/√(n!)) = r/√(n+1),
