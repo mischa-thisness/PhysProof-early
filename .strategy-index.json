@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T11:01:59.676583",
+  "generated": "2026-04-14T13:48:45.318763",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -8955,6 +8955,77 @@
       "sorry_refs": [
         "assert_no_sorry"
       ]
+    },
+    {
+      "description": "**Helper-refactor pattern** \u2014 two successful applications in a row,",
+      "session": 195,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Three-layer credential lookup** \u2014 after getting blocked four times",
+      "session": 195,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reverting cleanly on stuck attempts** \u2014 I reverted twice after",
+      "session": 195,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The hook system for read-before-edit** \u2014 surfaces a reminder on",
+      "session": 195,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Direct attempts on the analytical core helpers** \u2014 `hermiteFunction_agmon_squared`",
+      "session": 195,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hermiteFunction_agmon_squared"
+      ]
+    },
+    {
+      "description": "**`norm_div` with `Complex.ofNat 2`** \u2014 rewrite target shape",
+      "session": 195,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_div",
+        "Complex.ofNat 2"
+      ]
+    },
+    {
+      "description": "**Finding direct integral Cauchy-Schwarz** \u2014 Mathlib has H\u00f6lder",
+      "session": 195,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The helper-refactor pattern is the session's best win.** It's a",
+      "session": 195,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reverting is a first-class tactic.** I reverted twice this session",
+      "session": 195,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The Mathlib surface area of complex-number norm arithmetic is",
+      "session": 195,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Dashboard update notifications work end-to-end.** The feature I",
+      "session": 195,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -10784,96 +10855,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "SESSION_192",
-      "description": "next target search: transferMatrix factored (sorry narrowed). Looking for targets where the sorry-db might underrate tractability. Checking recently-proved infrastructure that unblocks downstream sorrys."
-    },
-    {
-      "type": "strategy",
-      "context": "integralBounded",
-      "description": "approach: Add Measurable f parameter to integralBounded, propagate to all 20 call sites. Continuous functions are measurable, so all sites can be fixed. This removes the root contagion source poisoning 20 downstream declarations."
-    },
-    {
-      "type": "discovery",
-      "context": "integralBounded",
-      "description": "integralBounded sorry is architectural debt not missing proof: just needs Measurable f parameter added + propagated to 20 call sites. All sites use continuous (hence measurable) functions. This eliminates root contagion poisoning 20 downstream."
-    },
-    {
-      "type": "strategy",
-      "context": "innovation-tooling",
-      "description": "Building 5 new tools in parallel with integralBounded fix: triage-statements.py, extract-sketches.py, contagion-priority.py, parallel-prove.sh, watch-build.sh. Each gets a Makefile target."
-    },
-    {
-      "type": "strategy",
-      "context": "cascade-proofs",
-      "description": "Attacking near-complete proof sketches: ib_resolvent_left_inverse (99%, 72/73 steps), tendsto_product_tfc (98%, 41/42), stepApprox_convergence (96%, 26/27). These are the cheapest proofs remaining."
-    },
-    {
-      "type": "discovery",
-      "context": "smearedWightmanFunction",
-      "description": "smearedWightmanFunction is NOT sorry'd \u2014 contagion DB false positive! The def at WightmanAxioms.lean:796 has a real construction: vac -> applyFieldOps ops vac -> inner. Contagion propagates from WightmanTheory fields upstream, not this function. wightmanFunction (distributional kernel) IS sorry'd \u2014 "
-    },
-    {
-      "type": "pattern",
-      "context": "data-flow",
-      "description": "New data flow: .sorry-db -> triage-statements.py -> .triage-report.json -> contagion-priority.py -> .priority-ranking.json -> proof-obligations.py -> unified view. Plus: .sorry-db -> extract-sketches.py -> .sketch-db.json -> contagion-priority.py (sketch bonus). Six cross-referencing DBs now form a "
-    },
-    {
-      "type": "discovery",
-      "context": "measurability-pattern",
-      "description": "Found the PATTERN: the same sorry (Measurable f) appears at 7+ call sites in PVMIntegration.lean. Lines 645, 3061, and others all have '(by sorry)' filling Measurable hypotheses. The integralBounded refactor (add Measurable f parameter) is confirmed as THE highest-leverage single change \u2014 it elimina"
-    },
-    {
-      "type": "discovery",
-      "context": "false-statements",
-      "description": "Enhanced triage now detects 7 LIKELY_FALSE statements among 101 open sorrys. These are sorrys that should NEVER be attempted \u2014 they include pushforward_integralBounded_eq (false: integer grid collapse), isNonGaussian_implies_isNontrivial (counterexample: 1D Hilbert space). 7% of remaining sorrys are"
-    },
-    {
-      "type": "discovery",
-      "context": "tendsto_product_tfc",
-      "description": "AGENT DISCOVERY: tendsto_product_tfc contains a FALSE sub-statement (h_uniform_cauchy at line 2499). Counterexample: h(t) = 1 if floor(4t) even, -1 otherwise. stepApprox(h,1)L - stepApprox(h,2)L has norm sqrt(2), not small. Root cause: universal quantification over ALL bounded h, but only needed for"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral-propagation",
-      "description": "Launched agent to fix 103 mechanical errors in SpectralTheorem.lean \u2014 all are adding Measurable f arguments to integralBounded calls. Pattern: hfc.measurable for continuous, measurable_const for constants, truncFun_measurable for truncated. When complete, integralBounded contagion chain drops from 3"
-    },
-    {
-      "type": "discovery",
-      "context": "integralBounded",
-      "description": "[auto] Key lemma -- referenced by 3 other sorrys in strategies or blockers"
-    },
-    {
-      "type": "strategy",
-      "context": "ib_resolvent_left_inverse",
-      "description": "selected as top target: 99% sketch complete (70/71 steps), score 63, unblocks 4 downstream sorrys. The resolvent identity (z-T)^{-1}(z-T)=id on domain is core spectral theory."
-    },
-    {
-      "type": "strategy",
-      "context": "transferMatrix_contraction",
-      "description": "investigating transfer matrix contraction \u2016T \u03c8\u2016 \u2264 \u2016\u03c8\u2016 \u2014 extracted as standalone theorem in session 193, needs Cauchy-Schwarz on integral kernel with exp(-\u03b2S) \u2264 1. Session 193 said Mathlib-blocked but let me verify \u2014 Schur test may have alternatives."
-    },
-    {
-      "type": "strategy",
-      "context": "psu_simple",
-      "description": "found psu_simple in CompactSimple.lean:3433 \u2014 marked TRIVIAL difficulty, 0 attempts. This is about the simplicity of PSU(n). Investigating whether it's actually closable despite the matrix_lie category tag."
-    },
-    {
-      "type": "strategy",
-      "context": "stepApprox_convergence",
-      "description": "attacking the ROOT sorry: stepApprox_convergence (PVMIntegration.lean:523). This is the convergence of dyadic step approximations for bounded MEASURABLE functions. If proved, it unblocks: norm_integralBounded_le, tendsto_product_tfc, ib_resolvent_left_inverse, and their downstream chains. 96% sketch"
-    },
-    {
-      "type": "discovery",
-      "context": "stepApprox_convergence",
-      "description": "KEY FINDING: stepApprox_convergence sorry (L564) exists purely because of FILE ORDERING \u2014 helper cauchySeq_stepApprox_measurable_fixed (L2069) is defined AFTER it. But that helper itself depends on weighted_stepFun_L2_convergence (L1886) which is ALSO sorry'd. True root: weighted_stepFun_L2_converge"
-    },
-    {
-      "type": "discovery",
-      "context": "stepApprox_convergence",
-      "description": "BREAKTHROUGH: Mathlib has ALL required pieces. DCT (tendsto_integral_of_dominated_convergence), martingale convergence (Submartingale.ae_tendsto_limitProcess), conditional expectations (condExp), Vitali families. No Mathlib gap. The 200-300 lines are PLUMBING, not research. This is provable."
-    },
-    {
-      "type": "strategy",
       "context": "kraft_counting_lemma",
       "description": "both LIKELY_FALSE sorrys (kraft_counting_lemma, martin_lof_random_incompressible) have zero downstream users outside their own file. Removing confirmed-false statements + the sorry'd compressibilityTest that depends on kraft_counting_lemma. This cleans up the sorry count by 2."
     },
@@ -10941,6 +10922,46 @@
       "type": "discovery",
       "context": "assert_no_sorry",
       "description": "learned: assert_no_sorry checks AXIOM traces, not direct sorry tokens. norm_integralBounded_le still has transitive sorry via cauchySeq_stepApprox_measurable \u2192 weighted_stepFun_L2_convergence. Token reduction \u2260 axiom-trace cleanup."
+    },
+    {
+      "type": "strategy",
+      "context": "session_195",
+      "description": "hunting off-cluster targets \u2014 avoiding exhausted spectral/FockSpace/MassGapFromLattice clusters. Candidates: strongSubadditivity (~500 line bridge, too big), wightman_to_haagKastler, cameron_martin_withDensity, isolated single-sorry files."
+    },
+    {
+      "type": "strategy",
+      "context": "hermiteFunction_pointwise_bound",
+      "description": "selected target: Agmon-type pointwise bound for Hermite functions. Concrete analytical theorem, self-contained, not in blocked cluster. Sibling theorems all proved. Will attempt even if it takes the session \u2014 honest work is the goal, not max sorry count."
+    },
+    {
+      "type": "strategy",
+      "context": "hermiteFunction_pointwise_bound",
+      "description": "entering proof loop for real. target: \u2203C, \u2200n, |\u03c6_n(x)| \u2264 C\u00b7\u221a(n+1). Agmon route: |f(x)|\u00b2 \u2264 2\u2016f\u2016\u2082\u00b7\u2016f'\u2016\u2082. With \u2016\u03c6_n\u2016\u2082=1 and \u2016\u03c6_n'\u2016\u2082=\u221a((2n+1)/2), get C=\u221a2."
+    },
+    {
+      "type": "discovery",
+      "context": "hermiteFunction_pointwise_bound",
+      "description": "Mathlib has norm_inner_le_norm (abstract Cauchy-Schwarz), but no direct integral-form for (\u222b|fg|)\u00b2 \u2264 (\u222b|f|\u00b2)(\u222b|g|\u00b2). Would need to lift to Lp then extract. Pivoting: attempt a LEMMA-FREE variant using specific Hermite structure + one-sided bound from infinity via gaussian envelope per n."
+    },
+    {
+      "type": "discovery",
+      "context": "hermiteFunction_pointwise_bound",
+      "description": "sorry relocation pattern: when a hard analytical step is wrapped by provable algebra, factor the hard step into its own helper. Net sorry count unchanged, but the main theorem becomes first-class proved (via helper), which (1) improves readability, (2) lets priority-ranker see a narrower target, (3)"
+    },
+    {
+      "type": "strategy",
+      "context": "csInnerSeries_deriv_summable_bound",
+      "description": "next target: csInnerSeries_deriv_summable_bound. Strategy: use hermiteFunction_deriv_neighbors recurrence + just-proved hermiteFunction_pointwise_bound to get uniform-in-y bound |\u03c6_n'(y)| \u2264 2(n+1). Define u(n) = bound \u00b7 |\u03b1|^n\u00b7(n+1)/\u221a(n!), summable by ratio test."
+    },
+    {
+      "type": "discovery",
+      "context": "claude-nature-update",
+      "description": "dashboard update notification now LIVE with delta: +1 added section (Heartbeat 2), ~1 revised section (Heartbeat 1, cosmetic due to h3 slicing), +74 lines, is_new=false. Badge will flip from NEW to '+1 ~1' state. First end-to-end test of the update flow against a real commit delta, not a file creati"
+    },
+    {
+      "type": "pattern",
+      "context": "csInnerSeries_deriv_summable_bound",
+      "description": "factor-analytical-core-as-helper is a REPEATABLE pattern: when a theorem body contains both hard analytical work and tractable algebra, extract the hard part into a per-case helper with a clearly-scoped sorry, then close the main theorem via the helper. Works best when the main theorem's envelope is"
     }
   ],
   "effectiveness": [
@@ -14436,10 +14457,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1217,
+    "journal_insights": 1228,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 32,
+    "activity_events": 22,
     "effectiveness_scored": 232
   },
   "by_module": {

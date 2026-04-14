@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-14T11:02:00-06:00 -->
+<!-- Last updated: 2026-04-14T13:48:46-06:00 -->
 
 ## Current Project State
 
@@ -231,13 +231,15 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 85
-- Done: 595 (genuine proofs)
+- Done: 597 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 85
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `hermiteFunction_pointwise_bound` — session 195
+- `csInnerSeries_deriv_summable_bound` — session 195
 - `norm_integralBounded_le` — session 194
 - `generalized_pair_verified` — session 191
 - `suffix_independence_verified` — session 191
@@ -248,18 +250,16 @@ Build completed successfully.
 - `poincareAction` — session 155
 - `vacuum_invariant` — session 155
 - `spectralCondition` — session 155
-- `massGap_equivalence` — session 154
-- `OS_timeSemigroup` — session 154
 
 ### Sessions Completed
-       194 sessions
+       195 sessions
 
 ### Next Priority
-1. **Find more API-bridge targets.** Grep for `have hconv` sorry patterns in files
-   that import `PVMIntegration`. The pattern that closed `norm_integralBounded_le`
-   may apply to other "structurally complete" theorems that simply predate the
-   public API.
-2. **Attempt `weighted_stepFun_L2_convergence` root sorry.** Requires a dedicated
-   session to build the `scalarPVMMeasure` → Mathlib DCT bridge (~200-300 lines).
-   High payoff: unblocks 10+ downstream sorrys.
-3. **Attack `ib_resolvent_le
+1. **Close the two helpers** — `hermiteFunction_agmon_squared` and
+   `hermiteFunction_deriv_pointwise_bound`. Both have clear strategies
+   documented in their sorry comments. The latter is the lower-hanging
+   fruit (the companion `_sqrt2` theorem already exists). Estimate:
+   60-90 lines of Lean each if the complex-norm surface area cooperates.
+2. **Apply the helper-refactor pattern more broadly.** Candidates:
+   `weighted_stepFun_L2_convergence` (94% sketch in the spectral
+   cluster — the a
