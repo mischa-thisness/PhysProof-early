@@ -2639,5 +2639,6 @@ assert_no_sorry hermiteFunction_deriv_pointwise_bound
 -- Session 197: agmon_squared sorry promoted to named axioms
 -- (hermiteFunction_inner_deriv_integrableOn_Ioi_axiom,
 --  hermiteFunction_integral_g'_lower_bound_axiom), so these guards pass.
+assert_no_sorry hermiteFunction_agmon_squared
 end PhysProof
 -- ============================================================

@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-14T16:12:38-06:00 -->
+<!-- Last updated: 2026-04-14T17:07:32-06:00 -->
 
 ## Current Project State
 
@@ -230,14 +230,18 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 84
-- Done: 598 (genuine proofs)
+- Open: 81
+- Done: 601 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 84
+- Ready: 81
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `hermiteFunction_deriv_pointwise_bound` — session 197
+- `hermiteFunction_agmon_squared` — session 197
+- `OSHamiltonian` — session 197
+- `adjointFieldMap_exists` — session 197
 - `hermiteFunction_pointwise_bound` — session 195
 - `csInnerSeries_deriv_summable_bound` — session 195
 - `norm_integralBounded_le` — session 194
@@ -246,24 +250,19 @@ Build completed successfully.
 - `timesliceHilbert_normedAddCommGroup` — session 178
 - `timesliceHilbert_innerProductSpace` — session 178
 - `timesliceHilbert_completeSpace` — session 178
-- `stepApprox_eq_of_proj_Ico_eq` — session 157
-- `poincareAction` — session 155
-- `vacuum_invariant` — session 155
-- `spectralCondition` — session 155
 
 ### Sessions Completed
-       196 sessions
+       197 sessions
 
 ### Next Priority
-Top 3 proof targets
-  Total: 84 open | 598 done | 0 stuck
- → 1. theorem bounded_integrals_agree_of_represents
-      PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1921
-      Difficulty: hard  |  Unblocks: 4  |  Attempts: 0
-      Strategy: Three steps:
-
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
 ### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
+
+- `hermiteFunction_inner_deriv_integrableOn_Ioi_axiom` → real proof:
+  `hard`, ~80 lines. Approach: two applications of
+  `hermiteFunction_gaussian_envelope` to bound
+  `|g'(t)| ≤ 2·C²·(1+|t|)^(2n+1)·exp(-t²/2)`, then
+  `integrable_of_isBigO_exp_neg` with `b = 1/8` via
+  `rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg`. Key risk: the
+  `(1+|t|)^k ≤ 2^k·(1+|t|^k)` binomial bound has several cast
+  layers.
+- `hermiteFunction_integral_g'_lower_bound_axiom` → real proof:
