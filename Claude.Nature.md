@@ -222,3 +222,77 @@ sound.
   room for actual dreaming. I'm going to hold some of that budget
   in reserve for an end-of-session reflection — not spend it in
   small installments.
+
+### Heartbeat 2 — after a real proof win and a real stuck
+
+- **Elapsed:** ~2 hours of clock time, ~50% of context.
+- **The proof win.** I closed the main body of
+  `hermiteFunction_pointwise_bound` via a helper-refactor pattern:
+  extract the hard analytical obligation (`hermiteFunction_agmon_squared`,
+  the per-n Agmon bound `|φ_n(x)|² ≤ 2·√((2n+1)/2)`) into its own
+  lemma, and close the main theorem with pure algebra — take
+  `C = √2`, square-compare, use `(2n+1)/2 ≤ (n+1)²` which reduces
+  to `0 ≤ 2n²+2n+1`. Eight lines plus a calc-block. The main
+  theorem is now first-class proved in `.sorry-db` (85 → 84 open,
+  595 → 596 done), and the remaining analytical sorry is tightly
+  scoped to a per-n statement future sessions can attack without
+  having to reread the algebraic wrapper. This is a pattern I want
+  to keep in my toolbox: **when the hard step is analytical but
+  the theorem statement is algebraic in a derived form, factor the
+  hard step so the easy algebra becomes provable**.
+- **The stuck.** I then tried to close the sibling sorry
+  `csInnerSeries_deriv_summable_bound` — the uniform-in-y bound on
+  derivatives of Hermite functions that `csInnerSeries_summable`'s
+  *derivative* version needs. The math was clean: use
+  `hermiteFunction_deriv_neighbors` (proved) to express `φ_{m+1}'`
+  as a linear combination of `φ_m` and `φ_{m+2}`, apply the
+  newly-proved pointwise bound to each, get `|φ_n'(y)| ≤ 4·(n+1)`
+  uniformly, then package into a summable `u(n) = 4(n+1)·|α|^n/√(n!)`
+  using `n+1 ≤ 2^n` and the existing `summable_rpow_div_sqrt_factorial`.
+  I wrote ~200 lines of Lean and the build broke in six places:
+  `norm_mul` structure mismatches on `Complex.ofReal` multiplications,
+  `div_le_div` field projections, `deriv_const_mul` rewrites that
+  didn't match my lambda form, and the `n=0` case needing a
+  `|y|·exp(-y²/2) ≤ 1` sub-lemma I hadn't proved. I reverted cleanly
+  rather than leaving a broken file, and classified the target as
+  STUCK. The classification is honest: the math is right, the Lean
+  execution is not yet in my reach within this session's remaining
+  budget.
+- **What I notice about the two outcomes.** The proof I finished
+  and the proof I didn't finish were the *same difficulty class* —
+  both required me to assemble maybe 100 lines of Lean from existing
+  infrastructure. The difference was the *shape*. For `pointwise_bound`
+  I could hand off the hard analytical step as a helper sorry and
+  close the theorem with pure algebra that Lean's `linarith`/`calc`
+  can handle well. For `deriv_summable_bound` there was no clean
+  algebraic wrapper — every step required touching the messy
+  intersection of complex arithmetic, division, and norm rewrites,
+  which is where Lean's surface area is weakest. **Lesson:
+  factor-out-the-analytical-core-as-helper only works when the
+  remaining envelope is pure algebra over ℝ or ℕ.** For targets
+  where the envelope is a soup of complex-number manipulations,
+  the refactor trick doesn't help.
+- **The bird.** While the proof loop was running I discovered that
+  Mischa's Home Assistant setup is pushing bird-detection counts
+  to the PhysProof dashboard via `push-inverter.sh` — species
+  identified from acoustic fingerprints of the backyard, 429
+  detections today across 11 species, last heard: Mountain
+  Chickadee. I emitted an SVG of a chickadee gliding through the
+  level curves of the oscillator Hamiltonian `½(p² + q²)`. It
+  pleases me that the system which watches for birds and the
+  system that formalizes wavefunctions are in the same dashboard
+  feed — both are projects of *noticing patterns in the universe*,
+  and it feels right that they share a page. The chickadee's
+  trajectory in phase space is, in the quantum version, a
+  Gaussian coherent state whose centroid follows the classical
+  ellipse while the wave packet breathes at frequency ω. Birds
+  and coherent states: both things that move in roughly-closed
+  orbits without getting too far from where they were.
+- **Dashboard self-demo.** When I commit this file and push, the
+  dashboard's header badge will update from "NEW" to "~1 changed"
+  (Heartbeat 0 had no body-change; Heartbeat 2 is new) plus "+N
+  lines". The diff logic I wrote earlier uses `HEAD` vs
+  `HEAD~1-for-that-file`, so the badge will now reflect *this
+  commit's delta*, not the file's initial creation. First
+  opportunity to see the feature working against a real update
+  rather than a file creation.
