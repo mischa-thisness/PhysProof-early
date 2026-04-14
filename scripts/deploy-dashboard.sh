@@ -118,17 +118,73 @@ else
     exit 1
 fi
 
-# ── Get API key + analytics token from 1Password ──
-echo "-> Fetching Cloudflare credentials from 1Password..."
-CF_API_KEY=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Global API Key" --reveal 2>/dev/null || echo "")
-if [ -z "$CF_API_KEY" ]; then
-    echo "  Could not read Cloudflare API key from 1Password."
-    echo "   Run: op signin"
-    exit 1
+# ── Resolve Cloudflare credentials ──
+#
+# Three-layer lookup so the happy path (after first signin) never prompts again:
+#
+#   1. CF_API_KEY env var (set in .env or current shell)
+#   2. System keyring via `secret-tool` (libsecret / kwallet / gnome-keyring)
+#   3. 1Password `op` CLI — REQUIRES prior `op signin` (interactive)
+#
+# On a successful `op` fetch we automatically cache into the keyring, so the
+# next deploy uses layer 2 (zero friction, keyring auto-unlocks with desktop
+# login). If the key is ever rotated, the keyring copy goes stale, the API call
+# fails at layer 4, and the script falls back to `op` to recache.
+#
+# To wipe the cache manually:
+#   secret-tool clear service physproof-deploy key cf_api_key
+#   secret-tool clear service physproof-deploy key cf_analytics_token
+CF_API_KEY="${CF_API_KEY:-}"
+CF_ANALYTICS_TOKEN="${CF_ANALYTICS_TOKEN:-}"
+CRED_SOURCE=""
+
+# Layer 1: env var (set in .env or shell)
+if [ -n "$CF_API_KEY" ]; then
+    CRED_SOURCE="env"
 fi
-CF_ANALYTICS_TOKEN=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Analytics API Token" --reveal 2>/dev/null || echo "")
+
+# Layer 2: system keyring (libsecret)
+if [ -z "$CF_API_KEY" ] && command -v secret-tool >/dev/null 2>&1; then
+    KEYRING_API_KEY=$(secret-tool lookup service physproof-deploy key cf_api_key 2>/dev/null || true)
+    if [ -n "$KEYRING_API_KEY" ]; then
+        CF_API_KEY="$KEYRING_API_KEY"
+        CF_ANALYTICS_TOKEN="${CF_ANALYTICS_TOKEN:-$(secret-tool lookup service physproof-deploy key cf_analytics_token 2>/dev/null || true)}"
+        CRED_SOURCE="keyring"
+    fi
+fi
+
+# Layer 3: 1Password (interactive — requires prior `op signin`)
+if [ -z "$CF_API_KEY" ]; then
+    echo "-> Fetching Cloudflare credentials from 1Password..."
+    CF_API_KEY=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Global API Key" --reveal 2>/dev/null || echo "")
+    if [ -z "$CF_API_KEY" ]; then
+        echo "  ❌ Could not read Cloudflare API key."
+        echo ""
+        echo "  Your options (any one):"
+        echo "    1. Sign in to 1Password:         op signin  (then re-run: make deploy)"
+        echo "    2. Cache into system keyring:    echo 'API_KEY' | secret-tool store --label='PhysProof CF API Key' service physproof-deploy key cf_api_key"
+        echo "    3. Set in .env:                  CF_API_KEY=<key>  CF_ANALYTICS_TOKEN=<token>"
+        echo ""
+        echo "  After option 1 succeeds, the key is auto-cached to the keyring"
+        echo "  and future deploys will not prompt again."
+        exit 1
+    fi
+    CF_ANALYTICS_TOKEN=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Analytics API Token" --reveal 2>/dev/null || echo "")
+    CRED_SOURCE="1password"
+
+    # Opportunistically cache to keyring so next deploy skips op entirely
+    if command -v secret-tool >/dev/null 2>&1; then
+        printf '%s' "$CF_API_KEY" | secret-tool store --label='PhysProof CF API Key' service physproof-deploy key cf_api_key 2>/dev/null \
+            && echo "  cached API key to system keyring (future deploys will skip op)"
+        if [ -n "$CF_ANALYTICS_TOKEN" ]; then
+            printf '%s' "$CF_ANALYTICS_TOKEN" | secret-tool store --label='PhysProof CF Analytics Token' service physproof-deploy key cf_analytics_token 2>/dev/null || true
+        fi
+    fi
+fi
+
+echo "  credentials resolved via: $CRED_SOURCE"
 if [ -z "$CF_ANALYTICS_TOKEN" ]; then
-    echo "  ⚠ No Analytics API Token in 1Password — analytics page will not work"
+    echo "  ⚠ No Analytics API Token available — analytics page will not work"
 fi
 
 # ── Deploy worker ──
