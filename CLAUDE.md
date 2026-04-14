@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-14T10:34:59-06:00 -->
+<!-- Last updated: 2026-04-14T10:50:36-06:00 -->
 
 ## Current Project State
 
@@ -230,14 +230,15 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 86
-- Done: 594 (genuine proofs)
+- Open: 85
+- Done: 595 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 86
+- Ready: 85
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `norm_integralBounded_le` — session 194
 - `generalized_pair_verified` — session 191
 - `suffix_independence_verified` — session 191
 - `timesliceHilbert_normedAddCommGroup` — session 178
@@ -249,16 +250,16 @@ Build completed successfully.
 - `spectralCondition` — session 155
 - `massGap_equivalence` — session 154
 - `OS_timeSemigroup` — session 154
-- `dispatchBlock_matching_decBranch_otherCells` — session 153
 
 ### Sessions Completed
-       193 sessions
+       194 sessions
 
 ### Next Priority
-Top 3 proof targets (from `make priority`):
-  Total: 90 open | 590 done | 2 stuck
-  1. `stepApprox_convergence` (PVMIntegration.lean:523) — blocks 6. Root sorry for the entire
-     PVM integral pipeline. Needs L2(mu_y) dominated convergence for measurable f.
-  2. `transferMatrix_contraction` (MassGapFromLattice.lean:1043) — blocks 2. Needs Schur test
-     or direct Cauchy-Schwarz on probability Haar measure.
-  3. `norm_integralBounded_le` (SpectralTheorem.lean:2247) — blocks 4. STRUCTURALLY COMP
+1. **Find more API-bridge targets.** Grep for `have hconv` sorry patterns in files
+   that import `PVMIntegration`. The pattern that closed `norm_integralBounded_le`
+   may apply to other "structurally complete" theorems that simply predate the
+   public API.
+2. **Attempt `weighted_stepFun_L2_convergence` root sorry.** Requires a dedicated
+   session to build the `scalarPVMMeasure` → Mathlib DCT bridge (~200-300 lines).
+   High payoff: unblocks 10+ downstream sorrys.
+3. **Attack `ib_resolvent_le
