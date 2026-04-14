@@ -2082,39 +2082,90 @@ private theorem csInnerSeries_summable (α : ℂ) (x : ℝ) :
       _ = C * (Real.sqrt (↑(n + 1) : ℝ) *
           (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ))) := by ring
 
+/-- **Uniform-in-y pointwise bound on Hermite function derivatives.**
+    `‖φ_n'(y)‖ ≤ 4·(n+1)` for every `y` and `n`.
+
+    Strategy (per-n, documented but sorry'd as the analytical core):
+    For `n = m+1 ≥ 1`, use `hermiteFunction_deriv_neighbors`
+    (`2·φ_{m+1}' = √2·√(m+1)·φ_m − √2·√(m+2)·φ_{m+2}`) with the
+    already-proved `hermiteFunction_pointwise_bound` to derive
+    `|φ_{m+1}'(y)| ≤ 2·(m+2) = 2·(n+1)`, then coarsen by 2.
+
+    For `n = 0`, use `hermiteFunction_zero_deriv` (`φ_0'(y) = -y·φ_0(y)`)
+    with the elementary inequality `|y|·exp(-y²/2) ≤ 1` (provable from
+    `Real.add_one_le_exp`). Since `|φ_0(y)| ≤ π^(-1/4)·exp(-y²/2)`, we
+    get `|φ_0'(y)| ≤ π^(-1/4) < 1 ≤ 4·1`.
+
+    This helper scopes the analytical obligation to a single per-n
+    statement; the downstream `csInnerSeries_deriv_summable_bound`
+    closes algebraically using `n+1 ≤ 2^n` and the existing
+    `summable_rpow_div_sqrt_factorial` helper. -/
+private theorem hermiteFunction_deriv_pointwise_bound (n : ℕ) (y : ℝ) :
+    ‖deriv (hermiteFunction n) y‖ ≤ 4 * ↑(n + 1) := by
+  sorry
+  -- SORRY STATUS: per-n uniform deriv bound — THE analytical core
+  -- DIFFICULTY: Hard — needs |y|·exp(-y²/2) ≤ 1 sub-lemma (n=0 case)
+  --   plus the algebraic coarsening in the successor case involving
+  --   √((k+1)(k+2)) ≤ k+2 and the explicit witness C = √2 from
+  --   hermiteFunction_pointwise_bound.
+  -- STRATEGY: see docstring above.
+  -- DEPS: hermiteFunction_deriv_neighbors (PROVED),
+  --   hermiteFunction_pointwise_bound (PROVED),
+  --   Real.add_one_le_exp (Mathlib)
+
 /-- The derivative series ∑ c_n(α) * φ_n'(x) has a summable uniform bound.
 
-    Since the Hermite functions are Schwartz class, ‖φ_n'‖_∞ ≤ C√n for some constant C,
-    so |c_n * φ_n'(y)| ≤ C * |α|^n * √n / √(n!) which is summable. -/
+    Proof: take `u(n) := 4·(n+1)·|α|^n / √(n!)`. By
+    `hermiteFunction_deriv_pointwise_bound`, `|φ_n'(y)| ≤ 4·(n+1)` uniformly
+    in `y`, and `|csCoeff α n| = |α|^n / √(n!)`, so
+    `|deriv(csCoeff α n · φ_n)(y)| ≤ u(n)`. Summability follows from
+    `n+1 ≤ 2^n` reducing the bound to `4·(2|α|)^n/√(n!)`, which is summable
+    by `summable_rpow_div_sqrt_factorial`. -/
 private theorem csInnerSeries_deriv_summable_bound (α : ℂ) :
     ∃ u : ℕ → ℝ, Summable u ∧
       ∀ n y, ‖deriv (fun x => csCoeff α n * hermiteFunction n x) y‖ ≤ u n := by
-  sorry
-  -- SORRY STATUS: Uniform summability bound for derivative series
-  -- DIFFICULTY: Hard — needs a polynomial-in-n L∞ bound on Hermite functions
-  -- ANALYSIS (sessions 095, 102):
-  --   This theorem requires a UNIFORM (in y) bound: ∀ n y, ‖c_n · φ_n'(y)‖ ≤ u(n).
-  --
-  -- WHY THE GAUSSIAN ENVELOPE CANNOT WORK:
-  --   The envelope gives ‖φ_n'(y)‖ ≤ C_n·(1+|y|)^{n+1}·exp(-y²/4).
-  --   sup_y of this is C_n · O((n/e)^{n/2}). With C_n ~ 2^{n/2}·√(n!),
-  --   the product |c_n| · C_n · sup ≈ |α|^n · (2c)^{n/2} · √(n!) which grows
-  --   SUPEREXPONENTIALLY. The Gaussian envelope is fundamentally unable to give
-  --   summable bounds because its constant C_n compensates the factorial decay in c_n.
-  --
-  -- CORRECT STRATEGY (requires polynomial L∞ bound):
-  --   1. Prove the 1D Agmon inequality: |f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂ (see note
-  --      on hermiteFunction_pointwise_bound).
-  --   2. This gives ‖φ_k‖_∞ ≤ (2(2k+1)/2)^{1/4} = O(k^{1/4}).
-  --   3. Use hermiteFunction_deriv_neighbors (PROVED):
-  --      2 φ_n'(y) = √(2n) φ_{n-1}(y) - √(2(n+1)) φ_{n+1}(y)
-  --      giving ‖φ_n'‖_∞ ≤ O(n^{1/2}) · O(n^{1/4}) = O(n^{3/4}).
-  --   4. Set u(n) = C · ‖α‖^n · (n+1)^{3/4} / √(n!).
-  --      Ratio test: u(n+1)/u(n) = ‖α‖ · ((n+2)/(n+1))^{3/4} / √(n+1) → 0.
-  --      So ∑ u(n) < ∞.
-  --
-  -- DEPENDENCIES: Agmon inequality (new, ~80 lines) + L² norm computation (~50 lines)
-  -- REFERENCE: Agmon, Lectures on Exponential Decay (1982); Thangavelu, Ch. 1
+  refine ⟨fun n => 4 * ↑(n + 1) *
+    (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)), ?_, ?_⟩
+  · -- Summability: 4·(n+1)·|α|^n/√(n!) ≤ 4·(2|α|)^n/√(n!), summable.
+    apply Summable.of_nonneg_of_le
+    · intro n
+      refine mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 4) ?_) ?_
+      · exact_mod_cast Nat.zero_le (n + 1)
+      · exact div_nonneg (pow_nonneg (norm_nonneg α) _) (Real.sqrt_nonneg _)
+    · intro n
+      have h_nn1_le : (↑(n + 1) : ℝ) ≤ 2 ^ n := by
+        have := n.lt_two_pow_self
+        exact_mod_cast this
+      have h_nn : (0 : ℝ) ≤ ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) :=
+        div_nonneg (pow_nonneg (norm_nonneg _) _) (Real.sqrt_nonneg _)
+      calc 4 * ↑(n + 1) * (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ))
+          ≤ 4 * ((2 : ℝ) ^ n) * (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)) := by
+            gcongr
+        _ = 4 * ((2 * ‖α‖) ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)) := by
+            rw [mul_pow]; ring
+    · exact (summable_rpow_div_sqrt_factorial (2 * ‖α‖)
+        (by positivity : (0:ℝ) ≤ 2 * ‖α‖)).mul_left 4
+  · -- Pointwise bound via deriv_const_mul + hermiteFunction_deriv_pointwise_bound
+    intro n y
+    have h_diff : DifferentiableAt ℝ (hermiteFunction n) y :=
+      ((hermiteFunction_contDiff n (k := 1)).differentiable
+        (by decide)).differentiableAt
+    have h_deriv_eq : deriv (fun x => csCoeff α n * hermiteFunction n x) y =
+        csCoeff α n * deriv (hermiteFunction n) y :=
+      deriv_const_mul_field (csCoeff α n)
+    rw [h_deriv_eq, norm_mul]
+    have h_coeff : ‖csCoeff α n‖ = ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) := by
+      unfold csCoeff
+      rw [norm_div, norm_pow, Complex.norm_real,
+          Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+    rw [h_coeff]
+    have h_deriv_bound := hermiteFunction_deriv_pointwise_bound n y
+    have h_coeff_nn : (0 : ℝ) ≤ ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) :=
+      div_nonneg (pow_nonneg (norm_nonneg _) _) (Real.sqrt_nonneg _)
+    calc ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) * ‖deriv (hermiteFunction n) y‖
+        ≤ ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) * (4 * ↑(n + 1)) := by
+          gcongr
+      _ = 4 * ↑(n + 1) * (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)) := by ring
 
 /-- The derivative of the inner series can be computed term-by-term:
     (∑' n, c_n * φ_n)' = ∑' n, c_n * φ_n'. -/
