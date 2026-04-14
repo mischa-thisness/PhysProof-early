@@ -2274,8 +2274,9 @@ theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
   -- Proof below is STRUCTURALLY COMPLETE: steps 1-4 are sorry-free, verified
   -- by assert_no_sorry on norm_pvmIntegralMap_le and build confirmation.
   have hconv : ∀ y, ∃ l, Filter.Tendsto
-      (fun n => (E.stepApprox f n) y) Filter.atTop (nhds l) := by
-    sorry -- TRANSITIVE: same root as integralBounded def sorry (Measurable f)
+      (fun n => (E.stepApprox f n) y) Filter.atTop (nhds l) := fun y =>
+    cauchySeq_tendsto_of_complete
+      (E.cauchySeq_stepApprox_measurable f C hC hf hf_meas y)
   -- Step 1: integralBounded = pvmIntegralOp (by integralBounded_eq_pvmIntegralOp)
   rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd (hf_meas := hf_meas) hconv]
   -- Step 2: pvmIntegralOp x = pvmIntegralMap x (by mkContinuous_apply)

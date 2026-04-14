@@ -1,15 +1,15 @@
 {
-  "generated": "2026-04-13T15:18:55.644390",
+  "generated": "2026-04-14T10:06:12.023299",
   "stats": {
-    "total_findings": 30,
+    "total_findings": 27,
     "critical": 0,
     "high": 0,
     "medium": 4,
     "weak": 0,
     "low": 0,
     "files_audited": 171,
-    "files_with_findings": 15,
-    "files_clean": 156,
+    "files_with_findings": 14,
+    "files_clean": 157,
     "integrity_avg": 92
   },
   "findings": [
@@ -56,19 +56,10 @@
       "declaration": "tendsto_product_tfc"
     },
     {
-      "severity": "low",
-      "type": "placeholder",
-      "target": "functionalCalculus_comp",
-      "session": "179",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2555,
-      "declaration": "tendsto_product_tfc"
-    },
-    {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2609,
+      "line": 2600,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -80,24 +71,6 @@
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
       "line": 235,
       "declaration": "Constructor"
-    },
-    {
-      "severity": "high",
-      "type": "false-statement",
-      "target": "kraft_counting_lemma",
-      "session": "139",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 543,
-      "declaration": "kraft_counting_lemma"
-    },
-    {
-      "severity": "high",
-      "type": "false-statement",
-      "target": "martin_lof_random_incompressible",
-      "session": "139",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 676,
-      "declaration": "martin_lof_random_incompressible"
     },
     {
       "severity": "MEDIUM",
@@ -1474,7 +1447,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-13"
+      "auditDate": "2026-04-14"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1568,7 +1541,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-13"
+      "auditDate": "2026-04-14"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

@@ -2275,21 +2275,6 @@ function renderStats() {
   }
   extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
-  // 3b. Burndown sparkline + intelligence links
-  var burndownSpark = renderBurndownSpark(100, 16);
-  if (burndownSpark) {
-    extraHtml += sep;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="renderBurndownModal()" title="Sorry burndown over time (click for full chart)" style="min-width:110px">'
-      + '<div class="pp-stat-label" style="color:var(--amber)">burndown</div>'
-      + burndownSpark
-      + '</div>';
-  }
-  extraHtml += sep;
-  extraHtml += '<div class="intel-links">'
-    + '<button class="intel-link" onclick="renderBurndownModal()" title="Sorry burndown timeline">\u2193 burndown</button>'
-    + '<button class="intel-link" onclick="renderCalibrationModal()" title="Difficulty prediction accuracy">\u25CE calibration</button>'
-    + '<button class="intel-link" onclick="renderStrategyModal()" title="Proof strategy win rates">\u2694 strategies</button>'
-    + '</div>';
 
   // 4. Last activity + build status + birds
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
@@ -6979,8 +6964,9 @@ function renderInverterWidget() {
   // Inverter
   var loadW = inv.load_w != null ? Math.round(inv.load_w) : '--';
   var invTemp = inv.temp_f != null ? Math.round(inv.temp_f) + '\u00b0F' : '--';
-  // Staleness
+  // Staleness — hide completely when not live (>5min), like sysmetrics
   var staleMs = inv.updated_at ? Date.now() - new Date(inv.updated_at).getTime() : Infinity;
+  if (staleMs > 300000) return '';
   var staleClass = staleMs > 600000 ? ' inverter-stale' : '';
   var age = staleMs < 60000 ? 'now' : staleMs < 3600000 ? Math.round(staleMs / 60000) + 'm' : staleMs < 86400000 ? Math.round(staleMs / 3600000) + 'h' : Math.round(staleMs / 86400000) + 'd';
   // Forecast
