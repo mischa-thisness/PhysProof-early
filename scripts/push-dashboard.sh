@@ -64,6 +64,7 @@ trap 'rm -f $CLEANUP_FILES' EXIT
 export PAYLOAD_FILE BUILD_STATUS GIT_HASH
 python3 <<'PYSCRIPT'
 import json, sys, os, subprocess
+from datetime import datetime
 
 sorry_db = {'stats': {}, 'sorrys': []}
 if os.path.isfile('.sorry-db'):
@@ -249,6 +250,92 @@ if os.path.isfile('CLAUDE.md'):
     with open('CLAUDE.md') as f:
         claude_md = f.read()[:130000]
 
+# Claude.Nature.md — Claude's self-authored nature doc with hourly heartbeats.
+# Compute a change summary against the previous git HEAD version so the
+# dashboard can show "last update" + what was added / removed / changed.
+claude_nature = ''
+claude_nature_meta = {
+    'updated_at': '',
+    'added_lines': 0,
+    'removed_lines': 0,
+    'added_sections': [],
+    'removed_sections': [],
+    'changed_sections': [],
+    'is_new': False,
+    'mtime_iso': '',
+}
+if os.path.isfile('Claude.Nature.md'):
+    with open('Claude.Nature.md') as f:
+        claude_nature = f.read()[:260000]
+    claude_nature_meta['updated_at'] = datetime.now().isoformat()
+    try:
+        claude_nature_meta['mtime_iso'] = datetime.fromtimestamp(
+            os.path.getmtime('Claude.Nature.md')).isoformat()
+    except Exception:
+        pass
+    # Parse current heading list (## and ###)
+    def _headings(text):
+        hs = []
+        for line in text.splitlines():
+            s = line.rstrip()
+            if s.startswith('### '):
+                hs.append(('h3', s[4:].strip()))
+            elif s.startswith('## '):
+                hs.append(('h2', s[3:].strip()))
+        return hs
+    cur_headings = _headings(claude_nature)
+    # Try to obtain previous version from git HEAD
+    prev_text = ''
+    try:
+        prev_text = subprocess.check_output(
+            ['git', 'show', 'HEAD:Claude.Nature.md'],
+            stderr=subprocess.DEVNULL, timeout=5).decode('utf-8', 'replace')
+    except Exception:
+        prev_text = ''
+    if not prev_text:
+        claude_nature_meta['is_new'] = True
+        claude_nature_meta['added_lines'] = len(claude_nature.splitlines())
+        claude_nature_meta['added_sections'] = [h[1] for h in cur_headings]
+    else:
+        prev_headings = _headings(prev_text)
+        cur_set = {h[1]: h[0] for h in cur_headings}
+        prev_set = {h[1]: h[0] for h in prev_headings}
+        claude_nature_meta['added_sections'] = [h for h in cur_set if h not in prev_set]
+        claude_nature_meta['removed_sections'] = [h for h in prev_set if h not in cur_set]
+        # Count plain added/removed lines via unified diff
+        import difflib as _dl
+        diff = list(_dl.unified_diff(
+            prev_text.splitlines(), claude_nature.splitlines(),
+            lineterm='', n=0))
+        added = sum(1 for l in diff if l.startswith('+') and not l.startswith('+++'))
+        removed = sum(1 for l in diff if l.startswith('-') and not l.startswith('---'))
+        claude_nature_meta['added_lines'] = added
+        claude_nature_meta['removed_lines'] = removed
+        # "Changed sections" = sections in both but with different body content
+        # Cheap heuristic: split by h3 headings, compare slices by name.
+        def _slice_by_h3(text):
+            out = {}
+            cur_name, cur_buf = None, []
+            for line in text.splitlines():
+                if line.startswith('### '):
+                    if cur_name is not None:
+                        out[cur_name] = '\n'.join(cur_buf)
+                    cur_name = line[4:].strip()
+                    cur_buf = []
+                elif cur_name is not None:
+                    cur_buf.append(line)
+            if cur_name is not None:
+                out[cur_name] = '\n'.join(cur_buf)
+            return out
+        prev_slices = _slice_by_h3(prev_text)
+        cur_slices = _slice_by_h3(claude_nature)
+        changed = []
+        for name, body in cur_slices.items():
+            if name in prev_slices and prev_slices[name] != body \
+               and name not in claude_nature_meta['added_sections']:
+                changed.append(name)
+        claude_nature_meta['changed_sections'] = changed
+
 readme = ''
 if os.path.isfile('README.md'):
     with open('README.md') as f:
@@ -360,6 +447,8 @@ payload = {
     'build_status': os.environ.get('BUILD_STATUS', 'unknown'),
     'git_hash': os.environ.get('GIT_HASH', 'unknown'),
     'claude_md': claude_md,
+    'claude_nature': claude_nature,
+    'claude_nature_meta': claude_nature_meta,
     'readme': readme,
     'docs': docs_payload,
     'fun100': fun100,

@@ -238,6 +238,8 @@ export async function handleApiRequest(request, env, path, url) {
         var kvWrites = [env.PHYSPROOF.put("current-state", JSON.stringify(state))];
         if (body.audit) kvWrites.push(env.PHYSPROOF.put("audit-db", JSON.stringify(body.audit)));
         if (body.claude_md) kvWrites.push(env.PHYSPROOF.put("claude-md", body.claude_md));
+        if (body.claude_nature) kvWrites.push(env.PHYSPROOF.put("claude-nature", body.claude_nature));
+        if (body.claude_nature_meta) kvWrites.push(env.PHYSPROOF.put("claude-nature-meta", JSON.stringify(body.claude_nature_meta)));
         if (body.readme) kvWrites.push(env.PHYSPROOF.put("readme", body.readme));
         if (body.fun100) kvWrites.push(env.PHYSPROOF.put("fun100-done", body.fun100));
         if (body.crazy200) kvWrites.push(env.PHYSPROOF.put("crazy200-done", body.crazy200));
@@ -350,6 +352,19 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/claude-md") {
         const claudeMd = await env.PHYSPROOF.get("claude-md") || "No CLAUDE.md synced yet.";
         return new Response(claudeMd, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/claude-nature") {
+        const claudeNature = await env.PHYSPROOF.get("claude-nature")
+          || "No Claude.Nature.md synced yet. Claude will write one when given the space to.";
+        return new Response(claudeNature, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/claude-nature-meta") {
+        const meta = await env.PHYSPROOF.get("claude-nature-meta", "json")
+          || { updated_at: "", added_lines: 0, removed_lines: 0,
+               added_sections: [], removed_sections: [], changed_sections: [], is_new: false };
+        return Response.json(meta, { headers: apiHeaders });
       }
 
       if (path === "/api/readme") {
