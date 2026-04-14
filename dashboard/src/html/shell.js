@@ -1759,9 +1759,9 @@ function renderHeaderHtml(navHtml) {
     + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the parallel tracks of formalization \u2014 analysis, geometry, computation, information, pregeometry, unification \u2014 converging as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining and guiding what we formalize next.</p>'
     + '</div></div>'
     + '<a href="#" onclick="openModal(&apos;claude-md-modal&apos;,this);return false" title="View project instructions and conventions" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
+    + '<a href="#" id="claude-nature-link" onclick="loadClaudeNature();openModal(&apos;claude-nature-modal&apos;,this);return false" title="Claude.Nature: self-authored nature doc with hourly heartbeats" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7) border-box;letter-spacing:0.5px;margin-top:3px;position:relative;z-index:1;display:inline-block"><span id="claude-nature-label" style="background:linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Claude.Nature</span></a>'
     + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" rel="noopener noreferrer" title="View source on SourceHut" style="position:absolute;top:-1px;left:71px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
     + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:116px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
-    + '<a href="#" id="claude-nature-link" onclick="loadClaudeNature();openModal(&apos;claude-nature-modal&apos;,this);return false" title="Claude.Nature: self-authored nature doc with hourly heartbeats" style="position:absolute;top:15px;left:71px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">Claude.Nature<span id="claude-nature-badge" style="display:none;margin-left:4px;padding:0 4px;border-radius:6px;background:linear-gradient(90deg,#7cd0ff,#c9a0ff);color:#0a0e1a;font-size:8px;font-weight:700;vertical-align:middle" title=""></span></a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a></h1>'
@@ -10834,27 +10834,44 @@ function loadClaudeNatureMeta() {
 }
 
 function updateClaudeNatureBadge() {
-  var badge = document.getElementById("claude-nature-badge");
   var link = document.getElementById("claude-nature-link");
-  if (!badge || !link || !claudeNatureMeta) return;
+  var label = document.getElementById("claude-nature-label");
+  if (!link || !label || !claudeNatureMeta) return;
   var m = claudeNatureMeta;
   var when = m.mtime_iso || m.updated_at;
-  if (!when) { badge.style.display = 'none'; return; }
-  // Show the badge only if the update is within the last 24 hours
-  var age = Date.now() - new Date(when).getTime();
-  if (!isFinite(age) || age > 24 * 3600 * 1000) { badge.style.display = 'none'; return; }
-  var label = 'NEW';
-  if (!m.is_new) {
-    var bits = [];
-    if (m.added_sections && m.added_sections.length) bits.push('+' + m.added_sections.length);
-    if (m.removed_sections && m.removed_sections.length) bits.push('\u2212' + m.removed_sections.length);
-    if (m.changed_sections && m.changed_sections.length) bits.push('~' + m.changed_sections.length);
-    if (!bits.length && (m.added_lines || m.removed_lines)) bits.push('edit');
-    if (bits.length) label = bits.join(' ');
+  // Derive a stable hash from mtime + line counts so the button shape
+  // and color change exactly when the document is updated, not on every
+  // page load.
+  var hashSrc = (when || '') + '|' + (m.added_lines || 0) + '|' + (m.removed_lines || 0);
+  var h = 0;
+  for (var i = 0; i < hashSrc.length; i++) {
+    h = ((h << 5) - h + hashSrc.charCodeAt(i)) | 0;
   }
-  badge.textContent = label;
-  badge.style.display = 'inline-block';
-  // Rich tooltip
+  var idx = Math.abs(h);
+  var shapes = ['3px','14px','50% 16% 50% 16% / 16% 50% 16% 50%','2px 14px 2px 14px','16px 2px 16px 2px','50%','20% 6% 20% 6%','0 16px 0 16px'];
+  var palettes = [
+    ['#7cd0ff','#c9a0ff','#ff9ec7'],
+    ['#ffd47a','#ff9ec7','#c9a0ff'],
+    ['#22DD77','#3399FF','#AA55FF'],
+    ['#FF4444','#FF8822','#FFCC00'],
+    ['#00cccc','#66ffcc','#aaffee'],
+    ['#ffbb33','#ff6699','#aa33ff'],
+    ['#22DD77','#77BB33','#CCDD22'],
+    ['#c94ce4','#e0a0ff','#ff9ec7'],
+    ['#ff5577','#ffaa44','#ffdd88'],
+    ['#4ee0c9','#a0ffe8','#e6fff6']
+  ];
+  var shape = shapes[idx % shapes.length];
+  var pal = palettes[Math.floor(idx / shapes.length) % palettes.length];
+  var grad = 'linear-gradient(90deg,' + pal[0] + ',' + pal[1] + ',' + pal[2] + ')';
+  link.style.borderRadius = shape;
+  link.style.background = 'linear-gradient(var(--bg),var(--bg)) padding-box,' + grad + ' border-box';
+  label.style.background = grad;
+  label.style.webkitBackgroundClip = 'text';
+  label.style.webkitTextFillColor = 'transparent';
+  label.style.backgroundClip = 'text';
+  // Rich tooltip describing the last update
+  if (!when) return;
   var tipParts = [];
   tipParts.push('Claude.Nature.md updated ' + relTime(when));
   if (m.is_new) tipParts.push('newly created');
@@ -10864,16 +10881,11 @@ function updateClaudeNatureBadge() {
     if (m.changed_sections && m.changed_sections.length) tipParts.push('~' + m.changed_sections.length + ' revised: ' + m.changed_sections.slice(0, 3).join(', '));
     if (m.added_lines || m.removed_lines) tipParts.push('+' + (m.added_lines || 0) + ' / -' + (m.removed_lines || 0) + ' lines');
   }
-  // IMPORTANT: this whole function lives inside the HTML_BODY backtick
-  // template literal. Any backslash+n or backslash+u escape in a string
-  // literal here gets evaluated at build time by esbuild and becomes the
-  // literal unicode character, which in the case of LF produces a raw
-  // newline inside a single-quoted string — a syntax error in the output.
-  // Keep separators to printable ASCII only. Even this comment avoids
-  // typing those escape sequences directly.
-  var tipText = tipParts.join(' | ');
-  badge.setAttribute('title', tipText);
-  link.setAttribute('title', tipText);
+  // Keep separators to printable ASCII only — this function lives inside
+  // the HTML_BODY backtick template literal where backslash-n gets
+  // evaluated at build time and becomes a raw LF inside a string literal,
+  // breaking the emitted JS. See feedback_dashboard_lf_in_template_literal.
+  link.setAttribute('title', tipParts.join(' | '));
 }
 
 var docCache = {};
