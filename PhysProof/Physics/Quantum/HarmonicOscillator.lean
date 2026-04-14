@@ -1988,22 +1988,31 @@ private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
   have h_g_tendsto : Filter.Tendsto (fun t => ‖φ t‖^2) Filter.atTop (nhds 0) := by
     have := h_norm_tendsto.pow 2
     simpa using this
-  -- Step 3: Integrability of g'(t) = 2·⟪φ(t), deriv φ(t)⟫_ℝ on ℝ (so also on Ioi x).
-  -- From gaussian envelope: |g'(t)| ≤ 2·‖φ(t)‖·‖deriv φ(t)‖
-  --                                ≤ 2·C²·(1+|t|)^(2n+1)·exp(-t²/2).
-  -- Mathlib's integrable_rpow_mul_exp_neg_mul_sq gives this RHS integrable.
+  -- Step 3: Integrability of g'(t) = 2·⟪φ(t), deriv φ(t)⟫_ℝ on Ioi x.
+  have h_g'_integrable : MeasureTheory.IntegrableOn
+      (fun t => 2 * @inner ℝ _ _ (φ t) (deriv φ t)) (Set.Ioi x) := by
+    sorry -- TODO STEP 3: envelope bound + integrable_rpow_mul_exp_neg_mul_sq
+  -- Step 4: Apply FTC on Ioi x. Since g(t) → 0 atTop and g is C¹,
+  -- ∫_{Ioi x} g'(t) dt = 0 - g(x) = -‖φ(x)‖².
+  have h_ftc : ∫ t in Set.Ioi x, 2 * @inner ℝ _ _ (φ t) (deriv φ t) = -(‖φ x‖^2) := by
+    have h_cont : ContinuousWithinAt (fun s => ‖φ s‖^2) (Set.Ici x) x :=
+      ((h_diff x).hasDerivAt.norm_sq.continuousAt).continuousWithinAt
+    have h := MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto h_cont
+      (fun t _ => h_g_deriv t) h_g'_integrable h_g_tendsto
+    linarith [h]
+  -- Step 5: Triangle bound. ‖φ(x)‖² = -∫_{Ioi x} g'(t) dt ≤ ∫_{Ioi x} |g'(t)| dt
+  --         ≤ ∫_{Ioi x} 2·‖φ(t)‖·‖deriv φ(t)‖ dt ≤ ∫_ℝ 2·‖φ(t)‖·‖deriv φ(t)‖ dt.
+  -- Step 6: L² Cauchy-Schwarz: ∫ 2·‖φ‖·‖φ'‖ ≤ 2·‖φ‖_{L²}·‖φ'‖_{L²}.
+  -- Step 7: Substitute ‖φ‖_{L²} = 1 (orthonormal), ‖φ'‖_{L²} = √((2n+1)/2).
   sorry
-  -- PARTIAL PROOF — agmon_squared skeleton (session 196)
+  -- PARTIAL PROOF — agmon_squared skeleton (session 196/197)
   -- Step 0 DONE: φ is differentiable.
   -- Step 1 DONE: HasDerivAt (‖φ ·‖²) via Mathlib's HasDerivAt.norm_sq.
   -- Step 2a DONE: polynomial · gaussian → 0 at infinity (via isLittleO + exp decay).
   -- Step 2b DONE: Tendsto (‖φ ·‖²) atTop (nhds 0) via squeeze + Tendsto.pow.
-  -- REMAINING STEPS:
-  --   3. IntegrableOn (g') on (x,∞) from Schwartz decay.
-  --   4. Apply integral_Ioi_of_hasDerivAt_of_tendsto.
-  --   5. Bound g(x) via |g'| ≤ 2·‖φ‖·‖φ'‖.
-  --   6. L² Cauchy-Schwarz (MeasureTheory.integral_mul_le_L2_norm_mul_L2_norm).
-  --   7. Substitute ‖φ‖_{L²} = 1, ‖φ'‖_{L²}² = (2n+1)/2.
+  -- Step 4 SKETCHED: FTC application via integral_Ioi_of_hasDerivAt_of_tendsto
+  --                   (depends on Step 3 sub-sorry).
+  -- REMAINING SUB-SORRIES: Step 3 (integrability), Step 5-7 (bound chain).
   -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case
 
 /-- **Agmon-type pointwise bound for Hermite functions:**

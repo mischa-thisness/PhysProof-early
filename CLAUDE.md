@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-14T15:53:28-06:00 -->
+<!-- Last updated: 2026-04-14T16:12:38-06:00 -->
 
 ## Current Project State
 
@@ -252,14 +252,18 @@ Build completed successfully.
 - `spectralCondition` — session 155
 
 ### Sessions Completed
-       195 sessions
+       196 sessions
 
 ### Next Priority
-1. **Close the two helpers** — `hermiteFunction_agmon_squared` and
-   `hermiteFunction_deriv_pointwise_bound`. Both have clear strategies
-   documented in their sorry comments. The latter is the lower-hanging
-   fruit (the companion `_sqrt2` theorem already exists). Estimate:
-   60-90 lines of Lean each if the complex-norm surface area cooperates.
-2. **Apply the helper-refactor pattern more broadly.** Candidates:
-   `weighted_stepFun_L2_convergence` (94% sketch in the spectral
-   cluster — the a
+Top 3 proof targets
+  Total: 84 open | 598 done | 0 stuck
+ → 1. theorem bounded_integrals_agree_of_represents
+      PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1921
+      Difficulty: hard  |  Unblocks: 4  |  Attempts: 0
+      Strategy: Three steps:
+
+### Previous predictions
+(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
+
+### Predictions for next session
+(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
