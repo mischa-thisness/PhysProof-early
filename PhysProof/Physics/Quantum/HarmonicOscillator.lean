@@ -1926,18 +1926,31 @@ private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
   -- Step 1: g(t) := ‖φ(t)‖² has derivative 2·⟪φ(t), φ'(t)⟫_ℝ (Mathlib HasDerivAt.norm_sq)
   have h_g_deriv : ∀ t, HasDerivAt (fun s => ‖φ s‖^2) (2 * @inner ℝ _ _ (φ t) (deriv φ t)) t :=
     fun t => (h_diff t).hasDerivAt.norm_sq
+  -- Envelope bounds: obtain the gaussian-polynomial upper bound on ‖φ‖ and ‖φ'‖
+  obtain ⟨C, hC_pos, hf_bound, hdf_bound⟩ := hermiteFunction_gaussian_envelope n
+  -- Step 2a: atTop decay of the raw envelope (t ≥ 0 only needed for Ioi x with large x)
+  -- Key lemma: (fun t => t^s · exp(-(1/4)·t²)) =o[atTop] exp(-(1/2)·t), so → 0 atTop
+  have h_exp_neg_tendsto : Filter.Tendsto (fun t : ℝ => Real.exp (-(1/2) * t)) Filter.atTop (nhds 0) := by
+    have h1 : Filter.Tendsto (fun t : ℝ => -(1/2) * t) Filter.atTop Filter.atBot :=
+      Filter.tendsto_id.const_mul_atTop_of_neg (show (-(1/2) : ℝ) < 0 by norm_num)
+    exact Real.tendsto_exp_atBot.comp h1
+  -- Polynomial · gaussian → 0 at infinity (for any natural power 2n)
+  have h_poly_gauss_tendsto_rpow :
+      Filter.Tendsto (fun t : ℝ => t ^ ((2*n : ℕ) : ℝ) * Real.exp (-(1/4) * t^2)) Filter.atTop (nhds 0) :=
+    (rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg
+        (by norm_num : (0:ℝ) < 1/4) ((2*n : ℕ) : ℝ)).tendsto_zero_of_tendsto h_exp_neg_tendsto
   sorry
-  -- PARTIAL PROOF — agmon_squared skeleton (session 196)
-  -- Step 1 DONE: HasDerivAt (‖φ ·‖²) at every point via Mathlib's HasDerivAt.norm_sq.
+  -- PARTIAL PROOF — agmon_squared skeleton (session 196, iter 3)
+  -- Step 0 DONE: φ is differentiable.
+  -- Step 1 DONE: HasDerivAt (‖φ ·‖²) via Mathlib's HasDerivAt.norm_sq.
+  -- Step 2a DONE: polynomial · gaussian → 0 at infinity (via isLittleO + exp decay).
   -- REMAINING STEPS:
-  --   2. Tendsto (‖φ ·‖²) atTop (nhds 0) — from hermiteFunction_gaussian_envelope.
-  --   3. IntegrableOn (deriv of ‖φ ·‖²) on (x,∞) — from Schwartz decay.
-  --   4. Apply integral_Ioi_of_hasDerivAt_of_tendsto to get g(x) = -∫_{Ioi x} g'(t) dt.
-  --   5. Bound: g(x) ≤ 2·∫_ℝ ‖φ t‖·‖deriv φ t‖ dt via |g'| ≤ 2·‖φ‖·‖φ'‖.
-  --   6. L² Cauchy-Schwarz: 2·∫ ‖φ‖·‖φ'‖ ≤ 2·‖φ‖_{L²}·‖deriv φ‖_{L²}.
-  --   7. Substitute ‖φ‖_{L²} = 1 (hermiteFunction_orthonormal n n),
-  --      ‖deriv φ‖_{L²}² = (2n+1)/2 (hermiteFunction_deriv_L2_sq n).
-  --      → bound = 2·1·√((2n+1)/2) = 2·√((2n+1)/2). ✓
+  --   2b. Turn h_poly_gauss into Tendsto (‖φ ·‖²) atTop (nhds 0) via gaussian_envelope squeeze.
+  --   3. IntegrableOn (g') on (x,∞) from Schwartz decay.
+  --   4. Apply integral_Ioi_of_hasDerivAt_of_tendsto.
+  --   5. Bound g(x) via |g'| ≤ 2·‖φ‖·‖φ'‖.
+  --   6. L² Cauchy-Schwarz.
+  --   7. Substitute ‖φ‖_{L²} = 1, ‖φ'‖_{L²}² = (2n+1)/2.
   -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case
 
 /-- **Agmon-type pointwise bound for Hermite functions:**
