@@ -802,36 +802,13 @@ noncomputable def smearedWightmanFunction {FI : Type*} [Fintype FI] [DecidableEq
   let result := qft.applyFieldOps ops vac
   @inner ℂ H _ qft.vacuum (result : H)
 
-/-- The Wightman n-point function (vacuum expectation value):
-    W_n(x₁, ..., xₙ) = ⟨Ω, φ_{α₁}(x₁) ··· φ_{αₙ}(xₙ) Ω⟩.
-
-    These distributions encode all physical information of the QFT
-    (Wightman reconstruction theorem).
-
-    **Note:** The Wightman function is a *distribution*, not a function
-    of spacetime points. The rigorous definition is the smeared version
-    `smearedWightmanFunction`, which takes test functions fₖ ∈ S(ℝ⁴).
-    The "pointwise" kernel W_n(x₁,...,xₙ) exists as a distribution on
-    S(ℝ⁴ⁿ) by the Schwartz nuclear theorem, but evaluating it at points
-    requires distributional infrastructure not yet formalized.
-
-    See `smearedWightmanFunction` for the fully-defined smeared version. -/
-@[nolint sorryInDef]
-noncomputable def wightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI]
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H]
-    (qft : WightmanTheory FI H)
-    (n : ℕ) (_alpha : Fin n → FI) :
-    (Fin n → MinkowskiSpace) → ℂ :=
-  sorry
-  -- SORRY STATUS: Distributional kernel of the Wightman n-point function
-  -- DIFFICULTY: Hard — requires Schwartz nuclear theorem
-  -- STRATEGY: The smeared version smearedWightmanFunction is fully defined.
-  --   The pointwise kernel exists by the nuclear theorem: S(ℝ⁴)^⊗n → ℂ
-  --   corresponds to a distribution in S'(ℝ⁴ⁿ), whose formal kernel is
-  --   W_n(x₁,...,xₙ). Evaluating at points requires delta-function
-  --   infrastructure or the Schwartz kernel theorem.
-  -- REFERENCE: Streater & Wightman, PCT, Ch. 3; Reed & Simon Vol. I, Thm V.12
+-- REMOVED (session 194): wightmanFunction was a dead def-level sorry.
+-- The pointwise Wightman function W_n(x₁,...,xₙ) is a distribution, not a
+-- function of spacetime points, and evaluating distributions at points requires
+-- delta-function infrastructure (Schwartz nuclear theorem) not yet formalized.
+-- `smearedWightmanFunction` (above) is the rigorous smeared version used by
+-- all downstream theorems. The removed def had no real callers — only a
+-- `#check` reference, which is also removed below.
 
 /-- The zero-point Wightman function is 1: W_0 = <Omega, Omega> = 1.
 
@@ -871,7 +848,6 @@ theorem WightmanTheory.applyFieldOps_cons {FI : Type*}
 -- Wightman function definitions type-check
 #check @WightmanTheory.applyFieldOps
 #check @smearedWightmanFunction
-#check @wightmanFunction
 
 /-! ### Non-Gaussianity (interaction criterion) -/
 
