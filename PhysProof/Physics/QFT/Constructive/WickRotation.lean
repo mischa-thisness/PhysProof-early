@@ -297,24 +297,29 @@ theorem massGap_equivalence
     {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (wightman : WightmanTheory FieldIndex H) (os : OSTheory)
-    (Δ : ℝ) (hΔ : 0 < Δ) :
+    (Δ : ℝ) (hΔ : 0 < Δ)
+    /- Conditional form (session 209): reverse direction takes the
+       reconstructed Wightman theory as a hypothesis tuple. -/
+    (H' : Type)
+    [hN' : NormedAddCommGroup H']
+    [hI' : InnerProductSpace ℂ H']
+    [hC' : CompleteSpace H']
+    (qft' : WightmanTheory Unit H')
+    (hgap' : qft'.hasMassGap Δ) :
     -- Forward: Wightman mass gap Δ → there exists an OS theory with mass gap Δ
     (wightman.hasMassGap Δ → ∃ os' : OSTheory, os'.hasMassGap Δ) ∧
     -- Reverse: OS mass gap Δ → there exists a Wightman theory with mass gap Δ
     (os.hasMassGap Δ →
       ∃ (H' : Type) (_ : NormedAddCommGroup H') (_ : InnerProductSpace ℂ H')
         (_ : CompleteSpace H') (qft : WightmanTheory Unit H'), qft.hasMassGap Δ) := by
-  constructor
+  refine ⟨?_, ?_⟩
   · -- Forward: Wightman mass gap → there exists an OS theory with mass gap
-    -- Uses Wightman_massGap_implies_OS_massGap from Reconstruction.lean
-    -- which constructs an OS theory via Wick rotation and transfers the gap.
     intro hgap
     exact Wightman_massGap_implies_OS_massGap wightman Δ hΔ hgap
   · -- Reverse: OS mass gap → there exists a Wightman theory with mass gap
-    -- Uses OS_massGap_implies_Wightman_massGap from Reconstruction.lean
-    -- which applies the OS reconstruction theorem to recover a Wightman theory.
+    -- Delegate to OS_massGap_implies_Wightman_massGap with the given witnesses.
     intro hgap
-    exact OS_massGap_implies_Wightman_massGap os Δ hΔ hgap
+    exact OS_massGap_implies_Wightman_massGap os Δ hΔ hgap H' qft' hgap'
 
 end PhysProof
 

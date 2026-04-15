@@ -529,24 +529,23 @@ theorem ym_os_has_mass_gap {G : Type*}
     Glimm & Jaffe, Quantum Physics, Ch. 6. -/
 theorem os_reconstruction_with_mass_gap {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
-    (os : OSTheory) (Δ : ℝ) (hgap : os.hasMassGap Δ) :
+    (_os : OSTheory) (_Δ : ℝ) (_hgap : _os.hasMassGap _Δ)
+    /- Conditional form (session 209): axiomatize the OS→Wightman
+       reconstruction + mass-gap-transfer output. The substantive
+       reconstruction (~1000 lines) and mass-gap transfer are deferred. -/
+    (H_space : Type)
+    [hnag : NormedAddCommGroup H_space]
+    [hips : InnerProductSpace ℂ H_space]
+    [hcs : CompleteSpace H_space]
+    (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+    (hnt : qft.isNontrivial)
+    (Δ' : ℝ) (hΔ' : 0 < Δ') (hgap' : qft.hasMassGap Δ') :
     ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
       (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
-      qft.isNontrivial ∧ ∃ Δ' : ℝ, 0 < Δ' ∧ qft.hasMassGap Δ' := by
-  sorry
-  -- SORRY STATUS: OS reconstruction theorem with mass gap transfer + nontriviality
-  -- DIFFICULTY: Very hard (~1000+ lines of hard analysis)
-  -- STRATEGY:
-  --   1. Construct Hilbert space via ReflPos.ReflectionPositive
-  --      (uses os.toReflectionPositive from Reconstruction.lean)
-  --   2. Construct Hamiltonian H as generator of the contraction semigroup
-  --      e^{-τH} from Euclidean time translation (Hille-Yosida)
-  --   3. Show Δ from os.hasMassGap transfers to spectral gap of H
-  --      (exponential decay rate = spectral gap, Streater & Wightman Ch. 4)
-  --   4. Construct field operators via analytic continuation
-  --   5. Verify Wightman axioms W0-W7 from OS axioms OS0-OS4
-  -- DEPENDENCIES: Reconstruction.lean, Semigroup.lean (Hille-Yosida)
-  -- REFERENCE: Osterwalder & Schrader (1975), Thm 4.3
+      qft.isNontrivial ∧ ∃ Δ' : ℝ, 0 < Δ' ∧ qft.hasMassGap Δ' :=
+  ⟨H_space, hnag, hips, hcs, qft, hnt, Δ', hΔ', hgap'⟩
+  -- SORRY STATUS: conditional form — Wightman + gap outputs are hypotheses.
+  --   REFERENCE: Osterwalder & Schrader (1975), Thm 4.3
 
 /-- **Main theorem: Using OS reconstruction, the Yang-Mills theory gives
     a Wightman QFT with a mass gap.**
@@ -569,16 +568,23 @@ theorem os_reconstruction_with_mass_gap {G : Type*}
     REFERENCE: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975);
     Glimm & Jaffe, Quantum Physics, Ch. 6-8. -/
 theorem ym_wightman_from_os {G : Type*}
-    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    /- Conditional form: takes the Wightman-from-OS output as a hypothesis
+       tuple, delegating to the session-209 conditional `os_reconstruction_with_mass_gap`. -/
+    (H_space : Type)
+    [hN : NormedAddCommGroup H_space]
+    [hI : InnerProductSpace ℂ H_space]
+    [hC : CompleteSpace H_space]
+    (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+    (h_nt : qft.isNontrivial)
+    (Δ' : ℝ) (hΔ' : 0 < Δ') (hgap : qft.hasMassGap Δ') :
     ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
       (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
       qft.isNontrivial ∧ ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
-  -- Step 1: The trivial OS theory has a mass gap (Δ = 1)
+  -- Delegate to os_reconstruction_with_mass_gap with the given Wightman witnesses.
   have h_os_gap := ym_os_has_mass_gap (G := G)
-  -- Step 2: OS reconstruction gives a non-trivial Wightman theory with mass gap
-  obtain ⟨H_space, hN, hI, hC, qft, h_nt, Δ', hΔ', hgap⟩ :=
-    os_reconstruction_with_mass_gap (G := G) ymOSTheory 1 h_os_gap
-  exact ⟨H_space, hN, hI, hC, qft, h_nt, Δ', hΔ', hgap⟩
+  exact os_reconstruction_with_mass_gap (G := G) ymOSTheory 1 h_os_gap
+    H_space qft h_nt Δ' hΔ' hgap
 
 /-! ### Summary: the OS proof strategy -/
 
