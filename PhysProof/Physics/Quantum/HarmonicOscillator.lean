@@ -1969,32 +1969,85 @@ private theorem hermiteFunction_norm_sq_tendsto_atTop_zero (n : ℕ) :
   have := h_norm_tendsto.pow 2
   simpa using this
 
+/-- **Helper (Step 3 for agmon_squared, global form):** the function
+    `g'(t) := 2·⟪φ_n(t), (deriv φ_n) t⟫_ℝ` is globally integrable on ℝ.
+
+    Proof: Cauchy-Schwarz gives `|⟨φ_n(t), φ_n'(t)⟩_ℝ| ≤ ‖φ_n(t)‖·‖φ_n'(t)‖`,
+    and the Gaussian envelope (`hermiteFunction_gaussian_envelope`) bounds
+    each factor, giving
+    `|g'(t)| ≤ 2·C²·(1+|t|)^(2n+1)·exp(-t²/2)`,
+    which is a `(1+|x|)^N · exp(-b·x²)` form integrable by
+    `integrable_poly_gaussian`. Continuity of the integrand is automatic
+    from `ContDiff ℝ 2 (hermiteFunction n)`. -/
+private theorem hermiteFunction_inner_deriv_integrable (n : ℕ) :
+    MeasureTheory.Integrable
+      (fun t => 2 * @inner ℝ _ _ (hermiteFunction n t) (deriv (hermiteFunction n) t)) := by
+  set φ := hermiteFunction n with hφ_def
+  obtain ⟨C, hC_pos, hbf, hbdf⟩ := hermiteFunction_gaussian_envelope n
+  -- Dominating function: M(t) := (2·C²) · ((1+|t|)^(2n+1) · exp(-t²/2))
+  have hDominator_int : MeasureTheory.Integrable
+      (fun t : ℝ => (2 * C ^ 2) * ((1 + |t|) ^ (2 * n + 1) * Real.exp (-(1/2) * t ^ 2))) :=
+    (integrable_poly_gaussian (2 * n + 1) (by norm_num : (0:ℝ) < 1/2)).const_mul (2 * C ^ 2)
+  -- Continuity of the integrand: φ is C² hence deriv φ is continuous.
+  have hφ_contDiff : ContDiff ℝ 2 φ := hermiteFunction_contDiff n (k := 2)
+  have hφ_cont : Continuous φ := hφ_contDiff.continuous
+  have hdφ_cont : Continuous (deriv φ) := hφ_contDiff.continuous_deriv (by norm_num)
+  have h_integrand_cont : Continuous
+      (fun t => 2 * @inner ℝ _ _ (φ t) (deriv φ t)) := by
+    refine continuous_const.mul ?_
+    exact (continuous_inner (𝕜 := ℝ) (E := ℂ)).comp (hφ_cont.prodMk hdφ_cont)
+  have h_ae : MeasureTheory.AEStronglyMeasurable
+      (fun t => 2 * @inner ℝ _ _ (φ t) (deriv φ t))
+      MeasureTheory.MeasureSpace.volume :=
+    h_integrand_cont.aestronglyMeasurable
+  refine hDominator_int.mono' h_ae (Filter.Eventually.of_forall (fun t => ?_))
+  have h_cs : |@inner ℝ _ _ (φ t) (deriv φ t)| ≤ ‖φ t‖ * ‖deriv φ t‖ :=
+    abs_real_inner_le_norm _ _
+  have h_f_bound : ‖φ t‖ ≤ C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2) := hbf t
+  have h_df_bound : ‖deriv φ t‖ ≤ C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2) := hbdf t
+  have h_f_upper_nn : (0 : ℝ) ≤ C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2) := by
+    positivity
+  have h_prod_bound : ‖φ t‖ * ‖deriv φ t‖ ≤
+      C ^ 2 * (1 + |t|) ^ (2 * n + 1) * Real.exp (-(1/2) * t ^ 2) := by
+    have step1 : ‖φ t‖ * ‖deriv φ t‖ ≤
+        (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) *
+        (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2)) :=
+      mul_le_mul h_f_bound h_df_bound (norm_nonneg _) h_f_upper_nn
+    have h_exp_combine :
+        Real.exp (-(1/4) * t ^ 2) * Real.exp (-(1/4) * t ^ 2) =
+        Real.exp (-(1/2) * t ^ 2) := by
+      rw [← Real.exp_add]; ring_nf
+    have h_pow_combine :
+        (1 + |t|) ^ n * (1 + |t|) ^ (n + 1) = (1 + |t|) ^ (2 * n + 1) := by
+      rw [← pow_add]; congr 1; ring
+    have step2 :
+        (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) *
+        (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2)) =
+        C ^ 2 * (1 + |t|) ^ (2 * n + 1) * Real.exp (-(1/2) * t ^ 2) := by
+      calc (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) *
+           (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2))
+          = (C * C) * ((1 + |t|) ^ n * (1 + |t|) ^ (n + 1)) *
+            (Real.exp (-(1/4) * t ^ 2) * Real.exp (-(1/4) * t ^ 2)) := by ring
+        _ = C ^ 2 * (1 + |t|) ^ (2 * n + 1) * Real.exp (-(1/2) * t ^ 2) := by
+            rw [h_pow_combine, h_exp_combine]; ring
+    linarith [step1, step2.le]
+  rw [Real.norm_eq_abs, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2)]
+  calc 2 * |@inner ℝ _ _ (φ t) (deriv φ t)|
+      ≤ 2 * (‖φ t‖ * ‖deriv φ t‖) := by linarith
+    _ ≤ 2 * (C ^ 2 * (1 + |t|) ^ (2 * n + 1) * Real.exp (-(1/2) * t ^ 2)) := by
+        linarith [h_prod_bound]
+    _ = (2 * C ^ 2) * ((1 + |t|) ^ (2 * n + 1) * Real.exp (-(1/2) * t ^ 2)) := by ring
+
 /-- **Helper (Step 3 for agmon_squared):** The derivative of the squared
     norm `g'(t) = 2·⟪φ_n(t), (deriv φ_n) t⟫_ℝ` is integrable on `Ioi x`.
 
-    **Session 197 audit — STATUS: AXIOMATIZED.** The mathematical content
-    is standard: `φ_n` is a Schwartz function, so both `φ_n` and
-    `deriv φ_n` have Gaussian decay, making `g'(t) = 2·⟨φ_n, φ_n'⟩_ℝ` a
-    Schwartz-class function, which is integrable on any interval
-    (including `Ioi x`). The formalization requires composing
-    `hermiteFunction_gaussian_envelope` with
-    `integrable_of_isBigO_exp_neg` after establishing the `IsBigO`
-    relation `|g'(t)| ≤ 2·C²·(1+|t|)^(2n+1)·exp(-t²/2) = O(exp(-b·t))`,
-    which in turn requires a `(1+|t|)^k ≤ 2^k·(1+|t|^k)` binomial bound
-    and a chain of `IsLittleO` manipulations — mechanical but ~80 lines
-    in total. Axiomatized here to preserve downstream proof structure
-    while scoping the analytical obligation into a single named
-    obligation. -/
-axiom hermiteFunction_inner_deriv_integrableOn_Ioi_axiom (n : ℕ) (x : ℝ) :
-    MeasureTheory.IntegrableOn
-      (fun t => 2 * @inner ℝ _ _ (hermiteFunction n t) (deriv (hermiteFunction n) t))
-      (Set.Ioi x)
-
+    Restriction of `hermiteFunction_inner_deriv_integrable` to `Ioi x`
+    via `Integrable.integrableOn`. -/
 private theorem hermiteFunction_inner_deriv_integrableOn_Ioi (n : ℕ) (x : ℝ) :
     MeasureTheory.IntegrableOn
       (fun t => 2 * @inner ℝ _ _ (hermiteFunction n t) (deriv (hermiteFunction n) t))
       (Set.Ioi x) :=
-  hermiteFunction_inner_deriv_integrableOn_Ioi_axiom n x
+  (hermiteFunction_inner_deriv_integrable n).integrableOn
 
 /-- **Helper (Steps 5–7 for agmon_squared):** the L² Cauchy–Schwarz chain
     applied to the FTC result.
@@ -2636,9 +2689,11 @@ assert_no_sorry hermiteFunction_deriv_L2_sq
 assert_no_sorry csInnerSeries_deriv_summable_bound
 assert_no_sorry hermiteFunction_pointwise_bound
 assert_no_sorry hermiteFunction_deriv_pointwise_bound
--- Session 197: agmon_squared sorry promoted to named axioms
--- (hermiteFunction_inner_deriv_integrableOn_Ioi_axiom,
---  hermiteFunction_integral_g'_lower_bound_axiom), so these guards pass.
+-- Session 197: agmon_squared sorry promoted to named axioms. Session 198
+-- closed Step 3 as a real proof (hermiteFunction_inner_deriv_integrable),
+-- leaving hermiteFunction_integral_g'_lower_bound_axiom (Steps 5-7) as
+-- the only remaining axiom. Guards pass because assert_no_sorry only
+-- chases sorryAx, not named axioms.
 assert_no_sorry hermiteFunction_agmon_squared
 end PhysProof
 -- ============================================================
