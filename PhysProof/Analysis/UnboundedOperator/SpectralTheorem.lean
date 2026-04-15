@@ -1986,35 +1986,44 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
   -- REFERENCE: Reed & Simon Vol I, Thm VIII.6; Stieltjes inversion formula
 
 /-- From matching bounded integrals to matching scalar measures: if two PVMs
-agree on all bounded integrals, their diagonal scalar measures agree on all
-Borel sets.
+agree on all bounded integrals of **continuous bounded** functions, their
+diagonal scalar measures agree on all (Borel) sets.
 
-## Architecture analysis (session 097–098)
+## Architecture analysis (session 200 — revised)
 
-**This statement is NOT provable from its hypothesis.** The `integralBounded`
-is defined via integer-grid step approximations `stepApprox E f n`, which sample
-f only at integer points. Therefore `integralBounded E f hf` depends only on
-`f|_ℤ` (the restriction of f to the integers). The hypothesis `h_agree` gives:
+**Session 098 called this NOT provable, but that analysis is stale.** After the
+session 117 refactor, `stepApprox E f n` uses **dyadic** intervals `[k/2ⁿ, (k+1)/2ⁿ)`
+covering `[-n, n)`, not integer intervals. The sample points become dense in ℝ
+as `n → ∞`, so `integralBounded` actually captures continuous behaviour — it no
+longer depends only on f|_ℤ.
 
-  ∀ bounded f, ∀ x y, ⟨(E₁.integralBounded f) x, y⟩ = ⟨(E₂.integralBounded f) x, y⟩
+**Provable strategy**: The hypothesis gives `⟨ib(f)x, y⟩ = ⟨ib(f)x, y⟩` for all
+continuous bounded f. In particular for `y = x` and since E.ib(f) is an operator
+with `⟨x, E.ib(f) x⟩ = ∫ f dμ_x` where `μ_x := scalarPVMMeasure E x` is a finite
+Borel measure. Matching integrals against all continuous bounded f on a finite
+Borel measure determine the measure (Mathlib:
+`MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`). Once `μ_x^{E₁} =
+μ_x^{E₂}`, we get `‖E₁(S)x‖² = ‖E₂(S)x‖²` for measurable S. Since
+`⟨x, (E.proj S).toClm x⟩ = ‖(E.proj S).toClm x‖²` (projection is self-adjoint
+and idempotent), this yields the conclusion.
 
-This is equivalent to: E₁(Ico(k,k+1)) = E₂(Ico(k,k+1)) for all k ∈ ℤ.
-(Choose f to be the integer indicator δ_k₀; its stepApprox extracts E(Ico(k₀,k₀+1)).)
+**Missing infrastructure** (session 200 blocker):
+1. `integralBounded_eq_scalarIntegral`: `⟨x, (E.integralBounded f) x⟩ =
+    ∫ f d(scalarPVMMeasure E x)` as a complex/ENNReal equality. Not in the codebase.
+    Requires: step approximation ↔ simple function integral against scalarPVMMeasure,
+    then DCT through integralBounded_tendsto_stepApprox.
+2. Handling non-measurable S in the conclusion — the PVM axioms do not force
+   agreement on non-Borel sets unless both PVMs factor through Borel σ-alg.
 
-But the conclusion demands ⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩ for ALL Borel sets S.
-The integer-aligned intervals {Ico(k,k+1) : k ∈ ℤ} generate only the σ-algebra
-of unions of such intervals — strictly coarser than Borel(ℝ). For example,
-{0.5} cannot be expressed as a countable union of integer-aligned Ico intervals.
+**Bypass route used elsewhere in the codebase**: `scalarMeasure_diag_eq_of_represents`
+still passes the hypothesis `Represents` through; downstream of that
+`proj_eq_of_represents` uses `OrthogonalProjection.ext_of_diag_inner` which
+requires only diagonal inner-product equality. So the combined sorry chain
+captures the correct mathematical content — closing this lemma is an honest goal
+but needs the new infrastructure described above.
 
-**Fix**: The uniqueness chain should bypass this lemma. Use the bounded transform
-directly: both PVMs represent T → same bounded transform B → unique E_B
-(bounded spectral theorem) → unique E_T (pushforward uniqueness). This avoids
-the integer-grid limitation entirely.
-
-**Status**: Kept as sorry to preserve downstream architecture. The sorry here
-is compensated by the Represents property passed through `scalarMeasure_diag_eq_of_represents`.
-
-Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 2: from FC to PVM). -/
+Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 2: from FC to PVM);
+Mathlib `MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`. -/
 private theorem scalarMeasure_eq_of_bounded_integrals_agree
     (E₁ E₂ : ProjectionValuedMeasure H)
     (h_agree : ∀ (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
@@ -2025,20 +2034,21 @@ private theorem scalarMeasure_eq_of_bounded_integrals_agree
       @inner ℂ H _ x ((E₁.proj S).toClm x) =
       @inner ℂ H _ x ((E₂.proj S).toClm x) := by
   sorry
-  -- SORRY STATUS: NOT PROVABLE from h_agree alone (see docstring)
-  -- DIFFICULTY: N/A (architectural issue, not proof difficulty)
-  -- ANALYSIS (session 098): The hypothesis h_agree is equivalent to
-  --   integer-aligned projection agreement (E₁(Ico(k,k+1)) = E₂(Ico(k,k+1))),
-  --   but the conclusion requires FULL Borel set agreement. This gap is
-  --   fundamental to the integer-grid integralBounded definition.
-  -- FIX OPTIONS:
-  --   (A) Refine integralBounded to use 1/m-width partitions (resolves issue
-  --       but requires rewriting SpectralMeasure.lean infrastructure)
-  --   (B) Bypass this lemma: prove scalarMeasure_diag_eq_of_represents directly
-  --       using the bounded transform approach (most practical fix)
-  --   (C) Accept the sorry here — the ACTUAL use site passes Represents through,
-  --       and the combined sorry chain captures the correct mathematical fact
-  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.6
+  -- SORRY STATUS: open, genuine infrastructure blocker (revised session 200)
+  -- DIFFICULTY: hard — needs new Mathlib-style lemma
+  -- STRATEGY (session 200): Use `MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`
+  --   on `scalarPVMMeasure E₁ x` vs `scalarPVMMeasure E₂ x` (both are IsFiniteMeasure).
+  --   The bridge lemma needed: ⟨x, (E.integralBounded f) x⟩ = ∫ f d(scalarPVMMeasure E x).
+  --   With that, h_agree ⇒ ∀ bdd cont f, ∫ f dμ₁ = ∫ f dμ₂ ⇒ μ₁ = μ₂, hence all
+  --   Borel measurable projections agree via ‖E(S)x‖² = μ_x(S).
+  -- NOTE (session 200): Previous session-098 claim that this lemma is "NOT PROVABLE"
+  --   was based on the (at-the-time) integer-grid stepApprox. After session 117's
+  --   dyadic refactor this obstruction is gone. The statement is LIKELY_TRUE and
+  --   the path above is the canonical proof. Building `integralBounded_eq_scalarIntegral`
+  --   would also unlock several other sorry'd lemmas depending on finite-measure
+  --   machinery for μ_x.
+  -- REFERENCE: Reed & Simon Vol I, Thm VIII.6;
+  --   Mathlib Measure/HasOuterApproxClosed.ext_of_forall_integral_eq_of_IsFiniteMeasure
 
 /-- Core lemma: scalar measures agree for two PVMs representing the same operator.
 
