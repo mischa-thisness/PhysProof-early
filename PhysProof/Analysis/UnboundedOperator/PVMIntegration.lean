@@ -2072,7 +2072,7 @@ private theorem weighted_stepFun_L2_convergence
   -- DIFFICULTY: Hard (measure-theoretic infrastructure, not proof difficulty)
   -- STRATEGY: Build scalarPVMMeasure → DCT pipeline using Mathlib's
   --   tendsto_integral_of_dominated_convergence + VitaliFamily infrastructure.
-  -- ATTEMPTS: 3 (session 164 -- continuous interpolation fails;
+  -- ATTEMPTS: 4 (session 164 -- continuous interpolation fails;
   --   session 194 -- exhaustive analysis of 6 elementary approaches, all fail;
   --   session 200 -- confirmed infrastructure gap: zero integration lemmas exist
   --   for scalarPVMMeasure (no `lintegral_stepFun_eq_sum`, no `∫f ∂scalarPVMMeasure`
@@ -2080,12 +2080,39 @@ private theorem weighted_stepFun_L2_convergence
   --   The Riemann sum in the goal CANNOT be rewritten as `∫ |f - stepFun f n|^2
   --   d(scalarPVMMeasure E y)` with existing infrastructure -- that identity is
   --   itself unproved. Any DCT-based proof must first build that identity, which
-  --   is the ~200-300 lines referenced above. No shortcut exists.)
+  --   is the ~200-300 lines referenced above. No shortcut exists.;
+  --   session 201 iter2 -- with the new `PVMMeasureIntegration.lean` bridge
+  --   (session 200 landing) which provides `lintegral_indicator_scalarPVMMeasure`
+  --   and `lintegral_simpleFun_scalarPVMMeasure` base cases in ENNReal, the
+  --   remaining gap was audited. Three sub-identities still missing:
+  --   (a) Riemann sum → lintegral: `∑_k |f(v_k) - f_n(v_k)|^2 · μ_y(I_k)
+  --       = ∫⁻ (∑_k |f(v_k) - f_n(v_k)|^2 · 𝟙_{I_k}(t)) d μ_y(t)`
+  --       This follows from `lintegral_simpleFun_scalarPVMMeasure` but requires
+  --       converting the real-valued Pythagorean sum into an ENNReal simple-function
+  --       sum (ENNReal.ofReal bookkeeping + ENNReal.toReal monotonicity).
+  --   (b) The step function `∑_k |f(v_k) - f_n(v_k)|^2 · 𝟙_{I_k}(t)` does NOT
+  --       equal `|f(t) - f_n(t)|^2` at non-sample points -- it evaluates f at
+  --       the LEFT ENDPOINT of t's level-m interval, not at t itself. For the
+  --       sum to upper-bound `∫ |f - f_n|^2 d μ_y`, one needs an additional
+  --       refinement argument (m → ∞ gives dyadic Riemann sum → integral).
+  --   (c) `stepFun f n → f` μ_y-a.e. still requires either a VitaliFamily
+  --       construction for scalarPVMMeasure or Mathlib's dyadic martingale
+  --       convergence theorem (`Submartingale.ae_tendsto_limitProcess`).
+  --   CONCLUSION: The new bridge lemmas are a necessary but not sufficient step.
+  --   They enable building `lintegral_stepFun_eq_sum_scalarPVM` as a direct
+  --   ~30-line helper (next deliverable), but the DCT application still
+  --   requires (b) and (c) -- an additional ~150-200 lines of Mathlib plumbing
+  --   to lift Mathlib's Lebesgue differentiation / dyadic martingale results
+  --   from Lebesgue measure to arbitrary finite Borel measures on ℝ.)
   -- BLOCKED BY: Missing connection between scalarPVMMeasure and Mathlib DCT/Vitali
-  -- NEXT STEP: Introduce a helper file `PVMMeasureIntegration.lean` proving
-  --   `lintegral_simpleFun_scalarPVMMeasure` for finitely-supported simple
-  --   step functions, then extend to stepFun via pointwise limit. This is
-  --   the right architectural unit of work -- NOT a single theorem attempt.
+  -- NEXT STEP: Build `lintegral_stepFun_eq_sum_scalarPVM` as the first concrete
+  --   application of the session-200 bridge lemmas. This is a ~30-line helper
+  --   that unfolds `stepFun f n` as a finite sum of `(|f(v_k)|^2 : ENNReal) · 𝟙_{I_k}`
+  --   and applies `lintegral_simpleFun_scalarPVMMeasure`. Then separately,
+  --   build `stepFun_tendsto_ae_scalarPVMMeasure` via a VitaliFamily on scalarPVMMeasure
+  --   (Besicovitch.vitaliFamily works for any locally finite Borel measure on ℝ).
+  --   With both in hand, apply `tendsto_lintegral_of_dominated_convergence`
+  --   from `Mathlib/MeasureTheory/Integral/Lebesgue/DominatedConvergence.lean:46`.
 
 /-- Inner CauchySeq for bounded measurable f on a fixed spectral window.
 
