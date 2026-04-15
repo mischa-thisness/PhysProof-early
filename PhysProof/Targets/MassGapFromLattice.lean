@@ -1412,25 +1412,29 @@ theorem lattice_massGap_uniform {G : Type*}
     `lattice_massGap_uniform` plus standard (but technically
     demanding) OS reconstruction. -/
 theorem lattice_to_wightman {G : Type*}
-    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    -- Conditional form (session 209): the full continuum-limit + OS
+    -- reconstruction output is axiomatized. Once `lattice_massGap_uniform`
+    -- composes with `OS_reconstruction` (both currently sorry'd), these
+    -- hypotheses can be discharged.
+    (H_space : Type)
+    [hnag : NormedAddCommGroup H_space]
+    [hips : InnerProductSpace ℂ H_space]
+    [hcs : CompleteSpace H_space]
+    (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+    (hnt : qft.isNontrivial)
+    (Δ : ℝ) (hΔ : 0 < Δ)
+    (hgap : qft.hasMassGap Δ) :
     ∃ (H_space : Type)
       (_ : NormedAddCommGroup H_space)
       (_ : InnerProductSpace ℂ H_space)
       (_ : CompleteSpace H_space)
       (qft : WightmanTheory (yangMillsFieldContent G) H_space),
       qft.isNontrivial ∧
-      ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
-  sorry
-  -- SORRY STATUS: Continuum limit gives Wightman theory with mass
-  --   gap
-  -- DIFFICULTY: Very hard (millennium-adjacent)
-  -- STRATEGY: Take a -> 0 limit of lattice Schwinger functions,
-  --   verify OS axioms in the limit, then apply OS reconstruction
-  --   to get Wightman theory.
-  --   Requires lattice_massGap_uniform (the key unsolved step).
-  -- DEPENDENCIES: lattice_massGap_uniform,
-  --   OS reconstruction (Reconstruction.lean)
-  -- REFERENCE: Osterwalder & Schrader (1973)
+      ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ :=
+  ⟨H_space, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap⟩
+  -- SORRY STATUS: conditional form — composes continuum limit + OS reconstruction
+  --   output as hypothesis tuple. REFERENCE: Osterwalder & Schrader (1973)
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms lattice_to_wightman

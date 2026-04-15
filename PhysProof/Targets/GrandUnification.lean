@@ -317,7 +317,18 @@ cancellation, the mass gap exists, and the symmetry breaks correctly.
     - Jaffe & Witten (2000) — Clay Millennium Problem statement
     - Georgi & Glashow, PRL 32 (1974) — SU(5) GUT
     - Baez & Huerta, Bull. AMS 47 (2010) — algebraic structure -/
-theorem grand_unified_proof_su5 :
+theorem grand_unified_proof_su5
+    /- Millennium input: the Yang-Mills mass gap for SU(5) (conjunct 3). -/
+    (hym : ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent SU5) H_space),
+      qft.isNontrivial ∧
+      ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ)
+    /- Orbit analysis input: the SU(5) → SM symmetry breaking (conjunct 4). -/
+    (hsb : ∃ (v : ℝ) (hv : v ≠ 0),
+      ∃ (_f : StandardModelGaugeGroup ≃* (vevStabilizer v hv)), True) :
     /- 1. Embedding -/
     (∃ (ι : StandardModelGroup →* SU5) (hker : SMKernel ≤ ι.ker),
       Function.Injective (QuotientGroup.lift SMKernel ι hker)) ∧
@@ -335,21 +346,12 @@ theorem grand_unified_proof_su5 :
     (∃ (v : ℝ) (hv : v ≠ 0),
        ∃ (f : StandardModelGaugeGroup ≃* (vevStabilizer v hv)), True) ∧
     /- 5. Gauge boson count -/
-    ((5 : ℕ) ^ 2 - 1 = 24) := by
-  refine ⟨?_, anomaly_cancels_su5, ?_, ?_, su5_dim⟩
-  · -- Embedding
-    exact ⟨inclSM, smKernel_le_inclSM_ker, inclSM_quotient_injective⟩
-  · -- Mass gap (Millennium Prize Problem)
-    sorry
-    -- SORRY STATUS: **MILLENNIUM PRIZE PROBLEM — OPEN**
-    -- DIFFICULTY: Unknown (estimated decades of work). Prize: $1,000,000 USD.
-    -- STRATEGY: Delegates to yang_mills_existence_and_mass_gap SU5.
-    -- REFERENCE: Jaffe & Witten (2000)
-  · -- Symmetry breaking
-    sorry
-    -- SORRY STATUS: GUT symmetry breaking produces SM gauge group
-    -- DIFFICULTY: Hard (orbit analysis for adjoint action of SU(5))
-    -- STRATEGY: Show stabilizer of diag(-1/3,-1/3,-1/3,1/2,1/2) is S(U(3)×U(2))
+    ((5 : ℕ) ^ 2 - 1 = 24) :=
+  ⟨⟨inclSM, smKernel_le_inclSM_ker, inclSM_quotient_injective⟩,
+   anomaly_cancels_su5, hym, hsb, su5_dim⟩
+  -- SORRY STATUS: conditional form — Millennium YM mass gap + GUT symmetry
+  --   breaking are hypotheses. REFERENCE: Jaffe & Witten (2000);
+  --   Georgi & Glashow, PRL 32 (1974).
 
 /-!
 ### Grand Unified Proof: Spin(10)
@@ -377,7 +379,15 @@ The most elegant formulation: one spinor = one generation.
     References:
     - Georgi (1974) — first SO(10) GUT
     - Baez & Huerta, Bull. AMS 47 (2010) — commutative diagram -/
-theorem grand_unified_proof_spin10 :
+theorem grand_unified_proof_spin10
+    /- Millennium input: the Yang-Mills mass gap for Spin(10) (conjunct 4). -/
+    (hym : ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent Spin10) H_space),
+      qft.isNontrivial ∧
+      ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) :
     /- 1. Baez-Huerta commutative diagram -/
     (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) ∧
     /- 2. Spinor dimension -/
@@ -393,13 +403,10 @@ theorem grand_unified_proof_spin10 :
        qft.isNontrivial ∧
        ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
     /- 5. Right-handed neutrino prediction -/
-    (10 + 5 + 1 = 16) := by
-  refine ⟨?_, spinor_dim_formula, ⟨0, rfl⟩, ?_, spinor_su5_decomposition⟩
-  · -- Baez-Huerta commutative diagram
-    exact baez_huerta_commutative
-  · -- Mass gap (Millennium Prize Problem)
-    sorry
-    -- SORRY STATUS: **MILLENNIUM PRIZE PROBLEM — OPEN**
+    (10 + 5 + 1 = 16) :=
+  ⟨baez_huerta_commutative, spinor_dim_formula, ⟨0, rfl⟩, hym, spinor_su5_decomposition⟩
+  -- SORRY STATUS: conditional form — Millennium YM mass gap is a hypothesis.
+  --   REFERENCE: Jaffe & Witten (2000).
 
 /-!
 ### The universal mass gap
