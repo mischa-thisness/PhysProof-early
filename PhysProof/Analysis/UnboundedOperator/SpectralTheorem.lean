@@ -146,9 +146,11 @@ reformulation that bypasses integralBounded entirely.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -2007,13 +2009,43 @@ Borel measure determine the measure (Mathlib:
 `⟨x, (E.proj S).toClm x⟩ = ‖(E.proj S).toClm x‖²` (projection is self-adjoint
 and idempotent), this yields the conclusion.
 
-**Missing infrastructure** (session 200 blocker):
-1. `integralBounded_eq_scalarIntegral`: `⟨x, (E.integralBounded f) x⟩ =
+**Missing infrastructure** (TWO independent blockers — confirmed session 201):
+
+1. **Bridge lemma** `integralBounded_eq_scalarIntegral`: `⟨x, (E.integralBounded f) x⟩ =
     ∫ f d(scalarPVMMeasure E x)` as a complex/ENNReal equality. Not in the codebase.
     Requires: step approximation ↔ simple function integral against scalarPVMMeasure,
     then DCT through integralBounded_tendsto_stepApprox.
-2. Handling non-measurable S in the conclusion — the PVM axioms do not force
-   agreement on non-Borel sets unless both PVMs factor through Borel σ-alg.
+    **Partial progress** (session 200): `PVMMeasureIntegration.lean` provides
+    `lintegral_indicator_scalarPVMMeasure` + `lintegral_simpleFun_scalarPVMMeasure` as
+    base cases. Still needed: DCT step for continuous bounded functions via
+    `integralBounded_tendsto_stepApprox` + dominated convergence theorem.
+    Estimated cost: ~200-400 lines of real/complex integration bookkeeping.
+
+2. **Non-measurable S gap** (rediscovered session 201, original concern from session 098):
+    The goal demands `⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩` for *every* `S : Set ℝ`, including
+    non-Borel sets. The hypothesis `h_agree` only provides information about Borel
+    behaviour (via `integralBounded` which integrates Borel-measurable functions).
+    The PVM axioms `proj_empty`, `proj_univ`, `proj_inter`, `proj_iUnion_disjoint`
+    are all stated for arbitrary sets, but they **do not force** uniqueness of
+    `proj` on non-Borel sets given its Borel values — two PVMs can match on all
+    Borel sets yet differ on non-measurable ones (e.g., assign `proj S` arbitrarily
+    subject to the `proj_inter` compatibility constraint).
+    **Fix options**:
+    (a) Add a Borel-regularity field to the `ProjectionValuedMeasure` structure
+        (e.g. `proj_borel_regular : ∀ S, ∃ T, MeasurableSet T ∧ proj S = proj T`).
+    (b) Restrict `spectralMeasure_unique` to uniqueness modulo Borel agreement
+        (change the downstream `funext` to measurable sets only and quotient).
+    (c) Prove all concrete PhysProof PVMs factor through Borel by construction
+        (they do — `stepApprox` only samples Borel intervals — but this is a
+        property of the USES, not of the type).
+    Session 200's revision called session 098's NOT-PROVABLE verdict "stale" based
+    on the dyadic refactor. The dyadic refactor fixed blocker (1) but **did not
+    address** blocker (2). Both are still real.
+
+**Session 201 decision**: Defer closure until blocker (1) (bridge lemma) is built
+as its own file (`integralBounded_eq_scalarIntegral` in PVMMeasureIntegration.lean).
+Blocker (2) requires an architectural decision (which fix option above) that is
+out of scope for a single proof session. The sorry is retained as-is.
 
 **Bypass route used elsewhere in the codebase**: `scalarMeasure_diag_eq_of_represents`
 still passes the hypothesis `Represents` through; downstream of that
