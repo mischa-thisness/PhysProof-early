@@ -3307,3 +3307,635 @@
 [16:37:21] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-646), 0 ready
 [16:37:21] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [16:37:22] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[16:38:04] context |  | 506613/1000000
+[16:38:06] limits |  | 5h:16/100/15714,7d:29/100/494514
+[16:38:07] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 237,
+  "tokens_per_proof": 75265,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 289,
+  "ts": "2026-04-15T16:38:07"
+}
+[16:38:22] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[16:38:22] session_end | 210 | Continue the autonomous closure loop from session 209. Session 209 converted. 0 open, 0 done
+[16:38:22] context |  | 510000/1000000
+[16:38:23] limits |  | 5h:16/100/15697,7d:29/100/494497
+[16:38:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 254,
+  "tokens_per_proof": 75824,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 289,
+  "ts": "2026-04-15T16:38:24"
+}
+[16:39:12] context |  | 512424/1000000
+[16:39:14] limits |  | 5h:16/100/15646,7d:29/100/494446
+[16:39:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 304,
+  "tokens_per_proof": 76442,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 290,
+  "ts": "2026-04-15T16:39:15"
+}
+[16:39:24] pipeline_step | complete | session 210 complete: +-646 proofs, 0 done, 124s
+[16:39:26] context |  | 512424/1000000
+[16:39:27] limits |  | 5h:16/100/15633,7d:29/100/494433
+[16:39:28] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 317,
+  "tokens_per_proof": 76442,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 290,
+  "ts": "2026-04-15T16:39:28"
+}
+[16:40:25] pipeline_step | build | session 211: building project
+[16:40:28] pipeline_step | build | session 211: build clean
+[16:40:28] pipeline_step | integrity | session 211: warm start — integrity skipped
+[16:40:29] pipeline_step | integrity | session 211: all checks complete (0 failures)
+[16:40:30] pipeline_step | briefing | session 211: briefing written (107KB)
+[16:40:33] context |  | 0/1000000
+[16:40:34] context |  | 512424/1000000
+[16:40:36] limits |  | 5h:16/100/15564,7d:29/100/494364
+[16:40:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 387,
+  "tokens_per_proof": 76442,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 291,
+  "ts": "2026-04-15T16:40:37"
+}
+[16:40:38] build | 211 | session start: build clean (1 lines, 0
+0 sorry)
+[16:40:39] insight | session_211 | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="70" fill="#1a1a2e" rx="4"/>
+<text x="10" y="14" fill="#8be9fd" font-size="8" font-family="monospace">SESSION 211</text>
+<text x="130" y="14" fill="#50fa7b" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+<text x="10" y="30" fill="#bd93f9" font-size="7" font-family="monospace">open: 36 | done: 646 | ready: 36 | stuck: 0</text>
+<rect x="10" y="38" width="500" height="8" fill="#2a2a3e" rx="2"/>
+<rect x="10" y="38" width="470" height="8" fill="#50fa7b" rx="2" opacity="0.8"/>
+<text x="520" y="45" fill="#6272a4" font-size="7" font-family="monospace">94% complete</text>
+<text x="700" y="14" fill="#6272a4" font-size="7" font-family="monospace">compliance: 85/100</text>
+<text x="10" y="62" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.6">2026-04-15 16:40</text>
+</svg>
+[16:40:41] context |  | 512424/1000000
+[16:40:42] limits |  | 5h:16/100/15559,7d:29/100/494359
+[16:40:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 392,
+  "tokens_per_proof": 76442,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 291,
+  "ts": "2026-04-15T16:40:42"
+}
+[16:41:47] context |  | 518597/1000000
+[16:41:48] limits |  | 5h:19/100/15492,7d:29/100/494291
+[16:41:49] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 458,
+  "tokens_per_proof": 77198,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 293,
+  "ts": "2026-04-15T16:41:49"
+}
+[16:42:53] context |  | 522683/1000000
+[16:42:56] limits |  | 5h:19/100/15424,7d:29/100/494223
+[16:42:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 527,
+  "tokens_per_proof": 77530,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 294,
+  "ts": "2026-04-15T16:42:57"
+}
+[16:44:02] context |  | 524640/1000000
+[16:44:04] limits |  | 5h:19/100/15356,7d:29/100/494156
+[16:44:05] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 594,
+  "tokens_per_proof": 77875,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 295,
+  "ts": "2026-04-15T16:44:05"
+}
+[16:45:10] context |  | 527444/1000000
+[16:45:17] limits |  | 5h:19/100/15283,7d:29/100/494083
+[16:45:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 668,
+  "tokens_per_proof": 78327,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 296,
+  "ts": "2026-04-15T16:45:19"
+}
+[16:46:28] context |  | 528758/1000000
+[16:46:29] limits |  | 5h:19/100/15211,7d:29/100/494011
+[16:46:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 739,
+  "tokens_per_proof": 78639,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 297,
+  "ts": "2026-04-15T16:46:30"
+}
+[16:47:11] pipeline_step | loop | iter7 complete: accumulated wins commit, guard clarification. Session total: 31 sorry->done + 1 axiom refactor. 66 -> 36 open. Cycling to iter8 to check for refreshed opportunities.
+[16:47:34] context |  | 532860/1000000
+[16:47:35] limits |  | 5h:19/100/15145,7d:29/100/493945
+[16:47:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 805,
+  "tokens_per_proof": 79553,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 298,
+  "ts": "2026-04-15T16:47:35"
+}
+[16:48:39] context |  | 533677/1000000
+[16:48:41] limits |  | 5h:19/100/15079,7d:29/100/493879
+[16:48:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 871,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 299,
+  "ts": "2026-04-15T16:48:42"
+}
+[16:49:45] context |  | 533677/1000000
+[16:49:47] limits |  | 5h:19/100/15013,7d:29/100/493813
+[16:49:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 937,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 301,
+  "ts": "2026-04-15T16:49:48"
+}
+[16:50:52] context |  | 533677/1000000
+[16:50:54] limits |  | 5h:19/100/14946,7d:29/100/493746
+[16:50:54] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1004,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 302,
+  "ts": "2026-04-15T16:50:54"
+}
+[16:51:58] context |  | 533677/1000000
+[16:52:00] limits |  | 5h:19/100/14880,7d:29/100/493680
+[16:52:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1070,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 303,
+  "ts": "2026-04-15T16:52:00"
+}
+[16:53:05] context |  | 533677/1000000
+[16:53:07] limits |  | 5h:19/100/14812,7d:29/100/493612
+[16:53:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1138,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 304,
+  "ts": "2026-04-15T16:53:08"
+}
+[16:54:12] context |  | 533677/1000000
+[16:54:14] limits |  | 5h:19/100/14745,7d:29/100/493545
+[16:54:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1205,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 305,
+  "ts": "2026-04-15T16:54:15"
+}
+[16:55:22] context |  | 533677/1000000
+[16:55:25] limits |  | 5h:19/100/14674,7d:29/100/493474
+[16:55:26] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1276,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 306,
+  "ts": "2026-04-15T16:55:26"
+}
+[16:56:30] context |  | 533677/1000000
+[16:56:32] limits |  | 5h:19/100/14607,7d:29/100/493407
+[16:56:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1342,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 307,
+  "ts": "2026-04-15T16:56:33"
+}
+[16:57:37] context |  | 533677/1000000
+[16:57:39] limits |  | 5h:19/100/14541,7d:29/100/493341
+[16:57:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1410,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 308,
+  "ts": "2026-04-15T16:57:40"
+}
+[16:58:45] context |  | 533677/1000000
+[16:58:47] limits |  | 5h:19/100/14473,7d:29/100/493273
+[16:58:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1477,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 310,
+  "ts": "2026-04-15T16:58:48"
+}
+[16:59:54] context |  | 533677/1000000
+[16:59:57] limits |  | 5h:19/100/14403,7d:29/100/493203
+[16:59:58] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1547,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 311,
+  "ts": "2026-04-15T16:59:58"
+}
+[17:01:03] context |  | 533677/1000000
+[17:01:16] limits |  | 5h:19/100/14324,7d:29/100/493124
+[17:01:21] emit_queued | limits | dashboard unreachable
+[17:02:36] context |  | 533677/1000000
+[17:02:37] queue_flush | 1 sent, 0 remain
+[17:02:39] limits |  | 5h:23/100/14241,7d:30/100/493041
+[17:02:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 36,
+  "sorrys_done": 646,
+  "build_status": "clean",
+  "build_age_s": 1710,
+  "tokens_per_proof": 79932,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9
+  ],
+  "session_elapsed_min": 313,
+  "ts": "2026-04-15T17:02:40"
+}
+[17:03:23] pipeline_step | session_end | end pipeline starting
+[17:03:24] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[17:03:25] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-646), 0 ready
+[17:03:25] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[17:03:26] pipeline_step | phase_d | end: committing and pushing to Forgejo
