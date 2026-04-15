@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-14T23:44:45.419852",
-  "total_triaged": 78,
+  "generated": "2026-04-15T00:05:31.317569",
+  "total_triaged": 77,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 5,
     "SUSPICIOUS": 12,
-    "UNKNOWN": 49,
+    "UNKNOWN": 48,
     "LIKELY_TRUE": 11
   },
   "results": [
@@ -326,7 +326,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1546,
+      "line": 1581,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -567,7 +567,7 @@
     {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 702,
+      "line": 737,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -579,7 +579,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 787,
+      "line": 822,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -593,7 +593,7 @@
     {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 824,
+      "line": 859,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -605,7 +605,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 883,
+      "line": 918,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -619,7 +619,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1309,
+      "line": 1344,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -633,7 +633,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1719,
+      "line": 1754,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -645,7 +645,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2281,
+      "line": 2316,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -848,20 +848,6 @@
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "physical_predictions_are_computable",
-      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 163,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
       "blocks_count": 1
     },
     {

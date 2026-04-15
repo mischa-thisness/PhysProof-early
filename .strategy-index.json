@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T23:44:45.354908",
+  "generated": "2026-04-15T00:05:31.252733",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9554,6 +9554,68 @@
       "sorry_refs": [
         "assert_no_sorry"
       ]
+    },
+    {
+      "description": "**The \"strengthen + reprove\" pattern.** Agent S didn't just delete",
+      "session": 205,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*meant* to say (binding `gap` to `H.computableSpectralGap`), wrote",
+      "session": 205,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gap",
+        "H.computableSpectralGap"
+      ]
+    },
+    {
+      "description": "**Agent Q's \"no edit\" discipline, again.** The task description",
+      "session": 205,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Agent R's clean revert.** A 180-line attempted proof failed,",
+      "session": 205,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pre-flight `setup-worktree.sh` + `git merge main`** continues to",
+      "session": 205,
+      "heading": "What worked",
+      "sorry_refs": [
+        "setup-worktree.sh",
+        "git merge main"
+      ]
+    },
+    {
+      "description": "**Vacuous existentials can be *proved* by strengthening, not",
+      "session": 205,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*unlocks* existing infrastructure that was orphaned by the vacuous",
+      "session": 205,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**PiTensorProduct's universal property is ring-linearly biased.**",
+      "session": 205,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"Inner field\" sorrys hide inside def bodies.** `GaugeTransformation.inv'`",
+      "session": 205,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "GaugeTransformation.inv'"
+      ]
     }
   ],
   "successful_strategies": [
@@ -11485,6 +11547,16 @@
       "type": "pattern",
       "context": "audit_dimensions",
       "description": "Tonight has identified at least 3 statement-bug categories: (1) circularity (strategy assumes conclusion - session 151), (2) placeholder-mismatch (statement strengthened beyond what placeholder supports - session 203 gapDetector_agrees), (3) vacuous-existential (existential variable unused in body -"
+    },
+    {
+      "type": "strategy",
+      "context": "S205",
+      "description": "Iteration 6: 3 agents on def fills + light targets. GaugeTransformation.inv' (isolated file, hard def), bosonSymInner (FockSpace.lean, attempt the explicit def body even if downstream is mathlib-blocked), and operatorLogTransferMatrix (MassGapFromLattice.lean, functional calculus def)."
+    },
+    {
+      "type": "discovery",
+      "context": "bosonSymInner",
+      "description": "Agent R: conjugate-multilinear in first arg; Mathlib PiTensorProduct.lift only handles ring-scalar-linear. Alternative: PiTensorProduct.liftAddHom with starRingEnd-twisted scalar rule (5 conditions hand-verified). Same path unblocks fermionSectorCore + 5 fields in bosonSectorCore. instCompleteSpace "
     }
   ],
   "effectiveness": [
@@ -14980,10 +15052,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1303,
+    "journal_insights": 1312,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 21,
+    "activity_events": 23,
     "effectiveness_scored": 232
   },
   "by_module": {

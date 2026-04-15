@@ -90,6 +90,7 @@ import PhysProof.Foundations.ComputableAnalysis.NeuralApproximation
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.ItFromBitBridge
 import PhysProof.Physics.Quantum.BekensteinBound
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -317,3 +318,10 @@ theorem it_from_bit_for_predictions :
 #check it_from_bit_for_predictions
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry physical_predictions_are_computable
+end PhysProof
+-- ============================================================

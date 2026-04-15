@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-14T23:44:45.633395",
-  "total_scored": 78,
+  "generated": "2026-04-15T00:05:31.528725",
+  "total_scored": 77,
   "frontier_count": 11,
   "targets": [
     {
@@ -46,7 +46,7 @@
     {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 702,
+      "line": 737,
       "kind": "def",
       "difficulty": "hard",
       "score": 50,
@@ -186,7 +186,7 @@
     {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 824,
+      "line": 859,
       "kind": "def",
       "difficulty": "hard",
       "score": 35,
@@ -346,7 +346,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 787,
+      "line": 822,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -366,7 +366,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 883,
+      "line": 918,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -646,7 +646,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1309,
+      "line": 1344,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -666,7 +666,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1546,
+      "line": 1581,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -686,7 +686,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1719,
+      "line": 1754,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -706,7 +706,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2281,
+      "line": 2316,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -1187,26 +1187,6 @@
       "name": "universal_approximation_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 122,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "physical_predictions_are_computable",
-      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 163,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -5,
