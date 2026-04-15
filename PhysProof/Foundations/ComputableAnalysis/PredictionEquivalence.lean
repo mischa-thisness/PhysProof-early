@@ -141,6 +141,25 @@ structure PhysicalPrediction where
     any desired precision. The "real number" Δ ∈ ℝ is a mathematical
     idealization; the "prediction" Δ ≈ 0.31415 ± 0.00001 is what
     physics actually produces. -/
+-- @audit vacuous-statement (session 204 iter 5)
+-- The existential witness `gap : ComputableReal` is UNUSED in the body:
+-- the inner claim `∃ n, 1/(n+1) ≤ pred.precision` depends only on
+-- `pred.precision > 0` and has NO constraint tying `gap` to the actual
+-- spectral gap of `pred.hamiltonian`. As written, the theorem is
+-- trivially provable with any ComputableReal:
+--   exact ⟨0, ⟨⌈1/pred.precision⌉.toNat, ...⟩⟩
+-- and the physics claim ("computable physics produces the gap to
+-- precision ε") is NOT captured. The strategy comment mentions
+-- `computableSpectralGap` but the statement does not require agreement
+-- between `gap` and `H.computableSpectralGap`.
+--
+-- FIX REQUIRED: add a condition such as
+--   (gap = pred.hamiltonian.computableSpectralGap pred.dim_ge) ∧
+--   (gap.certify n).error_bound ≤ pred.precision
+-- or similar actual constraint. Without this, the sorry should not
+-- be proved — proving it would be honest but scientifically empty.
+--
+-- STATUS: vacuous statement; needs strengthening before proof attempt.
 theorem physical_predictions_are_computable
     (pred : PhysicalPrediction) :
     ∃ (gap : ComputableReal),
@@ -148,13 +167,13 @@ theorem physical_predictions_are_computable
       ∃ (n : ℕ),
         (1 : ℚ) / (↑n + 1) ≤ pred.precision := by
   sorry
-  -- SORRY STATUS: Physical predictions are computable
-  -- DIFFICULTY: Hard (depends on computableSpectralGap chain)
-  -- STRATEGY: Use RatHermitian.computableSpectralGap to get the gap as
-  --   a ComputableReal. Then choose n = ⌈1/precision⌉ to get the
-  --   desired precision level.
+  -- SORRY STATUS: Vacuous statement — see @audit above (session 204 iter 5)
+  -- The existential witness `gap` is unused; the body depends only on
+  -- precision_pos. This is NOT a hard proof — it is a weak statement.
+  -- DIFFICULTY: Trivial-if-proved-honestly (but scientifically empty)
+  -- STRATEGY: DO NOT PROVE until statement is strengthened to require
+  --   gap = H.computableSpectralGap and a real error bound.
   -- DEPENDS ON: computableEigenvalues, computableSpectralGap (FiniteDimSpectral)
-  -- ESTIMATED EFFORT: ~20 lines (given upstream sorry chain)
 
 /-! ### The bootstrap -/
 
@@ -221,6 +240,25 @@ theorem bekenstein_limits_prediction_precision
     with the classical eigenvalues (Layer 3).
 
     Currently sorry'd because it depends on the full chain. -/
+-- @audit benign-placeholder (session 204 iter 5)
+-- This theorem is TRIVIALLY TRUE (`⟨toFiniteSpectrum scale, rfl⟩`) because
+-- the only claim is "there exists a FiniteSpectrum equal to
+-- `toFiniteSpectrum scale`". This does NOT actually witness any agreement
+-- between the computable pipeline and classical eigenvalues — the docstring's
+-- promise of a "Layer 1 ↔ Layer 2 ↔ Layer 3 bridge" is NOT expressed
+-- in the conclusion.
+--
+-- RELATED: `toFiniteSpectrum` is a placeholder that uses the DIAGONAL as
+-- a crude spectrum estimate (see FiniteDimSpectral.lean:651, and
+-- `gapDetector_agrees` false-statement audit from session 203). The
+-- bridge theorem as written would be correct for ANY definition of
+-- `toFiniteSpectrum`, including one that returns all zeros — so it does
+-- not validate `toFiniteSpectrum`'s correctness.
+--
+-- VERDICT: benign placeholder — trivial existence, no physical content.
+-- To strengthen: require `FiniteSpectrum.hasGap (H.toFiniteSpectrum scale)
+-- = (H.computableSpectralGap hn).toReal > 0` or similar agreement
+-- predicate. Not urgent; does not block any downstream sorry.
 theorem computable_physics_complete_bridge
     (n : ℕ) (hn : 2 ≤ n)
     (H : RatHermitian n) (scale : ℕ) :
