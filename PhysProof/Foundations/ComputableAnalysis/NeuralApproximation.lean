@@ -242,5 +242,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry neural_certified_gap_detection
 assert_no_sorry neural_extends_bf_gap_detector
+assert_no_sorry universal_approximation_certified
 end PhysProof
 -- ============================================================

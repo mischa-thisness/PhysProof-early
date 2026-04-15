@@ -1,10 +1,10 @@
 {
-  "generated": "2026-04-15T07:45:07.648810",
-  "total_sketches": 11,
+  "generated": "2026-04-15T10:08:57.240987",
+  "total_sketches": 6,
   "explicit_sketches": 0,
-  "implicit_sketches": 11,
-  "avg_progress": 0.83,
-  "near_complete": 9,
+  "implicit_sketches": 6,
+  "avg_progress": 0.88,
+  "near_complete": 5,
   "sketches": [
     {
       "target": "ib_resolvent_left_inverse",
@@ -67,36 +67,6 @@
       "sorry_status": "open"
     },
     {
-      "target": "spectralGenerator_extends",
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "start_line": 1330,
-      "end_line": 1397,
-      "proved_steps": 10,
-      "gap_steps": 1,
-      "total_steps": 11,
-      "progress": 0.91,
-      "implicit": true,
-      "gap_reasons": [],
-      "difficulty": "very-hard",
-      "blocks_count": 3,
-      "sorry_status": "open"
-    },
-    {
-      "target": "transferMatrix_secondEigenvalue_pos",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "start_line": 1179,
-      "end_line": 1237,
-      "proved_steps": 6,
-      "gap_steps": 1,
-      "total_steps": 7,
-      "progress": 0.86,
-      "implicit": true,
-      "gap_reasons": [],
-      "difficulty": "mathlib-blocker",
-      "blocks_count": 2,
-      "sorry_status": "open"
-    },
-    {
       "target": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "start_line": 1954,
@@ -112,40 +82,10 @@
       "sorry_status": "open"
     },
     {
-      "target": "transferMatrix_largestEigenvalue_pos",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "start_line": 1130,
-      "end_line": 1171,
-      "proved_steps": 3,
-      "gap_steps": 1,
-      "total_steps": 4,
-      "progress": 0.75,
-      "implicit": true,
-      "gap_reasons": [],
-      "difficulty": "mathlib-blocker",
-      "blocks_count": 2,
-      "sorry_status": "open"
-    },
-    {
-      "target": "transferMatrix_eigenvalue_gap",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "start_line": 1245,
-      "end_line": 1283,
-      "proved_steps": 3,
-      "gap_steps": 1,
-      "total_steps": 4,
-      "progress": 0.75,
-      "implicit": true,
-      "gap_reasons": [],
-      "difficulty": "hard",
-      "blocks_count": 2,
-      "sorry_status": "open"
-    },
-    {
       "target": "spectralGapMatrix_continuous",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "start_line": 528,
-      "end_line": 568,
+      "start_line": 531,
+      "end_line": 571,
       "proved_steps": 2,
       "gap_steps": 1,
       "total_steps": 3,
@@ -153,21 +93,6 @@
       "implicit": true,
       "gap_reasons": [],
       "difficulty": "mathlib-blocker",
-      "blocks_count": 1,
-      "sorry_status": "open"
-    },
-    {
-      "target": "wightman_to_haagKastler",
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "start_line": 607,
-      "end_line": 728,
-      "proved_steps": 3,
-      "gap_steps": 2,
-      "total_steps": 5,
-      "progress": 0.6,
-      "implicit": true,
-      "gap_reasons": [],
-      "difficulty": "hard",
       "blocks_count": 1,
       "sorry_status": "open"
     }

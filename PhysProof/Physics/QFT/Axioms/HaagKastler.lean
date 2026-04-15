@@ -888,5 +888,6 @@ assert_no_sorry petzRecoveryBound_antitone
 assert_no_sorry massGap_implies_clustering_implies_recovery
 assert_no_sorry clustering_squared_bound
 assert_no_sorry massGap_information_bridge
+assert_no_sorry wightman_to_haagKastler
 end PhysProof
 -- ============================================================

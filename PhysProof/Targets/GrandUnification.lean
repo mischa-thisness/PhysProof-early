@@ -96,6 +96,7 @@ import PhysProof.Targets.ItFromBitBridge
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.SOConnectivity
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -534,3 +535,11 @@ theorem grand_unified_bootstrap :
 #print axioms grand_unified_bootstrap
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry grand_unified_proof_spin10
+assert_no_sorry grand_unified_proof_su5
+end PhysProof
+-- ============================================================

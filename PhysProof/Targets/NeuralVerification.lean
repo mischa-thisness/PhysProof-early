@@ -105,6 +105,7 @@ import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: George, Cruden, Zhong, Zhang & Anandkumar 2026
@@ -767,3 +768,11 @@ theorem neural_yangmills_gap_bound
 #print axioms neural_simulation_thesis
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry neural_extends_bf_gap_detection
+assert_no_sorry universal_approximation_scalar
+end PhysProof
+-- ============================================================

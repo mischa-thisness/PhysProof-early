@@ -443,5 +443,6 @@ end PhysProof
 namespace PhysProof
 -- assert_no_sorry yang_mills_it_from_bit  -- skip: transitive sorry via it_from_bit_bridge dependencies
 assert_no_sorry yang_mills_lattice_mass_gap
+assert_no_sorry yang_mills_3d_mass_gap
 end PhysProof
 -- ============================================================

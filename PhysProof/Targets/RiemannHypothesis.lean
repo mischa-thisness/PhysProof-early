@@ -109,6 +109,7 @@ PAPER: Montgomery, "The pair correlation of zeros of the zeta function", Proc. S
 import Mathlib
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -354,3 +355,10 @@ theorem connesTraceFormula :
 #check @PhysProof.UnboundedOperator.spectrum_real
 
 end PhysProof.RiemannHypothesis
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.RiemannHypothesis
+assert_no_sorry berryKeatingConjecture
+end PhysProof.RiemannHypothesis
+-- ============================================================
