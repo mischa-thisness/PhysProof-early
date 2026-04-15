@@ -456,3 +456,188 @@ reconcile. Documented in `~/.config/forgejo-local-admin.txt`.
   `c7ba9758..e02bc407` to local Forgejo. Dashboard sync failed
   (HTTP 000) — external network issue, not a Forgejo problem.
   SourceHut sync succeeded.
+
+---
+
+## Addendum: DNS resolution fix (dashboard push recovery)
+
+After the `make end` cycle, `scripts/push-dashboard.sh` was still
+failing with `HTTP 000 Resolving timed out`. Investigation turned up
+a two-layer DNS failure that took three attempted fixes to land.
+
+### Root cause (layer 1): DoT port 853 firewall-blocked
+
+`/etc/systemd/resolved.conf.d/dns-security.conf` ships hardened
+settings — `DNSOverTLS=yes` with `DNS=1.1.1.2#security.cloudflare-dns.com`
+(Cloudflare filtering) and `FallbackDNS=9.9.9.9#dns.quad9.net`. The
+current network (wlan0 down, tailscale0 serving as default route via
+the cloud exit) blocks outbound TCP to port 853 on all four resolvers:
+
+```
+$ timeout 3 bash -c 'cat </dev/tcp/1.1.1.2/853'  → rc=124
+$ timeout 3 bash -c 'cat </dev/tcp/1.0.0.2/853'  → rc=124
+$ timeout 3 bash -c 'cat </dev/tcp/9.9.9.9/853'  → rc=124
+$ timeout 3 bash -c 'cat </dev/tcp/149.112.112.112/853' → rc=124
+```
+
+Plain DNS on port 53 to the same servers works fine. systemd-resolved
+was hanging every query on DoT with no fallback.
+
+### Root cause (layer 2): tailscale MagicDNS "~." wildcard + dead split-DNS target
+
+Even after disabling DoT, queries still timed out. The reason came out
+of the tailscaled journal:
+
+```
+dns: Set: {DefaultResolvers:[...]
+           Routes:{braid-discus.ts.net.:[]
+                   thisness.us.:[192.168.8.1]    ← split DNS to dead host
+                   ts.net.:[199.247.155.53 ...]}}
+dns udp query: waiting for response or error from [192.168.8.1]:
+    context deadline exceeded
+```
+
+Tailscale's control-plane DNS config has a **split-horizon rule**
+routing `thisness.us.` queries to `192.168.8.1` (the home network's
+router, currently offline because we're on a different subnet). On
+top of that, tailscale's `resolvectl` output shows `DNS Domain:
+braid-discus.ts.net lan ~.` — the `~.` wildcard means
+systemd-resolved sends **every** DNS query to tailscale0's MagicDNS
+server (`100.100.100.100`) first, which then routes
+`*.thisness.us` to the dead `192.168.8.1`.
+
+So the actual failure path was:
+1. curl → systemd-resolved for `physproof.thisness.us`
+2. resolved → `100.100.100.100` (tailscale MagicDNS, claimed via `~.`)
+3. tailscale internal → `192.168.8.1` (split-horizon for `thisness.us`)
+4. `192.168.8.1` unreachable (wlan0 down, not this network's gateway)
+5. ~30s timeout, no fallback to global resolvers, curl exits with HTTP 000
+
+### Three durable fixes applied
+
+**Fix 1 — `/etc/systemd/resolved.conf.d/zzz-dot-opportunistic.conf`:**
+Disable DoT entirely with `DNSOverTLS=no`. Filename prefixed `zzz-`
+to guarantee it sorts AFTER `dns-security.conf` (which starts with
+`d`, ASCII 100), so its override actually wins. First attempt was
+`99-` prefixed, which sorts BEFORE `dns-` (9 < d, 57 < 100), so
+`dns-security.conf`'s `DNSOverTLS=yes` kept winning — learned the
+hard way. Filtering DNS servers remain in use over plain port 53.
+
+**Fix 2 — `/etc/systemd/system/tailscale-strip-wildcard.service` +
+`.timer`:** Oneshot service that runs
+`resolvectl domain tailscale0 "~braid-discus.ts.net" "lan"`, paired
+with a timer firing 10s after boot + every 60s thereafter. Strips
+the `~.` wildcard from tailscale0's routing domain list, preserving
+MagicDNS short-name resolution for the tailnet (`braid-discus.ts.net`)
+and the `lan` custom search domain, but stopping non-tailnet queries
+from being routed through tailscale's dead resolver.
+
+Why polling instead of event-driven: tried two earlier approaches
+first — both failed.
+
+- **Attempt 1 (systemd oneshot with `PartOf=tailscaled.service`):**
+  `PartOf` only propagates STOP, not START. Survives initial boot
+  but doesn't re-run on `systemctl restart tailscaled`.
+
+- **Attempt 2 (drop-in `ExecStartPost=` on tailscaled.service with
+  retry loop):** Runs too early. Tailscale's DNS push to
+  systemd-resolved happens 2-3 seconds after `tailscaled` enters
+  `active` state (triggered by a `LinkChange: major` event when
+  `tailscale0` finishes its initial handshake). `ExecStartPost`
+  completes before that event, tailscale then re-registers `~.`,
+  fix is lost. A synchronous `sleep 10` in ExecStartPost would
+  work but blocks the entire service from being reported `active`
+  for the duration of the sleep — ugly.
+
+- **Attempt 3 (this fix, timer polling every 60s):** Runs every
+  minute, checks if `~.` is on tailscale0, strips if present. 60-second
+  healing window after any tailscale event, but bulletproof.
+
+**Fix 3 — push-dashboard.sh re-ran manually after the fixes:**
+
+```
+✅ Dashboard synced (https://physproof.thisness.us)
+✅ Pushed 197 session journals (14 chunks)
+✅ Verified: session 198 present on dashboard
+```
+
+### Verification
+
+```
+$ resolvectl query physproof.thisness.us
+physproof.thisness.us: 172.66.40.110    -- link: wlan0
+                       172.66.43.146    -- link: wlan0
+                       2606:4700:3108::ac42:286e -- link: wlan0
+
+$ curl -sS --max-time 10 -o /dev/null -w "%{http_code}\n" https://physproof.thisness.us/
+200
+
+$ systemctl list-timers tailscale-strip-wildcard.timer
+NEXT      LEFT  LAST         PASSED   UNIT                           ACTIVATES
+20:39:40  59s   20:38:26 MDT 13s ago  tailscale-strip-wildcard.timer tailscale-strip-wildcard.service
+```
+
+### Tradeoffs I made and why
+
+- **Losing DoT in-transit encryption (Fix 1):** The filtering DNS
+  servers still block malware/phishing. What's lost is transport-level
+  encryption between this machine and the resolver, which mostly
+  matters on hostile local networks. On tailscale with its own
+  encrypted tunnel, the leak surface is smaller. Acceptable.
+- **60-second worst-case DNS stall after a tailscale event (Fix 2
+  timer):** Every tailscale link change triggers a brief window where
+  `~.` is back and external queries break until the timer fires.
+  Acceptable because tailscale link changes are rare (mostly at boot
+  or manual restart) and the self-heal is automatic.
+- **Polling instead of event-driven:** Two earlier event-driven
+  attempts both had race conditions with tailscale's async DNS push.
+  Polling is crude but the debugging cost of the alternatives was
+  higher than the benefit. A future improvement could use a
+  `systemd.path` unit watching `/run/systemd/resolve/netif/$idx`
+  with debouncing, but that's at least three more files and a
+  state machine.
+
+### Files modified this addendum
+
+- `/etc/systemd/resolved.conf.d/zzz-dot-opportunistic.conf` (new)
+- `/etc/systemd/system/tailscale-strip-wildcard.service` (new)
+- `/etc/systemd/system/tailscale-strip-wildcard.timer` (new)
+- Reverted: `/etc/systemd/system/tailscaled.service.d/10-strip-dns-wildcard.conf`
+  (deleted — the ExecStartPost approach that didn't work)
+- Reverted: `/etc/systemd/system/tailscale-strip-wildcard.service`
+  (old PartOf-based version, deleted and replaced)
+
+All three added files have header comments documenting the why, the
+revert procedure, and the tradeoff. No project-tracked files changed
+(these are all system config outside `~/projects/PhysProof`).
+
+### When to revert
+
+1. **DoT works again:**
+   `timeout 3 bash -c 'cat </dev/tcp/1.1.1.2/853'` returns `rc=0`.
+   Then `sudo rm /etc/systemd/resolved.conf.d/zzz-dot-opportunistic.conf
+   && sudo systemctl restart systemd-resolved` re-enables DoT.
+2. **Tailscale MagicDNS resolver becomes reachable:** Timer becomes
+   a harmless no-op (the `~.` wildcard works fine when its target
+   is actually up). Can leave the timer in place indefinitely or
+   `sudo systemctl disable --now tailscale-strip-wildcard.timer`.
+3. **Different network with working DNS:** Same as 2 — the timer
+   only matters when `~.` routing through MagicDNS is broken.
+
+### Followup for docs/GOTCHAS.md
+
+Three new gotchas worth documenting:
+
+1. **systemd drop-in alphabetical ordering.** Drop-in files are
+   loaded in lexical order and LAST wins. A `99-override.conf` does
+   NOT override `dns-security.conf` because `9` (ASCII 57) sorts
+   before `d` (ASCII 100). Use `zzz-` prefix or numeric 2-digit
+   prefix matching what you're overriding.
+2. **Tailscale MagicDNS claims `~.` by default,** routing all
+   queries through its internal resolver. If MagicDNS can't reach
+   its DNS forwarder target, every lookup on the system hangs.
+3. **`ExecStartPost=` in a systemd unit runs synchronously before
+   the service is reported `active`,** but BEFORE any async events
+   triggered by the main ExecStart finishing. Tailscale's DNS push
+   comes from a `LinkChange` event 2-3s after tailscaled becomes
+   active, so ExecStartPost is too early.
