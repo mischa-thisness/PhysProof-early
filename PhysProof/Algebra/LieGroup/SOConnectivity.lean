@@ -3299,8 +3299,8 @@ assert_no_sorry so3_trace_givens12
 assert_no_sorry so3_pi_rotations_conjugate
 assert_no_sorry so3_conjugate_to_givens12
 assert_no_sorry so3_iterate_to_pi_rotation
--- assert_no_sorry SU2_is_compact_simple  -- skip: transitive sorry (center_finite)
--- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry
+-- assert_no_sorry SU2_is_compact_simple  -- skip: transitive sorry via sun_simple / su2_simple chain (psu_simple, son_simple sorry'd)
+-- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry via sun_simple (psu_simple sorry'd)
 -- assert_no_sorry sun_simple  -- depends on sun_center_finite (sorry'd)
 -- assert_no_sorry sun_center_finite  -- still sorry'd (van Dantzig topology argument)
 end PhysProof
