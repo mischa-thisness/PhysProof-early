@@ -361,7 +361,7 @@ end PhysProof.RiemannHypothesis
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.RiemannHypothesis
--- assert_no_sorry berryKeatingConjecture  -- skip: conditional form, type sig references BerryKeatingOperator → NontrivialZetaZero / SpectralMeasure transitively sorry-dependent
--- assert_no_sorry spectralBridge  -- skip: conditional form (session 210 iter3), type sig references BerryKeatingOperator → NontrivialZetaZero / SpectralMeasure transitively sorry-dependent. Same pattern as berryKeatingConjecture.
+-- assert_no_sorry berryKeatingConjecture  -- skip: conditional form, type sig references BerryKeatingOperator → SpectralMeasure transitively sorry-dependent (spectralPVM cluster, unaffected by compact_simple_classification axiom refactor)
+-- assert_no_sorry spectralBridge  -- skip: conditional form, same spectralPVM cluster dependency
 end PhysProof.RiemannHypothesis
 -- ============================================================
