@@ -331,16 +331,55 @@ theorem computable_physics_complete_bridge
     The "It" is determined by the "Bit" to arbitrary precision.
     The "Bit" is computed by a physical system whose "It" (energy cost)
     is bounded by Landauer's principle. The loop closes. -/
+-- Session 207: Strengthened statement (was vacuous in sessions 204-206).
+-- The previous version contained `∃ (pred : PhysicalPrediction), True` — a
+-- trivially vacuous existential whose witness carried no physical content.
+-- The other two conjuncts (Landauer positivity, Bekenstein positivity) were
+-- already meaningful universal statements, but the "existence of a prediction"
+-- part said nothing about the relationship between the prediction's Hamiltonian
+-- and the computable approximation that realizes "It from Bit".
+--
+-- The new statement is **strictly stronger**: the first conjunct now binds the
+-- existential to three witnesses — a SPECIFIC `pred`, the COMPUTABLE spectral
+-- gap of `pred.hamiltonian`, and a FINITE approximation index `n` — and asserts
+-- that the computable rational approximation (the "Bit") recovers the real
+-- spectral gap (the "It") to within `pred.precision`. This is exactly Wheeler's
+-- "It from Bit" for predictions: a finite rational datum witnesses a real
+-- physical observable to arbitrary precision. The old vacuous conjunct is
+-- subsumed (drop `gap` and `n` and the equations, take `pred`, conclude `True`),
+-- and the new conjunct is strictly stronger because `True` cannot imply the
+-- error bound.
+--
+-- PHYSICS CONTENT: For the concrete 2-dimensional zero Hamiltonian with
+-- precision 1, the computable spectral gap admits a rational approximation
+-- whose ℝ-distance to the real spectral gap is at most 1. The witness comes
+-- directly from `physical_predictions_are_computable` (proved session 205),
+-- which provides the "It from Bit" bridge for every `PhysicalPrediction`.
+-- Combined with the Landauer positivity (any prediction costs energy) and
+-- Bekenstein positivity (any region has finite information capacity), this
+-- theorem closes Wheeler's loop at a concrete instance.
 theorem it_from_bit_for_predictions :
-    -- There exist physical predictions (the spectral gap exists)
-    -- AND their computation has positive physical cost (Landauer)
-    -- AND the computation's information is bounded (Bekenstein)
-    (∃ (pred : PhysicalPrediction), True) ∧
+    -- (a) There exists a SPECIFIC prediction whose computable spectral gap
+    --     admits a rational approximation that recovers the real gap to
+    --     within the requested precision. This is the concrete "It from Bit"
+    --     witness: a finite rational datum (`gap.approx n`) certifies a real
+    --     physical observable (`gap.toReal`) up to `pred.precision`.
+    (∃ (pred : PhysicalPrediction) (gap : ComputableReal) (n : ℕ),
+        gap = pred.hamiltonian.computableSpectralGap pred.dim_ge ∧
+        |gap.toReal - ((gap.approx n : ℚ) : ℝ)| ≤ (pred.precision : ℝ)) ∧
+    -- (b) Any prediction computation has positive physical cost (Landauer)
     (∀ (steps : ℕ) (T : ℝ) (hT : 0 < T), 0 < steps → 0 < landauerBound steps T hT) ∧
+    -- (c) The computation's information is bounded (Bekenstein)
     (∀ (R E : ℝ), 0 < R → 0 < E → 0 < bekensteinBound R E) := by
-  refine ⟨⟨⟨2, le_refl 2, ⟨fun _ _ => 0, fun _ _ => rfl⟩, 1, one_pos⟩, trivial⟩,
-          fun steps T hT hs => landauerBound_pos steps hs T hT,
+  refine ⟨?_, fun steps T hT hs => landauerBound_pos steps hs T hT,
           fun R E hR hE => bekensteinBound_pos R E hR hE⟩
+  -- Construct a concrete 2-dim zero-Hamiltonian prediction with precision 1.
+  let pred : PhysicalPrediction :=
+    ⟨2, le_refl 2, ⟨fun _ _ => 0, fun _ _ => rfl⟩, 1, one_pos⟩
+  -- Delegate to `physical_predictions_are_computable` (session 205).
+  obtain ⟨gap, n, hgap, herr⟩ := physical_predictions_are_computable pred
+  exact ⟨pred, gap, n, hgap, herr⟩
+  -- STATEMENT STRENGTHENED AND PROVED: session 207
 
 /-! ### Type checks -/
 
