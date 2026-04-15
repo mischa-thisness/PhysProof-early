@@ -3134,6 +3134,20 @@ private lemma son_simple (n : ℕ) (hn : 5 ≤ n) :
   --   The key is that SO(3) ↪ SO(n) via block embedding, SO(3) is simple
   --   (so3_no_proper_normal_subgroup), and the SO(3) blocks generate SO(n).
   -- REFERENCE: Hall, Lie Groups, Cor. 3.47
+  -- BLOCKER: mathlib-blocker (session 201 audit). Required infrastructure
+  --   absent from Mathlib v4.30:
+  --     (1) Lie algebra so(n) as a LieSubalgebra of matrices (not defined),
+  --     (2) LieAlgebra.IsSimple for so(n) (needs B_k / D_k root-system
+  --         irreducibility — Mathlib exists but not instantiated for so(n)),
+  --     (3) exp : so(n) → SO(n) surjectivity (not proved in Mathlib),
+  --     (4) closed-normal-subgroup ↔ Lie-ideal correspondence for matrix
+  --         groups (not in Mathlib).
+  --   Grep of Mathlib shows 0 hits for `SpecialOrthogonalGroup`; the entire
+  --   bridge between the PhysProof subtype and Mathlib Lie theory must be
+  --   built first. Sibling lemma `sun_simple` is in the same state via its
+  --   dependency on `psu_simple` (explicit BLOCKER tag for "Lie algebra
+  --   infrastructure not in Mathlib") and `sun_center_finite` (also sorry'd).
+  --   Only n = 3 case (so3_no_proper_normal_subgroup) is fully proved.
 
 /-- SO(n) is a topological group: matrix multiplication and transpose
     inversion are continuous in the subspace topology. -/
