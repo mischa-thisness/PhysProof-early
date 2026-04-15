@@ -267,15 +267,10 @@ it for the GUT gauge group.
 -- The Yang-Mills mass gap theorem applies to Spin(10).
 -- Since Spin10 has `CompactSimpleLieGroup` instance, the theorem
 -- `yang_mills_existence_and_mass_gap` applies directly.
-#check (yang_mills_existence_and_mass_gap Spin10 :
-  ∃ (H_space : Type)
-    (_ : NormedAddCommGroup H_space)
-    (_ : InnerProductSpace ℂ H_space)
-    (_ : CompleteSpace H_space)
-    (qft : WightmanTheory (yangMillsFieldContent Spin10) H_space),
-    qft.isNontrivial ∧
-    (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
-    qft.hasClassicalLimit _ _)
+-- The theorem takes the conditional-form hypotheses (session 210 iter3),
+-- so we show the full type signature rather than a partially-applied
+-- existential annotation.
+#check @yang_mills_existence_and_mass_gap Spin10
 
 #check baez_huerta_commutative
 #check inclSU5_Spin10
