@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-15T00:19:10.044698",
+  "generated": "2026-04-15T00:27:23.933503",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9679,6 +9679,72 @@
       "session": 206,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Composition of tonight's closures.** Session 205's",
+      "session": 207,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Agent W's discipline.** Took 6 minutes of a 12-minute budget.",
+      "session": 207,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pre-flight protocol.** All iteration 7 and 8 agents ran",
+      "session": 207,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Three-for-three on the vacuous-existential strengthen pattern.**",
+      "session": 207,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Session 205, iteration 6: `physical_predictions_are_computable`",
+      "session": 207,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "physical_predictions_are_computable"
+      ]
+    },
+    {
+      "description": "Session 206, iteration 7: `computable_physics_complete_bridge`",
+      "session": 207,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "computable_physics_complete_bridge"
+      ]
+    },
+    {
+      "description": "Session 207, iteration 8: `it_from_bit_for_predictions`",
+      "session": 207,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "it_from_bit_for_predictions"
+      ]
+    },
+    {
+      "description": "**Vacuous-existential \u2192 strengthened-and-proved is now a",
+      "session": 207,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The composition effect.** When you fix infrastructure first",
+      "session": 207,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Session 207 has formal \"It from Bit\" content now.** Wheeler's",
+      "session": 207,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -11506,46 +11572,6 @@
     }
   ],
   "activity_strategies": [
-    {
-      "type": "strategy",
-      "context": "S200",
-      "description": "Parallel attack on top-ranked ready targets. LIKELY_TRUE first (high sketch %): transferMatrix_secondEigenvalue_pos (86%), scalarMeasure_eq_of_bounded_integrals_agree (40 score), weighted_stepFun_L2_convergence (94%). Each in its own worktree (avoid build stampede from session 187)."
-    },
-    {
-      "type": "strategy",
-      "context": "S200",
-      "description": "Parallel attack on top-ranked ready targets. LIKELY_TRUE first: transferMatrix_secondEigenvalue_pos, scalarMeasure_eq_of_bounded_integrals_agree, weighted_stepFun_L2_convergence. Each in its own worktree."
-    },
-    {
-      "type": "strategy",
-      "context": "S200",
-      "description": "Queue for next batch (after current 3): transferMatrix_positive (TransferMatrix.lean, medium), freeScalarField_massGap (ScalarField.lean, medium). Only 2 non-frontier medium sorrys remain."
-    },
-    {
-      "type": "pattern",
-      "context": "S200",
-      "description": "Reusable proof patterns catalogued: Monotone bounded -> Cauchy (tendsto_atTop_ciSup), Sorry proof-irrelevance (different sorry proof terms are definitionally equal), Structure extensionality via mk.injEq (for nested structures), Indicator truncation for dense domains (E({|f|<=N})x), BF determinism ("
-    },
-    {
-      "type": "discovery",
-      "context": "scalarMeasure_eq_of_bounded_integrals_agree",
-      "description": "Agent B discovered the sorry was mis-classified. Session 097 docstring said NOT PROVABLE because stepApprox sampled integers. Session 117 refactored to dyadic k/2^n which densely covers R \u2014 obstruction is gone. Classification moves from architectural gap to missing infrastructure with a Mathlib-back"
-    },
-    {
-      "type": "discovery",
-      "context": "weighted_stepFun_L2_convergence",
-      "description": "Agent C confirms Agent B's finding: scalarPVMMeasure has only 4 lemmas, zero integration lemmas. Two independent agents converged on the same gap. Commit b39afb27 updates attempt log. Recommendation: new file PVMMeasureIntegration.lean with 4 parallelizable helpers (lintegral_indicator, lintegral_si"
-    },
-    {
-      "type": "strategy",
-      "context": "S200",
-      "description": "Spawned Agent D on the bridge lemma agents B and C identified. Target: create PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean with lintegral_indicator_scalarPVMMeasure (base case, <100 lines). If this lands, it unblocks both scalarMeasure_eq_of_bounded_integrals_agree AND weighted_st"
-    },
-    {
-      "type": "strategy",
-      "context": "S200",
-      "description": "Iteration 2 candidates queued (non-conflicting with current Agent D in PVMMeasureIntegration): psu_simple + son_simple in SOConnectivity.lean (Lie group classification), spectralPVM def in PVMBridge.lean. Will pick after Agent D reports and iteration 1 journals are written."
-    },
     {
       "type": "strategy",
       "context": "S201",
@@ -15120,10 +15146,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1322,
+    "journal_insights": 1332,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 24,
+    "activity_events": 16,
     "effectiveness_scored": 232
   },
   "by_module": {
