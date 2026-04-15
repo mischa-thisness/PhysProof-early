@@ -63,6 +63,7 @@ import PhysProof.Analysis.UnboundedOperator.Basic
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem

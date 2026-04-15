@@ -1,0 +1,148 @@
+/- @dashboard
+id: pvm_measure_integration
+label: PVM Measure Integration Bridge
+phase: 1
+difficulty: medium
+blocks: spectral_measure_uniqueness
+blockedBy: spectral_measure
+desc: Bridge lemmas linking scalarPVMMeasure with Mathlib's lintegral; base cases for indicator and simple-function integration
+relevance: The existing PVM integration machinery (integralBounded, stepApprox) is stated in terms of projection-valued norms. Mathlib's ext_of_forall_integral_eq_of_IsFiniteMeasure is the finishing step for measure uniqueness — but it needs the PVM side rewritten as ∫⁻ f d(scalarPVMMeasure). This file provides the base cases (indicator, simple functions) needed to bridge the two languages.
+diffRationale: Direct application of Mathlib's lintegral_indicator_one and lintegral_finset_sum. The only subtlety is the (fun _ => 1) vs Pi.one_def reconciliation, handled by simp.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-04-14
+ref: Reed & Simon Vol. I, Thm VII.2
+---
+# PVM Measure Integration Bridge
+
+Base-case bridge lemmas linking the PhysProof-side PVM integration
+(`integralBounded`/`stepApprox`) with Mathlib's Lebesgue integration
+(`∫⁻ f ∂μ`) applied to the scalar PVM measure `scalarPVMMeasure E x`.
+
+## Purpose
+
+The spectral theorem uniqueness (`scalarMeasure_eq_of_bounded_integrals_agree`
+in SpectralTheorem.lean) and the L² convergence of weighted step-function
+sums (`weighted_stepFun_L2_convergence` in PVMIntegration.lean) both need a
+bridge that rewrites PhysProof-side Pythagorean sums as Mathlib lintegrals
+against `scalarPVMMeasure E x`.
+
+The finishing step for uniqueness is Mathlib's
+`MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`. This file
+provides the base cases (indicators + finite linear combinations of
+indicators = simple functions) that all downstream uses can compose.
+
+## Base cases
+
+1. `lintegral_indicator_scalarPVMMeasure` — the indicator of a half-open
+   interval integrates to the measure of that interval.
+
+2. `lintegral_simpleFun_scalarPVMMeasure` — a finite linear combination of
+   indicators integrates to the linear combination of measures. This is the
+   linearity step that connects to Pythagorean sums.
+-/
+
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import Mathlib.Util.AssertNoSorry
+
+noncomputable section
+
+namespace PhysProof
+namespace ProjectionValuedMeasure
+
+open MeasureTheory Set Function
+open scoped ENNReal
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+/-- **Indicator integration for `scalarPVMMeasure`.**
+
+The Lebesgue integral of the indicator of a half-open interval `[a, b)` against
+the scalar PVM measure `scalarPVMMeasure E x` equals the measure of that interval:
+$$\int_{\mathbb{R}} \mathbf{1}_{[a,b)}(t)\, d\mu_x(t) = \mu_x([a, b)) = \|E([a,b))x\|^2.$$
+
+This is the base case of the bridge between PhysProof's PVM integration machinery
+(built from `stepApprox` and Pythagorean sums) and Mathlib's Lebesgue integration
+theory. Downstream uses include `weighted_stepFun_L2_convergence` and
+`scalarMeasure_eq_of_bounded_integrals_agree`.
+
+## Reference
+Reed & Simon Vol. I, §VII.2 — the scalar spectral measure is the unique
+finite Borel measure whose indicator integral equals $\|E(S)x\|^2$. -/
+theorem lintegral_indicator_scalarPVMMeasure
+    (E : ProjectionValuedMeasure H) (x : H) (a b : ℝ) :
+    lintegral (scalarPVMMeasure E x)
+      (fun t => Set.indicator (Set.Ico a b) (fun _ => (1 : ℝ≥0∞)) t) =
+      scalarPVMMeasure E x (Set.Ico a b) := by
+  -- `lintegral_indicator_one` gives `∫⁻ t, s.indicator 1 t ∂μ = μ s`
+  -- where `1 : ℝ → ℝ≥0∞` is `fun _ => (1 : ℝ≥0∞)` definitionally.
+  have hIco : MeasurableSet (Set.Ico a b) := measurableSet_Ico
+  -- Rewrite `(fun _ => (1 : ℝ≥0∞))` as `(1 : ℝ → ℝ≥0∞)` and apply the Mathlib lemma.
+  have hone : (fun _ : ℝ => (1 : ℝ≥0∞)) = (1 : ℝ → ℝ≥0∞) := by
+    funext _; rfl
+  change (∫⁻ t, (Set.Ico a b).indicator (fun _ => (1 : ℝ≥0∞)) t
+    ∂(scalarPVMMeasure E x)) = _
+  rw [hone]
+  exact lintegral_indicator_one hIco
+
+#check @lintegral_indicator_scalarPVMMeasure
+
+/-- **Finite simple-function integration for `scalarPVMMeasure`.**
+
+A finite linear combination of indicator functions of half-open intervals
+integrates termwise against `scalarPVMMeasure E x`:
+$$\int_{\mathbb{R}} \sum_{k < n} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t)
+  = \sum_{k < n} c_k \cdot \mu_x([a_k, a_{k+1})).$$
+
+This is the linearity step that extends the indicator base case
+(`lintegral_indicator_scalarPVMMeasure`) to finite simple functions. The proof
+is direct: apply `lintegral_finset_sum` to pull the sum outside the integral,
+then `lintegral_const_mul` to pull each constant outside, then the indicator
+base case on each term.
+
+The hypothesis `h_mono : Monotone a` is not actually required for the proof
+of this identity — it is kept in the signature to document the intended use
+case of a monotone partition of `ℝ` into half-open intervals. -/
+theorem lintegral_simpleFun_scalarPVMMeasure
+    (E : ProjectionValuedMeasure H) (x : H) (n : ℕ)
+    (a : ℕ → ℝ) (c : ℕ → ℝ≥0∞) (_h_mono : Monotone a) :
+    (∫⁻ t, (Finset.range n).sum (fun k =>
+      c k * Set.indicator (Set.Ico (a k) (a (k+1))) (fun _ => (1 : ℝ≥0∞)) t)
+      ∂(scalarPVMMeasure E x)) =
+    (Finset.range n).sum (fun k => c k * scalarPVMMeasure E x (Set.Ico (a k) (a (k+1)))) := by
+  -- Step 1: Interchange ∫⁻ and the finite sum via `lintegral_finset_sum`.
+  -- We need each summand `fun t => c k * indicator _ _ t` measurable.
+  have hmeas : ∀ k ∈ Finset.range n,
+      Measurable (fun t => c k * Set.indicator (Set.Ico (a k) (a (k+1)))
+        (fun _ => (1 : ℝ≥0∞)) t) := by
+    intro k _
+    refine Measurable.const_mul ?_ (c k)
+    exact (measurable_indicator_const_iff (1 : ℝ≥0∞)).mpr measurableSet_Ico
+  rw [lintegral_finset_sum (Finset.range n) hmeas]
+  -- Step 2: For each k, pull `c k` outside via `lintegral_const_mul`.
+  refine Finset.sum_congr rfl (fun k _ => ?_)
+  have hind_meas : Measurable fun t =>
+      Set.indicator (Set.Ico (a k) (a (k+1))) (fun _ => (1 : ℝ≥0∞)) t :=
+    (measurable_indicator_const_iff (1 : ℝ≥0∞)).mpr measurableSet_Ico
+  rw [lintegral_const_mul (c k) hind_meas]
+  -- Step 3: Apply the indicator base case.
+  rw [lintegral_indicator_scalarPVMMeasure E x (a k) (a (k+1))]
+
+#check @lintegral_simpleFun_scalarPVMMeasure
+
+-- Sanity check: on the empty range, both sides are zero.
+example (E : ProjectionValuedMeasure H) (x : H)
+    (a : ℕ → ℝ) (c : ℕ → ℝ≥0∞) (h_mono : Monotone a) :
+    (∫⁻ t, (Finset.range 0).sum (fun k =>
+      c k * Set.indicator (Set.Ico (a k) (a (k+1))) (fun _ => (1 : ℝ≥0∞)) t)
+      ∂(scalarPVMMeasure E x)) = 0 := by
+  rw [lintegral_simpleFun_scalarPVMMeasure E x 0 a c h_mono]
+  simp
+
+end ProjectionValuedMeasure
+end PhysProof
