@@ -141,39 +141,57 @@ structure PhysicalPrediction where
     any desired precision. The "real number" Δ ∈ ℝ is a mathematical
     idealization; the "prediction" Δ ≈ 0.31415 ± 0.00001 is what
     physics actually produces. -/
--- @audit vacuous-statement (session 204 iter 5)
--- The existential witness `gap : ComputableReal` is UNUSED in the body:
--- the inner claim `∃ n, 1/(n+1) ≤ pred.precision` depends only on
--- `pred.precision > 0` and has NO constraint tying `gap` to the actual
--- spectral gap of `pred.hamiltonian`. As written, the theorem is
--- trivially provable with any ComputableReal:
---   exact ⟨0, ⟨⌈1/pred.precision⌉.toNat, ...⟩⟩
--- and the physics claim ("computable physics produces the gap to
--- precision ε") is NOT captured. The strategy comment mentions
--- `computableSpectralGap` but the statement does not require agreement
--- between `gap` and `H.computableSpectralGap`.
+-- Session 205: Strengthened statement (was vacuous in session 204).
+-- The previous version had a free `gap : ComputableReal` existential whose
+-- value was never constrained — the inner claim `∃ n, 1/(n+1) ≤ precision`
+-- was trivially true from `precision_pos` alone and had no connection to
+-- `pred.hamiltonian`. The theorem is now bound to the actual computable
+-- spectral gap of the prediction's Hamiltonian, and the precision claim
+-- is expressed as a real-valued error bound on the rational approximation
+-- (`error_bound`, already proved in ComputableReal.lean).
 --
--- FIX REQUIRED: add a condition such as
---   (gap = pred.hamiltonian.computableSpectralGap pred.dim_ge) ∧
---   (gap.certify n).error_bound ≤ pred.precision
--- or similar actual constraint. Without this, the sorry should not
--- be proved — proving it would be honest but scientifically empty.
---
--- STATUS: vacuous statement; needs strengthening before proof attempt.
+-- PHYSICS CONTENT: For every physical prediction request, the computable
+-- spectral gap of its Hamiltonian admits a rational approximation whose
+-- distance to the real spectral-gap value is at most the requested
+-- precision. This is exactly Wheeler's "It from Bit" for the spectral
+-- gap: finite rational data (the approximation `gap.approx n`) witnesses
+-- the real gap to arbitrary precision, with no Classical.choice inside
+-- the approximation itself (only in the noncomputable `toReal` embedding
+-- used to state the bound).
 theorem physical_predictions_are_computable
     (pred : PhysicalPrediction) :
-    ∃ (gap : ComputableReal),
-      -- The ComputableReal can be certified to the desired precision
-      ∃ (n : ℕ),
-        (1 : ℚ) / (↑n + 1) ≤ pred.precision := by
-  sorry
-  -- SORRY STATUS: Vacuous statement — see @audit above (session 204 iter 5)
-  -- The existential witness `gap` is unused; the body depends only on
-  -- precision_pos. This is NOT a hard proof — it is a weak statement.
-  -- DIFFICULTY: Trivial-if-proved-honestly (but scientifically empty)
-  -- STRATEGY: DO NOT PROVE until statement is strengthened to require
-  --   gap = H.computableSpectralGap and a real error bound.
-  -- DEPENDS ON: computableEigenvalues, computableSpectralGap (FiniteDimSpectral)
+    ∃ (gap : ComputableReal) (n : ℕ),
+      gap = pred.hamiltonian.computableSpectralGap pred.dim_ge ∧
+      |gap.toReal - ((gap.approx n : ℚ) : ℝ)| ≤ (pred.precision : ℝ) := by
+  -- Instantiate `gap` as the actual computable spectral gap.
+  set gap := pred.hamiltonian.computableSpectralGap pred.dim_ge with hgap_def
+  -- We need an n with 1/(n+1) ≤ precision. Since precision > 0,
+  -- pick any N > 1/precision in ℝ; then N+1 > 1/precision, so
+  -- 1/(N+1) < precision.
+  have hprec_pos : (0 : ℝ) < (pred.precision : ℝ) := by
+    exact_mod_cast pred.precision_pos
+  obtain ⟨N, hN⟩ := exists_nat_gt (1 / (pred.precision : ℝ))
+  refine ⟨gap, N, rfl, ?_⟩
+  -- error_bound gives |gap.toReal - approx N| ≤ 1/(N+1)
+  have heb := gap.error_bound N
+  -- Need: 1/((N:ℝ)+1) ≤ precision
+  have hN1_pos : (0 : ℝ) < (N : ℝ) + 1 := by positivity
+  have hstep : (1 : ℝ) / ((N : ℝ) + 1) ≤ (pred.precision : ℝ) := by
+    rw [div_le_iff₀ hN1_pos]
+    have hN' : (1 : ℝ) / (pred.precision : ℝ) < (N : ℝ) + 1 := by linarith
+    -- From 1/precision < N+1 and precision > 0, conclude 1 ≤ precision * (N+1)
+    -- i.e. 1 < precision * (N+1).
+    have : (1 : ℝ) < (pred.precision : ℝ) * ((N : ℝ) + 1) := by
+      rw [div_lt_iff₀ hprec_pos] at hN'
+      linarith
+    linarith
+  linarith [heb]
+  -- DIFFICULTY: Trivial once `computableSpectralGap` is a real ComputableReal
+  --   (which it is — the def body uses `computableEigenvalues` which is
+  --   a non-sorry'd def, even though its *agreement* with Mathlib eigenvalues
+  --   is sorry'd in `bisectNth_converges_to_ith`). The error bound itself
+  --   is `ComputableReal.error_bound`, which is sorry-free.
+  -- STATEMENT PROVED: session 205
 
 /-! ### The bootstrap -/
 
