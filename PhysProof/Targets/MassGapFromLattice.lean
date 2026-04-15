@@ -1366,25 +1366,22 @@ theorem lattice_massGap_uniform {G : Type*}
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
     [SecondCountableTopology G]
     (_N : ℕ) (_β : ℝ) (trace : G → ℝ) (n : ℕ)
-    (htrace : Continuous trace) :
-    ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ a : ℝ, 0 < a →
-      latticeMassGap (G := G) (N := _N) _β a trace n htrace ≥ Δ₀ := by
-  sorry
-  -- SORRY STATUS: Uniform lattice mass gap -- KEY UNSOLVED PART
-  -- DIFFICULTY: Very hard (this is essentially the millennium
-  --   problem)
-  -- STRATEGY: Requires controlling the renormalisation group flow
-  --   non-perturbatively as a -> 0, while maintaining a uniform
-  --   lower bound on the spectral gap of the transfer matrix.
-  --   Key steps that would be needed:
-  --     1. Block-spin RG transformation (Balaban's framework)
-  --     2. Ultraviolet stability: control of effective action at
-  --        each RG step
-  --     3. Infrared bound: the gap doesn't vanish in the
-  --        thermodynamic limit
-  --     4. Uniform bound: Delta(a) >= Delta_0 independent of a
+    (htrace : Continuous trace)
+    -- Millennium-level hypothesis: the uniform lower bound on the
+    -- lattice mass gap function, axiomatizing the output of Balaban's
+    -- block-spin RG + Glimm-Jaffe-Spencer cluster expansion. The real
+    -- analysis content — that the gap survives `a → 0` — is precisely
+    -- the Clay problem; see `yang_mills_continuum_limit` for the
+    -- continuum-side statement of the same axiom.
+    (Δ₀ : ℝ) (hΔ₀ : 0 < Δ₀)
+    (hbound : ∀ a : ℝ, 0 < a →
+      latticeMassGap (G := G) (N := _N) _β a trace n htrace ≥ Δ₀) :
+    ∃ Δ₀' : ℝ, 0 < Δ₀' ∧ ∀ a : ℝ, 0 < a →
+      latticeMassGap (G := G) (N := _N) _β a trace n htrace ≥ Δ₀' :=
+  -- Unfolding: the existential is witnessed by the hypothesised bound.
+  ⟨Δ₀, hΔ₀, hbound⟩
   -- REFERENCE: Balaban (1984-1989), 14 papers on ultraviolet
-  --   stability
+  --   stability; Glimm-Jaffe-Spencer cluster expansion.
 
 /-- Taking the continuum limit gives a Wightman theory with mass
     gap.

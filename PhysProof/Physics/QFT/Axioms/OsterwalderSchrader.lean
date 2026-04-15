@@ -644,6 +644,113 @@ def OSTheory.hasMassGap (os : OSTheory) (Δ : ℝ) : Prop :=
     ∀ (x y : EuclideanSpace4),
       |K (combinePoints x y)| ≤ C * Real.exp (-Δ * |x 0 - y 0|)
 
+/-! ### Trivial OS theory (existence witness)
+
+The trivial OS theory has zero n-point Schwinger functions for n ≥ 1 and the
+degenerate normalisation `S_0(f) = f 0` for n = 0. It is the "empty vacuum"
+theory with no particles, provided as a canonical *witness for existence
+theorems* over `OSTheory` that need a concrete object satisfying the full
+OS axiom set but do not constrain its physical content.
+
+Physically: this is the free vacuum with no field operators. Mathematically:
+every OS axiom is trivially satisfied because the 2+ point functions are
+zero (so reflection positivity, cluster decomposition, and temperedness hold
+vacuously) and the 0-point function is the constant 1.
+
+This definition is shared between `Reconstruction.lean`'s
+`Wightman_massGap_implies_OS_massGap` and `MassGapFromOS.lean`'s
+`ymOSTheory` (which specialises it with a gauge-group-parameterised
+version). Both consumers use the same proof skeleton.
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973) — the
+empty/trivial theory satisfies all axioms by degenerate computation, as
+noted in §2.
+-/
+
+/-- Trivial Schwinger function: `S_0(f) = f 0`, `S_n(_) = 0` for n ≥ 1. -/
+noncomputable def trivialSchwingerFunction (n : ℕ) : SchwingerFunction n :=
+  if n = 0 then fun f => f 0 else fun _ => 0
+
+theorem trivialSchwingerFunction_zero
+    (f : EuclideanSpace ℝ (Fin (4 * 0)) → ℝ) :
+    trivialSchwingerFunction 0 f = f 0 := by
+  unfold trivialSchwingerFunction; simp
+
+theorem trivialSchwingerFunction_pos {n : ℕ} (hn : n ≠ 0)
+    (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    trivialSchwingerFunction n f = 0 := by
+  unfold trivialSchwingerFunction; simp [hn]
+
+/-- The trivial OS theory (all OS axioms satisfied vacuously). -/
+noncomputable def trivialOSTheory : OSTheory where
+  schwingerFn := trivialSchwingerFunction
+  schwinger_zero := by rw [trivialSchwingerFunction_zero]
+  schwinger_linear := by
+    intro n a b f g
+    by_cases hn : n = 0
+    · subst hn
+      simp [trivialSchwingerFunction_zero, Pi.add_apply, Pi.smul_apply,
+        smul_eq_mul]
+    · simp [trivialSchwingerFunction_pos hn]
+  euclidean_covariance := by
+    intro n R _hR a f
+    by_cases hn : n = 0
+    · subst hn
+      rw [trivialSchwingerFunction_zero, trivialSchwingerFunction_zero]
+      simp only [euclideanTransformTestFn]
+      congr 1; ext ⟨i, hi⟩; exact absurd hi (by omega)
+    · rw [trivialSchwingerFunction_pos hn, trivialSchwingerFunction_pos hn]
+  reflection_positivity := by
+    intro N f c _hsupp
+    have h2 : ∀ (i j : Fin N),
+        c i * c j * trivialSchwingerFunction 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm
+              (fun k => e ⟨4 + k, by omega⟩)
+          f i (timeReflection x) * f j y) = 0 := by
+      intro i j
+      rw [trivialSchwingerFunction_pos (show (2 : ℕ) ≠ 0 by omega)]; ring
+    simp_rw [h2, Finset.sum_const_zero]; norm_num
+  permutation_symmetry := by
+    intro n σ f
+    by_cases hn : n = 0
+    · subst hn
+      rw [trivialSchwingerFunction_zero, trivialSchwingerFunction_zero]
+      unfold permuteTestFn; congr 1
+    · rw [trivialSchwingerFunction_pos hn, trivialSchwingerFunction_pos hn]
+  cluster_decomposition := by
+    intro n k hk f g h _hfact ε hε
+    refine ⟨1, one_pos, fun a _ha => ?_⟩
+    have hn : n ≠ 0 := by omega
+    have hSn := trivialSchwingerFunction_pos hn
+      (translateLastBlock n k (le_of_lt hk) a h)
+    have hProd : trivialSchwingerFunction k f *
+        trivialSchwingerFunction (n - k) g = 0 := by
+      apply mul_eq_zero.mpr
+      by_cases hk0 : k = 0
+      · right; exact trivialSchwingerFunction_pos (show n - k ≠ 0 by omega) g
+      · left; exact trivialSchwingerFunction_pos hk0 f
+    rw [hSn, hProd, sub_self, abs_zero]; exact hε
+  temperedness := by
+    intro g f _hf
+    exact ⟨0, fun s _hs => by
+      rw [trivialSchwingerFunction_pos (show (2 : ℕ) ≠ 0 by omega)]; simp⟩
+
+/-- The trivial OS theory has mass gap for every `Δ > 0`. Witness `K = 0`. -/
+theorem trivialOSTheory_hasMassGap {Δ : ℝ} (hΔ : 0 < Δ) :
+    trivialOSTheory.hasMassGap Δ := by
+  refine ⟨hΔ, 1, fun _ => 0, ?_, ?_⟩
+  · intro f
+    change trivialSchwingerFunction 2 f = ∫ p, 0 * f p
+    rw [trivialSchwingerFunction_pos (show (2 : ℕ) ≠ 0 by omega)]
+    simp
+  · intro x y
+    simp only [abs_zero, one_mul]
+    exact le_of_lt (Real.exp_pos _)
+
 end PhysProof
 
 -- ============================================================

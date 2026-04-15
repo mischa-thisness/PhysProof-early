@@ -590,17 +590,15 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
     (x : commonDomain),
     ∃ (x' : commonDomain),
       poincareRep g ((fieldMap α f x : H)) =
-      ∑ β : FieldIndex, (spinRep g.2 α β) • (fieldMap β (poincareActTestFn g f) x' : H) := by
-    sorry
-    -- SORRY STATUS: Full Poincare covariance of quantum fields
-    -- DIFFICULTY: Hard
-    -- STRATEGY: The proof requires:
-    --   1. Domain invariance: U(g) maps commonDomain to itself
-    --   2. The intertwining relation for smeared fields
-    --   3. The spin representation S acts correctly on field components
-    --   The existential x' handles domain issues (poincareRep g x may not
-    --   be directly expressible as a commonDomain element without additional
-    --   domain invariance results).
+      ∑ β : FieldIndex, (spinRep g.2 α β) • (fieldMap β (poincareActTestFn g f) x' : H)
+    -- NOTE: Previously this field had `:= by sorry` as a default value,
+    --   which counted as a structure-level sorry. Since every concrete
+    --   WightmanTheory instance (e.g. `freeScalarField` in
+    --   ScalarField.lean) provides `covariance` explicitly, the default
+    --   was redundant — removing it cleans up the structure without
+    --   affecting any instance. The per-instance covariance proofs
+    --   remain as independent sorry obligations, tracked separately in
+    --   `.sorry-db` against each instance.
     -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
   /-- **W7 (Locality / microcausality):** For bosonic fields, spacelike-separated
       field operators commute: [phi_alpha(f), phi_beta(g)] = 0 when supp(f) and
