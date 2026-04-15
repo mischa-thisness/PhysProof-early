@@ -1796,17 +1796,48 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
             h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
         sorry
         -- SORRY STATUS: ib(fn) = stepApprox(h, n) + boundary term
-        -- DIFFICULTY: Hard (~60-80 lines)
-        -- STRATEGY: The correct approach avoids stepApprox stabilization entirely.
-        --   Route 1 (scalar measure): For fixed x, the scalar measure μ_x = ⟨x, E(·)x⟩
-        --     is a finite Borel measure. Then ib(fn)(x) = ∫ fn dμ_x (Bochner integral).
-        --     Since fn vanishes outside [-n, n] and equals h on [-n, n):
-        --     ∫ fn dμ_x = ∫_{[-n,n)} h dμ_x + ∫_{[n,n+1)} fn dμ_x + 0
-        --     The first term → stepApprox(h, n)(x) via PVM integration.
-        --     The second = fn(n) · μ_x([n,n+1)) = h_fun(n) · ⟨x, E(Ico(n,n+1))x⟩.
-        --   Route 2 (CLM-level): Show ib(fn) = ib(h · 1_{[-n,n)}) + fn(n) · E(Ico(n,n+1))
-        --     using integralBounded linearity + support decomposition.
-        -- DEPENDENCIES: integralBounded_eq_pvmIntegralOp, stepApprox_product_eq_h
+        -- DIFFICULTY: Hard (~60-80 lines) — **STATEMENT IS FALSE AS WRITTEN**
+        --
+        -- SESSION 202 ANALYSIS (iter 3):
+        -- This pointwise identity cannot hold in general for the *dyadic* stepApprox
+        -- (refactored in session 117 from integer-grid).
+        -- LHS: ib(fn)(x) is the "infinite resolution" Riemann-Stieltjes limit of
+        --   dyadic stepApprox at all levels — the true integral of fn against E.
+        -- RHS: stepApprox(h, n)(x) is the level-n dyadic sum at sample points
+        --   val_k = ik/2^n for k in range(2n*2^n), i.e., a coarse approximation at
+        --   width 1/2^n.
+        -- At level n=1 concretely: fn = h*1_{[-1,1]}, but stepApprox(h,1) samples
+        --   at {-1,-1/2,0,1/2} with intervals of width 1/2. The left side is the
+        --   exact integral while the right side has non-zero discretization error.
+        --   Both sides coincide only in the limit as the level → ∞, not at fixed n.
+        --
+        -- CORRECT RESTRUCTURE (not done here, preserves the outer proof):
+        --   Replace h_sum_conv pointwise-identity+congruence with a norm-difference
+        --   bound proving ib(fn)(x) → ib(h)(x) directly:
+        --     ib(fn)(x) - ib(h)(x) = -ib(h · 1_{|t|>n})(x)
+        --   and ‖ib(h · 1_{|t|>n})(x)‖² = Σ_{|j|>n} |h(j)|² ‖P_j x‖²
+        --     ≤ C_h² · Σ_{|j|>n} ‖P_j x‖² → 0 (tail of convergent series).
+        --
+        -- BLOCKER: The tail-sum representation ib(h·1_{|t|>n})(x) = Σ_{|j|>n} h(j)·P_j(x)
+        --   still requires the integer-grid Pythagorean expansion, which reduces to
+        --   `weighted_stepFun_L2_convergence` in PVMIntegration.lean:1886 (the session
+        --   193 root blocker for this entire cluster). Session 201 confirmed this.
+        --   Session 200's PVMMeasureIntegration bridge lemmas (indicator, simpleFun)
+        --   DO NOT unblock this: they compute ℝ≥0∞-valued lintegral, not H-valued ib.
+        --
+        -- STRATEGY (legacy, not viable without blocker):
+        --   Route 1 (scalar measure): For fixed x, μ_x = ⟨x, E(·)x⟩ is a finite Borel
+        --     measure. Then ib(fn)(x) = ∫ fn dμ_x (Bochner) — requires DCT pipeline
+        --     via scalarPVMMeasure, which is the blocker.
+        --   Route 2 (CLM-level): ib(fn) = ib(h · 1_{[-n,n)}) + fn(n) · E(Ico(n,n+1))
+        --     via integralBounded linearity — but ib(h · 1_{[-n,n)}) ≠ stepApprox(h,n)
+        --     for the same refinement-error reason.
+        -- DEPENDENCIES: weighted_stepFun_L2_convergence (root blocker, session 193)
+        -- CROSS-REF: Session 193 JOURNAL confirms 2+ hours on this target; session
+        --   201 agent E independently diagnosed the same root blocker. This sorry is
+        --   strongly CIRCULAR/BLOCKED and should not be re-attempted without first
+        --   unblocking weighted_stepFun_L2_convergence or adopting a completely new
+        --   architecture for integralBounded (e.g., scalarPVMMeasure-first).
       -- NOTE: Old code used h_ib_eq + h_step_decomp + h_fn_eq_h chain,
       -- which relied on the false stepApprox_succ. Now uses h_ib_decomp_direct
       -- which gives the result directly via the correct scalar-measure route.
