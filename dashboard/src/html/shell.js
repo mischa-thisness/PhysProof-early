@@ -115,6 +115,13 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="patient600-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('patient600-modal')">&times;</button>
+    <div class="modal-body" id="patient600-body">Loading Patient-600-Done...</div>
+  </div>
+</div>
+
 <div id="statement-audit-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('statement-audit-modal')">&times;</button>
@@ -1698,6 +1705,7 @@ function initMobileMenu() {
     + '<a href="#" data-essay="curious300">Curious\u2011300\u2011Done</a>'
     + '<a href="#" data-essay="deep400">Deep\u2011400\u2011Done</a>'
     + '<a href="#" data-essay="honest500">Honest\u2011500\u2011Done</a>'
+    + '<a href="#" data-essay="patient600">Patient\u2011600\u2011Done</a>'
     + '<div class="mobile-menu-divider"></div>'
     + '<a href="#" data-essay="wheeler">It from Bit</a>'
     + '<div class="mobile-menu-divider"></div>'
@@ -1716,6 +1724,7 @@ function initMobileMenu() {
     curious300: function() { loadCurious300(); openModal("curious300-modal"); },
     deep400: function() { loadDeep400(); openModal("deep400-modal"); },
     honest500: function() { loadHonest500(); openModal("honest500-modal"); },
+    patient600: function() { loadPatient600(); openModal("patient600-modal"); },
     wheeler: function() { openModal("wheeler-essay-modal"); },
     "claude-md": function() { openModal("claude-md-modal"); },
     "claude-nature": function() { loadClaudeNature(); openModal("claude-nature-modal"); },
@@ -1764,7 +1773,7 @@ function renderHeaderHtml(navHtml) {
     + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:116px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
-    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a></h1>'
+    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);return false" title="First 600 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Patient\u2011600\u2011Done</a></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
@@ -10742,6 +10751,16 @@ function loadHonest500() {
   honest500Loaded = true;
   fetch("/api/honest500").then(function(r){return r.text();}).then(function(txt){
     var el = document.getElementById("honest500-body");
+    if (el) el.innerHTML = renderMd(txt);
+  }).catch(function(){});
+}
+
+var patient600Loaded = false;
+function loadPatient600() {
+  if (patient600Loaded) return;
+  patient600Loaded = true;
+  fetch("/api/patient600").then(function(r){return r.text();}).then(function(txt){
+    var el = document.getElementById("patient600-body");
     if (el) el.innerHTML = renderMd(txt);
   }).catch(function(){});
 }

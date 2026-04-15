@@ -381,30 +381,21 @@ for doc_name in ['ARCHITECTURE', 'SESSION-PROTOCOL', 'PARALLEL-SESSIONS', 'AUDIT
         with open(doc_path) as f:
             docs_payload[doc_name] = f.read()[:100000]
 
-fun100 = ''
-if os.path.isfile('FUN-100-DONE.md'):
-    with open('FUN-100-DONE.md') as f:
-        fun100 = f.read()
+def _read_milestone(name):
+    """Read milestone essay. Prefer docs/milestones/ (current location);
+    fall back to repo root for backwards compatibility with older checkouts."""
+    for path in (os.path.join('docs', 'milestones', name), name):
+        if os.path.isfile(path):
+            with open(path) as f:
+                return f.read()
+    return ''
 
-crazy200 = ''
-if os.path.isfile('CRAZY-200-DONE.md'):
-    with open('CRAZY-200-DONE.md') as f:
-        crazy200 = f.read()
-
-curious300 = ''
-if os.path.isfile('CURIOUS-300-DONE.md'):
-    with open('CURIOUS-300-DONE.md') as f:
-        curious300 = f.read()
-
-deep400 = ''
-if os.path.isfile('DEEP-400-DONE.md'):
-    with open('DEEP-400-DONE.md') as f:
-        deep400 = f.read()
-
-honest500 = ''
-if os.path.isfile('HONEST-500-DONE.md'):
-    with open('HONEST-500-DONE.md') as f:
-        honest500 = f.read()
+fun100      = _read_milestone('FUN-100-DONE.md')
+crazy200    = _read_milestone('CRAZY-200-DONE.md')
+curious300  = _read_milestone('CURIOUS-300-DONE.md')
+deep400     = _read_milestone('DEEP-400-DONE.md')
+honest500   = _read_milestone('HONEST-500-DONE.md')
+patient600  = _read_milestone('PATIENT-600-DONE.md')
 
 statement_audit = ''
 if os.path.isfile('JOURNAL/statement-audit-147.md'):
@@ -488,6 +479,7 @@ payload = {
     'curious300': curious300,
     'deep400': deep400,
     'honest500': honest500,
+    'patient600': patient600,
     'statement_audit': statement_audit,
     'formalization_telescope': formalization_telescope,
     'references': references,

@@ -246,6 +246,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.curious300) kvWrites.push(env.PHYSPROOF.put("curious300-done", body.curious300));
         if (body.deep400) kvWrites.push(env.PHYSPROOF.put("deep400-done", body.deep400));
         if (body.honest500) kvWrites.push(env.PHYSPROOF.put("honest500-done", body.honest500));
+        if (body.patient600) kvWrites.push(env.PHYSPROOF.put("patient600-done", body.patient600));
         if (body.docs) {
           for (const [name, content] of Object.entries(body.docs)) {
             kvWrites.push(env.PHYSPROOF.put("doc-" + name.toLowerCase(), content));
@@ -411,6 +412,12 @@ export async function handleApiRequest(request, env, path, url) {
         const honest500 = await env.PHYSPROOF.get("honest500-done");
         if (!honest500) return new Response("Essay not found", { status: 404, headers: apiHeaders });
         return new Response(honest500, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/patient600") {
+        const patient600 = await env.PHYSPROOF.get("patient600-done");
+        if (!patient600) return new Response("Essay not found", { status: 404, headers: apiHeaders });
+        return new Response(patient600, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
       if (path === "/api/statement-audit") {
