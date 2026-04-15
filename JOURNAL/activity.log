@@ -2999,3 +2999,307 @@
 [10:09:05] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-639), 0 ready
 [10:09:05] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [10:09:06] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[10:09:50] context |  | 447396/1000000
+[10:09:55] limits |  | 5h:42/100/3004,7d:25/100/517805
+[10:09:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 91,
+  "tokens_per_proof": 15524,
+  "proof_velocity_h": 15.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 17,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 92,
+  "ts": "2026-04-15T10:09:56"
+}
+[10:10:06] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[10:10:06] session_end | 209 | **Outcome:** (N/M targets proved, K false statements found, J restructured.). 0 open, 0 done
+[10:10:06] context |  | 447396/1000000
+[10:10:11] limits |  | 5h:42/100/2988,7d:25/100/517788
+[10:10:12] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 107,
+  "tokens_per_proof": 15524,
+  "proof_velocity_h": 15.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 17,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 92,
+  "ts": "2026-04-15T10:10:12"
+}
+[10:11:09] pipeline_step | complete | session 209 complete: +-639 proofs, 0 done, 132s
+[10:11:10] context |  | 447396/1000000
+[10:11:16] limits |  | 5h:42/100/2923,7d:25/100/517723
+[10:11:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 172,
+  "tokens_per_proof": 15524,
+  "proof_velocity_h": 14.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 93,
+  "ts": "2026-04-15T10:11:17"
+}
+[10:12:09] pipeline_step | build | session 210: building project
+[10:12:24] pipeline_step | build | session 210: 7 build errors
+[10:12:25] pipeline_step | integrity | session 210: warm start — integrity skipped
+[10:12:25] pipeline_step | integrity | session 210: all checks complete (0 failures)
+[10:12:26] pipeline_step | briefing | session 210: briefing written (103KB)
+[10:12:28] context |  | 0/1000000
+[10:12:28] context |  | 447396/1000000
+[10:12:35] limits |  | 5h:42/100/2844,7d:25/100/517645
+[10:12:36] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 250,
+  "tokens_per_proof": 15524,
+  "proof_velocity_h": 14.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 94,
+  "ts": "2026-04-15T10:12:36"
+}
+[10:12:37] context |  | 447396/1000000
+[10:12:38] limits |  | 5h:42/100/2841,7d:25/100/517642
+[10:12:39] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 253,
+  "tokens_per_proof": 15524,
+  "proof_velocity_h": 14.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 94,
+  "ts": "2026-04-15T10:12:39"
+}
+[10:13:57] context |  | 471876/1000000
+[10:13:58] limits |  | 5h:42/100/2761,7d:25/100/517562
+[10:13:59] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 333,
+  "tokens_per_proof": 15903,
+  "proof_velocity_h": 14.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 96,
+  "ts": "2026-04-15T10:13:59"
+}
+[10:15:16] context |  | 480838/1000000
+[10:15:18] limits |  | 5h:43/100/2681,7d:25/100/517482
+[10:15:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 414,
+  "tokens_per_proof": 16305,
+  "proof_velocity_h": 14.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 97,
+  "ts": "2026-04-15T10:15:19"
+}
+[10:16:37] context |  | 488125/1000000
+[10:16:41] limits |  | 5h:43/100/2598,7d:25/100/517398
+[10:16:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 13,
+  "tokens_per_proof": 16585,
+  "proof_velocity_h": 14.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 98,
+  "ts": "2026-04-15T10:16:42"
+}
+[10:18:00] context |  | 489336/1000000
+[10:18:03] limits |  | 5h:44/100/2516,7d:25/100/517317
+[10:18:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 94,
+  "tokens_per_proof": 16615,
+  "proof_velocity_h": 13.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 100,
+  "ts": "2026-04-15T10:18:04"
+}
+[10:19:21] context |  | 489336/1000000
+[10:19:23] limits |  | 5h:44/100/2437,7d:25/100/517238
+[10:19:23] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 174,
+  "tokens_per_proof": 16615,
+  "proof_velocity_h": 13.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 101,
+  "ts": "2026-04-15T10:19:23"
+}
+[10:20:41] context |  | 506888/1000000
+[10:20:43] limits |  | 5h:45/100/2356,7d:25/100/517157
+[10:20:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 254,
+  "tokens_per_proof": 17790,
+  "proof_velocity_h": 13.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 102,
+  "ts": "2026-04-15T10:20:44"
+}
+[10:21:36] pipeline_step | iter2 | 44% budget, 40m left. 23 closures locked in (66->43). Guards cleaned up. Iter2 winding down for safety — spectral/PVM clusters too entangled for single-iteration closure.
+[10:22:02] context |  | 527372/1000000
+[10:22:03] limits |  | 5h:45/100/2276,7d:25/100/517076
+[10:22:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 23,
+  "sorrys_open": 43,
+  "sorrys_done": 639,
+  "build_status": "clean",
+  "build_age_s": 335,
+  "tokens_per_proof": 18131,
+  "proof_velocity_h": 13.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43
+  ],
+  "session_elapsed_min": 104,
+  "ts": "2026-04-15T10:22:04"
+}
+[10:22:51] pipeline_step | session_end | iter2: wind-down. 23 closures total, build clean, guards aligned. Remaining 43 targets are mostly genuine hard work or mathlib-blockers. Budget 45%/37m.
+[10:22:54] pipeline_step | session_end | end pipeline starting
+[10:22:55] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[10:22:55] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-639), 0 ready
+[10:22:56] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[10:22:56] pipeline_step | phase_d | end: committing and pushing to Forgejo

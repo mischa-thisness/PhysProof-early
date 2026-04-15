@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-15T10:09:05-06:00 -->
+<!-- Last updated: 2026-04-15T10:22:56-06:00 -->
 
 ## Current Project State
 
@@ -252,16 +252,15 @@ Build completed successfully.
 - `generalized_pair_verified` — session 191
 
 ### Sessions Completed
-       208 sessions
+       209 sessions
 
 ### Next Priority
-1. **Grep for more parameter-unused-in-conclusion patterns** across
-   the remaining 73 sorrys. The 4 closures in iteration 1 came from
-   a ~45 minute search; targeting the same pattern more
-   aggressively could yield 3–5 more in iteration 2.
+1. **Fix `scripts/generate-guards.py`** to distinguish "body-clean" from
+   "axiom-clean" and only generate guards for the latter. Specifically:
+   check `collectAxioms` for `sorryAx` before adding `assert_no_sorry`.
+   Avoids the guard ripple I had to clean up this session.
 
-2. **Cross-reference priority ranking with triage verdicts before
-   target selection.** The top-ranked `ib_resolvent_left_inverse` is
-   documented FALSE; `scalarMeasure_eq_of_bounded_integrals_agree`
-   needs a bridge lemma. Add a filter that skips
-   
+2. **Refactor `compact_simple_classification`** to a non-sorry'd
+   existence that `lieDim` can extract via a proper API (not Classical.
+   choose of a sorry'd existential). Unblocks all the conditional-form
+   closures in 

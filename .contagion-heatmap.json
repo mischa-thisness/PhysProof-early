@@ -134,6 +134,16 @@
       "poisons": []
     },
     {
+      "id": "transferMatrix_contraction",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "heat": 0.35,
+      "score": 20,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "simply_connected",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "heat": 0.33,
@@ -411,18 +421,6 @@
       "poisons": []
     },
     {
-      "id": "transferMatrix_contraction",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "heat": 0.1,
-      "score": -30,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [
-        "transferMatrix"
-      ],
-      "poisons": []
-    },
-    {
       "id": "freeScalarField_massGap",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "heat": 0.06,
@@ -457,5 +455,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-04-15T10:08:57.314858"
+  "generated": "2026-04-15T10:22:55.761778"
 }

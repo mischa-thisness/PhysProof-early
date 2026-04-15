@@ -648,5 +648,6 @@ assert_no_sorry transferMatrix_kernel_mul
 assert_no_sorry transferMatrix_kernel_os_factorization
 assert_no_sorry os_spatial_factor_pos
 assert_no_sorry os_kinetic_kernel_symm
+assert_no_sorry transferMatrix_positive
 end PhysProof.Constructive
 -- ============================================================

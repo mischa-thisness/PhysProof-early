@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-15T10:08:57.107014",
+  "generated": "2026-04-15T10:22:55.553312",
   "total_triaged": 43,
   "verdicts": {
     "LIKELY_FALSE": 1,
-    "POISONED": 4,
+    "POISONED": 3,
     "SUSPICIOUS": 9,
     "UNKNOWN": 26,
-    "LIKELY_TRUE": 3
+    "LIKELY_TRUE": 4
   },
   "results": [
     {
@@ -54,27 +54,6 @@
       ],
       "good_patterns": [
         "has self-adjoint condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 2
-    },
-    {
-      "name": "transferMatrix_contraction",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1026,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "POISONED",
-      "findings": [
-        {
-          "check": "contagion",
-          "verdict": "POISONED",
-          "reason": "Transitively poisoned by sorry'd def 'transferMatrix' (medium severity)"
-        }
-      ],
-      "good_patterns": [
-        "has measurability condition",
         "has boundedness condition"
       ],
       "blocks_count": 2
@@ -623,7 +602,7 @@
     {
       "name": "spectralGapMatrix_continuous",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 531,
+      "line": 532,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 1,
@@ -635,7 +614,7 @@
     {
       "name": "spectralBridge",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 247,
+      "line": 248,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -673,6 +652,21 @@
       "good_patterns": [
         "has measurability condition",
         "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "transferMatrix_contraction",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1026,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition",
+        "has boundedness condition"
       ],
       "blocks_count": 2
     },
