@@ -5,9 +5,28 @@ Reads .sorry-db for status:done entries and inserts inline assert_no_sorry
 lines into each corresponding .lean file. Idempotent: running twice does
 not duplicate guards.
 
-Skip list is computed automatically from .contagion-db — no manual
-maintenance needed. Declarations poisoned by transitive sorry chains
-are skipped until their upstream dependencies are resolved.
+Skip detection has two layers:
+
+  1. `.contagion-db` — grep-based detection of declarations that reference
+     sorry'd definitions by name. Fast, backward compatible, short-name
+     matching.
+
+  2. `.kernel-sorry-db` — authoritative collectAxioms query against the
+     Lean environment. Catches type-level poisoning invisible to grep,
+     e.g. a theorem whose type signature references `Classical.choose`
+     of a sorry'd existential. Uses precise full-name matching via
+     scope-aware qualified name construction, so short-name collisions
+     can't cause false skips. Cached in `.kernel-sorry-db`, keyed on the
+     max mtime of PhysProof/**/*.lean. Pass `--refresh-kernel` to force
+     re-query, `--no-kernel` to skip the query entirely (useful when the
+     build is stale and `lake env lean` would fail).
+
+Both layers union into the skip/check logic. The kernel layer is what
+prevents the classic guard-ripple failure mode: generate-guards.py emits
+`assert_no_sorry free_scalar_has_mass_gap`, build fails because
+`collectAxioms` walks through `freeScalarField` into a sorry'd field,
+developer has to manually comment the guard, generate-guards.py re-emits
+it next session.
 
 HARD ERROR if .contagion-db is older than .sorry-db — run `make contagion` first.
 
@@ -17,18 +36,23 @@ Usage:
   python3 scripts/generate-guards.py --check       # report missing guards (exit 1 if any)
   python3 scripts/generate-guards.py --prune       # remove guards for reverted sorrys
   python3 scripts/generate-guards.py --audit       # cross-reference guards/contagion/sorry-db
+  python3 scripts/generate-guards.py --refresh-kernel  # force re-query Lean kernel
+  python3 scripts/generate-guards.py --no-kernel       # skip kernel query (contagion only)
 """
 
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import argparse
 import glob as globmod
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 CONTAGION_DB = os.path.join(PROJECT_DIR, ".contagion-db")
+KERNEL_SORRY_DB = os.path.join(PROJECT_DIR, ".kernel-sorry-db")
 
 GUARD_HEADER = "-- ============================================================"
 GUARD_SUBHEADER = "-- Sorry regression guards (auto-generated from .sorry-db)"
@@ -47,6 +71,227 @@ DECL_KEYWORDS = r"(?:def|noncomputable\s+def|theorem|lemma|instance|structure|cl
 # ============================================================
 # Transitive sorry skip list — computed from .contagion-db
 # ============================================================
+
+# Auto-generated Lean declarations that shouldn't contaminate the short-name
+# index. Filtered only when building the short-name skip set — full names
+# still go in to avoid blocking legitimate guards that share a short suffix.
+_AUX_SHORT_EXACT = {
+    "rec", "recOn", "casesOn", "noConfusion", "noConfusionType",
+    "mk", "brecOn", "below", "brec", "binductionOn", "ndrec",
+}
+_AUX_SHORT_PAT = re.compile(
+    r"^(eq|match)_\d+(_\d+)*$"
+    r"|^_proof_\d+$"
+    r"|^_uniq$"
+    r"|^congr_simp$"
+    r"|^sizeOf_spec$"
+    r"|^injEq$"
+    r"|^fromJson\??$"
+    r"|^toJson$"
+)
+
+
+def _is_aux_short_name(short):
+    """True if short is an auto-generated declaration component (rec/match/eq_N/...)."""
+    if short in _AUX_SHORT_EXACT:
+        return True
+    if _AUX_SHORT_PAT.match(short):
+        return True
+    return False
+
+
+def _lean_max_mtime():
+    """Max mtime across all PhysProof/**/*.lean files — drives kernel cache invalidation."""
+    max_mt = 0.0
+    for lean_file in globmod.glob(
+        os.path.join(PROJECT_DIR, "PhysProof/**/*.lean"), recursive=True
+    ):
+        try:
+            mt = os.path.getmtime(lean_file)
+            if mt > max_mt:
+                max_mt = mt
+        except OSError:
+            pass
+    return max_mt
+
+
+def load_kernel_sorry_set(force=False, quiet=False, disable=False):
+    """Query the Lean kernel for PhysProof decls whose collectAxioms contains `sorryAx`.
+
+    `assert_no_sorry` runs `Lean.collectAxioms` internally, so a guard for a
+    decl whose axiom closure contains `sorryAx` WILL fail at build time —
+    regardless of whether the sorry is in the body, the type signature, or
+    a transitively referenced definition (e.g. through `Classical.choose` of
+    a sorry'd existential, which is invisible to grep-based analysis).
+
+    The grep-based `.contagion-db` misses these chains because name
+    references through `Classical.choose`, field projections, and elaborated
+    auxiliary structures never appear literally in source text. This
+    function walks the kernel environment and asks collectAxioms directly.
+
+    Requires a successful `lake build`; otherwise `lake env lean` fails to
+    import PhysProof and this function returns an empty set with a warning
+    (generate-guards.py then falls back to contagion-only, matching the
+    pre-existing behaviour).
+
+    Caching: result is stored in `.kernel-sorry-db` keyed on the max mtime
+    of PhysProof/**/*.lean. If any source file is newer than the cache,
+    we re-query. Typical warm-cache hit is <1ms; cold query is ~30-60s.
+
+    Returns:
+        A set of fully-qualified poisoned declaration names, e.g.
+        `PhysProof.Physics.QFT.FreeField.ScalarField.free_scalar_has_mass_gap`.
+        Callers must build the qualified name of any candidate decl before
+        membership testing — short-name matching is NOT safe here because
+        multiple declarations can share a short name (e.g. several modules
+        declare `isSelfAdjoint`, only some of which are poisoned).
+    """
+    if disable:
+        return set()
+
+    current_mtime = _lean_max_mtime()
+
+    if not force and os.path.isfile(KERNEL_SORRY_DB):
+        try:
+            with open(KERNEL_SORRY_DB) as f:
+                cache = json.load(f)
+            if abs(cache.get("lean_max_mtime", 0.0) - current_mtime) < 1e-6:
+                result = set(cache.get("poisoned_full", []))
+                if not quiet:
+                    print(f"  Kernel sorry set: {len(result)} decls (cached)")
+                return result
+        except (json.JSONDecodeError, OSError, TypeError):
+            pass
+
+    if not quiet:
+        print("  Querying Lean kernel for collectAxioms sorryAx "
+              "(stale cache or first run; ~30-60s)...")
+
+    query_script = '''import PhysProof
+import Mathlib.Util.AssertNoSorry
+
+open Lean in
+#eval show Lean.CoreM Unit from do
+  let env ← getEnv
+  let poisonedRef ← IO.mkRef (#[] : Array Name)
+  env.constants.map₁.forM fun name _info => do
+    unless name.getRoot == `PhysProof do return
+    if name.isInternal then return
+    let axioms ← Lean.collectAxioms name
+    if axioms.contains ``sorryAx then
+      poisonedRef.modify (·.push name)
+  let poisoned ← poisonedRef.get
+  IO.println "KERNEL_SORRY_START"
+  for n in poisoned do
+    IO.println s!"{n}"
+  IO.println "KERNEL_SORRY_END"
+'''
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".lean", delete=False, dir="/tmp"
+        ) as f:
+            f.write(query_script)
+            tmp_path = f.name
+
+        result = subprocess.run(
+            ["lake", "env", "lean", tmp_path],
+            cwd=PROJECT_DIR,
+            capture_output=True,
+            text=True,
+            timeout=600,
+        )
+
+        if (result.returncode != 0
+                or "KERNEL_SORRY_START" not in result.stdout):
+            if not quiet:
+                print("  WARNING: kernel sorry query failed "
+                      "(stale build / missing .olean?); "
+                      "falling back to contagion-only", file=sys.stderr)
+                err = (result.stderr or "").strip()
+                if err:
+                    print(f"  stderr: {err[:400]}", file=sys.stderr)
+            return set()
+
+        full_names = []
+        in_block = False
+        for line in result.stdout.split("\n"):
+            line = line.rstrip()
+            if "KERNEL_SORRY_START" in line:
+                in_block = True
+                continue
+            if "KERNEL_SORRY_END" in line:
+                in_block = False
+                continue
+            if in_block and line.strip():
+                full_names.append(line.strip())
+
+        cache_data = {
+            "generated": __import__("datetime").datetime.now().isoformat(),
+            "lean_max_mtime": current_mtime,
+            "poisoned_full": sorted(full_names),
+        }
+        with open(KERNEL_SORRY_DB, "w") as f:
+            json.dump(cache_data, f, indent=2)
+
+        if not quiet:
+            print(f"  Kernel sorry set: {len(full_names)} decls poisoned")
+
+        return set(full_names)
+
+    except (FileNotFoundError, subprocess.TimeoutExpired) as e:
+        if not quiet:
+            print(f"  WARNING: kernel query failed ({e}); "
+                  "falling back to contagion-only", file=sys.stderr)
+        return set()
+    finally:
+        if tmp_path:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+
+def load_skip_set(force_kernel_refresh=False, disable_kernel=False, quiet=False):
+    """Return `(contagion_skip_set, kernel_full_set)` for guard decisions.
+
+    - `contagion_skip_set`: short-name set from `.contagion-db` (grep-based);
+      used for backward-compatible short-name matching in `resolve_decl_name`.
+    - `kernel_full_set`: fully-qualified names from `Lean.collectAxioms`
+      (authoritative); callers must build a candidate's full qualified name
+      before testing membership, so short-name collisions can't cause false
+      skips. The kernel set catches type-level poisoning that contagion
+      misses (e.g. via `Classical.choose` of a sorry'd existential).
+    """
+    contagion = load_contagion_skip_set()
+    kernel = load_kernel_sorry_set(
+        force=force_kernel_refresh, disable=disable_kernel, quiet=quiet
+    )
+    return contagion, kernel
+
+
+def build_full_name(primary_ns, ns_stack, decl_name):
+    """Build the fully-qualified Lean name for a decl given its enclosing scope.
+
+    `ns_stack` is a list of `(kind, name)` scope entries from `parse_scope_stack`.
+    Only `kind == "namespace"` entries contribute to the dotted path — sections
+    don't nest in the kernel name.
+
+    Returns a string like
+    `PhysProof.Physics.CondensedMatter.TightBinding.TightBindingHamiltonian.isSelfAdjoint`,
+    suitable for membership testing against `kernel_full_set`.
+    """
+    ns_parts = [name for kind, name in ns_stack if kind == "namespace" and name]
+    # If the primary namespace isn't already the first entry of the scope stack,
+    # prepend it (this handles files whose outermost namespace was detected
+    # before we entered any block).
+    if primary_ns and (not ns_parts or ns_parts[0] != primary_ns):
+        ns_parts = [primary_ns] + ns_parts
+    parts = ns_parts[:]
+    if decl_name:
+        parts.append(decl_name)
+    return ".".join(parts)
+
 
 def load_contagion_skip_set():
     """Build skip set from .contagion-db automatically.
@@ -181,11 +426,19 @@ def parse_scope_stack(lines, up_to_line):
     return stack
 
 
-def resolve_decl_name(filepath, decl_name, line_hint, primary_ns, skip_set):
+def resolve_decl_name(filepath, decl_name, line_hint, primary_ns,
+                      skip_set, kernel_full_set=None):
     """Resolve a declaration name to the form that assert_no_sorry needs.
 
     Returns the name as it should appear inside a `namespace {primary_ns}` block,
     or None if the declaration can't be found or is in the skip set.
+
+    Skip checks (in order):
+      1. `decl_name` or its last component in `skip_set` (contagion short-name
+         match — backward compatible).
+      2. The full qualified name (constructed from file scope) in
+         `kernel_full_set` — catches type-level poisoning via collectAxioms
+         without the short-name ambiguity.
     """
     if decl_name in skip_set:
         return None
@@ -222,6 +475,13 @@ def resolve_decl_name(filepath, decl_name, line_hint, primary_ns, skip_set):
 
     # Determine namespace context using proper scope parsing
     stack = parse_scope_stack(lines, found_line)
+
+    # Kernel full-name check (authoritative via collectAxioms)
+    if kernel_full_set:
+        full_qualified = build_full_name(primary_ns, stack, found_name)
+        if full_qualified in kernel_full_set:
+            return None
+
     # Build namespace path from only namespace entries (not sections)
     ns_parts = [name for kind, name in stack if kind == "namespace" and name]
     full_ns = ".".join(ns_parts)
@@ -291,7 +551,8 @@ def needs_import(filepath):
         return True
 
 
-def insert_guards(filepath, entries, skip_set, dry_run=False):
+def insert_guards(filepath, entries, skip_set, kernel_full_set=None,
+                  dry_run=False):
     """Insert assert_no_sorry lines for missing guards. Idempotent.
 
     entries is a list of (decl_name, line_hint) tuples.
@@ -306,7 +567,8 @@ def insert_guards(filepath, entries, skip_set, dry_run=False):
     for decl_name, line_hint in entries:
         if decl_name in all_known:
             continue
-        name = resolve_decl_name(filepath, decl_name, line_hint, primary_ns, skip_set)
+        name = resolve_decl_name(filepath, decl_name, line_hint, primary_ns,
+                                 skip_set, kernel_full_set)
         if name is None:
             skipped.append(decl_name)
             continue
@@ -391,16 +653,23 @@ def insert_guards(filepath, entries, skip_set, dry_run=False):
 # Prune: remove guards for sorrys that reverted to open
 # ============================================================
 
-def prune_guards(dry_run=False):
+def prune_guards(dry_run=False, disable_kernel=False,
+                 force_kernel_refresh=False):
     """Remove guards for declarations no longer marked done in sorry-db.
 
-    Also removes guards for declarations that are now in the contagion
-    skip set (newly discovered transitive sorry dependency).
+    Also removes guards for declarations now in the skip set (contagion
+    or kernel-collectAxioms detection). The kernel check is authoritative:
+    if a guard's full qualified name appears in the kernel's collectAxioms
+    poisoned set, the guard is commented out regardless of what contagion
+    thinks.
 
     Returns (files_modified, guards_removed, guards_uncommented).
     """
     done_names = get_done_decl_names()
-    skip_set = load_contagion_skip_set()
+    skip_set, kernel_full_set = load_skip_set(
+        force_kernel_refresh=force_kernel_refresh,
+        disable_kernel=disable_kernel,
+    )
 
     files_modified = 0
     total_removed = 0
@@ -414,6 +683,7 @@ def prune_guards(dry_run=False):
         except OSError:
             continue
 
+        primary_ns = detect_primary_namespace(lean_file) if kernel_full_set else None
         new_lines = []
         changed = False
         removed_in_file = []
@@ -423,7 +693,15 @@ def prune_guards(dry_run=False):
         in_guard_section = False
         guard_section_empty = True
 
-        for line in lines:
+        def _is_kernel_poisoned(gname, line_idx):
+            """Build qualified name for guard and test against kernel_full_set."""
+            if not kernel_full_set:
+                return False
+            stack = parse_scope_stack(lines, line_idx)
+            full = build_full_name(primary_ns, stack, gname)
+            return full in kernel_full_set
+
+        for idx, line in enumerate(lines):
             stripped = line.strip()
 
             if GUARD_SUBHEADER in stripped:
@@ -437,13 +715,15 @@ def prune_guards(dry_run=False):
             if m:
                 guard_name = m.group(1)
                 last_comp = guard_name.rsplit(".", 1)[-1] if "." in guard_name else guard_name
+                in_skip = (last_comp in skip_set or guard_name in skip_set
+                           or _is_kernel_poisoned(guard_name, idx))
 
                 if last_comp not in done_names and guard_name not in done_names:
                     # Declaration reverted — remove the guard entirely
                     removed_in_file.append(guard_name)
                     changed = True
                     continue
-                elif last_comp in skip_set or guard_name in skip_set:
+                elif in_skip:
                     # Transitively poisoned — comment it out
                     new_lines.append(
                         f"-- {stripped}  -- skip: transitive sorry (auto)\n")
@@ -462,7 +742,8 @@ def prune_guards(dry_run=False):
                 guard_name = cm.group(1)
                 last_comp = guard_name.rsplit(".", 1)[-1] if "." in guard_name else guard_name
                 in_done = last_comp in done_names or guard_name in done_names
-                in_skip = last_comp in skip_set or guard_name in skip_set
+                in_skip = (last_comp in skip_set or guard_name in skip_set
+                           or _is_kernel_poisoned(guard_name, idx))
 
                 if in_done and not in_skip:
                     # Upstream sorry resolved — re-activate the guard
@@ -512,8 +793,13 @@ def prune_guards(dry_run=False):
 # Cleanup: comment out guards for currently-poisoned declarations
 # ============================================================
 
-def cleanup_poisoned_guards(skip_set, dry_run=False):
-    """Comment out existing guards for declarations in the skip set.
+def cleanup_poisoned_guards(skip_set, kernel_full_set=None, dry_run=False):
+    """Comment out existing guards for declarations in the skip set or kernel full set.
+
+    Checks each active guard against:
+      1. `skip_set` (contagion short-name match — backward compatible)
+      2. `kernel_full_set` (authoritative collectAxioms match via qualified
+         name built from the guard's enclosing namespace scope)
 
     Returns count of guards commented out.
     """
@@ -526,6 +812,7 @@ def cleanup_poisoned_guards(skip_set, dry_run=False):
         except OSError:
             continue
 
+        primary_ns = detect_primary_namespace(lean_file) if kernel_full_set else None
         count = 0
         changed = False
         for i, line in enumerate(lines):
@@ -536,7 +823,14 @@ def cleanup_poisoned_guards(skip_set, dry_run=False):
             if m:
                 guard_name = m.group(1)
                 last_component = guard_name.rsplit(".", 1)[-1] if "." in guard_name else guard_name
-                if guard_name in skip_set or last_component in skip_set:
+                is_poisoned = (guard_name in skip_set
+                               or last_component in skip_set)
+                if not is_poisoned and kernel_full_set:
+                    stack = parse_scope_stack(lines, i)
+                    full_name = build_full_name(primary_ns, stack, guard_name)
+                    if full_name in kernel_full_set:
+                        is_poisoned = True
+                if is_poisoned:
                     lines[i] = f"-- {stripped}  -- skip: transitive sorry (auto)\n"
                     count += 1
                     changed = True
@@ -557,36 +851,63 @@ def cleanup_poisoned_guards(skip_set, dry_run=False):
 # Audit: cross-reference guards, sorry-db, contagion-db
 # ============================================================
 
-def audit():
+def audit(disable_kernel=False, force_kernel_refresh=False):
     """Cross-reference all data sources and report anomalies."""
-    skip_set = load_contagion_skip_set()
+    skip_set, kernel_full_set = load_skip_set(
+        force_kernel_refresh=force_kernel_refresh,
+        disable_kernel=disable_kernel,
+    )
     done_names = get_done_decl_names()
     open_names = get_open_decl_names()
 
-    # Collect all active guards across all files
-    all_active_guards = {}  # name -> filepath
-    all_commented_guards = {}  # name -> filepath
+    # Collect all active and commented guards across all files, recording
+    # (filepath, line_idx, qualified_full_name) so we can check against
+    # kernel_full_set with precise scope-aware matching.
+    all_active_guards = {}  # name -> (rel_path, full_qualified_name)
+    all_commented_guards = {}  # name -> (rel_path, full_qualified_name)
     for lean_file in globmod.glob(os.path.join(PROJECT_DIR, "PhysProof/**/*.lean"),
                                   recursive=True):
         rel = os.path.relpath(lean_file, PROJECT_DIR)
         try:
             with open(lean_file) as f:
-                for line in f:
-                    stripped = line.strip()
-                    m = GUARD_PATTERN.match(stripped)
-                    if m:
-                        all_active_guards[m.group(1)] = rel
-                    m = COMMENTED_GUARD_PATTERN.match(stripped)
-                    if m:
-                        all_commented_guards[m.group(1)] = rel
-
+                lines_list = f.readlines()
         except OSError:
-            pass
+            continue
+
+        primary_ns = detect_primary_namespace(lean_file) if kernel_full_set else None
+
+        for idx, line in enumerate(lines_list):
+            stripped = line.strip()
+            m = GUARD_PATTERN.match(stripped)
+            if m:
+                name = m.group(1)
+                full_q = None
+                if kernel_full_set:
+                    stack = parse_scope_stack(lines_list, idx)
+                    full_q = build_full_name(primary_ns, stack, name)
+                all_active_guards[name] = (rel, full_q)
+                continue
+            m = COMMENTED_GUARD_PATTERN.match(stripped)
+            if m:
+                name = m.group(1)
+                full_q = None
+                if kernel_full_set:
+                    stack = parse_scope_stack(lines_list, idx)
+                    full_q = build_full_name(primary_ns, stack, name)
+                all_commented_guards[name] = (rel, full_q)
 
     issues = []
 
+    def _poisoned(name, last_comp, full_q):
+        """True if guard is in contagion skip set or kernel full set."""
+        if last_comp in skip_set or name in skip_set:
+            return True
+        if kernel_full_set and full_q and full_q in kernel_full_set:
+            return True
+        return False
+
     # 1. Active guards for non-done declarations (will fail build)
-    for name, filepath in sorted(all_active_guards.items()):
+    for name, (filepath, _fq) in sorted(all_active_guards.items()):
         last_comp = name.rsplit(".", 1)[-1] if "." in name else name
         if last_comp not in done_names and name not in done_names:
             if last_comp in open_names or name in open_names:
@@ -595,18 +916,18 @@ def audit():
                 issues.append(("WARNING", f"Guard for unknown decl: {name} in {filepath}"))
 
     # 2. Active guards for poisoned declarations (will fail build)
-    for name, filepath in sorted(all_active_guards.items()):
+    for name, (filepath, full_q) in sorted(all_active_guards.items()):
         last_comp = name.rsplit(".", 1)[-1] if "." in name else name
-        if last_comp in skip_set or name in skip_set:
+        if _poisoned(name, last_comp, full_q):
             issues.append(("CRITICAL",
                            f"Active guard for poisoned decl: {name} in {filepath} "
                            f"(should be commented out)"))
 
     # 3. Commented guards that could be reactivated (upstream resolved)
-    for name, filepath in sorted(all_commented_guards.items()):
+    for name, (filepath, full_q) in sorted(all_commented_guards.items()):
         last_comp = name.rsplit(".", 1)[-1] if "." in name else name
         in_done = last_comp in done_names or name in done_names
-        in_skip = last_comp in skip_set or name in skip_set
+        in_skip = _poisoned(name, last_comp, full_q)
         if in_done and not in_skip:
             issues.append(("INFO",
                            f"Reactivatable guard: {name} in {filepath} "
@@ -630,7 +951,7 @@ def audit():
                          last_comp in all_commented_guards)
             if not has_guard:
                 name = resolve_decl_name(abs_path, decl_name, line_hint,
-                                         primary_ns, skip_set)
+                                         primary_ns, skip_set, kernel_full_set)
                 if name and name not in all_active_guards:
                     issues.append(("MISSING", f"No guard for done theorem: {decl_name} "
                                               f"in {rel_path}"))
@@ -673,7 +994,7 @@ def audit():
 # Check mode
 # ============================================================
 
-def check_coverage(skip_set):
+def check_coverage(skip_set, kernel_full_set=None):
     """Report done entries without guards. Returns (total_done, guarded, missing, skipped)."""
     by_file = get_done_entries()
     total = 0
@@ -690,7 +1011,7 @@ def check_coverage(skip_set):
                 guarded += 1
             else:
                 name = resolve_decl_name(abs_path, decl_name, line_hint,
-                                         primary_ns, skip_set)
+                                         primary_ns, skip_set, kernel_full_set)
                 if name is None:
                     skipped_count += 1
                 elif name in existing:
@@ -725,26 +1046,50 @@ def main():
         "--audit", action="store_true",
         help="Cross-reference guards/contagion/sorry-db for anomalies",
     )
+    parser.add_argument(
+        "--refresh-kernel", action="store_true",
+        help="Force re-run of the Lean kernel collectAxioms query "
+             "(ignore .kernel-sorry-db cache)",
+    )
+    parser.add_argument(
+        "--no-kernel", action="store_true",
+        help="Skip the Lean kernel collectAxioms query (contagion only). "
+             "Use when the build is stale and you need a quick pass.",
+    )
     args = parser.parse_args()
 
-    # Load skip set from contagion-db (replaces manual TRANSITIVE_SORRY_SKIP)
-    skip_set = load_contagion_skip_set()
-    if skip_set:
-        print(f"  Contagion skip set: {len(skip_set)} poisoned declarations")
+    # Load skip sets: contagion short-name set (backward-compat) + kernel
+    # full-name set (authoritative via collectAxioms).
+    skip_set, kernel_full_set = load_skip_set(
+        force_kernel_refresh=args.refresh_kernel,
+        disable_kernel=args.no_kernel,
+    )
+    if skip_set or kernel_full_set:
+        print(f"  Skip sets: contagion={len(skip_set)} shorts, "
+              f"kernel={len(kernel_full_set)} full names")
 
     if args.audit:
-        critical = audit()
+        critical = audit(
+            disable_kernel=args.no_kernel,
+            force_kernel_refresh=args.refresh_kernel,
+        )
         sys.exit(1 if critical > 0 else 0)
 
     if args.prune:
-        files_mod, removed, toggled = prune_guards(dry_run=args.dry_run)
+        files_mod, removed, toggled = prune_guards(
+            dry_run=args.dry_run,
+            disable_kernel=args.no_kernel,
+            force_kernel_refresh=args.refresh_kernel,
+        )
         verb = "Would modify" if args.dry_run else "Modified"
         print(f"\n{verb} {files_mod} files: "
               f"{removed} guards removed, {toggled} toggled")
         sys.exit(0)
 
     if args.check:
-        total, guarded, missing, skipped = check_coverage(skip_set)
+        total, guarded, missing, skipped = check_coverage(
+            skip_set, kernel_full_set
+        )
         guardable = total - skipped
         print(f"Guard coverage: {guarded}/{guardable} guardable declarations guarded "
               f"({skipped} skipped: poisoned or unresolvable)")
@@ -762,7 +1107,9 @@ def main():
     # Default mode: cleanup poisoned guards, then insert new ones
 
     # Step 1: Comment out guards for currently-poisoned declarations
-    cleanup_count = cleanup_poisoned_guards(skip_set, dry_run=args.dry_run)
+    cleanup_count = cleanup_poisoned_guards(
+        skip_set, kernel_full_set, dry_run=args.dry_run
+    )
     if cleanup_count:
         print(f"  Commented {cleanup_count} poisoned guards")
 
@@ -777,8 +1124,11 @@ def main():
         if not os.path.isfile(abs_path):
             print(f"  SKIP {rel_path} (file not found)", file=sys.stderr)
             continue
-        n, new_names, skipped = insert_guards(abs_path, entries, skip_set,
-                                              dry_run=args.dry_run)
+        n, new_names, skipped = insert_guards(
+            abs_path, entries, skip_set,
+            kernel_full_set=kernel_full_set,
+            dry_run=args.dry_run,
+        )
         if n > 0:
             files_modified += 1
             total_inserted += n
