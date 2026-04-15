@@ -1,15 +1,15 @@
 {
-  "generated": "2026-04-14T14:55:28.480765",
+  "generated": "2026-04-14T17:27:48.166181",
   "stats": {
-    "total_findings": 27,
+    "total_findings": 28,
     "critical": 0,
     "high": 0,
     "medium": 4,
     "weak": 0,
     "low": 0,
     "files_audited": 171,
-    "files_with_findings": 14,
-    "files_clean": 157,
+    "files_with_findings": 15,
+    "files_clean": 156,
     "integrity_avg": 92
   },
   "findings": [
@@ -123,6 +123,12 @@
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "line": 1229,
       "declaration": "freeScalarField_twoPoint"
+    },
+    {
+      "session": "197",
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "line": 381,
+      "declaration": "coulombPotential"
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
