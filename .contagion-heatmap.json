@@ -166,18 +166,6 @@
       "poisons": []
     },
     {
-      "id": "SpacelikeSeparated",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "heat": 0.375,
-      "score": 25,
-      "is_frontier": true,
-      "cascade": 1,
-      "poisoned_by": [],
-      "poisons": [
-        "LocCovQFTTheory"
-      ]
-    },
-    {
       "id": "IsCauchyMorphism",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "heat": 0.375,
@@ -647,16 +635,6 @@
       "poisons": []
     },
     {
-      "id": "RatHermitian.gapDetector_agrees",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "heat": 0.225,
-      "score": -5,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "universal_approximation_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "heat": 0.225,
@@ -843,7 +821,17 @@
         "spectralPVM"
       ],
       "poisons": []
+    },
+    {
+      "id": "RatHermitian.gapDetector_agrees",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "heat": 0.0,
+      "score": -55,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
     }
   ],
-  "generated": "2026-04-14T23:18:00.985405"
+  "generated": "2026-04-14T23:29:35.803703"
 }

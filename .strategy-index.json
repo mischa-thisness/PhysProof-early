@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T23:18:00.708174",
+  "generated": "2026-04-14T23:29:35.522836",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9471,6 +9471,45 @@
       "session": 202,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Pre-flight `setup-worktree.sh` + `git merge main` actually",
+      "session": 203,
+      "heading": "What worked",
+      "sorry_refs": [
+        "setup-worktree.sh",
+        "git merge main"
+      ]
+    },
+    {
+      "description": "**Pivoting to untouched files paid off.** Agent L closed",
+      "session": 203,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Agent M's discipline.** No edit, no commit, no false-proof risk.",
+      "session": 203,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"Placeholder\" definitions are statement-bug gravity wells.** A",
+      "session": 203,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Range disjointness as a \"good underapproximation\".** When a",
+      "session": 203,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Agent M's \"no edit\" decision is a discipline pattern worth naming.**",
+      "session": 203,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -11377,6 +11416,16 @@
       "type": "discovery",
       "context": "worktree_packages_symlink",
       "description": "Agent J fixed the worktree symlink trick: at the package level it works as 'rm -rf /.lake/packages && ln -s /.lake/packages /.lake/packages' rather than per-subpackage. After that, full incremental build = 1.1 sec. Worth patching setup-worktree.sh."
+    },
+    {
+      "type": "strategy",
+      "context": "S203",
+      "description": "Iteration 4: pivot to UNTOUCHED files. RatHermitian.gapDetector_agrees (FiniteDimSpectral.lean, computable linear algebra), def SpacelikeSeparated (LCQFT.lean, definition fill-in), OS_massGap_implies_Wightman_massGap (Reconstruction.lean, decay rate via e^(-tH))."
+    },
+    {
+      "type": "pattern",
+      "context": "false_statements_found",
+      "description": "Tonight has uncovered TWO false statements: ib_resolvent_left_inverse inner sorry (session 117 refactor invalidated identity), and gapDetector_agrees (toFiniteSpectrum is a placeholder mismatched with the eigenvalue hypothesis). Both went undetected for 80+ sessions. Pattern: when a definition has a"
     }
   ],
   "effectiveness": [
@@ -14872,10 +14921,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1290,
+    "journal_insights": 1296,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 16,
+    "activity_events": 18,
     "effectiveness_scored": 232
   },
   "by_module": {

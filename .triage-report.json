@@ -1,13 +1,32 @@
 {
-  "generated": "2026-04-14T23:18:00.771261",
-  "total_triaged": 81,
+  "generated": "2026-04-14T23:29:35.587585",
+  "total_triaged": 80,
   "verdicts": {
+    "LIKELY_FALSE": 1,
     "POISONED": 5,
     "SUSPICIOUS": 12,
-    "UNKNOWN": 53,
+    "UNKNOWN": 51,
     "LIKELY_TRUE": 11
   },
   "results": [
+    {
+      "name": "RatHermitian.gapDetector_agrees",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 710,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Has documented counterexample in comments"
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
     {
       "name": "bounded_spectral_theorem",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -478,21 +497,9 @@
       "blocks_count": 2
     },
     {
-      "name": "SpacelikeSeparated",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 191,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
       "name": "IsCauchyMorphism",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 201,
+      "line": 222,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -847,18 +854,6 @@
       "name": "RatHermitian.computableEigenvalues_agree",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "line": 589,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "RatHermitian.gapDetector_agrees",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 670,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,

@@ -3495,3 +3495,359 @@
 [23:18:01] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-601), 0 ready
 [23:18:01] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [23:18:01] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[23:19:02] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[23:19:02] session_end | 202 | Iteration 3. Three more parallel agents on three different files: top-ranked. 0 open, 0 done
+[23:19:02] context |  | 840376/6000000
+[23:19:03] limits |  | 5h:47/100/6056,7d:18/100/556856
+[23:19:04] vitals |  | {
+  "active_agents": 5,
+  "total_agents": 10,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 955,
+  "tokens_per_proof": 242829,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 112,
+  "ts": "2026-04-14T23:19:04"
+}
+[23:19:14] context |  | 840376/6000000
+[23:19:15] limits |  | 5h:47/100/6045,7d:18/100/556845
+[23:19:15] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 10,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 966,
+  "tokens_per_proof": 242829,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 112,
+  "ts": "2026-04-14T23:19:15"
+}
+[23:20:04] pipeline_step | complete | session 202 complete: +-601 proofs, 0 done, 124s
+[23:20:05] context |  | 760854/5000000
+[23:20:07] limits |  | 5h:47/100/5992,7d:18/100/556793
+[23:20:07] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 10,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 1018,
+  "tokens_per_proof": 242829,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 113,
+  "ts": "2026-04-14T23:20:07"
+}
+[23:20:35] context |  | 760854/5000000
+[23:20:36] limits |  | 5h:47/100/5963,7d:18/100/556764
+[23:20:36] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 10,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 1048,
+  "tokens_per_proof": 242829,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 114,
+  "ts": "2026-04-14T23:20:36"
+}
+[23:21:04] pipeline_step | build | session 203: building project
+[23:21:27] pipeline_step | build | session 203: build clean
+[23:21:28] pipeline_step | integrity | session 203: warm start — integrity skipped
+[23:21:29] pipeline_step | integrity | session 203: all checks complete (0 failures)
+[23:21:29] pipeline_step | briefing | session 203: briefing written (94KB)
+[23:21:31] context |  | 0/1000000
+[23:21:31] context |  | 760854/5000000
+[23:21:33] limits |  | 5h:47/100/5906,7d:18/100/556707
+[23:21:33] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 10,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 5,
+  "tokens_per_proof": 242829,
+  "proof_velocity_h": 1.0,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 115,
+  "ts": "2026-04-14T23:21:33"
+}
+[23:21:34] build | 203 | session start: build clean (1 lines, 0
+0 sorry)
+[23:21:34] insight | session_203 | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="70" fill="#1a1a2e" rx="4"/>
+<text x="10" y="14" fill="#8be9fd" font-size="8" font-family="monospace">SESSION 203</text>
+<text x="130" y="14" fill="#50fa7b" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+<text x="10" y="30" fill="#bd93f9" font-size="7" font-family="monospace">open: 81 | done: 601 | ready: 81 | stuck: 0</text>
+<rect x="10" y="38" width="500" height="8" fill="#2a2a3e" rx="2"/>
+<rect x="10" y="38" width="435" height="8" fill="#50fa7b" rx="2" opacity="0.8"/>
+<text x="520" y="45" fill="#6272a4" font-size="7" font-family="monospace">87% complete</text>
+<text x="700" y="14" fill="#6272a4" font-size="7" font-family="monospace">compliance: 79/100</text>
+<text x="10" y="62" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.6">2026-04-14 23:21</text>
+</svg>
+[23:21:36] context |  | 760967/5000000
+[23:21:37] limits |  | 5h:47/100/5902,7d:18/100/556703
+[23:21:38] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 10,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 10,
+  "tokens_per_proof": 242905,
+  "proof_velocity_h": 1.0,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 115,
+  "ts": "2026-04-14T23:21:38"
+}
+[23:22:29] strategy | S203 | Iteration 4: pivot to UNTOUCHED files. RatHermitian.gapDetector_agrees (FiniteDimSpectral.lean, computable linear algebra), def SpacelikeSeparated (LCQFT.lean, definition fill-in), OS_massGap_implies_Wightman_massGap (Reconstruction.lean, decay rate via e^(-tH)).
+[23:22:55] context |  | 789553/6000000
+[23:22:57] limits |  | 5h:47/100/5822,7d:19/100/556623
+[23:22:58] vitals |  | {
+  "active_agents": 5,
+  "total_agents": 11,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 90,
+  "tokens_per_proof": 246121,
+  "proof_velocity_h": 1.0,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 116,
+  "ts": "2026-04-14T23:22:58"
+}
+[23:24:15] context |  | 934597/8000000
+[23:24:17] limits |  | 5h:48/100/5742,7d:19/100/556543
+[23:24:18] vitals |  | {
+  "active_agents": 7,
+  "total_agents": 13,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 170,
+  "tokens_per_proof": 256010,
+  "proof_velocity_h": 1.0,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 117,
+  "ts": "2026-04-14T23:24:18"
+}
+[23:25:35] context |  | 965594/8000000
+[23:25:37] limits |  | 5h:48/100/5663,7d:19/100/556464
+[23:25:37] vitals |  | {
+  "active_agents": 7,
+  "total_agents": 13,
+  "session_proofs": 2,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 249,
+  "tokens_per_proof": 261670,
+  "proof_velocity_h": 1.0,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 119,
+  "ts": "2026-04-14T23:25:37"
+}
+[23:26:08] proved | SpacelikeSeparated | FIRST CLOSED SORRY OF THE OVERNIGHT LOOP. Agent L filled the def with a non-vacuous Prop: Disjoint (Set.range f1.map) (Set.range f2.map). Range disjointness is a strict necessary condition for spacelike separation; full Lorentzian condition needs metric not yet on GlobHypSpacetime. Documented as underapproximation. Removed @[nolint sorryInDef]. Build passes. Commit 85442f56. [rated hard | unblocks: jacobson_derivation, pregeometry_target]
+[23:26:08] insight | SpacelikeSeparated | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="70" fill="#0d1117" rx="4"/>
+<circle cx="40" cy="35" r="6" fill="#50fa7b" opacity="0.9">
+<animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/>
+</circle>
+<text x="65" y="24" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">PROVED</text>
+<text x="65" y="40" fill="#f8f8f2" font-size="8" font-family="monospace">SpacelikeSeparated</text>
+<text x="65" y="55" fill="#bd93f9" font-size="7" font-family="monospace">hard | unblocks 2 sorrys</text>
+<line x1="450" y1="10" x2="450" y2="60" stroke="#6272a4" stroke-width="0.5" opacity="0.3"/>
+<text x="470" y="40" fill="#8be9fd" font-size="7" font-family="monospace" opacity="0.7">cascade ripple</text>
+</svg>
+[23:26:08] stuck | OS_massGap_implies_Wightman_massGap | Agent M: triple-gated architectural blocker. (1) OSHamiltonian OK (axiomatized session 197), (2) OS_timeSemigroup_c0 still sorry (very-hard, needs ℂ-Hilbert C0 semigroup), (3) OS_reconstruction still sorry (the ONLY source of any WightmanTheory witness in the codebase). The decay-rate strategy is mathematically buildable but routes through the sorry chain. No edit, no false proof risk. Attempt logged.
+[23:26:55] context |  | 812762/7000000
+[23:26:56] limits |  | 5h:49/100/5583,7d:19/100/556383
+[23:26:57] vitals |  | {
+  "active_agents": 6,
+  "total_agents": 13,
+  "session_proofs": 3,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 329,
+  "tokens_per_proof": 177391,
+  "proof_velocity_h": 1.5,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 120,
+  "ts": "2026-04-14T23:26:57"
+}
+[23:27:20] insight | gapDetector_agrees | SECOND FALSE STATEMENT discovered tonight. Agent K found that gapDetector_agrees is provably false: Pauli X matrix at n=2, Δ=1, scale=3 satisfies the hypothesis (eigenvalue gap ≥ 1) but the conclusion fails because toFiniteSpectrum is a documented placeholder using diagonal entries (which are 0 for Pauli X) instead of actual eigenvalues. NOT in the Sylvester-blocked bucket — fix is feasible (~100 lines: redesign toFiniteSpectrum to use eigApprox). Commit 824fb768.
+[23:27:20] pattern | false_statements_found | Tonight has uncovered TWO false statements: ib_resolvent_left_inverse inner sorry (session 117 refactor invalidated identity), and gapDetector_agrees (toFiniteSpectrum is a placeholder mismatched with the eigenvalue hypothesis). Both went undetected for 80+ sessions. Pattern: when a definition has a 'placeholder' or 'crude estimate' tag, the statements about it can become false the moment the rest of the system catches up.
+[23:28:15] context |  | 816843/7000000
+[23:28:17] limits |  | 5h:50/100/5503,7d:19/100/556303
+[23:28:17] vitals |  | {
+  "active_agents": 6,
+  "total_agents": 13,
+  "session_proofs": 3,
+  "sorrys_open": 81,
+  "sorrys_done": 601,
+  "build_status": "clean",
+  "build_age_s": 409,
+  "tokens_per_proof": 178314,
+  "proof_velocity_h": 1.5,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    90,
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 121,
+  "ts": "2026-04-14T23:28:17"
+}
+[23:29:33] pipeline_step | journal | Session 203 real journal: iteration 4 retrospective. First sorry closed tonight (SpacelikeSeparated, 81 -> 80 open), second false statement found (gapDetector_agrees), agent M correctly avoided false-proof temptation on triple-gated target.
+[23:29:34] pipeline_step | session_end | end pipeline starting
+[23:29:35] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[23:29:35] context |  | 823655/7000000
+[23:29:35] calibration | SpacelikeSeparated | [auto] Rated hard but proved with no recorded failed attempts -- may be easier than rated
+[23:29:36] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-601), 0 ready
+[23:29:36] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[23:29:36] limits |  | 5h:50/100/5423,7d:19/100/556223
+[23:29:37] vitals |  | {
+  "active_agents": 6,
+  "total_agents": 13,
+  "session_proofs": 3,
+  "sorrys_open": 80,
+  "sorrys_done": 602,
+  "build_status": "clean",
+  "build_age_s": 489,
+  "tokens_per_proof": 182404,
+  "proof_velocity_h": 1.5,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a8b991f1e247",
+  "compressions": 0,
+  "contagion_count": 19,
+  "sorry_trajectory": [
+    86,
+    83,
+    81,
+    150
+  ],
+  "session_elapsed_min": 123,
+  "ts": "2026-04-14T23:29:37"
+}
+[23:29:37] pipeline_step | phase_d | end: committing and pushing to Forgejo
