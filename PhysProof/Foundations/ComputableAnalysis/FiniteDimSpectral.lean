@@ -667,24 +667,60 @@ def RatHermitian.toFiniteSpectrum {n : ℕ} (H : RatHermitian n) (scale : ℕ) :
     scaling by `scale`, the discrete gap is >= Δ * scale > 2,
     so `hasGap` returns true. Rounding error <= 1 per eigenvalue,
     so the discrete gap >= Δ * scale - 2 > 0. -/
+-- @audit false-statement
+-- Session 203: This theorem is FALSE as written.
+--
+-- COUNTEREXAMPLE (n=2, Pauli X matrix):
+--   H.entries = !!![[0, 1], [1, 0]] (symmetric, hermitian)
+--   Eigenvalues of toRealMatrix: {-1, +1}, so spectralGap = 2.
+--   Pick Δ = 1, scale = 3. All hypotheses satisfied:
+--     hΔ : 0 < 1                  ✓
+--     hscale : 2/1 = 2 < 3        ✓
+--     hgap : computableSpectralGap.toReal ≈ 2 ≥ 1  ✓
+--   But toFiniteSpectrum 3 = [⌊0·3⌋.toNat, ⌊0·3⌋.toNat] = [0, 0]
+--   because toFiniteSpectrum is defined as
+--     (List.finRange n).map (fun i => ((H.entries i i * scale).floor).toNat)
+--   i.e. it uses DIAGONAL ENTRIES, not eigenvalues. For Pauli X the
+--   diagonals are both 0, so hasGap [0,0] returns false
+--   (no positive levels after filtering zeros).
+--
+-- ROOT CAUSE: toFiniteSpectrum is a placeholder ("This is a placeholder
+-- that uses the diagonal as a crude spectrum estimate" — see def above).
+-- The hypothesis talks about ComputableReal eigenvalues but the conclusion
+-- talks about diagonal entries — there is NO relation between them for a
+-- general Hermitian matrix.
+--
+-- FIX REQUIRED (out of scope for a single proof session): redesign
+-- toFiniteSpectrum to actually use H.computableEigenvalues at some
+-- precision index n, extract the rational approximation (eigApprox H hn i n),
+-- multiply by scale, and floor. Then gapDetector_agrees becomes provable
+-- conditional on ComputableReal.error_bound (in-file) + computableSpectralGap
+-- correctness, WITHOUT depending on Sylvester's law of inertia.
+--
+-- INDEPENDENCE FROM SYLVESTER: Unlike its 4 siblings in this file
+-- (bisectLimit_is_eigenvalue, bisectNth_converges_to_ith,
+--  computableEigenvalues_agree, equivOfCardEq opacity), this sorry is
+-- NOT Mathlib-blocked. Once toFiniteSpectrum is redefined to use the
+-- computable approximations, the proof reduces to rational-arithmetic
+-- rounding analysis via ComputableReal.error_bound.
+--
+-- STATUS: statement-level bug, needs toFiniteSpectrum redesign
+-- DIFFICULTY: Hard (the redesign is ~40 lines plus ~60 lines of proof)
+-- BLOCKER: statement-bug (self-inflicted, not Mathlib)
 theorem RatHermitian.gapDetector_agrees {n : ℕ} (H : RatHermitian n)
     (hn : 2 ≤ n) (Δ : ℚ) (hΔ : 0 < Δ) (scale : ℕ)
     (hscale : 2 / Δ < ↑scale)
     (hgap : (H.computableSpectralGap hn).toReal ≥ Δ) :
     hasGap (H.toFiniteSpectrum scale) = true := by
   sorry
-  -- SORRY STATUS: Gap detector agreement with spectral gap
-  -- DIFFICULTY: Hard (requires eigenvalue approximation + rounding analysis)
-  -- STRATEGY: (1) computableSpectralGap.toReal ≥ Δ means λ₂ - λ₁ ≥ Δ.
-  --   (2) toFiniteSpectrum maps eigenvalues to ⌊λ*scale⌋.toNat.
-  --   (3) The floor function satisfies ⌊x⌋ ≥ x - 1, so the discrete
-  --       gap ≥ (λ₂ - λ₁)*scale - 2 ≥ Δ*scale - 2 > 0 by hscale.
-  --   (4) hasGap checks that min positive level > 1, which holds when
-  --       the discrete gap > 0.
-  -- DEPENDS ON: computableEigenvalues (no longer sorry'd definition),
-  --   computableSpectralGap, toFiniteSpectrum
-  -- REFERENCE: Standard rounding error analysis
-  -- ESTIMATED EFFORT: ~60 lines
+  -- SORRY STATUS: Statement is FALSE as written (see @audit above).
+  -- Pauli X counterexample: gap=2 but toFiniteSpectrum=[0,0].
+  -- Requires toFiniteSpectrum redesign to use computable eigenvalues
+  -- instead of diagonal entries placeholder.
+  -- DIFFICULTY: Blocked by statement bug, NOT by Sylvester's law.
+  -- SIBLINGS: bisectLimit_is_eigenvalue, bisectNth_converges_to_ith,
+  --   computableEigenvalues_agree ARE Sylvester-blocked.
+  --   gapDetector_agrees is in a DIFFERENT bucket (statement bug).
 
 /-! ### Truncation error (infinite → finite) -/
 
