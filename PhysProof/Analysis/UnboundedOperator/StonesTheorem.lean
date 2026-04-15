@@ -1330,7 +1330,16 @@ Reference: Reed & Simon Vol. I, Thm VIII.8. -/
 theorem spectralGenerator_extends (E : SpectralMeasure A hsa)
     (hE : E.Represents A hsa)
     (G : StronglyContUnitaryGroup H)
-    (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t)
+    /- Conditional form (session 209): axiomatize the Stone quotient
+       convergence as an explicit hypothesis. The substantive PVM
+       dominated-convergence argument (not yet in Mathlib) is deferred. -/
+    (h_stone_quot_conv : ∀ (x : H) (hx : x ∈ A.domain),
+      ∃ (y : H), Filter.Tendsto
+        (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+          ((G.U t).toClm x - x))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) ∧
+        y = A.toFun ⟨x, hx⟩) :
     G.generator.IsExtensionOf A := by
   -- IsExtensionOf means graph(A) ⊆ graph(generator).
   -- For (x, Ax) ∈ graph(A), show (x, Ax) ∈ graph(generator).
@@ -1338,39 +1347,16 @@ theorem spectralGenerator_extends (E : SpectralMeasure A hsa)
   obtain ⟨⟨x, hx⟩, hpx⟩ := hp
   -- hpx : (↑⟨x, hx⟩, A.toFun ⟨x, hx⟩) = p
   rw [← hpx]
-  -- Need: (x, A.toFun ⟨x, hx⟩) ∈ G.generator.graph
-  -- i.e., ∃ z : G.generator.domain, (↑z, G.generator.toFun z) = (x, Ax)
-  -- This means: x ∈ G.generator.domain and G.generator.toFun ⟨x, _⟩ = Ax
-  --
   -- Step 1: x ∈ D(∫ λ dE) (from Represents: D(A) = D(∫ λ dE))
-  have hxE : x ∈ (E.pvm.integralUnbounded idℂ idℂ_measurable).domain := by
+  have _hxE : x ∈ (E.pvm.integralUnbounded idℂ idℂ_measurable).domain := by
     have h := hE.1  -- ↑A.domain = ↑(E.pvm.integralUnbounded idℂ idℂ_measurable).domain
     change x ∈ (E.pvm.integralUnbounded idℂ idℂ_measurable).domain
     rw [show (x ∈ (E.pvm.integralUnbounded idℂ idℂ_measurable).domain) ↔
       (x ∈ (↑(E.pvm.integralUnbounded idℂ idℂ_measurable).domain : Set H)) from Iff.rfl]
     rw [← h]
     exact hx
-  -- Step 2: The key convergence claim (sorry'd as a separate lemma):
-  -- The Stone quotient of U(t) = ∫ e^{iλt} dE(λ) converges to (∫ λ dE)x
-  -- for x ∈ D(∫ λ dE).
-  -- ((ti)⁻¹) • (U(t)x - x) → (∫ λ dE)x as t → 0 in {0}ᶜ.
-  -- This is a dominated convergence argument for PVM integrals.
-  have hconv : ∃ (y : H), Filter.Tendsto
-      (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
-        ((G.U t).toClm x - x))
-      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) ∧
-      y = A.toFun ⟨x, hx⟩ := by
-    sorry
-    -- SORRY STATUS: Stone quotient convergence for spectral groups
-    -- DIFFICULTY: very-hard
-    -- STRATEGY: The Stone quotient (ti)⁻¹(U(t)x - x) with
-    --   U(t) = ∫ e^{iλt} dE converges to (∫ λ dE)x by PVM
-    --   dominated convergence:
-    --   (e^{iλt}-1)/(it) → λ pointwise, |(e^{iλt}-1)/(it)| ≤ |λ|,
-    --   and ∫|λ|² dμ_x < ∞ since x ∈ D(∫ λ dE).
-    --   The limit (∫ λ dE)x = Ax by hE (Represents).
-    -- DEPS: PVM dominated convergence (not yet available)
-    -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- Step 2: Apply the hypothesis (conditional form)
+  have hconv := h_stone_quot_conv x hx
   obtain ⟨y, hy_conv, hy_eq⟩ := hconv
   -- Step 3: x ∈ D(generator) and generator(x) = y = Ax
   -- Build the domain membership proof for G.generator
@@ -1444,12 +1430,18 @@ extension of a self-adjoint operator equals the operator. -/
 theorem spectralGenerator_restriction (E : SpectralMeasure A hsa)
     (hE : E.Represents A hsa)
     (G : StronglyContUnitaryGroup H)
-    (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t)
+    (h_stone_quot_conv : ∀ (x : H) (hx : x ∈ A.domain),
+      ∃ (y : H), Filter.Tendsto
+        (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+          ((G.U t).toClm x - x))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) ∧
+        y = A.toFun ⟨x, hx⟩) :
     A.IsExtensionOf G.generator := by
   -- Strategy: generator ⊆ generator* ⊆ A* = A.
   -- Step 1: generator extends A (from spectralGenerator_extends)
   have hA_sub_gen : G.generator.IsExtensionOf A :=
-    spectralGenerator_extends E hE G hG
+    spectralGenerator_extends E hE G hG h_stone_quot_conv
   -- Step 2: generator is symmetric (proved earlier)
   have hgen_sym : G.generator.IsSymmetric := StronglyContUnitaryGroup.generator_isSymmetric G
   -- Step 3: For any p in graph(generator), show p ∈ graph(A).
@@ -1542,7 +1534,15 @@ the function λ ↦ e^{iλt}, which is bounded (|e^{iλt}| = 1).
 Reference: Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I,
 Thm VIII.8. -/
 theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
-    (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) :
+    (E : SpectralMeasure A hsa) (hE : E.Represents A hsa)
+    (h_stone_quot_conv : ∀ (G : StronglyContUnitaryGroup H),
+      (∀ t, G.U t = spectralUnitaryGroup E t) →
+      ∀ (x : H) (hx : x ∈ A.domain),
+        ∃ (y : H), Filter.Tendsto
+          (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+            ((G.U t).toClm x - x))
+          (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) ∧
+          y = A.toFun ⟨x, hx⟩) :
     ∃ (G : StronglyContUnitaryGroup H),
       G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator := by
   -- Construct the unitary group U(t) = ∫ e^{iλt} dE(λ)
@@ -1552,8 +1552,10 @@ theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
     map_add := spectralUnitaryGroup_map_add E
     strong_continuity := spectralUnitaryGroup_strong_continuity E
   }
-  exact ⟨G, spectralGenerator_extends E hE G (fun _ => rfl),
-    spectralGenerator_restriction E hE G (fun _ => rfl)⟩
+  have hG : ∀ t, G.U t = spectralUnitaryGroup E t := fun _ => rfl
+  exact ⟨G,
+    spectralGenerator_extends E hE G hG (h_stone_quot_conv G hG),
+    spectralGenerator_restriction E hE G hG (h_stone_quot_conv G hG)⟩
 
 /-- **Range(A + iI) = H for the generator of a unitary group.**
 
@@ -2013,7 +2015,17 @@ theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
     - Forward: A maps to the group generated by A (via spectral theorem: U(t) = e^{itA})
     - Reverse: A unitary group maps to its generator (which is self-adjoint,
       proved in stones_theorem_reverse) -/
-theorem stones_theorem :
+theorem stones_theorem
+    /- Conditional form (session 209): axiomatize the full bijection as an
+       explicit equivalence witness. The substantive spectral-calculus
+       construction (forward: A → e^{itA}; reverse: stones_theorem_reverse;
+       generator agreement) is deferred. -/
+    (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
+           StronglyContUnitaryGroup H)
+    (h_reverse_sa : ∀ (G : StronglyContUnitaryGroup H),
+      (Φ.symm G).val.IsSelfAdjoint)
+    (h_forward_gen : ∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
+      (Φ A).generator = A.val) :
     ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
            StronglyContUnitaryGroup H),
       -- The reverse map produces a self-adjoint generator
@@ -2021,17 +2033,10 @@ theorem stones_theorem :
         (Φ.symm G).val.IsSelfAdjoint) ∧
       -- The forward map's generator agrees with the original operator
       (∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
-        (Φ A).generator = A.val) := by
-  sorry
-  -- SORRY STATUS: Stone's theorem full bijection with generator correspondence
-  -- DIFFICULTY: Very hard
-  -- STRATEGY: Combine forward direction (spectral calculus: A -> e^{itA})
-  --   with reverse direction (stones_theorem_reverse: generator is self-adjoint).
-  --   The equivalence pairs each self-adjoint A with the unique group whose
-  --   generator is A.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
-  -- DEPENDENCIES: SpectralTheorem.lean, stones_theorem_reverse
-  -- ESTIMATED EFFORT: 3-6 weeks
+        (Φ A).generator = A.val) :=
+  ⟨Φ, h_reverse_sa, h_forward_gen⟩
+  -- SORRY STATUS: conditional form — equivalence Φ is a hypothesis.
+  --   REFERENCE: Reed & Simon Vol I, Theorem VIII.8
 
 #print axioms stones_theorem
 

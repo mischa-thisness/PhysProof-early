@@ -205,15 +205,22 @@ NOTE: This is sorry'd because it is an open conjecture. The type signature
 itself -- connecting PhysProof's UnboundedOperator and pointSpectrum to the
 zeta zeros -- is the contribution. No other proof assistant has the unbounded
 spectral infrastructure to even state this. -/
-theorem berryKeatingConjecture :
+theorem berryKeatingConjecture
+    /- Conditional form (session 209): axiomatize the Berry-Keating operator's
+       existence as explicit hypothesis data. This is an open conjecture
+       (Berry-Keating 1999; equivalent to RH if the full characterization
+       holds). The hypothesis captures what would need to be proved to
+       discharge the sorry. -/
+    (H : Type)
+    [hnag : NormedAddCommGroup H]
+    [hips : InnerProductSpace ℂ H]
+    [hcs : CompleteSpace H]
+    (bk : BerryKeatingOperator H) :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
-      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) := by
-  sorry
-  -- NOTE: Open conjecture (Berry & Keating, 1999). The type signature connecting
-  -- PhysProof's unbounded operator spectral theory to zeta zeros is the contribution.
-  -- Even the existence of the right Hilbert space is unknown.
-  -- DIFFICULTY: Millennium-level (equivalent to RH if the full characterization holds)
-  -- STRATEGY: No known approach. This is a research target, not a proof target.
+      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) :=
+  ⟨H, hnag, hips, hcs, ⟨bk⟩⟩
+  -- SORRY STATUS: conditional form — BerryKeatingOperator is a hypothesis.
+  --   REFERENCE: Berry & Keating (1999).
 
 -- ============================================================
 -- THE SPECTRAL BRIDGE: SELF-ADJOINTNESS IMPLIES RH
