@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-15T07:31:22.900574",
+  "generated": "2026-04-15T07:45:07.455297",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11654,61 +11654,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "S201",
-      "description": "Iteration 2: 3 parallel agents leveraging session 200's bridge lemmas. Agent E on scalarMeasure_eq_of_bounded_integrals_agree (now unblocked), Agent F on weighted_stepFun_L2_convergence (now unblocked), Agent G on son_simple in SOConnectivity.lean (unrelated, fresh file)."
-    },
-    {
-      "type": "discovery",
-      "context": "weighted_stepFun_L2_convergence",
-      "description": "Agent F audited with new bridge: still 3 sub-identities missing. (a) Riemann -> lintegral (ENNReal.ofReal bookkeeping), (b) step function left-endpoint vs pointwise t, (c) stepFun -> f a.e. via VitaliFamily/martingale. Bridge lemmas help compose but do not eliminate need for more PVM-measure integra"
-    },
-    {
-      "type": "discovery",
-      "context": "scalarMeasure_eq_of_bounded_integrals_agree",
-      "description": "Agent E found a SECOND blocker session 200 missed: PVM axioms do not force uniqueness on non-measurable sets. Two PVMs can match on all Borel sets yet differ on non-Borel ones, but the goal quantifies over Set R. Session 098 was partially right after all. Three fix options now documented: (a) proj_b"
-    },
-    {
-      "type": "pattern",
-      "context": "worktree_optimization",
-      "description": "Worktree build cache trick discovered by Agent E: symlink .lake/packages/*/lake/build to main worktree + copy main .lake/build/{lib,ir} to worktree. Turns 30-min cold worktree builds into <60 sec incremental. Should be part of setup-worktree.sh. Saves huge budget for parallel agents."
-    },
-    {
-      "type": "strategy",
-      "context": "S202",
-      "description": "Iteration 3 strategy: try the high-sketch SUSPICIOUS targets that nobody has touched yet (ib_resolvent, spectralGenerator), and concretely build the next session-200 follow-up helper. Targets are now in 3 different files - clean separation, no merge conflicts."
-    },
-    {
-      "type": "discovery",
-      "context": "spectralGenerator_extends",
-      "description": "Agent I (rapid 85s response): outer proof body is 91% sketch-complete but the remaining 9% is one inner sorry that itself depends on stepApprox_convergence \u2014 the project's biggest bottleneck (blocks 10+ downstream). Sessions 164 + 194 already exhausted 6 elementary approaches. The 91% sketch score f"
-    },
-    {
-      "type": "pattern",
-      "context": "statement_bug_from_refactor",
-      "description": "Pattern: silent statement bugs from refactors. Session 117 changed stepApprox sampling, didn't update downstream identities. Sessions 097-201 all assumed the old identity. The lesson: when refactoring a definition used in identity-style claims, check ALL downstream proofs that depend on the OLD defi"
-    },
-    {
-      "type": "discovery",
-      "context": "worktree_packages_symlink",
-      "description": "Agent J fixed the worktree symlink trick: at the package level it works as 'rm -rf /.lake/packages && ln -s /.lake/packages /.lake/packages' rather than per-subpackage. After that, full incremental build = 1.1 sec. Worth patching setup-worktree.sh."
-    },
-    {
-      "type": "strategy",
-      "context": "S203",
-      "description": "Iteration 4: pivot to UNTOUCHED files. RatHermitian.gapDetector_agrees (FiniteDimSpectral.lean, computable linear algebra), def SpacelikeSeparated (LCQFT.lean, definition fill-in), OS_massGap_implies_Wightman_massGap (Reconstruction.lean, decay rate via e^(-tH))."
-    },
-    {
-      "type": "pattern",
-      "context": "false_statements_found",
-      "description": "Tonight has uncovered TWO false statements: ib_resolvent_left_inverse inner sorry (session 117 refactor invalidated identity), and gapDetector_agrees (toFiniteSpectrum is a placeholder mismatched with the eigenvalue hypothesis). Both went undetected for 80+ sessions. Pattern: when a definition has a"
-    },
-    {
-      "type": "strategy",
-      "context": "S204",
-      "description": "Iteration 5 strategy: more def-fills (IsCauchyMorphism in LCQFT, sibling pattern) + universal_approximation in NeuralApproximation + strongSubadditivity in DensityOperator. 3 different files, all untouched."
-    },
-    {
       "type": "discovery",
       "context": "strongSubadditivity",
       "description": "Cascade unlock: strongSubadditivity proved, unblocking 3 sorrys (qd_einselection,qd_envariance,qd_redundancy)"
@@ -15255,7 +15200,7 @@
     "journal_insights": 1344,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 21,
+    "activity_events": 10,
     "effectiveness_scored": 232
   },
   "by_module": {
