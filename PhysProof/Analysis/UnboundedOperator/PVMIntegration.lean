@@ -2072,9 +2072,20 @@ private theorem weighted_stepFun_L2_convergence
   -- DIFFICULTY: Hard (measure-theoretic infrastructure, not proof difficulty)
   -- STRATEGY: Build scalarPVMMeasure → DCT pipeline using Mathlib's
   --   tendsto_integral_of_dominated_convergence + VitaliFamily infrastructure.
-  -- ATTEMPTS: 2 (session 164 -- continuous interpolation fails;
-  --   session 194 -- exhaustive analysis of 6 elementary approaches, all fail)
+  -- ATTEMPTS: 3 (session 164 -- continuous interpolation fails;
+  --   session 194 -- exhaustive analysis of 6 elementary approaches, all fail;
+  --   session 200 -- confirmed infrastructure gap: zero integration lemmas exist
+  --   for scalarPVMMeasure (no `lintegral_stepFun_eq_sum`, no `∫f ∂scalarPVMMeasure`
+  --   identities). Only 4 lemmas exist: scalarPVMMeasure_apply/empty/univ/isFinite.
+  --   The Riemann sum in the goal CANNOT be rewritten as `∫ |f - stepFun f n|^2
+  --   d(scalarPVMMeasure E y)` with existing infrastructure -- that identity is
+  --   itself unproved. Any DCT-based proof must first build that identity, which
+  --   is the ~200-300 lines referenced above. No shortcut exists.)
   -- BLOCKED BY: Missing connection between scalarPVMMeasure and Mathlib DCT/Vitali
+  -- NEXT STEP: Introduce a helper file `PVMMeasureIntegration.lean` proving
+  --   `lintegral_simpleFun_scalarPVMMeasure` for finitely-supported simple
+  --   step functions, then extend to stepFun via pointwise limit. This is
+  --   the right architectural unit of work -- NOT a single theorem attempt.
 
 /-- Inner CauchySeq for bounded measurable f on a fixed spectral window.
 
