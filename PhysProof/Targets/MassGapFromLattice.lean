@@ -1194,7 +1194,7 @@ theorem transferMatrix_secondEigenvalue_pos {G : Type*}
   have hspec : ∃ r : ℝ, r ∈ S \ {sSup S} ∧ 0 < r := by
     sorry
     -- NOTE: Second eigenvalue exists and is positive.
-    -- DIFFICULTY: Hard
+    -- DIFFICULTY: Hard (mathlib-blocker)
     -- STRATEGY: InnerProductSpace on TimesliceHilbert is now AVAILABLE (session 178).
     --   Remaining steps:
     --   (1) Get Perron-Frobenius eigenvector Omega with T Omega = lambda_0 Omega
@@ -1204,6 +1204,20 @@ theorem transferMatrix_secondEigenvalue_pos {G : Type*}
     --       eigenvalue ||T|_{Omega^perp}|| > 0, and v1 != lambda_0 so in S \ {sSup S}
     -- BLOCKED BY: transferMatrix as ContinuousLinearMap + compactness + self-adjointness
     -- REFERENCE: Seiler (1982), Theorem 2.1; Reed & Simon IV, Thm XIII.43
+    -- NOTE: session 200 attempt — confirmed Mathlib-blocker.
+    --   transferMatrix is defined as `TimesliceHilbert G N → TimesliceHilbert G N`
+    --   (a plain function, not a ContinuousLinearMap). Mathlib's spectral theorems
+    --   in `Mathlib.Analysis.InnerProductSpace.Spectrum` require `T : E →ₗ[𝕜] E`
+    --   with `T.IsSymmetric`, and the finite-dim extraction theorems also require
+    --   `Module.finrank 𝕜 E = n`. TimesliceHilbert = L²(G^{3N³},Haar) is infinite-
+    --   dimensional, so even after wrapping T as a LinearMap we need Krein-Rutman /
+    --   the spectral theorem for compact self-adjoint operators — neither of which
+    --   is available in Mathlib v4.30. Sibling sorry `transferMatrix_largestEigenvalue_pos`
+    --   (line 1150) is blocked by the exact same infrastructure. Closing this sorry
+    --   is gated on first lifting `transferMatrix` to a `ContinuousLinearMap`
+    --   (requires proving linearity + a Schur-test bound for boundedness) and then
+    --   establishing compactness via the smooth integral kernel. These are
+    --   multi-session infrastructure tasks, not a single-agent proof.
   -- BddAbove (S \ {sSup S}) follows from BddAbove S since S \ {sSup S} ⊆ S
   have hbdd : BddAbove (S \ {sSup S}) :=
     BddAbove.mono Set.diff_subset
