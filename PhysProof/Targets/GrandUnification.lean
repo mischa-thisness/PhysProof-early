@@ -539,7 +539,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- assert_no_sorry grand_unified_proof_spin10  -- skip: conditional form, type sig references yangMillsFieldContent → lieDim (sorry'd upstream)
--- assert_no_sorry grand_unified_proof_su5  -- skip: conditional form, transitive sorry via yangMillsFieldContent
+-- assert_no_sorry grand_unified_proof_spin10  -- skip: depends on baez_huerta_commutative (sorry'd)
+-- assert_no_sorry grand_unified_proof_su5  -- skip: depends on inclSM_range_eq_stabilizer → stabilizer_le_inclSM_range (sorry'd) via hsb propagation
 end PhysProof
 -- ============================================================
