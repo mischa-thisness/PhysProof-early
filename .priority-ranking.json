@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-14T22:10:17.259075",
+  "generated": "2026-04-14T22:59:03.841251",
   "total_scored": 81,
   "frontier_count": 13,
   "targets": [
     {
       "name": "ib_resolvent_left_inverse",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1468,
+      "line": 1470,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 63,
@@ -26,7 +26,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2348,
+      "line": 2380,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 53,
@@ -86,7 +86,7 @@
     {
       "name": "scalarMeasure_eq_of_bounded_integrals_agree",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2027,
+      "line": 2059,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 40,
@@ -166,7 +166,7 @@
     {
       "name": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1921,
+      "line": 1923,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 35,
@@ -446,7 +446,7 @@
     {
       "name": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 689,
+      "line": 691,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -466,7 +466,7 @@
     {
       "name": "constructSpectralPVM_inner_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 736,
+      "line": 738,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -486,7 +486,7 @@
     {
       "name": "constructSpectralPVM_domain_scalarMeasure",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 842,
+      "line": 844,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 16,
@@ -664,6 +664,46 @@
       "triage_verdict": "LIKELY_TRUE"
     },
     {
+      "name": "psu_simple",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 2753,
+      "kind": "lemma",
+      "difficulty": "mathlib-blocker",
+      "score": 8,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "son_simple",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3126,
+      "kind": "lemma",
+      "difficulty": "mathlib-blocker",
+      "score": 8,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 1309,
@@ -801,46 +841,6 @@
       "is_frontier": false,
       "cascade_count": 0,
       "sketch_pct": 0.67,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "psu_simple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2753,
-      "kind": "lemma",
-      "difficulty": "hard",
-      "score": 5,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "son_simple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3126,
-      "kind": "lemma",
-      "difficulty": "hard",
-      "score": 5,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
     },
     {
@@ -1166,7 +1166,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3217,
+      "line": 3244,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -5,

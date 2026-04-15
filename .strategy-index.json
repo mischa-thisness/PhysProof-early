@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T22:10:16.982927",
+  "generated": "2026-04-14T22:59:03.563891",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9386,6 +9386,42 @@
       "sorry_refs": [
         "session-loop.sh budget"
       ]
+    },
+    {
+      "description": "**Cherry-pick + worktree force-remove + sorry-db tag** is the right",
+      "session": 201,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The dashboard live feed received agent emit events in real time.**",
+      "session": 201,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Iteration 1's bridge lemmas, even with iteration 2 unable to close",
+      "session": 201,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The \"stale negative classification\" pattern can also stale a positive",
+      "session": 201,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**PVM uniqueness vs measure uniqueness is subtle in formal mathematics.**",
+      "session": 201,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**One sorry can have N independent blockers.** When session 098 said",
+      "session": 201,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -11262,6 +11298,26 @@
       "type": "strategy",
       "context": "S200",
       "description": "Iteration 2 candidates queued (non-conflicting with current Agent D in PVMMeasureIntegration): psu_simple + son_simple in SOConnectivity.lean (Lie group classification), spectralPVM def in PVMBridge.lean. Will pick after Agent D reports and iteration 1 journals are written."
+    },
+    {
+      "type": "strategy",
+      "context": "S201",
+      "description": "Iteration 2: 3 parallel agents leveraging session 200's bridge lemmas. Agent E on scalarMeasure_eq_of_bounded_integrals_agree (now unblocked), Agent F on weighted_stepFun_L2_convergence (now unblocked), Agent G on son_simple in SOConnectivity.lean (unrelated, fresh file)."
+    },
+    {
+      "type": "discovery",
+      "context": "weighted_stepFun_L2_convergence",
+      "description": "Agent F audited with new bridge: still 3 sub-identities missing. (a) Riemann -> lintegral (ENNReal.ofReal bookkeeping), (b) step function left-endpoint vs pointwise t, (c) stepFun -> f a.e. via VitaliFamily/martingale. Bridge lemmas help compose but do not eliminate need for more PVM-measure integra"
+    },
+    {
+      "type": "discovery",
+      "context": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "description": "Agent E found a SECOND blocker session 200 missed: PVM axioms do not force uniqueness on non-measurable sets. Two PVMs can match on all Borel sets yet differ on non-Borel ones, but the goal quantifies over Set R. Session 098 was partially right after all. Three fix options now documented: (a) proj_b"
+    },
+    {
+      "type": "pattern",
+      "context": "worktree_optimization",
+      "description": "Worktree build cache trick discovered by Agent E: symlink .lake/packages/*/lake/build to main worktree + copy main .lake/build/{lib,ir} to worktree. Turns 30-min cold worktree builds into <60 sec incremental. Should be part of setup-worktree.sh. Saves huge budget for parallel agents."
     }
   ],
   "effectiveness": [
@@ -14757,10 +14813,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1277,
+    "journal_insights": 1283,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 10,
+    "activity_events": 14,
     "effectiveness_scored": 232
   },
   "by_module": {
