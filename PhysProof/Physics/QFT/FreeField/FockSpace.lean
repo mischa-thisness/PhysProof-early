@@ -603,27 +603,62 @@ private noncomputable def bosonSymInner (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] {n : ℕ} : Sym[ℂ]^n h → Sym[ℂ]^n h → ℂ :=
   sorry
   -- SORRY STATUS: Inner product on Sym[ℂ]^n h via Gram permanent
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Use the conjugation trick (bosonGramPerm_conj, PROVED):
-  --   conj(gramPerm f g) = gramPerm g f. This converts the conjugate-multilinear
-  --   first argument into a multilinear one. Full construction:
-  --   1. For fixed y ∈ Sym, define Ψ_y(g) = conj(bosonGramSym_right_of_tprod g y),
-  --      which is MULTILINEAR in g (because conj(gramPerm g p) = gramPerm p g
-  --      = bosonGramMultilinear_right p applied to g, for y = tprod p).
-  --      The multilinearity extends to all y by PiTensorProduct induction.
-  --   2. Lift Ψ_y through PiTensorProduct via PiTensorProduct.lift.
-  --   3. Lift through Sym quotient via AddCon.lift (using bosonGramPerm_perm_left).
-  --   4. inner(x, y) = conj(lifted_Ψ_y(x)).
-  --   The remaining work is proving map_update_add/smul for step 1, which requires
-  --   PiTensorProduct.induction_on for each y representative.
+  -- DIFFICULTY: Hard — but genuinely reducible to routine algebra (~150 lines)
+  -- MATHLIB-SPECIFIC BLOCKER: Mathlib's `PiTensorProduct.lift` only accepts
+  --   `MultilinearMap R s E` (ring-scalar-linear). There is no built-in
+  --   conjugate-multilinear lift. However, `PiTensorProduct.liftAddHom` gives
+  --   an additive lift with configurable scalar rule, which suffices.
+  -- SESSION 205 ATTEMPT: Built `bosonGramMultilinearOnPiTensor_left` via
+  --   `PiTensorProduct.liftAddHom` with scalar rule `(r, p) ↦ (star r) • ...`.
+  --   Compile failed due to several bugs: (a) `rw [h1]` used inside a large
+  --   tactic block where `h1` had gone out of scope, (b) `show` pattern matching
+  --   failed on `liftAddHom`'s opaque unfolding, (c) the `lift_tprod` helper
+  --   needed an extra induction on `PiTensorProduct.induction_on'` which
+  --   introduced a nested sorry. Reverted for time budget; see journal 205.
+  -- FULL STRATEGY (verified sound by session 205 analysis):
+  --   Step 1: Define
+  --     bosonGramMultilinearOnPiTensor_left :
+  --       (⨂[ℂ] (_ : Fin n), h) →+ MultilinearMap ℂ (fun _ : Fin n => h) ℂ
+  --     via `PiTensorProduct.liftAddHom` with function
+  --       φ(r, p) := starRingEnd ℂ r • bosonGramMultilinear_right h p
+  --     Verified: φ satisfies all 5 liftAddHom conditions because
+  --       gramPerm is ADDITIVE in each f_i (OK for C_add)
+  --       gramPerm is CONJUGATE-scalar-linear: gramPerm(update f i (r' • fi)) g
+  --         = (star r') * gramPerm f g  (the conjugation by star matches liftAddHom's
+  --         C_smul: φ(r, update f i (r' • fi)) = (star r) • ((star r') • gramM f)
+  --         = (star r * star r') • gramM f = star(r' * r) • gramM f = φ(r'*r, f))
+  --   Step 2: Define
+  --     bosonGramSymMultilinear_left :
+  --       Sym[ℂ]^n h →+ MultilinearMap ℂ (fun _ : Fin n => h) ℂ
+  --     via `AddCon.lift _ bosonGramMultilinearOnPiTensor_left (proof)`.
+  --     The proof uses `bosonGramPerm_perm_left` to show that
+  --     `bosonGramMultilinear_right h (p ∘ σ) = bosonGramMultilinear_right h p`
+  --     as multilinear maps (MultilinearMap.ext + pointwise perm_left).
+  --   Step 3: For fixed y : Sym[ℂ]^n h, lift `bosonGramSymMultilinear_left y`
+  --     through `PiTensorProduct.lift` (the FIRST argument `x`), then through
+  --     the Sym quotient via `AddCon.lift` using permutation invariance in the
+  --     first argument (which follows because the target is the multilinear map
+  --     `bosonGramSymMultilinear_left y`, symmetric under g-permutations by
+  --     `bosonGramPerm_perm_left`).
+  --   Step 4: `bosonSymInner x y := starRingEnd ℂ ((lifted y) x)`.
+  --     The outer conjugation restores sesquilinearity.
+  -- NOTE: Session 205 confirmed the conjugated-scalar liftAddHom approach is
+  --   well-typed via scalar-rule analysis. The failure was purely tactic
+  --   plumbing, not a mathematical obstruction. Future session should:
+  --   (1) Build each helper in a SEPARATE def, compile incrementally.
+  --   (2) Use `PiTensorProduct.induction_on'` with explicit motive in the
+  --       liftAddHom lemma rather than nested tactic blocks.
+  --   (3) Test `bosonSymInner_on_tprod` spec lemma as the first downstream
+  --       consumer to verify the full pipeline reduces to `bosonGramPerm`.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-  -- KEY HELPERS (all proved):
+  -- KEY HELPERS (all proved, all in this file above this point):
   --   bosonGramPerm_conj: conj(gramPerm f g) = gramPerm g f (THE key identity)
   --   bosonGramPerm_perm_left/right: permutation invariance
   --   bosonGramMultilinear_right: multilinearity in second argument
   --   bosonGramOnPiTensor_right: lift to PiTensorProduct (second argument)
   --   bosonGramSym_right_of_tprod: lift to SymmetricPower quotient (second argument)
   --   bosonGramSym_right_of_tprod_apply: evaluation on generators
+  --   PiTensorProduct.liftAddHom (Mathlib): additive lift with configurable scalar rule
 
 /-- The inner product on the n-particle bosonic sector.
     For n = 0: concrete via `bosonZeroInner` (the standard ℂ inner product on `Sym[ℂ]^0 h ≅ ℂ`).
