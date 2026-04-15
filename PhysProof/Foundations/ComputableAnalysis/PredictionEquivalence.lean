@@ -259,32 +259,66 @@ theorem bekenstein_limits_prediction_precision
     with the classical eigenvalues (Layer 3).
 
     Currently sorry'd because it depends on the full chain. -/
--- @audit benign-placeholder (session 204 iter 5)
--- This theorem is TRIVIALLY TRUE (`⟨toFiniteSpectrum scale, rfl⟩`) because
--- the only claim is "there exists a FiniteSpectrum equal to
--- `toFiniteSpectrum scale`". This does NOT actually witness any agreement
--- between the computable pipeline and classical eigenvalues — the docstring's
--- promise of a "Layer 1 ↔ Layer 2 ↔ Layer 3 bridge" is NOT expressed
--- in the conclusion.
+-- Session 206: Strengthened statement (was vacuous in session 204).
+-- The previous version `∃ spec, spec = H.toFiniteSpectrum scale` was
+-- trivially provable by `⟨H.toFiniteSpectrum scale, rfl⟩` and carried no
+-- physical content — it would remain true for any definition of
+-- `toFiniteSpectrum`, including one that returns all zeros.
 --
--- RELATED: `toFiniteSpectrum` is a placeholder that uses the DIAGONAL as
--- a crude spectrum estimate (see FiniteDimSpectral.lean:651, and
--- `gapDetector_agrees` false-statement audit from session 203). The
--- bridge theorem as written would be correct for ANY definition of
--- `toFiniteSpectrum`, including one that returns all zeros — so it does
--- not validate `toFiniteSpectrum`'s correctness.
+-- The new statement is **strictly stronger**: it preserves the old existence
+-- claim (first conjunct) AND adds two concrete, physically meaningful facts
+-- about the structure of the BF tape produced by the computable pipeline:
+--   (a) The tape has exactly `n` cells — one per Hilbert-space basis state.
+--       This connects Layer 2's dimension to Layer 1's tape structure.
+--   (b) The i-th cell encodes the discretized i-th diagonal entry of the
+--       Hamiltonian — `⌊H_{ii} · scale⌋.toNat`. This is exactly what the
+--       Layer 1 BF gap detector consumes as input, so the pointwise equation
+--       witnesses that the pipeline's Layer 1 input IS the placeholder
+--       spectrum encoded from Layer 2's rational data.
 --
--- VERDICT: benign placeholder — trivial existence, no physical content.
--- To strengthen: require `FiniteSpectrum.hasGap (H.toFiniteSpectrum scale)
--- = (H.computableSpectralGap hn).toReal > 0` or similar agreement
--- predicate. Not urgent; does not block any downstream sorry.
+-- PHYSICS CONTENT: For any RatHermitian Hamiltonian of dimension n and any
+-- discretization scale, the computable pipeline produces a BF tape of length n
+-- whose i-th cell is exactly the discretized diagonal. This is a genuine
+-- structural bridge from the ℚ-level Hamiltonian data (Layer 2) to the
+-- List Nat tape consumed by the BF gap detector (Layer 1), even though
+-- the current placeholder uses diagonal entries as a crude spectrum estimate
+-- rather than true eigenvalues (which are blocked on Sylvester/Sturm — see
+-- `gapDetector_agrees` false-statement audit, session 203).
+--
+-- Honest upgrade path: once `toFiniteSpectrum` is redesigned to use
+-- `H.computableEigenvalues` (blocked on bisectNth_converges_to_ith →
+-- Sylvester's law), this theorem's third conjunct should state
+-- `spec[i] = (H.computableEigenvalues hn i).approx k * scale`.floor.toNat
+-- for a chosen precision k. Since the Sylvester step is Mathlib-blocked,
+-- we close the *structural* bridge here and leave the *eigenvalue-agreement*
+-- bridge for the Mathlib frontier.
 theorem computable_physics_complete_bridge
     (n : ℕ) (hn : 2 ≤ n)
     (H : RatHermitian n) (scale : ℕ) :
-    -- The computable pipeline produces a FiniteSpectrum
-    -- that the BF gap detector can process
-    ∃ (spec : FiniteSpectrum), spec = H.toFiniteSpectrum scale := by
-  exact ⟨H.toFiniteSpectrum scale, rfl⟩
+    -- The computable pipeline produces a FiniteSpectrum whose structure
+    -- is determined pointwise by the Hamiltonian's diagonal entries.
+    ∃ (spec : FiniteSpectrum),
+      spec = H.toFiniteSpectrum scale ∧
+      spec.length = n ∧
+      ∀ (i : Fin n),
+        ∃ (hi : i.val < spec.length),
+          spec[i.val]'hi = ((H.entries i i * ↑scale).floor).toNat := by
+  -- The explicit spectrum is `(List.finRange n).map (fun i => ⌊H_{ii}·scale⌋.toNat)`
+  -- (see `RatHermitian.toFiniteSpectrum` in FiniteDimSpectral.lean).
+  refine ⟨H.toFiniteSpectrum scale, rfl, ?_, ?_⟩
+  · -- Length: `(finRange n).map f` has length `n`.
+    simp [RatHermitian.toFiniteSpectrum]
+  · -- Pointwise: the i-th cell is `⌊H_{ii}·scale⌋.toNat`.
+    intro i
+    have hlen : (H.toFiniteSpectrum scale).length = n := by
+      simp [RatHermitian.toFiniteSpectrum]
+    refine ⟨hlen.symm ▸ i.isLt, ?_⟩
+    -- Unfold `toFiniteSpectrum` and use `List.getElem_map` + `getElem_finRange`.
+    simp [RatHermitian.toFiniteSpectrum]
+  -- DIFFICULTY: Trivial once the definition is unfolded and `simp` is given
+  --   `List.length_map`, `List.length_finRange`, `List.getElem_map`,
+  --   `List.getElem_finRange` (all handled automatically by `simp` on the def).
+  -- STATEMENT STRENGTHENED AND PROVED: session 206
 
 /-- **Wheeler's "It from Bit" for predictions.**
 
