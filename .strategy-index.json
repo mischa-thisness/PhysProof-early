@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T19:17:48.403794",
+  "generated": "2026-04-14T19:43:18.836996",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9216,6 +9216,104 @@
         "\u2203 f, True",
         "rfl"
       ]
+    },
+    {
+      "description": "**Worked: Session 197's prediction was spot-on.** Session 197's \"what",
+      "session": 198,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: composing existing in-file helpers.** `gaussian_bound_integrable`",
+      "session": 198,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gaussian_bound_integrable"
+      ]
+    },
+    {
+      "description": "**Worked: `abs_real_inner_le_norm` as a one-line Cauchy-Schwarz.**",
+      "session": 198,
+      "heading": "What worked",
+      "sorry_refs": [
+        "abs_real_inner_le_norm"
+      ]
+    },
+    {
+      "description": "**Didn't work (iteration 1): `ContDiff.continuous_deriv` type",
+      "session": 198,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ContDiff.continuous_deriv"
+      ]
+    },
+    {
+      "description": "**Didn't work (iteration 1): `mul_le_mul` nonneg argument pointing",
+      "session": 198,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mul_le_mul"
+      ]
+    },
+    {
+      "description": "**Didn't work: `make session` from the start of the conversation",
+      "session": 198,
+      "heading": "What worked",
+      "sorry_refs": [
+        "make session"
+      ]
+    },
+    {
+      "description": "**Axiom-to-proof via real-valued dominator + Integrable.mono'.**",
+      "session": 198,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Axiom-to-proof is the sequel to session-197's axiom-promotion.**",
+      "session": 198,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `(1:\u2115) \u2264 2` vs `(1 : WithTop \u2115\u221e) \u2264 2` gotcha is subtle and",
+      "session": 198,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "(1:\u2115) \u2264 2",
+        "(1 : WithTop \u2115\u221e) \u2264 2"
+      ]
+    },
+    {
+      "description": "**`abs_real_inner_le_norm` is the one-line Cauchy-Schwarz for real",
+      "session": 198,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "abs_real_inner_le_norm"
+      ]
+    },
+    {
+      "description": "**Lean's `assert_no_sorry` guard only chases `sorryAx` in the",
+      "session": 198,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "assert_no_sorry",
+        "sorryAx"
+      ]
+    },
+    {
+      "description": "**I did not use `gaussian_bound_integrable` (the complex-valued",
+      "session": 198,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "gaussian_bound_integrable"
+      ]
+    },
+    {
+      "description": "**This is a calibration note for future sessions:** when the",
+      "session": 198,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -11043,21 +11141,6 @@
     }
   ],
   "activity_strategies": [
-    {
-      "type": "pattern",
-      "context": "hermiteFunction_deriv_pointwise_bound",
-      "description": "helper-refactor skeleton: proved the full induction structure using a transitively-sorry'd helper (pointwise_bound_sqrt2 \u2192 agmon_squared). Lean accepts this because it tracks only DIRECT sorrys per decl. The analytical core stays isolated; the combinatorial skeleton is honestly closed. 112 lines of "
-    },
-    {
-      "type": "strategy",
-      "context": "hermiteFunction_agmon_squared",
-      "description": "attempting THE analytical core. Plan: g(t)=\u2016\u03c6_n(t)\u2016\u00b2 is C\u00b9 and Schwartz-decaying, use FTC on Ioi x to get g(x)=-\u222b_{Ioi x}g'(t)dt, bound via 2\u00b7|\u03c6_n|\u00b7|\u03c6_n'| and L\u00b2 Cauchy-Schwarz with proved \u2016\u03c6_n\u2016\u00b2=1, \u2016\u03c6_n'\u2016\u00b2=(2n+1)/2"
-    },
-    {
-      "type": "strategy",
-      "context": "hermiteFunction_agmon_squared",
-      "description": "committing to FTC proof. Key Mathlib lemmas confirmed: integral_Ioi_of_hasDerivAt_of_tendsto exists, hermiteFunction_gaussian_envelope gives Schwartz decay, hermiteFunction_deriv_L2_sq and orthonormal give L\u00b2 norms. Plan: extract g(t):=\u2016\u03c6_n(t)\u2016\u00b2 as real-valued, apply FTC, bound via 2\u00b7\u222b|\u03c6\u00b7\u03c6'|, L\u00b2 Cau"
-    },
     {
       "type": "strategy",
       "context": "axiomPromotion",
@@ -14562,10 +14645,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1254,
+    "journal_insights": 1267,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 5,
+    "activity_events": 2,
     "effectiveness_scored": 232
   },
   "by_module": {
