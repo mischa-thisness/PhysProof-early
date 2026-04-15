@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T19:43:19.130850",
+  "generated": "2026-04-14T22:10:17.259075",
   "total_scored": 81,
   "frontier_count": 13,
   "targets": [
@@ -26,7 +26,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2338,
+      "line": 2348,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 53,
@@ -68,10 +68,10 @@
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
       "line": 1179,
       "kind": "theorem",
-      "difficulty": "hard",
-      "score": 45,
+      "difficulty": "mathlib-blocker",
+      "score": 48,
       "components": {
-        "base": 5,
+        "base": 8,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 25,
@@ -86,7 +86,7 @@
     {
       "name": "scalarMeasure_eq_of_bounded_integrals_agree",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2018,
+      "line": 2027,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 40,
@@ -224,6 +224,26 @@
       "triage_verdict": "LIKELY_TRUE"
     },
     {
+      "name": "transferMatrix_largestEigenvalue_pos",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1130,
+      "kind": "theorem",
+      "difficulty": "mathlib-blocker",
+      "score": 33,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 10,
+        "triage_adjustment": 15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0.75,
+      "triage_verdict": "LIKELY_TRUE"
+    },
+    {
       "name": "spectralGenerator_extends",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
       "line": 1330,
@@ -262,26 +282,6 @@
       "cascade_count": 2,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "transferMatrix_largestEigenvalue_pos",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1130,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 30,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 10,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.75,
-      "triage_verdict": "LIKELY_TRUE"
     },
     {
       "name": "stepApprox_convergence",
@@ -526,7 +526,7 @@
     {
       "name": "transferMatrix_eigenvalue_gap",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1231,
+      "line": 1245,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 15,
@@ -1046,7 +1046,7 @@
     {
       "name": "lattice_massGap_uniform",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1350,
+      "line": 1364,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": -4,
@@ -1066,7 +1066,7 @@
     {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1403,
+      "line": 1417,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": -4,
@@ -1166,7 +1166,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3206,
+      "line": 3217,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -5,

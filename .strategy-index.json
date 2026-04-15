@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T19:43:18.836996",
+  "generated": "2026-04-14T22:10:16.982927",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9314,6 +9314,78 @@
       "session": 198,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worktree isolation paid off again.** Three parallel agents each",
+      "session": 200,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Convergent diagnosis.** Agents B and C attacked different targets",
+      "session": 200,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pivoting to build the bridge.** Rather than recycling the stuck",
+      "session": 200,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`lintegral_indicator_one`** is exactly the right Mathlib lemma \u2014",
+      "session": 200,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lintegral_indicator_one"
+      ]
+    },
+    {
+      "description": "**`lintegral_finset_sum` + `lintegral_const_mul`** compose cleanly",
+      "session": 200,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lintegral_finset_sum",
+        "lintegral_const_mul"
+      ]
+    },
+    {
+      "description": "**Docstring provenance preservation.** Agent A's `NOTE: session 200",
+      "session": 200,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`\u211d\u22650\u221e` is `scoped[ENNReal]` in Mathlib.** Any new file using the",
+      "session": 200,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u211d\u22650\u221e",
+        "scoped[ENNReal]"
+      ]
+    },
+    {
+      "description": "**\"Stuck\" is not the same as \"fruitless\".** Three agents reported",
+      "session": 200,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Contagion-priority ranked `bosonSectorCore` at #3 with an 8-cascade",
+      "session": 200,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "bosonSectorCore"
+      ]
+    },
+    {
+      "description": "**Stale budget data is alarming.** `session-loop.sh budget` reads",
+      "session": 200,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "session-loop.sh budget"
+      ]
     }
   ],
   "successful_strategies": [
@@ -11150,6 +11222,46 @@
       "type": "pattern",
       "context": "axiom_promotion",
       "description": "axiom promotion unblocks assert_no_sorry cascades: converting a sorry'd def to axiom + wrapper changes downstream from sorryAx-reachable to axiom-reachable. assert_no_sorry only checks for sorryAx, so 3 previously-commented guards just re-enabled and pass cleanly."
+    },
+    {
+      "type": "strategy",
+      "context": "S200",
+      "description": "Parallel attack on top-ranked ready targets. LIKELY_TRUE first (high sketch %): transferMatrix_secondEigenvalue_pos (86%), scalarMeasure_eq_of_bounded_integrals_agree (40 score), weighted_stepFun_L2_convergence (94%). Each in its own worktree (avoid build stampede from session 187)."
+    },
+    {
+      "type": "strategy",
+      "context": "S200",
+      "description": "Parallel attack on top-ranked ready targets. LIKELY_TRUE first: transferMatrix_secondEigenvalue_pos, scalarMeasure_eq_of_bounded_integrals_agree, weighted_stepFun_L2_convergence. Each in its own worktree."
+    },
+    {
+      "type": "strategy",
+      "context": "S200",
+      "description": "Queue for next batch (after current 3): transferMatrix_positive (TransferMatrix.lean, medium), freeScalarField_massGap (ScalarField.lean, medium). Only 2 non-frontier medium sorrys remain."
+    },
+    {
+      "type": "pattern",
+      "context": "S200",
+      "description": "Reusable proof patterns catalogued: Monotone bounded -> Cauchy (tendsto_atTop_ciSup), Sorry proof-irrelevance (different sorry proof terms are definitionally equal), Structure extensionality via mk.injEq (for nested structures), Indicator truncation for dense domains (E({|f|<=N})x), BF determinism ("
+    },
+    {
+      "type": "discovery",
+      "context": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "description": "Agent B discovered the sorry was mis-classified. Session 097 docstring said NOT PROVABLE because stepApprox sampled integers. Session 117 refactored to dyadic k/2^n which densely covers R \u2014 obstruction is gone. Classification moves from architectural gap to missing infrastructure with a Mathlib-back"
+    },
+    {
+      "type": "discovery",
+      "context": "weighted_stepFun_L2_convergence",
+      "description": "Agent C confirms Agent B's finding: scalarPVMMeasure has only 4 lemmas, zero integration lemmas. Two independent agents converged on the same gap. Commit b39afb27 updates attempt log. Recommendation: new file PVMMeasureIntegration.lean with 4 parallelizable helpers (lintegral_indicator, lintegral_si"
+    },
+    {
+      "type": "strategy",
+      "context": "S200",
+      "description": "Spawned Agent D on the bridge lemma agents B and C identified. Target: create PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean with lintegral_indicator_scalarPVMMeasure (base case, <100 lines). If this lands, it unblocks both scalarMeasure_eq_of_bounded_integrals_agree AND weighted_st"
+    },
+    {
+      "type": "strategy",
+      "context": "S200",
+      "description": "Iteration 2 candidates queued (non-conflicting with current Agent D in PVMMeasureIntegration): psu_simple + son_simple in SOConnectivity.lean (Lie group classification), spectralPVM def in PVMBridge.lean. Will pick after Agent D reports and iteration 1 journals are written."
     }
   ],
   "effectiveness": [
@@ -14645,10 +14757,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1267,
+    "journal_insights": 1277,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 2,
+    "activity_events": 10,
     "effectiveness_scored": 232
   },
   "by_module": {
