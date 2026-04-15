@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-14T23:29:35.802535",
-  "total_scored": 80,
-  "frontier_count": 12,
+  "generated": "2026-04-14T23:44:45.633395",
+  "total_scored": 78,
+  "frontier_count": 11,
   "targets": [
     {
       "name": "ib_resolvent_left_inverse",
@@ -304,26 +304,6 @@
       "triage_verdict": "SUSPICIOUS"
     },
     {
-      "name": "IsCauchyMorphism",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 222,
-      "kind": "def",
-      "difficulty": "hard",
-      "score": 25,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 17,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 3
-      },
-      "is_frontier": true,
-      "cascade_count": 1,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "wightman_to_haagKastler",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "line": 607,
@@ -482,26 +462,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "strongSubadditivity",
-      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1007,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 15,
-      "components": {
-        "base": 15,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "transferMatrix_eigenvalue_gap",
@@ -1246,7 +1206,7 @@
     {
       "name": "physical_predictions_are_computable",
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 144,
+      "line": 163,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -5,

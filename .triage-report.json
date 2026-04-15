@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-14T23:29:35.587585",
-  "total_triaged": 80,
+  "generated": "2026-04-14T23:44:45.419852",
+  "total_triaged": 78,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 5,
     "SUSPICIOUS": 12,
-    "UNKNOWN": 51,
+    "UNKNOWN": 49,
     "LIKELY_TRUE": 11
   },
   "results": [
@@ -447,18 +447,6 @@
       "blocks_count": 3
     },
     {
-      "name": "strongSubadditivity",
-      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1007,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 3
-    },
-    {
       "name": "psu_simple",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
       "line": 2753,
@@ -494,18 +482,6 @@
       "good_patterns": [
         "has boundedness condition"
       ],
-      "blocks_count": 2
-    },
-    {
-      "name": "IsCauchyMorphism",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 222,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
       "blocks_count": 2
     },
     {
@@ -877,7 +853,7 @@
     {
       "name": "physical_predictions_are_computable",
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 144,
+      "line": 163,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,

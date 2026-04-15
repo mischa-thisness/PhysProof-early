@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T23:29:35.522836",
+  "generated": "2026-04-14T23:44:45.354908",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9510,6 +9510,50 @@
       "session": 203,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Definition fill via \"strict necessary condition\".** Two for two",
+      "session": 204,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Principled axiomatization for cross-Lean-library results.** When",
+      "session": 204,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Audit sweeps find what no individual proof attempt can.** Agent",
+      "session": 204,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Setup-worktree.sh + git merge main pre-flight.** All three",
+      "session": 204,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Three statement-bug categories are now identified, each needs",
+      "session": 204,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The \"principled axiom\" pattern is becoming a project idiom.**",
+      "session": 204,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`assert_no_sorry` guards as a downstream amplifier.** Each closure",
+      "session": 204,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "assert_no_sorry"
+      ]
     }
   ],
   "successful_strategies": [
@@ -11426,6 +11470,21 @@
       "type": "pattern",
       "context": "false_statements_found",
       "description": "Tonight has uncovered TWO false statements: ib_resolvent_left_inverse inner sorry (session 117 refactor invalidated identity), and gapDetector_agrees (toFiniteSpectrum is a placeholder mismatched with the eigenvalue hypothesis). Both went undetected for 80+ sessions. Pattern: when a definition has a"
+    },
+    {
+      "type": "strategy",
+      "context": "S204",
+      "description": "Iteration 5 strategy: more def-fills (IsCauchyMorphism in LCQFT, sibling pattern) + universal_approximation in NeuralApproximation + strongSubadditivity in DensityOperator. 3 different files, all untouched."
+    },
+    {
+      "type": "discovery",
+      "context": "strongSubadditivity",
+      "description": "Cascade unlock: strongSubadditivity proved, unblocking 3 sorrys (qd_einselection,qd_envariance,qd_redundancy)"
+    },
+    {
+      "type": "pattern",
+      "context": "audit_dimensions",
+      "description": "Tonight has identified at least 3 statement-bug categories: (1) circularity (strategy assumes conclusion - session 151), (2) placeholder-mismatch (statement strengthened beyond what placeholder supports - session 203 gapDetector_agrees), (3) vacuous-existential (existential variable unused in body -"
     }
   ],
   "effectiveness": [
@@ -14921,10 +14980,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1296,
+    "journal_insights": 1303,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 18,
+    "activity_events": 21,
     "effectiveness_scored": 232
   },
   "by_module": {

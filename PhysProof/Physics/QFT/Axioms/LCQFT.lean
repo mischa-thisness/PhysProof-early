@@ -394,3 +394,12 @@ assert_no_sorry PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski
 assert_no_sorry PhysProof.LCQFT.minkowski_recovers_poincare
 assert_no_sorry PhysProof.LCQFT.relative_cauchy_evolution
 -- ============================================================
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.LCQFT
+assert_no_sorry haagKastler_is_lcqft_on_minkowski
+assert_no_sorry minkowski_recovers_poincare
+assert_no_sorry relative_cauchy_evolution
+end PhysProof.LCQFT
+-- ============================================================
