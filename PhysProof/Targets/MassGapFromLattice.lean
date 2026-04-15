@@ -1477,5 +1477,6 @@ assert_no_sorry sSup_sdiff_singleton_lt_of_bound
 -- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
 -- assert_no_sorry transferMatrix_eigenvalues_bddAbove
 -- skip: transitive sorry via transferMatrix_eigenvalue_le_one
+assert_no_sorry lattice_massGap_uniform
 end PhysProof
 -- ============================================================

@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-15T06:44:41.753140",
-  "total_triaged": 73,
+  "generated": "2026-04-15T07:31:22.962843",
+  "total_triaged": 67,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 5,
     "SUSPICIOUS": 12,
-    "UNKNOWN": 45,
-    "LIKELY_TRUE": 10
+    "UNKNOWN": 41,
+    "LIKELY_TRUE": 8
   },
   "results": [
     {
@@ -409,20 +409,6 @@
       "blocks_count": 1
     },
     {
-      "name": "WightmanTheory",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 442,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 6
-    },
-    {
       "name": "compact_simple_classification",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 662,
@@ -487,7 +473,7 @@
     {
       "name": "OS_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1478,
+      "line": 1495,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -501,7 +487,7 @@
     {
       "name": "OS_massGap_implies_Wightman_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1518,
+      "line": 1535,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -510,32 +496,6 @@
       "good_patterns": [
         "has completeness condition"
       ],
-      "blocks_count": 2
-    },
-    {
-      "name": "Wightman_to_OS",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1573,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 2
-    },
-    {
-      "name": "yang_mills_continuum_limit",
-      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 253,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
       "blocks_count": 2
     },
     {
@@ -671,23 +631,9 @@
       "blocks_count": 2
     },
     {
-      "name": "lattice_massGap_uniform",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1364,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has measurability condition"
-      ],
-      "blocks_count": 2
-    },
-    {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1417,
+      "line": 1414,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -1018,36 +964,6 @@
       "findings": [],
       "good_patterns": [
         "has measurability condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 2
-    },
-    {
-      "name": "OS_timeSemigroup_c0",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1415,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "LIKELY_TRUE",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 2
-    },
-    {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1540,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "LIKELY_TRUE",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition",
         "has completeness condition"
       ],
       "blocks_count": 2

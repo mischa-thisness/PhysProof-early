@@ -1646,5 +1646,8 @@ assert_no_sorry OS_cauchy_schwarz
 assert_no_sorry OS_contraction_sq_le
 assert_no_sorry osForm_add_right
 assert_no_sorry osForm_smul_right
+assert_no_sorry OS_timeSemigroup_c0
+assert_no_sorry Wightman_massGap_implies_OS_massGap
+assert_no_sorry Wightman_to_OS
 end PhysProof
 -- ============================================================

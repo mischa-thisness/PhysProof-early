@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-15T06:44:41.964704",
-  "total_scored": 73,
+  "generated": "2026-04-15T07:31:23.177906",
+  "total_scored": 67,
   "frontier_count": 11,
   "targets": [
     {
@@ -142,26 +142,6 @@
       "cascade_count": 1,
       "sketch_pct": 0,
       "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "WightmanTheory",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 442,
-      "kind": "structure",
-      "difficulty": "very-hard",
-      "score": 36,
-      "components": {
-        "base": 36,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "bounded_integrals_agree_of_represents",
@@ -321,26 +301,6 @@
       "is_frontier": false,
       "cascade_count": 0,
       "sketch_pct": 0.6,
-      "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1540,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 20,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
       "triage_verdict": "LIKELY_TRUE"
     },
     {
@@ -507,26 +467,6 @@
       "name": "cameron_martin_withDensity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
       "line": 383,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 11,
-      "components": {
-        "base": -4,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "OS_timeSemigroup_c0",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1415,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": 11,
@@ -766,27 +706,7 @@
     {
       "name": "OS_massGap_implies_Wightman_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1518,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 5,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "Wightman_to_OS",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1573,
+      "line": 1535,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 5,
@@ -886,47 +806,7 @@
     {
       "name": "OS_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1478,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": -4,
-      "components": {
-        "base": -4,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "yang_mills_continuum_limit",
-      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 253,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": -4,
-      "components": {
-        "base": -4,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "lattice_massGap_uniform",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1364,
+      "line": 1495,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": -4,
@@ -946,7 +826,7 @@
     {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1417,
+      "line": 1414,
       "kind": "theorem",
       "difficulty": "very-hard",
       "score": -4,

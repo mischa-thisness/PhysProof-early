@@ -1,9 +1,9 @@
 {
-  "updated": "2026-04-15T06:44:44.010374",
+  "updated": "2026-04-15T07:31:27.256277",
   "trends": {
-    "sessions_analyzed": 7,
-    "total_proved": 12,
-    "avg_proved_per_session": 1.71,
+    "sessions_analyzed": 8,
+    "total_proved": 18,
+    "avg_proved_per_session": 2.25,
     "proved_trend": [
       0.0,
       0.0,
@@ -11,7 +11,8 @@
       0.75,
       1.4,
       1.33,
-      1.71
+      1.71,
+      2.25
     ],
     "signal_trend": [
       0.0,
@@ -20,7 +21,8 @@
       0.055,
       0.066,
       0.064,
-      0.083
+      0.077,
+      0.093
     ],
     "stuck_to_proved_rate": 0.0,
     "anomalies": [
@@ -30,8 +32,8 @@
     "top_modules": {
       "lintegral_stepFun_eq_sum_scalarPVM in PVMMeasureIntegration.lean (session 202 iter3, 75 lines new, 0 sorry, commit 328e8": 1
     },
-    "latest_proved_avg": 1.71,
-    "latest_signal_avg": 0.083
+    "latest_proved_avg": 2.25,
+    "latest_signal_avg": 0.093
   },
   "session_stats": [
     {
@@ -108,13 +110,25 @@
     },
     {
       "session_id": 7,
-      "total_events": 82,
-      "manual_events": 16,
-      "auto_events": 65,
+      "total_events": 112,
+      "manual_events": 17,
+      "auto_events": 92,
       "proved": 4,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.195,
+      "signal_ratio": 0.152,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 8,
+      "total_events": 91,
+      "manual_events": 19,
+      "auto_events": 70,
+      "proved": 6,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.209,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }

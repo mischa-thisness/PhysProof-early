@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-15T06:44:41.694067",
+  "generated": "2026-04-15T07:31:22.900574",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9745,6 +9745,87 @@
       "session": 207,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** The \"parameter-unused-in-conclusion\" heuristic, run as a grep",
+      "session": 208,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** `native_decide` for concrete BF program evaluation (for",
+      "session": 208,
+      "heading": "What worked",
+      "sorry_refs": [
+        "native_decide"
+      ]
+    },
+    {
+      "description": "**Didn't work.** The earlier search strategy of picking top-ranked",
+      "session": 208,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work.** Trying to close `stabilizer_le_inclSM_range` via",
+      "session": 208,
+      "heading": "What worked",
+      "sorry_refs": [
+        "stabilizer_le_inclSM_range"
+      ]
+    },
+    {
+      "description": "**Parameter-unused-binding strengthening.** When a theorem has the shape",
+      "session": 208,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Conditional theorem via axiomatized infrastructure conclusion.**",
+      "session": 208,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*conclusion* of that infrastructure (e.g. the BPH plateau, the",
+      "session": 208,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**BF fuel monotonicity for concrete programs.** `bfRunOnInput_fuel_ge`",
+      "session": 208,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "bfRunOnInput_fuel_ge"
+      ]
+    },
+    {
+      "description": "**Weak parameter-unused-in-conclusion signatures are a second-class of",
+      "session": 208,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Bindings vs. strict inequalities for resource parameters.** The",
+      "session": 208,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Conditional theorems are a Lean-native encoding of the \"this is",
+      "session": 208,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `vacuousDecl`/linter arms race.** The build-gated `vacuousDecl`",
+      "session": 208,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "vacuousDecl",
+        "vacuousDecl"
+      ]
     }
   ],
   "successful_strategies": [
@@ -11671,6 +11752,11 @@
       "type": "pattern",
       "context": "conditional_theorem",
       "description": "Pattern: when the conclusion requires external infrastructure (Haar, Mathlib gaps), strengthen by adding explicit hypotheses that factor the external work. Conditional form preserves the semantic content while becoming sorry-free."
+    },
+    {
+      "type": "discovery",
+      "context": "WightmanTheory",
+      "description": "Cascade unlock: WightmanTheory proved, unblocking 6 sorrys (digital_physics,free_field,mass_gap_def,mass_gap_impossible,os_recon)"
     }
   ],
   "effectiveness": [
@@ -15166,10 +15252,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1332,
+    "journal_insights": 1344,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 20,
+    "activity_events": 21,
     "effectiveness_scored": 232
   },
   "by_module": {

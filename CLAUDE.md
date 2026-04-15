@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-15T06:44:44-06:00 -->
+<!-- Last updated: 2026-04-15T07:31:27-06:00 -->
 
 ## Current Project State
 
@@ -230,14 +230,18 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 73
-- Done: 609 (genuine proofs)
+- Open: 67
+- Done: 615 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 73
+- Ready: 67
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `kernel_simulable_by_bf` — session 208
+- `generic_quantum_darwinism` — session 208
+- `uv_stability` — session 208
+- `yang_mills_lattice_mass_gap` — session 208
 - `hermiteFunction_deriv_pointwise_bound` — session 197
 - `hermiteFunction_agmon_squared` — session 197
 - `OSHamiltonian` — session 197
@@ -246,13 +250,18 @@ Build completed successfully.
 - `csInnerSeries_deriv_summable_bound` — session 195
 - `norm_integralBounded_le` — session 194
 - `generalized_pair_verified` — session 191
-- `suffix_independence_verified` — session 191
-- `timesliceHilbert_normedAddCommGroup` — session 178
-- `timesliceHilbert_innerProductSpace` — session 178
-- `timesliceHilbert_completeSpace` — session 178
 
 ### Sessions Completed
-       207 sessions
+       208 sessions
 
 ### Next Priority
-(check latest journal)
+1. **Grep for more parameter-unused-in-conclusion patterns** across
+   the remaining 73 sorrys. The 4 closures in iteration 1 came from
+   a ~45 minute search; targeting the same pattern more
+   aggressively could yield 3–5 more in iteration 2.
+
+2. **Cross-reference priority ranking with triage verdicts before
+   target selection.** The top-ranked `ib_resolvent_left_inverse` is
+   documented FALSE; `scalarMeasure_eq_of_bounded_integrals_agree`
+   needs a bridge lemma. Add a filter that skips
+   

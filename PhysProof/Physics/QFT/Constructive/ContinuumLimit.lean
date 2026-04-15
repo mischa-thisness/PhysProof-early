@@ -280,5 +280,6 @@ end PhysProof.Constructive
 namespace PhysProof.Constructive
 assert_no_sorry ContinuumLimitExists
 assert_no_sorry ContinuumMassGap
+assert_no_sorry yang_mills_continuum_limit
 end PhysProof.Constructive
 -- ============================================================
