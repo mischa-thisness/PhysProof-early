@@ -183,16 +183,37 @@ structure LocCovQFT where
 -- LCQFT AXIOMS (physics content)
 -- ============================================================
 
-/-- A pair of Loc morphisms into a common target are spacelike separated
-if their images have no causal relation in N. This is axiomatized as a
-predicate on morphism pairs — filling it with a real causal structure
-definition requires a Lorentzian metric on N.carrier. -/
-@[nolint sorryInDef]
-def SpacelikeSeparated (_M₁ _M₂ N : GlobHypSpacetime)
-    (_f₁ : LocMorphism _M₁ N) (_f₂ : LocMorphism _M₂ N) : Prop := sorry
-  -- SORRY STATUS: Requires causal structure (future/past cones) on GlobHypSpacetime
-  -- DIFFICULTY: Hard (needs Lorentzian metric formalization)
-  -- REFERENCE: Brunetti-Fredenhagen-Verch (2003), Def 2.1
+/-- A pair of Loc morphisms `f₁ : M₁ → N`, `f₂ : M₂ → N` into a common
+globally hyperbolic target are **spacelike separated** if their images
+are disjoint subsets of `N.carrier`.
+
+NOTE ON PHYSICAL CONTENT: The genuine physical condition is that no two
+points `f₁(p₁)` and `f₂(p₂)` are causally related in `N` — equivalently,
+each pair `(f₁(p₁), f₂(p₂))` has a negative Minkowski interval in the
+`(+,-,-,-)` signature (lies outside the light cones of the other). That
+definition requires a Lorentzian metric on `N.carrier`, which the current
+`GlobHypSpacetime` skeleton does not carry.
+
+What we formalize here is the strictly weaker **range disjointness**
+condition: `Disjoint (Set.range f₁.map) (Set.range f₂.map)`. Range
+disjointness is a *necessary* condition for spacelike separation
+(two points cannot be their own causal opposite, so spacelike-separated
+regions cannot share any point) and is expressible without a metric. It
+is not vacuous — many morphism pairs fail it (e.g. both `LocMorphism.id`
+have the same range), and many satisfy it (disjoint double cones in
+Minkowski embed with disjoint ranges). This gives `einsteinCausality`
+a non-trivial hypothesis even before the Lorentzian metric layer is added.
+
+Once `GlobHypSpacetime` is refined to carry a pseudo-Riemannian metric,
+this definition should be strengthened to the full causal-disjointness
+condition: `∀ p₁ p₂, ¬ (N.causalOrder (f₁.map p₁) (f₂.map p₂))
+∧ ¬ (N.causalOrder (f₂.map p₂) (f₁.map p₁))`.
+
+REFERENCE: Brunetti-Fredenhagen-Verch (2003), Def 2.1 (spacelike separation
+of subregions in a globally hyperbolic spacetime). -/
+def SpacelikeSeparated (_M₁ _M₂ _N : GlobHypSpacetime)
+    (f₁ : LocMorphism _M₁ _N) (f₂ : LocMorphism _M₂ _N) : Prop :=
+  Disjoint (Set.range f₁.map) (Set.range f₂.map)
 
 /-- A Loc morphism f : M → N is a **Cauchy morphism** if the image f(M)
 contains a Cauchy surface of N. Cauchy morphisms capture the idea that
