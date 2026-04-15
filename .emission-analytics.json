@@ -1,41 +1,46 @@
 {
-  "updated": "2026-04-14T22:59:04.026438",
+  "updated": "2026-04-14T23:18:01.165588",
   "trends": {
-    "sessions_analyzed": 5,
-    "total_proved": 5,
-    "avg_proved_per_session": 1.0,
+    "sessions_analyzed": 6,
+    "total_proved": 4,
+    "avg_proved_per_session": 0.67,
     "proved_trend": [
-      3.0,
-      1.5,
-      1.67,
-      1.25,
-      1.0
+      0.0,
+      0.0,
+      0.67,
+      0.5,
+      0.4,
+      0.67
     ],
     "signal_trend": [
-      0.022,
-      0.011,
-      0.066,
-      0.049,
-      0.061
+      0.007,
+      0.004,
+      0.061,
+      0.046,
+      0.053,
+      0.078
     ],
     "stuck_to_proved_rate": 0.0,
     "anomalies": [
-      "Session 201: 0 proofs despite 8 manual events"
+      "Session None: 0.7% signal ratio (almost pure telemetry)",
+      "Session 201: 0 proofs despite 9 manual events"
     ],
-    "top_modules": {},
-    "latest_proved_avg": 1.0,
-    "latest_signal_avg": 0.061
+    "top_modules": {
+      "lintegral_stepFun_eq_sum_scalarPVM in PVMMeasureIntegration.lean (session 202 iter3, 75 lines new, 0 sorry, commit 328e8": 1
+    },
+    "latest_proved_avg": 0.67,
+    "latest_signal_avg": 0.078
   },
   "session_stats": [
     {
       "session_id": null,
-      "total_events": 767,
-      "manual_events": 17,
-      "auto_events": 588,
-      "proved": 3,
+      "total_events": 274,
+      "manual_events": 2,
+      "auto_events": 158,
+      "proved": 0,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.022,
+      "signal_ratio": 0.007,
       "stuck_to_proved": 0,
       "stuck_total": 0
     },
@@ -77,15 +82,27 @@
     },
     {
       "session_id": 201,
-      "total_events": 75,
-      "manual_events": 8,
-      "auto_events": 65,
+      "total_events": 108,
+      "manual_events": 9,
+      "auto_events": 95,
       "proved": 0,
       "stuck": 2,
       "errors": 0,
-      "signal_ratio": 0.107,
+      "signal_ratio": 0.083,
       "stuck_to_proved": 0,
       "stuck_total": 2
+    },
+    {
+      "session_id": 202,
+      "total_events": 49,
+      "manual_events": 10,
+      "auto_events": 36,
+      "proved": 2,
+      "stuck": 1,
+      "errors": 0,
+      "signal_ratio": 0.204,
+      "stuck_to_proved": 0,
+      "stuck_total": 1
     }
   ]
 }

@@ -133,16 +133,6 @@
       "poisons": []
     },
     {
-      "id": "spectralGenerator_extends",
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "heat": 0.405,
-      "score": 31,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "spectralPVM",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "heat": 0.4,
@@ -154,6 +144,16 @@
         "bounded_spectral_theorem",
         "for"
       ]
+    },
+    {
+      "id": "spectralGenerator_extends",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "heat": 0.395,
+      "score": 29,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
     },
     {
       "id": "stepApprox_convergence",
@@ -845,5 +845,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-04-14T22:59:03.842243"
+  "generated": "2026-04-14T23:18:00.985405"
 }

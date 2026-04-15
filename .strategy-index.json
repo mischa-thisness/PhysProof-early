@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-14T22:59:03.563891",
+  "generated": "2026-04-14T23:18:00.708174",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9422,6 +9422,55 @@
       "session": 201,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worktree symlink optimization, fixed.** Iteration 2's agent E",
+      "session": 202,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Public `stepFunTrunc` rather than touching `private stepFun`.**",
+      "session": 202,
+      "heading": "What worked",
+      "sorry_refs": [
+        "stepFunTrunc",
+        "private stepFun"
+      ]
+    },
+    {
+      "description": "**Single-line proof via composition.** The proof of",
+      "session": 202,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Statement bugs from refactors are silent and long-lived.** Session",
+      "session": 202,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`stepFun` vs `stepApprox` vs `stepFunTrunc`.** PhysProof now has",
+      "session": 202,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "stepFun",
+        "stepApprox",
+        "stepFunTrunc"
+      ]
+    },
+    {
+      "description": "*three* dyadic step approximation definitions, each typed differently",
+      "session": 202,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Transitive blockers are invisible to per-target metrics.** The",
+      "session": 202,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -11251,16 +11300,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "axiomPromotion",
-      "description": "starting axiom-promotion pass on remaining contagion roots: timeTranslateTestFn (8 poisoned), segalFieldFn (6), freeScalarField (4). Same pattern as adjointFieldMap_exists \u2014 promote sorry to axiom with structural-bug docstring."
-    },
-    {
-      "type": "pattern",
-      "context": "axiom_promotion",
-      "description": "axiom promotion unblocks assert_no_sorry cascades: converting a sorry'd def to axiom + wrapper changes downstream from sorryAx-reachable to axiom-reachable. assert_no_sorry only checks for sorryAx, so 3 previously-commented guards just re-enabled and pass cleanly."
-    },
-    {
-      "type": "strategy",
       "context": "S200",
       "description": "Parallel attack on top-ranked ready targets. LIKELY_TRUE first (high sketch %): transferMatrix_secondEigenvalue_pos (86%), scalarMeasure_eq_of_bounded_integrals_agree (40 score), weighted_stepFun_L2_convergence (94%). Each in its own worktree (avoid build stampede from session 187)."
     },
@@ -11318,6 +11357,26 @@
       "type": "pattern",
       "context": "worktree_optimization",
       "description": "Worktree build cache trick discovered by Agent E: symlink .lake/packages/*/lake/build to main worktree + copy main .lake/build/{lib,ir} to worktree. Turns 30-min cold worktree builds into <60 sec incremental. Should be part of setup-worktree.sh. Saves huge budget for parallel agents."
+    },
+    {
+      "type": "strategy",
+      "context": "S202",
+      "description": "Iteration 3 strategy: try the high-sketch SUSPICIOUS targets that nobody has touched yet (ib_resolvent, spectralGenerator), and concretely build the next session-200 follow-up helper. Targets are now in 3 different files - clean separation, no merge conflicts."
+    },
+    {
+      "type": "discovery",
+      "context": "spectralGenerator_extends",
+      "description": "Agent I (rapid 85s response): outer proof body is 91% sketch-complete but the remaining 9% is one inner sorry that itself depends on stepApprox_convergence \u2014 the project's biggest bottleneck (blocks 10+ downstream). Sessions 164 + 194 already exhausted 6 elementary approaches. The 91% sketch score f"
+    },
+    {
+      "type": "pattern",
+      "context": "statement_bug_from_refactor",
+      "description": "Pattern: silent statement bugs from refactors. Session 117 changed stepApprox sampling, didn't update downstream identities. Sessions 097-201 all assumed the old identity. The lesson: when refactoring a definition used in identity-style claims, check ALL downstream proofs that depend on the OLD defi"
+    },
+    {
+      "type": "discovery",
+      "context": "worktree_packages_symlink",
+      "description": "Agent J fixed the worktree symlink trick: at the package level it works as 'rm -rf /.lake/packages && ln -s /.lake/packages /.lake/packages' rather than per-subpackage. After that, full incremental build = 1.1 sec. Worth patching setup-worktree.sh."
     }
   ],
   "effectiveness": [
@@ -14813,10 +14872,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1283,
+    "journal_insights": 1290,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 14,
+    "activity_events": 16,
     "effectiveness_scored": 232
   },
   "by_module": {
