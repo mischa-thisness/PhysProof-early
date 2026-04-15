@@ -139,6 +139,12 @@ def score_target(sorry_entry, poison_sources, poisoned_targets,
             triage_adj = -50  # Don't waste time
         elif verdict == 'VACUOUS':
             triage_adj = -30
+        elif verdict == 'SUSPICIOUS':
+            # Session 208 calibration: ib_resolvent_left_inverse + scalarMeasure_eq_of_bounded_integrals_agree
+            # both ranked #1–4 with SUSPICIOUS verdicts but are documented infrastructure blockers
+            # (ib_resolvent needs 2+ sub-sorries; scalarMeasure needs a Mathlib-bridge lemma).
+            # Heavy penalty so future sessions don't rediscover these dead ends.
+            triage_adj = -25
         elif verdict == 'POISONED':
             triage_adj = -15  # Overlap with poison_penalty
         elif verdict == 'FATIGUED':
