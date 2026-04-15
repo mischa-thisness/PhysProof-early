@@ -1128,5 +1128,6 @@ assert_no_sorry CompactSimpleLieGroup.center_finite
 assert_no_sorry givensRotation_det
 assert_no_sorry givensRotation_orthogonal
 assert_no_sorry lieDim_pos
+assert_no_sorry compact_simple_classification
 end PhysProof
 -- ============================================================

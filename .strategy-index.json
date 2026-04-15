@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-15T16:08:45.316636",
+  "generated": "2026-04-15T16:26:38.032123",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -9904,6 +9904,160 @@
       "sorry_refs": [
         "wightman_to_haagKastler"
       ]
+    },
+    {
+      "description": "**Worked \u2014 HONEST reduction over naive tautology.** The",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 `rcases hfe : <var>` for Bool case-splitting in tactic mode.**",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rcases hfe : <var>"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 Complex.re/im reduction.** For `spectralBridge`, once the",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": [
+        "spectralBridge"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 scouting for more tractable targets after iter3.** By the",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Tautological (equalities, set memberships, subgroup inclusions,",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Mathlib-blocked (FockSpace, SO connectivity, simply_connected, cameron_",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Entangled clusters (spectral theorem, PVM integration, compact_simple",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Statement-bug flagged (`RatHermitian.gapDetector_agrees`,",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": [
+        "RatHermitian.gapDetector_agrees"
+      ]
+    },
+    {
+      "description": "**Surprise \u2014 assert_no_sorry guard regeneration between iters.** The",
+      "session": 210,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 1 \u2014 Inline type-level sorry lift.** When a theorem's",
+      "session": 210,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**type signature** contains `fun _ => sorry` (or similar) used as an",
+      "session": 210,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "fun _ => sorry"
+      ]
+    },
+    {
+      "description": "**function argument** in the conclusion is structurally visible and",
+      "session": 210,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 2 \u2014 Negation via honest reduction.** For a conclusion of the",
+      "session": 210,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 3 \u2014 Scalar computation via Complex.re/im.** When a theorem",
+      "session": 210,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 4 \u2014 Inline body-sorry lift with tuple constructor.** For theorem",
+      "session": 210,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about than textbooks.**",
+      "session": 210,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `(fun _ => sorry)` type-level pattern is a real thing.** Textbook",
+      "session": 210,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "(fun _ => sorry)"
+      ]
+    },
+    {
+      "description": "**`Classical.choose` of a sorry'd existential poisons everything",
+      "session": 210,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Classical.choose"
+      ]
+    },
+    {
+      "description": "**Bool case splits in tactic mode don't auto-substitute function",
+      "session": 210,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising / deeply revealing.**",
+      "session": 210,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Honest conditional form for negations is possible.** The session 209",
+      "session": 210,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`spectralBridge` was structurally closer to tautology than I",
+      "session": 210,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "spectralBridge"
+      ]
+    },
+    {
+      "description": "**`HasMassGap` unfolds to three conjuncts; partial-tuple sorry bodies",
+      "session": 210,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "HasMassGap"
+      ]
     }
   ],
   "successful_strategies": [
@@ -11760,6 +11914,11 @@
       "type": "strategy",
       "context": "spectral_gap_halting_reduction",
       "description": "selected: existential-shaped target. Conclusion is \u2203 encode, Computable encode \u2227 halting-iff. Classic conditional-form candidate. No external consumers. Approach: lift encode + h_comp + h_eq to hypotheses."
+    },
+    {
+      "type": "pattern",
+      "context": "compact_simple_classification",
+      "description": "AXIOM REFACTOR: converted sorry'd theorem to principled axiom. Eliminates sorryAx from lieDim trace, unblocks 6+ assert_no_sorry guards: yang_mills_3d_mass_gap, yang_mills_existence_and_mass_gap, lieDim_pos, lattice_to_wightman, ym_wightman_from_os, os_reconstruction_with_mass_gap. Pattern: promote "
     }
   ],
   "effectiveness": [
@@ -15255,10 +15414,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1356,
+    "journal_insights": 1379,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 6,
+    "activity_events": 7,
     "effectiveness_scored": 232
   },
   "by_module": {

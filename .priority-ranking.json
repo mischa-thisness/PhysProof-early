@@ -1,48 +1,8 @@
 {
-  "generated": "2026-04-15T16:08:45.593693",
-  "total_scored": 38,
+  "generated": "2026-04-15T16:26:38.301760",
+  "total_scored": 37,
   "frontier_count": 8,
   "targets": [
-    {
-      "name": "ib_resolvent_left_inverse",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1470,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 63,
-      "components": {
-        "base": 23,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 40,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.99,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "tendsto_product_tfc",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2411,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 53,
-      "components": {
-        "base": 13,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 40,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.98,
-      "triage_verdict": "SUSPICIOUS"
-    },
     {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -104,23 +64,23 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "bounded_integrals_agree_of_represents",
+      "name": "ib_resolvent_left_inverse",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1954,
+      "line": 1470,
       "kind": "theorem",
       "difficulty": "hard",
-      "score": 35,
+      "score": 38,
       "components": {
-        "base": 25,
+        "base": 23,
         "contagion_frontier": 0,
         "poison_penalty": 0,
-        "sketch_progress": 10,
-        "triage_adjustment": 0,
+        "sketch_progress": 40,
+        "triage_adjustment": -25,
         "cascade_estimate": 0
       },
       "is_frontier": false,
       "cascade_count": 0,
-      "sketch_pct": 0.75,
+      "sketch_pct": 0.99,
       "triage_verdict": "SUSPICIOUS"
     },
     {
@@ -184,23 +144,23 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "stepApprox_convergence",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 523,
+      "name": "tendsto_product_tfc",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2411,
       "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 26,
+      "difficulty": "hard",
+      "score": 28,
       "components": {
-        "base": -14,
+        "base": 13,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 40,
-        "triage_adjustment": 0,
+        "triage_adjustment": -25,
         "cascade_estimate": 0
       },
       "is_frontier": false,
       "cascade_count": 0,
-      "sketch_pct": 0.96,
+      "sketch_pct": 0.98,
       "triage_verdict": "SUSPICIOUS"
     },
     {
@@ -284,66 +244,6 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "constructSpectralPVM_domain_eq",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 691,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 16,
-      "components": {
-        "base": 16,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "constructSpectralPVM_inner_eq",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 738,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 16,
-      "components": {
-        "base": 16,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "constructSpectralPVM_domain_scalarMeasure",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 844,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 16,
-      "components": {
-        "base": 16,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "line": 751,
@@ -382,6 +282,26 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "LIKELY_TRUE"
+    },
+    {
+      "name": "bounded_integrals_agree_of_represents",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1954,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 10,
+      "components": {
+        "base": 25,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 10,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0.75,
+      "triage_verdict": "SUSPICIOUS"
     },
     {
       "name": "GaugeTransformation.inv'",
@@ -464,26 +384,6 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "creation_adjoint",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1581,
-      "kind": "theorem",
-      "difficulty": "mathlib-blocker",
-      "score": 8,
-      "components": {
-        "base": 8,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 1754,
@@ -524,26 +424,6 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "compact_simple_classification",
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 662,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 6,
-      "components": {
-        "base": 6,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "spectralGapMatrix_continuous",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 532,
@@ -564,6 +444,26 @@
       "triage_verdict": "UNKNOWN"
     },
     {
+      "name": "stepApprox_convergence",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 523,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 1,
+      "components": {
+        "base": -14,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 40,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0.96,
+      "triage_verdict": "SUSPICIOUS"
+    },
+    {
       "name": "finite_lattice_gap_decidable",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "line": 682,
@@ -582,26 +482,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "integralBounded_indicatorBdd_tendsto",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3244,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
     },
     {
       "name": "bisectLimit_is_eigenvalue",
@@ -684,6 +564,66 @@
       "triage_verdict": "UNKNOWN"
     },
     {
+      "name": "constructSpectralPVM_domain_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 691,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": -9,
+      "components": {
+        "base": 16,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "SUSPICIOUS"
+    },
+    {
+      "name": "constructSpectralPVM_inner_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 738,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": -9,
+      "components": {
+        "base": 16,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "SUSPICIOUS"
+    },
+    {
+      "name": "constructSpectralPVM_domain_scalarMeasure",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 844,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": -9,
+      "components": {
+        "base": 16,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "SUSPICIOUS"
+    },
+    {
       "name": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 588,
@@ -722,6 +662,46 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "creation_adjoint",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1581,
+      "kind": "theorem",
+      "difficulty": "mathlib-blocker",
+      "score": -17,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "SUSPICIOUS"
+    },
+    {
+      "name": "integralBounded_indicatorBdd_tendsto",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 3244,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": -30,
+      "components": {
+        "base": -5,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "SUSPICIOUS"
     },
     {
       "name": "bounded_spectral_theorem",

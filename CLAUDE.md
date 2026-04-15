@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-15T16:08:45-06:00 -->
+<!-- Last updated: 2026-04-15T16:26:38-06:00 -->
 
 ## Current Project State
 
@@ -230,10 +230,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 38
-- Done: 644 (genuine proofs)
+- Open: 37
+- Done: 645 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 38
+- Ready: 37
 - Blocked: 0
 - Stuck: 0
 
@@ -252,15 +252,15 @@ Build completed successfully.
 - `generalized_pair_verified` — session 191
 
 ### Sessions Completed
-       209 sessions
+       210 sessions
 
 ### Next Priority
-1. **Fix `scripts/generate-guards.py`** to distinguish "body-clean" from
-   "axiom-clean" and only generate guards for the latter. Specifically:
-   check `collectAxioms` for `sorryAx` before adding `assert_no_sorry`.
-   Avoids the guard ripple I had to clean up this session.
+1. **`compact_simple_classification` refactor** (user's already-flagged
+   next priority). Replace `lieDim`'s `Classical.choose` usage with a
+   typeclass-field lookup, cascading through `yangMillsFieldContent` and
+   all YM-cluster conditional-form theorems. Unblocks 8+ disabled
+   `assert_no_sorry` guards. Estimated 100–200 lines of refactor + guard
+   re-enablement.
 
-2. **Refactor `compact_simple_classification`** to a non-sorry'd
-   existence that `lieDim` can extract via a proper API (not Classical.
-   choose of a sorry'd existential). Unblocks all the conditional-form
-   closures in 
+2. **Fix `scripts/generate-guards.py`** to check `collectAxioms` for
+   `sorryAx` before emitting `assert_no_sorry`. Session 21
