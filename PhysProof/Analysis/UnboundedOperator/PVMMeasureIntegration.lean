@@ -144,5 +144,80 @@ example (E : ProjectionValuedMeasure H) (x : H)
   rw [lintegral_simpleFun_scalarPVMMeasure E x 0 a c h_mono]
   simp
 
+/-- **Dyadic left endpoint at level n.**
+For `n : ℕ` and `k : ℕ`, this is `((-n·2^n + k : ℤ) : ℝ) / 2^n`, the left endpoint
+of the k-th level-n dyadic sub-interval of `[-n, n)`. -/
+noncomputable def dyadicLeft (n : ℕ) (k : ℕ) : ℝ :=
+  ((-(n : ℤ) * 2^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n
+
+lemma dyadicLeft_succ (n k : ℕ) :
+    dyadicLeft n (k + 1) =
+      (((-(n : ℤ) * 2^n + (k : ℤ)) + 1 : ℤ) : ℝ) / (2 : ℝ)^n := by
+  unfold dyadicLeft
+  congr 1
+  push_cast
+  ring
+
+lemma dyadicLeft_mono (n : ℕ) : Monotone (dyadicLeft n) := by
+  intro i j hij
+  unfold dyadicLeft
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := pow_pos two_pos n
+  rw [div_le_div_iff_of_pos_right h2n]
+  have : ((-(n : ℤ) * 2^n + (i : ℤ) : ℤ) : ℝ) ≤ ((-(n : ℤ) * 2^n + (j : ℤ) : ℤ) : ℝ) := by
+    exact_mod_cast by omega
+  exact this
+
+/-- **Truncated dyadic step function as `ℝ≥0∞`-valued indicator sum.**
+
+Given `f : ℝ → ℝ` and a level `n : ℕ`, this is the value of the level-n dyadic step
+approximation of `f`, truncated to the interval `[-n, n)`. On the k-th level-n
+dyadic interval `[dyadicLeft n k, dyadicLeft n (k+1))`, the value is
+`ENNReal.ofReal (f (dyadicLeft n k))`. Outside `[-n, n)`, the value is `0`.
+
+Definitionally, this is the **finite sum over `Finset.range (2 · n · 2^n)`** of
+scaled indicators. The disjointness of the level-n dyadic intervals ensures that
+at each point `t`, at most one summand is nonzero, so the sum evaluates pointwise
+to the step function. -/
+noncomputable def stepFunTrunc (f : ℝ → ℝ) (n : ℕ) (t : ℝ) : ℝ≥0∞ :=
+  (Finset.range (2 * n * 2^n)).sum (fun k =>
+    ENNReal.ofReal (f (dyadicLeft n k)) *
+      Set.indicator (Set.Ico (dyadicLeft n k) (dyadicLeft n (k+1)))
+        (fun _ => (1 : ℝ≥0∞)) t)
+
+/-- **Lintegral of the truncated dyadic step function against `scalarPVMMeasure`.**
+
+The Lebesgue integral of `stepFunTrunc f n` (the level-n dyadic step approximation of
+`f` truncated to `[-n, n)`) against the scalar PVM measure `scalarPVMMeasure E y`
+equals the explicit weighted sum over level-n dyadic intervals:
+$$\int_{\mathbb{R}} \mathrm{stepFunTrunc}(f, n)(t)\, d\mu_y(t)
+  = \sum_{k < 2n \cdot 2^n}\ f(\ell_k)\ \mu_y([\ell_k, \ell_{k+1})),$$
+where `ℓ_k = dyadicLeft n k = (-(n) * 2^n + k) / 2^n` is the left endpoint of
+the k-th level-n dyadic interval.
+
+This is the next concrete piece of the bridge between PhysProof's PVM integration
+machinery (dyadic Riemann sums in `PVMIntegration.lean`) and Mathlib's Lebesgue
+integration theory. It composes the base case `lintegral_indicator_scalarPVMMeasure`
+via the linearity lemma `lintegral_simpleFun_scalarPVMMeasure` applied to the
+dyadic partition with `c k = ENNReal.ofReal (f (dyadicLeft n k))` and `a = dyadicLeft n`.
+
+## Reference
+Reed & Simon Vol. I, Thm VII.2 — the spectral decomposition of a bounded operator
+in terms of its PVM expresses all integrals in terms of the scalar measure
+$\mu_y(S) = \|E(S)y\|^2$. -/
+theorem lintegral_stepFun_eq_sum_scalarPVM
+    (E : ProjectionValuedMeasure H) (y : H) (f : ℝ → ℝ) (n : ℕ) :
+    (∫⁻ t, stepFunTrunc f n t ∂(scalarPVMMeasure E y)) =
+    (Finset.range (2 * n * 2^n)).sum (fun k =>
+      ENNReal.ofReal (f (dyadicLeft n k)) *
+        scalarPVMMeasure E y (Set.Ico (dyadicLeft n k) (dyadicLeft n (k+1)))) := by
+  -- Unfold `stepFunTrunc` and apply the linearity lemma directly: the shape matches
+  -- `lintegral_simpleFun_scalarPVMMeasure` with
+  --   `a = dyadicLeft n`  and  `c k = ENNReal.ofReal (f (dyadicLeft n k))`.
+  unfold stepFunTrunc
+  exact lintegral_simpleFun_scalarPVMMeasure E y (2 * n * 2^n)
+    (dyadicLeft n) (fun k => ENNReal.ofReal (f (dyadicLeft n k))) (dyadicLeft_mono n)
+
+#check @lintegral_stepFun_eq_sum_scalarPVM
+
 end ProjectionValuedMeasure
 end PhysProof
