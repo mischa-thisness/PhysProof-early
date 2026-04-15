@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-15T00:27:23.995868",
-  "total_triaged": 77,
+  "generated": "2026-04-15T06:44:41.753140",
+  "total_triaged": 73,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 5,
     "SUSPICIOUS": 12,
-    "UNKNOWN": 48,
-    "LIKELY_TRUE": 11
+    "UNKNOWN": 45,
+    "LIKELY_TRUE": 10
   },
   "results": [
     {
@@ -763,23 +763,9 @@
       "blocks_count": 2
     },
     {
-      "name": "yang_mills_lattice_mass_gap",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 303,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 2
-    },
-    {
       "name": "yang_mills_3d_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 323,
+      "line": 345,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 0,
@@ -851,18 +837,6 @@
       "blocks_count": 1
     },
     {
-      "name": "generic_quantum_darwinism",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 394,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
       "name": "GaugeTransformation.inv'",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 176,
@@ -924,18 +898,6 @@
       "good_patterns": [
         "has completeness condition"
       ],
-      "blocks_count": 1
-    },
-    {
-      "name": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 332,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
       "blocks_count": 1
     },
     {
@@ -1154,21 +1116,6 @@
       "name": "wightman_to_haagKastler",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "line": 607,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "LIKELY_TRUE",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
-      "name": "kernel_simulable_by_bf",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 362,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,

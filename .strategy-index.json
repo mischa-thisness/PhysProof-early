@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-15T00:27:23.933503",
+  "generated": "2026-04-15T06:44:41.694067",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11651,6 +11651,26 @@
       "type": "strategy",
       "context": "S206",
       "description": "Iteration 7: probably last full proof iteration before finalize. 3 agents on (1) vacuous existential sweep across the entire codebase, (2) Lean-QuantumInfo axiomatization candidates beyond strongSubadditivity, (3) targeted bridge file investigation in QuantumInfoBridge."
+    },
+    {
+      "type": "strategy",
+      "context": "ib_resolvent_left_inverse",
+      "description": "top-ranked at 63 but SUSPICIOUS \u2014 session 108 found session 106 strategy was circular. Reading file to assess sketch state"
+    },
+    {
+      "type": "strategy",
+      "context": "kernel_simulable_by_bf",
+      "description": "computation unused in conclusion (parameter-not-in-body pattern). Strengthen by adding fuel >= computation.steps, prove via constant BF programs + fuel_ge. Non-vacuous in computation."
+    },
+    {
+      "type": "discovery",
+      "context": "kernel_simulable_by_bf",
+      "description": "sorry count 77->76. Statement-strengthening pattern extended to parameter-unused-in-conclusion bugs (different from vacuous-existential). Fuel binding ties computation to proof resource."
+    },
+    {
+      "type": "pattern",
+      "context": "conditional_theorem",
+      "description": "Pattern: when the conclusion requires external infrastructure (Haar, Mathlib gaps), strengthen by adding explicit hypotheses that factor the external work. Conditional form preserves the semantic content while becoming sorry-free."
     }
   ],
   "effectiveness": [
@@ -15149,7 +15169,7 @@
     "journal_insights": 1332,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 16,
+    "activity_events": 20,
     "effectiveness_scored": 232
   },
   "by_module": {

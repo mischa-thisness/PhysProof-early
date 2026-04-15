@@ -1,14 +1,14 @@
 {
-  "generated": "2026-04-14T21:30:17.474165",
+  "generated": "2026-04-15T06:16:22.309125",
   "stats": {
-    "total_findings": 28,
+    "total_findings": 29,
     "critical": 0,
     "high": 0,
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 171,
-    "files_with_findings": 15,
+    "files_audited": 172,
+    "files_with_findings": 16,
     "files_clean": 156,
     "integrity_avg": 92
   },
@@ -35,7 +35,7 @@
       "severity": "high",
       "type": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 272,
+      "line": 274,
       "declaration": "constructSpectralPVM"
     },
     {
@@ -43,7 +43,7 @@
       "type": "false-statement",
       "target": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 633,
+      "line": 635,
       "declaration": "id"
     },
     {
@@ -52,20 +52,25 @@
       "target": "h_uniform_cauchy",
       "session": "192",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2456,
+      "line": 2529,
       "declaration": "tendsto_product_tfc"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2598,
+      "line": 2671,
       "declaration": "functionalCalculus_polynomial"
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
       "line": 160,
       "declaration": "PrefixFreeSet"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 670,
+      "declaration": "RatHermitian.toFiniteSpectrum"
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
@@ -167,7 +172,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1424,
+      "line": 1438,
       "declaration": "lattice_to_wightman"
     },
     {
@@ -394,6 +399,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-04-04"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean",
+      "id": "pvm_measure_integration",
+      "label": "PVM Measure Integration Bridge",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-14"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -1453,7 +1468,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-14"
+      "auditDate": "2026-04-15"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1547,7 +1562,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-14"
+      "auditDate": "2026-04-15"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
