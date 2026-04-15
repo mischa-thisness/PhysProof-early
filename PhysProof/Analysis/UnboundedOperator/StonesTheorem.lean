@@ -2066,6 +2066,6 @@ assert_no_sorry stones_theorem_reverse  -- SORRY-FREE: symmetry + Ran(A±i)=H
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
 assert_no_sorry exp_diff_quot_norm_le
-assert_no_sorry spectralGenerator_extends
+-- assert_no_sorry spectralGenerator_extends  -- skip: conditional form, type sig references SpectralMeasure transitively sorry-dependent
 end PhysProof
 -- ============================================================

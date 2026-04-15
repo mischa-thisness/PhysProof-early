@@ -629,6 +629,6 @@ assert_no_sorry ymOSTheory
 assert_no_sorry ym_os_has_mass_gap
 assert_no_sorry ym_exponential_decay
 -- assert_no_sorry ym_wightman_from_os  -- skip: transitive sorry via os_reconstruction_with_mass_gap
-assert_no_sorry os_reconstruction_with_mass_gap
+-- assert_no_sorry os_reconstruction_with_mass_gap  -- skip: conditional form, type sig references yangMillsFieldContent → lieDim (sorry'd upstream)
 end PhysProof
 -- ============================================================

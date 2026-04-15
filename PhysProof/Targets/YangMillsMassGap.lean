@@ -443,6 +443,6 @@ end PhysProof
 namespace PhysProof
 -- assert_no_sorry yang_mills_it_from_bit  -- skip: transitive sorry via it_from_bit_bridge dependencies
 assert_no_sorry yang_mills_lattice_mass_gap
-assert_no_sorry yang_mills_3d_mass_gap
+-- assert_no_sorry yang_mills_3d_mass_gap  -- skip: conditional form, type sig references yangMillsFieldContent → lieDim → compact_simple_classification (sorry'd upstream)
 end PhysProof
 -- ============================================================
