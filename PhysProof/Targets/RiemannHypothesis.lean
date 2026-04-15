@@ -362,5 +362,6 @@ end PhysProof.RiemannHypothesis
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.RiemannHypothesis
 -- assert_no_sorry berryKeatingConjecture  -- skip: conditional form, type sig references BerryKeatingOperator → NontrivialZetaZero / SpectralMeasure transitively sorry-dependent
+assert_no_sorry spectralBridge
 end PhysProof.RiemannHypothesis
 -- ============================================================

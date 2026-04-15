@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-15T10:22:55.553312",
-  "total_triaged": 43,
+  "generated": "2026-04-15T12:18:39.879972",
+  "total_triaged": 38,
   "verdicts": {
     "LIKELY_FALSE": 1,
-    "POISONED": 3,
+    "POISONED": 2,
     "SUSPICIOUS": 9,
-    "UNKNOWN": 26,
+    "UNKNOWN": 22,
     "LIKELY_TRUE": 4
   },
   "results": [
@@ -71,24 +71,6 @@
           "check": "contagion",
           "verdict": "POISONED",
           "reason": "Transitively poisoned by sorry'd def 'segalFieldFn' (high severity)"
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "freeScalarField_massGap",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1079,
-      "status": "open",
-      "difficulty": "medium",
-      "attempts": 2,
-      "verdict": "POISONED",
-      "findings": [
-        {
-          "check": "contagion",
-          "verdict": "POISONED",
-          "reason": "Transitively poisoned by sorry'd def 'freeScalarField' (medium severity)"
         }
       ],
       "good_patterns": [],
@@ -464,53 +446,15 @@
       "blocks_count": 2
     },
     {
-      "name": "spectral_gap_undecidable",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 560,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
-      "name": "spectral_gap_halting_reduction",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 586,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
       "name": "finite_lattice_gap_decidable",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 649,
+      "line": 682,
       "status": "open",
       "difficulty": "hard",
       "attempts": 2,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
-      "name": "yang_mills_existence_and_mass_gap",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 239,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
       "blocks_count": 2
     },
     {
@@ -582,9 +526,7 @@
       "attempts": 0,
       "verdict": "UNKNOWN",
       "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
+      "good_patterns": [],
       "blocks_count": 1
     },
     {
@@ -610,20 +552,6 @@
       "findings": [],
       "good_patterns": [],
       "blocks_count": 1
-    },
-    {
-      "name": "spectralBridge",
-      "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 248,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has self-adjoint condition"
-      ],
-      "blocks_count": 0
     },
     {
       "name": "scalarMeasure_eq_of_bounded_integrals_agree",

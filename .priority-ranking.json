@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-15T10:22:55.761053",
-  "total_scored": 43,
+  "generated": "2026-04-15T12:18:40.087690",
+  "total_scored": 38,
   "frontier_count": 8,
   "targets": [
     {
@@ -564,74 +564,14 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "spectral_gap_undecidable",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 560,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 5,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "finite_lattice_gap_decidable",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 649,
+      "line": 682,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 1,
       "components": {
         "base": 1,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "spectral_gap_halting_reduction",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 586,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": -4,
-      "components": {
-        "base": -4,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "yang_mills_existence_and_mass_gap",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 239,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": -4,
-      "components": {
-        "base": -4,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -782,46 +722,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "spectralBridge",
-      "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 248,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -17,
-      "components": {
-        "base": -17,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "freeScalarField_massGap",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1079,
-      "kind": "theorem",
-      "difficulty": "medium",
-      "score": -38,
-      "components": {
-        "base": -3,
-        "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 0,
-        "triage_adjustment": -15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "POISONED"
     },
     {
       "name": "bounded_spectral_theorem",
