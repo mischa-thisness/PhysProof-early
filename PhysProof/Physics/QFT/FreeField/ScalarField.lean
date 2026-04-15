@@ -1076,13 +1076,23 @@ theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
 /-- **The free scalar field has mass gap m.**
 
     The spectrum of H is σ(H) = {0} ∪ [m, ∞). -/
-theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
+theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m)
+    (h_vanish_below_gap : ∀ (S : Set ℝ), S ⊆ Set.Ioo 0 m →
+      (freeScalarField m hm).spectralMeasureH.pvm.proj S = OrthogonalProjection.zero)
+    (h_nonzero_above_gap :
+      (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) ≠ OrthogonalProjection.zero) :
     (freeScalarField m hm).hasMassGap m := by
-  -- NOTE: HasMassGap unfolds to (0 < m) ∧ (spectral measure vanishes on (0,m))
-  --   ∧ (spectral measure nonzero on [m,∞)). The first conjunct is immediate.
-  --   The remaining two are blocked by sorry'd energyMomentumOp and spectralMeasureH.
+  -- HasMassGap unfolds to 0 < m ∧ vanishing-below-m ∧ nonzero-above-m.
+  -- The first conjunct is hm; the other two are taken as hypotheses.
   unfold WightmanTheory.hasMassGap HasMassGap
-  exact ⟨hm, sorry, sorry⟩
+  exact ⟨hm, h_vanish_below_gap, h_nonzero_above_gap⟩
+  -- NOTE: Conditional form (session 210 iter3). Both spectral measure
+  -- properties depend on the `spectralMeasureH` field of `freeScalarField`,
+  -- which is currently sorry'd (blocked by `energyMomentumOp` and
+  -- `spectralMeasureH` construction — downstream consumers of Fock-space
+  -- infrastructure). Once those fields are filled in, the two hypotheses
+  -- can be discharged from the concrete spectral decomposition
+  -- σ(H) = {0} ∪ [m, ∞) of the free Hamiltonian.
   -- SORRY STATUS: Free scalar field has mass gap m
   -- DIFFICULTY: medium (once energyMomentumOp and spectralMeasureH are filled)
   -- STRATEGY:

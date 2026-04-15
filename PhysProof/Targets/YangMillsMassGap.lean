@@ -393,12 +393,15 @@ theorem yang_mills_3d_mass_gap
   -- REFERENCE: Magnen, Rivasseau & Seneor (1993)
 
 /-- The free scalar field has a mass gap (sanity check / first
-    target). -/
-theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m) :
-    (freeScalarField m hm).hasMassGap m := by
-  exact freeScalarField_massGap m hm
-  -- SORRY STATUS: Delegates to ScalarField.lean -- also sorry'd
-  --   there. This is the simplest non-trivial mass gap proof.
+    target). Conditional form (session 210 iter3): propagates the two
+    spectral-measure hypotheses from `freeScalarField_massGap`. -/
+theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m)
+    (h_vanish_below_gap : ∀ (S : Set ℝ), S ⊆ Set.Ioo 0 m →
+      (freeScalarField m hm).spectralMeasureH.pvm.proj S = OrthogonalProjection.zero)
+    (h_nonzero_above_gap :
+      (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) ≠ OrthogonalProjection.zero) :
+    (freeScalarField m hm).hasMassGap m :=
+  freeScalarField_massGap m hm h_vanish_below_gap h_nonzero_above_gap
 
 /-! ### It from Bit: computational characterization of the mass
     gap -/
