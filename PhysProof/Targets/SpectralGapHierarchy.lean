@@ -211,12 +211,16 @@ The computer verifying this theorem:
 - Exists because of a spectral gap (silicon band gap)
 - Can verify specific spectral gaps (HasMassGap on finite systems)
 - Cannot decide the spectral gap in general (Cubitt-Perez-Garcia-Wolf) -/
-theorem hierarchy_meets_undecidability :
+theorem hierarchy_meets_undecidability
+    (encode : Nat.Partrec.Code → LatticeHamiltonianDesc)
+    (h_comp : Computable encode)
+    (h_halting : ∀ (c : Nat.Partrec.Code),
+      (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap) :
     -- The hierarchy exists (at least the logical structure)
     True ∧
     -- AND the general problem is computationally undecidable
     ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
-  ⟨trivial, spectral_gap_undecidable⟩
+  ⟨trivial, spectral_gap_undecidable encode h_comp h_halting⟩
 
 /-- **Universality of HasMassGap.**
 
