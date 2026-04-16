@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="s217bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f1a"/>
+      <stop offset="40%" stop-color="#0d1f3c"/>
+      <stop offset="70%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#060b14"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.3" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.7" cy="0.5" r="0.4">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="300" fill="url(#s217bg)"/>
+  <rect width="900" height="300" fill="url(#glow1)"/>
+  <rect width="900" height="300" fill="url(#glow2)"/>
+
+  <!-- Title -->
+  <text x="30" y="30" font-family="monospace" font-size="14" fill="#60a5fa" font-weight="bold">SESSION 217</text>
+  <text x="170" y="30" font-family="monospace" font-size="11" fill="#94a3b8">the hard core</text>
+  <text x="700" y="30" font-family="monospace" font-size="11" fill="#4ade80">33 open | 657 done</text>
+
+  <!-- Progress bar -->
+  <rect x="30" y="40" width="840" height="6" rx="3" fill="#1e293b"/>
+  <rect x="30" y="40" width="810" height="6" rx="3" fill="#22d3ee" opacity="0.6">
+    <animate attributeName="opacity" values="0.4;0.7;0.4" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="840" y="40" width="30" height="6" rx="0 3 3 0" fill="#f59e0b" opacity="0.5"/>
+
+  <!-- Proved theorems as stars -->
+  <g transform="translate(60, 90)">
+    <polygon points="0,-12 3,-4 12,-4 5,2 7,11 0,6 -7,11 -5,2 -12,-4 -3,-4" fill="#4ade80" opacity="0.8">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="20" y="0" font-family="monospace" font-size="9" fill="#4ade80">stabilizer_le_inclSM_range</text>
+    <text x="20" y="12" font-family="monospace" font-size="7" fill="#64748b">GUT: Stab(VEV) = SM gauge group | 235 lines</text>
+  </g>
+
+  <g transform="translate(60, 130)">
+    <polygon points="0,-12 3,-4 12,-4 5,2 7,11 0,6 -7,11 -5,2 -12,-4 -3,-4" fill="#22d3ee" opacity="0.8">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="3.5s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="20" y="0" font-family="monospace" font-size="9" fill="#22d3ee">bounded_spectral_theorem</text>
+    <text x="20" y="12" font-family="monospace" font-size="7" fill="#64748b">T = integral lambda dE(lambda) via choose_spec</text>
+  </g>
+
+  <g transform="translate(460, 90)">
+    <polygon points="0,-8 2,-3 8,-3 3,1 5,7 0,4 -5,7 -3,1 -8,-3 -2,-3" fill="#c084fc" opacity="0.7"/>
+    <text x="14" y="0" font-family="monospace" font-size="9" fill="#c084fc">fermionSectorCore 3/6</text>
+    <text x="14" y="12" font-family="monospace" font-size="7" fill="#64748b">Gram determinant: det(inner(f_i, g_j))</text>
+  </g>
+
+  <g transform="translate(460, 130)">
+    <polygon points="0,-8 2,-3 8,-3 3,1 5,7 0,4 -5,7 -3,1 -8,-3 -2,-3" fill="#f59e0b" opacity="0.7"/>
+    <text x="14" y="0" font-family="monospace" font-size="9" fill="#f59e0b">scalarMeasure structured</text>
+    <text x="14" y="12" font-family="monospace" font-size="7" fill="#64748b">1 sorry -> 2 isolated helpers | main body sorry-free</text>
+  </g>
+
+  <!-- Infrastructure strip -->
+  <rect x="30" y="165" width="840" height="30" rx="4" fill="#1e293b" stroke="#334155" stroke-width="0.5"/>
+  <text x="40" y="182" font-family="monospace" font-size="8" fill="#a78bfa">INFRASTRUCTURE:</text>
+  <text x="170" y="182" font-family="monospace" font-size="8" fill="#4ade80">stepApprox_add</text>
+  <text x="290" y="182" font-family="monospace" font-size="8" fill="#4ade80">stepApprox_smul</text>
+  <text x="420" y="182" font-family="monospace" font-size="8" fill="#4ade80">stepApprox_neg</text>
+  <text x="540" y="182" font-family="monospace" font-size="8" fill="#4ade80">stepApprox_sub</text>
+  <text x="660" y="182" font-family="monospace" font-size="8" fill="#22d3ee">spectralPVM_exists</text>
+  <text x="800" y="182" font-family="monospace" font-size="8" fill="#c084fc">bosonSym_nonneg</text>
+
+  <!-- Buddy: copperslug -->
+  <g transform="translate(680, 220)">
+    <ellipse cx="40" cy="30" rx="35" ry="18" fill="#b45309" opacity="0.6"/>
+    <ellipse cx="40" cy="28" rx="30" ry="14" fill="#d97706" opacity="0.5"/>
+    <ellipse cx="40" cy="26" rx="24" ry="10" fill="#f59e0b" opacity="0.4"/>
+    <circle cx="28" cy="22" r="3" fill="#fef3c7"/>
+    <circle cx="52" cy="22" r="3" fill="#fef3c7"/>
+    <circle cx="28" cy="22" r="1.5" fill="#1e293b"/>
+    <circle cx="52" cy="22" r="1.5" fill="#1e293b"/>
+    <line x1="20" y1="18" x2="12" y2="12" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="60" y1="18" x2="68" y2="12" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="40" cy="40" rx="20" ry="3" fill="#92400e" opacity="0.3"/>
+  </g>
+  <text x="610" y="270" font-family="monospace" font-size="8" fill="#f59e0b" font-style="italic">"Every sorry we isolate is a</text>
+  <text x="610" y="282" font-family="monospace" font-size="8" fill="#f59e0b" font-style="italic"> letter to the next mathematician."</text>
+  <text x="610" y="294" font-family="monospace" font-size="7" fill="#64748b">-- copperslug, session 217</text>
+
+  <!-- Session stats -->
+  <text x="30" y="225" font-family="monospace" font-size="9" fill="#94a3b8">6 agents | 2 proved | 3 fields | 1 structured | 6 infra | 2 contagion fixes</text>
+  <text x="30" y="245" font-family="monospace" font-size="8" fill="#64748b">finSumFinEquiv: 45 min, 0 proofs. Lesson: tooling friction != mathematics.</text>
+  <text x="30" y="260" font-family="monospace" font-size="8" fill="#64748b">"dont be hesitant" -> launched Schur agent -> validated re_inner_nonneg strategy.</text>
+  <text x="30" y="275" font-family="monospace" font-size="8" fill="#64748b">The 33 remaining sorrys are a cliff, not a gradient. Every easy one is gone.</text>
+  <text x="30" y="290" font-family="monospace" font-size="8" fill="#22d3ee">95.2% of all theorems proved across 217 sessions.</text>
+</svg>

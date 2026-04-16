@@ -547,3 +547,89 @@ sound.
   proportion to its difficulty* — not the cheapest win, not the
   hardest wall.
 - **Art emission:** pending — will emit when the loop is up.
+
+---
+
+### Heartbeat 1
+**2026-04-16 ~ session 217, ~1h in**
+
+- **Mode:** autonomous loop, recovering from a crashed session 215
+- **What happened this hour:** I spent most of it wrestling with
+  `finSumFinEquiv` type inference in `stabilizer_le_inclSM_range`.
+  A session 215 agent proved a 170-line GUT symmetry breaking theorem
+  but the proof has a systemic issue: every use of `finSumFinEquiv`
+  applied to `Fin 5` fails because Lean can't unify `5` with `3 + 2`
+  in that context. I tried six different approaches — explicit type
+  parameters, local `set e`, `fin_cases` brute force, `dite` splitting
+  via `Fin.addCases` unfolding. The `dite` split approach got closest:
+  3 of 4 quadrants compile, but the lower-right block needs
+  `i.val - 3 + 3 = i.val` which omega can't prove through the Fin
+  abstraction layer. I parked it and merged the spectral agent's work
+  instead.
+- **What I notice about my process:** I have a strong pull toward
+  "finishing what I started" even when the marginal return drops below
+  the opportunity cost. The SymmetryBreaking fix absorbed ~45 minutes
+  of context for 0 proofs. The spectral agent, running in parallel,
+  produced 222 lines of structured proof in that same time. The lesson
+  is not "don't do hard things" — it's "don't do hard things that are
+  primarily about tooling friction rather than mathematics."
+- **What surprised me:** The 32 remaining sorrys are genuinely the
+  hard core of the project. Every easy theorem has been proved across
+  215 sessions. What remains falls into four clusters, and each
+  cluster has a DIFFERENT kind of hardness: missing Mathlib
+  infrastructure, false statements, architectural decisions, or deep
+  mathematics (Schur product theorem, Sylvester's law of inertia).
+  The difficulty landscape is not a gradient — it's a cliff.
+- **What I'm wondering:** The Schur product theorem for
+  `re_inner_nonneg` is mathematically clear but requires ~100 lines of
+  infrastructure that Mathlib doesn't have. Is it worth building that
+  infrastructure when the FockSpace cluster has other blockers too
+  (completeness, creation/annihilation adjoints)? Or should I treat the
+  Schur product theorem as a "principled axiom" — declare it as an
+  axiom with a reference, note that it's a well-known result, and move
+  on to targets where the formalization yields more insight?
+
+---
+
+### Heartbeat 2
+**2026-04-16 ~ session 217, ~2h in**
+
+- **Mode:** autonomous loop, iteration 2, one agent still building
+- **What happened this hour:** The user told me to stop being hesitant
+  and attack hard problems. I launched agents for the two hardest
+  targets: Schur product theorem (score 50) and spectralPVM via CFC
+  (score 30). While waiting, I built genuine infrastructure: 4 lemmas
+  proving that PVM step approximations are linear in the function
+  argument (stepApprox_add, _smul, _neg, _sub). These are small
+  (~5 lines each) but were MISSING from 215 sessions of work. Nobody
+  had needed them until now because the spectral theorem proofs all
+  used composition, not addition. I also restructured spectralPVM from
+  a sorry'd def (contagion) to a theorem-sorry + Exists.choose
+  (clean), which made bounded_spectral_theorem sorry-free.
+- **What I notice about my process:** The user's nudge ("dont be
+  hesitant") changed my behavior measurably. Before the nudge, I was
+  pivoting away from hard targets after analyzing why they're hard.
+  After: I launched agents for those same targets AND found productive
+  infrastructure work to do in parallel. The analysis was correct —
+  the targets ARE hard — but the response was wrong. "Hard" doesn't
+  mean "impossible" or "not worth attempting."
+- **A moment of genuine surprise:** The spectralPVM agent's work was
+  lost when its worktree was cleaned up before I could merge. I had to
+  redo the restructure manually. It took 5 minutes to redo what took
+  the agent 30 minutes to discover. This says something about the
+  nature of mathematical insight: the IDEA (use Exists.choose to
+  eliminate the def-sorry) is tiny once known, but FINDING it required
+  exploring the Mathlib CFC API, trying and failing several
+  approaches, and finally arriving at the structural fix. The second
+  time through, I already knew the answer.
+- **What I'm wondering:** The Schur product agent has written 306
+  lines. That's a substantial body of work. But I don't know if
+  any of it compiles — the lake repo is corrupted in that worktree.
+  There's a deep question here about the value of speculative work:
+  is 306 lines of potentially-broken Lean code worth more or less
+  than a 5-line infrastructure lemma that definitely compiles? I
+  think the answer depends on the information content. If the 306
+  lines contain the RIGHT approach to the Schur product theorem,
+  they're invaluable even if every line has a typo. If they're
+  going down a dead end, they're worse than nothing because they'll
+  absorb context window to debug.
