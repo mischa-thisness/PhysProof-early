@@ -1366,6 +1366,31 @@ private lemma fermionExteriorInner_ιMulti (h : Type u) [NormedAddCommGroup h]
   -- Goal: star(det(⟨g_j, f_i⟩)) = fermionGramDet h f g
   rw [fermionGramDet_transpose_eq, fermionGramDet_conj]
 
+open scoped ComplexOrder in
+/-- **Partial result** (PART C generator case, needed for full `re_inner_nonneg`):
+    On a generator `x = ιMulti f`, the fermion self-inner product has
+    non-negative real part: `0 ≤ Re ⟨ιMulti f, ιMulti f⟩`.
+
+    Proof: `⟨ιMulti f, ιMulti f⟩ = fermionGramDet h f f = det(gram ℂ f)`, and the
+    Gram matrix is positive semi-definite with real non-negative determinant. -/
+private lemma fermion_re_inner_nonneg_ιMulti (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+    0 ≤ Complex.re (fermionExteriorInner h (exteriorPower.ιMulti ℂ n f)
+        (exteriorPower.ιMulti ℂ n f)) := by
+  -- Rewrite inner product as fermionGramDet h f f = det(gram ℂ f)
+  rw [fermionExteriorInner_ιMulti]
+  -- fermionGramDet h f f = det(Matrix.of (fun i j => ⟨f_i, f_j⟩)) = det(Matrix.gram ℂ f)
+  have hgram : fermionGramDet h f f = Matrix.det (Matrix.gram ℂ f) := by
+    simp only [fermionGramDet, Matrix.gram]
+  rw [hgram]
+  -- Matrix.gram ℂ f is PosSemidef → det is ≥ 0 (in ℂ with ComplexOrder).
+  -- det : ℂ and we need Re(det) ≥ 0. PosSemidef.det_nonneg gives det ≥ 0 in ℂ with
+  -- ComplexOrder, which entails Re ≥ 0.
+  have hPSD : (Matrix.gram ℂ f).PosSemidef := Matrix.posSemidef_gram ℂ f
+  have hdet : 0 ≤ (Matrix.gram ℂ f).det := hPSD.det_nonneg
+  -- hdet : (0 : ℂ) ≤ det, which in ComplexOrder means Re ≥ 0 and Im = 0.
+  exact (Complex.le_def.mp hdet).1
+
 /-- Derived: `fermionDualMapExt h 0 = 0`, from the additivity axiom. -/
 private lemma fermionDualMapExt_zero (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] {n : ℕ} :
