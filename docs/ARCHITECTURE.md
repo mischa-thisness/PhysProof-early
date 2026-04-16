@@ -230,7 +230,16 @@ PhysProof/
 │   │   ├── CPViolationTest.lean                # CKM matrix + Jarlskog invariant
 │   │   ├── BlackHoleTest.lean                  # EHT black hole shadows (M87*/Sgr A*)
 │   │   ├── SuperconductorTest.lean             # BCS gap ratio + high-Tc
-│   │   └── CrossValidation.lean                # Cross-experiment consistency proofs
+│   │   ├── CrossValidation.lean                # Cross-experiment consistency proofs
+│   │   ├── ParticleZooTest.lean                # 13 PDG 2024 particle masses + Z width + lifetimes (session 214)
+│   │   ├── FundamentalConstantsTest.lean       # CODATA 2022 constants + 3.1σ shift detection (session 214)
+│   │   └── MutationTest.lean                   # Specification strength via deliberate mutation (session 214)
+│   │
+│   ├── Interactive/
+│   │   └── Explore.lean                         # Guided physics REPL: computation, validation, proofs (session 214)
+│   │
+│   ├── Computable/
+│   │   └── HydrogenSpectrum.lean               # Computable hydrogen/HO/box energy levels via #eval (session 214)
 │   │
 │   └── Linter.lean                              # Custom compile-time linters: vacuousDecl + sorryInDef + barePropField (session 144). Build also gates impossibleInstance + synTaut + checkUnivs (session 146)
 ```

@@ -127,8 +127,8 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 172 |
-| Lines of Lean | 107103 |
+| Lean source files | 177 |
+| Lines of Lean | 108865 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 34 (precisely typed) |
 | Proven (sorry -> done) | 579 |
@@ -267,16 +267,25 @@ PhysProof/
     FunctionalIntegral/                 Gaussian measures, reflection positivity
     SpectralGap/CorrelationDecay.lean   Spectral gap ↔ exponential decay
 
-  Validation/                           Experimental physics verification
+  Validation/                           Experimental physics verification (100 experiments, 28 files)
     Measurement.lean                    Measurement structure (value ± uncertainty)
     Consistency.lean                    consistentWith predicate (interval ⊆ bound)
     TestablePrediction.lean             Generic theory-vs-experiment typeclass
     BellTest.lean                       Bell inequality tests (4 experiments)
+    ParticleZooTest.lean                PDG 2024 particle masses + lifetimes (15 experiments)
+    FundamentalConstantsTest.lean       CODATA 2022 constants + 3.1σ shift detection
+    MutationTest.lean                   Specification strength validation (mutation testing)
     BekensteinTest.lean                 Black hole entropy (Sgr A*, M87*)
     SpectralTest.lean                   Hydrogen 1S-2S spectral test
     QCDTest.lean                        Strong coupling + proton mass (PDG 2024)
     GUTTest.lean                        Proton decay limits (Super-K 2020)
     DigitalTest.lean                    Holometer null result (spacetime noise)
+
+  Interactive/
+    Explore.lean                        Guided physics REPL (computation + validation + proofs)
+
+  Computable/
+    HydrogenSpectrum.lean               First #eval physics: hydrogen, harmonic oscillator, box
 
   Algebra/LieGroup/                     SU(n), SO(n), compact simple groups, representations
   Geometry/FiberBundle/                 Principal bundles, connections, curvature, gauge quotient
@@ -335,7 +344,7 @@ PhysProof/
 
 ## Selected proven results
 
-531 of 645 declarations have been proved. Highlights:
+648 of 682 declarations have been proved (100 experiments across 28 validation files). Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 

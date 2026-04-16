@@ -256,6 +256,20 @@ Seven new analysis tools, two new Lean modules, seven new Makefile targets:
 - `PhysProof/Axioms/MathLibDebt.lean` — Principled axiom declarations for Mathlib gaps (SymmetricPower IPS)
 - `PhysProof/Bridge/QuantumInfoBridge.lean` — Cross-project exchange (PVM-POVM bridge, info mass gap, 0 sorry)
 
+## Empirical Grounding (Session 214)
+
+Five new Lean modules expanding testability and experimental coverage:
+
+| Module | Purpose |
+|--------|---------|
+| `Validation/ParticleZooTest.lean` | 13 PDG 2024 particle masses + Z width + neutron/muon lifetimes. Cross-validation: neutron>proton, pion splitting, lepton hierarchy. |
+| `Validation/FundamentalConstantsTest.lean` | 8 CODATA 2022 constants. Formally proves 3.1σ shift in fine structure constant between 2018 and 2022. |
+| `Validation/MutationTest.lean` | Mutation testing: 5 deliberate errors (value shift, digit transpose, unit confusion, sign flip, stale data). Finding: alpha_s bound too wide. |
+| `Interactive/Explore.lean` | Guided physics REPL: computable demos (#eval), validation examples, key theorem signatures, templates for new experiments. |
+| `Computable/HydrogenSpectrum.lean` | Bridges computable/noncomputable gap: hydrogen E_n = -13.6/n^2 via #eval, harmonic oscillator (4 proved properties), particle-in-a-box (mass gap proof). |
+
+Experiment count: 76 → 100 across 28 files (7 domains).
+
 ## Empirical Alignment Tooling (Session 213)
 
 Four tools bridging formal proofs to physical reality. All integrated into session lifecycle (steps 5g-5j in `make session`, learning loop in `make end`).
@@ -265,7 +279,7 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 | `make axiom-matrix` | `axiom-dependency-matrix.py` | Which experiments validate which axioms. "If axiom X is wrong, which experiments break?" |
 | `make stratification` | `axiom-stratification.py` | Classify 38 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
 | `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 22 found. |
-| `make benchmark` | `extract-experiment-benchmark.py` | Extract 76 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
+| `make benchmark` | `extract-experiment-benchmark.py` | Extract 100 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
 **Key findings from session 212-213 audit:**
 - **Genuine proof count is 625, not 647** — 22 conditional-form theorems are tautological (including the main YM theorem)
@@ -288,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-15T21:50:07-06:00 -->
+<!-- Last updated: 2026-04-15T22:52:17-06:00 -->
 
 ## Current Project State
 

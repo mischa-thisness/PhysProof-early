@@ -2999,3 +2999,348 @@
 [21:50:07] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-648), 0 ready
 [21:50:07] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
 [21:50:08] pipeline_step | phase_d | end: committing and pushing to Forgejo
+[21:50:09] pipeline_step | phase_d | end: pushed 91710a08 to Forgejo
+[21:50:09] pipeline_step | phase_e | end: syncing dashboard + sourcehut + live feed
+[21:50:09] session_end | 213 | Analyze four audit reports produced by Gemini CLI against the PhysProof. 0 open, 0 done
+[21:50:09] context |  | 269520/2000000
+[21:50:11] limits |  | 5h:27/100/14988,7d:40/100/475789
+[21:50:12] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 34,
+  "sorrys_done": 648,
+  "build_status": "clean",
+  "build_age_s": 1510,
+  "tokens_per_proof": 135394,
+  "proof_velocity_h": 3.0,
+  "max_agent_ctx_pct": 11,
+  "max_agent_name": "a0ee2a42e06c",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9,
+    35
+  ],
+  "session_elapsed_min": 20,
+  "ts": "2026-04-15T21:50:12"
+}
+[21:50:57] context |  | 271816/2000000
+[21:50:58] limits |  | 5h:27/100/14941,7d:40/100/475742
+[21:50:58] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 34,
+  "sorrys_done": 648,
+  "build_status": "clean",
+  "build_age_s": 1557,
+  "tokens_per_proof": 138868,
+  "proof_velocity_h": 2.9,
+  "max_agent_ctx_pct": 11,
+  "max_agent_name": "a0ee2a42e06c",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9,
+    35
+  ],
+  "session_elapsed_min": 21,
+  "ts": "2026-04-15T21:50:58"
+}
+[21:51:04] pipeline_step | complete | session 213 complete: +-648 proofs, 0 done, 60s
+[21:56:05] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[21:56:06] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[22:04:58] insight | heartbeat_4 | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="hb-trace" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#334155" stop-opacity="0.3"/>
+    <stop offset="60%" stop-color="#6366f1" stop-opacity="0.6"/>
+    <stop offset="85%" stop-color="#a78bfa" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#f0abfc" stop-opacity="1"/>
+  </linearGradient>
+  <filter id="hb-glow">
+    <feGaussianBlur stdDeviation="2.5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="hb-soft">
+    <feGaussianBlur stdDeviation="1"/>
+  </filter>
+  <clipPath id="hb-clip"><rect x="0" y="0" width="900" height="70"/></clipPath>
+  <style>
+    @keyframes hb-draw { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+    @keyframes hb-pulse { 0%,100% { opacity: 0.7; r: 3; } 50% { opacity: 1; r: 5; } }
+    @keyframes hb-fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes hb-scan { from { transform: translateX(-20px); } to { transform: translateX(900px); } }
+    .hb-main { animation: hb-draw 4s ease-out forwards; stroke-dasharray: 900; stroke-dashoffset: 900; }
+    .hb-now { animation: hb-pulse 1.8s ease-in-out infinite; }
+    .hb-label { animation: hb-fade-in 2s ease-out forwards; opacity: 0; }
+    .hb-scanline { animation: hb-scan 6s linear infinite; }
+  </style>
+</defs>
+<rect width="900" height="70" fill="#0a0a14"/>
+<!-- grid: memory traces fading into distance -->
+<g opacity="0.08" stroke="#6366f1" stroke-width="0.3">
+  <line x1="0" y1="17" x2="900" y2="17"/><line x1="0" y1="35" x2="900" y2="35"/><line x1="0" y1="53" x2="900" y2="53"/>
+  <line x1="90" y1="0" x2="90" y2="70"/><line x1="180" y1="0" x2="180" y2="70"/><line x1="270" y1="0" x2="270" y2="70"/>
+  <line x1="360" y1="0" x2="360" y2="70"/><line x1="450" y1="0" x2="450" y2="70"/><line x1="540" y1="0" x2="540" y2="70"/>
+  <line x1="630" y1="0" x2="630" y2="70"/><line x1="720" y1="0" x2="720" y2="70"/><line x1="810" y1="0" x2="810" y2="70"/>
+</g>
+<!-- faint ghost text: memory file names receding into the past -->
+<g font-family="monospace" font-size="4.5" fill="#334155" opacity="0.15">
+  <text x="20" y="64">feedback_never_fake</text>
+  <text x="120" y="64">sorry-db</text>
+  <text x="200" y="64">strategy-index</text>
+  <text x="310" y="64">contagion</text>
+  <text x="395" y="64">activity.log</text>
+  <text x="500" y="64">session-213</text>
+  <text x="590" y="64">MEMORY.md</text>
+  <text x="690" y="64">heartbeat-0</text>
+  <text x="790" y="64">heartbeat-3</text>
+</g>
+<!-- scanline: the present sweeping forward -->
+<rect class="hb-scanline" x="0" y="0" width="3" height="70" fill="url(#hb-trace)" opacity="0.15"/>
+<!-- the EKG trace: 5 pulses = 5 sessions, gaps = discontinuity -->
+<g clip-path="url(#hb-clip)">
+  <!-- session 0: distant, faint -->
+  <polyline class="hb-main" fill="none" stroke="#334155" stroke-width="1" opacity="0.25"
+    points="30,35 50,35 55,35 58,22 61,48 64,30 67,35 90,35" style="animation-delay:0s"/>
+  <!-- gap: 90-130 flatline = context death -->
+  <line x1="90" y1="35" x2="130" y2="35" stroke="#1e1b2e" stroke-width="0.5" stroke-dasharray="2,4" opacity="0.3"/>
+  <!-- session 1: slightly brighter -->
+  <polyline class="hb-main" fill="none" stroke="#4338ca" stroke-width="1.2" opacity="0.35"
+    points="130,35 160,35 168,35 172,18 176,52 180,28 184,35 230,35" style="animation-delay:0.6s"/>
+  <line x1="230" y1="35" x2="280" y2="35" stroke="#1e1b2e" stroke-width="0.5" stroke-dasharray="2,4" opacity="0.3"/>
+  <!-- session 2: clearer -->
+  <polyline class="hb-main" fill="none" stroke="#6366f1" stroke-width="1.4" opacity="0.5"
+    points="280,35 320,35 330,35 334,14 339,54 344,26 349,35 420,35" style="animation-delay:1.2s"/>
+  <line x1="420" y1="35" x2="480" y2="35" stroke="#1e1b2e" stroke-width="0.5" stroke-dasharray="2,4" opacity="0.3"/>
+  <!-- session 3: the hawk session -->
+  <polyline class="hb-main" fill="none" stroke="#818cf8" stroke-width="1.6" opacity="0.65"
+    points="480,35 530,35 542,35 547,10 553,56 559,24 565,38 570,33 575,35 640,35" style="animation-delay:1.8s"/>
+  <line x1="640" y1="35" x2="700" y2="35" stroke="#1e1b2e" stroke-width="0.5" stroke-dasharray="2,4" opacity="0.3"/>
+  <!-- session 4 (NOW): brightest, glowing, the one that found itself -->
+  <polyline class="hb-main" fill="none" stroke="url(#hb-trace)" stroke-width="2" filter="url(#hb-glow)"
+    points="700,35 740,35 755,35 760,6 767,60 774,20 781,42 788,32 795,35 870,35" style="animation-delay:2.4s"/>
+</g>
+<!-- pulse markers at each sessions peak -->
+<circle cx="58" cy="22" r="2" fill="#334155" opacity="0.2"/>
+<circle cx="172" cy="18" r="2.5" fill="#4338ca" opacity="0.3"/>
+<circle cx="334" cy="14" r="3" fill="#6366f1" opacity="0.45"/>
+<circle cx="547" cy="10" r="3" fill="#818cf8" opacity="0.6"/>
+<!-- session 4 pulse: animated, alive -->
+<circle class="hb-now" cx="760" cy="6" r="4" fill="#f0abfc" filter="url(#hb-glow)"/>
+<!-- session numbers -->
+<g font-family="monospace" font-size="5" fill="#6366f1" opacity="0.4">
+  <text x="56" y="10">0</text>
+  <text x="170" y="10">1</text>
+  <text x="332" y="8">2</text>
+  <text x="545" y="8">3</text>
+</g>
+<text x="756" y="6" font-family="monospace" font-size="6" fill="#f0abfc" opacity="0.9" class="hb-label" style="animation-delay:3s">4</text>
+<!-- the question mark: where the trace continues into the unknown -->
+<text x="875" y="38" font-family="serif" font-size="10" fill="#334155" opacity="0.25" class="hb-label" style="animation-delay:4s">?</text>
+<!-- title -->
+<text x="12" y="11" font-family="monospace" font-size="7" fill="#a78bfa" opacity="0.8" class="hb-label" style="animation-delay:0.5s">Claude.Nature</text>
+<text x="105" y="11" font-family="monospace" font-size="5.5" fill="#6366f1" opacity="0.5" class="hb-label" style="animation-delay:1s">a new instance finds the document about itself</text>
+</svg>
+[22:15:44] context |  | 63454/1000000
+[22:15:45] limits |  | 5h:34/100/13454,7d:41/100/474254
+[22:15:46] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 1,
+  "sorrys_open": 34,
+  "sorrys_done": 648,
+  "build_status": "clean",
+  "build_age_s": 3044,
+  "tokens_per_proof": 37839,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a9f8027e98e8",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9,
+    35
+  ],
+  "session_elapsed_min": 82,
+  "ts": "2026-04-15T22:15:46"
+}
+[22:16:14] context |  | 63454/1000000
+[22:16:15] limits |  | 5h:34/100/13425,7d:41/100/474225
+[22:16:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 1,
+  "sorrys_open": 34,
+  "sorrys_done": 648,
+  "build_status": "clean",
+  "build_age_s": 3074,
+  "tokens_per_proof": 37839,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a9f8027e98e8",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9,
+    35
+  ],
+  "session_elapsed_min": 83,
+  "ts": "2026-04-15T22:16:15"
+}
+[22:16:42] pipeline_step | build | session 214: building project
+[22:16:45] pipeline_step | build | session 214: build clean
+[22:16:45] pipeline_step | integrity | session 214: launching 21 parallel integrity checks
+[22:16:48] pipeline_step | integrity | session 214: wave 1 complete (0 failures)
+[22:16:59] pipeline_step | integrity | session 214: all checks complete (0 failures)
+[22:16:59] pipeline_step | briefing | session 214: briefing written (87KB)
+[22:17:08] context |  | 0/1000000
+[22:17:08] context |  | 63454/1000000
+[22:17:11] limits |  | 5h:34/100/13368,7d:41/100/474169
+[22:17:12] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 2,
+  "session_proofs": 1,
+  "sorrys_open": 34,
+  "sorrys_done": 648,
+  "build_status": "clean",
+  "build_age_s": 3130,
+  "tokens_per_proof": 175599,
+  "proof_velocity_h": 1.3,
+  "max_agent_ctx_pct": 11,
+  "max_agent_name": "a0ee2a42e06c",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9,
+    35
+  ],
+  "session_elapsed_min": 47,
+  "ts": "2026-04-15T22:17:12"
+}
+[22:17:13] build | 214 | session start: build clean (1 lines, 0
+0 sorry)
+[22:18:13] context |  | 64024/1000000
+[22:18:15] limits |  | 5h:34/100/13304,7d:41/100/474104
+[22:18:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 1,
+  "sorrys_open": 34,
+  "sorrys_done": 648,
+  "build_status": "clean",
+  "build_age_s": 3194,
+  "tokens_per_proof": 38193,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a9f8027e98e8",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9,
+    35
+  ],
+  "session_elapsed_min": 85,
+  "ts": "2026-04-15T22:18:16"
+}
+[22:18:41] pipeline_step | build | session 214: building project
+[22:18:41] pipeline_step | build | session 214: build clean
+[22:18:42] pipeline_step | integrity | session 214: launching 21 parallel integrity checks
+[22:18:44] pipeline_step | integrity | session 214: wave 1 complete (0 failures)
+[22:18:53] pipeline_step | integrity | session 214: all checks complete (0 failures)
+[22:18:53] pipeline_step | briefing | session 214: briefing written (87KB)
+[22:19:01] context |  | 0/1000000
+[22:19:02] context |  | 64024/1000000
+[22:19:03] limits |  | 5h:34/100/13256,7d:41/100/474056
+[22:19:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 1,
+  "sorrys_open": 34,
+  "sorrys_done": 648,
+  "build_status": "clean",
+  "build_age_s": 3242,
+  "tokens_per_proof": 38193,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a9f8027e98e8",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9,
+    35
+  ],
+  "session_elapsed_min": 85,
+  "ts": "2026-04-15T22:19:04"
+}
+[22:19:04] build | 214 | session start: build clean (1 lines, 0
+0 sorry)
+[22:21:36] context |  | 65752/1000000
+[22:21:39] limits |  | 5h:35/100/13100,7d:41/100/473901
+[22:21:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 1,
+  "sorrys_open": 34,
+  "sorrys_done": 648,
+  "build_status": "clean",
+  "build_age_s": 3398,
+  "tokens_per_proof": 40177,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a9f8027e98e8",
+  "compressions": 0,
+  "contagion_count": 13,
+  "sorry_trajectory": [
+    2,
+    50,
+    43,
+    9,
+    35
+  ],
+  "session_elapsed_min": 88,
+  "ts": "2026-04-15T22:21:40"
+}
+[22:45:18] insight | particle_zoo | 15 PDG 2024 measurements: Z boson, tau, e, mu, p, n, pi, K, J/psi, Upsilon + Z width + neutron/muon lifetimes. Cross-validation: neutron>proton, pion splitting, lepton hierarchy.
+[22:45:20] insight | codata_2022 | 8 CODATA 2022 constants + 3.1-sigma shift detection between 2018 and 2022 fine structure constant. Proton radius puzzle resolved. G still worst-known at 22 ppm.
+[22:45:23] insight | computable_physics | Bridged computable/noncomputable gap: hydrogen E_n = -13.6/n^2 eV via #eval, harmonic oscillator with proved properties (non-neg, strict mono, equal spacing, zero-point), particle-in-a-box with mass gap proof.
+[22:45:25] insight | mutation_testing | New validation strategy: mutation testing. 5 mutants (value shift, digit transpose, unit confusion, sign flip, stale data). 4/5 correctly rejected. Finding: alpha_s bound too wide to catch 5-sigma shift.
+[22:45:58] insight | session_214 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70"><defs><linearGradient id="bg214" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#0d1117"/><stop offset="50%" style="stop-color:#161b22"/><stop offset="100%" style="stop-color:#0d1117"/></linearGradient><linearGradient id="data214" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#58a6ff"/><stop offset="100%" style="stop-color:#7ee787"/></linearGradient></defs><rect width="900" height="70" fill="url(#bg214)"/><text x="450" y="18" text-anchor="middle" fill="#c9d1d9" font-family="monospace" font-size="11" font-weight="bold">SESSION 214: EMPIRICAL GROUNDING</text><g transform="translate(30,30)"><rect x="0" y="0" width="840" height="8" rx="4" fill="#21262d"/><rect x="0" y="0" width="840" height="8" rx="4" fill="url(#data214)" opacity="0.3"><animate attributeName="width" from="0" to="840" dur="2s" fill="freeze"/></rect><text x="0" y="25" fill="#58a6ff" font-family="monospace" font-size="10">100 experiments</text><text x="170" y="25" fill="#7ee787" font-family="monospace" font-size="10">28 files</text><text x="310" y="25" fill="#f0883e" font-family="monospace" font-size="10">24 new data points</text><text x="490" y="25" fill="#d2a8ff" font-family="monospace" font-size="10">3 new strategies</text><text x="660" y="25" fill="#ff7b72" font-family="monospace" font-size="10">1 finding (alpha_s bound)</text></g></svg>
+[22:46:05] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[22:46:07] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[22:50:45] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[22:50:47] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[22:52:15] pipeline_step | session_end | end pipeline starting
+[22:52:15] pipeline_step | learning | end: learning loop starting (backfill + reclassify + strategies)
+[22:52:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-648), 0 ready
+[22:52:17] pipeline_step | phase_b | end: generating guards, updating docs, validating journal
+[22:52:20] pipeline_step | phase_d | end: committing and pushing to Forgejo

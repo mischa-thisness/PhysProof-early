@@ -1,38 +1,37 @@
 {
-  "updated": "2026-04-15T21:50:07.170079",
+  "updated": "2026-04-15T22:52:17.232469",
   "trends": {
     "sessions_analyzed": 3,
-    "total_proved": 3,
-    "avg_proved_per_session": 1.0,
+    "total_proved": 2,
+    "avg_proved_per_session": 0.67,
     "proved_trend": [
-      2.0,
       1.0,
-      1.0
+      0.5,
+      0.67
     ],
     "signal_trend": [
-      0.009,
-      0.054,
-      0.046
+      0.069,
+      0.085,
+      0.071
     ],
     "stuck_to_proved_rate": 0,
     "anomalies": [
-      "Session None: 0.9% signal ratio (almost pure telemetry)",
       "Session 2: 0 proofs despite 11 manual events"
     ],
     "top_modules": {},
-    "latest_proved_avg": 1.0,
-    "latest_signal_avg": 0.046
+    "latest_proved_avg": 0.67,
+    "latest_signal_avg": 0.071
   },
   "session_stats": [
     {
       "session_id": null,
-      "total_events": 322,
-      "manual_events": 3,
-      "auto_events": 319,
-      "proved": 2,
+      "total_events": 29,
+      "manual_events": 2,
+      "auto_events": 27,
+      "proved": 1,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.009,
+      "signal_ratio": 0.069,
       "stuck_to_proved": 0,
       "stuck_total": 0
     },
@@ -50,13 +49,13 @@
     },
     {
       "session_id": 213,
-      "total_events": 264,
-      "manual_events": 8,
-      "auto_events": 253,
+      "total_events": 325,
+      "manual_events": 14,
+      "auto_events": 305,
       "proved": 1,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.03,
+      "signal_ratio": 0.043,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }

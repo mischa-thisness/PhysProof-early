@@ -41,7 +41,7 @@ Four additional analysis tools run during session lifecycle (steps 5g-5j in `mak
 | **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps which experiments validate which axioms. Answers: "if axiom X is wrong, which experiments break?" 50% coverage as of session 213. | `make axiom-matrix` |
 | **Axiom stratification** | `axiom-stratification.py` | Classifies 38 axioms into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder). Computes per-node trust scores. 95/174 nodes fully trusted. | `make stratification` |
 | **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. 22 found, all counted as "done". Genuine proof count: 625, not 647. | `make conditional-form` |
-| **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts 76 formalized experiments to `data/experiment-benchmark.json`. 6 domains, all sorry-free. First standalone experiment dataset for proof assistants. | `make benchmark` |
+| **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts 100 formalized experiments to `data/experiment-benchmark.json`. 7 domains, 28 sorry-free files. First standalone experiment dataset for proof assistants. | `make benchmark` |
 
 ## Scan Deduplication
 
