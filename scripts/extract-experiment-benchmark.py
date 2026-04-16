@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""
+extract-experiment-benchmark.py -- Extract all @experiment metadata from PhysProof
+validation files into a standalone, self-documenting JSON benchmark dataset.
+
+This produces "PDG for proof assistants": a machine-readable dataset of 76+
+formalized experimental physics measurements (Bell tests, glueball masses,
+Higgs mass, muon g-2, etc.) with PDG/CODATA data, DOIs, and Lean definitions.
+
+Usage:
+  python3 scripts/extract-experiment-benchmark.py          # write data/experiment-benchmark.json
+  python3 scripts/extract-experiment-benchmark.py --json   # JSON to stdout
+  python3 scripts/extract-experiment-benchmark.py --stats  # summary stats only
+
+Output: data/experiment-benchmark.json
+"""
+
+import json
+import os
+import re
+import sys
+import argparse
+import glob
+import yaml
+from collections import defaultdict
+from datetime import datetime, timezone
+
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# ============================================================
+# Domain classification
+# ============================================================
+
+DOMAIN_RULES = [
+    # (file prefix patterns, domain label)
+    (["Bell", "Teleportation"], "quantum_info"),
+    (["Glueball", "QCD", "AsymptoticFreedom", "ConstructiveQFT"], "particle_physics"),
+    (["Higgs", "WBoson", "TopQuark", "QuarkMass", "CPViolation",
+      "MuonGMinus2", "ElectronGMinus2", "LambShift", "Neutrino",
+      "GUT", "Spectral"], "particle_physics"),
+    (["CMB", "GravitationalWave", "BlackHole"], "cosmology_gravity"),
+    (["Casimir", "Superconductor"], "condensed_matter"),
+    (["Landauer", "Digital"], "information_theory"),
+    (["Bekenstein"], "quantum_gravity"),
+]
+
+
+def classify_domain(filename):
+    """Classify a validation file into a physics domain based on its name."""
+    stem = filename.replace("Test.lean", "").replace(".lean", "")
+    for prefixes, domain in DOMAIN_RULES:
+        for prefix in prefixes:
+            if stem.startswith(prefix):
+                return domain
+    return "other"
+
+
+# ============================================================
+# YAML block parsing (adapted from extract-paradigm-data.py)
+# ============================================================
+
+def parse_experiment_blocks(filepath):
+    """Parse @experiment YAML blocks from a Lean validation file.
+
+    Returns list of experiment dicts. On parse error, prints warning
+    and returns empty list.
+    """
+    try:
+        content = open(filepath).read()
+    except OSError:
+        return []
+
+    experiments = []
+    for m in re.finditer(r'/- @experiment\s*\n(.*?)-/', content, re.DOTALL):
+        try:
+            parsed = yaml.safe_load(m.group(1))
+            if isinstance(parsed, list):
+                experiments.extend(parsed)
+            elif isinstance(parsed, dict):
+                experiments.append(parsed)
+        except yaml.YAMLError as e:
+            print(f"WARNING: YAML parse error in {filepath}: {e}", file=sys.stderr)
+    return experiments
+
+
+def parse_dashboard_block(filepath):
+    """Parse @dashboard YAML block from a Lean file. Returns dict or {}.
+
+    Falls back to regex extraction for id/label/phase if YAML parsing fails.
+    """
+    try:
+        content = open(filepath).read()
+    except OSError:
+        return {}
+
+    m = re.search(r'/- @dashboard\s*\n(.*?)(?:\n---|\n-/)', content, re.DOTALL)
+    if not m:
+        return {}
+    block = m.group(1)
+    try:
+        parsed = yaml.safe_load(block)
+        if isinstance(parsed, dict):
+            return parsed
+    except yaml.YAMLError:
+        pass
+    # Fallback: extract key fields via regex
+    result = {}
+    for key in ('id', 'label', 'phase'):
+        km = re.search(r'^' + key + r':\s*(.+)$', block, re.MULTILINE)
+        if km:
+            val = km.group(1).strip()
+            if key == 'phase':
+                try:
+                    val = int(val)
+                except ValueError:
+                    pass
+            result[key] = val
+    return result
+
+
+# ============================================================
+# Sorry-free check
+# ============================================================
+
+def load_sorry_free_set():
+    """Load .sorry-db and return a set of Validation/ files with open sorrys."""
+    sorry_db_path = os.path.join(PROJECT_DIR, '.sorry-db')
+    files_with_open_sorrys = set()
+
+    if not os.path.isfile(sorry_db_path):
+        print("WARNING: .sorry-db not found. sorry_free will default to True.",
+              file=sys.stderr)
+        return files_with_open_sorrys
+
+    with open(sorry_db_path) as f:
+        db = json.load(f)
+
+    for s in db.get('sorrys', []):
+        if s.get('status') != 'done':
+            filepath = s.get('file', '')
+            if 'Validation/' in filepath:
+                files_with_open_sorrys.add(filepath)
+                # Also add just the basename for flexible matching
+                files_with_open_sorrys.add(os.path.basename(filepath))
+
+    return files_with_open_sorrys
+
+
+def is_sorry_free(filepath, open_sorry_files):
+    """Check whether a validation file has no open sorrys."""
+    rel_path = os.path.relpath(filepath, PROJECT_DIR)
+    basename = os.path.basename(filepath)
+    if rel_path in open_sorry_files:
+        return False
+    if basename in open_sorry_files:
+        return False
+    # Also check partial match
+    for f in open_sorry_files:
+        if basename in f:
+            return False
+    return True
+
+
+# ============================================================
+# Experiment field normalization
+# ============================================================
+
+# All fields we extract from @experiment blocks
+EXPERIMENT_FIELDS = [
+    'name', 'display_name', 'lean_def', 'value', 'uncertainty', 'unit',
+    'theory_bound', 'theory_bound_name', 'pass',
+    'reference', 'doi', 'year', 'lab',
+]
+
+
+def normalize_experiment(exp, source_file, domain, sorry_free):
+    """Normalize an experiment dict, filling missing fields with null."""
+    result = {}
+    for field in EXPERIMENT_FIELDS:
+        val = exp.get(field)
+        # Coerce types
+        if field == 'value' and val is not None:
+            try:
+                val = float(val)
+            except (ValueError, TypeError):
+                pass
+        elif field == 'uncertainty' and val is not None:
+            try:
+                val = float(val)
+            except (ValueError, TypeError):
+                pass
+        elif field == 'year' and val is not None:
+            try:
+                val = int(val)
+            except (ValueError, TypeError):
+                pass
+        elif field == 'pass' and val is not None:
+            val = bool(val)
+        result[field] = val
+
+    # Add enrichment fields
+    result['source_file'] = source_file
+    result['domain'] = domain
+    result['sorry_free'] = sorry_free
+    return result
+
+
+# ============================================================
+# Main extraction
+# ============================================================
+
+def extract_benchmark():
+    """Extract the full experiment benchmark dataset."""
+    validation_dir = os.path.join(PROJECT_DIR, 'PhysProof', 'Validation')
+    lean_files = sorted(glob.glob(os.path.join(validation_dir, '*.lean')))
+
+    open_sorry_files = load_sorry_free_set()
+
+    experiments = []
+    file_count = 0
+    domain_counts = defaultdict(int)
+    pass_count = 0
+    fail_count = 0
+
+    for filepath in lean_files:
+        exps = parse_experiment_blocks(filepath)
+        if not exps:
+            continue
+
+        file_count += 1
+        basename = os.path.basename(filepath)
+        domain = classify_domain(basename)
+        sorry_free = is_sorry_free(filepath, open_sorry_files)
+        dashboard = parse_dashboard_block(filepath)
+
+        for exp in exps:
+            normalized = normalize_experiment(exp, basename, domain, sorry_free)
+
+            # Add dashboard-level metadata if available
+            if dashboard.get('id'):
+                normalized['dashboard_id'] = dashboard['id']
+            if dashboard.get('phase') is not None:
+                normalized['phase'] = dashboard['phase']
+
+            experiments.append(normalized)
+            domain_counts[domain] += 1
+
+            if normalized.get('pass') is True:
+                pass_count += 1
+            elif normalized.get('pass') is False:
+                fail_count += 1
+
+    # Build the output
+    now = datetime.now(timezone.utc).isoformat()
+
+    benchmark = {
+        "$schema": "PhysProof Experiment Benchmark v1.0",
+        "description": (
+            "Formalized experimental physics measurements for proof assistant "
+            "validation. Each experiment is encoded as a Lean 4 definition with "
+            "full citation metadata (DOI, reference, lab). Extracted from "
+            "PhysProof's Validation/ directory."
+        ),
+        "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
+        "generated": now,
+        "stats": {
+            "total_experiments": len(experiments),
+            "total_files": file_count,
+            "domains": dict(sorted(domain_counts.items())),
+            "pass_count": pass_count,
+            "fail_count": fail_count,
+            "sorry_free_files": sum(
+                1 for f in lean_files
+                if parse_experiment_blocks(f) and is_sorry_free(f, open_sorry_files)
+            ),
+        },
+        "experiments": experiments,
+    }
+
+    return benchmark
+
+
+# ============================================================
+# CLI and output
+# ============================================================
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Extract experiment benchmark from PhysProof validation files."
+    )
+    parser.add_argument("--json", action="store_true",
+                        help="Print JSON to stdout instead of writing file")
+    parser.add_argument("--stats", action="store_true",
+                        help="Print summary stats only")
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
+    benchmark = extract_benchmark()
+    stats = benchmark['stats']
+
+    if args.stats:
+        print(f"Experiments: {stats['total_experiments']} across "
+              f"{stats['total_files']} files")
+        print(f"Pass: {stats['pass_count']}, Fail: {stats['fail_count']}")
+        print(f"Sorry-free files: {stats['sorry_free_files']}/{stats['total_files']}")
+        print(f"Domains: {json.dumps(stats['domains'])}")
+        return
+
+    if args.json:
+        json.dump(benchmark, sys.stdout, indent=2)
+        print()
+    else:
+        # Write to data/experiment-benchmark.json
+        data_dir = os.path.join(PROJECT_DIR, 'data')
+        os.makedirs(data_dir, exist_ok=True)
+        output_path = os.path.join(data_dir, 'experiment-benchmark.json')
+        with open(output_path, 'w') as f:
+            json.dump(benchmark, f, indent=2)
+            f.write('\n')
+        size = os.path.getsize(output_path)
+        print(f"Wrote {output_path} ({size:,} bytes)", file=sys.stdout)
+
+    # Summary to stderr
+    domains_str = ", ".join(f"{k}: {v}" for k, v in sorted(stats['domains'].items()))
+    print(
+        f"Benchmark: {stats['total_experiments']} experiments, "
+        f"{stats['total_files']} files, "
+        f"{stats['pass_count']} pass / {stats['fail_count']} fail, "
+        f"{stats['sorry_free_files']} sorry-free | {domains_str}",
+        file=sys.stderr
+    )
+
+
+if __name__ == '__main__':
+    main()

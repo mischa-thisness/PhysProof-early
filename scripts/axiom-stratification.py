@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+"""
+axiom-stratification.py -- Classify PhysProof axioms by epistemic level and
+compute per-theorem trust scores.
+
+Epistemic levels:
+  0  Lean Kernel      CIC axioms (propext, Classical.choice, Quot.*)
+  1  Mathlib          Proved Mathlib theorems (not axioms -- trusted)
+  2  Mathlib Debt     Known math, principled gap-fill (MathLibDebt.lean)
+  3  Physics Standard Well-established physics axioms (Wightman, Killing-Cartan)
+  4  Physics Extended Less established or construction axioms
+  5  Placeholder      True-conclusion or zero-content axioms
+  6  Open Sorry       Genuine proof gaps (sorryAx)
+
+Outputs .axiom-stratification.json with per-axiom classification and per-node
+trust scores from .sorry-db dependency graph.
+
+Usage:
+  python3 scripts/axiom-stratification.py
+  python3 scripts/axiom-stratification.py --json   # suppress stderr summary
+"""
+
+import json
+import os
+import re
+import sys
+import argparse
+import glob
+from collections import defaultdict, deque
+from datetime import datetime, timezone
+
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
+SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
+CONTAGION_DB = os.path.join(PROJECT_DIR, ".contagion-db")
+OUTPUT = os.path.join(PROJECT_DIR, ".axiom-stratification.json")
+
+LEVEL_NAMES = {
+    0: "Lean Kernel",
+    1: "Mathlib",
+    2: "Mathlib Debt",
+    3: "Physics Standard",
+    4: "Physics Extended",
+    5: "Placeholder",
+    6: "Open Sorry",
+}
+
+# Lean kernel axioms (level 0)
+KERNEL_AXIOMS = {
+    "propext", "Classical.choice", "Quot.sound", "Quot.mk",
+    "Quot.lift", "Quot.ind",
+}
+
+# Keywords in nearby comments that indicate well-established physics (level 3)
+PHYSICS_STANDARD_KEYWORDS = [
+    "wightman", "killing", "cartan", "classification",
+    "dynkin", "picard", "lindelof", "picard-lindelof",
+    "hille-yosida", "glimm", "jaffe", "reed", "simon",
+    "streater", "kobayashi", "nomizu", "lieb", "ruskai",
+    "landauer", "bekenstein", "malament",
+    "carneiro", "lean4lean",
+]
+
+# Keywords that signal physics reference annotations
+REFERENCE_PATTERNS = [
+    r"TEXTBOOK:", r"PAPER:", r"doi:", r"arXiv:",
+    r"Reference:", r"REFERENCE:",
+]
+
+
+def find_all_axioms():
+    """Find all `axiom` declarations in PhysProof/**/*.lean files."""
+    axioms = []
+    axiom_re = re.compile(r'^axiom\s+(\S+)', re.MULTILINE)
+
+    for filepath in sorted(glob.glob(os.path.join(LEAN_DIR, '**/*.lean'),
+                                     recursive=True)):
+        rel = os.path.relpath(filepath, PROJECT_DIR)
+        with open(filepath, encoding='utf-8', errors='replace') as f:
+            content = f.read()
+        lines = content.split('\n')
+
+        for m in axiom_re.finditer(content):
+            name = m.group(1)
+            line_num = content[:m.start()].count('\n') + 1
+
+            # Skip false positives: lines that are inside comments
+            # A line starting with "axiom" inside a block comment or
+            # after "--" would not be a real declaration. Check the raw line.
+            raw_line = lines[line_num - 1] if line_num <= len(lines) else ""
+            # If this line does not actually start with "axiom" at column 0
+            # after stripping leading whitespace matching the regex, skip.
+            stripped = raw_line.lstrip()
+            if not stripped.startswith("axiom "):
+                continue
+
+            # Grab context: 15 lines before and 5 lines after for classification
+            ctx_start = max(0, line_num - 16)
+            ctx_end = min(len(lines), line_num + 5)
+            context = '\n'.join(lines[ctx_start:ctx_end]).lower()
+
+            # Check if this axiom line is inside a block comment /- ... -/
+            # Count open/close block comments before this line
+            prefix = content[:m.start()]
+            open_blocks = prefix.count('/-')
+            close_blocks = prefix.count('-/')
+            if open_blocks > close_blocks:
+                continue  # inside a block comment
+
+            # Extract the conclusion type (rough heuristic: text after the last ':')
+            # Look at lines from this axiom decl until next blank line or next decl
+            decl_lines = []
+            for i in range(line_num - 1, min(line_num + 20, len(lines))):
+                decl_lines.append(lines[i])
+                # Stop at blank line, next top-level decl, or end of file
+                if i > line_num - 1 and lines[i].strip() == '':
+                    break
+                if (i > line_num - 1 and len(lines[i]) > 0 and
+                        not lines[i][0].isspace() and
+                        not lines[i].startswith('--') and
+                        not lines[i].startswith('/-')):
+                    break
+            decl_text = '\n'.join(decl_lines)
+
+            axioms.append({
+                'name': name,
+                'file': rel,
+                'line': line_num,
+                'context': context,
+                'decl_text': decl_text,
+            })
+
+    return axioms
+
+
+def classify_axiom(ax):
+    """Classify a single axiom by epistemic level."""
+    name = ax['name']
+    filepath = ax['file']
+    context = ax['context']
+    decl_text = ax['decl_text']
+
+    # Level 0: Lean kernel axioms
+    if name in KERNEL_AXIOMS or name.startswith("Quot."):
+        return 0, f"Lean kernel axiom: {name}"
+
+    # Level 5: Placeholder / vacuous axioms
+    # Check for True conclusion or @[nolint vacuousDecl]
+    if '@[nolint vacuousdecl]' in context:
+        return 5, "Has @[nolint vacuousDecl] annotation"
+    if 'placeholder' in name.lower() or 'stub' in name.lower():
+        return 5, f"Name contains placeholder/stub"
+    # Check if conclusion is literally `: True` or `→ True`
+    decl_lower = decl_text.lower().strip()
+    # Match patterns like ": True" or "→ True" at end of meaningful content
+    true_re = re.compile(r'(?:→|:)\s*True\s*(?:--.*)?$', re.MULTILINE)
+    if true_re.search(decl_text):
+        return 5, "Conclusion is True (placeholder)"
+    # Also check for `True` as the main conclusion with no meaningful conditions
+    if re.search(r':\s*\n?\s*True\b', decl_text):
+        return 5, "Conclusion is True (placeholder)"
+
+    # Level 2: Mathlib debt axioms
+    if 'MathLibDebt' in filepath or 'mathlibDebt' in name.lower():
+        return 2, f"Axiom in MathLibDebt infrastructure"
+    # Metatheory/Soundness axioms are about Lean's own kernel -- known math
+    if 'Metatheory/Soundness' in filepath:
+        return 2, "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+
+    # Level 3: Physics standard -- well-established physics
+    # Check for physics reference keywords in nearby context
+    has_reference = False
+    for pat in REFERENCE_PATTERNS:
+        if re.search(pat, context, re.IGNORECASE):
+            has_reference = True
+            break
+
+    physics_score = 0
+    matched_keywords = []
+    for kw in PHYSICS_STANDARD_KEYWORDS:
+        if kw in context:
+            physics_score += 1
+            matched_keywords.append(kw)
+
+    # -- Specific name-based level 2 overrides (before generic reference checks) --
+
+    # weighted_stepFun_L2_convergence -- Lebesgue DCT application
+    if 'weighted_stepFun' in name or 'stepFun' in name:
+        return 2, "Lebesgue DCT application (Reed-Simon Vol I, Mathlib gap)"
+
+    # IsDefEq and related metatheory (catch any missed by file check)
+    if 'IsDefEq' in name or 'typeCheck' in name:
+        return 2, "Lean kernel metatheory (proved in Lean4Lean)"
+
+    # -- Specific name-based level 4 overrides (before generic reference checks) --
+
+    # Horizontal lift ODE axioms -- these are mathematical (Picard-Lindelof)
+    # but axiomatized due to missing smooth manifold infrastructure
+    if 'horizontalLift_ode' in name or 'pathVelocity' in name:
+        return 4, "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
+
+    # Hermite function integral bounds -- established math, axiomatized for convenience
+    if 'hermiteFunction' in name:
+        return 4, "Hermite function bound (established analysis, axiomatized for plumbing)"
+
+    # -- Level 3: Specific well-known physics axiom patterns --
+
+    well_known_patterns = [
+        ('compact_simple_classification', "Killing-Cartan classification theorem"),
+        ('strongSubadditivity', "Lieb-Ruskai strong subadditivity (1973)"),
+        ('computation_is_physical', "Landauer's principle (empirically verified)"),
+        ('physics_is_computable', "Church-Turing-Deutsch thesis"),
+        ('adjointFieldMap_exists', "Wightman axiom: adjoint field existence"),
+        ('OSHamiltonian', "OS reconstruction (Glimm-Jaffe, Hille-Yosida)"),
+    ]
+    for pattern, reason in well_known_patterns:
+        if pattern in name:
+            return 3, f"Physics standard: {reason}"
+
+    # G2, E8, Spin10 type/instance axioms: these are mathematical objects
+    # whose existence is established by the Killing-Cartan classification
+    group_type_axioms = ['G₂', 'E₈', 'Spin10']
+    for grp in group_type_axioms:
+        if grp in name or grp.replace('₂', '2').replace('₈', '8') in name:
+            if any(kw in name.lower() for kw in ['inst', 'group', 'topological',
+                                                   't2space', 'compact']):
+                return 3, f"Instance axiom for {grp} (Killing-Cartan classification)"
+            # The type declaration itself
+            if name in ('G₂', 'E₈', 'Spin10'):
+                return 3, f"Type axiom for {grp} (Killing-Cartan classification)"
+
+    # GUT embedding axioms with references
+    gut_embeddings = ['inclSU5_Spin10', 'inclPS_Spin10',
+                      'inclSU5_Spin10_injective']
+    if name in gut_embeddings:
+        return 3, "GUT embedding (Baez-Huerta, standard representation theory)"
+
+    # If strong physics references exist in context
+    if has_reference and physics_score >= 2:
+        return 3, f"Physics standard (references: {', '.join(matched_keywords[:3])})"
+
+    # If it has good references but lower physics score
+    if has_reference and physics_score >= 1:
+        return 4, f"Physics extended (some references: {', '.join(matched_keywords[:3])})"
+
+    # Default: level 4 (physics extended / construction axiom)
+    return 4, f"Unclassified axiom (default level 4)"
+
+
+def load_sorry_db():
+    """Load .sorry-db and return nodes and sorrys."""
+    if not os.path.exists(SORRY_DB):
+        print("WARNING: .sorry-db not found", file=sys.stderr)
+        return [], []
+    with open(SORRY_DB, encoding='utf-8') as f:
+        db = json.load(f)
+    return db.get('nodes', []), db.get('sorrys', [])
+
+
+def load_contagion_db():
+    """Load .contagion-db and return chains."""
+    if not os.path.exists(CONTAGION_DB):
+        print("WARNING: .contagion-db not found", file=sys.stderr)
+        return []
+    with open(CONTAGION_DB, encoding='utf-8') as f:
+        db = json.load(f)
+    return db.get('chains', [])
+
+
+def build_axiom_file_map(classified_axioms):
+    """Map file paths to their axiom classifications."""
+    file_axioms = defaultdict(list)
+    for ax in classified_axioms:
+        file_axioms[ax['file']].append(ax)
+    return file_axioms
+
+
+def compute_trust_scores(nodes, classified_axioms, sorrys):
+    """Compute trust score for each node via BFS through dependency graph."""
+    # Build file -> axioms map
+    file_axioms = build_axiom_file_map(classified_axioms)
+
+    # Build node lookup and adjacency (blockedBy = upstream dependencies)
+    node_by_id = {}
+    for n in nodes:
+        node_by_id[n['id']] = n
+
+    # Build open sorry set (by file)
+    open_sorry_files = set()
+    for s in sorrys:
+        if s.get('status') not in ('done',):
+            open_sorry_files.add(s.get('file', ''))
+
+    # For each node, BFS backward through blockedBy to find all upstream nodes
+    trust_scores = []
+    for node in nodes:
+        visited = set()
+        queue = deque([node['id']])
+        visited.add(node['id'])
+        max_level = 1  # default: Mathlib (level 1 = trusted)
+        axioms_in_closure = []
+
+        while queue:
+            nid = queue.popleft()
+            n = node_by_id.get(nid)
+            if n is None:
+                continue
+
+            # Check if this node's file contains axioms
+            nfile = n.get('file', '')
+            if nfile in file_axioms:
+                for ax in file_axioms[nfile]:
+                    if ax['level'] > max_level:
+                        max_level = ax['level']
+                    axioms_in_closure.append(ax['name'])
+
+            # Check if this node has open sorrys (level 6)
+            if n.get('sorry_count', 0) > 0 and n.get('status') != 'done':
+                if max_level < 6:
+                    max_level = 6
+                    axioms_in_closure.append(f"[open sorry in {nid}]")
+
+            # Check if the node's file has open sorrys via sorry-db
+            if nfile in open_sorry_files and n.get('status') != 'done':
+                if max_level < 6:
+                    max_level = 6
+
+            # Traverse upstream
+            for dep in n.get('blockedBy', []):
+                if dep not in visited:
+                    visited.add(dep)
+                    queue.append(dep)
+
+        # Deduplicate axioms_in_closure
+        seen = set()
+        unique_axioms = []
+        for a in axioms_in_closure:
+            if a not in seen:
+                seen.add(a)
+                unique_axioms.append(a)
+
+        trust_scores.append({
+            'node_id': node['id'],
+            'trust_level': max_level,
+            'trust_name': LEVEL_NAMES.get(max_level, f"Level {max_level}"),
+            'axioms_in_closure': unique_axioms,
+        })
+
+    return trust_scores
+
+
+def print_summary(classified_axioms, trust_scores, file=sys.stderr):
+    """Print a readable summary."""
+    print("\n" + "=" * 65, file=file)
+    print("  AXIOM STRATIFICATION REPORT", file=file)
+    print("=" * 65, file=file)
+
+    # Group axioms by level
+    by_level = defaultdict(list)
+    for ax in classified_axioms:
+        by_level[ax['level']].append(ax)
+
+    total = len(classified_axioms)
+    print(f"\nTotal axiom declarations found: {total}", file=file)
+    print(file=file)
+
+    for level in sorted(by_level.keys()):
+        axs = by_level[level]
+        name = LEVEL_NAMES.get(level, f"Level {level}")
+        print(f"  Level {level} - {name} ({len(axs)}):", file=file)
+        for ax in sorted(axs, key=lambda a: a['name']):
+            short_file = ax['file'].replace('PhysProof/', '')
+            print(f"    {ax['name']:<45} {short_file}", file=file)
+        print(file=file)
+
+    # Trust score summary
+    print("-" * 65, file=file)
+    print("  TRUST SCORE DISTRIBUTION (per .sorry-db node)", file=file)
+    print("-" * 65, file=file)
+
+    level_counts = defaultdict(int)
+    for ts in trust_scores:
+        level_counts[ts['trust_level']] += 1
+
+    for level in sorted(level_counts.keys()):
+        name = LEVEL_NAMES.get(level, f"Level {level}")
+        count = level_counts[level]
+        bar = "#" * min(count, 50)
+        print(f"  Level {level} ({name:<18}): {count:>4}  {bar}", file=file)
+
+    # Average trust level
+    if trust_scores:
+        avg = sum(ts['trust_level'] for ts in trust_scores) / len(trust_scores)
+        print(f"\n  Average trust level: {avg:.2f}", file=file)
+        n01 = sum(1 for ts in trust_scores if ts['trust_level'] <= 1)
+        n3p = sum(1 for ts in trust_scores if ts['trust_level'] >= 3)
+        print(f"  Nodes at level 0-1 (fully trusted):  {n01}", file=file)
+        print(f"  Nodes at level 3+  (physics axioms): {n3p}", file=file)
+
+    # Highlight level 5/6 axioms
+    l5 = by_level.get(5, [])
+    l6 = by_level.get(6, [])
+    if l5 or l6:
+        print(file=file)
+        print("  ATTENTION: Placeholder/sorry axioms found:", file=file)
+        for ax in l5:
+            print(f"    [PLACEHOLDER] {ax['name']} -- {ax['reason']}", file=file)
+        for ax in l6:
+            print(f"    [OPEN SORRY]  {ax['name']} -- {ax['reason']}", file=file)
+
+    print("\n" + "=" * 65, file=file)
+    print(f"  Output: .axiom-stratification.json", file=file)
+    print("=" * 65 + "\n", file=file)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Classify PhysProof axioms by epistemic level")
+    parser.add_argument('--json', action='store_true', help='Suppress stderr summary')
+    args = parser.parse_args()
+
+    os.chdir(PROJECT_DIR)
+
+    # Step 1: Find and classify all axiom declarations
+    raw_axioms = find_all_axioms()
+    classified_axioms = []
+    for ax in raw_axioms:
+        level, reason = classify_axiom(ax)
+        classified_axioms.append({
+            'name': ax['name'],
+            'file': ax['file'],
+            'line': ax['line'],
+            'level': level,
+            'level_name': LEVEL_NAMES.get(level, f"Level {level}"),
+            'reason': reason,
+        })
+
+    # Step 2: Compute trust scores from .sorry-db dependency graph
+    nodes, sorrys = load_sorry_db()
+    trust_scores = compute_trust_scores(nodes, classified_axioms, sorrys)
+
+    # Step 3: Compute stats
+    by_level = defaultdict(int)
+    for ax in classified_axioms:
+        by_level[ax['level']] += 1
+
+    avg_trust = 0.0
+    n01 = 0
+    n3p = 0
+    if trust_scores:
+        avg_trust = sum(ts['trust_level'] for ts in trust_scores) / len(trust_scores)
+        n01 = sum(1 for ts in trust_scores if ts['trust_level'] <= 1)
+        n3p = sum(1 for ts in trust_scores if ts['trust_level'] >= 3)
+
+    output = {
+        "generated": datetime.now(timezone.utc).isoformat(),
+        "axioms": [
+            {
+                "name": ax['name'],
+                "file": ax['file'],
+                "line": ax['line'],
+                "level": ax['level'],
+                "level_name": ax['level_name'],
+                "reason": ax['reason'],
+            }
+            for ax in sorted(classified_axioms, key=lambda a: (a['level'], a['name']))
+        ],
+        "trust_scores": sorted(trust_scores, key=lambda t: (-t['trust_level'], t['node_id'])),
+        "stats": {
+            "total_axioms": len(classified_axioms),
+            "by_level": {str(k): v for k, v in sorted(by_level.items())},
+            "avg_trust_level": round(avg_trust, 2),
+            "nodes_total": len(trust_scores),
+            "nodes_at_level_0_1": n01,
+            "nodes_at_level_3_plus": n3p,
+        },
+    }
+
+    # Write output
+    with open(OUTPUT, 'w', encoding='utf-8') as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
+
+    # Print summary
+    if not args.json:
+        print_summary(classified_axioms, trust_scores)
+    else:
+        print(json.dumps(output, indent=2, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

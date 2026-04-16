@@ -1,0 +1,1674 @@
+{
+  "generated": "2026-04-16T02:25:06.325207+00:00",
+  "axioms": [
+    {
+      "name": "IsDefEq",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 153,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+    },
+    {
+      "name": "IsDefEq.isType",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 203,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+    },
+    {
+      "name": "IsDefEq.uniq",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 225,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+    },
+    {
+      "name": "IsDefEq.weakN",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 189,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+    },
+    {
+      "name": "typeCheck_sound",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 248,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+    },
+    {
+      "name": "weighted_stepFun_L2_convergence",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 1917,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Lebesgue DCT application (Reed-Simon Vol I, Mathlib gap)"
+    },
+    {
+      "name": "E₈",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3250,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Type axiom for E₈ (Killing-Cartan classification)"
+    },
+    {
+      "name": "G₂",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3217,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Type axiom for G₂ (Killing-Cartan classification)"
+    },
+    {
+      "name": "OSHamiltonian_axiom",
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "line": 434,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Physics standard: OS reconstruction (Glimm-Jaffe, Hille-Yosida)"
+    },
+    {
+      "name": "Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 123,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Type axiom for Spin10 (Killing-Cartan classification)"
+    },
+    {
+      "name": "Spin10.instCompactSimpleLieGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 131,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)"
+    },
+    {
+      "name": "Spin10.instGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 125,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)"
+    },
+    {
+      "name": "Spin10.instTopologicalSpace",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 126,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)"
+    },
+    {
+      "name": "adjointFieldMap_exists_axiom",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 237,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Physics standard: Wightman axiom: adjoint field existence"
+    },
+    {
+      "name": "compact_simple_classification",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 683,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Physics standard: Killing-Cartan classification theorem"
+    },
+    {
+      "name": "computation_is_physical",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 482,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Physics standard: Landauer's principle (empirically verified)"
+    },
+    {
+      "name": "inclPS_Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 216,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
+    },
+    {
+      "name": "inclSU5_Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 201,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
+    },
+    {
+      "name": "inclSU5_Spin10_injective",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 204,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
+    },
+    {
+      "name": "instCompactSimpleLieGroupE₈",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3275,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for E₈ (Killing-Cartan classification)"
+    },
+    {
+      "name": "instCompactSimpleLieGroupG₂",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3243,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
+    },
+    {
+      "name": "instGroupE₈",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3262,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for E₈ (Killing-Cartan classification)"
+    },
+    {
+      "name": "instGroupG₂",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3230,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
+    },
+    {
+      "name": "instT2SpaceE₈",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3267,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for E₈ (Killing-Cartan classification)"
+    },
+    {
+      "name": "instT2SpaceG₂",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3235,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
+    },
+    {
+      "name": "instTopologicalSpaceE₈",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3257,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for E₈ (Killing-Cartan classification)"
+    },
+    {
+      "name": "instTopologicalSpaceG₂",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3224,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
+    },
+    {
+      "name": "physics_is_computable",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 504,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Physics standard: Church-Turing-Deutsch thesis"
+    },
+    {
+      "name": "strongSubadditivity_axiom",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 1028,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Physics standard: Lieb-Ruskai strong subadditivity (1973)"
+    },
+    {
+      "name": "hermiteFunction_integral_g'_lower_bound_axiom",
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 2072,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "Hermite function bound (established analysis, axiomatized for plumbing)"
+    },
+    {
+      "name": "horizontalLift_ode_existence",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 626,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
+    },
+    {
+      "name": "horizontalLift_ode_uniqueness",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 655,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
+    },
+    {
+      "name": "pathVelocity_const_coords",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 562,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
+    },
+    {
+      "name": "pathVelocity_coords",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 533,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
+    },
+    {
+      "name": "IsDefEq.closedN'",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 173,
+      "level": 5,
+      "level_name": "Placeholder",
+      "reason": "Has @[nolint vacuousDecl] annotation"
+    },
+    {
+      "name": "order_plus_number_eq_geometry",
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 287,
+      "level": 5,
+      "level_name": "Placeholder",
+      "reason": "Has @[nolint vacuousDecl] annotation"
+    }
+  ],
+  "trust_scores": [
+    {
+      "node_id": "associated_bundle",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "compact_simple_classification",
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "compact_simple",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "compact_simple_classification",
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "connection",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "compact_simple_classification",
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "constructive_proof_chain",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "[open sorry in gaussian]"
+      ]
+    },
+    {
+      "node_id": "continuum",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "OSHamiltonian_axiom",
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in gaussian]"
+      ]
+    },
+    {
+      "node_id": "cpt_theorem",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "curvature",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "compact_simple_classification",
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "digital_physics",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "computation_is_physical",
+        "physics_is_computable",
+        "compact_simple_classification",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in fock]",
+        "hermiteFunction_integral_g'_lower_bound_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "epstein_glaser",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "finite_dim_spectral",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in finite_dim_spectral]"
+      ]
+    },
+    {
+      "node_id": "fock",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in fock]"
+      ]
+    },
+    {
+      "node_id": "free_field",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in free_field]",
+        "adjointFieldMap_exists_axiom"
+      ]
+    },
+    {
+      "node_id": "gap_undecidability",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in gap_undecidability]"
+      ]
+    },
+    {
+      "node_id": "gauge_quotient",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in gauge_transform]",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gauge_transform",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in gauge_transform]",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gaussian",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in gaussian]"
+      ]
+    },
+    {
+      "node_id": "grand_unification",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "Spin10",
+        "Spin10.instGroup",
+        "Spin10.instTopologicalSpace",
+        "Spin10.instCompactSimpleLieGroup",
+        "inclSU5_Spin10",
+        "inclSU5_Spin10_injective",
+        "inclPS_Spin10",
+        "[open sorry in gut_spin10]",
+        "compact_simple_classification",
+        "adjointFieldMap_exists_axiom",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "gut_anomaly",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gut_coupling",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gut_georgi_glashow",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gut_pati_salam",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gut_spin10",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "Spin10",
+        "Spin10.instGroup",
+        "Spin10.instTopologicalSpace",
+        "Spin10.instCompactSimpleLieGroup",
+        "inclSU5_Spin10",
+        "inclSU5_Spin10_injective",
+        "inclPS_Spin10",
+        "[open sorry in gut_spin10]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gut_symmetry_breaking",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in gut_symmetry_breaking]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "haag_kastler",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "hilbert_schmidt",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "jacobson_derivation",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "lattice_limit",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "OSHamiltonian_axiom",
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in gaussian]"
+      ]
+    },
+    {
+      "node_id": "lcqft",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "mass_gap_def",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in spectral_thm]",
+        "adjointFieldMap_exists_axiom"
+      ]
+    },
+    {
+      "node_id": "mass_gap_impossible",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "mass_gap_lattice",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in mass_gap_lattice]"
+      ]
+    },
+    {
+      "node_id": "matrix_lie",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "maxwell",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "compact_simple_classification",
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "neural_approx",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "computation_is_physical",
+        "physics_is_computable",
+        "compact_simple_classification",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in fock]",
+        "hermiteFunction_integral_g'_lower_bound_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "neural_verification",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "computation_is_physical",
+        "physics_is_computable",
+        "compact_simple_classification",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in fock]",
+        "hermiteFunction_integral_g'_lower_bound_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "os_axioms",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "OSHamiltonian_axiom",
+        "[open sorry in gaussian]"
+      ]
+    },
+    {
+      "node_id": "os_recon",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "OSHamiltonian_axiom",
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in gaussian]"
+      ]
+    },
+    {
+      "node_id": "ovd",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "perron_frobenius",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "prediction_equiv",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in finite_dim_spectral]",
+        "computation_is_physical",
+        "physics_is_computable",
+        "compact_simple_classification",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "hermiteFunction_integral_g'_lower_bound_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "pregeometry_target",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "order_plus_number_eq_geometry",
+        "computation_is_physical",
+        "physics_is_computable",
+        "strongSubadditivity_axiom",
+        "compact_simple_classification",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in fock]",
+        "hermiteFunction_integral_g'_lower_bound_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "principal_bundle",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "compact_simple_classification",
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "pvm_bridge",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in pvm_bridge]"
+      ]
+    },
+    {
+      "node_id": "pvm_integration",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "weighted_stepFun_L2_convergence",
+        "[open sorry in pvm_integration]"
+      ]
+    },
+    {
+      "node_id": "refl_pos",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "OSHamiltonian_axiom",
+        "[open sorry in gaussian]"
+      ]
+    },
+    {
+      "node_id": "representations",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "riemann_hypothesis",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "schrodinger",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "sm_gauge_group",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "so_connectivity",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "G₂",
+        "instTopologicalSpaceG₂",
+        "instGroupG₂",
+        "instT2SpaceG₂",
+        "instCompactSimpleLieGroupG₂",
+        "E₈",
+        "instTopologicalSpaceE₈",
+        "instGroupE₈",
+        "instT2SpaceE₈",
+        "instCompactSimpleLieGroupE₈",
+        "[open sorry in so_connectivity]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "special_orthogonal",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "spectral_hierarchy",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in gap_undecidability]"
+      ]
+    },
+    {
+      "node_id": "spectral_thm",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "spin_network",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "spinfoam_model",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "stones_thm",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "su2_irreps",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "wheeler_dewitt",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "wick_rotation",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "[open sorry in gaussian]"
+      ]
+    },
+    {
+      "node_id": "wightman",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]"
+      ]
+    },
+    {
+      "node_id": "ym_action",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "compact_simple_classification",
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "ym_equations",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "compact_simple_classification",
+        "[open sorry in matrix_lie]"
+      ]
+    },
+    {
+      "node_id": "ym_mass_gap",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "compact_simple_classification",
+        "adjointFieldMap_exists_axiom",
+        "[open sorry in spectral_thm]",
+        "pathVelocity_coords",
+        "pathVelocity_const_coords",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "benincasa_dowker",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "node_id": "causal_embedding",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "node_id": "causal_set",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "node_id": "classical_sequential_growth",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "node_id": "dimensional_emergence",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "node_id": "metatheory_soundness",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "IsDefEq",
+        "IsDefEq.closedN'",
+        "IsDefEq.weakN",
+        "IsDefEq.isType",
+        "IsDefEq.uniq",
+        "typeCheck_sound"
+      ]
+    },
+    {
+      "node_id": "sprinkling",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "node_id": "harmonic_osc",
+      "trust_level": 4,
+      "trust_name": "Physics Extended",
+      "axioms_in_closure": [
+        "hermiteFunction_integral_g'_lower_bound_axiom"
+      ]
+    },
+    {
+      "node_id": "holographic_entropy",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "nonlocal_realism",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "qd_density_operator",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "qd_einselection",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "qd_envariance",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "qd_redundancy",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "qd_spectrum_broadcast",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "tensor_network",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "adjoint",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "algorithmic_probability",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "asymptotic_freedom_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "band_gap",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bekenstein_bound",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bekenstein_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bell_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bell_theorem",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_compiler",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_gap_correctness",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_gap_detector",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_interpreter",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_it_from_bit",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_syntax",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_turing_complete",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "black_hole_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bloch_theory",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "born_rule_from_bits",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "casimir_qhe_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cdt",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cellular_automata",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "certified_approx",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cluster_expansion",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "clustering",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cmb_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "computable_real",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "consistency",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "constructive_qft_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "constructor_info_medium",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "constructor_task",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "convention",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "corr_decay",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cp_violation_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cross_validation",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "crystal_lattice",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "digital_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "electron_gminus2_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "falsifiability",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "finite_mass",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "glueball_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "gravitational_wave_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "gut_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "hamiltonian",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "hardware_in_the_loop",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "higgs_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "hilbert_qm",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "hille_yosida",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "hodge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "kolmogorov_complexity",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "lagrangian",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "lamb_shift_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "landauer_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "lattice",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "lattice_gap",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "local_op_assign",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "martin_lof_randomness",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "mass_gap_os",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "measurement",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "metatheory_vexpr",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "muon_gminus2_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "neutrino_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "noether",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "ope",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "phys_constants",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "poincare",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "pvm_measure_integration",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qcd_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_quantum_info_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "quark_mass_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "regge_calculus",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "register_machine",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "renormalization_group",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "reversible_computation",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "schwartz",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "semigroup",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "short_distance",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "spectral_measure",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "spectral_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "spectrum",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "stress_tensor",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "superconductor_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "symmetry_recovery",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "teleportation_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "tempered_dist",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "testable_prediction",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "thermo_limit",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "tight_binding",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "top_quark_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "transfer",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "unbounded_basic",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "units",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "wboson_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "wilson",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "yangmills_2d",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    }
+  ],
+  "stats": {
+    "total_axioms": 36,
+    "by_level": {
+      "2": 6,
+      "3": 23,
+      "4": 5,
+      "5": 2
+    },
+    "avg_trust_level": 3.08,
+    "nodes_total": 174,
+    "nodes_at_level_0_1": 95,
+    "nodes_at_level_3_plus": 79
+  }
+}
