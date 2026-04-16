@@ -220,6 +220,10 @@ import PhysProof.Targets.RiemannHypothesis
 import PhysProof.Targets.GrandUnification
 import PhysProof.Targets.ConstructiveProofChain
 
+-- Mathlib backports (PRs not yet in PhysProof's Mathlib pin)
+import PhysProof.Mathlib.SchurHadamard
+import PhysProof.Mathlib.PermanentPosSemidef
+
 -- Axiom Layer (Mathlib debt tracking)
 import PhysProof.Axioms.MathLibDebt
 
