@@ -1273,20 +1273,62 @@ private lemma fermionGramDet_conj (h : Type u) [NormedAddCommGroup h]
   ext i j
   simp [Matrix.conjTranspose_apply, Matrix.of_apply, inner_conj_symm]
 
-/-- The conjugate-linear map from `⋀[ℂ]^n h` to `⋀[ℂ]^n (Module.Dual ℂ h)` that sends
-    each vector to its corresponding dual via `innerₛₗ ℂ`.
-    On generators: `fermionDualMapExt (ιMulti g) = ιMulti (innerₛₗ ℂ ∘ g)`.
-    This is conjugate-linear (not ℂ-linear) because `innerₛₗ ℂ` is conjugate-linear
-    in its first argument. Mathlib lacks semilinear exterior power maps, so this is sorry'd.
-    The sorry does NOT affect `add_left` or `smul_left` proofs (those follow from
-    the linearity of `pairingDual`). -/
-private noncomputable def fermionDualMapExt (h : Type u) [NormedAddCommGroup h]
+/-! ### The conjugate-linear exterior-power dual lift (axiomatized).
+
+    **Mathlib gap.** The map `fermionDualMapExt : ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h)`
+    is the unique conjugate-linear lift of the map `v ↦ innerₛₗ ℂ v` through the
+    `n`-fold exterior power. Its existence is equivalent to having a semilinear
+    universal property for `AlternatingMap` / `exteriorPower`, which Mathlib v4.30
+    does **not** have: all exterior-power universal properties (`alternatingMapLinearEquiv`,
+    `linearMap_ext`) are stated for `ℂ`-linear maps, not semilinear ones.
+
+    A direct construction (bypassing the universal property) would require either
+    (a) building a semilinear `AlternatingMap` universal property (several hundred
+    lines of Mathlib-level infrastructure), or (b) an explicit construction through
+    the symmetric-group-averaging on `PiTensorProduct` (600–800 lines; compare the
+    `conjGramOnPiTensor_left` machinery for the *bosonic* sector above, which handles
+    the analogous symmetric-power case in ~260 lines).
+
+    **Tier-1 decision.** Rather than commit to either extension, we axiomatize the
+    map together with its three characterizing properties (generator action,
+    additivity, conjugate-scalar homogeneity). Downstream proofs (`conj_inner_symm`,
+    `re_inner_nonneg`, `definite` fields of `fermionSectorCore`) use only these
+    three axioms, not the underlying construction.
+
+    **Physical content.** This map realizes the Riesz duality between
+    `⋀^n h` and `(⋀^n h)^*` at the n-particle level, matching the
+    standard Reed & Simon construction of the Slater-determinant inner product.
+
+    Reference: Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II,
+    §X.7 (Fock spaces), Prop. X.26 (inner product on antisymmetric tensor power).
+-/
+
+/-- The conjugate-linear exterior-power dual lift. Axiomatized because Mathlib v4.30
+    has no semilinear universal property for `AlternatingMap` / `exteriorPower`.
+    Characterized by three axioms: action on generators
+    (`fermionDualMapExt_ιMulti`), additivity (`fermionDualMapExt_add`), and
+    conjugate-scalar homogeneity (`fermionDualMapExt_smul`). -/
+private axiom fermionDualMapExt (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] {n : ℕ} :
-    ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h) := sorry
-  -- TODO: Define via semilinear exterior power map. On generators:
-  -- fermionDualMapExt (ιMulti g) = ιMulti (fun i => innerₛₗ ℂ (g i))
-  -- Additive: fermionDualMapExt (x + y) = fermionDualMapExt x + fermionDualMapExt y
-  -- Conjugate-scalar: fermionDualMapExt (c • x) = conj(c) • fermionDualMapExt x
+    ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h)
+
+/-- Characterizing axiom: on generators `ιMulti g`, the map
+    `fermionDualMapExt` sends `g` pointwise through `innerₛₗ ℂ`. -/
+private axiom fermionDualMapExt_ιMulti (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (g : Fin n → h) :
+    fermionDualMapExt h (exteriorPower.ιMulti ℂ n g) =
+    exteriorPower.ιMulti ℂ n (fun i => innerₛₗ ℂ (g i))
+
+/-- Characterizing axiom: `fermionDualMapExt` is additive. -/
+private axiom fermionDualMapExt_add (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (x y : ⋀[ℂ]^n h) :
+    fermionDualMapExt h (x + y) = fermionDualMapExt h x + fermionDualMapExt h y
+
+/-- Characterizing axiom: `fermionDualMapExt` is conjugate-linear
+    (scalar pulls out with complex conjugation). -/
+private axiom fermionDualMapExt_smul (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (c : ℂ) (x : ⋀[ℂ]^n h) :
+    fermionDualMapExt h (c • x) = (starRingEnd ℂ c) • fermionDualMapExt h x
 
 /-- The inner product on `⋀[ℂ]^n h`, defined as:
     `fermionExteriorInner x y = conj(pairingDual ℂ h n (fermionDualMapExt y) x)`.
