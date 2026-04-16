@@ -344,6 +344,19 @@ theorem stepApprox_smul (E : ProjectionValuedMeasure H)
   simp only [stepApprox, Pi.smul_apply, smul_eq_mul, mul_smul,
     Finset.smul_sum]
 
+/-- Step approximation of negation: stepApprox E (-f) n = -stepApprox E f n. -/
+theorem stepApprox_neg (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (n : ℕ) :
+    stepApprox E (-f) n = -stepApprox E f n := by
+  simp only [stepApprox, Pi.neg_apply, neg_smul, Finset.sum_neg_distrib]
+
+/-- Step approximation of subtraction:
+    stepApprox E (f - g) n = stepApprox E f n - stepApprox E g n. -/
+theorem stepApprox_sub (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (n : ℕ) :
+    stepApprox E (f - g) n = stepApprox E f n - stepApprox E g n := by
+  simp only [sub_eq_add_neg, stepApprox_add, stepApprox_neg]
+
 -- Helper: the interval val + 1/2^n = (ik+1)/2^n
 theorem ico_interval_eq (n : ℕ) (ik : ℤ) :
     Ico ((ik : ℝ) / (2 : ℝ)^n) ((ik : ℝ) / (2 : ℝ)^n + 1 / (2 : ℝ)^n)
