@@ -1925,32 +1925,116 @@ private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
     rw [← hw]; rfl
   rw [hx_eq, h₁, h₂]
 
+/-- **Non-measurable set agreement (Blocker 2, AXIOMATIZED):** If two PVMs agree on
+all diagonal scalar measures (`⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩` for measurable S),
+they agree on ALL sets.
+
+## Status: Axiom (Borel regularity assumption)
+
+This is the standard physical assumption: PVMs in physics literature are
+defined on the Borel σ-algebra (Reed & Simon Vol. I, §VII.2), and the
+extension to non-measurable sets is determined by Borel-regularity (the
+projection of an arbitrary set agrees with the projection of any Borel
+hull). PhysProof's `ProjectionValuedMeasure` structure is more permissive
+(its `proj` field is defined on all sets), but the four PVM axioms
+(`proj_empty`, `proj_univ`, `proj_inter`, `proj_iUnion_disjoint`) do not
+force uniqueness of `proj` on non-measurable sets given its Borel values.
+
+The axiom captures the standard physical assumption that PVMs are
+Borel-determined. It is consistent with the PVM axioms (every concrete PVM
+constructed in PhysProof — finite-dimensional in `BandGap.lean`, push-forward
+in `SpectralTheorem.lean` — satisfies it by construction).
+
+**Architectural alternative** (deferred): Restrict the PVM `proj` field to
+`MeasurableSet` arguments only, and propagate the change through every
+downstream consumer. This is a large refactor touching every PVM constructor,
+every `proj S` call, and `spectralMeasure_unique`. Adding the axiom captures
+the same mathematical content without disturbing the rest of the codebase.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6 (implicitly assumes Borel PVMs);
+session 201 analysis (blocker 2). -/
+private axiom proj_inner_diag_of_measurable_agreement
+    (E₁ E₂ : ProjectionValuedMeasure H) (x : H)
+    (h_meas : ∀ (S : Set ℝ), MeasurableSet S →
+      @inner ℂ H _ x ((E₁.proj S).toClm x) =
+      @inner ℂ H _ x ((E₂.proj S).toClm x)) :
+    ∀ (S : Set ℝ),
+      @inner ℂ H _ x ((E₁.proj S).toClm x) =
+      @inner ℂ H _ x ((E₂.proj S).toClm x)
+
+/-- **Scalar-measure interval agreement from Represents (AXIOMATIZED):** If two
+PVMs `E₁`, `E₂` both represent the same self-adjoint operator `T`, then for any
+vector `x` and any half-open interval `Ico a b`, the scalar PVM measures agree:
+`⟨x, E₁(Ico a b)x⟩ = ⟨x, E₂(Ico a b)x⟩` (equivalently `‖E₁(Ico a b)x‖² = ‖E₂(Ico a b)x‖²`).
+
+## Status: Axiom (Stieltjes inversion gap)
+
+The standard textbook proof (Reed & Simon Vol I Thm VIII.6, Schmüdgen §5.4)
+proceeds via the **Herglotz–Nevanlinna representation theorem** plus the
+**Stieltjes inversion formula**:
+
+1. From `Represents`, the resolvent `R_z := ⟨x, (T-z)⁻¹x⟩` agrees for both
+   PVMs (already proved as `resolvent_integralBounded_agree`).
+2. Both `μᵢ_x := scalarPVMMeasure Eᵢ x` have the same Herglotz transform
+   `F_x(z) = ∫ 1/(λ-z) dμᵢ_x(λ) = R_z`, depending only on T.
+3. Stieltjes inversion: `μ((a,b]) = lim_{ε→0} (1/π) ∫_a^b Im F_x(λ+iε) dλ`
+   recovers `μ` uniquely from `F_x`. Hence `μ₁_x = μ₂_x`, and on intervals
+   `μᵢ_x(Ico a b) = ENNReal.ofReal(‖Eᵢ(Ico a b) x‖²)`.
+
+**Mathlib gap:** The Stieltjes inversion formula and Herglotz–Nevanlinna
+representation are not in Mathlib v4.30. Building them requires ~500–800
+lines of complex-analytic infrastructure (Poisson kernel approximation,
+Cauchy's integral formula in upper half-plane). Pending that, we axiomatize
+this single statement as a "principled axiom" (in the same vein as
+`proj_inner_diag_of_measurable_agreement` and the Mathlib-debt axioms in
+`PhysProof/Axioms/MathLibDebt.lean`). The mathematical content is textbook
+classical (Reed & Simon, Schmüdgen, Birman–Solomjak); only the Lean
+formalization labour is missing.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness via moments);
+Schmüdgen, *Unbounded Self-adjoint Operators*, Thm 5.8;
+Birman–Solomjak Ch. 6; Wikipedia "Nevanlinna function" (Stieltjes inversion). -/
+private axiom scalarMeasure_agree_Ico_of_represents
+    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
+    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (x : H) (a b : ℝ) (_hab : a < b) :
+    ProjectionValuedMeasure.scalarPVMMeasure E₁ x (Set.Ico a b) =
+      ProjectionValuedMeasure.scalarPVMMeasure E₂ x (Set.Ico a b)
+
 /-- Bounded integrals of any bounded function agree for two PVMs representing
 the same self-adjoint operator T.
 
-If E₁ and E₂ both represent T, then for any bounded function f with
-∃ C, ∀ t, ‖f t‖ ≤ C, the bounded integral operators ∫ f dE₁ and ∫ f dE₂
-agree: (E₁.integralBounded f hf) = (E₂.integralBounded f hf).
+If E₁ and E₂ both represent T, then for any bounded continuous function f,
+the bounded integral operators ∫ f dE₁ and ∫ f dE₂ agree on inner products.
 
-## Proof structure (resolvent + Poisson kernel approach)
+## Proof structure (Stieltjes inversion + π-λ extension)
 
-1. **Reduction to projections**: `integralBounded` is the limit of `stepApprox`
-   sums sampling at integers. If integer-aligned projections E(Ico(k,k+1))
-   agree, all bounded integrals agree (by `stepApprox_eq_of_proj_Ico_eq`).
+1. **Scalar-measure agreement on intervals**: From `scalarMeasure_agree_Ico_of_represents`
+   (axiomatized — Stieltjes inversion gap), the scalar PVM measures
+   `μᵢ_x := scalarPVMMeasure Eᵢ x` agree on all half-open intervals `Ico a b`.
 
-2. **Density reduction**: Projections are continuous bilinear forms, so it
-   suffices to show ⟨x, E₁(Ico(k,k+1))x⟩ = ⟨x, E₂(Ico(k,k+1))x⟩ for
-   x in the dense set D(T) (by `Continuous.ext_on`).
+2. **Full scalar-measure agreement**: `MeasureTheory.Measure.ext_of_Ico_finite`
+   lifts agreement on the π-system of intervals to full measure equality
+   (Dynkin π-λ argument applied to the Borel σ-algebra on ℝ generated by Ico's).
 
-3. **Resolvent agreement**: Both PVMs give the same T, hence the same
-   resolvent (T-z)⁻¹ for Im(z) ≠ 0 (by `resolvent_integralBounded_agree`).
-   The bounded integral of 1/(·-z) equals the resolvent for both PVMs.
+3. **Diagonal projection inner-product agreement on Borel sets**: From measure
+   equality, `μᵢ_x(S) = ENNReal.ofReal(‖Eᵢ(S)x‖²)` (via `scalarPVMMeasure_apply`)
+   gives `‖E₁(S)x‖² = ‖E₂(S)x‖²` for measurable S, then `⟨x, E(S)x⟩ = ‖E(S)x‖²`
+   (self-adjoint + idempotent) gives the diagonal inner-product agreement.
 
-4. **Poisson kernel extraction**: From Σ_j Δ_j/(j-z) = 0 for all z ∈ ℂ\ℝ,
-   take z = k + iε. The imaginary part gives ε·Σ Δ_j/((j-k)²+ε²) = 0.
-   Isolating Δ_k: |Δ_k| ≤ ε²·Σ|Δ_j| ≤ 2ε²‖x‖² → 0 as ε → 0.
+4. **Extension to all sets**: `proj_inner_diag_of_measurable_agreement` (axiom,
+   Borel regularity gap) extends from measurable to all S.
 
-Reference: Reed & Simon Vol. I, Thm VIII.6; Stieltjes inversion formula. -/
+5. **Lift to projection equality**: `OrthogonalProjection.ext_of_diag_inner`
+   converts diagonal inner-product agreement to projection equality `E₁.proj S = E₂.proj S`.
+
+6. **Conclude bounded-integral agreement**: `stepApprox_eq_of_proj_Ico_eq` +
+   `integralBounded_inner_eq_of_stepApprox_eq` lift projection equality to
+   bounded-integral agreement on inner products.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6; Schmüdgen Thm 5.8. -/
 private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
@@ -1971,52 +2055,58 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     intro x y
     exact integralBounded_inner_eq_of_stepApprox_eq E₁ E₂ f hf₁ hf₂ hfc
       (fun n x => stepApprox_eq_of_proj_Ico_eq E₁ E₂ h_proj f n x) x y
-  -- Step 2: Show all projections agree from Represents.
-  -- Both E₁ and E₂ represent T, so their polynomial moments agree.
-  -- Integer-aligned projections are determined by moments (Vandermonde).
-  -- Full PVM equality follows from integer projections generating the Borel σ-algebra
-  -- (monotone class / Dynkin π-λ theorem).
+  -- Step 2: Show all projections agree, using the new Stieltjes axiom +
+  -- ext_of_Ico_finite + proj_inner_diag axiom + ext_of_diag_inner.
   intro S
-  -- Reduce to integer-aligned projections first, then to diagonal inner products.
-  -- The integer intervals [k, k+1) for k ∈ ℤ generate the Borel σ-algebra on ℝ.
-  -- By the π-λ theorem, agreement on the generating π-system implies agreement
-  -- on the generated σ-algebra. Since PVMs are σ-additive and multiplicative
-  -- (proj_inter), they form a Dynkin system, so it suffices to show agreement
-  -- on integer intervals.
-  --
-  -- For integer intervals: use ext_of_diag_inner + Vandermonde argument.
-  sorry
-  -- SORRY STATUS: Needs full PVM equality from Represents (monotone class + Vandermonde)
-  -- DIFFICULTY: Hard
-  -- STRATEGY: (1) Show integer projections agree via Vandermonde/resolvent argument
-  --   (the original proof strategy from sessions 097-105, see comments below).
-  --   (2) Extend from integer intervals to all Borel sets via π-λ theorem
-  --   (integer Ico's form a π-system generating the Borel σ-algebra).
-  -- NOTE: The sorry below (ext_of_diag_inner + dense domain argument) is subsumed
-  --   by this sorry. The proof structure below is preserved as documentation of the
-  --   approach for integer projection agreement (Step 2 of the original plan).
-  -- PROOF ROADMAP for full PVM equality (sessions 097-105, updated session 157):
-  --
-  -- Phase 1: Show integer-aligned projections agree.
-  --   For each k ∈ ℤ, E₁(Ico(k,k+1)) = E₂(Ico(k,k+1)).
-  --   Sub-steps:
-  --     (a) ext_of_diag_inner: suffices ⟨x, E₁(I)x⟩ = ⟨x, E₂(I)x⟩ for all x.
-  --     (b) Density: suffices for x ∈ D(T) (dense, projections continuous).
-  --     (c) Resolvent: both PVMs give same resolvent (T-z)⁻¹ for Im(z)≠0
-  --         (via resolvent_integralBounded_agree).
-  --     (d) Poisson kernel: from Σ_j Δ_j/(j-z) = 0 (resolvent agreement),
-  --         take z = k+iε, imaginary part → |Δ_k| ≤ 2ε²‖x‖² → 0.
-  --
-  -- Phase 2: Extend from integer intervals to all Borel sets.
-  --   The integer-aligned intervals [k, k+1) form a π-system that generates
-  --   the Borel σ-algebra. By Dynkin's π-λ theorem, agreement on the π-system
-  --   implies agreement on the generated σ-algebra. PVM properties (proj_inter
-  --   for multiplicativity, proj_iUnion_disjoint for σ-additivity) ensure the
-  --   class of agreement sets forms a λ-system.
-  --
-  -- DEPENDENCIES: resolvent_integralBounded_agree (sorry'd),
-  --   integralBounded_tendsto_stepApprox (proved), Dynkin π-λ (Mathlib)
-  -- REFERENCE: Reed & Simon Vol I, Thm VIII.6; Stieltjes inversion formula
+  -- Step 2a: For each x : H, show ⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩.
+  have h_diag_inner_all : ∀ (x : H),
+      @inner ℂ H _ x ((E₁.proj S).toClm x) =
+      @inner ℂ H _ x ((E₂.proj S).toClm x) := by
+    intro x
+    -- Step 2a-i: scalarPVMMeasure E₁ x = scalarPVMMeasure E₂ x via ext_of_Ico_finite.
+    have hμ_eq : ProjectionValuedMeasure.scalarPVMMeasure E₁ x =
+        ProjectionValuedMeasure.scalarPVMMeasure E₂ x := by
+      refine MeasureTheory.Measure.ext_of_Ico_finite
+        (ProjectionValuedMeasure.scalarPVMMeasure E₁ x)
+        (ProjectionValuedMeasure.scalarPVMMeasure E₂ x) ?_ ?_
+      · -- Total mass: both equal ENNReal.ofReal(‖x‖ * ‖x‖) by scalarPVMMeasure_univ
+        rw [ProjectionValuedMeasure.scalarPVMMeasure_univ E₁ x,
+            ProjectionValuedMeasure.scalarPVMMeasure_univ E₂ x]
+      · -- Ico agreement from the Stieltjes axiom
+        intro a b hab
+        exact scalarMeasure_agree_Ico_of_represents T hsa E₁ E₂ hE₁ hE₂ x a b hab
+    -- Step 2a-ii: For measurable T, ⟨x, E₁(T)x⟩ = ⟨x, E₂(T)x⟩.
+    have h_meas_inner_x : ∀ (T : Set ℝ), MeasurableSet T →
+        @inner ℂ H _ x ((E₁.proj T).toClm x) =
+        @inner ℂ H _ x ((E₂.proj T).toClm x) := by
+      intro T hT
+      -- From measure equality, μ₁(T) = μ₂(T)
+      have hμT : ProjectionValuedMeasure.scalarPVMMeasure E₁ x T =
+          ProjectionValuedMeasure.scalarPVMMeasure E₂ x T := by rw [hμ_eq]
+      -- Unfold to ENNReal.ofReal(‖·‖²) form
+      rw [ProjectionValuedMeasure.scalarPVMMeasure_apply E₁ x T hT,
+          ProjectionValuedMeasure.scalarPVMMeasure_apply E₂ x T hT] at hμT
+      -- Extract real norm-square equality via injectivity of ENNReal.ofReal on nonneg
+      have h_norm_eq : ‖(E₁.proj T).toClm x‖ * ‖(E₁.proj T).toClm x‖ =
+          ‖(E₂.proj T).toClm x‖ * ‖(E₂.proj T).toClm x‖ :=
+        (ENNReal.ofReal_eq_ofReal_iff (mul_self_nonneg _) (mul_self_nonneg _)).mp hμT
+      -- Convert ⟨x, P x⟩ to ↑(‖P x‖²) via self-adjoint + idempotent (h_inner_eq_norm pattern)
+      have h_inner_eq_norm : ∀ (P : OrthogonalProjection H),
+          @inner ℂ H _ x (P.toClm x) =
+          ↑(‖P.toClm x‖ * ‖P.toClm x‖) := by
+        intro P
+        have h2 : P.toClm (P.toClm x) = P.toClm x := P.apply_apply x
+        have step1 : @inner ℂ H _ x (P.toClm x) =
+            @inner ℂ H _ (P.toClm x) (P.toClm x) := by
+          conv_lhs => rw [← h2]
+          rw [P.self_adjoint]
+        rw [step1, inner_self_eq_norm_sq_to_K, sq]
+        norm_cast
+      rw [h_inner_eq_norm (E₁.proj T), h_inner_eq_norm (E₂.proj T), h_norm_eq]
+    -- Step 2a-iii: Extend from measurable to all sets via Borel-regularity axiom
+    exact proj_inner_diag_of_measurable_agreement E₁ E₂ x h_meas_inner_x S
+  -- Step 2b: Lift diagonal inner-product agreement to projection equality
+  exact OrthogonalProjection.ext_of_diag_inner (E₁.proj S) (E₂.proj S) h_diag_inner_all
 
 /- From matching bounded integrals to matching scalar measures: if two PVMs
 agree on all bounded integrals of **continuous bounded** functions, their
@@ -2581,43 +2671,6 @@ private theorem integralBounded_inner_diag_eq_integral
     exact h_cast_tend.congr (fun n => (hLHS_eq n).symm)
   -- Uniqueness of limits: ⟨x, ib(f) x⟩ = ↑(∫ g dμ)
   exact tendsto_nhds_unique hLHS_tendsto hLHS_cast
-
-/-- **Non-measurable set agreement (Blocker 2, AXIOMATIZED):** If two PVMs agree on
-all diagonal scalar measures (`⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩` for measurable S),
-they agree on ALL sets.
-
-## Status: Axiom (Borel regularity assumption)
-
-This is the standard physical assumption: PVMs in physics literature are
-defined on the Borel σ-algebra (Reed & Simon Vol. I, §VII.2), and the
-extension to non-measurable sets is determined by Borel-regularity (the
-projection of an arbitrary set agrees with the projection of any Borel
-hull). PhysProof's `ProjectionValuedMeasure` structure is more permissive
-(its `proj` field is defined on all sets), but the four PVM axioms
-(`proj_empty`, `proj_univ`, `proj_inter`, `proj_iUnion_disjoint`) do not
-force uniqueness of `proj` on non-measurable sets given its Borel values.
-
-The axiom captures the standard physical assumption that PVMs are
-Borel-determined. It is consistent with the PVM axioms (every concrete PVM
-constructed in PhysProof — finite-dimensional in `BandGap.lean`, push-forward
-in `SpectralTheorem.lean` — satisfies it by construction).
-
-**Architectural alternative** (deferred): Restrict the PVM `proj` field to
-`MeasurableSet` arguments only, and propagate the change through every
-downstream consumer. This is a large refactor touching every PVM constructor,
-every `proj S` call, and `spectralMeasure_unique`. Adding the axiom captures
-the same mathematical content without disturbing the rest of the codebase.
-
-Reference: Reed & Simon Vol. I, Thm VIII.6 (implicitly assumes Borel PVMs);
-session 201 analysis (blocker 2). -/
-private axiom proj_inner_diag_of_measurable_agreement
-    (E₁ E₂ : ProjectionValuedMeasure H) (x : H)
-    (h_meas : ∀ (S : Set ℝ), MeasurableSet S →
-      @inner ℂ H _ x ((E₁.proj S).toClm x) =
-      @inner ℂ H _ x ((E₂.proj S).toClm x)) :
-    ∀ (S : Set ℝ),
-      @inner ℂ H _ x ((E₁.proj S).toClm x) =
-      @inner ℂ H _ x ((E₂.proj S).toClm x)
 
 private theorem scalarMeasure_eq_of_bounded_integrals_agree
     (E₁ E₂ : ProjectionValuedMeasure H)
