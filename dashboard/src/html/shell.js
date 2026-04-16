@@ -4645,7 +4645,13 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // 3. Kolmogorov density (top, right below meta)
+  // === Section reordering: capture each group, concatenate in decision-first order ===
+  // Sections write to html as normal. Between groups we snapshot into named vars and reset.
+  var _mark;
+
+  _mark = html.length; // --- GROUP: deep details (kolmogorov, physics, integrity, audit) ---
+
+  // 3. Kolmogorov density
   if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
     var kolModName = n.file.replace('.lean', '').split('/').join('.');
     var kolMods = appData.universeMetrics.kolmogorov.modules || [];
@@ -4856,6 +4862,9 @@ function renderDetail() {
       html += '</div>';
     }
   }
+
+  var _secDeep = html.substring(_mark); html = html.substring(0, _mark);
+  _mark = html.length; // --- GROUP: state (deps, sorrys) ---
 
   // 5. Dependencies + sorrys
   if (blockedByNodes.length > 0) {
@@ -5226,7 +5235,10 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // Mathlib imports
+  var _secStateStrategy = html.substring(_mark); html = html.substring(0, _mark);
+  _mark = html.length; // --- GROUP: context (narrative, claims, pipeline, bounds) ---
+
+  // Mathlib imports (→ deep details, appended below)
   if (n.file && appData && appData.mathlibImports) {
     var mImports = appData.mathlibImports[n.file] || [];
     if (mImports.length > 0) {
@@ -5247,6 +5259,9 @@ function renderDetail() {
       html += '</div>';
     }
   }
+
+  var _secMathlib = html.substring(_mark); html = html.substring(0, _mark);
+  _mark = html.length; // --- GROUP: context (narrative, claims, pipeline, bounds) ---
 
   // 6. Combined prose: narrative + description + documentation in one block
   var narrative = null;
@@ -5431,6 +5446,9 @@ function renderDetail() {
     }
     html += '</div>';
   }
+
+  var _secContext = html.substring(_mark); html = html.substring(0, _mark);
+  _mark = html.length; // --- GROUP: references + bottom (refs, millennium, hawking, stone) ---
 
   // 8. References — deduplicated across all sources
   var hasRef = nref && nref.ref;
@@ -5706,6 +5724,15 @@ function renderDetail() {
   if (n.id === "stones_thm") {
     html += '<div style="margin-top:12px;text-align:center">' + stonesRockSVG() + '</div>';
   }
+
+  var _secBottom = html.substring(_mark); html = html.substring(0, _mark);
+
+  // === Concatenate in decision-first order ===
+  // html already contains: header + meta + warnings + conditional form + priority
+  html += _secStateStrategy;           // open sorrys, critical path, deps, contagion, strategy journal/recs/calibration, evidence, replay
+  html += _secContext;                  // narrative, claims, pipeline, bounds
+  html += _secDeep + _secMathlib;      // kolmogorov, physics, integrity, audit, mathlib
+  html += _secBottom;                  // references, millennium, hawking/confinement, stone
 
   html += '</div>';
   panel.innerHTML = html;
