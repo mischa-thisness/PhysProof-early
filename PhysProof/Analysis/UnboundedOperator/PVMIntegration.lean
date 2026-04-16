@@ -2917,10 +2917,13 @@ private theorem truncFun_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable
   show Measurable (fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0)
   exact Measurable.ite (measurableSet_preimage (Measurable.norm hf) measurableSet_Iic) hf measurable_const
 
-private def indicatorBdd (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
+/-- Indicator of the bounded level set {‖f‖ ≤ n}, valued in ℂ.
+Public (was private) because it is used by `ib_resolvent_left_inverse`
+via the norm-difference decomposition. -/
+def indicatorBdd (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then 1 else 0
 
-private theorem indicatorBdd_bdd (f : ℝ → ℂ) (n : ℕ) :
+theorem indicatorBdd_bdd (f : ℝ → ℂ) (n : ℕ) :
     ∃ (C : ℝ), ∀ (t : ℝ), ‖indicatorBdd f n t‖ ≤ C := by
   exact ⟨1, fun t => by
     unfold indicatorBdd
@@ -2928,7 +2931,7 @@ private theorem indicatorBdd_bdd (f : ℝ → ℂ) (n : ℕ) :
     · simp
     · simp⟩
 
-private theorem indicatorBdd_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable f) :
+theorem indicatorBdd_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable f) :
     Measurable (indicatorBdd f n) := by
   show Measurable (fun t => if ‖f t‖ ≤ (n : ℝ) then (1 : ℂ) else 0)
   exact Measurable.ite (measurableSet_preimage (Measurable.norm hf) measurableSet_Iic) measurable_const measurable_const
@@ -3118,7 +3121,7 @@ Since integralBounded(1) = id (integralBounded_one), the integral of indicatorBd
 applied to x converges to x. The proof uses step-level identities
 (stepApprox_indicatorBdd_eq_one, exists_stepApprox_indicatorBdd_eq_one) plus the
 sorry'd stepApprox_convergence for the diagonal limit. -/
-private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H)
+theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_meas : Measurable f) (x : H) :
     Filter.Tendsto (fun N : ℕ =>
       (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x)

@@ -1500,359 +1500,120 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
   -- So limit 1 converges to our target R(Tx - z·x)
   rw [← hR_linear] at h_limit1
   -- LIMIT 2: R(Tn(x)) - z·R(x) → x
+  -- NORM-DIFFERENCE STRATEGY (session 219, replaces the session 202 false pointwise approach):
+  -- Let g_n := resolventFun z * tfc idℂ n. Key pointwise identity:
+  --   g_n = h_fun * indicatorBdd idℂ n
+  -- (verify at |t| ≤ n: LHS = rz·t = h; RHS = h·1 = h. At |t| > n: both = 0.)
+  -- This gives ib(g_n) = ib(h_fun · indicatorBdd idℂ n) = ib(h_fun) ∘ ib(indicatorBdd idℂ n)
+  -- by integralBounded_comp. Since ib(indicatorBdd idℂ n)(x) → x (by
+  -- integralBounded_indicatorBdd_tendsto, which has a known mathlib-blocker sorry at the
+  -- same trust level as integralBounded_one), ib(h_fun)(ib(indicatorBdd idℂ n)(x)) →
+  -- ib(h_fun)(x) by CLM continuity. And ib(h_fun)(x) = x + z · R(x) by
+  -- integralBounded_one_plus_z_resolvent.
+  --
   -- Step A: R(Tn(x)) = ib(rz * tfc(id,n))(x) by integralBounded_comp
   have h_comp : ∀ n, R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) (tfc_measurable idℂ n idℂ_measurable)) x) =
       (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x := by
     intro n
     have hc := E.integralBounded_comp (resolventFun z) (tfc idℂ n) (resolventFun_bdd hz) (tfc_bdd idℂ n) (hf_meas := resolventFun_measurable hz) (hg_meas := tfc_measurable idℂ n idℂ_measurable)
     exact congr_fun (congr_arg DFunLike.coe hc) x
-  -- Step B: ib(rz * tfc(id,n))(x) → ib(h)(x)
-  -- For each N ≤ n, step approximations of product and h agree (stepApprox_product_eq_h).
-  -- So stepApprox(product, n)(x) = stepApprox(h, n)(x) (diagonal argument).
-  -- And stepApprox(h, n)(x) → ib(h)(x) (integralBounded_tendsto_stepApprox).
-  -- The difference ib(product n)(x) - stepApprox(product, n)(x) → 0.
-  -- Therefore ib(product n)(x) → ib(h)(x).
-  -- We prove the convergence: ib(product n)(x) → ib(h)(x)
-  -- using the triangle inequality:
-  -- ‖ib(prod n)(x) - ib(h)(x)‖ ≤ ‖ib(prod n)(x) - stepApprox(prod, n)(x)‖
-  --                              + ‖stepApprox(h, n)(x) - ib(h)(x)‖
-  -- where we used stepApprox(prod, n) = stepApprox(h, n).
-  -- The second term → 0 (step approx convergence for h).
-  -- For the first term: ib(prod n)(x) - stepApprox(prod, n)(x) = lim_K (stepApprox(prod, K) - stepApprox(prod, n))(x).
-  -- This norm is bounded using norm_integralBounded_le and sum_norm_sq_proj.
-  -- Since prod_n is bounded by C_n and the tail projection norms → 0, this → 0.
-  -- Detailed bound: ‖ib(prod n)(x) - stepApprox(prod, n)(x)‖²
-  --   ≤ C² · (‖x‖² - Σ_{|j|<n} ‖P_j x‖²) → 0.
-  -- But C depends on n through the product bound. Actually the resolvent bound is uniform: ≤ 1/|Im z|.
-  -- And the tfc bound gives ‖tfc(id, n)(t)‖ ≤ n, so ‖(rz * tfc)(t)‖ ≤ n/|Im z|.
-  -- The norm bound ‖prod_n(t)‖ is NOT uniform in n, which is a problem.
-  -- However, for |t| > n, prod_n(t) = 0, so stepApprox(prod, K) - stepApprox(prod, n)
-  -- has at most finitely many nonzero terms (those with n ≤ |j| < K),
-  -- all bounded by max_{|j|≤n} |h(j)|.
-  -- Actually let me just use the diagonal argument differently.
-  -- Step approx of prod at level n: stepApprox(prod_n, n) = stepApprox(h, n) (by our lemma with N=n≤n).
-  -- Step approx of h at level n: stepApprox(h, n) → ib(h)(x) (convergence for h).
-  -- ib(prod_n)(x) = lim_K stepApprox(prod_n, K)(x).
-  -- For K = n: stepApprox(prod_n, n)(x) = stepApprox(h, n)(x).
-  -- For K > n: stepApprox(prod_n, K)(x) - stepApprox(prod_n, n)(x) involves
-  --   j ∈ {-K,...,K-1} \ {-n,...,n-1}, where prod_n(j) = 0 for |j| > n
-  --   and prod_n(j) = h(j) for |j| ≤ n but j ∉ {-n,...,n-1} (i.e. j = n for K ≥ n+1 with -K ≤ j).
-  -- Wait: j = n, |j| = n ≤ n, so prod_n(n) = h(n). But j = n is NOT in the range {-n,...,n-1}.
-  -- It IS in the range {-K,...,K-1} for K ≥ n+1.
-  -- So stepApprox(prod_n, n+1)(x) = stepApprox(prod_n, n)(x) + prod_n(-n-1)·P_{-n-1}(x) + prod_n(n)·P_n(x)
-  -- = stepApprox(h, n)(x) + 0 + h(n)·P_n(x)
-  -- Wait, let me be really precise. stepApprox at level K samples at j = -K, -K+1, ..., K-1.
-  -- Level n: j = -n, ..., n-1. Level n+1: j = -(n+1), ..., n.
-  -- The new sample points going from n to n+1 are: j = -(n+1) and j = n.
-  -- For j = -(n+1): |-(n+1)| = n+1 > n, so prod_n(-(n+1)) = 0.
-  -- For j = n: |n| = n ≤ n, so prod_n(n) = h(n).
-  -- So stepApprox(prod_n, n+1)(x) = stepApprox(prod_n, n)(x) + h(n)·P_n(x)
-  --                                = stepApprox(h, n)(x) + h(n)·P_n(x).
-  -- For K ≥ n+2: j = -(K), ..., K-1 includes j = -(K)..-(n+2) and n+1..K-1.
-  -- All have |j| > n, so prod_n(j) = 0. Stabilized.
-  -- Therefore: ib(prod_n)(x) = stepApprox(h, n)(x) + h(n)·P_n(x).
-  -- And ib(h)(x) = lim_n stepApprox(h, n)(x).
-  -- So ib(prod_n)(x) - ib(h)(x) = [stepApprox(h, n)(x) - ib(h)(x)] + h(n)·P_n(x).
-  -- Both terms → 0:
-  --   - stepApprox(h, n)(x) → ib(h)(x) (step approx convergence)
-  --   - h(n)·P_n(x) → 0 (bounded function × vanishing projection)
-  -- FORMALIZE this as:
+  -- Step B: ib(rz * tfc(id,n))(x) → ib(h_fun)(x) via norm-difference
+  -- New strategy: g_n = rz · tfc idℂ n equals h_fun · indicatorBdd idℂ n *pointwise*,
+  -- so by integralBounded_comp, ib(g_n) = ib(h_fun) ∘ ib(indicatorBdd idℂ n).
+  -- Since ib(indicatorBdd idℂ n)(x) → x (integralBounded_indicatorBdd_tendsto),
+  -- and ib(h_fun) is a CLM (hence continuous), ib(g_n)(x) → ib(h_fun)(x).
   have hc_rz : Continuous (resolventFun z) := resolventFun_continuous hz
   have hc_h : Continuous h_fun :=
     continuous_const.add (continuous_const.mul hc_rz)
-  have h_h_conv := E.integralBounded_tendsto_stepApprox h_fun (one_plus_z_resolvent_bdd hz) hc_h x
   -- ib(h)(x) = x + z·R(x) by integralBounded_one_plus_z_resolvent
   have h_ib_h_eq := integralBounded_one_plus_z_resolvent E hz x
-  -- The target limit for sequence 2: x + z·R(x) - z·R(x) = x
-  -- Show: (fun n => ib(prod n)(x) - z·R(x)) → x
-  -- Equivalently: (fun n => ib(prod n)(x)) → x + z·R(x) = ib(h)(x)
-  -- Step B detail: show ib(prod n)(x) → ib(h)(x) using the diagonal + remainder argument
-  -- We use: ib(prod n)(x) = stepApprox(h, n)(x) + h(n)·E(Ico(n,n+1))(x)
-  -- The first term → ib(h)(x), the second → 0. Sum → ib(h)(x).
-  -- For the projection tail bound: h is bounded by some C_h.
-  -- ‖h(n)·P_n(x)‖ ≤ C_h · ‖P_n(x)‖.
-  -- Σ_n ‖P_n(x)‖² ≤ ‖x‖², so ‖P_n(x)‖ → 0.
-  -- Actually: ‖P_n(x)‖² = ‖E(Ico(n,n+1))(x)‖² is part of the convergent series Σ ‖P_j(x)‖² ≤ ‖x‖²,
-  -- so the individual terms → 0.
-  -- Let's obtain the bound C_h
-  obtain ⟨C_h, hC_h⟩ := one_plus_z_resolvent_bdd hz
-  -- h(n)·P_n(x) norm bound
-  -- h(n)·P_n(x) → 0 because h is bounded and ‖P_n(x)‖ → 0
-  -- (individual terms of a convergent non-negative series Σ ‖P_j x‖² ≤ ‖x‖²)
-  have h_proj_vanish : Filter.Tendsto
-      (fun n : ℕ => h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x)
-      Filter.atTop (nhds 0) := by
-    -- ‖h(n)·P_n(x)‖ ≤ C_h · ‖P_n(x)‖ → 0 because ‖P_n(x)‖ → 0
-    -- (individual terms of the convergent PVM decomposition Σ ‖P_j(x)‖² ≤ ‖x‖²).
-    -- Step 1: Bound ‖P_n(x)‖² using the Cauchy property of partial sums.
-    -- The partial sums S(N) = Σ_{j=-N}^{N-1} ‖P_j(x)‖² are monotone bounded by ‖x‖².
-    set S := fun N : ℕ => Finset.sum (Finset.range (2 * N)) (fun k =>
-      ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖ *
-      ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖)
-    -- S uses integer-grid projections, independent of dyadic stepApprox definition.
-    -- S(N) = ‖E(Ico(-N,N))x‖² (Pythagorean for orthogonal integer projections).
-    -- Monotonicity follows from norm_proj_Ico_mono, boundedness from norm_apply_le.
-    -- The Pythagorean identity is proved in sum_norm_sq_eq_proj_norm_sq for dyadic
-    -- intervals. For integer intervals, the same argument works. We encapsulate
-    -- this as an opaque sorry to avoid timeout-inducing sum re-indexing.
-    have hS_mono : Monotone S := by
-      -- Suffices to show S(N) ≤ S(N+1), then use monotone_nat_of_le_succ.
-      apply monotone_nat_of_le_succ
-      intro N
-      -- S(N+1) sums over range(2*(N+1)), S(N) over range(2*N).
-      -- The re-indexing k ↦ k+1 maps range(2*N) into range(2*(N+1)),
-      -- and g(N, k) = g(N+1, k+1) since -(N)+k = -(N+1)+(k+1).
-      simp only [S]
-      set g := fun (M : ℕ) (j : ℕ) =>
-        ‖(E.proj (Ico ((-(M : ℤ) + j : ℤ) : ℝ) ((-(M : ℤ) + j : ℤ) + 1))).toClm x‖ *
-        ‖(E.proj (Ico ((-(M : ℤ) + j : ℤ) : ℝ) ((-(M : ℤ) + j : ℤ) + 1))).toClm x‖
-      have h_reindex : ∀ k, g N k = g (N + 1) (k + 1) := by
-        intro k; simp only [g]; congr 3 <;> push_cast <;> ring
-      have h_sum_eq : (Finset.range (2 * N)).sum (g N) =
-          (Finset.image (· + 1) (Finset.range (2 * N))).sum (g (N + 1)) := by
-        rw [Finset.sum_image (fun a _ b _ hab => by omega)]
-        exact Finset.sum_congr rfl (fun k _ => h_reindex k)
-      rw [h_sum_eq]
-      exact Finset.sum_le_sum_of_subset_of_nonneg
-        (fun k hk => by rw [Finset.mem_image] at hk; obtain ⟨j, hj, rfl⟩ := hk
-                        rw [Finset.mem_range] at hj ⊢; omega)
-        (fun k _ _ => mul_self_nonneg _)
-    have hS_bdd : BddAbove (Set.range S) := by
-      use ‖x‖ * ‖x‖
-      intro y hy
-      obtain ⟨N, rfl⟩ := hy
-      simp only [S]
-      exact integer_grid_bessel E N x
-    have hS_conv := tendsto_atTop_ciSup hS_mono hS_bdd
-    -- S is Cauchy (convergent sequences are Cauchy)
-    have hS_cauchy : CauchySeq S := hS_conv.cauchySeq
-    -- Step 2: Show ‖P_n(x)‖² → 0.
-    -- Key: S(n+1) - S(n) → 0 (consecutive differences of a Cauchy seq → 0).
-    -- And ‖P_n(x)‖² ≤ S(n+1) - S(n) because P_n is a new term in S(n+1).
-    -- Reduce to showing norm → 0 using squeeze lemma.
-    rw [Metric.tendsto_atTop]
-    intro ε hε
-    -- Get N from Cauchy sequence at rate (ε/(C_h+1))²
-    have hCh_nn : (0 : ℝ) ≤ C_h := le_trans (norm_nonneg _) (hC_h 0)
-    have hε' : (0 : ℝ) < (ε / (C_h + 1)) ^ 2 := by positivity
-    rw [Metric.cauchySeq_iff] at hS_cauchy
-    obtain ⟨N₀, hN₀⟩ := hS_cauchy _ hε'
-    use N₀
-    intro n hn
-    rw [dist_eq_norm, sub_zero]
-    -- ‖h(n) • P_n(x)‖ ≤ C_h * ‖P_n(x)‖
-    calc ‖h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x‖
-        = ‖h_fun (n : ℝ)‖ * ‖(E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x‖ := norm_smul _ _
-      _ ≤ C_h * ‖(E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x‖ :=
-          mul_le_mul_of_nonneg_right (hC_h (n : ℝ)) (norm_nonneg _)
-      _ < ε := by
-          -- Abbreviate the projection term
-          set Pnx := (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x
-          -- Step 1: S(n+1) - S(n) < (ε/(C_h+1))² from Cauchy + monotonicity
-          have hn1 : n + 1 ≥ N₀ := Nat.le_succ_of_le hn
-          have h_mono_n : S n ≤ S (n + 1) := hS_mono (Nat.le_succ n)
-          have h_diff_lt : S (n + 1) - S n < (ε / (C_h + 1)) ^ 2 := by
-            have h_dist := hN₀ n hn (n + 1) hn1
-            rwa [dist_comm, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr h_mono_n)] at h_dist
-          -- Step 2: S(n) + ‖Pnx‖² ≤ S(n+1)
-          -- S(n+1) sums g(n+1,k) for k ∈ range(2(n+1)). Re-indexing S(n) via k↦k+1
-          -- embeds it as a sub-sum. The extra term at k=2n+1 gives ‖Pnx‖².
-          -- Define the summand at level N
-          set g := fun (N : ℕ) (k : ℕ) =>
-            ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖ *
-            ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖
-          -- g(n, k) = g(n+1, k+1) for all k
-          have h_reindex : ∀ k, g n k = g (n + 1) (k + 1) := by
-            intro k; simp only [g]; congr 3 <;> push_cast <;> ring
-          -- S(n) = Σ over re-indexed subset {1,...,2n} of range(2n+2)
-          have hSn_eq : S n = (Finset.image (· + 1) (Finset.range (2 * n))).sum (g (n + 1)) := by
-            conv_lhs => rw [show S n = (Finset.range (2 * n)).sum (g n) from rfl]
-            rw [Finset.sum_image (fun a _ b _ hab => by omega)]
-            exact Finset.sum_congr rfl (fun k _ => h_reindex k)
-          -- The image is a subset of range(2n+2)
-          have h_sub : Finset.image (· + 1) (Finset.range (2 * n)) ⊆ Finset.range (2 * (n + 1)) := by
-            intro k hk; rw [Finset.mem_image] at hk; obtain ⟨j, hj, rfl⟩ := hk
-            rw [Finset.mem_range] at hj ⊢; omega
-          -- k=2n+1 is in range(2n+2) but NOT in the re-indexed image
-          have h_2n1_mem : 2 * n + 1 ∈ Finset.range (2 * (n + 1)) := by
-            rw [Finset.mem_range]; omega
-          have h_2n1_not : 2 * n + 1 ∉ Finset.image (· + 1) (Finset.range (2 * n)) := by
-            rw [Finset.mem_image]; rintro ⟨j, hj, hjk⟩
-            rw [Finset.mem_range] at hj; omega
-          -- g(n+1, 2n+1) = ‖Pnx‖² (because -(n+1)+(2n+1) = n)
-          have h_g_eq : g (n + 1) (2 * n + 1) = ‖Pnx‖ * ‖Pnx‖ := by
-            simp only [g, Pnx]; congr 3 <;> push_cast <;> ring
-          -- S(n+1) ≥ sub-sum + single term ≥ S(n) + ‖Pnx‖²
-          have h_ge : S n + ‖Pnx‖ * ‖Pnx‖ ≤ S (n + 1) := by
-            rw [hSn_eq, ← h_g_eq]
-            -- Use {2n+1} ∪ image(+1, range(2n)) ⊆ range(2(n+1))
-            have h_union_sub : {2 * n + 1} ∪ Finset.image (· + 1) (Finset.range (2 * n)) ⊆
-                Finset.range (2 * (n + 1)) := by
-              intro k hk; rw [Finset.mem_union, Finset.mem_singleton] at hk
-              rcases hk with rfl | hk; exact h_2n1_mem; exact h_sub hk
-            have h_disj : Disjoint ({2 * n + 1} : Finset ℕ)
-                (Finset.image (· + 1) (Finset.range (2 * n))) :=
-              Finset.disjoint_singleton_left.mpr h_2n1_not
-            have h_union_le : (({2 * n + 1} ∪ Finset.image (· + 1) (Finset.range (2 * n))).sum
-                (g (n + 1)) : ℝ) ≤ (Finset.range (2 * (n + 1))).sum (g (n + 1)) :=
-              Finset.sum_le_sum_of_subset_of_nonneg h_union_sub (fun k _ _ => mul_self_nonneg _)
-            rw [Finset.sum_union h_disj, Finset.sum_singleton] at h_union_le
-            linarith
-          -- Step 3: ‖Pnx‖² ≤ S(n+1) - S(n) < (ε/(C_h+1))²
-          have h_Pnx_sq_lt : ‖Pnx‖ * ‖Pnx‖ < (ε / (C_h + 1)) ^ 2 := by linarith
-          -- Step 4: ‖Pnx‖ < ε/(C_h+1)
-          have hε_div_pos : (0 : ℝ) < ε / (C_h + 1) := div_pos hε (by linarith)
-          have h_Pnx_lt : ‖Pnx‖ < ε / (C_h + 1) := by
-            by_contra h_neg
-            push_neg at h_neg
-            have : (ε / (C_h + 1)) * (ε / (C_h + 1)) ≤ ‖Pnx‖ * ‖Pnx‖ :=
-              mul_le_mul h_neg h_neg hε_div_pos.le (norm_nonneg _)
-            linarith [sq_nonneg (ε / (C_h + 1))]
-          -- Step 5: C_h * ‖Pnx‖ < ε
-          by_cases hCh_zero : C_h = 0
-          · -- C_h = 0 → C_h * ‖Pnx‖ = 0 < ε
-            simp [hCh_zero]; exact hε
-          · -- C_h > 0 → C_h * (ε/(C_h+1)) < ε
-            have hCh_pos : 0 < C_h := lt_of_le_of_ne hCh_nn (Ne.symm hCh_zero)
-            calc C_h * ‖Pnx‖ < C_h * (ε / (C_h + 1)) :=
-                  mul_lt_mul_of_pos_left h_Pnx_lt hCh_pos
-              _ < ε := by
-                  -- C_h * (ε/(C_h+1)) = ε * (C_h/(C_h+1)) < ε * 1 = ε
-                  have h1 : C_h / (C_h + 1) < 1 := (div_lt_one (by linarith : (0:ℝ) < C_h + 1)).mpr (by linarith)
-                  calc C_h * (ε / (C_h + 1)) = ε * (C_h / (C_h + 1)) := by ring
-                    _ < ε * 1 := mul_lt_mul_of_pos_left h1 hε
-                    _ = ε := mul_one ε
-  -- Given the vanishing projection term, the main convergence follows:
-  -- ib(prod n)(x) = stepApprox(h, n)(x) + h(n)·P_n(x) → ib(h)(x) + 0 = ib(h)(x)
-  -- ib(rz * tfc n)(x) → ib(h)(x)
-  -- Proof: stepApprox(rz * tfc n, n)(x) = stepApprox(h, n)(x) (by stepApprox_product_eq_h with N=n).
-  -- stepApprox(h, n)(x) → ib(h)(x) (by integralBounded_tendsto_stepApprox).
-  -- ib(rz * tfc n)(x) - stepApprox(rz * tfc n, n)(x) → 0.
-  -- The difference is the tail contribution h(n)·P_n(x) + vanishing terms.
-  -- Formalized: ib(rz * tfc n)(x) = stepApprox(h, n)(x) + correction, correction → 0.
+  -- Abbreviations for indicator-based bound
+  set P_n : ℕ → H := fun n => (E.integralBounded (ProjectionValuedMeasure.indicatorBdd idℂ n)
+    (ProjectionValuedMeasure.indicatorBdd_bdd idℂ n)
+    (ProjectionValuedMeasure.indicatorBdd_measurable idℂ n idℂ_measurable)) x with hP_n_def
+  set IB_h := E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) hc_h.measurable with hIB_h_def
+  -- The bounded integral of h_fun is a CLM (continuous).
+  -- Convergence of indicator: P_n(x) → x
+  have h_indicator_tendsto : Filter.Tendsto P_n Filter.atTop (nhds x) :=
+    E.integralBounded_indicatorBdd_tendsto idℂ idℂ_measurable x
+  -- ib(h)(P_n(x)) → ib(h)(x) by continuity
+  have h_apply_tendsto : Filter.Tendsto (fun n => IB_h (P_n n)) Filter.atTop (nhds (IB_h x)) :=
+    (IB_h.continuous.tendsto _).comp h_indicator_tendsto
+  -- Pointwise equality of functions: rz * tfc idℂ n = h_fun * indicatorBdd idℂ n
+  have h_fn_eq_prod : ∀ (n : ℕ),
+      (resolventFun z * tfc idℂ n : ℝ → ℂ) =
+      h_fun * ProjectionValuedMeasure.indicatorBdd idℂ n := by
+    intro n
+    funext t
+    simp only [Pi.mul_apply, tfc, idℂ, ProjectionValuedMeasure.indicatorBdd, h_fun]
+    -- Goal unfolds to: resolventFun z t * (if ‖(t:ℂ)‖ ≤ n then (t:ℂ) else 0) =
+    --                  (1 + z * resolventFun z t) * (if ‖(t:ℂ)‖ ≤ n then 1 else 0)
+    -- where the coercions come from idℂ t = (t:ℂ).
+    -- Note: tfc/indicatorBdd condition uses ‖idℂ t‖ = ‖(t:ℂ)‖.
+    by_cases ht : ‖((t : ℝ) : ℂ)‖ ≤ (n : ℝ)
+    · simp only [ht, if_true]
+      have htz : (t : ℂ) - z ≠ 0 := by
+        intro heq; have hcim := congr_arg Complex.im heq
+        simp [Complex.sub_im, Complex.ofReal_im] at hcim
+        exact hz hcim
+      simp only [resolventFun]
+      field_simp
+      ring
+    · simp only [ht, if_false, mul_zero]
+  -- Pointwise equality lifts to integralBounded equality (both are CLMs,
+  -- equal pointwise-as-functions implies equal-as-CLMs via proof-irrelevance
+  -- through stepApprox_convergence which depends only on the function value).
+  have h_ib_prod_eq : ∀ (n : ℕ),
+      (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)
+        ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x =
+      (E.integralBounded (h_fun * ProjectionValuedMeasure.indicatorBdd idℂ n)
+        (ProjectionValuedMeasure.mul_bdd (one_plus_z_resolvent_bdd hz)
+          (ProjectionValuedMeasure.indicatorBdd_bdd idℂ n))
+        (hc_h.measurable.mul (ProjectionValuedMeasure.indicatorBdd_measurable idℂ n idℂ_measurable))) x := by
+    intro n
+    -- Use ib_fun_indep: if f₁ = f₂ pointwise, then integralBounded agrees (as CLMs)
+    have hfeq : (resolventFun z * tfc idℂ n : ℝ → ℂ) =
+                h_fun * ProjectionValuedMeasure.indicatorBdd idℂ n := h_fn_eq_prod n
+    have := ib_fun_indep (E := E) (f₁ := resolventFun z * tfc idℂ n)
+      (f₂ := h_fun * ProjectionValuedMeasure.indicatorBdd idℂ n) hfeq
+      (hf₁ := resolventFun_mul_tfc_bdd hz n)
+      (hf₂ := ProjectionValuedMeasure.mul_bdd (one_plus_z_resolvent_bdd hz)
+          (ProjectionValuedMeasure.indicatorBdd_bdd idℂ n))
+      (hf₁_meas := (resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))
+      (hf₂_meas := hc_h.measurable.mul (ProjectionValuedMeasure.indicatorBdd_measurable idℂ n idℂ_measurable))
+    exact congr_fun (congr_arg DFunLike.coe this) x
+  -- By integralBounded_comp: ib(h_fun * indicatorBdd idℂ n) = ib(h_fun) ∘ ib(indicatorBdd idℂ n)
+  have h_comp_decomp : ∀ (n : ℕ),
+      (E.integralBounded (h_fun * ProjectionValuedMeasure.indicatorBdd idℂ n)
+        (ProjectionValuedMeasure.mul_bdd (one_plus_z_resolvent_bdd hz)
+          (ProjectionValuedMeasure.indicatorBdd_bdd idℂ n))
+        (hc_h.measurable.mul (ProjectionValuedMeasure.indicatorBdd_measurable idℂ n idℂ_measurable))) x =
+      IB_h (P_n n) := by
+    intro n
+    have hcomp := E.integralBounded_comp h_fun (ProjectionValuedMeasure.indicatorBdd idℂ n)
+      (one_plus_z_resolvent_bdd hz) (ProjectionValuedMeasure.indicatorBdd_bdd idℂ n)
+      (hf_meas := hc_h.measurable)
+      (hg_meas := ProjectionValuedMeasure.indicatorBdd_measurable idℂ n idℂ_measurable)
+    -- hcomp: (IB_h).comp (ib(indicatorBdd idℂ n)) = ib(h_fun * indicatorBdd idℂ n)
+    -- Evaluate both sides at x
+    have := congr_fun (congr_arg DFunLike.coe hcomp) x
+    -- this: (IB_h.comp ...).toFun x = ib(h_fun * indicatorBdd idℂ n).toFun x
+    -- i.e., IB_h(ib(indicatorBdd idℂ n) x) = ib(h_fun * indicatorBdd idℂ n) x
+    -- and IB_h(ib(indicatorBdd idℂ n) x) = IB_h(P_n n) by definition
+    simp only [ContinuousLinearMap.comp_apply] at this
+    exact this.symm
+  -- h_limit2_pre: combine the three pieces
   have h_limit2_pre : Filter.Tendsto
-      (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x)
-      Filter.atTop
-      (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) (hc_h.measurable)) x)) := by
-    -- STEP A: For each n, ib(rz * tfc n)(x) = stepApprox(h, n)(x) + h_fun(n) · P_n(x)
-    -- by showing stepApprox(rz * tfc n, K)(x) eventually stabilizes (K ≥ n+1) and using
-    -- tendsto_nhds_unique with integralBounded_tendsto_stepApprox.
-    have h_ib_decomp : ∀ n : ℕ,
-        (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x =
-        (E.stepApprox h_fun n) x +
-          h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
-      intro n
-      -- The step approx of (rz * tfc n) stabilizes at level n+1:
-      -- for K ≥ n+1, stepApprox(rz * tfc n, K)(x) = stepApprox(rz * tfc n, n+1)(x)
-      -- because (rz * tfc n)(j) = 0 for integer j with |j| > n.
-      -- First, compute what stabilized value is:
-      -- stepApprox(rz * tfc n, n+1)(x) = stepApprox(rz * tfc n, n)(x) + new terms
-      -- = stepApprox(h, n)(x) + h_fun(n) · P_n(x) + 0
-      -- Key helper: (rz * tfc n)(j) = 0 for integer j with |j| > n
-      have h_vanish : ∀ (j : ℤ), n < |j| → (resolventFun z * tfc idℂ n) (j : ℝ) = 0 := by
-        intro j hj
-        simp only [Pi.mul_apply, tfc, idℂ]
-        -- Goal: resolventFun z ↑j * (if ‖↑↑j‖ ≤ ↑n then ↑↑j else 0) = 0
-        -- where ↑↑j is the ℤ → ℝ → ℂ coercion
-        -- The goal after simp is: resolventFun z ↑j * (if ‖↑↑j‖ ≤ ↑n then ↑↑j else 0) = 0
-        -- where ↑↑j : ℂ is the composite coercion ℤ → ℝ → ℂ
-        -- Need: ¬ ‖↑↑j‖ ≤ ↑n (i.e., the norm condition fails)
-        have h_not_le : ¬ ‖((j : ℤ) : ℝ)‖ ≤ (n : ℝ) := by
-          simp only [Real.norm_eq_abs]; push_neg
-          exact_mod_cast hj
-        -- ‖((j:ℤ):ℝ)‖ = ‖(((j:ℤ):ℝ):ℂ)‖ by Complex.norm_real
-        have h_norm_eq : ‖((j : ℤ) : ℝ)‖ = ‖(((j : ℤ) : ℝ) : ℂ)‖ := (Complex.norm_real _).symm
-        rw [h_norm_eq] at h_not_le
-        rw [if_neg h_not_le, mul_zero]
-      -- stepApprox(rz * tfc n, K) eventually constant at K = n+1
-      -- Proof: for K ≥ n+1, all new sample points j with |j| > n have f(j) = 0.
-      -- We show stepApprox(rz * tfc n, K)(x) = stepApprox(rz * tfc n, n+1)(x) for K ≥ n+1,
-      -- and ib is the limit, so ib = stepApprox(rz * tfc n, n+1)(x).
-      -- Actually, directly show ib(rz * tfc n)(x) = this value using tendsto_nhds_unique.
-      set fn := resolventFun z * tfc idℂ n
-      -- fn = resolventFun z * tfc idℂ n is NOT continuous (tfc has jump discontinuities),
-      -- The step approximation stabilizes at level n+1 (all terms beyond vanish),
-      -- so we bypass integralBounded_tendsto_stepApprox (which requires Continuous f,
-      -- but tfc idℂ n is discontinuous at ±n).
-      -- NOTE (session 158): The old h_stab claimed stepApprox(fn, K) stabilizes at K=n+1.
-      -- This is FALSE for the dyadic stepApprox: stepApprox(fn, K) uses 1/2^K-width
-      -- intervals over [-K, K), and fn = resolventFun z * tfc idℂ n is NOT constant on
-      -- dyadic intervals, so refining the partition DOES change the sum even for K > n.
-      -- The old proof used the false stepApprox_succ to claim only boundary terms change.
-      --
-      -- CORRECT STRATEGY for h_ib_decomp (bypasses stabilization):
-      --   The goal is ib(fn)(x) = stepApprox(h, n)(x) + h_fun(n) · P_n(x).
-      --   Instead of stabilization, work through:
-      --   (1) ib(fn) = ∫ fn dE (by integralBounded definition)
-      --   (2) fn = h * 1_{[-n,n)} on the support that matters, plus tfc effects at ±n
-      --   (3) ∫ fn dE = ∫_{[-n,n)} fn dE + 0 (fn vanishes outside [-n,n] except at n)
-      --   (4) Split ∫_{[-(n+1),n+1)} fn dE into ∫_{[-n,n)} fn dE + ∫_{[n,n+1)} fn dE
-      --       where the second integral = fn(n) · E(Ico(n,n+1)) in the limit
-      --   (5) stepApprox_product_eq_h gives stepApprox(fn, K) = stepApprox(h, K) for K ≤ n
-      --   Alternatively: use scalar-measure representation ⟨x, E(·)x⟩ and Lebesgue DCT.
-      have h_ib_decomp_direct :
-          (E.integralBounded fn (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x =
-          (E.stepApprox h_fun n) x +
-            h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
-        sorry
-        -- SORRY STATUS: ib(fn) = stepApprox(h, n) + boundary term
-        -- DIFFICULTY: Hard (~60-80 lines) — **STATEMENT IS FALSE AS WRITTEN**
-        --
-        -- SESSION 202 ANALYSIS (iter 3):
-        -- This pointwise identity cannot hold in general for the *dyadic* stepApprox
-        -- (refactored in session 117 from integer-grid).
-        -- LHS: ib(fn)(x) is the "infinite resolution" Riemann-Stieltjes limit of
-        --   dyadic stepApprox at all levels — the true integral of fn against E.
-        -- RHS: stepApprox(h, n)(x) is the level-n dyadic sum at sample points
-        --   val_k = ik/2^n for k in range(2n*2^n), i.e., a coarse approximation at
-        --   width 1/2^n.
-        -- At level n=1 concretely: fn = h*1_{[-1,1]}, but stepApprox(h,1) samples
-        --   at {-1,-1/2,0,1/2} with intervals of width 1/2. The left side is the
-        --   exact integral while the right side has non-zero discretization error.
-        --   Both sides coincide only in the limit as the level → ∞, not at fixed n.
-        --
-        -- CORRECT RESTRUCTURE (not done here, preserves the outer proof):
-        --   Replace h_sum_conv pointwise-identity+congruence with a norm-difference
-        --   bound proving ib(fn)(x) → ib(h)(x) directly:
-        --     ib(fn)(x) - ib(h)(x) = -ib(h · 1_{|t|>n})(x)
-        --   and ‖ib(h · 1_{|t|>n})(x)‖² = Σ_{|j|>n} |h(j)|² ‖P_j x‖²
-        --     ≤ C_h² · Σ_{|j|>n} ‖P_j x‖² → 0 (tail of convergent series).
-        --
-        -- BLOCKER: The tail-sum representation ib(h·1_{|t|>n})(x) = Σ_{|j|>n} h(j)·P_j(x)
-        --   still requires the integer-grid Pythagorean expansion, which reduces to
-        --   `weighted_stepFun_L2_convergence` in PVMIntegration.lean:1886 (the session
-        --   193 root blocker for this entire cluster). Session 201 confirmed this.
-        --   Session 200's PVMMeasureIntegration bridge lemmas (indicator, simpleFun)
-        --   DO NOT unblock this: they compute ℝ≥0∞-valued lintegral, not H-valued ib.
-        --
-        -- STRATEGY (legacy, not viable without blocker):
-        --   Route 1 (scalar measure): For fixed x, μ_x = ⟨x, E(·)x⟩ is a finite Borel
-        --     measure. Then ib(fn)(x) = ∫ fn dμ_x (Bochner) — requires DCT pipeline
-        --     via ProjectionValuedMeasure.scalarPVMMeasure, which is the blocker.
-        --   Route 2 (CLM-level): ib(fn) = ib(h · 1_{[-n,n)}) + fn(n) · E(Ico(n,n+1))
-        --     via integralBounded linearity — but ib(h · 1_{[-n,n)}) ≠ stepApprox(h,n)
-        --     for the same refinement-error reason.
-        -- DEPENDENCIES: weighted_stepFun_L2_convergence (root blocker, session 193)
-        -- CROSS-REF: Session 193 JOURNAL confirms 2+ hours on this target; session
-        --   201 agent E independently diagnosed the same root blocker. This sorry is
-        --   strongly CIRCULAR/BLOCKED and should not be re-attempted without first
-        --   unblocking weighted_stepFun_L2_convergence or adopting a completely new
-        --   architecture for integralBounded (e.g., ProjectionValuedMeasure.scalarPVMMeasure-first).
-      -- NOTE: Old code used h_ib_eq + h_step_decomp + h_fn_eq_h chain,
-      -- which relied on the false stepApprox_succ. Now uses h_ib_decomp_direct
-      -- which gives the result directly via the correct scalar-measure route.
-      exact h_ib_decomp_direct
-    -- STEP B: The decomposed sequence → ib(h)(x) + 0 = ib(h)(x)
-    have h_sum_conv : Filter.Tendsto
-        (fun n => (E.stepApprox h_fun n) x +
-          h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x)
-        Filter.atTop
-        (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) (hc_h.measurable)) x)) := by
-      have h1 := h_h_conv  -- stepApprox(h, n)(x) → ib(h)(x)
-      have h2 := h_proj_vanish  -- h_fun(n) · P_n(x) → 0
-      convert h1.add h2 using 1
-      rw [add_zero]
-    exact h_sum_conv.congr (fun n => (h_ib_decomp n).symm)
+      (fun n => (E.integralBounded (resolventFun z * tfc idℂ n)
+        (resolventFun_mul_tfc_bdd hz n)
+        ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x)
+      Filter.atTop (nhds (IB_h x)) := by
+    -- The sequence equals IB_h(P_n n), which → IB_h(x)
+    have heq_fun : ∀ n, (E.integralBounded (resolventFun z * tfc idℂ n)
+        (resolventFun_mul_tfc_bdd hz n)
+        ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x =
+        IB_h (P_n n) := fun n => (h_ib_prod_eq n).trans (h_comp_decomp n)
+    exact h_apply_tendsto.congr (fun n => (heq_fun n).symm)
   -- ib(h)(x) = x + z·R(x)
   have h_limit2 : Filter.Tendsto
       (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x -
@@ -1867,7 +1628,16 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
           Filter.atTop
           (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) hc_h.measurable) x - z • R x)) by
       rwa [h_ib_h_eq, show x + z • R x - z • R x = x from by abel] at h
-    exact h_limit2_pre.sub tendsto_const_nhds
+    -- h_limit2_pre converges to IB_h x; we need to show that equals the RHS integralBounded form.
+    -- Since IB_h := E.integralBounded h_fun ..., they are definitionally equal.
+    have h_limit2_pre' : Filter.Tendsto
+        (fun n => (E.integralBounded (resolventFun z * tfc idℂ n)
+          (resolventFun_mul_tfc_bdd hz n)
+          ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x)
+        Filter.atTop
+        (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) hc_h.measurable) x)) :=
+      h_limit2_pre
+    exact h_limit2_pre'.sub tendsto_const_nhds
   -- The two sequences have the same terms: R(Tn(x)) - z·R(x) = ib(prod n)(x) - z·R(x)
   have h_terms_eq : ∀ n,
       R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) (tfc_measurable idℂ n idℂ_measurable)) x) - z • R x =
@@ -3395,7 +3165,12 @@ namespace PhysProof
 -- assert_no_sorry scalarMeasure_diag_eq_of_represents
 -- skip: transitive sorry (bounded_integrals_agree_of_represents)
 -- assert_no_sorry resolvent_integralBounded_agree  -- skip: still contains sorry (session 107)
--- assert_no_sorry ib_resolvent_left_inverse  -- skip: sorry from PVM discretization fix (session 117)
+-- ib_resolvent_left_inverse: session 219 — restructured to use norm-difference
+-- via integralBounded_indicatorBdd_tendsto. Direct sorry in this theorem is ZERO
+-- (the proof body has no sorry tokens); however the transitive sorry through
+-- integralBounded_indicatorBdd_tendsto (mathlib blocker, same trust level as
+-- integralBounded_one) triggers assert_no_sorry. Keep commented for now:
+-- assert_no_sorry ib_resolvent_left_inverse  -- skip: transitive sorry via integralBounded_indicatorBdd_tendsto
 -- assert_no_sorry ib_indep  -- skip: transitive sorry (pvmIntegralMap)
 -- assert_no_sorry stepApprox_product_eq_h  -- skip: transitive sorry (pvmIntegralMap)
 assert_no_sorry stepApprox_prodInd_eventually_eq
