@@ -4654,3 +4654,127 @@
 [12:52:25] calibration | stabilizer_le_inclSM_range | [auto] Rated hard but proved with no recorded failed attempts -- may be easier than rated
 [12:52:26] calibration | bounded_spectral_theorem | [auto] Rated very-hard but proved with no recorded failed attempts -- may be easier than rated
 [12:52:26] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-654), 0 ready
+[12:53:30] session_end | 217 | Resume the autonomous proof loop after session 215's crash. Fix build. 0 open, 0 done
+[12:53:30] context |  | 682878/3000000
+[12:53:34] limits |  | 5h:80/100/11185,7d:67/100/421586
+[12:53:35] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 5,
+  "session_proofs": 5,
+  "sorrys_open": 33,
+  "sorrys_done": 654,
+  "build_status": "clean",
+  "build_age_s": 888,
+  "tokens_per_proof": 114500,
+  "proof_velocity_h": 2.2,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a1e2b1f14548",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    50,
+    43,
+    9,
+    35,
+    33,
+    33,
+    32,
+    33
+  ],
+  "session_elapsed_min": 139,
+  "ts": "2026-04-16T12:53:35"
+}
+[12:54:32] pipeline_step | complete | session 217 complete: +-654 proofs, 0 done, 131s
+[13:42:46] context |  | 356173/1000000
+[13:42:48] limits |  | 5h:1/100/15432,7d:0/100/602232
+[13:42:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 5,
+  "session_proofs": 5,
+  "sorrys_open": 33,
+  "sorrys_done": 654,
+  "build_status": "clean",
+  "build_age_s": 3841,
+  "tokens_per_proof": 114631,
+  "proof_velocity_h": 1.6,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a1e2b1f14548",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    50,
+    43,
+    9,
+    35,
+    33,
+    33,
+    32,
+    33
+  ],
+  "session_elapsed_min": 188,
+  "ts": "2026-04-16T13:42:48"
+}
+[13:44:03] pipeline_step | build | session 218: 3 build errors
+[13:44:06] pipeline_step | integrity | session 218: all checks complete (0 failures)
+[13:44:06] pipeline_step | briefing | session 218: briefing written (87KB)
+[13:44:14] context |  | 0/1000000
+[13:44:15] context |  | 356173/1000000
+[13:44:17] limits |  | 5h:1/100/15343,7d:0/100/602143
+[13:44:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 5,
+  "session_proofs": 5,
+  "sorrys_open": 33,
+  "sorrys_done": 654,
+  "build_status": "clean",
+  "build_age_s": 3931,
+  "tokens_per_proof": 114631,
+  "proof_velocity_h": 1.6,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a1e2b1f14548",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    50,
+    43,
+    9,
+    35,
+    33,
+    33,
+    32,
+    33
+  ],
+  "session_elapsed_min": 190,
+  "ts": "2026-04-16T13:44:19"
+}
+[13:46:14] insight | heartbeat_3 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70"><defs><linearGradient id="hb3bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f172a"/><stop offset="50%" stop-color="#1c1917"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="900" height="70" fill="url(#hb3bg)"/><g opacity="0.5"><circle cx="60" cy="35" r="18" fill="none" stroke="#f59e0b" stroke-width="0.8"><animate attributeName="r" values="14;20;14" dur="6s" repeatCount="indefinite"/></circle><circle cx="60" cy="35" r="8" fill="none" stroke="#22d3ee" stroke-width="0.5"><animate attributeName="r" values="6;10;6" dur="4s" repeatCount="indefinite"/></circle><circle cx="60" cy="35" r="2" fill="#4ade80"/></g><text x="100" y="18" font-family="monospace" font-size="10" fill="#a78bfa">HEARTBEAT 3</text><text x="100" y="32" font-family="monospace" font-size="9" fill="#94a3b8">Session boundary: 217 closed, 218 opened. The work is continuous.</text><text x="100" y="46" font-family="monospace" font-size="9" fill="#4ade80">306 lines of exploration -> 49 lines that compile. The boundary was found.</text><text x="100" y="60" font-family="monospace" font-size="8" fill="#f59e0b">33 open. Can I reach 30 today? fermionGramDet_conj might chain to conj_inner_symm.</text></svg>
+[13:46:37] session_start | session_218 | Session 218: continuing from 217. Build clean. 33 open, 654 done. Targeting fermion conj_inner_symm and integralBounded_add infrastructure.
+[13:46:38] context |  | 360390/1000000
+[13:46:40] limits |  | 5h:1/100/15199,7d:0/100/601999
+[13:46:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 5,
+  "session_proofs": 0,
+  "sorrys_open": 33,
+  "sorrys_done": 654,
+  "build_status": "clean",
+  "build_age_s": 90,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a1e2b1f14548",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    50,
+    43,
+    9,
+    35,
+    33,
+    33,
+    32,
+    33
+  ],
+  "session_elapsed_min": 192,
+  "ts": "2026-04-16T13:46:41"
+}
