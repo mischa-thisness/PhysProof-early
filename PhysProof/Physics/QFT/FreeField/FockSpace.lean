@@ -1506,9 +1506,32 @@ private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
     -- Goal: pairingDual(FDME x) y = star(pairingDual(FDME y) x)
     exact (fermion_pairingDual_conj h y x).symm
   re_inner_nonneg := sorry
-  -- NOTE: Non-negativity: Gram matrix of inner product space is PSD, det(PSD) >= 0
+  -- NOTE: Non-negativity of the fermion inner product `⟨x,x⟩ ≥ 0`.
+  -- DIFFICULTY: hard.
+  -- ON GENERATORS x = ιMulti f: `⟨ιMulti f, ιMulti f⟩ = det(⟨f_i, f_j⟩) = det(gram f)`,
+  --   which is ≥ 0 by `Matrix.posSemidef_gram` + `Matrix.PosSemidef.det_nonneg`.
+  -- ON SUMS: x = Σᵢ cᵢ ιMulti fᵢ gives ⟨x,x⟩ = Σᵢⱼ star(cᵢ) cⱼ fermionGramDet h fᵢ fⱼ.
+  --   This is a quadratic form whose PSD requires that the *outer* matrix
+  --   (fermionGramDet h fᵢ fⱼ) is itself PSD — which is precisely what we're trying
+  --   to prove. The standard argument routes through `exteriorPower.toTensorPower`
+  --   into ⨂[ℂ]^n h: the inner product on ⊗ⁿ h is PSD (Mathlib has it for general
+  --   ⊗-products), and ⋀^n h embeds isometrically (up to a factor of n!) into ⊗ⁿ.
+  --   This bridge is unwritten in Mathlib v4.30 (no `inner_toTensorPower_self_eq` lemma).
+  -- BLOCKER: requires a Mathlib bridge `⟨toTensorPower x, toTensorPower x⟩_⊗ = n! * ⟨x,x⟩_⋀`
+  --   or an inductively defined PSD argument over generators.
+  -- REFERENCE: Reed & Simon Vol II §X.7 Prop X.26.
   definite := sorry
-  -- NOTE: det(Gram) = 0 implies linear dependence, hence wedge = 0
+  -- NOTE: Definiteness: `⟨x,x⟩ = 0 → x = 0`.
+  -- DIFFICULTY: hard.
+  -- ON GENERATORS x = ιMulti f: `⟨ιMulti f, ιMulti f⟩ = 0 ↔ det(gram f) = 0
+  --   ↔ ¬ LinearIndependent f` (via `Matrix.posDef_gram_iff_linearIndependent`),
+  --   in which case `ιMulti f = 0` (Mathlib's `ιMulti.map_eq_zero_of_not_injective`
+  --   or similar; alternating maps vanish on linearly dependent tuples).
+  -- ON SUMS: requires Slater-basis decomposition + sum-of-squares = 0 ⟹ each = 0,
+  --   which depends on the same PSD infrastructure as `re_inner_nonneg`.
+  -- BLOCKER: same as `re_inner_nonneg` — requires Mathlib bridge to ⊗ⁿ or PSD lemma
+  --   for the wedge-Gram-of-Gram-dets matrix.
+  -- REFERENCE: Reed & Simon Vol II §X.7 Prop X.26 (positivity).
   add_left := fun x y z =>
     -- fermionExteriorInner (x + y) z = conj(L(x+y)) = conj(L(x) + L(y))
     -- = conj(L(x)) + conj(L(y)) = inner x z + inner y z
