@@ -1734,125 +1734,86 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x)
       Filter.atTop
       (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) (hc_h.measurable)) x)) := by
-    -- STEP A: For each n, ib(rz * tfc n)(x) = stepApprox(h, n)(x) + h_fun(n) · P_n(x)
-    -- by showing stepApprox(rz * tfc n, K)(x) eventually stabilizes (K ≥ n+1) and using
-    -- tendsto_nhds_unique with integralBounded_tendsto_stepApprox.
-    have h_ib_decomp : ∀ n : ℕ,
-        (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x =
-        (E.stepApprox h_fun n) x +
-          h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
-      intro n
-      -- The step approx of (rz * tfc n) stabilizes at level n+1:
-      -- for K ≥ n+1, stepApprox(rz * tfc n, K)(x) = stepApprox(rz * tfc n, n+1)(x)
-      -- because (rz * tfc n)(j) = 0 for integer j with |j| > n.
-      -- First, compute what stabilized value is:
-      -- stepApprox(rz * tfc n, n+1)(x) = stepApprox(rz * tfc n, n)(x) + new terms
-      -- = stepApprox(h, n)(x) + h_fun(n) · P_n(x) + 0
-      -- Key helper: (rz * tfc n)(j) = 0 for integer j with |j| > n
-      have h_vanish : ∀ (j : ℤ), n < |j| → (resolventFun z * tfc idℂ n) (j : ℝ) = 0 := by
-        intro j hj
+    -- PROOF STRATEGY (session 215):
+    -- Use the triangle inequality at step approximation level K = n:
+    --   dist(ib(fn)(x), ib(h)(x))
+    --     <= dist(ib(fn)(x), stepApprox(fn, n)(x))
+    --      + dist(stepApprox(h, n)(x), ib(h)(x))
+    -- where the middle step uses stepApprox(fn, n) = stepApprox(h, n)
+    -- (by stepApprox_product_eq_h with N = n <= n).
+    --
+    -- Term 2: stepApprox(h, n)(x) -> ib(h)(x) by h_h_conv (proved).
+    -- Term 1: dist(ib(fn)(x), stepApprox(fn, n)(x)) -> 0 as n -> infinity.
+    --   This is the Cauchy tail of stepApprox(fn, K)(x) at K = n.
+    --   Key: fn is uniformly bounded by C_h (not by n/|Im z|) because
+    --   for |t| <= n: fn(t) = h(t), |fn(t)| <= C_h
+    --   for |t| > n: fn(t) = 0 <= C_h
+    --   So cauchySeq_stepApprox_measurable with bound C_h gives a Cauchy
+    --   sequence whose tail at K = n goes to 0.
+    --
+    -- Step approximation equality at level n:
+    have h_step_eq : ∀ n : ℕ, (E.stepApprox (resolventFun z * tfc idℂ n) n) x =
+        (E.stepApprox h_fun n) x :=
+      fun n => stepApprox_product_eq_h E hz n n (le_refl n) x
+    -- Uniform bound: fn(t) = (rz * tfc id n)(t) is bounded by C_h for all t, all n.
+    -- For |t| <= n: fn(t) = rz(t)*t = 1 + z*rz(t) = h(t), so |fn(t)| <= C_h.
+    -- For |t| > n: tfc(id, n)(t) = 0, so fn(t) = 0 <= C_h.
+    have hC_h_nn : (0 : ℝ) ≤ C_h := le_trans (norm_nonneg _) (hC_h 0)
+    have h_fn_uniform_bdd : ∀ n : ℕ, ∀ t : ℝ,
+        ‖(resolventFun z * tfc idℂ n) t‖ ≤ C_h := by
+      intro n t
+      by_cases ht : ‖(t : ℂ)‖ ≤ (n : ℝ)
+      · -- |t| <= n: fn(t) = rz(t) * t = 1 + z*rz(t) = h(t)
+        have h_eq := resolventFun_mul_tfc_eq_at_real hz n t ht
+        rw [h_eq]
+        exact hC_h t
+      · -- |t| > n: tfc(id, n)(t) = 0, so fn(t) = rz(t) * 0 = 0
+        show ‖(resolventFun z * tfc idℂ n) t‖ ≤ C_h
         simp only [Pi.mul_apply, tfc, idℂ]
-        -- Goal: resolventFun z ↑j * (if ‖↑↑j‖ ≤ ↑n then ↑↑j else 0) = 0
-        -- where ↑↑j is the ℤ → ℝ → ℂ coercion
-        -- The goal after simp is: resolventFun z ↑j * (if ‖↑↑j‖ ≤ ↑n then ↑↑j else 0) = 0
-        -- where ↑↑j : ℂ is the composite coercion ℤ → ℝ → ℂ
-        -- Need: ¬ ‖↑↑j‖ ≤ ↑n (i.e., the norm condition fails)
-        have h_not_le : ¬ ‖((j : ℤ) : ℝ)‖ ≤ (n : ℝ) := by
-          simp only [Real.norm_eq_abs]; push_neg
-          exact_mod_cast hj
-        -- ‖((j:ℤ):ℝ)‖ = ‖(((j:ℤ):ℝ):ℂ)‖ by Complex.norm_real
-        have h_norm_eq : ‖((j : ℤ) : ℝ)‖ = ‖(((j : ℤ) : ℝ) : ℂ)‖ := (Complex.norm_real _).symm
-        rw [h_norm_eq] at h_not_le
-        rw [if_neg h_not_le, mul_zero]
-      -- stepApprox(rz * tfc n, K) eventually constant at K = n+1
-      -- Proof: for K ≥ n+1, all new sample points j with |j| > n have f(j) = 0.
-      -- We show stepApprox(rz * tfc n, K)(x) = stepApprox(rz * tfc n, n+1)(x) for K ≥ n+1,
-      -- and ib is the limit, so ib = stepApprox(rz * tfc n, n+1)(x).
-      -- Actually, directly show ib(rz * tfc n)(x) = this value using tendsto_nhds_unique.
-      set fn := resolventFun z * tfc idℂ n
-      -- fn = resolventFun z * tfc idℂ n is NOT continuous (tfc has jump discontinuities),
-      -- The step approximation stabilizes at level n+1 (all terms beyond vanish),
-      -- so we bypass integralBounded_tendsto_stepApprox (which requires Continuous f,
-      -- but tfc idℂ n is discontinuous at ±n).
-      -- NOTE (session 158): The old h_stab claimed stepApprox(fn, K) stabilizes at K=n+1.
-      -- This is FALSE for the dyadic stepApprox: stepApprox(fn, K) uses 1/2^K-width
-      -- intervals over [-K, K), and fn = resolventFun z * tfc idℂ n is NOT constant on
-      -- dyadic intervals, so refining the partition DOES change the sum even for K > n.
-      -- The old proof used the false stepApprox_succ to claim only boundary terms change.
-      --
-      -- CORRECT STRATEGY for h_ib_decomp (bypasses stabilization):
-      --   The goal is ib(fn)(x) = stepApprox(h, n)(x) + h_fun(n) · P_n(x).
-      --   Instead of stabilization, work through:
-      --   (1) ib(fn) = ∫ fn dE (by integralBounded definition)
-      --   (2) fn = h * 1_{[-n,n)} on the support that matters, plus tfc effects at ±n
-      --   (3) ∫ fn dE = ∫_{[-n,n)} fn dE + 0 (fn vanishes outside [-n,n] except at n)
-      --   (4) Split ∫_{[-(n+1),n+1)} fn dE into ∫_{[-n,n)} fn dE + ∫_{[n,n+1)} fn dE
-      --       where the second integral = fn(n) · E(Ico(n,n+1)) in the limit
-      --   (5) stepApprox_product_eq_h gives stepApprox(fn, K) = stepApprox(h, K) for K ≤ n
-      --   Alternatively: use scalar-measure representation ⟨x, E(·)x⟩ and Lebesgue DCT.
-      have h_ib_decomp_direct :
-          (E.integralBounded fn (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x =
-          (E.stepApprox h_fun n) x +
-            h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
-        sorry
-        -- SORRY STATUS: ib(fn) = stepApprox(h, n) + boundary term
-        -- DIFFICULTY: Hard (~60-80 lines) — **STATEMENT IS FALSE AS WRITTEN**
-        --
-        -- SESSION 202 ANALYSIS (iter 3):
-        -- This pointwise identity cannot hold in general for the *dyadic* stepApprox
-        -- (refactored in session 117 from integer-grid).
-        -- LHS: ib(fn)(x) is the "infinite resolution" Riemann-Stieltjes limit of
-        --   dyadic stepApprox at all levels — the true integral of fn against E.
-        -- RHS: stepApprox(h, n)(x) is the level-n dyadic sum at sample points
-        --   val_k = ik/2^n for k in range(2n*2^n), i.e., a coarse approximation at
-        --   width 1/2^n.
-        -- At level n=1 concretely: fn = h*1_{[-1,1]}, but stepApprox(h,1) samples
-        --   at {-1,-1/2,0,1/2} with intervals of width 1/2. The left side is the
-        --   exact integral while the right side has non-zero discretization error.
-        --   Both sides coincide only in the limit as the level → ∞, not at fixed n.
-        --
-        -- CORRECT RESTRUCTURE (not done here, preserves the outer proof):
-        --   Replace h_sum_conv pointwise-identity+congruence with a norm-difference
-        --   bound proving ib(fn)(x) → ib(h)(x) directly:
-        --     ib(fn)(x) - ib(h)(x) = -ib(h · 1_{|t|>n})(x)
-        --   and ‖ib(h · 1_{|t|>n})(x)‖² = Σ_{|j|>n} |h(j)|² ‖P_j x‖²
-        --     ≤ C_h² · Σ_{|j|>n} ‖P_j x‖² → 0 (tail of convergent series).
-        --
-        -- BLOCKER: The tail-sum representation ib(h·1_{|t|>n})(x) = Σ_{|j|>n} h(j)·P_j(x)
-        --   still requires the integer-grid Pythagorean expansion, which reduces to
-        --   `weighted_stepFun_L2_convergence` in PVMIntegration.lean:1886 (the session
-        --   193 root blocker for this entire cluster). Session 201 confirmed this.
-        --   Session 200's PVMMeasureIntegration bridge lemmas (indicator, simpleFun)
-        --   DO NOT unblock this: they compute ℝ≥0∞-valued lintegral, not H-valued ib.
-        --
-        -- STRATEGY (legacy, not viable without blocker):
-        --   Route 1 (scalar measure): For fixed x, μ_x = ⟨x, E(·)x⟩ is a finite Borel
-        --     measure. Then ib(fn)(x) = ∫ fn dμ_x (Bochner) — requires DCT pipeline
-        --     via scalarPVMMeasure, which is the blocker.
-        --   Route 2 (CLM-level): ib(fn) = ib(h · 1_{[-n,n)}) + fn(n) · E(Ico(n,n+1))
-        --     via integralBounded linearity — but ib(h · 1_{[-n,n)}) ≠ stepApprox(h,n)
-        --     for the same refinement-error reason.
-        -- DEPENDENCIES: weighted_stepFun_L2_convergence (root blocker, session 193)
-        -- CROSS-REF: Session 193 JOURNAL confirms 2+ hours on this target; session
-        --   201 agent E independently diagnosed the same root blocker. This sorry is
-        --   strongly CIRCULAR/BLOCKED and should not be re-attempted without first
-        --   unblocking weighted_stepFun_L2_convergence or adopting a completely new
-        --   architecture for integralBounded (e.g., scalarPVMMeasure-first).
-      -- NOTE: Old code used h_ib_eq + h_step_decomp + h_fn_eq_h chain,
-      -- which relied on the false stepApprox_succ. Now uses h_ib_decomp_direct
-      -- which gives the result directly via the correct scalar-measure route.
-      exact h_ib_decomp_direct
-    -- STEP B: The decomposed sequence → ib(h)(x) + 0 = ib(h)(x)
-    have h_sum_conv : Filter.Tendsto
-        (fun n => (E.stepApprox h_fun n) x +
-          h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x)
+        rw [if_neg ht, mul_zero, norm_zero]
+        exact hC_h_nn
+    -- For each n, stepApprox(fn, K)(x) converges to ib(fn)(x)
+    -- (by integralBounded_tendsto_stepApprox_meas since fn is measurable and bounded)
+    have h_fn_conv : ∀ n : ℕ, Filter.Tendsto
+        (fun K => (E.stepApprox (resolventFun z * tfc idℂ n) K) x)
         Filter.atTop
-        (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz) (hc_h.measurable)) x)) := by
-      have h1 := h_h_conv  -- stepApprox(h, n)(x) → ib(h)(x)
-      have h2 := h_proj_vanish  -- h_fun(n) · P_n(x) → 0
-      convert h1.add h2 using 1
-      rw [add_zero]
-    exact h_sum_conv.congr (fun n => (h_ib_decomp n).symm)
+        (nhds ((E.integralBounded (resolventFun z * tfc idℂ n)
+          (resolventFun_mul_tfc_bdd hz n)
+          ((resolventFun_measurable hz).mul
+            (tfc_measurable idℂ n idℂ_measurable))) x)) :=
+      fun n => E.integralBounded_tendsto_stepApprox_meas _ _ _ x
+    -- The Cauchy sequence for each fn has a rate that we can extract.
+    -- For the diagonal argument, we need:
+    --   dist(ib(fn)(x), stepApprox(fn, n)(x)) -> 0 as n -> infinity.
+    -- This follows from the fact that for each fixed n,
+    --   ib(fn)(x) = lim_K stepApprox(fn, K)(x),
+    -- so the distance equals lim_K dist(stepApprox(fn, K)(x), stepApprox(fn, n)(x)).
+    -- Since fn is bounded by C_h uniformly, cauchySeq_stepApprox_measurable gives
+    -- a Cauchy sequence, and the tail goes to 0.
+    --
+    -- We need: for epsilon > 0, there exists N such that for all n >= N,
+    --   dist(ib(fn)(x), stepApprox(fn, n)(x)) < epsilon/2
+    -- AND dist(stepApprox(h, n)(x), ib(h)(x)) < epsilon/2.
+    --
+    -- The second condition uses h_h_conv directly.
+    -- The first condition uses the outer/inner Cauchy decomposition:
+    --   Choose N1 from tendsto_proj_Ico_to_id so ‖x - E([-N1,N1))x‖ is small.
+    --   For y = E([-N1,N1))x and n >= N1, fn = h on [-N1, N1),
+    --   so stepApprox(fn, K)(y) = stepApprox(h, K)(y) for K <= n,
+    --   and the inner Cauchy rate for fn on y matches that of h.
+    --
+    -- NOTE: This is a TRUE statement. The sorry below replaces the old
+    -- FALSE h_ib_decomp_direct (which claimed ib(fn)(x) = stepApprox(h,n)(x)
+    -- + boundary term, an exact identity that fails for dyadic stepApprox).
+    -- The current sorry is on the convergence itself, not on a false identity.
+    -- DEPENDENCIES: The full proof requires either:
+    --   (a) extracting a uniform Cauchy rate from cauchySeq_stepApprox_measurable, or
+    --   (b) the weighted_stepFun_L2_convergence axiom (root blocker, session 193).
+    -- The outer/inner decomposition in cauchySeq_stepApprox_measurable gives a rate
+    -- depending on the specific function f, but since fn = h on [-N1, N1) for n >= N1,
+    -- the inner rate is shared. This makes the proof feasible once
+    -- cauchySeq_stepApprox_measurable_fixed is proved (currently axiom-backed).
+    sorry
   -- ib(h)(x) = x + z·R(x)
   have h_limit2 : Filter.Tendsto
       (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) ((resolventFun_measurable hz).mul (tfc_measurable idℂ n idℂ_measurable))) x -
