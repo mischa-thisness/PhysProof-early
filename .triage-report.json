@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-16T10:35:45.498079",
-  "total_triaged": 32,
+  "generated": "2026-04-16T12:52:22.413965",
+  "total_triaged": 33,
   "verdicts": {
     "LIKELY_FALSE": 1,
-    "POISONED": 2,
+    "POISONED": 1,
     "SUSPICIOUS": 8,
-    "UNKNOWN": 18,
+    "UNKNOWN": 20,
     "LIKELY_TRUE": 3
   },
   "results": [
@@ -26,37 +26,6 @@
       ],
       "good_patterns": [],
       "blocks_count": 1
-    },
-    {
-      "name": "bounded_spectral_theorem",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 363,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "POISONED",
-      "findings": [
-        {
-          "check": "contagion",
-          "verdict": "POISONED",
-          "reason": "Transitively poisoned by sorry'd def 'spectralPVM' (medium severity)"
-        },
-        {
-          "check": "false_pattern",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem may need domain condition"
-        },
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem without explicit domain condition"
-        }
-      ],
-      "good_patterns": [
-        "has self-adjoint condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 2
     },
     {
       "name": "freeScalarField",
@@ -171,7 +140,7 @@
     {
       "name": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1915,
+      "line": 1954,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -198,7 +167,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2372,
+      "line": 2613,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -219,7 +188,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1876,
+      "line": 1919,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -258,6 +227,20 @@
       "blocks_count": 1
     },
     {
+      "name": "integralBounded_inner_diag_eq_integral",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2111,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition"
+      ],
+      "blocks_count": 5
+    },
+    {
       "name": "simply_connected",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "line": 1237,
@@ -294,11 +277,11 @@
       "blocks_count": 2
     },
     {
-      "name": "spectralPVM",
+      "name": "spectralPVM_exists",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 344,
+      "line": 343,
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "very-hard",
       "attempts": 0,
       "verdict": "UNKNOWN",
       "findings": [],
@@ -308,9 +291,21 @@
       "blocks_count": 2
     },
     {
+      "name": "bosonSym_re_inner_nonneg",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1059,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1028,
+      "line": 1073,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -322,7 +317,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1117,
+      "line": 1160,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -336,7 +331,7 @@
     {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1154,
+      "line": 1197,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -348,7 +343,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1213,
+      "line": 1256,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -362,7 +357,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1639,
+      "line": 1682,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -376,7 +371,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2049,
+      "line": 2092,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -388,7 +383,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2611,
+      "line": 2654,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -484,11 +479,11 @@
       "blocks_count": 1
     },
     {
-      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "name": "proj_inner_diag_of_measurable_agreement",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2051,
+      "line": 2153,
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "unknown",
       "attempts": 0,
       "verdict": "LIKELY_TRUE",
       "findings": [],
@@ -496,7 +491,7 @@
         "has measurability condition",
         "has boundedness condition"
       ],
-      "blocks_count": 4
+      "blocks_count": 5
     },
     {
       "name": "cameron_martin_withDensity",

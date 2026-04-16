@@ -1,12 +1,32 @@
 {
-  "generated": "2026-04-16T10:35:46.246086",
-  "total_scored": 32,
-  "frontier_count": 7,
+  "generated": "2026-04-16T12:52:22.624311",
+  "total_scored": 33,
+  "frontier_count": 6,
   "targets": [
+    {
+      "name": "proj_inner_diag_of_measurable_agreement",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2153,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 53,
+      "components": {
+        "base": 38,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_TRUE"
+    },
     {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1028,
+      "line": 1073,
       "kind": "def",
       "difficulty": "hard",
       "score": 50,
@@ -22,26 +42,6 @@
       "cascade_count": 8,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2051,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 40,
-      "components": {
-        "base": 25,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_TRUE"
     },
     {
       "name": "ib_resolvent_left_inverse",
@@ -64,9 +64,29 @@
       "triage_verdict": "SUSPICIOUS"
     },
     {
+      "name": "integralBounded_inner_diag_eq_integral",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2111,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 35,
+      "components": {
+        "base": 35,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1154,
+      "line": 1197,
       "kind": "def",
       "difficulty": "hard",
       "score": 35,
@@ -84,29 +104,9 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "spectralPVM",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 344,
-      "kind": "def",
-      "difficulty": "hard",
-      "score": 30,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 19,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 6
-      },
-      "is_frontier": true,
-      "cascade_count": 2,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2372,
+      "line": 2613,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 28,
@@ -126,7 +126,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1117,
+      "line": 1160,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -146,7 +146,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1213,
+      "line": 1256,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -246,7 +246,7 @@
     {
       "name": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1915,
+      "line": 1954,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 10,
@@ -324,9 +324,29 @@
       "triage_verdict": "UNKNOWN"
     },
     {
+      "name": "bosonSym_re_inner_nonneg",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1059,
+      "kind": "lemma",
+      "difficulty": "unknown",
+      "score": 8,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1639,
+      "line": 1682,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -346,7 +366,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2049,
+      "line": 2092,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -366,7 +386,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2611,
+      "line": 2654,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -392,6 +412,26 @@
       "score": 1,
       "components": {
         "base": 1,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "spectralPVM_exists",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 343,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": -4,
+      "components": {
+        "base": -4,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -566,7 +606,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1876,
+      "line": 1919,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": -17,
@@ -602,26 +642,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "bounded_spectral_theorem",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 363,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": -39,
-      "components": {
-        "base": -4,
-        "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 0,
-        "triage_adjustment": -15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "POISONED"
     },
     {
       "name": "RatHermitian.gapDetector_agrees",

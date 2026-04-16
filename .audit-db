@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T07:05:36.046067",
+  "generated": "2026-04-16T10:51:14.859665",
   "stats": {
     "total_findings": 29,
     "critical": 1,
@@ -52,14 +52,14 @@
       "target": "h_uniform_cauchy",
       "session": "192",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2529,
+      "line": 2490,
       "declaration": "tendsto_product_tfc"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2671,
+      "line": 2632,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -459,6 +459,22 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "id": "mathlib_debt",
+      "label": "Mathlib Debt Tracker",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
+      "id": "pvm_povm_bridge",
+      "label": "PVM-POVM Bridge",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Computable/HydrogenSpectrum.lean",

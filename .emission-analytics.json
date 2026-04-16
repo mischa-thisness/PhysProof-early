@@ -1,22 +1,24 @@
 {
-  "updated": "2026-04-16T10:35:51.792246",
+  "updated": "2026-04-16T12:52:26.848472",
   "trends": {
-    "sessions_analyzed": 2,
-    "total_proved": 4,
-    "avg_proved_per_session": 2.0,
+    "sessions_analyzed": 3,
+    "total_proved": 9,
+    "avg_proved_per_session": 3.0,
     "proved_trend": [
       2.0,
-      2.0
+      2.0,
+      3.0
     ],
     "signal_trend": [
       0.052,
-      0.067
+      0.062,
+      0.212
     ],
-    "stuck_to_proved_rate": 0.25,
+    "stuck_to_proved_rate": 0.2,
     "anomalies": [],
     "top_modules": {},
-    "latest_proved_avg": 2.0,
-    "latest_signal_avg": 0.067
+    "latest_proved_avg": 3.0,
+    "latest_signal_avg": 0.212
   },
   "session_stats": [
     {
@@ -33,15 +35,27 @@
     },
     {
       "session_id": 214,
-      "total_events": 385,
+      "total_events": 424,
       "manual_events": 31,
-      "auto_events": 349,
+      "auto_events": 385,
       "proved": 2,
       "stuck": 4,
       "errors": 0,
-      "signal_ratio": 0.081,
+      "signal_ratio": 0.073,
       "stuck_to_proved": 1,
       "stuck_total": 4
+    },
+    {
+      "session_id": 3,
+      "total_events": 90,
+      "manual_events": 46,
+      "auto_events": 40,
+      "proved": 5,
+      "stuck": 1,
+      "errors": 2,
+      "signal_ratio": 0.511,
+      "stuck_to_proved": 0,
+      "stuck_total": 1
     }
   ]
 }

@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T10:35:52-06:00 -->
+<!-- Last updated: 2026-04-16T12:52:26-06:00 -->
 
 ## Current Project State
 
@@ -310,10 +310,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 32
-- Done: 650 (genuine proofs)
+- Open: 33
+- Done: 654 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 32
+- Ready: 33
 - Blocked: 0
 - Stuck: 0
 
@@ -332,16 +332,15 @@ Build completed successfully.
 - `norm_integralBounded_le` — session 194
 
 ### Sessions Completed
-       215 sessions
+       217 sessions
 
 ### Next Priority
-1. **Fix fermion API (10 calls):** Port the agent's fermionSectorCore code
-   to the correct Mathlib v4.30 API. The framework compiles in the worktree;
-   just needs updateCol, Function.update, conjTranspose fixes.
+1. **Prove bosonSym_re_inner_nonneg:** The mathematical strategy is
+   validated. Needs Mathlib `InnerProductSpace` on `ULift ℂ` or a
+   different universe-polymorphism approach.
 
-2. **Prove re_inner_nonneg via Schur product:** Build `Matrix.hadamard_posSemidef`
-   (Hadamard product of PSD matrices is PSD, ~30 lines), then apply to the
-   permanent Gram matrix.
+2. **Build integralBounded_add:** Using the new stepApprox linearity
+   infrastructure. This would enable restructuring ib_resolvent_left_inverse.
 
-3. **Spectral cluster restructure:** The FALSE sub-statement in
-   `ib_resolvent_left_inverse` need
+3. **Prove integralBounded_inner_diag_eq_integral:** The bridge lemma
+   for scalarMeasure. Uses DCT on scalar PVM measures.

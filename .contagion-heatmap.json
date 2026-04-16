@@ -1,6 +1,16 @@
 {
   "nodes": [
     {
+      "id": "proj_inner_diag_of_measurable_agreement",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "heat": 0.515,
+      "score": 53,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "heat": 0.5,
@@ -15,20 +25,20 @@
       ]
     },
     {
-      "id": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "id": "ib_resolvent_left_inverse",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.45,
-      "score": 40,
+      "heat": 0.44,
+      "score": 38,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
     },
     {
-      "id": "ib_resolvent_left_inverse",
+      "id": "integralBounded_inner_diag_eq_integral",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.44,
-      "score": 38,
+      "heat": 0.425,
+      "score": 35,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -46,19 +56,6 @@
         "FermionNParticleSpace",
         "FermionNParticleSpace.instNormedAddCommGroup",
         "FermionNParticleSpace.instInnerProductSpace"
-      ]
-    },
-    {
-      "id": "spectralPVM",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "heat": 0.4,
-      "score": 30,
-      "is_frontier": true,
-      "cascade": 2,
-      "poisoned_by": [],
-      "poisons": [
-        "bounded_spectral_theorem",
-        "for"
       ]
     },
     {
@@ -179,6 +176,16 @@
       "poisons": []
     },
     {
+      "id": "bosonSym_re_inner_nonneg",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.29,
+      "score": 8,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "heat": 0.29,
@@ -213,6 +220,16 @@
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "heat": 0.255,
       "score": 1,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "spectralPVM_exists",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "heat": 0.23,
+      "score": -4,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -319,18 +336,6 @@
       "poisons": []
     },
     {
-      "id": "bounded_spectral_theorem",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "heat": 0.055,
-      "score": -39,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [
-        "spectralPVM"
-      ],
-      "poisons": []
-    },
-    {
       "id": "RatHermitian.gapDetector_agrees",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "heat": 0.0,
@@ -341,5 +346,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-04-16T10:35:46.247339"
+  "generated": "2026-04-16T12:52:22.625368"
 }
