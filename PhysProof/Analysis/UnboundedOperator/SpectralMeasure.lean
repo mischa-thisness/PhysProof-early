@@ -327,6 +327,23 @@ theorem stepApprox_congr (E : ProjectionValuedMeasure H)
   congr 1
   convert hfg using 2 <;> push_cast <;> ring
 
+/-- Step approximation is additive in the function argument:
+    stepApprox E (f + g) n = stepApprox E f n + stepApprox E g n.
+    Proof: (f+g)(val_k) • P_k = f(val_k) • P_k + g(val_k) • P_k by add_smul,
+    then distribute the sum by Finset.sum_add_distrib. -/
+theorem stepApprox_add (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (n : ℕ) :
+    stepApprox E (f + g) n = stepApprox E f n + stepApprox E g n := by
+  simp only [stepApprox, Pi.add_apply, add_smul, ← Finset.sum_add_distrib]
+
+/-- Step approximation is homogeneous in the function argument:
+    stepApprox E (c • f) n = c • stepApprox E f n. -/
+theorem stepApprox_smul (E : ProjectionValuedMeasure H)
+    (c : ℂ) (f : ℝ → ℂ) (n : ℕ) :
+    stepApprox E (c • f) n = c • stepApprox E f n := by
+  simp only [stepApprox, Pi.smul_apply, smul_eq_mul, mul_smul,
+    Finset.smul_sum]
+
 -- Helper: the interval val + 1/2^n = (ik+1)/2^n
 theorem ico_interval_eq (n : ℕ) (ik : ℤ) :
     Ico ((ik : ℝ) / (2 : ℝ)^n) ((ik : ℝ) / (2 : ℝ)^n + 1 / (2 : ℝ)^n)
