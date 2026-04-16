@@ -151,6 +151,7 @@ PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https
 
 import Mathlib
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Mathlib.PermanentPosSemidef
 
 open TensorProduct
 
@@ -1034,6 +1035,43 @@ Since inner products are nonneg on self-pairs, this implies the permanent form i
 
 **Universe polymorphism:** We need `h : Type u` (not just `Type`), so we build a
 universe-polymorphic iterated tensor product directly, without `HilbertBundle`. -/
+
+open scoped ComplexOrder in
+/-- **Generator-case positivity** (session 219, partial result for `bosonSym_re_inner_nonneg`):
+    For any tuple `f : Fin n → h`, the self-Gram-permanent
+    `bosonGramPerm h f f = ∑_σ ∏_i ⟨f_i, f_{σ i}⟩ = permanent(Gram(f, f))`
+    has non-negative real part.
+
+    This uses the new `Matrix.permanent_nonneg_of_posSemidef` infrastructure
+    from `PhysProof/Mathlib/PermanentPosSemidef.lean` (session 219, NEW result
+    not in Mathlib): the permanent of a complex PSD matrix is non-negative in
+    the `ComplexOrder` partial order. The Gram matrix of f is PSD by
+    `Matrix.posSemidef_gram` (Mathlib).
+
+    The full `bosonSym_re_inner_nonneg` for general `x ∈ Sym^(k+1) h` requires
+    extending from generators to sums, which involves PSD-ness of the
+    "meta-Gram" matrix `M_{ij} = bosonGramPerm h f_i f_j` for collections
+    `(f_i)`. That requires either symmetrization into `h^{⊗(k+1)}` (Mathlib
+    universe-polymorphic IPS gap) or further infrastructure. -/
+private lemma bosonGramPerm_self_re_nonneg (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+    0 ≤ Complex.re (bosonGramPerm h f f) := by
+  -- Step 1: bosonGramPerm h f f = permanent (gram ℂ f)
+  -- bosonGramPerm = ∑_σ ∏_i ⟨f i, f (σ i)⟩
+  -- permanent (gram ℂ f) = ∑_σ ∏_i ⟨f (σ i), f i⟩ (Matrix.permanent uses M (σ i) i)
+  -- These differ by transpose; use permanent_transpose.
+  have hgram : bosonGramPerm h f f = Matrix.permanent (Matrix.gram ℂ f) := by
+    rw [← Matrix.permanent_transpose]
+    simp only [bosonGramPerm, Matrix.permanent, Matrix.transpose_apply,
+      Matrix.gram_apply]
+  rw [hgram]
+  -- Step 2: Matrix.gram ℂ f is PosSemidef
+  have hPSD : (Matrix.gram ℂ f).PosSemidef := Matrix.posSemidef_gram ℂ f
+  -- Step 3: permanent of PSD ≥ 0 (in ComplexOrder)
+  have hperm : 0 ≤ Matrix.permanent (Matrix.gram ℂ f) :=
+    Matrix.permanent_nonneg_of_posSemidef hPSD
+  -- Step 4: 0 ≤ z (in ComplexOrder) implies 0 ≤ Re z
+  exact (Complex.le_def.mp hperm).1
 
 /-- The permanent Gram form is non-negative: for any element `x` of the
     symmetric power `Sym[ℂ]^(k+1) h`, the self-inner-product `⟨x, x⟩`
