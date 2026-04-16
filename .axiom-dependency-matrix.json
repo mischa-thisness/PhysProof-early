@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T02:29:42.496147+00:00",
+  "generated": "2026-04-16T03:50:06.888419+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -325,9 +325,17 @@
       ]
     },
     {
+      "name": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_inner",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 514,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
       "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1917,
+      "line": 1925,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -343,7 +351,7 @@
     {
       "name": "PhysProof.Metatheory.IsDefEq.closedN'",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 173,
+      "line": 174,
       "level": 3,
       "level_label": "placeholder",
       "experiments_depending": []
@@ -351,7 +359,7 @@
     {
       "name": "PhysProof.Metatheory.IsDefEq.weakN",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 189,
+      "line": 190,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -359,7 +367,7 @@
     {
       "name": "PhysProof.Metatheory.IsDefEq.isType",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 203,
+      "line": 204,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -367,7 +375,7 @@
     {
       "name": "PhysProof.Metatheory.IsDefEq.uniq",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 225,
+      "line": 226,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -375,7 +383,7 @@
     {
       "name": "PhysProof.Metatheory.typeCheck_sound",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 248,
+      "line": 249,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -383,7 +391,7 @@
     {
       "name": "PhysProof.Pregeometry.order_plus_number_eq_geometry",
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
-      "line": 287,
+      "line": 288,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -961,76 +969,6 @@
         "sycamore_xeb",
         "teleportation_fidelity"
       ]
-    },
-    {
-      "name": "PhysProof.computation_is_physical",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 482,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "aspect1982",
-        "cmb_temperature",
-        "dark_energy_density",
-        "entanglement_distance",
-        "giustina2015",
-        "gw150914_energy_radiated",
-        "gw150914_final_mass",
-        "hensen2015",
-        "holometer_null_result",
-        "hubble_planck",
-        "hubble_shoes",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "ligo_bbh_count",
-        "m87_bh_mass",
-        "m87_mass",
-        "m87_shadow_diameter",
-        "muon_amu_fnal",
-        "muon_amu_sm",
-        "planck_length_codata",
-        "sgrA_mass",
-        "sgra_shadow_diameter",
-        "shalm2015",
-        "speed_of_gravity",
-        "sycamore_xeb",
-        "teleportation_fidelity"
-      ]
-    },
-    {
-      "name": "PhysProof.physics_is_computable",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 504,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "aspect1982",
-        "cmb_temperature",
-        "dark_energy_density",
-        "entanglement_distance",
-        "giustina2015",
-        "gw150914_energy_radiated",
-        "gw150914_final_mass",
-        "hensen2015",
-        "holometer_null_result",
-        "hubble_planck",
-        "hubble_shoes",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "ligo_bbh_count",
-        "m87_bh_mass",
-        "m87_mass",
-        "m87_shadow_diameter",
-        "muon_amu_fnal",
-        "muon_amu_sm",
-        "planck_length_codata",
-        "sgrA_mass",
-        "sgra_shadow_diameter",
-        "shalm2015",
-        "speed_of_gravity",
-        "sycamore_xeb",
-        "teleportation_fidelity"
-      ]
     }
   ],
   "experiments": [
@@ -1120,13 +1058,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1140,13 +1076,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1158,13 +1092,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1176,13 +1108,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1194,13 +1124,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1212,13 +1140,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1232,13 +1158,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1252,13 +1176,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1272,13 +1194,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1292,13 +1212,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1312,13 +1230,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1332,13 +1248,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1352,13 +1266,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1565,13 +1477,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1585,13 +1495,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1738,13 +1646,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1758,13 +1664,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1778,13 +1682,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1798,13 +1700,11 @@
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1874,13 +1774,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1892,13 +1790,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1910,13 +1806,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -1928,13 +1822,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -2207,13 +2099,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -2225,13 +2115,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -2243,13 +2131,11 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.computation_is_physical",
         "PhysProof.hermiteFunction_integral_g'_lower_bound_axiom",
         "PhysProof.horizontalLift_ode_existence",
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords",
-        "PhysProof.physics_is_computable"
+        "PhysProof.pathVelocity_coords"
       ]
     },
     {
@@ -2596,6 +2482,7 @@
       "ybco_critical_temp",
       "z_boson_mass_pdg"
     ],
+    "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_inner": [],
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [],
     "PhysProof.Metatheory.IsDefEq": [],
     "PhysProof.Metatheory.IsDefEq.closedN'": [],
@@ -3086,69 +2973,13 @@
       "speed_of_gravity",
       "sycamore_xeb",
       "teleportation_fidelity"
-    ],
-    "PhysProof.computation_is_physical": [
-      "aspect1982",
-      "cmb_temperature",
-      "dark_energy_density",
-      "entanglement_distance",
-      "giustina2015",
-      "gw150914_energy_radiated",
-      "gw150914_final_mass",
-      "hensen2015",
-      "holometer_null_result",
-      "hubble_planck",
-      "hubble_shoes",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "ligo_bbh_count",
-      "m87_bh_mass",
-      "m87_mass",
-      "m87_shadow_diameter",
-      "muon_amu_fnal",
-      "muon_amu_sm",
-      "planck_length_codata",
-      "sgrA_mass",
-      "sgra_shadow_diameter",
-      "shalm2015",
-      "speed_of_gravity",
-      "sycamore_xeb",
-      "teleportation_fidelity"
-    ],
-    "PhysProof.physics_is_computable": [
-      "aspect1982",
-      "cmb_temperature",
-      "dark_energy_density",
-      "entanglement_distance",
-      "giustina2015",
-      "gw150914_energy_radiated",
-      "gw150914_final_mass",
-      "hensen2015",
-      "holometer_null_result",
-      "hubble_planck",
-      "hubble_shoes",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "ligo_bbh_count",
-      "m87_bh_mass",
-      "m87_mass",
-      "m87_shadow_diameter",
-      "muon_amu_fnal",
-      "muon_amu_sm",
-      "planck_length_codata",
-      "sgrA_mass",
-      "sgra_shadow_diameter",
-      "shalm2015",
-      "speed_of_gravity",
-      "sycamore_xeb",
-      "teleportation_fidelity"
     ]
   },
   "stats": {
-    "total_axioms": 36,
+    "total_axioms": 35,
     "total_experiments": 76,
-    "axioms_with_experiment_coverage": 19,
-    "coverage_pct": 52.8,
+    "axioms_with_experiment_coverage": 17,
+    "coverage_pct": 48.6,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -3159,8 +2990,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 35,
-        "covered": 19
+        "count": 34,
+        "covered": 17
       },
       "placeholder": {
         "count": 1,

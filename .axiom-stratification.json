@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T02:25:06.325207+00:00",
+  "generated": "2026-04-16T03:50:06.159259+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -12,7 +12,7 @@
     {
       "name": "IsDefEq.isType",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 203,
+      "line": 204,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
@@ -20,7 +20,7 @@
     {
       "name": "IsDefEq.uniq",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 225,
+      "line": 226,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
@@ -28,7 +28,7 @@
     {
       "name": "IsDefEq.weakN",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 189,
+      "line": 190,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
@@ -36,7 +36,7 @@
     {
       "name": "typeCheck_sound",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 248,
+      "line": 249,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
@@ -44,7 +44,7 @@
     {
       "name": "weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1917,
+      "line": 1925,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lebesgue DCT application (Reed-Simon Vol I, Mathlib gap)"
@@ -114,20 +114,20 @@
       "reason": "Physics standard: Wightman axiom: adjoint field existence"
     },
     {
+      "name": "cauchySeq_stepApprox_measurable_inner",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 514,
+      "level": 3,
+      "level_name": "Physics Standard",
+      "reason": "Physics standard (references: reed, simon)"
+    },
+    {
       "name": "compact_simple_classification",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 683,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "Physics standard: Killing-Cartan classification theorem"
-    },
-    {
-      "name": "computation_is_physical",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 482,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Physics standard: Landauer's principle (empirically verified)"
     },
     {
       "name": "inclPS_Spin10",
@@ -218,14 +218,6 @@
       "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
     },
     {
-      "name": "physics_is_computable",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 504,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Physics standard: Church-Turing-Deutsch thesis"
-    },
-    {
       "name": "strongSubadditivity_axiom",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "line": 1028,
@@ -276,7 +268,7 @@
     {
       "name": "IsDefEq.closedN'",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 173,
+      "line": 174,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Has @[nolint vacuousDecl] annotation"
@@ -284,7 +276,7 @@
     {
       "name": "order_plus_number_eq_geometry",
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
-      "line": 287,
+      "line": 288,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Has @[nolint vacuousDecl] annotation"
@@ -369,8 +361,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "computation_is_physical",
-        "physics_is_computable",
         "compact_simple_classification",
         "pathVelocity_coords",
         "pathVelocity_const_coords",
@@ -638,8 +628,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "computation_is_physical",
-        "physics_is_computable",
         "compact_simple_classification",
         "pathVelocity_coords",
         "pathVelocity_const_coords",
@@ -656,8 +644,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "computation_is_physical",
-        "physics_is_computable",
         "compact_simple_classification",
         "pathVelocity_coords",
         "pathVelocity_const_coords",
@@ -711,8 +697,6 @@
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
         "[open sorry in finite_dim_spectral]",
-        "computation_is_physical",
-        "physics_is_computable",
         "compact_simple_classification",
         "pathVelocity_coords",
         "pathVelocity_const_coords",
@@ -729,8 +713,6 @@
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
         "order_plus_number_eq_geometry",
-        "computation_is_physical",
-        "physics_is_computable",
         "strongSubadditivity_axiom",
         "compact_simple_classification",
         "pathVelocity_coords",
@@ -765,6 +747,7 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
+        "cauchySeq_stepApprox_measurable_inner",
         "weighted_stepFun_L2_convergence",
         "[open sorry in pvm_integration]"
       ]
@@ -1659,10 +1642,10 @@
     }
   ],
   "stats": {
-    "total_axioms": 36,
+    "total_axioms": 35,
     "by_level": {
       "2": 6,
-      "3": 23,
+      "3": 22,
       "4": 5,
       "5": 2
     },

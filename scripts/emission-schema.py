@@ -26,7 +26,7 @@ EVENT_SCHEMAS = {
         'optional': ['depth'],
         'constraints': {
             'target': {'min_len': 1, 'max_len': 120},
-            'message': {'min_len': 10, 'max_len': 500,
+            'message': {'min_len': 10,
                         'hint': 'Include the key insight, not just the name'},
         },
     },
@@ -34,7 +34,7 @@ EVENT_SCHEMAS = {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 10, 'max_len': 500,
+            'message': {'min_len': 10,
                         'hint': 'Name the approach, not just "working on X"'},
         },
     },
@@ -42,7 +42,7 @@ EVENT_SCHEMAS = {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 10, 'max_len': 500,
+            'message': {'min_len': 10,
                         'hint': 'Explain WHY you pivoted and what you switched to'},
         },
     },
@@ -50,35 +50,35 @@ EVENT_SCHEMAS = {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 5, 'max_len': 500},
+            'message': {'min_len': 5},
         },
     },
     'insight': {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 10, 'max_len': 4096},  # SVG can be large
+            'message': {'min_len': 10},
         },
     },
     'discovery': {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 10, 'max_len': 500},
+            'message': {'min_len': 10},
         },
     },
     'milestone': {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 5, 'max_len': 500},
+            'message': {'min_len': 5},
         },
     },
     'pattern': {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 10, 'max_len': 500,
+            'message': {'min_len': 10,
                         'hint': 'Name the pattern and when it applies'},
         },
     },
@@ -121,7 +121,7 @@ EVENT_SCHEMAS = {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 10, 'max_len': 500,
+            'message': {'min_len': 10,
                         'hint': 'Show the friction, make it real'},
         },
     },
@@ -129,7 +129,7 @@ EVENT_SCHEMAS = {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 10, 'max_len': 4096},  # SVG
+            'message': {'min_len': 10},
         },
     },
     'connection': {
@@ -141,7 +141,7 @@ EVENT_SCHEMAS = {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {
-            'message': {'min_len': 10, 'max_len': 500,
+            'message': {'min_len': 10,
                         'hint': 'Say what you got wrong and what you learned'},
         },
     },

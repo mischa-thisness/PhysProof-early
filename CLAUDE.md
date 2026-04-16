@@ -275,7 +275,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-15T19:29:20-06:00 -->
+<!-- Last updated: 2026-04-15T21:50:07-06:00 -->
 
 ## Current Project State
 
@@ -283,10 +283,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 35
-- Done: 647 (genuine proofs)
+- Open: 34
+- Done: 648 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 35
+- Ready: 34
 - Blocked: 0
 - Stuck: 0
 
@@ -305,7 +305,10 @@ Build completed successfully.
 - `norm_integralBounded_le` — session 194
 
 ### Sessions Completed
-       211 sessions
+       213 sessions
 
 ### Next Priority
-(check latest journal)
+1. The 3 `@audit` tags in block comments (flagged as warnings) should be
+   moved to line comments -- block comment tags are fragile.
+2. Consider running `audit-scan.sh --check` in CI to catch malformed tags
+   before they reach the DB.

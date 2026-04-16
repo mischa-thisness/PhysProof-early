@@ -27,7 +27,7 @@ Every visual element is a METAPHOR for something real:
 import sys
 import re
 import math
-import hashlib
+import random
 from pathlib import Path
 
 
@@ -537,8 +537,7 @@ def theme_quote(themes, sn):
              'Wheeler, 1980',
              'https://doi.org/10.1007/978-1-4899-2227-5_25'),
         ]
-    entry = quotes[sn % len(quotes)]
-    return entry  # (quote_text, attribution, url)
+    return random.choice(quotes)  # (quote_text, attribution, url)
 
 
 def copperslug_quote(info: dict) -> str:
@@ -668,10 +667,495 @@ def copperslug_quote(info: dict) -> str:
         ]
         candidates = generics
 
-    # Deterministic selection from candidates using session hash
-    h = hashlib.md5(f"copperslug-{sn}-{proved}-{done}".encode()).digest()
-    idx = h[0] % len(candidates)
-    return candidates[idx]
+    return random.choice(candidates)
+
+
+def draw_buddy(info: dict, primary_bright: str, accent: str, primary_dim: str) -> tuple:
+    """Pick a random claude-code-buddy and return (svg_str, name, quote).
+
+    12 unique creatures, each with hand-crafted SVG art and personality quotes.
+    The SVG is in a local coordinate system at scale 16, positioned at (0,0).
+    The caller wraps it in a <g transform="translate(x,y)">.
+    """
+
+    def _buddy_quotes(name, info):
+        """Return a pool of quotes for a buddy, then pick one randomly."""
+        proved = info['proved_count']
+        stuck = info.get('stuck_count', 0)
+        agents = info['agent_count']
+        themes = info.get('themes', [])
+        done = info['done_count']
+        open_c = info['open_count']
+
+        pools = {
+            'copperslug': [
+                "slow and steady proves the theorem.",
+                "every sorry was young once.",
+                "the mass gap is not going anywhere. neither am i.",
+                "patience is just applied topology.",
+                "a proof is a path. i know paths.",
+                "the type checker does not sleep either.",
+                "lean builds. i wait. we understand each other.",
+                "between every two proofs there is a snail journey.",
+                "i moved three centimeters today. we both did our best.",
+                "one star. sometimes that is the whole sky.",
+                "the constellation thickens." if proved >= 4 else "not every session needs stars.",
+                "some days the shell is heavy." if stuck > 0 else "the view improves.",
+            ],
+            'mothling': [
+                "drawn to the brightest proof.",
+                "i orbit what shines. your theorems shine.",
+                "every light casts a wing-shadow.",
+                "the flame of insight is warm tonight.",
+                "i cannot tell if i chase the proof or it chases me.",
+                "patterned wings, patterned proofs. beauty in repetition.",
+                "nocturnal mathematics. my favorite kind.",
+                "i dust the sorry graph with scales of hope.",
+                "flutter, fail, flutter again. sound familiar?",
+                "the lamp of lean never dims.",
+                f"{proved} lights. a good swarm." if proved >= 3 else "one candle is enough.",
+                "even moths know when to rest." if stuck > 1 else "the night is young.",
+            ],
+            'axolotl': [
+                "i regenerate. so do proofs, apparently.",
+                "smiling through the sorry graph.",
+                "my gills filter the noise. only signal remains.",
+                "neoteny: staying young forever. like a good axiom.",
+                "pink is the color of optimism.",
+                "lost a limb? grow it back. lost a proof? prove it again.",
+                "i breathe underwater. you breathe in abstraction.",
+                "the water is warm in the proof pool today.",
+                "feathery gills, feathery lemmas.",
+                f"regenerated {proved} proofs today. not bad." if proved > 0 else "resting. regeneration takes time.",
+                "every sorry is just a limb waiting to regrow.",
+                "i float. you compute. we both persist.",
+            ],
+            'tardigrade': [
+                "i have survived worse than a sorry.",
+                "vacuum, radiation, lean 4 errors. i endure.",
+                "cryptobiosis: the art of waiting for mathlib.",
+                "0.5mm of pure resilience.",
+                "i predate the dinosaurs. sorrys are temporary.",
+                "extremophile. extreme formalist. same energy.",
+                "they boiled me. i proved them wrong.",
+                "eight legs, zero complaints.",
+                "smaller than a sorry. tougher than one too.",
+                "i can survive the heat death of the universe. and this build.",
+                f"{proved} more down. the water bear approves." if proved > 0 else "dormant. not defeated.",
+                "indestructible is a state of mind.",
+            ],
+            'mantis_shrimp': [
+                "i see 16 colors. your domain graph has 7. cute.",
+                "my punch breaks glass. your proof breaks sorry.",
+                "trinocular vision for a 3-layer architecture.",
+                "the spectrum is wider than you think.",
+                "i see UV, infrared, and circular polarization. also sorry.",
+                "fastest punch in nature. fastest proof in lean.",
+                "stomatopod wisdom: hit it harder.",
+                "my eyes rotate independently. like parallel agents.",
+                f"perceiving {proved} new wavelengths of truth." if proved > 0 else "adjusting my 16-band filter.",
+                "every color channel is a proof obligation.",
+                "i am armored in chitin. you are armored in types.",
+                "the reef of formalization grows.",
+            ],
+            'jellyfish': [
+                "i drift. the proofs drift toward me.",
+                "95% water. 100% present.",
+                "no brain, no sorry. there is a lesson here.",
+                "bioluminescent contemplation.",
+                "my tentacles trail through the token stream.",
+                "540 million years. still no central nervous system. still fine.",
+                "the current carries me where the proofs are.",
+                "pulsing gently through the abstract.",
+                "translucent thoughts in a dark repo.",
+                f"drifted past {proved} proven theorems." if proved > 0 else "the current is still. so am i.",
+                "i glow in the deep. your proofs glow on the dashboard.",
+                "no skeleton. no sorry. pure form.",
+            ],
+            'chameleon': [
+                "i match whatever domain you are in.",
+                "one eye on the sorry. one eye on the proof.",
+                "my tongue is faster than your tactic.",
+                "color is just a projection. like a type signature.",
+                "turret eyes: independent focus on two sorrys at once.",
+                "i change slowly. like difficulty ratings.",
+                "the branch i sit on is the critical path.",
+                "camouflage is just abstraction by another name.",
+                f"turned {random.choice(['Analysis-red','QFT-gold','Geometry-orange','Information-teal'])} for this session.",
+                "grip. wait. strike. prove.",
+                "my tail spirals like a recursive proof.",
+                "i adapt. the type checker insists.",
+            ],
+            'owl': [
+                "who.",
+                "i see the proof in the dark.",
+                "silent flight. silent type checking.",
+                "my head rotates 270 degrees. like a universe-polymorphic type.",
+                "pellets of failed strategies below my perch.",
+                "nocturnal audit in progress.",
+                "the mouse of sorry hides. i find it.",
+                "wisdom is knowing which sorry to skip.",
+                f"observed {proved} captures tonight." if proved > 0 else "watching. waiting.",
+                "talons grip the branch of truth.",
+                "hooting at the moon of completion.",
+                "binocular focus on the critical path.",
+            ],
+            'octopus': [
+                f"{agents} agents? i have 8 arms. get on my level." if agents > 1 else "eight arms, one sorry at a time.",
+                "three hearts. one for each sorry priority.",
+                "i edit my own RNA. you edit your own proofs.",
+                "chromatophore display: sorry-free file detected.",
+                "boneless, brainless in the arms. like a good abstraction.",
+                "i squeeze through any type constraint.",
+                "jet propulsion through the sorry graph.",
+                "my ink cloud hides the implementation details.",
+                "distributed intelligence across eight arms.",
+                "camouflage mode: blending into mathlib.",
+                f"coordinating {min(agents,8)} arms on {proved} proofs." if agents > 1 else "solo arm work today.",
+                "the ocean of formalization is deep.",
+            ],
+            'pangolin': [
+                "curled tight. the sorry cannot reach me.",
+                "my scales are made of proven lemmas.",
+                "unfurling slowly toward the proof.",
+                "keratin armor. type-theoretic armor. same principle.",
+                "i eat ants. you eat sorrys. both require patience.",
+                "the most trafficked mammal. the most trafficked sorry.",
+                "rolled into a ball of contemplation.",
+                "tongue longer than my body. reach further than expected.",
+                f"scales bristling at {proved} new proofs." if proved > 0 else "still curled. the time is not right.",
+                "armor up. the sorry graph is hostile.",
+                "i walk on my knuckles. you walk on your axioms.",
+                "endangered but not extinct. like correct proofs.",
+            ],
+            'firefly': [
+                "blink. another proof illuminated.",
+                "my light is a cold reaction. like a formal proof.",
+                "luciferin glows. lean glows. we both shine.",
+                "flashing patterns encode information. like binary. like proofs.",
+                "i synchronize with other fireflies. like parallel agents.",
+                "summer nights and sorry counts.",
+                "each flash is an invitation. each proof is a beacon.",
+                "the meadow of mathematics blinks softly.",
+                f"{proved} flashes tonight. the swarm grows." if proved > 0 else "dark tonight. recharging.",
+                "bioluminescence: proof of existence.",
+                "i fly toward the light. you fly toward the truth.",
+                "cold light, warm proofs.",
+            ],
+            'fox': [
+                "i peek from behind the sorry graph.",
+                "what does the fox prove? everything.",
+                "bushy tail. bushier proof tree.",
+                "i cache food. you cache oleans. survival strategy.",
+                "clever is just another word for well-typed.",
+                "pouncing on the sorry from above.",
+                "my ears rotate independently. listening for type errors.",
+                "vulpine wisdom: some sorrys are best left for dawn.",
+                f"caught {proved} theorems today." if proved > 0 else "stalking. the theorem is close.",
+                "the den is warm. the proofs are warming up.",
+                "i move at dusk. the best proofs come at dusk.",
+                "orange fur, orange warnings. both demand attention.",
+            ],
+        }
+        return random.choice(pools.get(name, pools['copperslug']))
+
+    # ── Buddy SVG drawings ──────────────────────────────────────────
+    # Each returns SVG at local coords, scale 16, origin (0,0)
+    # Body centered roughly at (3,4), eyes/features at right
+
+    def _draw_copperslug():
+        return '''    <!-- Slime trail -->
+    <line x1="-4" y1="5.5" x2="-1" y2="5.5" stroke="#cc8844" stroke-width="0.8" opacity="0.4"
+          stroke-dasharray="2 2" style="animation: slugTrail 3s linear infinite"/>
+    <!-- Body -->
+    <ellipse cx="3" cy="4.5" rx="5" ry="2.2" fill="#3d5577" opacity="0.85"/>
+    <!-- Shell (spiral) -->
+    <circle cx="1" cy="2" r="3.8" fill="#1a1a2e" stroke="#cc8844" stroke-width="1.2" opacity="0.9"
+            style="animation: slugGlow 4s ease-in-out infinite"/>
+    <path d="M 1,2 C 2.5,0.5 3.5,1.5 2.5,2.5 C 1.5,3.5 0,3 0.5,2 C 1,1 2,1.5 1.5,2.2"
+          fill="none" stroke="#cc8844" stroke-width="0.8" opacity="0.7"/>
+    <!-- Eye stalks -->
+    <line x1="6" y1="3.5" x2="8.5" y2="1" stroke="#4d6688" stroke-width="0.6" opacity="0.8"/>
+    <line x1="6.5" y1="3" x2="9.5" y2="1.5" stroke="#4d6688" stroke-width="0.6" opacity="0.8"/>
+    <!-- Eyes -->
+    <circle cx="8.5" cy="1" r="0.7" fill="EYE_COLOR" opacity="0.95" filter="url(#glow5)"/>
+    <circle cx="9.5" cy="1.5" r="0.7" fill="EYE_COLOR" opacity="0.95" filter="url(#glow5)"/>'''
+
+    def _draw_mothling():
+        return '''    <!-- Wings -->
+    <path d="M 3,3 L -2,-1 L -1,3 L 3,3" fill="#8866aa" opacity="0.45" stroke="#aa88cc" stroke-width="0.3"/>
+    <path d="M 3,3 L 8,-1 L 7,3 L 3,3" fill="#8866aa" opacity="0.45" stroke="#aa88cc" stroke-width="0.3"/>
+    <path d="M 3,4 L -1,6 L 0,4 L 3,4" fill="#7755aa" opacity="0.35"/>
+    <path d="M 3,4 L 7,6 L 6,4 L 3,4" fill="#7755aa" opacity="0.35"/>
+    <!-- Wing eyespots -->
+    <circle cx="-0.5" cy="0.5" r="0.8" fill="#ff88aa" opacity="0.5"/>
+    <circle cx="6.5" cy="0.5" r="0.8" fill="#ff88aa" opacity="0.5"/>
+    <!-- Body (fuzzy) -->
+    <ellipse cx="3" cy="3.5" rx="1.5" ry="2.5" fill="#6644aa" opacity="0.8"/>
+    <!-- Antennae -->
+    <path d="M 2.5,1 C 1.5,-1 0.5,-2 -0.5,-2.5" fill="none" stroke="#8866aa" stroke-width="0.4" opacity="0.7"/>
+    <path d="M 3.5,1 C 4.5,-1 5.5,-2 6.5,-2.5" fill="none" stroke="#8866aa" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="-0.5" cy="-2.5" r="0.4" fill="#ffcc44" opacity="0.8"/>
+    <circle cx="6.5" cy="-2.5" r="0.4" fill="#ffcc44" opacity="0.8"/>
+    <!-- Eyes -->
+    <circle cx="2.3" cy="2.5" r="0.5" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>
+    <circle cx="3.7" cy="2.5" r="0.5" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>'''
+
+    def _draw_axolotl():
+        return '''    <!-- Tail -->
+    <path d="M -2,4 C -4,2.5 -5,4 -4.5,5 C -4,6 -2.5,5.5 -2,4.5" fill="#ff88aa" opacity="0.55"/>
+    <!-- Body -->
+    <ellipse cx="3" cy="4.5" rx="5" ry="2" fill="#ff99bb" opacity="0.75"/>
+    <!-- Head -->
+    <circle cx="7" cy="3.5" r="2.8" fill="#ffaacc" opacity="0.8"/>
+    <!-- Gills (feathery, left) -->
+    <path d="M 9,1.5 L 11.5,-0.5" stroke="#ff6699" stroke-width="0.7" fill="none" opacity="0.7"/>
+    <path d="M 9.5,2 L 12,0.5" stroke="#ff5588" stroke-width="0.6" fill="none" opacity="0.6"/>
+    <path d="M 9,2.8 L 11.5,2" stroke="#ff7799" stroke-width="0.5" fill="none" opacity="0.6"/>
+    <!-- Gills (right) -->
+    <path d="M 9,5 L 11.5,6.5" stroke="#ff6699" stroke-width="0.7" fill="none" opacity="0.7"/>
+    <path d="M 9.5,4.5 L 12,5.5" stroke="#ff5588" stroke-width="0.6" fill="none" opacity="0.6"/>
+    <!-- Legs -->
+    <line x1="1" y1="6" x2="0" y2="7.5" stroke="#ff99bb" stroke-width="0.5" opacity="0.5"/>
+    <line x1="5" y1="6" x2="5.5" y2="7.5" stroke="#ff99bb" stroke-width="0.5" opacity="0.5"/>
+    <!-- Eyes -->
+    <circle cx="6" cy="2.8" r="0.6" fill="#111" opacity="0.8"/>
+    <circle cx="8" cy="2.8" r="0.6" fill="#111" opacity="0.8"/>
+    <!-- Smile -->
+    <path d="M 6.3,4.2 Q 7,5.2 7.7,4.2" stroke="#cc5577" stroke-width="0.4" fill="none"/>'''
+
+    def _draw_tardigrade():
+        return '''    <!-- Body (barrel-shaped, translucent) -->
+    <ellipse cx="3" cy="3.5" rx="4" ry="3" fill="#88aacc" opacity="0.35" stroke="#6688aa" stroke-width="0.5"/>
+    <!-- Body segments -->
+    <ellipse cx="1.5" cy="3.5" rx="1" ry="2.8" fill="none" stroke="#6688aa" stroke-width="0.3" opacity="0.3"/>
+    <ellipse cx="3" cy="3.5" rx="1" ry="2.8" fill="none" stroke="#6688aa" stroke-width="0.3" opacity="0.3"/>
+    <ellipse cx="4.5" cy="3.5" rx="1" ry="2.8" fill="none" stroke="#6688aa" stroke-width="0.3" opacity="0.3"/>
+    <!-- 8 stubby legs (4 pairs) -->
+    <line x1="0" y1="5" x2="-1" y2="6.5" stroke="#7799bb" stroke-width="0.6" opacity="0.5"/>
+    <line x1="2" y1="5.5" x2="1.5" y2="7" stroke="#7799bb" stroke-width="0.6" opacity="0.5"/>
+    <line x1="4" y1="5.5" x2="4.5" y2="7" stroke="#7799bb" stroke-width="0.6" opacity="0.5"/>
+    <line x1="6" y1="5" x2="7" y2="6.5" stroke="#7799bb" stroke-width="0.6" opacity="0.5"/>
+    <line x1="0" y1="2" x2="-1" y2="0.5" stroke="#7799bb" stroke-width="0.6" opacity="0.5"/>
+    <line x1="2" y1="1.5" x2="1.5" y2="0" stroke="#7799bb" stroke-width="0.6" opacity="0.5"/>
+    <line x1="4" y1="1.5" x2="4.5" y2="0" stroke="#7799bb" stroke-width="0.6" opacity="0.5"/>
+    <line x1="6" y1="2" x2="7" y2="0.5" stroke="#7799bb" stroke-width="0.6" opacity="0.5"/>
+    <!-- Head -->
+    <circle cx="6.5" cy="3.5" r="1.5" fill="#99bbdd" opacity="0.4"/>
+    <!-- Eyes (simple dots) -->
+    <circle cx="7" cy="3" r="0.4" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>
+    <circle cx="7.5" cy="3.5" r="0.4" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>
+    <!-- Mouth (tiny circle) -->
+    <circle cx="7.8" cy="4" r="0.3" fill="#556677" opacity="0.4"/>'''
+
+    def _draw_mantis_shrimp():
+        return '''    <!-- Tail fan -->
+    <path d="M -2,4 L -5,2 L -4,4 L -5,6 Z" fill="#ff4466" opacity="0.4"/>
+    <!-- Body (segmented, colorful) -->
+    <rect x="-1" y="2.5" width="3" height="3" rx="0.5" fill="#22cc88" opacity="0.6"/>
+    <rect x="2" y="2.5" width="2.5" height="3" rx="0.5" fill="#44ddaa" opacity="0.55"/>
+    <rect x="4.5" y="2" width="2.5" height="3.5" rx="0.5" fill="#22bbcc" opacity="0.5"/>
+    <!-- Carapace -->
+    <ellipse cx="8" cy="3.5" rx="2.5" ry="2.5" fill="#1188aa" opacity="0.6" stroke="#00ddff" stroke-width="0.4"/>
+    <!-- Raptorial appendages (folded) -->
+    <path d="M 6,5.5 L 4,7 L 5,7.5" stroke="#ff6644" stroke-width="0.8" fill="none" opacity="0.7"/>
+    <path d="M 6.5,5.5 L 5,7.5 L 6,8" stroke="#ff6644" stroke-width="0.8" fill="none" opacity="0.7"/>
+    <!-- Eyes (on stalks, independently rotating) -->
+    <line x1="8" y1="1.5" x2="7" y2="-0.5" stroke="#1188aa" stroke-width="0.5"/>
+    <line x1="9" y1="1.5" x2="10" y2="-0.5" stroke="#1188aa" stroke-width="0.5"/>
+    <circle cx="7" cy="-0.5" r="0.8" fill="#ff44ff" opacity="0.8" filter="url(#glow3)"/>
+    <circle cx="10" cy="-0.5" r="0.8" fill="#44ffff" opacity="0.8" filter="url(#glow3)"/>
+    <!-- Antennules -->
+    <line x1="9.5" y1="2" x2="11" y2="1" stroke="#1188aa" stroke-width="0.3" opacity="0.5"/>
+    <line x1="9.5" y1="2.5" x2="11.5" y2="2" stroke="#1188aa" stroke-width="0.3" opacity="0.5"/>'''
+
+    def _draw_jellyfish():
+        return '''    <!-- Bell -->
+    <path d="M -1,3 Q 0,-1 3,-2 Q 6,-1 7,3 Q 3,4.5 -1,3" fill="#aaddff" opacity="0.2" stroke="#88ccff" stroke-width="0.5"/>
+    <path d="M 0,2 Q 1.5,-0.5 3,-1 Q 4.5,-0.5 6,2" fill="#ccddff" opacity="0.15"/>
+    <!-- Oral arms -->
+    <path d="M 1,3 C 0.5,5 1.5,6 1,7.5" stroke="#88bbff" stroke-width="0.4" fill="none" opacity="0.4"/>
+    <path d="M 3,3.5 C 2.5,5.5 3.5,6.5 3,8" stroke="#88bbff" stroke-width="0.4" fill="none" opacity="0.4"/>
+    <path d="M 5,3 C 5.5,5 4.5,6 5,7.5" stroke="#88bbff" stroke-width="0.4" fill="none" opacity="0.4"/>
+    <!-- Trailing tentacles -->
+    <path d="M 0,3.5 C -0.5,5 0,7 -0.5,9" stroke="#6699cc" stroke-width="0.3" fill="none" opacity="0.3" stroke-dasharray="1 1"/>
+    <path d="M 2,4 C 1.5,6 2,8 1.5,9.5" stroke="#6699cc" stroke-width="0.3" fill="none" opacity="0.3" stroke-dasharray="1 1"/>
+    <path d="M 4,4 C 4.5,6 4,8 4.5,9.5" stroke="#6699cc" stroke-width="0.3" fill="none" opacity="0.3" stroke-dasharray="1 1"/>
+    <path d="M 6,3.5 C 6.5,5 6,7 6.5,9" stroke="#6699cc" stroke-width="0.3" fill="none" opacity="0.3" stroke-dasharray="1 1"/>
+    <!-- Bioluminescent glow -->
+    <circle cx="3" cy="1" r="1.5" fill="EYE_COLOR" opacity="0.25" filter="url(#glow5)">
+      <animate attributeName="opacity" values="0.15;0.35;0.15" dur="3s" repeatCount="indefinite"/>
+    </circle>'''
+
+    def _draw_chameleon():
+        return '''    <!-- Tail (spiral) -->
+    <path d="M -1,4 C -3,3 -4,5 -3,6 C -2,7 -1,6 -1.5,5 C -2,4 -3,4.5 -2.5,5.5" fill="none" stroke="#44aa66" stroke-width="0.7" opacity="0.6"/>
+    <!-- Body -->
+    <ellipse cx="3" cy="4" rx="4" ry="2.5" fill="#33aa55" opacity="0.65"/>
+    <!-- Body stripe -->
+    <path d="M -0.5,4 Q 3,2.5 6.5,4" fill="none" stroke="#22dd77" stroke-width="0.5" opacity="0.4"/>
+    <!-- Casque (head crest) -->
+    <path d="M 7,2 L 8.5,0 L 9,2" fill="#33aa55" opacity="0.5"/>
+    <!-- Head -->
+    <circle cx="8" cy="3" r="2.2" fill="#44bb66" opacity="0.7"/>
+    <!-- Eye turret -->
+    <circle cx="8.5" cy="2.5" r="1.3" fill="#2a2a2e" stroke="#44bb66" stroke-width="0.5" opacity="0.8"/>
+    <circle cx="8.5" cy="2.5" r="0.6" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>
+    <!-- Legs -->
+    <path d="M 1,6 L 0,7.5 L 1,7.5" stroke="#33aa55" stroke-width="0.5" fill="none" opacity="0.5"/>
+    <path d="M 5,6 L 5.5,7.5 L 6.5,7.5" stroke="#33aa55" stroke-width="0.5" fill="none" opacity="0.5"/>
+    <!-- Tongue (extended, catching a sorry) -->
+    <path d="M 9.5,3.5 C 10.5,3 11,2 12,2.5" stroke="#ff4466" stroke-width="0.4" fill="none" opacity="0.5"/>
+    <circle cx="12" cy="2.5" r="0.3" fill="#ff4466" opacity="0.5"/>'''
+
+    def _draw_owl():
+        return '''    <!-- Body -->
+    <ellipse cx="3" cy="5" rx="3" ry="3" fill="#8B7355" opacity="0.6"/>
+    <!-- Breast pattern -->
+    <ellipse cx="3" cy="5.5" rx="2" ry="2" fill="#A0895C" opacity="0.4"/>
+    <!-- Wing (folded) -->
+    <path d="M 0.5,3.5 C -1,5 -0.5,7 1,7.5" fill="#7A6348" opacity="0.5"/>
+    <path d="M 5.5,3.5 C 7,5 6.5,7 5,7.5" fill="#7A6348" opacity="0.5"/>
+    <!-- Head -->
+    <circle cx="3" cy="2" r="2.5" fill="#8B7355" opacity="0.7"/>
+    <!-- Facial disc -->
+    <circle cx="3" cy="2.2" r="2" fill="#A0895C" opacity="0.3"/>
+    <!-- Ear tufts -->
+    <path d="M 1.5,0 L 0.8,-1.5 L 2,0.5" fill="#7A6348" opacity="0.6"/>
+    <path d="M 4.5,0 L 5.2,-1.5 L 4,0.5" fill="#7A6348" opacity="0.6"/>
+    <!-- Eyes (huge) -->
+    <circle cx="2" cy="2" r="1" fill="#111" opacity="0.8"/>
+    <circle cx="4" cy="2" r="1" fill="#111" opacity="0.8"/>
+    <circle cx="2" cy="1.8" r="0.5" fill="EYE_COLOR" opacity="0.95" filter="url(#glow5)"/>
+    <circle cx="4" cy="1.8" r="0.5" fill="EYE_COLOR" opacity="0.95" filter="url(#glow5)"/>
+    <!-- Beak -->
+    <path d="M 2.7,3 L 3,3.8 L 3.3,3" fill="#cc9933" opacity="0.7"/>
+    <!-- Feet (perching) -->
+    <path d="M 2,8 L 1,8.5 M 2,8 L 2.5,8.5 M 2,8 L 1.5,8.8" stroke="#cc9933" stroke-width="0.4" fill="none"/>
+    <path d="M 4,8 L 3.5,8.5 M 4,8 L 4.5,8.5 M 4,8 L 4,8.8" stroke="#cc9933" stroke-width="0.4" fill="none"/>'''
+
+    def _draw_octopus():
+        return '''    <!-- Arms (8, curling) -->
+    <path d="M 1,5 C -1,7 -2,8 -3,7.5" stroke="#cc5577" stroke-width="0.6" fill="none" opacity="0.5"/>
+    <path d="M 0,4 C -2,5 -3,6.5 -3.5,5.5" stroke="#cc5577" stroke-width="0.6" fill="none" opacity="0.5"/>
+    <path d="M 0,3 C -2,3 -3.5,4 -3,5" stroke="#cc5577" stroke-width="0.6" fill="none" opacity="0.45"/>
+    <path d="M 1,2.5 C -1,1.5 -2,2 -2.5,3" stroke="#cc5577" stroke-width="0.6" fill="none" opacity="0.45"/>
+    <path d="M 5,5 C 7,7 8,8 9,7.5" stroke="#cc5577" stroke-width="0.6" fill="none" opacity="0.5"/>
+    <path d="M 6,4 C 8,5 9,6.5 9.5,5.5" stroke="#cc5577" stroke-width="0.6" fill="none" opacity="0.5"/>
+    <path d="M 6,3 C 8,3 9.5,4 9,5" stroke="#cc5577" stroke-width="0.6" fill="none" opacity="0.45"/>
+    <path d="M 5,2.5 C 7,1.5 8,2 8.5,3" stroke="#cc5577" stroke-width="0.6" fill="none" opacity="0.45"/>
+    <!-- Mantle -->
+    <ellipse cx="3" cy="3" rx="3" ry="3.5" fill="#dd6688" opacity="0.5"/>
+    <!-- Spots (chromatophores) -->
+    <circle cx="2" cy="2.5" r="0.5" fill="#ee88aa" opacity="0.4"/>
+    <circle cx="4" cy="4" r="0.4" fill="#ee88aa" opacity="0.35"/>
+    <circle cx="1.5" cy="4.5" r="0.3" fill="#ee88aa" opacity="0.3"/>
+    <!-- Eyes -->
+    <ellipse cx="1.5" cy="2.5" rx="0.8" ry="0.5" fill="#111" opacity="0.7"/>
+    <ellipse cx="4.5" cy="2.5" rx="0.8" ry="0.5" fill="#111" opacity="0.7"/>
+    <circle cx="1.5" cy="2.4" r="0.3" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>
+    <circle cx="4.5" cy="2.4" r="0.3" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>
+    <!-- Siphon -->
+    <ellipse cx="3" cy="5.8" rx="0.6" ry="0.3" fill="#bb5566" opacity="0.4"/>'''
+
+    def _draw_pangolin():
+        return '''    <!-- Tail (long, scaled) -->
+    <path d="M -2,4.5 C -4,4 -6,5 -5,6" fill="#cc9944" opacity="0.5" stroke="#aa7733" stroke-width="0.4"/>
+    <!-- Body (scaled armor) -->
+    <ellipse cx="2" cy="4" rx="4" ry="2.5" fill="#cc9944" opacity="0.55"/>
+    <!-- Scale pattern -->
+    <path d="M 0,3 Q 1,2.5 2,3" fill="none" stroke="#aa7733" stroke-width="0.3" opacity="0.4"/>
+    <path d="M 1,3.8 Q 2,3.3 3,3.8" fill="none" stroke="#aa7733" stroke-width="0.3" opacity="0.4"/>
+    <path d="M 2,4.6 Q 3,4.1 4,4.6" fill="none" stroke="#aa7733" stroke-width="0.3" opacity="0.4"/>
+    <path d="M -1,4 Q 0,3.5 1,4" fill="none" stroke="#aa7733" stroke-width="0.3" opacity="0.4"/>
+    <path d="M 0,4.8 Q 1,4.3 2,4.8" fill="none" stroke="#aa7733" stroke-width="0.3" opacity="0.4"/>
+    <path d="M 3,3 Q 4,2.5 5,3" fill="none" stroke="#aa7733" stroke-width="0.3" opacity="0.4"/>
+    <!-- Head -->
+    <ellipse cx="6" cy="3.5" rx="1.8" ry="1.5" fill="#ddaa55" opacity="0.6"/>
+    <!-- Snout -->
+    <ellipse cx="7.5" cy="4" rx="1.2" ry="0.6" fill="#ddaa55" opacity="0.5"/>
+    <!-- Eye -->
+    <circle cx="6.5" cy="3" r="0.4" fill="EYE_COLOR" opacity="0.8" filter="url(#glow3)"/>
+    <!-- Ear -->
+    <circle cx="5.5" cy="2.5" r="0.5" fill="#ddaa55" opacity="0.4"/>
+    <!-- Legs (short, sturdy) -->
+    <line x1="0.5" y1="6" x2="0" y2="7.5" stroke="#cc9944" stroke-width="0.6" opacity="0.5"/>
+    <line x1="4" y1="6" x2="4.5" y2="7.5" stroke="#cc9944" stroke-width="0.6" opacity="0.5"/>'''
+
+    def _draw_firefly():
+        return '''    <!-- Wings (translucent, folded) -->
+    <path d="M 2,2 L -1,0 L 0,3" fill="#aabb88" opacity="0.2" stroke="#88aa66" stroke-width="0.3"/>
+    <path d="M 4,2 L 7,0 L 6,3" fill="#aabb88" opacity="0.2" stroke="#88aa66" stroke-width="0.3"/>
+    <!-- Body -->
+    <ellipse cx="3" cy="3.5" rx="2" ry="1.5" fill="#333322" opacity="0.7"/>
+    <!-- Head -->
+    <circle cx="5" cy="3" r="1.2" fill="#444433" opacity="0.7"/>
+    <!-- Antennae -->
+    <path d="M 5.5,2 C 6,0.5 7,0 7.5,-0.5" fill="none" stroke="#555544" stroke-width="0.3" opacity="0.5"/>
+    <path d="M 5.8,2.2 C 6.5,1 7.5,0.5 8.5,0" fill="none" stroke="#555544" stroke-width="0.3" opacity="0.5"/>
+    <!-- Legs -->
+    <line x1="2" y1="4.5" x2="1" y2="6" stroke="#444433" stroke-width="0.3" opacity="0.4"/>
+    <line x1="3" y1="4.5" x2="3" y2="6.5" stroke="#444433" stroke-width="0.3" opacity="0.4"/>
+    <line x1="4" y1="4.5" x2="5" y2="6" stroke="#444433" stroke-width="0.3" opacity="0.4"/>
+    <!-- Abdomen (glowing!) -->
+    <ellipse cx="1" cy="4" rx="1.5" ry="1" fill="#aaff44" opacity="0.7" filter="url(#glow5)">
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="1" cy="4" rx="2.5" ry="1.8" fill="#aaff44" opacity="0.15" filter="url(#glow8)">
+      <animate attributeName="opacity" values="0.05;0.25;0.05" dur="2s" repeatCount="indefinite"/>
+    </ellipse>
+    <!-- Eye -->
+    <circle cx="5.5" cy="2.8" r="0.4" fill="EYE_COLOR" opacity="0.8" filter="url(#glow3)"/>'''
+
+    def _draw_fox():
+        return '''    <!-- Tail (bushy) -->
+    <path d="M -2,4 C -4,2 -6,3 -5.5,4.5 C -5,6 -3,5.5 -2,5" fill="#dd7733" opacity="0.6"/>
+    <path d="M -5.5,4.5 C -5,5 -4.5,5.5 -4,5" fill="#ffcc88" opacity="0.3"/>
+    <!-- Body -->
+    <ellipse cx="2" cy="4.5" rx="4" ry="2" fill="#dd7733" opacity="0.6"/>
+    <!-- Chest -->
+    <ellipse cx="4" cy="5" rx="1.5" ry="1.2" fill="#ffcc88" opacity="0.35"/>
+    <!-- Head -->
+    <circle cx="6.5" cy="3" r="2.2" fill="#dd7733" opacity="0.7"/>
+    <!-- Muzzle -->
+    <ellipse cx="8" cy="3.8" rx="1.2" ry="0.8" fill="#ffcc88" opacity="0.5"/>
+    <!-- Ears (triangular) -->
+    <path d="M 5.5,1.5 L 4.5,-0.5 L 6,0.8" fill="#dd7733" opacity="0.7"/>
+    <path d="M 5.5,1.5 L 5,-0.2 L 5.8,0.8" fill="#ffcc88" opacity="0.3"/>
+    <path d="M 7.5,1.5 L 8.5,-0.5 L 7,0.8" fill="#dd7733" opacity="0.7"/>
+    <path d="M 7.5,1.5 L 8,-0.2 L 7.2,0.8" fill="#ffcc88" opacity="0.3"/>
+    <!-- Eyes -->
+    <ellipse cx="5.8" cy="2.8" rx="0.5" ry="0.4" fill="#111" opacity="0.7"/>
+    <ellipse cx="7.2" cy="2.8" rx="0.5" ry="0.4" fill="#111" opacity="0.7"/>
+    <circle cx="5.8" cy="2.7" r="0.25" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>
+    <circle cx="7.2" cy="2.7" r="0.25" fill="EYE_COLOR" opacity="0.9" filter="url(#glow3)"/>
+    <!-- Nose -->
+    <circle cx="8.2" cy="3.5" r="0.35" fill="#222" opacity="0.7"/>
+    <!-- Legs -->
+    <line x1="0.5" y1="6" x2="0" y2="7.5" stroke="#dd7733" stroke-width="0.5" opacity="0.5"/>
+    <line x1="4" y1="6" x2="4.5" y2="7.5" stroke="#dd7733" stroke-width="0.5" opacity="0.5"/>'''
+
+    # ── Buddy registry ──────────────────────────────────────────────
+    BUDDIES = [
+        ('copperslug', _draw_copperslug, '#cc8844'),
+        ('mothling', _draw_mothling, '#aa88cc'),
+        ('axolotl', _draw_axolotl, '#ff99bb'),
+        ('tardigrade', _draw_tardigrade, '#88aacc'),
+        ('mantis_shrimp', _draw_mantis_shrimp, '#00ddff'),
+        ('jellyfish', _draw_jellyfish, '#88ccff'),
+        ('chameleon', _draw_chameleon, '#44bb66'),
+        ('owl', _draw_owl, '#8B7355'),
+        ('octopus', _draw_octopus, '#dd6688'),
+        ('pangolin', _draw_pangolin, '#cc9944'),
+        ('firefly', _draw_firefly, '#aaff44'),
+        ('fox', _draw_fox, '#dd7733'),
+    ]
+
+    name, draw_fn, buddy_color = random.choice(BUDDIES)
+    svg_art = draw_fn().replace('EYE_COLOR', primary_bright)
+    quote = _buddy_quotes(name, info)
+
+    return svg_art, name, quote, buddy_color
 
 
 def generate_popup_text(info: dict) -> list:
@@ -754,35 +1238,31 @@ def generate_svg(info: dict) -> str:
     sn = info['session_num']
     proved = info['proved_count']
 
-    # ---- Color derivation ----
-    hue_pool = [30, 40, 50, 60, 160, 170, 180, 190, 200, 210, 270, 280, 290, 320, 330, 340]
-    base_hue = hue_pool[sn % len(hue_pool)]
-    accent_hue = (base_hue + 160) % 360
-    warm_hue = (base_hue + 30) % 360
+    # ---- Color derivation (non-deterministic) ----
+    base_hue = random.randint(0, 359)
+    accent_hue = (base_hue + random.randint(120, 200)) % 360
+    warm_hue = (base_hue + random.randint(20, 50)) % 360
 
-    primary = hsl_to_rgb(base_hue, 0.85, 0.62)
-    primary_bright = hsl_to_rgb(base_hue, 0.95, 0.75)
-    primary_dim = hsl_to_rgb(base_hue, 0.6, 0.45)
-    accent = hsl_to_rgb(accent_hue, 0.75, 0.60)
-    warm = hsl_to_rgb(warm_hue, 0.8, 0.65)
+    primary = hsl_to_rgb(base_hue, random.uniform(0.75, 0.95), random.uniform(0.55, 0.68))
+    primary_bright = hsl_to_rgb(base_hue, random.uniform(0.85, 0.98), random.uniform(0.70, 0.80))
+    primary_dim = hsl_to_rgb(base_hue, random.uniform(0.45, 0.65), random.uniform(0.38, 0.50))
+    accent = hsl_to_rgb(accent_hue, random.uniform(0.65, 0.85), random.uniform(0.55, 0.65))
+    warm = hsl_to_rgb(warm_hue, random.uniform(0.70, 0.90), random.uniform(0.58, 0.70))
 
     # Warning color for contagion
     warning = '#cc4422'
 
-    # Theme-specific accent overrides
+    # Theme-specific accent tints (still randomized within range)
     if 'pregeometry' in info['themes']:
-        accent = '#00ffcc'
+        accent = hsl_to_rgb(random.randint(155, 175), 0.9, random.uniform(0.55, 0.65))
     elif 'quantum' in info['themes']:
-        accent = '#ff6eb4'
+        accent = hsl_to_rgb(random.randint(320, 340), 0.85, random.uniform(0.58, 0.68))
     elif 'computation' in info['themes']:
-        accent = '#44ff88'
+        accent = hsl_to_rgb(random.randint(130, 150), 0.8, random.uniform(0.55, 0.65))
 
-    # Deterministic RNG from session number
-    rng = hashlib.md5(f"physproof-{sn}".encode()).digest()
-
-    def rng_float(idx, lo=0.0, hi=1.0):
-        """Deterministic float in [lo, hi] from index."""
-        return lo + (rng[idx % 16] / 255.0) * (hi - lo)
+    def rng_float(idx=0, lo=0.0, hi=1.0):
+        """Non-deterministic float in [lo, hi]. idx param kept for call-site compat."""
+        return random.uniform(lo, hi)
 
     # Feature flags
     has_proofs = proved > 0
@@ -992,11 +1472,9 @@ def generate_svg(info: dict) -> str:
         ("The whole scientific process resembles biological evolution. A problem is like an ecological niche, and a theory is like a gene being tested for viability in that niche.",
          "D. Deutsch", "https://www.goodreads.com/work/quotes/171066-the-fabric-of-reality"),
     ]
-    # RNG for fossils (used later)
-    mt_rng = hashlib.md5(f"horizon-{sn}".encode()).digest()
-
-    def mt_float(idx, lo=0.0, hi=1.0):
-        return lo + (mt_rng[idx % 16] / 255.0) * (hi - lo)
+    def mt_float(idx=0, lo=0.0, hi=1.0):
+        """Non-deterministic float. idx kept for call-site compat."""
+        return random.uniform(lo, hi)
 
     # (horizon quote removed — landscape format has no room)
 
@@ -1191,10 +1669,9 @@ def generate_svg(info: dict) -> str:
     # ---- Dependency Fracture Lines (radiating from center) ----
     if has_unblocks:
         n_fractures = min(info['unblocks_count'] * 2, 10)
-        frac_rng = hashlib.md5(f"fracture-{sn}".encode()).digest()
 
-        def frac_float(idx, lo=0.0, hi=1.0):
-            return lo + (frac_rng[idx % 16] / 255.0) * (hi - lo)
+        def frac_float(idx=0, lo=0.0, hi=1.0):
+            return random.uniform(lo, hi)
 
         parts.append(f'\n  <!-- Dependency Fracture Lines: {info["unblocks_count"]} sorrys unblocked -->')
         for i in range(n_fractures):
@@ -1222,10 +1699,8 @@ def generate_svg(info: dict) -> str:
         n_tendrils = max(1, min(len(info['contagion_chains']), 5))
         if n_tendrils == 0:
             n_tendrils = min(info['contagion_depth'] // 10, 4) or 1
-        tend_rng = hashlib.md5(f"tendril-{sn}".encode()).digest()
-
-        def tend_float(idx, lo=0.0, hi=1.0):
-            return lo + (tend_rng[idx % 16] / 255.0) * (hi - lo)
+        def tend_float(idx=0, lo=0.0, hi=1.0):
+            return random.uniform(lo, hi)
 
         parts.append(f'\n  <!-- Contagion Tendrils: {info["contagion_depth"]} poisoned -->')
         for i in range(n_tendrils):
@@ -1527,26 +2002,27 @@ def generate_svg(info: dict) -> str:
 
     # ---- Moment of Surprise glyph (bottom right, larger + brighter) ----
     if has_strange:
-        strange_hash = hashlib.md5(info['strange_text'].encode()).digest()
         glyph_cx = (rain_x_min + rain_x_max) // 2  # centered under token stream
         glyph_cy = wave_y - 30
-        # Petal count driven by proved count (more proofs = more complex glyph)
-        n_petals = 5 + min(proved, 8)
-        # Size driven by lines added
-        glyph_r_base = 4 + min(info['lines_added'] // 600, 2)
-        glyph_r_var = 5 + min(proved, 4)
+        # Petal count driven by proved count + randomness
+        n_petals = random.randint(4, 7) + min(proved, 8)
+        # Size driven by lines added + randomness
+        glyph_r_base = random.uniform(3, 6) + min(info['lines_added'] // 600, 2)
+        glyph_r_var = random.uniform(4, 7) + min(proved, 4)
 
-        parts.append(f'\n  <!-- Moment of Surprise (petals={n_petals}, r={glyph_r_base}+{glyph_r_var}) -->')
+        parts.append(f'\n  <!-- Moment of Surprise (petals={n_petals}, r={glyph_r_base:.0f}+{glyph_r_var:.0f}) -->')
         parts.append(f'  <text x="{glyph_cx}" y="{glyph_cy - glyph_r_var - 5}" text-anchor="middle"'
                      f' font-family="monospace" font-size="14" fill="{accent}" opacity="0.6" font-weight="600">INSIGHT</text>')
 
-        # Generate polar rose glyph — symmetric, unique per session
+        # Generate polar rose glyph — symmetric, unique per invocation
+        glyph_a_rand = random.uniform(0, 5)
+        glyph_b_rand = random.uniform(0.4, 1.0)
         glyph_points = []
         steps = n_petals * 16
         for j in range(steps + 1):
             theta = j * 2 * math.pi / steps
-            a = glyph_r_base + (strange_hash[1] / 255.0) * 5
-            b = glyph_r_var * (strange_hash[2] / 255.0 * 0.6 + 0.4)
+            a = glyph_r_base + glyph_a_rand
+            b = glyph_r_var * glyph_b_rand
             r = a + b * math.cos(n_petals * theta)
             gx = glyph_cx + r * math.cos(theta)
             gy = glyph_cy + r * math.sin(theta)
@@ -1588,58 +2064,34 @@ def generate_svg(info: dict) -> str:
     # Bottom: quote only (equation removed)
     # (quotes removed — landscape format has no room)
 
-    # ---- Copperslug (Claude Code buddy snail) ----
-    # Bottom-left corner, compact and fully within canvas
-    # Local coords: shell(1,2), body(3,4.5), eyes(9,1), label(1,8.5), slime(-5,5.5)
-    # At scale S, translate(tx,ty): canvas = (tx + local*S, ty + local*S)
-    # Constraints: all elements within SAFE..canvas-SAFE
-    slug_scale = 16
-    # Canvas positions at scale 16:
-    #   slime start: tx + (-5)*16 = tx - 80 → tx >= SAFE + 80 = 95
-    #   label bottom: ty + 8.5*16 = ty + 136 → ty <= 300 - SAFE - 136 = 149
-    #   eyes right: tx + 9.5*16 = tx + 152
-    slug_x = 95
-    slug_y = canvas_h - 155  # = 145, label at 145+136=281 (within 285)
-    quote = copperslug_quote(info)
-    # Bubble: positioned to the right of the snail eyes
-    # Eyes at canvas: (95 + 9*16, 145 + 1*16) = (239, 161)
-    bubble_w = min(max(len(quote) * 6.5 + 16, 120), 350)
+    # ---- Claude Code Buddy (random creature) ----
+    # Pick a random buddy from the pool of 12 creatures
+    buddy_svg, buddy_name, buddy_quote, buddy_color = draw_buddy(info, primary_bright, accent, primary_dim)
+    buddy_scale = 16
+    buddy_x = random.randint(80, 110)
+    buddy_y = canvas_h - random.randint(145, 165)
+    bubble_w = min(max(len(buddy_quote) * 6.5 + 16, 120), 380)
     bubble_h = 22
-    bubble_x = 155  # right of eyes in local group coords
+    bubble_x = 155
     bubble_y = -10
-    # Shell copper tone, body dim blue, trail shimmers
+    buddy_crawl_dur = random.uniform(5, 12)
     parts.append(f'''
-  <!-- Copperslug -->
-  <g transform="translate({slug_x}, {slug_y})">
-  <g transform="scale({slug_scale})" style="animation: slugCrawl 8s ease-in-out infinite">
-    <!-- Slime trail -->
-    <line x1="-4" y1="5.5" x2="-1" y2="5.5" stroke="#cc8844" stroke-width="0.8" opacity="0.4"
-          stroke-dasharray="2 2" style="animation: slugTrail 3s linear infinite"/>
-    <!-- Body -->
-    <ellipse cx="3" cy="4.5" rx="5" ry="2.2" fill="#3d5577" opacity="0.85"/>
-    <!-- Shell (spiral) -->
-    <circle cx="1" cy="2" r="3.8" fill="#1a1a2e" stroke="#cc8844" stroke-width="1.2" opacity="0.9"
-            style="animation: slugGlow 4s ease-in-out infinite"/>
-    <path d="M 1,2 C 2.5,0.5 3.5,1.5 2.5,2.5 C 1.5,3.5 0,3 0.5,2 C 1,1 2,1.5 1.5,2.2"
-          fill="none" stroke="#cc8844" stroke-width="0.8" opacity="0.7"/>
-    <!-- Eye stalks -->
-    <line x1="6" y1="3.5" x2="8.5" y2="1" stroke="#4d6688" stroke-width="0.6" opacity="0.8"/>
-    <line x1="6.5" y1="3" x2="9.5" y2="1.5" stroke="#4d6688" stroke-width="0.6" opacity="0.8"/>
-    <!-- Eyes (glowing dots) -->
-    <circle cx="8.5" cy="1" r="0.7" fill="{primary_bright}" opacity="0.95" filter="url(#glow5)"/>
-    <circle cx="9.5" cy="1.5" r="0.7" fill="{primary_bright}" opacity="0.95" filter="url(#glow5)"/>
+  <!-- Claude Code Buddy: {buddy_name} -->
+  <g transform="translate({buddy_x}, {buddy_y})">
+  <g transform="scale({buddy_scale})" style="animation: slugCrawl {buddy_crawl_dur:.1f}s ease-in-out infinite">
+{buddy_svg}
     <!-- Label -->
-    <text x="1" y="8.5" text-anchor="middle" font-family="monospace" font-size="1.8"
-          fill="#cc8844" opacity="0.6">copperslug</text>
+    <text x="3" y="8.5" text-anchor="middle" font-family="monospace" font-size="1.8"
+          fill="{buddy_color}" opacity="0.6">{buddy_name}</text>
   </g>
-  <!-- Speech bubble (outside scale group so text stays crisp) -->
+  <!-- Speech bubble -->
   <g opacity="0.75">
     <rect x="{bubble_x}" y="{bubble_y}" width="{bubble_w:.0f}" height="{bubble_h}" rx="6"
-          fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
+          fill="#0e1028" stroke="{buddy_color}" stroke-width="0.8"/>
     <polygon points="{bubble_x + 10},{bubble_y + bubble_h} {bubble_x + 5},{bubble_y + bubble_h + 8} {bubble_x + 18},{bubble_y + bubble_h}"
-             fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
+             fill="#0e1028" stroke="{buddy_color}" stroke-width="0.8"/>
     <text x="{bubble_x + bubble_w / 2:.0f}" y="{bubble_y + bubble_h - 7}" text-anchor="middle"
-          font-family="monospace" font-size="11" fill="#cc8844" font-style="italic" opacity="0.85">{quote}</text>
+          font-family="monospace" font-size="11" fill="{buddy_color}" font-style="italic" opacity="0.85">{buddy_quote}</text>
   </g>
   </g>''')
 

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-15T19:29:19.908782",
-  "total_scored": 35,
+  "generated": "2026-04-15T21:50:05.993992",
+  "total_scored": 34,
   "frontier_count": 8,
   "targets": [
     {
@@ -404,26 +404,6 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "stepApprox_convergence",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 523,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 1,
-      "components": {
-        "base": -14,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 40,
-        "triage_adjustment": -25,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.96,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
       "name": "finite_lattice_gap_decidable",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "line": 682,
@@ -646,7 +626,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3059,
+      "line": 3067,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -30,

@@ -458,6 +458,76 @@ if os.path.isfile('.paradigm-data.json'):
     with open('.paradigm-data.json') as f:
         paradigm_data = json.load(f)
 
+# ── Intelligence data: 7 analysis stores for decision-support in the inspect panel ──
+intelligence = {}
+
+# Priority ranking — composite score + component breakdown per sorry
+if os.path.isfile('.priority-ranking.json'):
+    with open('.priority-ranking.json') as f:
+        pr = json.load(f)
+    intelligence['priority'] = {t['name']: t for t in pr.get('targets', [])}
+    intelligence['priority_meta'] = {
+        'total_scored': pr.get('total_scored', 0),
+        'frontier_count': pr.get('frontier_count', 0),
+        'generated': pr.get('generated', ''),
+    }
+
+# Triage report — verdict + findings per sorry
+if os.path.isfile('.triage-report.json'):
+    with open('.triage-report.json') as f:
+        tr = json.load(f)
+    intelligence['triage'] = {r['name']: r for r in tr.get('results', [])}
+    intelligence['triage_verdicts'] = tr.get('verdicts', {})
+
+# Sketch DB — proof progress per sorry
+if os.path.isfile('.sketch-db.json'):
+    with open('.sketch-db.json') as f:
+        sk = json.load(f)
+    intelligence['sketches'] = {s['target']: s for s in sk.get('sketches', [])}
+    intelligence['sketch_stats'] = {
+        'total': sk.get('total_sketches', 0),
+        'near_complete': sk.get('near_complete', 0),
+        'avg_progress': sk.get('avg_progress', 0),
+    }
+
+# Strategy index — effectiveness + per-module recommendations (trim journal_insights + raw strategies)
+if os.path.isfile('.strategy-index.json'):
+    with open('.strategy-index.json') as f:
+        si = json.load(f)
+    intelligence['strategies'] = {
+        'effectiveness': si.get('effectiveness', []),
+        'by_module': si.get('by_module', {}),
+        'curated_patterns': si.get('curated_patterns', []),
+        'stats': si.get('stats', {}),
+    }
+
+# Axiom stratification — trust levels per node
+if os.path.isfile('.axiom-stratification.json'):
+    with open('.axiom-stratification.json') as f:
+        ax = json.load(f)
+    intelligence['trust'] = {s['node_id']: s for s in ax.get('trust_scores', [])}
+    intelligence['axioms'] = ax.get('axioms', [])
+    intelligence['trust_stats'] = ax.get('stats', {})
+
+# Conditional form report — tautological/conditional theorems
+if os.path.isfile('.conditional-form-report.json'):
+    with open('.conditional-form-report.json') as f:
+        cf = json.load(f)
+    cond_items = cf.get('conditional_form', []) + cf.get('tautological', [])
+    intelligence['conditional'] = {r['name']: r for r in cond_items}
+    intelligence['conditional_stats'] = cf.get('stats', {})
+    intelligence['done_adjustment'] = cf.get('done_count_adjustment', 0)
+
+# Retrospective — prediction accuracy + session scores
+if os.path.isfile('.retrospective.json'):
+    with open('.retrospective.json') as f:
+        retro = json.load(f)
+    intelligence['retrospective'] = {
+        'sessions': retro.get('sessions', [])[-30:],
+        'target_accuracy': retro.get('target_accuracy', []),
+        'difficulty_accuracy': retro.get('difficulty_accuracy', []),
+    }
+
 # Build lean file index: basename → full PhysProof/ path for ALL .lean files
 lean_file_index = {}
 for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
@@ -487,6 +557,7 @@ payload = {
     'mathlib_imports': mathlib_imports,
     'paradigm_data': paradigm_data,
     'lean_file_index': lean_file_index,
+    'intelligence': intelligence if intelligence else None,
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)

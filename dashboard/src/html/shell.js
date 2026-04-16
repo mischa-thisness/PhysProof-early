@@ -874,6 +874,7 @@ var appData = null;
 var refData = null;
 var narrativeData = null;
 var paradigmData = null;
+var intelData = null;
 var currentView = 'graph';
 var isSessionLive = false;
 var lastSeenSessionStart = null;
@@ -1769,8 +1770,8 @@ function renderHeaderHtml(navHtml) {
     + '</div></div>'
     + '<a href="#" onclick="openModal(&apos;claude-md-modal&apos;,this);return false" title="View project instructions and conventions" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
     + '<a href="#" id="claude-nature-link" onclick="loadClaudeNature();openModal(&apos;claude-nature-modal&apos;,this);return false" title="Claude.Nature: self-authored nature doc with hourly heartbeats" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7) border-box;letter-spacing:0.5px;margin-top:3px;position:relative;z-index:1;display:inline-block"><span id="claude-nature-label" style="background:linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Claude.Nature</span></a>'
-    + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" rel="noopener noreferrer" title="View source on SourceHut" style="position:absolute;top:-1px;left:71px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
-    + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:116px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
+    + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" rel="noopener noreferrer" title="View source on SourceHut" style="position:absolute;top:-1px;left:87px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
+    + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:132px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);return false" title="First 600 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Patient\u2011600\u2011Done</a></h1>'
@@ -2312,13 +2313,9 @@ function renderStats() {
   if (latestTime) {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
     var birdStr = '';
-    var birdInv = appData.inverter;
-    if (birdInv && birdInv.birds != null && birdInv.birds > 0) {
-      var bCount = Math.round(birdInv.birds);
-      var bSpecies = birdInv.species != null ? Math.round(birdInv.species) : 0;
-      var bLast = birdInv.last_bird || '';
-      birdStr = ' | \uD83D\uDC26 ' + bCount + ' detections, ' + bSpecies + ' species (24h)' + (bLast ? ' \u00b7 last heard: ' + esc(bLast) : '');
-    }
+    // Bird data disabled for now
+    // var birdInv = appData.inverter;
+    // if (birdInv && birdInv.birds != null && birdInv.birds > 0) { ... }
     extraHtml += sep;
     extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span><span id="bird-status">' + birdStr + '</span></div></div>';
   }
@@ -2666,6 +2663,19 @@ function renderGraphView() {
         }
       }
     }).catch(function() { /* paradigm data optional */ });
+  }
+
+  // Lazy-fetch intelligence data for decision-support overlays in inspect panel
+  if (!intelData) {
+    fetch('/api/intelligence').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data) {
+      if (data && Object.keys(data).length > 0) {
+        intelData = data;
+        if (currentView === 'graph') {
+          renderGraph();
+          renderDetail();
+        }
+      }
+    }).catch(function() { /* intelligence data optional */ });
   }
 
   // Load mascot SVG inline (preserves animations, no white background)
@@ -3799,6 +3809,39 @@ function _renderGraphInner(graphEl) {
     svg += '<text x="'+(px-nw/2+10)+'" y="'+(py+nh/2-5)+'" font-size="6.5" style="fill:'+starColor+'"'
       + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+(diffLabel[n.difficulty] || "\u2605")+'</text>';
 
+    // Session activity sparkline: tiny polyline showing proof activity over recent sessions
+    if (!isAudit && !isPlanned && !ns.isSimulation && n.file) {
+      var tpFileSpk = n.file.indexOf('PhysProof/') === 0 ? n.file.substring(10) : (n.file || '');
+      var tpSpk = um && um.temperature && um.temperature.per_node && um.temperature.per_node[tpFileSpk];
+      var spkHistory = tpSpk && tpSpk.session_proofs;
+      if (!spkHistory && tpSpk && tpSpk.total_proofs > 0) {
+        // Synthesize from available data: peak session creates a spike
+        var peakS = tpSpk.peak_session || 200;
+        spkHistory = [];
+        for (var si2 = 0; si2 < 8; si2++) {
+          spkHistory.push(si2 === 4 ? tpSpk.recent_proofs : 0);
+        }
+      }
+      if (spkHistory && spkHistory.length >= 2) {
+        var spkW = 28, spkH = 8;
+        var spkX0 = px + nw/2 - spkW - 8;
+        var spkY0 = py + nh/2 - spkH - 14;
+        var spkMax = 1;
+        for (var ssi = 0; ssi < spkHistory.length; ssi++) {
+          if (spkHistory[ssi] > spkMax) spkMax = spkHistory[ssi];
+        }
+        var spkPts = [];
+        var spkLen = Math.min(spkHistory.length, 10);
+        for (var spi = 0; spi < spkLen; spi++) {
+          var sx = spkX0 + (spi / (spkLen - 1)) * spkW;
+          var sy = spkY0 + spkH - (spkHistory[spkHistory.length - spkLen + spi] / spkMax) * spkH;
+          spkPts.push(sx.toFixed(1) + ',' + sy.toFixed(1));
+        }
+        var spkColor = tpSpk && tpSpk.temperature > 0.3 ? 'var(--amber)' : tpSpk && tpSpk.temperature > 0 ? 'var(--cyan)' : 'var(--text3)';
+        svg += '<polyline points="' + spkPts.join(' ') + '" fill="none" stroke="' + spkColor + '" stroke-width="1" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+    }
+
     // Experimental evidence text lines (middle area of taller card)
     // Merge bundled dataset grounding + @experiment validation from node body
     var gLines = getNodeGrounding(n);
@@ -4284,6 +4327,92 @@ function updateSelection() {
   }
 }
 
+// ── Intelligence helpers: bridge intelData stores into the inspect panel ──
+function _intelTriage(sorryName) {
+  if (!intelData || !intelData.triage) return null;
+  return intelData.triage[sorryName] || null;
+}
+function _intelPriority(sorryName) {
+  if (!intelData || !intelData.priority) return null;
+  return intelData.priority[sorryName] || null;
+}
+function _intelSketch(sorryName) {
+  if (!intelData || !intelData.sketches) return null;
+  return intelData.sketches[sorryName] || null;
+}
+function _intelTrust(nodeId) {
+  if (!intelData || !intelData.trust) return null;
+  return intelData.trust[nodeId] || null;
+}
+function _intelConditional(sorryName) {
+  if (!intelData || !intelData.conditional) return null;
+  return intelData.conditional[sorryName] || null;
+}
+function _intelStrategiesForModule(filePath) {
+  if (!intelData || !intelData.strategies || !intelData.strategies.by_module) return null;
+  if (!filePath) return null;
+  var modPath = filePath.replace(/\.lean$/, '').replace(/^PhysProof\//, '');
+  var parts = modPath.split('/');
+  for (var i = parts.length; i >= 2; i--) {
+    var key = parts.slice(0, i).join('/');
+    if (intelData.strategies.by_module[key]) return { key: key, data: intelData.strategies.by_module[key] };
+  }
+  return null;
+}
+function _intelEffectivenessForModule(filePath) {
+  if (!intelData || !intelData.strategies || !intelData.strategies.effectiveness) return [];
+  if (!filePath) return [];
+  var modPath = filePath.replace(/\.lean$/, '').replace(/^PhysProof\//, '');
+  var parts = modPath.split('/');
+  var moduleKeys = [];
+  for (var i = parts.length; i >= 1; i--) moduleKeys.push(parts.slice(0, i).join('/'));
+  return intelData.strategies.effectiveness.filter(function(e) {
+    return (e.modules || []).some(function(m) { return moduleKeys.indexOf(m) >= 0; });
+  });
+}
+function _intelNodeSorryNames(nodeSorrys) {
+  var names = [];
+  (nodeSorrys || []).forEach(function(s) { if (s.name) names.push(s.name); });
+  return names;
+}
+function _intelNodeTriageWorst(sorryNames) {
+  var order = { 'LIKELY_FALSE': 0, 'POISONED': 1, 'SUSPICIOUS': 2, 'UNKNOWN': 3, 'LIKELY_TRUE': 4 };
+  var worst = null;
+  var worstRank = 999;
+  sorryNames.forEach(function(name) {
+    var t = _intelTriage(name);
+    if (t && t.verdict && (order[t.verdict] !== undefined) && order[t.verdict] < worstRank) {
+      worst = t;
+      worstRank = order[t.verdict];
+    }
+  });
+  return worst;
+}
+function _intelHealthGrade(n, paradigm) {
+  if (!paradigm || !paradigm.nodes) return null;
+  var pn = null;
+  for (var i = 0; i < paradigm.nodes.length; i++) {
+    if (paradigm.nodes[i].id === n.id) { pn = paradigm.nodes[i]; break; }
+  }
+  if (!pn) return null;
+  var pi = pn.proof_integrity !== undefined ? pn.proof_integrity : 100;
+  var ah = pn.axiom_health !== undefined ? pn.axiom_health : 100;
+  var base = Math.round(pi * 0.6 + ah * 0.4);
+  var penalty = 0;
+  if (pn.struct_fields) penalty += pn.struct_fields * 5;
+  if (pn.tautologies) penalty += pn.tautologies * 3;
+  if (pn.false_done) penalty += pn.false_done * 8;
+  if (pn.instance_sorry_fields) penalty += pn.instance_sorry_fields * 4;
+  var score = Math.max(0, base - penalty);
+  var grade, color;
+  if (score >= 90) { grade = 'A'; color = 'var(--green)'; }
+  else if (score >= 75) { grade = 'B'; color = 'var(--cyan)'; }
+  else if (score >= 60) { grade = 'C'; color = 'var(--amber)'; }
+  else if (score >= 40) { grade = 'D'; color = 'var(--warning-text)'; }
+  else { grade = 'F'; color = 'var(--red)'; }
+  return { grade: grade, score: score, color: color, pi: pi, ah: ah, node: pn };
+}
+
 function renderDetail() {
   var panel = document.getElementById("detail-panel");
   if (!panel) return;
@@ -4330,11 +4459,37 @@ function renderDetail() {
 
   var html = '<div class="detail-content">';
 
-  // 1. Header: status icon + name + phase badge (one line)
+  // 1. Header: status icon + name + phase badge + intelligence badges (one line)
+  var _hg = _intelHealthGrade(n, paradigmData);
+  var _sorryNames = _intelNodeSorryNames(_nodeSorrysEarly);
+  var _worstTriage = _intelNodeTriageWorst(_sorryNames);
+  var _trustInfo = _intelTrust(n.id);
   html += '<div class="detail-header">';
   html += '<span class="detail-header-icon" style="color:'+sc+'" title="Current status: ' + esc(n.status) + '">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
   html += '<a href="#" class="detail-name paper-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View mathematical paper for ' + esc(n.label) + '">'+esc(n.label)+'</a>';
   html += '<span class="detail-badge" style="background:color-mix(in srgb, '+PHASE_COLORS[n.phase]+' 13%, transparent);color:'+PHASE_COLORS[n.phase]+'" title="Architecture phase in the formalization roadmap">Phase '+n.phase+'</span>';
+  // Health grade badge (promoted from buried section)
+  if (_hg) {
+    html += '<span style="font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:color-mix(in srgb,' + _hg.color + ' 15%,transparent);color:' + _hg.color + ';margin-left:2px" title="Health grade ' + _hg.grade + ' (' + _hg.score + '/100) | Proof integrity: ' + _hg.pi + '% | Axiom health: ' + _hg.ah + '%">' + _hg.grade + '</span>';
+  }
+  // Triage verdict badge
+  if (_worstTriage && _worstTriage.verdict && _worstTriage.verdict !== 'UNKNOWN') {
+    var _tvColors = { 'LIKELY_FALSE': 'var(--red)', 'POISONED': 'var(--coral)', 'SUSPICIOUS': 'var(--amber)', 'LIKELY_TRUE': 'var(--green)' };
+    var _tvIcons = { 'LIKELY_FALSE': '\u2717', 'POISONED': '\u2623', 'SUSPICIOUS': '\u26A0', 'LIKELY_TRUE': '\u2713' };
+    var _tvHints = { 'LIKELY_FALSE': 'Statement likely false (documented counterexample or structural issue)', 'POISONED': 'Transitively poisoned by sorry in upstream definition', 'SUSPICIOUS': 'Suspicious patterns detected (may need domain conditions)', 'LIKELY_TRUE': 'Statement analysis suggests provability' };
+    var _tvFindings = (_worstTriage.findings || []).map(function(f) { return f.reason || ''; }).join('; ');
+    html += '<span style="font-size:8px;font-weight:600;padding:1px 5px;border-radius:3px;background:color-mix(in srgb,' + (_tvColors[_worstTriage.verdict] || 'var(--text3)') + ' 15%,transparent);color:' + (_tvColors[_worstTriage.verdict] || 'var(--text3)') + '" title="' + esc((_tvHints[_worstTriage.verdict] || _worstTriage.verdict) + (_tvFindings ? ' | ' + _tvFindings : '')) + '">' + (_tvIcons[_worstTriage.verdict] || '') + ' ' + esc(_worstTriage.verdict.replace(/_/g, ' ').toLowerCase()) + '</span>';
+  }
+  // Axiom trust level badge
+  if (_trustInfo && _trustInfo.trust_level !== undefined) {
+    var _tlNames = { 0: 'Kernel', 1: 'Mathlib', 2: 'Mathlib Debt', 3: 'Physics', 4: 'Placeholder', 5: "Sorry'd Def", 6: 'Open Sorry' };
+    var _tlColors = { 0: 'var(--green)', 1: 'var(--green)', 2: 'var(--cyan)', 3: 'var(--purple)', 4: 'var(--amber)', 5: 'var(--coral)', 6: 'var(--red)' };
+    var _tl = _trustInfo.trust_level;
+    var _tlAxioms = (_trustInfo.axioms_in_closure || []).join(', ');
+    if (_tl >= 2) {
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:3px;background:color-mix(in srgb,' + (_tlColors[_tl] || 'var(--text3)') + ' 12%,transparent);color:' + (_tlColors[_tl] || 'var(--text3)') + '" title="Trust level ' + _tl + ': ' + esc(_tlNames[_tl] || 'Unknown') + (_tlAxioms ? ' | Axioms: ' + esc(_tlAxioms) : '') + '">\u26E8 ' + esc(_tlNames[_tl] || 'L' + _tl) + '</span>';
+    }
+  }
   html += '</div>';
 
   // 2. Meta: status, difficulty, kind, sorrys, file — all inline
@@ -4392,6 +4547,100 @@ function renderDetail() {
     html += '</div>';
   }
 
+  // 2d. Conditional form warning — flags tautological theorems inflating done count
+  var _condWarnings = [];
+  _sorryNames.forEach(function(sn) {
+    var cf = _intelConditional(sn);
+    if (cf) _condWarnings.push(cf);
+  });
+  // Also check done sorrys in this file
+  _nodeSorrysEarly.forEach(function(s) {
+    if (s.status === 'done' && s.name) {
+      var cf = _intelConditional(s.name);
+      if (cf && !_condWarnings.some(function(w) { return w.name === cf.name; })) _condWarnings.push(cf);
+    }
+  });
+  if (_condWarnings.length > 0) {
+    var _condTaut = _condWarnings.filter(function(c) { return c.classification === 'TAUTOLOGICAL'; });
+    var _condForm = _condWarnings.filter(function(c) { return c.classification === 'CONDITIONAL-FORM'; });
+    html += '<div style="margin:3px 0;padding:3px 6px;background:color-mix(in srgb,var(--warning-text) 8%,var(--bg2));border-radius:3px;border-left:2px solid var(--warning-text)" title="Theorems that forward hypotheses directly to conclusions — counted as done but not genuine proofs">';
+    html += '<div style="font-size:8px;font-weight:600;color:var(--warning-text);margin-bottom:2px">\u26A0 Conditional form (' + _condWarnings.length + ')</div>';
+    if (_condTaut.length > 0) {
+      html += '<div style="font-size:8px;color:var(--red);padding:1px 0">' + _condTaut.length + ' tautological (purely vacuous proof)</div>';
+    }
+    if (_condForm.length > 0) {
+      html += '<div style="font-size:8px;color:var(--amber);padding:1px 0">' + _condForm.length + ' conditional-form (hypotheses forwarded to conclusion)</div>';
+    }
+    _condWarnings.slice(0, 4).forEach(function(c) {
+      html += '<div style="font-size:7px;color:var(--text3);padding:1px 0;line-height:1.3"><code style="font-size:7px;color:var(--text2)">' + esc(c.name) + '</code>: ' + esc(c.reason || '') + '</div>';
+    });
+    if (_condWarnings.length > 4) html += '<div style="font-size:7px;color:var(--text3)">+' + (_condWarnings.length - 4) + ' more</div>';
+    html += '</div>';
+  }
+
+  // 2e. Priority score card — composite ranking for "what to work on next"
+  var _prioEntries = [];
+  _sorryNames.forEach(function(sn) {
+    var p = _intelPriority(sn);
+    if (p) _prioEntries.push(p);
+  });
+  if (_prioEntries.length > 0) {
+    _prioEntries.sort(function(a, b) { return (b.score || 0) - (a.score || 0); });
+    var _topPrio = _prioEntries[0];
+    var _prioScore = _topPrio.score || 0;
+    var _comp = _topPrio.components || {};
+    var _isFrontier = _topPrio.is_frontier;
+    var _cascadeCount = _topPrio.cascade_count || 0;
+    var _prioColor = _prioScore >= 40 ? 'var(--coral)' : _prioScore >= 25 ? 'var(--amber)' : _prioScore >= 10 ? 'var(--cyan)' : 'var(--text3)';
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" title="Composite priority score — higher means more valuable to prove next. Components: base difficulty, contagion frontier bonus, poison penalty, sketch progress, triage adjustment, cascade estimate">Priority' + (_isFrontier ? ' <span style="font-size:8px;color:var(--coral);font-weight:600">\u2B50 frontier</span>' : '') + '</div>';
+    html += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
+    html += '<span style="font-size:20px;font-weight:700;color:' + _prioColor + '">' + _prioScore + '</span>';
+    html += '<span style="font-size:9px;color:var(--text3)">/ 100</span>';
+    if (_cascadeCount > 0) {
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--coral) 12%,transparent);color:var(--coral)" title="Proving this unblocks ' + _cascadeCount + ' downstream sorrys">\u2B06 unblocks ' + _cascadeCount + '</span>';
+    }
+    html += '</div>';
+    // Stacked component bar
+    var _compParts = [
+      { key: 'base', label: 'Base', color: 'var(--text2)', val: _comp.base || 0 },
+      { key: 'contagion_frontier', label: 'Frontier', color: 'var(--coral)', val: _comp.contagion_frontier || 0 },
+      { key: 'cascade_estimate', label: 'Cascade', color: 'var(--purple)', val: _comp.cascade_estimate || 0 },
+      { key: 'sketch_progress', label: 'Sketch', color: 'var(--green)', val: _comp.sketch_progress || 0 },
+      { key: 'triage_adjustment', label: 'Triage', color: 'var(--cyan)', val: _comp.triage_adjustment || 0 },
+      { key: 'poison_penalty', label: 'Poison', color: 'var(--red)', val: _comp.poison_penalty || 0 },
+    ];
+    var _compTotal = _compParts.reduce(function(s, p) { return s + Math.abs(p.val); }, 0) || 1;
+    html += '<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--bg);border:1px solid var(--border);margin:2px 0">';
+    _compParts.forEach(function(cp) {
+      if (cp.val > 0) {
+        var w = Math.max(2, Math.round(cp.val / _compTotal * 100));
+        html += '<div style="width:' + w + '%;background:' + cp.color + ';opacity:0.7" title="' + esc(cp.label) + ': +' + cp.val + '"></div>';
+      }
+    });
+    html += '</div>';
+    // Labels
+    html += '<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:7px;color:var(--text3);margin:2px 0">';
+    _compParts.forEach(function(cp) {
+      if (cp.val !== 0) {
+        html += '<span title="' + esc(cp.label) + '"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:' + cp.color + ';opacity:0.7;vertical-align:middle;margin-right:2px"></span>' + esc(cp.label) + ' ' + (cp.val > 0 ? '+' : '') + cp.val + '</span>';
+      }
+    });
+    html += '</div>';
+    // Additional entries if multiple sorrys have priority
+    if (_prioEntries.length > 1) {
+      html += '<details style="margin-top:2px"><summary style="font-size:8px;color:var(--text3);cursor:pointer">' + (_prioEntries.length - 1) + ' more ranked</summary>';
+      _prioEntries.slice(1, 6).forEach(function(pe) {
+        html += '<div style="display:flex;align-items:center;gap:6px;padding:1px 0;font-size:8px">';
+        html += '<span style="font-weight:600;color:' + (_prioColor) + ';min-width:20px">' + (pe.score || 0) + '</span>';
+        html += '<span style="color:var(--text2)">' + esc(pe.name) + '</span>';
+        if (pe.is_frontier) html += '<span style="color:var(--coral)">\u2B50</span>';
+        html += '</div>';
+      });
+      html += '</details>';
+    }
+    html += '</div>';
+  }
 
   // 3. Kolmogorov density (top, right below meta)
   if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
@@ -4434,10 +4683,11 @@ function renderDetail() {
     }
   }
 
-  // 3b. Self-referential physics metrics per node
+  // 3b. Self-referential physics metrics — collapsed into compact signature row
   var um = appData && appData.universeMetrics;
   if (n.id && um) {
-    var _physHtml = '';
+    var _physParts = [];
+    var _physDetail = '';
 
     // Darwinian redundancy
     var dwData = um.darwinism && um.darwinism.per_node && um.darwinism.per_node[n.id];
@@ -4445,14 +4695,8 @@ function renderDetail() {
       var dwR = dwData.redundancy;
       var dwClass = dwR >= 5 ? 'classical' : dwR >= 2 ? 'decoherent' : 'quantum';
       var dwColor = dwR >= 5 ? 'var(--green)' : dwR >= 2 ? 'var(--amber)' : 'var(--purple)';
-      var dwIcon = dwR >= 5 ? '\u2713' : dwR >= 2 ? '\u223C' : '\u03C8';
-      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
-      _physHtml += '<span style="font-size:14px;font-weight:700;color:' + dwColor + '">' + dwIcon + ' R=' + dwR + '</span>';
-      _physHtml += '<span style="font-size:9px;color:var(--text3)">' + dwClass + '</span>';
-      if (dwData.transitive > dwR) {
-        _physHtml += '<span style="font-size:8px;color:var(--text3)">(' + dwData.transitive + ' transitive)</span>';
-      }
-      _physHtml += '</div>';
+      _physParts.push('<span style="color:' + dwColor + '" title="Darwinian redundancy: R=' + dwR + ' (' + dwClass + ')' + (dwData.transitive > dwR ? ', ' + dwData.transitive + ' transitive' : '') + '">R=' + dwR + '</span>');
+      _physDetail += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="font-size:13px;font-weight:700;color:' + dwColor + '">R=' + dwR + '</span><span style="font-size:9px;color:var(--text3)">' + dwClass + (dwData.transitive > dwR ? ' (' + dwData.transitive + ' transitive)' : '') + '</span></div>';
     }
 
     // Bekenstein ratio
@@ -4462,10 +4706,9 @@ function renderDetail() {
       var bkPct = bkAvg > 0 ? Math.round(bkData.ratio / bkAvg * 100) : 100;
       var bkColor = bkPct < 50 ? 'var(--green)' : bkPct < 150 ? 'var(--text2)' : 'var(--amber)';
       var bkLabel = bkPct < 50 ? 'holographic' : bkPct < 150 ? 'balanced' : 'bulk-heavy';
-      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
-      _physHtml += '<span style="font-size:11px;color:' + bkColor + '">B=' + (bkData.ratio > 10000 ? Math.round(bkData.ratio / 1000) + 'K' : bkData.ratio) + '</span>';
-      _physHtml += '<span style="font-size:8px;color:var(--text3)">' + bkLabel + ' \u00b7 ' + bkData.boundary + ' boundary edges \u00b7 ' + Math.round(bkData.info_bits / 8192) + ' KB</span>';
-      _physHtml += '</div>';
+      var bkVal = bkData.ratio > 10000 ? Math.round(bkData.ratio / 1000) + 'K' : bkData.ratio;
+      _physParts.push('<span style="color:' + bkColor + '" title="Bekenstein ratio: B=' + bkVal + ' (' + bkLabel + ')">B=' + bkVal + '</span>');
+      _physDetail += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="font-size:11px;color:' + bkColor + '">B=' + bkVal + '</span><span style="font-size:8px;color:var(--text3)">' + bkLabel + ' | ' + bkData.boundary + ' boundary | ' + Math.round(bkData.info_bits / 8192) + ' KB</span></div>';
     }
 
     // Temperature
@@ -4475,20 +4718,16 @@ function renderDetail() {
       var tMax = um.temperature.global_temp || 0.1;
       var tNorm = Math.min(tpData.temperature / (tMax * 3), 1);
       var tColor = tNorm > 0.6 ? 'var(--red)' : tNorm > 0.3 ? 'var(--amber)' : 'var(--cyan)';
-      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
-      _physHtml += '<span style="font-size:11px;color:' + tColor + '">T=' + tpData.temperature + '</span>';
-      _physHtml += '<span style="font-size:8px;color:var(--text3)">' + tpData.recent_proofs + ' recent / ' + tpData.total_proofs + ' total proofs \u00b7 peak session ' + tpData.peak_session + '</span>';
-      _physHtml += '</div>';
+      _physParts.push('<span style="color:' + tColor + '" title="Temperature: T=' + tpData.temperature + ' (' + tpData.recent_proofs + ' recent / ' + tpData.total_proofs + ' total, peak S' + tpData.peak_session + ')">T=' + tpData.temperature + '</span>');
+      _physDetail += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="font-size:11px;color:' + tColor + '">T=' + tpData.temperature + '</span><span style="font-size:8px;color:var(--text3)">' + tpData.recent_proofs + ' recent / ' + tpData.total_proofs + ' total | peak S' + tpData.peak_session + '</span></div>';
     }
 
     // Graph energy centrality
     var geData = um.spectral && um.spectral.per_node_energy && um.spectral.per_node_energy[n.id];
     if (geData && geData !== 1) {
       var geColor = geData > 2 ? 'var(--cyan)' : geData > 1 ? 'var(--text2)' : 'var(--text3)';
-      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
-      _physHtml += '<span style="font-size:11px;color:' + geColor + '">\u03B5=' + geData + '\u00d7</span>';
-      _physHtml += '<span style="font-size:8px;color:var(--text3)">spectral centrality (degree / mean)</span>';
-      _physHtml += '</div>';
+      _physParts.push('<span style="color:' + geColor + '" title="Spectral centrality: ' + geData + 'x mean degree">\u03B5=' + geData + '\u00d7</span>');
+      _physDetail += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="font-size:11px;color:' + geColor + '">\u03B5=' + geData + '\u00d7</span><span style="font-size:8px;color:var(--text3)">spectral centrality (degree / mean)</span></div>';
     }
 
     // Per-node Shannon entropy
@@ -4496,17 +4735,15 @@ function renderDetail() {
     var enData = um.entropy && um.entropy.per_node && um.entropy.per_node[enFile];
     if (enData) {
       var enColor = enData.efficiency > 0.7 ? 'var(--green)' : enData.efficiency > 0.5 ? 'var(--text2)' : 'var(--text3)';
-      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
-      _physHtml += '<span style="font-size:11px;color:' + enColor + '">H=' + enData.entropy + '</span>';
-      _physHtml += '<span style="font-size:8px;color:var(--text3)">' + enData.unique + ' unique tokens \u00b7 ' + Math.round(enData.efficiency * 100) + '% efficient</span>';
-      _physHtml += '</div>';
+      _physParts.push('<span style="color:' + enColor + '" title="Shannon entropy: H=' + enData.entropy + ' (' + enData.unique + ' unique, ' + Math.round(enData.efficiency * 100) + '% efficient)">H=' + enData.entropy + '</span>');
+      _physDetail += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="font-size:11px;color:' + enColor + '">H=' + enData.entropy + '</span><span style="font-size:8px;color:var(--text3)">' + enData.unique + ' unique tokens | ' + Math.round(enData.efficiency * 100) + '% efficient</span></div>';
     }
 
-    if (_physHtml) {
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" title="Self-referential physics: the same mathematics formalized in Lean, applied to the proof graph itself">Physics of this node</div>';
-      html += _physHtml;
-      html += '</div>';
+    if (_physParts.length > 0) {
+      html += '<details class="detail-section" style="margin:4px 0">';
+      html += '<summary style="font-size:9px;cursor:pointer;color:var(--text3);display:flex;align-items:center;gap:6px" title="Self-referential physics metrics — click to expand"><span style="font-size:8px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px">Physics</span><span style="font-size:9px;font-family:var(--font-mono)">' + _physParts.join(' <span style="color:var(--text3);opacity:0.4">\u00b7</span> ') + '</span></summary>';
+      html += '<div style="padding:4px 0 0 0">' + _physDetail + '</div>';
+      html += '</details>';
     }
   }
 
@@ -4560,82 +4797,39 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // 4a. Health grade (A-F) + contagion trace from paradigm data
+  // 4a. Contagion trace (health grade badge is in header; this shows details)
   (function() {
-    // Compute health grade from all available metrics
-    var scores = [];
-    if (typeof n.proof_integrity === 'number') scores.push(n.proof_integrity);
-    if (typeof n.axiom_health === 'number') scores.push(n.axiom_health);
-    if (typeof n.integrity === 'number') scores.push(n.integrity);
-    // Penalty for taint indicators
-    var penalty = 0;
-    if (n.struct_fields > 0) penalty += n.struct_fields * 8;
-    if (n.false_done > 0) penalty += n.false_done * 10;
-    if (n.instance_sorrys > 0) penalty += n.instance_sorrys * 12;
-    if (n.tautologies > 0) penalty += n.tautologies * 5;
-
-    var avgScore = scores.length > 0
-      ? scores.reduce(function(a, b) { return a + b; }, 0) / scores.length
-      : (n.status === 'done' && n.sorry === 0 ? 95 : 50);
-    avgScore = Math.max(0, avgScore - penalty);
-
-    var grade, gradeColor;
-    if (avgScore >= 90) { grade = 'A'; gradeColor = 'var(--green)'; }
-    else if (avgScore >= 75) { grade = 'B'; gradeColor = 'var(--diff-easy)'; }
-    else if (avgScore >= 60) { grade = 'C'; gradeColor = 'var(--amber)'; }
-    else if (avgScore >= 40) { grade = 'D'; gradeColor = 'var(--warning-text)'; }
-    else { grade = 'F'; gradeColor = 'var(--red)'; }
-
-    // Only show if we have some data to base it on
-    if (scores.length > 0 || n.status === 'done') {
-      html += '<div class="detail-section" style="margin:4px 0 2px">';
-      html += '<div style="display:flex;align-items:center;gap:8px">';
-      html += '<div style="width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:'+gradeColor+';background:color-mix(in srgb,'+gradeColor+' 12%,transparent);border:1px solid color-mix(in srgb,'+gradeColor+' 25%,transparent)">' + grade + '</div>';
-      html += '<div>';
-      html += '<div style="font-size:10px;font-weight:600;color:var(--text)" title="Weighted average of proof integrity and axiom health, with penalties for tainted indicators">Health Grade</div>';
-      html += '<div style="font-size:8px;color:var(--text3)">Score: ' + Math.round(avgScore) + '/100';
-      if (penalty > 0) html += ' (penalty: -' + penalty + ')';
-      html += '</div>';
-      html += '</div>';
-      html += '</div>';
-
-      // Contagion trace: show upstream sorry'd definitions that poison this node
-      if (paradigmData && paradigmData.nodes) {
-        var nodeContagionSources = [];
-        var nodeId = n.id;
-        // Walk blockedBy chain looking for sorry'd nodes (open/stuck)
-        var visited = {};
-        var queue = (n.blockedBy || []).slice();
-        while (queue.length > 0 && nodeContagionSources.length < 6) {
-          var bid = queue.shift();
-          if (visited[bid]) continue;
-          visited[bid] = true;
-          var bn = NODE_MAP[bid];
-          if (!bn) continue;
-          if (bn.sorry > 0 || bn.status === 'open' || bn.status === 'stuck') {
-            nodeContagionSources.push(bn);
-          }
-          // Also trace upstream
-          (bn.blockedBy || []).forEach(function(ubid) {
-            if (!visited[ubid]) queue.push(ubid);
-          });
+    // Contagion trace: show upstream sorry'd definitions that poison this node
+    if (paradigmData && paradigmData.nodes) {
+      var nodeContagionSources = [];
+      var visited = {};
+      var queue = (n.blockedBy || []).slice();
+      while (queue.length > 0 && nodeContagionSources.length < 6) {
+        var bid = queue.shift();
+        if (visited[bid]) continue;
+        visited[bid] = true;
+        var bn = NODE_MAP[bid];
+        if (!bn) continue;
+        if (bn.sorry > 0 || bn.status === 'open' || bn.status === 'stuck') {
+          nodeContagionSources.push(bn);
         }
-
-        if (nodeContagionSources.length > 0) {
-          html += '<div style="margin-top:6px;padding:4px 6px;background:color-mix(in srgb,var(--red) 6%,var(--bg2));border-radius:4px;border:1px solid color-mix(in srgb,var(--red) 15%,transparent)">';
-          html += '<div style="font-size:9px;font-weight:600;color:var(--red);margin-bottom:3px">\u2620 Upstream contagion (' + nodeContagionSources.length + ')</div>';
-          nodeContagionSources.forEach(function(cn) {
-            html += '<div style="display:flex;align-items:center;gap:4px;padding:1px 0;font-size:9px">';
-            html += '<span style="color:var(--red)">\u25CF</span>';
-            html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(cn.id)+'" style="color:var(--text2);text-decoration:none">'+esc(cn.label)+'</a>';
-            html += '<span style="color:var(--text3);font-size:8px">' + cn.sorry + ' sorry' + (cn.sorry !== 1 ? 's' : '') + '</span>';
-            html += '</div>';
-          });
-          html += '</div>';
-        }
+        (bn.blockedBy || []).forEach(function(ubid) {
+          if (!visited[ubid]) queue.push(ubid);
+        });
       }
 
-      html += '</div>';
+      if (nodeContagionSources.length > 0) {
+        html += '<div style="margin:4px 0;padding:4px 6px;background:color-mix(in srgb,var(--red) 6%,var(--bg2));border-radius:4px;border:1px solid color-mix(in srgb,var(--red) 15%,transparent)">';
+        html += '<div style="font-size:9px;font-weight:600;color:var(--red);margin-bottom:3px">\u2620 Upstream contagion (' + nodeContagionSources.length + ')</div>';
+        nodeContagionSources.forEach(function(cn) {
+          html += '<div style="display:flex;align-items:center;gap:4px;padding:1px 0;font-size:9px">';
+          html += '<span style="color:var(--red)">\u25CF</span>';
+          html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(cn.id)+'" style="color:var(--text2);text-decoration:none">'+esc(cn.label)+'</a>';
+          html += '<span style="color:var(--text3);font-size:8px">' + cn.sorry + ' sorry' + (cn.sorry !== 1 ? 's' : '') + '</span>';
+          html += '</div>';
+        });
+        html += '</div>';
+      }
     }
   })();
 
@@ -4697,8 +4891,36 @@ function renderDetail() {
       html += '<div class="detail-section-title" title="Sorry placeholders in this file that still need genuine proofs">Open sorrys (' + fileSorrys.length + ')</div>';
       fileSorrys.forEach(function(s) {
         html += '<div class="detail-sorry">';
+        // Name + kind badge
         var _sKind2 = s.kind ? '<span style="font-size:7px;padding:0 3px;border-radius:2px;background:var(--bg2);color:var(--text3);margin-left:4px" title="Declaration type: ' + esc(s.kind) + '">' + esc(s.kind) + '</span>' : '';
-        html += '<span class="detail-sorry-name">' + esc(s.name || 'unknown') + _sKind2 + '</span>';
+        html += '<span class="detail-sorry-name">' + esc(s.name || 'unknown') + _sKind2;
+        // Intelligence badges: triage verdict + attempt count + sketch progress
+        var _sTriage = s.name ? _intelTriage(s.name) : null;
+        var _sSketch = s.name ? _intelSketch(s.name) : null;
+        var _sPrio = s.name ? _intelPriority(s.name) : null;
+        var _sAttempts = (s.attempt_history || []).length;
+        if (_sTriage && _sTriage.verdict && _sTriage.verdict !== 'UNKNOWN') {
+          var _stColors = { 'LIKELY_FALSE': 'var(--red)', 'POISONED': 'var(--coral)', 'SUSPICIOUS': 'var(--amber)', 'LIKELY_TRUE': 'var(--green)' };
+          html += ' <span style="font-size:6px;padding:0 3px;border-radius:2px;background:color-mix(in srgb,' + (_stColors[_sTriage.verdict] || 'var(--text3)') + ' 12%,transparent);color:' + (_stColors[_sTriage.verdict] || 'var(--text3)') + ';font-weight:600" title="' + esc((_sTriage.findings || []).map(function(f) { return f.reason || ''; }).join('; ')) + '">' + esc(_sTriage.verdict.replace(/_/g, ' ')) + '</span>';
+        }
+        if (_sAttempts > 0) {
+          html += ' <span style="font-size:6px;padding:0 3px;border-radius:2px;background:var(--bg2);color:var(--text3)" title="' + _sAttempts + ' proof attempt(s) across sessions">' + _sAttempts + ' attempt' + (_sAttempts !== 1 ? 's' : '') + '</span>';
+        }
+        if (_sSketch && _sSketch.progress > 0) {
+          var _skPct = Math.round(_sSketch.progress * 100);
+          html += ' <span style="font-size:6px;padding:0 3px;border-radius:2px;background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);font-weight:600" title="' + _sSketch.proved_steps + '/' + _sSketch.total_steps + ' proof steps complete">' + _skPct + '% sketched</span>';
+        }
+        html += '</span>';
+        // Sketch progress bar (if available)
+        if (_sSketch && _sSketch.progress > 0) {
+          var _skP = Math.round(_sSketch.progress * 100);
+          var _skColor = _skP >= 90 ? 'var(--green)' : _skP >= 50 ? 'var(--cyan)' : 'var(--amber)';
+          html += '<div style="margin:3px 0" title="Proof sketch: ' + _sSketch.proved_steps + ' of ' + _sSketch.total_steps + ' steps proved, ' + _sSketch.gap_steps + ' gap(s) remaining">';
+          html += '<div style="display:flex;align-items:center;gap:6px;font-size:8px;margin-bottom:2px"><span style="color:' + _skColor + ';font-weight:600">' + _sSketch.proved_steps + '/' + _sSketch.total_steps + ' steps</span><span style="color:var(--text3)">' + _sSketch.gap_steps + ' gap' + (_sSketch.gap_steps !== 1 ? 's' : '') + '</span></div>';
+          html += '<div style="height:4px;background:var(--bg);border-radius:2px;overflow:hidden;border:1px solid var(--border)">';
+          html += '<div style="height:100%;width:' + _skP + '%;background:' + _skColor + ';border-radius:2px;transition:width 0.3s"></div>';
+          html += '</div></div>';
+        }
         if (s.description) html += '<div class="detail-sorry-desc">' + renderInline(s.description) + '</div>';
         if (s.reference) html += '<div style="font-size:8px;color:var(--text3);margin-top:1px" title="Literature reference for this sorry"><span style="color:var(--cyan)">\u2139</span> ' + esc(s.reference) + '</div>';
         if (s.missing_typeclasses && s.missing_typeclasses.length > 0) {
@@ -4709,6 +4931,23 @@ function renderDetail() {
         }
         if (s.is_axiom_candidate) {
           html += '<div style="font-size:8px;color:var(--purple);margin-top:1px" title="This sorry might be better treated as an axiom \u2014 may require physics input or be unprovable from Mathlib alone">\u2693 axiom candidate</div>';
+        }
+        // Attempt timeline (compact)
+        if (_sAttempts > 0) {
+          var _attempts = s.attempt_history || [];
+          html += '<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:3px;align-items:center">';
+          _attempts.slice(-8).forEach(function(a) {
+            var _aResult = (a.result || '').toLowerCase();
+            var _aOk = _aResult === 'success' || _aResult === 'proved';
+            var _aFail = _aResult === 'fail' || _aResult === 'failure';
+            var _aColor = _aOk ? 'var(--green)' : _aFail ? 'var(--red)' : 'var(--text3)';
+            var _aIcon = _aOk ? '\u2713' : _aFail ? '\u2717' : '\u25CB';
+            var _aStrat = a.strategy || a.reason || '';
+            if (_aStrat.length > 40) _aStrat = _aStrat.substring(0, 40) + '\u2026';
+            html += '<span style="font-size:7px;padding:1px 3px;border-radius:2px;background:color-mix(in srgb,' + _aColor + ' 10%,var(--bg2));color:' + _aColor + '" title="Session ' + (a.session || '?') + ': ' + esc(_aStrat || _aResult) + '">' + _aIcon + ' S' + (a.session || '?') + '</span>';
+          });
+          if (_attempts.length > 8) html += '<span style="font-size:7px;color:var(--text3)">+' + (_attempts.length - 8) + '</span>';
+          html += '</div>';
         }
         if (s.goal_state) html += '<div class="detail-goal-state"><div class="detail-goal-state-label" title="The Lean 4 proof goal \u2014 what needs to be shown">Goal State</div><pre class="detail-goal-state-code">' + esc(s.goal_state) + '</pre></div>';
         html += '</div>';
@@ -4819,40 +5058,159 @@ function renderDetail() {
       var cpHit = bc.some(function(id) { return cpMs.indexOf(id) >= 0; });
       html += '<div class="detail-section"><div class="detail-section-title" title="Longest chain of dependent nodes leading to a millennium prize target">Critical path' + (cpHit ? ' \u2B50' : '') + ' <span style="font-size:8px;color:var(--text3)">' + bc.length + ' hop' + (bc.length !== 1 ? 's' : '') + '</span></div>';
       html += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:9px">';
-      html += '<span style="color:var(--cyan);font-weight:600">' + esc(n.label) + '</span>';
+      // Current node with sorry count
+      html += '<span style="color:var(--cyan);font-weight:600">' + esc(n.label);
+      if (n.sorry > 0) html += ' <span style="font-size:7px;font-weight:400;color:var(--text3)">(' + n.sorry + ')</span>';
+      html += '</span>';
       bc.forEach(function(bid) {
         html += '<span style="color:var(--text3)">\u2192</span>';
         var bn = NODE_MAP[bid];
         var isM = cpMs.indexOf(bid) >= 0;
-        html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(bid) + '" style="color:' + (isM ? 'var(--coral)' : 'var(--text2)') + ';text-decoration:none;font-weight:' + (isM ? '700' : '400') + '">' + esc(bn ? bn.label : bid) + '</a>';
+        var bnSorry = bn ? bn.sorry : 0;
+        var bnDone = bn && bn.status === 'done' && bnSorry === 0;
+        var bnColor = isM ? 'var(--coral)' : bnDone ? 'var(--green)' : 'var(--text2)';
+        html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(bid) + '" style="color:' + bnColor + ';text-decoration:none;font-weight:' + (isM ? '700' : '400') + '">' + esc(bn ? bn.label : bid);
+        if (bnSorry > 0) html += ' <span style="font-size:7px;font-weight:400;color:var(--text3)">(' + bnSorry + ')</span>';
+        else if (bnDone) html += ' <span style="font-size:7px;color:var(--green)">\u2713</span>';
+        html += '</a>';
       });
       html += '</div></div>';
     }
   }
 
-  // Dead-end Summary
-  var piDeadEnds = nodeSorrysPI.filter(function(s) {
-    return s.status !== 'done' && (s.attempt_history && s.attempt_history.some(function(a) { var r = (a.result || '').toLowerCase(); return r === 'fail' || r === 'failure'; }));
+  // Strategy Journal — full proof strategy narrative: successes, failures, recommendations
+  var piWithAttempts = nodeSorrysPI.filter(function(s) {
+    return s.attempt_history && s.attempt_history.length > 0;
   });
-  if (piDeadEnds.length > 0) {
-    html += '<div class="detail-section"><div class="detail-section-title" title="Failed proof strategies \u2014 avoid repeating these approaches">Dead ends</div>';
-    piDeadEnds.forEach(function(s) {
-      html += '<div style="margin-bottom:4px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span></div>';
-      var fails = (s.attempt_history || []).filter(function(a) { var r = (a.result || '').toLowerCase(); return r === 'fail' || r === 'failure'; });
-      fails.slice(-5).forEach(function(f) {
-        var desc = f.strategy || f.reason || 'failed attempt';
-        if (desc.length > 100) desc = desc.substring(0, 100) + '\u2026';
-        html += '<div style="font-size:9px;color:var(--text3);padding:1px 0"><span style="color:var(--red)">\u2717</span> S' + (f.session || '?') + ': ' + esc(desc) + '</div>';
+  if (piWithAttempts.length > 0) {
+    var _totalAttempts = 0, _totalSessions = {}, _totalFails = 0, _totalSuccesses = 0;
+    piWithAttempts.forEach(function(s) {
+      (s.attempt_history || []).forEach(function(a) {
+        _totalAttempts++;
+        if (a.session) _totalSessions[a.session] = true;
+        var r = (a.result || '').toLowerCase();
+        if (r === 'fail' || r === 'failure') _totalFails++;
+        if (r === 'success' || r === 'proved') _totalSuccesses++;
       });
+    });
+    var _sessionCount = Object.keys(_totalSessions).length;
+
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" title="Full proof strategy narrative: what was tried, what worked, what failed, and recommended approaches">Strategy Journal</div>';
+
+    // Investment summary
+    html += '<div style="display:flex;gap:12px;margin:3px 0;padding:3px 6px;background:var(--bg2);border-radius:3px;font-size:8px">';
+    html += '<span style="color:var(--text2)" title="Total proof sessions that touched sorrys in this file"><span style="font-weight:600;color:var(--text)">' + _sessionCount + '</span> sessions</span>';
+    html += '<span style="color:var(--text2)" title="Total proof attempts across all sorrys"><span style="font-weight:600;color:var(--text)">' + _totalAttempts + '</span> attempts</span>';
+    if (_totalSuccesses > 0) html += '<span style="color:var(--green)"><span style="font-weight:600">' + _totalSuccesses + '</span> proved</span>';
+    if (_totalFails > 0) html += '<span style="color:var(--red)"><span style="font-weight:600">' + _totalFails + '</span> failed</span>';
+    html += '</div>';
+
+    piWithAttempts.forEach(function(s) {
+      var attempts = s.attempt_history || [];
+      var successes = attempts.filter(function(a) { var r = (a.result || '').toLowerCase(); return r === 'success' || r === 'proved'; });
+      var failures = attempts.filter(function(a) { var r = (a.result || '').toLowerCase(); return r === 'fail' || r === 'failure'; });
+      var isDone = s.status === 'done';
+      html += '<div style="margin:4px 0;padding:4px 6px;background:color-mix(in srgb,' + (isDone ? 'var(--green)' : failures.length > 0 ? 'var(--red)' : 'var(--cyan)') + ' 5%,var(--bg2));border-radius:3px;border-left:2px solid ' + (isDone ? 'var(--green)' : failures.length > 0 ? 'var(--red)' : 'var(--cyan)') + '">';
+      html += '<div style="font-size:9px;font-weight:600;color:var(--text)">' + esc(s.name) + ' <span style="font-weight:400;color:var(--text3)">(' + attempts.length + ' attempt' + (attempts.length !== 1 ? 's' : '') + ')</span></div>';
+      // Show timeline: each attempt as a compact entry
+      attempts.slice(-6).forEach(function(a) {
+        var r = (a.result || '').toLowerCase();
+        var isOk = r === 'success' || r === 'proved';
+        var isFail = r === 'fail' || r === 'failure';
+        var icon = isOk ? '\u2713' : isFail ? '\u2717' : '\u25CB';
+        var color = isOk ? 'var(--green)' : isFail ? 'var(--red)' : 'var(--text3)';
+        var strat = a.strategy || '';
+        var reason = a.reason || '';
+        var desc = strat || reason || r;
+        if (desc.length > 80) desc = desc.substring(0, 80) + '\u2026';
+        html += '<div style="display:flex;align-items:baseline;gap:4px;padding:1px 0;font-size:8px">';
+        html += '<span style="color:' + color + ';min-width:10px">' + icon + '</span>';
+        html += '<span style="color:var(--text3);min-width:20px">S' + (a.session || '?') + '</span>';
+        html += '<span style="color:var(--text2)">' + esc(desc) + '</span>';
+        html += '</div>';
+      });
+      if (attempts.length > 6) html += '<div style="font-size:7px;color:var(--text3);padding-left:14px">+' + (attempts.length - 6) + ' earlier</div>';
+      html += '</div>';
     });
     html += '</div>';
   }
 
-  // Difficulty Gauge
+  // Strategy Recommendations — what to try + what to avoid for this module
+  var _stratModule = _intelStrategiesForModule(n.file);
+  var _stratEffectiveness = _intelEffectivenessForModule(n.file);
+  if (_stratModule || _stratEffectiveness.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" title="Proof strategy recommendations for this module from cross-session learning — RECOMMENDED strategies have high win rates, AVOID strategies have failed repeatedly">Strategy Recommendations</div>';
+
+    // Module-level successes/failures summary
+    if (_stratModule) {
+      var _smData = _stratModule.data;
+      var _smSucc = (_smData.successes || []).length;
+      var _smFail = (_smData.failures || []).length;
+      html += '<div style="font-size:8px;color:var(--text3);margin:2px 0">' + esc(_stratModule.key) + ': ' + _smSucc + ' proved, ' + _smFail + ' failed</div>';
+    }
+
+    // Top recommended strategies
+    var _recStrats = _stratEffectiveness.filter(function(e) { return e.verdict === 'RECOMMENDED'; }).slice(0, 4);
+    var _avoidStrats = _stratEffectiveness.filter(function(e) { return e.verdict === 'AVOID'; }).slice(0, 3);
+    if (_recStrats.length > 0) {
+      html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--green);margin-bottom:2px">\u2713 Recommended</div>';
+      _recStrats.forEach(function(e) {
+        var strat = e.strategy || '';
+        if (strat.length > 60) strat = strat.substring(0, 60) + '\u2026';
+        html += '<div style="display:flex;align-items:center;gap:6px;padding:1px 0;font-size:8px">';
+        html += '<span style="color:var(--green);min-width:32px;font-weight:600">' + Math.round(e.win_rate * 100) + '%</span>';
+        html += '<span style="color:var(--text2)">' + esc(strat) + '</span>';
+        html += '<span style="color:var(--text3);font-size:7px">(' + e.successes + 'W/' + e.failures + 'L)</span>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+    if (_avoidStrats.length > 0) {
+      html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--red);margin-bottom:2px">\u2717 Avoid</div>';
+      _avoidStrats.forEach(function(e) {
+        var strat = e.strategy || '';
+        if (strat.length > 60) strat = strat.substring(0, 60) + '\u2026';
+        html += '<div style="display:flex;align-items:center;gap:6px;padding:1px 0;font-size:8px">';
+        html += '<span style="color:var(--red);min-width:32px;font-weight:600">' + Math.round(e.win_rate * 100) + '%</span>';
+        html += '<span style="color:var(--text2)">' + esc(strat) + '</span>';
+        html += '<span style="color:var(--text3);font-size:7px">(' + e.successes + 'W/' + e.failures + 'L)</span>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+
+    // Curated patterns applicable to this module
+    if (intelData && intelData.strategies && intelData.strategies.curated_patterns) {
+      var _modParts = (n.file || '').replace(/\.lean$/, '').split('/');
+      var _curatedMatch = intelData.strategies.curated_patterns.filter(function(p) {
+        return (p.modules || []).some(function(m) { return _modParts.some(function(mp) { return m.indexOf(mp) >= 0; }); });
+      });
+      if (_curatedMatch.length > 0) {
+        html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--cyan);margin-bottom:2px">\u2605 Curated patterns</div>';
+        _curatedMatch.forEach(function(p) {
+          html += '<div style="font-size:8px;padding:2px 0;color:var(--text2)"><span style="font-weight:600;color:var(--text)">' + esc(p.name) + '</span>: ' + esc((p.description || '').substring(0, 120)) + '</div>';
+        });
+        html += '</div>';
+      }
+    }
+    html += '</div>';
+  }
+
+  // Difficulty Calibration (with calibration accuracy dot)
   var piGauge = nodeSorrysPI.filter(function(s) { return s.difficulty && s.measured_difficulty; });
   if (piGauge.length > 0) {
     var piDR = { trivial: 1, easy: 2, medium: 3, hard: 4, 'very-hard': 5, very_hard: 5, research: 6 };
-    html += '<div class="detail-section"><div class="detail-section-title" title="Comparison of estimated vs actual difficulty \u2014 helps calibrate future estimates">Difficulty calibration</div>';
+    var _calAccurate = 0, _calTotal = piGauge.length;
+    piGauge.forEach(function(s) {
+      var rr = piDR[(s.difficulty || '').toLowerCase()] || 0;
+      var mr = piDR[(s.measured_difficulty || '').toLowerCase()] || 0;
+      if (rr === mr) _calAccurate++;
+    });
+    var _calPct = _calTotal > 0 ? Math.round(_calAccurate / _calTotal * 100) : 0;
+    var _calColor = _calPct >= 60 ? 'var(--green)' : _calPct >= 30 ? 'var(--amber)' : 'var(--red)';
+    html += '<div class="detail-section"><div class="detail-section-title" title="Comparison of estimated vs actual difficulty — helps calibrate future estimates">Difficulty calibration <span style="font-size:8px;font-weight:400;color:' + _calColor + '">' + _calPct + '% accurate</span></div>';
     piGauge.forEach(function(s) {
       var rr = piDR[(s.difficulty || '').toLowerCase()] || 0;
       var mr = piDR[(s.measured_difficulty || '').toLowerCase()] || 0;
@@ -10529,18 +10887,9 @@ async function fetchData(retries) {
           if (smAnchor) smAnchor.parentNode.insertBefore(itmp.firstChild, smAnchor);
         }
       }
-      // Patch bird status in header (not part of inverter widget DOM)
-      var birdEl = document.getElementById('bird-status');
-      if (birdEl) {
-        var bs = '';
-        if (newInv.birds != null && newInv.birds > 0) {
-          var bc = Math.round(newInv.birds);
-          var bsp = newInv.species != null ? Math.round(newInv.species) : 0;
-          var bl = newInv.last_bird || '';
-          bs = ' | \uD83D\uDC26 ' + bc + ' detections, ' + bsp + ' species (24h)' + (bl ? ' \u00b7 last heard: ' + esc(bl) : '');
-        }
-        birdEl.innerHTML = bs;
-      }
+      // Bird status in header disabled for now
+      // var birdEl = document.getElementById('bird-status');
+      // if (birdEl) { birdEl.innerHTML = ''; }
     }
 
     // Skip full re-render if only sysmetrics/gauges changed

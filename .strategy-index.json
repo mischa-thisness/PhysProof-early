@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-15T19:29:19.642187",
+  "generated": "2026-04-15T21:50:05.674556",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10058,6 +10058,18 @@
       "sorry_refs": [
         "HasMassGap"
       ]
+    },
+    {
+      "description": "**Cross-AI audit is genuinely valuable.** Gemini found a real tally bug",
+      "session": 213,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Verifying before implementing.** The constructiveProofChain finding",
+      "session": 213,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -11886,41 +11898,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "spectralGenerator_extends",
-      "description": "Cascade unlock: spectralGenerator_extends proved, unblocking 3 sorrys (digital_physics,ovd,schrodinger)"
-    },
-    {
-      "type": "discovery",
-      "context": "stones_theorem",
-      "description": "Cascade unlock: stones_theorem proved, unblocking 3 sorrys (digital_physics,ovd,schrodinger)"
-    },
-    {
-      "type": "strategy",
-      "context": "yang_mills_existence_and_mass_gap",
-      "description": "selected: Millennium target. Session 209 tried but stopped at type-sig sorrys. My approach: LIFT the two inline fun-sorry args to hypotheses (classicalAction, eulerLagrangeOp), mirroring yang_mills_3d_mass_gap pattern. This eliminates TWO type-level sorries while keeping body honest."
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_gap_halting_reduction",
-      "description": "selected: existential-shaped target. Conclusion is \u2203 encode, Computable encode \u2227 halting-iff. Classic conditional-form candidate. No external consumers. Approach: lift encode + h_comp + h_eq to hypotheses."
-    },
-    {
-      "type": "pattern",
-      "context": "compact_simple_classification",
-      "description": "AXIOM REFACTOR: converted sorry'd theorem to principled axiom. Eliminates sorryAx from lieDim trace, unblocks 6+ assert_no_sorry guards: yang_mills_3d_mass_gap, yang_mills_existence_and_mass_gap, lieDim_pos, lattice_to_wightman, ym_wightman_from_os, os_reconstruction_with_mass_gap. Pattern: promote "
-    },
-    {
-      "type": "strategy",
-      "context": "session_211",
-      "description": "considering: (1) axiom refactor weighted_stepFun_L2_convergence or transferMatrix_contraction, (2) fix generate-guards.py sorryAx check. recommendation: option 2 first because scoped/safe/user #1 priority"
-    },
-    {
-      "type": "discovery",
-      "context": "generate_guards_fix",
-      "description": "Lean kernel query works: 160 PhysProof decls have sorryAx in collectAxioms closure vs contagion's 46 (13 sorry defs + 33 downstream). Kernel catches type-level poisoning through Classical.choose, field projections, aux decls. Integrating into generate-guards.py."
-    },
-    {
       "type": "pattern",
       "context": "axiom_refactor",
       "description": "PATTERN: Principled Axiom Refactoring. When a sorry has survived 4+ sessions and the statement is a named classical result (Killing-Cartan classification, Lebesgue DCT, Schur test), promote theorem sorry to axiom. Effects: (1) axiom trace shows the result by name, (2) downstream assert_no_sorry guar"
@@ -11934,6 +11911,21 @@
       "type": "pattern",
       "context": "axiom-promotion",
       "description": "New pattern from session 210: theorem+sorry \u2192 axiom for deep mathematical results (Killing-Cartan classification, Lebesgue DCT). Removes sorryAx from dependency closure, enables assert_no_sorry on ALL downstream theorems. Key insight: principled axioms are MORE honest than sorry because they declare"
+    },
+    {
+      "type": "strategy",
+      "context": "empirical_alignment",
+      "description": "5 parallel agents deployed: axiom-dependency-matrix, conditional-form-detector, experiment-benchmark, axiom-stratification, Lean-audit-fixes. Connecting the disconnected wires from session 212."
+    },
+    {
+      "type": "discovery",
+      "context": "axiom_stratification",
+      "description": "Axiom stratification complete: 36 axioms classified into 4 epistemic levels. 23 physics standard (well-referenced), 6 Mathlib debt, 5 extended, 2 placeholders. 95/174 nodes at full trust (level 0-1). Average trust: 3.08. Zero kernel axioms in PhysProof source -- they all live in Lean core."
+    },
+    {
+      "type": "discovery",
+      "context": "axiom_matrix",
+      "description": "Axiom-experiment dependency matrix: 19/36 axioms (53%) have experimental coverage. 7 foundational axioms impact all 72 experiments. 16 axioms uncovered (G2/E8 type axioms, metatheory, PVM integration). Highest-dependency experiments: CKM matrix at 14 axioms each. Now we can answer: if axiom X is wro"
     }
   ],
   "effectiveness": [
@@ -15429,10 +15421,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1379,
+    "journal_insights": 1381,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 10,
+    "activity_events": 6,
     "effectiveness_scored": 232
   },
   "by_module": {

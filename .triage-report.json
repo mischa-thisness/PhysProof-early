@@ -1,10 +1,10 @@
 {
-  "generated": "2026-04-15T19:29:19.697326",
-  "total_triaged": 35,
+  "generated": "2026-04-15T21:50:05.744140",
+  "total_triaged": 34,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 2,
-    "SUSPICIOUS": 9,
+    "SUSPICIOUS": 8,
     "UNKNOWN": 20,
     "LIKELY_TRUE": 3
   },
@@ -237,31 +237,9 @@
       "blocks_count": 2
     },
     {
-      "name": "stepApprox_convergence",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 523,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Limit statement but no explicit topology condition visible"
-        }
-      ],
-      "good_patterns": [
-        "has measurability condition",
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3059,
+      "line": 3067,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
