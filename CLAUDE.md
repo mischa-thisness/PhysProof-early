@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-15T22:52:17-06:00 -->
+<!-- Last updated: 2026-04-16T01:09:02-06:00 -->
 
 ## Current Project State
 
@@ -310,10 +310,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 34
-- Done: 648 (genuine proofs)
+- Open: 33
+- Done: 649 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 34
+- Ready: 33
 - Blocked: 0
 - Stuck: 0
 
@@ -332,10 +332,14 @@ Build completed successfully.
 - `norm_integralBounded_le` — session 194
 
 ### Sessions Completed
-       213 sessions
+       214 sessions
 
 ### Next Priority
-1. The 3 `@audit` tags in block comments (flagged as warnings) should be
-   moved to line comments -- block comment tags are fragile.
-2. Consider running `audit-scan.sh --check` in CI to catch malformed tags
-   before they reach the DB.
+1. **bosonSectorCore fields (3 of 5 provable):** `add_left` is trivial
+   (AddMonoidHom.map_add). `smul_left` needs conjugate-scalar of liftAddHom
+   (provable by PiTensorProduct induction). `conj_inner_symm` needs double
+   quotient induction + `bosonGramPerm_conj`. These 3 reduce FockSpace
+   sorrys from 5 Core fields to 2 (re_inner_nonneg, definite).
+
+2. **re_inner_nonneg and definite:** These require that the permanent of a
+   positive semidefinite Gram matrix is nonneg and that zero permane

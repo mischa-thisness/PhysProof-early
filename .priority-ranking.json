@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-15T22:55:21.105210",
-  "total_scored": 34,
-  "frontier_count": 8,
+  "generated": "2026-04-16T01:08:59.286944",
+  "total_scored": 33,
+  "frontier_count": 7,
   "targets": [
     {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 737,
+      "line": 900,
       "kind": "def",
       "difficulty": "hard",
       "score": 50,
@@ -44,26 +44,6 @@
       "triage_verdict": "LIKELY_TRUE"
     },
     {
-      "name": "bosonSymInner",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 602,
-      "kind": "def",
-      "difficulty": "hard",
-      "score": 40,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 17,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 18
-      },
-      "is_frontier": true,
-      "cascade_count": 6,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "ib_resolvent_left_inverse",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 1470,
@@ -86,7 +66,7 @@
     {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 859,
+      "line": 1023,
       "kind": "def",
       "difficulty": "hard",
       "score": 35,
@@ -146,7 +126,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 822,
+      "line": 986,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -166,7 +146,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 918,
+      "line": 1082,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -346,7 +326,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1344,
+      "line": 1508,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -366,7 +346,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1754,
+      "line": 1918,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -386,7 +366,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2316,
+      "line": 2480,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -606,7 +586,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1581,
+      "line": 1745,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": -17,

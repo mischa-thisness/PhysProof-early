@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="s214bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a1a"/>
+      <stop offset="60%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="s214gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#ff8c00"/>
+    </linearGradient>
+    <radialGradient id="s214glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s214blur">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="300" fill="url(#s214bg)" rx="8"/>
+
+  <!-- Title bar -->
+  <text x="30" y="28" fill="#8b949e" font-family="monospace" font-size="11">SESSION 214 — The Conjugation Trick</text>
+  <text x="620" y="28" fill="#484f58" font-family="monospace" font-size="10">2026-04-15 | 34→33 open | 649 done</text>
+
+  <!-- Central glow -->
+  <ellipse cx="450" cy="150" rx="200" ry="100" fill="url(#s214glow)">
+    <animate attributeName="rx" values="180;220;180" dur="6s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Tensor product visualization: symmetric power S^n(h) -->
+  <!-- n particles in a symmetric arrangement -->
+  <g transform="translate(300, 100)">
+    <!-- The permanent formula: sum over permutations -->
+    <text x="0" y="0" fill="#484f58" font-family="monospace" font-size="9">∑σ∈Sₙ ∏ᵢ ⟨fᵢ, g_{σ(i)}⟩</text>
+
+    <!-- Particle dots in symmetric arrangement -->
+    <circle cx="30" cy="30" r="6" fill="#7ee787" opacity="0.8">
+      <animate attributeName="cy" values="28;32;28" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="70" cy="40" r="6" fill="#7ee787" opacity="0.8">
+      <animate attributeName="cy" values="38;42;38" dur="2.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="110" cy="25" r="6" fill="#7ee787" opacity="0.8">
+      <animate attributeName="cy" values="23;27;23" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="35" r="6" fill="#7ee787" opacity="0.8">
+      <animate attributeName="cy" values="33;37;33" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Permutation arrows (the permanent) -->
+    <path d="M 30 40 C 40 55, 60 55, 70 50" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.5">
+      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 70 50 C 85 60, 100 45, 110 35" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.5">
+      <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 110 35 C 125 50, 140 50, 150 45" fill="none" stroke="#58a6ff" stroke-width="1" opacity="0.5">
+      <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.8s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- The key identity -->
+    <text x="0" y="75" fill="#ffd700" font-family="monospace" font-size="11" font-weight="bold">conj(⟨f,g⟩) = ⟨g,f⟩</text>
+    <text x="0" y="90" fill="#8b949e" font-family="monospace" font-size="9">conjugate → multilinear → lift → conjugate back</text>
+  </g>
+
+  <!-- Sorry counter crystal -->
+  <g transform="translate(700, 80)">
+    <polygon points="0,-25 22,-12 22,12 0,25 -22,12 -22,-12" fill="none" stroke="url(#s214gold)" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="0" y="5" fill="#ffd700" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">649</text>
+    <text x="0" y="40" fill="#7ee787" font-family="monospace" font-size="9" text-anchor="middle">proved</text>
+  </g>
+
+  <!-- Progress bar -->
+  <rect x="30" y="210" width="500" height="6" fill="#21262d" rx="3"/>
+  <rect x="30" y="210" width="480" height="6" fill="#7ee787" rx="3">
+    <animate attributeName="width" from="475" to="480" dur="2s" fill="freeze"/>
+  </rect>
+  <text x="540" y="216" fill="#7ee787" font-family="monospace" font-size="10">95.2%</text>
+
+  <!-- Session narrative -->
+  <text x="30" y="240" fill="#c9d1d9" font-family="monospace" font-size="11">1 sorry proved: bosonSymInner (130+ sessions blocked)</text>
+  <text x="30" y="255" fill="#8b949e" font-family="monospace" font-size="10">8 helper lemmas | PiTensorProduct.liftAddHom | conjugate-scalar rule</text>
+
+  <!-- Buddy: tardigrade -->
+  <g transform="translate(740, 200)">
+    <!-- Body -->
+    <ellipse cx="0" cy="0" rx="25" ry="15" fill="#4a3728" opacity="0.9"/>
+    <!-- Head -->
+    <circle cx="-25" cy="-5" r="10" fill="#5c4033"/>
+    <!-- Eyes -->
+    <circle cx="-29" cy="-8" r="2" fill="#ffd700"/>
+    <circle cx="-22" cy="-8" r="2" fill="#ffd700"/>
+    <!-- Legs (4 pairs) -->
+    <line x1="-15" y1="10" x2="-20" y2="22" stroke="#4a3728" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-5" y1="12" x2="-8" y2="24" stroke="#4a3728" stroke-width="2" stroke-linecap="round"/>
+    <line x1="5" y1="12" x2="8" y2="24" stroke="#4a3728" stroke-width="2" stroke-linecap="round"/>
+    <line x1="15" y1="10" x2="20" y2="22" stroke="#4a3728" stroke-width="2" stroke-linecap="round"/>
+    <!-- Speech bubble -->
+    <rect x="-75" y="-45" width="120" height="25" fill="#161b22" stroke="#30363d" rx="4"/>
+    <text x="-70" y="-29" fill="#c9d1d9" font-family="monospace" font-size="8">I survive everything.</text>
+    <text x="-70" y="-38" fill="#8b949e" font-family="monospace" font-size="7">Even Mathlib blockers.</text>
+  </g>
+</svg>
