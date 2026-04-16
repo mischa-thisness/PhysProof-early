@@ -319,6 +319,13 @@ python3 scripts/contagion-priority.py --json > /dev/null 2>&1 && echo "    Prior
 python3 scripts/contagion-priority.py --heatmap > /dev/null 2>&1 || true
 python3 scripts/axiom-debt.py --summary 2>/dev/null | sed 's/^/    /' || true
 
+# Empirical alignment intelligence (session 213+)
+echo "  Empirical alignment:"
+python3 scripts/axiom-stratification.py --json > /dev/null 2>&1 && echo "    Stratification: updated .axiom-stratification.json" || echo "    (stratification unavailable)"
+python3 scripts/detect-conditional-form.py --json > /dev/null 2>&1 && echo "    Conditional-form: updated .conditional-form-report.json" || echo "    (conditional-form unavailable)"
+python3 scripts/axiom-dependency-matrix.py > /dev/null 2>&1 && echo "    Axiom matrix: updated .axiom-dependency-matrix.json" || echo "    (axiom matrix unavailable)"
+python3 scripts/extract-experiment-benchmark.py > /dev/null 2>&1 && echo "    Benchmark: updated data/experiment-benchmark.json" || echo "    (benchmark unavailable)"
+
 # Intelligence loop: auto-calibrate difficulty, auto-emit thinking events, emission analytics
 echo "  Intelligence loop:"
 AUTOCAL_OUT=$(python3 scripts/calibrate-difficulty.py --auto --apply 2>/dev/null || echo "(auto-calibrate unavailable)")

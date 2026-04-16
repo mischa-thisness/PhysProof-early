@@ -302,6 +302,30 @@ PID_SKETCHES=$!
 ) > "$TMPDIR_SESSION/priority.out" &
 PID_PRIORITY=$!
 
+# 5g. Axiom stratification (trust level distribution — session 213)
+(
+    python3 scripts/axiom-stratification.py 2>&1 | tail -20 || echo "(stratification unavailable)"
+) > "$TMPDIR_SESSION/stratification.out" &
+PID_STRATIFICATION=$!
+
+# 5h. Conditional-form detection (tautological "done" inflation — session 213)
+(
+    python3 scripts/detect-conditional-form.py --summary 2>&1 | grep -E "SUMMARY|WARNING|Report:" || echo "(conditional-form unavailable)"
+) > "$TMPDIR_SESSION/conditional-form.out" &
+PID_CONDITIONAL=$!
+
+# 5i. Axiom-experiment dependency matrix (which experiments validate which axioms — session 213)
+(
+    python3 scripts/axiom-dependency-matrix.py --summary 2>&1 || echo "(axiom matrix unavailable)"
+) > "$TMPDIR_SESSION/axiom-matrix.out" &
+PID_AXIOM_MATRIX=$!
+
+# 5j. Experiment benchmark stats (empirical coverage snapshot — session 213)
+(
+    python3 scripts/extract-experiment-benchmark.py --stats 2>&1 || echo "(benchmark unavailable)"
+) > "$TMPDIR_SESSION/benchmark.out" &
+PID_BENCHMARK=$!
+
 # 6. Git context (commits + file changes since last session)
 (
     LAST_SESSION_COMMIT=$(git log --all --oneline --grep="^session\|^agent:\|^chore: session\|make end" --format="%H" -1 2>/dev/null || echo "")
@@ -383,6 +407,10 @@ wait $PID_RECLASSIFY  || echo "   (reclassify failed)"
 wait $PID_TRIAGE      || echo "   (triage failed)"
 wait $PID_SKETCHES    || echo "   (sketches failed)"
 wait $PID_PRIORITY    || echo "   (priority failed)"
+wait $PID_STRATIFICATION || echo "   (stratification failed)"
+wait $PID_CONDITIONAL || echo "   (conditional-form failed)"
+wait $PID_AXIOM_MATRIX || echo "   (axiom matrix failed)"
+wait $PID_BENCHMARK   || echo "   (benchmark failed)"
 wait $PID_GIT         || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HYPOTHESIS  || { echo "   (hypothesis failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HISTORY     || { echo "   (history failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -399,6 +427,10 @@ RECLASSIFY_OUT=$(cat "$TMPDIR_SESSION/reclassify.out" 2>/dev/null || echo "")
 TRIAGE_OUT=$(cat "$TMPDIR_SESSION/triage.out" 2>/dev/null || echo "")
 SKETCHES_OUT=$(cat "$TMPDIR_SESSION/sketches.out" 2>/dev/null || echo "")
 PRIORITY_OUT=$(cat "$TMPDIR_SESSION/priority.out" 2>/dev/null || echo "")
+STRATIFICATION_OUT=$(cat "$TMPDIR_SESSION/stratification.out" 2>/dev/null || echo "")
+CONDITIONAL_OUT=$(cat "$TMPDIR_SESSION/conditional-form.out" 2>/dev/null || echo "")
+AXIOM_MATRIX_OUT=$(cat "$TMPDIR_SESSION/axiom-matrix.out" 2>/dev/null || echo "")
+BENCHMARK_OUT=$(cat "$TMPDIR_SESSION/benchmark.out" 2>/dev/null || echo "")
 GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
 HYPOTHESIS_MD=$(cat "$TMPDIR_SESSION/hypothesis.md")
 HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
@@ -556,6 +588,20 @@ $TRIAGE_OUT
 ## Near-complete proof sketches (>70% done)
 $SKETCHES_OUT
 
+## Empirical alignment (session 213+)
+
+### Axiom stratification (trust levels)
+$STRATIFICATION_OUT
+
+### Conditional-form tautologies (done count inflation)
+$CONDITIONAL_OUT
+
+### Axiom-experiment dependency matrix
+$AXIOM_MATRIX_OUT
+
+### Experiment benchmark
+$BENCHMARK_OUT
+
 ## Target knowledge (accumulated learning from prior sessions)
 $TARGET_KNOWLEDGE
 
@@ -688,28 +734,10 @@ else
     bash scripts/emit.sh build "$SESSION_ID" "session start: $ERRORS build errors: $ERR_SAMPLE" 2>/dev/null || true
 fi
 
-# Emit session briefing SVG — visual anchor for the feed at session start
-COMPLETION_PCT=$(( DONE * 100 / (TOTAL + DONE + 1) ))
-BAR_W=$(( COMPLETION_PCT * 5 ))  # max 500px wide
-LAST_SCORE=$(python3 -c "
-import json, pathlib
-db = json.loads(pathlib.Path('.emission-compliance.json').read_text()) if pathlib.Path('.emission-compliance.json').exists() else {}
-sessions = db.get('sessions', [])
-print(sessions[-1].get('score', '?') if sessions else '?')
-" 2>/dev/null || echo "?")
-BUILD_LABEL=$([ "$ERRORS" -eq 0 ] && echo "CLEAN" || echo "BROKEN")
-BUILD_COLOR=$([ "$ERRORS" -eq 0 ] && echo "#50fa7b" || echo "#ff5555")
-bash scripts/emit.sh insight "session_$SESSION_ID" "<svg viewBox=\"0 0 900 70\" xmlns=\"http://www.w3.org/2000/svg\">
-<rect width=\"900\" height=\"70\" fill=\"#1a1a2e\" rx=\"4\"/>
-<text x=\"10\" y=\"14\" fill=\"#8be9fd\" font-size=\"8\" font-family=\"monospace\">SESSION $SESSION_ID</text>
-<text x=\"130\" y=\"14\" fill=\"$BUILD_COLOR\" font-size=\"7\" font-family=\"monospace\">BUILD: $BUILD_LABEL</text>
-<text x=\"10\" y=\"30\" fill=\"#bd93f9\" font-size=\"7\" font-family=\"monospace\">open: $TOTAL | done: $DONE | ready: $READY | stuck: $STUCK</text>
-<rect x=\"10\" y=\"38\" width=\"500\" height=\"8\" fill=\"#2a2a3e\" rx=\"2\"/>
-<rect x=\"10\" y=\"38\" width=\"$BAR_W\" height=\"8\" fill=\"#50fa7b\" rx=\"2\" opacity=\"0.8\"/>
-<text x=\"520\" y=\"45\" fill=\"#6272a4\" font-size=\"7\" font-family=\"monospace\">${COMPLETION_PCT}% complete</text>
-<text x=\"700\" y=\"14\" fill=\"#6272a4\" font-size=\"7\" font-family=\"monospace\">compliance: $LAST_SCORE/100</text>
-<text x=\"10\" y=\"62\" fill=\"#f8f8f2\" font-size=\"7\" font-family=\"monospace\" opacity=\"0.6\">$(date '+%Y-%m-%d %H:%M')</text>
-</svg>" 1 2>/dev/null || true
+# Briefing SVGs are generated by Claude in-conversation after session start.
+# Claude composes original SVG art and emits via:
+#   bash scripts/emit.sh insight "session_NNN" "<svg ...>"
+# Fallback: python3 scripts/generate-briefing-svg.py SESSION_ID BUILD_LABEL TOTAL DONE READY STUCK PCT SCORE
 
 # Daemons (sysmetrics + inverter) are now started by `make session` via start-daemons.sh
 
