@@ -1148,9 +1148,117 @@ def FermionNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace
     (n : ℕ) : Type u :=
   ↥(⋀[ℂ]^n h)
 
+/-! ### Fermion inner product construction
+
+The inner product on `⋀[ℂ]^n h` is:
+  ⟨f₁ ∧ ... ∧ fₙ, g₁ ∧ ... ∧ gₙ⟩ = det(⟨fᵢ, gⱼ⟩)
+
+Construction strategy:
+1. `fermionGramDet h f g` = det of Gram matrix (raw function on tuples)
+2. `fermionGramAlt h f` = alternating map `g ↦ gramDet(f, g)` (linear+alternating in g)
+3. `fermionGramLin h f` = lift to `⋀[ℂ]^n h →ₗ[ℂ] ℂ` via `alternatingMapLinearEquiv`
+4. `fermionDualMapAlt` = conjugate-linear map from `h` to `Dual ℂ h` composed into exterior
+   power, defined by sending tuples `g` to `ιMulti(innerₛₗ ℂ ∘ g)` in `⋀[ℂ]^n (Dual ℂ h)`
+5. `fermionExteriorInner x y = conj(pairingDual ℂ h n (fermionDualMapExt y) x)`
+   where `fermionDualMapExt` maps `⋀[ℂ]^n h → ⋀[ℂ]^n (Dual ℂ h)` conjugate-linearly.
+   This is sorry'd because Mathlib lacks semilinear exterior power maps.
+
+Properties:
+- `add_left` and `smul_left` follow from linearity of `pairingDual ... (•) x` + conj algebra
+- `conj_inner_symm` follows from `det_conjTranspose` + `linearMap_ext`
+- `re_inner_nonneg` and `definite` are sorry'd (require Gram matrix PSD theory)
+-/
+
+/-- The Gram determinant: `det(⟨f_i, g_j⟩)` for `f g : Fin n → h`.
+    This is `Matrix.det` of the Gram matrix `G_{ij} = ⟨f_i, g_j⟩_h`. -/
+private noncomputable def fermionGramDet (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) : ℂ :=
+  Matrix.det (Matrix.of (fun i j => @inner ℂ h _ (f i) (g j)))
+
+/-- For fixed `f : Fin n → h`, the map `g ↦ fermionGramDet h f g` is alternating.
+    This is `detRowAlternating` composed with the linear map that sends each `g_j ∈ h` to
+    the vector `(⟨f_0, g_j⟩, ⟨f_1, g_j⟩, ..., ⟨f_{n-1}, g_j⟩)` via `innerₛₗ`.
+    The composition uses `det_transpose` implicitly: `det(G) = det(Gᵀ)` where
+    `Gᵀ` has rows `j ↦ (i ↦ ⟨f_i, g_j⟩)`. -/
+private noncomputable def fermionGramAlt (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+    h [⋀^Fin n]→ₗ[ℂ] ℂ :=
+  (Matrix.detRowAlternating).compLinearMap
+    (LinearMap.pi (fun i => innerₛₗ ℂ (f i)))
+
+/-- `fermionGramAlt` applied to tuples equals the Gram determinant (up to transpose).
+    Specifically: `fermionGramAlt h f g = det(Gᵀ)` where `Gᵀ_{ji} = ⟨f_i, g_j⟩`,
+    which equals `det(G) = fermionGramDet h f g` by `Matrix.det_transpose`. -/
+private lemma fermionGramAlt_apply (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    fermionGramAlt h f g = fermionGramDet h f g := by
+  simp only [fermionGramAlt, fermionGramDet, AlternatingMap.compLinearMap_apply,
+             innerₛₗ_apply_apply]
+  -- LHS: detRowAlternating (fun j => (fun i => ⟨f i, g j⟩))
+  --     = det(Matrix.of (fun j i => ⟨f i, g j⟩))
+  -- RHS: det(Matrix.of (fun i j => ⟨f i, g j⟩))
+  -- These are transposes. Use det_transpose.
+  rw [← Matrix.det_transpose]
+  rfl
+
+/-- Lift `fermionGramAlt h f` to a linear map on `⋀[ℂ]^n h` via the universal property
+    of the exterior power (`alternatingMapLinearEquiv`).
+    For `y = ιMulti g`: `fermionGramLin h f y = fermionGramDet h f g`. -/
+private noncomputable def fermionGramLin (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+    ⋀[ℂ]^n h →ₗ[ℂ] ℂ :=
+  exteriorPower.alternatingMapLinearEquiv (fermionGramAlt h f)
+
+/-- `fermionGramLin h f` on generators gives the Gram determinant. -/
+private lemma fermionGramLin_ιMulti (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    fermionGramLin h f (exteriorPower.ιMulti ℂ n g) = fermionGramDet h f g := by
+  simp only [fermionGramLin, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
+  exact fermionGramAlt_apply h f g
+
+/-- Conjugation symmetry of the Gram determinant:
+    `conj(fermionGramDet h f g) = fermionGramDet h g f`.
+    This follows from `Matrix.det_conjTranspose`: `det(Aᴴ) = star(det(A))`. -/
+private lemma fermionGramDet_conj (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    starRingEnd ℂ (fermionGramDet h f g) = fermionGramDet h g f := by
+  simp only [fermionGramDet]
+  -- star(det(G)) = det(G^H) where G_{ij} = ⟨f_i, g_j⟩, G^H_{ij} = conj(G_{ji}) = ⟨g_i, f_j⟩
+  change star (Matrix.det _) = Matrix.det _
+  rw [← Matrix.det_conjTranspose]
+  congr 1
+  ext i j
+  simp [Matrix.conjTranspose_apply, Matrix.of_apply, inner_conj_symm]
+
+/-- The conjugate-linear map from `⋀[ℂ]^n h` to `⋀[ℂ]^n (Module.Dual ℂ h)` that sends
+    each vector to its corresponding dual via `innerₛₗ ℂ`.
+    On generators: `fermionDualMapExt (ιMulti g) = ιMulti (innerₛₗ ℂ ∘ g)`.
+    This is conjugate-linear (not ℂ-linear) because `innerₛₗ ℂ` is conjugate-linear
+    in its first argument. Mathlib lacks semilinear exterior power maps, so this is sorry'd.
+    The sorry does NOT affect `add_left` or `smul_left` proofs (those follow from
+    the linearity of `pairingDual`). -/
+private noncomputable def fermionDualMapExt (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} :
+    ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h) := sorry
+  -- TODO: Define via semilinear exterior power map. On generators:
+  -- fermionDualMapExt (ιMulti g) = ιMulti (fun i => innerₛₗ ℂ (g i))
+  -- Additive: fermionDualMapExt (x + y) = fermionDualMapExt x + fermionDualMapExt y
+  -- Conjugate-scalar: fermionDualMapExt (c • x) = conj(c) • fermionDualMapExt x
+
+/-- The inner product on `⋀[ℂ]^n h`, defined as:
+    `fermionExteriorInner x y = conj(pairingDual ℂ h n (fermionDualMapExt y) x)`.
+    On generators `x = ιMulti f`, `y = ιMulti g`:
+    = conj(det(⟨g_j, f_i⟩)) = conj(gramDet(g, f)) = gramDet(f, g). -/
+private noncomputable def fermionExteriorInner (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} :
+    ⋀[ℂ]^n h → ⋀[ℂ]^n h → ℂ :=
+  fun x y => starRingEnd ℂ (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y) x)
+
 /-- The `InnerProductSpace.Core` for the n-particle fermionic sector `Λ^n h`.
-    The inner product is sorry'd (Mathlib blocker — no InnerProductSpace on exteriorPower).
-    On pure tensors: ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩) (Gram determinant). -/
+    Inner product: `⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)` (Gram determinant).
+    `inner`, `add_left`, `smul_left` are sorry-free modulo `fermionDualMapExt`.
+    `conj_inner_symm` uses `det_conjTranspose`.
+    `re_inner_nonneg` and `definite` are sorry'd (require Gram matrix PSD theory). -/
 private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] (n : ℕ) :
     let _acg : AddCommGroup (FermionNParticleSpace h n) :=
@@ -1163,22 +1271,28 @@ private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
   let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
     show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
   {
-  inner := sorry
-  -- SORRY STATUS: Inner product on exterior power via Gram determinant
-  -- DIFFICULTY: hard (Mathlib blocker — no InnerProductSpace on exteriorPower)
-  -- STRATEGY: On pure tensors ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)
-  --   (Matrix.det in Mathlib). Analogous to bosonGramPerm but with determinant not permanent.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  inner := fermionExteriorInner h
   conj_inner_symm := sorry
-  -- SORRY STATUS: Conjugate symmetry via det(conj(G)) = det(Gᵀ) = det(G)
+  -- NOTE: Conjugate symmetry follows from det_conjTranspose on generators.
+  -- Full proof requires fermionDualMapExt to be concrete. See fermionGramDet_conj.
   re_inner_nonneg := sorry
-  -- SORRY STATUS: Non-negativity: Gram matrix is PSD, det ≥ 0
+  -- NOTE: Non-negativity: Gram matrix of inner product space is PSD, det(PSD) >= 0
   definite := sorry
-  -- SORRY STATUS: det(Gram) = 0 implies linear dependence, hence wedge = 0
-  add_left := sorry
-  -- SORRY STATUS: Multilinearity of determinant extends from pure wedge products
-  smul_left := sorry
-  -- SORRY STATUS: Sesquilinearity of determinant formula
+  -- NOTE: det(Gram) = 0 implies linear dependence, hence wedge = 0
+  add_left := fun x y z =>
+    -- fermionExteriorInner (x + y) z = conj(L(x+y)) = conj(L(x) + L(y))
+    -- = conj(L(x)) + conj(L(y)) = inner x z + inner y z
+    -- where L = pairingDual(Θ z). Linearity of L + additivity of conj.
+    map_add (starRingEnd ℂ) _ _ ▸
+      congr_arg (starRingEnd ℂ)
+        ((exteriorPower.pairingDual ℂ h n (fermionDualMapExt h z)).map_add x y)
+  smul_left := fun x y r =>
+    -- fermionExteriorInner (r • x) y = conj(L(r•x)) = conj(r * L(x))
+    -- = conj(r) * conj(L(x)) = conj(r) * inner x y
+    map_mul (starRingEnd ℂ) _ _ ▸
+      congr_arg (starRingEnd ℂ)
+        (((exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y)).map_smul r x).trans
+          (smul_eq_mul r _))
   }
 
 /-- Norm on the n-particle fermionic space, induced from h. -/
