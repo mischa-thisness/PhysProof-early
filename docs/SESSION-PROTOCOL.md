@@ -79,6 +79,12 @@ make analytics             # emission trend analysis (proved/session, stuck-to-p
 make journal-quality       # score journal quality 0-100 (ALL=1 for all journals)
 make retro                 # retrospective learning loop (prediction accuracy, trends)
 
+# Empirical alignment (session 213+)
+make axiom-matrix          # axiom-to-experiment dependency matrix (which experiments validate which axioms)
+make stratification        # classify axioms by epistemic level, compute per-node trust scores
+make conditional-form      # detect tautological theorems inflating done count (22 found)
+make benchmark             # extract 76 experiments to data/experiment-benchmark.json
+
 # Dashboard & publishing
 make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
 make research              # enrich Lean /- REFERENCES -/ blocks via scholarly APIs (Crossref, S2, arXiv)
@@ -108,7 +114,7 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
    - Wave 1 (17 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint, nolint-audit
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
-   - Steps 5-8 (targets, target knowledge bundles, reclassify unblocked, git context, hypothesis, history) run concurrently with Wave 1
+   - Steps 5-8 (targets, target knowledge bundles, reclassify unblocked, triage, sketches, priority, **axiom stratification**, **conditional-form detection**, **axiom-experiment matrix**, **experiment benchmark**, git context, hypothesis, history) run concurrently with Wave 1
 5. **Lean file index** — compact table of all `.lean` files with line counts and open sorry counts (Claude reads file contents on-demand via Read/Grep/Glob)
 6. **Integrity summary** — `integrity-summary.py` classifies each check as PASS/WARNING/CRITICAL, only expanding detail for findings
 7. **History synthesis** — last 5 sessions' context + activity log highlights (no full archive)
@@ -124,7 +130,7 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
 ### `make end MSG="session NNN: what was done"`
 
 Pipeline:
-- **Phase A (11 parallel integrity jobs + learning loop + intelligence loop):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Then learning loop: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index (with effectiveness scoring). Then intelligence loop: auto-calibrate difficulty from attempt signals, auto-emit thinking events from session behavior, emission analytics update. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
+- **Phase A (11 parallel integrity jobs + learning loop + empirical alignment + intelligence loop):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Then learning loop: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index (with effectiveness scoring), triage, sketches, priority ranking, axiom debt. Then **empirical alignment**: regenerate axiom stratification, conditional-form report, axiom-experiment dependency matrix, experiment benchmark. Then intelligence loop: auto-calibrate difficulty from attempt signals, auto-emit thinking events from session behavior, emission analytics update. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **journal quality scoring** (0-100 across 7 dimensions), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup + activity log rotation
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`

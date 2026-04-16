@@ -32,6 +32,17 @@ The session briefing (`make session`) automatically runs 22 integrity checks run
 | **Proof chain lint** | `proof-chain-lint.py` | Stale entries in `ConstructiveProofChain.lean` vs `.sorry-db` | `make proof-chain-lint` |
 | **@[nolint] suppression audit** | `nolint-audit.sh` | New `@[nolint]` suppressions since last snapshot; tracks all suppressions in `.nolint-registry` | `make nolint-audit` |
 
+## Empirical Alignment Checks (Session 213)
+
+Four additional analysis tools run during session lifecycle (steps 5g-5j in `make session`, learning loop in `make end`). These are not integrity gates but provide critical context for proof target selection and project health assessment.
+
+| Check | Script | What it provides | Standalone |
+|-------|--------|-----------------|------------|
+| **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps which experiments validate which axioms. Answers: "if axiom X is wrong, which experiments break?" 50% coverage as of session 213. | `make axiom-matrix` |
+| **Axiom stratification** | `axiom-stratification.py` | Classifies 38 axioms into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder). Computes per-node trust scores. 95/174 nodes fully trusted. | `make stratification` |
+| **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. 22 found, all counted as "done". Genuine proof count: 625, not 647. | `make conditional-form` |
+| **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts 76 formalized experiments to `data/experiment-benchmark.json`. 6 domains, all sorry-free. First standalone experiment dataset for proof assistants. | `make benchmark` |
+
 ## Scan Deduplication
 
 `make end` skips redundant read-only checks when no `.lean` files changed since `make session`:

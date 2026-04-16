@@ -121,7 +121,42 @@ Never use regex-based string replacement on template literals. Always test-rende
 - **Puppeteer:** All launches MUST include `--use-gl=swiftshader` (Chrome 131+).
 - **Smoke test:** `node tests/dashboard-smoke.js` before and after every dashboard edit.
 
-## SVG & Visual Assets
+## Dashboard Sync
+
+After any commit that changes session journals, proofs count, or dashboard data, ALWAYS verify the dashboard SPA has actually been synced and deployed. Do not assume `make end` or commit hooks will propagate changes — run the sync explicitly and check the live URL.
+
+## Lean Proof Workflow
+
+- Never edit or 'fix' files from an in-progress parallel agent session unless explicitly asked.
+- Before committing, run `assert_no_sorry` guards and the full build; stale guards have repeatedly broken builds.
+- When generating new Lean files, compile incrementally file-by-file rather than batch-writing 10+ files and debugging at the end.
+
+## HTML/JS Template Safety
+
+When editing dashboard HTML that contains JS template literals, always escape backticks, quotes, and newlines carefully. After any such edit, fetch the deployed page and grep for blank-page / syntax-error symptoms before declaring done.
+
+## SVG Art Generation
+
+**You are the primary SVG artist.** Use as many tokens as you want to compose original, creative SVG art. Never delegate to scripts what your own creativity can produce.
+
+### Three SVG moments per session
+
+1. **Briefing SVG (session start):** After `make session` completes, compose an original SVG (viewBox `0 0 900 70`) that visualizes the session state — sorry counts, build status, completion percentage, mood. Emit via: `bash scripts/emit.sh insight "session_NNN" "<svg ...>"`
+
+2. **Celebration SVG (each proved theorem):** When you prove a sorry, compose an original SVG (viewBox `0 0 900 70`) celebrating the specific theorem — what it means, what it unblocks, the difficulty you overcame. Emit via: `bash scripts/emit.sh insight "TARGET_NAME" "<svg ...>"`
+
+3. **Session SVG (session end):** Before running `make end`, compose a full session artwork (viewBox `0 0 900 300`) capturing the session narrative. Write to `JOURNAL/session-NNN.svg`. Include a random **claude-code-buddy** creature (copperslug, mothling, axolotl, tardigrade, mantis_shrimp, jellyfish, chameleon, owl, octopus, pangolin, firefly, or fox) with a personality-specific quote. The `end-session.sh` script will skip auto-generation if the SVG already exists.
+
+### Creative guidelines
+
+- **Be genuinely creative.** Each SVG should be a unique composition, not a template fill. Use the session data as inspiration, not as form fields.
+- **Incorporate session metrics as visual metaphor:** proved count as stars/particles/crystals, domain colors, contagion as red tendrils, completion as arcs/rings, failed strategies as geological fossils.
+- **Animate meaningfully:** CSS `@keyframes` for breathing, pulsing, orbiting, growing. Animation speed/intensity should reflect session energy.
+- **The buddy creature is mandatory in session SVGs.** Pick a different one each time. Give it a quote that reflects the session.
+- **No size limits.** SVG payloads have no truncation. Be as detailed as the art demands.
+- **Fallback scripts exist** (`generate-session-svg.py`, `generate-celebration-svg.py`, `generate-briefing-svg.py`) for autonomous loops and backfill. They produce randomized algorithmic art. Your in-conversation art should surpass them.
+
+### SVG & Visual Assets (general)
 
 Never overwrite hand-crafted SVG files. Check if manually created before writing.
 
@@ -175,8 +210,8 @@ Automated quality monitoring runs at session boundaries. Summaries appear in the
 - **SVG gallery** — scrollable session art thumbnails on `/live`, click to jump to journal
 
 **Lifecycle integration:**
-- `make session`: Step 0 runs freshness watchdog with auto-repair; briefing includes intelligence summary
-- `make end`: Phase A learning loop includes auto-calibration + auto-emit thinking + analytics; Phase B scores journal quality + records emission compliance; Phase E runs retrospective
+- `make session`: Step 0 runs freshness watchdog with auto-repair; steps 5g-5j run empirical alignment tools in parallel (stratification, conditional-form, axiom matrix, benchmark); briefing includes intelligence + empirical alignment summaries
+- `make end`: Phase A learning loop includes auto-calibration + auto-emit thinking + analytics + empirical alignment regeneration (stratification, conditional-form, axiom matrix, benchmark); Phase B scores journal quality + records emission compliance; Phase E runs retrospective
 - `make loop-start`/`loop-end`: inherits all above via start-session.sh and end-session.sh
 
 ## Autonomous Proof Loop
@@ -207,6 +242,24 @@ Seven new analysis tools, two new Lean modules, seven new Makefile targets:
 **Lean modules:**
 - `PhysProof/Axioms/MathLibDebt.lean` — Principled axiom declarations for Mathlib gaps (SymmetricPower IPS)
 - `PhysProof/Bridge/QuantumInfoBridge.lean` — Cross-project exchange (PVM-POVM bridge, info mass gap, 0 sorry)
+
+## Empirical Alignment Tooling (Session 213)
+
+Four tools bridging formal proofs to physical reality. All integrated into session lifecycle (steps 5g-5j in `make session`, learning loop in `make end`).
+
+| Command | Script | Purpose |
+|---------|--------|---------|
+| `make axiom-matrix` | `axiom-dependency-matrix.py` | Which experiments validate which axioms. "If axiom X is wrong, which experiments break?" |
+| `make stratification` | `axiom-stratification.py` | Classify 38 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
+| `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 22 found. |
+| `make benchmark` | `extract-experiment-benchmark.py` | Extract 76 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
+
+**Key findings from session 212-213 audit:**
+- **Genuine proof count is 625, not 647** — 22 conditional-form theorems are tautological (including the main YM theorem)
+- **50% of axioms** have experimental coverage through the dependency graph
+- **95/174 nodes** are fully trusted (level 0-1, no axiom dependencies)
+- **38 axioms** across 10 files (2 redundant removed in session 213)
+- Briefing shows: trust level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown
 
 ## Reference Documents
 
