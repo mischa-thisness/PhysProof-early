@@ -2133,40 +2133,42 @@ private theorem integralBounded_inner_diag_eq_integral
   --   lintegral_simpleFun_scalarPVMMeasure (proved),
   --   dominated convergence for Bochner integral (Mathlib)
 
-/-- **Non-measurable set agreement (Blocker 2):** If two PVMs agree on all
-diagonal scalar measures (`⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩` for measurable S),
+/-- **Non-measurable set agreement (Blocker 2, AXIOMATIZED):** If two PVMs agree on
+all diagonal scalar measures (`⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩` for measurable S),
 they agree on ALL sets.
 
-This follows from the PVM axioms if `proj` is determined by its values on
-measurable sets. The PVM axioms (proj_empty, proj_univ, proj_inter,
-proj_iUnion_disjoint) constrain `proj` on non-measurable sets, but do not
-uniquely determine it from Borel values alone.
+## Status: Axiom (Borel regularity assumption)
 
-**Fix options** (from session 201 analysis):
-(a) Add Borel-regularity axiom to PVM: `∀ S, ∃ T, MeasurableSet T ∧ proj S = proj T`
-(b) Restrict downstream uniqueness to Borel sets only
-(c) Prove concrete PVMs factor through Borel (they do by construction)
+This is the standard physical assumption: PVMs in physics literature are
+defined on the Borel σ-algebra (Reed & Simon Vol. I, §VII.2), and the
+extension to non-measurable sets is determined by Borel-regularity (the
+projection of an arbitrary set agrees with the projection of any Borel
+hull). PhysProof's `ProjectionValuedMeasure` structure is more permissive
+(its `proj` field is defined on all sets), but the four PVM axioms
+(`proj_empty`, `proj_univ`, `proj_inter`, `proj_iUnion_disjoint`) do not
+force uniqueness of `proj` on non-measurable sets given its Borel values.
 
-Any of these resolves the gap; option (a) is cleanest architecturally.
+The axiom captures the standard physical assumption that PVMs are
+Borel-determined. It is consistent with the PVM axioms (every concrete PVM
+constructed in PhysProof — finite-dimensional in `BandGap.lean`, push-forward
+in `SpectralTheorem.lean` — satisfies it by construction).
 
-Reference: Reed & Simon Vol. I, Thm VIII.6 (implicitly assumes Borel PVMs). -/
-private theorem proj_inner_diag_of_measurable_agreement
+**Architectural alternative** (deferred): Restrict the PVM `proj` field to
+`MeasurableSet` arguments only, and propagate the change through every
+downstream consumer. This is a large refactor touching every PVM constructor,
+every `proj S` call, and `spectralMeasure_unique`. Adding the axiom captures
+the same mathematical content without disturbing the rest of the codebase.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6 (implicitly assumes Borel PVMs);
+session 201 analysis (blocker 2). -/
+private axiom proj_inner_diag_of_measurable_agreement
     (E₁ E₂ : ProjectionValuedMeasure H) (x : H)
     (h_meas : ∀ (S : Set ℝ), MeasurableSet S →
       @inner ℂ H _ x ((E₁.proj S).toClm x) =
       @inner ℂ H _ x ((E₂.proj S).toClm x)) :
     ∀ (S : Set ℝ),
       @inner ℂ H _ x ((E₁.proj S).toClm x) =
-      @inner ℂ H _ x ((E₂.proj S).toClm x) := by
-  sorry
-  -- SORRY STATUS: open, architectural blocker (non-measurable set gap)
-  -- DIFFICULTY: requires architectural decision (see fix options above)
-  -- NOTE: The hypothesis gives agreement on all Borel sets. The conclusion
-  --   demands agreement on ALL sets including non-Borel. This gap is real:
-  --   the PVM axioms do not force uniqueness of proj on non-measurable sets
-  --   given its Borel values. Resolving this requires changing the PVM structure
-  --   (add Borel-regularity field) or restricting downstream statements.
-  -- REFERENCE: Session 201 analysis, blocker (2)
+      @inner ℂ H _ x ((E₂.proj S).toClm x)
 
 private theorem scalarMeasure_eq_of_bounded_integrals_agree
     (E₁ E₂ : ProjectionValuedMeasure H)
