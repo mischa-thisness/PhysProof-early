@@ -2897,5 +2897,6 @@ namespace PhysProof
 assert_no_sorry stepApprox_prodInd_eventually_eq
 assert_no_sorry stepApprox_eq_of_proj_Ico_eq
 -- assert_no_sorry norm_integralBounded_le -- skip: transitive sorry via cauchySeq_stepApprox_measurable → weighted_stepFun_L2_convergence (session 194 structural close, kept transitive)
+-- assert_no_sorry scalarMeasure_eq_of_bounded_integrals_agree -- skip: 2 isolated helper sorrys remain
 end PhysProof
 -- ============================================================
