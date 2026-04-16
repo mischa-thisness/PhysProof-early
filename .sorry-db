@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T07:47:45.835569",
+  "generated": "2026-04-16T08:23:56.502994",
   "stats": {
     "total": 33,
     "total_sorry_tokens": 54,
@@ -29379,6 +29379,95 @@
           "title": "Hall, *Quantum Theory for Mathematicians*",
           "url": "https://link.springer.com/book/10.1007/978-1-4614-7116-5",
           "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "body": "# Mathlib Debt Tracker\n\nDocuments outstanding Mathlib infrastructure gaps blocking PhysProof.\n\n## Current Gaps (v4.30.0-rc1)\n\n1. **SymmetricPower InnerProductSpace** -- blocks boson Fock sectors\n2. **ExteriorPower InnerProductSpace** -- blocks fermion Fock sectors\n\n## Connection to Yang-Mills\n\nThe FockSpace module needs InnerProductSpace instances on symmetric and exterior\npowers of a Hilbert space. These are standard mathematical facts that Mathlib\nhas not yet formalized. When they arrive, multiple FockSpace sorrys become\nimmediately provable.",
+      "id": "mathlib_debt",
+      "label": "Mathlib Debt Tracker",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [
+        "fock"
+      ],
+      "blockedBy": [],
+      "desc": "Principled axiom declarations tracking Mathlib gaps (SymmetricPower, ExteriorPower IPS) blocking FockSpace infrastructure",
+      "relevance": "Documents 2 outstanding Mathlib gaps. When Mathlib fills these, multiple FockSpace sorrys become immediately provable.",
+      "diffRationale": "Pure tracking. No proofs needed. 0 sorrys.",
+      "ref": "Reed & Simon Vol. II, Ch. X.7",
+      "url": "https://en.wikipedia.org/wiki/Inner_product_space",
+      "links": [
+        {
+          "title": "Inner product space (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inner_product_space",
+          "type": "wiki"
+        },
+        {
+          "title": "Symmetric power (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Symmetric_power",
+          "type": "wiki"
+        },
+        {
+          "title": "Exterior algebra (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Exterior_algebra",
+          "type": "wiki"
+        },
+        {
+          "title": "Reed & Simon Vol. II",
+          "url": "https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness",
+          "type": "book"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
+      "body": "# PVM-POVM Bridge\n\nCross-project exchange module connecting PhysProof spectral measures\nto quantum information measurement theory.\n\n## Bridge Points\n\n1. **PVM to POVM:** Projection-valued measures as special case of POVMs\n   where all operators are orthogonal projections\n2. **Information Mass Gap:** Exponential correlation decay from mass gap Delta,\n   connecting Yang-Mills to entanglement structure via area law\n\n## Proved Theorems\n\n* `correlationBound_pos` -- correlation bound is non-negative\n* `correlationBound_decreasing` -- correlation bound decreases with distance",
+      "id": "pvm_povm_bridge",
+      "label": "PVM-POVM Bridge",
+      "phase": 1,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "spectral_measure"
+      ],
+      "desc": "Cross-project bridge connecting PhysProof spectral measures (PVM) to quantum information (POVM), with information-theoretic mass gap bounds",
+      "relevance": "Bridges PhysProof unique spectral theory to quantum info frameworks. InformationMassGap connects Yang-Mills gap to entanglement area laws via exponential correlation decay.",
+      "diffRationale": "Structures and basic theorems. correlationBound_pos and correlationBound_decreasing fully proved. 0 open sorrys.",
+      "ref": "Reed & Simon Vol. I; Petz (2003)",
+      "url": "https://en.wikipedia.org/wiki/POVM",
+      "links": [
+        {
+          "title": "POVM (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/POVM",
+          "type": "wiki"
+        },
+        {
+          "title": "Projection-valued measure (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Projection-valued_measure",
+          "type": "wiki"
+        },
+        {
+          "title": "Area law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Area_law_(quantum_physics)",
+          "type": "wiki"
+        },
+        {
+          "title": "Petz recovery map",
+          "url": "https://en.wikipedia.org/wiki/Petz_recovery_map",
+          "type": "wiki"
+        },
+        {
+          "title": "Reed & Simon Vol. I",
+          "url": "https://www.sciencedirect.com/book/9780125850013/functional-analysis",
+          "type": "book"
         }
       ],
       "axiom_count": 0,
