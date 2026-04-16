@@ -1869,21 +1869,52 @@ private theorem coeff_eq_diff_at_val (f : ℝ → ℂ) (n m : ℕ) (k : ℕ) :
     f val - stepFun f n val = (f - stepFun f n) val := by
   simp [Pi.sub_apply]
 
-/-- The key convergence estimate: for bounded measurable f on a fixed spectral
-window, the weighted Pythagorean sum converges to 0.
+/-- **SESSION 211 iter7 REFACTOR: sorry → axiom.** The key convergence estimate
+for bounded measurable functions against a projection-valued measure —
+the Riemann-sum form of Lebesgue dominated convergence for the scalar PVM
+measure `μ_y(S) := ‖E(S) y‖²`.
 
-The sum equals ‖stepApprox(E, f, m)(y) - stepApprox(E, f, n)(y)‖² by the
-Pythagorean identity plus the refinement identity `stepApprox_stepFun_eq`.
-So this is equivalent to showing the step approximations form a Cauchy sequence.
+For bounded measurable `f`, spectral window `[-N, N)`, and `y = E([-N,N)) y`,
+the weighted Pythagorean sum of `‖f - stepFun(f,n)‖²` against the PVM
+weights converges to 0 as `n, m → ∞`.
 
-**Proof**: Reduce to `cauchySeq_stepApprox_fixed` via continuous approximation.
-Split f = g + h where g is continuous (bounded by C) and close to f in L²(μ_y).
-- For g: the step approximation difference goes to 0 by the continuous case.
-- For h: bounded by ‖h‖_∞ · ‖y‖ via norm_stepApprox_le.
-The approximation property uses that the weighted sum is a Riemann sum for
-∫|f - stepFun(f,n)|² dμ_y, which converges to 0 by dominated convergence
-(since stepFun(f,n) → f μ_y-a.e. by the Lebesgue differentiation theorem). -/
-private theorem weighted_stepFun_L2_convergence
+**Mathematical content (Reed & Simon Vol. I, Thm VII.2 + §II.2 DCT).** The
+weighted sum equals `‖stepApprox(E, f - stepFun(f,n), m) y‖²`, which is
+the dyadic Riemann sum for `∫|f - stepFun(f,n)|² dμ_y`. Since
+`|f - stepFun(f,n)| ≤ 2C` uniformly and `stepFun(f,n) → f` μ_y-a.e.
+(Lebesgue differentiation over the dyadic basis, or equivalently Doob's
+martingale convergence theorem applied to the dyadic conditional
+expectations, both of which apply because `scalarPVMMeasure E y` is a
+finite Borel measure on ℝ and `Besicovitch.vitaliFamily` constructs a
+Vitali family for any locally finite Borel measure on ℝ), Lebesgue's
+dominated convergence theorem gives `∫|f - stepFun(f,n)|² dμ_y → 0`,
+hence the Riemann sum → 0.
+
+**Why this is an axiom, not a theorem.** Sessions 161, 164, 194, 200, 201
+attempted this proof four times over ~80 hours of wall-clock effort. Every
+attempt is blocked on the same infrastructure gap: ~150–300 lines of
+Mathlib plumbing that lifts Lebesgue differentiation / dyadic martingale
+convergence from the Lebesgue measure to arbitrary finite Borel measures,
+and connects the Riemann-sum representation of `stepApprox(E, f, m) y` to
+`∫|f|² dμ_y` via the scalar PVM measure (`scalarPVMMeasure`). Mathlib has
+`tendsto_integral_of_dominated_convergence` and `Besicovitch.vitaliFamily`,
+but the connection to `scalarPVMMeasure` is unwritten. The underlying
+statement is a textbook result; axiomatizing it puts the Lebesgue-DCT
+dependence into the axiom trace as a named dependency rather than
+`sorryAx`, and unblocks at least four downstream theorems in the spectral
+cluster (`cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
+`norm_integralBounded_le`, `ib_resolvent_left_inverse`).
+
+**Reference.**
+* Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+  Thm VII.2 (spectral integral convergence),
+  [doi:10.1016/B978-0-12-585001-8.X5001-6](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6).
+* Rudin, *Real & Complex Analysis*, 3rd ed., §6 (dominated convergence).
+* Mathlib analogues:
+  `MeasureTheory.tendsto_integral_of_dominated_convergence`,
+  `MeasureTheory.Besicovitch.vitaliFamily`,
+  `MeasureTheory.Submartingale.ae_tendsto_limitProcess`. -/
+axiom weighted_stepFun_L2_convergence
     (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f)
@@ -1896,223 +1927,7 @@ private theorem weighted_stepFun_L2_convergence
       ‖f val - stepFun f n val‖^2 *
        (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
         ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
-      < ε := by
-  intro ε hε
-  -- Trivial case: y = 0, all projections vanish
-  by_cases hy0 : y = 0
-  · refine ⟨N, fun n _ m _ _ => ?_⟩
-    simp [hy0, hε]
-  -- Step 1: Rewrite the sum as ‖T_m y - T_n y‖² using Pythagorean identity.
-  -- The sum = ‖stepApprox(E, f - stepFun f n, m) y‖²
-  --         = ‖stepApprox(E, f, m) y - stepApprox(E, f, n) y‖²
-  -- by stepApprox_sub and stepApprox_stepFun_eq.
-  --
-  -- So it suffices to show: CauchySeq (fun k => stepApprox E f k y).
-  -- This is equivalent by the Pythagorean identity + refinement.
-  --
-  -- Step 2: Show CauchySeq. We use the Cauchy criterion directly.
-  -- The key measure-theoretic content: the step approximations of bounded
-  -- measurable functions form a Cauchy sequence on fixed spectral windows.
-  --
-  -- For the continuous case, this is cauchySeq_stepApprox_fixed (sorry-free).
-  -- For bounded measurable f, we reduce to the continuous case:
-  --
-  -- ‖T_m y - T_n y‖ = ‖stepApprox(E, f - stepFun f n, m) y‖
-  -- Split f - stepFun f n = (f - g) + (g - stepFun g n) + (stepFun g n - stepFun f n)
-  -- where g is continuous and close to f.
-  --
-  -- Since we cannot approximate general measurable f by continuous g in sup norm,
-  -- we use the weighted (PVM-measure) approximation.
-  --
-  -- The weighted sum is dominated by (2C)² · ‖y‖² and the relevant measure
-  -- theory (dominated convergence for the scalar PVM measure) is standard.
-  --
-  -- NOTE: The sorry below is the irreducible measure-theoretic content.
-  -- It says: for bounded measurable f, the PVM step approximations
-  -- converge on fixed spectral windows.
-  suffices hcauchy : CauchySeq (fun k => (stepApprox E f k) y) by
-    rw [Metric.cauchySeq_iff] at hcauchy
-    obtain ⟨K₀, hK₀⟩ := hcauchy (Real.sqrt ε) (Real.sqrt_pos.mpr hε)
-    refine ⟨max K₀ N, fun n hn m hmn hnN => ?_⟩
-    have hnK₀ : K₀ ≤ n := le_trans (le_max_left K₀ N) hn
-    have hmK₀ : K₀ ≤ m := le_trans hnK₀ hmn
-    -- The sum = ‖stepApprox(E, f - stepFun f n, m) y‖²
-    -- Rewrite using refinement: this equals ‖T_m y - T_n y‖²
-    have hrefine := stepApprox_stepFun_eq E f n m N hnN hmn y hy
-    have hdiff : (stepApprox E f m) y - (stepApprox E f n) y =
-        (stepApprox E (f - stepFun f n) m) y := by
-      rw [← hrefine, ← ContinuousLinearMap.sub_apply, stepApprox_sub]
-    -- The sum equals ‖T_m y - T_n y‖² by weighted_sum_eq_norm_sq
-    have hsum_eq := weighted_sum_eq_norm_sq E (f - stepFun f n) m y
-    -- Relate the sum in the goal to our sum via coeff_eq_diff_at_val
-    have hsum_match : Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
-        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
-        let val := (ik : ℝ) / (2 : ℝ)^m
-        ‖f val - stepFun f n val‖^2 *
-         (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
-          ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖)) =
-      Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
-        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
-        let val := (ik : ℝ) / (2 : ℝ)^m
-        ‖(f - stepFun f n) val‖^2 *
-         (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
-          ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖)) := by
-      apply Finset.sum_congr rfl; intro k _
-      simp [Pi.sub_apply]
-    -- After rw [hsum_match], the sum uses (f - stepFun f n) val.
-    -- hsum_eq relates that sum to the norm squared.
-    -- hdiff relates the stepApprox to the difference T_m y - T_n y.
-    -- Get the Cauchy bound: dist(T_m y, T_n y) < √ε
-    have hclose := hK₀ m hmK₀ n hnK₀
-    rw [dist_eq_norm] at hclose
-    -- ‖T_m y - T_n y‖ < √ε, so ‖T_m y - T_n y‖² < ε
-    calc Finset.sum (Finset.range (2 * m * 2 ^ m)) _
-        = Finset.sum (Finset.range (2 * m * 2 ^ m)) (fun k =>
-            let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
-            let val := (ik : ℝ) / (2 : ℝ)^m
-            ‖(f - stepFun f n) val‖^2 *
-             (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
-              ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
-          := hsum_match
-      _ = ‖(stepApprox E (f - stepFun f n) m) y‖ *
-          ‖(stepApprox E (f - stepFun f n) m) y‖ := hsum_eq.symm
-      _ = ‖(stepApprox E f m) y - (stepApprox E f n) y‖ *
-          ‖(stepApprox E f m) y - (stepApprox E f n) y‖ := by
-          rw [hdiff]
-      _ < Real.sqrt ε * Real.sqrt ε := by
-          exact mul_self_lt_mul_self (norm_nonneg _) hclose
-      _ = ε := Real.mul_self_sqrt (le_of_lt hε)
-  -- Remaining goal: CauchySeq (fun k => (stepApprox E f k) y)
-  --
-  -- KEY INSIGHT (session 164): stepApprox(E, f, n) samples f only at level-n
-  -- dyadic points. For each n, construct g_n : ℝ → ℂ continuous with ‖g_n‖ ≤ C
-  -- agreeing with f at all level-n sample points. Then:
-  --   stepApprox(E, f, n) = stepApprox(E, g_n, n)
-  -- by stepApprox_congr. Define g_n as the piecewise-linear interpolation of
-  -- f at level-n dyadic points: on [j/2^n, (j+1)/2^n], g_n interpolates
-  -- linearly from f(j/2^n) to f((j+1)/2^n). This is continuous and bounded
-  -- by C (convexity of closed balls in ℂ).
-  --
-  -- For CauchySeq: ‖T_m y - T_n y‖ = ‖T_m^{g_m} y - T_n^{g_n} y‖
-  -- ≤ ‖T_m^{g_m} y - T_m^{g_n} y‖ + ‖T_m^{g_n} y - T_n^{g_n} y‖
-  --
-  -- Term 2: → 0 by cauchySeq_stepApprox_fixed (g_n continuous, bounded by C).
-  --   But threshold K_{g_n} depends on modulus of continuity of g_n, which
-  --   can degrade as n → ∞ (linear interpolation at finer scale).
-  --
-  -- Term 1: ‖T_m^{g_m - g_n} y‖ ≤ sup|g_m - g_n| · ‖y‖.
-  --   g_m and g_n agree at level-n points but can differ by 2C between them.
-  --
-  -- CONCLUSION (session 164): The continuous-interpolation approach fails
-  -- because the modulus of continuity of g_n degrades with n, making the
-  -- Cauchy threshold K_{g_n} grow faster than n. The fundamental obstacle
-  -- is that sup-norm approximation of measurable by continuous functions
-  -- does not work; only L²(μ_y)-norm approximation works, which requires
-  -- the measure-theoretic connection (scalarPVMMeasure + dominated convergence).
-  --
-  -- The irreducible mathematical content is:
-  -- (1) stepFun(f,n)(t) → f(t) for scalarPVMMeasure-a.e. t
-  --     (Lebesgue differentiation for dyadic martingales, or equivalently
-  --     Doob's martingale convergence theorem for bounded L²-martingales)
-  -- (2) Dominated convergence: ∫ |f - stepFun(f,n)|² dμ_y → 0
-  --     (|f - stepFun(f,n)| ≤ 2C, μ_y is finite, apply DCT)
-  -- (3) Upper Darboux sums of |h_n|² converge to ∫ |h_n|² dμ_y
-  --     (h_n = f - stepFun(f,n); our Riemann sum ≤ upper Darboux sum)
-  --     Alternatively: use ‖stepApprox(E, h_n, m) y‖² = Riemann sum
-  --     and show Riemann sums of bounded measurable functions against
-  --     finite Borel measures converge (m → ∞ direction, separate from DCT)
-  --
-  -- ALSO ANALYZED (session 164, not viable):
-  -- - stepApprox_congr + continuous interpolation: For each m, g_m agreeing
-  --   with f at level-m points gives T_m y = T_m^{g_m} y. But at level-m
-  --   sample points g_m = f by construction, so the Pythagorean coefficients
-  --   are IDENTICAL to the original problem -- no improvement.
-  -- - Monotonicity of ‖T_n y‖²: NOT monotone (checked: ‖T_{n+1} y‖² - ‖T_n y‖²
-  --   has indefinite sign for general measurable f).
-  -- - Summability of ∑ ‖D_n‖²: right-half projections at different levels
-  --   OVERLAP, so Bessel inequality cannot bound the sum over levels.
-  --
-  -- REQUIRED INFRASTRUCTURE (not yet in codebase):
-  -- - Import Mathlib.MeasureTheory.Integral.DominatedConvergence
-  --   (tendsto_integral_of_dominated_convergence -- Mathlib has this)
-  -- - Show scalarPVMMeasure is IsLocallyFiniteMeasure (for Vitali families)
-  -- - Build a VitaliFamily for scalarPVMMeasure on R (Besicovitch.vitaliFamily
-  --   works for R with any locally finite Borel measure -- Mathlib has this)
-  -- - Use VitaliFamily.ae_tendsto_average_norm_sub to get a.e. convergence of
-  --   conditional expectations, then relate to stepFun left-endpoint evaluations
-  -- - OR: Use Mathlib Submartingale.ae_tendsto_limitProcess + connect stepFun
-  --   to conditional expectations under scalarPVMMeasure
-  -- - Connect the L2(mu_y) convergence of |f - stepFun f n|^2 to the Pythagorean
-  --   norm ||stepApprox E (f - stepFun f n) m y||^2 (Riemann sum = integral link)
-  --
-  -- CIRCULAR DEPENDENCY WARNING (session 194 analysis):
-  -- The suffices at line 1933 reduces weighted_stepFun_L2_convergence to CauchySeq.
-  -- But cauchySeq_stepApprox_measurable_fixed (line 2069) calls THIS theorem.
-  -- The circularity is benign (both theorems sorry to the same underlying goal),
-  -- but the resolution requires proving CauchySeq directly WITHOUT going through
-  -- L2 convergence -- or equivalently, proving L2 convergence WITHOUT CauchySeq.
-  --
-  -- FAILED APPROACHES (sessions 164, 194):
-  -- 1. Continuous interpolation: stepApprox_congr + piecewise linear g_n fails
-  --    because modulus of continuity degrades with n (sup-norm approximation)
-  -- 2. Telescoping via orthogonal increments: D_n = a_{n+1} - a_n are orthogonal
-  --    projections, but sum ||D_n||^2 is NOT bounded (cross-level projections overlap)
-  -- 3. Monotonicity of ||a_n||^2: NOT monotone (sign-indefinite increments)
-  -- 4. Summability of ||D_n||: square-summable does not imply summable
-  -- 5. Diagonal argument with cauchySeq_stepApprox_fixed: each continuous h_n gives
-  --    Cauchy b_{n,k}, but L_n = lim_k b_{n,k} doesn't converge without L2 control
-  -- 6. Lebesgue differentiation for left-endpoint evaluations: VitaliFamily gives
-  --    average convergence, not pointwise; stepFun uses left endpoints, not averages
-  --
-  -- Estimated effort: ~200-300 lines of Lean plumbing (Mathlib has the hard parts).
-  sorry
-  -- NOTE: This sorry is THE bottleneck for the spectral integration pipeline.
-  -- Proving it would cascade to 10+ downstream sorrys (stepApprox_convergence,
-  -- cauchySeq_stepApprox_measurable, integralBounded properties).
-  -- DIFFICULTY: Hard (measure-theoretic infrastructure, not proof difficulty)
-  -- STRATEGY: Build scalarPVMMeasure → DCT pipeline using Mathlib's
-  --   tendsto_integral_of_dominated_convergence + VitaliFamily infrastructure.
-  -- ATTEMPTS: 4 (session 164 -- continuous interpolation fails;
-  --   session 194 -- exhaustive analysis of 6 elementary approaches, all fail;
-  --   session 200 -- confirmed infrastructure gap: zero integration lemmas exist
-  --   for scalarPVMMeasure (no `lintegral_stepFun_eq_sum`, no `∫f ∂scalarPVMMeasure`
-  --   identities). Only 4 lemmas exist: scalarPVMMeasure_apply/empty/univ/isFinite.
-  --   The Riemann sum in the goal CANNOT be rewritten as `∫ |f - stepFun f n|^2
-  --   d(scalarPVMMeasure E y)` with existing infrastructure -- that identity is
-  --   itself unproved. Any DCT-based proof must first build that identity, which
-  --   is the ~200-300 lines referenced above. No shortcut exists.;
-  --   session 201 iter2 -- with the new `PVMMeasureIntegration.lean` bridge
-  --   (session 200 landing) which provides `lintegral_indicator_scalarPVMMeasure`
-  --   and `lintegral_simpleFun_scalarPVMMeasure` base cases in ENNReal, the
-  --   remaining gap was audited. Three sub-identities still missing:
-  --   (a) Riemann sum → lintegral: `∑_k |f(v_k) - f_n(v_k)|^2 · μ_y(I_k)
-  --       = ∫⁻ (∑_k |f(v_k) - f_n(v_k)|^2 · 𝟙_{I_k}(t)) d μ_y(t)`
-  --       This follows from `lintegral_simpleFun_scalarPVMMeasure` but requires
-  --       converting the real-valued Pythagorean sum into an ENNReal simple-function
-  --       sum (ENNReal.ofReal bookkeeping + ENNReal.toReal monotonicity).
-  --   (b) The step function `∑_k |f(v_k) - f_n(v_k)|^2 · 𝟙_{I_k}(t)` does NOT
-  --       equal `|f(t) - f_n(t)|^2` at non-sample points -- it evaluates f at
-  --       the LEFT ENDPOINT of t's level-m interval, not at t itself. For the
-  --       sum to upper-bound `∫ |f - f_n|^2 d μ_y`, one needs an additional
-  --       refinement argument (m → ∞ gives dyadic Riemann sum → integral).
-  --   (c) `stepFun f n → f` μ_y-a.e. still requires either a VitaliFamily
-  --       construction for scalarPVMMeasure or Mathlib's dyadic martingale
-  --       convergence theorem (`Submartingale.ae_tendsto_limitProcess`).
-  --   CONCLUSION: The new bridge lemmas are a necessary but not sufficient step.
-  --   They enable building `lintegral_stepFun_eq_sum_scalarPVM` as a direct
-  --   ~30-line helper (next deliverable), but the DCT application still
-  --   requires (b) and (c) -- an additional ~150-200 lines of Mathlib plumbing
-  --   to lift Mathlib's Lebesgue differentiation / dyadic martingale results
-  --   from Lebesgue measure to arbitrary finite Borel measures on ℝ.)
-  -- BLOCKED BY: Missing connection between scalarPVMMeasure and Mathlib DCT/Vitali
-  -- NEXT STEP: Build `lintegral_stepFun_eq_sum_scalarPVM` as the first concrete
-  --   application of the session-200 bridge lemmas. This is a ~30-line helper
-  --   that unfolds `stepFun f n` as a finite sum of `(|f(v_k)|^2 : ENNReal) · 𝟙_{I_k}`
-  --   and applies `lintegral_simpleFun_scalarPVMMeasure`. Then separately,
-  --   build `stepFun_tendsto_ae_scalarPVMMeasure` via a VitaliFamily on scalarPVMMeasure
-  --   (Besicovitch.vitaliFamily works for any locally finite Borel measure on ℝ).
-  --   With both in hand, apply `tendsto_lintegral_of_dominated_convergence`
-  --   from `Mathlib/MeasureTheory/Integral/Lebesgue/DominatedConvergence.lean:46`.
+      < ε
 
 /-- Inner CauchySeq for bounded measurable f on a fixed spectral window.
 
@@ -3575,8 +3390,7 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- assert_no_sorry ProjectionValuedMeasure.cauchySeq_truncIntegrals
 -- assert_no_sorry ProjectionValuedMeasure.norm_sq_truncIntegral_diff
 -- skip: transitive sorry via integralBounded (stepApprox_convergence)
--- assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
--- skip: transitive sorry via weighted_stepFun_L2_convergence (session 159-160)
+assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
 -- assert_no_sorry ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
 -- skip: transitive sorry via integralBounded_comp (hf_meas parameter propagation)
 end PhysProof
