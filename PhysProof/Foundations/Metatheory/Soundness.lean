@@ -169,6 +169,7 @@ closed (all de Bruijn indices are bound, no dangling variables).
 
 Proved in Lean4Lean as `IsDefEq.closedN'`.
 Reference: arXiv:2403.14064, Lemma 2.1.1 -/
+-- AUDIT: Zero logical content. Placeholder until VExpr.Closed predicate is formalized.
 @[nolint vacuousDecl] -- Placeholder: actual conclusion needs VExpr.Closed predicate
 axiom IsDefEq.closedN' (env : VEnv) (n : Nat) (ctx : VCtx)
     (e e' α : VExpr) :

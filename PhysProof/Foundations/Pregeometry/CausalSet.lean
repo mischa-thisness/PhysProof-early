@@ -283,6 +283,7 @@ determine the full Lorentzian metric.
 This is stated as an axiom because formalizing Malament's theorem
 requires Lorentzian differential geometry (not in Mathlib). The
 type signature captures the claim. -/
+-- AUDIT: Zero logical content. Placeholder for future LorentzianManifold axiom.
 @[nolint vacuousDecl]
 axiom order_plus_number_eq_geometry :
   -- For any causal set C that faithfully embeds in a spacetime M,

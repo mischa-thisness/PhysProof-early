@@ -456,56 +456,31 @@ theorem landauer_bridge (computation : KernelComputation) (T : ℝ) (hT : 0 < T)
     0 < landauerBound computation.steps T hT :=
   landauerBound_pos computation.steps hne T hT
 
-/-! ## Part IV: The Digital Physics Axioms
+/-! ## Part IV: The Digital Physics Claims (formerly axioms)
 
-We now state the axioms that formalize the Digital Physics hypothesis.
-These are NOT mathematical theorems — they are physical postulates
-analogous to the axioms of quantum mechanics or general relativity.
-Their justification is empirical, not deductive.
-
-The axioms formalize three claims:
+The Digital Physics hypothesis rests on three claims:
 1. Every physical observable is computable (Church-Turing-Deutsch thesis)
 2. Every computation is physical (Landauer's principle)
-3. The composition of 1 and 2 is self-consistent (the bootstrap) -/
+3. The composition of 1 and 2 is self-consistent (the bootstrap)
 
-/-- **Digital Physics Axiom 1: Computation is Physical.**
+Claims 1 and 2 were originally stated as axioms, but both are now
+PROVED as theorems: `it_from_bit` (ItFromBit.lean) proves claim 1 for
+finite spectra, and `landauer_bridge` (above) proves claim 2. The
+axioms `physics_is_computable` and `computation_is_physical` have been
+removed as redundant. -/
 
-Every deterministic computation performed on a physical substrate
-corresponds to a physical system with a well-defined energy spectrum.
-The minimum energy is bounded by the Landauer limit.
+-- NOTE: The former "Digital Physics Axiom 1: Computation is Physical"
+-- (computation_is_physical) was removed — it axiomatized
+-- `0 < landauerBound n T hT`, which is already proved as
+-- `landauerBound_pos` (used in `landauer_bridge` above).
 
-This is Landauer's principle elevated to an axiom. Empirically verified
-(Bérut et al. 2012, Yan et al. 2018, Gaudenzi et al. 2018).
-
-Formalization: a computation of `n` steps has a spectral gap bounded
-below by the Landauer limit. -/
-axiom computation_is_physical :
-  ∀ (n : ℕ) (hn : 0 < n) (T : ℝ) (hT : 0 < T),
-    0 < landauerBound n T hT
-
-/-- **Digital Physics Axiom 2: Physics is Computable.**
-
-Every physical observable of a finite system is computable. Specifically,
-the spectral gap (mass gap) of any finite-dimensional Hamiltonian is
-decidable — it can be computed by a Brainfuck program.
-
-This is the physical content of the It-from-Bit theorem (ItFromBit.lean),
-elevated to an axiom for infinite systems. For finite systems, it is a
-THEOREM (proved in hasGap_iff_finiteSpectrumHasGap).
-
-For infinite systems, this is the Church-Turing-Deutsch thesis: any
-physical process can be simulated by a universal quantum computer.
-
-Note: Cubitt-Perez-Garcia-Wolf (2015) showed that the spectral gap is
-UNDECIDABLE for general infinite lattice Hamiltonians. This does NOT
-contradict our axiom, which applies to FINITE approximations. The
-undecidability result means no SINGLE algorithm works for ALL infinite
-systems — but for each FIXED finite system, the gap is decidable. -/
-axiom physics_is_computable :
-  ∀ (spec : FiniteSpectrum),
-    ∃ (prog : List BFInstruction) (fuel : ℕ),
-      bfRunOnInput prog (encodeUnary spec) fuel =
-        some [if hasGap spec then 1 else 0]
+-- NOTE: The former "Digital Physics Axiom 2: Physics is Computable"
+-- (physics_is_computable) was removed — it axiomatized existence of a BF
+-- program deciding the spectral gap for any FiniteSpectrum, but `it_from_bit`
+-- (ItFromBit.lean) already PROVES this with a concrete program
+-- (`gapDetectorUnaryAST`) and explicit fuel bound. The axiom was strictly
+-- weaker than the proved theorem. The docstring claimed infinite-system
+-- scope, but the type signature quantified over FiniteSpectrum only.
 
 /-! ## Part V: The Bootstrap Theorem
 
