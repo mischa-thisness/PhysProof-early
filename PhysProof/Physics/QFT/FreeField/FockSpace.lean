@@ -1339,6 +1339,144 @@ private noncomputable def fermionExteriorInner (h : Type u) [NormedAddCommGroup 
     ⋀[ℂ]^n h → ⋀[ℂ]^n h → ℂ :=
   fun x y => starRingEnd ℂ (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y) x)
 
+/-- Helper: `Matrix.of (fun i j => ⟨f j, g i⟩)` has the same determinant as
+    `fermionGramDet h f g = det(⟨f i, g j⟩)`, via `det_transpose`. -/
+private lemma fermionGramDet_transpose_eq (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    Matrix.det (n := Fin n) (Matrix.of (fun i j => @inner ℂ h _ (f j) (g i))) =
+    fermionGramDet h f g := by
+  simp only [fermionGramDet]
+  rw [← Matrix.det_transpose]
+  rfl
+
+/-- Generator-generator evaluation of the fermion inner product:
+    `⟨ιMulti f, ιMulti g⟩ = det(⟨f_i, g_j⟩) = fermionGramDet h f g`.
+    This follows from the axiomatic action of `fermionDualMapExt` on generators and
+    `pairingDual_ιMulti_ιMulti` together with `fermionGramDet_conj`. -/
+private lemma fermionExteriorInner_ιMulti (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    fermionExteriorInner h (exteriorPower.ιMulti ℂ n f) (exteriorPower.ιMulti ℂ n g) =
+    fermionGramDet h f g := by
+  -- Unfold: fermionExteriorInner (ιMulti f) (ιMulti g)
+  --       = star(pairingDual ℂ h n (fermionDualMapExt (ιMulti g)) (ιMulti f))
+  --       = star(pairingDual ℂ h n (ιMulti (innerₛₗ ℂ ∘ g)) (ιMulti f))  [by axiom]
+  --       = star(det(⟨g_j, f_i⟩)) = star(fermionGramDet h g f) = fermionGramDet h f g
+  simp only [fermionExteriorInner, fermionDualMapExt_ιMulti,
+             exteriorPower.pairingDual_ιMulti_ιMulti, innerₛₗ_apply_apply]
+  -- Goal: star(det(⟨g_j, f_i⟩)) = fermionGramDet h f g
+  rw [fermionGramDet_transpose_eq, fermionGramDet_conj]
+
+/-- Derived: `fermionDualMapExt h 0 = 0`, from the additivity axiom. -/
+private lemma fermionDualMapExt_zero (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} :
+    fermionDualMapExt h (0 : ⋀[ℂ]^n h) = 0 := by
+  have hadd := fermionDualMapExt_add h (0 : ⋀[ℂ]^n h) 0
+  -- hadd: FDME(0+0) = FDME 0 + FDME 0
+  rw [zero_add] at hadd
+  -- hadd: FDME 0 = FDME 0 + FDME 0
+  -- So: FDME 0 = 0 by subtracting from both sides
+  have h1 : fermionDualMapExt h (0 : ⋀[ℂ]^n h) +
+            (- fermionDualMapExt h (0 : ⋀[ℂ]^n h)) =
+            (fermionDualMapExt h (0 : ⋀[ℂ]^n h) +
+             fermionDualMapExt h (0 : ⋀[ℂ]^n h)) +
+            (- fermionDualMapExt h (0 : ⋀[ℂ]^n h)) := by
+    rw [← hadd]
+  rw [add_neg_cancel, add_assoc, add_neg_cancel, add_zero] at h1
+  exact h1.symm
+
+/-- Helper lemma: the "inner-equation" at the core of `conj_inner_symm` holds for
+    all x, y in the exterior power. This says
+    `star(pairingDual(fermionDualMapExt x) y) = pairingDual(fermionDualMapExt y) x`
+    for all x, y ∈ ⋀^n h.
+    Proof by double span-induction on x and y, reducing to generators where it
+    follows from `fermionGramDet_conj`. -/
+private lemma fermion_pairingDual_conj (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (x y : ⋀[ℂ]^n h) :
+    starRingEnd ℂ
+        (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h x) y) =
+    exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y) x := by
+  -- Goal shape: star(pairingDual(FDME x) y) = pairingDual(FDME y) x
+  -- Use span_induction₂ over ⋀^n h = span {ιMulti f : f : Fin n → h}
+  have hx_mem : x ∈ Submodule.span ℂ (Set.range (exteriorPower.ιMulti ℂ n (M := h))) := by
+    rw [exteriorPower.ιMulti_span]
+    trivial
+  have hy_mem : y ∈ Submodule.span ℂ (Set.range (exteriorPower.ιMulti ℂ n (M := h))) := by
+    rw [exteriorPower.ιMulti_span]
+    trivial
+  -- Define the binary predicate
+  refine Submodule.span_induction₂
+    (p := fun x y _ _ =>
+      starRingEnd ℂ
+          (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h x) y) =
+      exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y) x)
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ hx_mem hy_mem
+  · -- mem_mem: x = ιMulti f, y = ιMulti g
+    rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩
+    -- Goal: star(pairingDual(FDME(ιMulti f)) (ιMulti g)) = pairingDual(FDME(ιMulti g)) (ιMulti f)
+    rw [fermionDualMapExt_ιMulti, fermionDualMapExt_ιMulti]
+    rw [exteriorPower.pairingDual_ιMulti_ιMulti,
+        exteriorPower.pairingDual_ιMulti_ιMulti]
+    -- Goal: star(det(⟨f_j, g_i⟩)) = det(⟨g_j, f_i⟩) (via innerₛₗ_apply_apply simp)
+    simp only [innerₛₗ_apply_apply]
+    -- Rewrite both dets in terms of fermionGramDet
+    rw [fermionGramDet_transpose_eq, fermionGramDet_transpose_eq, fermionGramDet_conj]
+  · -- zero_left: x = 0
+    intro y _
+    simp [fermionDualMapExt_zero]
+  · -- zero_right: y = 0
+    intro x _
+    simp [fermionDualMapExt_zero]
+  · -- add_left: (x₁ + x₂) case
+    -- Goal: star(pairingDual(FDME(x₁+x₂)) y) = pairingDual(FDME y) (x₁+x₂)
+    intro x₁ x₂ y _ _ _ ih₁ ih₂
+    -- RHS: pairingDual(FDME y) (x₁ + x₂) = pairingDual(FDME y) x₁ + pairingDual(FDME y) x₂
+    -- LHS: pairingDual(FDME(x₁+x₂)) y = pairingDual(FDME x₁ + FDME x₂) y
+    --    = pairingDual(FDME x₁) y + pairingDual(FDME x₂) y
+    rw [fermionDualMapExt_add]
+    rw [show exteriorPower.pairingDual ℂ h n (fermionDualMapExt h x₁ + fermionDualMapExt h x₂)
+          = exteriorPower.pairingDual ℂ h n (fermionDualMapExt h x₁) +
+            exteriorPower.pairingDual ℂ h n (fermionDualMapExt h x₂)
+        from map_add _ _ _]
+    rw [LinearMap.add_apply]
+    rw [map_add (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y)) x₁ x₂]
+    rw [map_add (starRingEnd ℂ), ih₁, ih₂]
+  · -- add_right: (y₁ + y₂) case
+    intro x y₁ y₂ _ _ _ ih₁ ih₂
+    -- LHS: star(pairingDual(FDME x)(y₁+y₂)) = star(p(FDME x)y₁ + p(FDME x)y₂)
+    -- RHS: pairingDual(FDME(y₁+y₂)) x = pairingDual(FDME y₁ + FDME y₂) x
+    --    = pairingDual(FDME y₁) x + pairingDual(FDME y₂) x
+    rw [map_add (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h x)) y₁ y₂]
+    rw [map_add (starRingEnd ℂ), ih₁, ih₂]
+    rw [fermionDualMapExt_add]
+    rw [show exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y₁ + fermionDualMapExt h y₂)
+          = exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y₁) +
+            exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y₂)
+        from map_add _ _ _]
+    rw [LinearMap.add_apply]
+  · -- smul_left: (r • x) case
+    intro r x y _ _ ih
+    rw [fermionDualMapExt_smul]
+    -- LHS: star(pairingDual(star(r) • FDME x) y) = star(star(r) * pairingDual(FDME x) y)
+    --    = r * star(pairingDual(FDME x) y)
+    -- RHS: pairingDual(FDME y)(r • x) = r * pairingDual(FDME y) x
+    rw [show exteriorPower.pairingDual ℂ h n (starRingEnd ℂ r • fermionDualMapExt h x)
+          = starRingEnd ℂ r • exteriorPower.pairingDual ℂ h n (fermionDualMapExt h x)
+        from map_smul _ _ _]
+    rw [LinearMap.smul_apply, smul_eq_mul, map_mul, RCLike.conj_conj]
+    rw [map_smul (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y)) r x, smul_eq_mul, ih]
+  · -- smul_right: (r • y) case
+    intro r x y _ _ ih
+    -- LHS: star(pairingDual(FDME x) (r • y)) = star(r * pairingDual(FDME x) y)
+    --    = star(r) * star(pairingDual(FDME x) y)
+    -- RHS: pairingDual(FDME(r • y)) x = pairingDual(star(r) • FDME y) x
+    --    = star(r) * pairingDual(FDME y) x
+    rw [map_smul (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h x)) r y, smul_eq_mul, map_mul]
+    rw [fermionDualMapExt_smul]
+    rw [show exteriorPower.pairingDual ℂ h n (starRingEnd ℂ r • fermionDualMapExt h y)
+          = starRingEnd ℂ r • exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y)
+        from map_smul _ _ _]
+    rw [LinearMap.smul_apply, smul_eq_mul, ih]
+
 /-- The `InnerProductSpace.Core` for the n-particle fermionic sector `Λ^n h`.
     Inner product: `⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)` (Gram determinant).
     `inner`, `add_left`, `smul_left` are sorry-free modulo `fermionDualMapExt`.
@@ -1357,9 +1495,16 @@ private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
     show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
   {
   inner := fermionExteriorInner h
-  conj_inner_symm := sorry
-  -- NOTE: Conjugate symmetry follows from det_conjTranspose on generators.
-  -- Full proof requires fermionDualMapExt to be concrete. See fermionGramDet_conj.
+  conj_inner_symm := fun x y => by
+    -- Goal: star(fermionExteriorInner h y x) = fermionExteriorInner h x y
+    -- Unfold: star(star(pairingDual(FDME x) y)) = star(pairingDual(FDME y) x)
+    -- After RCLike.conj_conj: pairingDual(FDME x) y = star(pairingDual(FDME y) x)
+    -- Which is the starred form of fermion_pairingDual_conj y x.
+    show starRingEnd ℂ (fermionExteriorInner h y x) = fermionExteriorInner h x y
+    simp only [fermionExteriorInner]
+    rw [RCLike.conj_conj]
+    -- Goal: pairingDual(FDME x) y = star(pairingDual(FDME y) x)
+    exact (fermion_pairingDual_conj h y x).symm
   re_inner_nonneg := sorry
   -- NOTE: Non-negativity: Gram matrix of inner product space is PSD, det(PSD) >= 0
   definite := sorry
