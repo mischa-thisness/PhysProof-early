@@ -3810,9 +3810,10 @@ function _renderGraphInner(graphEl) {
       + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+(diffLabel[n.difficulty] || "\u2605")+'</text>';
 
     // Session activity sparkline: tiny polyline showing proof activity over recent sessions
-    if (!isAudit && !isPlanned && !ns.isSimulation && n.file) {
+    var _um = appData && appData.universeMetrics;
+    if (!isAudit && !isPlanned && !ns.isSimulation && n.file && _um) {
       var tpFileSpk = n.file.indexOf('PhysProof/') === 0 ? n.file.substring(10) : (n.file || '');
-      var tpSpk = um && um.temperature && um.temperature.per_node && um.temperature.per_node[tpFileSpk];
+      var tpSpk = _um.temperature && _um.temperature.per_node && _um.temperature.per_node[tpFileSpk];
       var spkHistory = tpSpk && tpSpk.session_proofs;
       if (!spkHistory && tpSpk && tpSpk.total_proofs > 0) {
         // Synthesize from available data: peak session creates a spike
