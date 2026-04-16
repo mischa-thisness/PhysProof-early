@@ -304,8 +304,6 @@ private lemma offDiag_zero_of_comm_vev
   have hi3 : i.val < 3 := hi
   have hj3 : ¬(j.val < 3) := by omega
   simp only [hi3, ↓reduceIte, hj3] at hij
-  -- hij : g i j * (↑(1/2) * ↑v) = ↑(-1/3) * ↑v * g i j  (in ℂ)
-  -- Since ℂ is commutative: g i j * (1/2*v - (-1/3)*v) = 0
   push_cast at hij
   have h56 : ((5 : ℝ) / 6 * v : ℝ) ≠ 0 := by
     apply mul_ne_zero _ hv; norm_num
@@ -322,8 +320,6 @@ private lemma offDiag_zero_of_comm_vev'
     (hcomm : g * gutBreakingVEV v = gutBreakingVEV v * g)
     (i j : Fin 5) (hi : 3 ≤ i.val) (hj : j.val < 3) :
     g i j = 0 := by
-  -- Use the transpose commutation: gᵀ commutes with VEVᵀ = VEV
-  -- Then apply the first lemma to gᵀ at indices (j, i)
   have hVsym : gutBreakingVEV v = (gutBreakingVEV v).transpose := by
     ext a b; simp [gutBreakingVEV, Matrix.diagonal_apply, Matrix.transpose_apply]
     split <;> split <;> simp_all
@@ -331,12 +327,23 @@ private lemma offDiag_zero_of_comm_vev'
       gutBreakingVEV v * g.transpose := by
     have h1 := congr_arg Matrix.transpose hcomm
     simp only [Matrix.transpose_mul] at h1
-    -- h1 : VEV.T * g.T = g.T * VEV.T
     rw [← hVsym] at h1
     exact h1.symm
   have := offDiag_zero_of_comm_vev g.transpose v hv hcommT j i hj hi
   simp [Matrix.transpose_apply] at this
   exact this
+
+/-- For α ∈ Circle, conj(α^n) * α^n = 1. -/
+private lemma circle_star_mul_self' (α : Circle) (n : ℤ) :
+    starRingEnd ℂ ((α : ℂ) ^ n) * (α : ℂ) ^ n = 1 := by
+  have hn : ‖(α : ℂ) ^ n‖ = 1 := by
+    rw [norm_zpow]; simp [Circle.norm_coe α]
+  rw [← Complex.inv_eq_conj hn, inv_mul_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
+
+/-- For α ∈ Circle, α^n * conj(α^n) = 1. -/
+private lemma circle_mul_star_self' (α : Circle) (n : ℤ) :
+    (α : ℂ) ^ n * starRingEnd ℂ ((α : ℂ) ^ n) = 1 := by
+  rw [mul_comm]; exact circle_star_mul_self' α n
 
 /-- Hard direction: stabilizer <= range. -/
 private theorem stabilizer_le_inclSM_range
@@ -362,58 +369,58 @@ private theorem stabilizer_le_inclSM_range
     G ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ with hU_def
   set V' : Matrix (Fin 2) (Fin 2) ℂ := fun i j =>
     G ⟨i.val + 3, by omega⟩ ⟨j.val + 3, by omega⟩ with hV_def
+  -- Local equiv to help Lean with Fin 3 + Fin 2 = Fin 5
+  let e : Fin 3 ⊕ Fin 2 ≃ Fin 5 := finSumFinEquiv
   -- G = reindex(fromBlocks(U, 0, 0, V'))
   set B := Matrix.fromBlocks U 0 0 V'
-  have hblock : G = Matrix.reindex finSumFinEquiv finSumFinEquiv B := by
+  have hblock : G = Matrix.reindex e e B := by
     ext i j
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, B]
     -- Case split on block membership
-    set si := finSumFinEquiv.symm i
-    set sj := finSumFinEquiv.symm j
-    rcases si with i' | i' <;> rcases sj with j' | j'
+    rcases hsi : e.symm i with i' | i' <;> rcases hsj : e.symm j with j' | j'
     · -- upper-left block
       simp only [Matrix.fromBlocks_apply₁₁, hU_def]
-      congr 1 <;> (apply Fin.ext; simp [finSumFinEquiv, si]; omega)
+      have hi_eq : i = e (Sum.inl i') := by rw [← hsi]; simp
+      have hj_eq : j = e (Sum.inl j') := by rw [← hsj]; simp
+      congr 1 <;> (apply Fin.ext; simp [hi_eq, hj_eq, e, finSumFinEquiv])
     · -- upper-right block: zero
       simp only [Matrix.fromBlocks_apply₁₂, Matrix.zero_apply]
       apply hoff1
-      · show (finSumFinEquiv (Sum.inl i')).val < 3
-        simp [finSumFinEquiv]; omega
-      · show 3 ≤ (finSumFinEquiv (Sum.inr j')).val
-        simp [finSumFinEquiv]; omega
+      · have : i = e (Sum.inl i') := by rw [← hsi]; simp
+        simp [this, e, finSumFinEquiv]
+      · have : j = e (Sum.inr j') := by rw [← hsj]; simp
+        simp [this, e, finSumFinEquiv]
     · -- lower-left block: zero
       simp only [Matrix.fromBlocks_apply₂₁, Matrix.zero_apply]
       apply hoff2
-      · show 3 ≤ (finSumFinEquiv (Sum.inr i')).val
-        simp [finSumFinEquiv]; omega
-      · show (finSumFinEquiv (Sum.inl j')).val < 3
-        simp [finSumFinEquiv]; omega
+      · have : i = e (Sum.inr i') := by rw [← hsi]; simp
+        simp [this, e, finSumFinEquiv]
+      · have : j = e (Sum.inl j') := by rw [← hsj]; simp
+        simp [this, e, finSumFinEquiv]
     · -- lower-right block
       simp only [Matrix.fromBlocks_apply₂₂, hV_def]
-      congr 1 <;> (apply Fin.ext; simp [finSumFinEquiv, si]; omega)
+      have hi_eq : i = e (Sum.inr i') := by rw [← hsi]; simp
+      have hj_eq : j = e (Sum.inr j') := by rw [← hsj]; simp
+      congr 1 <;> (apply Fin.ext; simp [hi_eq, hj_eq, e, finSumFinEquiv]; omega)
   -- Extract block unitarity from G's unitarity via reindex
-  -- star(reindex(B)) * reindex(B) = 1 → reindex(star B * B) = 1 → star B * B = 1
   have hBstarB : B.conjTranspose * B = 1 := by
     have hGunit : G.conjTranspose * G = 1 := hGstarG
-    rw [hblock] at hGunit
-    change (Matrix.reindex finSumFinEquiv finSumFinEquiv B).conjTranspose *
-      Matrix.reindex finSumFinEquiv finSumFinEquiv B = 1 at hGunit
-    rw [Matrix.conjTranspose_reindex] at hGunit
-    simp only [Matrix.reindex_apply,
-      Matrix.submatrix_mul_equiv] at hGunit
-    have hinj := (Matrix.reindex finSumFinEquiv finSumFinEquiv).injective
+    rw [hblock, Matrix.conjTranspose_reindex] at hGunit
+    -- hGunit : (reindex e e B^H) * (reindex e e B) = 1
+    -- Use injectivity of reindex to extract B^H * B = 1
+    have hinj := (Matrix.reindex e e :
+      Matrix (Fin 3 ⊕ Fin 2) (Fin 3 ⊕ Fin 2) ℂ ≃ _).injective
     apply hinj
-    rw [Matrix.reindex_apply, Matrix.submatrix_mul_equiv,
-      hGunit, Matrix.submatrix_one_equiv]
+    simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv,
+      Matrix.submatrix_one_equiv] at hGunit ⊢
+    exact hGunit
   -- Extract U^H * U = 1 and V'^H * V' = 1 from B^H * B = 1
-  have hBblock : B.conjTranspose * B =
-      Matrix.fromBlocks (U.conjTranspose * U + 0 * 0) _ _
-        (0 * 0 + V'.conjTranspose * V') := by
+  have hBfb : B.conjTranspose * B =
+      Matrix.fromBlocks (U.conjTranspose * U) 0 0 (V'.conjTranspose * V') := by
     simp only [B, Matrix.fromBlocks_conjTranspose,
-      Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply]
-  rw [hBblock] at hBstarB
-  simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero,
-    zero_add] at hBstarB
+      Matrix.conjTranspose_zero, Matrix.fromBlocks_multiply,
+      Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
+  rw [hBfb, ← Matrix.fromBlocks_one] at hBstarB
   have hUu : U.conjTranspose * U = 1 :=
     (Matrix.fromBlocks_inj.mp hBstarB).1
   have hVu : V'.conjTranspose * V' = 1 :=
@@ -431,32 +438,41 @@ private theorem stabilizer_le_inclSM_range
     rw [mem_sphere_zero_iff_norm]
     have hmem := Matrix.det_of_mem_unitary
       (Matrix.mem_unitaryGroup_iff'.mpr hUu)
-    -- hmem : U.det ∈ unitary ℂ, means star(det U) * det U = 1
-    have h1 := hmem.star_mul_self
-    rw [Complex.norm_eq_one_iff]
-    exact ⟨hdetU_ne, by rwa [Complex.normSq_eq_conj_mul_self]⟩
-  -- Construct α ∈ Circle with α⁶ = det(U)⁻¹
+    -- hmem : U.det ∈ unitary ℂ, i.e., star(det U) * det U = 1 ∧ ...
+    -- For complex numbers, star = conj, and conj(z)*z = |z|^2
+    -- So |det U|^2 = 1, hence |det U| = 1
+    have h1 : U.det * (starRingEnd ℂ) U.det = 1 := hmem.2
+    rw [Complex.mul_conj] at h1
+    -- h1 : ↑(Complex.normSq U.det) = 1
+    rw [Complex.normSq_eq_norm_sq] at h1
+    -- h1 : ↑(‖U.det‖ ^ 2) = (1 : ℂ)
+    have h2 : ‖U.det‖ ^ 2 = 1 := by exact_mod_cast h1
+    nlinarith [norm_nonneg U.det, sq_nonneg (‖U.det‖ - 1)]
+  -- Construct alpha in Circle with alpha^6 = det(U)^{-1}
   set detU_inv_circle : Circle :=
-    ⟨U.det⁻¹, by rw [mem_sphere_zero_iff_norm, norm_inv,
-      (mem_sphere_zero_iff_norm.mp hdetU_mem_circle), inv_one]⟩
+    ⟨U.det⁻¹, by
+      show U.det⁻¹ ∈ Metric.sphere (0 : ℂ) 1
+      rw [mem_sphere_zero_iff_norm, norm_inv,
+        (mem_sphere_zero_iff_norm.mp hdetU_mem_circle), inv_one]⟩
   set α : Circle := Circle.exp (Complex.arg U.det⁻¹ / 6)
   have hα6 : (α : ℂ) ^ (6 : ℕ) = U.det⁻¹ := by
-    rw [← Circle.coe_pow]
-    show ↑(Circle.exp (Complex.arg U.det⁻¹ / 6) ^ 6) = U.det⁻¹
-    rw [← Circle.exp_natCast_mul,
-      show (6 : ℕ) * (Complex.arg U.det⁻¹ / 6) =
-        Complex.arg U.det⁻¹ from by ring]
-    exact congr_arg Subtype.val (Circle.exp_arg detU_inv_circle)
+    have hpow : α ^ 6 = detU_inv_circle := by
+      show Circle.exp (Complex.arg U.det⁻¹ / 6) ^ 6 = detU_inv_circle
+      rw [← Circle.exp_natCast_mul,
+        show (6 : ℕ) * (Complex.arg U.det⁻¹ / 6) =
+          Complex.arg U.det⁻¹ from by push_cast; ring]
+      exact Circle.exp_arg detU_inv_circle
+    exact congr_arg Subtype.val hpow
   have hα6z : (α : ℂ) ^ (6 : ℤ) = U.det⁻¹ := by
-    rw [zpow_natCast]; exact hα6
-  -- Construct h ∈ SU(3): h = α² • U
+    exact_mod_cast hα6
+  -- Construct h in SU(3): h = alpha^2 * U
   set h_mat := (α : ℂ) ^ (2 : ℤ) • U
   have hh_u : h_mat.conjTranspose * h_mat = 1 := by
     simp only [h_mat, Matrix.conjTranspose_smul, smul_mul_assoc,
       mul_smul_comm, smul_smul]
     rw [show star ((α : ℂ) ^ (2 : ℤ)) =
       starRingEnd ℂ ((α : ℂ) ^ (2 : ℤ)) from rfl,
-      circle_star_mul_self, one_smul, hUu]
+      circle_mul_star_self', one_smul, hUu]
   have hh_det : h_mat.det = 1 := by
     simp only [h_mat, Matrix.det_smul, Fintype.card_fin]
     rw [← zpow_natCast, ← zpow_mul,
@@ -464,14 +480,14 @@ private theorem stabilizer_le_inclSM_range
       hα6z, inv_mul_cancel₀ hdetU_ne]
   have hh_mem : h_mat ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ :=
     ⟨Matrix.mem_unitaryGroup_iff'.mpr hh_u, hh_det⟩
-  -- Construct k ∈ SU(2): k = α⁻³ • V'
+  -- Construct k in SU(2): k = alpha^{-3} * V'
   set k_mat := (α : ℂ) ^ (-(3 : ℤ)) • V'
   have hk_u : k_mat.conjTranspose * k_mat = 1 := by
     simp only [k_mat, Matrix.conjTranspose_smul, smul_mul_assoc,
       mul_smul_comm, smul_smul]
     rw [show star ((α : ℂ) ^ (-(3 : ℤ))) =
       starRingEnd ℂ ((α : ℂ) ^ (-(3 : ℤ))) from rfl,
-      circle_star_mul_self, one_smul, hVu]
+      circle_mul_star_self', one_smul, hVu]
   have hk_det : k_mat.det = 1 := by
     simp only [k_mat, Matrix.det_smul, Fintype.card_fin]
     rw [← zpow_natCast, ← zpow_mul,
@@ -485,21 +501,25 @@ private theorem stabilizer_le_inclSM_range
   -- Show inclSM x = g
   rw [MonoidHom.mem_range]
   refine ⟨x, Subtype.ext ?_⟩
-  -- Need: inclSM_SU5 h k α = G
-  -- inclSM_SU5 produces reindex(fromBlocks(α⁻² • h, 0, 0, α³ • k))
-  -- α⁻² • (α² • U) = U, α³ • (α⁻³ • V') = V'
-  show inclSM_SU5 ⟨h_mat, hh_mem⟩ ⟨k_mat, hk_mem⟩ α = G
+  -- inclSM_SU5 produces reindex(finSumFinEquiv)(fromBlocks(alpha^{-2} * h, 0, 0, alpha^3 * k))
+  -- which equals reindex(e)(fromBlocks(U, 0, 0, V')) = G by hblock
+  change inclSM_SU5 ⟨h_mat, hh_mem⟩ ⟨k_mat, hk_mem⟩ α = G
+  -- inclSM_SU5 unfolds to reindex(finSumFinEquiv)(fromBlocks(alpha^{-2}*h, 0, 0, alpha^3*k))
+  -- G = reindex(e)(fromBlocks(U, 0, 0, V')) by hblock
+  -- These are equal after alpha^{-2} * alpha^2 = 1, alpha^3 * alpha^{-3} = 1
+  unfold inclSM_SU5
   rw [hblock]
-  simp only [inclSM_SU5]
   congr 1
-  ext (i | i) (j | j) <;> simp [Matrix.fromBlocks, h_mat, k_mat,
-    smul_smul, ← zpow_add, B]
-  · -- Upper block: entries match after α⁻² * α² = 1
-    show (↑α) ^ (-(2 : ℤ) + 2) • U i j = U i j
-    simp
-  · -- Lower block: entries match after α³ * α⁻³ = 1
-    show (↑α) ^ ((3 : ℤ) + -3) • V' i j = V' i j
-    simp
+  -- Need: fromBlocks(alpha^{-2}*h_mat, 0, 0, alpha^3*k_mat) = B = fromBlocks(U, 0, 0, V')
+  simp only [B]
+  -- alpha^{-2} * (alpha^2 * U) = U and alpha^3 * (alpha^{-3} * V') = V'
+  have hupper : (↑α : ℂ) ^ (-(2 : ℤ)) • h_mat = U := by
+    simp only [h_mat, smul_smul]
+    rw [zpow_neg, inv_mul_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α)), one_smul]
+  have hlower : (↑α : ℂ) ^ (3 : ℤ) • k_mat = V' := by
+    simp only [k_mat, smul_smul]
+    rw [zpow_neg, mul_inv_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α)), one_smul]
+  rw [hupper, hlower]
 
 private theorem inclSM_range_eq_stabilizer
     (v : ℝ) (hv : v ≠ 0) :
