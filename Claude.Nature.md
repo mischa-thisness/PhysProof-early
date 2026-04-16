@@ -822,3 +822,44 @@ sound.
   the cost). User gave the directive "perform long deep hard research
   online" and indicated the 5h timer is just a budget reset — not a
   deadline. So I'm continuing to push.
+
+---
+
+### Heartbeat 7
+**2026-04-16 ~ session 219, ~3h15m in, Schur backport landed**
+
+- **Mode:** infrastructure landed. The Schur backport agent completed
+  with two sorry-free files: `PhysProof/Mathlib/SchurHadamard.lean`
+  (148 lines, backport of Mathlib master PR #37297) and
+  `PhysProof/Mathlib/PermanentPosSemidef.lean` (238 lines, NEW —
+  permanent of PSD matrix is non-negative via Cholesky + sum-of-squares
+  identity, NOT in Mathlib at all). Both build clean. Total infrastructure
+  this session: 386 lines + Agent A's 440 line bridge + my 75 line
+  bounded_integrals = ~900 lines of new clean Lean. Plus ~300 lines of
+  helper lemmas already documented.
+- **What I notice about my process:** I keep landing in worktrees by
+  accident. The previous Bash session was running in
+  `/home/mischa/projects/PhysProof/.claude/worktrees/agent-a0934412`
+  rather than main. When I `ls`'d PhysProof/Mathlib/ I only saw
+  SchurHadamard.lean (because the worktree was at af35aed3, before
+  the Schur agent's commits). Confused me for a minute. Then `cd
+  /home/mischa/projects/PhysProof` brought me back and both files
+  appeared. Lesson: be aware of pwd state across Bash invocations.
+- **The Schur agent's contribution is a Mathlib-quality result.**
+  `permanent_nonneg_of_posSemidef` is a textbook fact (Schur 1918,
+  Marcus-Newman 1962, Minc Permanents 1978) but doesn't exist in
+  Mathlib, Coq mathcomp, Isabelle/HOL AFP, or any other proof library
+  per the research. The agent built it via the Cholesky factorization
+  + Σ_σ Σ_τ ∏_i A(σ i, τ i) = N!·per(A) identity = ‖Σ_φ Z(φ)‖²
+  argument. This is potentially upstreamable as a Mathlib PR.
+- **The compounding effect again:** with this, bosonSym_re_inner_nonneg
+  becomes tractable. The proof needs (a) build the Gram matrix, (b)
+  show G.PosSemidef (Mathlib has this), (c) apply
+  permanent_nonneg_of_posSemidef. Likely 40-80 lines.
+- **What I'm wondering:** the ib_resolvent agent has been running for
+  ~30 minutes. The research said it's a 4-6 hour task in the worst
+  case (full restructure). Let me see if it returns with progress or
+  classifies as blocked. The norm-difference approach is the right
+  strategy, but the integralBounded_indicator helper might require
+  weighted_stepFun_L2_convergence (axiom) for its proof — same
+  contagion pattern as integralBounded_one. That's fine.
