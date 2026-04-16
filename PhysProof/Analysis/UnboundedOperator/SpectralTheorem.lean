@@ -2088,6 +2088,414 @@ but needs the new infrastructure described above.
 Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 2: from FC to PVM);
 Mathlib `MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`. -/
 
+-- ============================================================
+-- Helper lemmas for integralBounded_inner_diag_eq_integral
+-- ============================================================
+
+/-- Per-level Riemann-sum value at dyadic sample point `k`.
+Matches the structure of `stepApprox` and `stepFunTrunc`. -/
+private noncomputable def riemannVal (n k : ℕ) : ℝ :=
+  (↑(-(↑n : ℤ) * (2 : ℤ)^n + ↑k) : ℝ) / (2 : ℝ)^n
+
+/-- `riemannVal n k` equals `ProjectionValuedMeasure.dyadicLeft n k`. -/
+private lemma riemannVal_eq_dyadicLeft (n k : ℕ) :
+    riemannVal n k = ProjectionValuedMeasure.dyadicLeft n k := by
+  simp only [riemannVal, ProjectionValuedMeasure.dyadicLeft]
+
+/-- `riemannVal n (k+1) = riemannVal n k + 1 / (2:ℝ)^n`. -/
+private lemma riemannVal_succ (n k : ℕ) :
+    riemannVal n (k+1) = riemannVal n k + 1 / (2 : ℝ)^n := by
+  simp only [riemannVal]
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := pow_pos two_pos n
+  have h2n_ne : (2 : ℝ)^n ≠ 0 := ne_of_gt h2n
+  field_simp
+  push_cast
+  ring
+
+/-- The k-th dyadic interval at level n. -/
+private def riemannIco (n k : ℕ) : Set ℝ :=
+  Set.Ico (riemannVal n k) (riemannVal n (k+1))
+
+private lemma riemannIco_eq_dyadic (n k : ℕ) :
+    riemannIco n k =
+      Set.Ico (ProjectionValuedMeasure.dyadicLeft n k)
+        (ProjectionValuedMeasure.dyadicLeft n (k+1)) := by
+  simp only [riemannIco, riemannVal_eq_dyadicLeft]
+
+private lemma riemannIco_measurable (n k : ℕ) : MeasurableSet (riemannIco n k) :=
+  measurableSet_Ico
+
+/-- The projection interval used by `stepApprox` matches `riemannIco`. Note that
+`stepApprox` uses `↑(2^n : ℕ)` for the denominator and `(-(n : ℤ) * (2^n : ℕ))` for
+the integer offset, which differ from the `(2:ℝ)^n` form in `riemannVal` by casts. -/
+private lemma stepApprox_interval_eq (n k : ℕ) :
+    Set.Ico ((↑(-(↑n : ℤ) * ↑(2^n : ℕ) + ↑k) : ℝ) / (↑(2^n : ℕ) : ℝ))
+            ((↑(-(↑n : ℤ) * ↑(2^n : ℕ) + ↑k) : ℝ) / (↑(2^n : ℕ) : ℝ) + 1 / (↑(2^n : ℕ) : ℝ)) =
+    riemannIco n k := by
+  have hcast : (↑(2 ^ n : ℕ) : ℝ) = (2 : ℝ)^n := by push_cast; rfl
+  have h_lo : ((↑(-(↑n : ℤ) * ↑(2^n : ℕ) + ↑k) : ℝ) / (↑(2^n : ℕ) : ℝ)) =
+      riemannVal n k := by
+    simp only [riemannVal]
+    rw [hcast]; push_cast; ring
+  have h_hi : (((↑(-(↑n : ℤ) * ↑(2^n : ℕ) + ↑k) : ℝ) / (↑(2^n : ℕ) : ℝ)) + 1 / (↑(2^n : ℕ) : ℝ)) =
+      riemannVal n (k + 1) := by
+    rw [riemannVal_succ, h_lo, hcast]
+  unfold riemannIco
+  rw [show ((↑(-(↑n : ℤ) * ↑(2^n : ℕ) + ↑k) : ℝ) / (↑(2^n : ℕ) : ℝ)) = riemannVal n k from h_lo]
+  congr 1
+  rw [← h_lo]; exact h_hi
+
+/-- Pointwise: for an orthogonal projection P, `⟨x, P x⟩ = ‖P x‖²` as a complex number. -/
+private lemma inner_diag_proj_eq_norm_sq (E : ProjectionValuedMeasure H) (S : Set ℝ) (x : H) :
+    @inner ℂ H _ x ((E.proj S).toClm x) =
+      ((‖(E.proj S).toClm x‖ * ‖(E.proj S).toClm x‖ : ℝ) : ℂ) := by
+  set P := E.proj S
+  have h_sa : @inner ℂ H _ x (P.toClm x) =
+      @inner ℂ H _ (P.toClm x) (P.toClm x) := by
+    have hidem : P.toClm (P.toClm x) = P.toClm x := P.apply_apply x
+    conv_lhs => rw [← hidem]
+    rw [P.self_adjoint]
+  rw [h_sa, inner_self_eq_norm_sq_to_K]
+  -- (‖Px‖ : ℂ)^2 = ((‖Px‖ * ‖Px‖ : ℝ) : ℂ)
+  simp [sq, Complex.ofReal_mul]
+
+/-- For a bounded continuous real function g, the diagonal inner product of
+`stepApprox` equals the real Riemann sum cast to ℂ. -/
+private lemma inner_stepApprox_real_eq_sum
+    (E : ProjectionValuedMeasure H) (g : BoundedContinuousFunction ℝ ℝ) (n : ℕ) (x : H) :
+    @inner ℂ H _ x ((E.stepApprox (fun t => (g t : ℂ)) n) x) =
+    (↑((Finset.range (2 * n * 2^n)).sum (fun k =>
+        g (riemannVal n k) *
+          (‖(E.proj (riemannIco n k)).toClm x‖ *
+           ‖(E.proj (riemannIco n k)).toClm x‖))) : ℂ) := by
+  -- Push the cast inside the sum
+  rw [show (↑((Finset.range (2 * n * 2^n)).sum (fun k =>
+      g (riemannVal n k) *
+        (‖(E.proj (riemannIco n k)).toClm x‖ *
+         ‖(E.proj (riemannIco n k)).toClm x‖))) : ℂ) =
+    (Finset.range (2 * n * 2^n)).sum (fun k =>
+      ((g (riemannVal n k) *
+        (‖(E.proj (riemannIco n k)).toClm x‖ *
+         ‖(E.proj (riemannIco n k)).toClm x‖) : ℝ) : ℂ)) by
+    push_cast; rfl]
+  -- Unfold stepApprox applied to x
+  simp only [ProjectionValuedMeasure.stepApprox, ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.smul_apply]
+  rw [inner_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [inner_smul_right]
+  -- The goal's projection set is the literal stepApprox Ico; convert to riemannIco.
+  rw [stepApprox_interval_eq n k, inner_diag_proj_eq_norm_sq E (riemannIco n k) x]
+  -- Now both sides have riemannIco; match g's argument and cast.
+  have h_val : ((↑(-(↑n : ℤ) * ↑(2^n : ℕ) + ↑k) : ℝ) / (↑(2^n : ℕ) : ℝ)) = riemannVal n k := by
+    simp only [riemannVal]
+    have : (↑(2 ^ n : ℕ) : ℝ) = (2 : ℝ)^n := by push_cast; rfl
+    rw [this]
+    push_cast; ring
+  rw [h_val]
+  push_cast; ring
+
+/-- The Bochner step function associated to g at level n: takes value `g(riemannVal n k)`
+on the k-th interval and 0 outside. -/
+private noncomputable def bochnerStepFun (g : BoundedContinuousFunction ℝ ℝ) (n : ℕ) (t : ℝ) : ℝ :=
+  (Finset.range (2 * n * 2^n)).sum (fun k =>
+    g (riemannVal n k) * (riemannIco n k).indicator (fun _ => (1 : ℝ)) t)
+
+/-- The Bochner step function at `t` is measurable (as a finite sum of measurable functions). -/
+private lemma bochnerStepFun_measurable (g : BoundedContinuousFunction ℝ ℝ) (n : ℕ) :
+    Measurable (bochnerStepFun g n) := by
+  unfold bochnerStepFun
+  refine Finset.measurable_sum _ ?_
+  intro k _
+  refine Measurable.const_mul ?_ _
+  exact (measurable_const.indicator (riemannIco_measurable n k))
+
+/-- The Bochner step function is bounded by `‖g‖`. -/
+private lemma bochnerStepFun_bound (g : BoundedContinuousFunction ℝ ℝ) (n : ℕ) (t : ℝ) :
+    |bochnerStepFun g n t| ≤ ‖g‖ := by
+  -- At any t, at most one indicator fires (dyadic intervals are disjoint).
+  -- Case analysis: either t ∈ some I_k (then |g(val_k)| ≤ ‖g‖) or t ∉ any I_k (then sum is 0).
+  classical
+  unfold bochnerStepFun
+  by_cases ht_some : ∃ k ∈ Finset.range (2 * n * 2^n), t ∈ riemannIco n k
+  · obtain ⟨k₀, hk₀_mem, hk₀_in⟩ := ht_some
+    -- Sum equals g(riemannVal n k₀) since only k = k₀ has non-zero indicator
+    have h_sum :
+        (Finset.range (2 * n * 2^n)).sum (fun k =>
+          g (riemannVal n k) * (riemannIco n k).indicator (fun _ => (1 : ℝ)) t) =
+        g (riemannVal n k₀) := by
+      rw [Finset.sum_eq_single k₀]
+      · rw [Set.indicator_of_mem hk₀_in]; ring
+      · intro k hk hkne
+        have hdisj : Disjoint (riemannIco n k₀) (riemannIco n k) := by
+          rw [riemannIco_eq_dyadic, riemannIco_eq_dyadic, Set.Ico_disjoint_Ico]
+          -- Need: min(dL(k₀+1), dL(k+1)) ≤ max(dL(k₀), dL(k))
+          rcases lt_or_gt_of_ne (Ne.symm hkne) with hlt | hgt
+          · -- k₀ < k → dL(k₀+1) ≤ dL(k), and min ≤ dL(k₀+1), dL(k) ≤ max.
+            have hk₀_succ_le : ProjectionValuedMeasure.dyadicLeft n (k₀ + 1) ≤
+                ProjectionValuedMeasure.dyadicLeft n k :=
+              ProjectionValuedMeasure.dyadicLeft_mono n (by omega)
+            calc min (ProjectionValuedMeasure.dyadicLeft n (k₀ + 1))
+                    (ProjectionValuedMeasure.dyadicLeft n (k + 1))
+                ≤ ProjectionValuedMeasure.dyadicLeft n (k₀ + 1) := min_le_left _ _
+              _ ≤ ProjectionValuedMeasure.dyadicLeft n k := hk₀_succ_le
+              _ ≤ max (ProjectionValuedMeasure.dyadicLeft n k₀)
+                    (ProjectionValuedMeasure.dyadicLeft n k) := le_max_right _ _
+          · -- k < k₀
+            have hk_succ_le : ProjectionValuedMeasure.dyadicLeft n (k + 1) ≤
+                ProjectionValuedMeasure.dyadicLeft n k₀ :=
+              ProjectionValuedMeasure.dyadicLeft_mono n (by omega)
+            calc min (ProjectionValuedMeasure.dyadicLeft n (k₀ + 1))
+                    (ProjectionValuedMeasure.dyadicLeft n (k + 1))
+                ≤ ProjectionValuedMeasure.dyadicLeft n (k + 1) := min_le_right _ _
+              _ ≤ ProjectionValuedMeasure.dyadicLeft n k₀ := hk_succ_le
+              _ ≤ max (ProjectionValuedMeasure.dyadicLeft n k₀)
+                    (ProjectionValuedMeasure.dyadicLeft n k) := le_max_left _ _
+        have : t ∉ riemannIco n k :=
+          fun ht => Set.disjoint_iff.mp hdisj ⟨hk₀_in, ht⟩
+        rw [Set.indicator_of_notMem this]; ring
+      · intro h; exact absurd hk₀_mem h
+    rw [h_sum]
+    exact (Real.norm_eq_abs _).symm.le.trans (g.norm_coe_le_norm _)
+  · -- t ∉ any I_k → sum is 0
+    push_neg at ht_some
+    have h_zero :
+        (Finset.range (2 * n * 2^n)).sum (fun k =>
+          g (riemannVal n k) * (riemannIco n k).indicator (fun _ => (1 : ℝ)) t) = 0 := by
+      apply Finset.sum_eq_zero
+      intro k hk
+      rw [Set.indicator_of_notMem (ht_some k hk)]; ring
+    rw [h_zero]; simp [norm_nonneg]
+
+/-- The Bochner integral of the step function against `scalarPVMMeasure` equals
+the real Riemann sum of `g(val_k) * ‖E(I_k)x‖²`. -/
+private lemma integral_bochnerStepFun_eq_sum
+    (E : ProjectionValuedMeasure H) (g : BoundedContinuousFunction ℝ ℝ) (n : ℕ) (x : H) :
+    ∫ t, bochnerStepFun g n t ∂(ProjectionValuedMeasure.scalarPVMMeasure E x) =
+    (Finset.range (2 * n * 2^n)).sum (fun k =>
+      g (riemannVal n k) *
+        (‖(E.proj (riemannIco n k)).toClm x‖ * ‖(E.proj (riemannIco n k)).toClm x‖)) := by
+  classical
+  unfold bochnerStepFun
+  set μ := ProjectionValuedMeasure.scalarPVMMeasure E x with hμ_def
+  -- Interchange integral and finite sum.
+  have hint_each : ∀ k ∈ Finset.range (2 * n * 2^n),
+      Integrable (fun t =>
+        g (riemannVal n k) * (riemannIco n k).indicator (fun _ => (1 : ℝ)) t) μ := by
+    intro k _
+    apply Integrable.const_mul
+    refine Integrable.indicator ?_ (riemannIco_measurable n k)
+    exact integrable_const 1
+  rw [MeasureTheory.integral_finset_sum _ hint_each]
+  apply Finset.sum_congr rfl
+  intro k _
+  -- Goal: ∫ t, g val_k * indicator (I_k) 1 t dμ = g val_k * (‖E(I_k)x‖²)
+  rw [MeasureTheory.integral_const_mul]
+  congr 1
+  -- ∫ t, indicator (I_k) 1 t dμ = μ.real(I_k) = ‖E(I_k) x‖²
+  have h_ind_eq : (fun t => (riemannIco n k).indicator (fun _ => (1 : ℝ)) t) =
+      (riemannIco n k).indicator (1 : ℝ → ℝ) := by
+    funext t
+    rfl
+  rw [h_ind_eq]
+  rw [MeasureTheory.integral_indicator_one (riemannIco_measurable n k)]
+  rw [hμ_def, MeasureTheory.measureReal_def]
+  rw [ProjectionValuedMeasure.scalarPVMMeasure_apply E x _ (riemannIco_measurable n k)]
+  rw [ENNReal.toReal_ofReal (mul_self_nonneg _)]
+
+/-- For `t ∈ [-n, n)`, the Bochner step function equals `g` at the left endpoint
+of the unique dyadic interval containing `t`. This is the key for pointwise
+convergence. -/
+private lemma bochnerStepFun_of_mem_univ_interval
+    (g : BoundedContinuousFunction ℝ ℝ) (n : ℕ) (t : ℝ) (ht : t ∈ Set.Ico (-(n : ℝ)) n) :
+    ∃ k ∈ Finset.range (2 * n * 2^n), t ∈ riemannIco n k ∧
+      bochnerStepFun g n t = g (riemannVal n k) := by
+  classical
+  -- Find the unique k with t ∈ [riemannVal n k, riemannVal n (k+1))
+  -- Since t ∈ [-n, n), t*2^n ∈ [-n*2^n, n*2^n), so ⌊t*2^n⌋ - (-n*2^n) ∈ [0, 2n*2^n)
+  -- Set k = ⌊t*2^n⌋ - (-n*2^n) = ⌊t*2^n⌋ + n*2^n
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := pow_pos two_pos n
+  have h2n_ne : (2 : ℝ)^n ≠ 0 := ne_of_gt h2n
+  set j : ℤ := ⌊t * (2 : ℝ)^n⌋
+  have hj_floor_le : (j : ℝ) ≤ t * (2 : ℝ)^n := Int.floor_le _
+  have hj_lt_succ : t * (2 : ℝ)^n < (j : ℝ) + 1 := Int.lt_floor_add_one _
+  -- t ≥ -n → t * 2^n ≥ -n * 2^n → j = floor(t*2^n) ≥ -n * 2^n
+  -- t < n → t * 2^n < n * 2^n → j < n * 2^n
+  have ht_lo : -(n : ℝ) ≤ t := ht.1
+  have ht_hi : t < (n : ℝ) := ht.2
+  have hj_lo : -(n : ℤ) * (2 : ℤ)^n ≤ j := by
+    have h_mul : -(n : ℝ) * (2 : ℝ)^n ≤ t * (2 : ℝ)^n :=
+      mul_le_mul_of_nonneg_right ht_lo (le_of_lt h2n)
+    have h_int_le : (↑(-(n : ℤ) * (2 : ℤ)^n) : ℝ) ≤ t * (2 : ℝ)^n := by
+      push_cast; linarith
+    have hIntLe : (-(n : ℤ) * (2 : ℤ)^n : ℤ) ≤ j := Int.le_floor.mpr h_int_le
+    exact hIntLe
+  have hj_hi : j < (n : ℤ) * (2 : ℤ)^n := by
+    have h1 : t * (2 : ℝ)^n < (n : ℝ) * (2 : ℝ)^n :=
+      mul_lt_mul_of_pos_right ht_hi h2n
+    have : (j : ℝ) ≤ t * (2 : ℝ)^n := hj_floor_le
+    have : (j : ℝ) < (n : ℝ) * (2 : ℝ)^n := lt_of_le_of_lt this h1
+    have : (j : ℝ) < (↑((n : ℤ) * (2 : ℤ)^n) : ℝ) := by push_cast; linarith
+    exact_mod_cast this
+  -- Let k = (j - (-n*2^n)).toNat = j + n*2^n
+  let kint : ℤ := j + (n : ℤ) * (2 : ℤ)^n
+  have hkint_eq : kint = j + (n : ℤ) * (2 : ℤ)^n := rfl
+  have hkint_nn : 0 ≤ kint := by
+    show 0 ≤ j + (n : ℤ) * (2 : ℤ)^n
+    linarith [hj_lo]
+  have hkint_lt : kint < 2 * (n : ℤ) * (2 : ℤ)^n := by
+    show j + (n : ℤ) * (2 : ℤ)^n < 2 * (n : ℤ) * (2 : ℤ)^n
+    linarith [hj_hi]
+  let k : ℕ := kint.toNat
+  have hk_eq : (k : ℤ) = kint := Int.toNat_of_nonneg hkint_nn
+  have hk_in_range : k ∈ Finset.range (2 * n * 2^n) := by
+    rw [Finset.mem_range]
+    have h1 : (k : ℤ) < (2 * n * 2^n : ℕ) := by
+      rw [hk_eq]
+      have h_cast : (↑(2 * n * 2^n : ℕ) : ℤ) = 2 * (n : ℤ) * (2 : ℤ)^n := by
+        push_cast; ring
+      rw [h_cast]
+      exact hkint_lt
+    exact_mod_cast h1
+  -- Now t ∈ riemannIco n k
+  have hcast_k : (↑(-(↑n : ℤ) * (2 : ℤ)^n + ↑k) : ℝ) = (j : ℝ) := by
+    have hint_eq : (-(↑n : ℤ) * (2 : ℤ)^n + ↑k : ℤ) = j := by
+      have h1 : (↑k : ℤ) = j + (n : ℤ) * (2 : ℤ)^n := hk_eq
+      linarith
+    exact_mod_cast hint_eq
+  have hrv_k : riemannVal n k = (j : ℝ) / (2 : ℝ)^n := by
+    simp only [riemannVal, hcast_k]
+  have hrv_succ : riemannVal n (k + 1) = ((j : ℝ) + 1) / (2 : ℝ)^n := by
+    rw [riemannVal_succ, hrv_k]
+    field_simp
+  have ht_mem : t ∈ riemannIco n k := by
+    refine ⟨?_, ?_⟩
+    · rw [hrv_k, div_le_iff₀ h2n]; exact hj_floor_le
+    · rw [hrv_succ, lt_div_iff₀ h2n]; linarith
+  refine ⟨k, hk_in_range, ht_mem, ?_⟩
+  -- Value at t
+  unfold bochnerStepFun
+  classical
+  rw [Finset.sum_eq_single k]
+  · rw [Set.indicator_of_mem ht_mem]; ring
+  · intro k' hk' hk'ne
+    have hdisj : Disjoint (riemannIco n k) (riemannIco n k') := by
+      rw [riemannIco_eq_dyadic, riemannIco_eq_dyadic, Set.Ico_disjoint_Ico]
+      rcases lt_or_gt_of_ne (Ne.symm hk'ne) with hlt | hgt
+      · have hk_succ_le : ProjectionValuedMeasure.dyadicLeft n (k + 1) ≤
+            ProjectionValuedMeasure.dyadicLeft n k' :=
+          ProjectionValuedMeasure.dyadicLeft_mono n (by omega)
+        calc min (ProjectionValuedMeasure.dyadicLeft n (k + 1))
+                  (ProjectionValuedMeasure.dyadicLeft n (k' + 1))
+              ≤ ProjectionValuedMeasure.dyadicLeft n (k + 1) := min_le_left _ _
+            _ ≤ ProjectionValuedMeasure.dyadicLeft n k' := hk_succ_le
+            _ ≤ max (ProjectionValuedMeasure.dyadicLeft n k)
+                  (ProjectionValuedMeasure.dyadicLeft n k') := le_max_right _ _
+      · have hk'_succ_le : ProjectionValuedMeasure.dyadicLeft n (k' + 1) ≤
+            ProjectionValuedMeasure.dyadicLeft n k :=
+          ProjectionValuedMeasure.dyadicLeft_mono n (by omega)
+        calc min (ProjectionValuedMeasure.dyadicLeft n (k + 1))
+                  (ProjectionValuedMeasure.dyadicLeft n (k' + 1))
+              ≤ ProjectionValuedMeasure.dyadicLeft n (k' + 1) := min_le_right _ _
+            _ ≤ ProjectionValuedMeasure.dyadicLeft n k := hk'_succ_le
+            _ ≤ max (ProjectionValuedMeasure.dyadicLeft n k)
+                  (ProjectionValuedMeasure.dyadicLeft n k') := le_max_left _ _
+    have ht_notin : t ∉ riemannIco n k' :=
+      fun h' => Set.disjoint_iff.mp hdisj ⟨ht_mem, h'⟩
+    rw [Set.indicator_of_notMem ht_notin]; ring
+  · intro h; exact absurd hk_in_range h
+
+/-- Pointwise convergence of Bochner step function to g, for any real t. -/
+private lemma bochnerStepFun_tendsto_pointwise
+    (g : BoundedContinuousFunction ℝ ℝ) (t : ℝ) :
+    Filter.Tendsto (fun n => bochnerStepFun g n t) Filter.atTop (nhds (g t)) := by
+  -- For large enough n, t ∈ [-n, n), so bochnerStepFun g n t = g(riemannVal n k(t,n))
+  -- and |riemannVal n k(t,n) - t| ≤ 1/2^n → 0.
+  -- Then by continuity of g, g(riemannVal n k(t,n)) → g(t).
+  rw [Metric.tendsto_atTop]
+  intro ε hε_pos
+  -- Get uniform continuity of g (g is bounded continuous on ℝ, continuous on compact subsets)
+  -- But we only need continuity at t. By BoundedContinuousFunction.continuous,
+  -- g is continuous. So ∃ δ > 0, ∀ s, |s - t| < δ → |g s - g t| < ε.
+  have hg_cont := g.continuous.continuousAt (x := t)
+  rw [Metric.continuousAt_iff] at hg_cont
+  obtain ⟨δ, hδ_pos, hg_close⟩ := hg_cont ε hε_pos
+  -- Need: for large n, t ∈ [-n, n) and 1/2^n < δ.
+  -- Choose N₁ such that 2^N₁ > 1/δ (i.e., 1/2^N₁ < δ)
+  -- Choose N₂ such that |t| + 1 ≤ N₂ (so t ∈ [-N₂, N₂))
+  obtain ⟨N₂, hN₂⟩ := exists_nat_gt (|t| + 1)
+  obtain ⟨N₁, hN₁⟩ : ∃ N, 1 / (2 : ℝ)^N < δ := by
+    have h2 : (1 : ℝ) < 2 := one_lt_two
+    have := tendsto_pow_atTop_atTop_of_one_lt h2
+    rw [Filter.tendsto_atTop_atTop] at this
+    obtain ⟨N, hN⟩ := this (2 / δ)
+    have h2N_pos : 0 < (2 : ℝ)^N := pow_pos (by linarith : (0 : ℝ) < 2) N
+    refine ⟨N, ?_⟩
+    have h1 := hN N le_rfl
+    rw [div_lt_iff₀ h2N_pos]
+    have : 2 / δ ≤ (2 : ℝ)^N := h1
+    have : δ * (2 / δ) ≤ δ * (2 : ℝ)^N := mul_le_mul_of_nonneg_left this hδ_pos.le
+    rw [mul_div_assoc', mul_div_cancel_left₀ _ (ne_of_gt hδ_pos)] at this
+    linarith
+  refine ⟨max N₁ N₂, ?_⟩
+  intro n hn
+  have hn1 : N₁ ≤ n := le_trans (le_max_left _ _) hn
+  have hn2 : N₂ ≤ n := le_trans (le_max_right _ _) hn
+  -- t ∈ [-n, n)
+  have ht_mem_univ : t ∈ Set.Ico (-(n : ℝ)) (n : ℝ) := by
+    refine ⟨?_, ?_⟩
+    · have : (N₂ : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn2
+      have h_abs : |t| ≤ (n : ℝ) - 1 := by linarith
+      have : -|t| ≥ -((n : ℝ) - 1) := neg_le_neg h_abs
+      have h_neg_abs : -|t| ≤ t := neg_abs_le t
+      linarith [le_abs_self t, neg_abs_le t]
+    · have : (N₂ : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn2
+      have h_abs : |t| < (n : ℝ) - 1 + 1 := by linarith
+      have h_abs' : |t| < (n : ℝ) := by linarith
+      exact lt_of_le_of_lt (le_abs_self t) h_abs'
+  -- Get the k such that t ∈ riemannIco n k
+  obtain ⟨k, hk_mem, ht_in_Ik, h_val⟩ :=
+    bochnerStepFun_of_mem_univ_interval g n t ht_mem_univ
+  rw [h_val, dist_eq_norm, Real.norm_eq_abs]
+  -- |g(riemannVal n k) - g t| < ε
+  -- Since t ∈ [riemannVal n k, riemannVal n (k+1)), we have |riemannVal n k - t| ≤ 1/2^n < δ
+  have h_close : |riemannVal n k - t| < δ := by
+    rw [abs_sub_comm]
+    rw [abs_of_nonneg (sub_nonneg.mpr ht_in_Ik.1)]
+    have ht_upper : t < riemannVal n (k+1) := ht_in_Ik.2
+    rw [riemannVal_succ] at ht_upper
+    have : t - riemannVal n k < 1 / (2 : ℝ)^n := by linarith
+    have h_pow_mono : 1 / (2 : ℝ)^n ≤ 1 / (2 : ℝ)^N₁ := by
+      apply one_div_le_one_div_of_le
+      · exact pow_pos two_pos N₁
+      · exact pow_le_pow_right₀ (by linarith : (1 : ℝ) ≤ 2) hn1
+    linarith
+  have := hg_close h_close
+  rw [dist_eq_norm, Real.norm_eq_abs] at this
+  exact this
+
+/-- Bridge limit: the Bochner integral of `bochnerStepFun g n` against `scalarPVMMeasure`
+converges to the Bochner integral of `g`. -/
+private lemma integral_bochnerStepFun_tendsto
+    (E : ProjectionValuedMeasure H) (g : BoundedContinuousFunction ℝ ℝ) (x : H) :
+    Filter.Tendsto
+      (fun n => ∫ t, bochnerStepFun g n t ∂(ProjectionValuedMeasure.scalarPVMMeasure E x))
+      Filter.atTop
+      (nhds (∫ t, g t ∂(ProjectionValuedMeasure.scalarPVMMeasure E x))) := by
+  apply MeasureTheory.tendsto_integral_filter_of_norm_le_const
+  · -- AEStronglyMeasurable (bochnerStepFun g n) μ — eventually
+    refine Filter.Eventually.of_forall (fun n => ?_)
+    exact (bochnerStepFun_measurable g n).aestronglyMeasurable
+  · -- ‖bochnerStepFun g n t‖ ≤ ‖g‖ — uniform bound
+    refine ⟨‖g‖, Filter.Eventually.of_forall (fun n => ?_)⟩
+    refine Filter.Eventually.of_forall (fun t => ?_)
+    rw [Real.norm_eq_abs]
+    exact bochnerStepFun_bound g n t
+  · -- Pointwise convergence: bochnerStepFun g n t → g t a.e.
+    refine Filter.Eventually.of_forall (fun t => ?_)
+    exact bochnerStepFun_tendsto_pointwise g t
+
 /-- **Bridge lemma (Blocker 1):** The diagonal inner product of `integralBounded`
 against the scalar PVM measure equals the Bochner integral of a real-valued bounded
 continuous function.
@@ -2100,12 +2508,11 @@ self-adjoint and g is real-valued), and the RHS is the Bochner integral of g aga
 the scalar PVM measure.
 
 This is the key bridge between PhysProof's operator-valued PVM integration and
-Mathlib's measure-theoretic integration. The proof requires:
-1. Show `stepApprox E (↑g) n` applied to x produces Riemann sums that also
-   approximate `∫ g d(scalarPVMMeasure E x)` (via `lintegral_simpleFun_scalarPVMMeasure`).
-2. Take the limit using `integralBounded_tendsto_stepApprox` + dominated convergence.
-
-Estimated cost: ~200-300 lines of real/complex integration bookkeeping.
+Mathlib's measure-theoretic integration. The proof is via limit of Riemann sums:
+- LHS: ⟨x, stepApprox(↑g, n) x⟩ → ⟨x, ib(↑g) x⟩ (continuity of inner product).
+- RHS: ∫ bochnerStepFun(g, n) dμ → ∫ g dμ (dominated convergence for finite μ).
+- Both step-level quantities equal the same real Riemann sum
+  ↑(Σ_k g(val_k) * ‖E(I_k)x‖²), proven via projection self-adjointness.
 
 Reference: Reed & Simon Vol. I, §VII.2. -/
 private theorem integralBounded_inner_diag_eq_integral
@@ -2116,22 +2523,64 @@ private theorem integralBounded_inner_diag_eq_integral
           rw [Complex.norm_real]; exact g.norm_coe_le_norm t⟩
         (Complex.continuous_ofReal.comp g.continuous).measurable) x) =
     (↑(∫ t, g t ∂(ProjectionValuedMeasure.scalarPVMMeasure E x)) : ℂ) := by
-  sorry
-  -- SORRY STATUS: open, infrastructure blocker
-  -- DIFFICULTY: hard (estimated 200-300 lines)
-  -- STRATEGY: stepApprox Riemann sums converge to both sides independently.
-  --   LHS: by integralBounded_tendsto_stepApprox (proved).
-  --   RHS: by lintegral_simpleFun_scalarPVMMeasure (proved in PVMMeasureIntegration.lean)
-  --     + dominated convergence theorem for the Bochner integral.
-  --   Then show the Riemann sums for both sides are equal termwise:
-  --     ⟨x, stepApprox(g, n)(x)⟩ = ∑_k g(val_k) * ‖E(I_k)x‖²
-  --   which equals the step function integral against scalarPVMMeasure.
-  -- NOTE: This is the same bridge lemma identified in sessions 200-201 as
-  --   `integralBounded_eq_scalarIntegral`. Base cases (indicator, simple function)
-  --   are proved in PVMMeasureIntegration.lean. The DCT step remains.
-  -- DEPENDENCIES: integralBounded_tendsto_stepApprox (proved),
-  --   lintegral_simpleFun_scalarPVMMeasure (proved),
-  --   dominated convergence for Bochner integral (Mathlib)
+  -- Set up the function f = ↑g : ℝ → ℂ
+  let f : ℝ → ℂ := fun t => (g t : ℂ)
+  have hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C :=
+    ⟨‖g‖, fun t => by rw [Complex.norm_real]; exact g.norm_coe_le_norm t⟩
+  have hfc : Continuous f := Complex.continuous_ofReal.comp g.continuous
+  have hf_meas : Measurable f := hfc.measurable
+  let μ := ProjectionValuedMeasure.scalarPVMMeasure E x
+  -- LHS limit: ⟨x, stepApprox E f n x⟩ → ⟨x, ib(f) x⟩
+  have hstep_tendsto := ProjectionValuedMeasure.integralBounded_tendsto_stepApprox E f hf_bdd hfc x
+  have hLHS_tendsto :
+      Filter.Tendsto (fun n => @inner ℂ H _ x ((E.stepApprox f n) x))
+        Filter.atTop
+        (nhds (@inner ℂ H _ x ((E.integralBounded f hf_bdd hf_meas) x))) :=
+    (tendsto_const_nhds (x := x)).inner hstep_tendsto
+  -- Express LHS step as real Riemann sum cast to ℂ
+  have hLHS_eq : ∀ n,
+      @inner ℂ H _ x ((E.stepApprox f n) x) =
+      (↑((Finset.range (2 * n * 2^n)).sum (fun k =>
+        g (riemannVal n k) *
+          (‖(E.proj (riemannIco n k)).toClm x‖ *
+           ‖(E.proj (riemannIco n k)).toClm x‖))) : ℂ) := by
+    intro n
+    exact inner_stepApprox_real_eq_sum E g n x
+  -- LHS step converges to ⟨x, ib(f) x⟩, via the real Riemann sum expression.
+  have hLHS_tendsto_real :
+      Filter.Tendsto (fun n =>
+        ((Finset.range (2 * n * 2^n)).sum (fun k =>
+          g (riemannVal n k) *
+            (‖(E.proj (riemannIco n k)).toClm x‖ *
+             ‖(E.proj (riemannIco n k)).toClm x‖))))
+        Filter.atTop
+        (nhds (∫ t, g t ∂μ)) := by
+    -- Use: ∫ bochnerStepFun dμ → ∫ g dμ (by DCT); and sum = ∫ bochnerStepFun dμ.
+    have h_tend := integral_bochnerStepFun_tendsto E g x
+    have h_eq : ∀ n,
+        ∫ t, bochnerStepFun g n t ∂μ =
+        (Finset.range (2 * n * 2^n)).sum (fun k =>
+          g (riemannVal n k) *
+            (‖(E.proj (riemannIco n k)).toClm x‖ *
+             ‖(E.proj (riemannIco n k)).toClm x‖)) :=
+      fun n => integral_bochnerStepFun_eq_sum E g n x
+    exact h_tend.congr (fun n => h_eq n)
+  -- Lift the real tendsto to ℂ via cast
+  have hLHS_cast :
+      Filter.Tendsto (fun n => @inner ℂ H _ x ((E.stepApprox f n) x))
+        Filter.atTop
+        (nhds ((↑(∫ t, g t ∂μ)) : ℂ)) := by
+    have h_cast_cont : Continuous ((↑·) : ℝ → ℂ) := Complex.continuous_ofReal
+    have := h_cast_cont.tendsto (∫ t, g t ∂μ)
+    have h_comp : Filter.Tendsto (fun n => ((Finset.range (2 * n * 2^n)).sum (fun k =>
+        g (riemannVal n k) *
+          (‖(E.proj (riemannIco n k)).toClm x‖ *
+           ‖(E.proj (riemannIco n k)).toClm x‖)) : ℝ))
+        Filter.atTop (nhds (∫ t, g t ∂μ)) := hLHS_tendsto_real
+    have h_cast_tend := this.comp h_comp
+    exact h_cast_tend.congr (fun n => (hLHS_eq n).symm)
+  -- Uniqueness of limits: ⟨x, ib(f) x⟩ = ↑(∫ g dμ)
+  exact tendsto_nhds_unique hLHS_tendsto hLHS_cast
 
 /-- **Non-measurable set agreement (Blocker 2, AXIOMATIZED):** If two PVMs agree on
 all diagonal scalar measures (`⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩` for measurable S),
