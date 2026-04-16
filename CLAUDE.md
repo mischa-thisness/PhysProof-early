@@ -55,11 +55,11 @@ When stuck on a sorry, classify it:
 
 ## Contagion Awareness
 
-**A sorry in a definition body is far more dangerous than a sorry in a theorem proof.** A sorry'd `def` silently poisons every downstream declaration that uses its value — no `sorry` token visible at use sites. The `adjoint` definition sorry currently poisons 34 downstream declarations.
+**A sorry in a definition body is far more dangerous than a sorry in a theorem proof.** A sorry'd `def` silently poisons every downstream declaration that uses its value — no `sorry` token visible at use sites. Currently: 13 sorry'd defs, 33 source-level downstream, 139 kernel-level transitive dependencies on `sorryAx`.
 
 - Check `.contagion-db` before working on a sorry — it may be transitively poisoned
+- `.contagion-db` tracks source-level chains (13 defs, 33 near users); `.kernel-sorry-db` tracks full `collectAxioms` transitive closure (139 declarations). `make contagion` reports both.
 - Use `opaque` or `axiom` instead of `def ... := sorry` when the value matters downstream
-- Run `make contagion` to see the full poison graph
 - The 3 custom build-gated linters (`vacuousDecl`, `sorryInDef`, `barePropField`) catch the most dangerous patterns at compile time
 
 ## Physical Realism Principle

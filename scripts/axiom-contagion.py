@@ -13,6 +13,8 @@ This script:
   4. Flags milestone theorems that are transitively poisoned
   5. Warns on circular contagion chains (up to 5 reported)
   6. Outputs .contagion-db (JSON) for the session briefing
+  7. Reads .kernel-sorry-db (if present) to surface the full collectAxioms
+     transitive closure count alongside source-level contagion
 
 Usage:
   python3 scripts/axiom-contagion.py               # full report
@@ -32,6 +34,7 @@ PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 CONTAGION_DB = os.path.join(PROJECT_DIR, ".contagion-db")
+KERNEL_SORRY_DB = os.path.join(PROJECT_DIR, ".kernel-sorry-db")
 
 # Milestone theorems we track contagion to
 MILESTONES = [
@@ -331,10 +334,21 @@ def main():
         json.dump(result, sys.stdout, indent=2)
         return
 
+    # Read kernel-sorry-db for transitive closure count
+    kernel_poisoned = 0
+    if os.path.exists(KERNEL_SORRY_DB):
+        try:
+            with open(KERNEL_SORRY_DB) as f:
+                kernel_data = json.load(f)
+            kernel_poisoned = len(kernel_data.get('poisoned_full', []))
+        except (json.JSONDecodeError, OSError):
+            pass
+
     if args.summary:
         ms_poisoned = sum(1 for m in milestone_results if m['poisoned_by'] and m['severity'] != 'expected')
+        kernel_part = f", {kernel_poisoned} kernel-poisoned" if kernel_poisoned else ""
         print(f"Contagion: {len(sorry_defs)} sorry'd defs, "
-              f"{total_downstream} downstream poisoned, "
+              f"{total_downstream} downstream poisoned{kernel_part}, "
               f"{sev_counts.get('critical', 0)} critical, "
               f"{sev_counts.get('high', 0)} high | "
               f"{ms_poisoned}/{len(MILESTONES)} milestones affected")
@@ -344,6 +358,8 @@ def main():
     print(f"{'=' * 60}")
     print(f"  Axiom Contagion Report")
     print(f"  {len(sorry_defs)} sorry'd definitions, {total_downstream} downstream poisoned")
+    if kernel_poisoned:
+        print(f"  Kernel transitive closure: {kernel_poisoned} declarations depend on sorryAx")
     print(f"{'=' * 60}\n")
 
     if chains:

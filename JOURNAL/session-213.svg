@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <style>
+      @keyframes pulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+      @keyframes scan { 0% { x: 40; } 100% { x: 820; } }
+      @keyframes fix { 0% { stroke-dashoffset: 200; } 100% { stroke-dashoffset: 0; } }
+      @keyframes glow { 0%,100% { filter: drop-shadow(0 0 2px #4ade80); } 50% { filter: drop-shadow(0 0 8px #4ade80); } }
+      @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="fix-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <radialGradient id="lens-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <!-- Grid pattern - audit matrix feel -->
+  <g opacity="0.08" stroke="#818cf8" stroke-width="0.5">
+    <line x1="0" y1="60" x2="900" y2="60"/>
+    <line x1="0" y1="120" x2="900" y2="120"/>
+    <line x1="0" y1="180" x2="900" y2="180"/>
+    <line x1="0" y1="240" x2="900" y2="240"/>
+    <line x1="150" y1="0" x2="150" y2="300"/>
+    <line x1="300" y1="0" x2="300" y2="300"/>
+    <line x1="450" y1="0" x2="450" y2="300"/>
+    <line x1="600" y1="0" x2="600" y2="300"/>
+    <line x1="750" y1="0" x2="750" y2="300"/>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="32" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="16" font-weight="bold">Session 213 -- Cross-AI Audit Response</text>
+  <text x="450" y="50" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">3 bugs found by Gemini | 3 fixed | 2 guards added | 6 docs updated</text>
+
+  <!-- Scanning beam - Gemini's lens sweeping the codebase -->
+  <rect y="62" width="30" height="3" rx="1" fill="#818cf8" opacity="0.5" style="animation: scan 4s linear infinite">
+    <animate attributeName="x" from="40" to="820" dur="4s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Three bug nodes: red -> amber -> green transition -->
+  <!-- Bug 1: audit-db tally -->
+  <g transform="translate(150, 120)">
+    <circle r="28" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.3"/>
+    <circle r="22" fill="#1e1b4b" stroke="#22c55e" stroke-width="2" style="animation: glow 3s ease-in-out infinite"/>
+    <text y="-8" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="9" font-weight="bold">TALLY</text>
+    <text y="4" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="7">audit-db</text>
+    <text y="14" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="7">.upper()</text>
+    <!-- Before/after -->
+    <text y="42" text-anchor="middle" fill="#ef4444" font-family="monospace" font-size="8">crit:0 high:0</text>
+    <text y="52" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="8">crit:1 high:2</text>
+  </g>
+
+  <!-- Bug 2: proof-metrics-db corruption -->
+  <g transform="translate(380, 120)">
+    <circle r="28" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.3"/>
+    <circle r="22" fill="#1e1b4b" stroke="#22c55e" stroke-width="2" style="animation: glow 3s ease-in-out infinite; animation-delay: 1s"/>
+    <text y="-8" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="9" font-weight="bold">GUARD</text>
+    <text y="4" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="7">metrics-db</text>
+    <text y="14" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="7">skip "?"</text>
+    <!-- Pruned entries -->
+    <text y="42" text-anchor="middle" fill="#ef4444" font-family="monospace" font-size="8">16 "?" entries</text>
+    <text y="52" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="8">pruned + guarded</text>
+  </g>
+
+  <!-- Bug 3: contagion visibility gap -->
+  <g transform="translate(610, 120)">
+    <circle r="28" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.3"/>
+    <circle r="22" fill="#1e1b4b" stroke="#22c55e" stroke-width="2" style="animation: glow 3s ease-in-out infinite; animation-delay: 2s"/>
+    <text y="-8" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="9" font-weight="bold">VISIBLE</text>
+    <text y="4" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="7">contagion</text>
+    <text y="14" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="7">+kernel</text>
+    <!-- Before/after -->
+    <text y="42" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="8">33 shown</text>
+    <text y="52" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="8">33 + 139 kernel</text>
+  </g>
+
+  <!-- Fix arrows connecting them -->
+  <path d="M 182 120 Q 265 90 348 120" fill="none" stroke="url(#fix-grad)" stroke-width="1.5" stroke-dasharray="200" style="animation: fix 2s ease-out forwards"/>
+  <path d="M 412 120 Q 495 90 578 120" fill="none" stroke="url(#fix-grad)" stroke-width="1.5" stroke-dasharray="200" style="animation: fix 2s ease-out 0.5s forwards"/>
+
+  <!-- Rejected finding: constructiveProofChain -->
+  <g transform="translate(810, 120)" opacity="0.4">
+    <circle r="18" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="4,4"/>
+    <text y="-4" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="7">CPC</text>
+    <text y="6" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="6">mischar.</text>
+    <line x1="-12" y1="-12" x2="12" y2="12" stroke="#ef4444" stroke-width="1.5" opacity="0.6"/>
+  </g>
+
+  <!-- Copperslug buddy in the bottom right -->
+  <g transform="translate(760, 245)" style="animation: float 4s ease-in-out infinite">
+    <!-- Body - elongated slug shape -->
+    <ellipse cx="0" cy="0" rx="35" ry="12" fill="#b87333"/>
+    <ellipse cx="0" cy="2" rx="32" ry="9" fill="#d4956a"/>
+    <!-- Shell ridges -->
+    <path d="M -20 -4 Q -15 -12 -10 -4" fill="none" stroke="#8b5e3c" stroke-width="1.5"/>
+    <path d="M -8 -5 Q -3 -14 2 -5" fill="none" stroke="#8b5e3c" stroke-width="1.5"/>
+    <path d="M 4 -4 Q 9 -12 14 -4" fill="none" stroke="#8b5e3c" stroke-width="1.5"/>
+    <!-- Eye stalks -->
+    <line x1="-12" y1="-8" x2="-16" y2="-18" stroke="#b87333" stroke-width="2"/>
+    <line x1="-4" y1="-8" x2="-8" y2="-18" stroke="#b87333" stroke-width="2"/>
+    <circle cx="-16" cy="-19" r="2.5" fill="#fef3c7"/>
+    <circle cx="-8" cy="-19" r="2.5" fill="#fef3c7"/>
+    <circle cx="-16" cy="-19" r="1" fill="#1e1b4b"/>
+    <circle cx="-8" cy="-19" r="1" fill="#1e1b4b"/>
+    <!-- Copper shimmer -->
+    <ellipse cx="5" cy="-2" rx="8" ry="3" fill="#e8a96f" opacity="0.4"/>
+    <!-- Magnifying glass held by slug -->
+    <circle cx="30" cy="-8" r="8" fill="none" stroke="#818cf8" stroke-width="1.5"/>
+    <circle cx="30" cy="-8" r="8" fill="url(#lens-glow)"/>
+    <line x1="24" y1="-2" x2="18" y2="4" stroke="#818cf8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Slug quote -->
+  <text x="680" y="278" text-anchor="middle" fill="#d4956a" font-family="monospace" font-size="9" font-style="italic">"A second pair of eyes catches</text>
+  <text x="680" y="290" text-anchor="middle" fill="#d4956a" font-family="monospace" font-size="9" font-style="italic">what familiarity hides."</text>
+
+  <!-- Stats bar at bottom -->
+  <rect x="40" y="210" width="580" height="1" fill="#334155"/>
+  <g fill="#94a3b8" font-family="monospace" font-size="9">
+    <text x="40" y="228">34 open</text>
+    <text x="120" y="228">648 done</text>
+    <text x="210" y="228" fill="#22c55e">3 bugs fixed</text>
+    <text x="320" y="228" fill="#f59e0b">2 guards added</text>
+    <text x="450" y="228">6 docs updated</text>
+  </g>
+
+  <!-- Prevention summary -->
+  <g transform="translate(40, 248)" fill="#64748b" font-family="monospace" font-size="8">
+    <text>Prevention: case-norm at parse | DB write guards on "?" | kernel count always visible</text>
+  </g>
+</svg>

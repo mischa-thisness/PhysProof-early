@@ -821,6 +821,9 @@ fi
 echo "-> Phase H: Emitting..."
 
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
+if [ "$SID" = "?" ]; then
+    echo "WARNING: could not extract session ID from journal path '$LATEST_JOURNAL'" >&2
+fi
 
 # Build session recap
 SESSION_RECAP=$(python3 -c "

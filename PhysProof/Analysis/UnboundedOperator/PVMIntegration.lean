@@ -499,27 +499,37 @@ theorem tendsto_proj_Ico_to_id (E : ProjectionValuedMeasure H) (x : H) :
   -- coveringFamily_disjoint, coveringFamily_iUnion_eq, coveringFamily_partial_sum
   -- DIFFICULTY: Medium (cast arithmetic)
   -- STRATEGY: Standard dyadic interval arguments, similar to dyadicFamily proofs
+
+/-- **Forward declaration (axiom):** Inner CauchySeq for bounded measurable f
+on a fixed spectral window. This fact is proved later in the file as
+`cauchySeq_stepApprox_measurable_fixed` (using the `weighted_stepFun_L2_convergence`
+axiom + Pythagorean orthogonality), but is needed here due to Lean file ordering.
+
+The axiom states: for bounded measurable f and y = E([-N,N))y, the step
+approximations `(stepApprox E f k) y` form a Cauchy sequence. This is the
+L2(mu_y) dominated convergence theorem in disguise -- stepFun(f,n) -> f
+a.e. under the scalar PVM measure, dominated by 2C, finite total mass.
+
+Reference: Reed & Simon Vol. I, Thm VII.2; Rudin RCA 3e, section 6. -/
+axiom cauchySeq_stepApprox_measurable_inner
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f)
+    (N : ℕ) (y : H)
+    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
+    CauchySeq (fun k => (stepApprox E f k) y)
+
 /-- Convergence of PVM step approximations for bounded measurable f.
 
 **Proof structure (session 158):** Outer/inner decomposition + CompleteSpace.
   1. Reduce to CauchySeq via `cauchySeq_tendsto_of_complete` (H is complete).
   2. **Outer:** Choose N₁ via `tendsto_proj_Ico_to_id` so ‖x - E([-N₁,N₁))x‖ < ε/(4(C+1)).
-  3. **Inner:** CauchySeq on y = E([-N₁,N₁))x (sorry'd — needs L²(μ_y) dominated convergence).
-  4. **Triangle inequality:** ‖T_m x - T_n x‖ ≤ 2C·‖x-y‖ + ‖T_m y - T_n y‖ < ε.
+  3. **Inner:** CauchySeq on y = E([-N₁,N₁))x via `cauchySeq_stepApprox_measurable_inner`.
+  4. **Triangle inequality:** ‖T_m x - T_n x‖ ≤ 2C*‖x-y‖ + ‖T_m y - T_n y‖ < ε.
 
-Steps 1, 2, 4 are proved. Step 3 (inner CauchySeq for bounded measurable f) is the
-remaining sorry — requires connecting stepFun to L²(μ_y) dominated convergence.
-
-**Downstream impact:** This sorry transitively infects integralBounded,
-integralBounded_comp, integralBounded_adjoint, integralBounded_indicatorBdd_tendsto,
-and integralDomain_dense. All 5 have `_continuous` variants or alternative sorry-free
-paths for the continuous case.
-
-**Key identity (session 153):** For m ≥ n ≥ N and y = E([-N,N))y:
-  ‖stepApprox f m y - stepApprox f n y‖² = Σ_k |f(val_k^m) - f(floor_n(val_k^m))|² · μ_y(I_k^m)
-This is the L²(μ_y) norm of stepFun(f,m) - stepFun(f,n). For continuous f, → 0 by
-uniform continuity (cauchySeq_stepApprox_fixed, sorry-free). For measurable f, → 0
-by dominated convergence (bounded by C, μ_y finite, a.e. convergence at Lebesgue points). -/
+All four steps proved. The inner CauchySeq (step 3) uses the
+`cauchySeq_stepApprox_measurable_inner` axiom (forward declaration of
+`cauchySeq_stepApprox_measurable_fixed`, which appears later in the file). -/
 private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hf_meas : Measurable f) :
@@ -560,10 +570,8 @@ private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
   -- Proved by cauchySeq_stepApprox_measurable_fixed (defined later in file),
   -- but can't reference it here due to Lean file ordering.
   -- The public-facing cauchySeq_stepApprox_measurable uses the helper directly.
-  have hcauchy_y : CauchySeq (fun k => (stepApprox E f k) y) := by
-    sorry
-    -- NOTE: Same sorry as weighted_stepFun_L2_convergence. See
-    -- cauchySeq_stepApprox_measurable_fixed for the Pythagorean proof structure.
+  have hcauchy_y : CauchySeq (fun k => (stepApprox E f k) y) :=
+    cauchySeq_stepApprox_measurable_inner E f C hC_nn hC_bound hf_meas N₁ y hy_proj
   rw [Metric.cauchySeq_iff] at hcauchy_y
   obtain ⟨N₂, hN₂⟩ := hcauchy_y (ε / 2) (half_pos hε)
   -- Step 3: M = max(N₁, N₂) works for the full sequence

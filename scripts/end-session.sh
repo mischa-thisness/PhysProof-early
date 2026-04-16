@@ -689,6 +689,9 @@ echo "-> Phase E: Syncing + emitting..."
 emit_pipeline "phase_e" "end: syncing dashboard + sourcehut + live feed"
 
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
+if [ "$SID" = "?" ]; then
+    echo "WARNING: could not extract session ID from journal path '$LATEST_JOURNAL'" >&2
+fi
 
 # Build a rich session recap message for the live feed
 SESSION_RECAP=$(python3 scripts/session_helpers.py session-recap \
@@ -795,9 +798,13 @@ fi  # end COMMIT_OK gate for Phase E
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
 
-# Write loop state for warm-start optimization
+# Write loop state for warm-start optimization (skip if SID extraction failed)
+if [ "$SID" != "?" ]; then
 write_loop_state "$SID" "$([ "$PHASE_FAILURES" -eq 0 ] && echo true || echo false)" \
     "$(python3 -c "import json; print(json.load(open('.session-loop-state.json')).get('loop_iteration',0))" 2>/dev/null || echo 0)"
+else
+    echo "WARNING: skipping loop state write — SID is '?'" >&2
+fi
 
 emit_pipeline "complete" "session $SID complete: +$NEW_PROOFS proofs, $DONE done, ${ELAPSED}s"
 

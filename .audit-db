@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-15T17:06:13.827656",
+  "generated": "2026-04-15T21:47:16.911093",
   "stats": {
     "total_findings": 29,
-    "critical": 0,
-    "high": 0,
+    "critical": 1,
+    "high": 2,
     "medium": 4,
     "weak": 0,
     "low": 0,
@@ -32,14 +32,14 @@
       "declaration": "GaussianMeasure"
     },
     {
-      "severity": "high",
+      "severity": "HIGH",
       "type": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 274,
       "declaration": "constructSpectralPVM"
     },
     {
-      "severity": "critical",
+      "severity": "CRITICAL",
       "type": "false-statement",
       "target": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -47,7 +47,7 @@
       "declaration": "id"
     },
     {
-      "severity": "high",
+      "severity": "HIGH",
       "type": "false-statement",
       "target": "h_uniform_cauchy",
       "session": "192",
@@ -137,7 +137,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 740,
+      "line": 715,
       "declaration": "it_from_bit_not_LHV"
     },
     {

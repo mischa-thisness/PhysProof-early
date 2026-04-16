@@ -254,7 +254,9 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
             fields['declaration'] = decl[1]  # declaration name
 
         tag_type = fields.get('type', '')
-        severity = fields.get('severity', '')
+        severity = fields.get('severity', '').upper()
+        if severity:
+            fields['severity'] = severity
 
         # Validation for --check mode
         if tag_type != 'axiom-trace' and not severity:

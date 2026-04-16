@@ -69,6 +69,10 @@ MAX_DEPTH=$(echo "$METRICS_OUT" | grep '^MAX_DEPTH:' | cut -d: -f2 || echo "?")
 MAX_NAME=$(echo "$METRICS_OUT" | grep '^MAX_NAME:' | cut -d: -f2 || echo "?")
 NONCOMP=$(echo "$METRICS_OUT" | grep '^NONCOMP:' | cut -d: -f2 || echo "?")
 
+# Skip DB write if metrics extraction failed (prevents "?" corruption)
+if [ "$PROVED" = "?" ] || [ "$AVG_DEPTH" = "?" ]; then
+    echo "WARNING: metrics extraction failed, skipping DB write" >&2
+else
 # Save to metrics db
 python3 -c "
 import json, os
@@ -76,11 +80,11 @@ from datetime import datetime
 
 metrics = {
     'timestamp': datetime.now().isoformat(),
-    'proved': '$PROVED',
-    'avg_depth': '$AVG_DEPTH',
-    'max_depth': '$MAX_DEPTH',
+    'proved': int('$PROVED'),
+    'avg_depth': int('$AVG_DEPTH'),
+    'max_depth': int('$MAX_DEPTH'),
     'max_name': '$MAX_NAME',
-    'noncomputable_defs': '$NONCOMP',
+    'noncomputable_defs': int('$NONCOMP'),
 }
 
 # Append to history
@@ -99,6 +103,7 @@ history = history[-100:]
 with open(history_file, 'w') as f:
     json.dump(history, f, indent=2)
 " 2>/dev/null || true
+fi
 
 if $SUMMARY_MODE; then
     echo "Proof metrics: $PROVED proved, avg depth $AVG_DEPTH, max depth $MAX_DEPTH ($MAX_NAME), $NONCOMP noncomputable defs."

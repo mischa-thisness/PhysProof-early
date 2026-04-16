@@ -138,11 +138,12 @@ Sorry'd typeclass instances propagate via silent resolution. Different from axio
 
 | Database | Persistence | Written by | Purpose |
 |----------|-------------|-----------|---------|
-| `.audit-db` | Committed | `audit-scan.sh` | `@audit` tag findings with severity |
-| `.contagion-db` | Committed | `axiom-contagion.py` | Sorry'd def poison graph |
+| `.audit-db` | Committed | `audit-scan.sh` | `@audit` tag findings with severity (case-normalized at parse time) |
+| `.contagion-db` | Committed | `axiom-contagion.py` | Sorry'd def poison graph (source-level); summary includes `.kernel-sorry-db` transitive closure count |
+| `.kernel-sorry-db` | Committed | `axiom-audit.sh` | Full kernel `sorryAx` transitive closure (all declarations depending on sorry) |
 | `.sorry-db` | Committed | `sorry-scan.sh` | Master sorry registry |
 | `.signature-registry` | Committed | `signature-registry.py` | Type signature snapshots |
-| `.proof-metrics-db` | Committed | `proof-metrics.sh` | Proof term size/complexity |
+| `.proof-metrics-db` | Committed | `proof-metrics.sh` | Proof term size/complexity (validated: skips write on extraction failure) |
 | `.nolint-registry` | Committed | `nolint-audit.sh --snapshot` | Current @[nolint] suppressions |
 | `.references-db` | **Ephemeral** | `scan-references.py` | Parsed from Lean `/- REFERENCES -/` blocks |
 | `.session-scan-stamp` | **Ephemeral** | `start-session.sh` | Dedup timestamp |
@@ -161,11 +162,13 @@ Run `make integrity` for the full suite. Prioritized actions in `AUDIT-ACTIONS.m
 
 ### Open Issues
 
-**Axiom contagion:**
-- `sl2c_to_lorentz` → PoincareCover group law
-- `YMConfigSpace` sorry'd TYPE with sorry'd MeasurableSpace instance
-- `adjoint` definition sorry poisons 34 downstream (C1)
-- `freeScalarField` → `free_scalar_has_mass_gap` milestone poisoned (C2)
+**Axiom contagion** (13 sorry'd defs, 33 source-level downstream, 139 kernel-level transitive):
+- `constructiveProofChain` → 17 downstream (infrastructure tracking only, not math)
+- `segalFieldFn` → 6 downstream, poisons `freeScalarField` chain
+- `freeScalarField` → `free_scalar_has_mass_gap` milestone poisoned
+- FockSpace cluster: `bosonSectorCore`, `bosonSymInner`, `fermionSectorCore` (Mathlib-blocked)
+- `spectralPVM` → blocks `bounded_spectral_theorem`
+- Resolved: `adjoint` definition (session 142), `sl2c_to_lorentz`, `YMConfigSpace`
 
 **True placeholder fields:**
 - 3 CRITICAL: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `LieAlgValued2Form.smooth`
@@ -194,4 +197,5 @@ Run `make integrity` for the full suite. Prioritized actions in `AUDIT-ACTIONS.m
 - **Session 146** — Lint audit: build gate expanded 3→6 linters. 79 nolint suppressions tracked.
 - **Session 151** — Dashboard apostrophe/esbuild blank-page bug. Added Layer 1.5 JS syntax gate.
 - **Session 152** — esbuild comment-separator blank-page bug. Added `--use-gl=swiftshader` for Puppeteer.
+- **Session 214** — Gemini cross-audit fixes: `.audit-db` tally bug (case-sensitive severity counting masked 1 critical + 2 high), `.proof-metrics-db` corruption (16 `?` entries pruned, guard added), `.contagion-db` now surfaces `.kernel-sorry-db` transitive closure (139 vs 33), `end-session.sh` guards `write_loop_state` against `?` SID.
 - **Session 156** — Dashboard node inspect overhaul: kind badges, tags, statement_typechecks, missing_typeclasses, hover hints on all sections. Reference deduplication across 4 sources (SRC, links, REFERENCES, sorry-db) with DOI/arXiv/citation badges. Narratives migrated to `/- NARRATIVE -/` blocks. `.references-db` made ephemeral. Scan deduplication via `.session-scan-stamp`. Smoke test `/data` crash fixed. Removed ~580 lines dead code (renderDataView, /data tests).
