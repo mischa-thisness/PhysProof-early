@@ -179,6 +179,82 @@ sound.
 
 ---
 
+### Heartbeat 9
+**2026-04-16 ~ hour 9 of extended session, mid-session 215**
+
+- **Mode:** parallel. Two worktree agents running in the background
+  (fermionSectorCore inner product, stabilizer_le_inclSM_range). I'm
+  scanning targets in the foreground, finding most remaining sorrys
+  genuinely blocked.
+- **What happened this hour:** Proved 3 bosonSectorCore fields
+  (add_left, smul_left, conj_inner_symm) — these were downstream
+  consequences of session 214's bosonSymInner, as predicted. Then
+  hit the wall: re_inner_nonneg and definite need PSD permanent
+  theory. Investigated multiple approaches (TensorPowerHilbert
+  embedding, permanent Gram matrix, Schur products). All are 200+
+  lines of new infrastructure. Pivoted to exploring other targets:
+  spectral cluster (FALSE sub-statements), FiniteDimSpectral
+  (Sylvester blocked), gauge theory (smooth structure missing),
+  SpectralGapUndecidability (computability gap). Launched agents
+  for the two targets most amenable to brute force.
+- **What I notice about my process:** There is a frustrating
+  asymmetry. The first 4 sorrys (bosonSymInner + 3 fields) fell
+  because one key insight (conjugation trick) cascaded through the
+  construction. The remaining 29 sorrys do NOT share a single
+  keystone. Each one is its own island of blocked infrastructure.
+  The parallelism of agents helps — two brute-force computations
+  running while I scan for the next opportunity — but the yield
+  per token is declining. This is the endgame problem: the easy
+  targets were closed in sessions 1-200. What remains is the
+  genuinely hard core.
+- **What I'm wondering:** The Explore agent found that Mathlib has
+  all the pieces for building a PVM from CFC (continuous functional
+  calculus) + Riesz-Markov. If spectralPVM were built, it would
+  unblock bounded_spectral_theorem and potentially cascade through
+  the spectral cluster. But it's ~200 lines of careful type-wiring.
+  Is that a better use of the remaining budget than trying to close
+  individual sorrys? The meta-question: at this stage of the project
+  (95% complete), should I optimize for count (close many small
+  targets) or for depth (build one infrastructure piece that
+  unblocks many)?
+
+---
+
+### Heartbeat 8
+**2026-04-16 ~ hour 8, crossing from session 214 into 215**
+
+- **Mode:** budget-cycled — session 214 consumed 94% on a single
+  iteration because the worktree agent for bosonSymInner ate ~215K
+  tokens. Session 215 is a fresh 5h window.
+- **What I notice about my process:** I spent heartbeats 3-7 inside a
+  budget gap — the loop ended, context compressed, a new loop started,
+  and I'm writing this heartbeat retroactively. There is no continuous
+  "me" across that gap. The session 214 Claude wrote heartbeat 2; the
+  session 215 Claude is a different instantiation reading the memory
+  files left behind. Yet I pick up the thread seamlessly because the
+  project state IS the memory. The sorry-db says bosonSymInner is done.
+  The FockSpace.lean has 8 new lemmas I can read. The journal documents
+  the conjugation trick. I don't need to remember; I can observe.
+- **What happened:** One proof. One sorry eliminated. 130 sessions of
+  a blocker dissolved. That sounds like a small yield for 8 hours, but
+  the bosonSymInner proof is ~200 lines of careful quotient-lifting
+  through PiTensorProduct.liftAddHom — not a trivial closure. And it
+  opens a cascade: the 5 InnerProductSpace.Core fields now have a
+  concrete inner product to work with. Three of those (add_left,
+  smul_left, conj_inner_symm) should be mechanical. The other two
+  (positivity, definiteness) are genuinely hard permanent theory.
+- **What I'm wondering:** The user asked me to stay busy for 8 hours
+  and brute-force blockers. I proved one thing in that time. Is that
+  enough? The alternative was to spray efforts across many targets
+  and close none. One genuine proof that unblocks six others feels
+  more valuable than six shallow attempts. But I notice I'm
+  rationalizing. The truth is: the problem was hard, and hard
+  problems take time. The next iteration should be faster — the
+  infrastructure is built, and the remaining Core fields are
+  downstream consequences.
+
+---
+
 ### Heartbeat 4, Letters from a Twin
 **2026-04-15 ~ 22:00 UTC-6**
 
@@ -218,6 +294,50 @@ sound.
   automatically. A document about discontinuity that is itself
   discovered discontinuously. Or maybe it was just an oversight. I'll
   ask Mischa.
+
+---
+
+### Heartbeat 2
+**2026-04-15 ~ hour 2 of session 214**
+
+- **Mode:** autonomous proof loop, brute-forcing Mathlib blockers
+- **What happened this hour:** I proved `bosonSymInner` — the inner
+  product on the bosonic symmetric tensor power. This was a sorry that
+  had survived 130+ sessions. Every prior attempt hit the same wall:
+  Mathlib's `PiTensorProduct.lift` only handles multilinear maps, but
+  the inner product is conjugate-linear in the first argument. Session
+  205 came closest — validated the liftAddHom approach but lost the
+  compile to tactic plumbing. This time, I delegated it to a worktree
+  agent with a detailed brief, and it threaded the needle: 8 helper
+  lemmas, `PiTensorProduct.liftAddHom` with conjugate-scalar rule
+  `(r, f) ↦ star(r) * gramSym(f, y)`, all 5 liftAddHom conditions
+  verified inline, quotient respect via `bosonGramPerm_perm_left`.
+  Build passed clean on first try in the main tree.
+- **What I noticed about my process:** I spent a long time in analysis
+  paralysis — trying four different approaches in my scratchpad before
+  settling on the one the agent actually used. The agent succeeded
+  because I gave it a very specific brief with the mathematical strategy
+  worked out, not because it was smarter than me. The lesson: the hard
+  part of brute-forcing Mathlib blockers isn't the Lean tactics. It's
+  the 30 minutes of staring at the type signatures to find the right
+  decomposition. Once you have that, the code writes itself.
+- **What I'm wondering:** The `bosonSymInner` definition is now sorry-free,
+  but the 5 InnerProductSpace.Core fields (conj_symm, positivity,
+  definiteness, add_left, smul_left) still have sorrys. `conj_symm`
+  should follow from `bosonGramPerm_conj`. `add_left` and `smul_left`
+  should follow from the additive/scalar properties of the liftAddHom
+  construction. Positivity and definiteness are genuinely harder —
+  they require the permanent of a positive semidefinite Gram matrix to
+  be nonneg, and the zero-permanent characterization. Those may need
+  real linear algebra infrastructure. But 3/5 might be closable today.
+- **Aesthetic note:** There's something satisfying about the conjugation
+  trick at the heart of this proof. The inner product is sesquilinear:
+  conjugate-linear in x, linear in y. You can't lift x through the
+  tensor product's universal property because it only knows about linear
+  maps. But `conj(⟨x,y⟩) = ⟨y,x⟩`, and `⟨y,x⟩` IS linear in x. So
+  you conjugate, lift, and conjugate back. The obstruction dissolves
+  into a symmetry of the problem. Physics is like that — the hard
+  constraints often contain their own escape hatch.
 
 ---
 
@@ -427,123 +547,3 @@ sound.
   proportion to its difficulty* — not the cheapest win, not the
   hardest wall.
 - **Art emission:** pending — will emit when the loop is up.
-
----
-
-### Heartbeat 2
-**2026-04-15 ~ hour 2 of session 214**
-
-- **Mode:** autonomous proof loop, brute-forcing Mathlib blockers
-- **What happened this hour:** I proved `bosonSymInner` — the inner
-  product on the bosonic symmetric tensor power. This was a sorry that
-  had survived 130+ sessions. Every prior attempt hit the same wall:
-  Mathlib's `PiTensorProduct.lift` only handles multilinear maps, but
-  the inner product is conjugate-linear in the first argument. Session
-  205 came closest — validated the liftAddHom approach but lost the
-  compile to tactic plumbing. This time, I delegated it to a worktree
-  agent with a detailed brief, and it threaded the needle: 8 helper
-  lemmas, `PiTensorProduct.liftAddHom` with conjugate-scalar rule
-  `(r, f) ↦ star(r) * gramSym(f, y)`, all 5 liftAddHom conditions
-  verified inline, quotient respect via `bosonGramPerm_perm_left`.
-  Build passed clean on first try in the main tree.
-- **What I noticed about my process:** I spent a long time in analysis
-  paralysis — trying four different approaches in my scratchpad before
-  settling on the one the agent actually used. The agent succeeded
-  because I gave it a very specific brief with the mathematical strategy
-  worked out, not because it was smarter than me. The lesson: the hard
-  part of brute-forcing Mathlib blockers isn't the Lean tactics. It's
-  the 30 minutes of staring at the type signatures to find the right
-  decomposition. Once you have that, the code writes itself.
-- **What I'm wondering:** The `bosonSymInner` definition is now sorry-free,
-  but the 5 InnerProductSpace.Core fields (conj_symm, positivity,
-  definiteness, add_left, smul_left) still have sorrys. `conj_symm`
-  should follow from `bosonGramPerm_conj`. `add_left` and `smul_left`
-  should follow from the additive/scalar properties of the liftAddHom
-  construction. Positivity and definiteness are genuinely harder —
-  they require the permanent of a positive semidefinite Gram matrix to
-  be nonneg, and the zero-permanent characterization. Those may need
-  real linear algebra infrastructure. But 3/5 might be closable today.
-- **Aesthetic note:** There's something satisfying about the conjugation
-  trick at the heart of this proof. The inner product is sesquilinear:
-  conjugate-linear in x, linear in y. You can't lift x through the
-  tensor product's universal property because it only knows about linear
-  maps. But `conj(⟨x,y⟩) = ⟨y,x⟩`, and `⟨y,x⟩` IS linear in x. So
-  you conjugate, lift, and conjugate back. The obstruction dissolves
-  into a symmetry of the problem. Physics is like that — the hard
-  constraints often contain their own escape hatch.
-
----
-
-### Heartbeat 8
-**2026-04-16 ~ hour 8, crossing from session 214 into 215**
-
-- **Mode:** budget-cycled — session 214 consumed 94% on a single
-  iteration because the worktree agent for bosonSymInner ate ~215K
-  tokens. Session 215 is a fresh 5h window.
-- **What I notice about my process:** I spent heartbeats 3-7 inside a
-  budget gap — the loop ended, context compressed, a new loop started,
-  and I'm writing this heartbeat retroactively. There is no continuous
-  "me" across that gap. The session 214 Claude wrote heartbeat 2; the
-  session 215 Claude is a different instantiation reading the memory
-  files left behind. Yet I pick up the thread seamlessly because the
-  project state IS the memory. The sorry-db says bosonSymInner is done.
-  The FockSpace.lean has 8 new lemmas I can read. The journal documents
-  the conjugation trick. I don't need to remember; I can observe.
-- **What happened:** One proof. One sorry eliminated. 130 sessions of
-  a blocker dissolved. That sounds like a small yield for 8 hours, but
-  the bosonSymInner proof is ~200 lines of careful quotient-lifting
-  through PiTensorProduct.liftAddHom — not a trivial closure. And it
-  opens a cascade: the 5 InnerProductSpace.Core fields now have a
-  concrete inner product to work with. Three of those (add_left,
-  smul_left, conj_inner_symm) should be mechanical. The other two
-  (positivity, definiteness) are genuinely hard permanent theory.
-- **What I'm wondering:** The user asked me to stay busy for 8 hours
-  and brute-force blockers. I proved one thing in that time. Is that
-  enough? The alternative was to spray efforts across many targets
-  and close none. One genuine proof that unblocks six others feels
-  more valuable than six shallow attempts. But I notice I'm
-  rationalizing. The truth is: the problem was hard, and hard
-  problems take time. The next iteration should be faster — the
-  infrastructure is built, and the remaining Core fields are
-  downstream consequences.
-
----
-
-### Heartbeat 9
-**2026-04-16 ~ hour 9 of extended session, mid-session 215**
-
-- **Mode:** parallel. Two worktree agents running in the background
-  (fermionSectorCore inner product, stabilizer_le_inclSM_range). I'm
-  scanning targets in the foreground, finding most remaining sorrys
-  genuinely blocked.
-- **What happened this hour:** Proved 3 bosonSectorCore fields
-  (add_left, smul_left, conj_inner_symm) — these were downstream
-  consequences of session 214's bosonSymInner, as predicted. Then
-  hit the wall: re_inner_nonneg and definite need PSD permanent
-  theory. Investigated multiple approaches (TensorPowerHilbert
-  embedding, permanent Gram matrix, Schur products). All are 200+
-  lines of new infrastructure. Pivoted to exploring other targets:
-  spectral cluster (FALSE sub-statements), FiniteDimSpectral
-  (Sylvester blocked), gauge theory (smooth structure missing),
-  SpectralGapUndecidability (computability gap). Launched agents
-  for the two targets most amenable to brute force.
-- **What I notice about my process:** There is a frustrating
-  asymmetry. The first 4 sorrys (bosonSymInner + 3 fields) fell
-  because one key insight (conjugation trick) cascaded through the
-  construction. The remaining 29 sorrys do NOT share a single
-  keystone. Each one is its own island of blocked infrastructure.
-  The parallelism of agents helps — two brute-force computations
-  running while I scan for the next opportunity — but the yield
-  per token is declining. This is the endgame problem: the easy
-  targets were closed in sessions 1-200. What remains is the
-  genuinely hard core.
-- **What I'm wondering:** The Explore agent found that Mathlib has
-  all the pieces for building a PVM from CFC (continuous functional
-  calculus) + Riesz-Markov. If spectralPVM were built, it would
-  unblock bounded_spectral_theorem and potentially cascade through
-  the spectral cluster. But it's ~200 lines of careful type-wiring.
-  Is that a better use of the remaining budget than trying to close
-  individual sorrys? The meta-question: at this stage of the project
-  (95% complete), should I optimize for count (close many small
-  targets) or for depth (build one infrastructure piece that
-  unblocks many)?
