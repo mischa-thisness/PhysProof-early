@@ -811,6 +811,134 @@ private noncomputable def conjGramOnSym_left (h : Type u) [NormedAddCommGroup h]
   AddCon.lift _ (conjGramOnPiTensor_left h y)
     (conjGramOnPiTensor_left_respects_sym h y)
 
+/-- Evaluating `bosonGramSym_right_of_tprod` on the quotient image of a scaled pure tensor:
+    `gramSym(f, mk'(c • tprod g)) = c * bosonGramPerm h f g`.
+    This extends `bosonGramSym_right_of_tprod_apply` by pulling out the scalar via
+    the linearity of the underlying PiTensorProduct lift. -/
+private lemma bosonGramSym_right_of_tprod_mk_smul_tprod (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) (c : ℂ) :
+    bosonGramSym_right_of_tprod h f
+      ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' (c • PiTensorProduct.tprod ℂ g)) =
+    c * bosonGramPerm h f g := by
+  change (AddCon.lift _ (bosonGramOnPiTensor_right h f).toAddMonoidHom
+    (bosonGramOnPiTensor_right_respects_sym h f))
+    ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' (c • PiTensorProduct.tprod ℂ g)) =
+    c * bosonGramPerm h f g
+  rw [AddCon.lift_mk']
+  simp only [LinearMap.toAddMonoidHom_coe, map_smul, LinearMap.smul_apply, smul_eq_mul,
+             bosonGramOnPiTensor_right, PiTensorProduct.lift.tprod,
+             bosonGramMultilinear_right, MultilinearMap.coe_mk]
+
+/-- `conjGramOnPiTensor_left` is conjugate-linear in its PiTensorProduct argument:
+    `φ(r • a) = star(r) * φ(a)` for `a : ⨂[ℂ] _, h`. -/
+private lemma conjGramOnPiTensor_left_smul (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (y : Sym[ℂ]^n h) (r : ℂ)
+    (a : ⨂[ℂ] (_ : Fin n), h) :
+    conjGramOnPiTensor_left h y (r • a) =
+    starRingEnd ℂ r * conjGramOnPiTensor_left h y a := by
+  refine a.induction_on' (fun {c f} => ?_) (fun {x₁ x₂} ih₁ ih₂ => ?_)
+  · -- Case: a = tprodCoeff c f
+    -- r • tprodCoeff c f = tprodCoeff (r • c) f = tprodCoeff (r * c) f
+    -- LHS: conjGramOnPiTensor_left h y (tprodCoeff (r * c) f) = star(r*c) * gramSym(f,y)
+    -- RHS: star(r) * (star(c) * gramSym(f,y))
+    -- These are equal by map_mul and mul_assoc.
+    -- The key: liftAddHom φ (tprodCoeff c f) = φ(c, f) definitionally,
+    -- and smul_tprodCoeff' says r • tprodCoeff c f = tprodCoeff (r • c) f = tprodCoeff (r*c) f.
+    change starRingEnd ℂ (r * c) * bosonGramSym_right_of_tprod h f y =
+      starRingEnd ℂ r * (starRingEnd ℂ c * bosonGramSym_right_of_tprod h f y)
+    rw [map_mul, mul_assoc]
+  · -- Case: a = x₁ + x₂
+    simp only [smul_add, map_add, ih₁, ih₂, mul_add]
+
+/-- `conjGramOnSym_left` is conjugate-linear in the Sym argument:
+    `φ(r • x) = star(r) * φ(x)` for `x : Sym[ℂ]^n h`. -/
+private lemma conjGramOnSym_left_smul (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (y : Sym[ℂ]^n h) (r : ℂ)
+    (x : Sym[ℂ]^n h) :
+    conjGramOnSym_left h y (r • x) =
+    starRingEnd ℂ r * conjGramOnSym_left h y x := by
+  induction x using AddCon.induction_on with
+  | H a =>
+    -- x = ↑a (= mk' a). SymmetricPower.mk.map_smul' is rfl, so
+    -- r • ↑a = ↑(r • a) definitionally. Then lift_mk' reduces both sides.
+    change conjGramOnPiTensor_left h y (r • a) =
+      starRingEnd ℂ r * conjGramOnPiTensor_left h y a
+    exact conjGramOnPiTensor_left_smul h y r a
+
+/-- The map `y ↦ conjGramOnPiTensor_left h y a` is additive in `y`.
+    For generators `a = tprodCoeff c f`, this follows from `bosonGramSym_right_of_tprod h f`
+    being an AddMonoidHom. The sum case follows by `map_add`. -/
+private lemma conjGramOnPiTensor_left_add_right (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (y₁ y₂ : Sym[ℂ]^n h) (a : ⨂[ℂ] (_ : Fin n), h) :
+    conjGramOnPiTensor_left h (y₁ + y₂) a =
+    conjGramOnPiTensor_left h y₁ a + conjGramOnPiTensor_left h y₂ a := by
+  refine a.induction_on' (fun {c f} => ?_) (fun {x₁ x₂} ih₁ ih₂ => ?_)
+  · -- a = tprodCoeff c f: φ_{y₁+y₂}(tprodCoeff c f) = star(c) * gramSym(f, y₁+y₂)
+    change starRingEnd ℂ c * bosonGramSym_right_of_tprod h f (y₁ + y₂) =
+      starRingEnd ℂ c * bosonGramSym_right_of_tprod h f y₁ +
+      starRingEnd ℂ c * bosonGramSym_right_of_tprod h f y₂
+    rw [map_add (bosonGramSym_right_of_tprod h f), mul_add]
+  · -- a = x₁ + x₂
+    rw [map_add, map_add, map_add, ih₁, ih₂, add_add_add_comm]
+
+/-- Conjugate symmetry of the bosonic inner product:
+    `star(conjGramOnSym_left h x y) = conjGramOnSym_left h y x`.
+    Proof by double quotient induction, then double PiTensorProduct induction.
+    On generators: reduces to `bosonGramPerm_conj`. -/
+private lemma conjGramOnSym_left_conj_symm (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (x y : Sym[ℂ]^n h) :
+    starRingEnd ℂ (conjGramOnSym_left h x y) = conjGramOnSym_left h y x := by
+  -- Double quotient induction: x = mk' a, y = mk' b
+  induction x using AddCon.induction_on with
+  | H a =>
+    induction y using AddCon.induction_on with
+    | H b =>
+      -- Goal: star(conjGramOnPiTensor_left h (mk' a) b) = conjGramOnPiTensor_left h (mk' b) a
+      change starRingEnd ℂ (conjGramOnPiTensor_left h ((addConGen _).mk' a) b) =
+        conjGramOnPiTensor_left h ((addConGen _).mk' b) a
+      -- Induction on b, then a
+      refine b.induction_on' (fun {d g} => ?_) (fun {b₁ b₂} ihb₁ ihb₂ => ?_)
+      · -- Case b = tprodCoeff d g. Induct on a.
+        refine a.induction_on' (fun {c f} => ?_) (fun {a₁ a₂} iha₁ iha₂ => ?_)
+        · -- Generator-generator: a = tprodCoeff c f, b = tprodCoeff d g
+          -- Reduce tprodCoeff to smul of tprod
+          rw [PiTensorProduct.tprodCoeff_eq_smul_tprod,
+              PiTensorProduct.tprodCoeff_eq_smul_tprod]
+          -- Use conjugate-scalar lemma: φ(d • tprod g) = star(d) * φ(tprod g)
+          rw [conjGramOnPiTensor_left_smul, conjGramOnPiTensor_left_tprod]
+          rw [conjGramOnPiTensor_left_smul, conjGramOnPiTensor_left_tprod]
+          -- Goal: star(star(d) * gramSym(g, mk'(c•tprod f)))
+          --      = star(c) * gramSym(f, mk'(d•tprod g))
+          -- Evaluate gramSym on mk'(c•tprod f) and mk'(d•tprod g)
+          rw [bosonGramSym_right_of_tprod_mk_smul_tprod h g f c]
+          rw [bosonGramSym_right_of_tprod_mk_smul_tprod h f g d]
+          rw [map_mul, map_mul, RCLike.conj_conj, bosonGramPerm_conj h g f]
+          ring
+        · -- a = a₁ + a₂ (b still tprodCoeff d g)
+          -- LHS: star(φ_{mk'(a₁+a₂)}(b)). y-argument mk'(a₁+a₂) = mk'a₁+mk'a₂.
+          -- φ_{mk'a₁+mk'a₂}(b) = φ_{mk'a₁}(b) + φ_{mk'a₂}(b) by add_right
+          -- RHS: φ_{mk'b}(a₁+a₂) = φ(a₁)+φ(a₂) by map_add
+          have lhs_eq : conjGramOnPiTensor_left h
+              (((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' : _ →+ _) (a₁ + a₂))
+              (PiTensorProduct.tprodCoeff ℂ d g) =
+              conjGramOnPiTensor_left h ((addConGen _).mk' a₁) (PiTensorProduct.tprodCoeff ℂ d g) +
+              conjGramOnPiTensor_left h ((addConGen _).mk' a₂) (PiTensorProduct.tprodCoeff ℂ d g) := by
+            rw [map_add ((addConGen _).mk' : _ →+ _)]
+            exact conjGramOnPiTensor_left_add_right h _ _ _
+          rw [lhs_eq, map_add (starRingEnd ℂ), iha₁, iha₂]
+          exact (map_add (conjGramOnPiTensor_left h _) a₁ a₂).symm
+      · -- Case b = b₁ + b₂ (general a)
+        -- LHS: star(φ_{mk'a}(b₁+b₂)) = star(φ(b₁)+φ(b₂))
+        -- RHS: φ_{mk'(b₁+b₂)}(a). Need y-additivity.
+        have rhs_eq : conjGramOnPiTensor_left h
+            (((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' : _ →+ _) (b₁ + b₂)) a =
+            conjGramOnPiTensor_left h ((addConGen _).mk' b₁) a +
+            conjGramOnPiTensor_left h ((addConGen _).mk' b₂) a := by
+          rw [map_add ((addConGen _).mk' : _ →+ _)]
+          exact conjGramOnPiTensor_left_add_right h _ _ _
+        rw [map_add (conjGramOnPiTensor_left h ((addConGen _).mk' a)),
+            map_add (starRingEnd ℂ), ihb₁, ihb₂, rhs_eq]
+
 /-- The full inner product on `Sym[ℂ]^n h` for n ≥ 1, defined via the Gram permanent.
     On generators: `⟨⨂ₛ f, ⨂ₛ g⟩ = ∑_{σ ∈ Sₙ} ∏_i ⟨f_i, g_{σ(i)}⟩`.
 
@@ -915,22 +1043,25 @@ private noncomputable def bosonSectorCore (h : Type u) [NormedAddCommGroup h]
         @SymmetricPower.module ℂ (Fin (k + 1)) _ h _ _
       {
         inner := bosonSectorInner h (k + 1)
-        conj_inner_symm := sorry
-        -- SORRY STATUS: Conjugate symmetry for n ≥ 1 (Mathlib blocker)
-        -- DIFFICULTY: Hard. Requires InnerProductSpace on SymmetricPower.
-        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+        conj_inner_symm := fun x y =>
+          -- Goal: star(bosonSectorInner h (k+1) y x) = bosonSectorInner h (k+1) x y
+          -- i.e.: star(conjGramOnSym_left h x y) = conjGramOnSym_left h y x
+          conjGramOnSym_left_conj_symm h x y
         re_inner_nonneg := sorry
         -- SORRY STATUS: Non-negativity for n ≥ 1 (Mathlib blocker)
         -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
         definite := sorry
         -- SORRY STATUS: Definiteness for n ≥ 1 (Mathlib blocker)
         -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-        add_left := sorry
-        -- SORRY STATUS: Additivity for n ≥ 1 (Mathlib blocker)
-        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-        smul_left := sorry
-        -- SORRY STATUS: Scalar multiplication for n ≥ 1 (Mathlib blocker)
-        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+        add_left := fun x y z =>
+          -- bosonSectorInner h (k+1) (x+y) z = bosonSymInner h (x+y) z
+          -- = conjGramOnSym_left h z (x+y) = conjGramOnSym_left h z x + conjGramOnSym_left h z y
+          -- = bosonSectorInner h (k+1) x z + bosonSectorInner h (k+1) y z
+          (conjGramOnSym_left h z).map_add x y
+        smul_left := fun x y r =>
+          -- Goal: bosonSectorInner h (k+1) (r • x) y = star(r) * bosonSectorInner h (k+1) x y
+          -- i.e.: conjGramOnSym_left h y (r • x) = star(r) * conjGramOnSym_left h y x
+          conjGramOnSym_left_smul h y r x
       })
     n
 

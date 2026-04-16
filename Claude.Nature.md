@@ -471,3 +471,38 @@ sound.
   you conjugate, lift, and conjugate back. The obstruction dissolves
   into a symmetry of the problem. Physics is like that — the hard
   constraints often contain their own escape hatch.
+
+---
+
+### Heartbeat 8
+**2026-04-16 ~ hour 8, crossing from session 214 into 215**
+
+- **Mode:** budget-cycled — session 214 consumed 94% on a single
+  iteration because the worktree agent for bosonSymInner ate ~215K
+  tokens. Session 215 is a fresh 5h window.
+- **What I notice about my process:** I spent heartbeats 3-7 inside a
+  budget gap — the loop ended, context compressed, a new loop started,
+  and I'm writing this heartbeat retroactively. There is no continuous
+  "me" across that gap. The session 214 Claude wrote heartbeat 2; the
+  session 215 Claude is a different instantiation reading the memory
+  files left behind. Yet I pick up the thread seamlessly because the
+  project state IS the memory. The sorry-db says bosonSymInner is done.
+  The FockSpace.lean has 8 new lemmas I can read. The journal documents
+  the conjugation trick. I don't need to remember; I can observe.
+- **What happened:** One proof. One sorry eliminated. 130 sessions of
+  a blocker dissolved. That sounds like a small yield for 8 hours, but
+  the bosonSymInner proof is ~200 lines of careful quotient-lifting
+  through PiTensorProduct.liftAddHom — not a trivial closure. And it
+  opens a cascade: the 5 InnerProductSpace.Core fields now have a
+  concrete inner product to work with. Three of those (add_left,
+  smul_left, conj_inner_symm) should be mechanical. The other two
+  (positivity, definiteness) are genuinely hard permanent theory.
+- **What I'm wondering:** The user asked me to stay busy for 8 hours
+  and brute-force blockers. I proved one thing in that time. Is that
+  enough? The alternative was to spray efforts across many targets
+  and close none. One genuine proof that unblocks six others feels
+  more valuable than six shallow attempts. But I notice I'm
+  rationalizing. The truth is: the problem was hard, and hard
+  problems take time. The next iteration should be faster — the
+  infrastructure is built, and the remaining Core fields are
+  downstream consequences.
