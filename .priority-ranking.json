@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-16T13:44:03.924976",
-  "total_scored": 33,
-  "frontier_count": 6,
+  "generated": "2026-04-16T14:15:55.402538",
+  "total_scored": 34,
+  "frontier_count": 7,
   "targets": [
     {
       "name": "proj_inner_diag_of_measurable_agreement",
@@ -86,7 +86,7 @@
     {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1197,
+      "line": 1305,
       "kind": "def",
       "difficulty": "hard",
       "score": 35,
@@ -124,6 +124,26 @@
       "triage_verdict": "SUSPICIOUS"
     },
     {
+      "name": "fermionDualMapExt",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1283,
+      "kind": "def",
+      "difficulty": "unknown",
+      "score": 28,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 17,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 3
+      },
+      "is_frontier": true,
+      "cascade_count": 1,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 1160,
@@ -146,7 +166,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1256,
+      "line": 1370,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -346,7 +366,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1682,
+      "line": 1796,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -366,7 +386,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2092,
+      "line": 2206,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -386,7 +406,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2654,
+      "line": 2768,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -606,7 +626,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1919,
+      "line": 2033,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": -17,
@@ -626,7 +646,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3067,
+      "line": 3121,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -30,

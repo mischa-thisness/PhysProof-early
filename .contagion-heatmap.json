@@ -69,6 +69,18 @@
       "poisons": []
     },
     {
+      "id": "fermionDualMapExt",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "heat": 0.39,
+      "score": 28,
+      "is_frontier": true,
+      "cascade": 1,
+      "poisoned_by": [],
+      "poisons": [
+        "FermionNParticleSpace"
+      ]
+    },
+    {
       "id": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "heat": 0.35,
@@ -346,5 +358,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-04-16T12:52:22.625368"
+  "generated": "2026-04-16T14:15:55.403915"
 }

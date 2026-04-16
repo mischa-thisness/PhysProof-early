@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T12:52:22.357569",
+  "generated": "2026-04-16T14:15:55.118959",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10161,6 +10161,12 @@
       "session": 217,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worktree merge code loss detected and fixed.** The Schur product agent",
+      "session": 218,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -12092,6 +12098,11 @@
       "type": "discovery",
       "context": "stepApprox_linearity",
       "description": "4 new lemmas proved: stepApprox_add, stepApprox_smul, stepApprox_neg, stepApprox_sub. Step approximation is now a linear functional in the function argument. This is the missing foundation for PVM integral additivity (integralBounded_add)."
+    },
+    {
+      "type": "strategy",
+      "context": "session_218",
+      "description": "Targeting fermionSectorCore.conj_inner_symm: fermionGramDet_conj already proves conj(det(Gram(f,g))) = det(Gram(g,f)). Need to lift this through the exterior power quotient."
     }
   ],
   "effectiveness": [
@@ -15587,10 +15598,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1395,
+    "journal_insights": 1396,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 21,
+    "activity_events": 22,
     "effectiveness_scored": 232
   },
   "by_module": {
