@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-15T17:03:24.678473",
-  "total_triaged": 36,
+  "generated": "2026-04-15T19:29:19.697326",
+  "total_triaged": 35,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 2,
     "SUSPICIOUS": 9,
     "UNKNOWN": 20,
-    "LIKELY_TRUE": 4
+    "LIKELY_TRUE": 3
   },
   "results": [
     {
@@ -261,7 +261,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3244,
+      "line": 3059,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -573,21 +573,6 @@
         "has boundedness condition"
       ],
       "blocks_count": 2
-    },
-    {
-      "name": "weighted_stepFun_L2_convergence",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1886,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "LIKELY_TRUE",
-      "findings": [],
-      "good_patterns": [
-        "has measurability condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
     }
   ]
 }

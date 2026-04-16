@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-15T17:03:24.903714",
-  "total_scored": 36,
+  "generated": "2026-04-15T19:29:19.908782",
+  "total_scored": 35,
   "frontier_count": 8,
   "targets": [
     {
@@ -102,26 +102,6 @@
       "cascade_count": 3,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "weighted_stepFun_L2_convergence",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1886,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 33,
-      "components": {
-        "base": -7,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 25,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.94,
-      "triage_verdict": "LIKELY_TRUE"
     },
     {
       "name": "spectralPVM",
@@ -666,7 +646,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3244,
+      "line": 3059,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -30,

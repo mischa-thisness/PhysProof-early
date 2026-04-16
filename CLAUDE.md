@@ -222,7 +222,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-15T17:03:25-06:00 -->
+<!-- Last updated: 2026-04-15T19:29:20-06:00 -->
 
 ## Current Project State
 
@@ -233,40 +233,26 @@ Build completed successfully.
 - Open: 35
 - Done: 647 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Axioms: 2 (compact_simple_classification, weighted_stepFun_L2_convergence)
 - Ready: 35
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `yang_mills_existence_and_mass_gap` — session 210 (MILLENNIUM target)
-- `spectral_gap_undecidable` — session 210 (honest halting reduction)
-- `spectral_gap_halting_reduction` — session 210
-- `spectralBridge` — session 210
-- `freeScalarField_massGap` — session 210
-- `spectralGapMatrix_continuous` — session 210 (eigenvalue continuity hypothesis)
+- `weighted_stepFun_L2_convergence` — session 211
 - `kernel_simulable_by_bf` — session 208
 - `generic_quantum_darwinism` — session 208
 - `uv_stability` — session 208
 - `yang_mills_lattice_mass_gap` — session 208
+- `hermiteFunction_deriv_pointwise_bound` — session 197
+- `hermiteFunction_agmon_squared` — session 197
+- `OSHamiltonian` — session 197
+- `adjointFieldMap_exists` — session 197
+- `hermiteFunction_pointwise_bound` — session 195
+- `csInnerSeries_deriv_summable_bound` — session 195
+- `norm_integralBounded_le` — session 194
 
 ### Sessions Completed
-       210 sessions
+       211 sessions
 
 ### Next Priority
-1. **Contagion frontier defs** — the top-ranked targets are now sorry'd
-   definitions that poison downstream declarations: `bosonSectorCore` (8
-   cascade), `bosonSymInner` (6 cascade), `fermionSectorCore` (3 cascade),
-   `spectralPVM` (2 cascade). All blocked on Mathlib's missing
-   `InnerProductSpace` for `SymmetricPower`/`ExteriorPower`. Monitor
-   Mathlib PRs for progress; in the meantime, these are not closable.
-
-2. **Bridge lemma `integralBounded_eq_scalarIntegral`** — unblocks
-   `scalarMeasure_eq_of_bounded_integrals_agree` (LIKELY_TRUE, score 40)
-   which is the key uniqueness step for the spectral theorem. Needs
-   ~200-400 lines of real/complex integration bookkeeping connecting
-   PVM step approximations to Mathlib's Lebesgue integral.
-
-3. **Standalone hard targets** — `transferMatrix_contraction` (Cauchy-Schwarz
-   on Haar measure), `stabilizer_le_inclSM_range` (~150 lines matrix case
-   analysis), `baez_huerta_commutative` (Clifford algebra computation).
+(check latest journal)
