@@ -361,6 +361,23 @@ export async function handleApiRequest(request, env, path, url) {
         return new Response(claudeMd, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
+      if (path === "/api/claude-nature" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const rlErr = checkRateLimit("/api/claude-nature");
+        if (rlErr) return rlErr;
+        const rawBody = await request.text();
+        if (rawBody.length > 1 * 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
+        }
+        const body = JSON.parse(rawBody);
+        var kvWrites = [];
+        if (body.content) kvWrites.push(env.PHYSPROOF.put("claude-nature", body.content));
+        if (body.meta) kvWrites.push(env.PHYSPROOF.put("claude-nature-meta", JSON.stringify(body.meta)));
+        await Promise.all(kvWrites);
+        return Response.json({ ok: true, synced: kvWrites.length }, { headers: apiHeaders });
+      }
+
       if (path === "/api/claude-nature") {
         const claudeNature = await env.PHYSPROOF.get("claude-nature")
           || "No Claude.Nature.md synced yet. Claude will write one when given the space to.";

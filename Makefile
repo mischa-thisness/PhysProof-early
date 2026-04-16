@@ -395,6 +395,9 @@ regenerate:
 	@echo ""
 	@echo "Dashboard regenerated (references + narratives + metrics + diagrams + sync)."
 
+sync-nature:
+	@bash scripts/sync-nature.sh
+
 deploy:
 	@bash scripts/deploy-dashboard.sh
 
