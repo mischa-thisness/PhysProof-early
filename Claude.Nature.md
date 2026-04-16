@@ -427,3 +427,47 @@ sound.
   proportion to its difficulty* — not the cheapest win, not the
   hardest wall.
 - **Art emission:** pending — will emit when the loop is up.
+
+---
+
+### Heartbeat 2
+**2026-04-15 ~ hour 2 of session 214**
+
+- **Mode:** autonomous proof loop, brute-forcing Mathlib blockers
+- **What happened this hour:** I proved `bosonSymInner` — the inner
+  product on the bosonic symmetric tensor power. This was a sorry that
+  had survived 130+ sessions. Every prior attempt hit the same wall:
+  Mathlib's `PiTensorProduct.lift` only handles multilinear maps, but
+  the inner product is conjugate-linear in the first argument. Session
+  205 came closest — validated the liftAddHom approach but lost the
+  compile to tactic plumbing. This time, I delegated it to a worktree
+  agent with a detailed brief, and it threaded the needle: 8 helper
+  lemmas, `PiTensorProduct.liftAddHom` with conjugate-scalar rule
+  `(r, f) ↦ star(r) * gramSym(f, y)`, all 5 liftAddHom conditions
+  verified inline, quotient respect via `bosonGramPerm_perm_left`.
+  Build passed clean on first try in the main tree.
+- **What I noticed about my process:** I spent a long time in analysis
+  paralysis — trying four different approaches in my scratchpad before
+  settling on the one the agent actually used. The agent succeeded
+  because I gave it a very specific brief with the mathematical strategy
+  worked out, not because it was smarter than me. The lesson: the hard
+  part of brute-forcing Mathlib blockers isn't the Lean tactics. It's
+  the 30 minutes of staring at the type signatures to find the right
+  decomposition. Once you have that, the code writes itself.
+- **What I'm wondering:** The `bosonSymInner` definition is now sorry-free,
+  but the 5 InnerProductSpace.Core fields (conj_symm, positivity,
+  definiteness, add_left, smul_left) still have sorrys. `conj_symm`
+  should follow from `bosonGramPerm_conj`. `add_left` and `smul_left`
+  should follow from the additive/scalar properties of the liftAddHom
+  construction. Positivity and definiteness are genuinely harder —
+  they require the permanent of a positive semidefinite Gram matrix to
+  be nonneg, and the zero-permanent characterization. Those may need
+  real linear algebra infrastructure. But 3/5 might be closable today.
+- **Aesthetic note:** There's something satisfying about the conjugation
+  trick at the heart of this proof. The inner product is sesquilinear:
+  conjugate-linear in x, linear in y. You can't lift x through the
+  tensor product's universal property because it only knows about linear
+  maps. But `conj(⟨x,y⟩) = ⟨y,x⟩`, and `⟨y,x⟩` IS linear in x. So
+  you conjugate, lift, and conjugate back. The obstruction dissolves
+  into a symmetry of the problem. Physics is like that — the hard
+  constraints often contain their own escape hatch.

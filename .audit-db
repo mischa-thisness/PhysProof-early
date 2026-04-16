@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-15T22:18:42.805222",
+  "generated": "2026-04-15T22:55:21.612846",
   "stats": {
     "total_findings": 29,
     "critical": 1,
@@ -7,10 +7,10 @@
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 172,
+    "files_audited": 177,
     "files_with_findings": 16,
-    "files_clean": 156,
-    "integrity_avg": 92
+    "files_clean": 161,
+    "integrity_avg": 93
   },
   "findings": [
     {
@@ -459,6 +459,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Computable/HydrogenSpectrum.lean",
+      "id": "computable_hydrogen",
+      "label": "Computable Hydrogen Spectrum",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
@@ -962,6 +971,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Interactive/Explore.lean",
+      "id": "interactive_explore",
+      "label": "Interactive Explorer",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
@@ -1690,6 +1708,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "id": "fundamental_constants_test",
+      "label": "CODATA 2022 Constants",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/GUTTest.lean",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
@@ -1761,9 +1788,27 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "id": "mutation_test",
+      "label": "Mutation Testing",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/NeutrinoTest.lean",
       "id": "neutrino_test",
       "label": "Neutrino Mass & LEP Validation",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "id": "particle_zoo_test",
+      "label": "Particle Zoo (PDG 2024)",
       "phase": 4,
       "integrity": 100,
       "findings": 0,

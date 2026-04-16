@@ -329,7 +329,7 @@ def BosonNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace �
 The 0-particle sector `Sym[ℂ]^0 h` is one-dimensional, isomorphic to ℂ via
 `PiTensorProduct.isEmptyEquiv`. For n=0, the inner product is concrete:
 `⟨x, y⟩ = conj(φ(x)) · φ(y)` where `φ : Sym[ℂ]^0 h → ℂ`.
-For n ≥ 1, the inner product requires the permanent formula and is sorry'd.
+For n ≥ 1, the inner product is defined via the Gram permanent formula (sorry-free).
 The concrete n=0 case enables the proof of `vacuum_norm`. -/
 
 /-- Map from `⨂[ℂ] (Fin 0), h` to ℂ via `PiTensorProduct.isEmptyEquiv`. -/
@@ -581,84 +581,247 @@ private lemma bosonGramPerm_conj (h : Type u) [NormedAddCommGroup h]
   -- Reindex sum: σ ↦ σ⁻¹ via inv_bijective (inversion is an involution on Perm)
   exact Fintype.sum_bijective Inv.inv inv_bijective _ _ (fun σ => by simp)
 
+/-- Auxiliary: product factorization at position `i` for the first argument of gramPerm.
+    For any `v : h`, `∏_j ⟨(update f i v)_j, g_{σ j}⟩ = ⟨v, g_{σ i}⟩ * ∏_{j ≠ i} ⟨f_j, g_{σ j}⟩`.
+    Unlike the second-argument factorization (which factors at `σ⁻¹ k`), the first-argument
+    factorization is cleanly at position `i` because the update IS at position `i` in `f`. -/
+private lemma gramPerm_first_arg_factor (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) (g : Fin n → h) (i : Fin n) (v : h)
+    (σ : Equiv.Perm (Fin n)) :
+    (∏ j, @inner ℂ h _ (Function.update f i v j) (g (σ j))) =
+    @inner ℂ h _ v (g (σ i)) *
+    ∏ j ∈ Finset.univ.erase i, @inner ℂ h _ (f j) (g (σ j)) := by
+  rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+  congr 1
+  · simp [Function.update_apply]
+  · apply Finset.prod_congr rfl; intro j hj
+    have hji : j ≠ i := (Finset.mem_erase.mp hj).1
+    simp [Function.update_apply, hji]
+
+/-- The Gram permanent `gramPerm(f, g)` is additive in the i-th slot of `f`:
+    `gramPerm(update f i (m₁+m₂), g) = gramPerm(update f i m₁, g) + gramPerm(update f i m₂, g)`.
+    This is the first-argument analogue of `bosonGramMultilinear_right.map_update_add'`. -/
+private lemma bosonGramPerm_first_arg_add (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) (i : Fin n) (m₁ m₂ : h) :
+    bosonGramPerm h (Function.update f i (m₁ + m₂)) g =
+    bosonGramPerm h (Function.update f i m₁) g +
+    bosonGramPerm h (Function.update f i m₂) g := by
+  simp only [bosonGramPerm, ← Finset.sum_add_distrib]
+  congr 1; ext σ
+  rw [gramPerm_first_arg_factor h f g i (m₁ + m₂) σ,
+      gramPerm_first_arg_factor h f g i m₁ σ,
+      gramPerm_first_arg_factor h f g i m₂ σ,
+      inner_add_left, add_mul]
+
+/-- The Gram permanent `gramPerm(f, g)` satisfies `inner_smul_left` in the i-th slot of `f`:
+    `gramPerm(update f i (r•v), g) = star(r) * gramPerm(update f i v, g)`. -/
+private lemma bosonGramPerm_first_arg_smul (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) (i : Fin n) (r : ℂ) (v : h) :
+    bosonGramPerm h (Function.update f i (r • v)) g =
+    starRingEnd ℂ r * bosonGramPerm h (Function.update f i v) g := by
+  simp only [bosonGramPerm, Finset.mul_sum]
+  congr 1; ext σ
+  rw [gramPerm_first_arg_factor h f g i (r • v) σ,
+      gramPerm_first_arg_factor h f g i v σ,
+      inner_smul_left, mul_assoc]
+
+/-- The multilinear map `bosonGramMultilinear_right h (update f i (m₁+m₂))` equals the sum
+    of the multilinear maps for `m₁` and `m₂` separately. This lifts `bosonGramPerm_first_arg_add`
+    from pointwise equality to MultilinearMap equality. -/
+private lemma bosonGramMultilinear_right_first_arg_add (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) (i : Fin n) (m₁ m₂ : h) :
+    bosonGramMultilinear_right h (Function.update f i (m₁ + m₂)) =
+    bosonGramMultilinear_right h (Function.update f i m₁) +
+    bosonGramMultilinear_right h (Function.update f i m₂) := by
+  ext g
+  simp only [bosonGramMultilinear_right, MultilinearMap.coe_mk, MultilinearMap.add_apply]
+  exact bosonGramPerm_first_arg_add h f g i m₁ m₂
+
+/-- The multilinear map `bosonGramMultilinear_right h (update f i (r•v))` equals
+    `star(r) • bosonGramMultilinear_right h (update f i v)`. -/
+private lemma bosonGramMultilinear_right_first_arg_smul (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) (i : Fin n) (r : ℂ) (v : h) :
+    bosonGramMultilinear_right h (Function.update f i (r • v)) =
+    starRingEnd ℂ r • bosonGramMultilinear_right h (Function.update f i v) := by
+  ext g
+  simp only [bosonGramMultilinear_right, MultilinearMap.coe_mk, MultilinearMap.smul_apply,
+             smul_eq_mul]
+  exact bosonGramPerm_first_arg_smul h f g i r v
+
+/-- The multilinear map `bosonGramMultilinear_right h (update f i 0)` is zero.
+    Consequence: `gramPerm(update f i 0, g) = 0` because `⟨0, g_{σ i}⟩ = 0`. -/
+private lemma bosonGramMultilinear_right_first_arg_zero (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) (i : Fin n) :
+    bosonGramMultilinear_right h (Function.update f i 0) = 0 := by
+  ext g
+  simp only [bosonGramMultilinear_right, MultilinearMap.coe_mk, MultilinearMap.zero_apply,
+             bosonGramPerm]
+  apply Finset.sum_eq_zero; intro σ _
+  apply Finset.prod_eq_zero (Finset.mem_univ i)
+  simp [Function.update_apply, inner_zero_left]
+
+/-- For fixed `y : Sym[ℂ]^n h`, lift the first-argument evaluation of the Gram permanent
+    from tuples `f : Fin n → h` to `PiTensorProduct` elements, using
+    `PiTensorProduct.liftAddHom` with conjugate-scalar rule `(r, f) ↦ star(r) * gramSym(f, y)`.
+
+    This gives `conjGramOnPiTensor_left h y (tprod f) = gramPerm(f, y_rep)` and
+    `conjGramOnPiTensor_left h y (r • tprod f) = star(r) * gramPerm(f, y_rep)`,
+    i.e., the map is conjugate-linear (additive + star-scalar) in the PiTensorProduct argument. -/
+private noncomputable def conjGramOnPiTensor_left (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (y : Sym[ℂ]^n h) :
+    (⨂[ℂ] (_ : Fin n), h) →+ ℂ :=
+  PiTensorProduct.liftAddHom
+    (fun p => starRingEnd ℂ p.1 * bosonGramSym_right_of_tprod h p.2 y)
+    -- C0: if f_i = 0, gramPerm has a zero inner product factor
+    (fun r f i hi => by
+      simp only
+      have hupd : f = Function.update f i 0 := by
+        rw [Function.update_eq_self_iff.mpr hi.symm]
+      rw [hupd]
+      suffices hzero : bosonGramSym_right_of_tprod h (Function.update f i 0) y = 0 by
+        rw [hzero, mul_zero]
+      refine AddCon.induction_on y (fun a => ?_)
+      change (bosonGramOnPiTensor_right h (Function.update f i 0)) a = 0
+      rw [bosonGramOnPiTensor_right, bosonGramMultilinear_right_first_arg_zero,
+          map_zero, LinearMap.zero_apply])
+    -- C0': star(0) * ... = 0
+    (fun f => by simp [map_zero])
+    -- C_add: update slot additivity via bosonGramPerm_first_arg_add
+    -- Goal: φ(r, update f i m₁) + φ(r, update f i m₂) = φ(r, update f i (m₁+m₂))
+    -- i.e. star(r)*gramSym(upd m₁, y) + star(r)*gramSym(upd m₂, y) = star(r)*gramSym(upd(m₁+m₂), y)
+    (fun r f i m₁ m₂ => by
+      simp only
+      rw [← mul_add]
+      congr 1
+      symm
+      refine AddCon.induction_on y (fun a => ?_)
+      -- Goal: gramSym(update(m₁+m₂), mk' a) = gramSym(update m₁, mk' a) + gramSym(update m₂, mk' a)
+      -- Reduce gramSym to gramOnPiTensor via AddCon.lift_mk'
+      change (bosonGramOnPiTensor_right h (Function.update f i (m₁ + m₂))) a =
+          (bosonGramOnPiTensor_right h (Function.update f i m₁)) a +
+          (bosonGramOnPiTensor_right h (Function.update f i m₂)) a
+      -- Prove pointwise via PiTensorProduct.induction_on
+      refine a.induction_on (fun c g => ?_) (fun x₁ x₂ ih₁ ih₂ => ?_)
+      · -- Case: a = c • tprod g
+        simp only [bosonGramOnPiTensor_right, PiTensorProduct.lift.tprod,
+                    bosonGramMultilinear_right, MultilinearMap.coe_mk,
+                    map_smul, LinearMap.smul_apply, smul_eq_mul, ← mul_add]
+        congr 1
+        -- gramPerm(update(m₁+m₂), g) = gramPerm(update m₁, g) + gramPerm(update m₂, g)
+        simp only [bosonGramPerm, ← Finset.sum_add_distrib]
+        congr 1; ext σ
+        conv_lhs => rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+        conv_rhs =>
+          rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+          arg 2; rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+        simp only [Function.update_self]
+        have hprod : ∀ v, ∏ j ∈ Finset.univ.erase i,
+            @inner ℂ h _ (Function.update f i v j) (g (σ j)) =
+            ∏ j ∈ Finset.univ.erase i, @inner ℂ h _ (f j) (g (σ j)) := by
+          intro v; apply Finset.prod_congr rfl; intro j hj
+          rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
+        rw [hprod, hprod, hprod, inner_add_left, add_mul]
+      · -- Case: a = x₁ + x₂
+        simp only [map_add, LinearMap.add_apply] at ih₁ ih₂ ⊢
+        rw [ih₁, ih₂]; ring)
+    -- C_add_scalar: star(r)*gramSym + star(r')*gramSym = star(r+r')*gramSym
+    (fun r r' f => by simp [map_add, add_mul])
+    -- C_smul: φ(r, update f i (r'•f_i)) = φ(r'*r, f)
+    -- i.e. star(r)*gramSym(update f i (r'•f_i), y) = star(r'*r)*gramSym(f, y)
+    (fun r f i r' => by
+      simp only
+      suffices hsmul : bosonGramSym_right_of_tprod h (Function.update f i (r' • f i)) y =
+          starRingEnd ℂ r' * bosonGramSym_right_of_tprod h f y by
+        rw [hsmul, map_mul]; ring
+      refine AddCon.induction_on y (fun a => ?_)
+      change (bosonGramOnPiTensor_right h (Function.update f i (r' • f i))) a =
+          starRingEnd ℂ r' * (bosonGramOnPiTensor_right h f) a
+      refine a.induction_on (fun c g => ?_) (fun x₁ x₂ ih₁ ih₂ => ?_)
+      · simp only [bosonGramOnPiTensor_right, PiTensorProduct.lift.tprod,
+                    bosonGramMultilinear_right, MultilinearMap.coe_mk,
+                    map_smul, LinearMap.smul_apply, smul_eq_mul]
+        rw [← mul_assoc, mul_comm (starRingEnd ℂ r') c, mul_assoc]
+        congr 1
+        simp only [bosonGramPerm, Finset.mul_sum]
+        congr 1; ext σ
+        conv_lhs => rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+        conv_rhs => rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
+        simp only [Function.update_self]
+        -- LHS: inner(r'•f_i, g(σ i)) * ∏_{j≠i} inner(f j, g(σ j))
+        -- RHS: star(r') * (inner(f_i, g(σ i)) * ∏_{j≠i} inner(f j, g(σ j)))
+        -- But remaining products still have Function.update. Clean them up:
+        have hprod : ∀ v, ∏ j ∈ Finset.univ.erase i,
+            @inner ℂ h _ (Function.update f i v j) (g (σ j)) =
+            ∏ j ∈ Finset.univ.erase i, @inner ℂ h _ (f j) (g (σ j)) := by
+          intro v; apply Finset.prod_congr rfl; intro j hj
+          rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
+        simp only [hprod]
+        rw [inner_smul_left, mul_assoc]
+      · simp only [map_add, LinearMap.smul_apply, smul_eq_mul, LinearMap.add_apply] at ih₁ ih₂ ⊢
+        rw [mul_add]; congr 1 <;> assumption)
+
+/-- Evaluation of `conjGramOnPiTensor_left` on a pure tensor `tprod f`:
+    `conjGramOnPiTensor_left h y (tprod f) = bosonGramSym_right_of_tprod h f y`.
+    This is because `liftAddHom φ (tprodCoeff 1 f) = φ(1, f) = star(1) * gramSym(f, y)
+    = 1 * gramSym(f, y) = gramSym(f, y)`. -/
+private lemma conjGramOnPiTensor_left_tprod (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (y : Sym[ℂ]^n h) (f : Fin n → h) :
+    conjGramOnPiTensor_left h y (PiTensorProduct.tprod ℂ f) =
+    bosonGramSym_right_of_tprod h f y := by
+  -- liftAddHom φ (tprodCoeff 1 f) = φ(1, f) = star(1) * gramSym(f, y) = gramSym(f, y)
+  -- This chain is definitional: tprodCoeff = mk' ∘ of, liftAddHom = lift ∘ FreeAddMonoid.lift,
+  -- and both lift_mk' and lift_eval_of are rfl.
+  change starRingEnd ℂ 1 * bosonGramSym_right_of_tprod h f y =
+    bosonGramSym_right_of_tprod h f y
+  simp [map_one]
+
+/-- `conjGramOnPiTensor_left h y` respects the symmetric power relation in the first argument:
+    if `Rel a b` (i.e. `a = tprod g`, `b = tprod (g ∘ σ)`), then
+    `conjGramOnPiTensor_left h y a = conjGramOnPiTensor_left h y b`.
+    This follows from `bosonGramPerm_perm_left`. -/
+private lemma conjGramOnPiTensor_left_respects_sym (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (y : Sym[ℂ]^n h) :
+    addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
+    AddCon.ker (conjGramOnPiTensor_left h y) := by
+  apply AddCon.addConGen_le
+  intro a b hab
+  cases hab with
+  | perm σ g =>
+    show conjGramOnPiTensor_left h y (⨂ₜ[ℂ] j, g j) =
+         conjGramOnPiTensor_left h y (⨂ₜ[ℂ] j, g (σ j))
+    rw [conjGramOnPiTensor_left_tprod, conjGramOnPiTensor_left_tprod]
+    -- Goal: bosonGramSym_right_of_tprod h g y = bosonGramSym_right_of_tprod h (g ∘ σ) y
+    -- (where g ∘ σ = fun j => g (σ j))
+    refine AddCon.induction_on y (fun a => ?_)
+    simp only [bosonGramSym_right_of_tprod, AddCon.lift_mk', LinearMap.toAddMonoidHom_coe,
+               Function.comp_def]
+    -- Goal: bosonGramOnPiTensor_right h g a = bosonGramOnPiTensor_right h (fun j => g (σ j)) a
+    have hmulti : bosonGramMultilinear_right h (fun j => g (σ j)) =
+        bosonGramMultilinear_right h g := by
+      ext p
+      simp only [bosonGramMultilinear_right, MultilinearMap.coe_mk]
+      exact bosonGramPerm_perm_left h σ g p
+    simp only [bosonGramOnPiTensor_right, hmulti]
+
+/-- Lift `conjGramOnPiTensor_left h y` to the Sym quotient: for fixed `y`, this gives
+    an `AddMonoidHom` from `Sym[ℂ]^n h` to `ℂ` that maps `tprod f ↦ gramPerm(f, y_rep)`. -/
+private noncomputable def conjGramOnSym_left (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (y : Sym[ℂ]^n h) :
+    Sym[ℂ]^n h →+ ℂ :=
+  AddCon.lift _ (conjGramOnPiTensor_left h y)
+    (conjGramOnPiTensor_left_respects_sym h y)
+
 /-- The full inner product on `Sym[ℂ]^n h` for n ≥ 1, defined via the Gram permanent.
     On generators: `⟨⨂ₛ f, ⨂ₛ g⟩ = ∑_{σ ∈ Sₙ} ∏_i ⟨f_i, g_{σ(i)}⟩`.
 
-    Construction: for each fixed first-argument representative `f : Fin n → h`, the
-    map `g ↦ bosonGramPerm f g` is multilinear (proved in `bosonGramMultilinear_right`),
-    lifts to PiTensorProduct (proved in `bosonGramOnPiTensor_right`), respects the Sym
-    quotient (proved in `bosonGramOnPiTensor_right_respects_sym`), and gives a concrete
-    AddMonoidHom `bosonGramSym_right_of_tprod f : Sym[ℂ]^n h →+ ℂ`.
-
-    The first argument is then lifted through the quotient using the permutation invariance
-    of the permanent: `bosonGramSym_right_of_tprod (f ∘ τ) = bosonGramSym_right_of_tprod f`
-    for all permutations τ.
-
-    **Sorry status:** The inner product formula is specified and key properties are proved,
-    but the double quotient lift (extending from pure-tensor representatives to all quotient
-    elements in the FIRST argument) remains sorry'd because Mathlib lacks a
-    conjugate-multilinear `PiTensorProduct.lift`.
-    The second-argument lift IS concrete (via `bosonGramSym_right_of_tprod`). -/
+    Construction uses the two-stage quotient lift:
+    1. For fixed `y`, `conjGramOnPiTensor_left h y` lifts `f ↦ gramPerm(f, y_rep)` to
+       PiTensorProduct via `liftAddHom` with conjugate-scalar rule.
+    2. `conjGramOnSym_left h y` lifts through the Sym quotient using `bosonGramPerm_perm_left`.
+    3. `bosonSymInner x y := conjGramOnSym_left h y x`. -/
 private noncomputable def bosonSymInner (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] {n : ℕ} : Sym[ℂ]^n h → Sym[ℂ]^n h → ℂ :=
-  sorry
-  -- SORRY STATUS: Inner product on Sym[ℂ]^n h via Gram permanent
-  -- DIFFICULTY: Hard — but genuinely reducible to routine algebra (~150 lines)
-  -- MATHLIB-SPECIFIC BLOCKER: Mathlib's `PiTensorProduct.lift` only accepts
-  --   `MultilinearMap R s E` (ring-scalar-linear). There is no built-in
-  --   conjugate-multilinear lift. However, `PiTensorProduct.liftAddHom` gives
-  --   an additive lift with configurable scalar rule, which suffices.
-  -- SESSION 205 ATTEMPT: Built `bosonGramMultilinearOnPiTensor_left` via
-  --   `PiTensorProduct.liftAddHom` with scalar rule `(r, p) ↦ (star r) • ...`.
-  --   Compile failed due to several bugs: (a) `rw [h1]` used inside a large
-  --   tactic block where `h1` had gone out of scope, (b) `show` pattern matching
-  --   failed on `liftAddHom`'s opaque unfolding, (c) the `lift_tprod` helper
-  --   needed an extra induction on `PiTensorProduct.induction_on'` which
-  --   introduced a nested sorry. Reverted for time budget; see journal 205.
-  -- FULL STRATEGY (verified sound by session 205 analysis):
-  --   Step 1: Define
-  --     bosonGramMultilinearOnPiTensor_left :
-  --       (⨂[ℂ] (_ : Fin n), h) →+ MultilinearMap ℂ (fun _ : Fin n => h) ℂ
-  --     via `PiTensorProduct.liftAddHom` with function
-  --       φ(r, p) := starRingEnd ℂ r • bosonGramMultilinear_right h p
-  --     Verified: φ satisfies all 5 liftAddHom conditions because
-  --       gramPerm is ADDITIVE in each f_i (OK for C_add)
-  --       gramPerm is CONJUGATE-scalar-linear: gramPerm(update f i (r' • fi)) g
-  --         = (star r') * gramPerm f g  (the conjugation by star matches liftAddHom's
-  --         C_smul: φ(r, update f i (r' • fi)) = (star r) • ((star r') • gramM f)
-  --         = (star r * star r') • gramM f = star(r' * r) • gramM f = φ(r'*r, f))
-  --   Step 2: Define
-  --     bosonGramSymMultilinear_left :
-  --       Sym[ℂ]^n h →+ MultilinearMap ℂ (fun _ : Fin n => h) ℂ
-  --     via `AddCon.lift _ bosonGramMultilinearOnPiTensor_left (proof)`.
-  --     The proof uses `bosonGramPerm_perm_left` to show that
-  --     `bosonGramMultilinear_right h (p ∘ σ) = bosonGramMultilinear_right h p`
-  --     as multilinear maps (MultilinearMap.ext + pointwise perm_left).
-  --   Step 3: For fixed y : Sym[ℂ]^n h, lift `bosonGramSymMultilinear_left y`
-  --     through `PiTensorProduct.lift` (the FIRST argument `x`), then through
-  --     the Sym quotient via `AddCon.lift` using permutation invariance in the
-  --     first argument (which follows because the target is the multilinear map
-  --     `bosonGramSymMultilinear_left y`, symmetric under g-permutations by
-  --     `bosonGramPerm_perm_left`).
-  --   Step 4: `bosonSymInner x y := starRingEnd ℂ ((lifted y) x)`.
-  --     The outer conjugation restores sesquilinearity.
-  -- NOTE: Session 205 confirmed the conjugated-scalar liftAddHom approach is
-  --   well-typed via scalar-rule analysis. The failure was purely tactic
-  --   plumbing, not a mathematical obstruction. Future session should:
-  --   (1) Build each helper in a SEPARATE def, compile incrementally.
-  --   (2) Use `PiTensorProduct.induction_on'` with explicit motive in the
-  --       liftAddHom lemma rather than nested tactic blocks.
-  --   (3) Test `bosonSymInner_on_tprod` spec lemma as the first downstream
-  --       consumer to verify the full pipeline reduces to `bosonGramPerm`.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-  -- KEY HELPERS (all proved, all in this file above this point):
-  --   bosonGramPerm_conj: conj(gramPerm f g) = gramPerm g f (THE key identity)
-  --   bosonGramPerm_perm_left/right: permutation invariance
-  --   bosonGramMultilinear_right: multilinearity in second argument
-  --   bosonGramOnPiTensor_right: lift to PiTensorProduct (second argument)
-  --   bosonGramSym_right_of_tprod: lift to SymmetricPower quotient (second argument)
-  --   bosonGramSym_right_of_tprod_apply: evaluation on generators
-  --   PiTensorProduct.liftAddHom (Mathlib): additive lift with configurable scalar rule
+  fun x y => conjGramOnSym_left h y x
 
 /-- The inner product on the n-particle bosonic sector.
     For n = 0: concrete via `bosonZeroInner` (the standard ℂ inner product on `Sym[ℂ]^0 h ≅ ℂ`).
@@ -777,7 +940,8 @@ private noncomputable def bosonSectorCore (h : Type u) [NormedAddCommGroup h]
     ⟨f₁⊗ₛ...⊗ₛfₙ, g₁⊗ₛ...⊗ₛgₙ⟩ = (1/n!) ∑_{σ∈Sₙ} ∏ᵢ ⟨fᵢ,g_{σ(i)}⟩.
 
     For n = 0: ALL Core fields are proved (via `bosonZeroCore`).
-    For n ≥ 1: the inner product is sorry'd (Mathlib blocker on SymmetricPower). -/
+    For n ≥ 1: the inner product definition is sorry-free (via `bosonSymInner`),
+    but Core properties (conj_symm, positivity, etc.) are sorry'd (Mathlib blocker). -/
 noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
     NormedAddCommGroup (BosonNParticleSpace h n) :=
@@ -785,7 +949,7 @@ noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
   -- and Module are definitionally equal to SymmetricPower's concrete algebraic instances.
   -- This resolves the instance diamond that previously blocked creationComponent.map_add'
   -- and map_smul'. For n = 0 the inner product is concrete (via bosonZeroInner);
-  -- for n ≥ 1 it is sorry'd (Mathlib blocker).
+  -- for n ≥ 1 the inner product def is sorry-free, but Core properties are sorry'd.
   let _acg : AddCommGroup (BosonNParticleSpace h n) :=
     AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h))
   let _mod : @Module ℂ (BosonNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
@@ -805,7 +969,7 @@ noncomputable instance BosonNParticleSpace.instInnerProductSpace
   -- InnerProductSpace.ofCore internally uses Core.toNormedAddCommGroup (which is
   -- definitionally our instNormedAddCommGroup), so all fields are consistent.
   -- For n = 0: all Core fields are sorry-free (bosonZeroCore).
-  -- For n ≥ 1: Core fields are sorry'd (bosonSectorCore uses bosonSymInner := sorry).
+  -- For n ≥ 1: Core fields are sorry'd (bosonSymInner is concrete, but properties unproved).
   -- Either way, this eliminates the 6 sorrys in the old manual construction,
   -- replacing them with the single sorry in bosonSectorCore.
   let _acg : AddCommGroup (BosonNParticleSpace h n) :=

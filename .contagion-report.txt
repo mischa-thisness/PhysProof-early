@@ -1,0 +1,59 @@
+============================================================
+  Axiom Contagion Report
+  13 sorry'd definitions, 33 downstream poisoned
+============================================================
+
+Sorry'd definitions by downstream impact:
+
+  !!! constructiveProofChain (PhysProof/Targets/ConstructiveProofChain.lean:239)
+     Kind: def | Direct users: 15 | Downstream: 17 | Severity: critical
+     Used by: uniqueExports, chainLength, provedStepCount, sorryStepCount, partialStepCount...
+
+  !! segalFieldFn (PhysProof/Physics/QFT/FreeField/ScalarField.lean:739)
+     Kind: def | Direct users: 4 | Downstream: 6 | Severity: high
+     Used by: freeScalarField, segalFieldFn_vacuum, freeScalarField_isWightman, freeScalarField_twoPoint
+
+  ! freeScalarField (PhysProof/Physics/QFT/FreeField/ScalarField.lean:751)
+     Kind: def | Direct users: 4 | Downstream: 4 | Severity: medium
+     Used by: freeScalarField_isWightman, freeScalarField_massGap, freeScalarField_twoPoint, free_scalar_has_mass_gap
+
+  ! bosonSectorCore (PhysProof/Physics/QFT/FreeField/FockSpace.lean:737)
+     Kind: def | Direct users: 3 | Downstream: 3 | Severity: medium
+     Used by: BosonNParticleSpace, BosonNParticleSpace.instNormedAddCommGroup, BosonNParticleSpace.instInnerProductSpace
+
+  ! fermionSectorCore (PhysProof/Physics/QFT/FreeField/FockSpace.lean:859)
+     Kind: def | Direct users: 3 | Downstream: 3 | Severity: medium
+     Used by: FermionNParticleSpace, FermionNParticleSpace.instNormedAddCommGroup, FermionNParticleSpace.instInnerProductSpace
+
+  ! spectralPVM (PhysProof/Analysis/SpectralTheory/PVMBridge.lean:344)
+     Kind: def | Direct users: 2 | Downstream: 2 | Severity: medium
+     Used by: bounded_spectral_theorem, for
+
+  ! sorryStepCount (PhysProof/Targets/ConstructiveProofChain.lean:466)
+     Kind: def | Direct users: 2 | Downstream: 2 | Severity: medium
+     Used by: three_steps_sorry, millennium_concentration
+
+  ! checkVacuousConclusion (PhysProof/Linter.lean:56)
+     Kind: def | Direct users: 1 | Downstream: 1 | Severity: medium
+     Used by: value
+
+  ! checkSorryInDef (PhysProof/Linter.lean:111)
+     Kind: def | Direct users: 1 | Downstream: 1 | Severity: medium
+     Used by: proof
+
+  ! bosonSymInner (PhysProof/Physics/QFT/FreeField/FockSpace.lean:602)
+     Kind: def | Direct users: 1 | Downstream: 1 | Severity: medium
+     Used by: BosonNParticleSpace
+
+
+Milestone theorem status:
+
+     yang_mills_existence_and_mass_gap: CLEAN
+  >> free_scalar_has_mass_gap: POISONED by freeScalarField, segalFieldFn
+     spectral_theorem: CLEAN
+     stones_theorem: CLEAN
+     it_from_bit: CLEAN
+     lattice_to_wightman: CLEAN
+     ym_wightman_from_os: CLEAN
+     spectral_gap_hierarchy: CLEAN
+
