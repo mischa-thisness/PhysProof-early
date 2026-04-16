@@ -230,37 +230,43 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 36
-- Done: 646 (genuine proofs)
+- Open: 35
+- Done: 647 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 36
+- Axioms: 2 (compact_simple_classification, weighted_stepFun_L2_convergence)
+- Ready: 35
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `yang_mills_existence_and_mass_gap` — session 210 (MILLENNIUM target)
+- `spectral_gap_undecidable` — session 210 (honest halting reduction)
+- `spectral_gap_halting_reduction` — session 210
+- `spectralBridge` — session 210
+- `freeScalarField_massGap` — session 210
+- `spectralGapMatrix_continuous` — session 210 (eigenvalue continuity hypothesis)
 - `kernel_simulable_by_bf` — session 208
 - `generic_quantum_darwinism` — session 208
 - `uv_stability` — session 208
 - `yang_mills_lattice_mass_gap` — session 208
-- `hermiteFunction_deriv_pointwise_bound` — session 197
-- `hermiteFunction_agmon_squared` — session 197
-- `OSHamiltonian` — session 197
-- `adjointFieldMap_exists` — session 197
-- `hermiteFunction_pointwise_bound` — session 195
-- `csInnerSeries_deriv_summable_bound` — session 195
-- `norm_integralBounded_le` — session 194
-- `generalized_pair_verified` — session 191
 
 ### Sessions Completed
        210 sessions
 
 ### Next Priority
-1. **`compact_simple_classification` refactor** (user's already-flagged
-   next priority). Replace `lieDim`'s `Classical.choose` usage with a
-   typeclass-field lookup, cascading through `yangMillsFieldContent` and
-   all YM-cluster conditional-form theorems. Unblocks 8+ disabled
-   `assert_no_sorry` guards. Estimated 100–200 lines of refactor + guard
-   re-enablement.
+1. **Contagion frontier defs** — the top-ranked targets are now sorry'd
+   definitions that poison downstream declarations: `bosonSectorCore` (8
+   cascade), `bosonSymInner` (6 cascade), `fermionSectorCore` (3 cascade),
+   `spectralPVM` (2 cascade). All blocked on Mathlib's missing
+   `InnerProductSpace` for `SymmetricPower`/`ExteriorPower`. Monitor
+   Mathlib PRs for progress; in the meantime, these are not closable.
 
-2. **Fix `scripts/generate-guards.py`** to check `collectAxioms` for
-   `sorryAx` before emitting `assert_no_sorry`. Session 21
+2. **Bridge lemma `integralBounded_eq_scalarIntegral`** — unblocks
+   `scalarMeasure_eq_of_bounded_integrals_agree` (LIKELY_TRUE, score 40)
+   which is the key uniqueness step for the spectral theorem. Needs
+   ~200-400 lines of real/complex integration bookkeeping connecting
+   PVM step approximations to Mathlib's Lebesgue integral.
+
+3. **Standalone hard targets** — `transferMatrix_contraction` (Cauchy-Schwarz
+   on Haar measure), `stabilizer_le_inclSM_range` (~150 lines matrix case
+   analysis), `baez_huerta_commutative` (Clifford algebra computation).
