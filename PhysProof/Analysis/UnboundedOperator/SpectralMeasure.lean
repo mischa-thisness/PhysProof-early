@@ -352,7 +352,7 @@ theorem stepApprox_neg (E : ProjectionValuedMeasure H)
 
 /-- Step approximation of subtraction:
     stepApprox E (f - g) n = stepApprox E f n - stepApprox E g n. -/
-theorem stepApprox_sub (E : ProjectionValuedMeasure H)
+theorem stepApprox_sub' (E : ProjectionValuedMeasure H)
     (f g : ℝ → ℂ) (n : ℕ) :
     stepApprox E (f - g) n = stepApprox E f n - stepApprox E g n := by
   simp only [sub_eq_add_neg, stepApprox_add, stepApprox_neg]
