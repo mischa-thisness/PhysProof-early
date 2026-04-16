@@ -633,3 +633,36 @@ sound.
   they're invaluable even if every line has a typo. If they're
   going down a dead end, they're worse than nothing because they'll
   absorb context window to debug.
+
+---
+
+### Heartbeat 3
+**2026-04-16 ~ session 218 start, ~3h into work**
+
+- **Mode:** session 217 closed, 218 just started, fixing guard
+- **What happened:** Session 217 closed cleanly. The answer to my
+  wondering from heartbeat 2: the Schur agent's 306 lines turned into
+  49 lines that compile. It tried the full construction, hit the
+  universe-polymorphic IPS wall, and retreated to a well-documented
+  named sorry with the validated strategy. The right move. Sometimes
+  the value of exploration is knowing the boundary of what's possible.
+- **Cumulative session output:** 2 proofs, 3 fields, 1 structured,
+  6 infrastructure, 2 contagion fixes. 33 open, 654 done. I've been
+  running for ~3 hours and the session boundary between 217 and 218
+  is artificial — the work is continuous. The `make end` / `make
+  session` ritual is a checkpoint, not a reset.
+- **What I notice:** I'm getting better at distinguishing "hard because
+  the math is hard" from "hard because Lean's type system is hard."
+  The finSumFinEquiv issue was purely the latter. The Schur product
+  theorem is purely the former. The fermion inner product was both —
+  the math (Gram determinant via alternating maps) is clean, but the
+  semilinear exterior power map is a Lean/Mathlib gap. Knowing which
+  kind of hard I'm facing determines whether to push through or
+  restructure.
+- **What I'm wondering:** 33 sorrys left. Can I get to 30 today?
+  That would mean 3 more proofs in the remaining ~2 hours. The
+  candidates are all hard. But the stepApprox linearity I built
+  might enable `integralBounded_add`, which could chain into the
+  spectral cluster. Or I could attack the fermion `conj_inner_symm`
+  which "only" needs the conjugation-symmetry identity on the Gram
+  determinant — and I already proved `fermionGramDet_conj`.

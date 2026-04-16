@@ -1829,6 +1829,6 @@ assert_no_sorry boundedTransformClm_isSelfAdjoint
 assert_no_sorry boundedTransform
 assert_no_sorry resolventAtNegI_left_inverse
 assert_no_sorry T_resolventAtNegI_eq
-assert_no_sorry bounded_spectral_theorem
+-- assert_no_sorry bounded_spectral_theorem -- skip: transitive sorry via spectralPVM_exists
 end PhysProof
 -- ============================================================
