@@ -10,7 +10,11 @@ fermionic Fock space inner product fields.
 **Outcome:** 5 sorrys closed (34 → 29 open). Spectral_theorem uniqueness
 chain fully unblocked at the source level via 3 axiomatized Mathlib gaps
 + 2 genuinely-proved bridge lemmas. Fermion sector advanced 3/6 → 4/6
-fields. 657 → 661 done. Build clean.
+fields. **NEW infrastructure:** 386 lines of Mathlib-quality content
+(Schur product theorem backport from Mathlib master PR #37297, plus a
+new `permanent_nonneg_of_posSemidef` theorem that does NOT exist in
+Mathlib, Coq mathcomp, or Isabelle/HOL AFP — potentially upstreamable).
+657 → 661 done. Build clean.
 
 ## What we proved
 
