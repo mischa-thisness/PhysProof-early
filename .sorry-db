@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-16T01:08:58.669479",
+  "generated": "2026-04-16T07:47:45.835569",
   "stats": {
     "total": 33,
-    "total_sorry_tokens": 57,
+    "total_sorry_tokens": 54,
     "done": 649,
     "vacuous": 3,
     "ready": 33,
@@ -31,7 +31,7 @@
       "3": {
         "open": 9,
         "done": 101,
-        "open_tokens": 33,
+        "open_tokens": 30,
         "done_tokens": 101
       },
       "4": {
@@ -21977,7 +21977,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 822,
+      "line": 950,
       "name": "def bosonSymInner",
       "kind": "def",
       "decl_name": "bosonSymInner",
@@ -22029,7 +22029,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T22:19:35.055541",
       "last_attempt_notes": "",
-      "line": 833,
+      "line": 961,
       "missing_typeclasses": [],
       "name": "def bosonSectorInner",
       "reference": "",
@@ -22043,13 +22043,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 900,
+      "line": 1028,
       "name": "def bosonSectorCore",
       "kind": "def",
       "decl_name": "bosonSectorCore",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 5,
+      "sorry_count": 2,
       "description": "The `InnerProductSpace.Core` for the n-particle bosonic sector. Built via `Nat.rec` so that: - `bosonSectorCore h 0` is `bosonZeroCore h` (SORRY-FREE) - `bosonSectorCore h (k+1)` uses sorry (Mathlib b",
       "strategy": "",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22093,7 +22093,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T18:28:27.151435",
       "last_attempt_notes": "",
-      "line": 945,
+      "line": 1076,
       "missing_typeclasses": [],
       "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22125,7 +22125,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062710",
       "last_attempt_notes": "",
-      "line": 965,
+      "line": 1096,
       "missing_typeclasses": [],
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22139,7 +22139,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 986,
+      "line": 1117,
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instCompleteSpace",
@@ -22171,7 +22171,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1023,
+      "line": 1154,
       "name": "def fermionSectorCore",
       "kind": "def",
       "decl_name": "fermionSectorCore",
@@ -22221,7 +22221,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062722",
       "last_attempt_notes": "",
-      "line": 1054,
+      "line": 1185,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22253,7 +22253,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062732",
       "last_attempt_notes": "",
-      "line": 1071,
+      "line": 1202,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22267,7 +22267,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1082,
+      "line": 1213,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -22317,7 +22317,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681734",
       "last_attempt_notes": "",
-      "line": 1113,
+      "line": 1244,
       "missing_typeclasses": [],
       "name": "opaque BoseFockSpace",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -22349,7 +22349,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177008",
       "last_attempt_notes": "",
-      "line": 1129,
+      "line": 1260,
       "missing_typeclasses": [],
       "name": "instance instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22381,7 +22381,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177021",
       "last_attempt_notes": "",
-      "line": 1138,
+      "line": 1269,
       "missing_typeclasses": [],
       "name": "instance instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22413,7 +22413,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177035",
       "last_attempt_notes": "",
-      "line": 1146,
+      "line": 1277,
       "missing_typeclasses": [],
       "name": "instance instCompleteSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22445,7 +22445,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342145",
       "last_attempt_notes": "",
-      "line": 1157,
+      "line": 1288,
       "missing_typeclasses": [],
       "name": "def vacuum",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -22487,7 +22487,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] Nat.rec sector infrastructure",
-      "line": 1170,
+      "line": 1301,
       "missing_typeclasses": [],
       "name": "theorem vacuum_norm",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -22519,7 +22519,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177065",
       "last_attempt_notes": "",
-      "line": 1295,
+      "line": 1426,
       "missing_typeclasses": [],
       "name": "def creationComponent",
       "reference": "",
@@ -22561,7 +22561,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] (from journal)",
-      "line": 1411,
+      "line": 1542,
       "missing_typeclasses": [],
       "name": "lemma annihilationOnPiTensor_respects",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22593,7 +22593,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T13:04:13.497068",
       "last_attempt_notes": "",
-      "line": 1488,
+      "line": 1619,
       "missing_typeclasses": [],
       "name": "def annihilationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22607,7 +22607,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1508,
+      "line": 1639,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -22619,7 +22619,6 @@
       "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
       "blocked_by": [
-        "bosonSymInner",
         "bosonSectorCore"
       ],
       "blocks": [
@@ -22662,7 +22661,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423922",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs creationComponent (sorry-d) to be defined first",
-      "line": 1545,
+      "line": 1676,
       "missing_typeclasses": [],
       "name": "def creation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -22694,7 +22693,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423934",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs annihilationComponent (sorry-d) to be defined first",
-      "line": 1569,
+      "line": 1700,
       "missing_typeclasses": [],
       "name": "def annihilation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -22708,7 +22707,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1745,
+      "line": 1876,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -22720,7 +22719,6 @@
       "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
       "blocked_by": [
-        "bosonSymInner",
         "bosonSectorCore"
       ],
       "blocks": [
@@ -22743,7 +22741,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1918,
+      "line": 2049,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -22755,7 +22753,6 @@
       "reference": "[Reed & Simon Vol. I, \u00a7VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
       "estimated_lines": 0,
       "blocked_by": [
-        "bosonSymInner",
         "bosonSectorCore"
       ],
       "blocks": [
@@ -22806,7 +22803,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 1991,
+      "line": 2122,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -22848,7 +22845,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 2013,
+      "line": 2144,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22890,7 +22887,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 2037,
+      "line": 2168,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -22904,7 +22901,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2480,
+      "line": 2611,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -22916,7 +22913,6 @@
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
       "estimated_lines": 0,
       "blocked_by": [
-        "bosonSymInner",
         "bosonSectorCore"
       ],
       "blocks": [
@@ -22967,7 +22963,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 2518,
+      "line": 2649,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -34690,7 +34686,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 17
+      "sorry_count": 14
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -37223,8 +37219,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 670
-  }
+  ]
 }

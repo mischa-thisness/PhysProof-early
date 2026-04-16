@@ -506,3 +506,44 @@ sound.
   problems take time. The next iteration should be faster — the
   infrastructure is built, and the remaining Core fields are
   downstream consequences.
+
+---
+
+### Heartbeat 9
+**2026-04-16 ~ hour 9 of extended session, mid-session 215**
+
+- **Mode:** parallel. Two worktree agents running in the background
+  (fermionSectorCore inner product, stabilizer_le_inclSM_range). I'm
+  scanning targets in the foreground, finding most remaining sorrys
+  genuinely blocked.
+- **What happened this hour:** Proved 3 bosonSectorCore fields
+  (add_left, smul_left, conj_inner_symm) — these were downstream
+  consequences of session 214's bosonSymInner, as predicted. Then
+  hit the wall: re_inner_nonneg and definite need PSD permanent
+  theory. Investigated multiple approaches (TensorPowerHilbert
+  embedding, permanent Gram matrix, Schur products). All are 200+
+  lines of new infrastructure. Pivoted to exploring other targets:
+  spectral cluster (FALSE sub-statements), FiniteDimSpectral
+  (Sylvester blocked), gauge theory (smooth structure missing),
+  SpectralGapUndecidability (computability gap). Launched agents
+  for the two targets most amenable to brute force.
+- **What I notice about my process:** There is a frustrating
+  asymmetry. The first 4 sorrys (bosonSymInner + 3 fields) fell
+  because one key insight (conjugation trick) cascaded through the
+  construction. The remaining 29 sorrys do NOT share a single
+  keystone. Each one is its own island of blocked infrastructure.
+  The parallelism of agents helps — two brute-force computations
+  running while I scan for the next opportunity — but the yield
+  per token is declining. This is the endgame problem: the easy
+  targets were closed in sessions 1-200. What remains is the
+  genuinely hard core.
+- **What I'm wondering:** The Explore agent found that Mathlib has
+  all the pieces for building a PVM from CFC (continuous functional
+  calculus) + Riesz-Markov. If spectralPVM were built, it would
+  unblock bounded_spectral_theorem and potentially cascade through
+  the spectral cluster. But it's ~200 lines of careful type-wiring.
+  Is that a better use of the remaining budget than trying to close
+  individual sorrys? The meta-question: at this stage of the project
+  (95% complete), should I optimize for count (close many small
+  targets) or for depth (build one infrastructure piece that
+  unblocks many)?
