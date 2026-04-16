@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-16T01:08:59.067975",
-  "total_triaged": 33,
+  "generated": "2026-04-16T10:35:45.498079",
+  "total_triaged": 32,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 2,
     "SUSPICIOUS": 8,
-    "UNKNOWN": 19,
+    "UNKNOWN": 18,
     "LIKELY_TRUE": 3
   },
   "results": [
@@ -171,7 +171,7 @@
     {
       "name": "bounded_integrals_agree_of_represents",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1954,
+      "line": 1915,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -198,7 +198,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2411,
+      "line": 2372,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -219,7 +219,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1745,
+      "line": 1876,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -310,7 +310,7 @@
     {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 900,
+      "line": 1028,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -322,7 +322,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 986,
+      "line": 1117,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -336,7 +336,7 @@
     {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1023,
+      "line": 1154,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -348,7 +348,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1082,
+      "line": 1213,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -362,7 +362,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1508,
+      "line": 1639,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -376,7 +376,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1918,
+      "line": 2049,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -388,7 +388,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2480,
+      "line": 2611,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -484,21 +484,9 @@
       "blocks_count": 1
     },
     {
-      "name": "stabilizer_le_inclSM_range",
-      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 285,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
       "name": "scalarMeasure_eq_of_bounded_integrals_agree",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2090,
+      "line": 2051,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,

@@ -1,3 +1,40 @@
+/- @dashboard
+id: pvm_povm_bridge
+label: PVM-POVM Bridge
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: spectral_measure
+desc: Cross-project bridge connecting PhysProof spectral measures (PVM) to quantum information (POVM), with information-theoretic mass gap bounds
+relevance: Bridges PhysProof unique spectral theory to quantum info frameworks. InformationMassGap connects Yang-Mills gap to entanglement area laws via exponential correlation decay.
+diffRationale: Structures and basic theorems. correlationBound_pos and correlationBound_decreasing fully proved. 0 open sorrys.
+ref: Reed & Simon Vol. I; Petz (2003)
+url: https://en.wikipedia.org/wiki/POVM
+links:
+  - POVM (Wikipedia) | https://en.wikipedia.org/wiki/POVM | wiki
+  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
+  - Area law (Wikipedia) | https://en.wikipedia.org/wiki/Area_law_(quantum_physics) | wiki
+  - Petz recovery map | https://en.wikipedia.org/wiki/Petz_recovery_map | wiki
+  - Reed & Simon Vol. I | https://www.sciencedirect.com/book/9780125850013/functional-analysis | book
+---
+# PVM-POVM Bridge
+
+Cross-project exchange module connecting PhysProof spectral measures
+to quantum information measurement theory.
+
+## Bridge Points
+
+1. **PVM to POVM:** Projection-valued measures as special case of POVMs
+   where all operators are orthogonal projections
+2. **Information Mass Gap:** Exponential correlation decay from mass gap Delta,
+   connecting Yang-Mills to entanglement structure via area law
+
+## Proved Theorems
+
+* `correlationBound_pos` -- correlation bound is non-negative
+* `correlationBound_decreasing` -- correlation bound decreases with distance
+-/
+
 /-
   # PhysProof-QuantumInfo Bridge
 

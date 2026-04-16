@@ -1,3 +1,38 @@
+/- @dashboard
+id: mathlib_debt
+label: Mathlib Debt Tracker
+phase: 0
+difficulty: easy
+blocks: fock
+blockedBy:
+desc: Principled axiom declarations tracking Mathlib gaps (SymmetricPower, ExteriorPower IPS) blocking FockSpace infrastructure
+relevance: Documents 2 outstanding Mathlib gaps. When Mathlib fills these, multiple FockSpace sorrys become immediately provable.
+diffRationale: Pure tracking. No proofs needed. 0 sorrys.
+ref: Reed & Simon Vol. II, Ch. X.7
+url: https://en.wikipedia.org/wiki/Inner_product_space
+links:
+  - Inner product space (Wikipedia) | https://en.wikipedia.org/wiki/Inner_product_space | wiki
+  - Symmetric power (Wikipedia) | https://en.wikipedia.org/wiki/Symmetric_power | wiki
+  - Exterior algebra (Wikipedia) | https://en.wikipedia.org/wiki/Exterior_algebra | wiki
+  - Reed & Simon Vol. II | https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness | book
+---
+# Mathlib Debt Tracker
+
+Documents outstanding Mathlib infrastructure gaps blocking PhysProof.
+
+## Current Gaps (v4.30.0-rc1)
+
+1. **SymmetricPower InnerProductSpace** -- blocks boson Fock sectors
+2. **ExteriorPower InnerProductSpace** -- blocks fermion Fock sectors
+
+## Connection to Yang-Mills
+
+The FockSpace module needs InnerProductSpace instances on symmetric and exterior
+powers of a Hilbert space. These are standard mathematical facts that Mathlib
+has not yet formalized. When they arrive, multiple FockSpace sorrys become
+immediately provable.
+-/
+
 /-
   # PhysProof: Mathlib Debt Tracker
 

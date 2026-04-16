@@ -56,7 +56,6 @@ FRESHNESS_OUT=$(python3 scripts/freshness-watchdog.py --repair 2>/dev/null | tai
 echo "   $(python3 scripts/freshness-watchdog.py --summary 2>/dev/null || echo '(unavailable)')"
 
 echo "-> [1/10] Building project..."
-emit_pipeline "build" "session $SESSION_ID: building project"
 
 # Warm start: skip build if loop state says last build was clean and no .lean changes
 BUILD_CACHED=false
@@ -150,7 +149,6 @@ if $WARM_START; then
     PARALLEL_FAILURES=0
 else
 echo "-> [4-8] Running integrity checks (21) + data gathering in parallel..."
-emit_pipeline "integrity" "session $SESSION_ID: launching 21 parallel integrity checks"
 fi  # warm-start gate for integrity header
 
 # Data gathering jobs run in BOTH cold and warm modes
@@ -387,7 +385,6 @@ wait $PID_PROOF_CHAIN    || { echo "   (proof chain lint failed)"; PARALLEL_FAIL
 wait $PID_NOLINT         || { echo "   (nolint audit failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
 echo "   Wave 1 complete (${PARALLEL_FAILURES:-0} failures)"
-emit_pipeline "integrity" "session $SESSION_ID: wave 1 complete (${PARALLEL_FAILURES:-0} failures)"
 
 # Stamp scan completion — end-session.sh uses this to skip redundant re-scans
 touch .session-scan-stamp

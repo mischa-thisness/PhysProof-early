@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-16T08:23:56.502994",
+  "generated": "2026-04-16T10:35:43.686401",
   "stats": {
-    "total": 33,
-    "total_sorry_tokens": 54,
-    "done": 649,
+    "total": 32,
+    "total_sorry_tokens": 53,
+    "done": 650,
     "vacuous": 3,
-    "ready": 33,
+    "ready": 32,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -59,10 +59,10 @@
         "done_tokens": 25
       },
       "8": {
-        "open": 2,
-        "done": 22,
-        "open_tokens": 2,
-        "done_tokens": 22
+        "open": 1,
+        "done": 23,
+        "open_tokens": 1,
+        "done_tokens": 23
       },
       "9": {
         "open": 0,
@@ -7265,7 +7265,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T15:04:06.136340",
       "last_attempt_notes": "",
-      "line": 1880,
+      "line": 1841,
       "missing_typeclasses": [],
       "name": "theorem resolvent_integralBounded_agree",
       "reference": "",
@@ -7279,7 +7279,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1954,
+      "line": 1915,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -7315,7 +7315,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2090,
+      "line": 2051,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -7383,7 +7383,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] structure extensionality",
-      "line": 2173,
+      "line": 2134,
       "missing_typeclasses": [],
       "name": "theorem spectralMeasure_unique",
       "reference": "Reed & Simon Vol I, Theorem VIII.6",
@@ -7428,7 +7428,7 @@
       "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
       "last_attempt": "2026-04-14T10:20:01.077866",
       "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
-      "line": 2320,
+      "line": 2281,
       "missing_typeclasses": [],
       "name": "theorem norm_integralBounded_le",
       "reference": "",
@@ -7476,7 +7476,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 2366,
+      "line": 2327,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "reference": "",
@@ -7490,7 +7490,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2411,
+      "line": 2372,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -7581,7 +7581,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341420",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 2655,
+      "line": 2616,
       "missing_typeclasses": [],
       "name": "theorem functionalCalculus_polynomial",
       "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
@@ -18427,13 +18427,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 285,
+      "line": 342,
       "name": "theorem stabilizer_le_inclSM_range",
       "kind": "theorem",
       "decl_name": "stabilizer_le_inclSM_range",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Range of inclSM is in the VEV stabilizer.",
       "strategy": "",
       "reference": "",
@@ -18447,7 +18447,7 @@
         "grand_unification"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-16T10:35:42.889432",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18482,7 +18482,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-09T17:59:40.247447",
       "last_attempt_notes": "",
-      "line": 363,
+      "line": 575,
       "missing_typeclasses": [],
       "name": "theorem stabilizer_is_standard_model",
       "reference": "Georgi & Glashow (1974); Langacker \u00a74.2",
@@ -33367,8 +33367,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
@@ -37308,5 +37308,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 670
+  }
 }

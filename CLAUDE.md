@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T01:09:02-06:00 -->
+<!-- Last updated: 2026-04-16T10:35:52-06:00 -->
 
 ## Current Project State
 
@@ -310,10 +310,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 33
-- Done: 649 (genuine proofs)
+- Open: 32
+- Done: 650 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 33
+- Ready: 32
 - Blocked: 0
 - Stuck: 0
 
@@ -332,14 +332,16 @@ Build completed successfully.
 - `norm_integralBounded_le` — session 194
 
 ### Sessions Completed
-       214 sessions
+       215 sessions
 
 ### Next Priority
-1. **bosonSectorCore fields (3 of 5 provable):** `add_left` is trivial
-   (AddMonoidHom.map_add). `smul_left` needs conjugate-scalar of liftAddHom
-   (provable by PiTensorProduct induction). `conj_inner_symm` needs double
-   quotient induction + `bosonGramPerm_conj`. These 3 reduce FockSpace
-   sorrys from 5 Core fields to 2 (re_inner_nonneg, definite).
+1. **Fix fermion API (10 calls):** Port the agent's fermionSectorCore code
+   to the correct Mathlib v4.30 API. The framework compiles in the worktree;
+   just needs updateCol, Function.update, conjTranspose fixes.
 
-2. **re_inner_nonneg and definite:** These require that the permanent of a
-   positive semidefinite Gram matrix is nonneg and that zero permane
+2. **Prove re_inner_nonneg via Schur product:** Build `Matrix.hadamard_posSemidef`
+   (Hadamard product of PSD matrices is PSD, ~30 lines), then apply to the
+   permanent Gram matrix.
+
+3. **Spectral cluster restructure:** The FALSE sub-statement in
+   `ib_resolvent_left_inverse` need

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T07:08:59.416097+00:00",
+  "generated": "2026-04-16T16:35:46.695072+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -527,7 +527,7 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "[open sorry in gut_symmetry_breaking]",
+        "[open sorry in matrix_lie]",
         "compact_simple_classification"
       ]
     },
@@ -1437,6 +1437,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "mathlib_debt",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "measurement",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -1498,6 +1504,12 @@
     },
     {
       "node_id": "pvm_measure_integration",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "pvm_povm_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -1679,9 +1691,9 @@
       "4": 5,
       "5": 2
     },
-    "avg_trust_level": 3.02,
-    "nodes_total": 179,
-    "nodes_at_level_0_1": 100,
+    "avg_trust_level": 3.0,
+    "nodes_total": 181,
+    "nodes_at_level_0_1": 102,
     "nodes_at_level_3_plus": 79
   }
 }

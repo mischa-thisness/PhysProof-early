@@ -99,8 +99,6 @@ if [ ! -f "$EXPECTED_JOURNAL" ]; then
     echo ""
 fi
 
-emit_pipeline "session_end" "end pipeline starting"
-
 # Capture before-counts for diff summary
 BEFORE_DONE=$(python3 -c "
 import json
@@ -302,7 +300,6 @@ wait $PID_NOLINT         || echo "  (nolint audit failed)"
 # Post-scan learning: backfill attempt history, reclassify unblocked, extract errors, rebuild strategy index
 # These run after sorry-scan completes and update .sorry-db with accumulated knowledge
 echo "  Learning loop:"
-emit_pipeline "learning" "end: learning loop starting (backfill + reclassify + strategies)"
 BACKFILL_OUT=$(python3 scripts/backfill-sorry-from-journals.py --summary 2>/dev/null || echo "(backfill unavailable)")
 echo "    $BACKFILL_OUT"
 RECLASS_OUT=$(python3 scripts/reclassify-unblocked.py --summary 2>/dev/null || echo "(reclassify unavailable)")
@@ -453,7 +450,6 @@ except: pass
 # Generate guards, update docs, validate journal quality.
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase B: Documentation + artifacts..."
-emit_pipeline "phase_b" "end: generating guards, updating docs, validating journal"
 
 # 7. Sorry regression guards
 (
@@ -648,7 +644,6 @@ fi
 # PHASE D: Commit + push
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Committing + pushing..."
-emit_pipeline "phase_d" "end: committing and pushing to Forgejo"
 git_add_tracked
 
 COMMIT_OK=0
@@ -686,7 +681,6 @@ if [ "$COMMIT_OK" -eq 0 ]; then
     echo "-> Phase E: SKIPPED (commit failed — not emitting session_end)"
 else
 echo "-> Phase E: Syncing + emitting..."
-emit_pipeline "phase_e" "end: syncing dashboard + sourcehut + live feed"
 
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 if [ "$SID" = "?" ]; then

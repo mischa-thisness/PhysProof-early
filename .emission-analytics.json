@@ -1,77 +1,47 @@
 {
-  "updated": "2026-04-16T01:09:01.991327",
+  "updated": "2026-04-16T10:35:51.792246",
   "trends": {
-    "sessions_analyzed": 4,
+    "sessions_analyzed": 2,
     "total_proved": 4,
-    "avg_proved_per_session": 1.0,
+    "avg_proved_per_session": 2.0,
     "proved_trend": [
-      1.0,
-      0.5,
-      0.67,
-      1.0
+      2.0,
+      2.0
     ],
     "signal_trend": [
-      0.069,
-      0.085,
-      0.069,
-      0.066
+      0.052,
+      0.067
     ],
-    "stuck_to_proved_rate": 1.0,
-    "anomalies": [
-      "Session 2: 0 proofs despite 11 manual events"
-    ],
+    "stuck_to_proved_rate": 0.25,
+    "anomalies": [],
     "top_modules": {},
-    "latest_proved_avg": 1.0,
-    "latest_signal_avg": 0.066
+    "latest_proved_avg": 2.0,
+    "latest_signal_avg": 0.067
   },
   "session_stats": [
     {
       "session_id": null,
-      "total_events": 29,
-      "manual_events": 2,
-      "auto_events": 27,
-      "proved": 1,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.069,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 2,
-      "total_events": 110,
-      "manual_events": 11,
-      "auto_events": 95,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.1,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 213,
-      "total_events": 356,
-      "manual_events": 14,
-      "auto_events": 334,
-      "proved": 1,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.039,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 4,
-      "total_events": 289,
-      "manual_events": 16,
-      "auto_events": 236,
+      "total_events": 155,
+      "manual_events": 8,
+      "auto_events": 136,
       "proved": 2,
-      "stuck": 1,
+      "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.055,
+      "signal_ratio": 0.052,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 214,
+      "total_events": 385,
+      "manual_events": 31,
+      "auto_events": 349,
+      "proved": 2,
+      "stuck": 4,
+      "errors": 0,
+      "signal_ratio": 0.081,
       "stuck_to_proved": 1,
-      "stuck_total": 1
+      "stuck_total": 4
     }
   ]
 }

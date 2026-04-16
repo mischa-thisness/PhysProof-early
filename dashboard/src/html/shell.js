@@ -903,10 +903,12 @@ var NODE_LAYOUT = {
   register_machine:{x:0.5,y:-2.9}, bf_compiler:{x:1.5,y:-2.9},
   bf_turing_complete:{x:1,y:-2.3}, bf_gap_correctness:{x:3,y:-3.5}, bf_it_from_bit:{x:4,y:-3.5},
   bf_bridge:{x:5,y:-3.5},
+  mathlib_debt:{x:1,y:0.6},
   units:{x:0,y:0}, phys_constants:{x:0,y:0.6}, convention:{x:0,y:1.2},
   unbounded_basic:{x:1,y:0}, adjoint:{x:2,y:0}, spectrum:{x:3,y:0},
   pvm_bridge:{x:4,y:0}, spectral_measure:{x:5,y:0}, pvm_integration:{x:5.5,y:0.6}, spectral_thm:{x:6,y:0},
   stones_thm:{x:7,y:0}, semigroup:{x:1,y:0.6}, hille_yosida:{x:2,y:0.6},
+  pvm_povm_bridge:{x:8,y:0},
   schwartz:{x:3,y:1.3}, tempered_dist:{x:4,y:1.3}, ovd:{x:5.5,y:1.3},
   gaussian:{x:1,y:1.3}, refl_pos:{x:2,y:1.3}, poincare:{x:0,y:1.9},
   matrix_lie:{x:0,y:3}, special_orthogonal:{x:0.5,y:3.6}, compact_simple:{x:1,y:3}, so_connectivity:{x:1.5,y:3.6}, representations:{x:1,y:4},
@@ -1001,7 +1003,9 @@ var FALLBACK_NODES = [
   // Phase 9 (PHASE X): Simulation
   { id:"digital_physics", label:"Digital Physics Bootstrap", phase:6, status:"open", difficulty:"very-hard", blocks:["neural_verification"], blockedBy:["adjoint","associated_bundle","band_gap","bf_bridge","bf_gap_correctness","bf_gap_detector","bf_interpreter","bf_it_from_bit","bf_syntax","bf_turing_complete","bloch_theory","compact_simple","connection","continuum","convention","corr_decay","crystal_lattice","curvature","epstein_glaser","fock","free_field","gap_undecidability","gauge_transform","gaussian","haag_kastler","hamiltonian","harmonic_osc","hilbert_qm","hodge","lagrangian","lattice","lattice_gap","mass_gap_def","mass_gap_lattice","mass_gap_os","matrix_lie","maxwell","noether","os_axioms","os_recon","ovd","phys_constants","poincare","principal_bundle","pvm_bridge","refl_pos","representations","schrodinger","schwartz","semigroup","spectral_hierarchy","spectral_measure","spectral_thm","spectrum","stones_thm","tempered_dist","tight_binding","transfer","unbounded_basic","units","wightman","wilson","ym_action","ym_equations","ym_mass_gap"], blocks:["neural_verification"], sorry:1, file:"Targets/DigitalPhysicsBootstrap.lean", milestone:true, desc:"The universe is a type checker \u2014 self-referential bridge between Lean kernel reduction and physical law", relevance:"Wheeler\u2019s \u201CIt from Bit\u201D made literal. The 5 kernel reduction rules (\u03B2,\u03B4,\u03B9,\u03B6,\u03B7) ARE the machine code of physical law.", diffRationale:"Requires It from Bit + spectral theory + novel self-referential fixed-point construction.", ref:"Wheeler (1990), Landauer (1961), Curry-Howard-Lambek", url:"https://en.wikipedia.org/wiki/Digital_physics" },
   { id:"neural_verification", label:"Neural Verification Bridge", phase:6, status:"open", difficulty:"very-hard", blocks:[], blockedBy:["digital_physics","bf_it_from_bit","spectral_measure"], sorry:4, file:"Targets/NeuralVerification.lean", desc:"Verified neural networks as universal gap detectors \u2014 TorchLean-style SSA/DAG semantics extend BF gap detection to continuous certified approximation", relevance:"TorchLean (George et al. 2026) + UAT + IBP = verified neural spectral gap detection. The mass gap becomes a verified neural network output.", diffRationale:"Requires UAT formalization, IBP soundness, connection to spectral theory.", ref:"George et al. (2026), arXiv:2602.22631", url:"https://arxiv.org/abs/2602.22631" },
-  { id:"riemann_hypothesis", label:"Riemann Hypothesis (Spectral Bridge)", phase:5, status:"open", difficulty:"millennium", blocks:[], blockedBy:["spectral_thm","stones_thm","unbounded_basic"], sorry:3, file:"Targets/RiemannHypothesis.lean", milestone:true, desc:"Berry-Keating spectral interpretation \u2014 RH zeros as eigenvalues of self-adjoint operator", relevance:"Spectral bridge between number theory and quantum physics via PhysProof unbounded operator infrastructure.", diffRationale:"Millennium-level. Both RH and Berry-Keating conjecture are open.", ref:"Berry & Keating (1999); Connes (1999)", url:"https://en.wikipedia.org/wiki/Hilbert%E2%80%93P%C3%B3lya_conjecture" }
+  { id:"riemann_hypothesis", label:"Riemann Hypothesis (Spectral Bridge)", phase:5, status:"open", difficulty:"millennium", blocks:[], blockedBy:["spectral_thm","stones_thm","unbounded_basic"], sorry:3, file:"Targets/RiemannHypothesis.lean", milestone:true, desc:"Berry-Keating spectral interpretation \u2014 RH zeros as eigenvalues of self-adjoint operator", relevance:"Spectral bridge between number theory and quantum physics via PhysProof unbounded operator infrastructure.", diffRationale:"Millennium-level. Both RH and Berry-Keating conjecture are open.", ref:"Berry & Keating (1999); Connes (1999)", url:"https://en.wikipedia.org/wiki/Hilbert%E2%80%93P%C3%B3lya_conjecture" },
+  { id:"mathlib_debt", label:"Mathlib Debt Tracker", phase:0, status:"done", difficulty:"easy", blocks:["fock"], blockedBy:[], sorry:0, file:"Axioms/MathLibDebt.lean", desc:"Principled axiom declarations for Mathlib gaps blocking FockSpace", ref:"Reed & Simon Vol. II", url:"https://en.wikipedia.org/wiki/Inner_product_space" },
+  { id:"pvm_povm_bridge", label:"PVM-POVM Bridge", phase:1, status:"done", difficulty:"medium", blocks:[], blockedBy:["spectral_measure"], sorry:0, file:"Bridge/QuantumInfoBridge.lean", desc:"Cross-project bridge: spectral PVM to quantum info POVM, information mass gap", ref:"Reed & Simon Vol. I", url:"https://en.wikipedia.org/wiki/POVM" }
 ];
 
 var NODES = [];
@@ -2825,7 +2829,32 @@ function _renderGraphInner(graphEl) {
       });
       bary[ln.id] = cnt > 0 ? sumX / cnt : ln.ox;
     });
+    // Module-aware sort: group same-directory nodes adjacently
+    var _mg = {}, _mgSum = {}, _mgCnt = {};
+    pn.forEach(function(ln) {
+      var nd = NODE_MAP[ln.id];
+      var mod = '';
+      if (nd && nd.file) {
+        var fp = nd.file.replace(/\.lean$/, '').split('/');
+        fp.pop();
+        mod = fp.join('/');
+      }
+      _mg[ln.id] = mod;
+      if (!_mgSum[mod]) { _mgSum[mod] = 0; _mgCnt[mod] = 0; }
+      _mgSum[mod] += ln.oy;
+      _mgCnt[mod]++;
+    });
+    var _mgOrd = {};
+    Object.keys(_mgSum).forEach(function(mod) {
+      _mgOrd[mod] = _mgSum[mod] / _mgCnt[mod];
+    });
     pn.sort(function(a, b) {
+      var ma = _mg[a.id] || '', mb = _mg[b.id] || '';
+      if (ma !== mb) {
+        var oa = _mgOrd[ma] || 0, ob = _mgOrd[mb] || 0;
+        if (oa !== ob) return oa - ob;
+        return ma < mb ? -1 : 1;
+      }
       var rowA = a.oy, rowB = b.oy;
       if (rowA !== rowB) return rowA - rowB;
       return bary[a.id] - bary[b.id];
@@ -3155,6 +3184,44 @@ function _renderGraphInner(graphEl) {
       + '</linearGradient></defs>';
     svg += '<rect x="0" y="'+pdY+'" width="'+W+'" height="1" fill="url(#'+pdGradId+')" opacity="0.3"/>';
   }
+
+  // ── Module hierarchy grouping ──
+  // Draw subtle background regions for nodes sharing a module directory (2+ nodes)
+  var _mgData = {};
+  NODES.forEach(function(n) {
+    if (!n.file) return;
+    var fp = n.file.replace(/\.lean$/, '').split('/');
+    fp.pop();
+    var mod = fp.join('/');
+    if (!mod) return;
+    var key = n.phase + ':' + mod;
+    if (!_mgData[key]) _mgData[key] = { ns: [], p: n.phase, m: mod };
+    _mgData[key].ns.push(n);
+  });
+  Object.keys(_mgData).forEach(function(key) {
+    var mg = _mgData[key];
+    if (mg.ns.length < 2) return;
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    mg.ns.forEach(function(n) {
+      var cx = gx(n), cy = gy(n);
+      if (cx - nodeW / 2 < x0) x0 = cx - nodeW / 2;
+      if (cx + nodeW / 2 > x1) x1 = cx + nodeW / 2;
+      if (cy - nodeH / 2 < y0) y0 = cy - nodeH / 2;
+      if (cy + nodeH / 2 > y1) y1 = cy + nodeH / 2;
+    });
+    var gpad = 5;
+    var bx = x0 - gpad, by = y0 - gpad;
+    var bw = x1 - x0 + gpad * 2, bh = y1 - y0 + gpad * 2;
+    var phC = PHASE_COLORS[mg.p] || 'var(--text3)';
+    svg += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="8"'
+      + ' style="fill:' + phC + ';opacity:0.05;stroke:' + phC + ';stroke-width:0.6;stroke-opacity:0.15;stroke-dasharray:4 3"/>';
+    var parts = mg.m.split('/');
+    var lbl = parts[parts.length - 1].replace(/([a-z])([A-Z])/g, '$1 $2');
+    svg += '<text x="' + (bx + 3) + '" y="' + (by - 2) + '" text-anchor="start"'
+      + ' font-size="7" font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="500"'
+      + ' style="fill:' + phC + ';opacity:0.4">'
+      + lbl + '</text>';
+  });
 
   // Edges drawn next (see below), then phase labels drawn on top after edges
   var phaseLabelsHtml = '';

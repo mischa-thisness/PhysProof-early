@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T01:08:59.009099",
+  "generated": "2026-04-16T10:35:45.238055",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10105,6 +10105,18 @@
         "C_add",
         "C_smul"
       ]
+    },
+    {
+      "description": "**Cascading from session 214's bosonSymInner.** The 3 Core fields proved",
+      "session": 215,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The fermion approach via AlternatingMap.** Using Mathlib's",
+      "session": 215,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -11933,59 +11945,59 @@
   ],
   "activity_strategies": [
     {
-      "type": "pattern",
-      "context": "axiom_refactor",
-      "description": "PATTERN: Principled Axiom Refactoring. When a sorry has survived 4+ sessions and the statement is a named classical result (Killing-Cartan classification, Lebesgue DCT, Schur test), promote theorem sorry to axiom. Effects: (1) axiom trace shows the result by name, (2) downstream assert_no_sorry guar"
-    },
-    {
-      "type": "discovery",
-      "context": "iter4-exhaustion",
-      "description": "Remaining 35 sorrys cluster into 5 infrastructure families: FockSpace/SymPow (9), SpectralThm (7), FiniteDimSpectral/Sylvester (4), PVM (5), standalone (10). All syntactic closure patterns (parameter-unused, trivial-witness, conditional-form) are exhausted. Future closures require semantic infrastru"
-    },
-    {
-      "type": "pattern",
-      "context": "axiom-promotion",
-      "description": "New pattern from session 210: theorem+sorry \u2192 axiom for deep mathematical results (Killing-Cartan classification, Lebesgue DCT). Removes sorryAx from dependency closure, enables assert_no_sorry on ALL downstream theorems. Key insight: principled axioms are MORE honest than sorry because they declare"
-    },
-    {
-      "type": "strategy",
-      "context": "empirical_alignment",
-      "description": "5 parallel agents deployed: axiom-dependency-matrix, conditional-form-detector, experiment-benchmark, axiom-stratification, Lean-audit-fixes. Connecting the disconnected wires from session 212."
-    },
-    {
-      "type": "discovery",
-      "context": "axiom_stratification",
-      "description": "Axiom stratification complete: 36 axioms classified into 4 epistemic levels. 23 physics standard (well-referenced), 6 Mathlib debt, 5 extended, 2 placeholders. 95/174 nodes at full trust (level 0-1). Average trust: 3.08. Zero kernel axioms in PhysProof source -- they all live in Lean core."
-    },
-    {
-      "type": "discovery",
-      "context": "axiom_matrix",
-      "description": "Axiom-experiment dependency matrix: 19/36 axioms (53%) have experimental coverage. 7 foundational axioms impact all 72 experiments. 16 axioms uncovered (G2/E8 type axioms, metatheory, PVM integration). Highest-dependency experiments: CKM matrix at 14 axioms each. Now we can answer: if axiom X is wro"
-    },
-    {
-      "type": "strategy",
-      "context": "session_214",
-      "description": "target selection: 3 near-complete spectral cluster sketches are the clear priority. ib_resolvent_left_inverse at 99% (70/71 steps), tendsto_product_tfc at 98% (41/42 steps), bounded_integrals_agree_of_represents at 75% (3/4 steps). FockSpace cluster all Mathlib-blocked (no InnerProductSpace on Symme"
-    },
-    {
-      "type": "strategy",
-      "context": "ib_resolvent_left_inverse",
-      "description": "selected as #1 target: 99% sketch complete (70/71 steps), highest near-completion. The spectral theorem resolvent identity is a core result in functional analysis \u2014 proving it closes the left inverse gap in the spectral PVM integration chain."
-    },
-    {
-      "type": "strategy",
-      "context": "session_214",
-      "description": "user directive: extended 8h session, brute-force Mathlib blockers. Pivoting from sketch completion to INFRASTRUCTURE BUILD. Assessing FockSpace cluster (8 sorrys, InnerProductSpace on SymmetricPower), spectral cluster restructure, Lie group classification."
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSymInner",
-      "description": "attack plan: use conjugation trick to bypass PiTensorProduct.liftAddHom. conj(gramPerm f g) = gramPerm g f is MULTILINEAR in f (standard PiTensorProduct.lift works). Strategy: (1) prove gramPerm additive/conjugate-scalar in first arg, (2) build conjGramMultilinear, (3) lift through PiTensor then Sym"
-    },
-    {
       "type": "discovery",
       "context": "bosonSymInner",
       "description": "[auto] Key lemma -- referenced by 5 other sorrys in strategies or blockers"
+    },
+    {
+      "type": "strategy",
+      "context": "bosonSectorCore",
+      "description": "3 targets this iteration: (1) add_left \u2014 trivial via AddMonoidHom.map_add, (2) smul_left \u2014 conjugate-scalar of liftAddHom via PiTensorProduct induction, (3) conj_inner_symm \u2014 double quotient induction + bosonGramPerm_conj. Expected: 3 sorrys closed, ~100 lines total."
+    },
+    {
+      "type": "strategy",
+      "context": "session_215",
+      "description": "after 4 FockSpace sorrys, pivoting to parallel attack: (1) fermionSectorCore \u2014 can we apply the same conjugation trick for det instead of perm? (2) scan single-sorry files for quick closures. 202m budget remaining."
+    },
+    {
+      "type": "discovery",
+      "context": "bosonSectorCore",
+      "description": "[auto] Key lemma -- referenced by 5 other sorrys in strategies or blockers"
+    },
+    {
+      "type": "strategy",
+      "context": "tendsto_product_tfc",
+      "description": "investigating: 98% sketch complete (41/42 steps). If the one missing step is closable, this unblocks 4 downstream spectral theorems."
+    },
+    {
+      "type": "strategy",
+      "context": "stabilizer_le_inclSM_range",
+      "description": "this is described as '~150 lines of matrix entry manipulation' \u2014 mechanical but long. Perfect for a brute-force agent. The physics: show that the stabilizer of the GUT Higgs VEV in SU(5) equals the Standard Model gauge group SU(3)\u00d7SU(2)\u00d7U(1)."
+    },
+    {
+      "type": "strategy",
+      "context": "bosonSectorCore",
+      "description": "analyzing re_inner_nonneg: need 0 \u2264 re(\u27e8x,x\u27e9) for the permanent inner product. On generators: re(perm(Gram(f,f))) \u2265 0. The permanent of a PSD Hermitian matrix is real and nonneg. For general x \u2208 Sym: need the construction to preserve non-negativity through the quotient."
+    },
+    {
+      "type": "discovery",
+      "context": "spectralPVM",
+      "description": "Mathlib CFC provides a COMPLETE composable API for building PVM: cfcHom gives star-algebra homomorphism from C(spectrum) to operators, Riesz-Markov converts linear functionals to measures, cfc_integral shows CFC commutes with integration. No pre-built PVM exists, but the assembly is ~200 lines, not "
+    },
+    {
+      "type": "discovery",
+      "context": "bosonSectorCore",
+      "description": "KEY INSIGHT: re_inner_nonneg provable via Schur product theorem! The permanent Gram matrix G_{ij} = gramPerm(f_i, f_j) = sum_sigma prod_k <(f_i)_k, (f_j)_{sigma(k)}>. Each sigma gives a Hadamard product of Gram matrices (PSD). Sum of PSD = PSD. Schur product theorem NOT in Mathlib but provable in ~3"
+    },
+    {
+      "type": "pattern",
+      "context": "bosonSymInner",
+      "description": "NEW PATTERN: conjugation trick for sesquilinear forms on quotient spaces. When PiTensorProduct.lift only handles multilinear maps but you need conjugate-linear: (1) conjugate the bilinear form, (2) the conjugated version IS multilinear, (3) lift through universal property, (4) conjugate back. Works "
+    },
+    {
+      "type": "pattern",
+      "context": "bosonSectorCore",
+      "description": "NEW PATTERN: Schur product theorem for permanent non-negativity. For pure-tensor inner products: permanent(Gram(f)) = \u03a3_\u03c3 \u220f_k \u27e8f_k, f_{\u03c3(k)}\u27e9. Each \u03c3-term is a Hadamard product of 1-particle Gram matrices (PSD). By Schur: Hadamard of PSD = PSD. Sum of PSD = PSD. Therefore permanent inner product is "
     }
   ],
   "effectiveness": [
@@ -15481,7 +15493,7 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1386,
+    "journal_insights": 1388,
     "successful_attempts": 257,
     "failed_attempts": 3,
     "activity_events": 11,
