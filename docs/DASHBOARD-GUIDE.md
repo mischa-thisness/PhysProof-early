@@ -71,27 +71,49 @@ A 30-second `setInterval` re-computes all `.event-time` elements via `relTime()`
 
 Clicking a graph node opens a detail panel with these sections (all have hover hints):
 
-| Section | What it shows |
-|---------|--------------|
-| **Meta line** | Status, difficulty, kind badge (theorem/def/instance), estimated lines, file link |
-| **Warning badges** | Statement broken, axiom candidate, tags (statement-bug, mathlib-blocker) |
-| **Missing typeclasses** | Concrete Mathlib blockers when present |
-| **Kolmogorov density** | Information-theoretic complexity (bytes/decl after gzip) |
-| **Integrity** | Proof integrity %, axiom health %, tainted warnings |
-| **Health grade** | A-F with upstream contagion trace (BFS up dependency chain) |
-| **Audit findings** | 22-dimension integrity issues for this file |
-| **Dependencies** | Blocked-by / unblocks with click-to-navigate |
-| **Open sorrys** | Per-sorry kind badge, reference citation, missing typeclasses, goal state |
-| **Proof replay** | Tactic traces for proved sorrys (step-by-step) |
-| **Attempt history** | Strategy + result per session, deduped |
-| **Critical path** | Longest chain to millennium prize targets |
-| **Dead ends** | Failed proof strategies to avoid |
-| **Difficulty calibration** | Estimated vs actual difficulty |
-| **Mathlib imports** | Imported Mathlib modules with doc links |
-| **References** | Deduplicated across 4 sources, with DOI/arXiv/citation count/PDF badges |
-| **Experimental evidence** | PDG/CODATA/LHC measurements with PASS/FAIL checking |
-| **Hawking radiation** | Cross-file sorry impact (sorrys here blocking other files) |
-| **Confinement index** | Mutually-dependent open sorrys |
+**Header row** (always visible):
+
+| Badge | What it shows |
+|-------|--------------|
+| **Status icon** | Open/done/stuck/planned with color |
+| **Label** | Clickable link to Lean source paper view |
+| **Phase** | Phase number badge |
+| **Health grade** | A-F badge (promoted from below; score/100, proof integrity + axiom health) |
+| **Triage verdict** | LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE — worst verdict across sorrys in file |
+| **Trust level** | Axiom stratification: Kernel/Mathlib/Debt/Physics/Placeholder/Open Sorry (level 2+ shown) |
+
+**Detail sections** (shown below header when data is available):
+
+| Section | What it shows | Data source |
+|---------|--------------|-------------|
+| **Meta line** | Status, difficulty, kind badge (theorem/def/instance), estimated lines, file link | `.sorry-db` |
+| **Warning badges** | Statement broken, axiom candidate, tags (statement-bug, mathlib-blocker) | `.sorry-db` |
+| **Conditional form** | Tautological/conditional-form theorems inflating done count with per-theorem reasons | `.conditional-form-report.json` |
+| **Priority score card** | Composite score/100 with stacked component bar (base, frontier, cascade, sketch, triage, poison). Frontier star badge. "Unblocks N downstream" cascade count | `.priority-ranking.json` |
+| **Missing typeclasses** | Concrete Mathlib blockers when present | `.sorry-db` |
+| **Kolmogorov density** | Information-theoretic complexity (bytes/decl after gzip) | `universeMetrics` |
+| **Physics signature** | Collapsed `R=3 . B=1.2K . T=0.4 . e=2.1x . H=4.8` row — click to expand full Darwinian/Bekenstein/Temperature/Centrality/Entropy detail | `universeMetrics` |
+| **Integrity** | Proof integrity %, axiom health %, tainted warnings | `.audit-db` |
+| **Upstream contagion** | Sorry'd definitions in the dependency chain that poison this node (BFS trace) | `paradigmData` |
+| **Audit findings** | 22-dimension integrity issues for this file | `.audit-db` |
+| **Dependencies** | Blocked-by / unblocks with click-to-navigate | `.sorry-db` nodes |
+| **Open sorrys** | Per-sorry: kind badge, **triage verdict badge**, **attempt count**, **sketch % badge**, sketch progress bar (X/Y steps, N gaps), attempt timeline (S179 X -> S180 X -> S194 V), reference citation, missing typeclasses, goal state | `.sorry-db` + `.triage-report.json` + `.sketch-db.json` + `.priority-ranking.json` |
+| **Proof replay** | Tactic traces for proved sorrys (step-by-step) | `.sorry-db` |
+| **Experimental evidence** | PDG/CODATA/LHC measurements with PASS/FAIL checking | `PHYS_DATASETS` |
+| **Critical path** | Longest chain to millennium targets — **with sorry count per hop and checkmarks for proved nodes** | `.sorry-db` nodes |
+| **Strategy Journal** | Full proof strategy narrative per sorry: investment summary (N sessions, M attempts, X proved, Y failed), attempt timeline with session/strategy/outcome, color-coded by status | `.sorry-db` attempt_history |
+| **Strategy Recommendations** | RECOMMENDED (green, win rate %) and AVOID (red, win rate %) strategies for this module, plus curated patterns from CLAUDE.md | `.strategy-index.json` |
+| **Difficulty calibration** | Estimated vs actual difficulty with **accuracy % badge** in header | `.sorry-db` |
+| **Mathlib imports** | Imported Mathlib modules with doc links | Lean source |
+| **References** | Deduplicated across 4 sources, with DOI/arXiv/citation count/PDF badges | `.references-db` + Lean source |
+| **Hawking radiation** | Cross-file sorry impact (sorrys here blocking other files) | `.sorry-db` |
+| **Confinement index** | Mutually-dependent open sorrys | `.sorry-db` |
+
+**Graph node overlays:**
+
+| Feature | Description |
+|---------|-------------|
+| **Session sparkline** | Tiny polyline in bottom-right of each node showing proof activity over recent sessions. Hot (amber) = active, cold (cyan/gray) = dormant | `universeMetrics.temperature` |
 
 Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and sorry-db `reference` fields by author surname matching. Enriched references show clickable DOI/arXiv badges.
 
@@ -105,6 +127,14 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
   - `.sorry-db` (sorry registry), `.audit-db` (integrity), `.contagion-db` (poison graph)
   - `.references-db` (ephemeral — parsed from Lean source, includes narratives)
   - `.paradigm-data.json` (trust/validation/coverage metrics)
+  - **Intelligence data** (7 analysis stores, ~150KB, served via `/api/intelligence`):
+    - `.priority-ranking.json` — composite target scores with component breakdown
+    - `.triage-report.json` — 6-dimension sorry triage (vacuity, circularity, contagion, fatigue, false patterns, types)
+    - `.sketch-db.json` — proof sketch progress (proved steps, gap steps, completion %)
+    - `.strategy-index.json` — per-module win rates with RECOMMENDED/AVOID verdicts (trimmed: effectiveness + by_module only, no raw journal text)
+    - `.axiom-stratification.json` — per-node trust level (0-6) and axioms in closure
+    - `.conditional-form-report.json` — tautological/conditional-form theorems inflating done count
+    - `.retrospective.json` — target prediction accuracy and difficulty calibration accuracy
   - CLAUDE.md, README.md, reference docs, Lean source files, papers, Mathlib imports
   - Session journals (`JOURNAL/session-*.md`)
   - `emit.sh` pushes live events to `/api/event`.

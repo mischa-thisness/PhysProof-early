@@ -209,9 +209,22 @@ Automated quality monitoring runs at session boundaries. Summaries appear in the
 - **Cascade ripple** — green glow + amber echo animation on graph when proved events arrive
 - **SVG gallery** — scrollable session art thumbnails on `/live`, click to jump to journal
 
+**Node inspect panel intelligence** (per-node decision support from 7 data stores, served via `/api/intelligence`):
+- **Header badges** — health grade (A-F), triage verdict (LIKELY_FALSE/POISONED/SUSPICIOUS/LIKELY_TRUE), axiom trust level (Kernel through Open Sorry)
+- **Priority score card** — composite score/100 with stacked component bar (base, frontier, cascade, sketch, triage, poison). "Unblocks N" cascade impact
+- **Conditional form warning** — flags tautological/conditional-form theorems inflating done count
+- **Enriched sorrys** — each sorry shows triage badge, attempt count, sketch progress bar (X/Y steps), compact attempt timeline (S179 X -> S194 V)
+- **Strategy Journal** — replaces dead ends: investment summary + full attempt history per sorry with session/strategy/outcome
+- **Strategy Recommendations** — RECOMMENDED/AVOID strategies with win rates for this module, plus curated patterns
+- **Calibration accuracy** — X% accurate badge on difficulty calibration section
+- **Critical path progress** — sorry counts + checkmarks per hop along the critical path
+- **Physics signature** — collapsed compact row (R=3 . B=1.2K . T=0.4), expandable to full metrics
+- **Session sparkline** — tiny polyline on each graph node showing proof activity over recent sessions
+
 **Lifecycle integration:**
 - `make session`: Step 0 runs freshness watchdog with auto-repair; steps 5g-5j run empirical alignment tools in parallel (stratification, conditional-form, axiom matrix, benchmark); briefing includes intelligence + empirical alignment summaries
 - `make end`: Phase A learning loop includes auto-calibration + auto-emit thinking + analytics + empirical alignment regeneration (stratification, conditional-form, axiom matrix, benchmark); Phase B scores journal quality + records emission compliance; Phase E runs retrospective
+- `push-dashboard.sh`: Bundles all 7 intelligence JSON files into the sync payload (~150KB). Served from Cloudflare KV via `/api/intelligence`, lazy-fetched by the dashboard on first graph render
 - `make loop-start`/`loop-end`: inherits all above via start-session.sh and end-session.sh
 
 ## Autonomous Proof Loop

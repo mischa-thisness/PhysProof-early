@@ -4351,7 +4351,8 @@ function _intelConditional(sorryName) {
 function _intelStrategiesForModule(filePath) {
   if (!intelData || !intelData.strategies || !intelData.strategies.by_module) return null;
   if (!filePath) return null;
-  var modPath = filePath.replace(/\.lean$/, '').replace(/^PhysProof\//, '');
+  var modPath = filePath.replace(/\.lean$/, '');
+  if (modPath.indexOf('PhysProof/') === 0) modPath = modPath.substring(10);
   var parts = modPath.split('/');
   for (var i = parts.length; i >= 2; i--) {
     var key = parts.slice(0, i).join('/');
@@ -4362,7 +4363,8 @@ function _intelStrategiesForModule(filePath) {
 function _intelEffectivenessForModule(filePath) {
   if (!intelData || !intelData.strategies || !intelData.strategies.effectiveness) return [];
   if (!filePath) return [];
-  var modPath = filePath.replace(/\.lean$/, '').replace(/^PhysProof\//, '');
+  var modPath = filePath.replace(/\.lean$/, '');
+  if (modPath.indexOf('PhysProof/') === 0) modPath = modPath.substring(10);
   var parts = modPath.split('/');
   var moduleKeys = [];
   for (var i = parts.length; i >= 1; i--) moduleKeys.push(parts.slice(0, i).join('/'));
