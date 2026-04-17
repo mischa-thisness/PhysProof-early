@@ -1,5 +1,5 @@
 {
-  "updated": "2026-04-16T22:38:10.617505",
+  "updated": "2026-04-16T22:42:20.220147",
   "trends": {
     "sessions_analyzed": 11,
     "total_proved": 27,
@@ -28,15 +28,16 @@
       0.187,
       0.177,
       0.165,
-      0.169
+      0.148
     ],
     "stuck_to_proved_rate": 0.0,
     "anomalies": [
-      "Session 4: 0 proofs despite 21 manual events"
+      "Session 4: 0 proofs despite 21 manual events",
+      "Session 11: 0 proofs despite 7 manual events"
     ],
     "top_modules": {},
     "latest_proved_avg": 2.5,
-    "latest_signal_avg": 0.169
+    "latest_signal_avg": 0.148
   },
   "session_stats": [
     {
@@ -161,13 +162,13 @@
     },
     {
       "session_id": 11,
-      "total_events": 13,
-      "manual_events": 5,
-      "auto_events": 7,
+      "total_events": 41,
+      "manual_events": 7,
+      "auto_events": 31,
       "proved": 0,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.385,
+      "signal_ratio": 0.171,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }
