@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T20:58:27.783988",
+  "generated": "2026-04-16T21:45:26.778239",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12205,6 +12205,26 @@
       "type": "discovery",
       "context": "session_221",
       "description": "Mathlib binary TensorProduct IPS EXISTS (Analysis/InnerProductSpace/TensorProduct.lean). Iterated version h \u2297 (h \u2297 ... \u2297 h) would work by induction, but bridges to PiTensorProduct / SymmetricPower aren't there yet"
+    },
+    {
+      "type": "pattern",
+      "context": "IteratedTensor",
+      "description": "PATTERN: bundled-Sigma trick for typeclass-recursive types. When def T(n+1) = F(T(n)) needs typeclass on T(n), bundle (carrier, instances) as a struct, recurse on the bundle, extract type+instances from bundle. Solves classical Lean limitation"
+    },
+    {
+      "type": "discovery",
+      "context": "session_222",
+      "description": "session 222 produced concrete contribution: 165-line IteratedTensor.lean with NACG+IPS instances, elemTensor map, and inner_elemTensor_elemTensor identity. Build clean, full project compiles. Foundation for ~100-200 line completion of bosonSym_re_inner_nonneg in next session"
+    },
+    {
+      "type": "discovery",
+      "context": "session_222",
+      "description": "session 222 inventory: IterTensor.lean now contains 6 declarations (IterTensor type, elemTensor, symTensor, inner_elemTensor identity, inner_symTensor central identity, bosonGramPerm_quadForm meta-Gram PSD). 0 sorrys. Full project build clean (8485 jobs)"
+    },
+    {
+      "type": "discovery",
+      "context": "session_222",
+      "description": "iterating: 6 theorems + 4 definitions + 2 sanity-checks now in IteratedTensor.lean. Total ~470 lines, all sorry-free. Bridges to BOTH boson (symTensor / permanent) and fermion (antiTensor / determinant). Project still builds clean"
     }
   ],
   "effectiveness": [
@@ -15703,7 +15723,7 @@
     "journal_insights": 1402,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 32,
+    "activity_events": 36,
     "effectiveness_scored": 232
   },
   "by_module": {

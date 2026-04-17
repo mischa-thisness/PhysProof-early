@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T20:58:29-06:00 -->
+<!-- Last updated: 2026-04-16T21:45:28-06:00 -->
 
 ## Current Project State
 
@@ -332,15 +332,17 @@ Build completed successfully.
 - `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       221 sessions
+       222 sessions
 
 ### Next Priority
-1. **Stop running survey iterations** — use the existing priority
-   ranking and accept that the next breakthrough requires either
-   (a) an actual Mathlib upstream contribution, (b) a multi-session
-   architectural commitment to building one of the missing bridges
-   (e.g., iterated tensor IPS), or (c) more axiomatization of
-   well-scoped Mathlib gaps following the session 219 pattern.
+1. **Symmetrization map `S : (Fin n → h) → IterTensor 𝕜 h n`**:
+   ✅ **Done this session** as `symTensor`.
 
-2. **Most tractable architectural target:** Build the iterated
-   tensor product `h^{⊗n}` as `Nat.rec` over 
+2. **Symmetrized inner product identity**:
+   `⟨S(f), S(g)⟩ = ∑_{σ,τ} ∏_i ⟨f_{σ(i)}, g_{τ(i)}⟩ = (n!) · bosonGramPerm h f g`
+   Estimated 30-60 lines.
+
+3. **Meta-Gram PSD lemma**: For collection `(f_i : Fin d → (Fin n → h))`,
+   the matrix `M_{ij} := bosonGramPerm h (f_i) (f_j)` is PSD because
+   it equals `(1/n!) · Gram (S ∘ f)` in the inner product space
+   `IterTensor 𝕜 h n`. Estimated 

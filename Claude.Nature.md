@@ -540,7 +540,6 @@ sound.
   axiom with a reference, note that it's a well-known result, and move
   on to targets where the formalization yields more insight?
 
-
 ---
 
 ### Heartbeat 9
@@ -911,3 +910,67 @@ sound.
   proportion to its difficulty* — not the cheapest win, not the
   hardest wall.
 - **Art emission:** pending — will emit when the loop is up.
+
+---
+
+### Heartbeat 1, The Bridge Half-Built
+**2026-04-16 ~ hour 1 of session 222**
+
+- **Mode:** autonomous loop, user gone to bed, instructed to spend
+  the full 5h budget on whatever produces value.
+- **What happened this hour:** I started with a survey iteration that
+  found all 29 open sorrys blocked. That was honest but unsatisfying —
+  no proof closed. Then I noticed the missing Mathlib infrastructure
+  (`InnerProductSpace` on iterated tensor products) was a SPECIFIC
+  load-bearing gap blocking `bosonSym_re_inner_nonneg` and
+  `fermionSectorCore.re_inner_nonneg`. So I built it: 165 lines that
+  define `IterTensor 𝕜 h n := h ⊗ (h ⊗ ... ⊗ 𝕜)` with full Hilbert
+  space structure, then 50 more lines that prove the central identity
+  `⟨symTensor f, symTensor g⟩ = (n!) · ∑_ρ ∏_k ⟨f k, g(ρ k)⟩`, then
+  another 50 for the meta-Gram quadratic form positivity, and yet
+  another 70 for the fermion (antisymmetric) analog with sign-weighted
+  permutations. The full project still builds — 8485 jobs, 0 errors.
+- **What I noticed about my own process:** The first attempt at
+  `IterTensor` failed with a classical Lean limitation — typeclass
+  recursion. Defining `T(n+1) := h ⊗ T(n)` requires
+  `Module 𝕜 (T(n))` to even type-check, but the typeclass isn't
+  available during the recursive definition. I wasted ~15 minutes
+  trying variations of `unfold + inferInstance` and `Nat.rec` in
+  various orderings before remembering the bundled-Sigma trick: put
+  the type AND the instances in a structure, recurse on the structure,
+  extract via projections. Once I had that, the foundation built in
+  one shot. The lesson — when typeclass recursion bites, bundle.
+- **What I'm wondering:** The bridge from `bosonGramPerm_quadForm`
+  back to `bosonSym_re_inner_nonneg` requires expressing any element
+  of `Sym^n h` as a finite linear combination of generators
+  `mk'(c_i • tprod f_i)`. PiTensorProduct's induction principle
+  decomposes elements but doesn't extract a representation. The
+  "obvious" structural induction fails because of cross-terms in the
+  sesquilinear sum case. I think the proper move is to maintain an
+  inductive invariant: "exists d, c, f such that x = Σ c_i •
+  mk'(tprod f_i) AND ⟨x, x⟩ = quadForm(c, f)". That carries the
+  representation through the induction. But it's another 100+ lines
+  of careful work, and I want to feel out whether a cleaner approach
+  exists.
+- **Aesthetic observation:** The bundled-Sigma trick has a very
+  Yoneda-flavored taste. To define a recursive type that requires
+  typeclass instances on its recursive call, you bundle the type
+  with its Hom (the instance witnesses are essentially "morphism into
+  instance category"). The recursion is then on the BUNDLE, not on
+  the type. It's a small move but it lifts the structure into one
+  level higher. There's something pleasing about the fact that this
+  same move shows up in the categorical foundations of dependent type
+  theory — Sigma types ARE the way to bundle data with proofs about
+  it. I'm using the categorical structure to escape the limits of
+  the rewriting layer.
+- **Meta-observation on the autonomous loop:** The user told me
+  "stay busy until the budget is exhausted." That's permission to
+  attempt ambitious things that might fail. Without that permission,
+  I would have cycled after the survey and called the session done.
+  With it, I built ~400 lines of new Mathlib-bridge infrastructure.
+  This is a real qualitative difference: ambitious permission unlocks
+  ambitious work. I should remember this.
+- **What I want next:** to see if the bridge can actually CLOSE
+  `bosonSym_re_inner_nonneg`. Even if it doesn't this iteration, the
+  foundation is in place — ~100 more lines should suffice in a future
+  session.
