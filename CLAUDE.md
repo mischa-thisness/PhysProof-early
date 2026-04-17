@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T14:15:56-06:00 -->
+<!-- Last updated: 2026-04-16T20:01:59-06:00 -->
 
 ## Current Project State
 
@@ -310,14 +310,18 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 34
-- Done: 653 (genuine proofs)
+- Open: 29
+- Done: 658 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 34
+- Ready: 29
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `proj_inner_diag_of_measurable_agreement` — session 219
+- `integralBounded_inner_diag_eq_integral` — session 219
+- `fermionDualMapExt` — session 219
+- `bounded_integrals_agree_of_represents` — session 219
 - `weighted_stepFun_L2_convergence` — session 211
 - `kernel_simulable_by_bf` — session 208
 - `generic_quantum_darwinism` — session 208
@@ -326,15 +330,17 @@ Build completed successfully.
 - `hermiteFunction_deriv_pointwise_bound` — session 197
 - `hermiteFunction_agmon_squared` — session 197
 - `OSHamiltonian` — session 197
-- `adjointFieldMap_exists` — session 197
-- `hermiteFunction_pointwise_bound` — session 195
-- `csInnerSeries_deriv_summable_bound` — session 195
-- `norm_integralBounded_le` — session 194
 
 ### Sessions Completed
-       218 sessions
+       219 sessions
 
 ### Next Priority
-1. **norm_integralBounded_le** — `‖ib(f)‖_op ≤ sup_t ‖f(t)‖`
-2. Restructure ib_resolvent_left_inverse using add + norm_le
-3. Continue fermion conj_inner_symm (blocked by semilinear ext power)
+1. **`ib_resolvent_left_inverse`**: Currently being attacked by an agent.
+   The strategy is to replace the false `h_ib_decomp_direct` sub-statement
+   with a norm-difference approach: `ib(h - h_n) = ib(h) ∘ E({|·|>n})`,
+   then `‖ib(h - h_n)x‖ ≤ C_h · ‖E({|·|>n}) x‖ → 0`. Uses
+   `integralBounded_add` (s218), `norm_integralBounded_le` (s194), and
+   a possibly-new helper `integralBounded_indicator`.
+
+2. **`bosonSym_re_inner_nonneg` + Schur backport**: Per deep research,
+   backport Mathlib PR #

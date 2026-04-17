@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T14:15:55.118959",
+  "generated": "2026-04-16T20:01:56.815265",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10167,6 +10167,32 @@
       "session": 218,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "`proj_inner_diag` (Borel regularity axiom) \u2192 enables `bounded_integrals_agree`",
+      "session": 219,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "proj_inner_diag",
+        "bounded_integrals_agree"
+      ]
+    },
+    {
+      "description": "`fermionDualMapExt` (semilinear lift axiom) \u2192 enables `conj_inner_symm`",
+      "session": 219,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "fermionDualMapExt",
+        "conj_inner_symm"
+      ]
+    },
+    {
+      "description": "`scalarMeasure_agree_Ico` (Stieltjes inversion axiom) \u2192 enables",
+      "session": 219,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "scalarMeasure_agree_Ico"
+      ]
     }
   ],
   "successful_strategies": [
@@ -11996,46 +12022,6 @@
   "activity_strategies": [
     {
       "type": "discovery",
-      "context": "bosonSymInner",
-      "description": "[auto] Key lemma -- referenced by 5 other sorrys in strategies or blockers"
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSectorCore",
-      "description": "3 targets this iteration: (1) add_left \u2014 trivial via AddMonoidHom.map_add, (2) smul_left \u2014 conjugate-scalar of liftAddHom via PiTensorProduct induction, (3) conj_inner_symm \u2014 double quotient induction + bosonGramPerm_conj. Expected: 3 sorrys closed, ~100 lines total."
-    },
-    {
-      "type": "strategy",
-      "context": "session_215",
-      "description": "after 4 FockSpace sorrys, pivoting to parallel attack: (1) fermionSectorCore \u2014 can we apply the same conjugation trick for det instead of perm? (2) scan single-sorry files for quick closures. 202m budget remaining."
-    },
-    {
-      "type": "discovery",
-      "context": "bosonSectorCore",
-      "description": "[auto] Key lemma -- referenced by 5 other sorrys in strategies or blockers"
-    },
-    {
-      "type": "strategy",
-      "context": "tendsto_product_tfc",
-      "description": "investigating: 98% sketch complete (41/42 steps). If the one missing step is closable, this unblocks 4 downstream spectral theorems."
-    },
-    {
-      "type": "strategy",
-      "context": "stabilizer_le_inclSM_range",
-      "description": "this is described as '~150 lines of matrix entry manipulation' \u2014 mechanical but long. Perfect for a brute-force agent. The physics: show that the stabilizer of the GUT Higgs VEV in SU(5) equals the Standard Model gauge group SU(3)\u00d7SU(2)\u00d7U(1)."
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSectorCore",
-      "description": "analyzing re_inner_nonneg: need 0 \u2264 re(\u27e8x,x\u27e9) for the permanent inner product. On generators: re(perm(Gram(f,f))) \u2265 0. The permanent of a PSD Hermitian matrix is real and nonneg. For general x \u2208 Sym: need the construction to preserve non-negativity through the quotient."
-    },
-    {
-      "type": "discovery",
-      "context": "spectralPVM",
-      "description": "Mathlib CFC provides a COMPLETE composable API for building PVM: cfcHom gives star-algebra homomorphism from C(spectrum) to operators, Riesz-Markov converts linear functionals to measures, cfc_integral shows CFC commutes with integration. No pre-built PVM exists, but the assembly is ~200 lines, not "
-    },
-    {
-      "type": "discovery",
       "context": "bosonSectorCore",
       "description": "KEY INSIGHT: re_inner_nonneg provable via Schur product theorem! The permanent Gram matrix G_{ij} = gramPerm(f_i, f_j) = sum_sigma prod_k <(f_i)_k, (f_j)_{sigma(k)}>. Each sigma gives a Hadamard product of Gram matrices (PSD). Sum of PSD = PSD. Schur product theorem NOT in Mathlib but provable in ~3"
     },
@@ -12103,6 +12089,56 @@
       "type": "strategy",
       "context": "session_218",
       "description": "Targeting fermionSectorCore.conj_inner_symm: fermionGramDet_conj already proves conj(det(Gram(f,g))) = det(Gram(g,f)). Need to lift this through the exterior power quotient."
+    },
+    {
+      "type": "strategy",
+      "context": "proj_inner_diag_of_measurable_agreement",
+      "description": "selected: top-ranked LIKELY_TRUE target (score 53). Statement: PVM agreement on measurable sets implies agreement on ALL sets. Architectural blocker \u2014 needs Borel-regularity axiom on PVM. Investigating PVM structure now."
+    },
+    {
+      "type": "discovery",
+      "context": "proj_inner_diag_of_measurable_agreement",
+      "description": "Cascade unlock: proj_inner_diag_of_measurable_agreement proved, unblocking 5 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,riemann_hypothesis,stones_thm)"
+    },
+    {
+      "type": "strategy",
+      "context": "session_219",
+      "description": "User request: long deep online research to help solve proofs. Spawning 4 parallel research agents on highest-impact targets: integralBounded_inner_diag_eq_integral (bridge lemma, unblocks 5), bosonSectorCore re_inner_nonneg (Schur product), fermionSectorCore (AlternatingMap), ib_resolvent_left_inver"
+    },
+    {
+      "type": "discovery",
+      "context": "session_219",
+      "description": "4 research reports complete. Key findings: (1) integralBounded_inner_diag_eq_integral provable in ~170 lines via Birman-Solomjak Riemann sums, all Mathlib pieces exist; (2) Schur product theorem JUST landed in Mathlib master (PR #37297) but PhysProof v4.30 pin doesn't have it yet; (3) fermionDualMap"
+    },
+    {
+      "type": "strategy",
+      "context": "integralBounded_inner_diag_eq_integral",
+      "description": "Strategy: Birman-Solomjak limit-of-Riemann-sums. Both sides converge to a per-n Riemann sum that is termwise equal via scalarPVMMeasure_apply: \u03bc(I_k) = ENNReal.ofReal(\u2016E(I_k)x\u2016\u00b2). LHS limit via continuity of innerSL + integralBounded_tendsto_stepApprox. RHS limit via tendsto_integral_filter_of_norm_"
+    },
+    {
+      "type": "strategy",
+      "context": "session_219",
+      "description": "Spawning 2 parallel worktree agents (both proof, different files): Agent A on integralBounded_inner_diag_eq_integral (SpectralTheorem.lean), Agent B on fermion Tier 1 (FockSpace.lean). Per memory rule: worktree isolation MANDATORY, both agents use Opus."
+    },
+    {
+      "type": "discovery",
+      "context": "bounded_integrals_agree_of_represents",
+      "description": "KEY FINDING from research agent: Mathlib has ext_of_Ico_finite (BorelSpace/Order.lean:447). Two finite Borel measures on \u211d agreeing on Ico intervals are equal. Recommendation: axiomatize Phase 1 (Stieltjes inversion = 500+ lines of complex analysis not in Mathlib), prove Phase 2 in ~80 lines. This p"
+    },
+    {
+      "type": "discovery",
+      "context": "bounded_integrals_agree_of_represents",
+      "description": "Cascade unlock: bounded_integrals_agree_of_represents proved, unblocking 4 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,stones_thm)"
+    },
+    {
+      "type": "discovery",
+      "context": "session_219",
+      "description": "spectral_theorem now CLEAN at contagion level (no transitively-poisoned def dependencies). Yang-Mills mass gap, Stones theorem, It-from-Bit, lattice-to-Wightman, YM-Wightman-from-OS, spectral_gap_hierarchy all CLEAN. Only POISONED milestone: free_scalar_has_mass_gap (via freeScalarField/segalFieldFn"
+    },
+    {
+      "type": "discovery",
+      "context": "ib_resolvent_left_inverse",
+      "description": "Cascade unlock: ib_resolvent_left_inverse proved, unblocking 4 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,stones_thm)"
     }
   ],
   "effectiveness": [
@@ -15598,10 +15634,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1396,
+    "journal_insights": 1399,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 22,
+    "activity_events": 24,
     "effectiveness_scored": 232
   },
   "by_module": {

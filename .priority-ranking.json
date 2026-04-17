@@ -1,32 +1,12 @@
 {
-  "generated": "2026-04-16T14:15:55.402538",
-  "total_scored": 34,
-  "frontier_count": 7,
+  "generated": "2026-04-16T20:01:57.088901",
+  "total_scored": 29,
+  "frontier_count": 6,
   "targets": [
-    {
-      "name": "proj_inner_diag_of_measurable_agreement",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2153,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 53,
-      "components": {
-        "base": 38,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_TRUE"
-    },
     {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1073,
+      "line": 1111,
       "kind": "def",
       "difficulty": "hard",
       "score": 50,
@@ -44,49 +24,9 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "ib_resolvent_left_inverse",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1470,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 38,
-      "components": {
-        "base": 23,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 40,
-        "triage_adjustment": -25,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.99,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "integralBounded_inner_diag_eq_integral",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2111,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 35,
-      "components": {
-        "base": 35,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1305,
+      "line": 1548,
       "kind": "def",
       "difficulty": "hard",
       "score": 35,
@@ -106,7 +46,7 @@
     {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2613,
+      "line": 2887,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 28,
@@ -124,29 +64,9 @@
       "triage_verdict": "SUSPICIOUS"
     },
     {
-      "name": "fermionDualMapExt",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1283,
-      "kind": "def",
-      "difficulty": "unknown",
-      "score": 28,
-      "components": {
-        "base": 8,
-        "contagion_frontier": 17,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 3
-      },
-      "is_frontier": true,
-      "cascade_count": 1,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1160,
+      "line": 1198,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -166,7 +86,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1370,
+      "line": 1643,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -264,26 +184,6 @@
       "triage_verdict": "LIKELY_TRUE"
     },
     {
-      "name": "bounded_integrals_agree_of_represents",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1954,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 10,
-      "components": {
-        "base": 25,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 10,
-        "triage_adjustment": -25,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0.75,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
       "name": "GaugeTransformation.inv'",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 176,
@@ -346,7 +246,7 @@
     {
       "name": "bosonSym_re_inner_nonneg",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1059,
+      "line": 1097,
       "kind": "lemma",
       "difficulty": "unknown",
       "score": 8,
@@ -366,7 +266,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1796,
+      "line": 2069,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -386,7 +286,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2206,
+      "line": 2479,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -406,7 +306,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2768,
+      "line": 3041,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -626,7 +526,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2033,
+      "line": 2306,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": -17,
@@ -646,7 +546,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3121,
+      "line": 3124,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -30,

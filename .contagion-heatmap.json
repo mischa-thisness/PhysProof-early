@@ -1,16 +1,6 @@
 {
   "nodes": [
     {
-      "id": "proj_inner_diag_of_measurable_agreement",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.515,
-      "score": 53,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "heat": 0.5,
@@ -23,26 +13,6 @@
         "BosonNParticleSpace.instNormedAddCommGroup",
         "BosonNParticleSpace.instInnerProductSpace"
       ]
-    },
-    {
-      "id": "ib_resolvent_left_inverse",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.44,
-      "score": 38,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "integralBounded_inner_diag_eq_integral",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.425,
-      "score": 35,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
     },
     {
       "id": "fermionSectorCore",
@@ -67,18 +37,6 @@
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
-    },
-    {
-      "id": "fermionDualMapExt",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "heat": 0.39,
-      "score": 28,
-      "is_frontier": true,
-      "cascade": 1,
-      "poisoned_by": [],
-      "poisons": [
-        "FermionNParticleSpace"
-      ]
     },
     {
       "id": "BosonNParticleSpace.instCompleteSpace",
@@ -142,16 +100,6 @@
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
       "heat": 0.305,
       "score": 11,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "bounded_integrals_agree_of_represents",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "heat": 0.3,
-      "score": 10,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -358,5 +306,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-04-16T14:15:55.403915"
+  "generated": "2026-04-16T20:01:57.089460"
 }

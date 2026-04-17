@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-16T14:15:55.177013",
-  "total_triaged": 34,
+  "generated": "2026-04-16T20:01:56.870826",
+  "total_triaged": 29,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 1,
-    "SUSPICIOUS": 8,
-    "UNKNOWN": 21,
-    "LIKELY_TRUE": 3
+    "SUSPICIOUS": 6,
+    "UNKNOWN": 19,
+    "LIKELY_TRUE": 2
   },
   "results": [
     {
@@ -111,63 +111,9 @@
       "blocks_count": 4
     },
     {
-      "name": "ib_resolvent_left_inverse",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1470,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem may need domain condition"
-        },
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Limit statement but no explicit topology condition visible"
-        }
-      ],
-      "good_patterns": [
-        "has self-adjoint condition",
-        "has measurability condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
-    },
-    {
-      "name": "bounded_integrals_agree_of_represents",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1954,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem may need domain condition"
-        },
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem without explicit domain condition"
-        }
-      ],
-      "good_patterns": [
-        "has self-adjoint condition",
-        "has measurability condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
-    },
-    {
       "name": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2613,
+      "line": 2887,
       "status": "open",
       "difficulty": "hard",
       "attempts": 1,
@@ -188,7 +134,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2033,
+      "line": 2306,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -208,7 +154,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3121,
+      "line": 3124,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -225,20 +171,6 @@
         "has boundedness condition"
       ],
       "blocks_count": 1
-    },
-    {
-      "name": "integralBounded_inner_diag_eq_integral",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2111,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has measurability condition"
-      ],
-      "blocks_count": 5
     },
     {
       "name": "simply_connected",
@@ -293,7 +225,7 @@
     {
       "name": "bosonSym_re_inner_nonneg",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1059,
+      "line": 1097,
       "status": "open",
       "difficulty": "unknown",
       "attempts": 0,
@@ -305,7 +237,7 @@
     {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1073,
+      "line": 1111,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -317,7 +249,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1160,
+      "line": 1198,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -329,21 +261,9 @@
       "blocks_count": 2
     },
     {
-      "name": "fermionDualMapExt",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1283,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1305,
+      "line": 1548,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -355,7 +275,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1370,
+      "line": 1643,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -369,7 +289,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1796,
+      "line": 2069,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -383,7 +303,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2206,
+      "line": 2479,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -395,7 +315,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2768,
+      "line": 3041,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -489,21 +409,6 @@
       "findings": [],
       "good_patterns": [],
       "blocks_count": 1
-    },
-    {
-      "name": "proj_inner_diag_of_measurable_agreement",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2153,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "LIKELY_TRUE",
-      "findings": [],
-      "good_patterns": [
-        "has measurability condition",
-        "has boundedness condition"
-      ],
-      "blocks_count": 5
     },
     {
       "name": "cameron_martin_withDensity",
