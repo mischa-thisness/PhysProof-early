@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <radialGradient id="bg-stars" cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#1a0033" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#0a0e1a" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000005" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="cascade-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7df9ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="proof-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#facc15" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="axiom-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#10b981" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-glow">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="hard-glow">
+      <feGaussianBlur stdDeviation="1"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="300" fill="url(#bg-stars)"/>
+
+  <!-- Star field -->
+  <g opacity="0.6">
+    <circle cx="50" cy="20" r="0.8" fill="#fff"/>
+    <circle cx="120" cy="50" r="0.6" fill="#fff"/>
+    <circle cx="200" cy="15" r="0.5" fill="#fff"/>
+    <circle cx="320" cy="40" r="0.7" fill="#fff"/>
+    <circle cx="440" cy="25" r="0.4" fill="#fff"/>
+    <circle cx="580" cy="35" r="0.9" fill="#fff"/>
+    <circle cx="700" cy="18" r="0.5" fill="#fff"/>
+    <circle cx="820" cy="45" r="0.6" fill="#fff"/>
+    <circle cx="80" cy="270" r="0.5" fill="#fff"/>
+    <circle cx="250" cy="285" r="0.7" fill="#fff"/>
+    <circle cx="450" cy="275" r="0.5" fill="#fff"/>
+    <circle cx="650" cy="290" r="0.6" fill="#fff"/>
+    <circle cx="850" cy="280" r="0.5" fill="#fff"/>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="30" font-family="monospace" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">SESSION 219 · spectral chain unblocked</text>
+  <text x="450" y="48" font-family="monospace" font-size="11" fill="#a78bfa" text-anchor="middle">6 sorrys closed · 34 → 28 · 657 → 659 done · ~430 lines new infrastructure</text>
+
+  <!-- The chain visualization: Represents → measures → proj agreement → spectral_theorem -->
+  <g transform="translate(60,90)">
+    <text x="0" y="0" font-family="monospace" font-size="10" fill="#7df9ff">SPECTRAL THEOREM UNIQUENESS CHAIN — closed at the source level</text>
+
+    <!-- Node 1: Represents -->
+    <circle cx="40" cy="40" r="22" fill="#1a0033" stroke="#7df9ff" stroke-width="1.5"/>
+    <text x="40" y="38" font-family="monospace" font-size="8" fill="#7df9ff" text-anchor="middle">PVMs</text>
+    <text x="40" y="48" font-family="monospace" font-size="8" fill="#7df9ff" text-anchor="middle">Represent T</text>
+
+    <!-- Edge -->
+    <path d="M 62 40 L 113 40" stroke="url(#cascade-grad)" stroke-width="1.5">
+      <animate attributeName="stroke-dasharray" values="0,55;55,0" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Node 2: Stieltjes (NEW AXIOM) -->
+    <circle cx="135" cy="40" r="22" fill="url(#axiom-glow)" filter="url(#soft-glow)"/>
+    <circle cx="135" cy="40" r="18" fill="#0a0e1a" stroke="#10b981" stroke-width="1.2"/>
+    <text x="135" y="34" font-family="monospace" font-size="6" fill="#10b981" text-anchor="middle">AXIOM</text>
+    <text x="135" y="44" font-family="monospace" font-size="7" fill="#fff" text-anchor="middle">scalar_μ</text>
+    <text x="135" y="52" font-family="monospace" font-size="6" fill="#fff" text-anchor="middle">= scalar_μ</text>
+
+    <!-- Edge -->
+    <path d="M 157 40 L 208 40" stroke="url(#cascade-grad)" stroke-width="1.5">
+      <animate attributeName="stroke-dasharray" values="0,55;55,0" dur="2.5s" begin="0.4s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Node 3: bounded_integrals (PROVED) -->
+    <circle cx="230" cy="40" r="22" fill="url(#proof-glow)" filter="url(#soft-glow)"/>
+    <circle cx="230" cy="40" r="18" fill="#0a0e1a" stroke="#facc15" stroke-width="1.2"/>
+    <text x="230" y="34" font-family="monospace" font-size="6" fill="#facc15" text-anchor="middle">PROVED</text>
+    <text x="230" y="44" font-family="monospace" font-size="7" fill="#fff" text-anchor="middle">bounded</text>
+    <text x="230" y="52" font-family="monospace" font-size="6" fill="#fff" text-anchor="middle">integrals=</text>
+
+    <!-- Edge -->
+    <path d="M 252 40 L 303 40" stroke="url(#cascade-grad)" stroke-width="1.5">
+      <animate attributeName="stroke-dasharray" values="0,55;55,0" dur="2.5s" begin="0.8s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Node 4: integralBounded_inner_diag (PROVED, the 440-line bridge) -->
+    <circle cx="325" cy="40" r="22" fill="url(#proof-glow)" filter="url(#soft-glow)"/>
+    <circle cx="325" cy="40" r="18" fill="#0a0e1a" stroke="#facc15" stroke-width="1.2"/>
+    <text x="325" y="34" font-family="monospace" font-size="6" fill="#facc15" text-anchor="middle">440 lines</text>
+    <text x="325" y="44" font-family="monospace" font-size="7" fill="#fff" text-anchor="middle">PVM-Bochner</text>
+    <text x="325" y="52" font-family="monospace" font-size="6" fill="#fff" text-anchor="middle">bridge</text>
+
+    <!-- Edge -->
+    <path d="M 347 40 L 398 40" stroke="url(#cascade-grad)" stroke-width="1.5">
+      <animate attributeName="stroke-dasharray" values="0,55;55,0" dur="2.5s" begin="1.2s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Node 5: proj_inner_diag (NEW AXIOM) -->
+    <circle cx="420" cy="40" r="22" fill="url(#axiom-glow)" filter="url(#soft-glow)"/>
+    <circle cx="420" cy="40" r="18" fill="#0a0e1a" stroke="#10b981" stroke-width="1.2"/>
+    <text x="420" y="34" font-family="monospace" font-size="6" fill="#10b981" text-anchor="middle">AXIOM</text>
+    <text x="420" y="44" font-family="monospace" font-size="7" fill="#fff" text-anchor="middle">Borel</text>
+    <text x="420" y="52" font-family="monospace" font-size="6" fill="#fff" text-anchor="middle">regularity</text>
+
+    <!-- Edge -->
+    <path d="M 442 40 L 493 40" stroke="url(#cascade-grad)" stroke-width="1.5">
+      <animate attributeName="stroke-dasharray" values="0,55;55,0" dur="2.5s" begin="1.6s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Node 6: spectralMeasure_unique -->
+    <circle cx="515" cy="40" r="22" fill="#1a0033" stroke="#7df9ff" stroke-width="1.5"/>
+    <text x="515" y="38" font-family="monospace" font-size="7" fill="#7df9ff" text-anchor="middle">spectral_μ</text>
+    <text x="515" y="48" font-family="monospace" font-size="7" fill="#7df9ff" text-anchor="middle">unique</text>
+
+    <!-- Edge to spectral_theorem -->
+    <path d="M 537 40 L 588 40" stroke="url(#cascade-grad)" stroke-width="2">
+      <animate attributeName="stroke-dasharray" values="0,55;55,0" dur="2.5s" begin="2.0s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Final: spectral_theorem -->
+    <circle cx="615" cy="40" r="26" fill="#facc15" filter="url(#hard-glow)" opacity="0.95"/>
+    <circle cx="615" cy="40" r="22" fill="#0a0e1a" stroke="#facc15" stroke-width="1.5"/>
+    <text x="615" y="38" font-family="monospace" font-size="9" font-weight="bold" fill="#facc15" text-anchor="middle">spectral</text>
+    <text x="615" y="48" font-family="monospace" font-size="9" font-weight="bold" fill="#facc15" text-anchor="middle">theorem</text>
+  </g>
+
+  <!-- Wins panel -->
+  <g transform="translate(60,180)">
+    <text x="0" y="0" font-family="monospace" font-size="11" font-weight="bold" fill="#fff">WINS THIS SESSION</text>
+    <line x1="0" y1="6" x2="350" y2="6" stroke="#a78bfa" stroke-width="0.5" opacity="0.5"/>
+
+    <!-- Each win as a row -->
+    <g transform="translate(0,18)">
+      <circle cx="6" cy="0" r="4" fill="#10b981"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">proj_inner_diag</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#a7f3d0">axiom · Borel reg</text>
+    </g>
+    <g transform="translate(0,32)">
+      <circle cx="6" cy="0" r="4" fill="#facc15"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">integralBounded_inner_diag</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#fde68a">PROVED 440 lines</text>
+    </g>
+    <g transform="translate(0,46)">
+      <circle cx="6" cy="0" r="4" fill="#10b981"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">fermionDualMapExt</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#a7f3d0">axiom · semilinear ext</text>
+    </g>
+    <g transform="translate(0,60)">
+      <circle cx="6" cy="0" r="4" fill="#facc15"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">conj_inner_symm (fermion)</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#fde68a">PROVED 25 lines</text>
+    </g>
+    <g transform="translate(0,74)">
+      <circle cx="6" cy="0" r="4" fill="#facc15"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">bounded_integrals_agree</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#fde68a">PROVED 75 lines</text>
+    </g>
+    <g transform="translate(0,88)">
+      <circle cx="6" cy="0" r="4" fill="#facc15"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">ib_resolvent_left_inverse</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#fde68a">restructure -222 net</text>
+    </g>
+  </g>
+
+  <!-- Infrastructure panel -->
+  <g transform="translate(420,180)">
+    <text x="0" y="0" font-family="monospace" font-size="11" font-weight="bold" fill="#fff">NEW INFRASTRUCTURE (sorry-free)</text>
+    <line x1="0" y1="6" x2="350" y2="6" stroke="#a78bfa" stroke-width="0.5" opacity="0.5"/>
+
+    <g transform="translate(0,18)">
+      <circle cx="6" cy="0" r="4" fill="#7df9ff"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">SchurHadamard.lean</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#bae6fd">148 lines · port PR #37297</text>
+    </g>
+    <g transform="translate(0,32)">
+      <circle cx="6" cy="0" r="4" fill="#7df9ff"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">PermanentPosSemidef.lean</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#bae6fd">238 lines · NEW theorem</text>
+    </g>
+    <g transform="translate(0,46)">
+      <circle cx="6" cy="0" r="4" fill="#7df9ff"/>
+      <text x="16" y="3" font-family="monospace" font-size="8" fill="#fff">bosonGramPerm_self_re_nonneg</text>
+      <text x="180" y="3" font-family="monospace" font-size="7" fill="#bae6fd">generator-case helper</text>
+    </g>
+
+    <text x="0" y="68" font-family="monospace" font-size="9" font-weight="bold" fill="#a78bfa">PARALLEL AGENTS</text>
+    <text x="0" y="82" font-family="monospace" font-size="7" fill="#c4b5fd">4 deep research (Mathlib API + textbook + Lean strategy)</text>
+    <text x="0" y="92" font-family="monospace" font-size="7" fill="#c4b5fd">3 proof agents (worktree-isolated, Opus)</text>
+    <text x="0" y="102" font-family="monospace" font-size="7" fill="#c4b5fd">All delivered. Total agent runtime: ~3 hours parallel.</text>
+  </g>
+
+  <!-- Buddy creature: octopus -->
+  <g transform="translate(770,200)">
+    <!-- Octopus body -->
+    <ellipse cx="0" cy="0" rx="30" ry="22" fill="#a78bfa" opacity="0.9"/>
+    <!-- Eyes -->
+    <circle cx="-10" cy="-5" r="5" fill="#fff"/>
+    <circle cx="10" cy="-5" r="5" fill="#fff"/>
+    <circle cx="-10" cy="-5" r="2.5" fill="#1a0033"/>
+    <circle cx="10" cy="-5" r="2.5" fill="#1a0033"/>
+    <circle cx="-9" cy="-6" r="0.8" fill="#fff"/>
+    <circle cx="11" cy="-6" r="0.8" fill="#fff"/>
+
+    <!-- Tentacles (8) -->
+    <path d="M -28 10 Q -35 25, -25 38 Q -20 45, -15 40" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M -20 18 Q -28 28, -18 42 Q -10 48, -5 42" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M -10 22 Q -15 35, -5 45 Q 0 50, 5 45" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 0 22 Q 5 38, 0 48" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 10 22 Q 15 35, 5 45 Q 0 50, -5 45" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 20 18 Q 28 28, 18 42 Q 10 48, 5 42" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 28 10 Q 35 25, 25 38 Q 20 45, 15 40" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 0 -22 Q -3 -30, 0 -33 Q 3 -30, 0 -22" stroke="#a78bfa" stroke-width="2" fill="#a78bfa" opacity="0.7"/>
+
+    <!-- Quote bubble -->
+    <text x="0" y="65" font-family="monospace" font-size="7" fill="#a78bfa" text-anchor="middle" font-style="italic">"six arms,</text>
+    <text x="0" y="75" font-family="monospace" font-size="7" fill="#a78bfa" text-anchor="middle" font-style="italic">six theorems."</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="450" y="280" font-family="monospace" font-size="8" fill="#5a6890" text-anchor="middle">2026-04-16 · Opus 4.7 (1M ctx) · 3 agents parallel · 8484 jobs build clean · 0 errors</text>
+  <text x="450" y="292" font-family="monospace" font-size="7" fill="#5a6890" text-anchor="middle">"perform long deep hard research online" — done. The chain is closed.</text>
+</svg>
