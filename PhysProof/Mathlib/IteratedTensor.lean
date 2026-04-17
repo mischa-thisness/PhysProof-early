@@ -863,4 +863,51 @@ theorem antiMap_smul (𝕜 : Type u) [RCLike 𝕜]
     antiMap 𝕜 h n (c • a) = c • antiMap 𝕜 h n a :=
   map_smul _ _ _
 
+/-! ### Sesquilinear inner product on the LinearMap images -/
+
+/-- Sesquilinear expansion of `inner (symMap (a + b)) (symMap (a + b))`
+    via `map_add` on `symMap` and the inner product sesquilinearity. -/
+theorem inner_symMap_self_add (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (a b : ⨂[𝕜] (_ : Fin n), h) :
+    inner 𝕜 (symMap 𝕜 h n (a + b)) (symMap 𝕜 h n (a + b)) =
+      inner 𝕜 (symMap 𝕜 h n a) (symMap 𝕜 h n a) +
+      inner 𝕜 (symMap 𝕜 h n a) (symMap 𝕜 h n b) +
+      inner 𝕜 (symMap 𝕜 h n b) (symMap 𝕜 h n a) +
+      inner 𝕜 (symMap 𝕜 h n b) (symMap 𝕜 h n b) := by
+  rw [symMap_add, inner_add_left, inner_add_right, inner_add_right]
+  ring
+
+/-- Sesquilinear expansion of `inner (symMap (c • a)) (symMap (c • a))`. -/
+theorem inner_symMap_self_smul (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (c : 𝕜) (a : ⨂[𝕜] (_ : Fin n), h) :
+    inner 𝕜 (symMap 𝕜 h n (c • a)) (symMap 𝕜 h n (c • a)) =
+      (star c * c) * inner 𝕜 (symMap 𝕜 h n a) (symMap 𝕜 h n a) := by
+  rw [symMap_smul, inner_smul_left, inner_smul_right]
+  simp only [starRingEnd_apply]
+  ring
+
+/-- Antisymmetric analog of `inner_symMap_self_add`. -/
+theorem inner_antiMap_self_add (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (a b : ⨂[𝕜] (_ : Fin n), h) :
+    inner 𝕜 (antiMap 𝕜 h n (a + b)) (antiMap 𝕜 h n (a + b)) =
+      inner 𝕜 (antiMap 𝕜 h n a) (antiMap 𝕜 h n a) +
+      inner 𝕜 (antiMap 𝕜 h n a) (antiMap 𝕜 h n b) +
+      inner 𝕜 (antiMap 𝕜 h n b) (antiMap 𝕜 h n a) +
+      inner 𝕜 (antiMap 𝕜 h n b) (antiMap 𝕜 h n b) := by
+  rw [antiMap_add, inner_add_left, inner_add_right, inner_add_right]
+  ring
+
+/-- Antisymmetric analog of `inner_symMap_self_smul`. -/
+theorem inner_antiMap_self_smul (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (c : 𝕜) (a : ⨂[𝕜] (_ : Fin n), h) :
+    inner 𝕜 (antiMap 𝕜 h n (c • a)) (antiMap 𝕜 h n (c • a)) =
+      (star c * c) * inner 𝕜 (antiMap 𝕜 h n a) (antiMap 𝕜 h n a) := by
+  rw [antiMap_smul, inner_smul_left, inner_smul_right]
+  simp only [starRingEnd_apply]
+  ring
+
 end PhysProof

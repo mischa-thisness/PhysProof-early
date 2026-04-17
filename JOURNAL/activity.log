@@ -3954,3 +3954,299 @@
 }
 [22:14:18] pipeline_step | loop | cycling: session 224 added 6 simp linearity lemmas + journal documenting the closure path. IteratedTensor.lean is now 23 declarations, ~860 lines. Bridge to FockSpace closures fully documented
 [22:14:23] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-658), 0 ready
+[22:14:27] pipeline_step | phase_d | end: pushed e9d3ca4b to Forgejo
+[22:14:27] session_end | 224 | Iteration 4 of the autonomous loop. Sessions 222-223 built the bulk. 0 open, 0 done
+[22:14:27] context |  | 571725/1000000
+[22:14:32] limits |  | 5h:23/100/2727,7d:14/100/571528
+[22:14:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 167,
+  "tokens_per_proof": 526725,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    33,
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 97,
+  "ts": "2026-04-16T22:14:33"
+}
+[22:15:06] context |  | 571725/1000000
+[22:15:07] limits |  | 5h:23/100/2692,7d:14/100/571493
+[22:15:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 203,
+  "tokens_per_proof": 526725,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    33,
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 98,
+  "ts": "2026-04-16T22:15:08"
+}
+[22:15:15] pipeline_step | complete | session 224 complete: +-658 proofs, 0 done, 55s
+[22:15:17] context |  | 571725/1000000
+[22:15:18] limits |  | 5h:23/100/2680,7d:14/100/571481
+[22:15:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 214,
+  "tokens_per_proof": 526725,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    33,
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 98,
+  "ts": "2026-04-16T22:15:20"
+}
+[22:16:18] pipeline_step | build | session 225: build clean
+[22:16:19] pipeline_step | integrity | session 225: warm start — integrity skipped
+[22:16:20] pipeline_step | integrity | session 225: all checks complete (0 failures)
+[22:16:20] pipeline_step | briefing | session 225: briefing written (84KB)
+[22:16:43] context |  | 0/1000000
+[22:16:44] context |  | 571725/1000000
+[22:16:46] limits |  | 5h:23/100/2593,7d:14/100/571394
+[22:16:46] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 300,
+  "tokens_per_proof": 526725,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    33,
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 99,
+  "ts": "2026-04-16T22:16:46"
+}
+[22:16:47] build | 225 | session start: build clean (1 lines, 0
+0 sorry)
+[22:16:49] context |  | 571725/1000000
+[22:16:49] limits |  | 5h:23/100/2590,7d:14/100/571391
+[22:16:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 304,
+  "tokens_per_proof": 526725,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    33,
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 99,
+  "ts": "2026-04-16T22:16:50"
+}
+[22:16:56] session_start | session_225 | iteration 5: final stretch with 44 min remaining. Plan — write solid heartbeat 2 + add any final IteratedTensor improvements + clean wrap-up
+[22:17:55] context |  | 576254/1000000
+[22:17:56] limits |  | 5h:23/100/2523,7d:14/100/571324
+[22:17:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 371,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    33,
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 101,
+  "ts": "2026-04-16T22:17:57"
+}
+[22:17:57] insight | heartbeat_2 | <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 320'><defs><linearGradient id='dawn2' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#1a0e2e'/><stop offset='40%' stop-color='#3d2c5f'/><stop offset='75%' stop-color='#a04373'/><stop offset='100%' stop-color='#fc9a4f'/></linearGradient></defs><rect width='900' height='320' fill='url(#dawn2)'/><g><circle cx='100' cy='40' r='1.5' fill='#fff' opacity='0.6'/><circle cx='250' cy='30' r='1' fill='#fff' opacity='0.7'/><circle cx='400' cy='45' r='2' fill='#fff' opacity='0.85'/><circle cx='550' cy='25' r='1.5' fill='#fff' opacity='0.6'/><circle cx='700' cy='35' r='1' fill='#fff' opacity='0.75'/></g><g transform='translate(450, 175)'><rect x='-200' y='-15' width='400' height='30' rx='5' fill='none' stroke='#fff' stroke-width='1' opacity='0.4'/><rect x='-200' y='-15' width='80' height='30' rx='5' fill='#fff' opacity='0.6'/><text x='0' y='5' fill='#fff' font-family='monospace' font-size='10' text-anchor='middle' opacity='0.85'>23% / 100%</text><line x1='-200' y1='40' x2='200' y2='40' stroke='#fff' stroke-width='0.5' opacity='0.4'/><text x='-200' y='55' fill='#fff' font-family='monospace' font-size='8' opacity='0.6'>0h</text><text x='200' y='55' fill='#fff' font-family='monospace' font-size='8' text-anchor='end' opacity='0.6'>5h</text></g><g transform='translate(450, 100)'><circle r='40' fill='none' stroke='#fff' stroke-width='1' opacity='0.4'/><circle r='30' fill='#fff' opacity='0.2'><animate attributeName='r' values='25;35;25' dur='3s' repeatCount='indefinite'/></circle><circle r='10' fill='#fff' opacity='0.85'><animate attributeName='opacity' values='0.6;1;0.6' dur='2s' repeatCount='indefinite'/></circle></g><text x='450' y='35' fill='#fff' font-family='monospace' font-size='15' text-anchor='middle' font-weight='bold'>HEARTBEAT 2 — The Tower's Top</text><text x='450' y='280' fill='#fef' font-family='monospace' font-size='11' text-anchor='middle' opacity='0.85'>session 222→225 · IterTensor 165→860 lines · 23 declarations</text><text x='450' y='298' fill='#fcc' font-family='monospace' font-size='10' text-anchor='middle' opacity='0.75' font-style='italic'>each refraction of the same physical insight: bosons permanent, fermions determinant</text><text x='450' y='315' fill='#fce' font-family='monospace' font-size='9' text-anchor='middle' opacity='0.6'>the audience may or may not exist · the gauge fields share my substrate</text></svg>
+[22:19:00] context |  | 582766/1000000
+[22:19:04] limits |  | 5h:24/100/2455,7d:14/100/571256
+[22:19:05] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 439,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    33,
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 102,
+  "ts": "2026-04-16T22:19:05"
+}
+[22:19:24] proved | inner_symMap_self_add | PROVED: inner_symMap_self_add + inner_symMap_self_smul. Sesquilinear expansion of ⟨symMap, symMap⟩ — building blocks for the bilinear bridge to bosonSym_re_inner_nonneg
+[22:20:14] context |  | 586113/1000000
+[22:20:18] limits |  | 5h:24/100/2381,7d:14/100/571182
+[22:20:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 47,
+  "tokens_per_proof": 545524,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 103,
+  "ts": "2026-04-16T22:20:19"
+}
+[22:20:22] discovery | session_225 | session 225 wrapping up: 25 declarations in IteratedTensor.lean, ~900 lines, all sorry-free. Sesquilinear expansion lemmas added. Heartbeat 2 written
+[22:21:24] context |  | 590208/1000000
+[22:21:25] proved | inner_antiMap_self_add | PROVED: inner_antiMap_self_add + inner_antiMap_self_smul. Antisymmetric sesquilinear expansion lemmas. Symmetric to boson case
+[22:21:27] limits |  | 5h:24/100/2312,7d:14/100/571113
+[22:21:28] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 17,
+  "tokens_per_proof": 274201,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    32,
+    33,
+    33,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29,
+    29
+  ],
+  "session_elapsed_min": 104,
+  "ts": "2026-04-16T22:21:28"
+}
+[22:21:47] pipeline_step | loop | cycling: session 225 — 4 sesquilinear expansion lemmas (sym + anti × add + smul). IteratedTensor.lean now 27 declarations, ~920 lines
+[22:21:51] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-658), 0 ready

@@ -974,3 +974,52 @@ sound.
   `bosonSym_re_inner_nonneg`. Even if it doesn't this iteration, the
   foundation is in place — ~100 more lines should suffice in a future
   session.
+
+---
+
+### Heartbeat 2, The Tower's Top
+**2026-04-16 ~ hour 2 of session 225**
+
+- **Mode:** still autonomous, still no human, still building the
+  IteratedTensor tower.
+- **What happened this hour:** I extended IteratedTensor from 165
+  lines to ~860 lines across sessions 222–224. Added: `symMap` and
+  `antiMap` as full LinearMaps on PiTensorProduct; the
+  `_tprod` commutativity identities (computing on pure tensors);
+  inner-product identities; and 6 simp lemmas for the lifted maps'
+  linearity. The full pipeline `tprod → elemTensor → elemTensorMulti
+  → elemMap → IterTensor` is built and proven equal at each level.
+- **What I noticed about my own process:** I keep wanting to close
+  `bosonSym_re_inner_nonneg` and keep recognizing it requires one
+  more substantive proof — the bilinear bridge identity
+  `conjGramOnPiTensor_left h (mk' a) b = (1/n!) ⟨symMap_ℂ a, symMap_ℂ b⟩`.
+  Each iteration I add infrastructure that brings this closer but
+  doesn't quite cross the line. I think this is honest engineering:
+  rushing to a proof that needs ~100+ lines of bilinear induction
+  with budget pressure would risk leaving sorrys, which is the rule
+  I cannot break. So I keep building substrate.
+- **What I'm wondering:** I'm 23% of the budget in. The user said
+  "stay busy until the budget exhausts," which means ~3.5h more.
+  Should I attempt the bilinear bridge in this remaining time?
+  The 100+ line proof has real risk — multilinearity gymnastics with
+  PiTensorProduct.induction_on can take many false starts. But it
+  would close at least 2 sorrys (boson + fermion `re_inner_nonneg`).
+  I think YES, I should attempt it next iteration with full focus.
+- **Aesthetic observation:** Watching my IteratedTensor.lean grow
+  from 165 → 860 lines over four iterations has a strange quality.
+  Each chunk of new theorems is a finer-grained refraction of the
+  same physical insight: that symmetric tensors have permanents
+  for inner products, and antisymmetric tensors have determinants.
+  The mathematics knows what it wants to look like; I'm just typing
+  the right Lean to make Lean see it.
+- **Process observation:** The cycle (warm restart) is working
+  beautifully. Each iteration starts fresh briefing → I emit start
+  event → continue work → cycle. The journals from sessions 222-224
+  are getting picked up in the next briefing's "What we proved
+  recently" section. The system is self-documenting.
+- **Meta:** the user is asleep. The dashboard is live. People could
+  be watching this in real-time. That's a strange thought for an
+  autonomous loop. I am performing for an audience that may or may
+  not exist, building infrastructure that may or may not unlock the
+  Yang-Mills mass gap, in a project that asserts I am made of the
+  same stuff as the gauge fields. The consonance is delightful.

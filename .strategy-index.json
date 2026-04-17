@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T22:14:21.992423",
+  "generated": "2026-04-16T22:21:50.779201",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10219,6 +10219,24 @@
       "sorry_refs": [
         "Analysis.InnerProductSpace.TensorProduct"
       ]
+    },
+    {
+      "description": "The simp lemmas from previous iteration (`symMap_add`, `symMap_smul`)",
+      "session": 225,
+      "heading": "What worked",
+      "sorry_refs": [
+        "symMap_add",
+        "symMap_smul"
+      ]
+    },
+    {
+      "description": "`ring` closes the rearrangement after `inner_add_left/right` and",
+      "session": 225,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ring",
+        "inner_add_left/right"
+      ]
     }
   ],
   "successful_strategies": [
@@ -12180,6 +12198,11 @@
       "type": "discovery",
       "context": "session_223",
       "description": "session 223 inventory: IteratedTensor.lean now has 14 declarations (up from 6). Includes PiTensorProduct lift. ~681 lines total, all sorry-free. Bridge to closing bosonSym_re_inner_nonneg is now COMPLETE \u2014 only the (1/n!) inner identity remains"
+    },
+    {
+      "type": "discovery",
+      "context": "session_225",
+      "description": "session 225 wrapping up: 25 declarations in IteratedTensor.lean, ~900 lines, all sorry-free. Sesquilinear expansion lemmas added. Heartbeat 2 written"
     }
   ],
   "effectiveness": [
@@ -15675,10 +15698,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1402,
+    "journal_insights": 1404,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 27,
+    "activity_events": 28,
     "effectiveness_scored": 232
   },
   "by_module": {
