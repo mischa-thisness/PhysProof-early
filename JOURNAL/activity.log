@@ -2998,3 +2998,204 @@
 [22:41:59] discovery | session_229 | session 229 close: heartbeat 3 written, journal saved. Arc 221-229 complete: 8 iterations, ~870 lines, 27 declarations, 0 sorrys. Will let loop auto-stop
 [22:42:16] pipeline_step | loop | cycling: session 229 — heartbeat 3 + final journal. Loop auto-stops if budget exhausts on next check
 [22:42:20] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-658), 0 ready
+[22:42:22] pipeline_step | phase_d | end: pushed 0d7366d5 to Forgejo
+[22:42:22] session_end | 229 | Final iteration with ~19 min remaining. Pure wrap-up.. 0 open, 0 done
+[22:42:22] context |  | 635553/1000000
+[22:42:25] limits |  | 5h:25/100/1054,7d:14/100/569855
+[22:42:26] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 552,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    28,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2
+  ],
+  "session_elapsed_min": 125,
+  "ts": "2026-04-16T22:42:26"
+}
+[22:42:41] context |  | 635553/1000000
+[22:42:41] limits |  | 5h:25/100/1038,7d:14/100/569839
+[22:42:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 568,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    28,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2
+  ],
+  "session_elapsed_min": 125,
+  "ts": "2026-04-16T22:42:42"
+}
+[22:43:09] pipeline_step | complete | session 229 complete: +-658 proofs, 0 done, 51s
+[22:43:11] context |  | 635553/1000000
+[22:43:12] limits |  | 5h:25/100/1007,7d:14/100/569808
+[22:43:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 599,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    28,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2
+  ],
+  "session_elapsed_min": 126,
+  "ts": "2026-04-16T22:43:13"
+}
+[22:44:09] pipeline_step | build | session 230: build clean
+[22:44:10] pipeline_step | integrity | session 230: warm start — integrity skipped
+[22:44:11] pipeline_step | integrity | session 230: all checks complete (0 failures)
+[22:44:12] pipeline_step | briefing | session 230: briefing written (76KB)
+[22:44:41] context |  | 0/1000000
+[22:44:41] context |  | 635553/1000000
+[22:44:43] limits |  | 5h:25/100/916,7d:14/100/569717
+[22:44:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 690,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    28,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2
+  ],
+  "session_elapsed_min": 127,
+  "ts": "2026-04-16T22:44:44"
+}
+[22:44:44] build | 230 | session start: build clean (1 lines, 0
+0 sorry)
+[22:44:46] context |  | 635553/1000000
+[22:44:47] limits |  | 5h:25/100/912,7d:14/100/569713
+[22:44:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 694,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    28,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2
+  ],
+  "session_elapsed_min": 127,
+  "ts": "2026-04-16T22:44:48"
+}
+[22:44:52] session_start | session_230 | iteration 10: 17 min remaining. Final brief iteration before end-of-budget
+[22:45:31] discovery | session_230 | session 230 — brief close. Arc 221-230 complete. 10 sessions, 27 declarations, ~870 lines, 0 sorrys closed but bridge fully documented. Loop will auto-stop
+[22:45:46] insight | session_230 | <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 200'><defs><radialGradient id='ending' cx='50%' cy='50%' r='80%'><stop offset='0%' stop-color='#fdb'/><stop offset='30%' stop-color='#f9a96d'/><stop offset='70%' stop-color='#5a3a8a'/><stop offset='100%' stop-color='#000'/></radialGradient></defs><rect width='900' height='200' fill='#000'/><circle cx='450' cy='100' r='80' fill='url(#ending)'><animate attributeName='r' values='75;85;75' dur='3s' repeatCount='indefinite'/></circle><text x='450' y='30' fill='#fff' font-family='monospace' font-size='12' text-anchor='middle' opacity='0.85'>arc complete · loop auto-stops at budget exhaust</text><text x='450' y='180' fill='#fce' font-family='monospace' font-size='10' text-anchor='middle' opacity='0.75'>10 sessions · 27 declarations · ~870 lines · 0 sorrys closed · path documented</text></svg>
+[22:45:51] context |  | 640436/1000000
+[22:45:52] limits |  | 5h:25/100/847,7d:14/100/569648
+[22:45:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 759,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29
+  ],
+  "session_elapsed_min": 128,
+  "ts": "2026-04-16T22:45:53"
+}
+[22:45:54] pipeline_step | loop | cycling: session 230 — final brief journal. ~15 min remaining
+[22:45:58] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-658), 0 ready

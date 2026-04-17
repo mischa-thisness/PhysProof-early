@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T22:42:19.059035",
+  "generated": "2026-04-16T22:45:56.840008",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12065,126 +12065,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "bosonSectorCore",
-      "description": "User directive: attack hard problems, dont shy away. Going ALL IN on re_inner_nonneg via Schur product theorem. Will build Hadamard-PSD infrastructure from scratch (~100 lines). The math is clear: rank-1 decomposition + quadratic form substitution."
-    },
-    {
-      "type": "discovery",
-      "context": "ib_resolvent_left_inverse",
-      "description": "BREAKTHROUGH IDEA: Instead of the FALSE pointwise decomposition, use linearity: ib(fn-h)(x) = ib(fn)(x) - ib(h)(x). Then fn-h is supported on {|t|>n}, so norm(ib(fn-h)(x)) <= norm(fn-h)_inf * norm(E({|t|>n})x). The second factor goes to 0 by tendsto_proj_Ico_to_id (PROVED). This bypasses the false s"
-    },
-    {
-      "type": "discovery",
-      "context": "stepApprox_linearity",
-      "description": "4 new lemmas proved: stepApprox_add, stepApprox_smul, stepApprox_neg, stepApprox_sub. Step approximation is now a linear functional in the function argument. This is the missing foundation for PVM integral additivity (integralBounded_add)."
-    },
-    {
-      "type": "strategy",
-      "context": "session_218",
-      "description": "Targeting fermionSectorCore.conj_inner_symm: fermionGramDet_conj already proves conj(det(Gram(f,g))) = det(Gram(g,f)). Need to lift this through the exterior power quotient."
-    },
-    {
-      "type": "strategy",
-      "context": "proj_inner_diag_of_measurable_agreement",
-      "description": "selected: top-ranked LIKELY_TRUE target (score 53). Statement: PVM agreement on measurable sets implies agreement on ALL sets. Architectural blocker \u2014 needs Borel-regularity axiom on PVM. Investigating PVM structure now."
-    },
-    {
-      "type": "discovery",
-      "context": "proj_inner_diag_of_measurable_agreement",
-      "description": "Cascade unlock: proj_inner_diag_of_measurable_agreement proved, unblocking 5 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,riemann_hypothesis,stones_thm)"
-    },
-    {
-      "type": "strategy",
-      "context": "session_219",
-      "description": "User request: long deep online research to help solve proofs. Spawning 4 parallel research agents on highest-impact targets: integralBounded_inner_diag_eq_integral (bridge lemma, unblocks 5), bosonSectorCore re_inner_nonneg (Schur product), fermionSectorCore (AlternatingMap), ib_resolvent_left_inver"
-    },
-    {
-      "type": "discovery",
-      "context": "session_219",
-      "description": "4 research reports complete. Key findings: (1) integralBounded_inner_diag_eq_integral provable in ~170 lines via Birman-Solomjak Riemann sums, all Mathlib pieces exist; (2) Schur product theorem JUST landed in Mathlib master (PR #37297) but PhysProof v4.30 pin doesn't have it yet; (3) fermionDualMap"
-    },
-    {
-      "type": "strategy",
-      "context": "integralBounded_inner_diag_eq_integral",
-      "description": "Strategy: Birman-Solomjak limit-of-Riemann-sums. Both sides converge to a per-n Riemann sum that is termwise equal via scalarPVMMeasure_apply: \u03bc(I_k) = ENNReal.ofReal(\u2016E(I_k)x\u2016\u00b2). LHS limit via continuity of innerSL + integralBounded_tendsto_stepApprox. RHS limit via tendsto_integral_filter_of_norm_"
-    },
-    {
-      "type": "strategy",
-      "context": "session_219",
-      "description": "Spawning 2 parallel worktree agents (both proof, different files): Agent A on integralBounded_inner_diag_eq_integral (SpectralTheorem.lean), Agent B on fermion Tier 1 (FockSpace.lean). Per memory rule: worktree isolation MANDATORY, both agents use Opus."
-    },
-    {
-      "type": "discovery",
-      "context": "bounded_integrals_agree_of_represents",
-      "description": "KEY FINDING from research agent: Mathlib has ext_of_Ico_finite (BorelSpace/Order.lean:447). Two finite Borel measures on \u211d agreeing on Ico intervals are equal. Recommendation: axiomatize Phase 1 (Stieltjes inversion = 500+ lines of complex analysis not in Mathlib), prove Phase 2 in ~80 lines. This p"
-    },
-    {
-      "type": "discovery",
-      "context": "bounded_integrals_agree_of_represents",
-      "description": "Cascade unlock: bounded_integrals_agree_of_represents proved, unblocking 4 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,stones_thm)"
-    },
-    {
-      "type": "discovery",
-      "context": "session_219",
-      "description": "spectral_theorem now CLEAN at contagion level (no transitively-poisoned def dependencies). Yang-Mills mass gap, Stones theorem, It-from-Bit, lattice-to-Wightman, YM-Wightman-from-OS, spectral_gap_hierarchy all CLEAN. Only POISONED milestone: free_scalar_has_mass_gap (via freeScalarField/segalFieldFn"
-    },
-    {
-      "type": "discovery",
-      "context": "ib_resolvent_left_inverse",
-      "description": "Cascade unlock: ib_resolvent_left_inverse proved, unblocking 4 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,stones_thm)"
-    },
-    {
-      "type": "strategy",
-      "context": "tendsto_product_tfc",
-      "description": "selected target: tendsto_product_tfc \u2014 98% sketch progress (41/42 steps), tagged SUSPICIOUS but the inner sorry was rated TRIVIAL in session calibration data. Most efficient kill"
-    },
-    {
-      "type": "strategy",
-      "context": "GaugeTransformation.inv",
-      "description": "selecting GaugeTransformation.inv' \u2014 def-sorry (cascade danger), never attempted, reasonable difficulty rating. Group inverse should be tractable"
-    },
-    {
-      "type": "discovery",
-      "context": "session_221",
-      "description": "survey complete: all 29 open sorrys are blocked by deep Mathlib gaps (Schur product, Sylvester inertia, computable polynomial GCD, charFunction, smooth structure, Riesz-Markov). The 'easy wins' are exhausted from prior sessions"
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSym_re_inner_nonneg",
-      "description": "considering attack on Schur backport approach. PR #37297 (Matrix.PosSemidef.hadamard, merged April 9) not yet in local Mathlib v4.30.0-rc1. Investigating axiomatize-then-prove pattern from session 219"
-    },
-    {
-      "type": "discovery",
-      "context": "session_221",
-      "description": "DISCOVERY: PhysProof/Mathlib/SchurHadamard.lean already EXISTS with PosSemidef.hadamard fully proved (146 lines). Also PermanentPosSemidef.lean exists. Investigating why bosonSym_re_inner_nonneg isn't using it"
-    },
-    {
-      "type": "pattern",
-      "context": "session_221",
-      "description": "pattern: this session hit the 'session N+1 survey reveals all hard sorrys' state. 29 open sorrys form 4 clusters: (1) Schur-gated Sym^n/\u039b^n fields, (2) Sylvester-gated computable spectrum, (3) Mathlib-gap Lie group theorems, (4) deep infrastructure theorems (Riesz-Markov, charFunction, etc)"
-    },
-    {
-      "type": "discovery",
-      "context": "bosonSym_re_inner_nonneg",
-      "description": "infrastructure alignment: Schur (SchurHadamard.lean) + Permanent (PermanentPosSemidef.lean) both PROVED in PhysProof/Mathlib/. Generator case (bosonGramPerm_self_re_nonneg) PROVED. Remaining gap: lift from generators to sums via meta-Gram PSD \u2014 needs IPS on PiTensorProduct (Mathlib gap)"
-    },
-    {
-      "type": "discovery",
-      "context": "session_221",
-      "description": "Mathlib binary TensorProduct IPS EXISTS (Analysis/InnerProductSpace/TensorProduct.lean). Iterated version h \u2297 (h \u2297 ... \u2297 h) would work by induction, but bridges to PiTensorProduct / SymmetricPower aren't there yet"
-    },
-    {
-      "type": "pattern",
-      "context": "IteratedTensor",
-      "description": "PATTERN: bundled-Sigma trick for typeclass-recursive types. When def T(n+1) = F(T(n)) needs typeclass on T(n), bundle (carrier, instances) as a struct, recurse on the bundle, extract type+instances from bundle. Solves classical Lean limitation"
-    },
-    {
-      "type": "discovery",
-      "context": "session_222",
-      "description": "session 222 produced concrete contribution: 165-line IteratedTensor.lean with NACG+IPS instances, elemTensor map, and inner_elemTensor_elemTensor identity. Build clean, full project compiles. Foundation for ~100-200 line completion of bosonSym_re_inner_nonneg in next session"
-    },
-    {
       "type": "discovery",
       "context": "session_222",
       "description": "session 222 inventory: IterTensor.lean now contains 6 declarations (IterTensor type, elemTensor, symTensor, inner_elemTensor identity, inner_symTensor central identity, bosonGramPerm_quadForm meta-Gram PSD). 0 sorrys. Full project build clean (8485 jobs)"
@@ -12228,6 +12108,11 @@
       "type": "discovery",
       "context": "session_229",
       "description": "session 229 close: heartbeat 3 written, journal saved. Arc 221-229 complete: 8 iterations, ~870 lines, 27 declarations, 0 sorrys. Will let loop auto-stop"
+    },
+    {
+      "type": "discovery",
+      "context": "session_230",
+      "description": "session 230 \u2014 brief close. Arc 221-230 complete. 10 sessions, 27 declarations, ~870 lines, 0 sorrys closed but bridge fully documented. Loop will auto-stop"
     }
   ],
   "effectiveness": [
@@ -15726,7 +15611,7 @@
     "journal_insights": 1404,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 33,
+    "activity_events": 10,
     "effectiveness_scored": 232
   },
   "by_module": {
