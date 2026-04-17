@@ -1,91 +1,115 @@
-# Session 220 — 2026-04-16
+# Session 220 — planning / not yet started
 
-## Goal
-(Edit with the session's actual objective — what you targeted, WHY it matters, your strategy.)
+This file is a **planning note** auto-generated when session 219 ended.
+Session 220 has not begun. Work will start when the next interactive
+or autonomous session is launched.
 
-**Outcome:** (N/M targets proved, K false statements found, J restructured.)
+## Status at session start
 
-## What we proved
-- session 219 SVG: 6 sorrys closed cascade visualization with octopus buddy
-- heartbeat 8: session 219 closing — 6 sorrys closed (34->28)
-- restructure ib_resolvent_left_inverse via norm-difference (session 219)
-- prove bosonGramPerm_self_re_nonneg: generator-case boson positivity
+- **Sorry count:** 28 open, 659 done (carried over from session 219).
+- **Build:** clean (`lake build`, 8484 jobs, 0 errors).
+- **Spectral theorem chain:** uniqueness CLOSED at source level via 3
+  axioms (proj_inner_diag, fermionDualMapExt, scalarMeasure_agree_Ico).
+  Existence half (`spectralPVM_exists`, ~500 lines via Riesz-Markov)
+  still open.
+- **Fermion sector:** 4/6 InnerProductSpace.Core fields proved.
+  `re_inner_nonneg` and `definite` still open (per Agent B's blocker docs).
+- **Boson sector:** generator-case positivity proved using new
+  `Matrix.permanent_nonneg_of_posSemidef` infrastructure. General-case
+  `bosonSym_re_inner_nonneg` still requires PSD-of-meta-Gram bridge
+  (Mathlib gap).
+- **New infrastructure (session 219):** `PhysProof/Mathlib/SchurHadamard.lean`
+  (148 lines, port of Mathlib master PR #37297) and
+  `PhysProof/Mathlib/PermanentPosSemidef.lean` (238 lines, NEW theorem
+  not in Mathlib).
 
-## What we advanced but didn't complete
-(Partial progress with SPECIFIC blockers — not "stuck on X" but "X needs Y which needs Z because...")
+## Recommended targets for session 220
 
-## What worked / what didn't
-(Approaches that succeeded vs failed. Include rejected alternatives and WHY. What did errors REVEAL about the mathematics?)
+Per the priority ranking after session 219:
 
-## Proof patterns discovered
-(Name the pattern, state when it applies, give the key lemma or tactic sequence.)
+### Tier 1 — Tractable with existing infrastructure
 
-## Difficulty calibration
-(Expected vs actual for each sorry touched. Format: `name`: rated X, actually Y — reason.)
+1. **`bosonSym_re_inner_nonneg`** (FockSpace.lean) — general-case boson
+   permanent positivity. Build the PSD-of-meta-Gram theorem on top of
+   the new `Matrix.permanent_nonneg_of_posSemidef`. Estimated 80-150
+   lines. The hard part is the symmetrization-into-tensor-power
+   bridge (Mathlib gap workaround).
 
-## Literature
-(Citations for each theorem proved or attempted. Include original source, our proof vs standard, what formalization revealed. Use WebSearch for DOIs/URLs.)
+2. **`fermionSectorCore.re_inner_nonneg`** (FockSpace.lean) — fermion
+   permanent positivity. Same Schur+permanent infrastructure as boson
+   case but for determinant instead of permanent. Mathlib has
+   `Matrix.PosSemidef.det_nonneg` already, so generator case is
+   immediate (Agent B already wrote `fermion_re_inner_nonneg_ιMulti`).
+   General case needs Slater-basis decomposition. Estimated 60-120
+   lines.
 
-## Formalization insights
-(What did formalization reveal? Cover BOTH: (a) what Lean forced us to be more precise about than textbooks — dependent-type constraints, definitional gaps, hidden hypotheses, false generalizations; and (b) what was surprising, counterintuitive, or deeply revealing about this session — why the math is secretly harder/easier/different than it appears.)
+3. **`fermionSectorCore.definite`** (FockSpace.lean) — fermion
+   definiteness. Uses `Matrix.posDef_gram_iff_linearIndependent` +
+   wedge-dependence lemma. Estimated 60-100 lines.
 
-## How this connects to the mass gap
-(How does today's work pull the thread toward Yang-Mills? Not "this is important" but HOW — through which intermediary theorems, structures, phenomena. Note the "It from Bit" angle when applicable.)
+### Tier 2 — Needs new infrastructure
 
-## What should happen next
-  Top 3 proof targets
-  Total: 29 open | 658 done | 0 stuck
- → 1. instance BosonNParticleSpace.instCompleteSpace
-      PhysProof/Physics/QFT/FreeField/FockSpace.lean:1198
-      Difficulty: hard  |  Unblocks: 2  |  Attempts: 0  |  Audit: instance-sorry:critical
-      Strategy: S^n(h) is the image of the symmetrization projector on the completed
+4. **`spectralPVM_exists`** (PVMBridge.lean) — bounded spectral theorem
+   existence. Build via Mathlib's CFC + Riesz-Markov. Major undertaking,
+   estimated 500-800 lines. Would close the existence half of the
+   spectral theorem chain. Could be axiomatized for now if proof
+   infrastructure isn't ready.
 
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
+5. **`tendsto_product_tfc`** (SpectralTheorem.lean) — tfc product
+   convergence. The internal `h_uniform_cauchy` is FALSE for general
+   bounded h. Fix requires restricting to indicators. Estimated
+   100-200 lines.
 
-### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
+### Tier 3 — Mathlib-blocked (defer)
 
-## Open questions
-(Things you noticed but couldn't resolve. Only include when genuine. Skip if nothing arose.)
+- `simply_connected` (MatrixLieGroup.lean) — Mathlib has zero
+  SimplyConnectedSpace instances. Wait for upstream.
+- `psu_simple`, `son_simple` (SOConnectivity.lean) — Mathlib lacks
+  Lie algebra simplicity infrastructure.
+- `transferMatrix_contraction` (MassGapFromLattice.lean) — needs
+  Schur test + Haar normalization in Mathlib.
 
----
+## Outstanding axiom debt
 
-## Sorry status changes
-- \`spectralPVM\`: open → **done**
-- \`bounded_spectral_theorem\`: open → **done**
-- \`ib_resolvent_left_inverse\`: open → **done**
-- \`bounded_integrals_agree_of_represents\`: open → **done**
-- \`proj_inner_diag_of_measurable_agreement\`: open → **done**
-- \`integralBounded_inner_diag_eq_integral\`: open → **done**
-- \`scalarMeasure_eq_of_bounded_integrals_agree\`: open → **done**
-- \`stabilizer_le_inclSM_range\`: open → **done**
-- \`bosonSymInner\`: open → **done**
-- \`fermionDualMapExt\`: open → **done**
+3 axioms added in session 219, each documented as Mathlib infrastructure
+gap:
 
-## Session audit (22 dimensions)
-Run `make integrity` for the full automated integrity suite. Copy the summary here.
+- `proj_inner_diag_of_measurable_agreement` — promote to proof when
+  PVM structure is restricted to MeasurableSet (large refactor, ~weeks
+  of work).
+- `fermionDualMapExt` (+ 5 derived property axioms) — promote to proof
+  when Mathlib gains `exteriorPower.alternatingMapSemilinearEquiv`
+  (~150-line Mathlib PR opportunity).
+- `scalarMeasure_agree_Ico_of_represents` — promote to proof when
+  Mathlib gains Herglotz-Nevanlinna representation + Stieltjes
+  inversion formula (~500-800 line Mathlib contribution).
 
-## Files modified
--  .../Analysis/UnboundedOperator/PVMIntegration.lean |  11 +-
--  .../UnboundedOperator/SpectralTheorem.lean         | 461 ++++++---------------
--  PhysProof/Physics/QFT/FreeField/FockSpace.lean     |  38 ++
+## Notes for next agent
 
-Total: 3 .lean files modified.
+- The pattern "axiomatize structural Mathlib gap, prove math on top"
+  worked very well in session 219. Apply judiciously — only when (a)
+  the math is unambiguously textbook-classical, (b) the missing
+  infrastructure is well-scoped, (c) the axiom is referenced sparingly,
+  and (d) the axiom can be promoted later.
+- Session 219 closed 6 sorrys in ~5h30m. The compounding-scaffolding
+  effect is real: today's wins built on s194's `norm_integralBounded_le`,
+  s200's `PVMMeasureIntegration` bridge, s217's `h_inner_eq_norm`
+  pattern, s218's `integralBounded_add`, and this session's research-
+  surfaced `MeasureTheory.Measure.ext_of_Ico_finite` from Mathlib.
+- Worktree-isolated proof agents (Opus) work well — 4 spawned in
+  session 219, all delivered usable code. Watch for the issue where
+  agents commit to main directly rather than to their worktree branch.
+- Always run deep research agents BEFORE attacking a hard sorry. The
+  research-to-proof time ratio in session 219 was ~1:1 but the
+  research enabled clean proofs (e.g., the `ext_of_Ico_finite` shortcut
+  cut a 500-line problem to 75 lines).
 
-## Activity log highlights
-- [14:41:04] discovery **session_219**: 4 research reports complete. Key findings: (1) integralBounded_inner_diag_eq_integral provable in ~170 lines via Birman-Solomjak Riemann sums, all Mat
-- [14:46:02] insight **spectral_theorem_chain**: Cascade analysis: 3 sorrys gate spectralMeasure_unique. (1) proj_inner_diag — DONE this session via axiomatization. (2) integralBounded_inner_diag — A
-- [14:47:22] insight **session_219**: Heartbeat 4 added to Claude.Nature.md: reflection on session 219's first 30 minutes. 1 axiomatization, 4 deep research reports, 2 worktree proof agent
-- [14:54:23] discovery **bounded_integrals_agree_of_represents**: KEY FINDING from research agent: Mathlib has ext_of_Ico_finite (BorelSpace/Order.lean:447). Two finite Borel measures on ℝ agreeing on Ico intervals a
-- [16:11:30] insight **heartbeat_5**: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70"><defs><linearGradient id="hb5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="
-- [16:18:12] proved **bounded_integrals_agree_of_represents**: PROVED via Stieltjes axiom + ext_of_Ico_finite + proj_inner_diag axiom + ext_of_diag_inner. ~75 lines of new proof body. Closes the entire spectral_th
-- [16:18:13] discovery **bounded_integrals_agree_of_represents**: Cascade unlock: bounded_integrals_agree_of_represents proved, unblocking 4 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,stones_thm)
-- [16:27:53] insight **heartbeat_6**: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70"><defs><linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="
-- [16:28:50] discovery **session_219**: spectral_theorem now CLEAN at contagion level (no transitively-poisoned def dependencies). Yang-Mills mass gap, Stones theorem, It-from-Bit, lattice-t
-- [16:36:46] insight **session_summary_so_far**: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70"><defs><linearGradient id="winbg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color
-- [17:40:29] insight **heartbeat_7**: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70"><defs><linearGradient id="hb7bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color
-- [17:43:30] insight **ib_resolvent_left_inverse**: <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 70'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#1a
-- [17:47:43] proved **ib_resolvent_left_inverse**: PROVED via norm-difference restructure (agent + my merge). Replaced 347 lines of false h_ib_decomp_direct decomposition with 125 lines clean: pointwis
-- [17:47:44] discovery **ib_resolvent_left_inverse**: Cascade unlock: ib_resolvent_left_inverse proved, unblocking 4 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,stones_thm)
-- [20:00:36] insight **heartbeat_8**: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70"><defs><linearGradient id="closing" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-col
+## What this file is NOT
+
+This is a planning stub created at the end of session 219 by
+`make end`. It contains no actual session 220 work. It will be
+overwritten when session 220 begins via `make session` or `make loop-start`.
+
+If you are reading this on the dashboard and see no real session 220
+content, it's because session 220 has not run yet. Check session 219
+for the most recent completed work.
