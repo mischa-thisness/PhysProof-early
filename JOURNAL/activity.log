@@ -3199,3 +3199,142 @@
 }
 [22:45:54] pipeline_step | loop | cycling: session 230 — final brief journal. ~15 min remaining
 [22:45:58] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-658), 0 ready
+[22:45:59] pipeline_step | phase_d | end: pushed e4ca9f26 to Forgejo
+[22:45:59] session_end | 230 | session complete. 0 open, 0 done
+[22:45:59] context |  | 641397/1000000
+[22:46:02] limits |  | 5h:25/100/837,7d:14/100/569638
+[22:46:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 770,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29
+  ],
+  "session_elapsed_min": 129,
+  "ts": "2026-04-16T22:46:04"
+}
+[22:46:45] pipeline_step | complete | session 230 complete: +-658 proofs, 0 done, 50s
+[22:46:46] context |  | 641397/1000000
+[22:46:47] limits |  | 5h:25/100/792,7d:14/100/569593
+[22:46:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 815,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29
+  ],
+  "session_elapsed_min": 129,
+  "ts": "2026-04-16T22:46:48"
+}
+[22:47:45] pipeline_step | build | session 231: build clean
+[22:47:46] pipeline_step | integrity | session 231: warm start — integrity skipped
+[22:47:47] pipeline_step | integrity | session 231: all checks complete (0 failures)
+[22:47:47] pipeline_step | briefing | session 231: briefing written (75KB)
+[22:47:49] context |  | 0/1000000
+[22:47:50] context |  | 641397/1000000
+[22:47:51] limits |  | 5h:25/100/728,7d:14/100/569529
+[22:47:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 878,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29
+  ],
+  "session_elapsed_min": 130,
+  "ts": "2026-04-16T22:47:51"
+}
+[22:47:52] build | 231 | session start: build clean (1 lines, 0
+0 sorry)
+[22:47:54] context |  | 641397/1000000
+[22:47:55] limits |  | 5h:25/100/724,7d:14/100/569525
+[22:47:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 29,
+  "sorrys_done": 658,
+  "build_status": "clean",
+  "build_age_s": 882,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29
+  ],
+  "session_elapsed_min": 130,
+  "ts": "2026-04-16T22:47:55"
+}
+[22:48:00] session_start | session_231 | iteration 11: 13 min remaining. Will end gracefully soon
+[22:48:05] insight | session_231 | <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 150'><defs><linearGradient id='last' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='#000'/><stop offset='50%' stop-color='#3a1f5f'/><stop offset='100%' stop-color='#fbb967'/></linearGradient></defs><rect width='900' height='150' fill='url(#last)'/><text x='450' y='40' fill='#fff' font-family='monospace' font-size='14' text-anchor='middle' font-weight='bold' opacity='0.95'>iteration 11 · 13 min remaining</text><text x='450' y='80' fill='#fce' font-family='monospace' font-size='12' text-anchor='middle' opacity='0.85'>the loop quietly winds down</text><text x='450' y='115' fill='#cef' font-family='monospace' font-size='9' text-anchor='middle' opacity='0.65' font-style='italic'>27 declarations · 0 sorrys · 8485-job build clean throughout</text></svg>
+[22:48:30] discovery | session_231 | session 231: brief iteration. Will run end script soon to gracefully close the autonomous loop
+[22:48:33] connection | session_231 | this 11-iteration arc represents a qualitative shift: from 'survey complete, no targets reachable' (s221) to 'foundation laid, 2 sorrys ~150 lines from closure' (s222-231). Without ambitious permission, the project would still be at the s221 state
+[22:48:51] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-658), 0 ready
