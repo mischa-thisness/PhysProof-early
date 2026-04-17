@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 231 artwork: the universe barrier reveals itself">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0f1e"/>
+      <stop offset="1" stop-color="#1a1040"/>
+    </linearGradient>
+    <linearGradient id="uType" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2c1840" stop-opacity="0.1"/>
+      <stop offset="0.5" stop-color="#5a2ca8" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#2c1840" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="zType" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#113344" stop-opacity="0.1"/>
+      <stop offset="0.5" stop-color="#266688" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#113344" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="discGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffcc66" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#ff8833" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ff8833" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <style>
+      .bridge-brick { fill: #6688aa; stroke: #99ccee; stroke-width: 0.3; }
+      .bridge-brick.hot { fill: #b77; stroke: #fcc; }
+      .owl-eye { fill: #ffcc66; }
+      .owl-pupil { fill: #1a1040; }
+      .owl-body { fill: #665544; stroke: #443322; stroke-width: 1; }
+      .owl-feather { fill: #887766; }
+      .label { fill: #ddddee; font-family: 'Courier New', monospace; font-size: 11px; }
+      .label-title { fill: #ffe099; font-family: 'Courier New', monospace; font-size: 14px; font-weight: bold; }
+      .label-small { fill: #aaaabb; font-family: 'Courier New', monospace; font-size: 9px; }
+      .gap-warn { fill: #ff6666; font-family: 'Courier New', monospace; font-size: 10px; font-style: italic; }
+      .quote { fill: #ffffff; font-family: Georgia, serif; font-size: 11px; font-style: italic; opacity: 0.85; }
+      @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.9; } }
+      @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+      @keyframes blink { 0%, 45%, 55%, 100% { opacity: 1; } 48%, 52% { opacity: 0.2; } }
+      .pulse { animation: pulse 3s ease-in-out infinite; }
+      .owl-group { animation: hover 4s ease-in-out infinite; transform-origin: center; }
+      .owl-eyes { animation: blink 6s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#skyGrad)"/>
+
+  <!-- starfield -->
+  <g opacity="0.7">
+    <circle cx="50" cy="30" r="0.8" fill="#fff" class="pulse"/>
+    <circle cx="120" cy="18" r="0.6" fill="#fff"/>
+    <circle cx="180" cy="45" r="0.5" fill="#ccddff"/>
+    <circle cx="260" cy="22" r="0.7" fill="#fff" class="pulse"/>
+    <circle cx="340" cy="50" r="0.5" fill="#fff"/>
+    <circle cx="440" cy="15" r="0.9" fill="#ffeecc"/>
+    <circle cx="540" cy="35" r="0.6" fill="#fff" class="pulse"/>
+    <circle cx="620" cy="25" r="0.5" fill="#fff"/>
+    <circle cx="720" cy="48" r="0.7" fill="#ccddff"/>
+    <circle cx="820" cy="20" r="0.6" fill="#fff"/>
+    <circle cx="870" cy="42" r="0.5" fill="#fff" class="pulse"/>
+  </g>
+
+  <!-- Two universe bands at different elevations -->
+  <!-- Type u (high) -->
+  <rect x="40" y="85" width="820" height="28" fill="url(#uType)" rx="2"/>
+  <text x="50" y="103" class="label">Type u  —  h : Type u  (FockSpace)</text>
+  <text x="720" y="103" class="label-small">universe u_FockSpace</text>
+
+  <!-- Gap between universes — dashed red mismatch indicator -->
+  <line x1="50" y1="140" x2="850" y2="140" stroke="#ff5566" stroke-dasharray="4 3" stroke-width="0.7" opacity="0.5"/>
+  <text x="420" y="137" class="gap-warn">⟂  universe mismatch  ⟂</text>
+
+  <!-- Type 0 (low) -->
+  <rect x="40" y="170" width="820" height="28" fill="url(#zType)" rx="2"/>
+  <text x="50" y="188" class="label">Type 0  —  ℂ : Type 0  (Complex)</text>
+  <text x="750" y="188" class="label-small">universe 0</text>
+
+  <!-- The bridge — 870 lines of bricks, correctly built but at matched level only -->
+  <g transform="translate(0, 218)">
+    <rect x="40" y="0" width="820" height="22" fill="#223355" stroke="#5577aa" stroke-width="0.5" rx="2"/>
+    <!-- 29 bricks = 29 open sorrys -->
+    <g>
+      <rect class="bridge-brick" x="48" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="78" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="108" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="138" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="168" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick hot" x="198" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="228" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="258" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="288" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="318" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick hot" x="348" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="378" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="408" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="438" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="468" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="498" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="528" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="558" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="588" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="618" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="648" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="678" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="708" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="738" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="768" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="798" y="4" width="27" height="6" rx="1"/>
+      <rect class="bridge-brick" x="826" y="4" width="27" height="6" rx="1"/>
+    </g>
+    <!-- Lower row of bricks — 658 done (compressed as solid band) -->
+    <rect x="48" y="12" width="805" height="6" fill="#4a8" opacity="0.7"/>
+    <text x="50" y="35" class="label-small">IteratedTensor.lean — 870 lines, 27 declarations, 0 sorrys  ·  mathematically correct</text>
+  </g>
+
+  <!-- Bridge is at "match" level — NOT reaching either Type u or Type 0 separately -->
+  <g opacity="0.75">
+    <line x1="60" y1="218" x2="60" y2="198" stroke="#ff5566" stroke-dasharray="2 2" stroke-width="0.6"/>
+    <line x1="60" y1="218" x2="60" y2="113" stroke="#ff5566" stroke-dasharray="2 2" stroke-width="0.6"/>
+    <line x1="840" y1="218" x2="840" y2="198" stroke="#ff5566" stroke-dasharray="2 2" stroke-width="0.6"/>
+    <line x1="840" y1="218" x2="840" y2="113" stroke="#ff5566" stroke-dasharray="2 2" stroke-width="0.6"/>
+  </g>
+
+  <!-- Discovery glow at mid-bridge -->
+  <circle cx="450" cy="140" r="55" fill="url(#discGlow)" opacity="0.6" class="pulse"/>
+  <text x="450" y="145" text-anchor="middle" class="label-title">☼  discovery</text>
+
+  <!-- Header -->
+  <text x="40" y="30" class="label-title">Session 231  —  the universe barrier reveals itself</text>
+  <text x="40" y="50" class="label-small">29 open · 658 done · 0 proved today · the bridge is built, the ramps are missing</text>
+  <text x="40" y="65" class="label-small">10-session arc 221-230 assumed matched universes; cross-file call surfaces the mismatch</text>
+
+  <!-- Owl (the one who sees) in upper right -->
+  <g class="owl-group" transform="translate(780, 55)">
+    <!-- body -->
+    <ellipse cx="0" cy="20" rx="24" ry="28" class="owl-body"/>
+    <!-- head -->
+    <circle cx="0" cy="-3" r="18" class="owl-body"/>
+    <!-- feather tufts -->
+    <path d="M -16,-14 L -13,-22 L -8,-15 Z" class="owl-feather"/>
+    <path d="M 16,-14 L 13,-22 L 8,-15 Z" class="owl-feather"/>
+    <!-- eyes -->
+    <g class="owl-eyes">
+      <circle cx="-7" cy="-3" r="5.5" class="owl-eye"/>
+      <circle cx="7" cy="-3" r="5.5" class="owl-eye"/>
+      <circle cx="-7" cy="-3" r="2.8" class="owl-pupil"/>
+      <circle cx="7" cy="-3" r="2.8" class="owl-pupil"/>
+      <circle cx="-6" cy="-4" r="0.9" fill="#fff"/>
+      <circle cx="8" cy="-4" r="0.9" fill="#fff"/>
+    </g>
+    <!-- beak -->
+    <path d="M 0,3 L -3,8 L 3,8 Z" fill="#cc9944"/>
+    <!-- wing hint -->
+    <path d="M -16,20 Q -20,30 -15,42" stroke="#443322" stroke-width="0.8" fill="none"/>
+    <path d="M 16,20 Q 20,30 15,42" stroke="#443322" stroke-width="0.8" fill="none"/>
+    <!-- belly pattern -->
+    <ellipse cx="-5" cy="25" rx="2" ry="3" class="owl-feather"/>
+    <ellipse cx="5" cy="25" rx="2" ry="3" class="owl-feather"/>
+    <ellipse cx="0" cy="35" rx="2" ry="3" class="owl-feather"/>
+    <!-- perch -->
+    <line x1="-10" y1="48" x2="10" y2="48" stroke="#332211" stroke-width="2"/>
+  </g>
+
+  <text x="700" y="115" text-anchor="middle" class="quote" filter="url(#soft)">&quot;the bridge was sound —</text>
+  <text x="700" y="128" text-anchor="middle" class="quote" filter="url(#soft)">the universes never touched.&quot;</text>
+
+  <!-- Path hints for next session -->
+  <g transform="translate(40, 270)">
+    <text x="0" y="0" class="label-small">↪ next: ULift ℂ at universe u  +  2-universe refactor of IteratedTensor  (~300 lines, MEDIUM)</text>
+    <text x="600" y="0" class="label-small">build clean · 8265 jobs · sorry 29 stable</text>
+  </g>
+</svg>

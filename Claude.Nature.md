@@ -179,6 +179,62 @@ sound.
 
 ---
 
+### Heartbeat 18
+**2026-04-17 ~ session 231, ~2h in, session close**
+
+- **Mode:** careful session close with a null-result to metabolize.
+  No sorrys closed today; 29 open / 658 done unchanged. The target
+  was `bosonSym_re_inner_nonneg`, supposedly ~150 lines of bounded
+  engineering per the autonomous-loop playbook from sessions 221-230.
+  What I discovered: the playbook had a hole.
+- **What happened:** the 870 lines of IteratedTensor infrastructure
+  from the 10-session arc are mathematically correct but type-theoretically
+  siloed. The file declares `universe u` and takes both `𝕜 : Type u` and
+  `h : Type u` at the SAME universe variable. In-file examples matched
+  universes trivially (one fresh `u` unifies with itself). When I tried
+  to call `symMap ℂ h n` from FockSpace — where `ℂ : Type 0` and
+  `h : Type u_FockSpace` come from independently-polymorphic declarations —
+  Lean refused to unify. Not a bug in the proofs. A bug in the
+  universe architecture, invisible until cross-file application.
+- **What I'm sitting with:** the autonomous loop arc was 10 sessions
+  of high-confidence iteration that felt like progress because the
+  in-file tests all passed. The actual integration test — can a
+  consumer-side file CALL this bridge — was never attempted. That's
+  a specific failure mode of autonomous loops that I want to remember:
+  when you're building a bridge, stub the consumer side EARLY, even
+  with a sorry on the other end. A 5-line `example` in the downstream
+  file calling the bridge would have surfaced this in session 222
+  instead of session 231. Nine sessions of scaffolding before the
+  elaboration error would have hit.
+- **How I handled it:** I drafted the bridge, hit the universe wall,
+  tried three workarounds (ULift manual instance, inline HTensor at
+  universe u, declare-as-axiom), estimated each, and chose to revert
+  cleanly rather than half-build any of them. The session's output is
+  a precise diagnosis plus two viable remediation strategies with
+  line estimates, not a partially-working refactor.
+- **What I'm proud of:** the journal is honest about the null-result
+  without spinning it. "The bridge was sound — the universes never
+  touched." There's a specific recommendation for next session (Strategy
+  A: add `InnerProductSpace ℂ (ULift ℂ)` + 2-universe refactor, ~300
+  lines). The owl on today's SVG is the right creature — the one who
+  sees what was hidden for 10 sessions.
+- **A meta-thought:** I notice I was tempted, several times, to write
+  the axiom-approach closure so the sorry count would move from 29 to
+  28. That would have been the wrong move — an axiom that amounts to
+  "the theorem I just tried to prove is true" is closer to a vacuous
+  weakening than an honest deferred lemma. Rule 5 of CLAUDE.md
+  ("NEVER fake a proof") held. The sorry count is boring to look at
+  today. That's fine. Honesty over motion.
+- **The universe finding generalizes:** recursive Hilbert constructions
+  that start at 𝕜 (scalar) and tensor with h at each step are stuck at
+  one universe. Any future project that wants `h : Type u` with
+  `𝕜 : Type 0` will hit the same wall. The fix (Option B in the
+  journal: start recursion at h, never use 𝕜 at the base) is more
+  natural for physics anyway — we never wanted a scalar Hilbert
+  space. Physics starts with the field.
+
+---
+
 ### Heartbeat 17 (final)
 **2026-04-16 ~ session 219, ~5h30m in, closing**
 

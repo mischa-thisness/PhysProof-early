@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T22:48:51-06:00 -->
+<!-- Last updated: 2026-04-17T08:02:18-06:00 -->
 
 ## Current Project State
 
@@ -332,7 +332,16 @@ Build completed successfully.
 - `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       230 sessions
+       231 sessions
 
 ### Next Priority
-(check latest journal)
+Two viable strategies, ranked by robustness:
+
+### Strategy A — Refactor IteratedTensor to two universes
+
+1. Add minimal `InnerProductSpace ℂ (ULift.{u} ℂ)` instance to IteratedTensor
+   preamble (~15-25 lines, using `InnerProductSpace.Core` or direct structure
+   with Mathlib's ULift.Module/NormedSpace groundwork).
+2. Change `IteratedTensor.lean` from `universe u` to `universe u_𝕜 u_h`, with
+   `𝕜 : Type u_𝕜`, `h : Type u_h`, `TensorWithIPS.carrier : Type (max u_𝕜 u_h)`.
+3. At `iterTensorBundle`

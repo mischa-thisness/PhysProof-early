@@ -1098,6 +1098,12 @@ private lemma bosonSym_re_inner_nonneg (h : Type u)
     [NormedAddCommGroup h] [InnerProductSpace ℂ h] {k : ℕ}
     (x : Sym[ℂ]^(k + 1) h) :
     0 ≤ RCLike.re (conjGramOnSym_left h x x) := by
+  -- NOTE (session 231): Bridge via `PhysProof.symMap` blocked by universe mismatch.
+  -- `IteratedTensor.lean` constrains `𝕜` and `h` to the same universe `u`; calling
+  -- `symMap ℂ h n` with `h : Type u_FockSpace` and `ℂ : Type 0` unifies `u` to `0`,
+  -- then rejects `h : Type u_FockSpace`. Fix requires either (a) adding
+  -- `InnerProductSpace ℂ (ULift.{u} ℂ)` + a 2-universe refactor of IteratedTensor, or
+  -- (b) inlining a universe-u iterated tensor here using `h` at the base (~300 lines).
   sorry
 
 /-- The `InnerProductSpace.Core` for the n-particle bosonic sector.

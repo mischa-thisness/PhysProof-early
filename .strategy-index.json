@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T22:48:50.003858",
+  "generated": "2026-04-17T08:02:17.108436",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10237,6 +10237,57 @@
         "ring",
         "inner_add_left/right"
       ]
+    },
+    {
+      "description": "**Didn't work: assumption the bridge compiles as-is.** Sessions 221-230 built",
+      "session": 231,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: avoid the universe issue by inlining.** Considered (a) adding an",
+      "session": 231,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: Mathlib search found the groundwork.** `ULift.module`, `ULift.module'`,",
+      "session": 231,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ULift.module",
+        "ULift.module'"
+      ]
+    },
+    {
+      "description": "**Pattern \u2014 same-universe traps in recursive Hilbert constructions.** When a",
+      "session": 231,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern \u2014 the autonomous-loop blind spot.** 10 sessions of building",
+      "session": 231,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to notice:**",
+      "session": 231,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What's surprising:**",
+      "session": 231,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**correct** \u2014 they just live in a universe silo. The meta-Gram positivity proof",
+      "session": 231,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -12118,6 +12169,16 @@
       "type": "discovery",
       "context": "session_231",
       "description": "session 231: brief iteration. Will run end script soon to gracefully close the autonomous loop"
+    },
+    {
+      "type": "discovery",
+      "context": "bosonSym_re_inner_nonneg",
+      "description": "Universe mismatch blocker discovered: IteratedTensor.lean constrains \ud835\udd5c and h to the same universe u. Calling symMap \u2102 h n with \u2102:Type 0 and h:Type u_FockSpace fails at elaboration. The bridge theorem as designed in sessions 221-230 cannot compile against FockSpace's universe-polymorphic h. Fix requi"
+    },
+    {
+      "type": "pattern",
+      "context": "same_universe_trap",
+      "description": "Recursive Hilbert constructions that start at \ud835\udd5c (base case) and tensor with h at each step are stuck at one universe. Consumers that need h polymorphic at a different universe than \ud835\udd5c will fail to elaborate. Two escapes: (1) ULift \ud835\udd5c to h's universe (requires ULift algebra/IPS instances), or (2) restr"
     }
   ],
   "effectiveness": [
@@ -15613,10 +15674,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1404,
+    "journal_insights": 1412,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 11,
+    "activity_events": 13,
     "effectiveness_scored": 232
   },
   "by_module": {
