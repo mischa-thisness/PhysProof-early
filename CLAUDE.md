@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T22:08:07-06:00 -->
+<!-- Last updated: 2026-04-16T22:14:23-06:00 -->
 
 ## Current Project State
 
@@ -332,16 +332,18 @@ Build completed successfully.
 - `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       223 sessions
+       224 sessions
 
 ### Next Priority
-1. **Close `bosonSym_re_inner_nonneg`** using the new `symMap` and
-   `bosonGramPerm_quadForm_re_nonneg`. The bridge identity
-   `conjGramOnPiTensor_left h (mk' a) a = (1/n!) ⟨symMap_ℂ a, symMap_ℂ a⟩`
-   requires ~80-150 lines but the math is clean.
+1. **Bilinear bridge proof** (~80-150 lines): prove
+   `conjGramOnPiTensor_left h (mk' a) b = (1/n!) · ⟨symMap_ℂ a, symMap_ℂ b⟩`
+   for all `a, b ∈ ⨂[ℂ] (Fin n), h` by double induction. Cross-term
+   case follows from generator case + bilinearity.
 
-2. **Close `fermionSectorCore.re_inner_nonneg`** using the analogous
-   `antiTensor` infrastructure. Should be ~50 lines once boson is done
-   (the determinant version is structurally identical to the permanent).
+2. **Apply bridge** (~20 lines): close `bosonSym_re_inner_nonneg`
+   immediately using bridge + `inner_self_nonneg` + `n! > 0`.
 
-3. **Close `definite` fields** (bos
+3. **Fermion analog** (~80-150 lines): mirror for `antiMap` and
+   `fermionSectorCore.re_inner_nonneg`.
+
+4. **Definite cas

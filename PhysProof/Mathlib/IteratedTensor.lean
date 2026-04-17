@@ -813,4 +813,54 @@ theorem inner_antiMap_self_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
     0 ≤ RCLike.re (inner 𝕜 (antiMap 𝕜 h n a) (antiMap 𝕜 h n a)) :=
   inner_self_nonneg
 
+/-! ### Standard properties via LinearMap structure -/
+
+/-- `symMap` of zero is zero (linearity). -/
+@[simp]
+theorem symMap_zero (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    symMap 𝕜 h n 0 = 0 :=
+  map_zero _
+
+/-- `symMap` is additive (linearity). -/
+@[simp]
+theorem symMap_add (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (a b : ⨂[𝕜] (_ : Fin n), h) :
+    symMap 𝕜 h n (a + b) = symMap 𝕜 h n a + symMap 𝕜 h n b :=
+  map_add _ _ _
+
+/-- `symMap` commutes with scalar multiplication (linearity). -/
+@[simp]
+theorem symMap_smul (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (c : 𝕜) (a : ⨂[𝕜] (_ : Fin n), h) :
+    symMap 𝕜 h n (c • a) = c • symMap 𝕜 h n a :=
+  map_smul _ _ _
+
+/-- `antiMap` of zero is zero. -/
+@[simp]
+theorem antiMap_zero (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    antiMap 𝕜 h n 0 = 0 :=
+  map_zero _
+
+/-- `antiMap` is additive. -/
+@[simp]
+theorem antiMap_add (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (a b : ⨂[𝕜] (_ : Fin n), h) :
+    antiMap 𝕜 h n (a + b) = antiMap 𝕜 h n a + antiMap 𝕜 h n b :=
+  map_add _ _ _
+
+/-- `antiMap` commutes with scalar multiplication. -/
+@[simp]
+theorem antiMap_smul (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (c : 𝕜) (a : ⨂[𝕜] (_ : Fin n), h) :
+    antiMap 𝕜 h n (c • a) = c • antiMap 𝕜 h n a :=
+  map_smul _ _ _
+
 end PhysProof
