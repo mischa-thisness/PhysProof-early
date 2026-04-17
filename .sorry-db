@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T20:01:56.449890",
+  "generated": "2026-04-16T20:58:27.404624",
   "stats": {
     "total": 29,
     "total_sorry_tokens": 45,
@@ -1572,7 +1572,9 @@
       "required_mathlib_imports": [
         "session 102: - `simply_connected`: rated very-hard, confirmed **blocked** (Mathlib gap)",
         "session 133: - `simply_connected` \u2014 Mathlib blocker: zero instances of SimplyConnectedSpace for non-contractible spaces. Missing: pi1(Sn)=0, fibration LES, van Kam",
-        "session 133: - `simply_connected`: rated very-hard, actual mathlib-blocker (no amount of effort suffices)"
+        "session 133: - `simply_connected`: rated very-hard, actual mathlib-blocker (no amount of effort suffices)",
+        "session 221: | `simply_connected`, `psu_simple`, `son_simple` | confirmed Mathlib-blocker | No `SimplyConnectedSpace` instances; no Lie algebra simplicity infrastr",
+        "session 221: 3. **Mathlib-gap Lie group theorems** (~3 sorrys) \u2014 `simply_connected`,"
       ],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -2696,7 +2698,9 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "session 153: - `psu_simple`: rated TRIVIAL, actually HARD (needs Lie algebra simplicity, 200+ lines, circular import blocker); session 159: - `psu_simple`: recalibrated trivial \u2192 hard (200+ lines, circular import)",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 220: - `psu_simple`, `son_simple` (SOConnectivity.lean) \u2014 Mathlib lacks"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -22177,7 +22181,9 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 221: | `bosonSym_re_inner_nonneg` | re-examined | Generator case PROVED via `Matrix.permanent_nonneg_of_posSemidef`. General case needs PSD-of-meta-Gram br"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -22907,7 +22913,9 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 221: | FockSpace `creation_adjoint`, `annihilation_adjoint`, `ccr`, `car` | confirmed blocked | Same Mathlib infrastructure gaps as above. |"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -37482,6 +37490,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 670
+    "vacuous_count": 0
   }
 }

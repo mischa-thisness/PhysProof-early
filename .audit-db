@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T14:23:38.891103",
+  "generated": "2026-04-16T20:38:06.517269",
   "stats": {
     "total_findings": 29,
     "critical": 1,
@@ -7,9 +7,9 @@
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 177,
+    "files_audited": 179,
     "files_with_findings": 16,
-    "files_clean": 161,
+    "files_clean": 163,
     "integrity_avg": 93
   },
   "findings": [
@@ -52,14 +52,14 @@
       "target": "h_uniform_cauchy",
       "session": "192",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2731,
+      "line": 3005,
       "declaration": "tendsto_product_tfc"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2873,
+      "line": 3147,
       "declaration": "functionalCalculus_polynomial"
     },
     {

@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T20:01:59-06:00 -->
+<!-- Last updated: 2026-04-16T20:58:29-06:00 -->
 
 ## Current Project State
 
@@ -332,15 +332,15 @@ Build completed successfully.
 - `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       219 sessions
+       221 sessions
 
 ### Next Priority
-1. **`ib_resolvent_left_inverse`**: Currently being attacked by an agent.
-   The strategy is to replace the false `h_ib_decomp_direct` sub-statement
-   with a norm-difference approach: `ib(h - h_n) = ib(h) ∘ E({|·|>n})`,
-   then `‖ib(h - h_n)x‖ ≤ C_h · ‖E({|·|>n}) x‖ → 0`. Uses
-   `integralBounded_add` (s218), `norm_integralBounded_le` (s194), and
-   a possibly-new helper `integralBounded_indicator`.
+1. **Stop running survey iterations** — use the existing priority
+   ranking and accept that the next breakthrough requires either
+   (a) an actual Mathlib upstream contribution, (b) a multi-session
+   architectural commitment to building one of the missing bridges
+   (e.g., iterated tensor IPS), or (c) more axiomatization of
+   well-scoped Mathlib gaps following the session 219 pattern.
 
-2. **`bosonSym_re_inner_nonneg` + Schur backport**: Per deep research,
-   backport Mathlib PR #
+2. **Most tractable architectural target:** Build the iterated
+   tensor product `h^{⊗n}` as `Nat.rec` over 

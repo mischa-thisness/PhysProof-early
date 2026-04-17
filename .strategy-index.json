@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T20:01:56.815265",
+  "generated": "2026-04-16T20:58:27.783988",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10193,6 +10193,32 @@
       "sorry_refs": [
         "scalarMeasure_agree_Ico"
       ]
+    },
+    {
+      "description": "Querying `.sorry-db`, `.contagion-db`, and `.priority-ranking.json`",
+      "session": 221,
+      "heading": "What worked",
+      "sorry_refs": [
+        ".sorry-db",
+        ".contagion-db",
+        ".priority-ranking.json"
+      ]
+    },
+    {
+      "description": "Checking `PhysProof/Mathlib/SchurHadamard.lean` and",
+      "session": 221,
+      "heading": "What worked",
+      "sorry_refs": [
+        "PhysProof/Mathlib/SchurHadamard.lean"
+      ]
+    },
+    {
+      "description": "Checking Mathlib's `Analysis.InnerProductSpace.TensorProduct` \u2014",
+      "session": 221,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Analysis.InnerProductSpace.TensorProduct"
+      ]
     }
   ],
   "successful_strategies": [
@@ -12139,6 +12165,46 @@
       "type": "discovery",
       "context": "ib_resolvent_left_inverse",
       "description": "Cascade unlock: ib_resolvent_left_inverse proved, unblocking 4 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,stones_thm)"
+    },
+    {
+      "type": "strategy",
+      "context": "tendsto_product_tfc",
+      "description": "selected target: tendsto_product_tfc \u2014 98% sketch progress (41/42 steps), tagged SUSPICIOUS but the inner sorry was rated TRIVIAL in session calibration data. Most efficient kill"
+    },
+    {
+      "type": "strategy",
+      "context": "GaugeTransformation.inv",
+      "description": "selecting GaugeTransformation.inv' \u2014 def-sorry (cascade danger), never attempted, reasonable difficulty rating. Group inverse should be tractable"
+    },
+    {
+      "type": "discovery",
+      "context": "session_221",
+      "description": "survey complete: all 29 open sorrys are blocked by deep Mathlib gaps (Schur product, Sylvester inertia, computable polynomial GCD, charFunction, smooth structure, Riesz-Markov). The 'easy wins' are exhausted from prior sessions"
+    },
+    {
+      "type": "strategy",
+      "context": "bosonSym_re_inner_nonneg",
+      "description": "considering attack on Schur backport approach. PR #37297 (Matrix.PosSemidef.hadamard, merged April 9) not yet in local Mathlib v4.30.0-rc1. Investigating axiomatize-then-prove pattern from session 219"
+    },
+    {
+      "type": "discovery",
+      "context": "session_221",
+      "description": "DISCOVERY: PhysProof/Mathlib/SchurHadamard.lean already EXISTS with PosSemidef.hadamard fully proved (146 lines). Also PermanentPosSemidef.lean exists. Investigating why bosonSym_re_inner_nonneg isn't using it"
+    },
+    {
+      "type": "pattern",
+      "context": "session_221",
+      "description": "pattern: this session hit the 'session N+1 survey reveals all hard sorrys' state. 29 open sorrys form 4 clusters: (1) Schur-gated Sym^n/\u039b^n fields, (2) Sylvester-gated computable spectrum, (3) Mathlib-gap Lie group theorems, (4) deep infrastructure theorems (Riesz-Markov, charFunction, etc)"
+    },
+    {
+      "type": "discovery",
+      "context": "bosonSym_re_inner_nonneg",
+      "description": "infrastructure alignment: Schur (SchurHadamard.lean) + Permanent (PermanentPosSemidef.lean) both PROVED in PhysProof/Mathlib/. Generator case (bosonGramPerm_self_re_nonneg) PROVED. Remaining gap: lift from generators to sums via meta-Gram PSD \u2014 needs IPS on PiTensorProduct (Mathlib gap)"
+    },
+    {
+      "type": "discovery",
+      "context": "session_221",
+      "description": "Mathlib binary TensorProduct IPS EXISTS (Analysis/InnerProductSpace/TensorProduct.lean). Iterated version h \u2297 (h \u2297 ... \u2297 h) would work by induction, but bridges to PiTensorProduct / SymmetricPower aren't there yet"
     }
   ],
   "effectiveness": [
@@ -15634,10 +15700,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1399,
+    "journal_insights": 1402,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 24,
+    "activity_events": 32,
     "effectiveness_scored": 232
   },
   "by_module": {
