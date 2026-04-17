@@ -911,4 +911,27 @@ theorem inner_antiMap_self_smul (𝕜 : Type u) [RCLike 𝕜]
   simp only [starRingEnd_apply]
   ring
 
+/-! ### End-to-end positivity examples
+
+Demonstrate the full pipeline: from a tuple `(c, f)` of coefficients
+and vector tuples, derive positivity via the meta-Gram quadratic form. -/
+
+/-- Sanity check: the boson meta-Gram positivity applies to any
+    finite collection of vector tuples in any RCLike inner product space. -/
+example (𝕜 : Type) [RCLike 𝕜] (h : Type) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (f : Fin 3 → Fin 2 → h) (c : Fin 3 → 𝕜) :
+    0 ≤ RCLike.re
+      (∑ i : Fin 3, ∑ j : Fin 3, (star (c i) * c j) *
+        ∑ ρ : Equiv.Perm (Fin 2), ∏ k : Fin 2, inner 𝕜 ((f i) k) ((f j) (ρ k))) :=
+  gramPerm_quadForm_re_nonneg 𝕜 h f c
+
+/-- Sanity check: the fermion meta-Gram positivity applies symmetrically. -/
+example (𝕜 : Type) [RCLike 𝕜] (h : Type) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (f : Fin 3 → Fin 2 → h) (c : Fin 3 → 𝕜) :
+    0 ≤ RCLike.re
+      (∑ i : Fin 3, ∑ j : Fin 3, (star (c i) * c j) *
+        ∑ ρ : Equiv.Perm (Fin 2), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
+          ∏ k : Fin 2, inner 𝕜 ((f i) k) ((f j) (ρ k))) :=
+  fermionGramDet_quadForm_re_nonneg' 𝕜 h f c
+
 end PhysProof
