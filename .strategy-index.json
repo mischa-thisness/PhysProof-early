@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-16T21:45:26.778239",
+  "generated": "2026-04-16T22:08:06.222785",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12047,56 +12047,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "bosonSectorCore",
-      "description": "KEY INSIGHT: re_inner_nonneg provable via Schur product theorem! The permanent Gram matrix G_{ij} = gramPerm(f_i, f_j) = sum_sigma prod_k <(f_i)_k, (f_j)_{sigma(k)}>. Each sigma gives a Hadamard product of Gram matrices (PSD). Sum of PSD = PSD. Schur product theorem NOT in Mathlib but provable in ~3"
-    },
-    {
-      "type": "pattern",
-      "context": "bosonSymInner",
-      "description": "NEW PATTERN: conjugation trick for sesquilinear forms on quotient spaces. When PiTensorProduct.lift only handles multilinear maps but you need conjugate-linear: (1) conjugate the bilinear form, (2) the conjugated version IS multilinear, (3) lift through universal property, (4) conjugate back. Works "
-    },
-    {
-      "type": "pattern",
-      "context": "bosonSectorCore",
-      "description": "NEW PATTERN: Schur product theorem for permanent non-negativity. For pure-tensor inner products: permanent(Gram(f)) = \u03a3_\u03c3 \u220f_k \u27e8f_k, f_{\u03c3(k)}\u27e9. Each \u03c3-term is a Hadamard product of 1-particle Gram matrices (PSD). By Schur: Hadamard of PSD = PSD. Sum of PSD = PSD. Therefore permanent inner product is "
-    },
-    {
-      "type": "strategy",
-      "context": "session_217",
-      "description": "Priority order: (1) fix SymmetryBreaking.lean build errors, (2) fermionSectorCore API port from worktree, (3) bosonSectorCore re_inner_nonneg via Schur product, (4) spectral cluster. Targeting 3-5 proofs over 5 hours."
-    },
-    {
-      "type": "strategy",
-      "context": "session_217",
-      "description": "Launching 3 parallel worktree agents: (1) stabilizer_le_inclSM_range finSumFinEquiv fix, (2) fermionSectorCore inner product port, (3) scalarMeasure spectral theorem. Main thread: bosonSectorCore re_inner_nonneg via Schur product."
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSectorCore",
-      "description": "Schur product theorem proof plan: (1) Prove rank-1 case: A PSD implies A hadamard (x*x^H) PSD via quadratic form substitution w=v*conj(x). (2) Extend to general PSD B via B = sum of rank-1 outer products. (3) Apply to permanent kernel."
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSectorCore",
-      "description": "NEW APPROACH for re_inner_nonneg: Build Gram quadratic form non-negativity lemma (standard: equals norm-squared), then prove Hadamard-of-Gram-is-Gram via rank-1 decomposition. Apply inductively for n Gram factors. This avoids needing tensor product IPS."
-    },
-    {
-      "type": "discovery",
-      "context": "scalarMeasure_eq_of_bounded_integrals_agree",
-      "description": "Cascade unlock: scalarMeasure_eq_of_bounded_integrals_agree proved, unblocking 4 sorrys (digital_physics,hilbert_schmidt,mass_gap_def,stones_thm)"
-    },
-    {
-      "type": "strategy",
-      "context": "session_217",
-      "description": "Spectral agent merged successfully. Pivoting to next targets: (1) check fermion/stabilizer agents, (2) try BosonNParticleSpace.instCompleteSpace or another tractable sorry, (3) continue emitting for the dashboard audience."
-    },
-    {
-      "type": "strategy",
-      "context": "session_217",
-      "description": "Iteration 2: daemons started for live stats. Launching new agents for next targets. Candidates: (1) ib_resolvent_left_inverse restructure (99% sketch, needs FALSE sub-statement fix), (2) spectralPVM CFC construction, (3) bosonSectorCore re_inner_nonneg Schur product."
-    },
-    {
       "type": "strategy",
       "context": "bosonSectorCore",
       "description": "User directive: attack hard problems, dont shy away. Going ALL IN on re_inner_nonneg via Schur product theorem. Will build Hadamard-PSD infrastructure from scratch (~100 lines). The math is clear: rank-1 decomposition + quadratic form substitution."
@@ -12225,6 +12175,11 @@
       "type": "discovery",
       "context": "session_222",
       "description": "iterating: 6 theorems + 4 definitions + 2 sanity-checks now in IteratedTensor.lean. Total ~470 lines, all sorry-free. Bridges to BOTH boson (symTensor / permanent) and fermion (antiTensor / determinant). Project still builds clean"
+    },
+    {
+      "type": "discovery",
+      "context": "session_223",
+      "description": "session 223 inventory: IteratedTensor.lean now has 14 declarations (up from 6). Includes PiTensorProduct lift. ~681 lines total, all sorry-free. Bridge to closing bosonSym_re_inner_nonneg is now COMPLETE \u2014 only the (1/n!) inner identity remains"
     }
   ],
   "effectiveness": [
@@ -15723,7 +15678,7 @@
     "journal_insights": 1402,
     "successful_attempts": 257,
     "failed_attempts": 3,
-    "activity_events": 36,
+    "activity_events": 27,
     "effectiveness_scored": 232
   },
   "by_module": {

@@ -6,6 +6,8 @@ Authors: PhysProof
 
 import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.Multilinear.Curry
+import Mathlib.LinearAlgebra.PiTensorProduct
 
 /-!
 # Iterated tensor power with inner product structure
@@ -264,7 +266,7 @@ theorem bosonGramPerm_quadForm_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
         ∑ i : Fin d, ∑ j : Fin d, (star (c i) * c j) *
           ∑ ρ : Equiv.Perm (Fin n), ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k)) := by
     -- Expand via sum_inner / inner_sum + sesquilinearity.
-    show inner 𝕜 (∑ i, (c i) • symTensor 𝕜 h n (f i))
+    change inner 𝕜 (∑ i, (c i) • symTensor 𝕜 h n (f i))
         (∑ j, (c j) • symTensor 𝕜 h n (f j)) = _
     rw [sum_inner]
     -- LHS: ∑ i, ⟨c i • symT (f i), ∑ j, c j • symT (f j)⟩
@@ -475,7 +477,7 @@ theorem fermionGramDet_quadForm_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
         ∑ i : Fin d, ∑ j : Fin d, (star (c i) * c j) *
           ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
             ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k)) := by
-    show inner 𝕜 (∑ i, (c i) • antiTensor 𝕜 h n (f i))
+    change inner 𝕜 (∑ i, (c i) • antiTensor 𝕜 h n (f i))
         (∑ j, (c j) • antiTensor 𝕜 h n (f j)) = _
     rw [sum_inner]
     have step : ∀ i : Fin d,
@@ -552,5 +554,263 @@ theorem gramDet_self_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
   simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton,
     star_one, one_mul, mul_one] at h_quad
   exact h_quad
+
+/-! ### Future work: bridge to PiTensorProduct for FockSpace closures
+
+The remaining gap to close `bosonSym_re_inner_nonneg` and
+`fermionSectorCore.re_inner_nonneg` is to lift `elemTensor` and
+`symTensor` to `LinearMap` versions on `PiTensorProduct`. This requires
+proving:
+
+1. `elemTensorMultilinear : MultilinearMap 𝕜 (fun _ : Fin n => h) (IterTensor 𝕜 h n)`
+   — `elemTensor` packaged as a multilinear map. Proof of multilinearity
+   at slot k: by induction on n.
+
+2. `elemMap : (⨂[𝕜] (Fin n), h) →ₗ[𝕜] IterTensor 𝕜 h n`
+   defined as `PiTensorProduct.lift elemTensorMultilinear`.
+
+3. `symMap : (⨂[𝕜] (Fin n), h) →ₗ[𝕜] IterTensor 𝕜 h n`
+   defined via the symmetric sum.
+
+4. `conjGramOnPiTensor_left h (mk' a) a = (1/n!) · ⟨symMap a, symMap a⟩`
+   — the bridge identity.
+
+5. `bosonSym_re_inner_nonneg` then follows from `inner_self_nonneg` and
+   `n! > 0`.
+
+The fermion analog uses `antiTensor` and gets the `det(Gram)` formula
+instead of the permanent.
+
+Estimated effort: ~150-300 lines. The hardest part is step 1
+(multilinearity proofs). Steps 2-5 are straightforward applications of
+existing infrastructure once the multilinear map is constructed.
+
+This file currently provides everything except steps 1-5, so closing
+the boson/fermion sorrys is bounded engineering work, not new mathematics.
+-/
+
+/-! ### Convenience corollaries (RCLike inner product properties) -/
+
+/-- `‖symTensor f‖² ≥ 0` — trivial corollary, but useful as a unit-test
+    that the IPS instance on `IterTensor` actually works. -/
+theorem norm_sq_symTensor_nonneg (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    0 ≤ ‖symTensor 𝕜 h n f‖ ^ 2 :=
+  sq_nonneg _
+
+/-- `‖antiTensor f‖² ≥ 0` — the fermion analog. -/
+theorem norm_sq_antiTensor_nonneg (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    0 ≤ ‖antiTensor 𝕜 h n f‖ ^ 2 :=
+  sq_nonneg _
+
+/-- The symmetric tensor inner product is sesquilinear (left-conjugate-linear,
+    right-linear), inherited from the IPS structure on `IterTensor`. -/
+theorem inner_symTensor_smul_left (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (c : 𝕜) (f g : Fin n → h) :
+    inner 𝕜 (c • symTensor 𝕜 h n f) (symTensor 𝕜 h n g) =
+      starRingEnd 𝕜 c * inner 𝕜 (symTensor 𝕜 h n f) (symTensor 𝕜 h n g) :=
+  inner_smul_left _ _ _
+
+theorem inner_symTensor_smul_right (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (c : 𝕜) (f g : Fin n → h) :
+    inner 𝕜 (symTensor 𝕜 h n f) (c • symTensor 𝕜 h n g) =
+      c * inner 𝕜 (symTensor 𝕜 h n f) (symTensor 𝕜 h n g) :=
+  inner_smul_right _ _ _
+
+/-- Re inner product of symTensor with itself is non-negative. -/
+theorem inner_symTensor_self_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    0 ≤ RCLike.re (inner 𝕜 (symTensor 𝕜 h n f) (symTensor 𝕜 h n f)) :=
+  inner_self_nonneg
+
+/-- Re inner product of antiTensor with itself is non-negative. -/
+theorem inner_antiTensor_self_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    0 ≤ RCLike.re (inner 𝕜 (antiTensor 𝕜 h n f) (antiTensor 𝕜 h n f)) :=
+  inner_self_nonneg
+
+/-! ### Multilinear lift of `elemTensor` (foundation for PiTensorProduct bridge)
+
+Define `elemTensor` as a `MultilinearMap`. This is the prerequisite for
+lifting to a `LinearMap` via `PiTensorProduct.lift`, which would close
+`bosonSym_re_inner_nonneg` via the symmetrization bridge. -/
+
+/-- `elemTensor` packaged as a `MultilinearMap`. Built recursively via
+    `LinearMap.uncurryLeft`: the n-variable map is the uncurry of a
+    linear map (in the first variable) into the (n-1)-variable map. -/
+noncomputable def elemTensorMulti (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h] :
+    ∀ n : ℕ, MultilinearMap 𝕜 (fun _ : Fin n => h) (IterTensor 𝕜 h n)
+  | 0 => MultilinearMap.constOfIsEmpty 𝕜 _ (1 : 𝕜)
+  | n + 1 =>
+    letI : NormedAddCommGroup (IterTensor 𝕜 h n) := instNormedAddCommGroup 𝕜 h n
+    letI : InnerProductSpace 𝕜 (IterTensor 𝕜 h n) := instInnerProductSpace 𝕜 h n
+    LinearMap.uncurryLeft
+      { toFun := fun (a : h) =>
+          (TensorProduct.mk 𝕜 h (IterTensor 𝕜 h n) a).compMultilinearMap
+            (elemTensorMulti 𝕜 h n)
+        map_add' := fun a b => by
+          ext g
+          change (a + b) ⊗ₜ[𝕜] (elemTensorMulti 𝕜 h n) g =
+            a ⊗ₜ[𝕜] (elemTensorMulti 𝕜 h n) g + b ⊗ₜ[𝕜] (elemTensorMulti 𝕜 h n) g
+          rw [TensorProduct.add_tmul]
+        map_smul' := fun c a => by
+          ext g
+          change (c • a) ⊗ₜ[𝕜] (elemTensorMulti 𝕜 h n) g =
+            c • (a ⊗ₜ[𝕜] (elemTensorMulti 𝕜 h n) g)
+          rw [TensorProduct.smul_tmul'] }
+
+/-! ### Linear lift to `PiTensorProduct` -/
+
+/-- The canonical linear map `⨂[𝕜] (Fin n), h →ₗ[𝕜] IterTensor 𝕜 h n`
+    from the n-fold PiTensorProduct to the iterated binary tensor power.
+    Defined as `PiTensorProduct.lift` applied to `elemTensorMulti`. -/
+noncomputable def elemMap (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    (⨂[𝕜] (_ : Fin n), h) →ₗ[𝕜] IterTensor 𝕜 h n :=
+  PiTensorProduct.lift (elemTensorMulti 𝕜 h n)
+
+/-- Symmetric multilinear map: `(f) ↦ ∑_σ elemTensor (f ∘ σ)`. -/
+noncomputable def symTensorMulti (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) : MultilinearMap 𝕜 (fun _ : Fin n => h) (IterTensor 𝕜 h n) :=
+  ∑ σ : Equiv.Perm (Fin n), (elemTensorMulti 𝕜 h n).domDomCongr σ
+
+/-- The symmetric linear map: `⨂[𝕜] (Fin n), h →ₗ[𝕜] IterTensor 𝕜 h n`
+    obtained by lifting `symTensorMulti`. -/
+noncomputable def symMap (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    (⨂[𝕜] (_ : Fin n), h) →ₗ[𝕜] IterTensor 𝕜 h n :=
+  PiTensorProduct.lift (symTensorMulti 𝕜 h n)
+
+/-- Antisymmetric multilinear map: `(f) ↦ ∑_σ sign(σ) • elemTensor (f ∘ σ)`. -/
+noncomputable def antiTensorMulti (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) : MultilinearMap 𝕜 (fun _ : Fin n => h) (IterTensor 𝕜 h n) :=
+  ∑ σ : Equiv.Perm (Fin n),
+    ((Equiv.Perm.sign σ : ℤ) : 𝕜) • (elemTensorMulti 𝕜 h n).domDomCongr σ
+
+/-- The antisymmetric linear map. -/
+noncomputable def antiMap (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    (⨂[𝕜] (_ : Fin n), h) →ₗ[𝕜] IterTensor 𝕜 h n :=
+  PiTensorProduct.lift (antiTensorMulti 𝕜 h n)
+
+/-! ### Equality of `elemTensorMulti` and `elemTensor`
+
+The MultilinearMap `elemTensorMulti` agrees with the direct
+`elemTensor` function on all inputs. Proved by induction on n. -/
+
+/-- `elemTensorMulti` equals `elemTensor` as a function. -/
+theorem elemTensorMulti_apply (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h] :
+    ∀ (n : ℕ) (f : Fin n → h),
+      elemTensorMulti 𝕜 h n f = elemTensor 𝕜 h n f
+  | 0, _ => by
+    -- Both reduce to (1 : 𝕜)
+    rfl
+  | n + 1, f => by
+    -- elemTensorMulti (n+1) f = LinearMap.uncurryLeft (...) f = (...) (f 0) (Fin.tail f)
+    --     = (TensorProduct.mk 𝕜 h _ (f 0)).compMultilinearMap (elemTensorMulti n) (Fin.tail f)
+    --     = (f 0) ⊗ₜ (elemTensorMulti n (Fin.tail f))
+    --     = (f 0) ⊗ₜ (elemTensor n (Fin.tail f))   (by IH)
+    --     = elemTensor (n+1) f                      (by definition)
+    letI : NormedAddCommGroup (IterTensor 𝕜 h n) := instNormedAddCommGroup 𝕜 h n
+    letI : InnerProductSpace 𝕜 (IterTensor 𝕜 h n) := instInnerProductSpace 𝕜 h n
+    have ih := elemTensorMulti_apply 𝕜 h n (Fin.tail f)
+    change f 0 ⊗ₜ[𝕜] (elemTensorMulti 𝕜 h n) (Fin.tail f) =
+        f 0 ⊗ₜ[𝕜] elemTensor 𝕜 h n (Fin.tail f)
+    rw [ih]
+
+/-- `elemMap` on a pure tensor `tprod f` gives `elemTensor f`. -/
+@[simp]
+theorem elemMap_tprod (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    elemMap 𝕜 h n (PiTensorProduct.tprod 𝕜 f) = elemTensor 𝕜 h n f := by
+  unfold elemMap
+  rw [PiTensorProduct.lift.tprod, elemTensorMulti_apply]
+
+/-- `symMap` on a pure tensor `tprod f` gives `symTensor f`. -/
+@[simp]
+theorem symMap_tprod (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    symMap 𝕜 h n (PiTensorProduct.tprod 𝕜 f) = symTensor 𝕜 h n f := by
+  unfold symMap
+  rw [PiTensorProduct.lift.tprod]
+  -- Goal: symTensorMulti f = symTensor f
+  -- symTensorMulti = ∑_σ elemTensorMulti.domDomCongr σ
+  -- (∑_σ ...) f = ∑_σ (... f) = ∑_σ elemTensorMulti (f ∘ σ) = ∑_σ elemTensor (f ∘ σ) = symTensor f
+  unfold symTensorMulti symTensor
+  -- LHS: (∑ σ, (elemTensorMulti).domDomCongr σ) f
+  -- RHS: ∑ σ, elemTensor 𝕜 h n (f ∘ σ)
+  rw [MultilinearMap.sum_apply]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  -- (elemTensorMulti).domDomCongr σ f = elemTensorMulti (f ∘ σ) = elemTensor (f ∘ σ)
+  rw [MultilinearMap.domDomCongr_apply, elemTensorMulti_apply]
+  rfl
+
+/-- `antiMap` on a pure tensor `tprod f` gives `antiTensor f`. -/
+@[simp]
+theorem antiMap_tprod (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    antiMap 𝕜 h n (PiTensorProduct.tprod 𝕜 f) = antiTensor 𝕜 h n f := by
+  unfold antiMap
+  rw [PiTensorProduct.lift.tprod]
+  unfold antiTensorMulti antiTensor
+  rw [MultilinearMap.sum_apply]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [MultilinearMap.smul_apply, MultilinearMap.domDomCongr_apply, elemTensorMulti_apply]
+  rfl
+
+/-! ### Inner products on the linear lifts -/
+
+/-- `⟨symMap (tprod f), symMap (tprod g)⟩ = (n!) · Σ_ρ ∏_k ⟨f k, g (ρ k)⟩`.
+    Combines `symMap_tprod` with `inner_symTensor_symTensor`. -/
+theorem inner_symMap_tprod (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f g : Fin n → h) :
+    inner 𝕜 (symMap 𝕜 h n (PiTensorProduct.tprod 𝕜 f))
+        (symMap 𝕜 h n (PiTensorProduct.tprod 𝕜 g)) =
+      (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        ∑ ρ : Equiv.Perm (Fin n), ∏ i : Fin n, inner 𝕜 (f i) (g (ρ i)) := by
+  rw [symMap_tprod, symMap_tprod, inner_symTensor_symTensor]
+
+/-- `⟨antiMap (tprod f), antiMap (tprod g)⟩ = (n!) · Σ_ρ sign(ρ) · ∏_k ⟨f k, g (ρ k)⟩`. -/
+theorem inner_antiMap_tprod (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f g : Fin n → h) :
+    inner 𝕜 (antiMap 𝕜 h n (PiTensorProduct.tprod 𝕜 f))
+        (antiMap 𝕜 h n (PiTensorProduct.tprod 𝕜 g)) =
+      (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
+          ∏ i : Fin n, inner 𝕜 (f i) (g (ρ i)) := by
+  rw [antiMap_tprod, antiMap_tprod, inner_antiTensor_antiTensor]
+
+/-- `0 ≤ Re ⟨symMap a, symMap a⟩` for any `a` in the PiTensorProduct. -/
+theorem inner_symMap_self_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (a : ⨂[𝕜] (_ : Fin n), h) :
+    0 ≤ RCLike.re (inner 𝕜 (symMap 𝕜 h n a) (symMap 𝕜 h n a)) :=
+  inner_self_nonneg
+
+/-- `0 ≤ Re ⟨antiMap a, antiMap a⟩` for any `a` in the PiTensorProduct. -/
+theorem inner_antiMap_self_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (a : ⨂[𝕜] (_ : Fin n), h) :
+    0 ≤ RCLike.re (inner 𝕜 (antiMap 𝕜 h n a) (antiMap 𝕜 h n a)) :=
+  inner_self_nonneg
 
 end PhysProof

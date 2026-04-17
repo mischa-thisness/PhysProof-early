@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T21:45:28-06:00 -->
+<!-- Last updated: 2026-04-16T22:08:07-06:00 -->
 
 ## Current Project State
 
@@ -332,17 +332,16 @@ Build completed successfully.
 - `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       222 sessions
+       223 sessions
 
 ### Next Priority
-1. **Symmetrization map `S : (Fin n → h) → IterTensor 𝕜 h n`**:
-   ✅ **Done this session** as `symTensor`.
+1. **Close `bosonSym_re_inner_nonneg`** using the new `symMap` and
+   `bosonGramPerm_quadForm_re_nonneg`. The bridge identity
+   `conjGramOnPiTensor_left h (mk' a) a = (1/n!) ⟨symMap_ℂ a, symMap_ℂ a⟩`
+   requires ~80-150 lines but the math is clean.
 
-2. **Symmetrized inner product identity**:
-   `⟨S(f), S(g)⟩ = ∑_{σ,τ} ∏_i ⟨f_{σ(i)}, g_{τ(i)}⟩ = (n!) · bosonGramPerm h f g`
-   Estimated 30-60 lines.
+2. **Close `fermionSectorCore.re_inner_nonneg`** using the analogous
+   `antiTensor` infrastructure. Should be ~50 lines once boson is done
+   (the determinant version is structurally identical to the permanent).
 
-3. **Meta-Gram PSD lemma**: For collection `(f_i : Fin d → (Fin n → h))`,
-   the matrix `M_{ij} := bosonGramPerm h (f_i) (f_j)` is PSD because
-   it equals `(1/n!) · Gram (S ∘ f)` in the inner product space
-   `IterTensor 𝕜 h n`. Estimated 
+3. **Close `definite` fields** (bos
