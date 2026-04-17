@@ -555,38 +555,39 @@ theorem gramDet_self_re_nonneg (𝕜 : Type u) [RCLike 𝕜]
     star_one, one_mul, mul_one] at h_quad
   exact h_quad
 
-/-! ### Future work: bridge to PiTensorProduct for FockSpace closures
+/-! ### Status: bridge to PiTensorProduct (sessions 222–225)
 
-The remaining gap to close `bosonSym_re_inner_nonneg` and
-`fermionSectorCore.re_inner_nonneg` is to lift `elemTensor` and
-`symTensor` to `LinearMap` versions on `PiTensorProduct`. This requires
-proving:
+The bridge to close `bosonSym_re_inner_nonneg` and
+`fermionSectorCore.re_inner_nonneg` is built up across sessions 222–225:
 
-1. `elemTensorMultilinear : MultilinearMap 𝕜 (fun _ : Fin n => h) (IterTensor 𝕜 h n)`
-   — `elemTensor` packaged as a multilinear map. Proof of multilinearity
-   at slot k: by induction on n.
+✅ **Step 1** — `elemTensorMulti : MultilinearMap 𝕜 ... (IterTensor 𝕜 h n)`
+   `elemTensor` packaged as a multilinear map (built via
+   `LinearMap.uncurryLeft` and `MultilinearMap.constOfIsEmpty`).
 
-2. `elemMap : (⨂[𝕜] (Fin n), h) →ₗ[𝕜] IterTensor 𝕜 h n`
-   defined as `PiTensorProduct.lift elemTensorMultilinear`.
+✅ **Step 2** — `elemMap : (⨂[𝕜] Fin n, h) →ₗ[𝕜] IterTensor 𝕜 h n`
+   defined as `PiTensorProduct.lift elemTensorMulti`. Computes
+   `elemTensor f` on pure tensors (`elemMap_tprod`).
 
-3. `symMap : (⨂[𝕜] (Fin n), h) →ₗ[𝕜] IterTensor 𝕜 h n`
-   defined via the symmetric sum.
+✅ **Step 3** — `symMap`, `antiMap` analogs with `_tprod` identities.
 
-4. `conjGramOnPiTensor_left h (mk' a) a = (1/n!) · ⟨symMap a, symMap a⟩`
-   — the bridge identity.
+⏳ **Step 4** — Bilinear bridge: prove
+   `conjGramOnPiTensor_left h (mk' a) b = (1/n!) · ⟨symMap_ℂ a, symMap_ℂ b⟩`
+   for all `a, b ∈ ⨂[ℂ] Fin n, h`. This requires double induction
+   on `(a, b)` using `PiTensorProduct.induction_on'`. On the generator
+   pair `(tprodCoeff c f, tprodCoeff d g)`, both sides reduce to
+   `star(c) * d * bosonGramPerm h f g`, so the base case is `rfl`-like.
+   The bilinear extension uses the sesquilinear expansion lemmas
+   from this session (`inner_symMap_self_add` etc.).
 
-5. `bosonSym_re_inner_nonneg` then follows from `inner_self_nonneg` and
-   `n! > 0`.
+⏳ **Step 5** — `bosonSym_re_inner_nonneg` follows from step 4 + `inner_self_nonneg` + `n! > 0`.
 
-The fermion analog uses `antiTensor` and gets the `det(Gram)` formula
-instead of the permanent.
+The fermion analog uses `antiTensorMulti`, `antiMap`, the det formula
+(`Σ_ρ sign(ρ) ∏_k ...`) — all infrastructure is in place.
 
-Estimated effort: ~150-300 lines. The hardest part is step 1
-(multilinearity proofs). Steps 2-5 are straightforward applications of
-existing infrastructure once the multilinear map is constructed.
-
-This file currently provides everything except steps 1-5, so closing
-the boson/fermion sorrys is bounded engineering work, not new mathematics.
+**Remaining effort estimate:** ~80-150 lines for step 4 in a
+FockSpace.lean change that imports `PhysProof.Mathlib.IteratedTensor`,
+plus ~20 lines each for steps 5 (boson) and the fermion analog.
+This is bounded engineering, not new mathematics.
 -/
 
 /-! ### Convenience corollaries (RCLike inner product properties) -/

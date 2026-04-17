@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-16T22:21:52-06:00 -->
+<!-- Last updated: 2026-04-16T22:28:27-06:00 -->
 
 ## Current Project State
 
@@ -332,18 +332,18 @@ Build completed successfully.
 - `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       225 sessions
+       226 sessions
 
 ### Next Priority
-Same as session 224's recommendations:
+The next session has a clear playbook:
 
-1. **Bilinear bridge proof** (~80-150 lines): prove
-   `conjGramOnPiTensor_left h (mk' a) b = (1/n!) · ⟨symMap_ℂ a, symMap_ℂ b⟩`
-   for all `a, b ∈ ⨂[ℂ] (Fin n), h` by double induction. Use
-   `inner_symMap_self_add` and `inner_symMap_self_smul` from this
-   session as building blocks.
+1. Add `import PhysProof.Mathlib.IteratedTensor` to
+   `PhysProof/Physics/QFT/FreeField/FockSpace.lean`.
 
-2. **Apply bridge** (~20 lines): close `bosonSym_re_inner_nonneg`.
+2. Add a private theorem
+   `private theorem conjGramOnPiTensor_left_bridge (h : Type u) ... :`
+   `conjGramOnPiTensor_left h ((addConGen ...).mk' a) b =`
+   `(Fintype.card (Equiv.Perm (Fin n)) : ℂ)⁻¹ * inner ℂ (symMap ℂ h n a) (symMap ℂ h n b)`
 
-3. **Fermion analog** (~80-150 lines): mirror with `antiMap` and
-   `fermionSectorCore.re_inner_nonneg`.
+   Proof by double induction on (a, b) using
+   `PiTensorProduct.induction_on'`. The base case (both genera

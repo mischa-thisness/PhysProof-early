@@ -1,9 +1,9 @@
 {
-  "updated": "2026-04-16T22:21:51.928152",
+  "updated": "2026-04-16T22:28:26.890604",
   "trends": {
-    "sessions_analyzed": 8,
+    "sessions_analyzed": 9,
     "total_proved": 26,
-    "avg_proved_per_session": 3.25,
+    "avg_proved_per_session": 2.89,
     "proved_trend": [
       2.0,
       1.5,
@@ -12,7 +12,8 @@
       3.0,
       3.83,
       3.43,
-      3.25
+      3.25,
+      2.89
     ],
     "signal_trend": [
       0.345,
@@ -22,15 +23,16 @@
       0.235,
       0.221,
       0.2,
-      0.203
+      0.187,
+      0.196
     ],
     "stuck_to_proved_rate": 0.0,
     "anomalies": [
       "Session 4: 0 proofs despite 21 manual events"
     ],
     "top_modules": {},
-    "latest_proved_avg": 3.25,
-    "latest_signal_avg": 0.203
+    "latest_proved_avg": 2.89,
+    "latest_signal_avg": 0.196
   },
   "session_stats": [
     {
@@ -119,13 +121,25 @@
     },
     {
       "session_id": 8,
-      "total_events": 18,
+      "total_events": 43,
       "manual_events": 4,
-      "auto_events": 13,
+      "auto_events": 36,
       "proved": 2,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.222,
+      "signal_ratio": 0.093,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 9,
+      "total_events": 15,
+      "manual_events": 4,
+      "auto_events": 10,
+      "proved": 0,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.267,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }
