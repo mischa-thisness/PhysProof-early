@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T14:58:50.801088",
+  "generated": "2026-04-19T17:56:09.624724",
   "stats": {
     "total": 20,
     "total_sorry_tokens": 35,
@@ -23,10 +23,10 @@
         "done_tokens": 150
       },
       "2": {
-        "open": 5,
-        "done": 142,
-        "open_tokens": 5,
-        "done_tokens": 142
+        "open": 2,
+        "done": 145,
+        "open_tokens": 2,
+        "done_tokens": 145
       },
       "3": {
         "open": 6,
@@ -53,10 +53,10 @@
         "done_tokens": 17
       },
       "7": {
-        "open": 4,
-        "done": 25,
-        "open_tokens": 4,
-        "done_tokens": 25
+        "open": 2,
+        "done": 27,
+        "open_tokens": 2,
+        "done_tokens": 27
       },
       "8": {
         "open": 1,
@@ -1542,13 +1542,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1237,
+      "line": 1228,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
       "status": "done",
       "difficulty": "mathlib-blocker",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Induction on n using the fibration SU(n) \u2192 SU(n+1) \u2192 S^{2n+1}.",
       "reference": "Br\u00f6cker & tom Dieck, Representations of Compact Lie Groups, III.8.13",
@@ -1610,7 +1610,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 57] [success] real proofs!",
-      "line": 1301,
+      "line": 1283,
       "missing_typeclasses": [],
       "name": "theorem pauli_comm_T1_T2",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27",
@@ -1643,7 +1643,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T20:38:27.291830",
       "last_attempt_notes": "",
-      "line": 1307,
+      "line": 1289,
       "missing_typeclasses": [],
       "name": "theorem pauli_comm_T2_T3",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27",
@@ -1676,7 +1676,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:04:56.904105",
       "last_attempt_notes": "",
-      "line": 1324,
+      "line": 1306,
       "missing_typeclasses": [],
       "name": "def killingForm",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1727,7 +1727,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 113] [success] (from journal)",
-      "line": 1328,
+      "line": 1310,
       "missing_typeclasses": [],
       "name": "theorem killingForm_negative_definite",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1760,7 +1760,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T11:23:31.872132",
       "last_attempt_notes": "",
-      "line": 1397,
+      "line": 1379,
       "missing_typeclasses": [],
       "name": "theorem det_surjective_onto_U1",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1793,7 +1793,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T12:51:58.680093",
       "last_attempt_notes": "",
-      "line": 1434,
+      "line": 1416,
       "missing_typeclasses": [],
       "name": "def SU_into_SL",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2668,13 +2668,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2753,
+      "line": 2775,
       "name": "lemma psu_simple",
       "kind": "lemma",
       "decl_name": "psu_simple",
       "status": "done",
       "difficulty": "mathlib-blocker",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n \u2265 2: it has no proper normal subgroups (not even finite/discrete ones).  This is a purely algebraic result (no topology). It follows from su(n) be",
       "strategy": "Two approaches:",
       "reference": "",
@@ -2737,7 +2737,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 3083,
+      "line": 3092,
       "missing_typeclasses": [],
       "name": "instance instCompactSimpleLieGroupSU",
       "reference": "",
@@ -2751,13 +2751,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3126,
+      "line": 3156,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
       "status": "done",
       "difficulty": "mathlib-blocker",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "SO(n) simplicity for n \u2265 5 via block embedding of SO(3).",
       "strategy": "Same as sun_simple but using SO(3) blocks in SO(n).",
       "reference": "Hall, Lie Groups, Cor. 3.47",
@@ -2818,7 +2818,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 3164,
+      "line": 3175,
       "missing_typeclasses": [],
       "name": "instance SOSimple",
       "reference": "Montgomery-Zippin, Topological Transformation Groups, Ch. 4",
@@ -9141,74 +9141,6 @@
       "universe_polymorphism": []
     },
     {
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 533,
-      "name": "theorem bisectLimit_is_eigenvalue",
-      "kind": "theorem",
-      "decl_name": "bisectLimit_is_eigenvalue",
-      "status": "done",
-      "difficulty": "hard",
-      "sorry_count": 1,
-      "description": "The bisection limit is an eigenvalue of the real matrix: there exists an eigenvector v with A *\u1d65 v = \u03bb \u2022 v where \u03bb is the bisection limit. This follows from the fact that bisection narrows an interval",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "band_gap",
-        "certified_approx"
-      ],
-      "blocks": [
-        "prediction_equiv"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-04-19T15:20:17.386829",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 549,
-      "name": "theorem bisectNth_converges_to_ith",
-      "kind": "theorem",
-      "decl_name": "bisectNth_converges_to_ith",
-      "status": "done",
-      "difficulty": "hard",
-      "sorry_count": 1,
-      "description": "The bisection sequence for the i-th eigenvalue converges to the i-th smallest eigenvalue. The key property is that countEigsBelow correctly counts eigenvalues (via leading principal minor sign changes",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "band_gap",
-        "certified_approx"
-      ],
-      "blocks": [
-        "prediction_equiv"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-04-19T15:20:17.450413",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
       "attempt_history": [
         {
           "reason": "",
@@ -9254,7 +9186,75 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 589,
+      "line": 575,
+      "name": "theorem bisectLimit_is_eigenvalue",
+      "kind": "theorem",
+      "decl_name": "bisectLimit_is_eigenvalue",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "The bisection limit is an eigenvalue of the real matrix: there exists an eigenvector v with A *\u1d65 v = \u03bb \u2022 v where \u03bb is the bisection limit. This follows from the fact that bisection narrows an interval",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-19T15:20:17.386829",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 604,
+      "name": "theorem bisectNth_converges_to_ith",
+      "kind": "theorem",
+      "decl_name": "bisectNth_converges_to_ith",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "The bisection sequence for the i-th eigenvalue converges to the i-th smallest eigenvalue. The key property is that countEigsBelow correctly counts eigenvalues (via leading principal minor sign changes",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-19T15:20:17.450413",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 643,
       "name": "theorem RatHermitian.computableEigenvalues_agree",
       "kind": "theorem",
       "decl_name": "RatHermitian.computableEigenvalues_agree",
@@ -9318,7 +9318,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally correct, inherits from computableEigenvalues.",
-      "line": 627,
+      "line": 681,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableSpectralGap",
       "reference": "",
@@ -9332,7 +9332,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 710,
+      "line": 764,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
@@ -28126,8 +28126,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
@@ -28243,8 +28243,8 @@
         }
       ],
       "axiom_count": 10,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
@@ -29957,7 +29957,7 @@
       "auditDate": "2026-03-24",
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -37508,5 +37508,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 670
+  }
 }

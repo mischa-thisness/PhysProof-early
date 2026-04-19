@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-19T12:41:47.015839",
-  "total_scored": 26,
+  "generated": "2026-04-19T17:56:10.246247",
+  "total_scored": 20,
   "frontier_count": 4,
   "targets": [
     {
@@ -26,7 +26,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1388,
+      "line": 1416,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -46,7 +46,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2070,
+      "line": 2098,
       "kind": "instance",
       "difficulty": "hard",
       "score": 20,
@@ -82,26 +82,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "simply_connected",
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1237,
-      "kind": "theorem",
-      "difficulty": "mathlib-blocker",
-      "score": 16,
-      "components": {
-        "base": 16,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "freeScalarField",
@@ -164,69 +144,9 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "psu_simple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2753,
-      "kind": "lemma",
-      "difficulty": "mathlib-blocker",
-      "score": 8,
-      "components": {
-        "base": 8,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "son_simple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3126,
-      "kind": "lemma",
-      "difficulty": "mathlib-blocker",
-      "score": 8,
-      "components": {
-        "base": 8,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "annihilationComponent_adjoint",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2631,
-      "kind": "theorem",
-      "difficulty": "mathlib-blocker",
-      "score": 8,
-      "components": {
-        "base": 8,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3063,
+      "line": 3358,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -246,7 +166,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3625,
+      "line": 3920,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": 8,
@@ -304,49 +224,9 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "bisectLimit_is_eigenvalue",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 533,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "bisectNth_converges_to_ith",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 549,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "RatHermitian.computableEigenvalues_agree",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 589,
+      "line": 643,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -5,
@@ -466,7 +346,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2890,
+      "line": 3185,
       "kind": "theorem",
       "difficulty": "mathlib-blocker",
       "score": -17,
@@ -506,7 +386,7 @@
     {
       "name": "RatHermitian.gapDetector_agrees",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 710,
+      "line": 764,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -55,

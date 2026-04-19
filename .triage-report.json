@@ -1,18 +1,18 @@
 {
-  "generated": "2026-04-19T12:41:46.799035",
-  "total_triaged": 26,
+  "generated": "2026-04-19T17:56:10.026872",
+  "total_triaged": 20,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 1,
     "SUSPICIOUS": 6,
-    "UNKNOWN": 16,
+    "UNKNOWN": 10,
     "LIKELY_TRUE": 2
   },
   "results": [
     {
       "name": "RatHermitian.gapDetector_agrees",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 710,
+      "line": 764,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -134,7 +134,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2890,
+      "line": 3185,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -173,42 +173,6 @@
       "blocks_count": 1
     },
     {
-      "name": "simply_connected",
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1237,
-      "status": "open",
-      "difficulty": "mathlib-blocker",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 3
-    },
-    {
-      "name": "psu_simple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2753,
-      "status": "open",
-      "difficulty": "mathlib-blocker",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
-      "name": "son_simple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3126,
-      "status": "open",
-      "difficulty": "mathlib-blocker",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
       "name": "spectralPVM_exists",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 343,
@@ -225,7 +189,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1388,
+      "line": 1416,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -239,7 +203,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2070,
+      "line": 2098,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -251,21 +215,9 @@
       "blocks_count": 2
     },
     {
-      "name": "annihilationComponent_adjoint",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2631,
-      "status": "open",
-      "difficulty": "mathlib-blocker",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3063,
+      "line": 3358,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -277,7 +229,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3625,
+      "line": 3920,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -301,33 +253,9 @@
       "blocks_count": 2
     },
     {
-      "name": "bisectLimit_is_eigenvalue",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 533,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "bisectNth_converges_to_ith",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 549,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
       "name": "RatHermitian.computableEigenvalues_agree",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 589,
+      "line": 643,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,

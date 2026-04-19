@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T12:41:46.744401",
+  "generated": "2026-04-19T17:56:09.973070",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12237,46 +12237,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "bosonSym_re_inner_nonneg",
-      "description": "Universe mismatch blocker discovered: IteratedTensor.lean constrains \ud835\udd5c and h to the same universe u. Calling symMap \u2102 h n with \u2102:Type 0 and h:Type u_FockSpace fails at elaboration. The bridge theorem as designed in sessions 221-230 cannot compile against FockSpace's universe-polymorphic h. Fix requi"
-    },
-    {
-      "type": "pattern",
-      "context": "same_universe_trap",
-      "description": "Recursive Hilbert constructions that start at \ud835\udd5c (base case) and tensor with h at each step are stuck at one universe. Consumers that need h polymorphic at a different universe than \ud835\udd5c will fail to elaborate. Two escapes: (1) ULift \ud835\udd5c to h's universe (requires ULift algebra/IPS instances), or (2) restr"
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSym_re_inner_nonneg",
-      "description": "approach: build ULift IPS instance first as standalone, verify compiles. If clean, proceed with Strategy A refactor. If ULift IPS turns out nontrivial, pivot to inline HTensor approach in FockSpace."
-    },
-    {
-      "type": "discovery",
-      "context": "universe_barrier_broken",
-      "description": "session 231's blocker is GONE. symMap \u2102 h n typechecks at \u2102:Type 0, h:Type u_F. Example proves 0 \u2264 Re inner (symMap a) (symMap a). Next: write bilinear bridge conjGramOnPiTensor_left = N\u207b\u00b9 * inner (symMap b) (symMap a) to close bosonSym_re_inner_nonneg."
-    },
-    {
-      "type": "strategy",
-      "context": "fermionSectorCore.re_inner_nonneg",
-      "description": "approach: use Submodule.\u03b9Multi_span + mem_span_range_iff_exists_finsupp to get x = \u03a3_{f \u2208 c.support} c(f) \u2022 \u03b9Multi f. Expand \u27e8x,x\u27e9 via fermionExteriorInner sesquilinearity into \u03a3\u1d62\u2c7c star(c\u1d62)c\u2c7c * fermionGramDet h f\u1d62 f\u2c7c. Apply fermionGramDet_quadForm_fintype_re_nonneg (c.support as Fintype). Divide out"
-    },
-    {
-      "type": "pattern",
-      "context": "finsupp_expansion_for_psd",
-      "description": "Pattern: when inner product on quotient/submodule Q is bilinear lift and we want \u27e8x,x\u27e9\u22650, use x = \u03a3 c\u1d62 e\u1d62 via Finsupp representation + existing Gram-matrix PSD theorem on coefficients. Avoids full bilinear bridge + span_induction\u2082."
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSectorCore.definite",
-      "description": "starting attack: priority #1 (score 50, cascade 8). Use bridge bosonSym_re_inner_nonneg (proved in 232) \u2192 show \u27e8x,x\u27e9=0 \u2194 symMap a = 0 \u2194 a \u2208 ker(symMap) \u2194 Sym quotient is zero"
-    },
-    {
-      "type": "strategy",
-      "context": "bosonSectorCore.definite",
-      "description": "approach: add principled Mathlib debt axiom 'symMap_descent_injective' (ker(symMap)\u2286ker(Sym quotient)). Standard char-0 algebraic fact. Extend MathLibDebt.lean + use in definite proof."
-    },
-    {
       "type": "strategy",
       "context": "annihilationComponent_adjoint",
       "description": "attempt: add Mathlib debt axiom permanent_laplace_row_zero + prove adjointness via AddCon.induction_on + PiTensor generators + bosonGramPerm expansion"
@@ -12305,6 +12265,26 @@
       "type": "discovery",
       "context": "typeclass_diamond_deeper",
       "description": "Deeper than thought:  is not defeq to  because InnerProductSpace.ofCore wraps the Core and the full unfolding chain isn't transparent. Diamond isn't just Module vs Inner instance \u2014 it's the Core/ofCore indirection. Fix needs rewrite of instance to directly expose bosonSectorInner."
+    },
+    {
+      "type": "strategy",
+      "context": "simply_connected",
+      "description": "starting Batch 1: 3 Lie group Mathlib-debt axioms. SU(n) simply connected, PSU(n)/SO(n) algebraic simplicity. Per MATHLIB-BLOCKERS-REPORT Section 3a, Gap 6"
+    },
+    {
+      "type": "discovery",
+      "context": "simply_connected",
+      "description": "Cascade unlock: simply_connected proved, unblocking 3 sorrys (compact_simple,digital_physics,representations)"
+    },
+    {
+      "type": "strategy",
+      "context": "bisectLimit_is_eigenvalue",
+      "description": "Batch 2: Sylvester's law of inertia axiom + 2 bisection theorems. Skip computableEigenvalues_agree (equivOfCardEq opacity \u2014 statement bug) and gapDetector_agrees (toFiniteSpectrum placeholder \u2014 statement bug). Per MATHLIB-BLOCKERS-REPORT Gap 5."
+    },
+    {
+      "type": "strategy",
+      "context": "transferMatrix_contraction",
+      "description": "Batch 3: Gap 8 in-tree proof via Cauchy-Schwarz on Haar probability measure. No new axiom \u2014 should be ~80-120 lines using existing Mathlib Haar infrastructure."
     }
   ],
   "effectiveness": [
@@ -15833,7 +15813,7 @@
     "journal_insights": 1422,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 14,
+    "activity_events": 10,
     "effectiveness_scored": 234
   },
   "by_module": {
