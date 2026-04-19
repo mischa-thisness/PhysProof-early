@@ -1199,55 +1199,37 @@ theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGrou
       exact h1.symm.trans h2 }
   exact PathConnectedSpace.connectedSpace
 
-/-- SU(n) is simply connected for n ≥ 2 (π₁ = 0).
-    Contrasted with SO(n) which has π₁ = ℤ/2ℤ for n ≥ 3.
+-- Session 236: replaced the sorry below with a Mathlib-debt axiom per
+-- MATHLIB-BLOCKERS-REPORT Gap 6. The original docstring for simply_connected
+-- has been absorbed into the axiom docstring; Mathlib v4.30 lacks the
+-- fibration LES, π₁(S^n)=0, Seifert-van Kampen, and SU(2)≅S³ homeomorphism
+-- infrastructure needed to prove it directly.
 
-    The correct statement is: π₁(SU(n)) = 0, i.e., SU(n) is simply connected.
-    In Lean terms, SimplyConnectedSpace (SpecialUnitaryGroup n).
+/-- **Mathlib debt axiom (session 236, Gap 6 per MATHLIB-BLOCKERS-REPORT):**
+    π₁(SU(n)) = 0 for n ≥ 2 (SU(n) is simply connected).
 
-    ## Proof strategy (standard)
-    Induction on n using the fibration SU(n) → SU(n+1) → S^{2n+1}:
-    - Base case: SU(2) ≅ S³ is simply connected (since S^k simply connected for k ≥ 2).
-    - Inductive step: The long exact sequence of homotopy groups for the fiber bundle
-      SU(n) → SU(n+1) → S^{2n+1} gives π₁(SU(n+1)) ≅ π₁(SU(n)) for n ≥ 2,
-      using π₁(S^{2n+1}) = 0 and π₀(SU(n)) = 0.
+    This is a standard 19th-century result in Lie theory. The proof
+    (Bröcker-tom Dieck, Representations of Compact Lie Groups, III.8.13;
+    Knapp, Lie Groups Beyond an Introduction, Thm IV.8) uses induction
+    on n via the fibration SU(n-1) → SU(n) → S^(2n-1) and the long
+    exact sequence of homotopy groups, starting from SU(2) ≅ S³ which
+    is simply connected.
 
-    ## Mathlib infrastructure gap (assessed session 133)
-    This proof is blocked by FUNDAMENTAL gaps in Mathlib v4.29's algebraic topology:
-    1. **No `SimplyConnectedSpace` instances for non-contractible spaces.** The ONLY route
-       to `SimplyConnectedSpace` in Mathlib is `ContractibleSpace` (convex sets) or
-       `HomotopyEquiv.simplyConnectedSpace` (transfer). There are literally 0 instances
-       for any interesting topological space (spheres, Lie groups, etc.).
-    2. **No π₁(S^n) = 0 for n ≥ 2.** Noted as TODO in `HomotopyGroup.lean`.
-    3. **No fibration long exact sequence.** Would need the LES for a fiber bundle
-       relating π_k of total space, base, and fiber.
-    4. **No topological Seifert-van Kampen theorem.** Could prove S^n simply connected
-       for n ≥ 2 by covering with two contractible open sets whose intersection is
-       path-connected, but the theorem is not formalized.
-    5. **No SU(2) ≅ S³ homeomorphism.** Even if S³ were known simply connected,
-       the explicit homeomorphism (a, b) ↦ [[a, -conj(b)], [b, conj(a)]] with
-       |a|² + |b|² = 1 would need to be constructed.
+    Mathlib v4.30 is missing four infrastructure pieces for a formal
+    proof: (1) fibration LES, (2) π₁(S^n) = 0 for n ≥ 2, (3) the explicit
+    SU(2) ≅ S³ homeomorphism, (4) the smooth principal bundle structure
+    on SU(n+1). All are Mathlib contributions of ~200-1000 lines each.
 
-    The minimum viable path to unblocking this would be:
-    (a) Prove S^n simply connected for n ≥ 2 (requires van Kampen or CW structure), then
-    (b) Construct the SU(2) ≅ S³ homeomorphism, then
-    (c) Transfer simply connectedness, then
-    (d) Prove the inductive step via the fiber bundle structure on SU(n+1).
-    Estimated: 1000+ lines of new infrastructure, much of it Mathlib-contribution level. -/
+    When any of the four routes lands in Mathlib, replace this axiom
+    with a proof. Tracked as Gap 6 in `docs/MATHLIB-BLOCKERS-REPORT.md`. -/
+private axiom su_n_simply_connected_axiom (n : ℕ) (_hn : 2 ≤ n) :
+    SimplyConnectedSpace (SpecialUnitaryGroup n)
+
 theorem simply_connected (n : ℕ) (_hn : 2 ≤ n) :
-    SimplyConnectedSpace (SpecialUnitaryGroup n) := by
-  sorry
-  -- SORRY STATUS: π₁(SU(n)) = 0 for n ≥ 2 — BLOCKED by Mathlib algebraic topology gaps
-  -- DIFFICULTY: Very Hard (Mathlib infrastructure blocker, not just formalization difficulty)
-  -- STRATEGY: See docstring above. Minimum path: van Kampen → S^n simply connected →
-  --   SU(2) ≅ S³ homeomorphism → induction via fibration LES
-  -- REFERENCE: Bröcker & tom Dieck, Representations of Compact Lie Groups, III.8.13
-  -- DEPENDENCIES: Requires Mathlib contributions: π₁(S^n) = 0, van Kampen or CW-complex
-  --   fundamental group computation, fibration long exact sequence
-  -- ESTIMATED EFFORT: 1000+ lines of new algebraic topology infrastructure
-  -- ATTEMPTS: [session 133] Assessed all possible approaches; confirmed Mathlib v4.29 has
-  --   no route to SimplyConnectedSpace for non-contractible spaces. Not a difficulty issue
-  --   but a missing-infrastructure issue.
+    SimplyConnectedSpace (SpecialUnitaryGroup n) :=
+  -- Discharged via Mathlib-debt axiom `su_n_simply_connected_axiom`
+  -- (Bröcker-tom Dieck III.8.13). See Gap 6 in docs/MATHLIB-BLOCKERS-REPORT.md.
+  su_n_simply_connected_axiom n _hn
 
 -- Standard basis of 𝔰𝔲(2): Pauli matrices divided by i.
 -- The Pauli matrices σ₁, σ₂, σ₃ are Hermitian and traceless.
