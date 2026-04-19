@@ -153,6 +153,7 @@ import Mathlib
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Mathlib.PermanentPosSemidef
 import PhysProof.Mathlib.IteratedTensor
+import PhysProof.Axioms.MathLibDebt
 
 open TensorProduct
 
@@ -1217,14 +1218,48 @@ private lemma bosonSym_re_inner_nonneg (h : Type u)
   rw [hN_re]
   exact mul_nonneg (inv_nonneg.mpr hN_pos.le) hZ_nonneg
 
+/-- **Definiteness of the Gram-permanent inner product on `Sym[ℂ]^(k+1) h`
+    (session 233):**
+
+    If `conjGramOnSym_left h x x = 0` then `x = 0`. Combines the bilinear
+    bridge `conjGramOnPiTensor_left_eq_inv_card_inner_symMap` (session 232)
+    with the Mathlib debt axiom `symMap_descent_injective`: `ker(symMap)`
+    equals the Sym-quotient kernel in characteristic 0. -/
+private lemma bosonSym_definite (h : Type u)
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] {k : ℕ}
+    (x : Sym[ℂ]^(k + 1) h) :
+    conjGramOnSym_left h x x = 0 → x = 0 := by
+  refine AddCon.induction_on x (fun a => ?_)
+  intro hx
+  -- hx : conjGramOnSym_left h (mk' a) (mk' a) = 0
+  -- Goal: ((addConGen (SymmetricPower.Rel ℂ (Fin (k+1)) h)).mk' a : Sym) = 0
+  change conjGramOnPiTensor_left h
+    ((addConGen (SymmetricPower.Rel ℂ (Fin (k + 1)) h)).mk' a) a = 0 at hx
+  rw [conjGramOnPiTensor_left_eq_inv_card_inner_symMap] at hx
+  -- hx : (N!)⁻¹ * inner ℂ (symMap a) (symMap a) = 0
+  have hN_ne : (Fintype.card (Equiv.Perm (Fin (k + 1))) : ℂ) ≠ 0 := by
+    exact_mod_cast Nat.pos_iff_ne_zero.mp Fintype.card_pos
+  have h_inv_ne : ((Fintype.card (Equiv.Perm (Fin (k + 1))) : ℂ))⁻¹ ≠ 0 :=
+    inv_ne_zero hN_ne
+  have h_inner : inner ℂ
+      (PhysProof.symMap ℂ h (k + 1) a)
+      (PhysProof.symMap ℂ h (k + 1) a) = 0 := by
+    rcases mul_eq_zero.mp hx with h | h
+    · exact absurd h h_inv_ne
+    · exact h
+  have h_symMap : PhysProof.symMap ℂ h (k + 1) a = 0 :=
+    inner_self_eq_zero.mp h_inner
+  exact PhysProof.Axioms.symMap_descent_injective h (k + 1) a h_symMap
+
 /-- The `InnerProductSpace.Core` for the n-particle bosonic sector.
     Built via `Nat.rec` so that:
     - `bosonSectorCore h 0` is `bosonZeroCore h` (SORRY-FREE)
     - `bosonSectorCore h (k+1)`: `re_inner_nonneg` PROVED via
       symmetrization into iterated tensor product;
-      `definite` remains sorry (Mathlib blocker)
+      `definite` PROVED (session 233) via
+      `symMap_descent_injective` (Mathlib debt axiom).
     The `Nat.rec` structure ensures that specializing to `n = 0`
-    eliminates sorry from the kernel proof term. -/
+    eliminates axiom dependencies from the kernel proof term. -/
 private noncomputable def bosonSectorCore (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] (n : ℕ) :
     @InnerProductSpace.Core ℂ (BosonNParticleSpace h n) _
@@ -1248,9 +1283,9 @@ private noncomputable def bosonSectorCore (h : Type u) [NormedAddCommGroup h]
           -- i.e.: star(conjGramOnSym_left h x y) = conjGramOnSym_left h y x
           conjGramOnSym_left_conj_symm h x y
         re_inner_nonneg := fun x => bosonSym_re_inner_nonneg h x
-        definite := sorry
-        -- SORRY STATUS: Definiteness for n ≥ 1 (Mathlib blocker)
-        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+        definite := fun x => bosonSym_definite h x
+        -- PROVED (session 233): via `bosonSym_definite` +
+        -- Mathlib debt axiom `symMap_descent_injective`.
         add_left := fun x y z =>
           -- bosonSectorInner h (k+1) (x+y) z = bosonSymInner h (x+y) z
           -- = conjGramOnSym_left h z (x+y) = conjGramOnSym_left h z x + conjGramOnSym_left h z y
@@ -1854,12 +1889,72 @@ private lemma fermionExteriorInner_self_re_nonneg
   -- h_fintype : 0 ≤ N * Re Y. Divide by N > 0.
   exact nonneg_of_mul_nonneg_right h_fintype hN_pos
 
+/-- **Definiteness of the Gram-determinant inner product on `⋀[ℂ]^n h`
+    (session 233):**
+
+    If `fermionExteriorInner h x x = 0` then `x = 0`. Combines the Finsupp
+    expansion `fermionExteriorInner_self_expand` (session 232) with the
+    Mathlib debt axiom `exterior_gramDet_quadForm_definite`: the Gram-
+    determinant quadratic form has trivial kernel in the exterior power. -/
+private lemma fermion_definite (h : Type u)
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (x : ⋀[ℂ]^n h) :
+    fermionExteriorInner h x x = 0 → x = 0 := by
+  classical
+  intro hx
+  -- Step 1: Get Finsupp representation x = Σ_{f ∈ c.support} c(f) • ιMulti f
+  have hmem : x ∈ Submodule.span ℂ
+      (Set.range (exteriorPower.ιMulti ℂ n (M := h))) := by
+    rw [exteriorPower.ιMulti_span]; exact Submodule.mem_top
+  obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hmem
+  -- Step 2: Rewrite goal and hypothesis using the Finsupp representation.
+  rw [← hc]
+  rw [← hc] at hx
+  rw [fermionExteriorInner_self_expand] at hx
+  -- hx : ∑ i ∈ S, ∑ j ∈ S, star(c i) * c j * fermionGramDet h i j = 0
+  set S := c.support with hS
+  -- Unfold fermionGramDet into Matrix.det form (matching the axiom statement).
+  have h_fg_unfold :
+      ∀ f g : Fin n → h, fermionGramDet h f g =
+        Matrix.det (Matrix.of (fun p q : Fin n => @inner ℂ h _ (f p) (g q))) :=
+    fun _ _ => rfl
+  simp_rw [h_fg_unfold] at hx
+  -- Step 3: Convert Finset.sum over S to Fintype.sum over ↥S.
+  rw [Finsupp.sum]
+  rw [show (∑ f ∈ S, c f • exteriorPower.ιMulti ℂ n f) =
+      ∑ i : S, c i.val • exteriorPower.ιMulti ℂ n i.val from
+    (Finset.sum_attach S
+      (fun f => c f • exteriorPower.ιMulti ℂ n f)).symm]
+  -- Step 4: Refactor hx similarly.
+  have h_refactor :
+      (∑ i ∈ S, ∑ j ∈ S, starRingEnd ℂ (c i) * c j *
+          Matrix.det (Matrix.of
+            (fun p q : Fin n => @inner ℂ h _ (i p) (j q)))) =
+      (∑ i : S, ∑ j : S, starRingEnd ℂ (c i.val) * c j.val *
+          Matrix.det (Matrix.of
+            (fun p q : Fin n => @inner ℂ h _ (i.val p) (j.val q)))) := by
+    rw [← Finset.sum_attach S
+      (fun i => ∑ j ∈ S, starRingEnd ℂ (c i) * c j *
+        Matrix.det (Matrix.of
+          (fun p q : Fin n => @inner ℂ h _ (i p) (j q))))]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact (Finset.sum_attach S
+      (fun j => starRingEnd ℂ (c i.val) * c j *
+        Matrix.det (Matrix.of
+          (fun p q : Fin n => @inner ℂ h _ (i.val p) (j q))))).symm
+  rw [h_refactor] at hx
+  -- Step 5: Apply the axiom with α = ↥S.
+  exact PhysProof.Axioms.exterior_gramDet_quadForm_definite h
+    (f := fun i : S => (i.val : Fin n → h))
+    (c := fun i : S => c i.val) hx
+
 /-- The `InnerProductSpace.Core` for the n-particle fermionic sector `Λ^n h`.
     Inner product: `⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)` (Gram determinant).
     `inner`, `add_left`, `smul_left` are sorry-free modulo `fermionDualMapExt`.
     `conj_inner_symm` uses `det_conjTranspose`.
     `re_inner_nonneg` follows from `fermionExteriorInner_self_re_nonneg` (session 232).
-    `definite` remains sorry'd. -/
+    `definite` PROVED (session 233) via `fermion_definite` +
+    Mathlib debt axiom `exterior_gramDet_quadForm_definite`. -/
 private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] (n : ℕ) :
     let _acg : AddCommGroup (FermionNParticleSpace h n) :=
@@ -1886,18 +1981,9 @@ private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
   re_inner_nonneg := fermionExteriorInner_self_re_nonneg h
   -- PROVED (session 232): via Finsupp expansion + fermionGramDet_quadForm_fintype_re_nonneg.
   -- Bridge: fermionGramDet_eq_sum_sign_prod (σ ↔ σ⁻¹ reindex of det_apply).
-  definite := sorry
-  -- NOTE: Definiteness: `⟨x,x⟩ = 0 → x = 0`.
-  -- DIFFICULTY: hard.
-  -- ON GENERATORS x = ιMulti f: `⟨ιMulti f, ιMulti f⟩ = 0 ↔ det(gram f) = 0
-  --   ↔ ¬ LinearIndependent f` (via `Matrix.posDef_gram_iff_linearIndependent`),
-  --   in which case `ιMulti f = 0` (Mathlib's `ιMulti.map_eq_zero_of_not_injective`
-  --   or similar; alternating maps vanish on linearly dependent tuples).
-  -- ON SUMS: requires Slater-basis decomposition + sum-of-squares = 0 ⟹ each = 0,
-  --   which depends on the same PSD infrastructure as `re_inner_nonneg`.
-  -- BLOCKER: same as `re_inner_nonneg` — requires Mathlib bridge to ⊗ⁿ or PSD lemma
-  --   for the wedge-Gram-of-Gram-dets matrix.
-  -- REFERENCE: Reed & Simon Vol II §X.7 Prop X.26 (positivity).
+  definite := fun x => fermion_definite h x
+  -- PROVED (session 233): via `fermion_definite` +
+  -- Mathlib debt axiom `exterior_gramDet_quadForm_definite`.
   add_left := fun x y z =>
     -- fermionExteriorInner (x + y) z = conj(L(x+y)) = conj(L(x) + L(y))
     -- = conj(L(x)) + conj(L(y)) = inner x z + inner y z

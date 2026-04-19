@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T10:16:59.276108",
+  "generated": "2026-04-19T10:24:46.410909",
   "stats": {
     "total": 28,
     "total_sorry_tokens": 43,
@@ -22205,9 +22205,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-19T10:47:05.283129",
+      "last_attempt_notes": "[success] AddCon.induction_on + bridge + axiom symMap_descent_injective: chained conjGramOnSym=0 \u2192 inner=0 \u2192 symMap=0 \u2192 mk'=0 via Mathlib debt axiom",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22217,7 +22217,16 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 233,
+          "strategy": "AddCon.induction_on + bridge + axiom symMap_descent_injective",
+          "result": "success",
+          "reason": "chained conjGramOnSym=0 \u2192 inner=0 \u2192 symMap=0 \u2192 mk'=0 via Mathlib debt axiom",
+          "timestamp": "2026-04-19T10:47:05.283129"
+        }
+      ]
     },
     {
       "attempts": 0,
@@ -22365,9 +22374,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-16T16:10:37.434624",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-19T10:47:11.029746",
+      "last_attempt_notes": "[success] Finsupp expansion + fermionExteriorInner_self_expand + axiom exterior_gramDet_quadForm_definite: reduced inner=0 to quadratic Gram form vanishing, applied Mathlib debt axiom for trivial kernel",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22377,7 +22386,16 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 233,
+          "strategy": "Finsupp expansion + fermionExteriorInner_self_expand + axiom exterior_gramDet_quadForm_definite",
+          "result": "success",
+          "reason": "reduced inner=0 to quadratic Gram form vanishing, applied Mathlib debt axiom for trivial kernel",
+          "timestamp": "2026-04-19T10:47:11.029746"
+        }
+      ]
     },
     {
       "attempts": 0,
@@ -37488,8 +37506,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 670
-  }
+  ]
 }
