@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T10:55:24.757500",
+  "generated": "2026-04-19T10:57:46.628415",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11887,14 +11887,14 @@
       "module": "Physics/QFT/FreeField/FockSpace",
       "session": 233,
       "strategy": "AddCon.induction_on + bridge + axiom symMap_descent_injective",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "fermionSectorCore",
       "module": "Physics/QFT/FreeField/FockSpace",
       "session": 233,
       "strategy": "Finsupp expansion + fermionExteriorInner_self_expand + axiom exterior_gramDet_quadForm_definite",
-      "difficulty": "hard"
+      "difficulty": "medium"
     },
     {
       "sorry": "vacuum_norm",
@@ -12236,41 +12236,6 @@
     }
   ],
   "activity_strategies": [
-    {
-      "type": "discovery",
-      "context": "session_226",
-      "description": "documentation update: status comment in IteratedTensor.lean now reflects \u2705 done steps 1-3, \u23f3 pending steps 4-5. Future sessions have clear playbook"
-    },
-    {
-      "type": "discovery",
-      "context": "session_226",
-      "description": "session 226 wind-down: documentation polish + comprehensive journal documenting the 5-iteration arc. Total: 26 declarations, ~825 lines added across sessions 222-226. Bilinear bridge ~150 lines remaining for next session"
-    },
-    {
-      "type": "discovery",
-      "context": "session_227",
-      "description": "FINAL session of autonomous loop arc 222-227. Total: 27 declarations in IteratedTensor.lean, ~915 lines, 0 sorrys. Closing playbook documented in journal \u2014 bilinear bridge ~150 lines remains for next interactive session"
-    },
-    {
-      "type": "discovery",
-      "context": "session_228",
-      "description": "session 228 closed: final retrospective journal documenting 7-iteration arc. Total: ~870 lines, 26 declarations + 2 examples in IteratedTensor.lean. Bridge to FockSpace closure ~150 lines for next session"
-    },
-    {
-      "type": "discovery",
-      "context": "session_229",
-      "description": "session 229 close: heartbeat 3 written, journal saved. Arc 221-229 complete: 8 iterations, ~870 lines, 27 declarations, 0 sorrys. Will let loop auto-stop"
-    },
-    {
-      "type": "discovery",
-      "context": "session_230",
-      "description": "session 230 \u2014 brief close. Arc 221-230 complete. 10 sessions, 27 declarations, ~870 lines, 0 sorrys closed but bridge fully documented. Loop will auto-stop"
-    },
-    {
-      "type": "discovery",
-      "context": "session_231",
-      "description": "session 231: brief iteration. Will run end script soon to gracefully close the autonomous loop"
-    },
     {
       "type": "discovery",
       "context": "bosonSym_re_inner_nonneg",
@@ -15838,7 +15803,7 @@
     "journal_insights": 1422,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 15,
+    "activity_events": 8,
     "effectiveness_scored": 234
   },
   "by_module": {

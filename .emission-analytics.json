@@ -1,35 +1,22 @@
 {
-  "updated": "2026-04-19T10:55:25.931484",
+  "updated": "2026-04-19T10:57:47.772520",
   "trends": {
-    "sessions_analyzed": 9,
-    "total_proved": 7,
-    "avg_proved_per_session": 0.78,
+    "sessions_analyzed": 3,
+    "total_proved": 6,
+    "avg_proved_per_session": 2.0,
     "proved_trend": [
       0.0,
-      0.0,
-      0.33,
-      0.25,
-      0.2,
-      0.17,
-      0.14,
-      0.62,
-      0.78
+      2.0,
+      2.0
     ],
     "signal_trend": [
-      0.0,
-      0.05,
-      0.052,
-      0.066,
-      0.066,
-      0.062,
-      0.065,
-      0.066,
-      0.14
+      0.122,
+      0.1,
+      0.223
     ],
     "stuck_to_proved_rate": 0,
     "anomalies": [
-      "Session 4: 0 proofs despite 7 manual events",
-      "Session 7: 0 proofs despite 11 manual events"
+      "Session None: 0 proofs despite 11 manual events"
     ],
     "top_modules": {
       "ULift.instInnerProductSpace": 1,
@@ -37,96 +24,24 @@
       "bosonSectorCore.definite": 1,
       "fermionSectorCore.definite": 1
     },
-    "latest_proved_avg": 0.78,
-    "latest_signal_avg": 0.14
+    "latest_proved_avg": 2.0,
+    "latest_signal_avg": 0.223
   },
   "session_stats": [
     {
       "session_id": null,
-      "total_events": 12,
-      "manual_events": 0,
-      "auto_events": 11,
+      "total_events": 90,
+      "manual_events": 11,
+      "auto_events": 76,
       "proved": 0,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.0,
+      "signal_ratio": 0.122,
       "stuck_to_proved": 0,
       "stuck_total": 0
     },
     {
       "session_id": 2,
-      "total_events": 40,
-      "manual_events": 4,
-      "auto_events": 33,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.1,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 3,
-      "total_events": 35,
-      "manual_events": 2,
-      "auto_events": 30,
-      "proved": 1,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.057,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 4,
-      "total_events": 66,
-      "manual_events": 7,
-      "auto_events": 54,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.106,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 5,
-      "total_events": 29,
-      "manual_events": 2,
-      "auto_events": 24,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.069,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 6,
-      "total_events": 76,
-      "manual_events": 3,
-      "auto_events": 70,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.039,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 7,
-      "total_events": 134,
-      "manual_events": 11,
-      "auto_events": 119,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.082,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
-    {
-      "session_id": 8,
       "total_events": 220,
       "manual_events": 17,
       "auto_events": 198,
@@ -138,14 +53,14 @@
       "stuck_total": 0
     },
     {
-      "session_id": 9,
-      "total_events": 11,
+      "session_id": 3,
+      "total_events": 17,
       "manual_events": 8,
-      "auto_events": 1,
+      "auto_events": 6,
       "proved": 2,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.727,
+      "signal_ratio": 0.471,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }
