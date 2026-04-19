@@ -2638,6 +2638,85 @@ private lemma bosonSectorInner_tprod_tprod (n : ℕ) (g k : Fin n → h) :
   | zero => exact bosonSectorInner_tprod_tprod_zero h g k
   | succ m => exact bosonSectorInner_tprod_tprod_succ h m g k
 
+/-- Sesquilinearity: `bosonSectorInner` is additive in its first argument.
+    For n = 0: directly from `bosonZeroCore`. For n = k+1: from `conjGramOnSym_left.map_add`. -/
+private lemma bosonSectorInner_add_left (n : ℕ)
+    (x y z : BosonNParticleSpace h n) :
+    bosonSectorInner h n (x + y) z =
+    bosonSectorInner h n x z + bosonSectorInner h n y z := by
+  cases n with
+  | zero =>
+    -- bosonSectorInner h 0 = bosonZeroInner h definitionally.
+    change bosonZeroInner h (x + y) z = bosonZeroInner h x z + bosonZeroInner h y z
+    unfold bosonZeroInner
+    have hadd : symZeroToℂ h (x + y) = symZeroToℂ h x + symZeroToℂ h y := map_add _ x y
+    rw [hadd, map_add, add_mul]
+  | succ k =>
+    -- bosonSectorInner h (k+1) = bosonSymInner h = conjGramOnSym_left h · · (flipped).
+    change bosonSymInner h (x + y) z = bosonSymInner h x z + bosonSymInner h y z
+    -- bosonSymInner h x y = conjGramOnSym_left h y x, so add in first arg = map_add.
+    change conjGramOnSym_left h z (x + y) = conjGramOnSym_left h z x + conjGramOnSym_left h z y
+    exact (conjGramOnSym_left h z).map_add x y
+
+/-- Sesquilinearity: `bosonSectorInner` is conjugate-linear in its first argument. -/
+private lemma bosonSectorInner_smul_left (n : ℕ) (r : ℂ)
+    (x y : BosonNParticleSpace h n) :
+    bosonSectorInner h n (r • x) y =
+    starRingEnd ℂ r * bosonSectorInner h n x y := by
+  cases n with
+  | zero =>
+    change bosonZeroInner h (r • x) y = starRingEnd ℂ r * bosonZeroInner h x y
+    unfold bosonZeroInner
+    conv_lhs => rw [show symZeroToℂ h (r • x) = r * symZeroToℂ h x from symZeroToℂ_smul h r x]
+    rw [map_mul, mul_assoc]
+  | succ k =>
+    change bosonSymInner h (r • x) y = starRingEnd ℂ r * bosonSymInner h x y
+    change conjGramOnSym_left h y (r • x) = starRingEnd ℂ r * conjGramOnSym_left h y x
+    exact conjGramOnSym_left_smul h y r x
+
+/-- Conjugate symmetry: `star (bosonSectorInner h n y x) = bosonSectorInner h n x y`. -/
+private lemma bosonSectorInner_conj_symm (n : ℕ)
+    (x y : BosonNParticleSpace h n) :
+    starRingEnd ℂ (bosonSectorInner h n y x) = bosonSectorInner h n x y := by
+  cases n with
+  | zero =>
+    change starRingEnd ℂ (bosonZeroInner h y x) = bosonZeroInner h x y
+    unfold bosonZeroInner
+    simp [map_mul, mul_comm]
+  | succ k =>
+    change starRingEnd ℂ (bosonSymInner h y x) = bosonSymInner h x y
+    change starRingEnd ℂ (conjGramOnSym_left h x y) = conjGramOnSym_left h y x
+    exact conjGramOnSym_left_conj_symm h x y
+
+/-- Sesquilinearity: `bosonSectorInner` is additive in its second argument.
+    Derived from `add_left` + `conj_inner_symm`. -/
+private lemma bosonSectorInner_add_right (n : ℕ)
+    (x y z : BosonNParticleSpace h n) :
+    bosonSectorInner h n x (y + z) =
+    bosonSectorInner h n x y + bosonSectorInner h n x z := by
+  -- star (inner (y+z) x) = inner x (y+z)
+  -- inner (y+z) x = inner y x + inner z x (add_left)
+  -- star of each gives inner x y, inner x z (conj_symm)
+  have h1 := bosonSectorInner_conj_symm h n x (y + z)
+  have h2 := bosonSectorInner_add_left h n y z x
+  have h3 := bosonSectorInner_conj_symm h n x y
+  have h4 := bosonSectorInner_conj_symm h n x z
+  rw [← h1, h2, map_add, h3, h4]
+
+/-- Sesquilinearity: `bosonSectorInner` is ℂ-linear in its second argument.
+    Derived from `smul_left` + `conj_inner_symm`. -/
+private lemma bosonSectorInner_smul_right (n : ℕ) (r : ℂ)
+    (x y : BosonNParticleSpace h n) :
+    bosonSectorInner h n x (r • y) =
+    r * bosonSectorInner h n x y := by
+  have h1 := bosonSectorInner_conj_symm h n x (r • y)
+  have h2 := bosonSectorInner_smul_left h n r y x
+  have h3 := bosonSectorInner_conj_symm h n x y
+  -- h1: star(inner (r•y) x) = inner x (r•y)  [equivalently: inner x (r•y) = star(inner (r•y) x)]
+  -- h2: inner (r•y) x = star(r) * inner y x
+  -- h3: star(inner y x) = inner x y
+  rw [← h1, h2, map_mul, Complex.conj_conj, h3]
+
 /-- The annihilation component is the adjoint of the creation component:
     ⟨creationComponent f n ψ, φ⟩_{S^(n+1)} = ⟨ψ, annihilationComponent f n φ⟩_{S^n}
 
@@ -2680,8 +2759,209 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
     | H a =>
       induction φ using AddCon.induction_on with
       | H b => exact H a b
-  intro a b
-  sorry
+  -- Step 3: Prove H by nested induction on a : ⨂[ℂ] (Fin n), h and b : ⨂[ℂ] (Fin (n+1)), h.
+  -- Motive for outer induction on a: ∀ b, <equation>.
+  intro a
+  refine a.induction_on' (fun {c g} => ?_) (fun {a₁ a₂} iha₁ iha₂ => ?_)
+  · -- Case: a = tprodCoeff c g. Inner induction on b.
+    intro b
+    refine b.induction_on' (fun {d k} => ?_) (fun {b₁ b₂} ihb₁ ihb₂ => ?_)
+    · -- Generator-generator case: a = tprodCoeff c g, b = tprodCoeff d k.
+      -- We prove both sides reduce to star(c) * d * ∑ j, ⟨f, k j⟩ * bosonGramPerm h g (k ∘ succAbove j).
+      -- STEP 1: establish the key tprod-level rewrites as `have` lemmas.
+      -- Reduction: mk'(tprodCoeff c g) = c • mk'(tprod g) = c • SymmetricPower.tprod ℂ g,
+      -- since tprodCoeff c g = c • tprod g (via tprodCoeff_eq_smul_tprod).
+      -- Then creationComponent on this equals c • SymmetricPower.tprod ℂ (Fin.cons f g).
+      have h_mk_tprodCoeff_g :
+          ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk'
+              (PiTensorProduct.tprodCoeff ℂ c g) :
+            BosonNParticleSpace h n) = c • SymmetricPower.tprod ℂ g := by
+        rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]
+        rfl
+      have h_mk_tprodCoeff_k :
+          ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk'
+              (PiTensorProduct.tprodCoeff ℂ d k) :
+            BosonNParticleSpace h (n + 1)) = d • SymmetricPower.tprod ℂ k := by
+        rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]
+        rfl
+      rw [h_mk_tprodCoeff_g, h_mk_tprodCoeff_k]
+      -- Now goal: bosonSectorInner h (n+1) (creationComponent h f n (c • tprod g)) (d • tprod k) =
+      --          bosonSectorInner h n (c • tprod g) (annihilationComponent h f n (d • tprod k))
+      -- STEP 2: Push creationComponent/annihilationComponent through smul (they are LinearMap).
+      have h_cre_smul : (creationComponent h f n) (c • SymmetricPower.tprod ℂ g) =
+          c • (creationComponent h f n) (SymmetricPower.tprod ℂ g) :=
+        LinearMap.map_smul (creationComponent h f n) c (SymmetricPower.tprod ℂ g)
+      have h_ann_smul : (annihilationComponent h f n) (d • SymmetricPower.tprod ℂ k) =
+          d • (annihilationComponent h f n) (SymmetricPower.tprod ℂ k) :=
+        LinearMap.map_smul (annihilationComponent h f n) d (SymmetricPower.tprod ℂ k)
+      rw [h_cre_smul, h_ann_smul]
+      -- Goal: bosonSectorInner (n+1) (c • creationComponent (tprod g)) (d • tprod k) =
+      --       bosonSectorInner n (c • tprod g) (d • annihilationComponent (tprod k))
+      -- STEP 3: Unfold creationComponent and annihilationComponent on pure tensors.
+      have hcre : (creationComponent h f n) (SymmetricPower.tprod ℂ g) =
+          SymmetricPower.tprod ℂ (Fin.cons f g) := creationFun_tprod h f n g
+      have hann : (annihilationComponent h f n) (SymmetricPower.tprod ℂ k) =
+          ∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+            SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)) :=
+        annihilationFun_tprod h f n k
+      rw [hcre, hann]
+      -- STEP 4: Apply sesquilinearity on both sides via calc.
+      have h_lhs_sesqui :
+          bosonSectorInner h (n + 1) (c • SymmetricPower.tprod ℂ (Fin.cons f g))
+            (d • SymmetricPower.tprod ℂ k) =
+          starRingEnd ℂ c * (d *
+            bosonSectorInner h (n + 1) (SymmetricPower.tprod ℂ (Fin.cons f g))
+              (SymmetricPower.tprod ℂ k)) := by
+        calc bosonSectorInner h (n + 1) (c • SymmetricPower.tprod ℂ (Fin.cons f g))
+              (d • SymmetricPower.tprod ℂ k)
+            = starRingEnd ℂ c * bosonSectorInner h (n + 1)
+                (SymmetricPower.tprod ℂ (Fin.cons f g))
+                (d • SymmetricPower.tprod ℂ k) := by
+              exact bosonSectorInner_smul_left h (n + 1) c
+                (SymmetricPower.tprod ℂ (Fin.cons f g)) (d • SymmetricPower.tprod ℂ k)
+          _ = starRingEnd ℂ c * (d * bosonSectorInner h (n + 1)
+                (SymmetricPower.tprod ℂ (Fin.cons f g))
+                (SymmetricPower.tprod ℂ k)) := by
+              congr 1
+              exact bosonSectorInner_smul_right h (n + 1) d
+                (SymmetricPower.tprod ℂ (Fin.cons f g)) (SymmetricPower.tprod ℂ k)
+      have h_rhs_sesqui :
+          bosonSectorInner h n (c • SymmetricPower.tprod ℂ g)
+            (d • (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+              SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))) =
+          starRingEnd ℂ c * (d *
+            bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+              (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+                SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))) := by
+        calc bosonSectorInner h n (c • SymmetricPower.tprod ℂ g)
+              (d • (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+                SymmetricPower.tprod ℂ (fun i => k (j.succAbove i))))
+            = starRingEnd ℂ c * bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+                (d • (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+                  SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))) := by
+              exact bosonSectorInner_smul_left h n c (SymmetricPower.tprod ℂ g)
+                (d • (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+                  SymmetricPower.tprod ℂ (fun i => k (j.succAbove i))))
+          _ = starRingEnd ℂ c * (d * bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+                (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+                  SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))) := by
+              congr 1
+              exact bosonSectorInner_smul_right h n d (SymmetricPower.tprod ℂ g)
+                (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+                  SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))
+      -- STEP 5: First prove the distributional identity (sum pushes through inner).
+      have hsum : bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+            (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+              SymmetricPower.tprod ℂ (fun i => k (j.succAbove i))) =
+          ∑ j : Fin (n + 1), @inner ℂ h _ f (k j) *
+            bosonGramPerm h g (fun i => k (j.succAbove i)) := by
+        induction (Finset.univ : Finset (Fin (n + 1))) using Finset.induction with
+        | empty =>
+          simp only [Finset.sum_empty]
+          -- Goal: bosonSectorInner h n (tprod g) 0 = 0.
+          -- Use: bosonSectorInner h n x (0 + 0) = bosonSectorInner h n x 0 + bosonSectorInner h n x 0.
+          -- Since 0 + 0 = 0, we have bosonSectorInner h n x 0 = 2 * bosonSectorInner h n x 0,
+          -- hence bosonSectorInner h n x 0 = 0.
+          have h_add_self :
+              bosonSectorInner h n (SymmetricPower.tprod ℂ g) (0 + 0) =
+              bosonSectorInner h n (SymmetricPower.tprod ℂ g) 0 +
+              bosonSectorInner h n (SymmetricPower.tprod ℂ g) 0 :=
+            bosonSectorInner_add_right h n (SymmetricPower.tprod ℂ g) 0 0
+          rw [add_zero] at h_add_self
+          -- h_add_self : bSI (tprod g) 0 = bSI (tprod g) 0 + bSI (tprod g) 0
+          -- hence 0 = bSI (tprod g) 0
+          have : bosonSectorInner h n (SymmetricPower.tprod ℂ g) 0 = 0 := by
+            have := sub_eq_zero.mpr h_add_self
+            -- bSI (tprod g) 0 - (bSI (tprod g) 0 + bSI (tprod g) 0) = 0
+            -- -bSI (tprod g) 0 = 0 ⇒ bSI (tprod g) 0 = 0
+            linear_combination - this
+          exact this
+        | @insert j s hjs ih =>
+          -- sum (insert j s) (f) = f j + sum s f
+          rw [Finset.sum_insert hjs]
+          rw [bosonSectorInner_add_right]
+          -- bSI (tprod g) (⟨f,k j⟩ • tprod (k ∘ succAbove j)) + bSI (tprod g) (sum) = ...
+          -- Split the sum on RHS via Finset.sum_insert.
+          rw [Finset.sum_insert hjs]
+          -- Now use congr_arg₂ to split into two goals:
+          --  1) bSI (tprod g) (⟨f,k j⟩ • tprod (k ∘ succAbove j)) = ⟨f,k j⟩ * bosonGramPerm h g ...
+          --  2) bSI (tprod g) (sum over s) = ∑ x ∈ s, ⟨f,k x⟩ * bosonGramPerm h g (...)
+          have h1 : bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+                (@inner ℂ h _ f (k j) • SymmetricPower.tprod ℂ (fun i => k (j.succAbove i))) =
+              @inner ℂ h _ f (k j) * bosonGramPerm h g (fun i => k (j.succAbove i)) := by
+            calc bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+                  (@inner ℂ h _ f (k j) • SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))
+                = @inner ℂ h _ f (k j) * bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+                    (SymmetricPower.tprod ℂ (fun i => k (j.succAbove i))) :=
+                  bosonSectorInner_smul_right h n (@inner ℂ h _ f (k j))
+                    (SymmetricPower.tprod ℂ g)
+                    (SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))
+              _ = @inner ℂ h _ f (k j) * bosonGramPerm h g (fun i => k (j.succAbove i)) := by
+                  rw [bosonSectorInner_tprod_tprod]
+          exact congr_arg₂ (· + ·) h1 ih
+      -- STEP 6: Compute LHS and RHS via calc, using the sesquilinearity haves.
+      calc bosonSectorInner h (n + 1)
+            (c • SymmetricPower.tprod ℂ (Fin.cons f g))
+            (d • SymmetricPower.tprod ℂ k)
+          = starRingEnd ℂ c * (d *
+              bosonSectorInner h (n + 1) (SymmetricPower.tprod ℂ (Fin.cons f g))
+                (SymmetricPower.tprod ℂ k)) := h_lhs_sesqui
+        _ = starRingEnd ℂ c * (d * bosonGramPerm h (Fin.cons f g) k) := by
+            rw [bosonSectorInner_tprod_tprod]
+        _ = starRingEnd ℂ c * (d * ∑ j : Fin (n + 1), @inner ℂ h _ f (k j) *
+              bosonGramPerm h g (fun i => k (j.succAbove i))) := by
+            rw [bosonGramPerm_cons_laplace]
+        _ = starRingEnd ℂ c * (d * bosonSectorInner h n (SymmetricPower.tprod ℂ g)
+              (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+                SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))) := by
+            rw [hsum]
+        _ = bosonSectorInner h n (c • SymmetricPower.tprod ℂ g)
+              (d • (∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+                SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)))) :=
+          h_rhs_sesqui.symm
+    · -- Additive case in b: b = b₁ + b₂.
+      -- Instead of rewrites, we prove the equation directly via congr_arg₂ + explicit equations.
+      set mkb₁ : BosonNParticleSpace h (n + 1) :=
+        (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b₁ with hmkb₁_def
+      set mkb₂ : BosonNParticleSpace h (n + 1) :=
+        (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b₂ with hmkb₂_def
+      set mka : BosonNParticleSpace h n :=
+        (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk'
+          (PiTensorProduct.tprodCoeff ℂ c g) with hmka_def
+      have h_mk_add :
+          ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' (b₁ + b₂) :
+              BosonNParticleSpace h (n + 1)) = mkb₁ + mkb₂ :=
+        (AddCon.mk' _).map_add b₁ b₂
+      have h_ann_add :
+          (annihilationComponent h f n) (mkb₁ + mkb₂) =
+          (annihilationComponent h f n) mkb₁ +
+          (annihilationComponent h f n) mkb₂ :=
+        LinearMap.map_add (annihilationComponent h f n) _ _
+      rw [h_mk_add, h_ann_add,
+          bosonSectorInner_add_right h (n + 1) _ mkb₁ mkb₂,
+          bosonSectorInner_add_right h n mka _ _]
+      exact congr_arg₂ (· + ·) ihb₁ ihb₂
+  · -- Additive case in a: a = a₁ + a₂.
+    intro b
+    set mka₁ : BosonNParticleSpace h n :=
+      (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a₁ with hmka₁_def
+    set mka₂ : BosonNParticleSpace h n :=
+      (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a₂ with hmka₂_def
+    set mkb : BosonNParticleSpace h (n + 1) :=
+      (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b with hmkb_def
+    have h_mk_add :
+        ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' (a₁ + a₂) :
+            BosonNParticleSpace h n) = mka₁ + mka₂ :=
+      (AddCon.mk' _).map_add a₁ a₂
+    have h_cre_add :
+        (creationComponent h f n) (mka₁ + mka₂) =
+        (creationComponent h f n) mka₁ +
+        (creationComponent h f n) mka₂ :=
+      LinearMap.map_add (creationComponent h f n) _ _
+    rw [h_mk_add, h_cre_add,
+        bosonSectorInner_add_left h (n + 1) _ _ mkb,
+        bosonSectorInner_add_left h n mka₁ mka₂ _]
+    exact congr_arg₂ (· + ·) (iha₁ b) (iha₂ b)
 
 /-! ### Creation and annihilation operators -/
 

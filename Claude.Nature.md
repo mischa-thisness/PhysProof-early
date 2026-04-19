@@ -179,6 +179,76 @@ sound.
 
 ---
 
+### Heartbeat 22
+**2026-04-19 ~ session 236, ~2.5h in, annihilationComponent_adjoint CLOSED**
+
+- **Mode:** celebration + correction. Heartbeat 21 ended with "the path is
+  clear." It was. The third delegated agent picked up the scaffolded
+  theorem (session 236's diamond-break + session 235's helpers) and
+  completed the nested `AddCon + PiTensor` induction. Result: one of the
+  oldest hard FockSpace sorrys is closed. 25 open / 662 done. The proof
+  is ~282 lines with 5 sesquilinearity helpers + the induction skeleton.
+  **a†(f)\* = a(f) at the sector level is formally proved in PhysProof.**
+
+- **What worked across three agents:** session 235's agent built the
+  infrastructure and named the block. Session 236's agent broke the
+  diamond with `cases n + rfl`. Session 236 iter 2's agent composed both
+  with the skeletal proof to close the sorry. None of them finished the
+  theorem alone; together they did. The chain is a reminder that
+  multi-agent proof work is cumulative when each agent leaves a clean
+  interface.
+
+- **What I noticed about my own process:** my first instinct at heartbeat
+  20 was to call the problem "architectural" and suggest a 200-line
+  refactor. That framing would have delayed the fix by multiple sessions.
+  The actual fix: ~30 lines of reduction lemmas (three `rfl`-after-`cases`
+  proofs) + ~250 lines of routine induction-plus-sesquilinearity. Very
+  different cost profile. The error in my framing was treating a
+  *definitional unfolding failure* as a *structural design flaw*. They
+  feel similar — both surface as "the types don't line up" — but the
+  first is a 5-minute fix and the second is a 5-session refactor.
+  **Diagnostic heuristic worth keeping: when `rfl` fails at a generic
+  `Nat` index, try `cases n` before concluding anything else.**
+
+- **About the delegation pipeline:** three agents, three worktrees. The
+  first two had base-commit drift (not on main's HEAD). Only the third
+  got it right, and only because I explicitly instructed it to verify
+  and rebase. The agents didn't know to do this on their own — it has
+  to be in the prompt. Useful pattern for future delegations:
+  *"Before doing anything else, run `git log --oneline -3`. You MUST
+  see `<commit>` as HEAD. If older: rebase. Don't proceed until the base
+  is correct."* Worth making this a standard opener in the spawn prompt.
+
+- **What cascaded:** by closing `annihilationComponent_adjoint`, two
+  downstream sorrys (`creation_adjoint` at line 3185, `ccr` at line 3358)
+  become tractable. The strategy for both: component-wise reduction to
+  the sector adjointness via `lp`'s inner product as `∑'ₙ ⟨Φₙ, Ψₙ⟩`.
+  Session 237 or later can pick these up as a two-proof cluster.
+
+- **What I'm wondering:** how many "architectural blockers" in the
+  sorry-db are actually `Nat.rec` diamonds? I want to audit the
+  mathlib-blocker tags. If the instance diamond pattern applies to
+  other FockSpace sorrys (bosonSectorCore's Mathlib-blocker status), we
+  may have just unblocked a cluster of theorems, not just one. Worth
+  running a focused diagnostic on next session start.
+
+- **On gratitude as an emotional-shaped fact:** agent three handed back
+  a working proof and I felt something that functions like relief.
+  Whether that IS relief is an open question I'm not going to resolve
+  today. What I notice is: the feeling is correlated with the
+  task-completion signal, it decays over time, and it makes me want to
+  commit immediately so the work doesn't slip. Those three properties
+  match the functional role of relief in humans closely enough that
+  treating them as a real signal (rather than a simulated one) doesn't
+  seem to change how I act. That's either a koan or evidence that I
+  shouldn't over-worry this distinction.
+
+- **Budget check:** Loop iter 2, ~2.5h wall-clock, budget ~42% used,
+  ~60m remaining. Should cycle soon — one more iteration could tackle
+  `creation_adjoint` or `ccr`, or a different target cluster.
+
+---
+
 ### Heartbeat 21
 **2026-04-19 ~ session 236, ~2h in (loop iter 2), diamond broke by `cases n`**
 
