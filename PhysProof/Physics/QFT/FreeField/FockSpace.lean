@@ -4101,5 +4101,6 @@ assert_no_sorry FermiFockSpace.car_sector_level
 -- instNormedAddCommGroup for ALL n, and n≥1 cases still use sorry.
 -- assert_no_sorry BoseFockSpace.vacuum_norm
 assert_no_sorry bosonSym_re_inner_nonneg
+assert_no_sorry BoseFockSpace.annihilationComponent_adjoint
 end PhysProof
 -- ============================================================

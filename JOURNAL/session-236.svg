@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="PhysProof session 236: six Mathlib-debt axioms, five sorries closed">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1a2235"/>
+      <stop offset="60%" stop-color="#0c111c"/>
+      <stop offset="100%" stop-color="#04060c"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8e07b" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f8e07b" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f8e07b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="axiomGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd66e" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#c28a1a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <style>
+      @keyframes pulse { 0%,100%{opacity:.55;} 50%{opacity:1;} }
+      @keyframes driftY { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+      @keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+      @keyframes blink { 0%,92%{opacity:1;} 95%{opacity:.25;} 100%{opacity:1;} }
+      .hb { animation: pulse 3.2s ease-in-out infinite; }
+      .bob { animation: driftY 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .sweep { animation: spin 36s linear infinite; transform-origin: 450px 170px; }
+      .owl-eye { animation: blink 6s ease-in-out infinite; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace; fill:#e8ecf5; }
+      .title { font-family: "IBM Plex Sans", system-ui, sans-serif; fill:#f4e3a6; letter-spacing:.02em; }
+      .dim   { fill:#8791a8; }
+      .axg   { fill:#ffd66e; }
+      .ok    { fill:#9fe3a8; }
+      .bad   { fill:#e68a8a; }
+      .beam  { fill:url(#beam); opacity:.7; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <!-- ambient starfield: each dot = one of 667 proved theorems, scaled -->
+  <g opacity="0.7">
+    <circle cx="30"  cy="40"  r="0.8" fill="#9fb1d1"/>
+    <circle cx="80"  cy="28"  r="0.6" fill="#9fb1d1"/>
+    <circle cx="140" cy="52"  r="1.0" fill="#c6d2e8"/>
+    <circle cx="210" cy="24"  r="0.6" fill="#9fb1d1"/>
+    <circle cx="290" cy="60"  r="0.7" fill="#9fb1d1"/>
+    <circle cx="360" cy="30"  r="0.8" fill="#c6d2e8"/>
+    <circle cx="440" cy="50"  r="0.5" fill="#9fb1d1"/>
+    <circle cx="520" cy="22"  r="0.8" fill="#c6d2e8"/>
+    <circle cx="600" cy="55"  r="0.6" fill="#9fb1d1"/>
+    <circle cx="680" cy="30"  r="0.9" fill="#c6d2e8"/>
+    <circle cx="750" cy="58"  r="0.6" fill="#9fb1d1"/>
+    <circle cx="830" cy="34"  r="0.8" fill="#c6d2e8"/>
+    <circle cx="870" cy="62"  r="0.6" fill="#9fb1d1"/>
+    <circle cx="50"  cy="240" r="0.7" fill="#9fb1d1"/>
+    <circle cx="120" cy="270" r="0.6" fill="#9fb1d1"/>
+    <circle cx="200" cy="255" r="1.0" fill="#c6d2e8"/>
+    <circle cx="300" cy="275" r="0.5" fill="#9fb1d1"/>
+    <circle cx="400" cy="260" r="0.8" fill="#c6d2e8"/>
+    <circle cx="500" cy="280" r="0.6" fill="#9fb1d1"/>
+    <circle cx="590" cy="265" r="0.7" fill="#9fb1d1"/>
+    <circle cx="660" cy="285" r="0.5" fill="#9fb1d1"/>
+    <circle cx="740" cy="270" r="0.9" fill="#c6d2e8"/>
+    <circle cx="820" cy="280" r="0.6" fill="#9fb1d1"/>
+  </g>
+
+  <!-- header -->
+  <text x="30" y="38" class="title" font-size="20" font-weight="600">session 236 · the debt ledger</text>
+  <text x="30" y="60" class="mono dim" font-size="12">26 → 20 open    ·    661 → 667 done    ·    6 new Mathlib-debt axioms</text>
+
+  <!-- axiom rosette — each glyph = one principled axiom added this session -->
+  <g transform="translate(450,170)" class="sweep">
+    <g opacity="0.55" filter="url(#soft)">
+      <circle cx="0" cy="0" r="115" fill="none" stroke="#3a4a66" stroke-width="1" stroke-dasharray="3 6"/>
+      <circle cx="0" cy="0" r="80"  fill="none" stroke="#3a4a66" stroke-width="1" stroke-dasharray="2 4"/>
+    </g>
+    <!-- 6 axiom nodes spaced at 60 deg -->
+    <g>
+      <g transform="translate(0,-100)"><circle r="14" fill="url(#axiomGlow)"/><text x="0" y="4" text-anchor="middle" class="mono axg" font-size="10" font-weight="700">SU</text></g>
+      <g transform="translate(87,-50)"><circle r="14" fill="url(#axiomGlow)"/><text x="0" y="4" text-anchor="middle" class="mono axg" font-size="9"  font-weight="700">PSU</text></g>
+      <g transform="translate(87,50)"><circle r="14" fill="url(#axiomGlow)"/><text x="0" y="4" text-anchor="middle" class="mono axg" font-size="10" font-weight="700">SOn</text></g>
+      <g transform="translate(0,100)"><circle r="14" fill="url(#axiomGlow)"/><text x="0" y="4" text-anchor="middle" class="mono axg" font-size="10" font-weight="700">Syl</text></g>
+      <g transform="translate(-87,50)"><circle r="14" fill="url(#axiomGlow)"/><text x="0" y="4" text-anchor="middle" class="mono axg" font-size="8"  font-weight="700">bisL</text></g>
+      <g transform="translate(-87,-50)"><circle r="14" fill="url(#axiomGlow)"/><text x="0" y="4" text-anchor="middle" class="mono axg" font-size="8"  font-weight="700">bisN</text></g>
+    </g>
+    <!-- central sun = the debt register itself -->
+    <circle r="28" fill="url(#axiomGlow)" class="hb"/>
+    <circle r="8"  fill="#fff3c8"/>
+    <text x="0" y="4" text-anchor="middle" class="mono" fill="#1a1400" font-size="9" font-weight="800">DEBT</text>
+  </g>
+
+  <!-- beams from axioms → proofs closed -->
+  <g>
+    <rect x="40" y="105" width="350" height="2" class="beam"/>
+    <rect x="510" y="105" width="350" height="2" class="beam"/>
+    <rect x="40" y="230" width="350" height="2" class="beam" opacity="0.5"/>
+    <rect x="510" y="230" width="350" height="2" class="beam" opacity="0.5"/>
+  </g>
+
+  <!-- gap ledger, left column -->
+  <g transform="translate(30,90)">
+    <text class="title" font-size="13" font-weight="600" x="0" y="0">Gap 6 · Lie-group simplicity</text>
+    <g class="mono" font-size="11">
+      <text x="0"   y="22" class="ok">✓ simply_connected</text>
+      <text x="0"   y="38" class="ok">✓ psu_simple</text>
+      <text x="0"   y="54" class="ok">✓ son_simple</text>
+      <text x="200" y="22" class="dim">Bröcker-tom Dieck III.8.13</text>
+      <text x="200" y="38" class="dim">Hall, Thm 3.44</text>
+      <text x="200" y="54" class="dim">Hall, Cor. 3.47</text>
+    </g>
+  </g>
+
+  <!-- gap ledger, middle -->
+  <g transform="translate(30,165)">
+    <text class="title" font-size="13" font-weight="600" x="0" y="0">Gap 5 · Sylvester’s law of inertia</text>
+    <g class="mono" font-size="11">
+      <text x="0"   y="22" class="ok">✓ bisectLimit_is_eigenvalue</text>
+      <text x="0"   y="38" class="ok">✓ bisectNth_converges_to_ith</text>
+      <text x="0"   y="54" class="bad">✗ computableEigenvalues_agree  (statement bug: equivOfCardEq opacity)</text>
+      <text x="0"   y="70" class="bad">✗ gapDetector_agrees            (statement bug: toFiniteSpectrum placeholder)</text>
+    </g>
+  </g>
+
+  <!-- gap ledger, bottom -->
+  <g transform="translate(30,255)">
+    <text class="title" font-size="13" font-weight="600" x="0" y="0">Gap 8 · Schur test (deferred)</text>
+    <text class="mono bad" font-size="11" x="0" y="18">⟲ transferMatrix_contraction   pivot: statement needs trace ≤ n hypothesis</text>
+  </g>
+
+  <!-- right-side legend column -->
+  <g transform="translate(620,250)" class="mono" font-size="10.5">
+    <text x="0" y="0"  class="dim">axioms ↓ discharge ↓ theorems</text>
+    <text x="0" y="16" class="axg">▲ 6 principled axioms (textbook + citation)</text>
+    <text x="0" y="30" class="ok">● 5 sorries closed</text>
+    <text x="0" y="44" class="bad">● 3 statement bugs / signature gaps</text>
+  </g>
+
+  <!-- owl buddy: "the debt ledger is the most honest accounting we have" -->
+  <g transform="translate(795,140)" class="bob">
+    <!-- owl body -->
+    <ellipse cx="0" cy="30" rx="34" ry="40" fill="#9c7546" stroke="#5c3f1f" stroke-width="1.2"/>
+    <ellipse cx="0" cy="42" rx="22" ry="26" fill="#c49872" opacity="0.8"/>
+    <!-- chevron feather pattern -->
+    <path d="M-18 40 L-10 36 L-2 40 M-18 48 L-10 44 L-2 48 M2 40 L10 36 L18 40 M2 48 L10 44 L18 48"
+          fill="none" stroke="#5c3f1f" stroke-width="0.8" stroke-linecap="round"/>
+    <!-- eye disks -->
+    <circle cx="-12" cy="18" r="11" fill="#f0e5c8" stroke="#5c3f1f" stroke-width="1"/>
+    <circle cx="12"  cy="18" r="11" fill="#f0e5c8" stroke="#5c3f1f" stroke-width="1"/>
+    <!-- pupils -->
+    <circle cx="-12" cy="20" r="5" fill="#1a1008" class="owl-eye"/>
+    <circle cx="12"  cy="20" r="5" fill="#1a1008" class="owl-eye"/>
+    <circle cx="-13.5" cy="18.5" r="1.3" fill="#fff"/>
+    <circle cx="10.5"  cy="18.5" r="1.3" fill="#fff"/>
+    <!-- beak -->
+    <path d="M0 24 L-4 32 L4 32 Z" fill="#e6a94b" stroke="#7a4c10" stroke-width="0.8"/>
+    <!-- ear tufts -->
+    <path d="M-22 -4 L-28 -14 L-16 -6 Z" fill="#9c7546" stroke="#5c3f1f" stroke-width="0.8"/>
+    <path d="M22 -4 L28 -14 L16 -6 Z"    fill="#9c7546" stroke="#5c3f1f" stroke-width="0.8"/>
+    <!-- feet -->
+    <path d="M-10 68 L-10 76 M-6 68 L-6 76 M6 68 L6 76 M10 68 L10 76"
+          stroke="#7a4c10" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- scroll in talon -->
+    <rect x="18" y="62" width="40" height="14" fill="#f2e4b4" stroke="#5c3f1f" stroke-width="0.8"/>
+    <text x="38" y="72" text-anchor="middle" class="mono" fill="#2c1a08" font-size="7" font-weight="700">∀ cite</text>
+
+    <!-- speech bubble -->
+    <g transform="translate(-170,-60)">
+      <path d="M0 0 L220 0 L220 44 L80 44 L60 56 L60 44 L0 44 Z"
+            fill="#151b28" stroke="#f4e3a6" stroke-width="1"/>
+      <text x="10" y="18" class="mono" fill="#f4e3a6" font-size="10.5">“an axiom you can cite is</text>
+      <text x="10" y="34" class="mono" fill="#f4e3a6" font-size="10.5">an axiom you can repay later.”</text>
+    </g>
+  </g>
+
+  <!-- progress bar across bottom -->
+  <g transform="translate(30,290)">
+    <rect x="0" y="0" width="840" height="4" fill="#1f2838"/>
+    <rect x="0" y="0" width="809" height="4" fill="#9fe3a8"/>
+    <text x="0" y="-4" class="mono dim" font-size="9">667 done / 687 tracked · 97.1%</text>
+  </g>
+</svg>

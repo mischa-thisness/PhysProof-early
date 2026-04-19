@@ -3314,5 +3314,7 @@ assert_no_sorry so3_iterate_to_pi_rotation
 -- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry via sun_simple (psu_simple sorry'd)
 -- assert_no_sorry sun_simple  -- depends on sun_center_finite (sorry'd)
 -- assert_no_sorry sun_center_finite  -- still sorry'd (van Dantzig topology argument)
+assert_no_sorry psu_simple
+assert_no_sorry son_simple
 end PhysProof
 -- ============================================================

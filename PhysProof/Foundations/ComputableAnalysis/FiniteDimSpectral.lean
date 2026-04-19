@@ -826,5 +826,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry RatHermitian.isHermitian
+assert_no_sorry bisectLimit_is_eigenvalue
+assert_no_sorry bisectNth_converges_to_ith
 end PhysProof
 -- ============================================================
