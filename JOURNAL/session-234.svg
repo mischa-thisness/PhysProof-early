@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 234: scouting iteration — no new proofs">
+  <defs>
+    <radialGradient id="bg234" cx="50%" cy="60%" r="75%">
+      <stop offset="0%" stop-color="#1a1f2e"/>
+      <stop offset="55%" stop-color="#0f131e"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </radialGradient>
+    <linearGradient id="surveyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6a8ca0"/>
+      <stop offset="100%" stop-color="#3a5260"/>
+    </linearGradient>
+    <linearGradient id="hardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4785a"/>
+      <stop offset="100%" stop-color="#8a3d1e"/>
+    </linearGradient>
+    <style>
+      @keyframes scan { 0%,100% { transform: translateX(-10px); opacity: 0.3; } 50% { transform: translateX(810px); opacity: 0.9; } }
+      @keyframes pulse2 { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+      .scan-line { animation: scan 8s ease-in-out infinite; }
+      .bucket { animation: pulse2 4s ease-in-out infinite; }
+      .owl-body { transform-origin: center; animation: sway 5s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg234)"/>
+
+  <!-- Title -->
+  <text x="450" y="26" text-anchor="middle" fill="#9cb4cc" font-family="ui-monospace, monospace" font-size="13" letter-spacing="0.16em">SESSION 234 — SCOUTING ITERATION</text>
+  <text x="450" y="44" text-anchor="middle" fill="#5f7589" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.1em">surveyed 26 remaining sorrys · all hard / mathlib-blocker · memory consolidated</text>
+
+  <!-- Horizontal scanning line -->
+  <g class="scan-line">
+    <line x1="0" y1="150" x2="60" y2="150" stroke="#9cb4cc" stroke-width="0.8" opacity="0.6"/>
+    <circle cx="60" cy="150" r="2.5" fill="#9cb4cc"/>
+  </g>
+
+  <!-- Bucket bars (11 categories of remaining sorrys) -->
+  <g transform="translate(80, 80)">
+    <!-- mathlib-topology -->
+    <rect x="0" y="30" width="30" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="0" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">topology</text>
+    <text x="0" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">3</text>
+
+    <!-- sylvester -->
+    <rect x="70" y="30" width="40" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="70" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">sylvester</text>
+    <text x="70" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">4</text>
+
+    <!-- spectral -->
+    <rect x="150" y="30" width="40" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="150" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">spectral</text>
+    <text x="150" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">4</text>
+
+    <!-- gaussian -->
+    <rect x="220" y="30" width="20" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="220" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">gaussian</text>
+    <text x="220" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">2</text>
+
+    <!-- gauge -->
+    <rect x="280" y="30" width="20" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="280" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">gauge</text>
+    <text x="280" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">2</text>
+
+    <!-- fock-adjoint -->
+    <rect x="340" y="30" width="40" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="340" y="48" fill="#b8a5a5" font-family="ui-monospace, monospace" font-size="8">fock-adj</text>
+    <text x="340" y="58" fill="#7a6a6a" font-family="ui-monospace, monospace" font-size="7">4</text>
+
+    <!-- complete -->
+    <rect x="420" y="30" width="20" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="420" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">complete</text>
+    <text x="420" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">2</text>
+
+    <!-- lattice -->
+    <rect x="490" y="30" width="20" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="490" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">lattice</text>
+    <text x="490" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">2</text>
+
+    <!-- GUT/Clifford -->
+    <rect x="550" y="30" width="10" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="550" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">clifford</text>
+    <text x="550" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">1</text>
+
+    <!-- integration -->
+    <rect x="610" y="30" width="10" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="610" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">measure</text>
+    <text x="610" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">1</text>
+
+    <!-- other -->
+    <rect x="660" y="30" width="10" height="3" fill="url(#hardGrad)" class="bucket"/>
+    <text x="660" y="48" fill="#8fa3b8" font-family="ui-monospace, monospace" font-size="8">other</text>
+    <text x="660" y="58" fill="#5a7085" font-family="ui-monospace, monospace" font-size="7">1</text>
+  </g>
+
+  <!-- Tally at right -->
+  <g transform="translate(750, 100)">
+    <text x="0" y="0" fill="#d4785a" font-family="ui-monospace, monospace" font-size="32" font-weight="bold">26</text>
+    <text x="50" y="0" fill="#8a3d1e" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.08em">open</text>
+    <text x="0" y="22" fill="#9cb4cc" font-family="ui-monospace, monospace" font-size="9">all hard or</text>
+    <text x="0" y="34" fill="#9cb4cc" font-family="ui-monospace, monospace" font-size="9">mathlib-</text>
+    <text x="0" y="46" fill="#9cb4cc" font-family="ui-monospace, monospace" font-size="9">blocker</text>
+  </g>
+
+  <!-- Owl buddy creature (a scout watching the terrain) -->
+  <g transform="translate(115, 215)" class="owl-body">
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="25" ry="32" fill="#7a6a5a"/>
+    <!-- belly highlight -->
+    <ellipse cx="0" cy="8" rx="15" ry="20" fill="#9a8a7a"/>
+    <!-- left eye disc -->
+    <circle cx="-9" cy="-12" r="10" fill="#e8d5b8"/>
+    <!-- right eye disc -->
+    <circle cx="9" cy="-12" r="10" fill="#e8d5b8"/>
+    <!-- left pupil (narrowed, scanning) -->
+    <ellipse cx="-9" cy="-12" rx="5" ry="6" fill="#1a1510"/>
+    <circle cx="-8" cy="-14" r="1.5" fill="#f0e5d0"/>
+    <!-- right pupil -->
+    <ellipse cx="9" cy="-12" rx="5" ry="6" fill="#1a1510"/>
+    <circle cx="10" cy="-14" r="1.5" fill="#f0e5d0"/>
+    <!-- beak -->
+    <polygon points="-3,-5 3,-5 0,2" fill="#c8a878"/>
+    <!-- ear tufts -->
+    <polygon points="-15,-22 -11,-32 -8,-22" fill="#5a4a3a"/>
+    <polygon points="15,-22 11,-32 8,-22" fill="#5a4a3a"/>
+    <!-- wing texture -->
+    <path d="M -22 -5 Q -15 0 -22 10" stroke="#5a4a3a" stroke-width="1" fill="none"/>
+    <path d="M 22 -5 Q 15 0 22 10" stroke="#5a4a3a" stroke-width="1" fill="none"/>
+    <!-- feet -->
+    <line x1="-8" y1="30" x2="-8" y2="36" stroke="#c8a878" stroke-width="2"/>
+    <line x1="8" y1="30" x2="8" y2="36" stroke="#c8a878" stroke-width="2"/>
+  </g>
+  <text x="165" y="230" fill="#8ba6bd" font-family="ui-monospace, monospace" font-size="9" font-style="italic">"the harder ones hide in plain sight"</text>
+
+  <!-- Stats bar -->
+  <g transform="translate(0, 265)">
+    <text x="80" y="12" fill="#6a7a8a" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.1em">SORRY 26 — UNCHANGED</text>
+    <text x="320" y="12" fill="#6a7a8a" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.1em">BUILD CLEAN · 8486 jobs</text>
+    <text x="620" y="12" fill="#6a7a8a" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.1em">MEMORY +1 PATTERN</text>
+  </g>
+
+  <!-- Corner labels -->
+  <text x="20" y="290" fill="#3a5260" font-family="ui-monospace, monospace" font-size="8">2026-04-19</text>
+  <text x="880" y="290" text-anchor="end" fill="#3a5260" font-family="ui-monospace, monospace" font-size="8">PhysProof · survey</text>
+</svg>

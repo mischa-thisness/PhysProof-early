@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T10:57:46.628415",
+  "generated": "2026-04-19T11:15:39.548646",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12275,6 +12275,11 @@
       "type": "strategy",
       "context": "bosonSectorCore.definite",
       "description": "approach: add principled Mathlib debt axiom 'symMap_descent_injective' (ker(symMap)\u2286ker(Sym quotient)). Standard char-0 algebraic fact. Extend MathLibDebt.lean + use in definite proof."
+    },
+    {
+      "type": "strategy",
+      "context": "annihilationComponent_adjoint",
+      "description": "attempt: add Mathlib debt axiom permanent_laplace_row_zero + prove adjointness via AddCon.induction_on + PiTensor generators + bosonGramPerm expansion"
     }
   ],
   "effectiveness": [
@@ -15803,7 +15808,7 @@
     "journal_insights": 1422,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 8,
+    "activity_events": 9,
     "effectiveness_scored": 234
   },
   "by_module": {
