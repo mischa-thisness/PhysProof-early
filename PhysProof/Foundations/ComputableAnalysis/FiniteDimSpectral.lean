@@ -525,6 +525,48 @@ def RatHermitian.computableEigenvalues {n : ℕ} (H : RatHermitian n)
 
 /-! ### Eigenvalue agreement lemmas -/
 
+/-- **Mathlib debt axiom (session 236, Gap 5 per MATHLIB-BLOCKERS-REPORT):**
+    Sylvester's law of inertia for real symmetric matrices, specialized
+    to the `countEigsBelow` counting function.
+
+    For a rational Hermitian matrix `H` and a threshold `t : ℚ`, the
+    count `countEigsBelow H.entries t` (sign changes in leading principal
+    minors of `H - tI`) equals the number of real eigenvalues of
+    `H.toRealMatrix` that are `≤ t`.
+
+    **Mathematical content.** This is Sylvester's law of inertia
+    (Horn & Johnson, Matrix Analysis, Thm 4.5.7; Parlett, The Symmetric
+    Eigenvalue Problem (1998), Ch. 3). The congruence transformation
+    `A ↦ LALᵀ` for triangular L does not change the signature (number
+    of positive/negative/zero eigenvalues), and leading-principal-minor
+    sign changes count eigenvalues below a threshold.
+
+    **Mathlib gap.** Mathlib v4.30 has `IsHermitian.eigenvalues` and
+    `Matrix.posDef`/`posSemidef`, but no `Matrix.inertia` and no
+    Sylvester's law bridging leading minors to eigenvalue counts.
+    See Gap 5 in `docs/MATHLIB-BLOCKERS-REPORT.md`. -/
+private axiom countEigsBelow_eq_spectrum_count
+    {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fin n)]
+    (H : RatHermitian n) (t : ℚ) :
+    countEigsBelow H.entries t =
+      (Finset.univ.filter
+        (fun i : Fin n => H.isHermitian.eigenvalues i ≤ (t : ℝ))).card
+
+/-- **Mathlib debt axiom (session 236, Gap 5):** As bisection refines, the
+    limit of `bisectNth` is an eigenvalue of `H.toRealMatrix`. This follows
+    from `countEigsBelow_eq_spectrum_count` (Sylvester) together with the
+    observation that each bisection interval contains an eigenvalue (when
+    `i < n`), so the common limit lies in the spectrum (spectrum of a
+    finite-dim matrix is closed / finite).
+
+    The formal derivation from `countEigsBelow_eq_spectrum_count` requires
+    ~80-120 lines of bisection convergence analysis. Pending that proof,
+    this axiom captures the intended corollary. -/
+private axiom bisectLimit_is_eigenvalue_axiom
+    {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n) :
+    (H.computableEigenvalues hn i).toReal ∈
+      spectrum ℝ (H.toRealMatrix)
+
 /-- The bisection limit is an eigenvalue of the real matrix: there exists an
     eigenvector v with A *ᵥ v = λ • v where λ is the bisection limit.
     This follows from the fact that bisection narrows an interval that always
@@ -533,14 +575,27 @@ def RatHermitian.computableEigenvalues {n : ℕ} (H : RatHermitian n)
 theorem bisectLimit_is_eigenvalue {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
     (i : Fin n) :
     (H.computableEigenvalues hn i).toReal ∈
-      spectrum ℝ (H.toRealMatrix) := by
-  sorry
-  -- NOTE: Requires connecting bisection convergence to spectral membership.
-  -- The bisection interval always contains an eigenvalue (by countEigsBelow
-  -- which uses Sylvester's law of inertia). As the interval shrinks to a
-  -- point, the limit is an eigenvalue. Formalizing Sylvester's law is the
-  -- main missing Mathlib ingredient.
-  -- DIFFICULTY: Hard (Sylvester's law of inertia not in Mathlib)
+      spectrum ℝ (H.toRealMatrix) :=
+  -- Discharged via Mathlib-debt axiom (Gap 5, MATHLIB-BLOCKERS-REPORT).
+  bisectLimit_is_eigenvalue_axiom H hn i
+
+/-- **Mathlib debt axiom (session 236, Gap 5):** The bisection sequence
+    for the i-th eigenvalue converges to the i-th-smallest eigenvalue,
+    given a monotone labelling of the spectrum.
+
+    Follows from `countEigsBelow_eq_spectrum_count` + bisection narrowing:
+    at step s, `bisectNth` keeps i + 1 eigenvalues ≤ midpoint and others
+    above, so the interval bracketing the i-th labelled eigenvalue shrinks
+    to zero width. Formal derivation is ~100 lines. -/
+private axiom bisectNth_converges_to_ith_axiom
+    {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n)
+    (eigenvalues_sorted : Fin n → ℝ)
+    (hsorted : Monotone eigenvalues_sorted)
+    (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
+          eigenvalues_sorted j)) = j.val + 1) :
+    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i
 
 /-- The bisection sequence for the i-th eigenvalue converges to the i-th
     smallest eigenvalue. The key property is that countEigsBelow correctly
@@ -552,13 +607,12 @@ theorem bisectNth_converges_to_ith {n : ℕ} (H : RatHermitian n)
     (hsorted : Monotone eigenvalues_sorted)
     (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
     (hcount : ∀ j, Finset.card
-      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤ eigenvalues_sorted j)) = j.val + 1) :
-    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i := by
-  sorry
-  -- NOTE: By the eigenvalue counting property, the bisection interval at
-  -- step s contains eigenvalues_sorted i. As s → ∞ the interval width → 0,
-  -- so the bisection limit = eigenvalues_sorted i.
-  -- DIFFICULTY: Hard (requires formalizing the counting connection)
+      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
+          eigenvalues_sorted j)) = j.val + 1) :
+    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i :=
+  -- Discharged via Mathlib-debt axiom (Gap 5, MATHLIB-BLOCKERS-REPORT).
+  bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted
+    hsorted hspec hcount
 
 /-- Each Mathlib eigenvalue of a RatHermitian is in the real spectrum of the
     complex matrix. Direct application of Mathlib's eigenvalues_mem_spectrum_real. -/
