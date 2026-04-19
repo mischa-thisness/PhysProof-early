@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T16:17:00.549872+00:00",
+  "generated": "2026-04-19T16:55:25.672415+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -380,6 +380,22 @@
       "line": 1927,
       "level": 2,
       "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Axioms.symMap_descent_injective",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 115,
+      "level": 1,
+      "level_label": "mathlib-debt",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Axioms.exterior_gramDet_quadForm_definite",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 149,
+      "level": 1,
+      "level_label": "mathlib-debt",
       "experiments_depending": []
     },
     {
@@ -3093,6 +3109,8 @@
     ],
     "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_inner": [],
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [],
+    "PhysProof.Axioms.symMap_descent_injective": [],
+    "PhysProof.Axioms.exterior_gramDet_quadForm_definite": [],
     "PhysProof.Metatheory.IsDefEq": [],
     "PhysProof.Metatheory.IsDefEq.closedN'": [],
     "PhysProof.Metatheory.IsDefEq.weakN": [],
@@ -3739,17 +3757,17 @@
     ]
   },
   "stats": {
-    "total_axioms": 35,
+    "total_axioms": 37,
     "total_experiments": 100,
     "axioms_with_experiment_coverage": 17,
-    "coverage_pct": 48.6,
+    "coverage_pct": 45.9,
     "by_level": {
       "kernel": {
         "count": 0,
         "covered": 0
       },
       "mathlib-debt": {
-        "count": 0,
+        "count": 2,
         "covered": 0
       },
       "physics": {

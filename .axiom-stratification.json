@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T16:24:46.602956+00:00",
+  "generated": "2026-04-19T16:55:25.160780+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -32,6 +32,22 @@
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+    },
+    {
+      "name": "exterior_gramDet_quadForm_definite",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 149,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Axiom in MathLibDebt infrastructure"
+    },
+    {
+      "name": "symMap_descent_injective",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 115,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Axiom in MathLibDebt infrastructure"
     },
     {
       "name": "typeCheck_sound",
@@ -1071,6 +1087,15 @@
       ]
     },
     {
+      "node_id": "mathlib_debt",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "symMap_descent_injective",
+        "exterior_gramDet_quadForm_definite"
+      ]
+    },
+    {
       "node_id": "adjoint",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -1437,12 +1462,6 @@
       "axioms_in_closure": []
     },
     {
-      "node_id": "mathlib_debt",
-      "trust_level": 1,
-      "trust_name": "Mathlib",
-      "axioms_in_closure": []
-    },
-    {
       "node_id": "measurement",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -1684,16 +1703,16 @@
     }
   ],
   "stats": {
-    "total_axioms": 35,
+    "total_axioms": 37,
     "by_level": {
-      "2": 6,
+      "2": 8,
       "3": 22,
       "4": 5,
       "5": 2
     },
-    "avg_trust_level": 3.0,
+    "avg_trust_level": 3.01,
     "nodes_total": 181,
-    "nodes_at_level_0_1": 102,
+    "nodes_at_level_0_1": 101,
     "nodes_at_level_3_plus": 79
   }
 }

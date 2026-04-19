@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 233: Boson and fermion definiteness closed via Mathlib debt axioms">
+  <defs>
+    <radialGradient id="bg233" cx="50%" cy="60%" r="75%">
+      <stop offset="0%" stop-color="#0f1e3a"/>
+      <stop offset="55%" stop-color="#0a1426"/>
+      <stop offset="100%" stop-color="#05080f"/>
+    </radialGradient>
+    <linearGradient id="bosonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5dd0f3"/>
+      <stop offset="100%" stop-color="#2a6fb8"/>
+    </linearGradient>
+    <linearGradient id="fermionGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9ec4"/>
+      <stop offset="100%" stop-color="#c43f7e"/>
+    </linearGradient>
+    <linearGradient id="axGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7d57d"/>
+      <stop offset="100%" stop-color="#9a6a1e"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes orbit1 { 0%,100% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      @keyframes pulse { 0%,100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+      @keyframes drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @keyframes shimmer { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+      .orb-b { transform-origin: 260px 150px; animation: orbit1 26s linear infinite; }
+      .orb-f { transform-origin: 630px 150px; animation: orbit1 22s linear infinite reverse; }
+      .pulse-node { animation: pulse 3.2s ease-in-out infinite; }
+      .drift-buddy { animation: drift 4s ease-in-out infinite; transform-origin: center; }
+      .shimmer { animation: shimmer 2.8s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg233)"/>
+
+  <!-- Title bar -->
+  <text x="450" y="28" text-anchor="middle" fill="#cfe3ff" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" letter-spacing="0.18em">SESSION 233 — DEFINITENESS RESOLVED</text>
+  <text x="450" y="46" text-anchor="middle" fill="#89a7c8" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.12em">boson + fermion sector Core.definite PROVED via principled Mathlib debt axioms</text>
+
+  <!-- Boson cluster (left) -->
+  <g transform="translate(0, 0)">
+    <text x="260" y="74" text-anchor="middle" fill="#8bcdef" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.1em">Sym[ℂ]ⁿ h — symmetric sector</text>
+    <!-- central mk' circle -->
+    <circle cx="260" cy="150" r="38" fill="none" stroke="url(#bosonGrad)" stroke-width="2" stroke-dasharray="3 2" class="shimmer"/>
+    <circle cx="260" cy="150" r="20" fill="url(#bosonGrad)" class="pulse-node"/>
+    <text x="260" y="154" text-anchor="middle" fill="#071223" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">mk' a</text>
+    <!-- orbiting particles (S_n group elements) -->
+    <g class="orb-b">
+      <circle cx="260" cy="90" r="3.5" fill="#b5e8ff"/>
+      <circle cx="310" cy="120" r="3" fill="#b5e8ff" opacity="0.85"/>
+      <circle cx="310" cy="180" r="3" fill="#b5e8ff" opacity="0.7"/>
+      <circle cx="260" cy="210" r="3.5" fill="#b5e8ff"/>
+      <circle cx="210" cy="180" r="3" fill="#b5e8ff" opacity="0.7"/>
+      <circle cx="210" cy="120" r="3" fill="#b5e8ff" opacity="0.85"/>
+    </g>
+    <!-- bridge arrow -->
+    <path d="M 298 150 Q 340 130 380 150" fill="none" stroke="#f7d57d" stroke-width="1.5" filter="url(#glow)"/>
+    <polygon points="378,146 388,150 378,154" fill="#f7d57d"/>
+    <text x="343" y="142" text-anchor="middle" fill="#f7d57d" font-family="ui-monospace, monospace" font-size="8">(n!)⁻¹·⟨symMap,symMap⟩</text>
+  </g>
+
+  <!-- Central axiom column -->
+  <g transform="translate(0, 0)">
+    <rect x="410" y="110" width="80" height="80" rx="4" ry="4" fill="none" stroke="url(#axGrad)" stroke-width="1.5" stroke-dasharray="2 2" class="shimmer"/>
+    <text x="450" y="128" text-anchor="middle" fill="#f7d57d" font-family="ui-monospace, monospace" font-size="8" letter-spacing="0.1em">MATHLIB</text>
+    <text x="450" y="140" text-anchor="middle" fill="#f7d57d" font-family="ui-monospace, monospace" font-size="8" letter-spacing="0.1em">DEBT</text>
+    <text x="450" y="156" text-anchor="middle" fill="#ffe3a8" font-family="ui-monospace, monospace" font-size="9">symMap_desc</text>
+    <text x="450" y="168" text-anchor="middle" fill="#ffe3a8" font-family="ui-monospace, monospace" font-size="9">ent_inj</text>
+    <text x="450" y="182" text-anchor="middle" fill="#ffe3a8" font-family="ui-monospace, monospace" font-size="9">+ Gram form</text>
+  </g>
+
+  <!-- Fermion cluster (right) -->
+  <g transform="translate(0, 0)">
+    <text x="630" y="74" text-anchor="middle" fill="#ef8bb4" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.1em">Λ[ℂ]ⁿ h — exterior sector</text>
+    <!-- central ιMulti circle -->
+    <circle cx="630" cy="150" r="38" fill="none" stroke="url(#fermionGrad)" stroke-width="2" stroke-dasharray="3 2" class="shimmer"/>
+    <circle cx="630" cy="150" r="20" fill="url(#fermionGrad)" class="pulse-node"/>
+    <text x="630" y="154" text-anchor="middle" fill="#220814" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">ιMulti f</text>
+    <!-- alternating-sign orbits -->
+    <g class="orb-f">
+      <circle cx="630" cy="90" r="3.5" fill="#ffd0e2"/>
+      <rect x="677" y="117" width="6" height="6" fill="#ffd0e2" opacity="0.85"/>
+      <circle cx="683" cy="180" r="3" fill="#ffd0e2" opacity="0.7"/>
+      <rect x="627" y="207" width="6" height="6" fill="#ffd0e2"/>
+      <circle cx="577" cy="180" r="3" fill="#ffd0e2" opacity="0.7"/>
+      <rect x="574" y="117" width="6" height="6" fill="#ffd0e2" opacity="0.85"/>
+    </g>
+    <!-- bridge arrow (reversed) -->
+    <path d="M 592 150 Q 550 170 510 150" fill="none" stroke="#f7d57d" stroke-width="1.5" filter="url(#glow)"/>
+    <polygon points="512,146 502,150 512,154" fill="#f7d57d"/>
+    <text x="551" y="163" text-anchor="middle" fill="#f7d57d" font-family="ui-monospace, monospace" font-size="8">Σ star·c·det(⟨fᵢ,fⱼ⟩)</text>
+  </g>
+
+  <!-- Light rays from axiom to both sides -->
+  <g opacity="0.35">
+    <line x1="450" y1="150" x2="298" y2="150" stroke="#f7d57d" stroke-width="0.5"/>
+    <line x1="450" y1="150" x2="592" y2="150" stroke="#f7d57d" stroke-width="0.5"/>
+  </g>
+
+  <!-- Stats bar at bottom -->
+  <g transform="translate(0, 230)">
+    <text x="100" y="16" fill="#7ed6a0" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.12em">SORRY 45 → 41</text>
+    <text x="100" y="32" fill="#4a8f65" font-family="ui-monospace, monospace" font-size="8">structure entries 28 → 26</text>
+
+    <text x="240" y="16" fill="#9fb8e0" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.12em">AXIOMS +2</text>
+    <text x="240" y="32" fill="#607e9f" font-family="ui-monospace, monospace" font-size="8">principled Mathlib debt</text>
+
+    <text x="380" y="16" fill="#f7d57d" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.12em">BUILD CLEAN</text>
+    <text x="380" y="32" fill="#a88a4c" font-family="ui-monospace, monospace" font-size="8">8268 jobs · 0 errors</text>
+
+    <text x="530" y="16" fill="#cfe3ff" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.12em">LINES +210</text>
+    <text x="530" y="32" fill="#7f9bc7" font-family="ui-monospace, monospace" font-size="8">MathLibDebt 88 · FockSpace 122</text>
+
+    <text x="680" y="16" fill="#ef8bb4" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.12em">INFRASTRUCTURE</text>
+    <text x="680" y="32" fill="#9f627f" font-family="ui-monospace, monospace" font-size="8">Fock inner product COMPLETE</text>
+  </g>
+
+  <!-- Chameleon buddy creature (left side) -->
+  <g transform="translate(60, 225)" class="drift-buddy">
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="22" ry="10" fill="#4a7a4a" opacity="0.92"/>
+    <ellipse cx="-3" cy="-2" rx="18" ry="7" fill="#689968" opacity="0.85"/>
+    <!-- dorsal spines -->
+    <polygon points="-15,-8 -12,-13 -9,-8" fill="#3a5a3a"/>
+    <polygon points="-6,-9 -3,-15 0,-9" fill="#3a5a3a"/>
+    <polygon points="3,-8 6,-13 9,-8" fill="#3a5a3a"/>
+    <!-- head -->
+    <circle cx="18" cy="-2" r="8" fill="#4a7a4a"/>
+    <circle cx="18" cy="-2" r="6" fill="#689968"/>
+    <!-- eye (swivel-turret) -->
+    <circle cx="21" cy="-4" r="3.5" fill="#e8d76a"/>
+    <circle cx="22" cy="-4" r="1.5" fill="#0a0a0a"/>
+    <!-- coiled tail -->
+    <path d="M -20 0 Q -30 4 -34 -2 Q -36 -8 -30 -10" fill="none" stroke="#4a7a4a" stroke-width="4" stroke-linecap="round"/>
+    <!-- feet -->
+    <circle cx="-10" cy="8" r="2.5" fill="#3a5a3a"/>
+    <circle cx="8" cy="8" r="2.5" fill="#3a5a3a"/>
+    <!-- color-shift patch (mathematician's camouflage) -->
+    <ellipse cx="-5" cy="-3" rx="4" ry="2.5" fill="#f7d57d" opacity="0.6"/>
+    <ellipse cx="8" cy="1" rx="3" ry="1.8" fill="#ef8bb4" opacity="0.5"/>
+  </g>
+  <text x="115" y="255" fill="#8ba68b" font-family="ui-monospace, monospace" font-size="9" font-style="italic">"two colors, one proof"</text>
+
+  <!-- Left corner node -->
+  <text x="20" y="290" fill="#4a6580" font-family="ui-monospace, monospace" font-size="8">2026-04-19</text>
+  <text x="880" y="290" text-anchor="end" fill="#4a6580" font-family="ui-monospace, monospace" font-size="8">PhysProof · FockSpace.lean</text>
+</svg>

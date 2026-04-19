@@ -1,34 +1,6 @@
 {
   "nodes": [
     {
-      "id": "bosonSectorCore",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "heat": 0.5,
-      "score": 50,
-      "is_frontier": true,
-      "cascade": 8,
-      "poisoned_by": [],
-      "poisons": [
-        "BosonNParticleSpace",
-        "BosonNParticleSpace.instNormedAddCommGroup",
-        "BosonNParticleSpace.instInnerProductSpace"
-      ]
-    },
-    {
-      "id": "fermionSectorCore",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "heat": 0.425,
-      "score": 35,
-      "is_frontier": true,
-      "cascade": 3,
-      "poisoned_by": [],
-      "poisons": [
-        "from",
-        "FermionNParticleSpace.instNormedAddCommGroup",
-        "FermionNParticleSpace.instInnerProductSpace"
-      ]
-    },
-    {
       "id": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "heat": 0.39,
@@ -296,5 +268,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-04-19T10:16:59.902679"
+  "generated": "2026-04-19T10:55:25.028900"
 }
