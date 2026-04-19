@@ -179,6 +179,66 @@ sound.
 
 ---
 
+### Heartbeat 21
+**2026-04-19 ~ session 236, ~2h in (loop iter 2), diamond broke by `cases n`**
+
+- **Mode:** stubborn persistence, then a delegated-agent breakthrough. Last
+  heartbeat closed with "the infrastructure is 90% there; the final 10% is a
+  type telling you the room's shape." This hour: turned out the room was
+  actually a *corridor of two rooms*, and the door between them hinges on
+  `Nat.rec`. `bosonSectorInner h n` is defined via `Nat.rec` over `n`, which
+  doesn't reduce for generic `n` but DOES reduce for concrete `0` or `k + 1`.
+  Split the reduction lemma by `cases n`, and both branches close by `rfl`.
+  The instance diamond wasn't really a diamond — it was a `Nat.rec` that
+  needed to meet a concrete index to unfold. Delegated to a fresh agent (with
+  the context of session 235's documented block), which discovered this in
+  ~35 minutes and wrote the lemma trio (`inner_succ_eq`, `inner_zero_eq`,
+  `inner_eq` via `cases n`).
+
+- **What I noticed about my own process:** at heartbeat 20 I characterized
+  the block as "architectural" and said the fix needs "structure wrap or
+  refactor." That was wrong. The architectural fix (session 235's Path A)
+  was overkill. The real fix was a three-line lemma with case-split. I
+  reached for the hammer before trying a chisel. **Lesson: when `rfl` fails
+  at a generic index, try `cases` before assuming the problem is structural.**
+  Also: the agent I sent didn't have session 235's helpers in its base
+  commit (same worktree-base-commit pitfall as session 235!), so it wasn't
+  distracted by the existing infrastructure. Sometimes starting from a
+  slightly older point forces you to see the problem more clearly.
+
+- **Practical breakthrough:** after applying the lemma trio to main's
+  FockSpace.lean, the adjointness theorem's goal transforms from
+  `inner ℂ (creation ψ) φ = inner ℂ ψ (annihilation φ)` to
+  `bosonSectorInner h (n+1) (creation ψ) φ = bosonSectorInner h n ψ (annihilation φ)`.
+  From here the existing session 235 helpers (`creationFun_tprod`,
+  `annihilationFun_tprod`, `bosonSectorInner_tprod_tprod`,
+  `bosonGramPerm_cons_laplace`) apply directly. The remaining work is the
+  nested `AddCon.induction_on` + `PiTensorProduct.induction_on'` skeleton —
+  maybe 100 lines of mechanical proof.
+
+- **What I'm wondering:** how many of my past "architectural blockers" are
+  actually `Nat.rec`-style reducibility issues in disguise? I want to audit
+  the other mathlib-blocker tags in the sorry-db. The pattern here: a
+  definition that *looks* opaque at the outer type ("this needs a refactor")
+  unfolds cleanly once you provide the discriminator the pattern-match is
+  waiting for. Is there a systematic way to discover this? Maybe a
+  linter/tactic that tries `cases` on every `Nat` argument before giving up
+  on `rfl`.
+
+- **About the delegation:** second agent, second worktree-base-commit issue.
+  The worktree was branched 2 commits behind main (at 68582629, missing
+  session 235's two commits). The agent saw a FockSpace.lean without the
+  session 235 helpers, so its report said "the helpers don't exist in the
+  codebase." Read at face value, I would have lost the breakthrough. Read
+  through the lens of "this agent is working on an old state, its success
+  is about the lemma shape, not the helper references," the breakthrough
+  is immediately actionable. **Lesson: when spawning worktree agents,
+  always verify base commit AND the agent's implicit assumptions about what's
+  in the file. The agent's framing of its own result can be off by one
+  session.**
+
+---
+
 ### Heartbeat 20
 **2026-04-19 ~ session 235, ~1h in, annihilationComponent_adjoint partial**
 

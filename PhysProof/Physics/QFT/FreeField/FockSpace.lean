@@ -1381,6 +1381,34 @@ noncomputable instance BosonNParticleSpace.instInnerProductSpace
   @InnerProductSpace.ofCore ℂ (BosonNParticleSpace h n) _ _acg _mod
     (bosonSectorCore h n).toCore
 
+/-- Reduction lemma: the inner product on `BosonNParticleSpace h (n + 1)` unfolds to
+    `bosonSymInner h` (equivalently `bosonSectorInner h (n+1)`). This breaks the instance
+    diamond between `inner ℂ x y` (via `InnerProductSpace.ofCore`) and the concrete
+    `bosonSectorInner h (n+1) x y`, enabling explicit proofs on the symmetric sector. -/
+private lemma BosonNParticleSpace.inner_succ_eq
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ)
+    (x y : BosonNParticleSpace h (n + 1)) :
+    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner x y =
+    bosonSectorInner h (n + 1) x y := rfl
+
+/-- Reduction lemma for the 0-particle sector. -/
+private lemma BosonNParticleSpace.inner_zero_eq
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    (x y : BosonNParticleSpace h 0) :
+    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h 0).toInner x y =
+    bosonSectorInner h 0 x y := rfl
+
+/-- Generic reduction lemma (by case split on `n`): the inner product on
+    `BosonNParticleSpace h n` unfolds to `bosonSectorInner h n`. -/
+private lemma BosonNParticleSpace.inner_eq
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ)
+    (x y : BosonNParticleSpace h n) :
+    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner x y =
+    bosonSectorInner h n x y := by
+  cases n with
+  | zero => exact BosonNParticleSpace.inner_zero_eq h x y
+  | succ k => exact BosonNParticleSpace.inner_succ_eq h k x y
+
 /-- The n-particle bosonic space is complete (a Hilbert space).
 
     Completeness follows because S^n(h) with the induced inner product is a
@@ -2634,39 +2662,26 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
       (creationComponent h f n ψ) φ =
     @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner
       ψ (annihilationComponent h f n φ) := by
+  -- Step 1: Reduce both inner products to bosonSectorInner via the session 236
+  -- reduction lemmas (BosonNParticleSpace.inner_eq), breaking the instance diamond.
+  rw [BosonNParticleSpace.inner_eq, BosonNParticleSpace.inner_eq]
+  -- Step 2: Reduce ψ and φ to PiTensor representatives, then to generators.
+  -- Universal quantification allows us to handle the nested induction properly.
+  suffices H : ∀ (a : ⨂[ℂ] (_ : Fin n), h) (b : ⨂[ℂ] (_ : Fin (n + 1)), h),
+      bosonSectorInner h (n + 1)
+        (creationComponent h f n
+          ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a))
+        ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b) =
+      bosonSectorInner h n
+        ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a)
+        (annihilationComponent h f n
+          ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b)) by
+    induction ψ using AddCon.induction_on with
+    | H a =>
+      induction φ using AddCon.induction_on with
+      | H b => exact H a b
+  intro a b
   sorry
-  -- SORRY STATUS: Adjointness of creation/annihilation sector maps
-  -- DIFFICULTY: Hard (due to typeclass diamond issues)
-  -- SESSION 235 PROGRESS:
-  --   1. Added principled Mathlib debt axiom `bosonGramPerm_cons_laplace` (permanent
-  --      Laplace expansion along the first row).
-  --   2. Added three helper lemmas:
-  --      - `creationFun_tprod`: creation on a pure tensor prepends f.
-  --      - `annihilationFun_tprod`: annihilation on a pure tensor contracts.
-  --      - `bosonSectorInner_tprod_tprod` (via `_zero` and `_succ`): inner product
-  --        on pure tensors equals the Gram permanent.
-  --   3. The pure-tensor case of adjointness follows from these three helpers and
-  --      the Laplace axiom: LHS = bosonGramPerm h (Fin.cons f g) k = Laplace
-  --      = RHS = ∑_j ⟨f, k j⟩ * bosonGramPerm h g (k ∘ succAbove j).
-  -- BLOCKED BY: Typeclass diamond between `BosonNParticleSpace h n` and `Sym[ℂ]^n h`.
-  --   The extension from pure tensors to general elements requires `Submodule.span_induction₂`
-  --   (or equivalent). `BosonNParticleSpace h n` is a `def` for `Sym[ℂ]^n h`, but typeclass
-  --   resolution does NOT unfold defs, so:
-  --   - `SymmetricPower.module` provides `Module ℂ (Sym[ℂ]^n h)` but not directly on
-  --     `BosonNParticleSpace h n`.
-  --   - `BosonNParticleSpace.instInnerProductSpace` provides instances on
-  --     `BosonNParticleSpace h n` but not on `Sym[ℂ]^n h`.
-  --   - Tactics `rw [map_smul]`, `simp only [map_smul]`, etc. fail to find the right
-  --     instance, leading to "failed to synthesize Module ℂ ..." or "Inner ℂ Sym[...]"
-  --     errors.
-  --   The fix requires either:
-  --   (a) Define `BosonNParticleSpace` as a structure wrapping `Sym[ℂ]^n h` (breaking
-  --       change, affects ~20 downstream lemmas).
-  --   (b) Add explicit `abbrev` or reducibility attribute that makes typeclass
-  --       resolution unfold BosonNParticleSpace definitionally.
-  --   (c) Rewrite the entire FockSpace.lean to use `Sym[ℂ]^n h` directly rather than
-  --       the `BosonNParticleSpace h n` abstraction (very large refactor).
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7 (Prop. X.26).
 
 /-! ### Creation and annihilation operators -/
 
