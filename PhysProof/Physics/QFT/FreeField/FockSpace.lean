@@ -152,6 +152,7 @@ PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Mathlib.PermanentPosSemidef
+import PhysProof.Mathlib.IteratedTensor
 
 open TensorProduct
 
@@ -1093,18 +1094,128 @@ private lemma bosonGramPerm_self_re_nonneg (h : Type u) [NormedAddCommGroup h]
 
     NOTE: This sorry is NOT a weakened statement. The type signature is the exact
     mathematical claim. The proof strategy (symmetrization into tensor product)
-    is validated by the fully-compiled infrastructure above. -/
+    is validated by the fully-compiled infrastructure above.
+
+    UPDATE (session 232): Universe barrier lifted via ULiftInnerProduct +
+    2-universe refactor of IteratedTensor. `symMap ℂ h n` now typechecks at
+    ℂ : Type 0 and h : Type u. The bridge theorem below closes the positivity. -/
+private example (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    (n : ℕ) (a : ⨂[ℂ] (_ : Fin n), h) :
+    0 ≤ RCLike.re (inner ℂ (PhysProof.symMap ℂ h n a) (PhysProof.symMap ℂ h n a)) :=
+  inner_self_nonneg
+
+/-- **Bilinear bridge (session 232)**: for any `a, b : ⨂[ℂ] Fin n, h`, the
+    lift of the Gram permanent pairing through the symmetric quotient equals
+    `1/n!` times the inner product of the symmetrized tensors in `IterTensor`.
+
+    Concretely:
+    `conjGramOnPiTensor_left h ((mk' a)) b = (n!)⁻¹ * ⟨symMap b, symMap a⟩`
+
+    This is the key identity that connects the abstract `bosonGramPerm` form
+    (defined via permanents over ℂ on `Fin n → h` tuples) to a true Hilbert
+    space inner product on `IterTensor ℂ h n`. Once established, the diagonal
+    `a = b` case immediately gives `re_inner_nonneg`.
+
+    Proof: double induction on `(a, b)` via `PiTensorProduct.induction_on'`.
+    Generator pair `(tprodCoeff c f, tprodCoeff d g)` reduces both sides to
+    `star(d) * c * bosonGramPerm h g f`. Bilinear extensions use
+    `map_add` on `symMap`, `inner_add_*`, and `conjGramOnPiTensor_left_add_right`. -/
+private theorem conjGramOnPiTensor_left_eq_inv_card_inner_symMap
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (a b : ⨂[ℂ] (_ : Fin n), h) :
+    conjGramOnPiTensor_left h ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a) b
+    = (Fintype.card (Equiv.Perm (Fin n)) : ℂ)⁻¹ *
+      inner ℂ (PhysProof.symMap ℂ h n b) (PhysProof.symMap ℂ h n a) := by
+  refine a.induction_on' (fun {c f} => ?_) (fun {a1 a2} iha1 iha2 => ?_)
+  · -- Generator case in a: a = tprodCoeff c f
+    refine b.induction_on' (fun {d g} => ?_) (fun {b1 b2} ihb1 ihb2 => ?_)
+    · -- Generator case in b: b = tprodCoeff d g
+      -- LHS reduces via liftAddHom: conjGramOnPiTensor_left h Y (tprodCoeff d g)
+      --     = star(d) * bosonGramSym_right_of_tprod h g Y.
+      -- Use tprodCoeff_eq_smul_tprod to rewrite the inner arg in mk' + symMap.
+      -- Rewrite tprodCoeff → c • tprod (propositional equality via tprodCoeff_eq_smul_tprod)
+      rw [show (PiTensorProduct.tprodCoeff ℂ c f : ⨂[ℂ] (_ : Fin n), h) =
+            c • PiTensorProduct.tprod ℂ f from
+            PiTensorProduct.tprodCoeff_eq_smul_tprod c f,
+          show (PiTensorProduct.tprodCoeff ℂ d g : ⨂[ℂ] (_ : Fin n), h) =
+            d • PiTensorProduct.tprod ℂ g from
+            PiTensorProduct.tprodCoeff_eq_smul_tprod d g]
+      -- Now LHS is conjGramOnPiTensor_left h (mk' (c • tprod f)) (d • tprod g);
+      -- this reduces via conjGramOnPiTensor_left_tprod + conjGramOnPiTensor_left_smul then mk_smul_tprod.
+      rw [conjGramOnPiTensor_left_smul, conjGramOnPiTensor_left_tprod,
+          bosonGramSym_right_of_tprod_mk_smul_tprod]
+      rw [map_smul, map_smul, PhysProof.symMap_tprod, PhysProof.symMap_tprod]
+      rw [inner_smul_left, inner_smul_right, PhysProof.inner_symTensor_symTensor]
+      simp only [starRingEnd_apply, bosonGramPerm]
+      have hN : (Fintype.card (Equiv.Perm (Fin n)) : ℂ) ≠ 0 := by
+        exact_mod_cast Nat.pos_iff_ne_zero.mp Fintype.card_pos
+      field_simp
+    · -- b = b1 + b2: additive in 2nd arg (AddMonoidHom) and linear in symMap.
+      rw [map_add, ihb1, ihb2, ← mul_add, ← inner_add_left, ← map_add]
+  · -- a = a1 + a2: mk' is additive + conjGramOnPiTensor_left_add_right + symMap_add.
+    have hmk : ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' (a1 + a2) : Sym[ℂ]^n h) =
+         ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a1) +
+         ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a2) :=
+         (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk'.map_add a1 a2
+    have hsplit : conjGramOnPiTensor_left h
+          ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a1 +
+           (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a2) b =
+        conjGramOnPiTensor_left h ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a1) b +
+        conjGramOnPiTensor_left h ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a2) b :=
+      conjGramOnPiTensor_left_add_right h _ _ b
+    -- Build equality via calc.
+    calc conjGramOnPiTensor_left h
+           ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' (a1 + a2)) b
+        = conjGramOnPiTensor_left h
+             ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a1 +
+              (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a2) b := by rw [hmk]
+      _ = conjGramOnPiTensor_left h ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a1) b +
+          conjGramOnPiTensor_left h ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a2) b :=
+            hsplit
+      _ = (Fintype.card (Equiv.Perm (Fin n)) : ℂ)⁻¹ *
+            inner ℂ (PhysProof.symMap ℂ h n b) (PhysProof.symMap ℂ h n a1) +
+          (Fintype.card (Equiv.Perm (Fin n)) : ℂ)⁻¹ *
+            inner ℂ (PhysProof.symMap ℂ h n b) (PhysProof.symMap ℂ h n a2) := by
+            rw [iha1, iha2]
+      _ = (Fintype.card (Equiv.Perm (Fin n)) : ℂ)⁻¹ *
+            inner ℂ (PhysProof.symMap ℂ h n b)
+              (PhysProof.symMap ℂ h n a1 + PhysProof.symMap ℂ h n a2) := by
+            rw [← mul_add, ← inner_add_right]
+      _ = (Fintype.card (Equiv.Perm (Fin n)) : ℂ)⁻¹ *
+            inner ℂ (PhysProof.symMap ℂ h n b) (PhysProof.symMap ℂ h n (a1 + a2)) := by
+            rw [← map_add]
+
 private lemma bosonSym_re_inner_nonneg (h : Type u)
     [NormedAddCommGroup h] [InnerProductSpace ℂ h] {k : ℕ}
     (x : Sym[ℂ]^(k + 1) h) :
     0 ≤ RCLike.re (conjGramOnSym_left h x x) := by
-  -- NOTE (session 231): Bridge via `PhysProof.symMap` blocked by universe mismatch.
-  -- `IteratedTensor.lean` constrains `𝕜` and `h` to the same universe `u`; calling
-  -- `symMap ℂ h n` with `h : Type u_FockSpace` and `ℂ : Type 0` unifies `u` to `0`,
-  -- then rejects `h : Type u_FockSpace`. Fix requires either (a) adding
-  -- `InnerProductSpace ℂ (ULift.{u} ℂ)` + a 2-universe refactor of IteratedTensor, or
-  -- (b) inlining a universe-u iterated tensor here using `h` at the base (~300 lines).
-  sorry
+  -- Reduce to PiTensor representative via AddCon.induction_on.
+  refine AddCon.induction_on x (fun a => ?_)
+  -- conjGramOnSym_left h (mk' a) (mk' a) = conjGramOnPiTensor_left h (mk' a) a (AddCon.lift_mk').
+  change 0 ≤ RCLike.re (conjGramOnPiTensor_left h
+    ((addConGen (SymmetricPower.Rel ℂ (Fin (k + 1)) h)).mk' a) a)
+  -- Apply the bilinear bridge and use inner_self_nonneg.
+  rw [conjGramOnPiTensor_left_eq_inv_card_inner_symMap]
+  set N : ℕ := Fintype.card (Equiv.Perm (Fin (k + 1)))
+  have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast Fintype.card_pos
+  -- N : ℕ cast to ℂ, take inverse. Multiply by inner = real + imag.
+  -- (↑N : ℂ)⁻¹ = ((↑N : ℝ)⁻¹ : ℂ) = ((↑N : ℝ)⁻¹ : ℝ) • (1 : ℂ)
+  set Z : ℂ := inner ℂ (PhysProof.symMap ℂ h (k + 1) a) (PhysProof.symMap ℂ h (k + 1) a)
+  have hZ_nonneg : 0 ≤ RCLike.re Z := inner_self_nonneg
+  -- Use RCLike.re distributivity over multiplication with a real scalar.
+  -- Here (↑N : ℂ)⁻¹ has re = (↑N)⁻¹ and im = 0, so re(x⁻¹*Z) = (↑N)⁻¹ * re(Z).
+  have hN_re : RCLike.re (((N : ℂ))⁻¹ * Z) = (N : ℝ)⁻¹ * RCLike.re Z := by
+    have hinvN_im : (((N : ℂ))⁻¹).im = 0 := by
+      rw [show ((N : ℂ))⁻¹ = ((N : ℝ) : ℂ)⁻¹ from by push_cast; rfl]
+      rw [show (((N : ℝ) : ℂ))⁻¹ = (((N : ℝ)⁻¹ : ℝ) : ℂ) from by push_cast; ring]
+      exact Complex.ofReal_im _
+    have hinvN_re : (((N : ℂ))⁻¹).re = (N : ℝ)⁻¹ := by
+      rw [show ((N : ℂ))⁻¹ = ((N : ℝ) : ℂ)⁻¹ from by push_cast; rfl]
+      rw [show (((N : ℝ) : ℂ))⁻¹ = (((N : ℝ)⁻¹ : ℝ) : ℂ) from by push_cast; ring]
+      exact Complex.ofReal_re _
+    simp [Complex.mul_re, hinvN_re, hinvN_im]
+  rw [hN_re]
+  exact mul_nonneg (inv_nonneg.mpr hN_pos.le) hZ_nonneg
 
 /-- The `InnerProductSpace.Core` for the n-particle bosonic sector.
     Built via `Nat.rec` so that:
