@@ -1657,11 +1657,209 @@ private lemma fermion_pairingDual_conj (h : Type u) [NormedAddCommGroup h]
         from map_smul _ _ _]
     rw [LinearMap.smul_apply, smul_eq_mul, ih]
 
+/-! ### Sesquilinearity of `fermionExteriorInner` (session 232)
+
+Standalone lemmas for the sesquilinear structure of `fermionExteriorInner`, so
+we can invoke them before `fermionSectorCore` is constructed. These are exactly
+the same facts that appear as fields of `fermionSectorCore` but stated as
+separate lemmas to avoid circular dependencies. -/
+
+/-- `fermionExteriorInner` is additive in the first argument. -/
+private lemma fermionExteriorInner_add_left
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (x y z : ⋀[ℂ]^n h) :
+    fermionExteriorInner h (x + y) z =
+      fermionExteriorInner h x z + fermionExteriorInner h y z := by
+  simp only [fermionExteriorInner]
+  rw [map_add (exteriorPower.pairingDual ℂ h n (fermionDualMapExt h z)) x y,
+      map_add (starRingEnd ℂ)]
+
+/-- `fermionExteriorInner` is conjugate-linear in the first argument. -/
+private lemma fermionExteriorInner_smul_left
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (c : ℂ) (x y : ⋀[ℂ]^n h) :
+    fermionExteriorInner h (c • x) y =
+      starRingEnd ℂ c * fermionExteriorInner h x y := by
+  simp only [fermionExteriorInner]
+  rw [(exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y)).map_smul c x,
+      smul_eq_mul, map_mul]
+
+/-- `fermionExteriorInner` is additive in the second argument. -/
+private lemma fermionExteriorInner_add_right
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (x y z : ⋀[ℂ]^n h) :
+    fermionExteriorInner h x (y + z) =
+      fermionExteriorInner h x y + fermionExteriorInner h x z := by
+  simp only [fermionExteriorInner]
+  rw [fermionDualMapExt_add,
+      show exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y + fermionDualMapExt h z)
+          = exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y) +
+            exteriorPower.pairingDual ℂ h n (fermionDualMapExt h z)
+        from map_add _ _ _,
+      LinearMap.add_apply, map_add (starRingEnd ℂ)]
+
+/-- `fermionExteriorInner` is linear in the second argument. -/
+private lemma fermionExteriorInner_smul_right
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (c : ℂ) (x y : ⋀[ℂ]^n h) :
+    fermionExteriorInner h x (c • y) = c * fermionExteriorInner h x y := by
+  simp only [fermionExteriorInner]
+  rw [fermionDualMapExt_smul,
+      show exteriorPower.pairingDual ℂ h n (starRingEnd ℂ c • fermionDualMapExt h y)
+          = starRingEnd ℂ c • exteriorPower.pairingDual ℂ h n (fermionDualMapExt h y)
+        from map_smul _ _ _,
+      LinearMap.smul_apply, smul_eq_mul, map_mul, RCLike.conj_conj]
+
+/-- `fermionExteriorInner` distributes over Finset sums in the first argument. -/
+private lemma fermionExteriorInner_sum_left
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → ⋀[ℂ]^n h) (z : ⋀[ℂ]^n h) :
+    fermionExteriorInner h (∑ i ∈ s, f i) z =
+      ∑ i ∈ s, fermionExteriorInner h (f i) z := by
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty]
+    show fermionExteriorInner h (0 : ⋀[ℂ]^n h) z = 0
+    simp only [fermionExteriorInner, fermionDualMapExt_zero, map_zero,
+               LinearMap.zero_apply]
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, fermionExteriorInner_add_left, ih, Finset.sum_insert ha]
+
+/-- `fermionExteriorInner` distributes over Finset sums in the second argument. -/
+private lemma fermionExteriorInner_sum_right
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    {ι : Type*} [DecidableEq ι] (s : Finset ι) (x : ⋀[ℂ]^n h) (f : ι → ⋀[ℂ]^n h) :
+    fermionExteriorInner h x (∑ i ∈ s, f i) =
+      ∑ i ∈ s, fermionExteriorInner h x (f i) := by
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty]
+    show fermionExteriorInner h x (0 : ⋀[ℂ]^n h) = 0
+    simp only [fermionExteriorInner, fermionDualMapExt_zero, map_zero,
+               LinearMap.zero_apply]
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, fermionExteriorInner_add_right, ih, Finset.sum_insert ha]
+
+/-- `fermionGramDet h f g = ∑_ρ sign(ρ) * ∏_k ⟨f k, g (ρ k)⟩`. This is the
+    "quadForm-aligned" form, equivalent to `det(M)` via the σ ↔ σ⁻¹ reindex. -/
+private lemma fermionGramDet_eq_sum_sign_prod
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    {n : ℕ} (f g : Fin n → h) :
+    fermionGramDet h f g = ∑ ρ : Equiv.Perm (Fin n),
+      ((Equiv.Perm.sign ρ : ℤ) : ℂ) * ∏ k : Fin n, @inner ℂ h _ (f k) (g (ρ k)) := by
+  -- det(M) = ∑_σ sign(σ) * ∏_i M (σ i) i where M i j = ⟨f i, g j⟩.
+  -- So det = ∑_σ sign(σ) * ∏_i ⟨f (σ i), g i⟩.
+  -- Reindex σ ↦ σ⁻¹ via Equiv.inv, using sign(σ⁻¹) = sign(σ).
+  simp only [fermionGramDet, Matrix.det_apply', Matrix.of_apply]
+  rw [← Equiv.sum_comp (Equiv.inv (Equiv.Perm (Fin n)))]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  simp only [Equiv.inv_apply, Equiv.Perm.sign_inv]
+  -- Goal: sign(σ) * ∏ i, ⟨f (σ⁻¹ i), g i⟩ = sign(σ) * ∏ k, ⟨f k, g (σ k)⟩.
+  -- The product reindexes via i = σ k (so k = σ⁻¹ i).
+  congr 1
+  -- Goal: ∏ i, ⟨f (σ⁻¹ i), g i⟩ = ∏ k, ⟨f k, g (σ k)⟩.
+  rw [← Equiv.prod_comp σ]
+  -- After reindex i = σ k: ∏ k, ⟨f (σ⁻¹ (σ k)), g (σ k)⟩ = ∏ k, ⟨f k, g (σ k)⟩.
+  refine Finset.prod_congr rfl fun k _ => ?_
+  congr 1
+  exact congr_arg f (Equiv.symm_apply_apply σ k)
+
+/-- Helper: the self-inner-product `fermionExteriorInner h x x`, when `x` is
+    expanded via sesquilinearity over a Finsupp representation
+    `x = ∑_{f ∈ S} c f • ιMulti f`, equals the explicit quadratic form
+    `∑_{i,j ∈ S} star(c i) * c j * fermionGramDet h i j`.
+
+    Used in the main `fermionExteriorInner_self_re_nonneg` proof. -/
+private lemma fermionExteriorInner_self_expand
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (c : (Fin n → h) →₀ ℂ) :
+    fermionExteriorInner h (c.sum (fun f a => a • exteriorPower.ιMulti ℂ n f))
+        (c.sum (fun f a => a • exteriorPower.ιMulti ℂ n f)) =
+      ∑ i ∈ c.support, ∑ j ∈ c.support,
+        starRingEnd ℂ (c i) * c j * fermionGramDet h i j := by
+  classical
+  set S := c.support
+  rw [Finsupp.sum]
+  rw [fermionExteriorInner_sum_left]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [fermionExteriorInner_sum_right]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [fermionExteriorInner_smul_left, fermionExteriorInner_smul_right,
+      fermionExteriorInner_ιMulti]
+  ring
+
+/-- **Fermion positivity (session 232)**: for any `x : ⋀[ℂ]^n h`,
+    `0 ≤ Re(fermionExteriorInner h x x)`.
+
+    Proof: express `x = Σ_{f ∈ c.support} c(f) • ιMulti f` via
+    `Finsupp.mem_span_range_iff_exists_finsupp` + `ιMulti_span`. Expand
+    `⟨x,x⟩` via sesquilinearity helpers to a double sum involving
+    `fermionGramDet h fᵢ fⱼ`. Apply the Fintype-indexed quadratic form
+    theorem from `PhysProof.Mathlib.IteratedTensor`. -/
+private lemma fermionExteriorInner_self_re_nonneg
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (x : ⋀[ℂ]^n h) :
+    0 ≤ Complex.re (fermionExteriorInner h x x) := by
+  classical
+  -- Step 1: Get Finsupp representation x = Σ_{f ∈ c.support} c(f) • ιMulti f
+  have hmem : x ∈ Submodule.span ℂ (Set.range (exteriorPower.ιMulti ℂ n (M := h))) := by
+    rw [exteriorPower.ιMulti_span]; exact Submodule.mem_top
+  obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hmem
+  -- Step 2: Rewrite + expand via sesquilinearity.
+  rw [← hc, fermionExteriorInner_self_expand]
+  set S := c.support
+  -- Goal: 0 ≤ Re(∑ i ∈ S, ∑ j ∈ S, star(c i) * c j * fermionGramDet h i j)
+  -- Step 3: Convert to Fintype-indexed sum over subtype ↥S.
+  rw [show ∑ i ∈ S, ∑ j ∈ S,
+        starRingEnd ℂ (c i) * c j * fermionGramDet h i j =
+      ∑ i : S, ∑ j : S,
+        starRingEnd ℂ (c i.val) * c j.val * fermionGramDet h i.val j.val from by
+    rw [← Finset.sum_attach S (fun i =>
+          ∑ j ∈ S, starRingEnd ℂ (c i) * c j * fermionGramDet h i j)]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact (Finset.sum_attach S (fun j =>
+      starRingEnd ℂ (c i.val) * c j * fermionGramDet h i.val j)).symm]
+  -- Step 4: Substitute fermionGramDet with its quadForm-aligned form.
+  simp_rw [fermionGramDet_eq_sum_sign_prod]
+  -- Step 5: Apply fermionGramDet_quadForm_fintype_re_nonneg (has N factor).
+  set N : ℕ := Fintype.card (Equiv.Perm (Fin n))
+  have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast Fintype.card_pos
+  have h_fintype := PhysProof.fermionGramDet_quadForm_fintype_re_nonneg ℂ h
+    (α := S) (n := n)
+    (f := fun i => (i.val : Fin n → h))
+    (c := fun i => c i.val)
+  -- h_fintype has: 0 ≤ Re(N * ∑ i j, (star (c i.val) * c j.val) * inner-prod).
+  -- Our goal (after simp_rw): 0 ≤ Re(∑ i j, starRingEnd(c i.val) * c j.val * inner-prod).
+  -- starRingEnd ℂ = star for ℂ. Match by reassoc, then use hN to divide.
+  have h_Q_eq :
+      ∑ i : S, ∑ j : S, starRingEnd ℂ (c i.val) * c j.val *
+          ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : ℂ) *
+            ∏ k : Fin n, @inner ℂ h _ (i.val k) (j.val (ρ k)) =
+      ∑ i : S, ∑ j : S, (star (c i.val) * c j.val) *
+          ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : ℂ) *
+            ∏ k : Fin n, @inner ℂ h _ (i.val k) (j.val (ρ k)) := by
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    rw [starRingEnd_apply, mul_assoc]
+  rw [h_Q_eq]
+  -- h_fintype's Re(N * Y) where Y matches our goal's content.
+  set Y : ℂ := ∑ i : S, ∑ j : S, (star (c i.val) * c j.val) *
+      ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : ℂ) *
+        ∏ k : Fin n, @inner ℂ h _ (i.val k) (j.val (ρ k))
+  -- h_fintype : 0 ≤ Re((N : ℂ) * Y). Re is real-linear: Re(N * Y) = N * Re(Y).
+  -- Goal after set Y: 0 ≤ Re(Y).
+  have h_mulRe : RCLike.re ((N : ℂ) * Y) = (N : ℝ) * Complex.re Y := by
+    show Complex.re ((N : ℂ) * Y) = _
+    rw [Complex.mul_re]; simp
+  rw [h_mulRe] at h_fintype
+  -- h_fintype : 0 ≤ N * Re Y. Divide by N > 0.
+  exact nonneg_of_mul_nonneg_right h_fintype hN_pos
+
 /-- The `InnerProductSpace.Core` for the n-particle fermionic sector `Λ^n h`.
     Inner product: `⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)` (Gram determinant).
     `inner`, `add_left`, `smul_left` are sorry-free modulo `fermionDualMapExt`.
     `conj_inner_symm` uses `det_conjTranspose`.
-    `re_inner_nonneg` and `definite` are sorry'd (require Gram matrix PSD theory). -/
+    `re_inner_nonneg` follows from `fermionExteriorInner_self_re_nonneg` (session 232).
+    `definite` remains sorry'd. -/
 private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] (n : ℕ) :
     let _acg : AddCommGroup (FermionNParticleSpace h n) :=
@@ -1685,21 +1883,9 @@ private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
     rw [RCLike.conj_conj]
     -- Goal: pairingDual(FDME x) y = star(pairingDual(FDME y) x)
     exact (fermion_pairingDual_conj h y x).symm
-  re_inner_nonneg := sorry
-  -- NOTE: Non-negativity of the fermion inner product `⟨x,x⟩ ≥ 0`.
-  -- DIFFICULTY: hard.
-  -- ON GENERATORS x = ιMulti f: `⟨ιMulti f, ιMulti f⟩ = det(⟨f_i, f_j⟩) = det(gram f)`,
-  --   which is ≥ 0 by `Matrix.posSemidef_gram` + `Matrix.PosSemidef.det_nonneg`.
-  -- ON SUMS: x = Σᵢ cᵢ ιMulti fᵢ gives ⟨x,x⟩ = Σᵢⱼ star(cᵢ) cⱼ fermionGramDet h fᵢ fⱼ.
-  --   This is a quadratic form whose PSD requires that the *outer* matrix
-  --   (fermionGramDet h fᵢ fⱼ) is itself PSD — which is precisely what we're trying
-  --   to prove. The standard argument routes through `exteriorPower.toTensorPower`
-  --   into ⨂[ℂ]^n h: the inner product on ⊗ⁿ h is PSD (Mathlib has it for general
-  --   ⊗-products), and ⋀^n h embeds isometrically (up to a factor of n!) into ⊗ⁿ.
-  --   This bridge is unwritten in Mathlib v4.30 (no `inner_toTensorPower_self_eq` lemma).
-  -- BLOCKER: requires a Mathlib bridge `⟨toTensorPower x, toTensorPower x⟩_⊗ = n! * ⟨x,x⟩_⋀`
-  --   or an inductively defined PSD argument over generators.
-  -- REFERENCE: Reed & Simon Vol II §X.7 Prop X.26.
+  re_inner_nonneg := fermionExteriorInner_self_re_nonneg h
+  -- PROVED (session 232): via Finsupp expansion + fermionGramDet_quadForm_fintype_re_nonneg.
+  -- Bridge: fermionGramDet_eq_sum_sign_prod (σ ↔ σ⁻¹ reindex of det_apply).
   definite := sorry
   -- NOTE: Definiteness: `⟨x,x⟩ = 0 → x = 0`.
   -- DIFFICULTY: hard.

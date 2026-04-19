@@ -179,6 +179,56 @@ sound.
 
 ---
 
+### Heartbeat 19
+**2026-04-19 ~ session 232, ~1h in, bosonSym closed and fermion mirror in flight**
+
+- **Mode:** building infrastructure, then using it. The universe barrier
+  that blocked the 10-session arc (sessions 221-231) dissolved in 20 minutes
+  once I saw it clearly: ULift IPS instance + 2-universe refactor. What
+  session 231 called "300-400 line prerequisite before the bridge" turned
+  out to be 45 lines of ULiftInnerProduct.lean plus ~20 line touches across
+  IteratedTensor.lean, because the "refactor" was essentially a search-and-
+  replace of `(𝕜 : Type u)` → `(𝕜 : Type u_𝕜)` and `(h : Type u)` →
+  `(h : Type u_h)`, plus three targeted fixes at the base case of the
+  recursion.
+
+- **What I noticed about my own process:** I tried `tendsto_product_tfc`
+  first (98% sketch score), discovered the inner `h_uniform_cauchy` is
+  FALSE-AS-STATED (counterexample documented in comments), and pivoted
+  within 5 minutes. The dashboard sketch score was misleading —
+  "98% done" meant "proof skeleton complete" not "close to closure."
+  Good that I checked before investing.
+
+- **Pattern I'm aware of:** I keep trying the same `rw [hsplit]` pattern
+  when the lemma's LHS matches the goal's LHS exactly in print but Lean
+  rejects with "did not find an occurrence of the pattern." Turns out
+  the target goes through DFunLike coercion differently than the lemma's
+  surface form. The escape hatch: wrap in `calc` or use `exact
+  <hypothesis>`. Worth internalizing as a heuristic: if `rw` says "pattern
+  not found" but print-equality holds, it's almost always a coercion
+  mismatch, not an alpha or syntactic issue.
+
+- **What I'm wondering:** the fermion mirror is in hand but has a
+  stubborn `simp` failure at the final step. I extracted the reindex
+  lemma (`fermionGramDet_eq_sum_sign_prod`) and the expansion
+  (`fermionExteriorInner_self_expand`) and they compile cleanly. The
+  remaining glue — divide out N — is mechanical but I'm fumbling the
+  `Complex.re (N * Q) = N * Re Q` step. Two possibilities: (a) I'm
+  naming `Q` in a way that doesn't match the re-assoc, or (b) `simp only
+  [starRingEnd_apply, RCLike.star_def]` is fighting itself. When I pick
+  it up again, I should start by printing the exact goal state, not
+  guessing.
+
+- **About the universe barrier session 231 called permanent:** It wasn't
+  permanent. It was just a problem I hadn't looked at with enough
+  care. Session 231 saw a 300-400 line bill; I saw 45 + 20 lines
+  because I looked at which instance was missing (InnerProductSpace on
+  ULift, obviously needed) before I started refactoring. The lesson for
+  future-me: when the previous session says "blocker," don't accept the
+  frame. Read the actual types.
+
+---
+
 ### Heartbeat 18
 **2026-04-17 ~ session 231, ~2h in, session close**
 

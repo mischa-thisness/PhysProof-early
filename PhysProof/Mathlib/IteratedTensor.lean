@@ -561,6 +561,119 @@ theorem gramDet_self_re_nonneg (𝕜 : Type u_𝕜) [RCLike 𝕜]
     star_one, one_mul, mul_one] at h_quad
   exact h_quad
 
+/-! ### Fintype-indexed version of the meta-Gram positivity (session 232)
+
+The `d : ℕ`, `Fin d`-indexed versions above become unwieldy at call sites
+where the index set is more natural as an arbitrary `Fintype`. The proof is
+literally the same (replace `Fin d` by `α : Type*` with `Fintype α`). -/
+
+/-- Fintype-generalized boson meta-Gram quadratic form positivity.
+    Index set `α` is any `Fintype`. -/
+theorem bosonGramPerm_quadForm_fintype_re_nonneg (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    {α : Type*} [Fintype α] {n : ℕ} (f : α → Fin n → h) (c : α → 𝕜) :
+    0 ≤ RCLike.re
+      ((Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        ∑ i : α, ∑ j : α, (star (c i) * c j) *
+          ∑ ρ : Equiv.Perm (Fin n), ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k))) := by
+  set Y : IterTensor 𝕜 h n := ∑ i, (c i) • symTensor 𝕜 h n (f i) with hY_def
+  have hYY : 0 ≤ RCLike.re (inner 𝕜 Y Y) := inner_self_nonneg
+  have hYY_eq :
+      inner 𝕜 Y Y =
+        (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        ∑ i : α, ∑ j : α, (star (c i) * c j) *
+          ∑ ρ : Equiv.Perm (Fin n), ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k)) := by
+    change inner 𝕜 (∑ i, (c i) • symTensor 𝕜 h n (f i))
+        (∑ j, (c j) • symTensor 𝕜 h n (f j)) = _
+    rw [sum_inner]
+    have step : ∀ i : α,
+        inner 𝕜 ((c i) • symTensor 𝕜 h n (f i))
+            (∑ j, (c j) • symTensor 𝕜 h n (f j)) =
+        (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        ∑ j : α, (star (c i) * c j) *
+          ∑ ρ : Equiv.Perm (Fin n), ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k)) := by
+      intro i
+      rw [inner_sum]
+      have step2 : ∀ j : α,
+          inner 𝕜 ((c i) • symTensor 𝕜 h n (f i)) ((c j) • symTensor 𝕜 h n (f j)) =
+          (star (c i) * c j) *
+            ((Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+              ∑ ρ : Equiv.Perm (Fin n), ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k))) := by
+        intro j
+        rw [inner_smul_left, inner_smul_right, inner_symTensor_symTensor]
+        simp only [starRingEnd_apply]; ring
+      simp_rw [step2]
+      have heq : ∀ j : α,
+          (star (c i) * c j) *
+            ((Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+              ∑ ρ : Equiv.Perm (Fin n), ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k))) =
+          (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+            ((star (c i) * c j) *
+              ∑ ρ : Equiv.Perm (Fin n), ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k))) :=
+        fun j => by ring
+      simp_rw [heq]
+      rw [← Finset.mul_sum]
+    simp_rw [step]
+    rw [← Finset.mul_sum]
+  rw [hYY_eq] at hYY
+  exact hYY
+
+/-- Fintype-generalized fermion meta-Gram quadratic form positivity. -/
+theorem fermionGramDet_quadForm_fintype_re_nonneg (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    {α : Type*} [Fintype α] {n : ℕ} (f : α → Fin n → h) (c : α → 𝕜) :
+    0 ≤ RCLike.re
+      ((Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        ∑ i : α, ∑ j : α, (star (c i) * c j) *
+          ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
+            ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k))) := by
+  set Y : IterTensor 𝕜 h n := ∑ i, (c i) • antiTensor 𝕜 h n (f i) with hY_def
+  have hYY : 0 ≤ RCLike.re (inner 𝕜 Y Y) := inner_self_nonneg
+  have hYY_eq :
+      inner 𝕜 Y Y =
+        (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        ∑ i : α, ∑ j : α, (star (c i) * c j) *
+          ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
+            ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k)) := by
+    change inner 𝕜 (∑ i, (c i) • antiTensor 𝕜 h n (f i))
+        (∑ j, (c j) • antiTensor 𝕜 h n (f j)) = _
+    rw [sum_inner]
+    have step : ∀ i : α,
+        inner 𝕜 ((c i) • antiTensor 𝕜 h n (f i))
+            (∑ j, (c j) • antiTensor 𝕜 h n (f j)) =
+        (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        ∑ j : α, (star (c i) * c j) *
+          ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
+            ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k)) := by
+      intro i
+      rw [inner_sum]
+      have step2 : ∀ j : α,
+          inner 𝕜 ((c i) • antiTensor 𝕜 h n (f i)) ((c j) • antiTensor 𝕜 h n (f j)) =
+          (star (c i) * c j) *
+            ((Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+              ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
+                ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k))) := by
+        intro j
+        rw [inner_smul_left, inner_smul_right, inner_antiTensor_antiTensor]
+        simp only [starRingEnd_apply]; ring
+      simp_rw [step2]
+      have heq : ∀ j : α,
+          (star (c i) * c j) *
+            ((Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+              ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
+                ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k))) =
+          (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+            ((star (c i) * c j) *
+              ∑ ρ : Equiv.Perm (Fin n), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
+                ∏ k : Fin n, inner 𝕜 ((f i) k) ((f j) (ρ k))) :=
+        fun j => by ring
+      simp_rw [heq]
+      rw [← Finset.mul_sum]
+    simp_rw [step]
+    rw [← Finset.mul_sum]
+  rw [hYY_eq] at hYY
+  exact hYY
+
 /-! ### Status: bridge to PiTensorProduct (sessions 222–225)
 
 The bridge to close `bosonSym_re_inner_nonneg` and
