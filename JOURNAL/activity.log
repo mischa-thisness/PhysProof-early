@@ -4704,3 +4704,197 @@
 [10:12:52] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-659), 0 ready
 [10:12:54] context |  | 530163/1000000
 [10:12:55] limits |  | 5h:12/100/13624,7d:18/100/355625
+[10:12:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 28,
+  "sorrys_done": 659,
+  "build_status": "clean",
+  "build_age_s": 159,
+  "tokens_per_proof": 144684,
+  "proof_velocity_h": 3.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29,
+    29,
+    28
+  ],
+  "session_elapsed_min": 68,
+  "ts": "2026-04-19T10:12:56"
+}
+[10:13:56] session_end | 232 | Close `bosonSym_re_inner_nonneg` at `FockSpace.lean:1097`. This target had survived 10 sessions (221-231) of autonomous-loop effort. Session 231's hand-off framed it as blocked by "universe-infrastruc. 0 open, 0 done
+[10:13:56] context |  | 530163/1000000
+[10:13:57] limits |  | 5h:12/100/13562,7d:18/100/355563
+[10:13:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 28,
+  "sorrys_done": 659,
+  "build_status": "clean",
+  "build_age_s": 221,
+  "tokens_per_proof": 144684,
+  "proof_velocity_h": 3.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29,
+    29,
+    28
+  ],
+  "session_elapsed_min": 69,
+  "ts": "2026-04-19T10:13:57"
+}
+[10:14:13] context |  | 530163/1000000
+[10:14:15] limits |  | 5h:12/100/13544,7d:18/100/355545
+[10:14:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 28,
+  "sorrys_done": 659,
+  "build_status": "clean",
+  "build_age_s": 239,
+  "tokens_per_proof": 144684,
+  "proof_velocity_h": 3.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29,
+    29,
+    28
+  ],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-19T10:14:16"
+}
+[10:14:58] pipeline_step | complete | session 232 complete: +-659 proofs, 0 done, 128s
+[10:14:59] context |  | 530163/1000000
+[10:15:00] limits |  | 5h:12/100/13499,7d:18/100/355500
+[10:15:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 28,
+  "sorrys_done": 659,
+  "build_status": "clean",
+  "build_age_s": 284,
+  "tokens_per_proof": 144684,
+  "proof_velocity_h": 3.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29,
+    29,
+    28
+  ],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-19T10:15:00"
+}
+[10:16:12] pipeline_step | build | session 233: build clean
+[10:16:13] pipeline_step | integrity | session 233: warm start — integrity skipped
+[10:16:14] pipeline_step | integrity | session 233: all checks complete (0 failures)
+[10:16:14] pipeline_step | briefing | session 233: briefing written (83KB)
+[10:16:17] context |  | 0/1000000
+[10:16:18] context |  | 530163/1000000
+[10:16:20] limits |  | 5h:12/100/13420,7d:18/100/355420
+[10:16:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 28,
+  "sorrys_done": 659,
+  "build_status": "clean",
+  "build_age_s": 364,
+  "tokens_per_proof": 144684,
+  "proof_velocity_h": 3.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29,
+    29,
+    28
+  ],
+  "session_elapsed_min": 72,
+  "ts": "2026-04-19T10:16:20"
+}
+[10:16:21] build | 233 | session start: build clean (1 lines, 0
+0 sorry)
+[10:16:23] context |  | 530163/1000000
+[10:16:23] limits |  | 5h:12/100/13417,7d:18/100/355417
+[10:16:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 28,
+  "sorrys_done": 659,
+  "build_status": "clean",
+  "build_age_s": 368,
+  "tokens_per_proof": 144684,
+  "proof_velocity_h": 3.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 11,
+  "sorry_trajectory": [
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    2,
+    29,
+    29,
+    28
+  ],
+  "session_elapsed_min": 72,
+  "ts": "2026-04-19T10:16:24"
+}
+[10:17:00] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-659), 0 ready
