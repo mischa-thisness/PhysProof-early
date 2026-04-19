@@ -3524,5 +3524,6 @@ assert_no_sorry FermiFockSpace.car_sector_level
 -- However, BoseFockSpace TYPE (= lp over BosonNParticleSpace) requires
 -- instNormedAddCommGroup for ALL n, and n≥1 cases still use sorry.
 -- assert_no_sorry BoseFockSpace.vacuum_norm
+assert_no_sorry bosonSym_re_inner_nonneg
 end PhysProof
 -- ============================================================

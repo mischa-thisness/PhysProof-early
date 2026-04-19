@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-17T08:02:18-06:00 -->
+<!-- Last updated: 2026-04-19T10:12:52-06:00 -->
 
 ## Current Project State
 
@@ -310,10 +310,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 29
-- Done: 658 (genuine proofs)
+- Open: 28
+- Done: 659 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 29
+- Ready: 28
 - Blocked: 0
 - Stuck: 0
 
@@ -332,16 +332,9 @@ Build completed successfully.
 - `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       231 sessions
+       232 sessions
 
 ### Next Priority
-Two viable strategies, ranked by robustness:
+**Primary target for next session: `bosonSectorCore.definite` and `fermionSectorCore.definite`.**
 
-### Strategy A — Refactor IteratedTensor to two universes
-
-1. Add minimal `InnerProductSpace ℂ (ULift.{u} ℂ)` instance to IteratedTensor
-   preamble (~15-25 lines, using `InnerProductSpace.Core` or direct structure
-   with Mathlib's ULift.Module/NormedSpace groundwork).
-2. Change `IteratedTensor.lean` from `universe u` to `universe u_𝕜 u_h`, with
-   `𝕜 : Type u_𝕜`, `h : Type u_h`, `TensorWithIPS.carrier : Type (max u_𝕜 u_h)`.
-3. At `iterTensorBundle`
+With re_inner_nonneg proved, the InnerProductSpace.Core structure still has `definite := sorry` for n ≥ 1. The definite property: `⟨x, x⟩ = 0 → x = 0`. For boson, using the bridge: `⟨x, x⟩ = (n!)⁻¹ * inner (symMap a) (symMap a) = 0` iff `symMap a = 0` in IterTensor. Then need: `symMap a = 0 → (mk' a) = 0 in Sym`, i.e., kernel of `symMap` on PiTensor equals the Sym-quotient relation. This is a non-t

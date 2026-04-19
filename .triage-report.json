@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-19T09:06:09.531683",
-  "total_triaged": 29,
+  "generated": "2026-04-19T10:12:51.262682",
+  "total_triaged": 28,
   "verdicts": {
     "LIKELY_FALSE": 1,
     "POISONED": 1,
     "SUSPICIOUS": 6,
-    "UNKNOWN": 19,
+    "UNKNOWN": 18,
     "LIKELY_TRUE": 2
   },
   "results": [
@@ -134,7 +134,7 @@
     {
       "name": "creation_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2312,
+      "line": 2609,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -223,21 +223,9 @@
       "blocks_count": 2
     },
     {
-      "name": "bosonSym_re_inner_nonneg",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1097,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1117,
+      "line": 1228,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -249,7 +237,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1204,
+      "line": 1315,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -263,7 +251,7 @@
     {
       "name": "fermionSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1554,
+      "line": 1863,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -275,7 +263,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1649,
+      "line": 1946,
       "status": "open",
       "difficulty": "hard",
       "attempts": 0,
@@ -289,7 +277,7 @@
     {
       "name": "annihilationComponent_adjoint",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2075,
+      "line": 2372,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -303,7 +291,7 @@
     {
       "name": "ccr",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2485,
+      "line": 2782,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
@@ -315,7 +303,7 @@
     {
       "name": "car",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3047,
+      "line": 3344,
       "status": "open",
       "difficulty": "mathlib-blocker",
       "attempts": 0,
