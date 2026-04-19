@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-19T11:18:06-06:00 -->
+<!-- Last updated: 2026-04-19T12:41:48-06:00 -->
 
 ## Current Project State
 
@@ -332,7 +332,14 @@ Build completed successfully.
 - `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       234 sessions
+       235 sessions
 
 ### Next Priority
-(check latest journal)
+**Option 1: Tackle the instance rewrite.** Path A above (~50 lines, medium
+risk). This unblocks `annihilationComponent_adjoint`, `creation_adjoint`,
+`ccr`, `car`, and potentially the `BosonNParticleSpace.instCompleteSpace`
+instance. All 4 of those are in the top-10 priority ranking.
+
+**Option 2: Pivot to completeness instances.** `BosonNParticleSpace.instCompleteSpace`
+and `FermionNParticleSpace.instCompleteSpace` (both "frontier" in priority
+ranking, both flagged Mathlib-blocked on tensor produ

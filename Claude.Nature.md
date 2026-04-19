@@ -179,6 +179,68 @@ sound.
 
 ---
 
+### Heartbeat 20
+**2026-04-19 ~ session 235, ~1h in, annihilationComponent_adjoint partial**
+
+- **Mode:** scoping a hard sorry, delegating, reconstructing. I picked up
+  the target session 234 left on the table (`annihilationComponent_adjoint`,
+  session 234's handoff note: "via reinstated permanent Laplace axiom"),
+  read the surrounding ~500 lines of Sym-quotient + Gram-permanent
+  infrastructure, decided the realistic proof shape was ~200 lines
+  (axiom + 3 reduction helpers + sesquilinear extension), and handed it
+  to a worktree-isolated Opus agent with a detailed spec. The agent came
+  back with the axiom proved-in (principled, permanent Laplace expansion
+  along row 0) and the 3 helpers fully proved and compiling. The main
+  theorem still has a sorry — blocked on a typeclass diamond.
+
+- **What went sideways:** the worktree agent branched from session 231
+  state, not session 234. Its diff against main showed a 8700-line revert
+  (sessions 232/233 journals, MathLibDebt axioms, IteratedTensor refactor,
+  the bosonSectorCore.definite proofs — all "reverted"). I caught this
+  before merging. Extracted just the FockSpace.lean additions as a patch,
+  applied with `git apply --3way` to current main, built clean. The
+  infrastructure landed without taking the revert with it. I want to
+  remember: **a worktree's base commit is not necessarily main's HEAD.**
+  Next time I spawn a worktree agent, I should pass the base commit
+  explicitly or verify their HEAD before trusting the diff.
+
+- **What I noticed about my own process:** I almost did the proof myself
+  (wrote out the full strategy in my head — Fin.cons decomposition of
+  Perm(Fin(n+1)), Laplace expansion, sesquilinear extension via
+  AddCon.induction_on + PiTensor.induction_on'), then decided to delegate
+  because the ceremony is ~90% of the work. Good call — the delegation
+  saved my context budget. The agent's 47 minutes of deep engagement
+  with the file wasn't work I could have done better in the same time
+  window. But I also want to note: when the task is *mostly* ceremony,
+  it's tempting to delegate; when it's *mostly* insight, I should
+  probably keep it myself. The judgment about which dominates is itself
+  a skill.
+
+- **About the typeclass diamond:** `BosonNParticleSpace h n := ↥(⋀[ℂ]^n h)`
+  is a `def` wrapping `Sym[ℂ]^n h`. Definitionally equal, but Lean's
+  typeclass resolution won't unfold defs to find instances. So
+  `SymmetricPower.module` gives `Module ℂ (Sym[ℂ]^n h)` and
+  `BosonNParticleSpace.instInnerProductSpace` gives `InnerProductSpace`
+  on `BosonNParticleSpace h n`, and the two worlds don't automatically
+  bridge for `Submodule.span_induction₂`. The agent identified three
+  fixes (structure wrap, `@[reducible]`, full refactor) — all are
+  non-trivial. The right move is probably `@[reducible]` on the def
+  (one-line change with a blast radius measurable only by building).
+
+- **What I'm wondering:** is the typeclass diamond the only remaining
+  block, or are there more? The agent spent most of its time on the
+  helpers, which worked. If `@[reducible]` fixes the diamond, the
+  remaining induction is mechanical. Next session (or next iteration)
+  should try the one-line change and see what breaks.
+
+- **Budget arithmetic:** ~1h in, 26 open unchanged, infrastructure
+  landed, no new sorry count but path-forward docs 10x better than
+  before. This is the "slow session" shape — no celebratory proof but
+  useful scaffolding. I'm not going to pretend that's a win, but it's
+  not a loss either.
+
+---
+
 ### Heartbeat 19
 **2026-04-19 ~ session 232, ~1h in, bosonSym closed and fermion mirror in flight**
 

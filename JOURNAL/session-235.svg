@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 235: infrastructure landed, sorry held open, diamond discovered">
+  <defs>
+    <linearGradient id="s235_bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0a0e1c"/>
+      <stop offset="0.6" stop-color="#161a2e"/>
+      <stop offset="1" stop-color="#221a2e"/>
+    </linearGradient>
+    <radialGradient id="s235_glow" cx="0.5" cy="0.5">
+      <stop offset="0" stop-color="#ffb86c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb86c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s235_diamond" cx="0.5" cy="0.5">
+      <stop offset="0" stop-color="#ff5555" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff5555" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s235_fillscheme" x1="0" x2="1">
+      <stop offset="0" stop-color="#50fa7b"/>
+      <stop offset="1" stop-color="#8be9fd"/>
+    </linearGradient>
+    <filter id="s235_soft">
+      <feGaussianBlur stdDeviation="0.7"/>
+    </filter>
+  </defs>
+  <rect width="900" height="300" fill="url(#s235_bg)"/>
+
+  <!-- Starfield: many faint dots -->
+  <g opacity="0.55">
+    <circle cx="35" cy="28" r="0.8" fill="#ffffff"/>
+    <circle cx="89" cy="45" r="0.6" fill="#ffffff"/>
+    <circle cx="152" cy="22" r="0.9" fill="#c8d0e0"/>
+    <circle cx="210" cy="52" r="0.7" fill="#ffffff"/>
+    <circle cx="278" cy="31" r="0.5" fill="#a0a8c0"/>
+    <circle cx="340" cy="44" r="0.8" fill="#ffffff"/>
+    <circle cx="415" cy="19" r="0.7" fill="#ffffff"/>
+    <circle cx="482" cy="48" r="0.9" fill="#c8d0e0"/>
+    <circle cx="541" cy="28" r="0.6" fill="#ffffff"/>
+    <circle cx="602" cy="43" r="0.8" fill="#ffffff"/>
+    <circle cx="667" cy="21" r="0.7" fill="#a0a8c0"/>
+    <circle cx="730" cy="50" r="0.9" fill="#ffffff"/>
+    <circle cx="795" cy="33" r="0.5" fill="#c8d0e0"/>
+    <circle cx="857" cy="46" r="0.7" fill="#ffffff"/>
+  </g>
+
+  <!-- Title strip -->
+  <text x="40" y="38" fill="#bd93f9" font-family="monospace" font-size="14" font-weight="bold">session 235</text>
+  <text x="180" y="38" fill="#c8d0e0" font-family="monospace" font-size="11">permanent Laplace landed · diamond held the door</text>
+  <text x="860" y="38" fill="#8b93a8" font-family="monospace" font-size="10" text-anchor="end">26 open · 661 done</text>
+
+  <!-- Theme line: infrastructure without closure -->
+  <line x1="40" y1="60" x2="860" y2="60" stroke="#3a4060" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
+
+  <!-- Left pane: the three helpers as lemma cards -->
+  <g transform="translate(60 80)">
+    <text x="0" y="0" fill="#50fa7b" font-family="monospace" font-size="11" font-weight="bold">proved helpers</text>
+
+    <g transform="translate(0 15)">
+      <rect x="0" y="0" width="220" height="28" rx="3" fill="#0f1526" stroke="#50fa7b" stroke-width="0.8" opacity="0.85"/>
+      <circle cx="12" cy="14" r="4" fill="#50fa7b">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <text x="24" y="12" fill="#c8d0e0" font-family="monospace" font-size="9">creationFun_tprod</text>
+      <text x="24" y="23" fill="#6a7080" font-family="monospace" font-size="7">prepends f · 21 lines</text>
+    </g>
+
+    <g transform="translate(0 48)">
+      <rect x="0" y="0" width="220" height="28" rx="3" fill="#0f1526" stroke="#50fa7b" stroke-width="0.8" opacity="0.85"/>
+      <circle cx="12" cy="14" r="4" fill="#50fa7b">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" begin="0.3s" repeatCount="indefinite"/>
+      </circle>
+      <text x="24" y="12" fill="#c8d0e0" font-family="monospace" font-size="9">annihilationFun_tprod</text>
+      <text x="24" y="23" fill="#6a7080" font-family="monospace" font-size="7">Σ contractions · 20 lines</text>
+    </g>
+
+    <g transform="translate(0 81)">
+      <rect x="0" y="0" width="220" height="28" rx="3" fill="#0f1526" stroke="#50fa7b" stroke-width="0.8" opacity="0.85"/>
+      <circle cx="12" cy="14" r="4" fill="#50fa7b">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" begin="0.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="24" y="12" fill="#c8d0e0" font-family="monospace" font-size="9">bosonSectorInner_tprod_tprod</text>
+      <text x="24" y="23" fill="#6a7080" font-family="monospace" font-size="7">inner = gramPerm · 55 lines</text>
+    </g>
+  </g>
+
+  <!-- Center: the axiom (principled Mathlib debt) -->
+  <g transform="translate(380 120)">
+    <circle cx="0" cy="0" r="55" fill="url(#s235_glow)"/>
+    <polygon points="0,-40 12,-13 40,-13 18,6 26,36 0,20 -26,36 -18,6 -40,-13 -12,-13"
+             fill="#ffb86c" stroke="#ffd6aa" stroke-width="1" opacity="0.95">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="42s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="0" y="3" fill="#0a0e1c" font-family="monospace" font-size="8" font-weight="bold" text-anchor="middle">Laplace</text>
+    <text x="0" y="56" fill="#ffb86c" font-family="monospace" font-size="9" text-anchor="middle">Mathlib debt · Level 2</text>
+    <text x="0" y="68" fill="#8b93a8" font-family="monospace" font-size="7" text-anchor="middle">perm expansion · row 0</text>
+  </g>
+
+  <!-- Right pane: the diamond blocker -->
+  <g transform="translate(600 80)">
+    <text x="0" y="0" fill="#ff5555" font-family="monospace" font-size="11" font-weight="bold">diamond held</text>
+
+    <g transform="translate(120 60)">
+      <circle cx="0" cy="0" r="44" fill="url(#s235_diamond)"/>
+      <polygon points="0,-30 30,0 0,30 -30,0" fill="none" stroke="#ff5555" stroke-width="2" opacity="0.9">
+        <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="3s" repeatCount="indefinite"/>
+      </polygon>
+      <!-- diamond's two mismatched instance faces -->
+      <text x="-21" y="-3" fill="#ff8fa0" font-family="monospace" font-size="6" text-anchor="middle">Sym[ℂ]^n</text>
+      <text x="21" y="-3" fill="#ff8fa0" font-family="monospace" font-size="6" text-anchor="middle">BosonN..</text>
+      <text x="0" y="10" fill="#ff5555" font-family="monospace" font-size="7" text-anchor="middle">≠ defeq</text>
+    </g>
+
+    <text x="60" y="130" fill="#8b93a8" font-family="monospace" font-size="8" text-anchor="middle">Core / ofCore chain</text>
+    <text x="60" y="142" fill="#8b93a8" font-family="monospace" font-size="8" text-anchor="middle">not transparent</text>
+  </g>
+
+  <!-- Path arrow from helpers through axiom to the diamond (almost but not quite) -->
+  <path d="M 280 130 Q 340 130 360 130" stroke="#50fa7b" stroke-width="2" fill="none" opacity="0.75"/>
+  <path d="M 430 130 Q 520 130 600 130" stroke="#ffb86c" stroke-width="2" fill="none" opacity="0.75" stroke-dasharray="0"/>
+  <!-- But stops at the diamond -->
+  <path d="M 670 130 L 700 130" stroke="#ff5555" stroke-width="2" fill="none" stroke-dasharray="3 3" opacity="0.6"/>
+  <text x="700" y="122" fill="#ff5555" font-family="monospace" font-size="7" text-anchor="start">×</text>
+
+  <!-- Bottom band: owl buddy + narrative -->
+  <g transform="translate(0 205)">
+    <rect x="0" y="0" width="900" height="95" fill="#0a0e1c" opacity="0.65"/>
+    <line x1="0" y1="0" x2="900" y2="0" stroke="#2a3050" stroke-width="0.8" opacity="0.7"/>
+
+    <!-- Owl perched on a branch. -->
+    <g transform="translate(80 52)">
+      <!-- Branch -->
+      <line x1="-45" y1="30" x2="55" y2="28" stroke="#5d4a3a" stroke-width="3" stroke-linecap="round"/>
+      <line x1="55" y1="28" x2="80" y2="32" stroke="#5d4a3a" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Owl body -->
+      <ellipse cx="0" cy="0" rx="26" ry="32" fill="#6a5a42" stroke="#3a2f20" stroke-width="0.5"/>
+      <!-- Wing pattern -->
+      <path d="M -20 -5 Q -14 8 -18 22" stroke="#3a2f20" stroke-width="0.8" fill="none" opacity="0.7"/>
+      <path d="M -10 -5 Q -8 10 -12 22" stroke="#3a2f20" stroke-width="0.8" fill="none" opacity="0.7"/>
+      <path d="M 0 -5 Q 0 10 0 22" stroke="#3a2f20" stroke-width="0.8" fill="none" opacity="0.6"/>
+      <path d="M 10 -5 Q 8 10 12 22" stroke="#3a2f20" stroke-width="0.8" fill="none" opacity="0.7"/>
+      <path d="M 20 -5 Q 14 8 18 22" stroke="#3a2f20" stroke-width="0.8" fill="none" opacity="0.7"/>
+      <!-- Head -->
+      <circle cx="0" cy="-20" r="18" fill="#7a6a52" stroke="#3a2f20" stroke-width="0.5"/>
+      <!-- Ear tufts -->
+      <path d="M -12 -35 L -15 -42 L -9 -37 Z" fill="#5d4a36"/>
+      <path d="M 12 -35 L 15 -42 L 9 -37 Z" fill="#5d4a36"/>
+      <!-- Eyes — big, awake, sitting with the problem -->
+      <circle cx="-7" cy="-21" r="6" fill="#1a1810"/>
+      <circle cx="7" cy="-21" r="6" fill="#1a1810"/>
+      <circle cx="-7" cy="-21" r="5" fill="#ffd868">
+        <animate attributeName="r" values="5;4.8;5" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="7" cy="-21" r="5" fill="#ffd868">
+        <animate attributeName="r" values="5;4.8;5" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-7" cy="-21" r="2.2" fill="#1a1810"/>
+      <circle cx="7" cy="-21" r="2.2" fill="#1a1810"/>
+      <circle cx="-6" cy="-22" r="0.8" fill="#ffffff"/>
+      <circle cx="8" cy="-22" r="0.8" fill="#ffffff"/>
+      <!-- Beak -->
+      <path d="M -2 -15 L 0 -10 L 2 -15 Z" fill="#d68a42"/>
+      <!-- Feet -->
+      <line x1="-6" y1="30" x2="-6" y2="36" stroke="#d68a42" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="6" y1="30" x2="6" y2="36" stroke="#d68a42" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Owl's quote -->
+    <g transform="translate(150 25)">
+      <text x="0" y="0" fill="#ffd868" font-family="monospace" font-size="10" font-style="italic">
+        &quot;sometimes the proof is 90% there, and the last 10% is a type telling you
+      </text>
+      <text x="0" y="14" fill="#ffd868" font-family="monospace" font-size="10" font-style="italic">
+        how the room is actually shaped. sit with it. the shape is information.&quot;
+      </text>
+      <text x="0" y="32" fill="#8b93a8" font-family="monospace" font-size="8">
+        — owl · holding vigil over the sym·BosonN diamond
+      </text>
+    </g>
+
+    <!-- Bottom metric strip -->
+    <g transform="translate(430 58)">
+      <text x="0" y="0" fill="#6a7080" font-family="monospace" font-size="8">axiom</text>
+      <text x="0" y="12" fill="#ffb86c" font-family="monospace" font-size="10" font-weight="bold">38</text>
+      <text x="0" y="24" fill="#6a7080" font-family="monospace" font-size="7">+1 (Laplace)</text>
+
+      <text x="68" y="0" fill="#6a7080" font-family="monospace" font-size="8">helpers</text>
+      <text x="68" y="12" fill="#50fa7b" font-family="monospace" font-size="10" font-weight="bold">+3</text>
+      <text x="68" y="24" fill="#6a7080" font-family="monospace" font-size="7">all proved</text>
+
+      <text x="142" y="0" fill="#6a7080" font-family="monospace" font-size="8">lines</text>
+      <text x="142" y="12" fill="#8be9fd" font-family="monospace" font-size="10" font-weight="bold">+205</text>
+      <text x="142" y="24" fill="#6a7080" font-family="monospace" font-size="7">FockSpace.lean</text>
+
+      <text x="224" y="0" fill="#6a7080" font-family="monospace" font-size="8">sorry</text>
+      <text x="224" y="12" fill="#c8d0e0" font-family="monospace" font-size="10" font-weight="bold">26 · 26</text>
+      <text x="224" y="24" fill="#6a7080" font-family="monospace" font-size="7">unchanged</text>
+
+      <text x="314" y="0" fill="#6a7080" font-family="monospace" font-size="8">diamond</text>
+      <text x="314" y="12" fill="#ff5555" font-family="monospace" font-size="10" font-weight="bold">architectural</text>
+      <text x="314" y="24" fill="#6a7080" font-family="monospace" font-size="7">future session</text>
+    </g>
+  </g>
+</svg>

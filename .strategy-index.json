@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T11:18:05.567017",
+  "generated": "2026-04-19T12:41:46.744401",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12280,6 +12280,31 @@
       "type": "strategy",
       "context": "annihilationComponent_adjoint",
       "description": "attempt: add Mathlib debt axiom permanent_laplace_row_zero + prove adjointness via AddCon.induction_on + PiTensor generators + bosonGramPerm expansion"
+    },
+    {
+      "type": "strategy",
+      "context": "session_235",
+      "description": "briefing ingested: 26 open, 661 done. Top targets: tendsto_product_tfc (SUSPICIOUS, 98% sketch), BosonNParticleSpace/FermionNParticleSpace.instCompleteSpace (frontier), transferMatrix_contraction (LIKELY_TRUE), simply_connected (mathlib-blocker). Session 233 closed bosonSectorCore.definite and fermi"
+    },
+    {
+      "type": "strategy",
+      "context": "annihilationComponent_adjoint",
+      "description": "approach: inner products on Sym are now concrete (bosonSectorCore fully proved s233). Stale comment says 'BLOCKED BY' but the block is gone. Plan: add principled Mathlib debt axiom bosonGramPerm_cons_laplace (permanent Laplace expansion along first row), then use it for annihilationComponent_adjoint"
+    },
+    {
+      "type": "strategy",
+      "context": "annihilationComponent_adjoint",
+      "description": "approach: delegate to worktree-isolated Opus agent with full plan \u2014 axiom (permanent Laplace), helper lemmas, quotient induction, 15-min budget."
+    },
+    {
+      "type": "discovery",
+      "context": "annihilationComponent_adjoint",
+      "description": "tried @[reducible] on BosonNParticleSpace \u2014 breaks 2 instance syntheses + 1 change tactic. Confirms agent's analysis: fix needs structure wrap OR refactor, not just reducibility flag."
+    },
+    {
+      "type": "discovery",
+      "context": "typeclass_diamond_deeper",
+      "description": "Deeper than thought:  is not defeq to  because InnerProductSpace.ofCore wraps the Core and the full unfolding chain isn't transparent. Diamond isn't just Module vs Inner instance \u2014 it's the Core/ofCore indirection. Fix needs rewrite of instance to directly expose bosonSectorInner."
     }
   ],
   "effectiveness": [
@@ -15808,7 +15833,7 @@
     "journal_insights": 1422,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 9,
+    "activity_events": 14,
     "effectiveness_scored": 234
   },
   "by_module": {
