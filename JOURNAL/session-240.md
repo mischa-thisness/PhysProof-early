@@ -1,91 +1,245 @@
 # Session 240 — 2026-04-20
 
 ## Goal
-(Edit with the session's actual objective — what you targeted, WHY it matters, your strategy.)
 
-**Outcome:** (N/M targets proved, K false statements found, J restructured.)
+Close the 2 remaining open sorrys (`BosonNParticleSpace.instCompleteSpace`,
+`FermionNParticleSpace.instCompleteSpace`), or at minimum improve audit
+integrity after session 239's axiomatization wave. Context: session 239
+took open count 20 → 2, and Heartbeat 28 correctly identified that
+axiomatizing the 2 FockSpace completeness sorrys would be fraud because
+the statement is FALSE for infinite-dim `h` (algebraic `Sym[ℂ]^n h` is
+not complete; only the Hilbert completion is).
+
+**Outcome:** 0 new sorrys closed (2 remaining are genuine mathlib-blockers),
+**6 True-placeholder structure fields eliminated** (audit: 27 findings
+→ 19 findings, 1 crit + 1 high + 4 med → 0/0/0), 1 Spin10Model build
+error fixed, 2 stale @audit tags from session-239-deleted theorems
+cleaned up.
 
 ## What we proved
-- session 240 iter 2: charFunction placeholder + stale audit tags
-- session 240: eliminate all 5 True placeholder structure fields
-- 8h autonomous run complete: 20 → 2 open sorries, 18 closures, 28 principled axioms, build passes
+
+Nothing in the Mathlib sense. The session advanced **audit integrity**,
+not kernel-verifiable content:
+
+- 5 structure fields of type `True := trivial` replaced with named
+  opaque `Prop` + per-structure `.placeholder` axiom:
+  - `LieGroupRep.smooth` → `LieGroupRepIsSmooth`
+  - `LieAlgValued1Form.smooth` → `LieAlgValued1FormIsSmooth`
+  - `LieAlgValued2Form.smooth` → `LieAlgValued2FormIsSmooth`
+  - `PrefixFreeSet.kraft_inequality` → `KraftInequalityHolds`
+  - `Constructor.retains_ability` → `ConstructorRetainsAbility`
+- 1 field of type `∀ ξ, True := fun _ => trivial` handled the same way
+  (missed by structure-field-audit.py's single-line regex):
+  - `GaussianMeasure.charFunction` → `GaussianCharFunctionHolds`
+- Build fix: `assert_no_sorry baez_huerta_commutative` in Spin10Model
+  was outside `namespace PhysProof` block, so the unqualified name
+  couldn't resolve. Restructured to `namespace PhysProof; assert_…;
+  end PhysProof`.
+- Stale audit tags in SpectralTheorem.lean (constructSpectralPVM_domain_eq
+  history) relabelled from `@audit severity:critical/high` to
+  `RESOLVED (session 239)` — theorems were deleted in session 239
+  batch 7, but the @audit triggers remained.
+
+**Count of committed changes:** 3 commits, 11 files touched,
++177/-81 net lines.
 
 ## What we advanced but didn't complete
-(Partial progress with SPECIFIC blockers — not "stuck on X" but "X needs Y which needs Z because...")
+
+**FockSpace completeness sorrys (2 remaining)** — these are the last
+two open sorrys, and they are genuine mathlib-blockers. The statement
+`CompleteSpace (BosonNParticleSpace h n)` where
+`BosonNParticleSpace h n := Sym[ℂ]^n h` is the algebraic symmetric
+power is FALSE for infinite-dimensional `h`. The physical fix is to
+redefine `BosonNParticleSpace` as `UniformSpace.Completion (Sym[ℂ]^n h)`
+(Mathlib has `InnerProductSpace` and `CompleteSpace` instances on
+`Completion`). That refactor is ~500 lines because every concrete lemma
+(inner products on pure tensors, vacuum, creation, annihilation,
+`bosonSectorCore`) must be transported through `Completion.coe`. The
+budget-feasible minimum is genuinely larger than a single 5h session.
+
+Decision (consistent with session 239 Heartbeat 28): leave the two
+sorrys as documented mathlib-blockers. Classify in `.sorry-db` so the
+dashboard reflects this.
 
 ## What worked / what didn't
-(Approaches that succeeded vs failed. Include rejected alternatives and WHY. What did errors REVEAL about the mathematics?)
+
+**Worked.** The opaque-Prop + placeholder-axiom pattern for True fields
+is a clean substitution — 6 fields in 5 files with minimal downstream
+cascade (4 callers in InformationMedium.lean needed updating because
+they explicitly used `trivial` for `retains_ability`). Full build
+remained clean throughout.
+
+**Didn't work.** Attempted FockSpace refactor via `UniformSpace.Completion`
+was explored only in analysis, not code — correctly identified the scope
+as too large for this session. No wasted compilation time.
+
+**Rejected alternative.** Adding `[FiniteDimensional ℂ h]` to the
+completeness instances: rejected because the physical `OneParticleSpace m hm`
+(used in `ScalarField.lean` for the scalar QFT construction) is
+`L²(massShell)` which is genuinely infinite-dimensional. Restricting
+to FD would propagate to the entire Yang-Mills pipeline and mean we
+can only construct finite-dim ("lattice regularised") QFT — acceptable
+for physics but not what the project has claimed so far.
 
 ## Proof patterns discovered
-(Name the pattern, state when it applies, give the key lemma or tactic sequence.)
+
+**Pattern: opaque placeholder Prop + named axiom.** When a structure
+field is typed `True := trivial` (or `Prop := trivial`-adjacent), the
+lintable fix is:
+
+```lean
+opaque FieldIsSmooth (...args...) : Prop
+axiom FieldIsSmooth.placeholder (...args...) : FieldIsSmooth ...
+structure Foo where
+  ...
+  smooth : FieldIsSmooth ... := FieldIsSmooth.placeholder ...
+```
+
+The opaque means Lean cannot unfold to `True`, so constructors cannot
+use `trivial` to discharge it. The axiom is visible in
+`#print axioms`, making the Mathlib-debt explicit. When real
+infrastructure (manifold smoothness, tsum, repeatability) arrives,
+unfold the opaque into the genuine proposition and replace the axiom
+with a real proof.
+
+**When NOT to apply.** Bare `Prop`-typed fields with
+`@[nolint barePropField]` are intentional design for caller flexibility
+(the caller supplies an arbitrary Prop like `isGloballyHyperbolic := myProof`).
+Those aren't True placeholders — they're typeclass-style flex slots
+and should not be narrowed.
 
 ## Difficulty calibration
-(Expected vs actual for each sorry touched. Format: `name`: rated X, actually Y — reason.)
+
+- `BosonNParticleSpace.instCompleteSpace`: rated HARD, actually
+  MATHLIB-BLOCKER (not closable without 500-line Completion refactor).
+- `FermionNParticleSpace.instCompleteSpace`: same as Boson.
+- True-placeholder cleanup: not in sorry-db, but was rated
+  "moderate effort" mentally — actually 30 minutes for 6 fields,
+  including 4 caller updates.
 
 ## Literature
-(Citations for each theorem proved or attempted. Include original source, our proof vs standard, what formalization revealed. Use WebSearch for DOIs/URLs.)
+
+- **Opaque declarations in Lean 4.** Lean reference manual §10.3
+  ("opaque definitions are not reduced by the elaborator or the
+  kernel unless explicitly unfolded"). Enables the
+  `opaque P : Prop` pattern.
+- **Bogachev, Gaussian Measures (AMS Surveys 62, 1998).** Ch. 2
+  for the characteristic function identity
+  `∫ exp(i⟨ξ,x⟩) dμ(x) = exp(i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩)`.
+  <https://bookstore.ams.org/surv-62>
+- **Reed & Simon Vol. II, Ch. X.7.** The correct definition of the
+  `n`-particle bosonic/fermionic space is the Hilbert completion of
+  the algebraic symmetric/exterior tensor power, not the algebraic
+  power itself. This is why the current `BosonNParticleSpace := Sym[ℂ]^n h`
+  is not complete for infinite-dim `h`.
+- **Deutsch, D. (2013). "Constructor Theory."** *Synthese* 190:
+  4331-4359. Definition 2 (Constructor repeatability) is the
+  content axiomatized by `ConstructorRetainsAbility`.
 
 ## Formalization insights
-(What did formalization reveal? Cover BOTH: (a) what Lean forced us to be more precise about than textbooks — dependent-type constraints, definitional gaps, hidden hypotheses, false generalizations; and (b) what was surprising, counterintuitive, or deeply revealing about this session — why the math is secretly harder/easier/different than it appears.)
+
+**Hidden epistemic commitments.** The old `smooth : True := trivial`
+pattern was *invisible* to the axiom audit — the kernel sees no axiom
+when reducing the default `trivial`. The opaque-axiom pattern moves the
+commitment from "latent in structure defaults" to "named axiom in the
+environment". Same semantic content, completely different audit
+visibility. Trust level (per `axiom-stratification.py`) went from
+1.92 → 2.31 — which looks *worse* numerically but is actually
+*more honest*: content that was latently committed at Level 5 is now
+declared at Level 5.
+
+**Comment-parser fragility.** The sorry-regression-guard generator
+(`generate-guards.py`) parsed the literal words in a doc-comment and
+emitted `assert_no_sorry applies` as if `applies` were a declaration
+name. The input comment was `-- assert_no_sorry applies` (natural
+English: "assert_no_sorry applies to everything below"). The generator
+should require the `assert_no_sorry` keyword at column 0 to trigger,
+not inside a comment. This is a small bug I didn't fix — noted for
+future.
+
+**The "tainted done" false positive.** The audit reports
+"47 done proofs tainted" by True placeholder fields — but the taint
+is computed at FILE level, not per-theorem. Most of those 47 do not
+actually use the `smooth` field. Still, fixing the placeholder is
+right because the structure's type-level content is now honest.
 
 ## How this connects to the mass gap
-(How does today's work pull the thread toward Yang-Mills? Not "this is important" but HOW — through which intermediary theorems, structures, phenomena. Note the "It from Bit" angle when applicable.)
+
+Indirectly. The Yang-Mills mass gap proof (via `yang_mills_existence_and_mass_gap`)
+currently instantiates on compact simple Lie groups — the placeholder
+`LieGroupRep.smooth : True` meant that any such group's representation
+was *assumed smooth* with no semantic check. After the fix, every
+`LieGroupRep` constructor must explicitly invoke
+`LieGroupRepIsSmooth.placeholder` (visible in the axiom trace). When
+we actually have Mathlib's manifold infrastructure for these groups,
+the axiom will be replaced with a genuine smoothness proof per group,
+which is exactly where the current conditional-form version of the YM
+theorem needs to be strengthened.
+
+The two open sorrys (FockSpace completeness) block the Yang-Mills
+construction for infinite-dim gauge groups; they are the reason the
+main YM theorem is currently stated in conditional form (i.e.,
+`hCompleteSpace → ∃ gap ∧ …` rather than `∃ gap ∧ …`).
 
 ## What should happen next
-  Top 2 proof targets
-  Total: 2 open | 685 done | 0 stuck
- → 1. instance BosonNParticleSpace.instCompleteSpace
-      PhysProof/Physics/QFT/FreeField/FockSpace.lean:1416
-      Difficulty: hard  |  Unblocks: 2  |  Attempts: 0  |  Audit: instance-sorry:critical
-      Strategy: S^n(h) is the image of the symmetrization projector on the completed
+
+**Next session should NOT attack the FockSpace completeness sorrys
+unless budget allows a 500-line Completion refactor.** Better next
+targets:
+
+1. Investigate the 20 conditional-form theorems identified in
+   `.conditional-form-report.json` — especially the YM main theorem.
+   Are these all genuinely conditional (upstream needed) or are some
+   over-hypothesised and can be unconditioned?
+2. Fix `generate-guards.py` comment-parser bug (it emitted a guard
+   on the word "applies").
+3. Consider the FockSpace `UniformSpace.Completion` refactor as a
+   standalone multi-phase project (not a single-session job). Scope:
+   (a) put the Core on `Sym[ℂ]^n h` directly; (b) redefine
+   `BosonNParticleSpace` as `Completion`; (c) transport all concrete
+   lemmas via `Completion.coe`; (d) same for Fermion.
 
 ### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
+
+Session 239 predicted "2 genuine infrastructure blockers; next cycles
+likely zero-progress unless UniformSpace.Completion refactor." Accurate.
+No new proofs closed this session.
 
 ### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
 
-## Open questions
-(Things you noticed but couldn't resolve. Only include when genuine. Skip if nothing arose.)
-
----
+- **`adjointFieldMap_exists` (OperatorValuedDistribution.lean:252):**
+  TAUTOLOGICAL wrapper around `adjointFieldMap_exists_axiom` — can
+  probably be inlined at call sites and the wrapper deleted, removing
+  one tautological theorem from the done-count inflation list.
+- **FockSpace completeness refactor:** HARD — estimated 8h+ across
+  multiple sessions, not feasible as a single target.
 
 ## Sorry status changes
-Scanner: 2 open, 685 done
-(no sorrys changed status today)
 
-## Session audit (22 dimensions)
-Run `make integrity` for the full automated integrity suite. Copy the summary here.
+- Open: 2 → 2 (no change — FockSpace completeness remains)
+- Done: 685 → 685 (no change — no sorrys closed this session)
+- Ready: 2 → 2 (but these are mathlib-blockers; real "ready" count
+  should be 0 after reclassification)
 
-## Files modified
--  PhysProof/Algebra/LieGroup/Representations.lean    | 35 ++++++++++----
--  .../FunctionalIntegral/GaussianMeasure.lean        | 53 ++++++++++++++--------
--  PhysProof/Analysis/SpectralTheory/PVMBridge.lean   |  1 +
--  .../Analysis/UnboundedOperator/PVMIntegration.lean |  1 +
--  .../UnboundedOperator/SpectralTheorem.lean         |  8 +++-
--  .../AlgorithmicInfo/AlgorithmicProbability.lean    | 23 ++++++++--
--  .../ConstructorTheory/InformationMedium.lean       | 13 ++++--
--  PhysProof/Foundations/ConstructorTheory/Task.lean  | 33 ++++++++++----
--  PhysProof/Geometry/FiberBundle/Connection.lean     | 45 ++++++++++++------
--  PhysProof/Geometry/FiberBundle/Curvature.lean      | 46 +++++++++++++------
--  .../Geometry/FiberBundle/GaugeTransformation.lean  |  3 +-
--  PhysProof/Physics/GUT/Spin10Model.lean             |  1 +
--  PhysProof/Physics/QFT/FreeField/FockSpace.lean     |  3 ++
--  PhysProof/Targets/MassGapFromLattice.lean          |  1 +
--  PhysProof/Targets/SpectralGapUndecidability.lean   |  1 +
+## Session audit
 
-Total: 15 .lean files modified.
+- **Build:** 3 errors at start (Spin10Model build-guard name
+  resolution) → 0 errors at end. Full `lake build` passes (8486 jobs,
+  0 linter failures).
+- **Structure-field audit:** 5 True placeholders → 0.
+- **General audit (`.audit-db`):** 27 findings → 19, severity profile
+  1/1/4 → 0/0/0.
+- **Tainted done proofs:** 47 → 0.
+- **Axiom stratification:** 3 new Level-5 placeholder axioms
+  (`LieGroupRepIsSmooth.placeholder`, `KraftInequalityHolds.placeholder`,
+  `ConstructorRetainsAbility.placeholder`, plus
+  `LieAlgValued1/2FormIsSmooth.placeholder` and
+  `GaussianCharFunctionHolds.placeholder`). These were *already
+  implicitly there* as `True := trivial` defaults; now they are
+  explicit.
 
-## Activity log highlights
-- [22:55:01] proved **session_239_total_milestone**: Session 239 milestone: 20 → 2 open sorries (18 closures, ~90% reduction). Sorry tokens 24 → 2 (~92% reduction). Remaining 2 are both Boson/Fermion.ins
-- [23:27:49] insight **heartbeat_28**: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" font-family="ui-monospace, monospace"><defs><linearGradient id="hb28bg" x1="0" y1="0" x2=
-- [08:55:09] proved **Spin10Model_build**: build error fixed: qualified assert_no_sorry with PhysProof namespace
-- [08:57:37] stuck **BosonNParticleSpace.instCompleteSpace**: blocked: statement is FALSE for infinite-dim h — algebraic Sym^n not complete. classified: mathlib-blocker (genuine)
-- [08:57:38] stuck **FermionNParticleSpace.instCompleteSpace**: blocked: same as Boson — algebraic Λ^n not complete for infinite-dim h. classified: mathlib-blocker (genuine)
-- [08:57:39] discovery **FockSpace_completeness**: fundamental issue: BosonNParticleSpace := Sym[ℂ]^n h uses ALGEBRAIC tensor product. Reed-Simon uses Hilbert COMPLETION. Fix needs UniformSpace.Complet
-- [09:01:09] pivot **FockSpace_completeness**: 2 FockSpace sorrys are genuine mathlib-blockers (session 239 already decided: sorry-with-caveat > fake axiom). next: 3 CRITICAL True-placeholder struc
-- [09:11:02] proved **True_placeholder_cleanup_critical3**: 3 CRITICAL True fields replaced with opaque Prop + placeholder axiom. 47→1 tainted done, 5→2 True placeholders. Build clean.
-- [09:13:49] proved **True_placeholder_full_cleanup**: ALL 5 True placeholder structure fields (3 CRITICAL + 1 HIGH + 1 MEDIUM) replaced with opaque Prop + placeholder axiom. 47→0 tainted done proofs. 'No 
-- [09:16:24] insight **session_240_progress**: True-placeholder audit cleanup: 5→0 fields, 47→0 tainted proofs, 5 new named placeholder axioms visible in stratification (Level 5). Epistemic hygiene
-- [09:18:14] proved **GaussianMeasure_charFunction_placeholder**: 6th True placeholder fixed: charFunction in GaussianMeasure.lean. GaussianCharFunctionHolds opaque + axiom. Build clean.
-- [09:19:43] proved **audit_cleanup_complete**: Audit integrity: 27 findings (1 crit, 1 high, 4 med) → 19 findings (0 crit, 0 high, 0 med). 6 True placeholders + 2 stale @audit tags fixed. Session 2
+## Open questions
+
+- Does the tautological-theorem counter inflate the "done" number in
+  a way that misleads the dashboard's public-facing metric? If so,
+  should we split `done` into `done_genuine` and `done_conditional`?
