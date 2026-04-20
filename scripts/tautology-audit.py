@@ -157,6 +157,40 @@ def is_tautological_signature(sig_text):
     return False, ""
 
 
+def _strip_block_comments(src: str) -> str:
+    """Replace `/- ... -/` block comments (nested-aware) with same-shape
+    whitespace so line numbers and columns stay stable. Prevents
+    DECL_RE from matching prose like "this theorem a trivial unfolding"
+    inside docstrings (phantom-declaration bug observed in session 241)."""
+    out = []
+    i = 0
+    n = len(src)
+    depth = 0
+    while i < n:
+        if depth == 0 and i + 1 < n and src[i] == '/' and src[i+1] == '-':
+            depth = 1
+            out.append('  ')
+            i += 2
+            continue
+        if depth > 0:
+            if i + 1 < n and src[i] == '/' and src[i+1] == '-':
+                depth += 1
+                out.append('  ')
+                i += 2
+                continue
+            if i + 1 < n and src[i] == '-' and src[i+1] == '/':
+                depth -= 1
+                out.append('  ')
+                i += 2
+                continue
+            out.append('\n' if src[i] == '\n' else ' ')
+            i += 1
+            continue
+        out.append(src[i])
+        i += 1
+    return ''.join(out)
+
+
 def scan_file(filepath):
     """Scan a single Lean file for tautological proofs.
 
@@ -168,6 +202,10 @@ def scan_file(filepath):
             content = f.read()
     except (OSError, UnicodeDecodeError):
         return results
+
+    # Strip block comments so prose in docstrings isn't parsed as
+    # declarations. Preserves line numbers via same-shape whitespace.
+    content = _strip_block_comments(content)
 
     lines = content.split("\n")
     rel_path = os.path.relpath(filepath, PROJECT_DIR)

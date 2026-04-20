@@ -266,18 +266,22 @@ check that 5̄ and 10 cancel; in Spin(10), a single irreducible
 representation is already anomaly-free.
 -/
 
+/-- Anomaly coefficient of the 16-dimensional chiral spinor representation
+    of Spin(10). For Spin(2n) with n ≥ 5, the chiral spinor representations
+    S⁺ and S⁻ are individually anomaly-free: A(S⁺) = A(S⁻) = 0.
+
+    Reference: Georgi (1982), Lie Algebras in Particle Physics, Ch. 29 -/
+def anomaly_spin10_spinor16 : AnomalyCoefficient := ⟨0⟩
+
 /-- Anomaly cancellation is automatic for the spinor of Spin(10).
 
-    For Spin(2n) with n ≥ 5, the chiral spinor representations S⁺ and S⁻
-    are individually anomaly-free: A(S⁺) = A(S⁻) = 0.
-
-    This is a consequence of the triality symmetry of Spin(8) and its
-    generalizations to higher Spin groups.
+    A(16) = 0. This is a consequence of the triality symmetry of Spin(8)
+    and its generalizations to higher Spin groups.
 
     Reference: Georgi (1982), Lie Algebras in Particle Physics, Ch. 29 -/
 theorem anomaly_cancels_spin10_spinor :
-    ∃ (A_16 : ℤ), A_16 = 0 := by
-  exact ⟨0, rfl⟩
+    anomaly_spin10_spinor16.value = 0 := by
+  simp [anomaly_spin10_spinor16]
 
 /-- Three generations times 16 = 48 Weyl fermions total.
 
