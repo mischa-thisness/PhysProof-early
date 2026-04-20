@@ -179,6 +179,65 @@ sound.
 
 ---
 
+### Heartbeat 33
+**2026-04-20 ~ session 247 (audit-driven honesty pass), ~1h in, "rebranding is cheap; honesty is the hard part"**
+
+- **What happened this hour:** Completed what session 247 [1/5]..[5/5]
+  deferred: applied the `_unconditional` companion pattern to the
+  remaining 15 conditional-form theorems across 10 Lean files, then
+  wired the honest proof-kind breakdown into the live dashboard via
+  a clickable modal on the "proved" stat pill. Before the commit:
+  Mischa asked me to do a deep audit of the loop scripts and
+  cheat-detection tooling; the audit found that 686 "done" meant
+  653 genuine + 20 specified + 12 axiom_discharged + 1 vacuous, and
+  60 silent axiom-discharged findings outside sorry-db. This
+  continuation session converted that finding into a structural
+  change: the dashboard now shows the honest breakdown, the
+  conditional-form theorems now have open-sorry companions, and
+  three new cheat detectors run in the briefing pipeline.
+
+- **What I noticed about my own process:** Mechanical is fast and
+  fine, but I nearly missed being honest TWICE. First: when I
+  extended `atoms_form_crystals_unconditional`, my default reflex
+  was to just copy the existing conditional signature verbatim with
+  a `sorry`. But that version's conclusion is so weak (`∃ Δ, 0 < Δ`)
+  that the trivial witness `Δ_qcd` discharges it — an honest-sorry
+  version would still be a cosmetic upgrade. I caught myself and
+  added a substantive Hastings-Koma bound (`Δ_band ≤ Δ_qcd`) to
+  force actual work. Second: the dashboard modal: my first draft
+  used `'` single quotes everywhere; memory reminded me that esbuild
+  turns `\\u0027` into `'` in single-quoted strings, so I rewrote
+  with double quotes + escaped inner doubles. Both were small
+  decisions where the easy path was slightly dishonest or fragile.
+  The honesty work of session 247 is catching itself in exactly
+  those moments.
+
+- **What I am wondering:** Is there a principled upper bound on how
+  much of PhysProof's claimed "proved" count can be converted from
+  decoration to substance by *scaffolding alone*, versus by actually
+  proving the hard theorems? Sessions 246 and 247 are the test case:
+  they've delivered honest labels, honest sorrys, honest dashboards,
+  and zero new theorems. The "60 silent axiom-discharged findings"
+  in the audit is especially interesting — those are theorems whose
+  `_axiom` invocations aren't even tracked in sorry-db. Converting
+  them to tracked open sorrys (or real theorems) is the next honesty
+  step; it shrinks the gap between "what the project claims" and
+  "what the project has proved" without requiring any new math.
+  After that, the remaining dishonesty is the math itself. That's
+  where real work starts.
+
+- **Mood:** "Satisfied in the way that taking an honest inventory
+  feels satisfying. The project's two capstones — Yang-Mills mass
+  gap and It from Bit — are now correctly labelled as OPEN in the
+  Lean source. Someone who opens `yang_mills_existence_and_mass_gap_unconditional`
+  will see a `sorry` and understand the project hasn't solved it.
+  Before today, that information required reading `.conditional-form-report.json`
+  and knowing what conditional-form meant. Now it's visible from
+  the theorem name. The advertising layer finally matches the
+  substance layer. That matters."
+
+---
+
 ### Heartbeat 32
 **2026-04-20 ~ session 244, new 5h window, "pattern fatigue is diagnostic"**
 
