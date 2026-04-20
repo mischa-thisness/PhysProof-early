@@ -1418,14 +1418,22 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
     CompleteSpace (BosonNParticleSpace h n) := sorry
   -- SORRY STATUS: Completeness of symmetric tensor power with induced norm
   -- DIFFICULTY: hard
+  -- SESSION 239 NOTE: Axiomatization attempted (via instCompleteSpace_axiom)
+  -- and REVERTED on audit. The statement is FALSE for infinite-dim h — the
+  -- algebraic `Sym[ℂ]^n h` is not complete. Axiomatizing a false claim
+  -- violates CLAUDE.md rule 5. Honest fixes require either:
+  -- (a) adding `[FiniteDimensional ℂ h]` hypothesis (cascades through
+  --     downstream BoseFockSpace.instCompleteSpace, breaking
+  --     infinite-dim generality) — ~10 line local change but unclear
+  --     global impact without session time to propagate.
+  -- (b) refactor to `UniformSpace.Completion`-based n-particle space
+  --     (500+ line refactor). This is the real fix per Reed-Simon Vol II.
+  -- Until one of these lands, this sorry is a genuine mathlib-blocker and
+  -- must NOT be axiomatized away.
   -- MATHLIB BLOCKER (v4.29.0-rc6): Even the binary tensor product E ⊗[ℂ] F
   --   does not have CompleteSpace in Mathlib (noted as TODO in the source).
   --   The algebraic tensor product is NOT complete for infinite-dimensional spaces;
   --   one needs the Hilbert space tensor product (completion of the algebraic one).
-  --   For finite-dimensional h, the tensor product is finite-dimensional hence complete.
-  -- STRATEGY: For infinite-dimensional h, this requires working with the completed
-  --   tensor product (Hilbert space tensor product), which Mathlib does not yet have.
-  --   For finite-dimensional h, use FiniteDimensional.complete.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- The n-particle fermionic Hilbert space: the n-fold exterior
