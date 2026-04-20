@@ -136,6 +136,27 @@ theorem universal_approximation_certified
   -- SORRY STATUS: conditional form — CertifiedNeuralApprox is a hypothesis.
   --   REFERENCE: Cybenko, Math. Control Signals Systems 2 (1989) 303-314
 
+/-- **UNCONDITIONAL Universal Approximation Theorem (certified form) — OPEN.**
+
+    For any continuous function on a compact domain and any ε > 0, there
+    actually exists a single-hidden-layer ReLU network whose certified
+    error bound is at most ε. This is the honest statement of Cybenko's
+    1989 theorem plus the certification bound — no CertifiedNeuralApprox
+    is provided as input.
+
+    Companion to the conditional-form `universal_approximation_certified`
+    above (session 247). -/
+theorem universal_approximation_certified_unconditional
+    (n k : ℕ)
+    (f : (Fin n → ℝ) → (Fin k → ℝ))
+    (_hf : Continuous f)
+    (K : Set (Fin n → ℝ)) (_hK : IsCompact K)
+    (ε : ℝ) (_hε : 0 < ε) :
+    ∃ (approx : CertifiedNeuralApprox n k f K), approx.ε ≤ ε := by
+  sorry
+  -- NOTE: honest companion added session 247 — no pre-built approximation
+  --   supplied; must invoke Cybenko's construction.
+
 /-! ### Neural gap detection -/
 
 /-- **Neural certified gap detection.**

@@ -399,6 +399,21 @@ theorem hydrogen_hamiltonian_selfadjoint (_e_sq : ℝ) (_he : 0 < _e_sq)
   -- SORRY STATUS: conditional form — Kato-Rellich output is a hypothesis.
   --   REFERENCE: Reed & Simon Vol. II, Thm X.16.
 
+/-- **UNCONDITIONAL hydrogen Hamiltonian self-adjointness — OPEN formalization.**
+
+    For any positive `e²`, there exists a Hilbert space and a self-adjoint
+    operator realising the hydrogen Hamiltonian `−Δ − e²/|x|` (Kato-Rellich
+    construction on `L²(ℝ³)`). No pre-constructed operator supplied as input.
+
+    Companion to conditional-form `hydrogen_hamiltonian_selfadjoint` (session 247). -/
+theorem hydrogen_hamiltonian_selfadjoint_unconditional (_e_sq : ℝ) (_he : 0 < _e_sq) :
+    ∃ (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace ℂ H_hilb)
+      (_ : CompleteSpace H_hilb) (T : UnboundedOperator H_hilb),
+      T.IsSelfAdjoint := by
+  sorry
+  -- NOTE: honest companion added session 247 — must actually build the
+  --   Kato-Rellich self-adjoint extension on L²(ℝ³).
+
 end PhysProof
 
 -- ============================================================

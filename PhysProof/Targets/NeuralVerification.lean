@@ -402,6 +402,25 @@ theorem universal_approximation_scalar
   -- SORRY STATUS: conditional form — MLP + error-bound are hypotheses.
   --   REFERENCE: Cybenko (1989); Hornik (1991); George et al. (2026), App. E
 
+/-- **UNCONDITIONAL scalar Universal Approximation Theorem — OPEN formalization.**
+
+    For any continuous function `f` on `[a,b]` and any ε > 0, there actually
+    exists a ReLU MLP (with explicit parameters) that approximates `f`
+    uniformly to within ε. No pre-built MLP supplied on input.
+
+    Companion to the conditional-form `universal_approximation_scalar`
+    (session 247). -/
+theorem universal_approximation_scalar_unconditional
+    {a b : ℝ} (_hab : a < b) (f : ℝ → ℝ) (_hf : ContinuousOn f (Set.Icc a b))
+    (ε : ℝ) (_hε : 0 < ε) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
+      ∀ x ∈ Set.Icc a b,
+        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - f x| ≤ ε := by
+  sorry
+  -- NOTE: honest companion added session 247 — must actually construct
+  --   the approximating MLP (Cybenko 1989 / Hornik 1991).
+
 /-! ## Part IV: Interval Bound Propagation (IBP)
 
 TorchLean implements sound interval bound propagation: given input
@@ -623,6 +642,26 @@ theorem neural_extends_bf_gap_detection
   ⟨m, W₁, b₁, W₂, b₂, h_approx⟩
   -- SORRY STATUS: conditional form — MLP + approximation bound are hypotheses.
   --   REFERENCE: George et al. (2026), Appendix E; Cybenko (1989); Hornik (1991)
+
+/-- **UNCONDITIONAL neural gap detection extension — OPEN.**
+
+    For any `n`, `ε > 0`, and `R > 0`, there actually exists a ReLU MLP
+    approximating the spectral gap function to within `ε` on the compact
+    set of Hermitian matrices with entries bounded by `R`. Composes UAT +
+    spectral gap continuity. No pre-built MLP supplied on input.
+
+    Companion to conditional-form `neural_extends_bf_gap_detection` (session 247). -/
+theorem neural_extends_bf_gap_detection_unconditional
+    (n : ℕ) (_hn : 2 ≤ n) (ε : ℝ) (_hε : 0 < ε) (R : ℝ) (_hR : 0 < R) :
+    ∃ (m : ℕ)
+      (W₁ : Matrix (Fin m) (Fin (n * n)) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
+      ∀ (H : Matrix (Fin n) (Fin n) ℝ) (hH : H.IsHermitian),
+        (∀ i j, |H i j| ≤ R) →
+        |reluMLP W₁ b₁ W₂ b₂ (flattenMatrix H) 0 -
+          spectralGapMatrix H hH| ≤ ε := by
+  sorry
+  -- NOTE: honest companion added session 247 — must actually build the MLP.
 
 /-! ## Part VI: The Neural Simulation Thesis
 

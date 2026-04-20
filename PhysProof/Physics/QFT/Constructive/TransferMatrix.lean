@@ -349,6 +349,26 @@ theorem transferMatrix_positive (L : ℕ) (β : ℝ) (_hβ : 0 < β)
   -- DIFFICULTY: Hard (rated medium in sorry-db but should be hard)
   -- STRATEGY: Prove T is compact self-adjoint on L²(G^N, Haar), apply spectral theorem
   --   to get T = Σ λ_n |e_n⟩⟨e_n|, then define A = Σ √λ_n |e_n⟩⟨e_n| so A² = T.
+
+/-- **UNCONDITIONAL transfer-matrix positivity factorization — OPEN.**
+
+    For any lattice size, coupling, and Haar measure, the transfer matrix
+    admits a positive-square-root factorization T = A ∘ A on the spatial
+    lattice Hilbert space. No factoring operator supplied as input; the
+    factorization must be constructed via Mercer's theorem / spectral
+    calculus for compact self-adjoint operators.
+
+    Companion to conditional-form `transferMatrix_positive` (session 247). -/
+theorem transferMatrix_positive_unconditional (L : ℕ) (β : ℝ) (_hβ : 0 < β)
+    (μ : MeasureTheory.Measure G)
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) :
+    ∃ (A : SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G),
+      ∀ (ψ : SpatialLatticeHilbert d L G),
+        transferMatrix G d L β μ temporalAction ψ = A (A ψ) := by
+  sorry
+  -- NOTE: honest companion added session 247 — must construct the square-root
+  --   operator via the spectral theorem on L²(G^N, Haar).
   -- REFERENCE: Osterwalder & Seiler, Ann. Physics 110 (1978); Kogut, Rev. Mod. Phys. 51 (1979) IV.B
   -- BLOCKER: Requires spectral square root T^{1/2} of the integral operator T.
   --   The naive approach of halving the exponent (exp(-β*S/2) instead of exp(-β*S))

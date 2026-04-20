@@ -1411,6 +1411,28 @@ theorem lattice_to_wightman {G : Type*}
   -- SORRY STATUS: conditional form — composes continuum limit + OS reconstruction
   --   output as hypothesis tuple. REFERENCE: Osterwalder & Schrader (1973)
 
+/-- **UNCONDITIONAL lattice-to-Wightman (full YM mass-gap proof) — OPEN.**
+
+    For any compact simple gauge group, there exists a nontrivial Wightman
+    Yang-Mills QFT with a positive mass gap. This composes `lattice_massGap_uniform`
+    (finite lattice gap) with `OS_reconstruction` (continuum → Wightman). No
+    Hilbert space or Wightman theory supplied on input.
+
+    Companion to the conditional-form `lattice_to_wightman` (session 247). -/
+theorem lattice_to_wightman_unconditional {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
+  sorry
+  -- NOTE: honest companion added session 247 — no Hilbert space, no Wightman
+  --   theory, no gap supplied on input. The lattice→continuum→Wightman chain
+  --   must be constructed.
+
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms lattice_to_wightman
 

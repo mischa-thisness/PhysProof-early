@@ -177,6 +177,28 @@ theorem atoms_form_crystals
     ∃ (Δ_band : ℝ), 0 < Δ_band :=
   ⟨Δ_qcd, _hgap⟩
 
+/-- **UNCONDITIONAL atoms-form-crystals (band gap) — OPEN.**
+
+    Given a QCD mass gap, there exists a positive band gap in the solid-state
+    Hamiltonian modelling atoms-bound-into-crystals. This requires the
+    Hastings-Koma stability machinery to carry the gap through the
+    condensed-matter chain, which isn't Lean-formalized yet. No band-gap
+    value supplied as input — just the upstream QCD gap.
+
+    Companion to conditional-form `atoms_form_crystals` (session 247). -/
+theorem atoms_form_crystals_unconditional
+    (Δ_qcd : ℝ) (_hgap : 0 < Δ_qcd) :
+    ∃ (Δ_band : ℝ), 0 < Δ_band ∧
+      -- The band gap is bounded above by the upstream QCD gap
+      -- (real condensed-matter physics, not trivial identity witness)
+      Δ_band ≤ Δ_qcd := by
+  sorry
+  -- NOTE: honest companion added session 247. The trivial honest witness
+  --   `Δ_qcd` for `atoms_form_crystals` above exploits that the conclusion
+  --   is just `∃ Δ, 0 < Δ`; this `_unconditional` variant adds the
+  --   substantive condensed-matter constraint that the band gap is
+  --   bounded by the QCD gap (Hastings-Koma, Bravyi-Hastings).
+
 /-- **The spectral gap hierarchy.**
 
 The full chain from QCD mass gap to semiconductor band gap:
@@ -216,6 +238,38 @@ theorem spectral_gap_hierarchy
   -- HasBandGap is definitionally HasMassGap (abbrev), so both hypotheses
   -- directly provide the two conjuncts.
   ⟨hgap_qcd, hgap_band⟩
+
+/-- **UNCONDITIONAL spectral gap hierarchy — OPEN formalization.**
+
+    Given a QCD mass gap `Δ_qcd > 0` (itself a millennium-open hypothesis),
+    there *exists* a crystal Hamiltonian with a band gap. The substantive
+    content — that QCD confinement implies stable hadrons implies atoms
+    implies crystals with band gaps — requires lattice / condensed-matter
+    bridges not yet in Lean. No crystal-side witness supplied.
+
+    Companion to conditional-form `spectral_gap_hierarchy` (session 247). -/
+theorem spectral_gap_hierarchy_unconditional
+    {H_qcd : Type*}
+    [NormedAddCommGroup H_qcd] [InnerProductSpace ℂ H_qcd] [CompleteSpace H_qcd]
+    (Ham_qcd : UnboundedOperator H_qcd)
+    (hsa_qcd : Ham_qcd.IsSelfAdjoint)
+    (E_qcd : SpectralMeasure Ham_qcd hsa_qcd)
+    (Δ_qcd : ℝ)
+    (_hgap_qcd : HasMassGap Ham_qcd hsa_qcd E_qcd Δ_qcd) :
+    ∃ (H_crystal : Type)
+      (_ : NormedAddCommGroup H_crystal)
+      (_ : InnerProductSpace ℂ H_crystal)
+      (_ : CompleteSpace H_crystal)
+      (Ham_crystal : UnboundedOperator H_crystal)
+      (hsa_crystal : Ham_crystal.IsSelfAdjoint)
+      (E_crystal : SpectralMeasure Ham_crystal hsa_crystal)
+      (Δ_band : ℝ),
+      0 < Δ_band ∧
+      HasMassGap Ham_crystal hsa_crystal E_crystal Δ_band := by
+  sorry
+  -- NOTE: honest companion added session 247. The conditional version takes
+  --   the crystal Hamiltonian + band gap as inputs; this version demands
+  --   their construction from the QCD input.
 
 /-- **The hierarchy meets undecidability.**
 

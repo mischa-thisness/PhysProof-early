@@ -619,6 +619,23 @@ theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI]
   --   REFERENCE: Haag, Local Quantum Physics, Ch. III.4, Ch. V;
   --     Borchers 1962; Glimm & Jaffe, Quantum Physics, Ch. 18
 
+/-- **UNCONDITIONAL Wightman-to-Haag-Kastler — OPEN.**
+
+    For any Wightman QFT, there exists a Haag-Kastler net of local algebras
+    reconstructed from its fields, such that every Wightman mass gap
+    translates to a Haag-Kastler mass gap. This is the honest statement
+    of the Borchers 1962 construction — no HK theory supplied as input.
+
+    Companion to the conditional-form `wightman_to_haagKastler` above
+    (session 247). -/
+theorem wightman_to_haagKastler_unconditional {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H) :
+    ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ := by
+  sorry
+  -- NOTE: honest companion added session 247. Requires Borchers-style
+  --   construction of local algebras from smeared field operators.
+
 /-! ### Exponential clustering and the Split Property
 
 The mass gap m > 0 implies exponential clustering of vacuum correlations:

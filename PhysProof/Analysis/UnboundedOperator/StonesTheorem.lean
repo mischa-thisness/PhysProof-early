@@ -2038,6 +2038,29 @@ theorem stones_theorem
   -- SORRY STATUS: conditional form — equivalence Φ is a hypothesis.
   --   REFERENCE: Reed & Simon Vol I, Theorem VIII.8
 
+/-- **UNCONDITIONAL Stone's Theorem (Full Bijection) — OPEN.**
+
+    For any complete complex Hilbert space `H`, there exists a bijection
+    between self-adjoint operators on `H` and strongly continuous one-
+    parameter unitary groups on `H`, such that the reverse direction
+    yields self-adjoint generators and the forward direction agrees
+    with the generating operator.
+
+    The substantive proof requires the Borel functional calculus
+    (A → e^{itA}) plus `stones_theorem_reverse` + generator agreement.
+
+    Companion to the conditional-form `stones_theorem` above (session 247). -/
+theorem stones_theorem_unconditional :
+    ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
+           StronglyContUnitaryGroup H),
+      (∀ (G : StronglyContUnitaryGroup H),
+        (Φ.symm G).val.IsSelfAdjoint) ∧
+      (∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
+        (Φ A).generator = A.val) := by
+  sorry
+  -- NOTE: honest companion added session 247. Requires Borel functional
+  --   calculus for the forward map e^{itA}.
+
 #print axioms stones_theorem
 
 end PhysProof

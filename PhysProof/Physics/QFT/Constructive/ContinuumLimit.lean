@@ -273,6 +273,22 @@ theorem yang_mills_continuum_limit
   --   Balaban, Commun. Math. Phys. 95–119 (1984–1989);
   --   Glimm-Jaffe-Spencer (cluster expansion for infinite volume).
 
+/-- **UNCONDITIONAL Yang-Mills continuum limit — OPEN Millennium-level.**
+
+    For a compact gauge group, there exists a continuum Yang-Mills mass gap:
+    the sequence of lattice mass gaps at vanishing lattice spacing converges
+    to a positive limit. No limiting gap function is provided as input.
+
+    Requires Balaban's UV stability + cluster expansion (~1500 pages of
+    constructive QFT). Companion to conditional-form `yang_mills_continuum_limit`
+    (session 247). -/
+theorem yang_mills_continuum_limit_unconditional
+    (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] :
+    ∃ (Δ' : ℝ), ContinuumMassGap Δ' := by
+  sorry
+  -- NOTE: honest companion added session 247 — no lattice→continuum gap
+  --   data supplied; must actually construct the continuum limit.
+
 end PhysProof.Constructive
 
 -- ============================================================

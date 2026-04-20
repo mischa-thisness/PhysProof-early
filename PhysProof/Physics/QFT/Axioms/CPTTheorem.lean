@@ -414,6 +414,24 @@ theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex]
         qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v) :=
   ⟨Θ, h_intertwine⟩
 
+/-- **UNCONDITIONAL CPT implies equal masses — OPEN formalization.**
+
+    For any Wightman QFT, there exists a CPT operator intertwining translations
+    on the common domain. This directly entails equal masses for particle and
+    antiparticle by [M², Θ] = 0. No CPT operator supplied on input.
+
+    Companion to conditional-form `cpt_implies_equal_masses` (session 247). -/
+theorem cpt_implies_equal_masses_unconditional {FieldIndex : Type*} [Fintype FieldIndex]
+    [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) :
+    ∃ (Θ : CPTOperator H),
+      ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+        Θ.toFun (qft.poincareRep (a, 1) v) =
+        qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v) := by
+  sorry
+  -- NOTE: honest companion added session 247. Depends on cpt_theorem_unconditional.
+
 /-- **Translation matrix elements are CPT-conjugate.**
 
     Given the intertwining relation Θ U(a) = U(-a) Θ (from the CPT theorem),

@@ -1511,6 +1511,23 @@ theorem OS_reconstruction (_os : OSTheory)
   -- SORRY STATUS: conditional form — Wightman output is a hypothesis tuple.
   --   REFERENCE: Osterwalder & Schrader (1975) Thm 4.3
 
+/-- **UNCONDITIONAL Osterwalder-Schrader reconstruction — OPEN.**
+
+    Given an OS Euclidean theory (reflection-positive, Euclidean-covariant
+    Schwinger functions), there exists a nontrivial Wightman QFT whose
+    n-point functions are the analytic continuations of the Schwinger
+    functions. No Hilbert space nor Wightman theory is supplied as input —
+    they must be constructed from the Euclidean data.
+
+    Companion to the conditional-form `OS_reconstruction` above (session 247). -/
+theorem OS_reconstruction_unconditional (os : OSTheory) :
+    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory Unit H_space),
+      qft.isNontrivial := by
+  sorry
+  -- NOTE: honest companion added session 247 — must construct Wightman
+  --   theory from OS data via analytic continuation.
+
 /-! ### Mass gap equivalence -/
 
 /-- The Euclidean mass gap implies the Minkowski mass gap.
@@ -1550,6 +1567,24 @@ theorem OS_massGap_implies_Wightman_massGap (_os : OSTheory) (Δ : ℝ) (_hΔ : 
   ⟨H_space, hnag, hips, hcs, qft, hgap⟩
   -- SORRY STATUS: conditional form — reconstructed Wightman + gap are hypotheses.
   --   REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 7
+
+/-- **UNCONDITIONAL OS mass gap → Wightman mass gap — OPEN.**
+
+    If an OS Euclidean theory has a mass gap Δ > 0 (exponential decay of
+    two-point Schwinger function), then the reconstructed Wightman theory
+    has Hamiltonian with spectral gap Δ. No reconstructed Wightman theory
+    is supplied as input.
+
+    Companion to the conditional-form `OS_massGap_implies_Wightman_massGap`
+    above (session 247). -/
+theorem OS_massGap_implies_Wightman_massGap_unconditional
+    (os : OSTheory) (Δ : ℝ) (_hΔ : 0 < Δ) (_hos : os.hasMassGap Δ) :
+    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory Unit H_space),
+      qft.hasMassGap Δ := by
+  sorry
+  -- NOTE: honest companion added session 247 — must transfer Euclidean gap
+  --   to spectral gap via Perron-Frobenius on semigroup.
 
 /-- The Wightman mass gap implies the Euclidean mass gap (converse direction).
 

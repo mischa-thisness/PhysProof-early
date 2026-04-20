@@ -626,6 +626,24 @@ theorem spectral_gap_halting_reduction
   --   3. Prove the spectral gap ↔ halting correspondence
   -- REFERENCE: Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573, Theorem 1
 
+/-- **UNCONDITIONAL spectral-gap halting reduction — OPEN** (Cubitt-Perez-Garcia-Wolf).
+
+    There exists a computable encoding from partial recursive codes to
+    lattice Hamiltonian descriptions such that halting-on-0 is equivalent
+    to gaplessness. No encoding is supplied on input; the full 146-page
+    Cubitt-Perez-Garcia-Wolf construction must be formalized.
+
+    Companion to conditional-form `spectral_gap_halting_reduction`
+    (session 247). -/
+theorem spectral_gap_halting_reduction_unconditional :
+    ∃ (encode : Nat.Partrec.Code → LatticeHamiltonianDesc),
+      Computable encode ∧
+      ∀ (c : Nat.Partrec.Code),
+        (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap := by
+  sorry
+  -- NOTE: honest companion added session 247 — no encoding supplied,
+  --   must construct Wang-tile + phase-estimation encoding.
+
 /-- The BF gap detector correctly decides finite spectra (from ItFromBit),
 but no computable function can decide the spectral gap for all infinite
 lattice Hamiltonians.
