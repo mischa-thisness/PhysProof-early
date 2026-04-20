@@ -102,6 +102,45 @@ set_option autoImplicit false
 namespace PhysProof.PregeometryTarget
 
 -- ============================================================
+-- OPAQUE PLACEHOLDER PROPS (session 243 audit upgrade)
+-- ============================================================
+
+/-- Opaque placeholder for Wheeler's pregeometry thesis: spacetime
+    geometry emerges from informational primitives. Unfolds into the
+    conjunction of the four component bridges once each is proved
+    substantively in its own module. -/
+opaque PregeometryThesisHolds : Prop
+axiom PregeometryThesisHolds.placeholder : PregeometryThesisHolds
+
+/-- Opaque placeholder for the bits-to-geometry bridge (Malament +
+    volume-from-counting). Unfolds to the
+    `CausalSet ↝ LorentzianManifold` implication once Lorentzian
+    geometry lands in Mathlib. -/
+opaque BitsToGeometryHolds : Prop
+axiom BitsToGeometryHolds.placeholder : BitsToGeometryHolds
+
+/-- Opaque placeholder for Jacobson's derivation:
+    `JacobsonAxioms ↝ EinsteinTensor` via the Clausius relation. -/
+opaque GeometryToGravityHolds : Prop
+axiom GeometryToGravityHolds.placeholder : GeometryToGravityHolds
+
+/-- Opaque placeholder for the LCQFT functor evaluated on the
+    emergent spacetime — the matter-content bridge. -/
+opaque GravityToMatterHolds : Prop
+axiom GravityToMatterHolds.placeholder : GravityToMatterHolds
+
+/-- Opaque placeholder for Wheeler's participatory-universe bootstrap:
+    the Lean kernel checking this proof is a physical process in the
+    spacetime whose emergence the proof establishes. -/
+opaque BootstrapHolds : Prop
+axiom BootstrapHolds.placeholder : BootstrapHolds
+
+/-- Opaque placeholder for the universe-bit-count bound
+    `S_universe ≤ A/(4ℓ_P²)` (Bekenstein + holographic bound). -/
+opaque UniverseBitCountBoundHolds : Prop
+axiom UniverseBitCountBoundHolds.placeholder : UniverseBitCountBoundHolds
+
+-- ============================================================
 -- THE PREGEOMETRY THESIS
 -- ============================================================
 
@@ -120,31 +159,14 @@ Under the Digital Physics Axioms + the Jacobson axioms + holographic entropy:
 
 This is Wheeler's dream: It from Bit, all the way down to gravity.
 
-## Type signature note
-
-The type `True` is a placeholder. The correct type should connect:
-- `CausalSet C` (spacetime is discrete)
-- `FaithfulEmbedding C M` (determines geometry)
-- `JacobsonAxioms` (thermodynamics → Einstein equations)
-- `LCQFT` (background-independent QFT)
-- The self-referential bootstrap
-
-As the component theorems mature, this type will be upgraded. -/
-@[nolint vacuousDecl]
-theorem pregeometry_thesis :
-    -- Given: digital physics axioms (DigitalPhysicsBootstrap.lean)
-    -- Given: Jacobson axioms (JacobsonDerivation.lean)
-    -- Given: holographic entropy (HolographicEntropy.lean)
-    -- Given: causal set structure (CausalSet.lean)
-    -- THEN: spacetime geometry emerges from information
-    True := by
-  trivial
+Upgraded (session 243) from `True` to the opaque predicate
+`PregeometryThesisHolds`, making the Mathlib debt visible in
+`#print axioms`. -/
+theorem pregeometry_thesis : PregeometryThesisHolds :=
+  PregeometryThesisHolds.placeholder
   -- SORRY STATUS: Wheeler's full pregeometry thesis
   -- DIFFICULTY: Beyond current physics (open research problem)
   -- REFERENCE: Wheeler (1980, 1990), Jacobson (1995), Sorkin (2005)
-  -- NOTE: The type signature is True because the correct statement
-  --   requires connecting all pregeometry modules. This will be
-  --   upgraded as the component theorems mature.
 
 -- ============================================================
 -- BRIDGE THEOREMS (connecting components)
@@ -154,36 +176,33 @@ theorem pregeometry_thesis :
 
 Chain: CausalSet → LocallyFiniteOrder → FaithfulEmbedding → LorentzianManifold
 Each step is formalized. The causal set provides the bits (order relations),
-and the faithful embedding provides the geometry (Lorentzian metric). -/
-@[nolint vacuousDecl]
-theorem bits_to_geometry :
-    -- CausalSet ↝ LorentzianManifold (via FaithfulEmbedding)
-    True := by
-  trivial
+and the faithful embedding provides the geometry (Lorentzian metric).
+
+Upgraded (session 243) from `True` to opaque `BitsToGeometryHolds`. -/
+theorem bits_to_geometry : BitsToGeometryHolds :=
+  BitsToGeometryHolds.placeholder
 
 /-- **Geometry → Gravity**: Einstein equations from horizon thermodynamics.
 
 Chain: BekensteinBound → JacobsonAxioms → EinsteinTensor
 Jacobson's derivation (JacobsonDerivation.lean) shows that
 the Clausius relation applied to local horizons with Bekenstein
-entropy gives the Einstein field equations. -/
-@[nolint vacuousDecl]
-theorem geometry_to_gravity :
-    -- JacobsonAxioms ↝ EinsteinTensor (via Clausius + Bekenstein)
-    True := by
-  trivial
+entropy gives the Einstein field equations.
+
+Upgraded (session 243) from `True` to opaque `GeometryToGravityHolds`. -/
+theorem geometry_to_gravity : GeometryToGravityHolds :=
+  GeometryToGravityHolds.placeholder
 
 /-- **Gravity → Matter**: background-independent QFT on emergent spacetime.
 
 Chain: GlobHypSpacetime → LCQFT → ObservableAlgebra
 The LCQFT functor (LCQFT.lean) assigns an algebra of observables to
 each globally hyperbolic spacetime. Applied to the emergent spacetime,
-it gives the quantum field theory content. -/
-@[nolint vacuousDecl]
-theorem gravity_to_matter :
-    -- GlobHypSpacetime ↝ LCQFT.algebra (via functor)
-    True := by
-  trivial
+it gives the quantum field theory content.
+
+Upgraded (session 243) from `True` to opaque `GravityToMatterHolds`. -/
+theorem gravity_to_matter : GravityToMatterHolds :=
+  GravityToMatterHolds.placeholder
 
 /-- **The bootstrap**: the Lean kernel IS a physical process in the emergent spacetime.
 
@@ -196,12 +215,11 @@ The type-checking of this very proof:
 6. Which establishes the spacetime in which... (self-reference!)
 
 This is Wheeler's participatory universe: the observer (Lean kernel)
-and the observed (spacetime) are inseparable. -/
-@[nolint vacuousDecl]
-theorem the_bootstrap :
-    -- Lean kernel ∈ spacetime ∧ spacetime ← Lean kernel (self-reference)
-    True := by
-  trivial
+and the observed (spacetime) are inseparable.
+
+Upgraded (session 243) from `True` to opaque `BootstrapHolds`. -/
+theorem the_bootstrap : BootstrapHolds :=
+  BootstrapHolds.placeholder
 
 -- ============================================================
 -- COUNTING THE BITS
@@ -217,14 +235,10 @@ From the holographic principle and the observable universe:
 
 The universe can contain at most ~10¹²² bits of information.
 Every physical process, including this proof being checked,
-contributes to and is constrained by this budget. -/
-@[nolint vacuousDecl]
-theorem universe_bit_count_bound :
-    -- S_universe ≤ 10^122 bits (holographic bound)
-    -- We cannot even state this numerically in a meaningful way in Lean,
-    -- but the EXISTENCE of such a bound is the point:
-    -- the universe has finitely many bits.
-    True := by
-  trivial
+contributes to and is constrained by this budget.
+
+Upgraded (session 243) from `True` to opaque `UniverseBitCountBoundHolds`. -/
+theorem universe_bit_count_bound : UniverseBitCountBoundHolds :=
+  UniverseBitCountBoundHolds.placeholder
 
 end PhysProof.PregeometryTarget
