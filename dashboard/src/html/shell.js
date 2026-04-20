@@ -369,6 +369,13 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="proof-kind-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:640px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('proof-kind-modal')">&times;</button>
+    <div class="modal-body" id="proof-kind-modal-body" style="white-space:normal"></div>
+  </div>
+</div>
+
 <div id="journal-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('journal-modal')">&times;</button>
@@ -905,6 +912,69 @@ function showStatTip(which) {
     var el = document.getElementById('darwinism-modal-calc');
     if (el) el.textContent = calc;
     openModal('darwinism-modal');
+  } else if (which === 'proof-kind') {
+    var pkData = intelData && intelData.proof_kind;
+    var pkBody = document.getElementById('proof-kind-modal-body');
+    if (!pkData) {
+      pkBody.innerHTML = "<div style=\"padding:14px\"><h2 style=\"color:var(--amber);margin:0 0 8px\">Proof-kind breakdown unavailable</h2>"
+        + "<div style=\"font-size:11px;color:var(--text2)\">Run <code>python3 scripts/classify-proof-kind.py</code> and push-dashboard.sh to populate.</div></div>";
+      openModal('proof-kind-modal');
+      return;
+    }
+    var pkCounts = pkData.counts || {};
+    var pkSilent = pkData.silent_findings || {};
+    var pkGen = pkCounts.genuine || 0;
+    var pkSpec = pkCounts.specified || 0;
+    var pkAxd = pkCounts.axiom_discharged || 0;
+    var pkVac = pkCounts.vacuous || 0;
+    var pkStuck = pkCounts.stuck || 0;
+    var pkHead = pkData.headline_done || (pkGen + pkSpec + pkAxd + pkVac);
+    var pkTotal = pkData.total_declarations || (pkHead + pkStuck);
+    var pkHtml = "<div style=\"padding:16px;max-height:76vh;overflow:auto\">";
+    pkHtml += "<h2 style=\"color:var(--green);margin:0 0 2px\">HONEST PROOF-KIND BREAKDOWN</h2>";
+    pkHtml += "<div style=\"font-size:10px;color:var(--text3);margin-bottom:12px\">Session 247+: separates the aggregate \"done\" count into the four buckets cheat detectors can tell apart.</div>";
+    pkHtml += "<div style=\"font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px\">"
+      + "The raw \"done\" count aggregates genuine proofs together with three kinds of non-proof that typecheck. This modal surfaces the difference. "
+      + "See <code>scripts/detect-conditional-form.py</code>, <code>detect-axiom-discharge.py</code>, <code>detect-exfalso-vacuous.py</code>, and <code>classify-proof-kind.py</code>.</div>";
+    pkHtml += "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px\">";
+    var pkCats = [
+      { key: "genuine", label: "Genuine", color: "var(--green)", desc: "Proof does real mathematical work." },
+      { key: "specified", label: "Specified", color: "var(--cyan)", desc: "Conditional-form: hypotheses include the conclusion, body is a tuple projection." },
+      { key: "axiom_discharged", label: "Axiom-discharged", color: "var(--purple)", desc: "Body is a single invocation of a project axiom." },
+      { key: "vacuous", label: "Vacuous", color: "var(--red)", desc: "exfalso on false hypothesis or True-conclusion." },
+      { key: "stuck", label: "Stuck", color: "var(--amber)", desc: "Open sorry blocked on external work." }
+    ];
+    pkCats.forEach(function(c) {
+      var cnt = pkCounts[c.key] || 0;
+      pkHtml += "<div style=\"border:1px solid var(--border);border-left:3px solid " + c.color + ";border-radius:4px;padding:10px 12px;background:var(--bg2)\">";
+      pkHtml += "<div style=\"font-size:20px;font-weight:700;color:" + c.color + "\">" + cnt + "</div>";
+      pkHtml += "<div style=\"font-size:11px;font-weight:600;color:var(--text);margin-top:2px\">" + esc(c.label) + "</div>";
+      pkHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4\">" + esc(c.desc) + "</div>";
+      pkHtml += "</div>";
+    });
+    pkHtml += "</div>";
+    pkHtml += "<div style=\"font-size:11px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--green);border-radius:3px\">"
+      + "<span style=\"color:var(--text3)\">Headline \"done\":</span> <strong style=\"color:var(--text)\">" + pkHead + "</strong>"
+      + " <span style=\"color:var(--text3)\">&rarr; Honest \"proved\" (genuine only):</span> <strong style=\"color:var(--green)\">" + pkGen + "</strong>"
+      + "</div>";
+    var silentTotal = (pkSilent.specified || 0) + (pkSilent.axiom_discharged || 0) + (pkSilent.vacuous || 0);
+    if (silentTotal > 0) {
+      pkHtml += "<h3 style=\"color:var(--amber);margin:14px 0 6px\">Silent findings (not in sorry-db but detectable in source)</h3>";
+      pkHtml += "<div style=\"font-size:11px;color:var(--text2);margin-bottom:8px\">These theorems are declared in Lean without a sorry-db entry; they would still be flagged if the detection tooling encountered them.</div>";
+      pkHtml += "<table style=\"width:100%;font-size:11px;border-collapse:collapse\">";
+      pkHtml += "<tr><th style=\"text-align:left;color:var(--text3);padding:4px 8px;border-bottom:1px solid var(--border)\">Category</th><th style=\"text-align:right;color:var(--text3);padding:4px 8px;border-bottom:1px solid var(--border)\">Count</th></tr>";
+      ["specified", "axiom_discharged", "vacuous"].forEach(function(k) {
+        var v = pkSilent[k] || 0;
+        pkHtml += "<tr><td style=\"padding:4px 8px;border-bottom:1px solid var(--border3)\">" + esc(k) + "</td><td style=\"text-align:right;padding:4px 8px;border-bottom:1px solid var(--border3);color:" + (v > 0 ? "var(--amber)" : "var(--text3)") + ";font-weight:" + (v > 0 ? "700" : "400") + "\">" + v + "</td></tr>";
+      });
+      pkHtml += "</table>";
+    }
+    pkHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)\">"
+      + "Total declarations tracked: <strong>" + pkTotal + "</strong>. "
+      + "Source: <code>.proof-kind-summary.json</code> &mdash; refreshed every session by <code>classify-proof-kind.py</code>.</div>";
+    pkHtml += "</div>";
+    pkBody.innerHTML = pkHtml;
+    openModal('proof-kind-modal');
   }
 }
 
@@ -2310,12 +2380,12 @@ function renderStats() {
   var sep = '<span class="pp-stat-sep">|</span>';
   var html = '<div class="pp-stats">';
 
-  // 1. Progress bar + sorrys proved / open
-  html += '<div class="pp-stat" style="gap:3px">'
+  // 1. Progress bar + sorrys proved / open (clickable for honest proof-kind breakdown)
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;proof-kind&quot;)" title="Click for honest genuine/specified/axiom-discharged/vacuous breakdown" style="gap:3px;cursor:pointer">'
     + '<div class="pp-stat-value" style="color:var(--green)">' + provenCount + '</div>'
     + '<div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div>'
     + '<div class="pp-stat-value" style="color:var(--red)">' + totalAllSorry + '</div>'
-    + '<div class="pp-stat-label">proved</div>'
+    + '<div class="pp-stat-label">proved <span style="font-size:8px;opacity:0.7">(breakdown)</span></div>'
     + '<div class="pp-progress">'
     + '<div class="pp-progress-bar"><div class="pp-progress-fill" style="width:' + pct + '%;background:var(--green)"></div></div>'
     + '<div class="pp-progress-pct">' + pct + '%</div>'

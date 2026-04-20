@@ -518,6 +518,46 @@ if os.path.isfile('.conditional-form-report.json'):
     intelligence['conditional_stats'] = cf.get('stats', {})
     intelligence['done_adjustment'] = cf.get('done_count_adjustment', 0)
 
+# Proof-kind summary — honest breakdown of done count (session 247)
+if os.path.isfile('.proof-kind-summary.json'):
+    with open('.proof-kind-summary.json') as f:
+        pkind = json.load(f)
+    intelligence['proof_kind'] = {
+        'counts': pkind.get('counts', {}),
+        'silent_findings': pkind.get('silent_findings', {}),
+        'honest_genuine_count': pkind.get('honest_genuine_count'),
+        'headline_done': pkind.get('headline_done'),
+        'total_declarations': pkind.get('total_declarations'),
+        'methodology': pkind.get('methodology', {}),
+    }
+
+# Axiom-discharge report — theorems whose body is an axiom invocation (session 247)
+if os.path.isfile('.axiom-discharge-report.json'):
+    with open('.axiom-discharge-report.json') as f:
+        ad = json.load(f)
+    intelligence['axiom_discharged'] = {r['theorem']: r for r in ad.get('findings', [])}
+    intelligence['axiom_discharge_stats'] = {
+        'total_findings': ad.get('total_findings', 0),
+        'total_axioms': ad.get('total_axioms', 0),
+    }
+
+# Exfalso-vacuous report — False→anything proofs (session 247)
+if os.path.isfile('.exfalso-vacuous-report.json'):
+    with open('.exfalso-vacuous-report.json') as f:
+        ef = json.load(f)
+    intelligence['exfalso_vacuous'] = {r['name']: r for r in ef.get('findings', [])}
+    intelligence['exfalso_stats'] = {
+        'total': ef.get('total_findings', 0),
+        'high_severity': ef.get('high_severity', 0),
+    }
+
+# Unused-hypothesis report — cosmetic binder detection (session 247)
+if os.path.isfile('.unused-hypothesis-report.json'):
+    with open('.unused-hypothesis-report.json') as f:
+        uh = json.load(f)
+    intelligence['unused_hypothesis'] = {r['name']: r for r in uh.get('findings', [])}
+    intelligence['unused_hypothesis_stats'] = uh.get('stats', {})
+
 # Retrospective — prediction accuracy + session scores
 if os.path.isfile('.retrospective.json'):
     with open('.retrospective.json') as f:
