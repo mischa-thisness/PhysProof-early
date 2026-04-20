@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e18"/>
+      <stop offset="100%" stop-color="#141924"/>
+    </linearGradient>
+    <radialGradient id="traceGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#6cf8d4" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#6cf8d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boundLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb347" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#ffb347" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffb347" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <!-- grid faint -->
+  <g stroke="#1f2637" stroke-width="0.5" opacity="0.6">
+    <line x1="0" y1="60" x2="900" y2="60"/>
+    <line x1="0" y1="120" x2="900" y2="120"/>
+    <line x1="0" y1="180" x2="900" y2="180"/>
+    <line x1="0" y1="240" x2="900" y2="240"/>
+  </g>
+
+  <!-- Title -->
+  <text x="20" y="28" fill="#e6edf3" font-size="14" font-weight="bold" letter-spacing="1">
+    session 238 — statement-level honesty
+  </text>
+  <text x="20" y="46" fill="#8b95a7" font-size="11">
+    20 open (→20) · 667 done · 0 closed · 1 hypothesis added · 1 restatement reverted
+  </text>
+
+  <!-- Three tracks -->
+  <!-- Track 1: P0 tendsto_product_tfc (triage, blocked) -->
+  <g transform="translate(20, 80)">
+    <text fill="#ff6b6b" font-size="11" font-weight="bold">▢ P0 · tendsto_product_tfc</text>
+    <text x="0" y="14" fill="#8b95a7" font-size="10">98% sketch was misleading — gap is deep PVM continuity</text>
+    <text x="0" y="28" fill="#6b7485" font-size="9">counterexample (s192): ‖stepApprox(h,1)L − stepApprox(h,2)L‖ = √2</text>
+    <!-- red fracture lines showing 'false' boundary -->
+    <g stroke="#ff6b6b" stroke-width="1.2" opacity="0.7">
+      <path d="M 0 40 L 80 42 L 120 36 L 200 44 L 260 38" fill="none"/>
+      <line x1="80" y1="42" x2="85" y2="52" />
+      <line x1="200" y1="44" x2="205" y2="54" />
+    </g>
+    <text x="0" y="68" fill="#8b95a7" font-size="9">pivoted · three recovery routes all deep</text>
+  </g>
+
+  <!-- Track 2: P2 #7 transferMatrix contraction (resolved) -->
+  <g transform="translate(320, 80)">
+    <text fill="#6cf8d4" font-size="11" font-weight="bold">✓ P2.7 · transferMatrix_contraction</text>
+    <text x="0" y="14" fill="#8b95a7" font-size="10">htrace_bound: ∀ g, trace g ≤ n · threaded through 5 sites</text>
+    <!-- call-site chain diagram -->
+    <g>
+      <!-- base -->
+      <circle cx="10" cy="40" r="4" fill="#6cf8d4"/>
+      <text x="22" y="43" fill="#d9e2ef" font-size="9">contraction</text>
+      <line x1="80" y1="40" x2="110" y2="40" stroke="#6cf8d4" stroke-width="1" opacity="0.6"/>
+      <circle cx="115" cy="40" r="3.5" fill="#6cf8d4" opacity="0.85"/>
+      <text x="125" y="43" fill="#d9e2ef" font-size="9">ev_le_one</text>
+      <line x1="180" y1="40" x2="200" y2="40" stroke="#6cf8d4" stroke-width="1" opacity="0.55"/>
+      <circle cx="205" cy="40" r="3.5" fill="#6cf8d4" opacity="0.75"/>
+      <text x="215" y="43" fill="#d9e2ef" font-size="9">bddAbove</text>
+      <line x1="260" y1="40" x2="280" y2="40" stroke="#6cf8d4" stroke-width="1" opacity="0.5"/>
+      <circle cx="285" cy="40" r="3.5" fill="#6cf8d4" opacity="0.65"/>
+      <text x="295" y="43" fill="#d9e2ef" font-size="9">secondEv_pos</text>
+      <line x1="355" y1="40" x2="375" y2="40" stroke="#6cf8d4" stroke-width="1" opacity="0.45"/>
+      <circle cx="380" cy="40" r="3.5" fill="#6cf8d4" opacity="0.55"/>
+      <text x="390" y="43" fill="#d9e2ef" font-size="9">massGap_pos</text>
+    </g>
+    <!-- adversarial trace counterexample icon -->
+    <text x="0" y="62" fill="#6b7485" font-size="9">blocks adversarial trace ≡ −1000 kernel ≫ 1</text>
+    <text x="0" y="75" fill="#6cf8d4" font-size="9">build: 8306 jobs ✓</text>
+  </g>
+
+  <!-- Track 3: P2 #5 computableEigenvalues_agree (attempted, reverted) -->
+  <g transform="translate(620, 80)">
+    <text fill="#ffb347" font-size="11" font-weight="bold">⟲ P2.5 · computableEigenvalues_agree</text>
+    <text x="0" y="14" fill="#8b95a7" font-size="10">restatement reverted — Fin n ≠ Fin (card (Fin n)) defEq</text>
+    <!-- three attempted approaches as bracketed fragments -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#d9e2ef">
+      <text x="0" y="32">① eigenvalues₀ ∘ Fin.revPerm</text>
+      <text x="0" y="45">② ⇑Fin.revPerm coerce</text>
+      <text x="0" y="58">③ equivOfCardEq.symm bridge</text>
+    </g>
+    <!-- each ending in a ✗ -->
+    <g fill="#ff6b6b" font-size="10">
+      <text x="220" y="32">✗</text>
+      <text x="220" y="45">✗</text>
+      <text x="220" y="58">✗</text>
+    </g>
+    <text x="0" y="75" fill="#6b7485" font-size="9">needs dedicated sortedEigenvalues helper</text>
+  </g>
+
+  <!-- central divider / timeline -->
+  <line x1="0" y1="170" x2="900" y2="170" stroke="url(#boundLine)" stroke-width="0.6"/>
+
+  <!-- trace bound visualization: horizontal line at y=n, trace values below -->
+  <g transform="translate(20, 185)">
+    <text fill="#d9e2ef" font-size="10" font-weight="bold">physical content of htrace_bound</text>
+    <text x="0" y="14" fill="#8b95a7" font-size="9">Wilson action S = β · Σ(1 − (1/n)·trace(hol))  requires  trace ≤ n  ⇒  S ≥ 0  ⇒  exp(−βS) ≤ 1</text>
+    <!-- bound line -->
+    <line x1="0" y1="52" x2="860" y2="52" stroke="url(#boundLine)" stroke-width="1.5"/>
+    <text x="865" y="56" fill="#ffb347" font-size="9">n</text>
+    <!-- allowed trace samples (below line) -->
+    <g fill="#6cf8d4">
+      <circle cx="40"  cy="70" r="2.5"/>
+      <circle cx="110" cy="64" r="2.5"/>
+      <circle cx="180" cy="60" r="2.5"/>
+      <circle cx="260" cy="72" r="2.5"/>
+      <circle cx="340" cy="66" r="2.5"/>
+      <circle cx="410" cy="62" r="2.5"/>
+      <circle cx="490" cy="70" r="2.5"/>
+      <circle cx="560" cy="58" r="2.5"/>
+      <circle cx="630" cy="68" r="2.5"/>
+      <circle cx="700" cy="64" r="2.5"/>
+    </g>
+    <!-- rejected adversarial sample above -->
+    <g>
+      <circle cx="780" cy="30" r="3.5" fill="#ff6b6b"/>
+      <text x="788" y="26" fill="#ff6b6b" font-size="8">−1000</text>
+      <text x="788" y="36" fill="#ff6b6b" font-size="8">rejected</text>
+    </g>
+    <!-- dashed line from adversarial point to bound -->
+    <line x1="780" y1="33" x2="780" y2="52" stroke="#ff6b6b" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.6"/>
+  </g>
+
+  <!-- buddy creature (tardigrade) bottom-right -->
+  <g transform="translate(740, 210)">
+    <!-- tardigrade body -->
+    <ellipse cx="40" cy="30" rx="35" ry="22" fill="#b8905d" opacity="0.9"/>
+    <ellipse cx="40" cy="30" rx="28" ry="16" fill="#cfa674" opacity="0.75"/>
+    <!-- segments -->
+    <g stroke="#8a6842" stroke-width="0.8" opacity="0.6" fill="none">
+      <path d="M 20 22 Q 40 18 60 22"/>
+      <path d="M 16 32 Q 40 30 64 32"/>
+      <path d="M 20 42 Q 40 44 60 42"/>
+    </g>
+    <!-- eight stubby legs -->
+    <g fill="#8a6842">
+      <ellipse cx="12" cy="46" rx="4" ry="3"/>
+      <ellipse cx="22" cy="52" rx="4" ry="3"/>
+      <ellipse cx="32" cy="54" rx="4" ry="3"/>
+      <ellipse cx="42" cy="54" rx="4" ry="3"/>
+      <ellipse cx="52" cy="52" rx="4" ry="3"/>
+      <ellipse cx="62" cy="46" rx="4" ry="3"/>
+      <ellipse cx="14" cy="18" rx="3" ry="2"/>
+      <ellipse cx="68" cy="18" rx="3" ry="2"/>
+    </g>
+    <!-- mouth / face -->
+    <circle cx="72" cy="30" r="4" fill="#8a6842"/>
+    <circle cx="73" cy="29" r="1.2" fill="#1a1a1a"/>
+    <!-- eye spots -->
+    <circle cx="32" cy="25" r="1.2" fill="#1a1a1a"/>
+    <circle cx="48" cy="25" r="1.2" fill="#1a1a1a"/>
+  </g>
+  <!-- tardigrade quote -->
+  <g transform="translate(540, 220)">
+    <text fill="#cfa674" font-size="10" font-style="italic">
+      "a theorem that can be satisfied by a counterexample
+    </text>
+    <text x="0" y="13" fill="#cfa674" font-size="10" font-style="italic">
+      isn't a theorem yet — just a shape."
+    </text>
+    <text x="0" y="32" fill="#6b7485" font-size="8">— tardigrade, on honest signatures</text>
+  </g>
+
+  <!-- tiny legend -->
+  <g transform="translate(20, 280)">
+    <text fill="#6b7485" font-size="9">
+      P0 blocked · P2.7 resolved (statement honest) · P2.5 deferred (needs helper) · Mathlib debt unchanged
+    </text>
+  </g>
+</svg>

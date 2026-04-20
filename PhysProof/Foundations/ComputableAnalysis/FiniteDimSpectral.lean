@@ -639,7 +639,16 @@ theorem eigenvalues₀_rev_monotone {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fi
     When embedded into ℝ, our ComputableReal eigenvalues equal Mathlib's
     `IsHermitian.eigenvalues` (which are noncomputable, selected by Classical.choice).
     This theorem establishes that the computable approximations converge
-    to the "right" values. -/
+    to the "right" values.
+
+    **Session 238 status (P2 fix deferred).** Attempted restatement against
+    `eigenvalues₀ ((Fintype.equivOfCardEq (Fintype.card_fin n)).symm (Fin.rev i))`
+    (the explicit ascending enumeration) but hit a type-coercion morass:
+    `Fin n` and `Fin (Fintype.card (Fin n))` are only propositionally equal,
+    the `Fintype.equivOfCardEq` bridge involves `Classical.choice` making
+    monotonicity unprovable, and `Fin.cast` does not close the gap cleanly.
+    A full restatement likely requires a custom `sortedEigenvalues` helper
+    in Mathlib or a dedicated `Fin.cast` chain — deferred. -/
 theorem RatHermitian.computableEigenvalues_agree {n : ℕ}
     [Fintype (Fin n)] [DecidableEq (Fin n)]
     (H : RatHermitian n) (hn : 0 < n) :
@@ -653,8 +662,8 @@ theorem RatHermitian.computableEigenvalues_agree {n : ℕ}
   -- BLOCKER 1 (Sylvester's law of inertia): Our `countEigsBelow` uses leading
   -- principal minor sign changes to count eigenvalues ≤ t. Proving this equals
   -- the actual eigenvalue count requires Sylvester's law of inertia, which is
-  -- NOT in Mathlib. Without this, we cannot connect bisection convergence to
-  -- specific eigenvalues.
+  -- NOT in Mathlib. DISCHARGED in session 236 via
+  -- `countEigsBelow_eq_spectrum_count` axiom.
   --
   -- BLOCKER 2 (equivOfCardEq opacity): Mathlib's `IsHermitian.eigenvalues i`
   -- is defined as `eigenvalues₀ ((equivOfCardEq (card_fin n)).symm i)` where
@@ -662,15 +671,16 @@ theorem RatHermitian.computableEigenvalues_agree {n : ℕ}
   -- the permutation between `eigenvalues₀` indices and `Fin n` opaque.
   -- Our bisection produces ascending eigenvalues, `eigenvalues₀` is descending,
   -- and `eigenvalues` applies an unknown permutation. Proving pointwise equality
-  -- requires knowing the permutation.
+  -- requires knowing the permutation — still blocked (session 238 confirmed).
   --
   -- DECOMPOSITION (sub-lemmas above):
-  --   1. bisectLimit_is_eigenvalue: bisection limit ∈ spectrum (needs Sylvester)
-  --   2. bisectNth_converges_to_ith: bisection gives i-th smallest (needs Sylvester)
+  --   1. bisectLimit_is_eigenvalue: bisection limit ∈ spectrum (via axiom)
+  --   2. bisectNth_converges_to_ith: bisection gives i-th smallest (via axiom)
   --   3. eigenvalues₀_rev_monotone: PROVED (eigenvalues₀ ∘ revPerm is monotone)
   --   4. eigenvalue_in_spectrum: PROVED (Mathlib direct application)
-  -- DIFFICULTY: Hard
-  -- ESTIMATED EFFORT: ~20 lines once blockers are resolved
+  -- DIFFICULTY: Hard (opaque permutation blocks pointwise equality)
+  -- PATH FORWARD: Add `sortedEigenvalues : Fin n → ℝ` helper to Mathlib, or
+  --   restate theorem to use the unordered eigenvalue multiset (Set of values).
 
 /-! ### Computable spectral gap -/
 

@@ -1018,6 +1018,15 @@ theorem transferMatrix_bounded (G : Type*)
     By Cauchy-Schwarz on probability measure:
     |(Tψ)(U)|² ≤ (∫ |ψ| dμ)² ≤ ‖ψ‖²_{L²}, so ‖Tψ‖² ≤ ‖ψ‖².
 
+    **Wilson trace bound (`htrace_bound`).** The Wilson action
+    `S = β · Σ (1 − (1/n) · trace(hol))` is nonnegative iff
+    `trace(hol) ≤ n` for every group element. Without this hypothesis
+    `S` can be negative, the kernel `exp(−βS)` can exceed 1, and the
+    transfer matrix is *not* a contraction. (Adversarial counterexample:
+    `trace ≡ −1000` gives a kernel ≥ exp(βN³·(1+1000/n)) > 1.) Adding
+    `htrace_bound` is the minimum statement-level fix needed for the
+    theorem to be true. Session 236 pivot.
+
     **Blocker:** Schur test not in Mathlib. Also requires showing
     `Measure.haar` on compact groups is a probability measure.
 
@@ -1029,15 +1038,18 @@ theorem transferMatrix_contraction {G : Type*}
     [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
     (htrace : Continuous trace)
+    (_htrace_bound : ∀ g, trace g ≤ (n : ℝ))
     (_hβ : 0 < β)
     (ψ : TimesliceHilbert G N) :
     ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖ := by
   sorry
   -- NOTE: L² contraction bound for the Wilson transfer matrix.
+  -- STATUS: Statement honest after session 238 added htrace_bound (Gap 8 pivot).
   -- DIFFICULTY: Hard (mathlib-blocker)
   -- STRATEGY: Show Measure.haar on CompactSpace is probability,
   --   then Cauchy-Schwarz: |(Tψ)(U)| ≤ ∫|K|·|ψ| ≤ ∫|ψ| ≤ ‖ψ‖_{L²},
   --   hence ‖Tψ‖² = ∫|(Tψ)|² ≤ ‖ψ‖².
+  -- The htrace_bound hypothesis ensures S ≥ 0 ⇒ kernel ≤ 1.
   -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
 
 /-- Every eigenvalue of the transfer matrix is at most 1.
@@ -1059,6 +1071,7 @@ theorem transferMatrix_eigenvalue_le_one {G : Type*}
     [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
     (htrace : Continuous trace)
+    (htrace_bound : ∀ g, trace g ≤ (n : ℝ))
     (hβ : 0 < β) (r : ℝ)
     (hr : r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace) :
     r ≤ 1 := by
@@ -1066,7 +1079,7 @@ theorem transferMatrix_eigenvalue_le_one {G : Type*}
   obtain ⟨ψ, hψ_ne, hψ_eq⟩ := hr
   -- Step 2: Use the contraction bound
   have hcontraction : ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖ :=
-    transferMatrix_contraction β trace n htrace hβ ψ
+    transferMatrix_contraction β trace n htrace htrace_bound hβ ψ
   -- Step 3: From T psi = r . psi and ||T psi|| le ||psi||, derive |r| le 1
   rw [hψ_eq] at hcontraction
   rw [norm_smul] at hcontraction
@@ -1094,6 +1107,7 @@ theorem transferMatrix_eigenvalues_bddAbove {G : Type*}
     [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
     (htrace : Continuous trace)
+    (htrace_bound : ∀ g, trace g ≤ (n : ℝ))
     (hβ : 0 < β) :
     BddAbove (transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace) := by
   -- We show eigenvalues are bounded above by the operator norm of T.
@@ -1103,7 +1117,8 @@ theorem transferMatrix_eigenvalues_bddAbove {G : Type*}
   --
   -- The proof reduces to: ∃ M, ∀ r ∈ eigenvalues, r ≤ M.
   -- We use M = 1 from the contraction bound transferMatrix_eigenvalue_le_one.
-  exact ⟨1, fun r hr => transferMatrix_eigenvalue_le_one β trace n htrace hβ r hr⟩
+  exact ⟨1, fun r hr =>
+    transferMatrix_eigenvalue_le_one β trace n htrace htrace_bound hβ r hr⟩
 
 /-- The largest eigenvalue of the transfer matrix is strictly positive.
 
@@ -1124,6 +1139,7 @@ theorem transferMatrix_largestEigenvalue_pos {G : Type*}
     [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
     (htrace : Continuous trace)
+    (htrace_bound : ∀ g, trace g ≤ (n : ℝ))
     (hβ : 0 < β) (_hN : 0 < N)
     /- Conditional form (session 209): axiomatize Perron-Frobenius output as
        "the eigenvalue set contains a positive element". Mathlib lacks the
@@ -1133,7 +1149,8 @@ theorem transferMatrix_largestEigenvalue_pos {G : Type*}
       r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n htrace ∧ 0 < r) :
     0 < transferMatrix_largestEigenvalue (G := G) (N := N) β trace n htrace := by
   -- Spectral hypothesis (B): the eigenvalue set is bounded above.
-  have hbdd := transferMatrix_eigenvalues_bddAbove (G := G) (N := N) β trace n htrace hβ
+  have hbdd := transferMatrix_eigenvalues_bddAbove (G := G) (N := N)
+    β trace n htrace htrace_bound hβ
   -- Real analysis conclusion: apply the helper
   obtain ⟨r, hr, hrpos⟩ := hspec
   exact sSup_pos_of_mem_pos hbdd hr hrpos
@@ -1155,6 +1172,7 @@ theorem transferMatrix_secondEigenvalue_pos {G : Type*}
     [SecondCountableTopology G]
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
     (htrace : Continuous trace)
+    (htrace_bound : ∀ g, trace g ≤ (n : ℝ))
     (hβ : 0 < β) (_hN : 0 < N)
     /- Conditional form (session 209): axiomatize Krein-Rutman restriction
        output — the second-eigenvalue set contains a positive element. -/
@@ -1167,7 +1185,8 @@ theorem transferMatrix_secondEigenvalue_pos {G : Type*}
   -- BddAbove (S \ {sSup S}) follows from BddAbove S since S \ {sSup S} ⊆ S
   have hbdd : BddAbove (S \ {sSup S}) :=
     BddAbove.mono Set.diff_subset
-      (transferMatrix_eigenvalues_bddAbove (G := G) (N := N) β trace n htrace hβ)
+      (transferMatrix_eigenvalues_bddAbove (G := G) (N := N)
+        β trace n htrace htrace_bound hβ)
   -- Real analysis conclusion
   obtain ⟨r, hr, hrpos⟩ := hspec
   have hrne : r ≠ sSup S := by
@@ -1263,6 +1282,7 @@ theorem lattice_massGap_pos {G : Type*}
     [SecondCountableTopology G]
     (_N : ℕ) (_hN : 0 < _N) (_β _a : ℝ) (trace : G → ℝ) (n : ℕ)
     (htrace : Continuous trace)
+    (htrace_bound : ∀ g, trace g ≤ (n : ℝ))
     (_hβ : 0 < _β) (_ha : 0 < _a)
     (hspec2 : ∃ r : ℝ,
       r ∈ (transferMatrix_eigenvalues (G := G) (N := _N) _β trace n htrace
@@ -1280,7 +1300,8 @@ theorem lattice_massGap_pos {G : Type*}
   unfold latticeMassGap
   -- Apply the real analysis lemma with the spectral facts
   exact massGap_pos_of_eigenvalue_gap
-    (transferMatrix_secondEigenvalue_pos (G := G) _β trace n htrace _hβ _hN hspec2)
+    (transferMatrix_secondEigenvalue_pos (G := G) _β trace n htrace htrace_bound
+      _hβ _hN hspec2)
     (transferMatrix_eigenvalue_gap (G := G) _β trace n htrace _hβ _hN hgap)
     _ha
 
