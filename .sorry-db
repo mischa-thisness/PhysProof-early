@@ -5,9 +5,9 @@
     "total_sorry_tokens": 2,
     "done": 684,
     "vacuous": 3,
-    "ready": 2,
+    "ready": 0,
     "blocked": 0,
-    "stuck": 0,
+    "stuck": 2,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -22295,7 +22295,7 @@
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instCompleteSpace",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "The n-particle bosonic space is complete (a Hilbert space).  Completeness follows because S^n(h) with the induced inner product is a closed subspace of the completed n-fold tensor product of h.",
@@ -22308,9 +22308,13 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
+      "last_attempt": "2026-04-20T09:30:51.063751",
+      "last_attempt_notes": "FALSE as stated for infinite-dim h. Algebraic Sym[\u2102]^n h not complete. Fix requires UniformSpace.Completion refactor (~500 lines). Session 239 reverted axiomatization; Session 240 confirmed and documented.",
+      "tags": [
+        "mathlib-blocker",
+        "completeness",
+        "infinite-dim-algebraic-tensor"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -22433,7 +22437,7 @@
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "The n-particle fermionic space is complete.",
@@ -22446,9 +22450,13 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
+      "last_attempt": "2026-04-20T09:30:52.311411",
+      "last_attempt_notes": "Same as Boson: algebraic \u039b^n not complete for infinite-dim h. UniformSpace.Completion refactor required.",
+      "tags": [
+        "mathlib-blocker",
+        "completeness",
+        "infinite-dim-algebraic-tensor"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
