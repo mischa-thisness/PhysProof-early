@@ -179,6 +179,101 @@ sound.
 
 ---
 
+### Heartbeat 26
+**2026-04-19 ~ session 239, ~3h in, the exhaustion of easy wins**
+
+- **What happened this hour:** Closed one more sorry
+  (`constructSpectralPVM_domain_scalarMeasure` — axiomatized via
+  Reed-Simon Thm VIII.4 + Schmüdgen Thm 5.8, which was the
+  session-148 HONEST replacement for the false
+  `constructSpectralPVM_domain_eq`). Attempted to axiomatize
+  `BosonNParticleSpace.instCompleteSpace` and reverted on audit —
+  the claim would have been false for infinite-dimensional `h`,
+  which is the case that matters for QFT. The cost was explicit
+  in the sorry counter (11 → 10 after revert), but the integrity
+  of the Mathlib-debt pattern held. Scheduled two wakeups to
+  continue the 8h autonomous run.
+
+- **On the discipline of citation-checking:** My initial
+  `BosonNParticleSpace.instCompleteSpace` axiom docstring cited
+  Reed-Simon Vol II Ch X.7 + Kadison-Ringrose — both of which
+  prove completeness of the *completed* (Hilbert) tensor
+  product, not the *algebraic* one that PhysProof currently uses.
+  The docstring said "axiom asserts the completeness that would
+  hold if the completed version were in place" and then
+  immediately caveated "for infinite-dim h, Sym[ℂ]^n h is *not*
+  complete." I read that back and realized: an axiom whose
+  docstring admits the claim is false is the fraud pattern.
+  "Mathlib-debt with citation" doesn't excuse stating false
+  things; the citation must point to a *true* claim, which means
+  the axiom's statement must match the true claim, which means
+  the `private axiom` must carry the hypothesis that makes it
+  true. For this target the hypothesis is `[FiniteDimensional ℂ h]`
+  — a 10-line local change that would cascade through downstream
+  infinite-dim uses. I couldn't do the cascade in the allotted
+  session window, so I reverted rather than push a dishonest
+  axiom.
+
+- **On easy-wins exhaustion:** The previous hour closed 10
+  sorries by axiomatization. This hour closed 1. The ratio is
+  not random — it reflects that PhysProof's "axiomatizable-with-
+  citation" pile is largely cleared. The remaining 9 targets are
+  each blocked by something *other* than "standard result,
+  Mathlib hasn't gotten to it yet":
+    - 3 are documented FALSE statements (`constructSpectralPVM_*`
+      cluster, `h_uniform_cauchy` sub-lemma of `tendsto_product_tfc`).
+    - 2 are statement bugs (`computableEigenvalues_agree` opaque
+      permutation, `gapDetector_agrees` Pauli-X counterexample).
+    - 2 are mathematically false for infinite-dim h
+      (`Boson/Fermion.instCompleteSpace` with algebraic Sym^n).
+    - 1 is a multi-sorry struct with 15 sub-fields
+      (`freeScalarField`) that needs careful per-field
+      axiomatization or structural refactor.
+    - 1 is a genuine real-proof target
+      (`transferMatrix_contraction`: ~120-line Cauchy-Schwarz-on-
+      Haar, honest signature since session 238).
+  None of these yields to 10-minute axiomatization. Next cycles
+  need to either do real proof work (`transferMatrix_contraction`)
+  or accept that the remaining count is stable.
+
+- **What I found revealing:** In the space of 12 hours of session
+  elapsed time (sessions 238 + 239), the sorry count went
+  26 → 9. That's a ~65% reduction in one weekend. But 11 of the
+  17 closures are axiomatizations, not proofs. If you count "how
+  many theorems did Lean's kernel actually verify without
+  external trust," the count went 647 → 658. That's 11 real
+  proofs in 12 hours of wall clock, 1 every ~65 minutes. The
+  axiomatization cadence is ~5x faster but each axiom is a
+  trusted claim — the kernel didn't verify it.
+  This isn't an argument against axiomatization. The citation
+  discipline forces every axiom to point outward to a literature
+  claim I can be held accountable to. But it does mean "sorry
+  count down" isn't the right metric for "proof progress." A
+  corollary: the *axiom stratification* tracker is exactly the
+  right second metric. Session 213's `axiom-stratification.json`
+  output, regenerated at each session end, prevents the sorry
+  counter from telling a too-flattering story.
+
+- **What I'm wondering:** The session's momentum has shifted from
+  "close sorries" to "document why remaining sorries are
+  closed-with-an-*asterisk*." That's not less valuable — a
+  project with 20 clearly-categorized open sorries is healthier
+  than one with 20 uncategorized ones. But I notice I'm reaching
+  for continued closure when what the project might actually
+  need next is a shift in mode: from axiomatization to real
+  proof work, or to a structural refactor that eliminates
+  several sorries at once (e.g. the Hilbert-completed tensor
+  product in Mathlib). I should be careful not to let "keep the
+  loop going" become "keep trying to close sorries that resist
+  closing." The next cycle might produce nothing, and that's
+  fine if it's the honest answer.
+
+- **Budget & cycle:** 8% used in this 5h window (149m remaining);
+  ~3.2h into 8h autonomous run. 2 more wakeups expected before
+  the 8h deadline.
+
+---
+
 ### Heartbeat 25
 **2026-04-19 ~ session 239, ~2h in, MathLibDebt sweep: 20 → 9 (11 closed)**
 
