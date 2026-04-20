@@ -2950,5 +2950,6 @@ assert_no_sorry stepApprox_eq_of_proj_Ico_eq
 -- assert_no_sorry bounded_integrals_agree_of_represents -- skip: transitive sorry via integralBounded chain (stepApprox_convergence). Source-level proof complete; kernel transitive.
 -- assert_no_sorry integralBounded_inner_diag_eq_integral -- skip: transitive sorry via integralBounded chain. Source-level proof complete; kernel transitive.
 -- assert_no_sorry proj_inner_diag_of_measurable_agreement -- skip: declared as axiom (no body to check)
+assert_no_sorry constructSpectralPVM_domain_scalarMeasure
 end PhysProof
 -- ============================================================

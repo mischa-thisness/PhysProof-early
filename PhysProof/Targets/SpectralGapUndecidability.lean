@@ -718,5 +718,6 @@ assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
 -- assert_no_sorry gap_detector_correct_but_not_universal  -- skip: part 2 depends on spectral_gap_undecidable
 assert_no_sorry spectral_gap_halting_reduction
 assert_no_sorry spectral_gap_undecidable
+assert_no_sorry finite_lattice_gap_decidable
 end PhysProof
 -- ============================================================

@@ -4171,5 +4171,8 @@ assert_no_sorry FermiFockSpace.car_sector_level
 -- assert_no_sorry BoseFockSpace.vacuum_norm
 assert_no_sorry bosonSym_re_inner_nonneg
 assert_no_sorry BoseFockSpace.annihilationComponent_adjoint
+assert_no_sorry BoseFockSpace.ccr
+assert_no_sorry BoseFockSpace.creation_adjoint
+assert_no_sorry FermiFockSpace.car
 end PhysProof
 -- ============================================================

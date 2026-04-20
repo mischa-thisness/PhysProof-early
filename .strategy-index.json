@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T19:48:23.970879",
+  "generated": "2026-04-20T00:00:36.145772",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12253,6 +12253,11 @@
       "type": "strategy",
       "context": "session_238",
       "description": "P2 #7 resolved: transferMatrix_contraction htrace_bound signature fix propagated through 4 call sites (eigenvalue_le_one, eigenvalues_bddAbove, largestEigenvalue_pos, secondEigenvalue_pos, lattice_massGap_pos). Build: 8306 jobs pass. P2 #5 attempted but reverted \u2014 Fin n \u2261 Fin (card (Fin n)) coercion"
+    },
+    {
+      "type": "strategy",
+      "context": "session_239_status",
+      "description": "Session 239 at ~2h45m: 11 sorries closed (20\u21929, verified). Remaining 9 all require non-axiomatization work: 3 documented FALSE statements (constructSpectralPVM cluster, h_uniform_cauchy sub-lemma of tendsto_product_tfc), 2 statement bugs (computableEigenvalues_agree opaque permutation, gapDetector_a"
     }
   ],
   "effectiveness": [
@@ -15781,7 +15786,7 @@
     "journal_insights": 1423,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 2,
+    "activity_events": 3,
     "effectiveness_scored": 234
   },
   "by_module": {

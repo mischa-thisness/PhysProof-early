@@ -1461,5 +1461,6 @@ assert_no_sorry lattice_to_wightman
 assert_no_sorry transferMatrix_eigenvalue_gap
 -- assert_no_sorry transferMatrix_largestEigenvalue_pos  -- skip: conditional form, transitive via transferMatrix (sorry'd)
 -- assert_no_sorry transferMatrix_secondEigenvalue_pos  -- skip: conditional form, transitive via transferMatrix (sorry'd)
+assert_no_sorry transferMatrix_contraction
 end PhysProof
 -- ============================================================

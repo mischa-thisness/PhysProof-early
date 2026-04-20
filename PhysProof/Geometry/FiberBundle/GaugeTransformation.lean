@@ -671,5 +671,6 @@ namespace PhysProof
 assert_no_sorry gaugeActionOnConnection
 -- assert_no_sorry gaugeEquivalent_equiv  -- skip: transitive sorry
 -- assert_no_sorry yangMills_gauge_invariant_bundle  -- skip: transitive sorry
+assert_no_sorry gribov_no_global_gauge
 end PhysProof
 -- ============================================================
