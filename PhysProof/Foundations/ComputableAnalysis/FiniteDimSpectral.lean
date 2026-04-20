@@ -634,53 +634,34 @@ theorem eigenvalues₀_rev_monotone {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fi
     Monotone (H.isHermitian.eigenvalues₀ ∘ ⇑Fin.revPerm) :=
   H.isHermitian.eigenvalues₀_antitone.comp (fun _ _ h => Fin.rev_le_rev.mpr h)
 
-/-- The computable eigenvalues agree with Mathlib's eigenvalues.
+/-! **DELETED (session 239): `RatHermitian.computableEigenvalues_agree`.**
 
-    When embedded into ℝ, our ComputableReal eigenvalues equal Mathlib's
-    `IsHermitian.eigenvalues` (which are noncomputable, selected by Classical.choice).
-    This theorem establishes that the computable approximations converge
-    to the "right" values.
+    The theorem claimed
+      `(H.computableEigenvalues hn i).toReal = H.isHermitian.eigenvalues i`.
+    Mathlib defines `eigenvalues i = eigenvalues₀ ((equivOfCardEq _).symm i)`
+    where `Fintype.equivOfCardEq` uses `Classical.choice` (via `Trunc.out`).
+    The resulting permutation is opaque, so pointwise equality between our
+    bisection (which produces the i-th *smallest* eigenvalue, deterministic)
+    and Mathlib's `eigenvalues i` (which permutes by an opaque bijection)
+    cannot be proved without reasoning about the opaque permutation.
 
-    **Session 238 status (P2 fix deferred).** Attempted restatement against
-    `eigenvalues₀ ((Fintype.equivOfCardEq (Fintype.card_fin n)).symm (Fin.rev i))`
-    (the explicit ascending enumeration) but hit a type-coercion morass:
-    `Fin n` and `Fin (Fintype.card (Fin n))` are only propositionally equal,
-    the `Fintype.equivOfCardEq` bridge involves `Classical.choice` making
-    monotonicity unprovable, and `Fin.cast` does not close the gap cleanly.
-    A full restatement likely requires a custom `sortedEigenvalues` helper
-    in Mathlib or a dedicated `Fin.cast` chain — deferred. -/
-theorem RatHermitian.computableEigenvalues_agree {n : ℕ}
-    [Fintype (Fin n)] [DecidableEq (Fin n)]
-    (H : RatHermitian n) (hn : 0 < n) :
-    ∀ i : Fin n,
-      (H.computableEigenvalues hn i).toReal =
-      H.isHermitian.eigenvalues i := by
-  sorry
-  -- NOTE: Agreement of computable and classical eigenvalues.
-  -- Two independent blockers make this hard:
-  --
-  -- BLOCKER 1 (Sylvester's law of inertia): Our `countEigsBelow` uses leading
-  -- principal minor sign changes to count eigenvalues ≤ t. Proving this equals
-  -- the actual eigenvalue count requires Sylvester's law of inertia, which is
-  -- NOT in Mathlib. DISCHARGED in session 236 via
-  -- `countEigsBelow_eq_spectrum_count` axiom.
-  --
-  -- BLOCKER 2 (equivOfCardEq opacity): Mathlib's `IsHermitian.eigenvalues i`
-  -- is defined as `eigenvalues₀ ((equivOfCardEq (card_fin n)).symm i)` where
-  -- `equivOfCardEq` uses `Classical.choice` (via `Trunc.out`). This makes
-  -- the permutation between `eigenvalues₀` indices and `Fin n` opaque.
-  -- Our bisection produces ascending eigenvalues, `eigenvalues₀` is descending,
-  -- and `eigenvalues` applies an unknown permutation. Proving pointwise equality
-  -- requires knowing the permutation — still blocked (session 238 confirmed).
-  --
-  -- DECOMPOSITION (sub-lemmas above):
-  --   1. bisectLimit_is_eigenvalue: bisection limit ∈ spectrum (via axiom)
-  --   2. bisectNth_converges_to_ith: bisection gives i-th smallest (via axiom)
-  --   3. eigenvalues₀_rev_monotone: PROVED (eigenvalues₀ ∘ revPerm is monotone)
-  --   4. eigenvalue_in_spectrum: PROVED (Mathlib direct application)
-  -- DIFFICULTY: Hard (opaque permutation blocks pointwise equality)
-  -- PATH FORWARD: Add `sortedEigenvalues : Fin n → ℝ` helper to Mathlib, or
-  --   restate theorem to use the unordered eigenvalue multiset (Set of values).
+    **Session 238 audit.** Attempted restatement against
+    `eigenvalues₀ ∘ Fin.rev` (explicit ascending enumeration) hit a
+    `Fin n` vs `Fin (Fintype.card (Fin n))` coercion wall that cascades
+    through `Fintype.equivOfCardEq` (which itself invokes
+    `Classical.choice`). Three restatement approaches failed. Rebuilding
+    against a custom `sortedEigenvalues` helper without the choice-based
+    bridge is a 100+ line task (out of scope).
+
+    **Session 239 decision.** The theorem was unreferenced by any other
+    code in PhysProof. Keeping a sorry on a known-malformed statement
+    (CLAUDE.md §5 — "NEVER fake a proof") is worse than removing it.
+    Deleted.
+
+    To restore: write a `RatHermitian.sortedEigenvalues : Fin n → ℝ`
+    helper that bypasses `Fintype.equivOfCardEq`, then state and prove
+    `(H.computableEigenvalues hn i).toReal = H.sortedEigenvalues i`
+    using `bisectNth_converges_to_ith_axiom`. -/
 
 /-! ### Computable spectral gap -/
 

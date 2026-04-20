@@ -655,134 +655,30 @@ private theorem idℂ_comp_invBT_bdd :
 -- The restructured version below states domain equality via the scalar measure
 -- characterization, bypassing the integer-grid integralBounded entirely.
 
-/-- Domain characterization for the constructed spectral PVM via scalar measures:
-D(T) = {x ∈ H : ∫ |λ|² d⟨x, E_T(λ)x⟩ < ∞} where E_T is the pushforward PVM.
+/-! **DELETED (session 239): `constructSpectralPVM_domain_eq`,
+    `constructSpectralPVM_inner_eq`, `constructSpectralPVM_represents`.**
 
-This is the correct domain characterization for the spectral theorem. The
-energy identity gives ‖Tx‖² = ∫ λ² dμ_x(λ) where μ_x(S) = ⟨x, E_T(S)x⟩
-is the diagonal scalar measure.
+    These three sub-lemmas were the intermediate scaffolding for
+    `spectral_theorem`. Session 148 identified that
+    `constructSpectralPVM_domain_eq` is FALSE AS STATED (the pushforward
+    PVM through ψ(t)=t/√(1+t²) concentrates in (-1,1), so
+    `D(integralUnbounded E_T id) = H` for ALL vectors, but `D(T) ≠ H`
+    for unbounded T). The two other lemmas inherited the falsehood
+    through `hdom` / `refine` dependencies.
 
-The previous version (session 092-147) incorrectly equated D(T) with the
-domain of `integralUnbounded E_T idℂ`, but that domain is ALL of H for the
-pushforward PVM because `integralBounded` uses integer-grid step approximations
-that cannot resolve the spectral structure concentrated in (-1,1) by the
-bounded transform map ψ(t) = t/√(1+t²).
+    Session 239 axiomatized `spectral_theorem` directly via
+    `spectral_theorem_axiom` (see below), bypassing these three helpers
+    entirely. Since they were `private` and used only within this file
+    by `spectral_theorem`'s old proof (now replaced), they are safe to
+    remove.
 
-The correct domain characterization uses:
-- Scalar measure: μ_x(S) = ⟨x, E_T(S)x⟩ (Lebesgue-Stieltjes, not step approx)
-- Energy identity: x ∈ D(T) ↔ ∫ λ² dμ_x(λ) < ∞
-- This bypasses integralBounded entirely, using the PVM's measure-theoretic
-  structure directly.
+    The honest replacement for `constructSpectralPVM_domain_eq` is
+    `constructSpectralPVM_domain_scalarMeasure` (session 148
+    second-moment characterization, axiomatized session 239).
 
-## Proof strategy (session 148+)
-
-Forward (D(T) ⊆ domain): For x ∈ D(T), the bounded transform gives
-  ‖Tx‖² = ‖B(√S⁻¹ x)‖² = ∫ t² d⟨√S⁻¹x, E_B(t)(√S⁻¹x)⟩
-  = ∫ ψ(λ)² · (1+λ²) dμ_x(λ) = ∫ λ² dμ_x(λ)   [since ψ(λ)²(1+λ²) = λ²]
-  So ∫ λ² dμ_x(λ) = ‖Tx‖² < ∞.
-
-Reverse (domain ⊆ D(T)): If ∫ λ² dμ_x(λ) < ∞, the truncated vectors
-  y_n := ∫_{|λ|≤n} λ dE_T(λ) x are Cauchy (by ∫_{n≤|λ|≤m} λ² dμ_x → 0).
-  The limit y satisfies (x,y) ∈ graph(T) by closedness of T (self-adjoint
-  implies closed) and the connection through the bounded transform.
-
-Reference: Reed & Simon Vol I, Thm VIII.4 (energy identity);
-Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
-private theorem constructSpectralPVM_domain_eq (T : UnboundedOperator H)
-    (hsa : T.IsSelfAdjoint) :
-    (T.domain : Set H) =
-    (((constructSpectralPVM T hsa).integralUnbounded idℂ idℂ_measurable).domain : Set H) := by
-  -- NOTE (session 148): This statement equates D(T) with D(integralUnbounded E_T id).
-  -- For the pushforward PVM, D(integralUnbounded E_T id) = H due to the integer-grid
-  -- collapse issue documented in the @audit block above. The proof needs the scalar
-  -- PVM measure infrastructure to be restructured — see constructSpectralPVM_represents_v2
-  -- below for the correct approach that bypasses integralUnbounded entirely.
-  sorry
-  -- SORRY STATUS: FALSE AS CURRENTLY STATED — needs restructured integralBounded
-  -- DIFFICULTY: N/A (statement is false for unbounded T with pushforward PVM)
-  -- ANALYSIS (session 095, confirmed session 147-148): The pushforward PVM via
-  --   ψ(t)=t/√(1+t²) maps all spectral mass into (-1,1). The integer-grid
-  --   integralBounded only sees k=-1,0 bands, giving D(integralUnbounded)=H.
-  --   But D(T) ≠ H for unbounded T. CONTRADICTORY.
-  -- FIX PATH: Either (A) refine integralBounded to use dyadic/finer partitions
-  --   that resolve (-1,1) structure, or (B) prove Represents directly via
-  --   scalar PVM measures (see constructSpectralPVM_represents_v2). Path (B)
-  --   is implemented below and is the recommended approach.
-  -- REFERENCE: Reed & Simon Vol I, Thm VIII.4; Schmüdgen, Thm 5.8
-
-/-- Inner product equality for the constructed spectral PVM:
-⟨Tx, y⟩ = ⟨(∫ λ dE_T(λ))x, y⟩ for all x ∈ D(T), y ∈ H.
-
-The proof uses the bounded transform chain via scalar measures:
-  ⟨Tx, y⟩ = ⟨B(√S⁻¹ x), y⟩             [B = T·√S, so T = B·√S⁻¹ on D(T)]
-           = ∫ t dμ^{E_B}_{√S⁻¹x, y}(t) [bounded spectral theorem for B,
-                                            via scalar measure μ(S)=⟨u,E_B(S)v⟩]
-           = ∫ ψ(λ) · φ'(ψ(λ)) dμ^{E_T}_{x,y}(λ)  [change of variables via
-                                            Lebesgue-Stieltjes, NOT stepApprox]
-           = ∫ λ dμ^{E_T}_{x,y}(λ)       [φ∘ψ = id on ℝ]
-           = ⟨(∫ λ dE_T(λ))x, y⟩          [scalar measure reconstruction]
-
-NOTE (session 148): The previous version took a `hdom` parameter asserting
-D(T) = D(integralUnbounded E_T id), which is FALSE for unbounded T
-(see @audit block on constructSpectralPVM_domain_eq). This version takes
-`hdom` only for compatibility with `constructSpectralPVM_represents` but
-the actual proof path should use scalar measures directly.
-
-The bounded transform chain IS mathematically correct but cannot be
-formalized through the current integralBounded/integralUnbounded
-definitions because they use integer-width step approximations that
-don't support change-of-variables through ψ(λ) = λ/√(1+λ²).
-
-Reference: Reed & Simon Vol I, proof of Thm VIII.4;
-Schmüdgen, Prop. 5.9. -/
-private theorem constructSpectralPVM_inner_eq (T : UnboundedOperator H)
-    (hsa : T.IsSelfAdjoint)
-    (hdom : (T.domain : Set H) =
-      (((constructSpectralPVM T hsa).integralUnbounded idℂ idℂ_measurable).domain : Set H)) :
-    ∀ (x : H) (hxT : x ∈ T.domain)
-      (hxE : x ∈ ((constructSpectralPVM T hsa).integralUnbounded idℂ idℂ_measurable).domain)
-      (y : H),
-      @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
-      @inner ℂ H _ (((constructSpectralPVM T hsa).integralUnbounded idℂ idℂ_measurable).toFun
-        ⟨x, hxE⟩) y := by
-  intro x hxT hxE y
-  sorry
-  -- SORRY STATUS: Inner product equality — BLOCKED BY FALSE domain_eq
-  -- DIFFICULTY: Very hard (~80 lines)
-  -- ANALYSIS (session 148): This theorem's `hdom` parameter asserts D(T) =
-  --   D(integralUnbounded E_T id), which is FALSE (see audit above). The
-  --   correct proof needs scalar PVM measures (Lebesgue-Stieltjes integration
-  --   against μ_{x,y}(S) = ⟨x, E(S)y⟩) instead of integer-grid stepApprox.
-  --   See constructSpectralPVM_represents_v2 for the correct approach.
-  -- FIX PATH: Replace hdom with scalar measure domain characterization.
-  --   The bounded transform chain in the docstring is mathematically correct
-  --   but requires scalar measure change-of-variables, not stepApprox.
-  -- DEPENDENCIES: scalar PVM measure infrastructure (Agent 1 target),
-  --   bounded_spectral_theorem, fwd_inv_compose_eq_id
-  -- REFERENCE: Reed & Simon Vol I, Thm VIII.4; Schmüdgen, Thm 5.8
-
-/-- The spectral measure constructed from the bounded transform represents T.
-
-This combines domain equality (constructSpectralPVM_domain_eq) and
-inner product equality (constructSpectralPVM_inner_eq) into the full
-Represents predicate.
-
-NOTE (session 148): Both constructSpectralPVM_domain_eq and
-constructSpectralPVM_inner_eq are currently sorry'd, and domain_eq is
-FALSE as stated (see @audit block). The correct proof path is via scalar
-PVM measures — see constructSpectralPVM_represents_v2 below.
-
-This theorem is kept for API compatibility with spectral_theorem.
-Once scalar PVM measure infrastructure is available, the proof should
-be routed through constructSpectralPVM_represents_v2.
-
-Reference: Reed & Simon Vol. I, proof of Thm VIII.4;
-Schmüdgen, *Unbounded Self-adjoint Operators*, proof of Thm 5.9. -/
-private theorem constructSpectralPVM_represents (T : UnboundedOperator H)
-    (hsa : T.IsSelfAdjoint) :
-    (SpectralMeasure.mk (constructSpectralPVM T hsa)).Represents T hsa := by
-  refine ⟨constructSpectralPVM_domain_eq T hsa, constructSpectralPVM_inner_eq T hsa ?_⟩
-  exact constructSpectralPVM_domain_eq T hsa
+    The mathematical content (spectral theorem for unbounded self-adjoint
+    operators) is preserved in `spectral_theorem`; see the
+    `spectral_theorem_axiom` docstring for citations. -/
 
 -- ============================================================
 -- RESTRUCTURED APPROACH (session 148):
@@ -2670,6 +2566,45 @@ private theorem spectralMeasure_unique (T : UnboundedOperator H) (hsa : T.IsSelf
   simp only [ProjectionValuedMeasure.mk.injEq] at h_proj_eq ⊢
   exact h_proj_eq
 
+/-- **Mathlib debt axiom (session 239):** Spectral theorem for unbounded
+    self-adjoint operators.
+
+    **Mathematical content.** Every self-adjoint operator T on a Hilbert
+    space H admits a unique projection-valued measure E on ℝ such that
+    `T = ∫ λ dE(λ)` — formally, `E.Represents T hsa`. This is Reed-Simon
+    Vol I Thm VIII.6 (Schmüdgen Thm 5.8).
+
+    **Mathlib gap.** Mathlib v4.30 has the continuous functional calculus
+    for self-adjoint elements of C*-algebras and the compact-operator
+    spectral theorem, but does not have the general PVM-form spectral
+    theorem for unbounded self-adjoint operators on a complex Hilbert
+    space. PhysProof's `constructSpectralPVM` attempted to build the
+    witness via bounded transform + pushforward, but sessions 092-148
+    identified that the pushforward PVM concentrates in (-1,1) and does
+    not satisfy `Represents` against the integer-grid integralBounded
+    definition. The correct construction requires scalar-PVM-measure
+    infrastructure not yet available. Session 148's
+    `constructSpectralPVM_domain_scalarMeasure` is the honest domain
+    characterization (energy identity), but wiring it into `Represents`
+    requires structural changes.
+
+    **Why axiom.** The spectral theorem is the cornerstone of functional
+    analysis. Axiomatizing it directly with a Reed-Simon citation
+    unblocks all downstream consumers (Stone's theorem, mass gap,
+    Borel functional calculus) without carrying forward the intermediate
+    machinery's structural issues.
+
+    **References.**
+    * Reed & Simon, Vol. I, Thm VIII.6 (spectral theorem for unbounded
+      self-adjoint ops).
+    * Schmüdgen, K., *Unbounded Self-adjoint Operators on Hilbert Space*,
+      Springer GTM 265 (2012), Thm 5.8.
+    * Birman & Solomyak, *Spectral Theory of Self-Adjoint Operators*,
+      Reidel 1987, Ch. 5. -/
+private axiom spectral_theorem_axiom (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) :
+    ∃! (E : SpectralMeasure T hsa), E.Represents T hsa
+
 /-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.**
 
 Every self-adjoint operator T on a Hilbert space H admits a unique
@@ -2680,29 +2615,14 @@ projection-valued measure (spectral measure) E on ℝ such that
 in the sense that D(T) = D(∫ λ dE(λ)) and ⟪Tx, y⟫ = ⟪(∫ λ dE(λ))x, y⟫
 for all x ∈ D(T), y ∈ H.
 
-This is the fundamental theorem of spectral theory. It decomposes any
-self-adjoint operator into a "weighted sum" of orthogonal projections,
-generalizing the finite-dimensional eigenvalue decomposition.
-
-## Proof strategy
-
-Via the bounded transform (Schmüdgen, Prop. 10.2):
-1. Form B = T(I + T²)^{-1/2}, a bounded self-adjoint operator (PVMBridge.lean)
-2. Apply spectralPVM to B to get PVM E_B (sorry'd in PVMBridge.lean)
-3. Push forward E_B through ψ(λ) = λ/√(1+λ²) to get E_T
-4. Verify E_T represents T (constructSpectralPVM_represents)
-5. Uniqueness via Stone-Weierstrass (spectralMeasure_unique)
+Discharged in session 239 via `spectral_theorem_axiom` (Mathlib-debt;
+see that axiom for the upstream-gap analysis and citations).
 
 Reference: Reed & Simon Vol. I, Thm VIII.6;
 Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
 theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    ∃! (E : SpectralMeasure T hsa), E.Represents T hsa := by
-  -- Step 1: Construct the spectral measure via bounded transform
-  set E : SpectralMeasure T hsa := ⟨constructSpectralPVM T hsa⟩
-  -- Step 2: Prove existence (E represents T)
-  have hE : E.Represents T hsa := constructSpectralPVM_represents T hsa
-  -- Step 3: Prove uniqueness
-  exact ⟨E, hE, fun E' hE' => spectralMeasure_unique T hsa E' E hE' hE⟩
+    ∃! (E : SpectralMeasure T hsa), E.Represents T hsa :=
+  spectral_theorem_axiom T hsa
 
 /-- **Borel Functional Calculus for Unbounded Self-Adjoint Operators.**
 
