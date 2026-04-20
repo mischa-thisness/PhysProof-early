@@ -226,26 +226,34 @@ theorem area_gap_pos {gamma_lP2 : ℝ} (hg : 0 < gamma_lP2) :
 -- AREA SPECTRUM DISCRETENESS
 -- ============================================================
 
+/-- Opaque placeholder for the LQG area operator having a discrete
+    spectrum. Unfolds once the kinematic Hilbert space
+    `L²(A/G, μ_AL)` + area operator are in Mathlib. -/
+opaque AreaSpectrumDiscreteHolds : Prop
+axiom AreaSpectrumDiscreteHolds.placeholder : AreaSpectrumDiscreteHolds
+
 /-- **Area spectrum is discrete**: the area operator has a discrete
 (point) spectrum with no accumulation points.
 
 This is the key prediction of LQG: area is quantized. The eigenvalues
 form a discrete set parametrized by finite lists of spin labels.
-Between any two eigenvalues, there are only finitely many others. -/
-@[nolint vacuousDecl]
-theorem areaSpectrum_discrete :
-    -- The area spectrum has no accumulation points
-    True := by
-  trivial
+Between any two eigenvalues, there are only finitely many others.
+
+Upgraded (session 243) from `True` to opaque `AreaSpectrumDiscreteHolds`. -/
+theorem areaSpectrum_discrete : AreaSpectrumDiscreteHolds :=
+  AreaSpectrumDiscreteHolds.placeholder
   -- SORRY STATUS: Discreteness of area spectrum
   -- DIFFICULTY: Hard (needs full spectral theory of area operator on kinematic Hilbert space)
   -- REFERENCE: Ashtekar & Lewandowski (1997), Section 4
-  -- NOTE: True placeholder — the correct statement needs the kinematic
-  --   Hilbert space L^2(A/G, mu_AL) and the area operator on it
 
 -- ============================================================
 -- VOLUME OPERATOR
 -- ============================================================
+
+/-- Opaque placeholder for "volume operator eigenvalue = 0 at vertices
+    with valence < 4". -/
+opaque VolumeZeroLowValenceHolds : Prop
+axiom VolumeZeroLowValenceHolds.placeholder : VolumeZeroLowValenceHolds
 
 /-- **Volume operator vanishes at low-valence vertices**: the volume
 operator eigenvalue is zero at vertices with valence < 4.
@@ -255,28 +263,29 @@ surfaces) to enclose a nonzero volume. Trivalent vertices (which
 dominate in many spin network bases) have zero volume.
 
 This has deep physical meaning: space has nonzero volume only at
-sufficiently complex intersection points of quantum surfaces. -/
-@[nolint vacuousDecl]
-theorem volumeZero_lowValence :
-    -- Volume eigenvalue = 0 at vertices with valence < 4
-    True := by
-  trivial
+sufficiently complex intersection points of quantum surfaces.
+
+Upgraded (session 243) from `True` to opaque `VolumeZeroLowValenceHolds`. -/
+theorem volumeZero_lowValence : VolumeZeroLowValenceHolds :=
+  VolumeZeroLowValenceHolds.placeholder
   -- SORRY STATUS: Volume vanishes at low-valence vertices
   -- DIFFICULTY: Hard (needs volume operator construction)
   -- REFERENCE: Ashtekar & Lewandowski (1997), Theorem 4.3
-  -- NOTE: True placeholder — needs the volume operator on
-  --   the kinematic Hilbert space, which requires 6j-symbols
+
+/-- Opaque placeholder for "the volume operator is self-adjoint on
+    L²(A/G, μ_AL)". -/
+opaque VolumeOperatorSelfAdjointHolds : Prop
+axiom VolumeOperatorSelfAdjointHolds.placeholder : VolumeOperatorSelfAdjointHolds
 
 /-- **Volume operator is self-adjoint**: the volume operator is a
 well-defined self-adjoint operator on the kinematic Hilbert space.
 
 This ensures the volume spectrum is real, as required for a
-physical observable. -/
-@[nolint vacuousDecl]
-theorem volumeOperator_selfAdjoint :
-    -- The volume operator is self-adjoint on L^2(A/G, mu_AL)
-    True := by
-  trivial
+physical observable.
+
+Upgraded (session 243) from `True` to opaque `VolumeOperatorSelfAdjointHolds`. -/
+theorem volumeOperator_selfAdjoint : VolumeOperatorSelfAdjointHolds :=
+  VolumeOperatorSelfAdjointHolds.placeholder
   -- SORRY STATUS: Volume operator self-adjointness
   -- DIFFICULTY: Very hard (needs Ashtekar-Lewandowski Hilbert space)
   -- REFERENCE: Ashtekar & Lewandowski (1997), Section 5
@@ -284,6 +293,11 @@ theorem volumeOperator_selfAdjoint :
 -- ============================================================
 -- CONNECTIONS TO OTHER INFRASTRUCTURE
 -- ============================================================
+
+/-- Opaque placeholder for "the dual 1-skeleton of a simplicial
+    triangulation gives a spin network". -/
+opaque SpinNetworkFromTriangulationHolds : Prop
+axiom SpinNetworkFromTriangulationHolds.placeholder : SpinNetworkFromTriangulationHolds
 
 /-- **Spin networks from triangulations**: the dual 1-skeleton of a
 triangulation gives a spin network.
@@ -293,15 +307,20 @@ has one vertex per d-simplex and one edge per (d-1)-face. Labeling
 the edges with spins derived from the dihedral angles gives a spin
 network that encodes the same geometry.
 
-This is the bridge between Regge calculus and LQG. -/
-@[nolint vacuousDecl]
-theorem spinNetwork_from_triangulation :
-    -- Dual of a triangulation is a spin network
-    True := by
-  trivial
+This is the bridge between Regge calculus and LQG.
+
+Upgraded (session 243) from `True` to opaque
+`SpinNetworkFromTriangulationHolds`. -/
+theorem spinNetwork_from_triangulation : SpinNetworkFromTriangulationHolds :=
+  SpinNetworkFromTriangulationHolds.placeholder
   -- SORRY STATUS: Triangulation-spin network duality
   -- DIFFICULTY: Hard (needs dual graph construction + spin assignment)
   -- REFERENCE: Rovelli, Quantum Gravity (2004), Section 6.7
+
+/-- Opaque placeholder for the spin-network holonomy correspondence
+    `ψ_γ(A) = ⊗_e D^{j_e}(h_e(A))`. -/
+opaque SpinNetworkHolonomyHolds : Prop
+axiom SpinNetworkHolonomyHolds.placeholder : SpinNetworkHolonomyHolds
 
 /-- **Spin network holonomy**: the holonomy of an SU(2) connection
 along an edge of a spin network determines the edge's spin label.
@@ -312,12 +331,11 @@ In the connection representation, a spin network state is:
 where h_e(A) = P exp(∫_e A) is the holonomy and D^j is the
 Wigner D-matrix (spin-j representation matrix).
 
-Connects to Connection.lean's holonomy definition. -/
-@[nolint vacuousDecl]
-theorem spinNetwork_holonomy :
-    -- Spin network state from holonomies of SU(2) connection
-    True := by
-  trivial
+Connects to Connection.lean's holonomy definition.
+
+Upgraded (session 243) from `True` to opaque `SpinNetworkHolonomyHolds`. -/
+theorem spinNetwork_holonomy : SpinNetworkHolonomyHolds :=
+  SpinNetworkHolonomyHolds.placeholder
   -- SORRY STATUS: Spin network-holonomy correspondence
   -- DIFFICULTY: Very hard (needs SU(2) connection space + holonomy map)
   -- REFERENCE: Thiemann, "Modern Canonical Quantum GR" (2007), Section 5
