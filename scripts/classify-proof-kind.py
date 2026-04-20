@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""
+classify-proof-kind.py — Classify each .sorry-db entry into an honest bucket.
+
+Produces an honest breakdown of the "done" count by joining signals from:
+  - .conditional-form-report.json  → specified
+  - .axiom-discharge-report.json   → axiom_discharged
+  - .exfalso-vacuous-report.json   → vacuous
+  - detect-vacuous.py              → vacuous
+  - else                            → genuine
+
+Writes enrichment back into .sorry-db (adds `proof_kind` field) and emits
+a standalone summary to .proof-kind-summary.json.
+
+The intent is to surface a separate headline like:
+
+    Honest count:
+      genuine:          594
+      specified:         20   (conditional-form, hypotheses→conclusion)
+      axiom_discharged:  71   (body is an axiom invocation)
+      vacuous:            1   (exfalso from a false hypothesis)
+      sorry (open):       2
+    ─────────────────────────
+    Total declarations: 688
+
+Usage:
+    python3 scripts/classify-proof-kind.py                  # read, enrich, print
+    python3 scripts/classify-proof-kind.py --no-write       # read-only report
+    python3 scripts/classify-proof-kind.py --summary        # counts only
+    python3 scripts/classify-proof-kind.py --markdown       # formatted for briefing
+"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
+CONDITIONAL_REPORT = os.path.join(PROJECT_DIR, ".conditional-form-report.json")
+AXIOM_DISCHARGE_REPORT = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
+EXFALSO_REPORT = os.path.join(PROJECT_DIR, ".exfalso-vacuous-report.json")
+SUMMARY_PATH = os.path.join(PROJECT_DIR, ".proof-kind-summary.json")
+
+
+def load_json(path, default=None):
+    if not os.path.exists(path):
+        return default if default is not None else {}
+    with open(path, "r") as fh:
+        return json.load(fh)
+
+
+def ensure_fresh_reports():
+    """Refresh the 3 auxiliary reports if they're older than sorry-db."""
+    if not os.path.exists(SORRY_DB):
+        return
+    ref_mtime = os.path.getmtime(SORRY_DB)
+    for script, report in [
+        ("detect-conditional-form.py", CONDITIONAL_REPORT),
+        ("detect-axiom-discharge.py", AXIOM_DISCHARGE_REPORT),
+        ("detect-exfalso-vacuous.py", EXFALSO_REPORT),
+    ]:
+        need_refresh = False
+        if not os.path.exists(report):
+            need_refresh = True
+        elif os.path.getmtime(report) < ref_mtime - 60:
+            need_refresh = True
+        if need_refresh:
+            subprocess.run(
+                ["python3", f"scripts/{script}", "--summary"],
+                cwd=PROJECT_DIR, capture_output=True,
+            )
+
+
+def build_classifier():
+    conditional = load_json(CONDITIONAL_REPORT, {"conditional_form": []})
+    axiom_disc = load_json(AXIOM_DISCHARGE_REPORT, {"findings": []})
+    exfalso = load_json(EXFALSO_REPORT, {"findings": []})
+
+    specified = {e["name"] for e in conditional.get("conditional_form", [])}
+    specified |= {e["name"] for e in conditional.get("tautological", [])}
+    axiom_discharged = {e["theorem"] for e in axiom_disc.get("findings", [])}
+    # Vacuous from exfalso (high severity only)
+    vacuous = {e["name"] for e in exfalso.get("findings", []) if e.get("severity") == "high"}
+
+    def classify(entry):
+        name = entry.get("decl_name") or entry.get("name", "")
+        status = entry.get("status", "?")
+        if status != "done":
+            # Open/stuck/ready — status is authoritative
+            return status
+        if name in vacuous:
+            return "vacuous"
+        # Existing `vacuous` tag from detect-vacuous.py
+        if entry.get("vacuous"):
+            return "vacuous"
+        if name in specified:
+            return "specified"
+        if name in axiom_discharged:
+            return "axiom_discharged"
+        return "genuine"
+
+    return classify, {
+        "specified_set": specified,
+        "axiom_discharged_set": axiom_discharged,
+        "vacuous_set": vacuous,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-write", action="store_true",
+                    help="don't modify .sorry-db, just print report")
+    ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--markdown", action="store_true",
+                    help="emit briefing-style markdown block")
+    args = ap.parse_args()
+
+    ensure_fresh_reports()
+    db = load_json(SORRY_DB)
+    if not db:
+        print("No .sorry-db found.", file=sys.stderr)
+        return 1
+
+    classify, sets = build_classifier()
+
+    counts = {
+        "genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0,
+        "stuck": 0, "ready": 0, "blocked": 0, "open": 0, "other": 0,
+    }
+    bucketed = {k: [] for k in counts}
+    for entry in db.get("sorrys", []):
+        kind = classify(entry)
+        entry["proof_kind"] = kind
+        if kind in counts:
+            counts[kind] += 1
+        else:
+            counts["other"] += 1
+            kind = "other"
+        bucketed[kind].append(entry.get("decl_name") or entry.get("name", "?"))
+
+    # Silent findings: theorems that are axiom-discharged / conditional-form / vacuous
+    # but are NOT in .sorry-db at all. These don't count toward the "done" count,
+    # but they DO appear in headline theorem counts elsewhere.
+    sorry_db_names = {e.get("decl_name") or e.get("name", "") for e in db.get("sorrys", [])}
+    silent_specified = [n for n in sets["specified_set"] if n not in sorry_db_names]
+    silent_axiom_disc = [n for n in sets["axiom_discharged_set"] if n not in sorry_db_names]
+    silent_vacuous = [n for n in sets["vacuous_set"] if n not in sorry_db_names]
+
+    summary = {
+        "generated": datetime.now(timezone.utc).isoformat(),
+        "counts": counts,
+        "total_declarations": sum(counts.values()),
+        "honest_genuine_count": counts["genuine"],
+        "headline_done": counts["genuine"] + counts["specified"] + counts["axiom_discharged"] + counts["vacuous"],
+        "silent_findings": {
+            "specified": len(silent_specified),
+            "axiom_discharged": len(silent_axiom_disc),
+            "vacuous": len(silent_vacuous),
+            "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db — they still exist in Lean source and count toward total theorem counts",
+        },
+        "methodology": {
+            "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
+            "axiom_discharged": "proof body is a direct invocation of a project axiom",
+            "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern",
+            "genuine": "default: proof does actual work (or at least typechecks without the above red flags)",
+        },
+    }
+
+    with open(SUMMARY_PATH, "w") as fh:
+        json.dump(summary, fh, indent=2)
+
+    if not args.no_write:
+        # Atomic write
+        with tempfile.NamedTemporaryFile("w", dir=PROJECT_DIR, suffix=".sorry-db.tmp", delete=False) as tmp:
+            json.dump(db, tmp, indent=2)
+            tmp_path = tmp.name
+        os.replace(tmp_path, SORRY_DB)
+
+    total = summary["total_declarations"]
+    gen = counts["genuine"]
+    spec = counts["specified"]
+    axd = counts["axiom_discharged"]
+    vac = counts["vacuous"]
+
+    if args.summary:
+        headline = counts["genuine"] + counts["specified"] + counts["axiom_discharged"] + counts["vacuous"]
+        print(f"done (headline) = {headline}; genuine = {gen}; specified = {spec}; axiom_discharged = {axd}; vacuous = {vac}")
+        return 0
+
+    if args.markdown:
+        sil = summary["silent_findings"]
+        print("### Honest proof breakdown")
+        print("")
+        print("| Bucket | In sorry-db | Silent (not tracked) | Meaning |")
+        print("|--------|-------------|----------------------|---------|")
+        print(f"| Genuine | **{gen}** | — | Proof does real mathematical work |")
+        print(f"| Specified | {spec} | {sil['specified']} | Conditional-form: hypotheses include the conclusion |")
+        print(f"| Axiom-discharged | {axd} | {sil['axiom_discharged']} | Body is `some_axiom args` |")
+        print(f"| Vacuous | {vac} | {sil['vacuous']} | Exfalso on false hypothesis or True-conclusion |")
+        print(f"| Stuck | {counts['stuck']} | — | Open sorry marked stuck |")
+        print("")
+        print(f"**Headline \"done\" in .sorry-db**: {gen + spec + axd + vac}")
+        print(f"**Honest \"proved\"** (genuine only): {gen}")
+        print(f"**Silent non-genuine** (not in sorry-db but detectable as fake): {sil['specified'] + sil['axiom_discharged'] + sil['vacuous']}")
+        print(f"**Total declarations in sorry-db**: {total}")
+        return 0
+
+    print("=" * 70)
+    print("PROOF-KIND CLASSIFICATION")
+    print("=" * 70)
+    print(f"  Total declarations:    {total}")
+    print(f"  Headline \"done\":       {gen + spec + axd + vac}")
+    print()
+    print(f"  Genuine (real work):   {gen}")
+    print(f"  Specified (conditional-form):   {spec}")
+    print(f"  Axiom-discharged:      {axd}")
+    print(f"  Vacuous:               {vac}")
+    print(f"  Stuck:                 {counts['stuck']}")
+    print(f"  Other:                 {counts['other']}")
+    print()
+    if spec + axd + vac > 0:
+        print(f"  Honest adjustment: {spec + axd + vac} of the 'done' count is not a real proof")
+        print(f"    ({spec} repackage hypotheses, {axd} invoke an axiom, {vac} exfalso)")
+    print("=" * 70)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
