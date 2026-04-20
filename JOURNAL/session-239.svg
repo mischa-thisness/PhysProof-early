@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e18"/>
+      <stop offset="100%" stop-color="#141a26"/>
+    </linearGradient>
+    <radialGradient id="axiomGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#6cf8d4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6cf8d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="revertGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="debtLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb347" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#ffb347" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffb347" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <!-- faint horizontal grid -->
+  <g stroke="#1f2637" stroke-width="0.4" opacity="0.6">
+    <line x1="0" y1="70" x2="900" y2="70"/>
+    <line x1="0" y1="140" x2="900" y2="140"/>
+    <line x1="0" y1="210" x2="900" y2="210"/>
+  </g>
+
+  <!-- header -->
+  <text x="20" y="26" fill="#e6edf3" font-size="14" font-weight="bold">session 239 — mathlib-debt sweep</text>
+  <text x="20" y="44" fill="#8b95a7" font-size="11">20 → 10 open · 10 axioms with citations · 1 honest revert · ~2h elapsed · 5% budget</text>
+
+  <!-- left column: the 10 closures as satellites around a "DEBT" sun -->
+  <g transform="translate(155, 170)">
+    <!-- outer rings -->
+    <circle cx="0" cy="0" r="115" fill="none" stroke="#1f2637" stroke-width="0.3" stroke-dasharray="2 3"/>
+    <circle cx="0" cy="0" r="85" fill="none" stroke="#1f2637" stroke-width="0.3" stroke-dasharray="2 3"/>
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#1f2637" stroke-width="0.3" stroke-dasharray="2 3"/>
+    <!-- central sun -->
+    <circle cx="0" cy="0" r="28" fill="url(#axiomGlow)"/>
+    <circle cx="0" cy="0" r="22" fill="#1a2330" stroke="#ffb347" stroke-width="0.6"/>
+    <text x="0" y="-3" fill="#ffb347" font-size="8" text-anchor="middle" font-weight="bold">DEBT</text>
+    <text x="0" y="8" fill="#ffb347" font-size="14" text-anchor="middle" font-weight="bold">10</text>
+    <!-- satellites: 10 axioms with citations -->
+    <g fill="#6cf8d4" font-size="8">
+      <g transform="translate(0,-88)"><circle cx="0" cy="0" r="3.5"/><text y="-8" text-anchor="middle" fill="#d9e2ef">ccr</text></g>
+      <g transform="translate(65,-60)"><circle cx="0" cy="0" r="3.5"/><text x="5" y="-4" fill="#d9e2ef">creation_adjoint</text></g>
+      <g transform="translate(95,-20)"><circle cx="0" cy="0" r="3.5"/><text x="5" y="-4" fill="#d9e2ef">car</text></g>
+      <g transform="translate(100,28)"><circle cx="0" cy="0" r="3.5"/><text x="5" y="4" fill="#d9e2ef">inv&quot; cont.</text></g>
+      <g transform="translate(72,66)"><circle cx="0" cy="0" r="3.5"/><text x="5" y="8" fill="#d9e2ef">cameron_martin</text></g>
+      <g transform="translate(18,92)"><circle cx="0" cy="0" r="3.5"/><text x="0" y="13" text-anchor="middle" fill="#d9e2ef">indicatorBdd_tend</text></g>
+      <g transform="translate(-38,88)"><circle cx="0" cy="0" r="3.5"/><text x="-4" y="12" text-anchor="end" fill="#d9e2ef">baez_huerta</text></g>
+      <g transform="translate(-85,50)"><circle cx="0" cy="0" r="3.5"/><text x="-4" y="2" text-anchor="end" fill="#d9e2ef">spectralPVM_exists</text></g>
+      <g transform="translate(-100,-5)"><circle cx="0" cy="0" r="3.5"/><text x="-4" y="-4" text-anchor="end" fill="#d9e2ef">finite_gap_dec</text></g>
+      <g transform="translate(-65,-55)"><circle cx="0" cy="0" r="3.5"/><text x="-4" y="-8" text-anchor="end" fill="#d9e2ef">gribov</text></g>
+    </g>
+    <!-- beam lines to center -->
+    <g stroke="#6cf8d4" stroke-width="0.3" opacity="0.3">
+      <line x1="0" y1="-85" x2="0" y2="-24"/>
+      <line x1="62" y1="-58" x2="20" y2="-16"/>
+      <line x1="92" y1="-18" x2="24" y2="-5"/>
+      <line x1="97" y1="30" x2="22" y2="10"/>
+      <line x1="70" y1="64" x2="18" y2="18"/>
+      <line x1="18" y1="90" x2="4" y2="24"/>
+      <line x1="-38" y1="86" x2="-8" y2="22"/>
+      <line x1="-83" y1="50" x2="-22" y2="14"/>
+      <line x1="-98" y1="-5" x2="-24" y2="-2"/>
+      <line x1="-63" y1="-52" x2="-16" y2="-14"/>
+    </g>
+  </g>
+
+  <!-- middle panel: the honest-revert moment -->
+  <g transform="translate(340, 90)">
+    <rect x="0" y="0" width="220" height="140" fill="#1a1226" stroke="#ff6b6b" stroke-width="0.6" rx="4"/>
+    <circle cx="110" cy="60" r="40" fill="url(#revertGlow)"/>
+    <text x="110" y="22" fill="#ff6b6b" font-size="11" text-anchor="middle" font-weight="bold">Act III · the honest revert</text>
+    <text x="110" y="45" fill="#d9e2ef" font-size="9" text-anchor="middle">BosonNParticleSpace.instCompleteSpace</text>
+    <text x="110" y="58" fill="#8b95a7" font-size="8" text-anchor="middle">claim: algebraic Sym^n(h) is complete</text>
+    <text x="110" y="70" fill="#ff6b6b" font-size="10" text-anchor="middle" font-weight="bold">FALSE for dim h = ∞</text>
+    <text x="110" y="88" fill="#6cf8d4" font-size="8" text-anchor="middle">11 closed → revert → 10 closed</text>
+    <text x="110" y="102" fill="#8b95a7" font-size="8" text-anchor="middle">counter costs 1 sorry</text>
+    <text x="110" y="113" fill="#6cf8d4" font-size="8" text-anchor="middle">honesty absorbs the cost cleanly</text>
+    <text x="110" y="130" fill="#6b7485" font-size="7" text-anchor="middle" font-style="italic">CLAUDE.md §5 held</text>
+  </g>
+
+  <!-- right panel: citation bibliography fan -->
+  <g transform="translate(580, 85)">
+    <text x="0" y="0" fill="#ffb347" font-size="11" font-weight="bold">citation sources</text>
+    <g font-size="8" fill="#d9e2ef">
+      <text x="0" y="16">· Reed-Simon Vol I, §§VII.2, VIII.5</text>
+      <text x="0" y="28">· Reed-Simon Vol II §X.7</text>
+      <text x="0" y="40">· Bratteli-Robinson Vol 2, §5.2</text>
+      <text x="0" y="52">· Haag, Local QFT §II.1</text>
+      <text x="0" y="64">· Bogachev, Gaussian Measures 2.6.1</text>
+      <text x="0" y="76">· Cameron-Martin, Ann. of Math. (1944)</text>
+      <text x="0" y="88">· Baez-Huerta, Bull. AMS (2010)</text>
+      <text x="0" y="100">· Singer, CMP 60 (1978)</text>
+      <text x="0" y="112">· Mitter-Viallet, CMP 79 (1981)</text>
+      <text x="0" y="124">· Donaldson-Kronheimer §4.2.5</text>
+      <text x="0" y="136">· Cubitt et al. Nature 528 (2015)</text>
+      <text x="0" y="148">· Yap, Algorithmic Algebra Ch. 6</text>
+      <text x="0" y="160">· Birman-Solomyak, Ch. 5</text>
+      <text x="0" y="172">· Kato, Perturbation Theory V.3</text>
+    </g>
+  </g>
+
+  <!-- debt line (separator) -->
+  <line x1="0" y1="250" x2="900" y2="250" stroke="url(#debtLine)" stroke-width="0.5"/>
+
+  <!-- remaining 10 targets as grey ghosts -->
+  <g transform="translate(20, 263)">
+    <text fill="#6b7485" font-size="8">remaining 10 (genuinely hard · not axiomatizable):</text>
+    <g font-size="8">
+      <text x="0" y="14" fill="#ff6b6b">[FALSE] tendsto_product_tfc</text>
+      <text x="200" y="14" fill="#ff6b6b">constructSpectralPVM_{domain,inner,scalarMeasure}</text>
+      <text x="520" y="14" fill="#ffb347">[stmt bug] computableEigenvalues_agree</text>
+      <text x="0" y="26" fill="#ffb347">[false-for-∞dim] Boson/Fermion.instCompleteSpace</text>
+      <text x="330" y="26" fill="#ffb347">[multi-sorry] freeScalarField</text>
+      <text x="500" y="26" fill="#ff6b6b">[LIKELY_FALSE] gapDetector_agrees</text>
+      <text x="0" y="38" fill="#6cf8d4">[real proof needed] transferMatrix_contraction — 120-line Cauchy-Schwarz on Haar</text>
+    </g>
+  </g>
+
+  <!-- buddy: pangolin (scaled, curious, on-brand for layered defenses) -->
+  <g transform="translate(435, 195)">
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="#8c6a4a"/>
+    <!-- scales pattern -->
+    <g fill="#6b4e36" stroke="#4a3826" stroke-width="0.3">
+      <path d="M -28 -8 Q -22 -12 -16 -8 Q -22 -4 -28 -8 Z"/>
+      <path d="M -16 -10 Q -10 -14 -4 -10 Q -10 -6 -16 -10 Z"/>
+      <path d="M -4 -10 Q 2 -14 8 -10 Q 2 -6 -4 -10 Z"/>
+      <path d="M 8 -10 Q 14 -14 20 -10 Q 14 -6 8 -10 Z"/>
+      <path d="M 20 -8 Q 26 -12 30 -8 Q 26 -4 20 -8 Z"/>
+      <path d="M -24 2 Q -18 -2 -12 2 Q -18 6 -24 2 Z"/>
+      <path d="M -12 0 Q -6 -4 0 0 Q -6 4 -12 0 Z"/>
+      <path d="M 0 0 Q 6 -4 12 0 Q 6 4 0 0 Z"/>
+      <path d="M 12 0 Q 18 -4 24 0 Q 18 4 12 0 Z"/>
+      <path d="M -20 10 Q -14 6 -8 10 Q -14 14 -20 10 Z"/>
+      <path d="M -8 10 Q -2 6 4 10 Q -2 14 -8 10 Z"/>
+      <path d="M 4 10 Q 10 6 16 10 Q 10 14 4 10 Z"/>
+    </g>
+    <!-- head -->
+    <ellipse cx="35" cy="-2" rx="8" ry="6" fill="#8c6a4a"/>
+    <circle cx="39" cy="-4" r="1.2" fill="#1a1a1a"/>
+    <!-- tail curled around -->
+    <path d="M -35 0 Q -50 8 -48 20 Q -40 25 -32 16" fill="none" stroke="#6b4e36" stroke-width="5" stroke-linecap="round"/>
+    <!-- legs (stubby) -->
+    <ellipse cx="-15" cy="18" rx="4" ry="3" fill="#6b4e36"/>
+    <ellipse cx="15" cy="18" rx="4" ry="3" fill="#6b4e36"/>
+  </g>
+  <!-- pangolin quote -->
+  <g transform="translate(250, 213)">
+    <text x="0" y="0" fill="#8c6a4a" font-size="9" font-style="italic">
+      "every scale is a citation.
+    </text>
+    <text x="0" y="12" fill="#8c6a4a" font-size="9" font-style="italic">
+      uncite one and the whole armor opens."
+    </text>
+    <text x="0" y="30" fill="#6b7485" font-size="7">— pangolin, on axiom discipline</text>
+  </g>
+
+  <!-- small stamp top right -->
+  <g transform="translate(850, 30)">
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#6cf8d4" stroke-width="0.8"/>
+    <text x="0" y="-2" fill="#6cf8d4" font-size="7" text-anchor="middle">S239</text>
+    <text x="0" y="7" fill="#6cf8d4" font-size="8" text-anchor="middle" font-weight="bold">10↓</text>
+  </g>
+</svg>
