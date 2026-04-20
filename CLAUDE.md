@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-20T09:20:55-06:00 -->
+<!-- Last updated: 2026-04-20T09:31:24-06:00 -->
 
 ## Current Project State
 
@@ -311,11 +311,11 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 2
-- Done: 685 (genuine proofs)
+- Done: 684 (genuine proofs)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 2
+- Ready: 0
 - Blocked: 0
-- Stuck: 0
+- Stuck: 2
 
 ### Recently Proven
 - `simply_connected` — session 237
@@ -332,7 +332,17 @@ Build completed successfully.
 - `weighted_stepFun_L2_convergence` — session 211
 
 ### Sessions Completed
-       239 sessions
+       240 sessions
 
 ### Next Priority
-(check latest journal)
+**Next session should NOT attack the FockSpace completeness sorrys
+unless budget allows a 500-line Completion refactor.** Better next
+targets:
+
+1. Investigate the 20 conditional-form theorems identified in
+   `.conditional-form-report.json` — especially the YM main theorem.
+   Are these all genuinely conditional (upstream needed) or are some
+   over-hypothesised and can be unconditioned?
+2. Fix `generate-guards.py` comment-parser bug (it emitted a guard
+   on the word "applies").
+3. Consider the

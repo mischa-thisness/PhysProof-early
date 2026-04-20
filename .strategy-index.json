@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T09:20:54.139815",
+  "generated": "2026-04-20T09:31:22.957745",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10403,6 +10403,68 @@
       "sorry_refs": [
         "make loop-end"
       ]
+    },
+    {
+      "description": "**Worked.** The opaque-Prop + placeholder-axiom pattern for True fields",
+      "session": 240,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work.** Attempted FockSpace refactor via `UniformSpace.Completion`",
+      "session": 240,
+      "heading": "What worked",
+      "sorry_refs": [
+        "UniformSpace.Completion"
+      ]
+    },
+    {
+      "description": "**Rejected alternative.** Adding `[FiniteDimensional \u2102 h]` to the",
+      "session": 240,
+      "heading": "What worked",
+      "sorry_refs": [
+        "[FiniteDimensional \u2102 h]"
+      ]
+    },
+    {
+      "description": "**Pattern: opaque placeholder Prop + named axiom.** When a structure",
+      "session": 240,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When NOT to apply.** Bare `Prop`-typed fields with",
+      "session": 240,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Prop"
+      ]
+    },
+    {
+      "description": "**Hidden epistemic commitments.** The old `smooth : True := trivial`",
+      "session": 240,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "smooth : True := trivial"
+      ]
+    },
+    {
+      "description": "*more honest*: content that was latently committed at Level 5 is now",
+      "session": 240,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Comment-parser fragility.** The sorry-regression-guard generator",
+      "session": 240,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The \"tainted done\" false positive.** The audit reports",
+      "session": 240,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -15788,7 +15850,7 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1423,
+    "journal_insights": 1432,
     "successful_attempts": 259,
     "failed_attempts": 3,
     "activity_events": 4,
