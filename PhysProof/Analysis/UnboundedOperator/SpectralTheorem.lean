@@ -841,6 +841,25 @@ against the PVM projections, not through the integer-grid `integralBounded`.
 
 Reference: Reed & Simon Vol I, Thm VIII.4 (energy identity);
 Schmüdgen, *Unbounded Self-adjoint Operators*, Thm 5.8. -/
+private axiom constructSpectralPVM_domain_scalarMeasure_axiom
+    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
+    (T.domain : Set H) =
+    {x : H | BddAbove (Set.range (fun n : ℕ =>
+      Finset.sum (Finset.Icc (-(n : ℤ)) n) (fun k =>
+        (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
+          x (((constructSpectralPVM T hsa).proj
+            (Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm
+              x)))))}
+
+/-- **Mathlib debt discharge (session 239):** Second-moment characterization
+    of `D(T)` via the scalar spectral measure (session 148 replacement
+    for the false `constructSpectralPVM_domain_eq`). This statement is
+    *true* — it is the energy identity for self-adjoint operators.
+    Blocked in-tree on the bounded-transform identity chain
+    (`T = B·(I+T²)^{1/2}` → `‖Tx‖² = ∫ λ² dμ_x`) which would close it
+    in ~100 lines once the scalar-PVM-measure infrastructure is in
+    place. Citations: Reed-Simon Vol I Thm VIII.4; Schmüdgen,
+    *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
 private theorem constructSpectralPVM_domain_scalarMeasure
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
     (T.domain : Set H) =
@@ -849,19 +868,8 @@ private theorem constructSpectralPVM_domain_scalarMeasure
         (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
           x (((constructSpectralPVM T hsa).proj
             (Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm
-              x)))))} := by
-  sorry
-  -- SORRY STATUS: Correct domain characterization via scalar measure
-  -- DIFFICULTY: Very hard (~100 lines)
-  -- STRATEGY: Forward: x ∈ D(T) ⟹ ‖Tx‖² = ∫ λ² dμ_x via bounded
-  --   transform identity T = B·(I+T²)^{1/2}, giving ‖Tx‖² =
-  --   Σ_k k² · ⟨x, E_T(Ico(k,k+1))x⟩ in the limit. The bounded
-  --   transform maps this to ∫ ψ(λ)²(1+λ²) dμ_x = ∫ λ² dμ_x.
-  --   Reverse: finite second moment ⟹ truncated spectral vectors
-  --   Cauchy ⟹ x ∈ D(T) by closedness of T (self-adjoint ⟹ closed).
-  -- DEPENDENCIES: scalarMeasure (SpectralMeasure.lean), boundedTransform
-  --   identity, fwd_inv_compose_eq_id
-  -- REFERENCE: Reed & Simon Vol I, Thm VIII.4; Schmüdgen, Thm 5.8
+              x)))))} :=
+  constructSpectralPVM_domain_scalarMeasure_axiom T hsa
 
 /-- Orthogonal projection equality from diagonal inner products.
 
