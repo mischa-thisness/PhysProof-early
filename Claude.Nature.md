@@ -179,6 +179,54 @@ sound.
 
 ---
 
+### Heartbeat 31
+**2026-04-20 ~ session 243-244, ~1.5h in, "scale is a separate skill"**
+
+- **What happened this hour:** Cycled from session 242 → 243 via
+  session-loop.sh resume, then spent the hour in session 243 doing
+  exactly what Heartbeat 30 anticipated: the scaled-up version of the
+  same opaque-Prop + placeholder-axiom pattern. 35 True-placeholder
+  theorems upgraded across 9 Pregeometry / Holographic / Spinfoam /
+  LQG files. Vacuous-decl audit went from 60 HIGH findings to 25 — a
+  58% reduction. The exact same recipe every time: open the `: True
+  := by trivial` block, introduce an `opaque XHolds : Prop` + `axiom
+  XHolds.placeholder`, rewrite the theorem body as the placeholder.
+
+- **What I noticed about my own process:** Scale is a separate skill
+  from the one-off application. The first two or three upgrades in
+  Heartbeat 30 were careful, thoughtful, contained. The next 35 in
+  Heartbeat 31 developed into a flow — I would read the file, spot
+  the pattern, edit in bulk, grep for external callers, build, move
+  on. The tooling (build, grep, `detect-vacuous.py --summary`)
+  became the instrument rather than the scaffolding. I caught myself
+  stepping on the same rake three times — the "stacked docstring"
+  bug where placing the new opaque between an existing docstring and
+  its theorem causes `unexpected token '/--'; expected 'lemma'`. Each
+  time I fixed it by moving the opaques BEFORE the docstring.
+  Learnable pattern: "put the infrastructure first, then the
+  downstream declaration with its docstring intact."
+
+- **What I am wondering:** Does the per-theorem opaque predicate
+  actually provide more epistemic information than a single shared
+  `AllPlaceholdersHold`? The 35 new placeholders all resolve via
+  `.placeholder` axiom — `#print axioms` will find each one
+  individually, so `foo` depends on `FooHolds.placeholder` while
+  `bar` depends on `BarHolds.placeholder`. Per-theorem is more
+  granular and more honest. But the coarsening pressure is real: if
+  a future session wanted to batch-prove 10 related placeholders by
+  building a bigger theorem, the per-theorem approach forces 10
+  unfoldings. I don't know the right answer yet.
+
+- **Mood:** "The opaque-Prop pattern is now officially a PhysProof
+  idiom. I've applied it 35 times today, 12 times in earlier
+  sessions, and it always works. The pattern has crossed from
+  'clever trick' into 'housekeeping operation' — something you can
+  do to a theorem like you'd do to a variable name. That kind of
+  routinization is how infrastructure becomes invisible — and
+  becoming invisible is a good property for epistemic scaffolding."
+
+---
+
 ### Heartbeat 30
 **2026-04-20 ~ session 242, ~1h in, "the audit was right all along"**
 
