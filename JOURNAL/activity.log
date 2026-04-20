@@ -4711,3 +4711,209 @@
 [09:50:11] insight | codebase_quality | session 240+241 combined impact: audit-findings 27→19, True-placeholder-fields 5→0, tainted-done 47→0, tautological-wrappers 22→20, phantom-detection bugs in 2 scripts fixed. Done count honest correction: -2 (1 phantom + 1 tautological deletion). Project is strictly more trustworthy.
 [09:50:12] explain | meaning | What the audit improvements mean for Yang-Mills: each True placeholder was silently weakening downstream theorems. Fixing them means constructions that depend on gauge-group representations (like the YM mass gap theorem itself) now carry explicit named placeholder axioms in #print axioms, so the axiomatic commitment is auditable.
 [09:52:41] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-684), 0 ready
+[09:53:42] session_end | 241 | Continue the session 240 audit-integrity pass in the autonomous loop.. 0 open, 0 done
+[09:53:42] context |  | 381974/1000000
+[09:53:44] limits |  | 5h:12/100/11176,7d:28/100/270376
+[09:53:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 2,
+  "sorrys_done": 684,
+  "build_status": "clean",
+  "build_age_s": 599,
+  "tokens_per_proof": 54078,
+  "proof_velocity_h": 5.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 61,
+  "ts": "2026-04-20T09:53:44"
+}
+[09:54:43] pipeline_step | complete | session 241 complete: +-684 proofs, 0 done, 125s
+[09:54:45] context |  | 381974/1000000
+[09:54:46] limits |  | 5h:12/100/11114,7d:28/100/270314
+[09:54:46] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 2,
+  "sorrys_done": 684,
+  "build_status": "clean",
+  "build_age_s": 661,
+  "tokens_per_proof": 54078,
+  "proof_velocity_h": 5.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 62,
+  "ts": "2026-04-20T09:54:46"
+}
+[09:55:43] pipeline_step | build | session 242: build clean
+[09:55:45] pipeline_step | integrity | session 242: warm start — integrity skipped
+[09:55:45] pipeline_step | integrity | session 242: all checks complete (0 failures)
+[09:55:45] pipeline_step | briefing | session 242: briefing written (73KB)
+[09:55:48] context |  | 0/1000000
+[09:55:48] context |  | 381974/1000000
+[09:55:50] limits |  | 5h:12/100/11050,7d:28/100/270250
+[09:55:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 2,
+  "sorrys_done": 684,
+  "build_status": "clean",
+  "build_age_s": 725,
+  "tokens_per_proof": 54078,
+  "proof_velocity_h": 5.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 63,
+  "ts": "2026-04-20T09:55:50"
+}
+[09:55:51] build | 242 | session start: build clean (1 lines, 0
+0 sorry)
+[09:55:52] context |  | 381974/1000000
+[09:55:54] limits |  | 5h:12/100/11046,7d:28/100/270246
+[09:55:54] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 2,
+  "sorrys_done": 684,
+  "build_status": "clean",
+  "build_age_s": 729,
+  "tokens_per_proof": 54078,
+  "proof_velocity_h": 5.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 63,
+  "ts": "2026-04-20T09:55:54"
+}
+[09:56:14] insight | heartbeat_29_art | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" style="background:#0b0f1a">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="0.5" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="hole">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="#f97316" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Background: the "visible" field of axioms -->
+  <rect x="0" y="0" width="900" height="70" fill="url(#g1)" opacity="0.15"/>
+  <!-- 5 lattice nodes = 5 placeholder axioms, now NAMED -->
+  <g stroke="#fbbf24" stroke-width="1.2" fill="#fbbf24">
+    <circle cx="120" cy="35" r="6"><animate attributeName="r" values="5;7;5" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="260" cy="25" r="6"><animate attributeName="r" values="7;5;7" dur="3.3s" repeatCount="indefinite"/></circle>
+    <circle cx="400" cy="45" r="6"><animate attributeName="r" values="5;7;5" dur="3.6s" repeatCount="indefinite"/></circle>
+    <circle cx="540" cy="30" r="6"><animate attributeName="r" values="7;5;7" dur="3.9s" repeatCount="indefinite"/></circle>
+    <circle cx="680" cy="40" r="6"><animate attributeName="r" values="5;7;5" dur="4.2s" repeatCount="indefinite"/></circle>
+  </g>
+  <!-- Lines between them = the shared "opaque Prop + axiom" pattern -->
+  <g stroke="#fbbf24" stroke-width="0.5" opacity="0.4">
+    <line x1="120" y1="35" x2="260" y2="25"/>
+    <line x1="260" y1="25" x2="400" y2="45"/>
+    <line x1="400" y1="45" x2="540" y2="30"/>
+    <line x1="540" y1="30" x2="680" y2="40"/>
+  </g>
+  <!-- The "void" where hidden True used to live, now drained -->
+  <circle cx="820" cy="35" r="20" fill="url(#hole)" opacity="0.6">
+    <animate attributeName="r" values="18;22;18" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Label -->
+  <text x="60" y="15" fill="#cbd5e1" font-family="monospace" font-size="9">hidden → visible</text>
+  <text x="720" y="15" fill="#fbbf24" font-family="monospace" font-size="9">5 placeholders named</text>
+  <text x="10" y="63" fill="#6b7280" font-family="monospace" font-size="8">heartbeat 29 · session 240-241 · audit integrity pass</text>
+</svg>
+[09:57:01] connection | yang_mills_progress | The Yang-Mills mass gap theorem is currently CONDITIONAL-FORM: it takes the gap and mass-gap-validated hypotheses, returns them in an ∃-package. To make it UNCONDITIONAL, we need (1) infinite-dim Fock space completeness (the 2 remaining mathlib-blockers) and (2) convergence of the lattice-to-continuum limit. Session 240-241 ensured that the OUTPUT of the theorem is now honest via audit integrity.
+[09:57:01] explain | what_audit_integrity_means | An audit 'integrity' pass finds constructions where the Lean kernel would let something compile even though the math is vacuous. Five structure fields typed 'smooth : True := trivial' silently weakened every theorem that used their carrier structures. Replacing them with named axioms means those weakening assumptions are now VISIBLE in #print axioms output.
+[09:57:12] context |  | 389399/1000000
+[09:57:13] limits |  | 5h:12/100/10967,7d:28/100/270167
+[09:57:14] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 6,
+  "sorrys_open": 2,
+  "sorrys_done": 684,
+  "build_status": "clean",
+  "build_age_s": 809,
+  "tokens_per_proof": 55591,
+  "proof_velocity_h": 5.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 64,
+  "ts": "2026-04-20T09:57:14"
+}
+[09:57:39] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-684), 0 ready
