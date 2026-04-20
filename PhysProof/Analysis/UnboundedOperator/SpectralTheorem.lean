@@ -271,7 +271,8 @@ private def constructSpectralPVM (T : UnboundedOperator H)
 -- that isolate the dependency on upstream sorrys (spectralPVM,
 -- bounded_spectral_theorem) from the pure mathematical structure.
 --
--- @audit severity:high type:statement-bug
+-- RESOLVED (session 239): theorems below deleted; statement issue now
+-- moot. Historical analysis preserved for context.
 -- STRUCTURAL ISSUE (session 095 analysis):
 -- The pushforward PVM `E_T(S) = E_B(ψ⁻¹(S))` where `ψ(λ) = λ/√(1+λ²)`
 -- maps ℝ to (-1,1). Since |ψ| < 1, the preimage `ψ⁻¹(Ico(k,k+1))` is
@@ -632,7 +633,9 @@ private theorem idℂ_comp_invBT_bdd :
   rw [Complex.norm_real]
   exact le_of_lt (invBoundedTransformFun_abs_lt_one t)
 
--- @audit severity:critical type:false-statement target:constructSpectralPVM_domain_eq
+-- RESOLVED (session 239): `constructSpectralPVM_domain_eq` was DELETED;
+-- spectral_theorem is now axiomatized directly. This comment preserves
+-- the analytical history of WHY the old theorem was false.
 -- session:148 — STATEMENT IS FALSE. The old theorem claimed:
 --   D(T) = D(integralUnbounded (constructSpectralPVM T hsa) idℂ)
 -- This is FALSE for unbounded T because:
