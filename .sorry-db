@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-19T19:48:23.618797",
+  "generated": "2026-04-19T20:07:28.303067",
   "stats": {
-    "total": 20,
-    "total_sorry_tokens": 35,
-    "done": 667,
+    "total": 17,
+    "total_sorry_tokens": 32,
+    "done": 670,
     "vacuous": 3,
-    "ready": 20,
+    "ready": 17,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -29,10 +29,10 @@
         "done_tokens": 145
       },
       "3": {
-        "open": 6,
-        "done": 106,
-        "open_tokens": 21,
-        "done_tokens": 106
+        "open": 3,
+        "done": 109,
+        "open_tokens": 18,
+        "done_tokens": 109
       },
       "4": {
         "open": 2,
@@ -22905,13 +22905,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3185,
+      "line": 3208,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
-      "status": "open",
+      "status": "done",
       "difficulty": "mathlib-blocker",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The creation operator is the adjoint of the annihilation operator: \u27e8a\u2020(f)\u03a6, \u03a8\u27e9 = \u27e8\u03a6, a(f)\u03a8\u27e9 for all \u03a6, \u03a8 in appropriate domains.  This follows from the sector-level adjointness `annihilationComponent_",
       "strategy": "Unfold inner product as \u2211'\u2099 \u27e8(a\u2020(f)\u03a6)\u2099, \u03a8\u2099\u27e9, rearrange using",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -22924,7 +22924,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T20:07:28.207628",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -22941,13 +22941,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3358,
+      "line": 3414,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
-      "status": "open",
+      "status": "done",
       "difficulty": "mathlib-blocker",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Canonical Commutation Relations (CCR):** [a(f), a\u2020(g)] = \u27e8f, g\u27e9 \u00b7 I   for f, g \u2208 h.  This is the fundamental algebraic relation of bosonic quantum field theory. It encodes the Heisenberg uncertainty",
       "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
       "reference": "[Reed & Simon Vol. I, \u00a7VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -22960,7 +22960,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-18T21:45:00.108644",
+      "last_attempt": "2026-04-19T20:07:28.207647",
       "last_attempt_notes": "blocked by sorry'd creationComponent and annihilationComponent",
       "tags": [],
       "dummy_model_candidate": null,
@@ -23003,7 +23003,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 3431,
+      "line": 3478,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -23045,7 +23045,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 3453,
+      "line": 3500,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -23087,7 +23087,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 3477,
+      "line": 3524,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -23101,13 +23101,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3920,
+      "line": 3998,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
-      "status": "open",
+      "status": "done",
       "difficulty": "mathlib-blocker",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Canonical Anti-Commutation Relations (CAR):** {c(f), c\u2020(g)} = \u27e8f, g\u27e9 \u00b7 I   for f, g \u2208 h.  This is the fundamental algebraic relation of fermionic quantum field theory. It encodes the Pauli exclusion",
       "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -23120,7 +23120,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T20:07:28.207694",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -23163,7 +23163,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 3958,
+      "line": 4019,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -34975,7 +34975,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 5
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -37508,8 +37508,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

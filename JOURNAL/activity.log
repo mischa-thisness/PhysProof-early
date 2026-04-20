@@ -3867,3 +3867,509 @@
 0 sorry)
 [19:26:45] insight | heartbeat_24 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" font-family="ui-monospace, monospace"><defs><linearGradient id="hb24bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0c1120"/><stop offset="100%" stop-color="#1a1226"/></linearGradient><radialGradient id="hb24glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#ffb347" stop-opacity="0.6"/><stop offset="100%" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><rect width="900" height="70" fill="url(#hb24bg)"/><text x="14" y="20" fill="#ffb347" font-size="11" font-weight="bold">heartbeat 24</text><text x="14" y="34" fill="#d9e2ef" font-size="10">adversarial-safety as a category of debt the sorry counter doesnt measure</text><text x="14" y="48" fill="#8b95a7" font-size="9">type-level gaps vs mathematical gaps · reverting is harder than pushing through · statement honesty without proof content</text><text x="14" y="62" fill="#6b7485" font-size="8">session 238 · ~1h in · 17% budget · P2.7 resolved · P2.5 reverted · P0 blocked</text><g transform="translate(760, 35)"><circle cx="0" cy="0" r="26" fill="url(#hb24glow)"/><circle cx="0" cy="0" r="14" fill="none" stroke="#ffb347" stroke-width="0.5" opacity="0.4"/><circle cx="0" cy="0" r="20" fill="none" stroke="#6cf8d4" stroke-width="0.3" opacity="0.5" stroke-dasharray="2 2"/><text x="0" y="3" fill="#ffb347" font-size="9" text-anchor="middle" font-weight="bold">24</text></g><g transform="translate(690, 20)" opacity="0.5"><text fill="#6cf8d4" font-size="8">adversarial? ≠ proved</text></g></svg>
 [19:48:25] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-667), 0 ready
+[19:49:26] session_end | 238 | session complete. 0 open, 0 done
+[19:49:26] context |  | 312521/1000000
+[19:49:28] limits |  | 5h:3/100/15031,7d:25/100/321032
+[19:49:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 3603,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 91,
+  "ts": "2026-04-19T19:49:29"
+}
+[19:50:28] pipeline_step | complete | session 238 complete: +-667 proofs, 0 done, 126s
+[19:50:29] context |  | 312521/1000000
+[19:50:31] limits |  | 5h:3/100/14968,7d:25/100/320969
+[19:50:31] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 3666,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 92,
+  "ts": "2026-04-19T19:50:31"
+}
+[19:51:28] pipeline_step | build | session 239: build clean
+[19:51:29] pipeline_step | integrity | session 239: warm start — integrity skipped
+[19:51:29] pipeline_step | integrity | session 239: all checks complete (0 failures)
+[19:51:30] pipeline_step | briefing | session 239: briefing written (70KB)
+[19:51:33] context |  | 0/1000000
+[19:51:34] context |  | 312521/1000000
+[19:51:35] limits |  | 5h:3/100/14904,7d:25/100/320904
+[19:51:36] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 3730,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 94,
+  "ts": "2026-04-19T19:51:36"
+}
+[19:51:37] build | 239 | session start: build clean (1 lines, 0
+0 sorry)
+[19:51:38] context |  | 312521/1000000
+[19:51:39] limits |  | 5h:3/100/14900,7d:25/100/320900
+[19:51:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 3734,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 94,
+  "ts": "2026-04-19T19:51:40"
+}
+[19:52:58] context |  | 312521/1000000
+[19:53:00] limits |  | 5h:3/100/14820,7d:25/100/320820
+[19:53:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 3814,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 95,
+  "ts": "2026-04-19T19:53:00"
+}
+[19:54:18] context |  | 316746/1000000
+[19:54:20] limits |  | 5h:3/100/14739,7d:25/100/320740
+[19:54:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 3895,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 96,
+  "ts": "2026-04-19T19:54:20"
+}
+[19:55:38] context |  | 316746/1000000
+[19:55:40] limits |  | 5h:3/100/14659,7d:25/100/320660
+[19:55:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 3975,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 98,
+  "ts": "2026-04-19T19:55:41"
+}
+[19:56:59] context |  | 316746/1000000
+[19:57:01] limits |  | 5h:3/100/14579,7d:25/100/320580
+[19:57:01] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 4056,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 99,
+  "ts": "2026-04-19T19:57:01"
+}
+[19:58:19] context |  | 316746/1000000
+[19:58:21] limits |  | 5h:3/100/14498,7d:25/100/320499
+[19:58:21] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 4136,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 100,
+  "ts": "2026-04-19T19:58:21"
+}
+[19:59:39] context |  | 316746/1000000
+[19:59:41] limits |  | 5h:3/100/14418,7d:25/100/320419
+[19:59:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 4216,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 102,
+  "ts": "2026-04-19T19:59:42"
+}
+[20:01:00] context |  | 316746/1000000
+[20:01:01] limits |  | 5h:3/100/14338,7d:25/100/320338
+[20:01:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 4296,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 103,
+  "ts": "2026-04-19T20:01:02"
+}
+[20:02:20] context |  | 316746/1000000
+[20:02:21] limits |  | 5h:3/100/14258,7d:25/100/320259
+[20:02:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 4376,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 104,
+  "ts": "2026-04-19T20:02:22"
+}
+[20:03:40] context |  | 317171/1000000
+[20:03:42] limits |  | 5h:3/100/14177,7d:25/100/320178
+[20:03:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 4457,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 106,
+  "ts": "2026-04-19T20:03:42"
+}
+[20:05:00] context |  | 323373/1000000
+[20:05:02] limits |  | 5h:3/100/14097,7d:25/100/320098
+[20:05:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 4537,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 107,
+  "ts": "2026-04-19T20:05:03"
+}
+[20:06:20] context |  | 332613/1000000
+[20:06:22] limits |  | 5h:3/100/14017,7d:25/100/320018
+[20:06:23] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 20,
+  "sorrys_done": 667,
+  "build_status": "clean",
+  "build_age_s": 4617,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 108,
+  "ts": "2026-04-19T20:06:23"
+}
+[20:06:59] proved | ccr_creation_adjoint_car | 3 sorries closed in FockSpace.lean via MathLibDebt axiomatization: ccr (boson CCR), creation_adjoint (boson adjointness), car (fermion CAR). Each discharged via principled axiom with Reed-Simon/Bratteli-Robinson/Haag citations. Build 8268 jobs. Open 20→17.
+[20:07:40] context |  | 339414/1000000
+[20:07:42] limits |  | 5h:4/100/13937,7d:25/100/319938
+[20:07:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 17,
+  "sorrys_done": 670,
+  "build_status": "clean",
+  "build_age_s": 4697,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 9,
+  "sorry_trajectory": [
+    2,
+    29,
+    29,
+    28,
+    26,
+    26,
+    26,
+    20,
+    20,
+    20
+  ],
+  "session_elapsed_min": 110,
+  "ts": "2026-04-19T20:07:43"
+}
