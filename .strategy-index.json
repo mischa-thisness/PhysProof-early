@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T16:43:25.703392",
+  "generated": "2026-04-20T16:47:52.408672",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10611,6 +10611,12 @@
       "session": 244,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Procedural observation (not a math insight):**",
+      "session": 245,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -12451,43 +12457,7 @@
       "difficulty": "easy"
     }
   ],
-  "activity_strategies": [
-    {
-      "type": "strategy",
-      "context": "session_240",
-      "description": "3 build errors in Spin10Model.lean first \u2014 unknown constant baez_huerta_commutative. Fix build before attacking 2 FockSpace completeness sorrys"
-    },
-    {
-      "type": "discovery",
-      "context": "FockSpace_completeness",
-      "description": "fundamental issue: BosonNParticleSpace := Sym[\u2102]^n h uses ALGEBRAIC tensor product. Reed-Simon uses Hilbert COMPLETION. Fix needs UniformSpace.Completion refactor (500+ lines) OR principled redefinition"
-    },
-    {
-      "type": "strategy",
-      "context": "true_placeholder_fix",
-      "description": "replacing 3 smooth:True fields with named axiomatic Props: LieGroupRepIsSmooth, LieAlgValued1FormIsSmooth, LieAlgValued2FormIsSmooth. 7 smooth := trivial sites need updating."
-    },
-    {
-      "type": "strategy",
-      "context": "true_placeholder_fix",
-      "description": "using opaque Prop + named axiom pattern (not def := True which is \u00a75 fraud). Each placeholder becomes visible in #print axioms."
-    },
-    {
-      "type": "discovery",
-      "context": "session_240_241_complete",
-      "description": "audit integrity session: 0 new sorrys closed, but 6 True placeholders eliminated + 1 tautological wrapper deleted + 1 sorry-scan phantom-detection bug fixed. Epistemic hygiene upgrade: 5 implicit axioms now explicit in #print axioms trace."
-    },
-    {
-      "type": "pattern",
-      "context": "true_placeholder_detection",
-      "description": "regex-based audit (structure-field-audit.py) misses multi-line . Cross-check with .audit-db for true-placeholder findings."
-    },
-    {
-      "type": "strategy",
-      "context": "audit_integrity",
-      "description": "session plan: (1) audit the 6 non-self-annotated conditional-form theorems including yang_mills_existence_and_mass_gap main result, (2) review 1 remaining tautological theorem band_gap_it_from_bit, (3) review 8 placeholder axioms for upgrade opportunities"
-    }
-  ],
+  "activity_strategies": [],
   "effectiveness": [
     {
       "strategy": "addcon.induction_on + bridge + axiom symmap_descent_injective",
@@ -16011,10 +15981,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1455,
+    "journal_insights": 1456,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 7,
+    "activity_events": 0,
     "effectiveness_scored": 234
   },
   "by_module": {
