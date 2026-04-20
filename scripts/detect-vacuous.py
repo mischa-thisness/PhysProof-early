@@ -128,8 +128,37 @@ def classify_vacuous(sig_text, kind):
     """
     findings = []
 
-    # Normalize: collapse whitespace, strip comments
-    clean = re.sub(r"--.*$", "", sig_text, flags=re.MULTILINE)
+    # Normalize: strip block comments (same-shape whitespace so line
+    # numbers stay stable), strip `-- ...` line comments, collapse
+    # whitespace. Block-comment stripping matters because docstrings /
+    # inline comments can legitimately mention `∃ f, True` in prose
+    # without the theorem signature itself being vacuous.
+    def _strip_block_comments(s: str) -> str:
+        out: list[str] = []
+        i = 0
+        depth = 0
+        while i < len(s):
+            if depth == 0 and s[i:i+2] == "/-":
+                depth = 1
+                i += 2
+                continue
+            if depth > 0 and s[i:i+2] == "/-":
+                depth += 1
+                i += 2
+                continue
+            if depth > 0 and s[i:i+2] == "-/":
+                depth -= 1
+                i += 2
+                continue
+            if depth > 0:
+                out.append(" " if s[i] != "\n" else "\n")
+            else:
+                out.append(s[i])
+            i += 1
+        return "".join(out)
+
+    clean = _strip_block_comments(sig_text)
+    clean = re.sub(r"--.*$", "", clean, flags=re.MULTILINE)
     clean = re.sub(r"\s+", " ", clean).strip()
 
     # Check for `∃! ... , True`
