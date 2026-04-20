@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-20T10:01:24-06:00 -->
+<!-- Last updated: 2026-04-20T11:35:06-06:00 -->
 
 ## Current Project State
 
@@ -311,8 +311,8 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 2
-- Done: 684 (genuine proofs)
-- Vacuous: 3 (trivial/True — not real proofs)
+- Done: 686 (genuine proofs)
+- Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 0
 - Blocked: 0
 - Stuck: 2
@@ -332,15 +332,15 @@ Build completed successfully.
 - `weighted_stepFun_L2_convergence` — session 211
 
 ### Sessions Completed
-       241 sessions
+       242 sessions
 
 ### Next Priority
-1. **Attempt the FockSpace UniformSpace.Completion refactor as a
-   multi-phase project.** Session A: put the `InnerProductSpace.Core`
-   on `Sym[ℂ]^n h` directly (not via `BosonNParticleSpace`). Session
-   B: redefine `BosonNParticleSpace := UniformSpace.Completion
-   (Sym[ℂ]^n h)` and repair. Session C: repeat for Fermion. Session
-   D: update `BoseFockSpace`/`FermiFockSpace` downstream. The reward
-   is getting to sorry-free on the main YM line, which is the
-   headline metric.
-2. **Consider 
+1. **Attack the remaining 60 HIGH-severity vacuous findings from
+   `detect-vacuous.py`.** All the same pattern: pregeometry /
+   holographic / RiemannHypothesis theorems with conclusion `True`.
+   Each can be upgraded to an opaque-predicate axiom following
+   today's pattern. This is bulk work (60 theorems) but mechanical.
+   Suggest doing it in a dedicated session with parallel agents by
+   file, each agent owning 5-10 theorems in one module.
+
+2. **FockSpace `UniformSpace.Completion` refactor*

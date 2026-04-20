@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T10:01:22.776822",
+  "generated": "2026-04-20T11:35:04.172214",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10517,6 +10517,46 @@
       "session": 241,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**The opaque-predicate + placeholder-axiom pattern scales.** It has",
+      "session": 242,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Scanner upgrades are cheap and durable.** The conditional-form",
+      "session": 242,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Hidden vs named axioms.** Heartbeat 29 (session 240) made this",
+      "session": 242,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Detector upgrades pay dividends.** One 20-line Python change",
+      "session": 242,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`\u2203 f, True` is a recurring vacuity pattern.** Session 197",
+      "session": 242,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u2203 f, True"
+      ]
+    },
+    {
+      "description": "**`Prop` fields are a type-system anti-pattern.** When a",
+      "session": 242,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Prop"
+      ]
     }
   ],
   "successful_strategies": [
@@ -12387,6 +12427,11 @@
       "type": "pattern",
       "context": "true_placeholder_detection",
       "description": "regex-based audit (structure-field-audit.py) misses multi-line . Cross-check with .audit-db for true-placeholder findings."
+    },
+    {
+      "type": "strategy",
+      "context": "audit_integrity",
+      "description": "session plan: (1) audit the 6 non-self-annotated conditional-form theorems including yang_mills_existence_and_mass_gap main result, (2) review 1 remaining tautological theorem band_gap_it_from_bit, (3) review 8 placeholder axioms for upgrade opportunities"
     }
   ],
   "effectiveness": [
@@ -15912,10 +15957,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1440,
+    "journal_insights": 1446,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 6,
+    "activity_events": 7,
     "effectiveness_scored": 234
   },
   "by_module": {
