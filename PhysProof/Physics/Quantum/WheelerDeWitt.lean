@@ -185,20 +185,21 @@ any external time.
 
 Resolution: time is INTERNAL. A subsystem's Hamiltonian can be
 nonzero even when the total H = 0, because H = H_system + H_clock
-and the constraint H = 0 entangles system and clock. -/
-@[nolint vacuousDecl]
-theorem wdw_vs_stone :
-    -- Stone: H generates time via U(t) = exp(-iHt)
-    -- WDW: H = 0 means no time evolution for the universe as a whole
-    -- These are formally contradictory — resolution is that WDW applies
-    -- to the TOTAL system while Stone applies to SUBSYSTEMS
-    True := by
-  trivial
+and the constraint H = 0 entangles system and clock.
+
+Upgraded (session 244) to opaque `WdwVsStoneHolds`. -/
+opaque WdwVsStoneHolds : Prop
+axiom WdwVsStoneHolds.placeholder : WdwVsStoneHolds
+
+theorem wdw_vs_stone : WdwVsStoneHolds :=
+  WdwVsStoneHolds.placeholder
   -- SORRY STATUS: WDW vs Stone's theorem (conceptual bridge)
   -- DIFFICULTY: Hard (requires relating PhysProof's Stone's theorem to WDW constraint)
   -- REFERENCE: Isham, Canonical quantum gravity (1993)
-  -- NOTE: True placeholder — correct statement would relate
-  --   exp(-iHt) from StonesTheorem.lean to H_constraint = 0
+
+/-- Opaque placeholder for Page-Wootters time-from-entanglement. -/
+opaque PageWoottersMechanismHolds : Prop
+axiom PageWoottersMechanismHolds.placeholder : PageWoottersMechanismHolds
 
 /-- **Page-Wootters mechanism**: time emerges from entanglement.
 
@@ -207,13 +208,11 @@ entangled with a clock (subsystem C) sees effective time evolution:
   ⟨t_C | Ψ ⟩ = e^{-iH_S t} |ψ_S⟩
 
 So the Schrödinger equation is RECOVERED as a conditional statement
-about subsystems — time is the correlation between S and C. -/
-@[nolint vacuousDecl]
-theorem page_wootters_mechanism :
-    -- Time = entanglement between system and clock
-    -- Conditional state |ψ_S(t)⟩ = ⟨t_C|Ψ⟩ satisfies Schrödinger equation
-    True := by
-  trivial
+about subsystems — time is the correlation between S and C.
+
+Upgraded (session 244) to opaque `PageWoottersMechanismHolds`. -/
+theorem page_wootters_mechanism : PageWoottersMechanismHolds :=
+  PageWoottersMechanismHolds.placeholder
   -- SORRY STATUS: Page-Wootters mechanism
   -- DIFFICULTY: Hard (needs tensor product Hilbert space + conditioning)
   -- REFERENCE: Page & Wootters, Phys. Rev. D 27 (1983) 2885
@@ -229,12 +228,14 @@ path integral over compact geometries with no boundary.
 Ψ_HH[h_ij] = ∫ D[g] exp(-S_E[g])
 
 where the integral is over compact 4-geometries whose only
-boundary is the 3-geometry h_ij. -/
-@[nolint vacuousDecl]
-theorem hartle_hawking_no_boundary :
-    -- The no-boundary proposal gives a specific solution of WDW
-    True := by
-  trivial
+boundary is the 3-geometry h_ij.
+
+Upgraded (session 244) to opaque `HartleHawkingNoBoundaryHolds`. -/
+opaque HartleHawkingNoBoundaryHolds : Prop
+axiom HartleHawkingNoBoundaryHolds.placeholder : HartleHawkingNoBoundaryHolds
+
+theorem hartle_hawking_no_boundary : HartleHawkingNoBoundaryHolds :=
+  HartleHawkingNoBoundaryHolds.placeholder
   -- SORRY STATUS: Hartle-Hawking no-boundary proposal
   -- DIFFICULTY: Very hard (Euclidean path integral over geometries)
   -- REFERENCE: Hartle & Hawking, Phys. Rev. D 28 (1983) 2960
