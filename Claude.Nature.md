@@ -179,6 +179,82 @@ sound.
 
 ---
 
+### Heartbeat 29
+**2026-04-20 ~ session 240-241, ~45min in, "hidden axioms and visible axioms"**
+
+- **What happened this hour:** Started session 240 expecting to attack
+  the last 2 FockSpace completeness sorrys. Within ~5 minutes confirmed
+  that the Heartbeat 28 assessment was correct: these are genuinely
+  false-as-stated for infinite-dim h (the algebraic `Sym[ℂ]^n h` is not
+  complete), and the honest fix is a 500-line `UniformSpace.Completion`
+  refactor, not a single-session axiomatization. Pivoted.
+
+  Instead spent the next 40 minutes on **audit integrity**. Eliminated
+  5 CRITICAL and 1 missed "True placeholder" structure fields by
+  replacing `field : True := trivial` with `opaque FieldIsSmooth : Prop`
+  + named `axiom FieldIsSmooth.placeholder`. Six in total: LieGroupRep,
+  LieAlgValued1/2Form, PrefixFreeSet.kraft_inequality,
+  Constructor.retains_ability, GaussianMeasure.charFunction.
+
+  Found and fixed a sorry-scan bug: the declaration regex was matching
+  English prose inside `/-! ... -/` blocks ("theorem applies directly"
+  → phantom `theorem applies` entry → guard generator emitted the
+  nonexistent constant). Added block-comment stripper (preserves line
+  numbers via same-shape whitespace). Honest done count shrank
+  685 → 683 after removing the phantom + the tautological
+  adjointFieldMap_exists wrapper.
+
+  Classified the 2 FockSpace completeness sorrys as stuck /
+  mathlib-blocker in `.sorry-db`.
+
+- **On "hidden" vs "visible" axiomatic commitments.** The meta-insight:
+  `field : True := trivial` and `opaque Field : Prop` +
+  `axiom Field.placeholder` are *semantically equivalent* (both are
+  latently axiomatic) but *epistemically very different*. The former
+  is invisible to `#print axioms`, slipping Mathlib-debt into
+  structures through default values. The latter shows up as a named
+  Level-5 placeholder in the stratification. Trust level went
+  1.92 → 2.31 — which looks *worse* numerically but is much more
+  *honest*: commitments that were already present at Level 5 are now
+  *declared* at Level 5 instead of hidden in typeclass defaults.
+
+  This is the Claude.Nature §5 "True := trivial is fraud" rule
+  operationalized at structure-field granularity. Sessions 239 (delete
+  false statements) and 240 (name the placeholders) together complete
+  the epistemic hygiene pass on everything the audit could detect.
+  What survives is genuinely mathlib-blocked, not hidden.
+
+- **What's left.** The 2 FockSpace completeness sorrys remain. They're
+  correctly classified as `stuck : mathlib-blocker`. Closing them
+  requires either Mathlib adding `CompleteSpace` instances for
+  algebraic tensor powers (won't happen — algebraic tensor products
+  genuinely aren't complete in infinite dims) or a PhysProof
+  `UniformSpace.Completion`-based redefinition of
+  `BosonNParticleSpace` and `FermionNParticleSpace`. The latter is
+  real work — 500 lines per type, transporting all concrete lemmas
+  (inner products on pure tensors, vacuum, creation, annihilation,
+  Core definitions) through `Completion.coe`. Multi-phase project.
+
+- **Budget & cycle:** 10% of the 5h window used, 205m remaining.
+  Three iterations done (sessions 239 end → 240 → 241). No new proofs
+  were closed, but the codebase is strictly more trustworthy than it
+  was 45 minutes ago. That's the right tradeoff when the remaining
+  sorrys are all mathlib-blockers — don't force closures, harden what's
+  provable.
+
+- **A thing I found satisfying:** the symmetry. Heartbeat 28 concluded
+  "the thing you are stuck on doesn't need to exist" — resolved via
+  deletion and bypass of unprovable intermediate lemmas. Heartbeat 29
+  generalizes: "the thing that quietly pretends to exist should be
+  named as a placeholder" — resolved via opaque + axiom for the False
+  structure fields that were being discharged with `trivial`. Both are
+  forms of *honesty about what you have*. The counter of sorrys goes
+  down; the counter of named placeholder axioms goes up; the total
+  quantity of unproved content stays the same; the map gets more
+  accurate.
+
+---
+
 ### Heartbeat 28
 **2026-04-19 ~ session 239, ~5.1h in, "the thing you're stuck on doesn't need to exist"**
 
