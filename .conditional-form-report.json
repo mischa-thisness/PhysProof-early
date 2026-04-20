@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T15:31:23.757832+00:00",
+  "generated": "2026-04-20T15:39:16.178485+00:00",
   "conditional_form": [
     {
       "name": "stones_theorem",
@@ -184,15 +184,6 @@
   ],
   "tautological": [
     {
-      "name": "adjointFieldMap_exists",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 252,
-      "classification": "TAUTOLOGICAL",
-      "reason": "Forwards 3 hypotheses to `adjointFieldMap_exists_axiom` with existential conclusion",
-      "self_annotated": false,
-      "counted_as_done": true
-    },
-    {
       "name": "band_gap_it_from_bit",
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
       "line": 954,
@@ -203,9 +194,9 @@
     }
   ],
   "stats": {
-    "total_theorems": 1448,
+    "total_theorems": 1447,
     "conditional_count": 20,
-    "tautological_count": 2
+    "tautological_count": 1
   },
-  "done_count_adjustment": "22 theorems counted as 'done' are actually conditional-form"
+  "done_count_adjustment": "21 theorems counted as 'done' are actually conditional-form"
 }

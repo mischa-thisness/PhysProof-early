@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T09:31:22.957745",
+  "generated": "2026-04-20T09:39:15.380489",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12325,6 +12325,16 @@
       "type": "strategy",
       "context": "true_placeholder_fix",
       "description": "using opaque Prop + named axiom pattern (not def := True which is \u00a75 fraud). Each placeholder becomes visible in #print axioms."
+    },
+    {
+      "type": "discovery",
+      "context": "session_240_241_complete",
+      "description": "audit integrity session: 0 new sorrys closed, but 6 True placeholders eliminated + 1 tautological wrapper deleted + 1 sorry-scan phantom-detection bug fixed. Epistemic hygiene upgrade: 5 implicit axioms now explicit in #print axioms trace."
+    },
+    {
+      "type": "pattern",
+      "context": "true_placeholder_detection",
+      "description": "regex-based audit (structure-field-audit.py) misses multi-line . Cross-check with .audit-db for true-placeholder findings."
     }
   ],
   "effectiveness": [
@@ -15853,7 +15863,7 @@
     "journal_insights": 1432,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 4,
+    "activity_events": 6,
     "effectiveness_scored": 234
   },
   "by_module": {
