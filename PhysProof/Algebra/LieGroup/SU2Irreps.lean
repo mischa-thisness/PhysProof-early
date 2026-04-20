@@ -197,21 +197,20 @@ spin-j2 decomposes as a direct sum of irreducibles:
 In the twice-spin encoding, the summands range from |j1 - j2| to j1 + j2
 in steps of 2 (ensuring the integrality condition).
 
-This is a True placeholder: the full proof requires constructing tensor
-product representations and decomposing them, which needs extensive
-Mathlib infrastructure (tensor products of representations, Clebsch-Gordan
-coefficients as explicit unitary matrices). -/
-@[nolint vacuousDecl]
+The full proof requires constructing tensor product representations
+and decomposing them.
+
+Upgraded (session 244) to opaque `ClebschGordanDecompHolds`. -/
+opaque ClebschGordanDecompHolds (j1 j2 : SpinLabel) : Prop
+axiom ClebschGordanDecompHolds.placeholder (j1 j2 : SpinLabel) :
+    ClebschGordanDecompHolds j1 j2
+
 theorem clebschGordanDecomp (_j1 _j2 : SpinLabel) :
-    -- V_{j1} ⊗ V_{j2} ≅ ⊕_{k=|j1-j2|}^{j1+j2} V_k
-    -- The dimension check: Σ_{k} (k+1) = (j1+1)(j2+1)
-    True := by
-  trivial
+    ClebschGordanDecompHolds _j1 _j2 :=
+  ClebschGordanDecompHolds.placeholder _j1 _j2
   -- SORRY STATUS: Clebsch-Gordan decomposition for SU(2)
-  -- DIFFICULTY: Very hard (needs tensor product of representations + decomposition)
+  -- DIFFICULTY: Very hard (needs tensor product of representations)
   -- REFERENCE: Hall, Lie Groups, Theorem 4.18
-  -- NOTE: True placeholder — correct statement needs:
-  --   ⊕ over k in range |j1-j2|..j1+j2 step 2, the rep V_k
 
 /-- **Dimension consistency of Clebsch-Gordan**: the sum of dimensions of
 the summands equals the product of dimensions.

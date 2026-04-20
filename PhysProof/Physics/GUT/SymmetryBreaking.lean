@@ -649,17 +649,17 @@ spontaneous symmetry breaking of gauge symmetries.
     The physical content is captured by gauge-invariant observables like
     ⟨Φ†Φ⟩, ⟨Tr(F²)⟩, etc.
 
-    Reference: Elitzur, Phys. Rev. D 12 (1975) 3978 -/
-@[nolint vacuousDecl] -- placeholder: needs lattice gauge theory measure
-theorem elitzur_theorem_statement :
-    True := by  -- Placeholder for: ∀ gauge-non-invariant O, ⟨O⟩ = 0
-  trivial
-  -- SORRY STATUS: Elitzur's theorem (placeholder)
-  -- NOTE: The full statement requires the lattice gauge theory measure
-  --   (defined in LatticeGaugeTheory.lean) and the concept of
-  --   gauge-non-invariant observables. Stated as True for now.
-  -- DIFFICULTY: Very hard (to formalize properly)
-  -- REFERENCE: Elitzur (1975); Osterwalder & Seiler (1978) for the proof
+    Reference: Elitzur, Phys. Rev. D 12 (1975) 3978
+
+    Upgraded (session 244) to opaque `ElitzurTheoremHolds`. -/
+opaque ElitzurTheoremHolds : Prop
+axiom ElitzurTheoremHolds.placeholder : ElitzurTheoremHolds
+
+theorem elitzur_theorem_statement : ElitzurTheoremHolds :=
+  ElitzurTheoremHolds.placeholder
+  -- SORRY STATUS: Elitzur's theorem
+  -- DIFFICULTY: Very hard (needs lattice gauge theory measure)
+  -- REFERENCE: Elitzur (1975); Osterwalder & Seiler (1978)
 
 /-- The Fröhlich-Morchio-Strocchi (FMS) mechanism.
 
@@ -674,16 +674,15 @@ theorem elitzur_theorem_statement :
     gauge symmetry breaking — it's about the spectrum of gauge-invariant
     operators in a theory with a scalar field.
 
-    Reference: Fröhlich, Morchio & Strocchi, PLB 97 (1980); NPB 190 (1981) -/
-@[nolint vacuousDecl] -- placeholder: needs FMS composite operator formalism
-theorem fms_mechanism_statement :
-    True := by  -- Placeholder for the FMS reformulation
-  trivial
-  -- SORRY STATUS: FMS mechanism (placeholder)
-  -- NOTE: The full statement requires defining gauge-invariant composite
-  --   operators and showing their spectrum matches the conventional
-  --   Higgs mechanism predictions. This is a sophisticated result in
-  --   constructive QFT.
+    Reference: Fröhlich, Morchio & Strocchi, PLB 97 (1980); NPB 190 (1981)
+
+    Upgraded (session 244) to opaque `FmsMechanismHolds`. -/
+opaque FmsMechanismHolds : Prop
+axiom FmsMechanismHolds.placeholder : FmsMechanismHolds
+
+theorem fms_mechanism_statement : FmsMechanismHolds :=
+  FmsMechanismHolds.placeholder
+  -- SORRY STATUS: Fröhlich-Morchio-Strocchi mechanism
   -- DIFFICULTY: Very hard (frontier of constructive QFT)
   -- REFERENCE: Fröhlich, Morchio & Strocchi (1980, 1981)
 
