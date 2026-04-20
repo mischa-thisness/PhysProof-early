@@ -300,8 +300,42 @@ theorem yang_mills_existence_and_mass_gap
   --   - Balaban series: ultraviolet stability for YM_4
   --     (1984-1989, ~1000 pages)
 
+/-- **UNCONDITIONAL Clay Millennium Yang-Mills mass gap — OPEN.**
+
+    Given a compact simple gauge group `G`, a classical Yang-Mills Lagrangian,
+    and Euler-Lagrange operator, there exists a nontrivial Wightman quantum
+    field theory for `G` whose Hamiltonian has a strictly positive mass gap
+    and whose classical limit recovers the given Lagrangian.
+
+    This is the **honest statement** of the Clay Millennium Prize problem:
+    no mass-gap hypothesis is supplied on the input side. The conditional-form
+    theorem `yang_mills_existence_and_mass_gap` above discharges this
+    immediately once a constructive QFT provides the missing ingredients.
+
+    **STATUS: `sorry` — OPEN Millennium Prize Problem.** -/
+theorem yang_mills_existence_and_mass_gap_unconditional
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G]
+    (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp := by
+  sorry
+  -- NOTE: honest version of `yang_mills_existence_and_mass_gap` added
+  --   session 247 — the conditional-form theorem above repackages its
+  --   own hypotheses as the conclusion. This `_unconditional` variant
+  --   states the claim *without* assuming the mass gap as input and is
+  --   therefore the honest target for the Clay Millennium Prize.
+
 -- The Yang-Mills mass gap theorem statement
 #check @yang_mills_existence_and_mass_gap
+#check @yang_mills_existence_and_mass_gap_unconditional
 #check @yangMillsFieldContent
 #check @WightmanTheory.hasMassGap
 
@@ -391,6 +425,29 @@ theorem yang_mills_3d_mass_gap
   ⟨H_space, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap⟩
   -- SORRY STATUS: conditional form — premises axiomatize the 3D MRS construction.
   -- REFERENCE: Magnen, Rivasseau & Seneor (1993)
+
+/-- **UNCONDITIONAL 3D Yang-Mills mass gap — OPEN** (formalization).
+
+    For any compact simple gauge group, there exists a nontrivial 3-dimensional
+    Wightman Yang-Mills QFT with a positive mass gap. Magnen-Rivasseau-Seneor
+    (1993) proved this in classical mathematics; the Lean formalization of
+    their ~1000 pages of constructive QFT is still open work.
+
+    Companion to the conditional-form `yang_mills_3d_mass_gap` above. -/
+theorem yang_mills_3d_mass_gap_unconditional
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
+  sorry
+  -- NOTE: honest companion added session 247. Unlike the conditional-form
+  --   variant above, this does NOT take the mass gap as a hypothesis.
+  --   Will be discharged once MRS's construction is formalized.
 
 /-- The free scalar field has a mass gap (sanity check / first
     target). Conditional form (session 210 iter3): propagates the two

@@ -547,6 +547,29 @@ theorem os_reconstruction_with_mass_gap {G : Type*}
   -- SORRY STATUS: conditional form — Wightman + gap outputs are hypotheses.
   --   REFERENCE: Osterwalder & Schrader (1975), Thm 4.3
 
+/-- **UNCONDITIONAL Osterwalder-Schrader reconstruction with mass gap — OPEN.**
+
+    Given an OS Euclidean theory with a positive Euclidean mass gap `Δ`,
+    there exists a reconstructed Wightman QFT that is nontrivial and has
+    a positive Lorentzian mass gap. This is the honest statement of the
+    OS reconstruction theorem specialized to gap-preserving QFTs: no
+    reconstructed Hilbert space is supplied as input.
+
+    The proof requires analytic continuation + Hille-Yosida for the
+    Hamiltonian + the classical ~1000 lines of OS reconstruction.
+
+    Companion to the conditional-form `os_reconstruction_with_mass_gap`
+    above (session 247). -/
+theorem os_reconstruction_with_mass_gap_unconditional {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (os : OSTheory) (Δ : ℝ) (hgap : os.hasMassGap Δ) :
+    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧ ∃ Δ' : ℝ, 0 < Δ' ∧ qft.hasMassGap Δ' := by
+  sorry
+  -- NOTE: honest companion added session 247 — inputs are ONLY an OS theory
+  --   with a Euclidean gap, the Wightman theory must actually be constructed.
+
 /-- **Main theorem: Using OS reconstruction, the Yang-Mills theory gives
     a Wightman QFT with a mass gap.**
 

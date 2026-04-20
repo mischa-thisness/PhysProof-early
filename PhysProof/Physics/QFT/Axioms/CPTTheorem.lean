@@ -346,6 +346,29 @@ theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq Field
   -- SORRY STATUS: conditional form — Jost construction output is a hypothesis tuple.
   --   REFERENCE: Jost (1957), Streater & Wightman Ch. 4, Thm 4-3 and 4-4
 
+/-- **UNCONDITIONAL CPT Theorem — OPEN formalization.**
+
+    For any Wightman QFT, there exists a CPT operator satisfying vacuum
+    invariance, domain preservation, and translation intertwining. This
+    is the honest statement of the Streater-Wightman CPT theorem — no
+    Jost construction is supplied as input.
+
+    The proof requires months of analytic-continuation work: Bargmann-Hall-Wightman
+    theorem, Jost points, edge-of-the-wedge theorem, reconstruction.
+
+    Companion to the conditional-form `cpt_theorem` above (session 247). -/
+theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) :
+    ∃ (Θ : CPTOperator H),
+      Θ.toFun qft.vacuum = qft.vacuum ∧
+      (∀ (v : H), v ∈ qft.commonDomain → Θ.toFun v ∈ qft.commonDomain) ∧
+      (∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+        Θ.toFun (qft.poincareRep (a, 1) v) =
+        qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v)) := by
+  sorry
+  -- NOTE: honest companion added session 247. No Jost construction on inputs.
+
 /-! ### Consequences of CPT -/
 
 /-- **CPT implies equal masses for particle and antiparticle.**

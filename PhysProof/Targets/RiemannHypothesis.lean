@@ -223,6 +223,23 @@ theorem berryKeatingConjecture
   -- SORRY STATUS: conditional form — BerryKeatingOperator is a hypothesis.
   --   REFERENCE: Berry & Keating (1999).
 
+/-- **UNCONDITIONAL Berry-Keating conjecture — OPEN.**
+
+    There exists a complete Hilbert space together with a Berry-Keating
+    operator — i.e., a self-adjoint realisation of the classical `H = xp`
+    Hamiltonian whose eigenvalues are the imaginary parts of the nontrivial
+    zeta zeros. This is the honest statement of the Berry-Keating conjecture
+    (equivalent to RH under the full characterisation). No operator is
+    supplied as input.
+
+    Companion to the conditional-form `berryKeatingConjecture` above (session 247). -/
+theorem berryKeatingConjecture_unconditional :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) := by
+  sorry
+  -- NOTE: honest companion added session 247 — must actually construct
+  --   the Berry-Keating operator, no hypothesis supplies it.
+
 -- ============================================================
 -- THE SPECTRAL BRIDGE: SELF-ADJOINTNESS IMPLIES RH
 -- ============================================================
