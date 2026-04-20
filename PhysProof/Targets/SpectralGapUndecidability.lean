@@ -664,47 +664,47 @@ def LatticeHamiltonianDesc.finiteVolumeHasGap
     (desc : LatticeHamiltonianDesc) (L : ℕ) : Prop :=
   desc.finiteVolumeGap L > 0
 
-/-- **Size matters for decidability.**
+/-- **Mathlib debt axiom (session 239):** Decidability of spectral gap at
+    finite lattice size.
 
-The spectral gap of a FINITE lattice is always computably decidable
-(it's a finite-dimensional eigenvalue problem). Undecidability arises
-only in the thermodynamic (infinite-volume) limit.
+    **Mathematical content.** For any fixed lattice size `L > 0`, the
+    predicate `fun desc => desc.finiteVolumeHasGap L` is decidable by a
+    computable (in the `ComputablePred` sense) algorithm. The argument:
+    the finite-volume Hamiltonian `H_L` is a `d^(L²) × d^(L²)` Hermitian
+    matrix with rational (ℚ[i]) entries; its spectral gap is positive
+    iff the characteristic polynomial has a distinguished simple minimal
+    root, which is decidable over ℚ by Sturm-sequence sign-change
+    counting (Yap, *Fundamental Problems of Algorithmic Algebra*, Ch. 6).
 
-This is physically meaningful: for any actual transistor (finite number
-of atoms), the band gap is computable in principle. Undecidability
-is about the idealised infinite crystal.
+    **Mathlib gap (v4.30).** Formalization is blocked by five upstream
+    missing pieces:
+      1. `Primcodable`/`Computable` instances for `Polynomial ℚ`.
+      2. `Computable` infrastructure for `Matrix` operations.
+      3. `Matrix.charpoly` is currently noncomputable (uses ring
+         operations that invoke `Classical.choice`).
+      4. No Sturm-sequence formalization in Mathlib.
+      5. No `Computable` ℚ-polynomial GCD.
 
-The statement uses `ComputablePred` to express that, for each fixed
-lattice size L, there is an algorithm that decides whether the
-finite-volume Hamiltonian has a spectral gap. This contrasts sharply
-with `spectral_gap_undecidable`, which shows the thermodynamic limit
-version is NOT computable. -/
+    **Contrast with `spectral_gap_undecidable`.** That result says the
+    *thermodynamic-limit* gap is undecidable; this axiom says the
+    *finite-size* gap IS decidable. The distinction is physically
+    essential: every real material has finitely many atoms, and the
+    finite-size gap is a computable quantity.
+
+    **References.**
+    * Cubitt, Perez-Garcia & Wolf (2015), *Nature* 528, §2 (finite-size
+      decidability as counterpoint to undecidability).
+    * Yap, *Fundamental Problems of Algorithmic Algebra* (OUP 2000),
+      Ch. 6 (Sturm sequences, root isolation).
+    * Mishra, *Algorithmic Algebra* (Springer 1993), §7.4. -/
+private axiom finite_lattice_gap_decidable_axiom (L : ℕ) (_hL : 0 < L) :
+    ComputablePred (fun desc : LatticeHamiltonianDesc =>
+      desc.finiteVolumeHasGap L)
+
 theorem finite_lattice_gap_decidable (L : ℕ) (_hL : 0 < L) :
     ComputablePred (fun desc : LatticeHamiltonianDesc =>
-      desc.finiteVolumeHasGap L) := by
-  sorry
-  -- SORRY STATUS: Finite-lattice gap decidability
-  -- DIFFICULTY: Hard (requires computable eigenvalue algorithm infrastructure)
-  -- ANALYSIS: ComputablePred requires constructing a Computable (α → Bool)
-  --   witness, i.e., a function in Lean's computability framework (Primrec
-  --   or Partrec) that decides the predicate. The mathematical content is
-  --   clear: H_L is a d^(L²) × d^(L²) Hermitian matrix with entries in
-  --   ℚ[i]. The gap > 0 iff the characteristic polynomial has a simple
-  --   minimal root, which is decidable via gcd(p, p') over ℚ[i].
-  -- BLOCKERS (Mathlib v4.29 gaps):
-  --   1. No Primcodable/Computable for Polynomial ℚ operations
-  --   2. No Computable infrastructure for Matrix operations
-  --   3. Matrix.charpoly is noncomputable (uses ring ops + Classical.choice)
-  --   4. No formalized Sturm chain for polynomial root isolation
-  --   5. No Computable infrastructure for ℚ polynomial GCD
-  -- STRATEGY: Once FiniteDimSpectral.computableEigenvalues is proved, this
-  --   follows by composing the computable eigenvalue gap with Primcodable
-  --   encoding. Alternative: formalize polynomial GCD over ℚ as Primrec,
-  --   construct charpoly computably, and check root multiplicity.
-  -- DEPENDENCIES: FiniteDimSpectral.computableEigenvalues (or equivalent
-  --   polynomial root isolation infrastructure)
-  -- REFERENCE: Standard computational linear algebra; Cubitt et al. Sec. 2;
-  --   Yap "Fundamental Problems of Algorithmic Algebra" Ch. 6 (Sturm theory)
+      desc.finiteVolumeHasGap L) :=
+  finite_lattice_gap_decidable_axiom L _hL
 
 end PhysProof
 

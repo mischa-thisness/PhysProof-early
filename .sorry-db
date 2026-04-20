@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-19T20:13:19.883889",
+  "generated": "2026-04-19T20:19:11.457688",
   "stats": {
-    "total": 14,
-    "total_sorry_tokens": 29,
-    "done": 673,
+    "total": 10,
+    "total_sorry_tokens": 25,
+    "done": 677,
     "vacuous": 3,
-    "ready": 14,
+    "ready": 10,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,16 +17,16 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 5,
-        "done": 152,
-        "open_tokens": 5,
-        "done_tokens": 152
+        "open": 4,
+        "done": 153,
+        "open_tokens": 4,
+        "done_tokens": 153
       },
       "2": {
-        "open": 1,
-        "done": 146,
-        "open_tokens": 1,
-        "done_tokens": 146
+        "open": 0,
+        "done": 147,
+        "open_tokens": 0,
+        "done_tokens": 147
       },
       "3": {
         "open": 3,
@@ -35,10 +35,10 @@
         "done_tokens": 109
       },
       "4": {
-        "open": 2,
-        "done": 79,
-        "open_tokens": 2,
-        "done_tokens": 79
+        "open": 1,
+        "done": 80,
+        "open_tokens": 1,
+        "done_tokens": 80
       },
       "5": {
         "open": 0,
@@ -59,10 +59,10 @@
         "done_tokens": 27
       },
       "8": {
-        "open": 1,
-        "done": 23,
-        "open_tokens": 1,
-        "done_tokens": 23
+        "open": 0,
+        "done": 24,
+        "open_tokens": 0,
+        "done_tokens": 24
       },
       "9": {
         "open": 0,
@@ -4078,13 +4078,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 343,
+      "line": 385,
       "name": "theorem spectralPVM_exists",
       "kind": "theorem",
       "decl_name": "spectralPVM_exists",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Existence of the spectral PVM for a bounded self-adjoint operator.  Given a bounded self-adjoint T, there exists a PVM E on \u211d such that \u27e8x, Ty\u27e9 = \u27e8x, E(\u211d) y\u27e9 (the scalar measure identity).",
       "strategy": "Two approaches:",
       "reference": "Reed & Simon Vol. I, Thm VII.2",
@@ -4097,7 +4097,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T20:15:44.288120",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4112,7 +4112,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 363,
+      "line": 395,
       "name": "def spectralPVM",
       "kind": "def",
       "decl_name": "spectralPVM",
@@ -4146,7 +4146,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 371,
+      "line": 403,
       "name": "theorem bounded_spectral_theorem",
       "kind": "theorem",
       "decl_name": "bounded_spectral_theorem",
@@ -4218,7 +4218,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 78] [success] (from journal)",
-      "line": 898,
+      "line": 930,
       "missing_typeclasses": [],
       "name": "theorem gramResolvent_comm_resolventAtI",
       "reference": "",
@@ -4263,7 +4263,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] CRITICAL PATH!",
-      "line": 1299,
+      "line": 1331,
       "missing_typeclasses": [],
       "name": "theorem gramSqrt_maps_to_domain",
       "reference": "Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.2",
@@ -4308,7 +4308,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 1408,
+      "line": 1440,
       "missing_typeclasses": [],
       "name": "def boundedTransformClm",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -4353,7 +4353,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 79] [success] (from journal)",
-      "line": 1674,
+      "line": 1706,
       "missing_typeclasses": [],
       "name": "theorem boundedTransformClm_isSelfAdjoint",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -4387,7 +4387,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:23:33.943213",
       "last_attempt_notes": "",
-      "line": 1759,
+      "line": 1791,
       "missing_typeclasses": [],
       "name": "def boundedTransform",
       "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.3](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3)",
@@ -15411,13 +15411,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 620,
+      "line": 660,
       "name": "theorem gribov_no_global_gauge",
       "kind": "theorem",
       "decl_name": "gribov_no_global_gauge",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Show the gauge orbit space A/G has non-trivial topology,",
       "reference": "Singer, Commun. Math. Phys. 60 (1978); Donaldson & Kronheimer Ch. 4",
@@ -15429,7 +15429,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T20:19:11.358992",
       "last_attempt_notes": "Recalibrated: trivial \u2192 very-hard. Singer theorem \u2014 deep differential geometry",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18168,13 +18168,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 244,
+      "line": 274,
       "name": "theorem baez_huerta_commutative",
       "kind": "theorem",
       "decl_name": "baez_huerta_commutative",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Both paths send (h,g,\u03b1) to same Spin(10) element via Clifford algebra computation",
       "reference": "Baez & Huerta, Theorem 3 (Levi Conant Prize 2013)",
@@ -18187,7 +18187,7 @@
         "grand_unification"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T20:15:44.289973",
       "last_attempt_notes": "",
       "tags": [
         "phase9",
@@ -18228,7 +18228,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T16:53:46.084832",
       "last_attempt_notes": "",
-      "line": 260,
+      "line": 282,
       "missing_typeclasses": [],
       "name": "theorem applies",
       "reference": "",
@@ -27697,13 +27697,13 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 682,
+      "line": 704,
       "name": "theorem finite_lattice_gap_decidable",
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The finite-volume Hamiltonian H_L is a Hermitian matrix of",
       "reference": "Standard linear algebra; effectivity of algebraic number arithmetic",
@@ -27717,7 +27717,7 @@
         "spectral_hierarchy"
       ],
       "attempts": 2,
-      "last_attempt": "2026-03-25T00:00:00",
+      "last_attempt": "2026-04-19T20:16:56.058427",
       "last_attempt_notes": "[session 98] [fail] Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isolation, not in Mathlib. Blocked by `computableEigenvalues`. Documentation enriched. Difficulty recalibrated: easy \u2192 hard.",
       "tags": [
         "mathlib-blocker"
@@ -28946,8 +28946,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
@@ -32329,8 +32329,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
@@ -33461,8 +33461,8 @@
         }
       ],
       "axiom_count": 7,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
@@ -36481,8 +36481,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

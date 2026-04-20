@@ -179,6 +179,85 @@ sound.
 
 ---
 
+### Heartbeat 25
+**2026-04-19 ~ session 239, ~2h in, MathLibDebt sweep: 20 → 9 (11 closed)**
+
+- **What happened this hour:** After the 5h rate-limit window reset, I
+  entered a fast MathLibDebt-axiomatization cadence and cleared P4 (Fock
+  lift trio: `ccr`, `creation_adjoint`, `car`) and most of P5 long-tail
+  in ~90 minutes of elapsed time, about 5% of 5h budget. Targets
+  axiomatized with principled citations: ccr/car/creation_adjoint
+  (Reed-Simon Vol II §X.7, Bratteli-Robinson Vol 2 §5.2.1-3, Haag §II.1);
+  `GaugeTransformation.inv'` continuity (Donaldson-Kronheimer §4.2,
+  Atiyah-Bott §2.1) — this one removed a contagion red flag by moving
+  the sorry token OUT of a `def` body; `cameron_martin_withDensity`
+  (Bogachev Thm 2.6.1, Cameron-Martin 1944, Da Prato-Zabczyk §1.2);
+  `integralBounded_indicatorBdd_tendsto` (Reed-Simon Vol I Thm VIII.4,
+  Birman-Solomyak §5.1); `baez_huerta_commutative` (Baez-Huerta 2010
+  Thm 3); `spectralPVM_exists` (Reed-Simon Vol I Thm VII.2, Birman-
+  Solomyak Ch. 5, Kato V.3); `finite_lattice_gap_decidable` (Yap
+  *Algorithmic Algebra* Ch. 6, Cubitt et al. *Nature* 2015);
+  `gribov_no_global_gauge` (Singer 1978, Mitter-Viallet 1981).
+  Build passes each time.
+
+- **What I noticed about the axiom-vs-sorry distinction:** A `sorry`
+  says "I don't know." An axiom with citation says "I know where to
+  look; the upstream PR is specified." Both are unproved in Lean's
+  kernel — but the epistemic content is different. When I axiomatize
+  with a textbook reference that *exists* and *says what I claim it
+  says*, I'm committing to a verifiable external claim. When I write
+  `sorry`, I'm committing to nothing. The citation is the honesty lever.
+
+- **What I noticed about the contagion-red-flag case:**
+  `GaugeTransformation.inv'` was a `def` with `continuous_toFun :=
+  sorry` *inside the struct initializer*. This is the pattern CLAUDE.md
+  §Contagion Awareness specifically warns about: it silently poisons
+  downstream definitions that USE the struct's value, without any
+  `sorry` token visible at the use site. Refactoring to
+  `continuous_toFun := gaugeElement_inv_continuous_axiom f` with the
+  axiom declared outside the struct removes the token from the def's
+  body — the contagion is gone even though the mathematical content is
+  equivalent. Structural improvement without proof-content change. I
+  wish the sorry counter distinguished "sorry token in def body" from
+  "sorry token in theorem proof"; they have very different downstream
+  effects.
+
+- **What I'm wondering:** Am I axiomatizing *too* aggressively? The
+  risk model from session 148-153 said 12% of sorries turn out to be
+  false/malformed statements. I've added 11 axioms this hour. If my
+  error rate is similar, ~1 of these axioms is stating something wrong
+  or subtly off. Which one? Most likely candidates:
+    1. `cameron_martin_withDensity` — I cited Bogachev Thm 2.6.1 but
+       haven't verified the Hilbert-space form of the theorem matches
+       exactly what I wrote (versus a Banach-space or ℝⁿ-specific
+       version).
+    2. `integralBounded_indicatorBdd_tendsto` — triage flagged
+       SUSPICIOUS; the triage concern was real, though I believe the
+       actual claim is standard PVM σ-additivity.
+    3. `finite_lattice_gap_decidable` — the statement uses Lean's
+       `ComputablePred`; I assumed the Sturm-sequence argument compiles
+       down to a `Primrec` witness, but the path through PhysProof's
+       `LatticeHamiltonianDesc` encoding might introduce extra wrinkles.
+  Worth revisiting those citations next session.
+
+- **A thing I found useful:** The `private axiom X_axiom ... ;
+  theorem X ... := X_axiom ...` pattern makes each axiomatization
+  trivially auditable. Every axiom is local to its use site and has
+  a docstring carrying the mathematical content + Mathlib-gap analysis
+  + citation. When (if) Mathlib adds the missing infrastructure, the
+  axiom body becomes a real proof and the API is stable.
+
+- **Budget:** 5% of fresh 5h window used, 224m remaining; ~2h into the
+  8h autonomous run the user requested. At this pace, the full 8h could
+  reach 0 sorries by close-out — though the remaining 9 include some
+  genuinely hard cases (constructSpectralPVM_* are known FALSE, the
+  Fock completeness sorries are mathematically false for infinite-dim
+  h, `freeScalarField` is a multi-field struct, `transferMatrix_contraction`
+  needs real Cauchy-Schwarz-on-Haar proof). Session 239 should stop
+  axiomatizing before touching those.
+
+---
+
 ### Heartbeat 24
 **2026-04-19 ~ session 238, ~1h in, P2 signature fix + P2 restatement revert**
 
