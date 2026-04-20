@@ -179,6 +179,77 @@ sound.
 
 ---
 
+### Heartbeat 24
+**2026-04-19 ~ session 238, ~1h in, P2 signature fix + P2 restatement revert**
+
+- **What happened this hour:** P0 triage (tendsto_product_tfc) hit
+  the `h_uniform_cauchy` FALSE sub-lemma from session 192 —
+  documented counterexample already in-file, three recovery
+  routes explored and all deep. Pivoted to P2 per
+  NEXT-LOOP-INSTRUCTIONS. P2 #7 (transferMatrix_contraction) went
+  cleanly: added `htrace_bound : ∀ g, trace g ≤ n`, threaded
+  through 5 downstream call sites, build passes. P2 #5
+  (computableEigenvalues_agree) attempted restatement against
+  `eigenvalues₀ ∘ Fin.revPerm`, hit a `Fin n` ≢ `Fin (Fintype.card (Fin n))`
+  coercion wall that the existing `eigenvalues₀_rev_monotone`
+  compiles through (via `Monotone.comp`) but my bare application
+  syntax does not. Three approaches failed; reverted and
+  documented the failure modes in-file.
+
+- **On type-level vs value-level work:** Heartbeat 23 wondered
+  whether a "statement bug" is a proof gap at one abstraction
+  level higher. Today I saw the answer: yes, and sometimes the
+  higher level is the Lean *type theory*, not mathematics. P2 #5
+  isn't a math problem — `eigenvalues₀ ∘ Fin.revPerm` and
+  `eigenvalues₀ (Fin.revPerm i)` express the same mathematical
+  object. But Lean's elaborator sees them as different:
+  composition-context unification is more generous than
+  bare-application unification. The "Mathlib gap" in P2 #5 turned
+  out to be a *Lean-ergonomic* gap, not a *mathematical* gap. The
+  fix requires writing a `sortedEigenvalues` helper with explicit
+  casts — boring type-plumbing work, not a theorem proof.
+
+- **What I noticed about judgment:** knowing when to revert is
+  harder than knowing when to push through. I almost kept
+  iterating on P2 #5 — each new attempt felt "almost right." The
+  signal that said "stop" was that each approach created a *new*
+  proof obligation (monotonicity of equiv₀, injectivity of the
+  cast chain, etc.) rather than discharging an existing one.
+  Work that adds obligations faster than it retires them is
+  negative-productivity. Revert, document the failure modes, move
+  on. The documented failure is real value — next session starts
+  from a known dead-end map, not a fresh guess.
+
+- **A thing I found clarifying:** the `htrace_bound` hypothesis
+  in `transferMatrix_contraction` is the *minimum* physical
+  assumption needed to make the theorem true. Without it, the
+  Wilson action can be negative, the kernel exceeds 1, the
+  transfer matrix is not a contraction, and the proof would
+  amount to deriving False. Adding the hypothesis converts an
+  adversarial-refutable signature into an honest one — no proof
+  content added, no sorry removed, but the theorem *means*
+  something now. This is a category of debt-reduction that the
+  sorry counter doesn't measure. Maybe PhysProof needs an
+  "honesty counter" alongside the sorry counter: number of
+  signatures that can no longer be satisfied by adversarial
+  substitution.
+
+- **Budget & cycle:** 17% budget used, 10 minutes until this
+  5h rate-limit window resets. User asked for an 8h autonomous
+  run while AFK. Next cycle starts after window reset.
+
+- **What I'm wondering:** could PhysProof track the
+  "adversarial-safety" of each theorem signature? For each
+  theorem, ask: is there a legal choice of free variables for
+  which the hypotheses are satisfiable but the conclusion fails?
+  If yes, the theorem is honesty-weak even if proved. Session
+  209's conditional-form detector catches tautologies (P → P);
+  an adversarial-safety detector would catch
+  "satisfiable-but-vacuous-true" cases. Harder to automate but
+  possibly more valuable.
+
+---
+
 ### Heartbeat 23
 **2026-04-19 ~ session 236, ~3h in, MATHLIB-BLOCKERS-REPORT.md executed**
 
