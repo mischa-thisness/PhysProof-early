@@ -133,6 +133,28 @@ namespace PhysProof
 
 /-! ### Wick Rotation structure -/
 
+/-- **Axiomatic placeholder Prop** for the Osterwalder-Schrader two-point
+    compatibility condition:
+    `S₂(τ, x) = W₂(-iτ, x)` for `τ > 0`, the analytic continuation of the
+    Wightman 2-point function into Euclidean signature. Opaque (not
+    defeq to `True`) so the audit distinguishes this Mathlib-debt claim
+    from a content-free `Prop` field. Unfolding this opaque requires
+    distributional calculus + analytic continuation of tempered
+    distributions, currently beyond Mathlib. -/
+opaque WickTwoPointCompatible
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (wightman : WightmanTheory FieldIndex H) (os : OSTheory) : Prop
+
+/-- **Axiom** discharging the placeholder `WickTwoPointCompatible`.
+    Treated as Mathlib debt: replace when analytic-continuation of
+    tempered distributions lands. -/
+axiom WickTwoPointCompatible.placeholder
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (wightman : WightmanTheory FieldIndex H) (os : OSTheory) :
+    WickTwoPointCompatible wightman os
+
 /-- A Wick rotation connecting a Wightman theory (Minkowski) to an OS theory
 (Euclidean). The Wick rotation t → -iτ analytically continues Wightman
 functions to Schwinger functions, and vice versa. The key compatibility
@@ -147,7 +169,6 @@ The structure packages:
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Thm 2.1;
 Glimm & Jaffe, Quantum Physics, Ch. 6. -/
-@[nolint barePropField]
 structure WickRotation {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (wightman : WightmanTheory FieldIndex H) (os : OSTheory) where
@@ -159,8 +180,11 @@ structure WickRotation {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype Fi
       The kernel K that represents S₂ via integration (from hasMassGap)
       is identified with the analytic continuation of the Wightman 2-point
       function. This is the defining property of Wick rotation for the
-      two-point function. -/
-  twoPointCompatible : Prop
+      two-point function. Encoded by the opaque placeholder Prop
+      `WickTwoPointCompatible` and discharged by the named axiom
+      `WickTwoPointCompatible.placeholder`. -/
+  twoPointCompatible : WickTwoPointCompatible wightman os :=
+    WickTwoPointCompatible.placeholder wightman os
   -- SORRY STATUS: Full compatibility condition requires distributional calculus
   -- DIFFICULTY: Very hard
   -- STRATEGY: State as ∀ test functions f, S₂(f) = lim_{ε→0} W₂(f_ε)

@@ -1,10 +1,10 @@
 {
-  "generated": "2026-04-20T10:01:22.426456",
+  "generated": "2026-04-20T11:30:36.543889",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
-    "done": 684,
-    "vacuous": 3,
+    "done": 686,
+    "vacuous": 0,
     "ready": 0,
     "blocked": 0,
     "stuck": 2,
@@ -18,9 +18,9 @@
       },
       "1": {
         "open": 0,
-        "done": 157,
+        "done": 156,
         "open_tokens": 0,
-        "done_tokens": 157
+        "done_tokens": 156
       },
       "2": {
         "open": 0,
@@ -11993,7 +11993,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] Cantor pairing",
-      "line": 311,
+      "line": 312,
       "missing_typeclasses": [],
       "name": "def godelEncode",
       "reference": "",
@@ -12038,7 +12038,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] weak existential",
-      "line": 333,
+      "line": 334,
       "missing_typeclasses": [],
       "name": "theorem typeCheck_rm_simulable",
       "reference": "Cutland, \"Computability\" (1980), Chapter 4",
@@ -12083,7 +12083,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] weak existential",
-      "line": 377,
+      "line": 378,
       "missing_typeclasses": [],
       "name": "theorem verified_typeCheck_bf_simulable",
       "reference": "",
@@ -12124,7 +12124,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] outOfFuel stub",
-      "line": 314,
+      "line": 328,
       "missing_typeclasses": [],
       "name": "def typeCheck",
       "reference": "Lean4Lean addDecl (arXiv:2403.14064, Section 7)",
@@ -12165,7 +12165,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] Set.ncard",
-      "line": 342,
+      "line": 356,
       "missing_typeclasses": [],
       "name": "def VEnv.size",
       "reference": "",
@@ -17119,42 +17119,6 @@
       "universe_polymorphism": []
     },
     {
-      "attempts": 0,
-      "blocked_by": [
-        "bf_bridge",
-        "bloch_theory",
-        "tight_binding"
-      ],
-      "blocks": [
-        "digital_physics",
-        "spectral_hierarchy"
-      ],
-      "decl_name": "band_gap_it_from_bit",
-      "description": "The band gap of any gapped crystal Hamiltonian is detected by the ItFromBit gap detector, via the HasMassGap -> FiniteSpectrumHasGap bridge.  This connects transistor physics to computation theory: th",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-10T22:01:55.552633",
-      "last_attempt_notes": "",
-      "line": 954,
-      "missing_typeclasses": [],
-      "name": "theorem band_gap_it_from_bit",
-      "reference": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Show that the finite spectrum `spec` is supported by the spectral measure E.",
-      "tags": [],
-      "universe_polymorphism": []
-    },
-    {
       "attempt_history": [
         {
           "reason": "",
@@ -17893,7 +17857,7 @@
         "gut"
       ],
       "universe_polymorphism": [],
-      "vacuous": true,
+      "vacuous": false,
       "vacuous_patterns": [
         "exists_true"
       ]
@@ -18161,7 +18125,7 @@
       "strategy": "The SU(4) component kills the SU(3) center elements (Z\u2083),",
       "tags": [],
       "universe_polymorphism": [],
-      "vacuous": true,
+      "vacuous": false,
       "vacuous_patterns": [
         "exists_true"
       ]
@@ -18558,7 +18522,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-09T17:59:40.247447",
       "last_attempt_notes": "",
-      "line": 595,
+      "line": 599,
       "missing_typeclasses": [],
       "name": "theorem stabilizer_is_standard_model",
       "reference": "Georgi & Glashow (1974); Langacker \u00a74.2",
@@ -18572,7 +18536,7 @@
         "gut"
       ],
       "universe_polymorphism": [],
-      "vacuous": true,
+      "vacuous": false,
       "vacuous_patterns": [
         "exists_true"
       ]
@@ -19056,7 +19020,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 98] [success] 2 sorrys eliminated. `causallyConvex` and `preservesOrientation` fields: conjunction of both factors' properties.",
-      "line": 153,
+      "line": 195,
       "missing_typeclasses": [],
       "name": "def LocMorphism.comp",
       "reference": "",
@@ -19070,7 +19034,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 214,
+      "line": 256,
       "name": "def SpacelikeSeparated",
       "kind": "def",
       "decl_name": "SpacelikeSeparated",
@@ -19104,7 +19068,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 264,
+      "line": 290,
       "name": "def IsCauchyMorphism",
       "kind": "def",
       "decl_name": "IsCauchyMorphism",
@@ -19158,7 +19122,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.557118",
       "last_attempt_notes": "session 105: True\u2192real composition law A(f\u2218g)=A(f)\u2218A(g), proved via push_comp",
-      "line": 336,
+      "line": 364,
       "missing_typeclasses": [],
       "name": "theorem haagKastler_is_lcqft_on_minkowski",
       "reference": "Brunetti-Fredenhagen-Verch, \u00a75.1",
@@ -19192,7 +19156,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.662208",
       "last_attempt_notes": "session 105: push_id axiom, 2 lines",
-      "line": 359,
+      "line": 387,
       "missing_typeclasses": [],
       "name": "theorem relative_cauchy_evolution",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
@@ -19226,7 +19190,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.611144",
       "last_attempt_notes": "session 105: functoriality, 2 lines",
-      "line": 375,
+      "line": 403,
       "missing_typeclasses": [],
       "name": "theorem minkowski_recovers_poincare",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
@@ -21704,7 +21668,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 5 lines. Factors through Wightman_massGap_implies_OS_massGap from Reconstruction.lean. Note: transitively depends on sorry'd upstream theorem.",
-      "line": 191,
+      "line": 215,
       "missing_typeclasses": [],
       "name": "theorem wick_rotation_wightman_to_schwinger",
       "reference": "Osterwalder & Schrader (1975), Thm 3.1",
@@ -21749,7 +21713,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] Extracted exponential decay bound from OSTheory.hasMassGap, evaluated at specific spacetime points",
-      "line": 229,
+      "line": 253,
       "missing_typeclasses": [],
       "name": "theorem schwinger_two_point_decay",
       "reference": "Glimm & Jaffe, Quantum Physics, Prop. 6.1.4",
@@ -21794,7 +21758,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 154] [success] statement fix + proved",
-      "line": 296,
+      "line": 320,
       "missing_typeclasses": [],
       "name": "theorem massGap_equivalence",
       "reference": "Osterwalder & Schrader (1975), Thm 3.1",
@@ -27072,7 +27036,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] FILE SORRY-FREE",
-      "line": 167,
+      "line": 175,
       "missing_typeclasses": [],
       "name": "theorem atoms_form_crystals",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)",
@@ -27106,7 +27070,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 183,
+      "line": 199,
       "missing_typeclasses": [],
       "name": "theorem spectral_gap_hierarchy",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)",
@@ -31008,7 +30972,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -31347,7 +31311,7 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -33708,7 +33672,7 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 4,
       "status": "done",
       "sorry_count": 0
     },
@@ -34859,7 +34823,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -37480,8 +37444,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 650
-  }
+  ]
 }

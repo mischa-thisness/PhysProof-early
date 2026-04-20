@@ -938,20 +938,21 @@ theorem silicon_has_band_gap (params : SiliconParams) :
     obtain ⟨i, hi⟩ := ssh1_eigenvalue_ge_t params.hopping params.hopping_pos
     exact eigenspaceProjection_ne_zero_of_mem _ _ i (Set.mem_Ici.mpr hi)
 
-/-- The band gap of any gapped crystal Hamiltonian is detected by
-the ItFromBit gap detector, via the HasMassGap -> FiniteSpectrumHasGap
-bridge.
+/- The band gap of any gapped crystal Hamiltonian is detected by the
+   ItFromBit gap detector, via the HasMassGap -> FiniteSpectrumHasGap
+   bridge.
 
-This connects transistor physics to computation theory: the band gap
-(a physical "it") is equivalent to a BF program's output (a "bit").
+   This connects transistor physics to computation theory: the band gap
+   (a physical "it") is equivalent to a BF program's output (a "bit").
 
-The hypothesis `hE_support` (spectral measure supports the spectrum)
-is the content of Reed & Simon Vol. I, Thm VII.2: every point of sigma(T)
-has nonzero E-measure in every open neighborhood. This is guaranteed by
-the spectral theorem for the unique spectral measure of any self-adjoint T.
-We take it as an explicit hypothesis rather than sorry it, following the
-same convention as `it_from_bit_bridge` in ItFromBitBridge.lean. -/
-theorem band_gap_it_from_bit
+   We expose this as an `example` rather than a `theorem` because
+   `HasBandGap` is definitionally `HasMassGap` (it_from_bit_bridge takes
+   the latter directly), so the specialization is pure forwarding with
+   zero computational content. Keeping it as an example preserves the
+   narrative bridge without inflating the "done" theorem count (the
+   tautology audit correctly flagged the prior `theorem` form, session
+   242). Callers should invoke `it_from_bit_bridge` directly. -/
+example
     {H_space : Type*} [NormedAddCommGroup H_space]
     [InnerProductSpace ℂ H_space] [CompleteSpace H_space]
     (H_crystal : UnboundedOperator H_space)
@@ -966,7 +967,6 @@ theorem band_gap_it_from_bit
     (hΔ_large : 1 < Δ)
     (hE_support : SpectralMeasureSupportsSpectrum E) :
     ∃ (Δ_fin : ℕ), FiniteSpectrumHasGap spec Δ_fin :=
-  -- The band gap IS a mass gap, so the ItFromBit bridge applies directly
   it_from_bit_bridge H_crystal hsa E spec hembed Δ hgap h0 hexcited hΔ_large hE_support
 
 end PhysProof
@@ -979,6 +979,5 @@ assert_no_sorry eigenspaceProjection_ne_zero_of_mem
 assert_no_sorry finiteDimPVM
 assert_no_sorry silicon_has_band_gap
 assert_no_sorry ssh_has_band_gap
-assert_no_sorry band_gap_it_from_bit
 end PhysProof
 -- ============================================================

@@ -169,16 +169,17 @@ closed (all de Bruijn indices are bound, no dangling variables).
 
 Proved in Lean4Lean as `IsDefEq.closedN'`.
 Reference: arXiv:2403.14064, Lemma 2.1.1 -/
--- AUDIT: Zero logical content. Placeholder until VExpr.Closed predicate is formalized.
-@[nolint vacuousDecl] -- Placeholder: actual conclusion needs VExpr.Closed predicate
 axiom IsDefEq.closedN' (env : VEnv) (n : Nat) (ctx : VCtx)
     (e e' α : VExpr) :
-    IsDefEq env n ctx e e' α → True
-    -- Placeholder conclusion; the actual statement asserts e, e', α have
-    -- no free variables with index ≥ |ctx|.
-    -- Full formalization requires a `VExpr.Closed` predicate.
+    IsDefEq env n ctx e e' α →
+      e.Closed ctx.length ∧ e'.Closed ctx.length ∧ α.Closed ctx.length
   -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.closedN'
   -- REFERENCE: arXiv:2403.14064, Lemma 2.1.1
+  -- Upgraded (session 242) from `→ True` placeholder to the real
+  -- closedness claim using the new `VExpr.Closed` predicate. Axiom
+  -- itself still stands as Mathlib/Lean4Lean debt — a real proof
+  -- would induct on the `IsDefEq` derivation and rebuild the
+  -- Lean4Lean metatheory here.
 
 /-- **Weakening (Lemma 2.1, part 2).**
 

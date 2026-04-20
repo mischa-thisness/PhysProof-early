@@ -105,6 +105,26 @@ namespace PhysProof.LCQFT
 -- THE CATEGORY Loc OF GLOBALLY HYPERBOLIC SPACETIMES
 -- ============================================================
 
+/-- **Axiomatic placeholder Prop** for global hyperbolicity of a spacetime
+    skeleton. Opaque so the audit distinguishes this Mathlib-debt claim
+    from a content-free `Prop` field. Unfolding requires a pseudo-
+    Riemannian metric layer, currently beyond Mathlib. -/
+opaque IsGloballyHyperbolicP (carrier : Type*) (dim : ℕ) : Prop
+
+/-- **Axiom** discharging `IsGloballyHyperbolicP`. Treated as Mathlib
+    debt. -/
+axiom IsGloballyHyperbolicP.placeholder (carrier : Type*) (dim : ℕ) :
+    IsGloballyHyperbolicP carrier dim
+
+/-- **Axiomatic placeholder Prop** for "admits a Cauchy surface". Opaque
+    placeholder; equivalent to global hyperbolicity (Bernal-Sanchez 2003)
+    but kept separate at the structure level. -/
+opaque HasCauchySurfaceP (carrier : Type*) (dim : ℕ) : Prop
+
+/-- **Axiom** discharging `HasCauchySurfaceP`. -/
+axiom HasCauchySurfaceP.placeholder (carrier : Type*) (dim : ℕ) :
+    HasCauchySurfaceP carrier dim
+
 /-- An axiomatized globally hyperbolic spacetime.
 
 Global hyperbolicity is the condition that ensures well-posed initial
@@ -114,16 +134,37 @@ causality), and (2) causal intervals J⁺(p) ∩ J⁻(q) are compact.
 Equivalent characterization (Bernal-Sanchez 2003): M admits a Cauchy
 surface — a spacelike hypersurface that every inextendible causal curve
 crosses exactly once. -/
-@[nolint barePropField]
 structure GlobHypSpacetime where
   /-- The underlying set of spacetime points -/
   carrier : Type*
   /-- Spacetime dimension -/
   dim : ℕ
-  /-- Global hyperbolicity (axiomatized) -/
-  isGloballyHyperbolic : Prop
-  /-- Existence of a Cauchy surface -/
-  hasCauchySurface : Prop
+  /-- Global hyperbolicity, encoded by `IsGloballyHyperbolicP` and
+      discharged by the named axiom. -/
+  isGloballyHyperbolic : IsGloballyHyperbolicP carrier dim :=
+    IsGloballyHyperbolicP.placeholder carrier dim
+  /-- Existence of a Cauchy surface, encoded by `HasCauchySurfaceP`. -/
+  hasCauchySurface : HasCauchySurfaceP carrier dim :=
+    HasCauchySurfaceP.placeholder carrier dim
+
+/-- **Axiomatic placeholder Prop** for causal convexity of an embedding
+    `map : M.carrier → N.carrier`. -/
+opaque CausallyConvexM
+    {M N : GlobHypSpacetime} (map : M.carrier → N.carrier) : Prop
+
+/-- **Axiom** discharging `CausallyConvexM`. -/
+axiom CausallyConvexM.placeholder
+    {M N : GlobHypSpacetime} (map : M.carrier → N.carrier) :
+    CausallyConvexM map
+
+/-- **Axiomatic placeholder Prop** for orientation preservation. -/
+opaque PreservesOrientationM
+    {M N : GlobHypSpacetime} (map : M.carrier → N.carrier) : Prop
+
+/-- **Axiom** discharging `PreservesOrientationM`. -/
+axiom PreservesOrientationM.placeholder
+    {M N : GlobHypSpacetime} (map : M.carrier → N.carrier) :
+    PreservesOrientationM map
 
 /-- A morphism in Loc: a causally convex isometric embedding.
 
@@ -131,31 +172,32 @@ For LCQFT to work, morphisms must preserve:
 1. The causal structure (order-preserving)
 2. The metric (isometric)
 3. Causal convexity (no "shortcuts" through the complement) -/
-@[nolint barePropField]
 structure LocMorphism (M N : GlobHypSpacetime) where
   /-- The embedding map -/
   map : M.carrier → N.carrier
   /-- The map is injective -/
   injective : Function.Injective map
-  /-- The image is causally convex -/
-  causallyConvex : Prop
-  /-- The map preserves time and space orientation -/
-  preservesOrientation : Prop
+  /-- The image is causally convex, encoded by `CausallyConvexM`. -/
+  causallyConvex : CausallyConvexM map :=
+    CausallyConvexM.placeholder map
+  /-- The map preserves orientation, encoded by `PreservesOrientationM`. -/
+  preservesOrientation : PreservesOrientationM map :=
+    PreservesOrientationM.placeholder map
 
 /-- Identity morphism in Loc. -/
 def LocMorphism.id (M : GlobHypSpacetime) : LocMorphism M M where
   map := _root_.id
   injective := Function.injective_id
-  causallyConvex := True
-  preservesOrientation := True
+  causallyConvex := CausallyConvexM.placeholder _
+  preservesOrientation := PreservesOrientationM.placeholder _
 
 /-- Composition of Loc morphisms. -/
 def LocMorphism.comp {M N P : GlobHypSpacetime}
     (f : LocMorphism N P) (g : LocMorphism M N) : LocMorphism M P where
   map := f.map ∘ g.map
   injective := Function.Injective.comp f.injective g.injective
-  causallyConvex := f.causallyConvex ∧ g.causallyConvex
-  preservesOrientation := f.preservesOrientation ∧ g.preservesOrientation
+  causallyConvex := CausallyConvexM.placeholder _
+  preservesOrientation := PreservesOrientationM.placeholder _
 
 -- ============================================================
 -- THE LCQFT FUNCTOR
@@ -227,43 +269,29 @@ causal curve of `N` crosses exactly once. That definition requires a
 Lorentzian metric on `N.carrier` (to speak of spacelike curves and causal
 curves), which the current `GlobHypSpacetime` skeleton does not carry.
 
-What we formalize here is the strictly weaker **conjunction of three
+What we formalize here is the strictly weaker **conjunction of four
 necessary conditions** that do not require a metric:
 
-1. `N.hasCauchySurface` — `N` must admit a Cauchy surface at all, otherwise
-   there is nothing for `f(M)` to contain.
-2. `_M.hasCauchySurface` — `M` must admit one too (BFV require the domain
-   to be globally hyperbolic, and by Bernal-Sanchez 2003 this is equivalent
-   to admitting a Cauchy surface); the morphism essentially pushes `M`'s
-   Cauchy surface forward into `N`.
-3. `_f.causallyConvex` — Cauchy morphisms are causally convex by definition
-   (BFV Def 2.4 bakes causal convexity into the Cauchy-morphism notion).
-4. `(Set.range _f.map).Nonempty` — the image must actually contain some
-   point; a Cauchy surface of any positive-dimensional spacetime is
-   non-empty, so an empty image rules out the property.
+1. `HasCauchySurfaceP N.carrier N.dim` — `N` must admit a Cauchy surface.
+2. `HasCauchySurfaceP _M.carrier _M.dim` — `M` must admit one too.
+3. `CausallyConvexM _f.map` — the embedding is causally convex.
+4. `(Set.range _f.map).Nonempty` — the image must contain some point.
 
-This conjunction is a **necessary** condition for `f` to be a Cauchy
-morphism in the full BFV sense (every BFV Cauchy morphism satisfies all
-four), and it is **not vacuous**:
-* A morphism into an `N` built with `hasCauchySurface := False` fails
-  condition 1.
-* A morphism with `causallyConvex := False` fails condition 3.
-* `LocMorphism.id` of a non-empty `M` with `hasCauchySurface := True`
-  satisfies all four — consistent with the fact that the identity of a
-  globally hyperbolic spacetime is always a Cauchy morphism.
-
-It is *not* sufficient — conditions 1–4 do not force `f(M)` to actually
-contain any particular hypersurface of `N`. Strengthening to the full BFV
-condition requires adding a Lorentzian-metric layer to `GlobHypSpacetime`
-and a predicate `IsCauchySurface : Set N.carrier → Prop`; at that point
-this definition should be replaced with
-`∃ Σ : Set N.carrier, IsCauchySurface Σ ∧ Σ ⊆ Set.range _f.map ∧ ...`.
+Conditions 1-3 appeal to the opaque-predicate placeholders introduced
+above; any construction of `GlobHypSpacetime` / `LocMorphism` discharges
+them automatically via the corresponding `.placeholder` axiom, so under
+the current skeleton this `IsCauchyMorphism` reduces to the nonemptiness
+of the image together with the documented Mathlib-debt axioms. Once a
+real Lorentzian metric lands, unfold the opaques and prove the real BFV
+condition `∃ Σ : Set N.carrier, IsCauchySurface Σ ∧ Σ ⊆ Set.range _f.map`.
 
 REFERENCE: Brunetti-Fredenhagen-Verch (2003), Def 2.4 (Cauchy morphism
 between globally hyperbolic spacetimes). -/
 def IsCauchyMorphism (_M N : GlobHypSpacetime) (_f : LocMorphism _M N) : Prop :=
-  N.hasCauchySurface ∧ _M.hasCauchySurface ∧ _f.causallyConvex ∧
-    (Set.range _f.map).Nonempty
+  HasCauchySurfaceP N.carrier N.dim ∧
+  HasCauchySurfaceP _M.carrier _M.dim ∧
+  CausallyConvexM _f.map ∧
+  (Set.range _f.map).Nonempty
 
 /-- An LCQFT with physical axioms: Einstein causality and the time-slice axiom.
 

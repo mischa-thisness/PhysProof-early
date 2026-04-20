@@ -110,6 +110,39 @@ def extract_theorems(filepath):
         thm_name = m.group(2)
         thm_start_line = i + 1  # 1-indexed
 
+        # Capture immediately-preceding docstring / line comments so the
+        # self-annotation check can see honest "Conditional form" notes that
+        # live above the `theorem` keyword (Lean idiomatic style).
+        preceding_doc_lines = []
+        scan_idx = i - 1
+        in_block_doc = False
+        while scan_idx >= 0:
+            prev = lines[scan_idx]
+            prev_stripped = prev.strip()
+            if in_block_doc:
+                preceding_doc_lines.append(prev)
+                if prev_stripped.startswith("/--") or prev_stripped.startswith("/-"):
+                    in_block_doc = False
+                    break
+                scan_idx -= 1
+                continue
+            if prev_stripped == "":
+                if preceding_doc_lines:
+                    break
+                scan_idx -= 1
+                continue
+            if prev_stripped.endswith("-/"):
+                preceding_doc_lines.append(prev)
+                in_block_doc = True
+                scan_idx -= 1
+                continue
+            if prev_stripped.startswith("--"):
+                preceding_doc_lines.append(prev)
+                scan_idx -= 1
+                continue
+            break
+        preceding_doc = "\n".join(reversed(preceding_doc_lines))
+
         # Accumulate the full declaration up to and including `:=`
         decl_lines = [line]
         j = i + 1
@@ -165,11 +198,11 @@ def extract_theorems(filepath):
 
             k += 1
 
-        proof_body = "\n".join(proof_lines).strip()
+        proof_body_full = "\n".join(proof_lines).strip()
 
-        # Strip trailing comments
+        # Strip trailing comments for classification (need the clean term)
         clean_proof_lines = []
-        for pl in proof_body.split("\n"):
+        for pl in proof_body_full.split("\n"):
             ps = pl.strip()
             if ps.startswith("--") and not clean_proof_lines:
                 continue
@@ -188,7 +221,9 @@ def extract_theorems(filepath):
             "hypotheses": hyp_names,
             "conclusion_text": conclusion,
             "proof_body": proof_body_clean,
+            "proof_body_with_comments": proof_body_full,
             "signature_text": signature_text.strip(),
+            "preceding_doc": preceding_doc,
         })
 
         i = k
@@ -512,10 +547,20 @@ def load_sorry_db():
 # ============================================================
 
 def has_conditional_form_annotation(thm):
-    """Check if the theorem already has a 'conditional form' annotation."""
-    sig = thm.get("signature_text", "")
-    proof = thm.get("proof_body", "")
-    full = sig + "\n" + proof
+    """Check if the theorem already has a 'conditional form' annotation.
+
+    Scans the signature, the proof body (including discarded comments),
+    and the immediately-preceding docstring / line-comment block. The
+    idiomatic places authors mark a theorem as conditional vary across
+    files, so all three regions count.
+    """
+    parts = [
+        thm.get("signature_text", ""),
+        thm.get("proof_body", ""),
+        thm.get("proof_body_with_comments", ""),
+        thm.get("preceding_doc", ""),
+    ]
+    full = "\n".join(parts)
     return "conditional form" in full.lower() or "CONDITIONAL" in full
 
 

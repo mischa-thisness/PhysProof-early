@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T16:01:23.592529+00:00",
+  "generated": "2026-04-20T17:26:57.122108+00:00",
   "conditional_form": [
     {
       "name": "stones_theorem",
@@ -70,7 +70,7 @@
       "line": 253,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 5/5 elements from hypotheses: \u0394, h\u0394, gap, hgap_pos, hgap_tendsto",
-      "self_annotated": false,
+      "self_annotated": true,
       "counted_as_done": true
     },
     {
@@ -139,19 +139,19 @@
     {
       "name": "atoms_form_crystals",
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 167,
+      "line": 175,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0394_qcd, _hgap",
-      "self_annotated": false,
+      "self_annotated": true,
       "counted_as_done": true
     },
     {
       "name": "spectral_gap_hierarchy",
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 183,
+      "line": 199,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: hgap_qcd, hgap_band",
-      "self_annotated": false,
+      "self_annotated": true,
       "counted_as_done": true
     },
     {
@@ -160,7 +160,7 @@
       "line": 605,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 3/3 elements from hypotheses: encode, h_comp, h_halting",
-      "self_annotated": false,
+      "self_annotated": true,
       "counted_as_done": true
     },
     {
@@ -169,7 +169,7 @@
       "line": 239,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 10/10 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
-      "self_annotated": false,
+      "self_annotated": true,
       "counted_as_done": true
     },
     {
@@ -178,25 +178,15 @@
       "line": 373,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
-      "self_annotated": false,
+      "self_annotated": true,
       "counted_as_done": true
     }
   ],
-  "tautological": [
-    {
-      "name": "band_gap_it_from_bit",
-      "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 954,
-      "classification": "TAUTOLOGICAL",
-      "reason": "Forwards 11 hypotheses to `it_from_bit_bridge` with existential conclusion",
-      "self_annotated": false,
-      "counted_as_done": true
-    }
-  ],
+  "tautological": [],
   "stats": {
-    "total_theorems": 1447,
+    "total_theorems": 1445,
     "conditional_count": 20,
-    "tautological_count": 1
+    "tautological_count": 0
   },
-  "done_count_adjustment": "21 theorems counted as 'done' are actually conditional-form"
+  "done_count_adjustment": "20 theorems counted as 'done' are actually conditional-form"
 }

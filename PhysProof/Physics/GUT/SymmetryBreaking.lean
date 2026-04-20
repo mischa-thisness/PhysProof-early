@@ -590,21 +590,20 @@ private theorem inclSM_to_stabilizer_ker
 
 /-- Stab_{SU(5)}(VEV) = (SU(3) x SU(2) x U(1))/Z_6.
 
+    Session 242 audit: strengthened from `∃ f, True` (vacuous existential)
+    to the direct `MulEquiv` witness. The proof was already constructing
+    the isomorphism explicitly; returning it directly gives downstream
+    callers the equivalence rather than forcing them through `Exists.choose`.
+
     Georgi & Glashow (1974); Langacker Ch. 4 -/
-@[nolint vacuousDecl]
-theorem stabilizer_is_standard_model
+noncomputable def stabilizer_is_standard_model
     (v : ℝ) (hv : v ≠ 0) :
-    ∃ (f : StandardModelGaugeGroup ≃*
-      (vevStabilizer v hv)), True := by
-  have hsurj :=
-    inclSM_to_stabilizer_surjective v hv
-  have hker :=
-    inclSM_to_stabilizer_ker v hv
-  exact ⟨(QuotientGroup.quotientMulEquivOfEq
-    hker).symm.trans
+    StandardModelGaugeGroup ≃* (vevStabilizer v hv) :=
+  let hsurj := inclSM_to_stabilizer_surjective v hv
+  let hker := inclSM_to_stabilizer_ker v hv
+  (QuotientGroup.quotientMulEquivOfEq hker).symm.trans
     (QuotientGroup.quotientKerEquivOfSurjective
-      (inclSM_to_stabilizer v hv) hsurj),
-    trivial⟩
+      (inclSM_to_stabilizer v hv) hsurj)
 
 /-!
 ### Gauge boson masses from symmetry breaking

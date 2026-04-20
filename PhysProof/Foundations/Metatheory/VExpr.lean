@@ -182,6 +182,20 @@ inductive VExpr where
   | forallE (binderType body : VExpr) : VExpr
   deriving Repr, Inhabited
 
+/-- `e.Closed n` holds iff every de Bruijn index in `e` is `< n` (i.e.
+    all bound variables are bound by binders within `e`, or by an
+    enclosing context of length at least `n`).
+
+    Reference: arXiv:2403.14064, Lemma 2.1.1 uses `|ctx|` as the bound;
+    here `|ctx|` = `ctx.length`. -/
+def VExpr.Closed : VExpr → Nat → Prop
+  | .bvar i, n => i < n
+  | .sort _, _ => True
+  | .const _ _, _ => True
+  | .app f a, n => f.Closed n ∧ a.Closed n
+  | .lam t b, n => t.Closed n ∧ b.Closed (n + 1)
+  | .forallE t b, n => t.Closed n ∧ b.Closed (n + 1)
+
 /-! ## Part III: The Global Environment
 
 The environment maps names to their declarations and tracks definitional

@@ -274,22 +274,30 @@ theorem causalFuture_mono {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C]
 -- CONNECTION TO IT FROM BIT
 -- ============================================================
 
+/-- **Axiomatic placeholder Prop** for the statement of the causal set
+    credo: given a causal set `C` and an ambient spacetime `M` with a
+    faithful embedding, the causal order together with the cardinality-
+    counting volume determines the Lorentzian metric on `M` up to
+    isometry (Malament 1977 + volume-from-counting).
+
+    Opaque (not defeq to `True`) so that the audit can distinguish this
+    Mathlib-debt claim from content-free placeholders. Once Lorentzian
+    differential geometry exists in Mathlib, unfold this opaque into
+    the concrete Malament + volume statement and replace the axiom
+    `order_plus_number_eq_geometry.placeholder` with a real proof. -/
+opaque CausalSetDeterminesGeometry : Prop
+
 /-- **Order + Number = Geometry** (the causal set credo).
 
 The causal order ≤ determines conformal structure (by Malament's theorem).
 The counting measure (cardinality) determines volume. Together they
 determine the full Lorentzian metric.
 
-This is stated as an axiom because formalizing Malament's theorem
-requires Lorentzian differential geometry (not in Mathlib). The
-type signature captures the claim. -/
--- AUDIT: Zero logical content. Placeholder for future LorentzianManifold axiom.
-@[nolint vacuousDecl]
-axiom order_plus_number_eq_geometry :
-  -- For any causal set C that faithfully embeds in a spacetime M,
-  -- the causal order + volume determines the metric of M up to
-  -- isometry on the embedded region.
-  True -- Placeholder: correct statement needs LorentzianManifold
+Stated via the opaque placeholder `CausalSetDeterminesGeometry`
+because formalizing Malament's theorem requires Lorentzian differential
+geometry (not in Mathlib). When Mathlib lands that infrastructure,
+unfold and prove. -/
+axiom order_plus_number_eq_geometry : CausalSetDeterminesGeometry
   -- SORRY STATUS: Physical axiom (Malament 1977 + volume-from-counting)
   -- DIFFICULTY: Statement-only (needs Lorentzian manifold type)
   -- REFERENCE: Malament, J. Math. Phys. 18 (1977) 1399
@@ -308,6 +316,14 @@ theorem bekenstein_constrains_causet_size :
   intro R E _hR _hE
   exact Real.exp_pos _
 
+/-- **Axiomatic placeholder Prop** for Dilworth's theorem specialised to
+    finite causal sets: the minimum number of antichains covering `C`
+    equals the length of its longest chain. Opaque so the audit
+    distinguishes this Mathlib-debt claim from content-free `True`.
+    Formalising requires `Finpartition` + chain/antichain predicates
+    on `C`. -/
+opaque DilworthHolds (C : Type*) [CausalSet C] [Fintype C] : Prop
+
 set_option linter.unusedFintypeInType false in
 /-- **Dilworth's theorem** for finite causal sets: the minimum number
 of antichains needed to cover the causet equals the length of the longest chain.
@@ -315,15 +331,11 @@ of antichains needed to cover the causet equals the length of the longest chain.
 This is a classical combinatorial result (Dilworth 1950) with deep physical meaning:
 the "width" of spacetime (spatial extent) times the "height" (temporal depth)
 bounds the total number of events. -/
-@[nolint vacuousDecl]
-theorem dilworth_statement {C : Type*} [CausalSet C] [Fintype C] :
-    -- min number of antichains covering C = max chain length
-    -- (statement only — proof requires Dilworth's theorem machinery)
-    True := by
-  trivial
+axiom dilworth_statement {C : Type*} [CausalSet C] [Fintype C] : DilworthHolds C
   -- SORRY STATUS: Dilworth's theorem for finite partial orders
   -- DIFFICULTY: Hard (combinatorial; Mathlib may have partial support)
   -- REFERENCE: Dilworth, Annals of Math. 51 (1950) 161-166
-  -- NOTE: True placeholder — correct statement needs Finpartition + chain/antichain defs
+  -- Upgraded (session 242) from `True := by trivial` to an opaque-
+  -- predicate axiom, surfacing the Mathlib debt in `#print axioms`.
 
 end PhysProof.Pregeometry

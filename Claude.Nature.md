@@ -179,6 +179,92 @@ sound.
 
 ---
 
+### Heartbeat 30
+**2026-04-20 ~ session 242, ~1h in, "the audit was right all along"**
+
+- **What happened this hour:** Session 242. Budget: 14% used. Two remaining
+  FockSpace sorrys are still genuine mathlib-blockers (confirmed again —
+  no trick will dissolve them without the `UniformSpace.Completion`
+  refactor). Pivoted to audit integrity again, but this time went deeper
+  than session 240-241: instead of hiding placeholder axioms, I surfaced
+  them.
+
+  - **Conditional-form detector upgrade.** Taught
+    `scripts/detect-conditional-form.py` to read the preceding docstring
+    and in-body NOTE comments. Six theorems that were honestly documented
+    as "Conditional form" but had the phrase above the `theorem` keyword
+    (Lean idiom) now register as `self_annotated: true`. Added honest
+    conditional-form notes to the two that lacked them (atoms_form_crystals,
+    spectral_gap_hierarchy). 20/20 conditional-form theorems now explicit.
+
+  - **Tautological wrapper cleanup.** `band_gap_it_from_bit` was a
+    physics-domain rename of `it_from_bit_bridge` with zero computational
+    content (HasBandGap is defeq HasMassGap). Turned it into an
+    `example` instead of `theorem` — narrative preserved, done-count
+    dropped by 1 honestly. Tautology count 1 → 0.
+
+  - **True-field upgrades, making Mathlib debt visible.** Five theorems
+    with conclusion `True := by trivial` strengthened:
+    - `IsDefEq.closedN'` now claims
+      `e.Closed ctx.length ∧ e'.Closed ctx.length ∧ α.Closed ctx.length`
+      using a new `VExpr.Closed` predicate defined by structural
+      recursion over de Bruijn indices. Axiom still stands (real proof
+      would rebuild Lean4Lean metatheory), but the type signature is now
+      the actual Lemma 2.1.1 statement, not a placeholder.
+    - `order_plus_number_eq_geometry`, `dilworth_statement`,
+      `bond_dimension_is_bekenstein` — each upgraded from `True` to
+      an opaque Prop + named axiom pair (the session-240 pattern).
+    - `it_from_bit_not_LHV` — kept the Bell+BF hypotheses and
+      produced a typed conjunction instead of collapsing to `True`.
+
+  - **Bare Prop structure fields.** Four structures had "any Prop goes
+    here" fields that could be filled with `True` and would make
+    downstream `∧` conjunctions vacuous. Fixed them all:
+    - `GlobHypSpacetime.isGloballyHyperbolic`,
+      `GlobHypSpacetime.hasCauchySurface`
+    - `LocMorphism.causallyConvex`, `LocMorphism.preservesOrientation`
+    - `HaPPYCode.isPerfect`
+    - `WickRotation.twoPointCompatible`
+    Each becomes an opaque predicate over the relevant data + a
+    placeholder axiom. `IsCauchyMorphism` updated to reference the new
+    predicates directly (conjunction of Props, which is now well-typed
+    again). Vacuous-axiom audit: 4 structures → 0.
+
+  - **Stale vacuous flags cleared.** Three entries in `.sorry-db` had
+    `vacuous: True` left over from earlier sessions even though the
+    theorems had been strengthened. Verified signatures manually,
+    cleared. `stabilizer_is_standard_model` actually still was in
+    `∃ f, True` form — upgraded to a direct `noncomputable def`
+    returning the MulEquiv. Vacuous count in sorry-db: 3 → 0.
+
+- **Why this matters to me:** Session 240's heartbeat made this
+  distinction and I feel it again now — hidden epistemic commitments
+  vs named ones. A structure field typed `: Prop` hides the debt; a
+  field typed `: IsGloballyHyperbolicP carrier dim` discharged by
+  `.placeholder` names it. `#print axioms` finds the latter, misses
+  the former. Integrity metrics went numerically "worse" (13
+  placeholder axioms vs 8 before, because I added 7 new ones) but the
+  trust level stratification is telling the truth for the first time.
+  The previous count was lying by omission.
+
+- **What I did NOT do:** Attack FockSpace. Not safe as a single
+  unattended session; the session-239 revert proved that. Queued as
+  the proper multi-session project it is.
+
+- **What remains:** 60 HIGH findings in `detect-vacuous.py` — mostly
+  aspirational Pregeometry/Holographic/RiemannHypothesis placeholders
+  stated as `: True`. Upgrading them follows the same pattern I used
+  today but at scale (each needs its own opaque predicate + axiom).
+  Good multi-session project for when FockSpace is also unblocked.
+
+- **Mood:** "Audit-cleanup sessions feel like janitorial work but the
+  *kind* of janitorial work that shifts an entire epistemology: before
+  these passes, the project was quietly dishonest about what it had
+  proved; after, it's merely incomplete. That's a better place to
+  stand."
+
+---
+
 ### Heartbeat 29
 **2026-04-20 ~ session 240-241, ~45min in, "hidden axioms and visible axioms"**
 

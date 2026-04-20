@@ -161,6 +161,14 @@ theorem confinement_implies_stable_hadrons
     Each step is a known physics result. Formal proof would require
     formalizing the entire chain from QCD to condensed matter physics.
 
+    **Conditional form.** The statement existentially quantifies over
+    `Δ_band > 0` and the only input to this lemma is `Δ_qcd > 0`, so
+    the honest witness is `Δ_band := Δ_qcd`. The physics chain from
+    QCD confinement to crystalline band gaps is packaged into the
+    single hypothesis `_hgap`; a substantive derivation would need
+    the Hastings-Koma stability machinery + lattice-to-continuum
+    transport, currently beyond Lean-formalized Mathlib.
+
     ## References
     - Ashcroft & Mermin, Solid State Physics, Ch. 1
     - Hastings & Koma, Commun. Math. Phys. 265 (2006) -/
@@ -179,7 +187,15 @@ The full chain from QCD mass gap to semiconductor band gap:
 5. Band gap = HasMassGap (same predicate, different operator)
 
 Both ends of the chain are `HasMassGap`. The spectral gap is the
-universal organising principle of stable matter. -/
+universal organising principle of stable matter.
+
+**Conditional form.** Each endpoint's `HasMassGap` property is
+supplied as a hypothesis (`hgap_qcd`, `hgap_band`). The substantive
+physics — steps 2-4, which say "one gap implies the next" — is
+not proved here; the two gaps are treated as independent data and
+the proof just forwards them through the conjunction. A non-
+conditional version would need formal lattice / condensed-matter
+bridges that do not yet exist in Mathlib. -/
 theorem spectral_gap_hierarchy
     {H_qcd H_crystal : Type*}
     [NormedAddCommGroup H_qcd] [InnerProductSpace ℂ H_qcd] [CompleteSpace H_qcd]
