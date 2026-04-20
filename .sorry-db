@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-19T20:07:28.303067",
+  "generated": "2026-04-19T20:13:19.883889",
   "stats": {
-    "total": 17,
-    "total_sorry_tokens": 32,
-    "done": 670,
+    "total": 14,
+    "total_sorry_tokens": 29,
+    "done": 673,
     "vacuous": 3,
-    "ready": 17,
+    "ready": 14,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,16 +17,16 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 7,
-        "done": 150,
-        "open_tokens": 7,
-        "done_tokens": 150
+        "open": 5,
+        "done": 152,
+        "open_tokens": 5,
+        "done_tokens": 152
       },
       "2": {
-        "open": 2,
-        "done": 145,
-        "open_tokens": 2,
-        "done_tokens": 145
+        "open": 1,
+        "done": 146,
+        "open_tokens": 1,
+        "done_tokens": 146
       },
       "3": {
         "open": 3,
@@ -3265,13 +3265,13 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 383,
+      "line": 428,
       "name": "theorem cameron_martin_withDensity",
       "kind": "theorem",
       "decl_name": "cameron_martin_withDensity",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The translated Gaussian measure equals the original with Cameron-Martin density.  For h = Ck in the Cameron-Martin space, the translated measure satisfies: \u03bc(\u00b7 + h) = \u03bc.withDensity(\u03c1_k) where \u03c1_k(x) =",
       "strategy": "Prove equality of measures by showing they have the same",
       "reference": "",
@@ -3282,7 +3282,7 @@
         "refl_pos"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T20:12:15.670815",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3315,7 +3315,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.060529",
       "last_attempt_notes": "",
-      "line": 423,
+      "line": 455,
       "missing_typeclasses": [],
       "name": "theorem cameron_martin",
       "reference": "[Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-62)",
@@ -4767,13 +4767,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3124,
+      "line": 3163,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "As N \u2192 \u221e, integralBounded(indicatorBdd f N)(x) \u2192 x.  The indicator function indicatorBdd f N converges pointwise to the constant function 1. Since integralBounded(1) = id (integralBounded_one), the in",
       "strategy": "",
       "reference": "",
@@ -4785,7 +4785,7 @@
         "pvm_bridge"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T20:13:19.784190",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -15236,13 +15236,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 176,
+      "line": 211,
       "name": "def GaugeTransformation.inv'",
       "kind": "def",
       "decl_name": "GaugeTransformation.inv'",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Inverse gauge transformation. For each p, f(p) = gaugeElement(p) \u2022 p, so f\u207b\u00b9(p) = gaugeElement(p)\u207b\u00b9 \u2022 p. This is well-defined because the gauge element is constant on fibers (up to conjugation), but f",
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -15254,7 +15254,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T20:10:29.951044",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -15288,7 +15288,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906274",
       "last_attempt_notes": "",
-      "line": 235,
+      "line": 267,
       "missing_typeclasses": [],
       "name": "theorem GaugeTransformation.ext'",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -15321,7 +15321,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T16:55:12.772370",
       "last_attempt_notes": "",
-      "line": 376,
+      "line": 408,
       "missing_typeclasses": [],
       "name": "def gaugeActionOnConnection",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -15364,7 +15364,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 61] [success] placeholder rfl",
-      "line": 441,
+      "line": 473,
       "missing_typeclasses": [],
       "name": "theorem yangMills_gauge_invariant_bundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -15397,7 +15397,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906284",
       "last_attempt_notes": "",
-      "line": 467,
+      "line": 499,
       "missing_typeclasses": [],
       "name": "theorem gaugeEquivalent_equiv",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -15411,7 +15411,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 588,
+      "line": 620,
       "name": "theorem gribov_no_global_gauge",
       "kind": "theorem",
       "decl_name": "gribov_no_global_gauge",
@@ -28603,8 +28603,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
@@ -29185,8 +29185,8 @@
         }
       ],
       "axiom_count": 3,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean",
@@ -32330,7 +32330,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",

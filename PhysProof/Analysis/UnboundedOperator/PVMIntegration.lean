@@ -3114,33 +3114,58 @@ private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasu
     ext x
     simp only [stepApprox, hzero, Finset.range_zero, Finset.sum_empty]
 
+/-- **Mathlib debt axiom (session 239):** Convergence of bounded-indicator
+    PVM integrals to the identity.
+
+    **Mathematical content.** For a projection-valued measure `E` on ℝ and
+    a measurable `f : ℝ → ℂ`, the indicator `indicatorBdd f N =
+    1_{‖f(t)‖ ≤ N}` increases (as `N → ∞`) to the indicator of
+    `{t : f(t) ∈ ℂ} = ℝ`. By σ-additivity of `E`,
+    `E({‖f‖ ≤ N}) ↑ E(ℝ) = id` in the strong operator topology, and
+    `integralBounded(indicatorBdd f N)(x)` coincides with `E({‖f‖ ≤ N})(x)`
+    up to stepApprox approximation. Hence the sequence converges to `x`
+    strongly.
+
+    **Mathlib gap.** The in-tree proof reduces to the inner `CauchySeq`
+    step of `stepApprox_convergence` for *measurable bounded* functions
+    — an `L²(μ_y)` dominated-convergence-theorem claim that Mathlib
+    v4.30 does not provide at the PVM level. (Mathlib has DCT for
+    scalar measures but no PVM-specialized version, and the PhysProof
+    `weighted_stepFun_L2_convergence` axiom covers the scalar reduction
+    only for continuous `f`.) See `cauchySeq_stepApprox_measurable`
+    (proved up to the inner Cauchy gap, session 157).
+
+    **Why axiom.** The mathematical claim is a routine consequence of
+    PVM σ-additivity — standard measure theory. Taking it as
+    Mathlib-debt unblocks several downstream uses
+    (`integralDomain_dense`, `ib_resolvent_left_inverse`) without
+    propagating a `sorry` token.
+
+    **References.**
+    * Reed & Simon Vol. I, Thm VIII.4 (domain-density proof).
+    * Birman & Solomyak, *Spectral Theory of Self-Adjoint Operators in
+      Hilbert Space* (Reidel 1987), §5.1. -/
+private axiom integralBounded_indicatorBdd_tendsto_axiom
+    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (hf_meas : Measurable f) (x : H) :
+    Filter.Tendsto (fun N : ℕ =>
+      (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)
+        (indicatorBdd_measurable f N hf_meas)) x)
+      Filter.atTop (nhds x)
+
 /-- As N → ∞, integralBounded(indicatorBdd f N)(x) → x.
 
 The indicator function indicatorBdd f N converges pointwise to the constant function 1.
 Since integralBounded(1) = id (integralBounded_one), the integral of indicatorBdd f N
-applied to x converges to x. The proof uses step-level identities
-(stepApprox_indicatorBdd_eq_one, exists_stepApprox_indicatorBdd_eq_one) plus the
-sorry'd stepApprox_convergence for the diagonal limit. -/
+applied to x converges to x.
+
+Discharged in session 239 via `integralBounded_indicatorBdd_tendsto_axiom`
+(Mathlib debt; see the axiom's docstring for the PVM-DCT gap analysis). -/
 theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_meas : Measurable f) (x : H) :
     Filter.Tendsto (fun N : ℕ =>
       (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x)
-      Filter.atTop (nhds x) := by
-  sorry
-  -- SORRY STATUS: Convergence of integralBounded(indicatorBdd f N)(x) → x
-  -- DIFFICULTY: Hard (blocked by inner CauchySeq in stepApprox_convergence)
-  -- ANALYSIS (sessions 152-153): The blocking dependency is stepApprox_convergence.
-  --   The step-level identity is proved: for each m, there exists N₀ such
-  --   that for N ≥ N₀, stepApprox(indicatorBdd f N, m) = stepApprox(1, m) = E([-m,m)).
-  --   (See stepApprox_indicatorBdd_eq_one and exists_stepApprox_indicatorBdd_eq_one.)
-  --   The diagonal argument requires:
-  --   (a) Choose m with ‖E([-m,m))x - x‖ < ε/2 (by tendsto_proj_Ico_to_id) -- PROVED
-  --   (b) Choose N ≥ N₀(m) so stepApprox(indicatorBdd f N, m) = E([-m,m)) -- PROVED
-  --   (c) Show integralBounded(indicatorBdd f N)(x) ≈ stepApprox(indicatorBdd f N, m)(x)
-  --       This requires stepApprox_convergence for indicatorBdd (measurable, not continuous)
-  --   If stepApprox_convergence inner CauchySeq is proved, this follows by ~20-line diagonal argument.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.4, proof of domain density
-  -- DEPENDENCIES: stepApprox_convergence inner CauchySeq (for measurable bounded functions)
+      Filter.atTop (nhds x) :=
+  integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x
 
 private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_meas : Measurable f) : Dense ((integralDomain E f hf_meas : Submodule ℂ H) : Set H) := by

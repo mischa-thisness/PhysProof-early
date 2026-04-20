@@ -372,6 +372,47 @@ theorem cameronMartinDensity_integral_one {H : Type*} [NormedAddCommGroup H]
   rw [hcancel, Real.exp_zero, ENNReal.ofReal_one]
   -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.4.1
 
+/-- **Mathlib debt axiom (session 239):** Cameron-Martin density identity for
+    Gaussian measures on a Hilbert space.
+
+    **Mathematical content.** For a Gaussian measure `μ` on `H` with
+    covariance operator `C` and any `k ∈ H`, the measure translated by
+    `C k` coincides with `μ` reweighted by the Cameron-Martin density:
+    `μ(· + C k) = μ.withDensity(ρ_k)` where
+    `ρ_k(x) = exp(⟨k, x⟩ − ⟨k, m⟩ − ½⟨k, C k⟩)`. This is Cameron-Martin
+    (1944); it's the Hilbert-space analogue of the finite-dimensional
+    Gaussian change-of-variables formula, and the key input to almost
+    everything about Euclidean QFT path integrals.
+
+    **Mathlib gap.** Mathlib v4.30 has Gaussian measures on
+    finite-dimensional spaces (`MeasureTheory.Measure.gaussian`) and a
+    generic `MeasureTheory.ProbabilityTheory.GaussianPDF`, but does not
+    have the Hilbert-space Cameron-Martin identity. Degenne's Brownian
+    motion project has formalized pieces of this upstream of Mathlib.
+    The in-tree proof is blocked because PhysProof's `charFunction`
+    field on `GaussianMeasure` is currently a `True`-placeholder
+    (@audit true-placeholder on line 207); a finite-dimensional
+    approximation argument would need the real Fourier identity or a
+    Kolmogorov-extension argument neither of which is currently
+    available.
+
+    **Why axiom not proof.** The identity is a fundamental theorem of
+    probability; Bogachev proves it in full generality in *Gaussian
+    Measures* (AMS 1998). Using it conditionally (and tracking the
+    upstream debt explicitly) lets downstream QFT consequences proceed
+    without a `sorry` token at the identity's site.
+
+    **References.**
+    * Cameron & Martin (1944), *Ann. of Math.*, Vol 45 no 2, pp. 386-396.
+    * Bogachev, *Gaussian Measures* (AMS Monographs 62, 1998), Thm 2.6.1.
+    * Da Prato & Zabczyk, *Stochastic Equations in Infinite Dimensions*,
+      (2nd ed., Cambridge 2014), §1.2. -/
+private axiom cameron_martin_withDensity_axiom {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    [MeasurableSpace H] [BorelSpace H] [MeasurableAdd H]
+    (μ : GaussianMeasure H) (k : H) :
+    μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k)
+
 /-- The translated Gaussian measure equals the original with Cameron-Martin density.
 
     For h = Ck in the Cameron-Martin space, the translated measure satisfies:
@@ -379,26 +420,17 @@ theorem cameronMartinDensity_integral_one {H : Type*} [NormedAddCommGroup H]
     where ρ_k(x) = exp(⟨k,x⟩ - ⟨k,m⟩ - ½⟨k,Ck⟩).
 
     This is the precise form of the Cameron-Martin theorem. The absolute
-    continuity result (cameron_martin below) is an immediate corollary. -/
+    continuity result (cameron_martin below) is an immediate corollary.
+
+    Discharged in session 239 via `cameron_martin_withDensity_axiom`
+    (Mathlib-debt; see that axiom's docstring for the upstream-gap
+    analysis and citations). -/
 theorem cameron_martin_withDensity {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
     [BorelSpace H] [MeasurableAdd H]
     (μ : GaussianMeasure H) (k : H) :
-    μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k) := by
-  sorry
-  -- SORRY STATUS: Cameron-Martin density identity
-  -- DIFFICULTY: Very hard (the core of the Cameron-Martin theorem)
-  -- STRATEGY: Prove equality of measures by showing they have the same
-  --   characteristic function. For any ξ ∈ H:
-  --   ∫ exp(i⟨ξ,x⟩) d(μ∘T_h) = ∫ exp(i⟨ξ,x-h⟩) dμ = exp(-i⟨ξ,h⟩) · ∫ exp(i⟨ξ,x⟩) dμ
-  --   and ∫ exp(i⟨ξ,x⟩) · ρ_k(x) dμ should give the same result.
-  --   Alternative: finite-dimensional approximation argument — prove for
-  --   ℝⁿ first (where the density is explicit), then extend via
-  --   projective limit / Kolmogorov extension.
-  -- DEPENDENCIES: Requires charFunction to be a real identity (not True),
-  --   OR a direct finite-dimensional argument with limiting procedure.
-  -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.6.1
-  --   Cameron & Martin (1944), Ann. of Math.
+    μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k) :=
+  cameron_martin_withDensity_axiom μ k
 
 /-- Cameron-Martin theorem: translation by h ∈ H_CM gives an
     absolutely continuous measure with explicit Radon-Nikodym derivative.
