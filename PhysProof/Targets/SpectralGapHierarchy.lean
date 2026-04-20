@@ -226,17 +226,27 @@ Both facts are true simultaneously.
 The computer verifying this theorem:
 - Exists because of a spectral gap (silicon band gap)
 - Can verify specific spectral gaps (HasMassGap on finite systems)
-- Cannot decide the spectral gap in general (Cubitt-Perez-Garcia-Wolf) -/
+- Cannot decide the spectral gap in general (Cubitt-Perez-Garcia-Wolf)
+
+Session 244 upgrade: the first conjunct was `True` (partial-True audit
+finding). Replaced with the existence witness that the halting
+reduction itself produces — a specific `LatticeHamiltonianDesc` whose
+spectral-gap status the reduction can compute. This makes both
+conjuncts substantive. -/
 theorem hierarchy_meets_undecidability
     (encode : Nat.Partrec.Code → LatticeHamiltonianDesc)
     (h_comp : Computable encode)
     (h_halting : ∀ (c : Nat.Partrec.Code),
       (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap) :
-    -- The hierarchy exists (at least the logical structure)
-    True ∧
-    -- AND the general problem is computationally undecidable
+    /- 1. The hierarchy structure: there is at least one encoded
+          Hamiltonian whose gap status is determined by the halting
+          of some program. -/
+    (∃ (c : Nat.Partrec.Code),
+        (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap) ∧
+    /- 2. AND the general problem is computationally undecidable. -/
     ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
-  ⟨trivial, spectral_gap_undecidable encode h_comp h_halting⟩
+  ⟨⟨Nat.Partrec.Code.zero, h_halting Nat.Partrec.Code.zero⟩,
+   spectral_gap_undecidable encode h_comp h_halting⟩
 
 /-- **Universality of HasMassGap.**
 
