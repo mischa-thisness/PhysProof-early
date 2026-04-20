@@ -241,33 +241,23 @@ axiom adjointFieldMap_exists_axiom {n : ℕ} {H : Type*}
     ∃ (z : H), ∀ (x : φ.commonDomain),
       @inner ℂ H _ (x : H) z = @inner ℂ H _ (φ.fieldMap f x) (y : H)
 
-/-- Existence of the adjoint field vector: for each test function f and
-    domain vector y, there exists a unique z ∈ H satisfying
-    ⟨x, z⟩ = ⟨φ(f)x, y⟩ for all x ∈ D.
-
-    This reduces to `adjointFieldMap_exists_axiom` above, which is a
-    Wightman-axiom-style structural property not entailed by the current
-    OVD hypotheses. See that axiom's docstring for the statement-bug
-    analysis. -/
-theorem adjointFieldMap_exists (φ : OperatorValuedDistribution n H)
-    (f : SchwartzSpace n) (y : φ.commonDomain) :
-    ∃ (z : H), ∀ (x : φ.commonDomain),
-      @inner ℂ H _ (x : H) z = @inner ℂ H _ (φ.fieldMap f x) (y : H) :=
-  adjointFieldMap_exists_axiom φ f y
-
 /-- The characterizing property of the adjoint field vector:
-    ⟨x, adjointFieldMap_vec φ f y⟩ = ⟨φ(f)x, y⟩ for all x ∈ D. -/
+    ⟨x, adjointFieldMap_vec φ f y⟩ = ⟨φ(f)x, y⟩ for all x ∈ D.
+    Built directly from `adjointFieldMap_exists_axiom` to avoid the
+    tautological wrapper theorem (removed session 241 — the wrapper
+    was a hypothesis-for-hypothesis forward to the axiom, inflating
+    the "done" count with conditional-form content). -/
 noncomputable def adjointFieldMap_vec (φ : OperatorValuedDistribution n H)
     (f : SchwartzSpace n) (y : φ.commonDomain) : H :=
-  (φ.adjointFieldMap_exists f y).choose
+  (adjointFieldMap_exists_axiom φ f y).choose
 
 /-- The defining property of the adjoint field vector: for all x in the
 common domain D, the inner product ⟨x, φ*(f)y⟩ equals ⟨φ(f)x, y⟩.
 
-This is the specification extracted from the existential witness provided
-by `adjointFieldMap_exists`. It establishes that `adjointFieldMap_vec`
-is indeed the Riesz representative of the functional x ↦ ⟨φ(f)x, y⟩
-restricted to the common domain.
+This is the specification extracted from the existential witness
+provided by `adjointFieldMap_exists_axiom`. It establishes that
+`adjointFieldMap_vec` is the Riesz representative of the functional
+x ↦ ⟨φ(f)x, y⟩ restricted to the common domain.
 
 Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Thm II.4. -/
 theorem adjointFieldMap_vec_spec (φ : OperatorValuedDistribution n H)
@@ -275,7 +265,7 @@ theorem adjointFieldMap_vec_spec (φ : OperatorValuedDistribution n H)
     ∀ (x : φ.commonDomain),
       @inner ℂ H _ (x : H) (φ.adjointFieldMap_vec f y) =
       @inner ℂ H _ (φ.fieldMap f x) (y : H) :=
-  (φ.adjointFieldMap_exists f y).choose_spec
+  (adjointFieldMap_exists_axiom φ f y).choose_spec
 
 /-- The adjoint field map: for each test function f and domain vector y,
     φ*(f)y is the unique vector satisfying ⟨x, φ*(f)y⟩ = ⟨φ(f)x, y⟩
@@ -445,6 +435,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 -- assert_no_sorry OperatorValuedDistribution.wightmanFunction  -- skip: transitive sorry (auto)
-assert_no_sorry OperatorValuedDistribution.adjointFieldMap_exists
+-- (adjointFieldMap_exists wrapper removed session 241 — the axiom
+--  `adjointFieldMap_exists_axiom` is used directly.)
 end PhysProof
 -- ============================================================
