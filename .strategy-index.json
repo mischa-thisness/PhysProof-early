@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T09:46:06.778333",
+  "generated": "2026-04-20T09:52:40.119491",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10465,6 +10465,58 @@
       "session": 240,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** The block-comment stripper (same-shape-whitespace pattern)",
+      "session": 241,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected alternative.** For `adjointFieldMap_exists`, considered",
+      "session": 241,
+      "heading": "What worked",
+      "sorry_refs": [
+        "adjointFieldMap_exists"
+      ]
+    },
+    {
+      "description": "**Didn't attempt.** The FockSpace refactor \u2014 out of scope, not",
+      "session": 241,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern: same-shape block-comment stripper for text-based scans.**",
+      "session": 241,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern: auto-generated guards require namespace-context anchoring.**",
+      "session": 241,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*outside* `end PhysProof`, wrap with `namespace PhysProof ... end",
+      "session": 241,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "end PhysProof"
+      ]
+    },
+    {
+      "description": "**Audit infrastructure can hallucinate.** Two separate scripts",
+      "session": 241,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The \"done\" count tracks sorrys, not meaningful proof content.**",
+      "session": 241,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -15860,7 +15912,7 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1432,
+    "journal_insights": 1440,
     "successful_attempts": 259,
     "failed_attempts": 3,
     "activity_events": 6,

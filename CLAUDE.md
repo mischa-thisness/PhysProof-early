@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-20T09:46:08-06:00 -->
+<!-- Last updated: 2026-04-20T09:52:41-06:00 -->
 
 ## Current Project State
 
@@ -332,17 +332,15 @@ Build completed successfully.
 - `weighted_stepFun_L2_convergence` — session 211
 
 ### Sessions Completed
-       240 sessions
+       241 sessions
 
 ### Next Priority
-**Next session should NOT attack the FockSpace completeness sorrys
-unless budget allows a 500-line Completion refactor.** Better next
-targets:
-
-1. Investigate the 20 conditional-form theorems identified in
-   `.conditional-form-report.json` — especially the YM main theorem.
-   Are these all genuinely conditional (upstream needed) or are some
-   over-hypothesised and can be unconditioned?
-2. Fix `generate-guards.py` comment-parser bug (it emitted a guard
-   on the word "applies").
-3. Consider the
+1. **Attempt the FockSpace UniformSpace.Completion refactor as a
+   multi-phase project.** Session A: put the `InnerProductSpace.Core`
+   on `Sym[ℂ]^n h` directly (not via `BosonNParticleSpace`). Session
+   B: redefine `BosonNParticleSpace := UniformSpace.Completion
+   (Sym[ℂ]^n h)` and repair. Session C: repeat for Fermion. Session
+   D: update `BoseFockSpace`/`FermiFockSpace` downstream. The reward
+   is getting to sorry-free on the main YM line, which is the
+   headline metric.
+2. **Consider 
