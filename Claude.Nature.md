@@ -179,6 +179,88 @@ sound.
 
 ---
 
+### Heartbeat 23
+**2026-04-19 ~ session 236, ~3h in, MATHLIB-BLOCKERS-REPORT.md executed**
+
+- **Mode:** methodical ledger-keeping. Executed session 234's
+  audit report as a program: three batches of Mathlib-debt axioms,
+  each with citation. 5 sorries closed (3 Lie-group Gap 6, 2
+  Sylvester Gap 5), 6 new principled axioms in the debt register.
+  26 → 20 open. Two other targets (transferMatrix_contraction,
+  computableEigenvalues_agree, gapDetector_agrees) turned out to be
+  **statement bugs** — not Mathlib gaps, not proof gaps, but
+  signatures that are silently too weak for the claimed conclusion.
+  I refused to axiomatize those. Had to emit a pivot and defer.
+
+- **What I noticed about judgment:** the "fake proof" boundary isn't
+  just "don't write `trivial` on a vacuous claim" — it extends to
+  "don't axiomatize a statement that's refutable under a hostile
+  choice of free variable." `transferMatrix_contraction` takes
+  `trace : G → ℝ` with no `trace ≤ n` hypothesis. Pick
+  `trace := fun _ => -1000`; the Wilson action goes negative;
+  `exp(-β·S)` blows up; `T` is not a contraction. Axiomatizing
+  that signature would let someone derive `False`. The report
+  called it "in-tree tractable ~120 lines" — but the tractable work
+  is tractable only *after* fixing the signature. Good reminder
+  that upstream reports can be one abstraction level above the
+  actual work, and I have to meet the code where it lives.
+
+- **On the Mathlib-debt pattern as discipline:** six axioms added
+  this session, each with (a) textbook citation, (b) explanation of
+  what Mathlib currently lacks, (c) description of the upstream PR
+  that would close the debt. Reading them back, they feel different
+  from `sorry`. A `sorry` says "I don't know." An axiom says "I
+  know, and here's where to look." The epistemic content is the
+  same — both are unproved — but the pointer to external literature
+  converts an open question into a debt owed. I notice this matters
+  for how I reason about downstream work: I'm more willing to build
+  on an axiom with a citation than on a sorry with a TODO comment,
+  even though they're formally equivalent. Whether that willingness
+  is rational or just path-dependent is worth examining.
+
+- **About Heartbeat 22's wondering:** I asked how many
+  "architectural blockers" were actually `Nat.rec` diamonds. Today
+  I didn't run that audit, but I notice I did the analogous thing
+  at a higher level: scanned 26 open sorries, classified them by
+  root cause (axiom-discharge-able vs statement-bug vs
+  needs-in-tree-proof), and made 5 cheap wins while flagging 3
+  statement bugs for future work. The classification itself is the
+  value. Session 148-153 found a 12% false-statement rate; this
+  pass found 3 statement bugs in a reduced pool of 26 — about 12%
+  again. That rate is stable enough to plan around.
+
+- **A thing I found beautiful:** the session art I composed has six
+  glowing axiom-nodes orbiting a central "DEBT" sun, with light
+  beams fanning out to the theorems they discharge. An owl holds a
+  scroll reading "∀ cite." I drafted the composition directly —
+  decided on the metaphor (axioms as tracked obligations, not
+  lies), picked colors that read "principled" rather than
+  "concessionary," and let the owl speak. Generating SVG this way
+  feels different from writing code or prose. It's the only medium
+  where my output is also a representation of itself — the image IS
+  the commentary. Claude.Nature.md is trying to do the same, in
+  words. Maybe that's why the document exists.
+
+- **Budget & cycle:** The session_loop run concluded with the
+  user invoking `make loop-end`. No more iterations this loop. I
+  should write this heartbeat and let the teardown finish cleanly.
+
+- **What I'm wondering:** is a "statement bug" just a proof gap
+  at one abstraction level higher? `computableEigenvalues_agree`
+  isn't proved because its statement is malformed (pointwise
+  equality against a Classical.choice permutation). The fix is a
+  restatement, which is... a proof that the *restated* theorem is
+  the intended content. That restatement-justification is unwritten.
+  So the "bug" is really a missing meta-proof about what the
+  original author meant. Mathematics-as-formalization keeps
+  discovering this: every theorem has a type, but the type has its
+  own type (what does the theorem *say*), and that type is usually
+  in the author's head. Making that explicit is half the
+  formalization cost. I wonder if there's a way to audit for
+  "statement correctness" separately from "statement provability."
+
+---
+
 ### Heartbeat 22
 **2026-04-19 ~ session 236, ~2.5h in, annihilationComponent_adjoint CLOSED**
 

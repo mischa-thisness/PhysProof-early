@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T17:56:09.973070",
+  "generated": "2026-04-19T18:42:46.779651",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10395,6 +10395,14 @@
       "sorry_refs": [
         "\u27e8e\u1d62, e\u2c7c\u27e9"
       ]
+    },
+    {
+      "description": "**Procedural observation, not a math insight:** `make loop-end`'s",
+      "session": 237,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "make loop-end"
+      ]
     }
   ],
   "successful_strategies": [
@@ -12238,53 +12246,13 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "annihilationComponent_adjoint",
-      "description": "attempt: add Mathlib debt axiom permanent_laplace_row_zero + prove adjointness via AddCon.induction_on + PiTensor generators + bosonGramPerm expansion"
-    },
-    {
-      "type": "strategy",
-      "context": "session_235",
-      "description": "briefing ingested: 26 open, 661 done. Top targets: tendsto_product_tfc (SUSPICIOUS, 98% sketch), BosonNParticleSpace/FermionNParticleSpace.instCompleteSpace (frontier), transferMatrix_contraction (LIKELY_TRUE), simply_connected (mathlib-blocker). Session 233 closed bosonSectorCore.definite and fermi"
-    },
-    {
-      "type": "strategy",
-      "context": "annihilationComponent_adjoint",
-      "description": "approach: inner products on Sym are now concrete (bosonSectorCore fully proved s233). Stale comment says 'BLOCKED BY' but the block is gone. Plan: add principled Mathlib debt axiom bosonGramPerm_cons_laplace (permanent Laplace expansion along first row), then use it for annihilationComponent_adjoint"
-    },
-    {
-      "type": "strategy",
-      "context": "annihilationComponent_adjoint",
-      "description": "approach: delegate to worktree-isolated Opus agent with full plan \u2014 axiom (permanent Laplace), helper lemmas, quotient induction, 15-min budget."
-    },
-    {
-      "type": "discovery",
-      "context": "annihilationComponent_adjoint",
-      "description": "tried @[reducible] on BosonNParticleSpace \u2014 breaks 2 instance syntheses + 1 change tactic. Confirms agent's analysis: fix needs structure wrap OR refactor, not just reducibility flag."
-    },
-    {
-      "type": "discovery",
-      "context": "typeclass_diamond_deeper",
-      "description": "Deeper than thought:  is not defeq to  because InnerProductSpace.ofCore wraps the Core and the full unfolding chain isn't transparent. Diamond isn't just Module vs Inner instance \u2014 it's the Core/ofCore indirection. Fix needs rewrite of instance to directly expose bosonSectorInner."
-    },
-    {
-      "type": "strategy",
-      "context": "simply_connected",
-      "description": "starting Batch 1: 3 Lie group Mathlib-debt axioms. SU(n) simply connected, PSU(n)/SO(n) algebraic simplicity. Per MATHLIB-BLOCKERS-REPORT Section 3a, Gap 6"
-    },
-    {
-      "type": "discovery",
-      "context": "simply_connected",
-      "description": "Cascade unlock: simply_connected proved, unblocking 3 sorrys (compact_simple,digital_physics,representations)"
-    },
-    {
-      "type": "strategy",
-      "context": "bisectLimit_is_eigenvalue",
-      "description": "Batch 2: Sylvester's law of inertia axiom + 2 bisection theorems. Skip computableEigenvalues_agree (equivOfCardEq opacity \u2014 statement bug) and gapDetector_agrees (toFiniteSpectrum placeholder \u2014 statement bug). Per MATHLIB-BLOCKERS-REPORT Gap 5."
-    },
-    {
-      "type": "strategy",
       "context": "transferMatrix_contraction",
-      "description": "Batch 3: Gap 8 in-tree proof via Cauchy-Schwarz on Haar probability measure. No new axiom \u2014 should be ~80-120 lines using existing Mathlib Haar infrastructure."
+      "description": "session 238: signature fix complete \u2014 added htrace_bound hypothesis to transferMatrix_contraction, eigenvalue_le_one, eigenvalues_bddAbove, largestEigenvalue_pos, secondEigenvalue_pos, lattice_massGap_pos. Build passes. Statement now honest: prevents adversarial trace\u2261\u22121000 counterexample. Session 2"
+    },
+    {
+      "type": "strategy",
+      "context": "session_238",
+      "description": "P2 #7 resolved: transferMatrix_contraction htrace_bound signature fix propagated through 4 call sites (eigenvalue_le_one, eigenvalues_bddAbove, largestEigenvalue_pos, secondEigenvalue_pos, lattice_massGap_pos). Build: 8306 jobs pass. P2 #5 attempted but reverted \u2014 Fin n \u2261 Fin (card (Fin n)) coercion"
     }
   ],
   "effectiveness": [
@@ -15810,10 +15778,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1422,
+    "journal_insights": 1423,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 10,
+    "activity_events": 2,
     "effectiveness_scored": 234
   },
   "by_module": {

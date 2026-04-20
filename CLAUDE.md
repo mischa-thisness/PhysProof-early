@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-19T17:56:11-06:00 -->
+<!-- Last updated: 2026-04-19T18:42:48-06:00 -->
 
 ## Current Project State
 
@@ -318,21 +318,21 @@ Build completed successfully.
 - Stuck: 0
 
 ### Recently Proven
+- `simply_connected` — session 237
+- `bisectLimit_is_eigenvalue` — session 237
+- `bisectNth_converges_to_ith` — session 237
+- `bosonSym_re_inner_nonneg` — session 237
+- `bosonSectorCore` — session 237
+- `fermionSectorCore` — session 237
+- `annihilationComponent_adjoint` — session 237
 - `proj_inner_diag_of_measurable_agreement` — session 219
 - `integralBounded_inner_diag_eq_integral` — session 219
 - `fermionDualMapExt` — session 219
 - `bounded_integrals_agree_of_represents` — session 219
 - `weighted_stepFun_L2_convergence` — session 211
-- `kernel_simulable_by_bf` — session 208
-- `generic_quantum_darwinism` — session 208
-- `uv_stability` — session 208
-- `yang_mills_lattice_mass_gap` — session 208
-- `hermiteFunction_deriv_pointwise_bound` — session 197
-- `hermiteFunction_agmon_squared` — session 197
-- `OSHamiltonian` — session 197
 
 ### Sessions Completed
-       236 sessions
+       238 sessions
 
 ### Next Priority
 (check latest journal)

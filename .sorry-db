@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-19T17:56:09.624724",
+  "generated": "2026-04-19T18:42:46.428014",
   "stats": {
     "total": 20,
     "total_sorry_tokens": 35,
@@ -9254,14 +9254,14 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 643,
+      "line": 652,
       "name": "theorem RatHermitian.computableEigenvalues_agree",
       "kind": "theorem",
       "decl_name": "RatHermitian.computableEigenvalues_agree",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "The computable eigenvalues agree with Mathlib's eigenvalues.  When embedded into \u211d, our ComputableReal eigenvalues equal Mathlib's `IsHermitian.eigenvalues` (which are noncomputable, selected by Class",
+      "description": "",
       "strategy": "Both are roots of the same characteristic polynomial.",
       "reference": "",
       "estimated_lines": 0,
@@ -9318,7 +9318,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally correct, inherits from computableEigenvalues.",
-      "line": 681,
+      "line": 691,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableSpectralGap",
       "reference": "",
@@ -9332,7 +9332,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 764,
+      "line": 774,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
@@ -26224,7 +26224,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1026,
+      "line": 1035,
       "name": "theorem transferMatrix_contraction",
       "kind": "theorem",
       "decl_name": "transferMatrix_contraction",
@@ -26258,7 +26258,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1121,
+      "line": 1136,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -26292,7 +26292,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1152,
+      "line": 1169,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -26326,7 +26326,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1191,
+      "line": 1210,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -26358,7 +26358,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1307,
+      "line": 1328,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -26390,7 +26390,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1357,
+      "line": 1378,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
