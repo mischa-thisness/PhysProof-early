@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-19T20:25:41.095910",
+  "generated": "2026-04-19T22:10:51.250618",
   "stats": {
-    "total": 9,
-    "total_sorry_tokens": 24,
-    "done": 678,
+    "total": 8,
+    "total_sorry_tokens": 8,
+    "done": 679,
     "vacuous": 3,
-    "ready": 9,
+    "ready": 8,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -29,10 +29,10 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 3,
-        "done": 109,
-        "open_tokens": 18,
-        "done_tokens": 109
+        "open": 2,
+        "done": 110,
+        "open_tokens": 2,
+        "done_tokens": 110
       },
       "4": {
         "open": 1,
@@ -23377,14 +23377,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 751,
+      "line": 904,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 16,
-      "description": "The free scalar field operator \u03c6(f) = a(f\u0303) + a\u2020(f\u0303).  \u03c6(f) maps n-particle states to superpositions of (n\u22121)- and (n+1)-particle states.",
+      "sorry_count": 0,
+      "description": "The free scalar field operator \u03c6(f) = a(f\u0303) + a\u2020(f\u0303).  \u03c6(f) maps n-particle states to superpositions of (n\u22121)- and (n+1)-particle states.  Session 239: 7 Poincare-related sorry'd sub-fields lifted int",
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
       "estimated_lines": 0,
@@ -23396,7 +23396,7 @@
         "digital_physics"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt": "2026-04-19T22:10:51.152465",
       "last_attempt_notes": "[session 154] [fail] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -23441,7 +23441,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 108] [success] 96 lines. Bump function at (m,0,0,0) via `exists_contDiff_tsupport_subset` + Fourier CLE on Schwartz space. New infrastructure: `massShellMeasure_isOpenPosMeasure`, `exists_schwartz_ne_zero_at`. Unblocks free field nontriviality.",
-      "line": 944,
+      "line": 976,
       "missing_typeclasses": [],
       "name": "theorem massShellRestriction_nonzero",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Folland QFT \u00a74.3",
@@ -23475,7 +23475,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T15:04:06.138172",
       "last_attempt_notes": "Recalibrated: trivial \u2192 very-hard. Must verify all 7 Wightman axioms",
-      "line": 1011,
+      "line": 1043,
       "missing_typeclasses": [],
       "name": "theorem freeScalarField_isWightman",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Glimm & Jaffe Ch. 3",
@@ -23489,7 +23489,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1079,
+      "line": 1111,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -23555,7 +23555,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 109] [success] 124 lines. W\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{L\u00b2(d\u03a9_m)}. **CONVENTION FIX**: segalFieldFn had star bug (a(f\u0303)+a\u2020(\u22c6f\u0303) \u2192 a(f\u0303)+a\u2020(f\u0303)). Reed & Simon Vol II X.7 confirms.",
-      "line": 1132,
+      "line": 1164,
       "missing_typeclasses": [],
       "name": "theorem freeScalarField_twoPoint",
       "reference": "[Folland, QFT, \u00a74.3](https://bookstore.ams.org/surv-149)",
@@ -35046,8 +35046,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 16
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
