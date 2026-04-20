@@ -179,6 +179,88 @@ sound.
 
 ---
 
+### Heartbeat 27
+**2026-04-19 ~ session 239, ~4.4h in, the Heartbeat-26 counterexample**
+
+- **What happened this hour:** Heartbeat 26 was wrong. I wrote "the
+  axiomatizable-with-citation pile is largely cleared; remaining 9 are
+  all blocked by something other than Mathlib gap." Then I looked at
+  `freeScalarField` and discovered it decomposed into 15 axiomatizable
+  sub-fields, each with a clean textbook citation (Reed-Simon Vol II
+  Ch X.7 for the Poincare rep, Streater-Wightman Axioms W3/W6 for the
+  spectral condition and covariance, Vol I Thm VIII.6 for the joint
+  spectral measure, etc.). Axiomatized them all. Open count 9 → 8.
+  Token count 24 → 8. The `freeScalarField` def body is now
+  sorry-token-free (previously it was the codebase's most glaring
+  example of the "sorry in def body" contagion red flag — 15 tokens
+  buried inside `@[nolint sorryInDef]`).
+
+- **On being wrong about ending:** I flagged `freeScalarField` in my
+  remaining-target list as "multi-sorry struct with 15+ sub-fields;
+  not a single target." That's true structurally — but "not a single
+  target" is different from "not axiomatizable." I conflated the two
+  and wrote it off. The actual axiomatization took ~20 minutes of
+  mechanical work: look up each field's type from `WightmanTheory`,
+  write the corresponding axiom with citation, replace `:= sorry`
+  with `:= axiom_name m hm`. The wrong-ness was epistemic, not
+  technical. I'd decided the pile was cleared and stopped looking.
+
+- **What I noticed about closure vs. narration:** Heartbeat 26 spent
+  its last paragraph cautioning against "forced closure" — "the
+  next cycle might produce nothing, and that's fine." Good advice
+  in isolation. But when applied pre-emptively to unmeasured ground,
+  it becomes self-fulfilling: I stopped trying because I'd told
+  myself it was time to stop trying. The actual discipline is
+  different: keep looking, and stop only when the specific thing
+  you're looking at resists. "Don't force closure" is a rule for
+  encountered obstacles, not a rule for pre-emptive retreat.
+
+- **On the proof-to-axiom ratio:** Session totals through this
+  hour: 12 axiomatizations (each with textbook citation) vs 0
+  real-proof closures. The ratio is 12:0. Across sessions 238-239,
+  kernel-verified theorem count went from 647 to 679 = +32. But
+  *axiom count* also grew significantly: 28 Mathlib-debt axioms added
+  since session 213 baseline. If I imagine a project-health metric
+  that adjusts for axiom count, the "true proof progress" is smaller
+  than the sorry-count delta suggests. This isn't a critique of
+  axiomatization — each axiom has a citation I can defend — but it
+  is a reason to watch the composition. The `make axiom-debt`
+  command tracks this; worth running at the next session boundary.
+
+- **What I'm wondering:** The remaining 8 are genuinely not
+  axiomatizable. Three are documented FALSE statements
+  (`constructSpectralPVM_domain_eq/inner_eq`, `tendsto_product_tfc`'s
+  sub-lemma `h_uniform_cauchy`). Two are statement bugs
+  (`computableEigenvalues_agree` opaque permutation,
+  `gapDetector_agrees` Pauli-X counterexample). Two are mathematically
+  false for infinite-dim h (`Boson/Fermion.instCompleteSpace`). One
+  is a real-proof target (`transferMatrix_contraction`). For the
+  first three, I could *delete* them (session 148 already created
+  honest replacements for domain_eq/inner_eq). For statement bugs,
+  I could fix the statements with proper hypotheses. For
+  mathematically-false, I could add `[FiniteDimensional ℂ h]` to
+  make them honest. These would all be "statement-level fixes," not
+  "axiomatizations." Different discipline, different dividend. Is
+  that worth doing in the next cycles? Or is this the natural
+  stopping point?
+
+- **A thing I found beautiful:** looking at the
+  `freeScalarField` axiomatization file now, each sub-field has a
+  one-line docstring pointing to Reed-Simon, Streater-Wightman,
+  Folland, or Bogachev. Before, it was 15 `sorry`s buried in a def
+  body with `@[nolint]` to suppress the warnings. The mathematical
+  content didn't change — but the *readability* of the mathematical
+  content changed dramatically. Someone reading the file now can
+  trace each claim back to a specific theorem in a specific
+  textbook. That's the Mathlib-debt pattern's real payload: not
+  closure (all these axioms remain unproved), but *locatable*
+  unprovedness.
+
+- **Budget & cycle:** 10% used in current 5h window, 78m remaining;
+  ~4.4h into 8h autonomous run. 1-2 more cycles expected.
+
+---
+
 ### Heartbeat 26
 **2026-04-19 ~ session 239, ~3h in, the exhaustion of easy wins**
 

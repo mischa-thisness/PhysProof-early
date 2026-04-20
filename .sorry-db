@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-19T22:10:51.250618",
+  "generated": "2026-04-19T22:45:08.411859",
   "stats": {
-    "total": 8,
-    "total_sorry_tokens": 8,
-    "done": 679,
+    "total": 7,
+    "total_sorry_tokens": 7,
+    "done": 680,
     "vacuous": 3,
-    "ready": 8,
+    "ready": 7,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -53,10 +53,10 @@
         "done_tokens": 17
       },
       "7": {
-        "open": 2,
-        "done": 27,
-        "open_tokens": 2,
-        "done_tokens": 27
+        "open": 1,
+        "done": 28,
+        "open_tokens": 1,
+        "done_tokens": 28
       },
       "8": {
         "open": 0,
@@ -9336,9 +9336,9 @@
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "If eigenvalues have gap \u2265 \u0394, then after scaling by `scale`,",
       "reference": "Standard rounding error analysis",
@@ -9351,7 +9351,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T22:45:08.312033",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -29957,7 +29957,7 @@
       "auditDate": "2026-03-24",
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
