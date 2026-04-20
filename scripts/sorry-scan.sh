@@ -117,17 +117,55 @@ if os.path.exists(db_file):
 entries = []  # grouped by (file, declaration)
 all_nodes = []  # @dashboard nodes extracted from source files
 
+def _strip_block_comments(src: str) -> str:
+    """Replace `/- ... -/` block comments (nested-aware) with same-shape whitespace
+    so that line numbers and column positions are preserved. Prevents DECL_RE
+    from matching English prose like "theorem applies directly" inside /-! blocks
+    (phantom-entry bug observed in session 241)."""
+    out = []
+    i = 0
+    n = len(src)
+    depth = 0
+    while i < n:
+        if depth == 0 and i + 1 < n and src[i] == '/' and src[i+1] == '-':
+            depth = 1
+            out.append('  ')
+            i += 2
+            continue
+        if depth > 0:
+            if i + 1 < n and src[i] == '/' and src[i+1] == '-':
+                depth += 1
+                out.append('  ')
+                i += 2
+                continue
+            if i + 1 < n and src[i] == '-' and src[i+1] == '/':
+                depth -= 1
+                out.append('  ')
+                i += 2
+                continue
+            out.append('\n' if src[i] == '\n' else ' ')
+            i += 1
+            continue
+        out.append(src[i])
+        i += 1
+    return ''.join(out)
+
+
 for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
     with open(filepath) as f:
         lines = f.readlines()
         content = ''.join(lines)
+    # Declarations must be scanned against comment-stripped content so that
+    # English prose inside `/-! ... -/` blocks (e.g. "theorem applies directly")
+    # is not mistaken for a Lean declaration.
+    scan_content = _strip_block_comments(content)
 
     # Extract @dashboard metadata blocks
     file_nodes = extract_dashboard_nodes(filepath, content)
     all_nodes.extend(file_nodes)
 
     # Count axiom declarations in this file
-    axiom_count = len(re.findall(r'^axiom\s+', content, re.MULTILINE))
+    axiom_count = len(re.findall(r'^axiom\s+', scan_content, re.MULTILINE))
     for fn in file_nodes:
         fn['axiom_count'] = axiom_count
 
@@ -136,18 +174,18 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
     ANON_INST_RE = re.compile(r'^instance\s+(?=[:({\[])', re.MULTILINE)
 
     decls = []
-    for m in DECL_RE.finditer(content):
+    for m in DECL_RE.finditer(scan_content):
         kind = m.group(1).replace('noncomputable ', '')
         name = m.group(2)
         line = content[:m.start()].count('\n') + 1
         decls.append((line, kind, name))
 
-    for m in ANON_INST_RE.finditer(content):
-        line = content[:m.start()].count('\n') + 1
+    for m in ANON_INST_RE.finditer(scan_content):
+        line = scan_content[:m.start()].count('\n') + 1
         # Skip if already captured by DECL_RE (named instance at same line)
         if not any(dl == line for dl, _, _ in decls):
             # Generate a unique name from the type after the outermost colon
-            rest = content[m.end():m.end()+300]
+            rest = scan_content[m.end():m.end()+300]
             # Skip parameters: find the colon that introduces the type (not inside parens)
             paren_depth = 0
             type_start = -1

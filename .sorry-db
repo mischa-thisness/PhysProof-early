@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-20T09:20:53.788755",
+  "generated": "2026-04-20T09:29:56.419839",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
-    "done": 685,
+    "done": 684,
     "vacuous": 3,
     "ready": 2,
     "blocked": 0,
@@ -60,9 +60,9 @@
       },
       "8": {
         "open": 0,
-        "done": 24,
+        "done": 23,
         "open_tokens": 0,
-        "done_tokens": 24
+        "done_tokens": 23
       },
       "9": {
         "open": 0,
@@ -18205,42 +18205,6 @@
       "statement_typechecks": true
     },
     {
-      "attempts": 0,
-      "blocked_by": [
-        "compact_simple",
-        "gut_georgi_glashow",
-        "gut_pati_salam",
-        "sm_gauge_group"
-      ],
-      "blocks": [
-        "grand_unification"
-      ],
-      "decl_name": "applies",
-      "description": "",
-      "difficulty": "trivial",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-27T16:53:46.084832",
-      "last_attempt_notes": "",
-      "line": 282,
-      "missing_typeclasses": [],
-      "name": "theorem applies",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "",
-      "tags": [],
-      "universe_polymorphism": []
-    },
-    {
       "attempt_history": [
         {
           "reason": "",
@@ -29184,7 +29148,7 @@
           "type": "source"
         }
       ],
-      "axiom_count": 3,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -33975,7 +33939,7 @@
       "desc": "OPE with finite coefficients",
       "ref": "Wilson (1969)",
       "url": "https://en.wikipedia.org/wiki/Operator_product_expansion",
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -33995,7 +33959,7 @@
       "desc": "Match perturbative predictions",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -34015,7 +33979,7 @@
       "desc": "Gauge-invariant polynomials to operators",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -34035,7 +33999,7 @@
       "desc": "Conserved T_uv",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -34055,7 +34019,7 @@
       "desc": "Correlation decay from mass gap",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -34133,7 +34097,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -34196,7 +34160,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -37508,8 +37472,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
