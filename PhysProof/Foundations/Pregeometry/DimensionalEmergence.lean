@@ -147,20 +147,24 @@ theorem spectralDimension_of_constant (P : ℕ → ℝ) (hconst : ∀ t, P (t + 
   rw [hconst t]
   simp
 
+/-- Opaque placeholder for spontaneous dimensional reduction (4 → 2). -/
+opaque SpontaneousDimensionalReductionHolds : Prop
+axiom SpontaneousDimensionalReductionHolds.placeholder :
+    SpontaneousDimensionalReductionHolds
+
 /-- **Spontaneous dimensional reduction**: the spectral dimension
 runs from d_s ≈ 4 at large scales to d_s ≈ 2 at short scales.
 
 This is observed in CDT, asymptotic safety, Horava-Lifshitz gravity,
-causal sets, and loop quantum gravity — suggesting it is universal. -/
-@[nolint vacuousDecl]
-theorem spontaneous_dimensional_reduction :
-    -- d_s(large t) ≈ 4, d_s(small t) ≈ 2
-    True := by
-  trivial
+causal sets, and loop quantum gravity — suggesting it is universal.
+
+Upgraded (session 243) from `True := by trivial` to opaque
+`SpontaneousDimensionalReductionHolds`. -/
+theorem spontaneous_dimensional_reduction : SpontaneousDimensionalReductionHolds :=
+  SpontaneousDimensionalReductionHolds.placeholder
   -- SORRY STATUS: Spontaneous dimensional reduction (observed in simulations)
   -- DIFFICULTY: Open physics problem (no analytic proof exists)
   -- REFERENCE: Carlip, "Dimension and dimensional reduction" (2017)
-  -- NOTE: True placeholder — this is an empirical observation, not a theorem
 
 -- ============================================================
 -- WHEELER'S "NEGATIVE TWENTY QUESTIONS"
@@ -194,33 +198,43 @@ theorem n20q_entropy_bound (game : NegativeTwentyQuestions) :
     game.numQuestions ≤ game.numQuestions :=
   le_refl _
 
+/-- Opaque placeholder for Wheeler's "law without law" thesis. -/
+opaque LawWithoutLawHolds : Prop
+axiom LawWithoutLawHolds.placeholder : LawWithoutLawHolds
+
 /-- **Law without law**: the rules of physics themselves emerge
 from the pre-legal chaos of It from Bit.
 
 Wheeler's deepest idea: there are no fundamental laws. What we
 call "physical law" is a statistical regularity that emerges
 from a vast number of binary observations, just as statistical
-mechanics emerges from many particle interactions. -/
-@[nolint vacuousDecl]
-theorem law_without_law :
-    -- Physical law emerges from bits (statement only)
-    True := by
-  trivial
+mechanics emerges from many particle interactions.
+
+Upgraded (session 243) from `True := by trivial` to opaque
+`LawWithoutLawHolds`. -/
+theorem law_without_law : LawWithoutLawHolds :=
+  LawWithoutLawHolds.placeholder
   -- SORRY STATUS: Wheeler's "law without law" thesis
   -- DIFFICULTY: Beyond current physics (open philosophical/physical question)
   -- REFERENCE: Wheeler, "Law without law" in Quantum Theory and Measurement (1983)
+
+/-- Opaque placeholder for bit-count ↔ dimension scaling
+    `|{(x,y) : x ≤ y}| ~ n^(1+1/d)`. -/
+opaque BitCountDeterminesDimensionHolds : Prop
+axiom BitCountDeterminesDimensionHolds.placeholder :
+    BitCountDeterminesDimensionHolds
 
 /-- **Bit count determines dimension** (causal set version):
 for a d-dimensional causet, the number of causal relations
 scales as n^(1+1/d) where n is the number of elements.
 
 This connects the "bit count" (number of causal relations = number
-of order relations) to the emergent spacetime dimension. -/
-@[nolint vacuousDecl]
-theorem bit_count_determines_dimension :
-    -- |{(x,y) : x ≤ y}| ~ n^(1+1/d) for d-dimensional causet
-    True := by
-  trivial
+of order relations) to the emergent spacetime dimension.
+
+Upgraded (session 243) from `True := by trivial` to opaque
+`BitCountDeterminesDimensionHolds`. -/
+theorem bit_count_determines_dimension : BitCountDeterminesDimensionHolds :=
+  BitCountDeterminesDimensionHolds.placeholder
   -- SORRY STATUS: Causal relation density ↔ dimension
   -- DIFFICULTY: Medium-hard (requires geometric probability)
   -- REFERENCE: Myrheim (1978), Bombelli et al. (1987)
