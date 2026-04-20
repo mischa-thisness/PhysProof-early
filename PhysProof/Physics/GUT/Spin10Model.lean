@@ -305,4 +305,5 @@ end PhysProof
 -- (none yet — all declarations in this file still have sorry)
 -- assert_no_sorry applies
 assert_no_sorry PhysProof.baez_huerta_commutative
+assert_no_sorry baez_huerta_commutative
 -- ============================================================

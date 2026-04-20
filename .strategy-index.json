@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T00:00:36.145772",
+  "generated": "2026-04-20T09:20:54.139815",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12246,18 +12246,23 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "transferMatrix_contraction",
-      "description": "session 238: signature fix complete \u2014 added htrace_bound hypothesis to transferMatrix_contraction, eigenvalue_le_one, eigenvalues_bddAbove, largestEigenvalue_pos, secondEigenvalue_pos, lattice_massGap_pos. Build passes. Statement now honest: prevents adversarial trace\u2261\u22121000 counterexample. Session 2"
+      "context": "session_240",
+      "description": "3 build errors in Spin10Model.lean first \u2014 unknown constant baez_huerta_commutative. Fix build before attacking 2 FockSpace completeness sorrys"
+    },
+    {
+      "type": "discovery",
+      "context": "FockSpace_completeness",
+      "description": "fundamental issue: BosonNParticleSpace := Sym[\u2102]^n h uses ALGEBRAIC tensor product. Reed-Simon uses Hilbert COMPLETION. Fix needs UniformSpace.Completion refactor (500+ lines) OR principled redefinition"
     },
     {
       "type": "strategy",
-      "context": "session_238",
-      "description": "P2 #7 resolved: transferMatrix_contraction htrace_bound signature fix propagated through 4 call sites (eigenvalue_le_one, eigenvalues_bddAbove, largestEigenvalue_pos, secondEigenvalue_pos, lattice_massGap_pos). Build: 8306 jobs pass. P2 #5 attempted but reverted \u2014 Fin n \u2261 Fin (card (Fin n)) coercion"
+      "context": "true_placeholder_fix",
+      "description": "replacing 3 smooth:True fields with named axiomatic Props: LieGroupRepIsSmooth, LieAlgValued1FormIsSmooth, LieAlgValued2FormIsSmooth. 7 smooth := trivial sites need updating."
     },
     {
       "type": "strategy",
-      "context": "session_239_status",
-      "description": "Session 239 at ~2h45m: 11 sorries closed (20\u21929, verified). Remaining 9 all require non-axiomatization work: 3 documented FALSE statements (constructSpectralPVM cluster, h_uniform_cauchy sub-lemma of tendsto_product_tfc), 2 statement bugs (computableEigenvalues_agree opaque permutation, gapDetector_a"
+      "context": "true_placeholder_fix",
+      "description": "using opaque Prop + named axiom pattern (not def := True which is \u00a75 fraud). Each placeholder becomes visible in #print axioms."
     }
   ],
   "effectiveness": [
@@ -15786,7 +15791,7 @@
     "journal_insights": 1423,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 3,
+    "activity_events": 4,
     "effectiveness_scored": 234
   },
   "by_module": {
