@@ -37,7 +37,8 @@ check_budget() {
     local latest
     latest=$(grep '^\[.*\] limits' JOURNAL/activity.log 2>/dev/null | tail -1)
     if [ -z "$latest" ]; then
-        echo "  Budget: unknown (no limits data in activity.log)"
+        echo "  Budget: unknown (no limits data in activity.log) — CONTINUE (no-data default)"
+        log_stop_reason "no-op" "budget check: no limits data, continuing by default"
         return 0  # assume OK if no data
     fi
 
@@ -45,7 +46,8 @@ check_budget() {
     local five_h
     five_h=$(echo "$latest" | grep -oP '5h:\K[0-9]+/[0-9]+/[0-9]+')
     if [ -z "$five_h" ]; then
-        echo "  Budget: unknown (could not parse limits)"
+        echo "  Budget: unknown (could not parse limits) — CONTINUE (parse failure)"
+        log_stop_reason "no-op" "budget check: limits parse failure, continuing by default"
         return 0
     fi
 
@@ -64,13 +66,29 @@ check_budget() {
     # 1. Usage exceeds threshold (leave room for make end)
     if [ "$pct_used" -ge "$max_pct" ]; then
         echo "  !! Budget threshold reached (${pct_used}% >= ${max_pct}%) — stop looping"
+        log_stop_reason "budget_pct" "pct_used=${pct_used}%, threshold=${max_pct}%, mins_left=${mins_left}m"
         return 1
     fi
 
     # No time-based cutoff — only stop when usage % exceeds threshold.
     # The 5h window resets automatically; remaining minutes are informational only.
+    # (Previous protocol text said "< 10 min" — code never enforced that. Aligned 2026-04-20.)
 
     return 0
+}
+
+# ── Stop-reason logger ───────────────────────────────────────────────
+# Record every non-trivial exit / return in session-loop.sh with a
+# structured reason. Answers "why did the loop stop when it shouldn't?"
+# without wading through logs. Written to JOURNAL/activity.log and
+# .session-loop-stops.log (tail-able).
+log_stop_reason() {
+    local kind="$1"; shift
+    local detail="$*"
+    local ts
+    ts=$(date '+%Y-%m-%d %H:%M:%S')
+    echo "[$ts] stop_reason=$kind | $detail" >> .session-loop-stops.log 2>/dev/null || true
+    bash scripts/emit.sh pipeline_step "loop_stop" "kind=$kind | $detail" 2>/dev/null || true
 }
 
 case "$ACTION" in
@@ -164,7 +182,8 @@ Priority order:
 Run: `bash scripts/session-loop.sh budget`
 - EMIT the result
 - If OK and you have energy for another target: go back to step 2
-- If > 70% used or < 20min remaining: proceed to step 6
+- If >= 85% used: proceed to step 6 (the script stops the loop at 85%)
+- There is NO time-based cutoff — the 5h window resets automatically
 
 ### 6. Cycle
 Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
@@ -213,6 +232,7 @@ PROTOCOL
         # Check budget before starting another iteration
         if ! check_budget 85; then
             emit_pipeline "loop" "loop stopping: budget exhausted after $ITER iterations"
+            log_stop_reason "budget_exhausted" "iterations=$ITER, final_end_ran=true"
             rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
             echo ""
             echo "  Loop stopped after $ITER iterations (budget exhausted)."

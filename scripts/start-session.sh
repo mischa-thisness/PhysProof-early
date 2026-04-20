@@ -36,6 +36,27 @@ trap 'rm -rf "$TMPDIR_SESSION"' EXIT
 SESSION_NUM=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's/.*session-0*//' | sed 's/\.md//' | sort -n | tail -1 || echo 0)
 SESSION_NUM=${SESSION_NUM:-0}
 SESSION_NUM=$((SESSION_NUM + 1))
+
+# ── Phantom-session guard ─────────────────────────────────────────────
+# If the most recent journal is a fresh auto-stub (age < 600s) AND no new
+# proof work has been logged to activity.log since then, reuse the same
+# session number instead of incrementing. Prevents the sessions 237/245
+# pattern where the counter advances 244→245→246 without any iteration.
+PREV_NUM=$((SESSION_NUM - 1))
+PREV_JOURNAL="JOURNAL/session-$(printf '%03d' "$PREV_NUM").md"
+if [ -f "$PREV_JOURNAL" ] && grep -q 'Auto-generated: yes' "$PREV_JOURNAL" 2>/dev/null; then
+    JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || echo 0) ))
+    # Also check no real proof work since — count `proved` events newer than the journal
+    PROVED_SINCE=$(grep -c '^\[.*\] proved' JOURNAL/activity.log 2>/dev/null || echo 0)
+    PROVED_AT_JOURNAL_WRITE=$(grep -c '^\[.*\] proved' "$PREV_JOURNAL" 2>/dev/null || echo 0)
+    if [ "$JOURNAL_AGE" -lt 600 ] && [ "$PROVED_SINCE" -le "$PROVED_AT_JOURNAL_WRITE" ]; then
+        echo "  ⚠ Phantom-session guard: previous session $PREV_NUM is a fresh auto-stub (age: ${JOURNAL_AGE}s, no new proofs). Reusing session number $PREV_NUM."
+        SESSION_NUM=$PREV_NUM
+        # Emit so the dashboard records the reuse
+        bash scripts/emit.sh pipeline_step "session_$PREV_NUM" "phantom-guard: reusing session $PREV_NUM (previous stub was only ${JOURNAL_AGE}s old)" 2>/dev/null || true
+    fi
+fi
+
 SESSION_ID=$(printf '%03d' $SESSION_NUM)
 SESSION_FILE="JOURNAL/session-${SESSION_ID}.md"
 START_TIME=$(date +%s)
@@ -324,6 +345,30 @@ PID_AXIOM_MATRIX=$!
 ) > "$TMPDIR_SESSION/benchmark.out" &
 PID_BENCHMARK=$!
 
+# 5k. Unused-hypothesis scan (session 247 — cosmetic binder detection)
+(
+    python3 scripts/detect-unused-hypothesis.py --summary 2>&1 || echo "(unused-hypothesis unavailable)"
+) > "$TMPDIR_SESSION/unused-hyp.out" &
+PID_UNUSED_HYP=$!
+
+# 5l. Axiom-discharge scan (session 247 — "proof is an axiom invocation")
+(
+    python3 scripts/detect-axiom-discharge.py --summary 2>&1 || echo "(axiom-discharge unavailable)"
+) > "$TMPDIR_SESSION/axiom-discharge.out" &
+PID_AXIOM_DISCHARGE=$!
+
+# 5m. Exfalso-vacuous scan (session 247 — False→anything)
+(
+    python3 scripts/detect-exfalso-vacuous.py --summary 2>&1 || echo "(exfalso unavailable)"
+) > "$TMPDIR_SESSION/exfalso.out" &
+PID_EXFALSO=$!
+
+# 5n. Proof-kind classifier (session 247 — honest vs decorative done-count breakdown)
+(
+    python3 scripts/classify-proof-kind.py --markdown 2>&1 || echo "(proof-kind classifier unavailable)"
+) > "$TMPDIR_SESSION/proof-kind.md" &
+PID_PROOF_KIND=$!
+
 # 6. Git context (commits + file changes since last session)
 (
     LAST_SESSION_COMMIT=$(git log --all --oneline --grep="^session\|^agent:\|^chore: session\|make end" --format="%H" -1 2>/dev/null || echo "")
@@ -408,6 +453,10 @@ wait $PID_STRATIFICATION || echo "   (stratification failed)"
 wait $PID_CONDITIONAL || echo "   (conditional-form failed)"
 wait $PID_AXIOM_MATRIX || echo "   (axiom matrix failed)"
 wait $PID_BENCHMARK   || echo "   (benchmark failed)"
+wait $PID_UNUSED_HYP  || echo "   (unused-hypothesis failed)"
+wait $PID_AXIOM_DISCHARGE || echo "   (axiom-discharge failed)"
+wait $PID_EXFALSO     || echo "   (exfalso failed)"
+wait $PID_PROOF_KIND  || echo "   (proof-kind failed)"
 wait $PID_GIT         || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HYPOTHESIS  || { echo "   (hypothesis failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HISTORY     || { echo "   (history failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -428,6 +477,10 @@ STRATIFICATION_OUT=$(cat "$TMPDIR_SESSION/stratification.out" 2>/dev/null || ech
 CONDITIONAL_OUT=$(cat "$TMPDIR_SESSION/conditional-form.out" 2>/dev/null || echo "")
 AXIOM_MATRIX_OUT=$(cat "$TMPDIR_SESSION/axiom-matrix.out" 2>/dev/null || echo "")
 BENCHMARK_OUT=$(cat "$TMPDIR_SESSION/benchmark.out" 2>/dev/null || echo "")
+UNUSED_HYP_OUT=$(cat "$TMPDIR_SESSION/unused-hyp.out" 2>/dev/null || echo "")
+AXIOM_DISCHARGE_OUT=$(cat "$TMPDIR_SESSION/axiom-discharge.out" 2>/dev/null || echo "")
+EXFALSO_OUT=$(cat "$TMPDIR_SESSION/exfalso.out" 2>/dev/null || echo "")
+PROOF_KIND_OUT=$(cat "$TMPDIR_SESSION/proof-kind.md" 2>/dev/null || echo "")
 GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
 HYPOTHESIS_MD=$(cat "$TMPDIR_SESSION/hypothesis.md")
 HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
@@ -598,6 +651,18 @@ $AXIOM_MATRIX_OUT
 
 ### Experiment benchmark
 $BENCHMARK_OUT
+
+## Honest proof-kind breakdown (session 247+)
+
+$PROOF_KIND_OUT
+
+### Cheat detectors (session 247)
+
+- **Unused-hypothesis scan:** $UNUSED_HYP_OUT
+- **Axiom-discharge scan:** $AXIOM_DISCHARGE_OUT
+- **Exfalso-vacuous scan:** $EXFALSO_OUT
+
+Detail: \`.unused-hypothesis-report.json\`, \`.axiom-discharge-report.json\`, \`.exfalso-vacuous-report.json\`, \`.proof-kind-summary.json\`.
 
 ## Target knowledge (accumulated learning from prior sessions)
 $TARGET_KNOWLEDGE

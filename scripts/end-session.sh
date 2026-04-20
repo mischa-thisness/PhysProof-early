@@ -640,22 +640,58 @@ if [ -n "$LATEST_JOURNAL" ] && grep -q '(Edit with the session' "$LATEST_JOURNAL
     echo ""
 fi
 
+# ── Phantom-stub guard ─────────────────────────────────────────────
+# Session 237/245 pattern: journal is an auto-generated stub AND no real
+# proof work occurred since the session started. Skip the commit+push so
+# the next start-session.sh's phantom-guard can reuse the session number.
+# Opt out with ALLOW_PHANTOM_COMMIT=1 for debugging.
+PHANTOM_DETECTED=0
+if [ -n "$LATEST_JOURNAL" ] && grep -q 'Auto-generated: yes' "$LATEST_JOURNAL" 2>/dev/null; then
+    if [ "${ALLOW_PHANTOM_COMMIT:-0}" != "1" ]; then
+        # Check for real proof activity since session start
+        STUB_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
+        # Count proved events in the last session window (use loop state if present)
+        PROVED_THIS_SESSION="${NEW_PROOFS:-0}"
+        if [ "$STUB_AGE" -lt 900 ] && [ "${PROVED_THIS_SESSION:-0}" -eq 0 ]; then
+            echo ""
+            echo "  ╔══════════════════════════════════════════════════════════╗"
+            echo "  ║  ⚠  PHANTOM SESSION DETECTED — skipping commit+push     ║"
+            echo "  ║  $LATEST_JOURNAL is an auto-stub, no proofs.            "
+            echo "  ║  Next start-session will reuse this session number.     ║"
+            echo "  ║  (override with ALLOW_PHANTOM_COMMIT=1)                 ║"
+            echo "  ╚══════════════════════════════════════════════════════════╝"
+            echo ""
+            PHANTOM_DETECTED=1
+            bash scripts/emit.sh pipeline_step "phantom_guard" "phantom session detected — skipping commit (stub age ${STUB_AGE}s, 0 proofs)" 2>/dev/null || true
+        fi
+    fi
+fi
+
 # ══════════════════════════════════════════════════════════════════════
 # PHASE D: Commit + push
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Committing + pushing..."
-git_add_tracked
 
-COMMIT_OK=0
-COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
-    if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
-        echo "  (nothing to commit)"
-        COMMIT_OK=1  # nothing to commit is fine
-    else
-        echo "  Commit failed:"
-        echo "$COMMIT_OUTPUT" | sed 's/^/    /'
-    fi
-}
+# Phantom-guard: skip commit entirely if PHANTOM_DETECTED was set above.
+if [ "${PHANTOM_DETECTED:-0}" -eq 1 ]; then
+    echo "  Phantom session — Phase D SKIPPED (no commit, no push)"
+    echo "  (Next start-session.sh will reuse session number; run session-loop.sh resume to continue)"
+    COMMIT_OK=0
+    # Cleanup loop-state sentinel so next resume re-enters at same session
+    rm -f .session-loop-yield 2>/dev/null || true
+else
+    git_add_tracked
+    COMMIT_OK=0
+    COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
+        if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
+            echo "  (nothing to commit)"
+            COMMIT_OK=1  # nothing to commit is fine
+        else
+            echo "  Commit failed:"
+            echo "$COMMIT_OUTPUT" | sed 's/^/    /'
+        fi
+    }
+fi
 
 if [ "$COMMIT_OK" -eq 1 ]; then
     if git push origin main 2>&1; then
