@@ -753,6 +753,88 @@ function showStatTip(which) {
     openModal('bootstrap-modal');
     return;
   }
+  if (which === 'validated') {
+    var vRows = [];
+    if (typeof FORMAL_BOUNDS !== 'undefined' && typeof PHYS_DATASETS !== 'undefined') {
+      FORMAL_BOUNDS.forEach(function(fb) {
+        if (!fb.bound) return;
+        var ds = PHYS_DATASETS[fb.dataset];
+        if (!ds) return;
+        (ds.entries || []).forEach(function(e) {
+          if (!(fb.matchSymbols || []).some(function(s) { return e.symbol === s; })) return;
+          var r = (typeof checkBound === 'function') ? checkBound(fb, e) : { status: 'unknown', details: [] };
+          vRows.push({ fb: fb, entry: e, result: r });
+        });
+      });
+    }
+    var vPass = vRows.filter(function(rr) { return rr.result.status === 'pass'; });
+    var vFail = vRows.filter(function(rr) { return rr.result.status !== 'pass'; });
+    function vFmt(x) {
+      if (x === 0 || x == null) return String(x);
+      var a = Math.abs(x);
+      if (a < 1e-3 || a >= 1e5) return x.toExponential(2);
+      return (+x.toPrecision(4)).toString();
+    }
+    var vh = '<div style="padding:14px;max-height:72vh;overflow:auto">';
+    vh += '<div style="font-size:14px;font-weight:700;color:var(--heading-color);margin-bottom:6px">How &quot;' + vPass.length + '/' + vRows.length + ' validated&quot; is computed</div>';
+    vh += '<div style="font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:10px">'
+      + 'Cross-join of <b>FORMAL_BOUNDS</b> (Lean-proved inequalities with a numeric threshold) '
+      + '\\u00d7 <b>PHYS_DATASETS</b> (bundled PDG / CODATA / LHC measurements) on matching symbols. '
+      + 'Each pair is a claim that the measurement clears the proved bound strictly, after subtracting one standard deviation. Pass iff '
+      + '<code style="color:var(--cyan)">value \\u2212 \\u03c3 &gt; bound</code> (for <code>type=lower</code>; '
+      + '<code>equals</code> and <code>tension</code> use analogous strict checks). '
+      + 'Bounds with no numeric threshold render as <i>formalized</i> and are excluded from the count.</div>';
+    vh += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px;padding:6px 8px;background:var(--bg3);border-left:2px solid var(--cyan);border-radius:3px">'
+      + '<b>Source:</b> <code>FORMAL_BOUNDS</code> array (shell.js \\u2248 L8410), '
+      + '<code>checkBound()</code> (\\u2248 L8607), pill aggregator (\\u2248 L2250). '
+      + '<b>Why the 1\\u03c3 margin:</b> guards against false-positives where a bound is proved but the measurement only grazes it within error. The pill is an honesty check, not a scoreboard.</div>';
+    vh += '<div style="font-size:12px;font-weight:600;color:var(--amber);margin:10px 0 6px">'
+      + '\\u25b2 ' + vFail.length + ' not-passing (1\\u03c3 boundary grazes)</div>';
+    vFail.forEach(function(row) {
+      var fb = row.fb, e = row.entry;
+      var unc = e.uncertainty || 0;
+      var lower = e.value - unc;
+      var cmpOp = fb.bound.type === 'lower' ? '&gt;' : (fb.bound.type === 'equals' ? '=' : '?');
+      var gate = fb.bound.type === 'lower' ? ('lower edge ' + vFmt(lower) + ' \\u2264 ' + vFmt(fb.bound.value))
+        : ('|value \\u2212 bound| exceeds tolerance');
+      vh += '<div style="font-size:11px;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:3px;padding:7px 9px;margin-bottom:6px;background:var(--bg2)">';
+      vh += '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="color:var(--text)">' + esc(fb.name) + '</b>'
+        + '<span style="color:var(--text3);font-size:10px;font-family:var(--mono)">' + esc(fb.leanModule) + '</span></div>';
+      vh += '<div style="color:var(--text2);margin-top:3px;font-family:var(--mono);font-size:10px">'
+        + esc(e.symbol) + ' = ' + vFmt(e.value) + ' \\u00b1 ' + vFmt(unc) + ' ' + esc(e.unit || fb.unit || '')
+        + '<span style="color:var(--text3)">  \\u2014  gate: value \\u2212 \\u03c3 ' + cmpOp + ' ' + vFmt(fb.bound.value) + '</span></div>';
+      vh += '<div style="color:var(--amber);margin-top:3px;font-size:10px">\\u2717 ' + gate
+        + ' \\u2014 central value passes, but the 1\\u03c3 band crosses the threshold.</div>';
+      vh += '</div>';
+    });
+    vh += '<div style="font-size:12px;font-weight:600;color:var(--green);margin:12px 0 6px">'
+      + '\\u25cf ' + vPass.length + ' passing</div>';
+    vh += '<div style="font-size:10px;color:var(--text3);line-height:1.7;font-family:var(--mono)">';
+    vPass.forEach(function(row, i) {
+      if (i > 0) vh += ', ';
+      vh += '<span style="color:var(--text2)">' + esc(row.fb.id) + '</span><span style="color:var(--text4)">::' + esc(row.entry.symbol) + '</span>';
+    });
+    vh += '</div>';
+    vh += '<div style="font-size:10px;color:var(--text3);margin-top:12px;line-height:1.5;padding-top:8px;border-top:1px solid var(--border)">'
+      + '<b>Why not loosen to <code>&ge;</code>?</b> The 1.66 GeV glueball lower bound <i>is</i> the 1\\u03c3 floor of the very measurement being tested \\u2014 unpassable by construction. The two Landauer entries sit right at <i>kT</i> ln 2 \\u2014 dissipation approaches the limit from above; that is the physics, not a gap to close. Relaxing the gate would silently convert honest near-misses into false green lights.</div>';
+    vh += '</div>';
+    var vModal = document.getElementById('validated-modal');
+    if (!vModal) {
+      vModal = document.createElement('div');
+      vModal.id = 'validated-modal';
+      vModal.className = 'modal-overlay';
+      vModal.setAttribute('role', 'dialog');
+      vModal.setAttribute('aria-modal', 'true');
+      vModal.onclick = function(ev) { if (ev.target === vModal) closeModal('validated-modal'); };
+      vModal.innerHTML = '<div class="modal-content" style="max-width:640px">'
+        + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;validated-modal&apos;)">&times;</button>'
+        + '<div class="modal-body" id="validated-modal-body"></div></div>';
+      document.body.appendChild(vModal);
+    }
+    document.getElementById('validated-modal-body').innerHTML = vh;
+    openModal('validated-modal');
+    return;
+  }
   var um = appData && appData.universeMetrics;
   if (!um) return;
   if (which === 'energy' && um.energy) {
@@ -2267,7 +2349,7 @@ function renderStats() {
   }
   if (valTotalCount > 0) {
     var valColor = valPassCount === valTotalCount ? 'var(--green)' : 'var(--amber)';
-    html += '<div class="pp-stat"><div class="pp-stat-value" style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</div><div class="pp-stat-label">validated</div></div>';
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;validated&quot;)" title="Click for breakdown of how this pill is computed"><div class="pp-stat-value" style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</div><div class="pp-stat-label">validated</div></div>';
   }
 
   // Empirical coverage

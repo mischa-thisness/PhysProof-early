@@ -302,7 +302,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-20T11:35:06-06:00 -->
+<!-- Last updated: 2026-04-20T11:57:23-06:00 -->
 
 ## Current Project State
 
@@ -332,15 +332,15 @@ Build completed successfully.
 - `weighted_stepFun_L2_convergence` — session 211
 
 ### Sessions Completed
-       242 sessions
+       243 sessions
 
 ### Next Priority
-1. **Attack the remaining 60 HIGH-severity vacuous findings from
-   `detect-vacuous.py`.** All the same pattern: pregeometry /
-   holographic / RiemannHypothesis theorems with conclusion `True`.
-   Each can be upgraded to an opaque-predicate axiom following
-   today's pattern. This is bulk work (60 theorems) but mechanical.
-   Suggest doing it in a dedicated session with parallel agents by
-   file, each agent owning 5-10 theorems in one module.
-
-2. **FockSpace `UniformSpace.Completion` refactor*
+1. **Finish the remaining 38 HIGH findings** in the same pattern.
+   Files to hit: `BenincasaDowkerAction.lean` (2),
+   `CausalDynamicalTriangulations.lean` (3),
+   `ClassicalSequentialGrowth.lean` (2), `DimensionalEmergence.lean`
+   (3), `FaithfulEmbedding.lean` (3), `ReggeCalculus.lean` (2),
+   `Sprinkling.lean` (5), `SymmetryRecovery.lean` (3),
+   `JacobsonDerivation.lean` (2), `WheelerDeWitt.lean` (3),
+   `RiemannHypothesis.lean` (2), `GrandUnification.lean` (2),
+   `ClebschGordan` / truncat
