@@ -11,9 +11,9 @@ following the session 240/242 pattern. Batch them by file.
 ## Outcome
 
 0 new sorrys closed (the 2 remaining are still stuck/mathlib-blocker),
-but a substantial batch audit-integrity pass: **22 True-placeholder
-theorems upgraded across 4 files**. Vacuous-decl audit: 60 → 38 HIGH
-findings.
+but a major batch audit-integrity pass: **32 True-placeholder
+theorems upgraded across 8 files**. Vacuous-decl audit: 60 → 28 HIGH
+findings (≈53% reduction).
 
 Per-file breakdown:
 
@@ -31,6 +31,16 @@ Per-file breakdown:
   `barrettCraneAmplitude`, `EPRLAmplitude`, `spinfoamReggeLimit`,
   `spinfoamPartitionFunction_exists`, `spinfoam_cosmological_constant`,
   `spinfoamComposition`.
+- **BenincasaDowkerAction.lean** (2): `bdAction_continuum_limit`,
+  `bdAction_2d_chain_example`.
+- **ClassicalSequentialGrowth.lean** (2): `rideoutSorkinClassification`,
+  `csg_originary`.
+- **CausalDynamicalTriangulations.lean** (3): `cdtReggeLimit`,
+  `cdtPhaseStructure`, `cdtSpectralDimensionReduction`.
+- **FaithfulEmbedding.lean** (3): `hauptvermutung`, `malament_theorem`,
+  `kleitman_rothschild_statement` — each with a data-parametrized
+  opaque predicate (not just a bare Prop) so the placeholder captures
+  which specific spacetime / function the claim is about.
 
 **Numeric summary:**
 - Open sorrys: 2 → 2 (unchanged).
