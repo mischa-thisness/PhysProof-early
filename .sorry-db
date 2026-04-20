@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-20T17:24:08.566440",
+  "generated": "2026-04-20T17:39:35.882996",
   "stats": {
-    "total": 7,
-    "total_sorry_tokens": 7,
+    "total": 22,
+    "total_sorry_tokens": 22,
     "done": 686,
     "vacuous": 0,
-    "ready": 5,
+    "ready": 20,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -17,9 +17,9 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 0,
+        "open": 1,
         "done": 156,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 156
       },
       "2": {
@@ -29,21 +29,21 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 3,
+        "open": 8,
         "done": 110,
-        "open_tokens": 3,
+        "open_tokens": 8,
         "done_tokens": 110
       },
       "4": {
-        "open": 1,
+        "open": 5,
         "done": 81,
-        "open_tokens": 1,
+        "open_tokens": 5,
         "done_tokens": 81
       },
       "5": {
-        "open": 2,
+        "open": 4,
         "done": 6,
-        "open_tokens": 2,
+        "open_tokens": 4,
         "done_tokens": 6
       },
       "6": {
@@ -53,9 +53,9 @@
         "done_tokens": 17
       },
       "7": {
-        "open": 0,
+        "open": 3,
         "done": 29,
-        "open_tokens": 0,
+        "open_tokens": 3,
         "done_tokens": 29
       },
       "8": {
@@ -8552,6 +8552,46 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 2053,
+      "name": "theorem stones_theorem_unconditional",
+      "kind": "theorem",
+      "decl_name": "stones_theorem_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Stone-von Neumann bijection (unconditional, session 247). No equivalence \u03a6 supplied.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "digital_physics",
+        "ovd",
+        "riemann_hypothesis",
+        "schrodinger"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -9624,6 +9664,43 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 149,
+      "name": "theorem universal_approximation_certified_unconditional",
+      "kind": "theorem",
+      "decl_name": "universal_approximation_certified_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Cybenko UAT with certified error (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "certified_approx",
+        "neural_verification"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -9655,7 +9732,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 151,
+      "line": 172,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -9701,7 +9778,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 187,
+      "line": 208,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -19079,7 +19156,7 @@
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "CPT theorem for Wightman QFTs, UNCONDITIONAL. Requires Bargmann-Hall-Wightman + Jost points + reconstruction. Honest companion added session 247.",
+      "description": "",
       "strategy": "Formalize Streater-Wightman PCT Thm 4-3/4-4.",
       "reference": "",
       "estimated_lines": 0,
@@ -19154,6 +19231,42 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 424,
+      "name": "theorem cpt_implies_equal_masses_unconditional",
+      "kind": "theorem",
+      "decl_name": "cpt_implies_equal_masses_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "CPT equal masses (unconditional). Session 247. Depends on cpt_theorem_unconditional.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "wightman"
+      ],
+      "blocks": [
+        "spin_statistics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -19184,7 +19297,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 536,
+      "line": 554,
       "missing_typeclasses": [],
       "name": "theorem cpt_preserves_mass_gap",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -19420,6 +19533,45 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "specified"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 631,
+      "name": "theorem wightman_to_haagKastler_unconditional",
+      "kind": "theorem",
+      "decl_name": "wightman_to_haagKastler_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Wightman\u2192Haag-Kastler reconstruction (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "wightman"
+      ],
+      "blocks": [
+        "digital_physics",
+        "lcqft",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -20491,7 +20643,47 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1534,
+      "line": 1523,
+      "name": "theorem OS_reconstruction_unconditional",
+      "kind": "theorem",
+      "decl_name": "OS_reconstruction_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "OS\u2192Wightman reconstruction (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "os_axioms",
+        "wightman"
+      ],
+      "blocks": [
+        "constructive_proof_chain",
+        "continuum",
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1551,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -20527,7 +20719,47 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1562,
+      "line": 1580,
+      "name": "theorem OS_massGap_implies_Wightman_massGap_unconditional",
+      "kind": "theorem",
+      "decl_name": "OS_massGap_implies_Wightman_massGap_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "OS gap\u2192Wightman gap (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "os_axioms",
+        "wightman"
+      ],
+      "blocks": [
+        "constructive_proof_chain",
+        "continuum",
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1597,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -20563,7 +20795,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1603,
+      "line": 1638,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -21308,6 +21540,48 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 285,
+      "name": "theorem yang_mills_continuum_limit_unconditional",
+      "kind": "theorem",
+      "decl_name": "yang_mills_continuum_limit_unconditional",
+      "status": "open",
+      "difficulty": "millennium",
+      "sorry_count": 1,
+      "description": "YM continuum limit (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "lattice_gap",
+        "os_recon"
+      ],
+      "blocks": [
+        "constructive_proof_chain",
+        "digital_physics",
+        "lattice_limit",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "millennium-prize",
+        "capstone",
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -22165,6 +22439,45 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 362,
+      "name": "theorem transferMatrix_positive_unconditional",
+      "kind": "theorem",
+      "decl_name": "transferMatrix_positive_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Transfer matrix T = A\u00b2  (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "Osterwalder & Seiler, Ann. Physics 110 (1978); Kogut, Rev. Mod. Phys. 51 (1979) IV.B",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "wilson"
+      ],
+      "blocks": [
+        "digital_physics",
+        "lattice_gap",
+        "thermo_limit"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempts": 0,
       "blocked_by": [
         "wilson"
@@ -22186,7 +22499,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342090",
       "last_attempt_notes": "",
-      "line": 424,
+      "line": 444,
       "missing_typeclasses": [],
       "name": "def partitionFunction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -25722,6 +26035,44 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "line": 409,
+      "name": "theorem hydrogen_hamiltonian_selfadjoint_unconditional",
+      "kind": "theorem",
+      "decl_name": "hydrogen_hamiltonian_selfadjoint_unconditional",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Kato-Rellich hydrogen Hamiltonian SA (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm",
+        "stones_thm"
+      ],
+      "blocks": [
+        "digital_physics",
+        "wheeler_dewitt"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -27043,6 +27394,43 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1422,
+      "name": "theorem lattice_to_wightman_unconditional",
+      "kind": "theorem",
+      "decl_name": "lattice_to_wightman_unconditional",
+      "status": "open",
+      "difficulty": "millennium",
+      "sorry_count": 1,
+      "description": "Lattice\u2192Wightman composition (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "millennium-prize",
+        "capstone",
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempts": 0,
       "blocked_by": [],
       "blocks": [
@@ -27445,7 +27833,7 @@
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "OS reconstruction from Euclidean theory with mass gap, UNCONDITIONAL. Requires analytic continuation + Hille-Yosida + ~1000 lines of OS reconstruction. Honest companion added session 247.",
+      "description": "",
       "strategy": "Formalize Osterwalder-Schrader Thm 4.3.",
       "reference": "",
       "estimated_lines": 0,
@@ -27545,6 +27933,44 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 413,
+      "name": "theorem universal_approximation_scalar_unconditional",
+      "kind": "theorem",
+      "decl_name": "universal_approximation_scalar_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Scalar UAT (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit",
+        "digital_physics",
+        "spectral_measure"
+      ],
+      "blocks": [
+        "neural_approx"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -27577,7 +28003,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] definition filled",
-      "line": 492,
+      "line": 511,
       "missing_typeclasses": [],
       "name": "def spectralGapMatrix",
       "reference": "Reed & Simon Vol. IV, perturbation theory for eigenvalues",
@@ -27592,7 +28018,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 540,
+      "line": 559,
       "name": "theorem spectralGapMatrix_continuous",
       "kind": "theorem",
       "decl_name": "spectralGapMatrix_continuous",
@@ -27636,7 +28062,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 601,
+      "line": 620,
       "name": "theorem neural_extends_bf_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detection",
@@ -27669,6 +28095,44 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "specified"
+    },
+    {
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 654,
+      "name": "theorem neural_extends_bf_gap_detection_unconditional",
+      "kind": "theorem",
+      "decl_name": "neural_extends_bf_gap_detection_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Neural spectral-gap approximation (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit",
+        "digital_physics",
+        "spectral_measure"
+      ],
+      "blocks": [
+        "neural_approx"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
@@ -27713,7 +28177,7 @@
       "status": "open",
       "difficulty": "millennium",
       "sorry_count": 1,
-      "description": "Berry-Keating conjecture (Hilbert-Polya form of RH), UNCONDITIONAL. Honest companion added session 247.",
+      "description": "**UNCONDITIONAL Berry-Keating conjecture \u2014 OPEN.**  There exists a complete Hilbert space together with a Berry-Keating operator \u2014 i.e., a self-adjoint realisation of the classical `H = xp` Hamiltonia",
       "strategy": "Equivalent to RH under full characterization. Open.",
       "reference": "",
       "estimated_lines": 0,
@@ -27828,6 +28292,43 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 189,
+      "name": "theorem atoms_form_crystals_unconditional",
+      "kind": "theorem",
+      "decl_name": "atoms_form_crystals_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Atoms\u2192crystals band gap (unconditional, with substantive bound). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "gap_undecidability"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempts": 0,
       "blocked_by": [
         "band_gap",
@@ -27849,7 +28350,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 199,
+      "line": 221,
       "missing_typeclasses": [],
       "name": "theorem spectral_gap_hierarchy",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)",
@@ -27861,6 +28362,43 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "specified"
+    },
+    {
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 251,
+      "name": "theorem spectral_gap_hierarchy_unconditional",
+      "kind": "theorem",
+      "decl_name": "spectral_gap_hierarchy_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "QCD\u2192band gap hierarchy (unconditional \u2014 crystal side constructed). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "gap_undecidability"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -28354,6 +28892,45 @@
       "proof_kind": "specified"
     },
     {
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 638,
+      "name": "theorem spectral_gap_halting_reduction_unconditional",
+      "kind": "theorem",
+      "decl_name": "spectral_gap_halting_reduction_unconditional",
+      "status": "open",
+      "difficulty": "millennium",
+      "sorry_count": 1,
+      "description": "Cubitt-Perez-Garcia-Wolf reduction (unconditional). Session 247.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit",
+        "bf_turing_complete"
+      ],
+      "blocks": [
+        "digital_physics",
+        "spectral_hierarchy"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempts": 0,
       "blocked_by": [
         "bf_it_from_bit",
@@ -28376,7 +28953,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T21:02:32.515432",
       "last_attempt_notes": "",
-      "line": 636,
+      "line": 654,
       "missing_typeclasses": [],
       "name": "theorem gap_detector_correct_but_not_universal",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)",
@@ -28412,7 +28989,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:40:24.255097",
       "last_attempt_notes": "",
-      "line": 663,
+      "line": 681,
       "missing_typeclasses": [],
       "name": "def LatticeHamiltonianDesc.finiteVolumeHasGap",
       "reference": "Standard quantum mechanics, e.g., Sakurai Ch. 1",
@@ -28427,7 +29004,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 704,
+      "line": 722,
       "name": "theorem finite_lattice_gap_decidable",
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
@@ -28516,7 +29093,7 @@
       "status": "open",
       "difficulty": "millennium",
       "sorry_count": 1,
-      "description": "Clay Millennium Yang-Mills mass gap, UNCONDITIONAL (honest companion to the conditional-form version, session 247).",
+      "description": "",
       "strategy": "Clay Millennium Prize. Lattice or OS strategy. Open for decades.",
       "reference": "",
       "estimated_lines": 0,
@@ -28640,7 +29217,7 @@
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "3D Yang-Mills mass gap, UNCONDITIONAL (Magnen-Rivasseau-Seneor 1993 known in informal math; Lean formalization is ~1000 pages of constructive QFT). Honest companion added session 247.",
+      "description": "**UNCONDITIONAL 3D Yang-Mills mass gap \u2014 OPEN** (formalization).  For any compact simple gauge group, there exists a nontrivial 3-dimensional Wightman Yang-Mills QFT with a positive mass gap. Magnen-R",
       "strategy": "Formalize MRS 1993 construction.",
       "reference": "",
       "estimated_lines": 0,
@@ -30401,8 +30978,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
@@ -30802,8 +31379,8 @@
       "contagion": "0",
       "auditDate": "2026-03-24",
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
@@ -34440,7 +35017,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 1
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -34517,8 +35094,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
@@ -34775,8 +35352,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -35155,8 +35732,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -35653,8 +36230,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
@@ -36405,8 +36982,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
@@ -36890,8 +37467,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -37034,8 +37611,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
@@ -37153,7 +37730,7 @@
         }
       ],
       "axiom_count": 2,
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -37225,8 +37802,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
@@ -37300,8 +37877,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -37417,7 +37994,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
