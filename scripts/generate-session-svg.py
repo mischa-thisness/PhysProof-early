@@ -2067,13 +2067,13 @@ def generate_svg(info: dict) -> str:
     # ---- Claude Code Buddy (random creature) ----
     # Pick a random buddy from the pool of 12 creatures
     buddy_svg, buddy_name, buddy_quote, buddy_color = draw_buddy(info, primary_bright, accent, primary_dim)
-    buddy_scale = 16
-    buddy_x = random.randint(80, 110)
-    buddy_y = canvas_h - random.randint(145, 165)
+    buddy_scale = 26
+    buddy_x = random.randint(90, 115)
+    buddy_y = canvas_h - random.randint(190, 210)
     bubble_w = min(max(len(buddy_quote) * 6.5 + 16, 120), 380)
     bubble_h = 22
-    bubble_x = 155
-    bubble_y = -10
+    bubble_x = 260
+    bubble_y = -30
     buddy_crawl_dur = random.uniform(5, 12)
     parts.append(f'''
   <!-- Claude Code Buddy: {buddy_name} -->
@@ -2081,7 +2081,7 @@ def generate_svg(info: dict) -> str:
   <g transform="scale({buddy_scale})" style="animation: slugCrawl {buddy_crawl_dur:.1f}s ease-in-out infinite">
 {buddy_svg}
     <!-- Label -->
-    <text x="3" y="8.5" text-anchor="middle" font-family="monospace" font-size="1.8"
+    <text x="3" y="8.5" text-anchor="middle" font-family="monospace" font-size="1.1"
           fill="{buddy_color}" opacity="0.6">{buddy_name}</text>
   </g>
   <!-- Speech bubble -->

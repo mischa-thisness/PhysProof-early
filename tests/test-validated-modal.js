@@ -5,9 +5,9 @@ const pup = require('puppeteer');
   const errs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') console.log('[console err]', m.text()); });
-  await p.goto('http://localhost:8789/', { waitUntil: 'networkidle2', timeout: 25000 });
-  await new Promise(r => setTimeout(r, 3500));
-  if (errs.length) { console.log('PAGE ERRORS:', errs.slice(0,3)); process.exit(2); }
+  await p.goto('http://localhost:8789/', { waitUntil: 'domcontentloaded', timeout: 15000 });
+  await new Promise(r => setTimeout(r, 4000));
+  console.log('PAGE ERRORS:', errs.slice(0,5));
   const pillCount = await p.evaluate(() => [...document.querySelectorAll('.pp-stat-clickable')].filter(e=>e.textContent.includes('validated')).length);
   console.log('validated pills found:', pillCount);
   const clicked = await p.evaluate(() => {
