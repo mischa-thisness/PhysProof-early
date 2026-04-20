@@ -1,0 +1,29 @@
+{
+  "generated": "2026-04-20T23:24:12.525267+00:00",
+  "counts": {
+    "genuine": 653,
+    "specified": 20,
+    "axiom_discharged": 12,
+    "vacuous": 1,
+    "stuck": 2,
+    "ready": 0,
+    "blocked": 0,
+    "open": 5,
+    "other": 0
+  },
+  "total_declarations": 693,
+  "honest_genuine_count": 653,
+  "headline_done": 686,
+  "silent_findings": {
+    "specified": 0,
+    "axiom_discharged": 60,
+    "vacuous": 0,
+    "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db \u2014 they still exist in Lean source and count toward total theorem counts"
+  },
+  "methodology": {
+    "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
+    "axiom_discharged": "proof body is a direct invocation of a project axiom",
+    "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern",
+    "genuine": "default: proof does actual work (or at least typechecks without the above red flags)"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "generated": "2026-04-20T23:23:59.266188+00:00",
+  "total_findings": 1,
+  "high_severity": 1,
+  "findings": [
+    {
+      "name": "bit_implies_it",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 347,
+      "severity": "high",
+      "self_indicted": true,
+      "proof_preview": "by |   -- hgap applied to [0] is contradictory: RationalSpectrumHasGap [0] \u0394 |   -- requires both 0 < \u0394 and \u2203 e \u2208 [0], \u0394 \u2264 e (i.e. \u0394 \u2264 0). Contradiction. |   -- This reveals a structural mismatch in Rationa"
+    }
+  ]
+}

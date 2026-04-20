@@ -1,0 +1,575 @@
+{
+  "generated": "2026-04-20T23:23:59.164777+00:00",
+  "total_axioms": 154,
+  "total_findings": 71,
+  "findings": [
+    {
+      "theorem": "simply_connected",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1228,
+      "axiom": "su_n_simply_connected_axiom",
+      "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1225",
+      "proof_preview": "su_n_simply_connected_axiom n _hn"
+    },
+    {
+      "theorem": "clebschGordanDecomp",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 208,
+      "axiom": "ClebschGordanDecompHolds.placeholder",
+      "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:205",
+      "proof_preview": "ClebschGordanDecompHolds.placeholder _j1 _j2                                                                                                "
+    },
+    {
+      "theorem": "cameron_martin_withDensity",
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 440,
+      "axiom": "cameron_martin_withDensity_axiom",
+      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:422",
+      "proof_preview": "cameron_martin_withDensity_axiom \u03bc k"
+    },
+    {
+      "theorem": "integralBounded_indicatorBdd_tendsto",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 3163,
+      "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3148",
+      "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x  private theorem integralDomain_dense (E : ProjectionValuedMeasure H)     (f : \u211d \u2192 "
+    },
+    {
+      "theorem": "spectral_theorem",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2626,
+      "axiom": "spectral_theorem_axiom",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2607",
+      "proof_preview": "spectral_theorem_axiom T hsa"
+    },
+    {
+      "theorem": "bisectLimit_is_eigenvalue",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 575,
+      "axiom": "bisectLimit_is_eigenvalue_axiom",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:565",
+      "proof_preview": "bisectLimit_is_eigenvalue_axiom H hn i"
+    },
+    {
+      "theorem": "bisectNth_converges_to_ith",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 604,
+      "axiom": "bisectNth_converges_to_ith_axiom",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:590",
+      "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
+    },
+    {
+      "theorem": "truncation_eigenvalue_upper_bound",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 751,
+      "axiom": "TruncationEigenvalueUpperBoundHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:746",
+      "proof_preview": "TruncationEigenvalueUpperBoundHolds.placeholder _T _N"
+    },
+    {
+      "theorem": "bdAction_continuum_limit",
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 291,
+      "axiom": "BDActionContinuumLimitHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean:289",
+      "proof_preview": "BDActionContinuumLimitHolds.placeholder                                                                             opaque BDAction2dChainEx"
+    },
+    {
+      "theorem": "bdAction_2d_chain_example",
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 308,
+      "axiom": "BDAction2dChainExampleHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean:299",
+      "proof_preview": "BDAction2dChainExampleHolds.placeholder"
+    },
+    {
+      "theorem": "cdtReggeLimit",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 199,
+      "axiom": "CdtReggeLimitHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:197",
+      "proof_preview": "CdtReggeLimitHolds.placeholder                                                                                                              "
+    },
+    {
+      "theorem": "cdtPhaseStructure",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 223,
+      "axiom": "CdtPhaseStructureHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:221",
+      "proof_preview": "CdtPhaseStructureHolds.placeholder                                                                                                          "
+    },
+    {
+      "theorem": "cdtSpectralDimensionReduction",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 246,
+      "axiom": "CdtSpectralDimensionReductionHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:244",
+      "proof_preview": "CdtSpectralDimensionReductionHolds.placeholder"
+    },
+    {
+      "theorem": "rideoutSorkinClassification",
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 244,
+      "axiom": "RideoutSorkinClassificationHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean:242",
+      "proof_preview": "RideoutSorkinClassificationHolds.placeholder                                                                                                "
+    },
+    {
+      "theorem": "csg_originary",
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 262,
+      "axiom": "CsgOriginaryHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean:260",
+      "proof_preview": "CsgOriginaryHolds.placeholder"
+    },
+    {
+      "theorem": "spontaneous_dimensional_reduction",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 163,
+      "axiom": "SpontaneousDimensionalReductionHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:152",
+      "proof_preview": "SpontaneousDimensionalReductionHolds.placeholder                                                                                            "
+    },
+    {
+      "theorem": "law_without_law",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 215,
+      "axiom": "LawWithoutLawHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:203",
+      "proof_preview": "LawWithoutLawHolds.placeholder                                                                                                        opaque"
+    },
+    {
+      "theorem": "bit_count_determines_dimension",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 236,
+      "axiom": "BitCountDeterminesDimensionHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:224",
+      "proof_preview": "BitCountDeterminesDimensionHolds.placeholder"
+    },
+    {
+      "theorem": "hauptvermutung",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 141,
+      "axiom": "HauptvermutungHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:128",
+      "proof_preview": "HauptvermutungHolds.placeholder C M\u2081 M\u2082                                                                                      opaque Malament"
+    },
+    {
+      "theorem": "malament_theorem",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 167,
+      "axiom": "MalamentTheoremHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:153",
+      "proof_preview": "MalamentTheoremHolds.placeholder M\u2081 M\u2082 f                                                                                                   o"
+    },
+    {
+      "theorem": "kleitman_rothschild_statement",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 193,
+      "axiom": "KleitmanRothschildHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:180",
+      "proof_preview": "KleitmanRothschildHolds.placeholder n"
+    },
+    {
+      "theorem": "cheeger_muller_schrader",
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 321,
+      "axiom": "CheegerMullerSchraderHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:310",
+      "proof_preview": "CheegerMullerSchraderHolds.placeholder                                                                           opaque ReggeParallelsWilson"
+    },
+    {
+      "theorem": "regge_parallels_wilson",
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 346,
+      "axiom": "ReggeParallelsWilsonHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean:329",
+      "proof_preview": "ReggeParallelsWilsonHolds.placeholder"
+    },
+    {
+      "theorem": "areaSpectrum_discrete",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 243,
+      "axiom": "AreaSpectrumDiscreteHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:233",
+      "proof_preview": "AreaSpectrumDiscreteHolds.placeholder                                                                                                       "
+    },
+    {
+      "theorem": "volumeZero_lowValence",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 269,
+      "axiom": "VolumeZeroLowValenceHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:256",
+      "proof_preview": "VolumeZeroLowValenceHolds.placeholder                                                                                                 opaque"
+    },
+    {
+      "theorem": "volumeOperator_selfAdjoint",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 287,
+      "axiom": "VolumeOperatorSelfAdjointHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:278",
+      "proof_preview": "VolumeOperatorSelfAdjointHolds.placeholder                                                                                                  "
+    },
+    {
+      "theorem": "spinNetwork_from_triangulation",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 314,
+      "axiom": "SpinNetworkFromTriangulationHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:300",
+      "proof_preview": "SpinNetworkFromTriangulationHolds.placeholder                                                                                               "
+    },
+    {
+      "theorem": "spinNetwork_holonomy",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 337,
+      "axiom": "SpinNetworkHolonomyHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:323",
+      "proof_preview": "SpinNetworkHolonomyHolds.placeholder"
+    },
+    {
+      "theorem": "spinfoamBoundary",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 204,
+      "axiom": "SpinfoamBoundaryHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:190",
+      "proof_preview": "SpinfoamBoundaryHolds.placeholder                                                                                               opaque Barre"
+    },
+    {
+      "theorem": "barrettCraneAmplitude",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 234,
+      "axiom": "BarrettCraneAmplitudeHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:217",
+      "proof_preview": "BarrettCraneAmplitudeHolds.placeholder                                                                             opaque EPRLAmplitudeHolds"
+    },
+    {
+      "theorem": "EPRLAmplitude",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 261,
+      "axiom": "EPRLAmplitudeHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:242",
+      "proof_preview": "EPRLAmplitudeHolds.placeholder                                                               opaque SpinfoamReggeLimitHolds : Prop"
+    },
+    {
+      "theorem": "spinfoamReggeLimit",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 292,
+      "axiom": "SpinfoamReggeLimitHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:273",
+      "proof_preview": "SpinfoamReggeLimitHolds.placeholder                                                                                opaque SpinfoamPartitionF"
+    },
+    {
+      "theorem": "spinfoamPartitionFunction_exists",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 322,
+      "axiom": "SpinfoamPartitionFunctionHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:304",
+      "proof_preview": "SpinfoamPartitionFunctionHolds.placeholder                                                                                                  "
+    },
+    {
+      "theorem": "spinfoam_cosmological_constant",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 343,
+      "axiom": "SpinfoamCosmologicalConstantHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:331",
+      "proof_preview": "SpinfoamCosmologicalConstantHolds.placeholder                                                                                   opaque Spinf"
+    },
+    {
+      "theorem": "spinfoamComposition",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 367,
+      "axiom": "SpinfoamCompositionHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:355",
+      "proof_preview": "SpinfoamCompositionHolds.placeholder"
+    },
+    {
+      "theorem": "sprinklingIsFaithful",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 159,
+      "axiom": "SprinklingIsFaithfulHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:153",
+      "proof_preview": "SprinklingIsFaithfulHolds.placeholder                                                                      opaque SprinklingExpectedCountHol"
+    },
+    {
+      "theorem": "sprinklingExpectedCount",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 173,
+      "axiom": "SprinklingExpectedCountHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:167",
+      "proof_preview": "SprinklingExpectedCountHolds.placeholder                                                                      opaque SprinklingLocallyFinite"
+    },
+    {
+      "theorem": "sprinklingLocallyFinite",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 187,
+      "axiom": "SprinklingLocallyFiniteHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:180",
+      "proof_preview": "SprinklingLocallyFiniteHolds.placeholder                                                                                                    "
+    },
+    {
+      "theorem": "myrheimMeyerDimension",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 215,
+      "axiom": "MyrheimMeyerDimensionHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:213",
+      "proof_preview": "MyrheimMeyerDimensionHolds.placeholder                                                               opaque MyrheimMeyer2dHolds : Prop"
+    },
+    {
+      "theorem": "myrheimMeyer_2d",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 233,
+      "axiom": "MyrheimMeyer2dHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:223",
+      "proof_preview": "MyrheimMeyer2dHolds.placeholder"
+    },
+    {
+      "theorem": "mera_entanglement_area_law",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 219,
+      "axiom": "MeraEntanglementAreaLawHolds.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean:208",
+      "proof_preview": "MeraEntanglementAreaLawHolds.placeholder"
+    },
+    {
+      "theorem": "bond_dimension_is_bekenstein",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 259,
+      "axiom": "BondIsBekenstein.placeholder",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean:250",
+      "proof_preview": "BondIsBekenstein.placeholder _"
+    },
+    {
+      "theorem": "strongSubadditivity",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 1059,
+      "axiom": "strongSubadditivity_axiom",
+      "axiom_location": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean:1028",
+      "proof_preview": "strongSubadditivity_axiom t"
+    },
+    {
+      "theorem": "horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 711,
+      "axiom": "horizontalLift_ode_uniqueness",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:670",
+      "proof_preview": "by         exact horizontalLift_ode_uniqueness \u03c9 \u03b3 hp\u2081.lift hp\u2082.lift     h_start hp\u2081.covers hp\u2082.covers hp\u2081.is_horizontal hp\u2082.is_horizontal"
+    },
+    {
+      "theorem": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 660,
+      "axiom": "gribov_no_global_gauge_axiom",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:636",
+      "proof_preview": "gribov_no_global_gauge_axiom \u03c4 hG"
+    },
+    {
+      "theorem": "patiSalam_spin_isomorphism",
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 622,
+      "axiom": "PatiSalamSpinIsomorphismHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/GUT/PatiSalam.lean:620",
+      "proof_preview": "PatiSalamSpinIsomorphismHolds.placeholder"
+    },
+    {
+      "theorem": "baez_huerta_commutative",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 274,
+      "axiom": "baez_huerta_commutative_axiom",
+      "axiom_location": "PhysProof/Physics/GUT/Spin10Model.lean:258",
+      "proof_preview": "baez_huerta_commutative_axiom"
+    },
+    {
+      "theorem": "elitzur_theorem_statement",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 658,
+      "axiom": "ElitzurTheoremHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:656",
+      "proof_preview": "ElitzurTheoremHolds.placeholder                                                                                                             "
+    },
+    {
+      "theorem": "fms_mechanism_statement",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 683,
+      "axiom": "FmsMechanismHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:681",
+      "proof_preview": "FmsMechanismHolds.placeholder"
+    },
+    {
+      "theorem": "wilsonAction_classical_limit",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 258,
+      "axiom": "WilsonActionClassicalLimitHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:256",
+      "proof_preview": "WilsonActionClassicalLimitHolds.placeholder                                                                                                 "
+    },
+    {
+      "theorem": "continuum_limit_implies_poincare",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 287,
+      "axiom": "ContinuumLimitImpliesPoincareHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:284",
+      "proof_preview": "ContinuumLimitImpliesPoincareHolds.placeholder"
+    },
+    {
+      "theorem": "it_from_bit_handles_continuous_symmetries",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 437,
+      "axiom": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:434",
+      "proof_preview": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder"
+    },
+    {
+      "theorem": "creation_adjoint",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 3216,
+      "axiom": "creation_adjoint_axiom",
+      "axiom_location": "PhysProof/Physics/QFT/FreeField/FockSpace.lean:3201",
+      "proof_preview": "creation_adjoint_axiom h f \u03a6 \u03a8"
+    },
+    {
+      "theorem": "gravity_is_equation_of_state",
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 687,
+      "axiom": "GravityIsEquationOfStateHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:685",
+      "proof_preview": "GravityIsEquationOfStateHolds.placeholder                                                         opaque VerlindeEntropicGravityHolds : Prop"
+    },
+    {
+      "theorem": "verlinde_entropic_gravity",
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 701,
+      "axiom": "VerlindeEntropicGravityHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:692",
+      "proof_preview": "VerlindeEntropicGravityHolds.placeholder"
+    },
+    {
+      "theorem": "wdw_vs_stone",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 194,
+      "axiom": "WdwVsStoneHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:192",
+      "proof_preview": "WdwVsStoneHolds.placeholder                                                                           opaque PageWoottersMechanismHolds : Pr"
+    },
+    {
+      "theorem": "page_wootters_mechanism",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 214,
+      "axiom": "PageWoottersMechanismHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:202",
+      "proof_preview": "PageWoottersMechanismHolds.placeholder                                                                                                      "
+    },
+    {
+      "theorem": "hartle_hawking_no_boundary",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 237,
+      "axiom": "HartleHawkingNoBoundaryHolds.placeholder",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:235",
+      "proof_preview": "HartleHawkingNoBoundaryHolds.placeholder"
+    },
+    {
+      "theorem": "bousso_covariant_entropy_bound",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 163,
+      "axiom": "BoussoBoundHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:147",
+      "proof_preview": "BoussoBoundHolds.placeholder                                                                                                                "
+    },
+    {
+      "theorem": "casini_bekenstein_from_relative_entropy",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 194,
+      "axiom": "CasiniBoundHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:177",
+      "proof_preview": "CasiniBoundHolds.placeholder                                                                                                                "
+    },
+    {
+      "theorem": "holographic_principle",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 221,
+      "axiom": "HolographicPrincipleHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:207",
+      "proof_preview": "HolographicPrincipleHolds.placeholder                                                                                              opaque En"
+    },
+    {
+      "theorem": "entanglement_is_geometry",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 240,
+      "axiom": "EntanglementIsGeometryHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:230",
+      "proof_preview": "EntanglementIsGeometryHolds.placeholder"
+    },
+    {
+      "theorem": "pregeometry_thesis",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 165,
+      "axiom": "PregeometryThesisHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:113",
+      "proof_preview": "PregeometryThesisHolds.placeholder"
+    },
+    {
+      "theorem": "bits_to_geometry",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 182,
+      "axiom": "BitsToGeometryHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:120",
+      "proof_preview": "BitsToGeometryHolds.placeholder"
+    },
+    {
+      "theorem": "geometry_to_gravity",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 193,
+      "axiom": "GeometryToGravityHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:125",
+      "proof_preview": "GeometryToGravityHolds.placeholder"
+    },
+    {
+      "theorem": "gravity_to_matter",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 204,
+      "axiom": "GravityToMatterHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:130",
+      "proof_preview": "GravityToMatterHolds.placeholder"
+    },
+    {
+      "theorem": "the_bootstrap",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 221,
+      "axiom": "BootstrapHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:136",
+      "proof_preview": "BootstrapHolds.placeholder"
+    },
+    {
+      "theorem": "universe_bit_count_bound",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 241,
+      "axiom": "UniverseBitCountBoundHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/PregeometryTarget.lean:141",
+      "proof_preview": "UniverseBitCountBoundHolds.placeholder"
+    },
+    {
+      "theorem": "montgomeryPairCorrelation",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 322,
+      "axiom": "MontgomeryPairCorrelationHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:320",
+      "proof_preview": "MontgomeryPairCorrelationHolds.placeholder                                                                                                  "
+    },
+    {
+      "theorem": "connesTraceFormula",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 350,
+      "axiom": "ConnesTraceFormulaHolds.placeholder",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:348",
+      "proof_preview": "ConnesTraceFormulaHolds.placeholder"
+    },
+    {
+      "theorem": "finite_lattice_gap_decidable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 704,
+      "axiom": "finite_lattice_gap_decidable_axiom",
+      "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:700",
+      "proof_preview": "finite_lattice_gap_decidable_axiom L _hL"
+    }
+  ]
+}
