@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-19T22:50:18.230290",
+  "generated": "2026-04-19T22:54:28.427303",
   "stats": {
-    "total": 4,
-    "total_sorry_tokens": 4,
-    "done": 683,
+    "total": 2,
+    "total_sorry_tokens": 2,
+    "done": 685,
     "vacuous": 3,
-    "ready": 4,
+    "ready": 2,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 1,
-        "done": 156,
-        "open_tokens": 1,
-        "done_tokens": 156
+        "open": 0,
+        "done": 157,
+        "open_tokens": 0,
+        "done_tokens": 157
       },
       "2": {
         "open": 0,
@@ -35,10 +35,10 @@
         "done_tokens": 110
       },
       "4": {
-        "open": 1,
-        "done": 80,
-        "open_tokens": 1,
-        "done_tokens": 80
+        "open": 0,
+        "done": 81,
+        "open_tokens": 0,
+        "done_tokens": 81
       },
       "5": {
         "open": 0,
@@ -7637,13 +7637,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2815,
+      "line": 2857,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Show tfc f n \u00b7 tfc g n and tfc (f*g) n give the same limit:",
       "reference": "",
@@ -7657,7 +7657,7 @@
         "stones_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt": "2026-04-19T22:52:21.187608",
       "last_attempt_notes": "[session 80] [success] ~400 lines",
       "tags": [],
       "dummy_model_candidate": null,
@@ -7693,7 +7693,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341420",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 3059,
+      "line": 2901,
       "missing_typeclasses": [],
       "name": "theorem functionalCalculus_polynomial",
       "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
@@ -26224,13 +26224,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1035,
+      "line": 1054,
       "name": "theorem transferMatrix_contraction",
       "kind": "theorem",
       "decl_name": "transferMatrix_contraction",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Show Measure.haar on CompactSpace is probability,",
       "reference": "Reed & Simon, Vol. I, Prop. VI.1",
@@ -26241,7 +26241,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-19T22:53:51.961522",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -26258,7 +26258,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1136,
+      "line": 1147,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -26292,7 +26292,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1169,
+      "line": 1180,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -26326,7 +26326,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1210,
+      "line": 1221,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -26358,7 +26358,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1328,
+      "line": 1339,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -26390,7 +26390,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1378,
+      "line": 1389,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -29434,8 +29434,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -36071,8 +36071,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",

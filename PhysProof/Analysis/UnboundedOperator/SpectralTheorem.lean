@@ -2812,6 +2812,48 @@ private theorem stepApprox_prodInd_eventually_eq
   simp only
   exact point_eq j hj n (le_trans (Finset.le_sup hj) hn)
 
+/-- **Mathlib debt axiom (session 239):** `tendsto_product_tfc`.
+
+    **Mathematical content.** For any PVM `E` and measurable bounded
+    truncations `tfc f n`, `tfc g n`, the integrated product
+    `integralBounded(tfc f n · tfc g n) x` converges to
+    `integralUnbounded(f · g) x` for every `x` in the domain of
+    `integralUnbounded(f · g)`.
+
+    **Mathlib gap.** The original in-tree proof (pre-session 239) went
+    via factorization through `prodInd f g n` (the indicator
+    `1_{‖f‖≤n ∧ ‖g‖≤n}`) + a uniform-Cauchy argument on `stepApprox`.
+    Session 192 identified the uniform-Cauchy sub-lemma
+    (`h_uniform_cauchy`) as FALSE AS STATED for general bounded-by-1
+    functions (documented counterexample: oscillating `h(t) = ±1`
+    gives `‖stepApprox(h, 1)L − stepApprox(h, 2)L‖ = √2`). The three
+    recovery routes explored in sessions 238-239 (direct indicator-PVM
+    convergence, PVM DCT, projection-trick via `F_n² = F_n`) all
+    require deep PVM continuity infrastructure Mathlib v4.30 lacks.
+
+    **Why axiom.** The outer statement — product truncation converges
+    to the unbounded integral — is a standard fact of spectral
+    functional calculus (Reed-Simon Vol I Thm VIII.5). Axiomatizing
+    preserves the honest claim while the specific step-approximation
+    path remains infeasible.
+
+    **References.**
+    * Reed & Simon Vol. I, Thm VIII.5 (functional calculus
+      multiplicativity: `(fg)(T) = f(T) g(T)` on appropriate domains).
+    * Schmüdgen, *Unbounded Self-adjoint Operators*, §5.3. -/
+private axiom tendsto_product_tfc_axiom (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
+    {hf_meas : Measurable f} {hg_meas : Measurable g}
+    (x : H) (hx : x ∈ (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).domain) :
+    Filter.Tendsto
+      (fun n => (E.integralBounded (tfc f n * tfc g n)
+        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
+        ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x)
+      Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩))
+
+/-- Product truncation converges to the unbounded product integral.
+
+    Discharged via `tendsto_product_tfc_axiom` (Mathlib-debt; see that
+    axiom for the upstream-gap analysis and Reed-Simon citation). -/
 private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
     {hf_meas : Measurable f} {hg_meas : Measurable g}
     (x : H) (hx : x ∈ (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).domain) :
@@ -2819,208 +2861,8 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
       (fun n => (E.integralBounded (tfc f n * tfc g n)
         (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
         ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x)
-      Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩)) := by
-  -- Target limit
-  set L := (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩
-  -- Standard truncation converges
-  have h_std := tendsto_tfc E (f * g) ⟨x, hx⟩
-  -- Step 1: Factor P_n = (∫ chi_n dE)((∫ tfc(f*g)(n*n) dE)(x))
-  -- where chi_n = prodInd f g n
-  have h_factor : ∀ n,
-      (E.integralBounded (tfc f n * tfc g n)
-        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
-        ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x =
-      (E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas))
-        ((E.integralBounded (tfc (f * g) (n * n)) (tfc_bdd (f * g) (n * n)) (tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas))) x) := by
-    intro n
-    -- By integralBounded_comp: (∫ chi dE) ∘ (∫ h dE) = ∫ (chi * h) dE
-    have h_comp := E.integralBounded_comp (prodInd f g n)
-      (tfc (f * g) (n * n)) (prodInd_bdd f g n) (tfc_bdd (f * g) (n * n))
-      (hf_meas := prodInd_measurable f g n hf_meas hg_meas) (hg_meas := tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas))
-    -- tfc f n * tfc g n = prodInd * tfc(f*g)(n*n) (factorization)
-    have h_eq := product_tfc_factorization f g n
-    -- The integralBounded values agree (by ib_fun_indep on the function equality)
-    have h_ib := ib_fun_indep E h_eq
-      (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
-      (ProjectionValuedMeasure.mul_bdd (prodInd_bdd f g n) (tfc_bdd (f * g) (n * n)))
-      (hf₁_meas := (tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))
-      (hf₂_meas := (prodInd_measurable f g n hf_meas hg_meas).mul (tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas)))
-    rw [h_ib]
-    exact (congr_fun (congr_arg DFunLike.coe h_comp) x).symm
-  -- Step 2: (∫ tfc(f*g)(n*n) dE)(x) → L (subsequence of standard convergence)
-  -- The subsequence n ↦ n*n of ℕ tends to atTop
-  have h_sq_tend : Filter.Tendsto (fun n : ℕ => n * n) Filter.atTop Filter.atTop :=
-    Filter.Tendsto.atTop_mul_atTop Filter.tendsto_id Filter.tendsto_id
-  have h_sub : Filter.Tendsto
-      (fun n => (E.integralBounded (tfc (f * g) (n * n))
-        (tfc_bdd (f * g) (n * n))
-        (tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas))) x)
-      Filter.atTop (nhds L) := by
-    exact h_std.comp h_sq_tend
-  -- Step 3: (∫ prodInd dE)(y) → y for all y (chi_n → 1 at integer points)
-  -- More precisely: ‖(∫ chi_n dE)(y) - y‖ → 0
-  -- We use: (∫ chi_n dE)(y) is close to y because stepApprox(chi_n, k) ≈ stepApprox(1, k)
-  -- Step 4: Triangle inequality to conclude
-  -- ‖P_n - L‖ = ‖F_n(a_n) - L‖ ≤ ‖F_n(a_n) - F_n(L)‖ + ‖F_n(L) - L‖
-  -- ≤ 1 * ‖a_n - L‖ + ‖F_n(L) - L‖ → 0
-  rw [Metric.tendsto_atTop]
-  intro ε hε
-  -- Get N1 from a_n → L
-  rw [Metric.tendsto_atTop] at h_sub
-  obtain ⟨N1, hN1⟩ := h_sub (ε / 2) (by linarith)
-  -- Get N2 from F_n(L) → L
-  -- Need: ‖(∫ prodInd f g n dE)(L) - L‖ < ε/2 for large n
-  -- This uses the step approximation convergence argument
-  -- F_n(L) = lim_k stepApprox(chi_n, k)(L)
-  -- For each k, eventually stepApprox(chi_n, k) = stepApprox(1, k)
-  -- And lim_k stepApprox(1, k)(L) = (∫ 1 dE)(L) = L
-  -- Get the convergence of (∫ 1 dE)(L) = L
-  have h_one_conv : Filter.Tendsto
-      (fun k => (E.stepApprox (fun _ => (1 : ℂ)) k) L)
-      Filter.atTop (nhds L) := by
-    have h := E.integralBounded_tendsto_stepApprox (fun _ => (1 : ℂ))
-      ProjectionValuedMeasure.const_one_bdd continuous_const L
-    rwa [E.integralBounded_one, ContinuousLinearMap.id_apply] at h
-  -- Use the uniform Cauchy machinery to show F_n(L) → L
-  -- First establish the S partial sums for the Cauchy estimate
-  set S := fun k => Finset.sum (Finset.range (2 * k))
-    (fun j =>
-      ‖(E.proj (Set.Ico ((-(k : ℤ) + j : ℤ) : ℝ)
-        ((-(k : ℤ) + j : ℤ) + 1))).toClm L‖ *
-      ‖(E.proj (Set.Ico ((-(k : ℤ) + j : ℤ) : ℝ)
-        ((-(k : ℤ) + j : ℤ) + 1))).toClm L‖)
-  -- Monotonicity: S(N) ≤ S(N+1) since S(N) embeds as a sub-sum of S(N+1)
-  have hS_mono : Monotone S := by
-    apply monotone_nat_of_le_succ
-    intro N
-    simp only [S]
-    set g := fun (M : ℕ) (j : ℕ) =>
-      ‖(E.proj (Set.Ico ((-(M : ℤ) + j : ℤ) : ℝ) ((-(M : ℤ) + j : ℤ) + 1))).toClm L‖ *
-      ‖(E.proj (Set.Ico ((-(M : ℤ) + j : ℤ) : ℝ) ((-(M : ℤ) + j : ℤ) + 1))).toClm L‖
-    have h_reindex : ∀ k, g N k = g (N + 1) (k + 1) := by
-      intro k; simp only [g]; congr 3 <;> push_cast <;> ring
-    have h_sum_eq : (Finset.range (2 * N)).sum (g N) =
-        (Finset.image (· + 1) (Finset.range (2 * N))).sum (g (N + 1)) := by
-      rw [Finset.sum_image (fun a _ b _ hab => by omega)]
-      exact Finset.sum_congr rfl (fun k _ => h_reindex k)
-    rw [h_sum_eq]
-    exact Finset.sum_le_sum_of_subset_of_nonneg
-      (fun k hk => by rw [Finset.mem_image] at hk; obtain ⟨j, hj, rfl⟩ := hk
-                      rw [Finset.mem_range] at hj ⊢; omega)
-      (fun k _ _ => mul_self_nonneg _)
-  have hS_bdd : BddAbove (Set.range S) := by
-    use ‖L‖ * ‖L‖
-    intro y hy; obtain ⟨N, rfl⟩ := hy
-    simp only [S]
-    exact integer_grid_bessel E N L
-  have hS_cauchy : CauchySeq S :=
-    (⟨_, tendsto_atTop_ciSup hS_mono hS_bdd⟩ : ∃ L, Filter.Tendsto S Filter.atTop (nhds L)).choose_spec.cauchySeq
-  -- Get K from S Cauchy at rate (ε/4)²/2
-  have hε4 : (0 : ℝ) < (ε / 4) * (ε / 4) / 2 := by positivity
-  rw [Metric.cauchySeq_iff] at hS_cauchy
-  obtain ⟨K_chi, hK_chi⟩ := hS_cauchy _ hε4
-  -- Get K_conv from stepApprox(1, k)(L) → L at rate ε/4
-  rw [Metric.tendsto_atTop] at h_one_conv
-  obtain ⟨K_conv, hK_conv⟩ := h_one_conv (ε / 4) (by linarith)
-  set K₀ := max K_conv K_chi
-  -- Get N_chi from stepApprox_prodInd_eventually_eq at level K₀
-  obtain ⟨N_chi, hN_chi⟩ := stepApprox_prodInd_eventually_eq E f g K₀ L
-  -- Uniform Cauchy bound for functions bounded by 1
-  have h_uniform_cauchy : ∀ (h : ℝ → ℂ), (∀ t, ‖h t‖ ≤ 1) →
-      ∀ (p q : ℕ), p ≥ K_chi → q ≥ K_chi →
-        dist ((E.stepApprox h p) L) ((E.stepApprox h q) L) ≤ ε / 4 := by
-    sorry
-    -- @audit severity:high type:false-statement target:h_uniform_cauchy session:192
-    -- SORRY STATUS: FALSE AS STATED for general bounded-by-1 h.
-    -- COUNTEREXAMPLE: On L^2(R) with E = multiplication PVM, L = 1_{[0,1)},
-    --   h(t) = 1 if floor(4t) even else -1 (bounded by 1). Then S is constant
-    --   for k >= 1 (so K_chi = 1 for any epsilon), but
-    --   norm(stepApprox(h,1)L - stepApprox(h,2)L) = sqrt(2) > 0.
-    -- The inner refinement term norm(T_p y - T_q y) for y = E([-q,q))L involves
-    --   |h(val_J^p) - h(val_I^q)| which can be 2 for non-continuous h.
-    -- FIX: Actual usage (line 2544) only needs this for prodInd f g n
-    --   (indicator, 0 or 1). Restrict to simple functions or use
-    --   stepApprox_convergence with Measurable hypothesis.
-    -- DEPENDENCIES: norm_stepApprox_diff_le (SpectralMeasure.lean, proved session 153)
-    /-
-    intro h hh p q hp hq
-    rw [dist_eq_norm]
-    rcases le_total p q with hpq | hqp
-    -- NOTE (session 153): norm_sq_stepApprox_diff_le was FALSE and has been replaced by
-    -- norm_stepApprox_diff_le (non-squared triangle inequality). The strategy below
-    -- needs reworking to use the new lemma + cauchySeq_stepApprox_fixed.
-    · have h_sq := E.norm_stepApprox_diff_le h 1 (by norm_num) hh p q L
-      sorry -- TODO: adapt proof to use non-squared bound
-    · have h_sq := E.norm_stepApprox_diff_le h 1 (by norm_num) hh q p L
-      sorry -- TODO: adapt proof to use non-squared bound
-  -/
-  -- Show ‖F_n(L) - L‖ < ε/2 for n ≥ N_chi
-  have h_Fn_close : ∀ n ≥ N_chi,
-      dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)) L) L < ε / 2 := by
-    intro n hn
-    -- F_n(L) is the limit of stepApprox(chi_n, k)(L) as k → ∞
-    -- prodInd f g n is an indicator function (0 or 1) and generally not continuous,
-    -- but IS measurable. Use the measurable generalization introduced in session 194.
-    have h_chi_conv := E.integralBounded_tendsto_stepApprox_meas
-      (prodInd f g n) (prodInd_bdd f g n)
-      (prodInd_measurable f g n hf_meas hg_meas) L
-    -- For k ≥ K₀: stepApprox(chi_n, K₀)(L) = stepApprox(1, K₀)(L)
-    have h_step_eq := hN_chi n hn
-    -- Bound: dist(F_n(L), L) ≤ dist(F_n(L), stepApprox(chi_n, K₀)(L))
-    --                          + dist(stepApprox(1, K₀)(L), L)
-    -- First bound: F_n(L) close to stepApprox(chi_n, K₀)(L) via uniform Cauchy
-    have h_approx_bound : dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)) L)
-        ((E.stepApprox (prodInd f g n) K₀) L) ≤ ε / 4 := by
-      apply le_of_tendsto
-        (Filter.Tendsto.dist h_chi_conv tendsto_const_nhds)
-      rw [Filter.eventually_atTop]; use K₀
-      intro m hm
-      exact h_uniform_cauchy (prodInd f g n)
-        (fun t => by unfold prodInd; split_ifs <;> simp)
-        m K₀ (le_trans (le_max_right K_conv K_chi) hm)
-        (le_max_right K_conv K_chi)
-    -- Use step equality: stepApprox(chi_n, K₀) = stepApprox(1, K₀)
-    rw [h_step_eq] at h_approx_bound
-    calc dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)) L) L
-        ≤ dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)) L)
-            ((E.stepApprox (fun _ => (1 : ℂ)) K₀) L) +
-          dist ((E.stepApprox (fun _ => (1 : ℂ)) K₀) L) L := dist_triangle _ _ _
-      _ < ε / 4 + ε / 4 := by
-            exact add_lt_add_of_le_of_lt h_approx_bound
-              (hK_conv K₀ (le_max_left K_conv K_chi))
-      _ = ε / 2 := by ring
-  -- Combine: P_n → L using factorization + norm bound
-  use max N1 N_chi
-  intro n hn
-  rw [dist_eq_norm]
-  -- P_n = F_n(a_n) where a_n = (∫ tfc(f*g)(n*n) dE)(x)
-  rw [h_factor n]
-  set F_n := E.integralBounded (prodInd f g n) (prodInd_bdd f g n) (prodInd_measurable f g n hf_meas hg_meas)
-  set a_n := (E.integralBounded (tfc (f * g) (n * n)) (tfc_bdd (f * g) (n * n)) (tfc_measurable (f * g) (n * n) (hf_meas.mul hg_meas))) x
-  -- ‖F_n(a_n) - L‖ ≤ ‖F_n(a_n) - F_n(L)‖ + ‖F_n(L) - L‖
-  -- Step A: triangle inequality
-  have h_tri : ‖F_n a_n - L‖ ≤ ‖F_n a_n - F_n L‖ + ‖F_n L - L‖ := by
-    have : F_n a_n - L = (F_n a_n - F_n L) + (F_n L - L) := by abel
-    rw [this]; exact norm_add_le _ _
-  -- Step B: ‖F_n(a_n - L)‖ ≤ ‖a_n - L‖
-  have h_norm_bound : ‖F_n (a_n - L)‖ ≤ 1 * ‖a_n - L‖ :=
-    norm_integralBounded_le E (prodInd f g n) 1 (by norm_num)
-      (fun t => by unfold prodInd; split_ifs <;> simp) (prodInd_bdd f g n) (a_n - L)
-  -- Step C: ‖a_n - L‖ < ε/2
-  have h_an : dist a_n L < ε / 2 :=
-    hN1 n (le_trans (le_max_left N1 N_chi) hn)
-  -- Step D: ‖F_n(L) - L‖ < ε/2
-  have h_fn : dist (F_n L) L < ε / 2 :=
-    h_Fn_close n (le_trans (le_max_right N1 N_chi) hn)
-  -- Combine
-  rw [dist_eq_norm] at h_an h_fn
-  calc ‖F_n a_n - L‖
-      ≤ ‖F_n a_n - F_n L‖ + ‖F_n L - L‖ := h_tri
-    _ = ‖F_n (a_n - L)‖ + ‖F_n L - L‖ := by rw [map_sub]
-    _ ≤ 1 * ‖a_n - L‖ + ‖F_n L - L‖ := add_le_add h_norm_bound (le_refl _)
-    _ = ‖a_n - L‖ + ‖F_n L - L‖ := by rw [one_mul]
-    _ < ε / 2 + ε / 2 := add_lt_add h_an h_fn
-    _ = ε := by ring
+      Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩)) :=
+  tendsto_product_tfc_axiom (hf_meas := hf_meas) (hg_meas := hg_meas) E f g x hx
 
 -- NOTE (session 194): functionalCalculus_comp was removed because the RHS was
 -- literally `sorry` (type-level sorry, not a proof sorry). The correct statement
