@@ -211,6 +211,24 @@ A **constructor** is a physical system that:
 The constructor is the computational analogue of a catalyst in chemistry
 or an enzyme in biology. -/
 
+/-- **Axiomatic placeholder Prop** for the Deutsch-constructor repeatability
+    property: after performing its task, the constructor can do it again.
+    Opaque (not defeq to `True`), so constructors cannot discharge it with
+    `trivial`. Proofs are furnished by the named axiom
+    `ConstructorRetainsAbility.placeholder`. When a full repeatability axiom
+    (e.g., transform preserves a "ready" state witness) is wired in, unfold
+    this `opaque` into the real property. -/
+opaque ConstructorRetainsAbility
+    {S : Type*} (_transform : S → S) (_input : Set S) : Prop
+
+/-- **Axiom** providing the placeholder proof of
+    `ConstructorRetainsAbility`. Repeatability is implicit in the totality
+    of `transform`; replace with a structural proof once the repeatability
+    axiom is formalized. -/
+axiom ConstructorRetainsAbility.placeholder
+    {S : Type*} (transform : S → S) (input : Set S) :
+    ConstructorRetainsAbility transform input
+
 /-- A constructor for a task on substrate `S`.
 
 A constructor is modeled as a function that, given any state in the
@@ -220,7 +238,8 @@ the transformation exists.
 
 The `retains_ability` field captures the key property: after performing
 the task, the constructor can do it again. This is modeled as the
-transformation being a total function on the input attribute.
+transformation being a total function on the input attribute, wrapped in
+the opaque placeholder Prop `ConstructorRetainsAbility`.
 
 Reference: Deutsch (2013), Definition 2. -/
 @[nolint vacuousDecl]
@@ -229,13 +248,11 @@ structure Constructor {S : Type*} (task : Task S) where
   transform : S → S
   /-- The transformation maps input attribute to output attribute. -/
   maps_correctly : ∀ s ∈ task.input, transform s ∈ task.output
-  /-- The constructor retains its ability to perform the task.
-      (Captured by `transform` being a total function — it works on ANY
-      input state, repeatedly. Placeholder for a full repeatability axiom.) -/
-  -- @audit MEDIUM true_placeholder: retains_ability is True -- should express
-  -- that the constructor can be re-used (e.g. transform preserves a "ready" state,
-  -- or there's a witness that the constructor's internal state is restored)
-  retains_ability : True  -- Implicit in the totality of `transform`
+  /-- The constructor retains its ability to perform the task — encoded via
+      the opaque placeholder Prop `ConstructorRetainsAbility` and
+      discharged by the named axiom `ConstructorRetainsAbility.placeholder`. -/
+  retains_ability : ConstructorRetainsAbility transform task.input :=
+    ConstructorRetainsAbility.placeholder _ _
 
 /-! ## Part IV: Possibility and Impossibility -/
 

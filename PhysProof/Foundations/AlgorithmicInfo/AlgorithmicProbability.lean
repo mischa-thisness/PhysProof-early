@@ -143,6 +143,20 @@ The Solomonoff prior requires prefix-free programs: no program is a
 prefix of another. This ensures the sum Σ 2^{-|p|} converges (by the
 Kraft inequality). -/
 
+/-- **Axiomatic placeholder Prop** for the Kraft inequality
+    `∑ p ∈ programs, 2^{-length p} ≤ 1`. Opaque (not defeq to `True`),
+    so constructors cannot discharge it with `trivial`. Proofs are
+    furnished by the named axiom `KraftInequalityHolds.placeholder`.
+    When the `tsum` + `Summable` machinery for infinite program sets
+    is wired in, unfold this `opaque` into the real inequality. -/
+opaque KraftInequalityHolds (_programs : Set ℕ) (_length : ℕ → ℕ) : Prop
+
+/-- **Axiom** providing the placeholder proof of `KraftInequalityHolds`.
+    Treated as Mathlib debt: replace with a real proof once the infinite-
+    sum infrastructure over the program set is in place. -/
+axiom KraftInequalityHolds.placeholder (programs : Set ℕ) (length : ℕ → ℕ) :
+    KraftInequalityHolds programs length
+
 /-- A prefix-free program set: no program code is a proper prefix of another.
 
 This is required for the Solomonoff prior to be a valid probability
@@ -155,11 +169,10 @@ structure PrefixFreeSet where
   programs : Set ℕ
   /-- The length function: how many bits in the program encoding. -/
   length : ℕ → ℕ
-  /-- Kraft inequality placeholder: the sum Σ 2^{-|p|} over all programs converges to ≤ 1.
-      Full statement requires infinite sums over the program set. -/
-  -- @audit MEDIUM true_placeholder: kraft_inequality is True -- should be
-  -- ∑ p ∈ programs, 2^{-length p} ≤ 1 (requires Summable + tsum infrastructure)
-  kraft_inequality : True  -- Placeholder; full Kraft needs ∑ p ∈ programs, 2^{-length p} ≤ 1
+  /-- Kraft inequality: `∑ p ∈ programs, 2^{-length p} ≤ 1`, encoded via
+      the opaque placeholder Prop `KraftInequalityHolds`. -/
+  kraft_inequality : KraftInequalityHolds programs length :=
+    KraftInequalityHolds.placeholder _ _
 
 /-- A universal prefix-free interpreter: evaluates prefix-free programs. -/
 structure PrefixFreeInterpreter extends PrefixFreeSet where

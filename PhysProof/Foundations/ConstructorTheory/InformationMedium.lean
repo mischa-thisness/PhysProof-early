@@ -174,16 +174,20 @@ def classicalMedium (S : Type*) [Fintype S] [DecidableEq S] :
   attributes := {A : Set S | A.Nonempty}  -- nonempty subsets are attributes
   distinguishable := fun _A _B hA hB _ =>
     -- A measurement task (on S) exists: use id as the trivial transformation
-    ⟨⟨Set.univ, Set.univ⟩, ⟨⟨id, fun _ _ => Set.mem_univ _, trivial⟩, trivial⟩⟩
+    ⟨⟨Set.univ, Set.univ⟩,
+      ⟨⟨id, fun _ _ => Set.mem_univ _,
+        ConstructorRetainsAbility.placeholder _ _⟩, trivial⟩⟩
   permutable := fun _A _B _hA hB => by
     -- _B is nonempty (it's an attribute in our restricted set)
     obtain ⟨b, hb⟩ := hB
     -- Map every state to some fixed b ∈ _B
-    exact ⟨⟨fun _ => b, fun _ _ => hb, trivial⟩, trivial⟩
+    exact ⟨⟨fun _ => b, fun _ _ => hb,
+      ConstructorRetainsAbility.placeholder _ _⟩, trivial⟩
   copyable := fun _A hA =>
     -- The copy task maps (s, t) ↦ (s, s): copy the first component
     ⟨⟨Set.univ, Set.univ⟩, ⟨⟨fun p => (p.1, p.1),
-      fun _ _ => Set.mem_univ _, trivial⟩, trivial⟩⟩
+      fun _ _ => Set.mem_univ _,
+      ConstructorRetainsAbility.placeholder _ _⟩, trivial⟩⟩
 
 /-- **Theorem 15: Classical information media are copyable.**
 
@@ -266,7 +270,8 @@ theorem quantum_no_cloning_from_constructors :
   -- (2) Permutability: map everything to a fixed element of the target attribute
   · intro A B _hA hB
     obtain ⟨b, hb⟩ := hB
-    exact ⟨⟨fun _ => b, fun _ _ => hb, trivial⟩, trivial⟩
+    exact ⟨⟨fun _ => b, fun _ _ => hb,
+      ConstructorRetainsAbility.placeholder _ _⟩, trivial⟩
   -- (3) No-cloning: the Wootters-Zurek argument
   · intro ⟨f, hclone, hinner⟩
     -- Specialize inner product preservation to x = y = 1 ∈ ℂ:

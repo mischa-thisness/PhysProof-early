@@ -427,7 +427,7 @@ noncomputable def gaugeActionOnConnection
       rw [hbu, hbv]
       -- Now the goal matches ω.form.linear_in_coords exactly
       exact ω.form.linear_in_coords (f.toFun p) ⟨f.toFun p, u.coords⟩ ⟨f.toFun p, v.coords⟩
-    smooth := trivial
+    smooth := LieAlgValued1FormIsSmooth.placeholder _
   }
   reproduces_fundamental := by
     intro ξ p

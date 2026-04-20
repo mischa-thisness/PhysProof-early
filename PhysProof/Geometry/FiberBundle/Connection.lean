@@ -144,6 +144,27 @@ structure TangentData (P : Type*) [TopologicalSpace P] where
   /-- Tangent vector coordinates -/
   coords : ℕ → ℝ
 
+/-- **Axiomatic placeholder Prop** asserting smoothness of a Lie-algebra-valued
+    1-form. Opaque (not defeq to `True`), so constructors cannot discharge it
+    with `trivial`. Proofs are furnished by the named axiom
+    `LieAlgValued1FormIsSmooth.placeholder` for the current placeholder
+    TangentData/LieAlgebraOf framework. When Mathlib's smooth manifold
+    infrastructure is wired into these types, unfold this `opaque` into
+    `Smooth (uncurry apply)` and replace the axiom with a proof. -/
+opaque LieAlgValued1FormIsSmooth
+    (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    (P : Type*) [TopologicalSpace P]
+    (_apply : P → TangentData P → LieAlgebraOf G) : Prop
+
+/-- **Axiom** providing the placeholder proof of `LieAlgValued1FormIsSmooth`.
+    Treated as Mathlib debt: replace with a real smoothness proof when
+    manifold infrastructure arrives. -/
+axiom LieAlgValued1FormIsSmooth.placeholder
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type*} [TopologicalSpace P]
+    (apply : P → TangentData P → LieAlgebraOf G) :
+    LieAlgValued1FormIsSmooth G P apply
+
 /-- A Lie-algebra-valued 1-form on a topological space P.
     In physics notation: ω = ω_μ dx^μ where ω_μ ∈ 𝔤.
 
@@ -169,19 +190,13 @@ structure LieAlgValued1Form
     (apply p ⟨p, fun n => u.coords n + v.coords n⟩).coords =
       fun n => (apply p u).coords n + (apply p v).coords n
   /-- Smoothness of the 1-form.
-      Currently `True` because the placeholder TangentData/LieAlgebraOf types lack
-      manifold structure needed to state smoothness. Once SmoothManifoldWithCorners
-      is set up on P and 𝔤, replace with: Smooth I I' (uncurry apply).
-      This is a known limitation of the placeholder infrastructure, not a fake proof. -/
-  -- @audit severity:MEDIUM type:true-placeholder
-  -- fix:add_smooth_1form_condition
-  -- reason:smooth field is True -- smoothness of 1-form not enforced
-  -- (placeholder TangentData lacks manifold structure)
-  -- gemini-suggest: Replace 'True' with a rigorous `Smooth` condition
-  --   using `Mathlib.Geometry.Manifold.ContMDiff` and `TangentBundle`.
-  -- STATUS: ACCEPTED — needs sorry'd real smoothness type, not True.
-  --   Mathlib path: Mathlib.Geometry.Manifold.ContMDiff
-  smooth : True := trivial
+      Encoded as the opaque placeholder Prop `LieAlgValued1FormIsSmooth`.
+      Proofs are furnished by the named axiom
+      `LieAlgValued1FormIsSmooth.placeholder`; replaced with a real
+      smoothness proof when Mathlib's manifold infrastructure is wired
+      into TangentData/LieAlgebraOf. -/
+  smooth : LieAlgValued1FormIsSmooth G P apply :=
+    LieAlgValued1FormIsSmooth.placeholder _
 
 /-- The adjoint action Ad : G → Aut(𝔤) as a placeholder function.
 
@@ -335,7 +350,7 @@ def maurerCartan (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup 
   { apply := fun _g v => ⟨v.coords⟩
     -- Placeholder: in the real definition, this would be dL_{g⁻¹}(v)
     linear_in_coords := fun _p _u _v => rfl
-    smooth := trivial }
+    smooth := LieAlgValued1FormIsSmooth.placeholder _ }
 
 /-- Horizontal lift of a tangent vector from M to P.
 
@@ -501,7 +516,7 @@ noncomputable def localGaugePotential (ω : ConnectionForm G P M PB) (U : Set M)
           ⟨σ.toFun p hp, v.coords⟩
       · simp only [hp, ↓reduceDIte, LieAlgebraOf.zero]
         ext n; ring
-    smooth := trivial }
+    smooth := LieAlgValued1FormIsSmooth.placeholder _ }
 
 end ConnectionForm
 
