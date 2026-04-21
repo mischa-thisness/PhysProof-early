@@ -266,6 +266,14 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.paradigm_data) kvWrites.push(env.PHYSPROOF.put("paradigm-data", JSON.stringify(body.paradigm_data)));
         if (body.lean_file_index) kvWrites.push(env.PHYSPROOF.put("lean-file-index", JSON.stringify(body.lean_file_index)));
         if (body.intelligence) kvWrites.push(env.PHYSPROOF.put("intelligence", JSON.stringify(body.intelligence)));
+        if (body.briefing) {
+          kvWrites.push(env.PHYSPROOF.put("session-briefing", body.briefing));
+          kvWrites.push(env.PHYSPROOF.put("session-briefing-meta", JSON.stringify({
+            session_id: body.briefing_session_id || "",
+            synced_at: new Date().toISOString(),
+            size_bytes: body.briefing.length,
+          })));
+        }
         kvWrites.push(env.PHYSPROOF.put("last-sync", new Date().toISOString()));
         await Promise.all(kvWrites);
         const history = await env.PHYSPROOF.get("history", "json") || [];
@@ -395,6 +403,18 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/readme") {
         const readme = await env.PHYSPROOF.get("readme") || "No README.md synced yet.";
         return new Response(readme, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/briefing") {
+        const briefing = await env.PHYSPROOF.get("session-briefing")
+          || "No session briefing synced yet. The briefing is written by `make session` and pushed as part of the next dashboard sync.";
+        return new Response(briefing, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/briefing-meta") {
+        const meta = await env.PHYSPROOF.get("session-briefing-meta", "json")
+          || { session_id: "", synced_at: "", size_bytes: 0 };
+        return Response.json(meta, { headers: apiHeaders });
       }
 
       if (path === "/api/doc") {

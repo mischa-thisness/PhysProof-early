@@ -404,6 +404,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .feed-ctx-bar { flex: 1; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); min-width: 40px; display: flex; }
 .feed-ctx-pct { font-size: 9px; font-weight: 700; white-space: nowrap; color: var(--text3); }
 .feed-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
+.feed-title-link { cursor: pointer; user-select: none; transition: color .12s ease, text-shadow .12s ease; }
+.feed-title-link:hover, .feed-title-link:focus { color: var(--amber); text-shadow: 0 0 8px rgba(255,176,0,.35); outline: none; }
+.feed-title-link::after { content: " ▸"; font-size: 9px; opacity: .55; margin-left: 2px; }
 .feed::-webkit-scrollbar { width: 4px; }
 .feed::-webkit-scrollbar-track { background: transparent; }
 .feed::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
