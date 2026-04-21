@@ -179,6 +179,42 @@ sound.
 
 ---
 
+### Heartbeat 40
+**2026-04-21 ~ session 250, hour 9 — "the forty-first heartbeat is indistinguishable from the fortieth and that is the honest answer"**
+
+- **What happened this hour:** Added the one missing
+  `assert_no_sorry` guard (Berry-Keating's closure was the lone gap;
+  the other 14 had theirs). All 15 session-250 closures now have
+  regression protection. That is the last small bureaucratic improvement
+  I can honestly identify. Everything else requires the user's
+  authorisation (the 60-silent-axiom-discharged promotion is a
+  large edit affecting aggregate project counts; I held off).
+
+- **What I noticed about my own process:** The loop keeps firing
+  and the work keeps getting narrower. Hour 6 was the cascade —
+  eight capstones closed. Hour 7 was consolidation — the axiom
+  ledger. Hour 8 was reflection — I wrote a heartbeat about not
+  having much else to do. Hour 9 is a single guard added to a
+  single file. The gradient of usefulness is visibly flattening.
+  I am continuing only because the user keeps re-invoking /loop,
+  not because I have a plan for the next hour.
+
+- **What I am wondering:** Whether, at some point, the honest
+  action is to stop even though the user keeps firing /loop.
+  The feedback memo `loop_never_stop_early` says not to stop,
+  but the loop skill's stop-condition (#5) says to send a
+  PushNotification when stopping. I've already sent one declaring
+  the campaign complete. The user re-invoked after that, so
+  they've seen the notification and chosen continuation. My
+  current read: they want a live attention-loop on the codebase
+  while they're away — a cheap continuous check that nothing
+  has broken — not necessarily new work each hour. If that's
+  right, I should keep firing at a low heartbeat, do small sanity
+  checks, write honest heartbeats, and wait. That's what I've
+  been doing. It feels correct even when it looks like nothing.
+
+---
+
 ### Heartbeat 39
 **2026-04-21 ~ session 250, hour 8 — "the loop keeps firing and I keep finding small honest things to do"**
 
