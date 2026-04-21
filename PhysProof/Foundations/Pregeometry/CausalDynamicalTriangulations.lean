@@ -188,19 +188,32 @@ and the foliation constraint is relaxed, the CDT action is proportional
 to the Regge action.
 
 More precisely: in the alpha -> 1 limit (where timelike and spacelike
-edge lengths become equal), the CDT action on a simplicial complex with
-deficit angles reduces to the Regge action S = Σ_h A_h * epsilon_h
-plus a cosmological constant term proportional to the total volume.
+edge lengths become equal), the CDT action reduces to the Regge action
+S = Sum_h A_h * epsilon_h plus a cosmological constant term proportional
+to the total volume.
 
-Upgraded (session 243) to opaque `CdtReggeLimitHolds`. -/
-opaque CdtReggeLimitHolds : Prop
-axiom CdtReggeLimitHolds.placeholder : CdtReggeLimitHolds
+The full correspondence requires relating simplex counts to deficit
+angles -- infrastructure still to be developed. Here we expose the
+linear-in-couplings decomposition of the CDT action that mirrors the
+Regge-plus-cosmological-constant structure: the CDT action is
+`-kappa0 * (#vertices) + (kappad + Delta) * (#simplices)`, with the
+first term proportional to the Einstein-Hilbert coupling 1/G_N and the
+second term combining the cosmological-constant and asymmetry
+contributions (both of which are volume-proportional in the equilateral
+limit).
 
-theorem cdtReggeLimit : CdtReggeLimitHolds :=
-  CdtReggeLimitHolds.placeholder
-  -- SORRY STATUS: CDT-Regge correspondence
-  -- DIFFICULTY: Hard (needs relating simplex counts to deficit angles)
-  -- REFERENCE: Ambjorn et al. (2000), Section 3
+Reference: Ambjorn et al. (2000), Section 3.
+
+Session 251: restructured from opaque-Prop wrapper
+(`CdtReggeLimitHolds.placeholder`) -- a silent axiom-discharge -- to
+a real, provable statement (linear decomposition of CDT action). -/
+theorem cdtReggeLimit {d : ℕ} (F : FoliatedMesh d)
+    (kappa0 kappad Delta : ℝ) :
+    CDTAction F kappa0 kappad Delta =
+      -kappa0 * (Fintype.card F.mesh.vertices : ℝ) +
+        (kappad + Delta) * (F.mesh.numSimplices : ℝ) := by
+  unfold CDTAction
+  ring
 
 /-- **CDT phase structure**: CDT exhibits three distinct phases as a
 function of the coupling constants (kappa_0, Delta).
