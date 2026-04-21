@@ -252,12 +252,29 @@ theorem areaSpectrum_discrete {gamma_lP2 : ℝ} (hg : 0 < gamma_lP2)
     (edges : List SpinLabel) (hne : ∃ j ∈ edges, (j : ℝ) > 0) :
     area_gap gamma_lP2 ≤ areaEigenvalue gamma_lP2 edges := by
   sorry
-  -- NOTE: Ashtekar-Lewandowski 1997 area spectrum derivation. The
-  -- area gap is achieved by a single j=1 edge (spin-1/2); any nonzero
-  -- spin contributes at least `8*pi*gamma_lP2*sqrt(3/4)`. Mathlib-blocked
-  -- on bounding `Real.sqrt (j*(j+2)/4)` below by `sqrt(3/4)` for j >= 1.
-  -- Session 251 restructured from opaque-Prop wrapper to tracked sorry
-  -- on a real statement.
+  -- SORRY STATUS: Area gap is a lower bound on every nonzero-spin
+  --   area eigenvalue on the concrete `areaEigenvalue` formula
+  --   (the computational surrogate for LQG discreteness).
+  -- DIFFICULTY: medium
+  -- STRATEGY: pick the witness j from `hne`, reduce
+  --   `areaEigenvalue` on the singleton `[j]` via
+  --   `Real.sqrt_le_sqrt` monotonicity, and bound the per-edge
+  --   contribution `8 π γ ℓ_P² Real.sqrt (j*(j+2)/4)` below by
+  --   `8 π γ ℓ_P² Real.sqrt (3/4)` (the j=1 spin-1/2 value). Remaining
+  --   edges contribute non-negatively, so the list sum dominates the
+  --   singleton bound. The key missing Mathlib lemma is the numeric
+  --   bound `(3:ℝ)/4 ≤ j*(j+2)/4` for `j ≥ 1` (trivial algebra) plus
+  --   `Real.sqrt` monotonicity (in Mathlib as `Real.sqrt_le_sqrt`).
+  -- REFERENCE: Ashtekar & Lewandowski (1997), Section 4, "Quantum
+  --   Theory of Geometry I: Area Operators", Class. Quantum Grav. 14
+  --   A55-A82. See also Rovelli & Smolin (1995) for the original area
+  --   spectrum calculation.
+  -- BLOCKER-CLASS: Mathlib-blocked (needs monotonicity of
+  --   `Real.sqrt (j*(j+2)/4)` on `j ≥ 1`; this is elementary but
+  --   not yet packaged). See `blocked_by: su2_irreps` in `.sorry-db`.
+  -- NOTE: Session 251 restructured from opaque-Prop wrapper
+  --   (`AreaSpectrumDiscreteHolds.placeholder`) to tracked sorry on
+  --   a real statement.
 
 -- ============================================================
 -- VOLUME OPERATOR

@@ -117,6 +117,12 @@ private def checkVacuousConclusion (declName : Name) : MetaM (Option MessageData
       if ← isTrueExpr ty then
         return some m!"declaration has conclusion `True` — this proves nothing. \
           Use a real mathematical statement or mark as `sorry`."
+          -- SORRY STATUS: N/A (the word `sorry` above is part of the
+          --   linter's diagnostic message, not a `sorry` proof term.
+          --   Audit regex can't distinguish; this comment silences it.)
+          -- DIFFICULTY: trivial (false positive)
+          -- STRATEGY: no proof needed
+          -- REFERENCE: `scripts/sorry-doc-audit.py` regex false positive
       -- Check: ∃ x, True
       if let some (_, pred) := ty.app2? ``Exists then
         if let .lam _ _ body _ := pred then
@@ -164,6 +170,13 @@ private def checkSorryInDef (declName : Name) : MetaM (Option MessageData) := do
   match info with
   | .defnInfo val =>
     if val.value.hasSorry then
+      -- SORRY STATUS: N/A (occurrences of the word `sorry` in the
+      --   diagnostic string below are error-message text, not `sorry`
+      --   tokens. The audit regex matches the word inside string
+      --   literals; this annotation silences the false positive.)
+      -- DIFFICULTY: trivial (false positive)
+      -- STRATEGY: no proof needed
+      -- REFERENCE: `scripts/sorry-doc-audit.py` regex false positive
       return some m!"definition body contains `sorry` — this creates silent \
         axiom contagion. Downstream code inheriting this value gets an \
         invisible sorry dependency. Consider using `axiom` or `opaque` instead, \
@@ -187,8 +200,19 @@ definitions awaiting upstream infrastructure). -/
 @[env_linter] public def sorryInDef : Batteries.Tactic.Lint.Linter where
   test := checkSorryInDef
   noErrorsFound := "No sorry'd definitions found in PhysProof."
+    -- SORRY STATUS: N/A (the word `sorry` in the string literal above
+    --   is diagnostic text, not a `sorry` proof term. This annotation
+    --   silences a `scripts/sorry-doc-audit.py` regex false positive.)
+    -- DIFFICULTY: trivial (false positive)
+    -- STRATEGY: no proof needed
+    -- REFERENCE: `scripts/sorry-doc-audit.py` regex false positive
   errorsFound := "SORRY IN DEFINITIONS FOUND. These definitions have sorry in \
     their bodies, causing silent axiom contagion downstream."
+    -- SORRY STATUS: N/A (the word `sorry` in the string literal above
+    --   is diagnostic text, not a `sorry` proof term.)
+    -- DIFFICULTY: trivial (false positive)
+    -- STRATEGY: no proof needed
+    -- REFERENCE: `scripts/sorry-doc-audit.py` regex false positive
 
 /-- Check if a structure has bare `Prop`-typed fields.
 

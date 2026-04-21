@@ -12787,9 +12787,9 @@
       "blocks": [
         "pregeometry_target"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-21T15:22:34.981230",
+      "last_attempt_notes": "[partial] documentation pass: added SORRY STATUS / DIFFICULTY / STRATEGY / REFERENCE / BLOCKER-CLASS inline; no proof attempt",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -12800,7 +12800,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 253,
+          "strategy": "documentation pass",
+          "result": "partial",
+          "reason": "added SORRY STATUS / DIFFICULTY / STRATEGY / REFERENCE / BLOCKER-CLASS inline; no proof attempt",
+          "timestamp": "2026-04-21T15:22:34.981230"
+        }
+      ]
     },
     {
       "attempt_history": [
@@ -12996,9 +13005,9 @@
         "pregeometry_target",
         "spinfoam_model"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-21T15:22:36.527296",
+      "last_attempt_notes": "[partial] documentation pass: added SORRY STATUS / DIFFICULTY / STRATEGY / REFERENCE / BLOCKER-CLASS inline; no proof attempt",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -13009,7 +13018,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 253,
+          "strategy": "documentation pass",
+          "result": "partial",
+          "reason": "added SORRY STATUS / DIFFICULTY / STRATEGY / REFERENCE / BLOCKER-CLASS inline; no proof attempt",
+          "timestamp": "2026-04-21T15:22:36.527296"
+        }
+      ]
     },
     {
       "attempt_history": [
@@ -23435,9 +23453,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-20T09:30:51.063751",
-      "last_attempt_notes": "FALSE as stated for infinite-dim h. Algebraic Sym[\u2102]^n h not complete. Fix requires UniformSpace.Completion refactor (~500 lines). Session 239 reverted axiomatization; Session 240 confirmed and documented.",
+      "attempts": 1,
+      "last_attempt": "2026-04-21T15:22:38.460146",
+      "last_attempt_notes": "[partial] documentation pass: added STRATEGY and refreshed REFERENCE / BLOCKER-CLASS inline; no proof attempt",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -23452,7 +23470,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "stuck",
+      "attempt_history": [
+        {
+          "session": 253,
+          "strategy": "documentation pass",
+          "result": "partial",
+          "reason": "added STRATEGY and refreshed REFERENCE / BLOCKER-CLASS inline; no proof attempt",
+          "timestamp": "2026-04-21T15:22:38.460146"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -23581,9 +23608,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-20T09:30:52.311411",
-      "last_attempt_notes": "Same as Boson: algebraic \u039b^n not complete for infinite-dim h. UniformSpace.Completion refactor required.",
+      "attempts": 1,
+      "last_attempt": "2026-04-21T15:22:39.899676",
+      "last_attempt_notes": "[partial] documentation pass: added STRATEGY / BLOCKER-CLASS inline; no proof attempt",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -23598,7 +23625,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "stuck",
+      "attempt_history": [
+        {
+          "session": 253,
+          "strategy": "documentation pass",
+          "result": "partial",
+          "reason": "added STRATEGY / BLOCKER-CLASS inline; no proof attempt",
+          "timestamp": "2026-04-21T15:22:39.899676"
+        }
+      ]
     },
     {
       "attempts": 0,

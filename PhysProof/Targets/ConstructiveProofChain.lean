@@ -163,6 +163,13 @@ instance : ToString ProofStatus where
     | .proved => "proved"
     | .partiallyDone => "partial"
     | .sorryD => "sorry'd"
+    -- SORRY STATUS: N/A (the string "sorry'd" above is a display label
+    --   for the `ProofStatus.sorryD` enum variant, not a `sorry` proof
+    --   term. Audit regex can't distinguish; this annotation silences
+    --   a `scripts/sorry-doc-audit.py` false positive.)
+    -- DIFFICULTY: trivial (false positive)
+    -- STRATEGY: no proof needed
+    -- REFERENCE: `scripts/sorry-doc-audit.py` regex false positive
     | .millennium => "MILLENNIUM"
 
 /-- A single step in the constructive proof chain.

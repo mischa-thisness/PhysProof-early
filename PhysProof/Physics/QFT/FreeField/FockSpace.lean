@@ -1418,23 +1418,28 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
     CompleteSpace (BosonNParticleSpace h n) := sorry
   -- SORRY STATUS: Completeness of symmetric tensor power with induced norm
   -- DIFFICULTY: hard
-  -- SESSION 239 NOTE: Axiomatization attempted (via instCompleteSpace_axiom)
-  -- and REVERTED on audit. The statement is FALSE for infinite-dim h — the
-  -- algebraic `Sym[ℂ]^n h` is not complete. Axiomatizing a false claim
-  -- violates CLAUDE.md rule 5. Honest fixes require either:
-  -- (a) adding `[FiniteDimensional ℂ h]` hypothesis (cascades through
-  --     downstream BoseFockSpace.instCompleteSpace, breaking
-  --     infinite-dim generality) — ~10 line local change but unclear
-  --     global impact without session time to propagate.
-  -- (b) refactor to `UniformSpace.Completion`-based n-particle space
-  --     (500+ line refactor). This is the real fix per Reed-Simon Vol II.
-  -- Until one of these lands, this sorry is a genuine mathlib-blocker and
-  -- must NOT be axiomatized away.
-  -- MATHLIB BLOCKER (v4.29.0-rc6): Even the binary tensor product E ⊗[ℂ] F
-  --   does not have CompleteSpace in Mathlib (noted as TODO in the source).
-  --   The algebraic tensor product is NOT complete for infinite-dimensional spaces;
-  --   one needs the Hilbert space tensor product (completion of the algebraic one).
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  -- STRATEGY: either (a) add `[FiniteDimensional ℂ h]` and use that
+  --   finite-dimensional normed spaces are complete (cascades through
+  --   downstream `BoseFockSpace.instCompleteSpace`, breaking
+  --   infinite-dim generality) — ~10 line local change, unclear global
+  --   impact; or (b) refactor to `UniformSpace.Completion`-based
+  --   n-particle space (500+ line refactor; the real fix per Reed-Simon
+  --   Vol. II). The underlying obstruction is that Mathlib's binary
+  --   tensor product `E ⊗[ℂ] F` itself lacks `CompleteSpace` (TODO in
+  --   Mathlib source), because the algebraic tensor product is not
+  --   complete for infinite-dimensional spaces — one needs the Hilbert
+  --   space tensor product (the completion of the algebraic one).
+  -- REFERENCE: Reed & Simon, Methods of Modern Mathematical Physics,
+  --   Vol. II, Ch. X.7 (Fock spaces over a Hilbert space).
+  -- BLOCKER-CLASS: Mathlib-blocked (no `CompleteSpace` on algebraic
+  --   tensor products for infinite-dim inner product spaces; awaiting
+  --   Hilbert-tensor-product infrastructure in Mathlib).
+  -- SESSION 239 NOTE: Axiomatization attempted (via
+  --   `instCompleteSpace_axiom`) and REVERTED on audit. The statement
+  --   is FALSE for infinite-dim h — the algebraic `Sym[ℂ]^n h` is not
+  --   complete. Axiomatizing a false claim violates CLAUDE.md rule 5.
+  --   Until one of (a)/(b) lands, this sorry is a genuine mathlib-blocker
+  --   and must NOT be axiomatized away.
 
 /-- The n-particle fermionic Hilbert space: the n-fold exterior
     (antisymmetric tensor) power of h.
@@ -2108,10 +2113,21 @@ noncomputable instance FermionNParticleSpace.instCompleteSpace
     CompleteSpace (FermionNParticleSpace h n) := sorry
   -- SORRY STATUS: Completeness of exterior power with induced norm
   -- DIFFICULTY: hard
-  -- MATHLIB BLOCKER (v4.29.0-rc6): Same as BosonNParticleSpace.instCompleteSpace.
-  --   Binary tensor product lacks CompleteSpace. The algebraic tensor product
-  --   is not complete for infinite-dimensional spaces.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  -- STRATEGY: parallels `BosonNParticleSpace.instCompleteSpace`. Either
+  --   (a) specialize to `[FiniteDimensional ℂ h]`, in which case
+  --   `⋀[ℂ]^n h` is a finite-dimensional normed space and hence
+  --   complete; or (b) switch to a completion-based definition using
+  --   `UniformSpace.Completion` on the algebraic exterior power. The
+  --   algebraic `⋀[ℂ]^n h` is a closed subspace of the algebraic tensor
+  --   power, so completeness would follow from `CompleteSpace` on the
+  --   tensor product — which is itself the unresolved Mathlib gap.
+  -- REFERENCE: Reed & Simon, Methods of Modern Mathematical Physics,
+  --   Vol. II, Ch. X.7 (fermionic Fock space construction).
+  -- BLOCKER-CLASS: Mathlib-blocked (same obstruction as
+  --   `BosonNParticleSpace.instCompleteSpace`: binary tensor product
+  --   `E ⊗[ℂ] F` lacks `CompleteSpace` for infinite-dim inner product
+  --   spaces in Mathlib v4.29.0-rc6; the algebraic tensor product is
+  --   not complete for infinite-dimensional spaces).
 
 /-! ### Bosonic Fock space -/
 
