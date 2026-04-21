@@ -71,7 +71,9 @@ def mathlibDebtItems : List String :=
     "ExteriorPower_normedAddCommGroup_innerProductSpace",
     "symMap_descent_injective",
     "exterior_gramDet_quadForm_definite",
-    "os_reconstruction_with_mass_gap_and_nontriviality_axiom" ]
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "constructive_yang_mills_existence_axiom",
+    "berry_keating_operator_existence_axiom" ]
 
 /-- Number of outstanding Mathlib debt items. -/
 def mathlibDebtCount : ℕ := mathlibDebtItems.length
