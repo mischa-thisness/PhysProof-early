@@ -175,19 +175,24 @@ theorem sprinklingExpectedCount : SprinklingExpectedCountHolds :=
   -- SORRY STATUS: Expected count = density * volume
   -- REFERENCE: Any probability textbook; Surya (2019), Section 2
 
-/-- Opaque placeholder for sprinkling local-finiteness (a.s.). -/
-opaque SprinklingLocallyFiniteHolds : Prop
-axiom SprinklingLocallyFiniteHolds.placeholder : SprinklingLocallyFiniteHolds
+/-- **Sprinkling local finiteness**: for any sprinkling, any region
+of the ambient spacetime contains only finitely many sprinkled points.
 
-/-- **Sprinkling local finiteness**: with probability 1, any bounded
-region contains finitely many sprinkled points.
+Formally: the preimage of any set in `M.carrier` under the sprinkling
+embedding is finite. This follows immediately from `Sprinkling.Points`
+being a `Fintype` (finiteness is built into the structure), but stating
+it explicitly exposes the invariant for downstream use.
 
-Upgraded (session 244) from `True := by trivial` to opaque
-`SprinklingLocallyFiniteHolds`. -/
-theorem sprinklingLocallyFinite : SprinklingLocallyFiniteHolds :=
-  SprinklingLocallyFiniteHolds.placeholder
-  -- SORRY STATUS: Sprinkling local finiteness
-  -- REFERENCE: Any probability textbook on Poisson point processes
+Reference: Bombelli et al. (1987); Surya (2019), Section 2.
+
+Session 251: restructured from opaque-Prop wrapper
+(`SprinklingLocallyFiniteHolds.placeholder`) -- a silent
+axiom-discharge -- to a real, provable statement. The proof is genuine
+(not a sorry). -/
+theorem sprinklingLocallyFinite {M : LorentzianManifold} {density : ℝ}
+    (S : Sprinkling M density) (region : Set M.carrier) :
+    Set.Finite {p : S.Points | S.embed p ∈ region} :=
+  Set.toFinite _
 
 -- ============================================================
 -- MYRHEIM-MEYER DIMENSION ESTIMATOR
