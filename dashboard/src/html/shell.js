@@ -176,6 +176,14 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="briefing-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('briefing-modal')">&times;</button>
+    <div id="briefing-header" style="font-size:11px;color:var(--text-muted);border-bottom:1px dashed var(--text-muted);padding-bottom:8px;margin-bottom:12px"></div>
+    <div class="modal-body" id="briefing-body">Loading session briefing...</div>
+  </div>
+</div>
+
 <div id="burndown-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content" style="max-width:720px">
     <button class="modal-close" aria-label="Close" onclick="closeModal('burndown-modal')">&times;</button>
@@ -8984,7 +8992,7 @@ function renderLiveView() {
   html += '<div class="right-col">';
   html += '<div class="feed">'
     + '<div class="feed-header">'
-    + '<div class="feed-title">Live proof activity</div>'
+    + '<div class="feed-title feed-title-link" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openBriefingModal(this);}">Live proof activity</div>'
     + (function() {
         var v = appData && appData.sessionVitals;
         if (!v || !v.received_at) return '';
@@ -12365,6 +12373,32 @@ function loadClaudeMd() {
     var el = document.getElementById("claude-md-body");
     if (el) el.innerHTML = renderMd(txt);
   }).catch(function(){});
+}
+
+// Briefing modal: opens when the user clicks the "Live proof activity" title.
+// Always refetches — the briefing rotates each session, so caching would
+// show yesterday's content. Header strip shows session id + age.
+function openBriefingModal(triggerEl) {
+  openModal('briefing-modal', triggerEl);
+  var body = document.getElementById('briefing-body');
+  var header = document.getElementById('briefing-header');
+  if (body) body.innerHTML = 'Loading session briefing...';
+  if (header) header.innerHTML = '';
+  Promise.all([
+    fetch('/api/briefing').then(function(r){return r.text();}).catch(function(){return '';}),
+    fetch('/api/briefing-meta').then(function(r){return r.json();}).catch(function(){return {};})
+  ]).then(function(results) {
+    var txt = results[0] || '(no briefing available)';
+    var meta = results[1] || {};
+    if (body) body.innerHTML = renderMd(txt);
+    if (header) {
+      var parts = [];
+      if (meta.session_id) parts.push('Session ' + esc(String(meta.session_id)));
+      if (meta.synced_at) parts.push('Synced ' + esc(relTime(meta.synced_at)));
+      if (meta.size_bytes) parts.push(Math.round(meta.size_bytes / 1024) + ' KB');
+      header.innerHTML = parts.length ? parts.join(' &middot; ') : 'Written by <code>make session</code> at the start of each cycle.';
+    }
+  });
 }
 
 function loadClaudeNature() {

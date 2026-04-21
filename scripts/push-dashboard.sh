@@ -588,6 +588,25 @@ for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
     basename = os.path.basename(lf)
     lean_file_index[basename] = lf
 
+# Session briefing — the markdown written by `make session` (.session-briefing.md).
+# Dashboard exposes this behind the "Live proof activity" title click.
+# Cap at 500KB (briefings are usually 200-400KB; anything larger is flagged as
+# a regression in start-session.sh).
+briefing = ''
+briefing_session_id = ''
+if os.path.isfile('.session-briefing.md'):
+    try:
+        with open('.session-briefing.md') as f:
+            briefing = f.read()[:500000]
+        # First line is "# Session NNN Briefing — YYYY-MM-DD HH:MM"; extract NNN.
+        first_line = briefing.splitlines()[0] if briefing else ''
+        import re as _re
+        m = _re.search(r'Session\s+(\d+)', first_line)
+        if m:
+            briefing_session_id = m.group(1)
+    except Exception:
+        briefing = ''
+
 payload = {
     'sorry_db': sorry_db,
     'audit': audit_db,
@@ -613,6 +632,8 @@ payload = {
     'paradigm_data': paradigm_data,
     'lean_file_index': lean_file_index,
     'intelligence': intelligence if intelligence else None,
+    'briefing': briefing,
+    'briefing_session_id': briefing_session_id,
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)

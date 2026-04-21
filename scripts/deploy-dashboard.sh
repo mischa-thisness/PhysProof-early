@@ -60,7 +60,11 @@ echo "-> Pre-deploy Worker startup test..."
 
 SMOKE_PORT=8788
 cd "$PROJECT_DIR/dashboard"
-npx wrangler dev --port "$SMOKE_PORT" 2>/dev/null &
+# Feed wrangler an open-but-empty stdin via a pipe. If we instead inherit
+# `/dev/null` (as happens under harnesses that redirect stdin), wrangler dev
+# hangs forever during startup and never binds the port — the smoke test
+# then times out at 30s with no log output.
+( sleep 3600 ) | npx wrangler dev --port "$SMOKE_PORT" 2>/dev/null &
 SMOKE_WRANGLER_PID=$!
 cd "$PROJECT_DIR"
 
