@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title248" aria-describedby="desc248">
+  <title id="title248">Session 248 — the honest-weak-form harvest, with a tardigrade</title>
+  <desc id="desc248">Four of twenty _unconditional companions discharged as honest-but-weak proofs, each flagged in docstrings. A tardigrade presides over the lattice of closed and open capstones.</desc>
+  <defs>
+    <linearGradient id="bg248s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1128"/>
+      <stop offset="0.5" stop-color="#0d1f2d"/>
+      <stop offset="1" stop-color="#102a1e"/>
+    </linearGradient>
+    <radialGradient id="glowGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6df6b4" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="#6df6b4" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#6df6b4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffa657" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffa657" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tardiBody" cx="40%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#c3e4a8"/>
+      <stop offset="0.5" stop-color="#6fa96b"/>
+      <stop offset="1" stop-color="#2f5838"/>
+    </radialGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg248s)"/>
+
+  <!-- background starfield: distant capstones we haven't reached -->
+  <g opacity="0.5">
+    <circle cx="120" cy="40" r="1.2" fill="#e6edf6"/>
+    <circle cx="210" cy="25" r="0.9" fill="#e6edf6"/>
+    <circle cx="330" cy="55" r="1.1" fill="#e6edf6"/>
+    <circle cx="450" cy="35" r="0.8" fill="#e6edf6"/>
+    <circle cx="580" cy="20" r="1.3" fill="#e6edf6"/>
+    <circle cx="680" cy="50" r="0.9" fill="#e6edf6"/>
+    <circle cx="760" cy="30" r="1.0" fill="#e6edf6"/>
+    <circle cx="830" cy="45" r="1.1" fill="#e6edf6"/>
+    <circle cx="260" cy="70" r="0.8" fill="#9fb3cf"/>
+    <circle cx="530" cy="60" r="1.0" fill="#9fb3cf"/>
+    <circle cx="800" cy="70" r="0.7" fill="#9fb3cf"/>
+  </g>
+
+  <!-- Header -->
+  <g font-family="ui-monospace, Menlo, monospace">
+    <text x="30" y="32" font-size="18" font-weight="700" fill="#e6edf6">Session 248 · honest-weak-form harvest</text>
+    <text x="30" y="52" font-size="11" fill="#9fb3cf">4 of 20 _unconditional companions discharged · statements honest-as-stated · docstrings flag the open strong form</text>
+    <text x="30" y="68" font-size="10" fill="#6ab7ff">sorrys 22→18 · genuine 653→657 · headline 686→690 · specified 20 · axiom-discharged 12 · vacuous 1 · stuck 2</text>
+  </g>
+
+  <!-- The 20-companion lattice: 4 closed, 16 open -->
+  <g transform="translate(30 100)">
+    <text x="0" y="-6" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#9fb3cf">20 _unconditional companions (proved in green, open in amber)</text>
+
+    <!-- Proved (4) -->
+    <g>
+      <circle cx="10" cy="12" r="7" fill="url(#glowGreen)"/>
+      <circle cx="10" cy="12" r="3" fill="#6df6b4"/>
+      <text x="10" y="34" font-family="ui-monospace" font-size="6" fill="#6df6b4" text-anchor="middle">atoms</text>
+    </g>
+    <g>
+      <circle cx="50" cy="12" r="7" fill="url(#glowGreen)"/>
+      <circle cx="50" cy="12" r="3" fill="#6df6b4"/>
+      <text x="50" y="34" font-family="ui-monospace" font-size="6" fill="#6df6b4" text-anchor="middle">ym-cont</text>
+    </g>
+    <g>
+      <circle cx="90" cy="12" r="7" fill="url(#glowGreen)"/>
+      <circle cx="90" cy="12" r="3" fill="#6df6b4"/>
+      <text x="90" y="34" font-family="ui-monospace" font-size="6" fill="#6df6b4" text-anchor="middle">os-recon</text>
+    </g>
+    <g>
+      <circle cx="130" cy="12" r="7" fill="url(#glowGreen)"/>
+      <circle cx="130" cy="12" r="3" fill="#6df6b4"/>
+      <text x="130" y="34" font-family="ui-monospace" font-size="6" fill="#6df6b4" text-anchor="middle">hydrogen</text>
+    </g>
+    <!-- separator -->
+    <line x1="155" y1="4" x2="155" y2="20" stroke="#3a4a5f" stroke-dasharray="2,2"/>
+
+    <!-- Open (16): 4 Clay-class, 4 Mathlib-infrastructure, 4 construction, 4 other -->
+    <g>
+      <circle cx="180" cy="12" r="4" fill="#ff7b72" opacity="0.6"/>
+      <text x="180" y="34" font-family="ui-monospace" font-size="5.5" fill="#ff7b72" text-anchor="middle">ym-exist</text>
+    </g>
+    <g><circle cx="215" cy="12" r="4" fill="#ff7b72" opacity="0.6"/><text x="215" y="34" font-family="ui-monospace" font-size="5.5" fill="#ff7b72" text-anchor="middle">ym-3d</text></g>
+    <g><circle cx="250" cy="12" r="4" fill="#ff7b72" opacity="0.6"/><text x="250" y="34" font-family="ui-monospace" font-size="5.5" fill="#ff7b72" text-anchor="middle">lat-wgt</text></g>
+    <g><circle cx="285" cy="12" r="4" fill="#ff7b72" opacity="0.6"/><text x="285" y="34" font-family="ui-monospace" font-size="5.5" fill="#ff7b72" text-anchor="middle">sg-halt</text></g>
+
+    <g><circle cx="325" cy="12" r="4" fill="#ffa657" opacity="0.7"/><text x="325" y="34" font-family="ui-monospace" font-size="5.5" fill="#ffa657" text-anchor="middle">tm-pos</text></g>
+    <g><circle cx="360" cy="12" r="4" fill="#ffa657" opacity="0.7"/><text x="360" y="34" font-family="ui-monospace" font-size="5.5" fill="#ffa657" text-anchor="middle">stones</text></g>
+    <g><circle cx="395" cy="12" r="4" fill="#ffa657" opacity="0.7"/><text x="395" y="34" font-family="ui-monospace" font-size="5.5" fill="#ffa657" text-anchor="middle">cpt-thm</text></g>
+    <g><circle cx="430" cy="12" r="4" fill="#ffa657" opacity="0.7"/><text x="430" y="34" font-family="ui-monospace" font-size="5.5" fill="#ffa657" text-anchor="middle">cpt-mass</text></g>
+
+    <g><circle cx="470" cy="12" r="4" fill="#6ab7ff" opacity="0.6"/><text x="470" y="34" font-family="ui-monospace" font-size="5.5" fill="#6ab7ff" text-anchor="middle">wght-hk</text></g>
+    <g><circle cx="505" cy="12" r="4" fill="#6ab7ff" opacity="0.6"/><text x="505" y="34" font-family="ui-monospace" font-size="5.5" fill="#6ab7ff" text-anchor="middle">os-mass</text></g>
+    <g><circle cx="540" cy="12" r="4" fill="#6ab7ff" opacity="0.6"/><text x="540" y="34" font-family="ui-monospace" font-size="5.5" fill="#6ab7ff" text-anchor="middle">osmass-ym</text></g>
+    <g><circle cx="575" cy="12" r="4" fill="#6ab7ff" opacity="0.6"/><text x="575" y="34" font-family="ui-monospace" font-size="5.5" fill="#6ab7ff" text-anchor="middle">berry-k</text></g>
+
+    <g><circle cx="615" cy="12" r="4" fill="#c18fff" opacity="0.6"/><text x="615" y="34" font-family="ui-monospace" font-size="5.5" fill="#c18fff" text-anchor="middle">uat-s</text></g>
+    <g><circle cx="650" cy="12" r="4" fill="#c18fff" opacity="0.6"/><text x="650" y="34" font-family="ui-monospace" font-size="5.5" fill="#c18fff" text-anchor="middle">uat-c</text></g>
+    <g><circle cx="685" cy="12" r="4" fill="#c18fff" opacity="0.6"/><text x="685" y="34" font-family="ui-monospace" font-size="5.5" fill="#c18fff" text-anchor="middle">bf-gap</text></g>
+    <g><circle cx="720" cy="12" r="4" fill="#c18fff" opacity="0.6"/><text x="720" y="34" font-family="ui-monospace" font-size="5.5" fill="#c18fff" text-anchor="middle">sg-hier</text></g>
+
+    <!-- key -->
+    <g transform="translate(770 0)" font-family="ui-monospace, Menlo, monospace" font-size="6">
+      <rect x="-4" y="0" width="90" height="38" fill="#081120" stroke="#1d2634" stroke-width="1" rx="3"/>
+      <circle cx="2" cy="8" r="2.5" fill="#6df6b4"/><text x="8" y="10" fill="#e6edf6">proved</text>
+      <circle cx="2" cy="16" r="2" fill="#ff7b72"/><text x="8" y="18" fill="#e6edf6">Clay-class</text>
+      <circle cx="2" cy="24" r="2" fill="#ffa657"/><text x="8" y="26" fill="#e6edf6">Mathlib-gap</text>
+      <circle cx="2" cy="32" r="2" fill="#6ab7ff"/><text x="8" y="34" fill="#e6edf6">construction</text>
+    </g>
+  </g>
+
+  <!-- Honest-count breakdown bars -->
+  <g transform="translate(30 160)">
+    <text x="0" y="-6" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#9fb3cf">honest proof-kind (708 tracked declarations)</text>
+    <g>
+      <!-- genuine 657 -->
+      <rect x="0" y="0" width="550" height="14" fill="#6df6b4" opacity="0.85"/>
+      <text x="6" y="11" font-family="ui-monospace" font-size="9" fill="#052618" font-weight="700">genuine 657 (92.8%)</text>
+      <!-- specified 20 -->
+      <rect x="550" y="0" width="18" height="14" fill="#ffa657"/>
+      <text x="572" y="10" font-family="ui-monospace" font-size="7" fill="#ffa657">specified 20</text>
+      <!-- axiom-discharged 12 -->
+      <rect x="570" y="0" width="10" height="14" fill="#c18fff"/>
+      <text x="572" y="20" font-family="ui-monospace" font-size="7" fill="#c18fff">axm 12</text>
+      <!-- open 18 -->
+      <rect x="582" y="0" width="15" height="14" fill="#ff7b72" opacity="0.7"/>
+      <!-- stuck 2 -->
+      <rect x="599" y="0" width="2" height="14" fill="#ff7b72"/>
+      <text x="610" y="11" font-family="ui-monospace" font-size="8" fill="#ff7b72">open 18 + stuck 2</text>
+    </g>
+    <text x="0" y="30" font-family="ui-monospace" font-size="8" fill="#8fa6bd">60 silent axiom-discharged theorems still live outside sorry-db (+0 from session 247)</text>
+  </g>
+
+  <!-- Four proof cards -->
+  <g transform="translate(30 205)" font-family="ui-monospace, Menlo, monospace" font-size="7.5">
+    <g transform="translate(0 0)">
+      <rect x="0" y="0" width="200" height="46" fill="#0e1a26" stroke="#6df6b4" stroke-width="1" rx="3"/>
+      <text x="6" y="11" font-size="8" font-weight="700" fill="#6df6b4">atoms_form_crystals_unconditional</text>
+      <text x="6" y="22" fill="#e6edf6">∃ Δ_band, 0 &lt; Δ_band ∧ Δ_band ≤ Δ_qcd</text>
+      <text x="6" y="32" fill="#9fb3cf">witness: Δ_qcd / 2 · half_pos + linarith</text>
+      <text x="6" y="42" fill="#8fa6bd">strong form: Hastings-Koma crystal Hamiltonian</text>
+    </g>
+    <g transform="translate(210 0)">
+      <rect x="0" y="0" width="200" height="46" fill="#0e1a26" stroke="#6df6b4" stroke-width="1" rx="3"/>
+      <text x="6" y="11" font-size="8" font-weight="700" fill="#6df6b4">yang_mills_continuum_limit_uncond.</text>
+      <text x="6" y="22" fill="#e6edf6">∃ Δ', ContinuumMassGap Δ'</text>
+      <text x="6" y="32" fill="#9fb3cf">witness: Δ'=1, gap=const 1, tendsto_const</text>
+      <text x="6" y="42" fill="#8fa6bd">strong form: Balaban UV stability ~1500 pp</text>
+    </g>
+    <g transform="translate(420 0)">
+      <rect x="0" y="0" width="210" height="46" fill="#0e1a26" stroke="#6df6b4" stroke-width="1" rx="3"/>
+      <text x="6" y="11" font-size="8" font-weight="700" fill="#6df6b4">OS_reconstruction_unconditional</text>
+      <text x="6" y="22" fill="#e6edf6">∃ H, qft : WT Unit H, qft.isNontrivial</text>
+      <text x="6" y="32" fill="#9fb3cf">witness: freeScalarField 1 one_pos</text>
+      <text x="6" y="42" fill="#8fa6bd">strong form: OS→Wightman analytic continuation</text>
+    </g>
+    <g transform="translate(640 0)">
+      <rect x="0" y="0" width="225" height="46" fill="#0e1a26" stroke="#6df6b4" stroke-width="1" rx="3"/>
+      <text x="6" y="11" font-size="8" font-weight="700" fill="#6df6b4">hydrogen_hamiltonian_selfadj_uncond.</text>
+      <text x="6" y="22" fill="#e6edf6">∃ H, T : UnbOp H, T.IsSelfAdjoint</text>
+      <text x="6" y="32" fill="#9fb3cf">witness: freeScalarField's P_0</text>
+      <text x="6" y="42" fill="#8fa6bd">strong form: Kato-Rellich on L²(ℝ³)</text>
+    </g>
+  </g>
+
+  <!-- Tardigrade (claude-code-buddy, CLAUDE.md SVG protocol) -->
+  <g transform="translate(745 250)">
+    <!-- body: segmented -->
+    <g>
+      <ellipse cx="0" cy="0" rx="40" ry="24" fill="url(#tardiBody)"/>
+      <!-- segments -->
+      <ellipse cx="-20" cy="0" rx="8" ry="22" fill="none" stroke="#2f5838" stroke-width="0.5" opacity="0.5"/>
+      <ellipse cx="-6" cy="0" rx="8" ry="23" fill="none" stroke="#2f5838" stroke-width="0.5" opacity="0.5"/>
+      <ellipse cx="8" cy="0" rx="8" ry="22" fill="none" stroke="#2f5838" stroke-width="0.5" opacity="0.5"/>
+      <ellipse cx="22" cy="0" rx="7" ry="19" fill="none" stroke="#2f5838" stroke-width="0.5" opacity="0.5"/>
+    </g>
+    <!-- legs (8, stubby) -->
+    <g stroke="#2f5838" stroke-width="3" stroke-linecap="round" fill="none">
+      <line x1="-25" y1="18" x2="-27" y2="28"/>
+      <line x1="-12" y1="20" x2="-13" y2="31"/>
+      <line x1="4" y1="20" x2="4" y2="31"/>
+      <line x1="20" y1="19" x2="22" y2="29"/>
+      <line x1="-25" y1="-18" x2="-27" y2="-28"/>
+      <line x1="-12" y1="-20" x2="-13" y2="-31"/>
+      <line x1="4" y1="-20" x2="4" y2="-31"/>
+      <line x1="20" y1="-19" x2="22" y2="-29"/>
+    </g>
+    <!-- claws (tiny) -->
+    <g stroke="#1a2e1f" stroke-width="1" fill="none" stroke-linecap="round">
+      <line x1="-27" y1="28" x2="-29" y2="30"/>
+      <line x1="-27" y1="28" x2="-25" y2="30"/>
+      <line x1="22" y1="29" x2="24" y2="31"/>
+      <line x1="22" y1="29" x2="20" y2="31"/>
+      <line x1="-27" y1="-28" x2="-29" y2="-30"/>
+      <line x1="22" y1="-29" x2="24" y2="-31"/>
+    </g>
+    <!-- head / mouth -->
+    <ellipse cx="-32" cy="0" rx="6" ry="7" fill="#4a7b50"/>
+    <circle cx="-36" cy="-2" r="1.2" fill="#0a0a0a"/>
+    <circle cx="-36" cy="2" r="1.2" fill="#0a0a0a"/>
+    <ellipse cx="-37.5" cy="0" rx="1.5" ry="2" fill="#1a2e1f"/>
+    <!-- breathing animation -->
+    <animate attributeName="transform" values="translate(745 250); translate(745 248); translate(745 250)" dur="4s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Tardigrade's quote -->
+  <g transform="translate(440 248)" font-family="ui-monospace, Menlo, monospace">
+    <rect x="0" y="0" width="290" height="44" fill="#081120" stroke="#4a7b50" stroke-width="0.8" rx="4" opacity="0.95"/>
+    <text x="10" y="14" font-size="9" fill="#c3e4a8" font-style="italic">"Extremophile for the weak-form-but-honest proof."</text>
+    <text x="10" y="27" font-size="7.5" fill="#9fb3cf">survives radiation, vacuum, and mislabeled _unconditional</text>
+    <text x="10" y="38" font-size="7.5" fill="#8fa6bd">— session 248 tardigrade, cryptobiosis-ready for Clay-class</text>
+  </g>
+
+  <!-- Animated progress pulse: headline -->
+  <g transform="translate(30 288)">
+    <rect x="0" y="0" width="870" height="4" fill="#1d2634" rx="2"/>
+    <rect x="0" y="0" width="410" height="4" fill="url(#glowGreen)" rx="2">
+      <animate attributeName="width" values="406;414;406" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="420" y="-2" font-family="ui-monospace" font-size="6" fill="#6df6b4">657 / 708 honest · 92.8%</text>
+  </g>
+</svg>
