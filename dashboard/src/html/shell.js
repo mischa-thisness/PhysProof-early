@@ -8992,7 +8992,7 @@ function renderLiveView() {
   html += '<div class="right-col">';
   html += '<div class="feed">'
     + '<div class="feed-header">'
-    + '<div class="feed-title feed-title-link" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openBriefingModal(this);}">Live proof activity</div>'
+    + '<div class="feed-title feed-title-link" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}">Live proof activity</div>'
     + (function() {
         var v = appData && appData.sessionVitals;
         if (!v || !v.received_at) return '';
