@@ -923,9 +923,16 @@ function showStatTip(which) {
     var pkData = intelData && intelData.proof_kind;
     var pkBody = document.getElementById('proof-kind-modal-body');
     if (!pkData) {
-      pkBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Proof-kind breakdown unavailable</h2>'
-        + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/classify-proof-kind.py</code> and push-dashboard.sh to populate.</div></div>';
+      pkBody.innerHTML = '<div style="padding:24px;text-align:center"><div style="font-size:11px;color:var(--text3)">Loading proof-kind breakdown…</div></div>';
       openModal('proof-kind-modal');
+      loadIntelData().then(function(data) {
+        if (data && data.proof_kind) {
+          showStatTip('proof-kind');
+        } else {
+          pkBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Proof-kind breakdown unavailable</h2>'
+            + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/classify-proof-kind.py</code> and push-dashboard.sh to populate.</div></div>';
+        }
+      });
       return;
     }
     var pkCounts = pkData.counts || {};
@@ -986,9 +993,16 @@ function showStatTip(which) {
     var efData = intelData && intelData.effort;
     var efBody = document.getElementById('effort-modal-body');
     if (!efData) {
-      efBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Effort audit unavailable</h2>'
-        + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/effort-check.py --write-json .effort-summary.json</code> and push-dashboard.sh to populate.</div></div>';
+      efBody.innerHTML = '<div style="padding:24px;text-align:center"><div style="font-size:11px;color:var(--text3)">Loading effort audit…</div></div>';
       openModal('effort-modal');
+      loadIntelData().then(function(data) {
+        if (data && data.effort) {
+          showStatTip('effort');
+        } else {
+          efBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Effort audit unavailable</h2>'
+            + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/effort-check.py --write-json .effort-summary.json</code> and push-dashboard.sh to populate.</div></div>';
+        }
+      });
       return;
     }
     var efCounts = efData.counts || {};
@@ -1142,6 +1156,28 @@ var refData = null;
 var narrativeData = null;
 var paradigmData = null;
 var intelData = null;
+var _intelDataPromise = null;
+function loadIntelData() {
+  if (intelData) return Promise.resolve(intelData);
+  if (_intelDataPromise) return _intelDataPromise;
+  _intelDataPromise = fetch('/api/intelligence').then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(data) {
+    if (data && Object.keys(data).length > 0) {
+      intelData = data;
+      if (currentView === 'graph') {
+        try { renderGraph(); renderDetail(); } catch (_) {}
+      }
+      return data;
+    }
+    return null;
+  }).catch(function() {
+    _intelDataPromise = null;
+    return null;
+  });
+  return _intelDataPromise;
+}
 var currentView = 'graph';
 var isSessionLive = false;
 var lastSeenSessionStart = null;
@@ -2969,17 +3005,8 @@ function renderGraphView() {
   }
 
   // Lazy-fetch intelligence data for decision-support overlays in inspect panel
-  if (!intelData) {
-    fetch('/api/intelligence').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data) {
-      if (data && Object.keys(data).length > 0) {
-        intelData = data;
-        if (currentView === 'graph') {
-          renderGraph();
-          renderDetail();
-        }
-      }
-    }).catch(function() { /* intelligence data optional */ });
-  }
+  // (also used by the proof-kind and effort stat-bar modals, which can open from any view)
+  loadIntelData();
 
   // Load mascot SVG inline (preserves animations, no white background)
   var mascotEl = document.getElementById('sidebar-mascot');
@@ -11914,6 +11941,8 @@ if (currentView === 'learn') {
 fetchData();
 loadClaudeMd();
 loadClaudeNatureMeta();
+// Eager-load intelligence data so stat-bar modals (proof-kind, effort) work from any view
+loadIntelData();
 
 // Update self-referential footer after first data load
 var _footerTimer = setInterval(function() {
