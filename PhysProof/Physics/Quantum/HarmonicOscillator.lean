@@ -2057,22 +2057,332 @@ private theorem hermiteFunction_inner_deriv_integrableOn_Ioi (n : ℕ) (x : ℝ)
     and the proved L² norms give
     `‖φ_n(x)‖² ≤ 2·∫ ‖φ_n‖·‖deriv φ_n‖ ≤ 2·‖φ_n‖_{L²}·‖deriv φ_n‖_{L²}
              = 2·1·√((2n+1)/2) = 2·√((2n+1)/2)`.
-    This axiom packages the chain as a single direct inequality.
 
-    **Session 197 audit — STATUS: AXIOMATIZED.** The mathematical
-    content is elementary (triangle inequality for integrals + Hölder
-    at `p=q=2` via `integral_mul_le_Lp_mul_Lq_of_nonneg` + substitute
-    the complex-valued L² integrals from `hermiteFunction_orthonormal`
-    and `hermiteFunction_deriv_L2_sq` into real-valued L² norms), but
-    the formalization is ~60 lines of cast and norm juggling between
-    the complex-valued integrals proved in this file and the
-    real-valued `∫ ‖·‖²` form needed by Hölder. Axiomatized here to
-    preserve downstream proof structure; the real content lives in
-    the two proved L² identities. -/
-axiom hermiteFunction_integral_g'_lower_bound_axiom (n : ℕ) (x : ℝ) :
+    **Session 253 discharge.** Previously an axiom; now proved directly
+    via the chain: `neg_le_abs` → `norm_integral_le_integral_norm`
+    (triangle for integrals) → `abs_real_inner_le_norm` (pointwise
+    Cauchy-Schwarz) → `integral_mul_norm_le_Lp_mul_Lq` with
+    `Real.HolderConjugate.two_two` (L² Hölder) → bridge the complex-valued
+    L² integrals from `hermiteFunction_orthonormal` and
+    `hermiteFunction_deriv_L2_sq` to real form via `integral_ofReal`. -/
+theorem hermiteFunction_integral_g'_lower_bound_axiom (n : ℕ) (x : ℝ) :
     -(∫ t in Set.Ioi x,
         2 * @inner ℝ _ _ (hermiteFunction n t) (deriv (hermiteFunction n) t)) ≤
-      2 * Real.sqrt ((2 * ↑n + 1) / 2)
+      2 * Real.sqrt ((2 * ↑n + 1) / 2) := by
+  classical
+  set φ := hermiteFunction n with hφ_def
+  set φ' := deriv φ with hφ'_def
+  -- Regularity
+  have hφ_contDiff : ContDiff ℝ 2 φ := hermiteFunction_contDiff n (k := 2)
+  have hφ_cont : Continuous φ := hφ_contDiff.continuous
+  have hφ'_cont : Continuous φ' := hφ_contDiff.continuous_deriv (by norm_num)
+  -- Envelope
+  obtain ⟨C, hC_pos, hbf, hbdf⟩ := hermiteFunction_gaussian_envelope n
+  -- Pointwise product bound
+  have h_prod_bound : ∀ t : ℝ, ‖φ t‖ * ‖φ' t‖ ≤
+      C ^ 2 * (1 + |t|) ^ (2 * n + 1) * Real.exp (-(1/2) * t ^ 2) := by
+    intro t
+    have h_exp_combine :
+        Real.exp (-(1/4) * t ^ 2) * Real.exp (-(1/4) * t ^ 2) =
+        Real.exp (-(1/2) * t ^ 2) := by rw [← Real.exp_add]; ring_nf
+    have h_pow_combine :
+        (1 + |t|) ^ n * (1 + |t|) ^ (n + 1) = (1 + |t|) ^ (2 * n + 1) := by
+      rw [← pow_add]; congr 1; ring
+    have step : ‖φ t‖ * ‖φ' t‖ ≤
+        (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) *
+        (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2)) :=
+      mul_le_mul (hbf t) (hbdf t) (norm_nonneg _)
+        (by positivity)
+    calc ‖φ t‖ * ‖φ' t‖
+        ≤ (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) *
+          (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2)) := step
+      _ = C ^ 2 * (1 + |t|) ^ (2 * n + 1) *
+            Real.exp (-(1/2) * t ^ 2) := by
+          calc _ = (C * C) * ((1 + |t|) ^ n * (1 + |t|) ^ (n + 1)) *
+                  (Real.exp (-(1/4) * t ^ 2) *
+                    Real.exp (-(1/4) * t ^ 2)) := by ring
+            _ = C ^ 2 * (1 + |t|) ^ (2 * n + 1) *
+                Real.exp (-(1/2) * t ^ 2) := by
+                rw [h_pow_combine, h_exp_combine]; ring
+  -- Pointwise f² and f'² bounds
+  have h_f_sq_bound : ∀ t : ℝ, ‖φ t‖ ^ 2 ≤
+      C ^ 2 * (1 + |t|) ^ (2 * n) * Real.exp (-(1/2) * t ^ 2) := by
+    intro t
+    have hfb := hbf t
+    have h_f_upper_nn : (0 : ℝ) ≤ C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2) := by
+      positivity
+    have h_sq : ‖φ t‖ ^ 2 ≤
+        (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) ^ 2 := by
+      have : ‖φ t‖ * ‖φ t‖ ≤
+          (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) *
+          (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) :=
+        mul_le_mul hfb hfb (norm_nonneg _) h_f_upper_nn
+      simpa [sq] using this
+    have h_exp_sq :
+        (Real.exp (-(1/4) * t ^ 2)) ^ 2 =
+        Real.exp (-(1/2) * t ^ 2) := by
+      rw [sq, ← Real.exp_add]; ring_nf
+    calc ‖φ t‖ ^ 2
+        ≤ (C * (1 + |t|) ^ n * Real.exp (-(1/4) * t ^ 2)) ^ 2 := h_sq
+      _ = C ^ 2 * (1 + |t|) ^ (2 * n) * Real.exp (-(1/2) * t ^ 2) := by
+          rw [mul_pow, mul_pow, ← pow_mul, h_exp_sq]; ring
+  have h_df_sq_bound : ∀ t : ℝ, ‖φ' t‖ ^ 2 ≤
+      C ^ 2 * (1 + |t|) ^ (2 * (n + 1)) * Real.exp (-(1/2) * t ^ 2) := by
+    intro t
+    have hfb := hbdf t
+    have h_f_upper_nn : (0 : ℝ) ≤ C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2) := by
+      positivity
+    have h_sq : ‖φ' t‖ ^ 2 ≤
+        (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2)) ^ 2 := by
+      have : ‖φ' t‖ * ‖φ' t‖ ≤
+          (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2)) *
+          (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2)) :=
+        mul_le_mul hfb hfb (norm_nonneg _) h_f_upper_nn
+      simpa [sq] using this
+    have h_exp_sq :
+        (Real.exp (-(1/4) * t ^ 2)) ^ 2 =
+        Real.exp (-(1/2) * t ^ 2) := by
+      rw [sq, ← Real.exp_add]; ring_nf
+    calc ‖φ' t‖ ^ 2
+        ≤ (C * (1 + |t|) ^ (n + 1) * Real.exp (-(1/4) * t ^ 2)) ^ 2 := h_sq
+      _ = C ^ 2 * (1 + |t|) ^ (2 * (n + 1)) * Real.exp (-(1/2) * t ^ 2) := by
+          rw [mul_pow, mul_pow, ← pow_mul, h_exp_sq]; ring
+  -- Integrability of the three real-valued functions (product, f², f'²)
+  have hDom_prod : MeasureTheory.Integrable
+      (fun t : ℝ => C ^ 2 * ((1 + |t|) ^ (2 * n + 1) * Real.exp (-(1/2) * t ^ 2))) :=
+    (integrable_poly_gaussian (2 * n + 1) (by norm_num : (0:ℝ) < 1/2)).const_mul _
+  have hDom_f_sq : MeasureTheory.Integrable
+      (fun t : ℝ => C ^ 2 * ((1 + |t|) ^ (2 * n) * Real.exp (-(1/2) * t ^ 2))) :=
+    (integrable_poly_gaussian (2 * n) (by norm_num : (0:ℝ) < 1/2)).const_mul _
+  have hDom_df_sq : MeasureTheory.Integrable
+      (fun t : ℝ => C ^ 2 * ((1 + |t|) ^ (2 * (n + 1)) * Real.exp (-(1/2) * t ^ 2))) :=
+    (integrable_poly_gaussian (2 * (n + 1)) (by norm_num : (0:ℝ) < 1/2)).const_mul _
+  have h_prod_meas : MeasureTheory.AEStronglyMeasurable
+      (fun t => ‖φ t‖ * ‖φ' t‖) MeasureTheory.MeasureSpace.volume :=
+    (hφ_cont.norm.mul hφ'_cont.norm).aestronglyMeasurable
+  have h_f_sq_meas : MeasureTheory.AEStronglyMeasurable
+      (fun t : ℝ => ‖φ t‖ ^ 2) MeasureTheory.MeasureSpace.volume :=
+    (hφ_cont.norm.pow 2).aestronglyMeasurable
+  have h_df_sq_meas : MeasureTheory.AEStronglyMeasurable
+      (fun t : ℝ => ‖φ' t‖ ^ 2) MeasureTheory.MeasureSpace.volume :=
+    (hφ'_cont.norm.pow 2).aestronglyMeasurable
+  have h_prod_integrable : MeasureTheory.Integrable
+      (fun t => ‖φ t‖ * ‖φ' t‖) := by
+    refine hDom_prod.mono' h_prod_meas (Filter.Eventually.of_forall (fun t => ?_))
+    have h_nn : 0 ≤ ‖φ t‖ * ‖φ' t‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+    rw [Real.norm_of_nonneg h_nn]
+    have := h_prod_bound t
+    linarith
+  have h_f_sq_integrable : MeasureTheory.Integrable
+      (fun t : ℝ => ‖φ t‖ ^ 2) := by
+    refine hDom_f_sq.mono' h_f_sq_meas (Filter.Eventually.of_forall (fun t => ?_))
+    have h_nn : 0 ≤ ‖φ t‖ ^ 2 := sq_nonneg _
+    rw [Real.norm_of_nonneg h_nn]
+    have := h_f_sq_bound t
+    linarith
+  have h_df_sq_integrable : MeasureTheory.Integrable
+      (fun t : ℝ => ‖φ' t‖ ^ 2) := by
+    refine hDom_df_sq.mono' h_df_sq_meas (Filter.Eventually.of_forall (fun t => ?_))
+    have h_nn : 0 ≤ ‖φ' t‖ ^ 2 := sq_nonneg _
+    rw [Real.norm_of_nonneg h_nn]
+    have := h_df_sq_bound t
+    linarith
+  -- MemLp 2 via `memLp_two_iff_integrable_sq_norm`
+  have h_φ_memLp : MeasureTheory.MemLp φ 2 :=
+    (MeasureTheory.memLp_two_iff_integrable_sq_norm
+      hφ_cont.aestronglyMeasurable).mpr h_f_sq_integrable
+  have h_φ'_memLp : MeasureTheory.MemLp φ' 2 :=
+    (MeasureTheory.memLp_two_iff_integrable_sq_norm
+      hφ'_cont.aestronglyMeasurable).mpr h_df_sq_integrable
+  -- Real L² identities via integral_ofReal from the complex integrals
+  -- First, show the complex integrands coincide with the real ones via ofReal.
+  -- hermiteFunction_conj gives conj(φ t) = φ t; combined with pointwise
+  -- normSq arithmetic, this gives (↑‖φ t‖² : ℂ) = conj(φ t) * φ t.
+  have h_sq_bridge_f : ∀ t : ℝ,
+      (↑(‖φ t‖ ^ 2) : ℂ) = starRingEnd ℂ (φ t) * φ t := by
+    intro t
+    have hconj := hermiteFunction_conj n t
+    have him : (φ t).im = 0 := by
+      have h1 : (starRingEnd ℂ (φ t)).im = -((φ t).im) := by
+        simp
+      have h2 : (starRingEnd ℂ (φ t)).im = (φ t).im := by rw [hconj]
+      linarith
+    have hre : φ t = ((φ t).re : ℂ) := by
+      apply Complex.ext <;> simp [him]
+    have h_norm_re : ‖φ t‖ = |(φ t).re| := by
+      rw [Complex.norm_def, Complex.normSq_apply, him, mul_zero, add_zero,
+          ← sq, Real.sqrt_sq_eq_abs]
+    calc (↑(‖φ t‖ ^ 2) : ℂ)
+        = (↑(|(φ t).re| ^ 2) : ℂ) := by rw [h_norm_re]
+      _ = (↑((φ t).re ^ 2) : ℂ) := by rw [sq_abs]
+      _ = ((φ t).re : ℂ) * ((φ t).re : ℂ) := by push_cast; ring
+      _ = starRingEnd ℂ (φ t) * φ t := by rw [hconj, ← hre]
+  -- Derivative real-valuedness (needed for the deriv norm-sq bridge)
+  have h_φ'_conj : ∀ t : ℝ, starRingEnd ℂ (φ' t) = φ' t := by
+    intro t
+    have hφ_diff : DifferentiableAt ℝ φ t :=
+      (hφ_contDiff.differentiable (by norm_num)).differentiableAt
+    set L := (Complex.conjCLE : ℂ →L[ℝ] ℂ) with hL_def
+    have h_eq : L ∘ φ = φ := by
+      funext z
+      simp [hL_def, Complex.conjCLE_apply, hφ_def, hermiteFunction_conj n z]
+    -- HasDerivAt φ (deriv φ t) t
+    have h_base : HasDerivAt φ (deriv φ t) t := hφ_diff.hasDerivAt
+    -- HasDerivAt (L ∘ φ) (L (deriv φ t)) t
+    have h_chain : HasDerivAt (L ∘ φ) (L (deriv φ t)) t :=
+      L.hasFDerivAt.comp_hasDerivAt t h_base
+    rw [h_eq] at h_chain
+    -- h_chain : HasDerivAt φ (L (deriv φ t)) t
+    -- Uniqueness of derivatives
+    have huniq : L (deriv φ t) = deriv φ t := h_base.unique h_chain |>.symm
+    -- L = conj on ℂ viewed ℝ-linearly
+    have hL_conj : L (deriv φ t) = starRingEnd ℂ (deriv φ t) := by
+      simp [hL_def, Complex.conjCLE_apply]
+    rw [hL_conj] at huniq
+    -- huniq : starRingEnd ℂ (deriv φ t) = deriv φ t
+    -- Goal: starRingEnd ℂ (φ' t) = φ' t, where φ' = deriv φ.
+    exact huniq
+  have h_sq_bridge_df : ∀ t : ℝ,
+      (↑(‖φ' t‖ ^ 2) : ℂ) = starRingEnd ℂ (φ' t) * φ' t := by
+    intro t
+    have hconj := h_φ'_conj t
+    have him : (φ' t).im = 0 := by
+      have h1 : (starRingEnd ℂ (φ' t)).im = -((φ' t).im) := by
+        simp
+      have h2 : (starRingEnd ℂ (φ' t)).im = (φ' t).im := by rw [hconj]
+      linarith
+    have hre : φ' t = ((φ' t).re : ℂ) := by
+      apply Complex.ext <;> simp [him]
+    have h_norm_re : ‖φ' t‖ = |(φ' t).re| := by
+      rw [Complex.norm_def, Complex.normSq_apply, him, mul_zero, add_zero,
+          ← sq, Real.sqrt_sq_eq_abs]
+    calc (↑(‖φ' t‖ ^ 2) : ℂ)
+        = (↑(|(φ' t).re| ^ 2) : ℂ) := by rw [h_norm_re]
+      _ = (↑((φ' t).re ^ 2) : ℂ) := by rw [sq_abs]
+      _ = ((φ' t).re : ℂ) * ((φ' t).re : ℂ) := by push_cast; ring
+      _ = starRingEnd ℂ (φ' t) * φ' t := by rw [hconj, ← hre]
+  -- From the complex identities, derive the real L² integrals
+  have h_orth : ∫ t : ℝ, starRingEnd ℂ (φ t) * φ t = 1 := by
+    have := hermiteFunction_orthonormal n n
+    simpa using this
+  have h_deriv_L2 : ∫ t : ℝ, starRingEnd ℂ (φ' t) * φ' t = ↑((2 * ↑n + 1 : ℝ) / 2) :=
+    hermiteFunction_deriv_L2_sq n
+  -- Bridge: ∫ ‖φ‖² = 1
+  have h_real_L2_f : ∫ t : ℝ, ‖φ t‖ ^ 2 = 1 := by
+    have h_int_eq : ∫ t : ℝ, (↑(‖φ t‖ ^ 2) : ℂ) = 1 := by
+      rw [show (fun t : ℝ => (↑(‖φ t‖ ^ 2) : ℂ)) =
+        (fun t : ℝ => starRingEnd ℂ (φ t) * φ t) from
+        funext (fun t => h_sq_bridge_f t)]
+      exact h_orth
+    have : (↑(∫ t : ℝ, ‖φ t‖ ^ 2) : ℂ) = (1 : ℂ) := by
+      rw [← h_int_eq]
+      exact (integral_ofReal (f := fun t => ‖φ t‖ ^ 2)).symm
+    exact_mod_cast this
+  -- Bridge: ∫ ‖φ'‖² = (2n+1)/2
+  have h_real_L2_df : ∫ t : ℝ, ‖φ' t‖ ^ 2 = (2 * ↑n + 1) / 2 := by
+    have h_int_eq : ∫ t : ℝ, (↑(‖φ' t‖ ^ 2) : ℂ) = ↑((2 * ↑n + 1 : ℝ) / 2) := by
+      rw [show (fun t : ℝ => (↑(‖φ' t‖ ^ 2) : ℂ)) =
+        (fun t : ℝ => starRingEnd ℂ (φ' t) * φ' t) from
+        funext (fun t => h_sq_bridge_df t)]
+      exact h_deriv_L2
+    have : (↑(∫ t : ℝ, ‖φ' t‖ ^ 2) : ℂ) = ↑((2 * ↑n + 1 : ℝ) / 2) := by
+      rw [← h_int_eq]
+      exact (integral_ofReal (f := fun t => ‖φ' t‖ ^ 2)).symm
+    exact_mod_cast this
+  -- Hölder at p=q=2
+  have hpq : Real.HolderConjugate 2 2 := Real.HolderConjugate.two_two
+  have h_ofReal_two : (ENNReal.ofReal 2 : ENNReal) = 2 := by
+    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num,
+        ENNReal.ofReal_natCast]
+    rfl
+  have h_memLp_ofReal_f : MeasureTheory.MemLp φ (ENNReal.ofReal 2) := by
+    rw [h_ofReal_two]; exact h_φ_memLp
+  have h_memLp_ofReal_df : MeasureTheory.MemLp φ' (ENNReal.ofReal 2) := by
+    rw [h_ofReal_two]; exact h_φ'_memLp
+  have h_holder_raw :
+      ∫ t : ℝ, ‖φ t‖ * ‖φ' t‖ ≤
+      (∫ t : ℝ, ‖φ t‖ ^ (2 : ℝ)) ^ ((1 : ℝ) / 2) *
+      (∫ t : ℝ, ‖φ' t‖ ^ (2 : ℝ)) ^ ((1 : ℝ) / 2) :=
+    MeasureTheory.integral_mul_norm_le_Lp_mul_Lq
+      (μ := MeasureTheory.MeasureSpace.volume) hpq h_memLp_ofReal_f h_memLp_ofReal_df
+  -- Rewrite integrands: ‖·‖ ^ (2:ℝ) = ‖·‖ ^ (2:ℕ)
+  have h_rpow_sq : ∀ (r : ℝ) (h : 0 ≤ r), r ^ (2 : ℝ) = r ^ 2 := by
+    intro r hr
+    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, Real.rpow_natCast]
+  have h_int_f_rpow : (∫ t : ℝ, ‖φ t‖ ^ (2 : ℝ)) = ∫ t : ℝ, ‖φ t‖ ^ 2 := by
+    apply MeasureTheory.integral_congr_ae
+    exact Filter.Eventually.of_forall (fun t => h_rpow_sq _ (norm_nonneg _))
+  have h_int_df_rpow : (∫ t : ℝ, ‖φ' t‖ ^ (2 : ℝ)) = ∫ t : ℝ, ‖φ' t‖ ^ 2 := by
+    apply MeasureTheory.integral_congr_ae
+    exact Filter.Eventually.of_forall (fun t => h_rpow_sq _ (norm_nonneg _))
+  rw [h_int_f_rpow, h_int_df_rpow, h_real_L2_f, h_real_L2_df] at h_holder_raw
+  -- Simplify the RHS using Real.sqrt_eq_rpow
+  have h_one_rpow : (1 : ℝ) ^ ((1 : ℝ) / 2) = 1 := Real.one_rpow _
+  have h_sqrt_rpow : ((2 * (↑n : ℝ) + 1) / 2) ^ ((1 : ℝ) / 2) =
+      Real.sqrt ((2 * ↑n + 1) / 2) := by
+    rw [← Real.sqrt_eq_rpow]
+  rw [h_one_rpow, h_sqrt_rpow, one_mul] at h_holder_raw
+  -- Now h_holder_raw : ∫ ‖φ‖·‖φ'‖ ≤ Real.sqrt ((2n+1)/2)
+  -- Chain: -∫ inner ≤ |∫ inner| ≤ ∫ |inner| (triangle for integrals)
+  --        ≤ ∫ 2·‖φ‖·‖φ'‖ (CS pointwise)
+  --        ≤ ∫_global 2·‖φ‖·‖φ'‖ (Ioi ⊆ ℝ, non-negativity)
+  --        = 2·∫ ‖φ‖·‖φ'‖ ≤ 2·√((2n+1)/2)
+  have h_neg_le_abs : -(∫ t in Set.Ioi x,
+      2 * @inner ℝ _ _ (φ t) (φ' t)) ≤
+      |∫ t in Set.Ioi x, 2 * @inner ℝ _ _ (φ t) (φ' t)| :=
+    neg_le_abs _
+  have h_int_abs_le : |∫ t in Set.Ioi x,
+      2 * @inner ℝ _ _ (φ t) (φ' t)| ≤
+      ∫ t in Set.Ioi x, |2 * @inner ℝ _ _ (φ t) (φ' t)| := by
+    have h := MeasureTheory.norm_integral_le_integral_norm
+      (μ := MeasureTheory.MeasureSpace.volume.restrict (Set.Ioi x))
+      (f := fun t => 2 * @inner ℝ _ _ (φ t) (φ' t))
+    simpa [Real.norm_eq_abs] using h
+  have h_cs_pw : ∀ t, |2 * @inner ℝ _ _ (φ t) (φ' t)| ≤ 2 * (‖φ t‖ * ‖φ' t‖) := by
+    intro t
+    have h_cs : |@inner ℝ _ _ (φ t) (φ' t)| ≤ ‖φ t‖ * ‖φ' t‖ :=
+      abs_real_inner_le_norm _ _
+    rw [abs_mul, show |(2:ℝ)| = 2 from abs_of_pos two_pos]
+    exact mul_le_mul_of_nonneg_left h_cs two_pos.le
+  have h_int_prod_integrableOn : MeasureTheory.IntegrableOn
+      (fun t => ‖φ t‖ * ‖φ' t‖) (Set.Ioi x) :=
+    h_prod_integrable.integrableOn
+  have h_int_pw_bound :
+      ∫ t in Set.Ioi x, |2 * @inner ℝ _ _ (φ t) (φ' t)| ≤
+      ∫ t in Set.Ioi x, 2 * (‖φ t‖ * ‖φ' t‖) := by
+    apply MeasureTheory.integral_mono_of_nonneg
+    · exact Filter.Eventually.of_forall (fun _ => abs_nonneg _)
+    · exact h_int_prod_integrableOn.const_mul 2
+    · exact Filter.Eventually.of_forall h_cs_pw
+  have h_int_restr_le_global :
+      ∫ t in Set.Ioi x, 2 * (‖φ t‖ * ‖φ' t‖) ≤
+      ∫ t : ℝ, 2 * (‖φ t‖ * ‖φ' t‖) := by
+    have h_nn : ∀ t, 0 ≤ 2 * (‖φ t‖ * ‖φ' t‖) := fun _ => by positivity
+    have h_int : MeasureTheory.Integrable
+        (fun t => 2 * (‖φ t‖ * ‖φ' t‖)) := h_prod_integrable.const_mul 2
+    rw [show (∫ t in Set.Ioi x, 2 * (‖φ t‖ * ‖φ' t‖)) =
+      ∫ t, (Set.Ioi x).indicator (fun t => 2 * (‖φ t‖ * ‖φ' t‖)) t from
+      (MeasureTheory.integral_indicator measurableSet_Ioi).symm]
+    apply MeasureTheory.integral_mono_of_nonneg
+    · exact Filter.Eventually.of_forall (fun t =>
+        Set.indicator_nonneg (fun _ _ => h_nn _) t)
+    · exact h_int
+    · refine Filter.Eventually.of_forall (fun t => ?_)
+      by_cases ht : t ∈ Set.Ioi x
+      · simp [Set.indicator_of_mem ht]
+      · simp [Set.indicator_of_notMem ht, h_nn t]
+  have h_global_pull :
+      ∫ t : ℝ, 2 * (‖φ t‖ * ‖φ' t‖) = 2 * ∫ t : ℝ, ‖φ t‖ * ‖φ' t‖ := by
+    rw [MeasureTheory.integral_const_mul]
+  rw [h_global_pull] at h_int_restr_le_global
+  -- Final assembly
+  calc -(∫ t in Set.Ioi x, 2 * @inner ℝ _ _ (φ t) (φ' t))
+      ≤ |∫ t in Set.Ioi x, 2 * @inner ℝ _ _ (φ t) (φ' t)| := h_neg_le_abs
+    _ ≤ ∫ t in Set.Ioi x, |2 * @inner ℝ _ _ (φ t) (φ' t)| := h_int_abs_le
+    _ ≤ ∫ t in Set.Ioi x, 2 * (‖φ t‖ * ‖φ' t‖) := h_int_pw_bound
+    _ ≤ 2 * ∫ t : ℝ, ‖φ t‖ * ‖φ' t‖ := h_int_restr_le_global
+    _ ≤ 2 * Real.sqrt ((2 * ↑n + 1) / 2) :=
+        mul_le_mul_of_nonneg_left h_holder_raw two_pos.le
 
 /-- **Agmon squared-bound for Hermite functions (per-n form):**
     `‖φ_n(x)‖² ≤ 2·√((2n+1)/2)` at every `x`, for every `n`.

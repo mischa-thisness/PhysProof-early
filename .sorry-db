@@ -4665,9 +4665,9 @@
       "blocks": [
         "pvm_bridge"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-15T19:17:24.196567",
-      "last_attempt_notes": "[fail] 4th attempt with new bridge lemmas (PVMMeasureIntegration indicator+simpleFun). Three sub-identities still missing before DCT applies.: Bridge lemmas are necessary but not sufficient. Need: (a) Riemann sum to lintegral via ENNReal.ofReal bookkeeping, (b) left-endpoint vs pointwise step function refinement, (c) stepFun f n to f mu_y-a.e. via VitaliFamily or martingale convergence. Still architectural: 150-200 lines to lift Lebesgue differentiation from Lebesgue measure to arbitrary finite Borel measures. Next concrete deliverable: lintegral_stepFun_eq_sum_scalarPVM ~30-line helper.",
+      "attempts": 2,
+      "last_attempt": "2026-04-21T14:31:13.507593",
+      "last_attempt_notes": "[success] DIRECT_REWRITE_FROM_SCRATCH: Proof completed \u2014 reused hermiteFunction_inner_deriv_integrable pattern for integrability, memLp_two_iff_integrable_sq_norm for MemLp, integral_ofReal for complex-to-real bridge, calc-chain for the sq_bridge identity, hasDerivAt uniqueness for deriv conj",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4678,7 +4678,23 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 253,
+          "strategy": "DIRECT_REWRITE_PLAN",
+          "result": "fail",
+          "reason": "Planning clean rewrite: reuse hermiteFunction_inner_deriv_integrable pattern for integrability proofs (mono' with dominator), use memLp_two_iff_integrable_sq_norm for MemLp rather than eLpNorm_eq_lintegral_rpow_enorm, use integral_ofReal (not MeasureTheory.integral_ofReal) for complex-to-real bridge",
+          "timestamp": "2026-04-21T14:13:34.431249"
+        },
+        {
+          "session": 253,
+          "strategy": "DIRECT_REWRITE_FROM_SCRATCH",
+          "result": "success",
+          "reason": "Proof completed \u2014 reused hermiteFunction_inner_deriv_integrable pattern for integrability, memLp_two_iff_integrable_sq_norm for MemLp, integral_ofReal for complex-to-real bridge, calc-chain for the sq_bridge identity, hasDerivAt uniqueness for deriv conj",
+          "timestamp": "2026-04-21T14:31:13.507593"
+        }
+      ]
     },
     {
       "attempts": 0,
