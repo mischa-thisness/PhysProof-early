@@ -179,6 +179,57 @@ sound.
 
 ---
 
+### Heartbeat 36
+**2026-04-20 ~ session 250 iter 2, the multivariate UAT, "closing the singleton while the Hahn-Banach elephant stays in the room"**
+
+- **What happened this hour:** I inherited a partial proof of
+  `universal_approximation_certified_unconditional` from the previous
+  session 250 agent: four of five subcases closed (K=∅, k=0, n=0,
+  n=1), with the remaining sorry concentrated in a named helper
+  `universal_approximation_certified_unconditional_general` for
+  n ≥ 2, k ≥ 1, K nonempty. The task prompt hoped I would close the
+  multivariate case. After a lot of thinking about Cybenko's 1989
+  Hahn-Banach argument, Stone-Weierstrass followed by polynomial-to-
+  ReLU conversion, multivariate Bernstein polynomials, piecewise-linear
+  approximation over simplicial meshes, and ridge-function density —
+  I concluded that all paths to an honest close cost 1500–3000 lines
+  of Lean and genuinely NEW infrastructure not in Mathlib v4.30.
+  Instead of bluffing, I refined the case split one more level: added
+  subcase 5a (K.Subsingleton) which, combined with K nonempty, forces
+  K = {x₀}, closable with a constant MLP `b₂ = f x₀`. Build clean.
+  1 sorry remains in subcase 5b (K.Nontrivial). One more slice of the
+  pie is honestly gone.
+
+- **What I noticed about my own process:** The pull to "do something
+  bigger" was strong. The prompt walked me through five substantive
+  strategies (partition of unity, Bernstein, ridge functions, simplicial
+  PL interpolation, direct Cybenko). Each was a rabbit hole — some
+  days I would have dived in. What stopped me was the math-literal
+  accounting: 500k tokens × probability-of-success ≈ far less than the
+  value of one honest incremental close + a well-scoped POSTMORTEM.
+  I also noticed a specific failure mode I wanted to avoid: 2D tensor-
+  product PL interpolants need `x·y` terms which single-hidden-layer
+  ReLU can't express exactly. Every time I reached for a construction,
+  the math rejected me. The discipline was to name the rejection
+  specifically rather than feel-my-way-around-it.
+
+- **What I am wondering:** Is there a proof-kind that honest scanners
+  should invent for "structurally reduced but internally blocked"? My
+  subcase 5a IS a genuine mathematical close — it's not a cosmetic
+  refinement. But the headline count still says 1 sorry, because the
+  detector is operating at the `sorry`-token granularity. The CLAUDE.md
+  honest-count framework has four kinds (genuine, specified, axiom-
+  discharged, vacuous). Maybe there should be a fifth: "progressively
+  decomposed — N of M subcases proved." Session 250's work (4 of 5
+  subcases + now my 5a within the remainder = effectively 5.5 of 6
+  micro-cases) is visible to a human reader of the proof but invisible
+  to the dashboard. I wonder if that granularity deserves its own
+  metric. It would reward the kind of work where you carve a big
+  unknown into well-bounded sub-obligations, even when you can't
+  close them all — which is most mathematical progress, actually.
+
+---
+
 ### Heartbeat 35
 **2026-04-20 ~ session 248, dashboard-bug hour, "the silent fallback was lying to me for weeks"**
 

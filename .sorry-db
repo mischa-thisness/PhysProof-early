@@ -9683,9 +9683,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-04-20T22:19:27.661558",
-      "last_attempt_notes": "[partial] n1-k-stacking-via-scalar-UAT: Closed n=1 case for arbitrary k via multi_output_scalar_uat (induction on k using mlpConcat{W1,B1,W2,B2} concatenation). 4 of 5 subcases now honestly closed: K=\u2205, k=0, n=0, n=1 with K nonempty. Remaining sorry is n\u22652,k\u22651,K\u2260\u2205 \u2014 truly needs multivariate Cybenko UAT (not in Mathlib v4.30).",
+      "attempts": 1,
+      "last_attempt": "2026-04-20T23:13:17.816381",
+      "last_attempt_notes": "[partial] subsingleton-refinement: Further case-split on K.Subsingleton. Singleton K \u2192 constant MLP b\u2082 = f x\u2080 closes honestly. Remaining subcase 5b (K.Nontrivial) still requires multivariate Cybenko/Hornik UAT construction.",
       "tags": [
         "honest-unconditional"
       ],
@@ -9698,7 +9698,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 250,
+          "strategy": "subsingleton-refinement",
+          "result": "partial",
+          "reason": "Further case-split on K.Subsingleton. Singleton K \u2192 constant MLP b\u2082 = f x\u2080 closes honestly. Remaining subcase 5b (K.Nontrivial) still requires multivariate Cybenko/Hornik UAT construction.",
+          "timestamp": "2026-04-20T23:13:17.816381"
+        }
+      ]
     },
     {
       "attempt_history": [

@@ -487,11 +487,38 @@ where
       (ε : ℝ) (hε : 0 < ε) (_hK_ne : ¬ K = ∅) (_hk : ¬ k = 0) (_hn : ¬ n = 0)
       (_hn1 : ¬ n = 1) :
       ∃ (approx : CertifiedNeuralApprox n k f K), approx.ε ≤ ε := by
-    sorry
+    -- Subcase 5a (session 250 iter 2): K is a singleton.
+    --   A constant MLP with `b₂ = f x₀` gives exact zero-error agreement.
+    by_cases hK_ss : K.Subsingleton
+    · rcases hK_ss.eq_empty_or_singleton with hK_em | ⟨x₀, hK_eq⟩
+      · exact absurd hK_em _hK_ne
+      · -- K = {x₀}: constant MLP equal to f x₀ at every point
+        refine ⟨{
+          hiddenDim := 1
+          W₁ := 0
+          b₁ := 0
+          W₂ := 0
+          b₂ := f x₀
+          ε := ε
+          ε_pos := hε
+          approx_bound := ?_
+        }, le_refl _⟩
+        intro x hx i
+        have hx_eq : x = x₀ := by rw [hK_eq] at hx; exact hx
+        subst hx_eq
+        unfold reluMLP
+        simp
+        linarith
+    · -- Subcase 5b (OPEN): K has ≥ 2 distinct points (K is Nontrivial).
+      --   This requires the full multivariate Cybenko / Hornik construction.
+      sorry
     -- POSTMORTEM: see `universal_approximation_certified_unconditional` above.
-    -- Multivariate UAT (n ≥ 2) requires either Stone-Weierstrass with
-    -- polynomial-to-ReLU conversion (~2500 lines) or direct Cybenko
-    -- Hahn-Banach (~1500 lines), neither of which is in Mathlib v4.30.
+    -- Remaining obligation (subcase 5b): K is Nontrivial (has ≥ 2 distinct
+    -- points), n ≥ 2, k ≥ 1. Multivariate UAT (n ≥ 2) requires either
+    -- Stone-Weierstrass with polynomial-to-ReLU conversion (~2500 lines)
+    -- or direct Cybenko Hahn-Banach (~1500 lines), neither of which is
+    -- in Mathlib v4.30. Session 250 iter 2 closed the singleton case
+    -- (K.Subsingleton → K = {x₀}, constant MLP) honestly.
 
 /-! ### Neural gap detection -/
 

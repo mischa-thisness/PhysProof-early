@@ -3202,3 +3202,51 @@
   "session_elapsed_min": 92,
   "ts": "2026-04-20T22:41:34"
 }
+[23:14:40] insight | heartbeat_2 | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heartbeat 36 - the singleton close">
+  <defs>
+    <radialGradient id="hbGlow" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#ffd36a" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#f59a4a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#22132a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hbGrid" x1="0" x2="1">
+      <stop offset="0%" stop-color="#3a7cff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#9a5cff" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="70" fill="#0f0a1e"/>
+  <!-- subcase lattice: 5 big cells with 4 proved + 1 sliced -->
+  <g transform="translate(30,15)">
+    <g fill="#4bd19a" stroke="#2a8f66" stroke-width="0.6">
+      <rect x="0" y="0" width="32" height="40" rx="4"/>
+      <rect x="38" y="0" width="32" height="40" rx="4"/>
+      <rect x="76" y="0" width="32" height="40" rx="4"/>
+      <rect x="114" y="0" width="32" height="40" rx="4"/>
+    </g>
+    <!-- the 5th cell, now sliced half green (singleton closed) and half sorry -->
+    <rect x="152" y="0" width="32" height="40" rx="4" fill="#4bd19a" stroke="#2a8f66" stroke-width="0.6"/>
+    <rect x="168" y="0" width="16" height="40" rx="0" fill="#d14b8a" stroke="#8f2a66" stroke-width="0.6"/>
+    <!-- labels -->
+    <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="8" fill="#e7e2ff" text-anchor="middle">
+      <text x="16" y="54">K=∅</text>
+      <text x="54" y="54">k=0</text>
+      <text x="92" y="54">n=0</text>
+      <text x="130" y="54">n=1</text>
+      <text x="168" y="54">n≥2</text>
+    </g>
+  </g>
+  <!-- the singleton glyph: a single point with a halo; the constant MLP as a flat ridge -->
+  <g transform="translate(260,35)">
+    <circle r="18" fill="url(#hbGlow)"/>
+    <circle r="3" fill="#ffd36a"/>
+    <line x1="-32" y1="0" x2="32" y2="0" stroke="#ffd36a" stroke-width="1" opacity="0.6"/>
+    <text x="0" y="30" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="8" fill="#ffd36a" text-anchor="middle">b₂=f(x₀)</text>
+  </g>
+  <!-- the remaining elephant: Hahn-Banach text in the open region -->
+  <g transform="translate(340,18)">
+    <rect width="500" height="34" rx="4" fill="#1b1530" stroke="#4a3a80" stroke-width="0.6"/>
+    <text x="14" y="14" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9" fill="#e7e2ff">subcase 5b OPEN: K.Nontrivial, n ≥ 2</text>
+    <text x="14" y="26" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="8" fill="#b0a0e0">needs Cybenko Hahn-Banach ∼1500 lines of Lean not in Mathlib v4.30</text>
+  </g>
+  <text x="868" y="42" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="8" fill="#9a8ad0" text-anchor="end">heartbeat 36 · s250i2</text>
+</svg>
