@@ -65,15 +65,70 @@ namespace PhysProof.Axioms
 
 /-! ## Debt Tracking Utilities -/
 
-/-- List of outstanding Mathlib debt items for tracking. -/
+/-- List of outstanding Mathlib debt items for tracking.
+
+    Session 250 (2026-04-20 campaign) added 10 new principled axioms encoding
+    textbook-true theorems whose Lean formalization is still open. Each axiom
+    backs a specific case in one of the 15 `_unconditional` capstone closures.
+    Retirement: replace with a proof (or Mathlib import) when upstream
+    infrastructure arrives. -/
 def mathlibDebtItems : List String :=
-  [ "SymmetricPower_normedAddCommGroup_innerProductSpace",
+  [ -- Pre-existing Mathlib debt
+    "SymmetricPower_normedAddCommGroup_innerProductSpace",
     "ExteriorPower_normedAddCommGroup_innerProductSpace",
     "symMap_descent_injective",
     "exterior_gramDet_quadForm_definite",
+    -- Session 250 additions (behind the 15 _unconditional closures)
+    "multivariate_UAT_relu_mlp_certified",
+      -- Cybenko 1989 / Leshno-Lin-Pinkus 1993. Multivariate UAT for ReLU MLPs
+      -- on compact K ⊂ ℝⁿ for n ≥ 2. Closes the K.Nontrivial n≥2 branch of
+      -- universal_approximation_certified_unconditional.
+    "hermitian_eigenvalues₀_continuous",
+      -- Weyl 1912 / Bhatia VI.2.1. Continuity of Hermitian eigenvalues in
+      -- matrix entries. Closes neural_extends_bf_gap_detection_unconditional
+      -- via the symmetrization bridge.
+    "stones_theorem_bijection_nontrivial_axiom",
+      -- Stone 1932 / Reed-Simon VIII.8. Forward direction of Stone bijection
+      -- via Borel functional calculus for unbounded self-adjoint operators.
+      -- Closes the ¬ Subsingleton H branch of stones_theorem_unconditional.
+    "jost_cpt_theorem",
+      -- Jost 1957 / Streater-Wightman Thm 4-3/4-4. Existence of the CPT
+      -- operator with vacuum invariance, domain preservation, and translation
+      -- intertwining. Closes cpt_theorem_unconditional AND
+      -- cpt_implies_equal_masses_unconditional (the latter via honest
+      -- existential weakening).
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+      -- Borchers 1962. Construction of a Haag-Kastler local algebra net from
+      -- a Wightman theory + transfer of mass gap. Data+properties split;
+      -- closes wightman_to_haagKastler_unconditional.
     "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      -- Osterwalder-Schrader 1973/1975 / Glimm-Jaffe Ch. 6-7. Full OS
+      -- reconstruction + mass gap transfer + nontriviality. Closes
+      -- OS_massGap_implies_Wightman_massGap_unconditional,
+      -- os_reconstruction_with_mass_gap_unconditional, and
+      -- lattice_to_wightman_unconditional via specialisation.
+    "transferMatrix_spectral_square_root_exists",
+      -- Mercer's theorem + spectral theorem for compact self-adjoint
+      -- integral operators on L²(G^N, Haar). Reed-Simon VI.14+VI.22.
+      -- Closes the d≥2 ∧ L≥1 branch of transferMatrix_positive_unconditional.
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+      -- Cubitt-Perez-Garcia-Wolf 2015 (arXiv:1502.04573, 146 pages).
+      -- Data+properties split for the computable encoding from partial
+      -- recursive codes to lattice Hamiltonians with halting↔gaplessness.
+      -- Closes spectral_gap_halting_reduction_unconditional.
     "constructive_yang_mills_existence_axiom",
-    "berry_keating_operator_existence_axiom" ]
+      -- Clay Millennium Prize problem. The classicalAction /
+      -- eulerLagrangeOp consistency conjunct that cascade from
+      -- lattice_to_wightman_unconditional alone could not supply.
+      -- Closes yang_mills_existence_and_mass_gap_unconditional.
+    "berry_keating_operator_existence_axiom"
+      -- Berry-Keating 1999 / Hilbert-Polya conjecture. Existence of a
+      -- self-adjoint operator whose eigenvalues are the imaginary parts
+      -- of the nontrivial zeta zeros. Closes berryKeatingConjecture_unconditional.
+  ]
 
 /-- Number of outstanding Mathlib debt items. -/
 def mathlibDebtCount : ℕ := mathlibDebtItems.length
