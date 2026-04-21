@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <!-- dark background gradient matching dashboard aesthetic -->
+    <linearGradient id="bgT" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a14"/>
+      <stop offset="1" stop-color="#030509"/>
+    </linearGradient>
+
+    <!-- segment colors -->
+    <linearGradient id="segGenuine" x1="0" x2="1">
+      <stop offset="0" stop-color="#2a9a5e"/>
+      <stop offset="1" stop-color="#52c986"/>
+    </linearGradient>
+    <linearGradient id="segSpec" x1="0" x2="1">
+      <stop offset="0" stop-color="#d89a2a"/>
+      <stop offset="1" stop-color="#e8bc5a"/>
+    </linearGradient>
+    <linearGradient id="segAxiom" x1="0" x2="1">
+      <stop offset="0" stop-color="#d46a30"/>
+      <stop offset="1" stop-color="#e89060"/>
+    </linearGradient>
+    <linearGradient id="segVac" x1="0" x2="1">
+      <stop offset="0" stop-color="#c4404c"/>
+      <stop offset="1" stop-color="#e06070"/>
+    </linearGradient>
+    <linearGradient id="segOpen" x1="0" x2="1">
+      <stop offset="0" stop-color="#3a5a8a"/>
+      <stop offset="1" stop-color="#5078b0"/>
+    </linearGradient>
+
+    <!-- bar sheen -->
+    <linearGradient id="barSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="1"   stop-color="#000000" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <filter id="softGlow"><feGaussianBlur stdDeviation="1.1"/></filter>
+
+    <style>
+      @keyframes sweepIn {
+        from { clip-path: inset(0 100% 0 0); }
+        to   { clip-path: inset(0 0% 0 0); }
+      }
+      @keyframes fadeInA { from { opacity: 0; } to { opacity: 0.9; } }
+      @keyframes fadeInB { from { opacity: 0; } to { opacity: 0.7; } }
+      @keyframes fadeInC { from { opacity: 0; } to { opacity: 0.55; } }
+      @keyframes markDraw {
+        from { stroke-dashoffset: 80; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes pulseSoft {
+        0%, 100% { opacity: 0.7; }
+        50%      { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="900" height="300" fill="url(#bgT)"/>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER strip
+       ═══════════════════════════════════════════ -->
+  <text x="24" y="22" font-family="ui-monospace, monospace" font-size="10"
+        fill="#71e1f7" letter-spacing="2.5" opacity="0.85">
+    SESSION 247  ·  2026-04-20  ·  1 AGENT  ·  0 PROVED  ·  AUDIT
+  </text>
+
+  <!-- title + teaching tagline -->
+  <text x="24" y="52" font-family="Georgia, serif" font-size="22" fill="#e5ebf5" font-weight="500" letter-spacing="0.3">
+    The Honest Count
+  </text>
+  <text x="24" y="72" font-family="Georgia, serif" font-size="12" fill="#9ab0cc" font-style="italic" opacity="0">
+    <animate attributeName="opacity" from="0" to="0.9" dur="1.2s" begin="0.3s" fill="freeze"/>
+    Token scanners count <tspan font-family="ui-monospace, monospace" font-size="11" fill="#c5d8ed">sorry</tspan>. We count structure.
+  </text>
+
+  <!-- ═══════════════════════════════════════════
+       TWO-ROW STACKED BAR
+       Top row: HEADLINE 690 (what the scanner sees)
+       Bottom row: HONEST 657 (what structural audit sees)
+       708 total = 657 genuine + 20 specified + 12 axiom-discharged + 1 vacuous + 16 open + 2 stuck
+       ═══════════════════════════════════════════ -->
+
+  <!-- Bar geometry: full bar width 648px starting at x=222, heights 18px, rounded corners -->
+  <!-- Segment widths (proportional to all 708 typechecking declarations, open+stuck excluded for top-row scanner view): -->
+  <!--   genuine 657 → 602.0   specified 20 → 18.3   axiom 12 → 11.0   vacuous 1 → 0.9 -->
+  <!-- All anchored to x0=222 -->
+
+  <!-- === TOP ROW ("HEADLINE"): 690 declarations, all look done === -->
+  <text x="24" y="108" font-family="ui-monospace, monospace" font-size="11"
+        fill="#9ab0cc" letter-spacing="2">HEADLINE</text>
+  <text x="24" y="122" font-family="ui-monospace, monospace" font-size="10"
+        fill="#5e7091" letter-spacing="1.2">token scan</text>
+
+  <!-- Top bar frame -->
+  <rect x="110" y="98" width="685" height="24" rx="2.5" fill="#0f1422" stroke="#2a3550" stroke-width="0.5"/>
+
+  <g style="animation: sweepIn 1.4s cubic-bezier(0.2,0.1,0.3,1) 0.5s both">
+    <!-- one continuous green bar with subtle tick marks at cheat boundaries -->
+    <rect x="111" y="99" width="632" height="22" rx="2" fill="url(#segGenuine)"/>
+    <rect x="111" y="99" width="632" height="22" rx="2" fill="url(#barSheen)"/>
+  </g>
+
+  <!-- HEADLINE count label -->
+  <text x="815" y="116" font-family="ui-monospace, monospace" font-size="15"
+        fill="#52c986" font-weight="600" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="2s" fill="freeze"/>
+    690
+  </text>
+  <text x="815" y="128" font-family="ui-monospace, monospace" font-size="8"
+        fill="#3a7a5a" opacity="0">
+    <animate attributeName="opacity" from="0" to="0.9" dur="0.5s" begin="2.1s" fill="freeze"/>
+    done
+  </text>
+
+  <!-- === MIDDLE COMMENTARY ROW: strip the cheats === -->
+  <g opacity="0" style="animation: fadeInA 1s 2.6s forwards">
+    <!-- Arrow from top bar down to bottom bar -->
+    <path d="M 500,130 L 500,170 L 496,166 M 500,170 L 504,166"
+          stroke="#5e7091" stroke-width="1.1" fill="none"/>
+    <text x="495" y="150" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#e08060" letter-spacing="1.2">
+      − 33 cheats
+    </text>
+    <text x="506" y="150" font-family="ui-monospace, monospace" font-size="10" fill="#9ab0cc" letter-spacing="1.2">
+      detected this session
+    </text>
+  </g>
+
+  <!-- === BOTTOM ROW ("HONEST"): 657 actual proofs, with cheats visible as colored segments === -->
+  <text x="24" y="200" font-family="ui-monospace, monospace" font-size="11"
+        fill="#c5d8ed" letter-spacing="2">HONEST</text>
+  <text x="24" y="214" font-family="ui-monospace, monospace" font-size="10"
+        fill="#5e7091" letter-spacing="1.2">structural audit</text>
+
+  <!-- Bottom bar frame -->
+  <rect x="110" y="190" width="685" height="24" rx="2.5" fill="#0f1422" stroke="#2a3550" stroke-width="0.5"/>
+
+  <!-- segments: all 708 declarations, revealed in sequence -->
+  <g>
+    <!-- genuine 657/708 × 683 = 633.7 → let's use 601px for genuine, save space for other colored chunks -->
+    <!-- new layout: 601 genuine / 20 specified / 15 axiom / 8 vacuous-min / 33 open / 4 stuck = 681 -->
+    <!-- (we pad small categories to stay visible) -->
+    <g style="animation: sweepIn 1.2s cubic-bezier(0.2,0.1,0.3,1) 3.2s both">
+      <rect x="111" y="191" width="601" height="22" fill="url(#segGenuine)"/>
+      <rect x="111" y="191" width="601" height="22" fill="url(#barSheen)"/>
+    </g>
+    <g opacity="0" style="animation: fadeInA 0.45s 4.5s forwards">
+      <rect x="713" y="191" width="20" height="22" fill="url(#segSpec)"/>
+      <rect x="713" y="191" width="20" height="22" fill="url(#barSheen)"/>
+    </g>
+    <g opacity="0" style="animation: fadeInA 0.45s 4.7s forwards">
+      <rect x="734" y="191" width="14" height="22" fill="url(#segAxiom)"/>
+      <rect x="734" y="191" width="14" height="22" fill="url(#barSheen)"/>
+    </g>
+    <g opacity="0" style="animation: fadeInA 0.45s 4.9s forwards">
+      <rect x="749" y="191" width="6"  height="22" fill="url(#segVac)"/>
+      <rect x="749" y="191" width="6"  height="22" fill="url(#barSheen)"/>
+    </g>
+    <g opacity="0" style="animation: fadeInA 0.45s 5.1s forwards">
+      <rect x="756" y="191" width="33" height="22" fill="url(#segOpen)"/>
+      <rect x="756" y="191" width="33" height="22" fill="url(#barSheen)"/>
+    </g>
+    <g opacity="0" style="animation: fadeInA 0.45s 5.3s forwards">
+      <rect x="790" y="191" width="4" height="22" fill="#6a3a4a"/>
+    </g>
+  </g>
+
+  <!-- HONEST count label -->
+  <text x="815" y="208" font-family="ui-monospace, monospace" font-size="15"
+        fill="#52c986" font-weight="600" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="4.4s" fill="freeze"/>
+    657
+  </text>
+  <text x="815" y="220" font-family="ui-monospace, monospace" font-size="8"
+        fill="#3a7a5a" opacity="0">
+    <animate attributeName="opacity" from="0" to="0.9" dur="0.5s" begin="4.5s" fill="freeze"/>
+    genuine
+  </text>
+
+  <!-- ═══════════════════════════════════════════
+       LEGEND — four tiny pictograms showing what each cheat LOOKS like in Lean
+       ═══════════════════════════════════════════ -->
+  <g opacity="0" style="animation: fadeInA 1s 5.6s forwards">
+    <!-- SPECIFIED -->
+    <g transform="translate(110, 240)">
+      <rect x="0" y="0" width="12" height="10" fill="url(#segSpec)"/>
+      <text x="18" y="9" font-family="ui-monospace, monospace" font-size="10" fill="#e8bc5a" letter-spacing="1">SPECIFIED</text>
+      <text x="18" y="22" font-family="ui-monospace, monospace" font-size="8.5" fill="#7a7050" opacity="0.9">20  hypothesis repackaged</text>
+      <text x="18" y="34" font-family="ui-monospace, monospace" font-size="8" fill="#5a5a4a" opacity="0.75">(h : P) : ∃ x, P := ⟨_, h⟩</text>
+    </g>
+
+    <!-- AXIOM-DISCHARGED -->
+    <g transform="translate(290, 240)">
+      <rect x="0" y="0" width="12" height="10" fill="url(#segAxiom)"/>
+      <text x="18" y="9" font-family="ui-monospace, monospace" font-size="10" fill="#e89060" letter-spacing="1">AXIOM</text>
+      <text x="18" y="22" font-family="ui-monospace, monospace" font-size="8.5" fill="#7a6050" opacity="0.9">12  axiom IS conclusion</text>
+      <text x="18" y="34" font-family="ui-monospace, monospace" font-size="8" fill="#5a4a44" opacity="0.75">theorem foo := foo_axiom</text>
+    </g>
+
+    <!-- VACUOUS -->
+    <g transform="translate(470, 240)">
+      <rect x="0" y="0" width="12" height="10" fill="url(#segVac)"/>
+      <text x="18" y="9" font-family="ui-monospace, monospace" font-size="10" fill="#e06070" letter-spacing="1">VACUOUS</text>
+      <text x="18" y="22" font-family="ui-monospace, monospace" font-size="8.5" fill="#8a5055" opacity="0.9">1   false → anything</text>
+      <text x="18" y="34" font-family="ui-monospace, monospace" font-size="8" fill="#6a4044" opacity="0.75">exfalso  ∀ x ∈ ∅, P x</text>
+    </g>
+
+    <!-- OPEN/STUCK -->
+    <g transform="translate(640, 240)">
+      <rect x="0" y="0" width="12" height="10" fill="url(#segOpen)"/>
+      <text x="18" y="9" font-family="ui-monospace, monospace" font-size="10" fill="#5078b0" letter-spacing="1">HONEST OPEN</text>
+      <text x="18" y="22" font-family="ui-monospace, monospace" font-size="8.5" fill="#5a7090" opacity="0.9">18  sorry  /  stuck</text>
+      <text x="18" y="34" font-family="ui-monospace, monospace" font-size="8" fill="#4a6080" opacity="0.75">honest admission of gap</text>
+    </g>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       BOTTOM: educational one-liner + small owl
+       ═══════════════════════════════════════════ -->
+  <g opacity="0" style="animation: fadeInB 1.2s 6.2s forwards">
+    <text x="24" y="286" font-family="Georgia, serif" font-size="11" fill="#8ea5c0" font-style="italic">
+      a foundations library whose headline lies is worthless — so this session built three detectors and audited every theorem.
+    </text>
+  </g>
+
+  <!-- tiny owl in the upper-right corner, watching -->
+  <g transform="translate(860, 48) scale(0.75)" opacity="0" style="animation: fadeInA 0.8s 1s forwards">
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="13" ry="16" fill="#7a8aa0" opacity="0.7"/>
+    <ellipse cx="0" cy="-2" rx="10" ry="12" fill="#92a3b8" opacity="0.55"/>
+    <!-- head -->
+    <circle cx="0" cy="-13" r="10" fill="#7a8aa0" opacity="0.85"/>
+    <circle cx="0" cy="-13" r="8"  fill="#92a3b8" opacity="0.7"/>
+    <!-- ear tufts -->
+    <path d="M -7,-21 L -5,-25 L -3,-21" fill="#4e5668" opacity="0.85"/>
+    <path d="M  7,-21 L  5,-25 L  3,-21" fill="#4e5668" opacity="0.85"/>
+    <!-- eyes -->
+    <circle cx="-3.5" cy="-14" r="3"   fill="#e5ebf5"/>
+    <circle cx="3.5"  cy="-14" r="3"   fill="#e5ebf5"/>
+    <circle cx="-3.5" cy="-14" r="1.6" fill="#0a0e18"/>
+    <circle cx="3.5"  cy="-14" r="1.6" fill="#0a0e18"/>
+    <!-- beak -->
+    <path d="M -1.5,-11 L 1.5,-11 L 0,-8 Z" fill="#c89040"/>
+  </g>
+
+  <!-- owl whisper under her -->
+  <text x="877" y="82" text-anchor="end" font-family="Georgia, serif" font-size="9" fill="#8ea5c0" opacity="0" font-style="italic">
+    <animate attributeName="opacity" from="0" to="0.75" dur="0.8s" begin="1.8s" fill="freeze"/>
+    twenty-two were pretending
+  </text>
+</svg>

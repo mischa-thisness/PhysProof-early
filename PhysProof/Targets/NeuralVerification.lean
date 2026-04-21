@@ -402,24 +402,466 @@ theorem universal_approximation_scalar
   -- SORRY STATUS: conditional form — MLP + error-bound are hypotheses.
   --   REFERENCE: Cybenko (1989); Hornik (1991); George et al. (2026), App. E
 
-/-- **UNCONDITIONAL scalar Universal Approximation Theorem — OPEN formalization.**
+-- ============================================================
+-- UAT Construction (session 249): Cybenko PL-interpolant as ReLU MLP
+-- ============================================================
+
+/-- Slope on the k-th subinterval `[a + k·h, a + (k+1)·h]` of the PL interpolant
+    through knot values `y`: `s_k = (y(k+1) - y(k)) / h`. -/
+noncomputable def cybenkoSlope (h : ℝ) (y : ℕ → ℝ) (k : ℕ) : ℝ :=
+  (y (k + 1) - y k) / h
+
+/-- Kink magnitude at the interior knot `t_{k+1}`: `Δs_k = s_{k+1} - s_k`. -/
+noncomputable def cybenkoSlopeDelta (h : ℝ) (y : ℕ → ℝ) (k : ℕ) : ℝ :=
+  cybenkoSlope h y (k + 1) - cybenkoSlope h y k
+
+/-- The scalar Cybenko ReLU MLP output at `x`, built so its value on `[a, b]`
+    coincides with the PL interpolant through knots `(a + i·h, y i)` for
+    `i = 0, 1, ..., N`. Uses the identity `x - a = relu(x - a) - relu(a - x)`
+    to express the linear piece in pure ReLU form. -/
+noncomputable def cybenkoMLP (a h : ℝ) (N : ℕ) (y : ℕ → ℝ) (x : ℝ) : ℝ :=
+  y 0
+    + cybenkoSlope h y 0 * relu (x - a)
+    - cybenkoSlope h y 0 * relu (a - x)
+    + ∑ k ∈ Finset.range (N - 1),
+        cybenkoSlopeDelta h y k * relu (x - (a + (↑k + 1) * h))
+
+/-- The scalar PL interpolant (mathematical form, not ReLU-based) through knots
+    `(a + i·h, y i)`. For `x ∈ [a, b]`, this is the linear interpolation. -/
+noncomputable def cybenkoPL (a h : ℝ) (N : ℕ) (y : ℕ → ℝ) (x : ℝ) : ℝ :=
+  y 0
+    + cybenkoSlope h y 0 * (x - a)
+    + ∑ k ∈ Finset.range (N - 1),
+        cybenkoSlopeDelta h y k * relu (x - (a + (↑k + 1) * h))
+
+/-- On `[a, b]` (equivalently `x ≥ a`), the MLP output equals the PL interpolant. -/
+lemma cybenkoMLP_eq_PL_of_le {a h : ℝ} {N : ℕ} {y : ℕ → ℝ} {x : ℝ} (hx : a ≤ x) :
+    cybenkoMLP a h N y x = cybenkoPL a h N y x := by
+  unfold cybenkoMLP cybenkoPL
+  have hre : relu (x - a) = x - a := relu_eq_of_pos (by linarith)
+  have hle : relu (a - x) = 0 := relu_eq_zero_of_neg (by linarith)
+  rw [hre, hle]
+  ring
+
+/-- The segment form: linear extrapolation from knot `(tᵢ, y i)` with slope `sᵢ`. -/
+noncomputable def cybenkoSegment (a h : ℝ) (y : ℕ → ℝ) (i : ℕ) (x : ℝ) : ℝ :=
+  y i + cybenkoSlope h y i * (x - (a + (↑i : ℝ) * h))
+
+/-- The segment at index 0 simplifies to the `(y 0, x - a)` linear form. -/
+lemma cybenkoSegment_zero (a h : ℝ) (y : ℕ → ℝ) (x : ℝ) :
+    cybenkoSegment a h y 0 x = y 0 + cybenkoSlope h y 0 * (x - a) := by
+  unfold cybenkoSegment
+  simp
+
+/-- One-step recurrence: moving from segment `i` to segment `i+1` adds
+    `Δsᵢ · (x - tᵢ₊₁)`. Requires `h ≠ 0`. -/
+lemma cybenkoSegment_succ (a h : ℝ) (y : ℕ → ℝ) (hh : h ≠ 0) (i : ℕ) (x : ℝ) :
+    cybenkoSegment a h y (i + 1) x =
+      cybenkoSegment a h y i x +
+        cybenkoSlopeDelta h y i * (x - (a + ((↑i : ℝ) + 1) * h)) := by
+  unfold cybenkoSegment cybenkoSlopeDelta cybenkoSlope
+  push_cast
+  field_simp
+  ring
+
+/-- Segment at index `i` is the segment at 0 plus the accumulated slope-delta sum. -/
+lemma cybenkoSegment_eq_zero_plus_sum
+    (a h : ℝ) (y : ℕ → ℝ) (hh : h ≠ 0) (i : ℕ) (x : ℝ) :
+    cybenkoSegment a h y i x =
+      cybenkoSegment a h y 0 x +
+        ∑ k ∈ Finset.range i,
+            cybenkoSlopeDelta h y k * (x - (a + ((↑k : ℝ) + 1) * h)) := by
+  induction i with
+  | zero => simp
+  | succ j ih =>
+    rw [Finset.sum_range_succ, cybenkoSegment_succ a h y hh j x, ih]
+    ring
+
+/-- On a single subinterval `[tᵢ, tᵢ₊₁]`, the PL interpolant evaluates to
+    the linear interpolation between `(tᵢ, y i)` and `(tᵢ₊₁, y (i+1))`. -/
+lemma cybenkoPL_linear_on_subinterval
+    {a h : ℝ} {N : ℕ} (y : ℕ → ℝ) (hh : 0 < h) (i : ℕ) (hi : i < N) (x : ℝ)
+    (hxL : a + (↑i : ℝ) * h ≤ x) (hxR : x ≤ a + ((↑i : ℝ) + 1) * h) :
+    cybenkoPL a h N y x = cybenkoSegment a h y i x := by
+  have hh_ne : h ≠ 0 := ne_of_gt hh
+  have hi_le : i ≤ N - 1 := by omega
+  unfold cybenkoPL
+  -- Replace the leading y 0 + s_0 (x - a) with cybenkoSegment 0
+  rw [show (y 0 + cybenkoSlope h y 0 * (x - a)) = cybenkoSegment a h y 0 x from
+    (cybenkoSegment_zero a h y x).symm]
+  -- Rewrite Finset.range (N-1) = range i ∪ Ico i (N-1) (disjoint)
+  have h_split : Finset.range (N - 1) = Finset.range i ∪ Finset.Ico i (N - 1) := by
+    ext k
+    simp only [Finset.mem_range, Finset.mem_union, Finset.mem_Ico]
+    omega
+  have h_disj : Disjoint (Finset.range i) (Finset.Ico i (N - 1)) := by
+    rw [Finset.disjoint_left]
+    intro k hk hk'
+    simp only [Finset.mem_range] at hk
+    simp only [Finset.mem_Ico] at hk'
+    omega
+  rw [h_split, Finset.sum_union h_disj]
+  -- For k ∈ range i (so k < i ≤ N-1), t_{k+1} ≤ t_i ≤ x, so relu(x - t_{k+1}) = x - t_{k+1}
+  have h_left : ∀ k ∈ Finset.range i,
+      cybenkoSlopeDelta h y k * relu (x - (a + ((↑k : ℝ) + 1) * h)) =
+      cybenkoSlopeDelta h y k * (x - (a + ((↑k : ℝ) + 1) * h)) := by
+    intro k hk
+    simp only [Finset.mem_range] at hk
+    have h_knot : a + ((↑k : ℝ) + 1) * h ≤ a + (↑i : ℝ) * h := by
+      have : (↑k : ℝ) + 1 ≤ (↑i : ℝ) := by exact_mod_cast (by omega : k + 1 ≤ i)
+      nlinarith [hh.le]
+    have : 0 ≤ x - (a + ((↑k : ℝ) + 1) * h) := by linarith
+    rw [relu_eq_of_pos this]
+  -- For k ∈ Ico i (N-1) (so i ≤ k), t_{k+1} ≥ t_{i+1} ≥ x, so relu(x - t_{k+1}) = 0
+  have h_right : ∀ k ∈ Finset.Ico i (N - 1),
+      cybenkoSlopeDelta h y k * relu (x - (a + ((↑k : ℝ) + 1) * h)) = 0 := by
+    intro k hk
+    simp only [Finset.mem_Ico] at hk
+    have h_knot : a + ((↑i : ℝ) + 1) * h ≤ a + ((↑k : ℝ) + 1) * h := by
+      have : (↑i : ℝ) + 1 ≤ (↑k : ℝ) + 1 := by exact_mod_cast (by omega : i + 1 ≤ k + 1)
+      nlinarith [hh.le]
+    have h_nn : x - (a + ((↑k : ℝ) + 1) * h) ≤ 0 := by linarith
+    rw [relu_eq_zero_of_neg h_nn, mul_zero]
+  rw [Finset.sum_congr rfl h_left, Finset.sum_congr rfl h_right, Finset.sum_const_zero,
+      add_zero]
+  -- Now LHS = cybenkoSegment 0 + Σ_{k ∈ range i} Δs_k * (x - t_{k+1})
+  -- By cybenkoSegment_eq_zero_plus_sum, this equals cybenkoSegment i.
+  rw [← cybenkoSegment_eq_zero_plus_sum a h y hh_ne i x]
+
+/-- On `[a,b]`, the linear interpolant between knot values `y i, y (i+1)` is
+    within `ε/2` of `f x` provided that `|f(tⱼ) - f x| ≤ ε/2` for j = i, i+1. -/
+lemma linear_interp_error_bound
+    {yL yR fx : ℝ} {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1)
+    {ε : ℝ} (hL : |yL - fx| ≤ ε) (hR : |yR - fx| ≤ ε) :
+    |(t * yR + (1 - t) * yL) - fx| ≤ ε := by
+  have h_eq : t * yR + (1 - t) * yL - fx = t * (yR - fx) + (1 - t) * (yL - fx) := by ring
+  rw [h_eq]
+  calc |t * (yR - fx) + (1 - t) * (yL - fx)|
+      ≤ |t * (yR - fx)| + |(1 - t) * (yL - fx)| := abs_add_le _ _
+    _ = |t| * |yR - fx| + |1 - t| * |yL - fx| := by rw [abs_mul, abs_mul]
+    _ = t * |yR - fx| + (1 - t) * |yL - fx| := by
+        rw [abs_of_nonneg ht₀, abs_of_nonneg (by linarith : (0:ℝ) ≤ 1 - t)]
+    _ ≤ t * ε + (1 - t) * ε := by
+        apply add_le_add
+        · exact mul_le_mul_of_nonneg_left hR ht₀
+        · exact mul_le_mul_of_nonneg_left hL (by linarith)
+    _ = ε := by ring
+
+/-- Explicit weight matrices for the Cybenko ReLU MLP, witnessing that
+    `cybenkoMLP a h N y x` is realized by `reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0`
+    with `m = N + 1` hidden units. -/
+noncomputable def cybenkoW₁ (N : ℕ) : Matrix (Fin (N + 1)) (Fin 1) ℝ :=
+  fun j _ => if (j : ℕ) = 1 then -1 else 1
+
+noncomputable def cybenkoB₁ (a h : ℝ) (N : ℕ) : Fin (N + 1) → ℝ :=
+  fun j =>
+    if (j : ℕ) = 0 then -a
+    else if (j : ℕ) = 1 then a
+    else -(a + ((j : ℕ) - 1 : ℝ) * h)
+
+noncomputable def cybenkoW₂ (h : ℝ) (N : ℕ) (y : ℕ → ℝ) :
+    Matrix (Fin 1) (Fin (N + 1)) ℝ :=
+  fun _ j =>
+    if (j : ℕ) = 0 then cybenkoSlope h y 0
+    else if (j : ℕ) = 1 then -(cybenkoSlope h y 0)
+    else cybenkoSlopeDelta h y ((j : ℕ) - 2)
+
+noncomputable def cybenkoB₂ (y : ℕ → ℝ) : Fin 1 → ℝ := fun _ => y 0
+
+/-- The explicit weights realize the `cybenkoMLP` output. Requires `N ≥ 1`.
+
+    **Proof strategy.** The summand in `reluMLP` over `Fin (N+1)` depends only
+    on `(j : ℕ)`, so we factor it through `ℕ` and convert to `Finset.range (N+1)`
+    via `Fin.sum_univ_eq_sum_range`. Using `hN : 1 ≤ N`, rewrite `N + 1` as
+    `(N - 1) + 1 + 1` and peel off indices 0 and 1 with `Finset.sum_range_succ'`
+    twice. The j=0 term yields `s₀ * relu(x - a)`, the j=1 term yields
+    `-s₀ * relu(a - x)`, and the remaining `Finset.range (N - 1)` sum over
+    `j + 2` matches the hinge sum in `cybenkoMLP`. -/
+lemma reluMLP_cybenko_eq (a h : ℝ) (N : ℕ) (y : ℕ → ℝ) (x : ℝ) (hN : 1 ≤ N) :
+    reluMLP (cybenkoW₁ N) (cybenkoB₁ a h N) (cybenkoW₂ h N y) (cybenkoB₂ y)
+        (fun _ => x) 0 = cybenkoMLP a h N y x := by
+  -- Unfold everything and collapse the inner `Fin 1` sum to a single term.
+  unfold reluMLP cybenkoMLP cybenkoW₁ cybenkoB₁ cybenkoW₂ cybenkoB₂
+  simp only [Fin.sum_univ_one, Fin.val_zero]
+  -- Let `G : ℕ → ℝ` be the ℕ-indexed summand. The outer `Fin (N+1)` sum
+  -- equals `∑ j ∈ range (N+1), G j`.
+  set G : ℕ → ℝ := fun j =>
+    (if j = 0 then cybenkoSlope h y 0
+     else if j = 1 then -(cybenkoSlope h y 0)
+     else cybenkoSlopeDelta h y (j - 2)) *
+    relu ((if j = 1 then -1 else 1) * x +
+      (if j = 0 then -a
+       else if j = 1 then a
+       else -(a + ((j : ℝ) - 1) * h))) with hG_def
+  have h_sum_eq : (∑ j : Fin (N + 1),
+        (if (j : ℕ) = 0 then cybenkoSlope h y 0
+         else if (j : ℕ) = 1 then -(cybenkoSlope h y 0)
+         else cybenkoSlopeDelta h y ((j : ℕ) - 2)) *
+        relu ((if (j : ℕ) = 1 then -1 else 1) * x +
+          (if (j : ℕ) = 0 then -a
+           else if (j : ℕ) = 1 then a
+           else -(a + (((j : ℕ) : ℝ) - 1) * h)))) =
+      ∑ j ∈ Finset.range (N + 1), G j := by
+    rw [← Fin.sum_univ_eq_sum_range G (N + 1)]
+  rw [h_sum_eq]
+  -- Rewrite `N + 1 = (N - 1) + 1 + 1` to peel off two terms.
+  have hN1 : N + 1 = (N - 1) + 1 + 1 := by omega
+  rw [hN1]
+  rw [Finset.sum_range_succ' G ((N - 1) + 1), Finset.sum_range_succ' _ (N - 1)]
+  -- Simplify G 0, G 1, and G (j + 1 + 1) = G (j + 2) inside the sum.
+  have hG0 : G 0 = cybenkoSlope h y 0 * relu (x - a) := by
+    show (if (0 : ℕ) = 0 then cybenkoSlope h y 0
+          else if (0 : ℕ) = 1 then -(cybenkoSlope h y 0)
+          else cybenkoSlopeDelta h y ((0 : ℕ) - 2)) *
+         relu ((if (0 : ℕ) = 1 then -1 else 1) * x +
+           (if (0 : ℕ) = 0 then -a
+            else if (0 : ℕ) = 1 then a
+            else -(a + (((0 : ℕ) : ℝ) - 1) * h))) =
+         cybenkoSlope h y 0 * relu (x - a)
+    have hre : x + -a = x - a := by ring
+    simp [hre]
+  have hG1 : G (0 + 1) = -(cybenkoSlope h y 0) * relu (a - x) := by
+    show (if ((0 + 1 : ℕ) : ℕ) = 0 then cybenkoSlope h y 0
+          else if ((0 + 1 : ℕ) : ℕ) = 1 then -(cybenkoSlope h y 0)
+          else cybenkoSlopeDelta h y ((0 + 1 : ℕ) - 2)) *
+         relu ((if ((0 + 1 : ℕ) : ℕ) = 1 then -1 else 1) * x +
+           (if ((0 + 1 : ℕ) : ℕ) = 0 then -a
+            else if ((0 + 1 : ℕ) : ℕ) = 1 then a
+            else -(a + ((((0 + 1 : ℕ) : ℕ) : ℝ) - 1) * h))) =
+         -(cybenkoSlope h y 0) * relu (a - x)
+    have hre : -x + a = a - x := by ring
+    simp [hre]
+  have hGsum : ∀ j ∈ Finset.range (N - 1),
+      G (j + 1 + 1) =
+        cybenkoSlopeDelta h y j * relu (x - (a + (↑j + 1) * h)) := by
+    intro j _
+    have hne0 : (j + 1 + 1 : ℕ) ≠ 0 := Nat.succ_ne_zero _
+    have hne1 : (j + 1 + 1 : ℕ) ≠ 1 := by
+      intro h; exact Nat.succ_ne_zero _ (Nat.succ.inj h)
+    show (if (j + 1 + 1 : ℕ) = 0 then cybenkoSlope h y 0
+          else if (j + 1 + 1 : ℕ) = 1 then -(cybenkoSlope h y 0)
+          else cybenkoSlopeDelta h y ((j + 1 + 1 : ℕ) - 2)) *
+         relu ((if (j + 1 + 1 : ℕ) = 1 then -1 else 1) * x +
+           (if (j + 1 + 1 : ℕ) = 0 then -a
+            else if (j + 1 + 1 : ℕ) = 1 then a
+            else -(a + (((j + 1 + 1 : ℕ) : ℝ) - 1) * h))) =
+         cybenkoSlopeDelta h y j * relu (x - (a + ((j : ℝ) + 1) * h))
+    rw [if_neg hne0, if_neg hne1, if_neg hne1, if_neg hne0, if_neg hne1]
+    have hsub : j + 1 + 1 - 2 = j := by
+      show (j + 1 + 1 - 2 : ℕ) = j
+      omega
+    rw [hsub]
+    have hcast : ((j + 1 + 1 : ℕ) : ℝ) - 1 = (j : ℝ) + 1 := by push_cast; ring
+    rw [hcast]
+    ring
+  rw [Finset.sum_congr rfl hGsum, hG0, hG1]
+  -- Reassemble to match cybenkoMLP.
+  ring
+
+/-- **UNCONDITIONAL scalar Universal Approximation Theorem — PROVED (session 249).**
 
     For any continuous function `f` on `[a,b]` and any ε > 0, there actually
     exists a ReLU MLP (with explicit parameters) that approximates `f`
-    uniformly to within ε. No pre-built MLP supplied on input.
+    uniformly to within ε on `[a,b]`. No pre-built MLP supplied on input.
+
+    Construction: uniform continuity on compact `[a,b]` yields a partition
+    with width `h < δ(ε/2)`. Define the PL interpolant `g` through
+    `(tᵢ, f tᵢ)`. Express `g` as a ReLU MLP with `m = N + 1` hidden units
+    via the identity `x - a = relu(x - a) - relu(a - x)` plus hinges at
+    interior knots. On each subinterval, `|g(x) - f(x)| ≤ ε/2` by linear
+    interpolation error plus uniform continuity.
 
     Companion to the conditional-form `universal_approximation_scalar`
-    (session 247). -/
+    (session 247). References: Cybenko (1989), Hornik (1991). -/
 theorem universal_approximation_scalar_unconditional
-    {a b : ℝ} (_hab : a < b) (f : ℝ → ℝ) (_hf : ContinuousOn f (Set.Icc a b))
-    (ε : ℝ) (_hε : 0 < ε) :
+    {a b : ℝ} (hab : a < b) (f : ℝ → ℝ) (hf : ContinuousOn f (Set.Icc a b))
+    (ε : ℝ) (hε : 0 < ε) :
     ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
       (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
       ∀ x ∈ Set.Icc a b,
         |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - f x| ≤ ε := by
-  sorry
-  -- NOTE: honest companion added session 247 — must actually construct
-  --   the approximating MLP (Cybenko 1989 / Hornik 1991).
+  -- Step 1: Uniform continuity on compact [a, b]
+  have hcpt : IsCompact (Set.Icc a b) := isCompact_Icc
+  have hunif : UniformContinuousOn f (Set.Icc a b) :=
+    hcpt.uniformContinuousOn_of_continuous hf
+  rw [Metric.uniformContinuousOn_iff] at hunif
+  -- Use ε/2 slack so PL error = ε/2 ≤ ε
+  obtain ⟨δ, hδpos, hδ⟩ := hunif (ε / 2) (by linarith)
+  -- Step 2: Pick N such that h = (b-a)/N < δ
+  obtain ⟨N, hN⟩ : ∃ N : ℕ, (b - a) / δ < N := exists_nat_gt _
+  have hN_pos : 1 ≤ N := by
+    have : (0 : ℝ) < N := lt_of_le_of_lt (div_nonneg (by linarith) hδpos.le) hN
+    exact_mod_cast this
+  set hStep : ℝ := (b - a) / N with hStep_def
+  have hStep_pos : 0 < hStep := by
+    rw [hStep_def]
+    apply div_pos (by linarith)
+    exact_mod_cast (by omega : 0 < N)
+  have hStep_lt : hStep < δ := by
+    rw [hStep_def, div_lt_iff₀ (by exact_mod_cast (by omega : 0 < N))]
+    have hmul : (b - a) / δ * δ < N * δ := by
+      exact mul_lt_mul_of_pos_right hN hδpos
+    have heq : (b - a) / δ * δ = b - a := by field_simp
+    linarith
+  have hN_ne : (N : ℝ) ≠ 0 := by exact_mod_cast (by omega : N ≠ 0)
+  have hEndpoint : a + (N : ℝ) * hStep = b := by
+    rw [hStep_def]
+    field_simp
+    ring
+  -- Step 3: Define knot values y i = f(a + i*hStep) for i ≤ N, else 0
+  set y : ℕ → ℝ := fun i => if i ≤ N then f (a + (i : ℝ) * hStep) else 0 with hy_def
+  -- Step 4: The constructed reluMLP
+  refine ⟨N + 1, cybenkoW₁ N, cybenkoB₁ a hStep N, cybenkoW₂ hStep N y, cybenkoB₂ y, ?_⟩
+  intro x hx
+  -- Step 5: Expand reluMLP via reluMLP_cybenko_eq
+  rw [reluMLP_cybenko_eq a hStep N y x hN_pos]
+  -- Step 6: cybenkoMLP = cybenkoPL on [a, b] (via cybenkoMLP_eq_PL_of_le with a ≤ x)
+  rw [cybenkoMLP_eq_PL_of_le hx.1]
+  -- Step 7: Find i ∈ {0, ..., N-1} such that t_i ≤ x ≤ t_{i+1}
+  have ⟨i, hiN, hxL, hxR⟩ : ∃ i : ℕ, i < N ∧
+      a + (↑i : ℝ) * hStep ≤ x ∧ x ≤ a + ((↑i : ℝ) + 1) * hStep := by
+    -- Use Nat.find-like construction: i = floor((x-a) / hStep), capped at N-1
+    have hxa : 0 ≤ x - a := by linarith [hx.1]
+    have hxb : x - a ≤ (N : ℝ) * hStep := by
+      have := hx.2
+      rw [← hEndpoint] at this
+      linarith
+    -- Let i = min ⌊(x-a)/hStep⌋ (N-1)
+    set k : ℕ := ⌊(x - a) / hStep⌋.toNat with hk_def
+    have h_floor_nn : 0 ≤ ⌊(x - a) / hStep⌋ :=
+      Int.floor_nonneg.mpr (div_nonneg hxa hStep_pos.le)
+    have hk_cast : (k : ℝ) = (⌊(x - a) / hStep⌋ : ℝ) := by
+      have : ((k : ℕ) : ℤ) = ⌊(x - a) / hStep⌋ := by
+        show ((⌊(x - a) / hStep⌋.toNat : ℕ) : ℤ) = _
+        exact Int.toNat_of_nonneg h_floor_nn
+      exact_mod_cast this
+    by_cases hkN : k < N
+    · refine ⟨k, hkN, ?_, ?_⟩
+      · -- a + k*hStep ≤ x
+        have hk_le : (k : ℝ) ≤ (x - a) / hStep := by
+          rw [hk_cast]; exact Int.floor_le _
+        have : (k : ℝ) * hStep ≤ x - a := by
+          rw [← le_div_iff₀ hStep_pos]; exact hk_le
+        linarith
+      · -- x ≤ a + (k+1)*hStep
+        have hk_lt : (x - a) / hStep < (k : ℝ) + 1 := by
+          rw [hk_cast]; exact Int.lt_floor_add_one _
+        have : x - a < ((k : ℝ) + 1) * hStep := by
+          rw [← div_lt_iff₀ hStep_pos]; exact hk_lt
+        linarith
+    · -- k ≥ N case: use i = N - 1, need x ≥ t_{N-1}
+      push_neg at hkN
+      refine ⟨N - 1, by omega, ?_, ?_⟩
+      · -- a + (N-1)*hStep ≤ x
+        have hNm1 : ((N - 1 : ℕ) : ℝ) = (N : ℝ) - 1 := by
+          have : 1 ≤ N := hN_pos
+          push_cast [Nat.cast_sub this]
+          ring
+        rw [hNm1]
+        -- Need: a + (N - 1) * hStep ≤ x
+        have h_kge : (N : ℝ) ≤ (x - a) / hStep := by
+          have hkfloor : (k : ℝ) ≤ (x - a) / hStep := by
+            rw [hk_cast]; exact Int.floor_le _
+          calc (N : ℝ) ≤ (k : ℝ) := by exact_mod_cast hkN
+            _ ≤ _ := hkfloor
+        have hNm1_mul : ((N : ℝ) - 1) * hStep ≤ x - a := by
+          have h_mul : ((N : ℝ) - 1) * hStep ≤ (x - a) / hStep * hStep := by
+            apply mul_le_mul_of_nonneg_right _ hStep_pos.le
+            linarith
+          rw [div_mul_cancel₀ _ (ne_of_gt hStep_pos)] at h_mul
+          exact h_mul
+        linarith
+      · -- x ≤ a + N*hStep = b
+        have hNm1 : ((N - 1 : ℕ) : ℝ) + 1 = (N : ℝ) := by
+          have : 1 ≤ N := hN_pos
+          push_cast [Nat.cast_sub this]
+          ring
+        rw [hNm1, hEndpoint]; exact hx.2
+  -- Step 8: cybenkoPL on subinterval [t_i, t_{i+1}] equals y_i + s_i * (x - t_i)
+  rw [cybenkoPL_linear_on_subinterval y hStep_pos i hiN x hxL hxR]
+  unfold cybenkoSegment
+  -- Goal: |y i + s_i * (x - (a + i*hStep)) - f x| ≤ ε
+  -- Rewrite the segment value as a convex combination
+  set ti : ℝ := a + (↑i : ℝ) * hStep with hti_def
+  set ti1 : ℝ := a + ((↑i : ℝ) + 1) * hStep with hti1_def
+  -- Convex combination: let λ = (x - ti) / hStep, then y_i + s_i*(x - ti) = λ y_{i+1} + (1-λ) y_i
+  set lam : ℝ := (x - ti) / hStep with hlam_def
+  have hlam_nn : 0 ≤ lam := div_nonneg (by linarith) hStep_pos.le
+  have hlam_le1 : lam ≤ 1 := by
+    rw [hlam_def, div_le_one hStep_pos]
+    have : x ≤ ti + hStep := by rw [hti_def]; linarith
+    linarith
+  have hyi_eq : y i = f (a + (↑i : ℝ) * hStep) := by
+    show (if i ≤ N then f (a + (i : ℝ) * hStep) else (0 : ℝ)) = _
+    have : i ≤ N := by omega
+    simp [this]
+  have hyi1_eq : y (i + 1) = f (a + ((↑i : ℝ) + 1) * hStep) := by
+    show (if i + 1 ≤ N then f (a + ((i + 1 : ℕ) : ℝ) * hStep) else (0 : ℝ)) = _
+    have hi1N : i + 1 ≤ N := by omega
+    rw [if_pos hi1N]
+    congr 2
+    push_cast
+    ring
+  -- y_i + s_i (x - ti) = lam y_{i+1} + (1-lam) y_i
+  have h_convex : y i + cybenkoSlope hStep y i * (x - ti) =
+      lam * y (i + 1) + (1 - lam) * y i := by
+    unfold cybenkoSlope
+    rw [hlam_def]
+    field_simp
+    ring
+  rw [h_convex]
+  -- Uniform continuity: |f(ti) - f x| ≤ ε/2 and |f(ti+1) - f x| ≤ ε/2
+  have hti_mem : ti ∈ Set.Icc a b := by
+    rw [hti_def]
+    refine ⟨?_, ?_⟩
+    · have : 0 ≤ (↑i : ℝ) * hStep := mul_nonneg (by exact_mod_cast Nat.zero_le _) hStep_pos.le
+      linarith
+    · rw [← hEndpoint]
+      have : (↑i : ℝ) * hStep ≤ (N : ℝ) * hStep :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast (by omega : i ≤ N)) hStep_pos.le
+      linarith
+  have hti1_mem : ti1 ∈ Set.Icc a b := by
+    rw [hti1_def]
+    refine ⟨?_, ?_⟩
+    · have : 0 ≤ ((↑i : ℝ) + 1) * hStep := by
+        apply mul_nonneg _ hStep_pos.le
+        have : (0 : ℝ) ≤ (↑i : ℝ) := by exact_mod_cast Nat.zero_le _
+        linarith
+      linarith
+    · rw [← hEndpoint]
+      have hi1_le : (↑i : ℝ) + 1 ≤ (N : ℝ) := by exact_mod_cast (by omega : i + 1 ≤ N)
+      have : ((↑i : ℝ) + 1) * hStep ≤ (N : ℝ) * hStep :=
+        mul_le_mul_of_nonneg_right hi1_le hStep_pos.le
+      linarith
+  have h_dti : dist ti x < δ := by
+    rw [Real.dist_eq, abs_sub_lt_iff]
+    refine ⟨?_, ?_⟩
+    · linarith [hti_def ▸ hxL]
+    · have : x - ti ≤ hStep := by rw [hti_def]; linarith [hti1_def ▸ hxR]
+      linarith
+  have h_dti1 : dist ti1 x < δ := by
+    rw [Real.dist_eq, abs_sub_lt_iff]
+    refine ⟨?_, ?_⟩
+    · have : x - ti1 ≤ 0 := by linarith [hti1_def ▸ hxR]
+      linarith
+    · have : ti1 - x ≤ hStep := by
+        rw [hti1_def, hti_def] at *
+        linarith [hxL]
+      linarith
+  have h_err_L : |y i - f x| ≤ ε / 2 := by
+    rw [hyi_eq, ← hti_def]
+    have := hδ ti hti_mem x hx h_dti
+    rw [Real.dist_eq] at this
+    linarith
+  have h_err_R : |y (i + 1) - f x| ≤ ε / 2 := by
+    rw [hyi1_eq, ← hti1_def]
+    have := hδ ti1 hti1_mem x hx h_dti1
+    rw [Real.dist_eq] at this
+    linarith
+  -- Apply linear_interp_error_bound
+  have := linear_interp_error_bound (yL := y i) (yR := y (i + 1)) (fx := f x) (t := lam)
+    hlam_nn hlam_le1 h_err_L h_err_R
+  linarith
 
 /-! ## Part IV: Interval Bound Propagation (IBP)
 
@@ -810,5 +1252,6 @@ namespace PhysProof
 assert_no_sorry neural_extends_bf_gap_detection
 assert_no_sorry universal_approximation_scalar
 assert_no_sorry spectralGapMatrix_continuous
+assert_no_sorry universal_approximation_scalar_unconditional
 end PhysProof
 -- ============================================================

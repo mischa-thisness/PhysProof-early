@@ -447,7 +447,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-20T20:03:35-06:00 -->
+<!-- Last updated: 2026-04-20T20:56:14-06:00 -->
 
 ## Current Project State
 
@@ -455,14 +455,15 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 18
-- Done: 690 (genuine proofs)
+- Open: 17
+- Done: 691 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 16
+- Ready: 15
 - Blocked: 0
 - Stuck: 2
 
 ### Recently Proven
+- `universal_approximation_scalar_unconditional` — session 249
 - `simply_connected` — session 237
 - `bisectLimit_is_eigenvalue` — session 237
 - `bisectNth_converges_to_ith` — session 237
@@ -474,19 +475,19 @@ Build completed successfully.
 - `integralBounded_inner_diag_eq_integral` — session 219
 - `fermionDualMapExt` — session 219
 - `bounded_integrals_agree_of_represents` — session 219
-- `weighted_stepFun_L2_convergence` — session 211
 
 ### Sessions Completed
-       248 sessions
+       249 sessions
 
 ### Next Priority
-1. **Strengthen the 4 proved weak-form statements.** Pick the most
-   physically-load-bearing one (probably
-   `hydrogen_hamiltonian_selfadjoint_unconditional`) and rewrite its
-   conclusion to reference the concrete Coulomb differential expression
-   `-Δ - e²/|x|`. Re-open as sorry. Queue the Kato-Rellich
-   infrastructure as a Mathlib-gap target.
+### Previous predictions
+Session 248 predicted `universal_approximation_scalar_unconditional`
+as "~200 lines of piecewise-linear-MLP construction, Mathlib-local,
+no external blocker". Actual: ~350-450 lines, Mathlib-local confirmed,
+one mechanical sub-lemma remaining. Under-estimated line count by ~2x
+— the Fin/Finset machinery and uniform-continuity plumbing added
+significant overhead.
 
-2. **Attack the next tier up.** Of the 16 unblocked, the ones with the
-   shortest path to tractability are probably:
-   - `universal_approximation_
+### Predictions for next session
+- `reluMLP_cybenko_eq` (NeuralVerification.lean): MEDIUM — purely
+  mechanic

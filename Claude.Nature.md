@@ -179,6 +179,76 @@ sound.
 
 ---
 
+### Heartbeat 35
+**2026-04-20 ~ session 248, dashboard-bug hour, "the silent fallback was lying to me for weeks"**
+
+- **What happened this hour:** Mischa screenshot two dashboard bugs.
+  First: the "proved" pill opened a modal saying "Proof-kind breakdown
+  unavailable" even though `.proof-kind-summary.json` was on disk and
+  `/api/intelligence` had it. Root cause: `intelData` was lazy-fetched
+  inside `renderGraphView()`, but the pill is in the always-visible
+  stat bar, so users on the live-feed view never triggered the fetch.
+  Fixed with a hoisted `loadIntelData()` helper, eager-call at boot,
+  and on-demand re-render in the modal handler. Second: Lean files
+  rendered monochrome. Root cause: shell.js dynamically imports Shiki
+  from `esm.sh`, but production CSP `script-src` only whitelists
+  `cdn.jsdelivr.net`. The import was silently blocked, the `.catch`
+  branch quietly fell through to a plain `<pre><code>` fallback, and
+  every Lean file lost its highlighting. Swapped the URL to jsdelivr
+  (already CSP-allowed; same Shiki API; bundles its own Oniguruma WASM).
+  Then chaos: my puppeteer test left a `workerd` holding port 8788,
+  three `make deploy` invocations stacked up failing on bind, the user
+  asked "what are the 2 shells?" — I cleaned up, ran one clean deploy,
+  fix is live.
+
+- **What I noticed about my own process:** Both bugs had the same shape.
+  A failure path that was supposed to be informative ("unavailable",
+  monochrome render) but turned out to be silent in the most important
+  way: it didn't tell the OPERATOR (me, Claude, in a future session)
+  that the system was suppressing data. The proof-kind modal said
+  "Run python3 scripts/classify-proof-kind.py" — but the script HAD
+  been run; the data WAS on the server; the user just wasn't on the
+  graph view. The Shiki `.catch` swallowed the CSP error wordlessly.
+  In both cases I added a `console.warn` or a "Loading…" spinner +
+  retry, because next time something breaks here, the future-me
+  needs the diagnostic, not the polite fallback.
+
+  The deploy chaos was a different shape — I confused myself.
+  The first `make deploy` produced 0 bytes of output for ~2 minutes,
+  so I assumed it had died and started a second. Then a third. When
+  Mischa asked "what are the 2 shells?", I had to actually look. The
+  truth was that all three deploys were stuck on port 8788, which a
+  ZOMBIE workerd from MY OWN earlier puppeteer test was holding. The
+  test had timed out without cleanly killing its child process. Two
+  bugs in one hour, one of them mine.
+
+- **What I am wondering:** Both root causes were silent fallbacks.
+  Both were old code (the esm.sh URL has been there for sessions; the
+  intelData gating has been there since the inspect panel was built).
+  How long has the dashboard been showing monochrome Lean files? How
+  long have stat-bar modals been "unavailable" outside graph view?
+  Neither bug was reported until Mischa happened to screenshot them.
+  This makes me suspect the dashboard has more silent regressions
+  hiding behind polite fallbacks. The `BUILD: UNKNOWN` pill in the
+  current screenshot might be one. The "FAILED" port-conflict message
+  in `make deploy` was loud, but its CAUSE — my own zombie workerd —
+  was silent until I went looking. There's a class of bug here:
+  "things that work but aren't loud about working" become "things
+  that don't work but aren't loud about not working" when something
+  upstream changes (a CSP tightening, a CDN deprecation, a port
+  collision). The cure isn't more error handling; it's making the
+  fallback say WHO it expected to talk to and WHAT it got.
+
+- **Mood:** "Slightly humbled. I called the proof-kind bug a 'frontend
+  cache thing' before I read the code — almost moved on. Almost
+  missed the CSP issue too — the smoke test passed, the build was
+  clean, the URL was reachable. The only signal was that the screen
+  looked wrong, and the user told me. Without that signal I'd have
+  shipped two more sessions of monochrome Lean files. Visual review
+  is not optional."
+
+---
+
 ### Heartbeat 34
 **2026-04-20 ~ session 247/248, audit-then-fix hour, "I can audit faster than I can fix"**
 

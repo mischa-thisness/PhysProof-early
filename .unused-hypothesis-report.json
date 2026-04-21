@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T02:03:33.550453+00:00",
+  "generated": "2026-04-21T02:56:11.429883+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -199,7 +199,7 @@
     {
       "name": "ibp_affine_relu_sound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 472,
+      "line": 914,
       "unused": [
         "hbounds",
         "hx"
@@ -228,6 +228,17 @@
       ],
       "total_hypotheses": 4,
       "proof_preview": "by   unfold ryuTakayanagiEntropy   rw [\u2190 add_div]   apply div_le_div_of_nonneg_right hmin   linarith [setup.G_pos]"
+    },
+    {
+      "name": "universal_approximation_scalar_unconditional",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 676,
+      "unused": [
+        "hab",
+        "h\u03b5"
+      ],
+      "total_hypotheses": 4,
+      "proof_preview": "by      have hcpt : IsCompact (Set.Icc a b) := isCompact_Icc   have hunif : UniformContinuousOn f (Set.Icc a b) :=     hcpt.uniformContinuousOn_of_continuous hf"
     },
     {
       "name": "wheeler_bit_not_hidden_variable",
@@ -401,6 +412,36 @@
       "proof_preview": "by      rw [\u2190 h\u0398_intertwines a w hw]      exact \u0398.antiunitary v (qft.poincareRep (a, 1) w)"
     },
     {
+      "name": "cybenkoMLP_eq_PL_of_le",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 438,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 1,
+      "proof_preview": "by   unfold cybenkoMLP cybenkoPL   have hre : relu (x - a) = x - a := relu_eq_of_pos (by linarith)   have hle : relu (a - x) = 0 := relu_eq_zero_of_neg (by lina"
+    },
+    {
+      "name": "cybenkoPL_linear_on_subinterval",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 482,
+      "unused": [
+        "hi"
+      ],
+      "total_hypotheses": 5,
+      "proof_preview": "by   have hh_ne : h \u2260 0 := ne_of_gt hh   have hi_le : i \u2264 N - 1 := by omega   unfold cybenkoPL      rw [show (y 0 + cybenkoSlope h y 0 * (x - a)) = cybenkoSegme"
+    },
+    {
+      "name": "cybenkoSegment_succ",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 458,
+      "unused": [
+        "hh"
+      ],
+      "total_hypotheses": 6,
+      "proof_preview": "by   unfold cybenkoSegment cybenkoSlopeDelta cybenkoSlope   push_cast   field_simp   ring"
+    },
+    {
       "name": "det_surjective_onto_U1",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "line": 1379,
@@ -551,6 +592,16 @@
       "proof_preview": "by   unfold LatticeMassGap   rw [neg_div, neg_pos]   apply div_neg_of_neg_of_pos   \u00b7 exact Real.log_neg (by positivity) ((div_lt_one hev\u2080).mpr hratio)   \u00b7 exact"
     },
     {
+      "name": "linear_interp_error_bound",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 533,
+      "unused": [
+        "ht\u2081"
+      ],
+      "total_hypotheses": 4,
+      "proof_preview": "by   have h_eq : t * yR + (1 - t) * yL - fx = t * (yR - fx) + (1 - t) * (yL - fx) := by ring   rw [h_eq]   calc |t * (yR - fx) + (1 - t) * (yL - fx)|       \u2264 |t"
+    },
+    {
       "name": "mem_gaugeOrbit_iff",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 572,
@@ -563,7 +614,7 @@
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 769,
+      "line": 1211,
       "unused": [
         "h\u03b4"
       ],
@@ -649,6 +700,16 @@
       ],
       "total_hypotheses": 4,
       "proof_preview": "by   unfold quantumMutualInfo; linarith"
+    },
+    {
+      "name": "reluMLP_cybenko_eq",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 580,
+      "unused": [
+        "hN"
+      ],
+      "total_hypotheses": 6,
+      "proof_preview": "by      unfold reluMLP cybenkoMLP cybenkoW\u2081 cybenkoB\u2081 cybenkoW\u2082 cybenkoB\u2082   simp only [Fin.sum_univ_one, Fin.val_zero]         set G : \u2115 \u2192 \u211d := fun j =>     (if"
     },
     {
       "name": "resolventSet_mem_of_dist_lt",
@@ -782,7 +843,7 @@
     }
   ],
   "stats": {
-    "total_findings": 75,
+    "total_findings": 81,
     "findings_with_3plus": 7
   }
 }

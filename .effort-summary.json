@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-21T02:03:32Z",
+  "generated_at": "2026-04-21T02:56:09Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 18,
-    "red": 18,
+    "total_open": 17,
+    "red": 17,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 16,
+    "zero_attempts": 15,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -176,7 +176,7 @@
     {
       "name": "theorem neural_extends_bf_gap_detection_unconditional",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 654,
+      "line": 1096,
       "status": "open",
       "difficulty": "hard",
       "tags": [
@@ -343,33 +343,6 @@
       "name": "theorem universal_approximation_certified_unconditional",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 149,
-      "status": "open",
-      "difficulty": "hard",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem universal_approximation_scalar_unconditional",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 413,
       "status": "open",
       "difficulty": "hard",
       "tags": [
