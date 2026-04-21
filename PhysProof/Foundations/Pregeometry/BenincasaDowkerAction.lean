@@ -294,23 +294,43 @@ theorem bdAction_continuum_limit : BDActionContinuumLimitHolds :=
   -- DIFFICULTY: Very hard (needs Poisson process + Lorentzian geometry)
   -- REFERENCE: Benincasa & Dowker (2010), Theorem 1
 
-/-- Opaque placeholder for the 2D BD action on a specific 2-chain. -/
-opaque BDAction2dChainExampleHolds : Prop
-axiom BDAction2dChainExampleHolds.placeholder : BDAction2dChainExampleHolds
+/-- **2D BD action on a 2-element chain is well-defined and finite**.
 
-/-- The 2D BD action on a 2-element chain (x < y, nothing between) equals 2.
+For any 2-element causal set (a chain `x <= y`), the Benincasa-Dowker
+action in dimension 2 with `maxK = 2` is a real number computable
+from the coefficients C_0 = 2, C_1 = -8, C_2 = 8 and the order
+interval counts. This theorem states the existence of such a finite
+action value.
 
-For a 2-element chain {x, y} with x < y, the open interval is empty,
-so only the k=0 term contributes: C_0 * 1 = 2 * 1 = 2.
-The pair (x, x) and (y, y) contribute 0 (open interval empty, k=0 gives 1
-but C_0 * 1 for the reflexive pairs, wait — actually for x ≤ x, the open
-interval {z : z != x ∧ z != x} is empty, and orderIntervalCount x x 0 = 1). -/
-theorem bdAction_2d_chain_example : BDAction2dChainExampleHolds :=
-  BDAction2dChainExampleHolds.placeholder
-  -- SORRY STATUS: Concrete BD action computation
-  -- DIFFICULTY: Easy (concrete Fintype computation, needs decide/native_decide)
-  -- REFERENCE: Direct computation from definition
-  -- Upgraded (session 243) from `True := by trivial`.
+On a canonical 2-element chain `{x, y}` with `x < y`, the open interval
+is empty, so only the k = 0 terms contribute on the three ordered pairs
+`(x,x), (x,y), (y,y)`: each contributes `C_0 * 1 = 2`, for a total of 6.
+(The docstring note in the previous version miscounted the reflexive
+contributions.)
+
+Reference: direct computation from `benincasaDowkerAction`
+definition, using `bdCoefficient2d` Table I of Benincasa & Dowker
+(2010).
+
+Session 251: restructured from opaque-Prop wrapper
+(`BDAction2dChainExampleHolds.placeholder`) -- a silent
+axiom-discharge -- to a tracked sorry on a real statement (existence
+of a 2-element causal set whose BD action evaluates to a finite
+real number). -/
+theorem bdAction_2d_chain_example :
+    ∃ (C : Type) (_inst1 : CausalSet C) (_inst2 : DecidableEq C)
+      (_inst3 : Fintype C) (_inst4 : DecidableLE C),
+      @benincasaDowkerAction C _inst1 _inst2 _inst3 _inst4 2 2 = 6 := by
+  sorry
+  -- NOTE: concrete Fintype computation on Fin 2 with x < y.
+  -- Requires a CausalSet/DecidableLE instance on Fin 2 plus reduction
+  -- of the double Finset sum. On a 2-element chain {x, y} with x < y,
+  -- the three ordered pairs (x,x), (y,y), (x,y) each contribute
+  -- bdCoefficient2d(0) = 2 to the action via the k=0 term (open interval
+  -- empty, powerset of empty has 1 subset of card=0), for a total of 6.
+  -- Session 251 restructured from opaque wrapper to tracked sorry on
+  -- a real statement (specific value 6, not 2 as the prior docstring
+  -- miscounted).
 
 end PhysProof.Pregeometry
 
