@@ -458,6 +458,71 @@ def cmd_summary(args: argparse.Namespace, db: dict) -> int:
     return 0
 
 
+def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
+    """Write .effort-summary.json for the dashboard intelligence layer."""
+    from datetime import datetime, timezone
+    sorrys = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
+    per_target: list[dict] = []
+    by_v: Counter = Counter()
+
+    for s in sorrys:
+        stats = extract_stats(s)
+        v, unmet = verdict(stats)
+        by_v[v] += 1
+        per_target.append({
+            "name": s["name"],
+            "file": s.get("file"),
+            "line": s.get("line"),
+            "status": s.get("status", "open"),
+            "difficulty": s.get("difficulty"),
+            "tags": s.get("tags") or [],
+            "verdict": v,
+            "attempts": stats["attempts"],
+            "distinct_families": stats["distinct_families"],
+            "probes": stats["probes"],
+            "mathlib_searches": stats["mathlib_searches"],
+            "counterexample_attempts": stats["counterexample_attempts"],
+            "postmortem_written": stats["postmortem_written"],
+            "ladder_max_step": stats["ladder_max_step"],
+            "family_counts": stats["family_counts"],
+            "sessions_touched": stats["sessions"],
+            "unmet": unmet,
+        })
+
+    # Sort worst first so UIs can slice the top N
+    v_order = {"RED": 0, "YELLOW": 1, "GREEN": 2}
+    per_target.sort(key=lambda t: (v_order[t["verdict"]], t["attempts"], t["name"]))
+
+    payload = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "thresholds": {
+            "attempts": MIN_ATTEMPTS,
+            "distinct_families": MIN_DISTINCT_FAMILIES,
+            "probes": MIN_PROBES,
+            "mathlib_searches": MIN_MATHLIB_SEARCHES,
+            "counterexample_attempts": MIN_COUNTEREXAMPLE_ATTEMPTS,
+        },
+        "counts": {
+            "total_open": len(sorrys),
+            "red": by_v.get("RED", 0),
+            "yellow": by_v.get("YELLOW", 0),
+            "green": by_v.get("GREEN", 0),
+            "zero_attempts": sum(1 for t in per_target if t["attempts"] == 0),
+            "with_postmortem": sum(1 for t in per_target if t["postmortem_written"]),
+        },
+        "strategy_families": list(STRATEGY_FAMILIES.keys()),
+        "ladder": LADDER_ORDER,
+        "targets": per_target,
+    }
+
+    out_path = args.write_json
+    with open(out_path, "w") as f:
+        json.dump(payload, f, indent=2, default=str)
+    print(f"Wrote {out_path} ({len(per_target)} targets, "
+          f"{payload['counts']['red']}R/{payload['counts']['yellow']}Y/{payload['counts']['green']}G)")
+    return 0
+
+
 def cmd_briefing(args: argparse.Namespace, db: dict) -> int:
     """Briefing-hook output: markdown table of under-invested targets."""
     sorrys = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
@@ -517,18 +582,22 @@ def main() -> int:
     p.add_argument("--under-invested", action="store_true", help="Only list RED/YELLOW (combined with --report)")
     p.add_argument("--briefing", action="store_true", help="Markdown briefing block (for session briefing)")
     p.add_argument("--json", action="store_true", help="Machine-readable output (with --target)")
+    p.add_argument("--write-json", metavar="PATH", default=None,
+                   help="Write full effort summary JSON to PATH (for dashboard intelligence layer)")
     p.add_argument("--limit", type=int, default=15, help="Max rows in --briefing (default: 15)")
     p.add_argument("--db", default=".sorry-db", help="Path to .sorry-db")
     args = p.parse_args()
 
     # Default to --summary if no mode selected
-    if not any([args.target, args.report, args.summary, args.briefing]):
+    if not any([args.target, args.report, args.summary, args.briefing, args.write_json]):
         args.summary = True
 
     db = load_db(args.db)
 
     if args.target:
         return cmd_target(args, db)
+    if args.write_json:
+        return cmd_write_json(args, db)
     if args.briefing:
         return cmd_briefing(args, db)
     if args.report:

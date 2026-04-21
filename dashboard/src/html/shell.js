@@ -376,6 +376,13 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="effort-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:780px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('effort-modal')">&times;</button>
+    <div class="modal-body" id="effort-modal-body" style="white-space:normal"></div>
+  </div>
+</div>
+
 <div id="journal-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('journal-modal')">&times;</button>
@@ -975,6 +982,114 @@ function showStatTip(which) {
     pkHtml += "</div>";
     pkBody.innerHTML = pkHtml;
     openModal('proof-kind-modal');
+  } else if (which === 'effort') {
+    var efData = intelData && intelData.effort;
+    var efBody = document.getElementById('effort-modal-body');
+    if (!efData) {
+      efBody.innerHTML = "<div style=\"padding:14px\"><h2 style=\"color:var(--amber);margin:0 0 8px\">Effort audit unavailable</h2>"
+        + "<div style=\"font-size:11px;color:var(--text2)\">Run <code>python3 scripts/effort-check.py --write-json .effort-summary.json</code> and push-dashboard.sh to populate.</div></div>";
+      openModal('effort-modal');
+      return;
+    }
+    var efCounts = efData.counts || {};
+    var efThr = efData.thresholds || {};
+    var efTargets = (efData.targets && Object.keys(efData.targets)) || [];
+    var efRows = efTargets.map(function(name) { return efData.targets[name]; });
+    // Sort: RED first (by fewest attempts), then YELLOW, then GREEN.
+    var vOrder = { RED: 0, YELLOW: 1, GREEN: 2 };
+    efRows.sort(function(a, b) {
+      var va = vOrder[a.verdict] || 3, vb = vOrder[b.verdict] || 3;
+      if (va !== vb) return va - vb;
+      if ((a.attempts || 0) !== (b.attempts || 0)) return (a.attempts || 0) - (b.attempts || 0);
+      return (a.name || "").localeCompare(b.name || "");
+    });
+
+    var efRed = efCounts.red || 0;
+    var efYel = efCounts.yellow || 0;
+    var efGrn = efCounts.green || 0;
+    var efTotal = efCounts.total_open || (efRed + efYel + efGrn);
+    var efZero = efCounts.zero_attempts || 0;
+    var efPM = efCounts.with_postmortem || 0;
+
+    var efHtml = "<div style=\"padding:16px;max-height:80vh;overflow:auto\">";
+    efHtml += "<h2 style=\"color:var(--amber);margin:0 0 2px\">EFFORT PROTOCOL — INVESTMENT VERDICT</h2>";
+    efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-bottom:12px\">Session 248+: per-target minimums before a sorry fallback is authorized. Docs: <code>docs/EFFORT-PROTOCOL.md</code>.</div>";
+    efHtml += "<div style=\"font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px\">"
+      + "Claude under-invests in proofs by default. This pill tracks how many open sorrys have insufficient logged effort: "
+      + "< 5 attempts, < 3 strategy families, < 3 probes, or missing the pre-bail post-mortem. "
+      + "RED verdict = KEEP TRYING, regardless of how blocked it feels.</div>";
+
+    // Verdict cards
+    efHtml += "<div style=\"display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px\">";
+    var verds = [
+      { key: "red",    label: "RED",    color: "var(--red)",    desc: "Insufficient investment. Keep trying.",            count: efRed },
+      { key: "yellow", label: "YELLOW", color: "var(--amber)",  desc: "Most thresholds met; bail discouraged.",           count: efYel },
+      { key: "green",  label: "GREEN",  color: "var(--green)",  desc: "All thresholds met + post-mortem. Bail authorized.", count: efGrn }
+    ];
+    verds.forEach(function(v) {
+      efHtml += "<div style=\"border:1px solid var(--border);border-left:3px solid " + v.color + ";border-radius:4px;padding:10px 12px;background:var(--bg2)\">";
+      efHtml += "<div style=\"font-size:22px;font-weight:700;color:" + v.color + "\">" + v.count + "</div>";
+      efHtml += "<div style=\"font-size:11px;font-weight:600;color:var(--text);margin-top:2px\">" + esc(v.label) + "</div>";
+      efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4\">" + esc(v.desc) + "</div>";
+      efHtml += "</div>";
+    });
+    efHtml += "</div>";
+
+    // Summary strip
+    efHtml += "<div style=\"font-size:11px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--amber);border-radius:3px\">"
+      + "<span style=\"color:var(--text3)\">Open sorrys:</span> <strong>" + efTotal + "</strong>"
+      + " · <span style=\"color:var(--text3)\">Zero attempts logged:</span> <strong style=\"color:var(--red)\">" + efZero + "</strong>"
+      + " · <span style=\"color:var(--text3)\">With post-mortem:</span> <strong style=\"color:var(--green)\">" + efPM + "</strong>"
+      + "</div>";
+
+    // Thresholds row
+    efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-bottom:10px\">"
+      + "<strong style=\"color:var(--text2)\">Thresholds:</strong> "
+      + "attempts ≥ " + (efThr.attempts || 5)
+      + " · families ≥ " + (efThr.distinct_families || 3)
+      + " · probes ≥ " + (efThr.probes || 3)
+      + " · mathlib searches ≥ " + (efThr.mathlib_searches || 1)
+      + " · counterexample attempts ≥ " + (efThr.counterexample_attempts || 1)
+      + "</div>";
+
+    // Top under-invested targets table (up to 20 RED/YELLOW)
+    var underRows = efRows.filter(function(r) { return r.verdict !== "GREEN"; }).slice(0, 20);
+    if (underRows.length > 0) {
+      efHtml += "<h3 style=\"color:var(--amber);margin:14px 0 6px;font-size:13px\">Under-invested targets (top " + underRows.length + ")</h3>";
+      efHtml += "<table style=\"width:100%;font-size:11px;border-collapse:collapse\">";
+      efHtml += "<tr>"
+        + "<th style=\"text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">V</th>"
+        + "<th style=\"text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Target</th>"
+        + "<th style=\"text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Attempts</th>"
+        + "<th style=\"text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Fams</th>"
+        + "<th style=\"text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Probes</th>"
+        + "<th style=\"text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Diff</th>"
+        + "</tr>";
+      underRows.forEach(function(r) {
+        var rc = r.verdict === "RED" ? "var(--red)" : "var(--amber)";
+        var bareName = (r.name || "").replace(/^(theorem|def|instance|lemma|abbrev|structure) /, "");
+        efHtml += "<tr>"
+          + "<td style=\"padding:4px 6px;border-bottom:1px solid var(--border3);color:" + rc + ";font-weight:700\">" + esc(r.verdict) + "</td>"
+          + "<td style=\"padding:4px 6px;border-bottom:1px solid var(--border3);font-family:monospace;font-size:10px\">" + esc(bareName) + "</td>"
+          + "<td style=\"text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)\">" + (r.attempts || 0) + "</td>"
+          + "<td style=\"text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)\">" + (r.distinct_families || 0) + "</td>"
+          + "<td style=\"text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)\">" + (r.probes || 0) + "</td>"
+          + "<td style=\"padding:4px 6px;border-bottom:1px solid var(--border3);color:var(--text3);font-size:10px\">" + esc(r.difficulty || "?") + "</td>"
+          + "</tr>";
+      });
+      efHtml += "</table>";
+      if (efRows.length > underRows.length) {
+        efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:6px\">(+" + (efRows.length - underRows.length) + " more targets below the top 20; run <code>make effort-report</code> for full list.)</div>";
+      }
+    }
+
+    efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)\">"
+      + "Strategy ladder: <code>mathlib-lookup</code> → <code>direct</code> → <code>decomposition</code> → <code>alt</code> → <code>parallel</code> (make prove) → <code>verification</code>. "
+      + "Log each attempt: <code>python3 scripts/attempt-log.py &lt;name&gt; --session N --strategy &apos;&lt;prefix&gt;:&lt;what&gt;&apos; --result &lt;r&gt; --reason &apos;&lt;why&gt;&apos;</code>. "
+      + "Source: <code>.effort-summary.json</code> (session 248).</div>";
+    efHtml += "</div>";
+    efBody.innerHTML = efHtml;
+    openModal('effort-modal');
   }
 }
 
@@ -2392,6 +2507,23 @@ function renderStats() {
     + '</div>';
   html += '</div>';
   html += sep;
+
+  // 1b. Effort verdict pill (session 248) — RED/YELLOW/GREEN counts, clickable for under-invested targets
+  var effData = intelData && intelData.effort;
+  if (effData && effData.counts) {
+    var effCounts = effData.counts || {};
+    var effRed = effCounts.red || 0;
+    var effYel = effCounts.yellow || 0;
+    var effGrn = effCounts.green || 0;
+    var effTotal = effCounts.total_open || (effRed + effYel + effGrn);
+    var effColor = effRed > 0 ? "var(--red)" : (effYel > 0 ? "var(--amber)" : "var(--green)");
+    var effLabel = effRed > 0 ? (effRed + " under-invested") : "all invested";
+    html += sep;
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;effort&quot;)" title="Effort Protocol: per-target investment verdict. Click for under-invested targets." style="cursor:pointer">'
+      + '<div class="pp-stat-value" style="color:' + effColor + '">' + effRed + '<span style="color:var(--text3);font-size:13px">/</span>' + effTotal + '</div>'
+      + '<div class="pp-stat-label">effort <span style="font-size:8px;opacity:0.7">(RED)</span></div>'
+      + '</div>';
+  }
 
   // 2. Unblocked count (replaces "ready to attempt")
   html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--amber)">' + readyCount + '</div><div class="pp-stat-label">unblocked</div></div>';

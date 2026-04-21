@@ -1,0 +1,655 @@
+{
+  "generated_at": "2026-04-21T00:30:28Z",
+  "thresholds": {
+    "attempts": 5,
+    "distinct_families": 3,
+    "probes": 3,
+    "mathlib_searches": 1,
+    "counterexample_attempts": 1
+  },
+  "counts": {
+    "total_open": 22,
+    "red": 22,
+    "yellow": 0,
+    "green": 0,
+    "zero_attempts": 20,
+    "with_postmortem": 0
+  },
+  "strategy_families": [
+    "mathlib-lookup",
+    "direct",
+    "decomposition",
+    "alt",
+    "parallel",
+    "verification"
+  ],
+  "ladder": [
+    "mathlib-lookup",
+    "direct",
+    "decomposition",
+    "alt",
+    "parallel",
+    "verification"
+  ],
+  "targets": [
+    {
+      "name": "theorem OS_massGap_implies_Wightman_massGap_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1580,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem OS_reconstruction_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1523,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem atoms_form_crystals_unconditional",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 189,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem berryKeatingConjecture_unconditional",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 236,
+      "status": "open",
+      "difficulty": "millennium",
+      "tags": [
+        "millennium-prize",
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem cpt_implies_equal_masses_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 424,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem cpt_theorem_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 360,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem hydrogen_hamiltonian_selfadjoint_unconditional",
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "line": 409,
+      "status": "open",
+      "difficulty": "medium",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem lattice_to_wightman_unconditional",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1422,
+      "status": "open",
+      "difficulty": "millennium",
+      "tags": [
+        "millennium-prize",
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem neural_extends_bf_gap_detection_unconditional",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 654,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem os_reconstruction_with_mass_gap_unconditional",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 563,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem spectral_gap_halting_reduction_unconditional",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 638,
+      "status": "open",
+      "difficulty": "millennium",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem spectral_gap_hierarchy_unconditional",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 251,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem stones_theorem_unconditional",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 2053,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem transferMatrix_positive_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 362,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem universal_approximation_certified_unconditional",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 149,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem universal_approximation_scalar_unconditional",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 413,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem wightman_to_haagKastler_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 631,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem yang_mills_3d_mass_gap_unconditional",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 437,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem yang_mills_continuum_limit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 285,
+      "status": "open",
+      "difficulty": "millennium",
+      "tags": [
+        "millennium-prize",
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem yang_mills_existence_and_mass_gap_unconditional",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 316,
+      "status": "open",
+      "difficulty": "millennium",
+      "tags": [
+        "millennium-prize",
+        "capstone",
+        "honest-unconditional"
+      ],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "instance BosonNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1416,
+      "status": "stuck",
+      "difficulty": "hard",
+      "tags": [
+        "mathlib-blocker",
+        "completeness",
+        "infinite-dim-algebraic-tensor"
+      ],
+      "verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 1/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "instance FermionNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2106,
+      "status": "stuck",
+      "difficulty": "hard",
+      "tags": [
+        "mathlib-blocker",
+        "completeness",
+        "infinite-dim-algebraic-tensor"
+      ],
+      "verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 1/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    }
+  ]
+}

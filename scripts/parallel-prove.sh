@@ -151,35 +151,46 @@ CRITICAL RULES:
 - NEVER weaken type signatures
 - Run 'lake build PhysProof.$(echo "$FILE" | sed 's|/|.|g' | sed 's|\.lean$||' | sed 's|^PhysProof\.||')' to check
 - If you can't prove it, leave sorry with a NOTE comment explaining what's missing
-- Report: (1) did you prove it? (2) what approach? (3) what blocked you?"
+- **Follow the Effort Protocol** (docs/EFFORT-PROTOCOL.md): log your attempt BEFORE finishing, even if you fail
+- Report: (1) did you prove it? (2) what approach? (3) what blocked you?
+
+WHEN YOU FINISH (mandatory — Effort Protocol):
+  python3 scripts/attempt-log.py $TARGET \\
+      --session $SESSION_ID --strategy 'parallel:<your-agent-strategy>' \\
+      --result <fail|partial|success> --reason '<concise summary of what happened>' \\
+      ${LINES_WRITTEN:+--lines-written N}
+  Replace <your-agent-strategy> with: mathlib-lookup, direct, or decomposition — see below."
 
 # Agent prompts for each strategy
 PROMPT_1="$COMMON_CONTEXT
 
-YOUR STRATEGY: Mathlib search + automation.
+YOUR STRATEGY: Mathlib search + automation. Log attempts as 'parallel:mathlib-lookup:<what>'.
 1. Read the target declaration and understand the goal
 2. Search Mathlib for related lemmas: grep for key type names in .lake/packages/mathlib/
 3. Try exact?, apply?, simp?, omega, norm_num, decide
 4. If a Mathlib lemma almost works, see what's missing
-5. Report what you found"
+5. Report what you found
+6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:mathlib-lookup:<specific-search>'"
 
 PROMPT_2="$COMMON_CONTEXT
 
-YOUR STRATEGY: Manual tactic proof following patterns.
+YOUR STRATEGY: Manual tactic proof following patterns. Log attempts as 'parallel:direct:<what>'.
 1. Read the target declaration and surrounding context (100 lines before/after)
 2. Read the proof patterns in CLAUDE.md (search for 'Proof Patterns')
 3. Build the proof step by step using have/suffices/calc
 4. Use the existing partial proof if sketch progress > 0
-5. Report your proof or what blocked you"
+5. Report your proof or what blocked you
+6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:direct:<specific-approach>'"
 
 PROMPT_3="$COMMON_CONTEXT
 
-YOUR STRATEGY: Decomposition into sub-lemmas.
+YOUR STRATEGY: Decomposition into sub-lemmas. Log attempts as 'parallel:decomposition:<what>'.
 1. Read the target declaration
 2. Break the goal into 2-4 independent sub-goals using 'have' statements
 3. Try to prove each sub-goal independently
 4. Leave sorry on sub-goals you can't prove (with NOTE comments)
-5. Report which sub-goals are proved and which remain"
+5. Report which sub-goals are proved and which remain
+6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:decomposition:<which-decomposition>'"
 
 echo "Launching 3 parallel agents in worktrees..."
 echo "  Agent 1: Mathlib search + automation"
@@ -205,3 +216,18 @@ echo "Or run manually:"
 echo "  claude --prompt \"\$(cat $PROMPT_DIR/agent1.txt)\" &"
 echo "  claude --prompt \"\$(cat $PROMPT_DIR/agent2.txt)\" &"
 echo "  claude --prompt \"\$(cat $PROMPT_DIR/agent3.txt)\" &"
+
+# ── Effort-Protocol dispatch log ──
+# Record that `make prove` was invoked for this target. Each agent will also
+# log its own attempt after completing; this dispatch entry credits the
+# parallel:dispatch ladder step (5) even if agents crash before finishing.
+CURRENT_SESSION=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo 0)
+python3 scripts/attempt-log.py "$TARGET" \
+    --session "$CURRENT_SESSION" \
+    --strategy "parallel:make-prove-dispatched" \
+    --result partial \
+    --reason "Dispatched 3 parallel agents (mathlib-lookup / direct / decomposition). Each agent logs its own outcome." \
+    2>/dev/null || echo "(attempt-log failed — manual: python3 scripts/attempt-log.py $TARGET --session $CURRENT_SESSION --strategy 'parallel:make-prove-dispatched' --result partial --reason '...')"
+
+# Emit a dashboard event too
+bash scripts/emit.sh pipeline_step "parallel_prove_dispatch" "make prove TARGET=$TARGET: 3 agents dispatched" 2>/dev/null || true

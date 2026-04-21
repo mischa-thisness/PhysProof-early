@@ -558,6 +558,19 @@ if os.path.isfile('.unused-hypothesis-report.json'):
     intelligence['unused_hypothesis'] = {r['name']: r for r in uh.get('findings', [])}
     intelligence['unused_hypothesis_stats'] = uh.get('stats', {})
 
+# Effort summary — per-target investment verdicts (session 248)
+if os.path.isfile('.effort-summary.json'):
+    with open('.effort-summary.json') as f:
+        eff = json.load(f)
+    intelligence['effort'] = {
+        'generated_at': eff.get('generated_at'),
+        'thresholds': eff.get('thresholds', {}),
+        'counts': eff.get('counts', {}),
+        'strategy_families': eff.get('strategy_families', []),
+        'ladder': eff.get('ladder', []),
+        'targets': {t['name']: t for t in eff.get('targets', [])},
+    }
+
 # Retrospective — prediction accuracy + session scores
 if os.path.isfile('.retrospective.json'):
     with open('.retrospective.json') as f:

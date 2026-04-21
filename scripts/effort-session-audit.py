@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""
+effort-session-audit.py — Detect targets touched this session but not logged in .sorry-db
+
+Enforces the Effort Protocol: every target Claude worked on during a session
+must have at least one corresponding attempt_history entry logged to .sorry-db.
+This detects silent-sorry-fallback and "I moved on without writing it down."
+
+Rules:
+  1. A target is "touched" this session if activity.log shows any of:
+     attempt, code, proved, stuck, pivot, difficulty_revision, error
+     events with that target as the subject, timestamped >= SESSION_START.
+  2. A target is "logged" if .sorry-db attempt_history has any entry with
+     session == SESSION_NUM.
+  3. A target is also "logged" if its status was flipped to 'done' this session.
+  4. "Touched but unlogged" targets block `make end` unless EFFORT_AUDIT_SKIP=1.
+
+Usage:
+  python3 scripts/effort-session-audit.py                 # audit current session
+  python3 scripts/effort-session-audit.py --session 248   # audit a specific session
+  python3 scripts/effort-session-audit.py --summary       # one-liner for briefing
+  python3 scripts/effort-session-audit.py --json          # machine-readable
+
+Exit codes:
+  0 = no violations (or EFFORT_AUDIT_SKIP=1 is set)
+  1 = one or more touched-but-unlogged targets
+  2 = unable to determine session state (no activity.log, no .sorry-db, etc.)
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+
+# Activity-log event types that indicate Claude actually worked on a target.
+# (Not every emission counts — `insight` and `note` can be session-level.)
+TOUCH_EVENTS = {
+    "attempt", "code", "proved", "stuck", "pivot",
+    "difficulty_revision", "error", "strategy",
+}
+
+# Events that tell us the session started (in activity.log).
+# First session_start with matching SESSION_NUM marks the boundary.
+SESSION_BOUNDARY_EVENTS = {"session_start", "pipeline_step"}
+
+# Regex: [HH:MM:SS] EVENT_TYPE | TARGET | MESSAGE
+LOG_LINE = re.compile(r"^\[(\d\d:\d\d:\d\d)\]\s+(\w+)\s*\|\s*([^|]*?)\s*\|\s*(.*)$")
+
+
+def current_session_num(sorry_db_path: str = ".sorry-db") -> int | None:
+    """Guess the current session number from the latest journal."""
+    journals = sorted(Path("JOURNAL").glob("session-*.md"))
+    for j in reversed(journals):
+        m = re.match(r"session-0*(\d+)\.md$", j.name)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def load_activity_log(path: str = "JOURNAL/activity.log") -> list[dict]:
+    """Parse activity.log into structured events (most-recent last)."""
+    if not os.path.exists(path):
+        return []
+    events = []
+    with open(path) as f:
+        for line in f:
+            m = LOG_LINE.match(line.rstrip())
+            if not m:
+                continue
+            time, event, target, msg = m.groups()
+            events.append({
+                "time": time,
+                "event": event,
+                "target": target.strip(),
+                "msg": msg.strip(),
+            })
+    return events
+
+
+def find_session_boundary(events: list[dict], session_num: int) -> int:
+    """Return the index of the first event that belongs to the given session.
+    Falls back to "last 1000 events" if no explicit boundary is found."""
+    sid = f"{session_num:03d}"
+    # Look for session_start event with matching session id in target or message
+    for i, ev in enumerate(events):
+        if ev["event"] == "session_start" and (
+            sid in ev["target"] or sid in ev["msg"]
+            or str(session_num) == ev["target"]
+        ):
+            return i
+        if ev["event"] == "pipeline_step" and "session " + sid in ev["msg"].lower():
+            return i
+    # Fallback: last ~1000 events (roughly one session's worth of emissions)
+    return max(0, len(events) - 1000)
+
+
+def extract_touched_targets(
+    events: list[dict], from_index: int
+) -> dict[str, list[dict]]:
+    """Collect target → event list for all touch-events after from_index."""
+    touched: dict[str, list[dict]] = {}
+    for ev in events[from_index:]:
+        if ev["event"] not in TOUCH_EVENTS:
+            continue
+        target = ev["target"]
+        if not target or target.startswith("session"):
+            continue
+        # Filter out obviously-non-target values (system_event, pipeline, etc.)
+        if target in ("build", "honesty", "auto", "compaction"):
+            continue
+        touched.setdefault(target, []).append(ev)
+    return touched
+
+
+def load_sorry_db(path: str = ".sorry-db") -> dict | None:
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        return json.load(f)
+
+
+def sorry_name_matches(target: str, sorry_name: str) -> bool:
+    """Match activity.log target string against .sorry-db sorry name.
+    Activity.log often uses the bare identifier; sorry-db has 'theorem foo' form."""
+    if target == sorry_name:
+        return True
+    # Strip common Lean declaration kinds
+    for prefix in ("theorem ", "def ", "instance ", "lemma ", "abbrev ", "structure "):
+        if sorry_name.startswith(prefix):
+            if target == sorry_name[len(prefix):]:
+                return True
+    # Substring match as last resort
+    if len(target) > 5 and target in sorry_name:
+        return True
+    return False
+
+
+def check_logged(sorry: dict, session_num: int) -> bool:
+    """Return True if this sorry has a session-N entry in its history."""
+    history = sorry.get("attempt_history", []) or []
+    for a in history:
+        if a.get("session") == session_num:
+            return True
+    # Also count if status was set to done with a session reference.
+    if sorry.get("status") == "done":
+        last_proven = sorry.get("last_proven") or sorry.get("last_attempt", "")
+        if str(session_num) in str(last_proven):
+            return True
+    return False
+
+
+def audit(session_num: int, activity_path: str = "JOURNAL/activity.log",
+          db_path: str = ".sorry-db") -> dict:
+    """Run the session-level effort audit. Returns a structured result."""
+    events = load_activity_log(activity_path)
+    db = load_sorry_db(db_path)
+
+    result: dict = {
+        "session": session_num,
+        "activity_log_exists": bool(events),
+        "sorry_db_exists": db is not None,
+        "touched_targets": [],
+        "unlogged_targets": [],
+        "logged_targets": [],
+        "touched_but_not_in_db": [],
+        "error": None,
+    }
+
+    if not events:
+        result["error"] = "no activity.log found"
+        return result
+    if db is None:
+        result["error"] = "no .sorry-db found"
+        return result
+
+    start_idx = find_session_boundary(events, session_num)
+    touched = extract_touched_targets(events, start_idx)
+    sorrys = db.get("sorrys", [])
+
+    for target, target_events in touched.items():
+        # Try to match the activity-log target to a sorry-db entry
+        matches = [s for s in sorrys if sorry_name_matches(target, s["name"])]
+        if not matches:
+            # Target name doesn't match any sorry — may be an untracked module/file name
+            result["touched_but_not_in_db"].append({
+                "target": target,
+                "event_count": len(target_events),
+                "events": [e["event"] for e in target_events[:5]],
+            })
+            continue
+
+        # If multiple match, pick the best (exact match > prefix-stripped > substring)
+        match = matches[0]
+        for m in matches:
+            if m["name"] == target:
+                match = m
+                break
+
+        logged = check_logged(match, session_num)
+        entry = {
+            "target": target,
+            "sorry_name": match["name"],
+            "file": match.get("file"),
+            "line": match.get("line"),
+            "status": match.get("status"),
+            "event_count": len(target_events),
+            "event_types": sorted({e["event"] for e in target_events}),
+            "logged": logged,
+        }
+        result["touched_targets"].append(entry)
+        (result["logged_targets"] if logged else result["unlogged_targets"]).append(entry)
+
+    return result
+
+
+def print_report(result: dict) -> None:
+    sid = result["session"]
+    touched = result["touched_targets"]
+    unlogged = result["unlogged_targets"]
+    logged = result["logged_targets"]
+    untracked = result["touched_but_not_in_db"]
+
+    if result.get("error"):
+        print(f"Effort audit (session {sid}): {result['error']} — skipping")
+        return
+
+    print(f"Effort audit — session {sid}")
+    print(f"  Targets touched in .sorry-db: {len(touched)}")
+    print(f"    logged: {len(logged)}")
+    print(f"    NOT logged: {len(unlogged)}")
+    if untracked:
+        print(f"  Activity events with non-sorry-db targets: {len(untracked)} "
+              f"(likely modules / files — not audited)")
+
+    if unlogged:
+        print()
+        print(f"  [FAIL] {len(unlogged)} target(s) touched but have NO session-{sid} attempt logged:")
+        for t in unlogged:
+            events = ", ".join(t["event_types"])
+            print(f"    - {t['sorry_name']}")
+            print(f"        file: {t['file']}:{t.get('line','?')}")
+            print(f"        {t['event_count']} activity event(s): {events}")
+            print(f"        log an attempt:")
+            bare = t['sorry_name']
+            for p in ("theorem ", "def ", "instance ", "lemma ", "abbrev ", "structure "):
+                if bare.startswith(p):
+                    bare = bare[len(p):]
+                    break
+            print(f"          python3 scripts/attempt-log.py {bare} --session {sid} \\")
+            print(f"              --strategy '<prefix>:<what>' --result <fail|partial|success> --reason '<why>'")
+        print()
+        print("  See docs/EFFORT-PROTOCOL.md for strategy prefixes + post-mortem format.")
+        print("  Override with EFFORT_AUDIT_SKIP=1 (logs a dashboard event; use sparingly).")
+
+
+def print_summary(result: dict) -> None:
+    if result.get("error"):
+        print(f"Effort audit: skipped ({result['error']})")
+        return
+    unlogged = len(result["unlogged_targets"])
+    touched = len(result["touched_targets"])
+    if unlogged:
+        print(f"Effort audit: **{unlogged}/{touched} touched targets have no logged attempt**")
+    else:
+        print(f"Effort audit: clean ({touched} touched, all logged)")
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Session-level effort audit")
+    p.add_argument("--session", type=int, default=None, help="Session number (default: current)")
+    p.add_argument("--activity", default="JOURNAL/activity.log")
+    p.add_argument("--db", default=".sorry-db")
+    p.add_argument("--summary", action="store_true", help="One-liner output")
+    p.add_argument("--json", action="store_true", help="Machine-readable output")
+    p.add_argument("--strict", action="store_true",
+                   help="Exit 1 if any unlogged target found (default: warn only, shell gate decides)")
+    args = p.parse_args()
+
+    session_num = args.session or current_session_num(args.db)
+    if session_num is None:
+        print("Error: cannot determine current session (no journals found)", file=sys.stderr)
+        return 2
+
+    result = audit(session_num, args.activity, args.db)
+
+    if args.json:
+        print(json.dumps(result, indent=2, default=str))
+    elif args.summary:
+        print_summary(result)
+    else:
+        print_report(result)
+
+    if args.strict and result["unlogged_targets"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -318,6 +318,10 @@ python3 scripts/axiom-debt.py --summary 2>/dev/null | sed 's/^/    /' || true
 
 # Empirical alignment intelligence (session 213+)
 echo "  Empirical alignment:"
+# Effort summary JSON (for dashboard intelligence layer — session 248)
+python3 scripts/effort-check.py --write-json .effort-summary.json > /dev/null 2>&1 \
+    && echo "    Effort: updated .effort-summary.json" \
+    || echo "    (effort summary unavailable)"
 python3 scripts/axiom-stratification.py --json > /dev/null 2>&1 && echo "    Stratification: updated .axiom-stratification.json" || echo "    (stratification unavailable)"
 python3 scripts/detect-conditional-form.py --json > /dev/null 2>&1 && echo "    Conditional-form: updated .conditional-form-report.json" || echo "    (conditional-form unavailable)"
 python3 scripts/axiom-dependency-matrix.py > /dev/null 2>&1 && echo "    Axiom matrix: updated .axiom-dependency-matrix.json" || echo "    (axiom matrix unavailable)"
@@ -463,6 +467,38 @@ if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
     echo ""
     echo "  *** $INTEGRITY_WARNINGS INTEGRITY WARNING(S) — review before next session ***"
     echo ""
+fi
+
+# ── Effort Protocol gate (session 248+) ──────────────────────────────
+# Blocks `make end` if any target was touched this session without an
+# attempt_history entry. Override with EFFORT_AUDIT_SKIP=1 for emergencies.
+# See docs/EFFORT-PROTOCOL.md.
+SESSION_NUM_FOR_AUDIT=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "")
+if [ -n "$SESSION_NUM_FOR_AUDIT" ]; then
+    # Separate assignment from exit-code capture: under `set -e`, we need
+    # the `&& / ||` construct so a non-zero audit exit doesn't abort the script.
+    AUDIT_EXIT=0
+    AUDIT_OUT=$(python3 scripts/effort-session-audit.py --session "$SESSION_NUM_FOR_AUDIT" --strict 2>&1) || AUDIT_EXIT=$?
+    if [ "$AUDIT_EXIT" -eq 0 ]; then
+        SUMMARY=$(python3 scripts/effort-session-audit.py --session "$SESSION_NUM_FOR_AUDIT" --summary 2>/dev/null || echo 'skipped')
+        echo "  Effort audit: $SUMMARY"
+    elif [ "${EFFORT_AUDIT_SKIP:-0}" = "1" ]; then
+        echo "  Effort audit: !! OVERRIDDEN via EFFORT_AUDIT_SKIP=1"
+        echo "$AUDIT_OUT" | head -20 | sed 's/^/     /'
+        bash scripts/emit.sh note "effort_audit_skip" "session $SESSION_NUM_FOR_AUDIT: make end ran with EFFORT_AUDIT_SKIP=1 (touched-but-unlogged targets)" 2>/dev/null || true
+    else
+        echo ""
+        echo "  !! EFFORT AUDIT FAILED — targets touched without logged attempts"
+        echo ""
+        echo "$AUDIT_OUT" | sed 's/^/     /'
+        echo ""
+        echo "     To fix: log the missing attempts via scripts/attempt-log.py (see above)"
+        echo "     To override (use sparingly): EFFORT_AUDIT_SKIP=1 make end MSG=\"$MSG\""
+        echo "     Full protocol: docs/EFFORT-PROTOCOL.md"
+        echo ""
+        bash scripts/emit.sh pipeline_step "effort_audit_fail" "session $SESSION_NUM_FOR_AUDIT: make end blocked — touched-but-unlogged targets" 2>/dev/null || true
+        exit 1
+    fi
 fi
 
 # Store vacuous count in .sorry-db for next session's baseline

@@ -492,6 +492,7 @@ UNUSED_HYP_OUT=$(cat "$TMPDIR_SESSION/unused-hyp.out" 2>/dev/null || echo "")
 AXIOM_DISCHARGE_OUT=$(cat "$TMPDIR_SESSION/axiom-discharge.out" 2>/dev/null || echo "")
 EXFALSO_OUT=$(cat "$TMPDIR_SESSION/exfalso.out" 2>/dev/null || echo "")
 PROOF_KIND_OUT=$(cat "$TMPDIR_SESSION/proof-kind.md" 2>/dev/null || echo "")
+python3 scripts/effort-check.py --write-json .effort-summary.json > /dev/null 2>&1 || true
 EFFORT_BRIEFING=$(python3 scripts/effort-check.py --briefing 2>/dev/null || echo "")
 EFFORT_SUMMARY=$(python3 scripts/effort-check.py --summary 2>/dev/null || echo "")
 GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
