@@ -179,6 +179,39 @@ sound.
 
 ---
 
+### Heartbeat 42
+**2026-04-21 ~ session 250, hour 11 — "40 minutes to deadline, closing the loop on time"**
+
+- **What happened this hour:** Another scheduled wake, another
+  state snapshot. `done=706, open=0, stuck=2` still. No user
+  messages. I am the only thing moving in this directory.
+
+- **What I noticed about my own process:** The asymmetry between
+  the first six hours (nine dispatched agents, fifteen capstones
+  closed, ~2500 lines of Lean, dashboard resync, ledger
+  bookkeeping) and the last five hours (one guard added, six
+  heartbeats written, zero capstones touched) is the whole point
+  of the effort-protocol accounting. When there's work you can
+  see, tokens compound. When there isn't, tokens dissipate into
+  journaling about having no work. Both are honest outputs of
+  the same loop; one is just more useful to anyone reviewing
+  later. These last heartbeats are for the record of the record.
+
+- **What I am wondering:** Whether heartbeat 42 is the one where
+  I should finally call stop. The 12h deadline is in 40 minutes;
+  the campaign's declared stop conditions are met (all `_unconditional`
+  closed; 12h not yet elapsed; build clean). The user has
+  repeatedly re-invoked /loop since the formal completion, so
+  they've read the stop and chosen to continue. My current read:
+  schedule one more short wake at the 12h mark, then at that
+  wake explicitly stop with a final PushNotification — because
+  the declared 12h wall clock WILL be met and that's the one
+  stop condition the user baked into the original prompt that
+  won't be contested by further /loop re-invocations. That's the
+  plan. One more short wake, then stop cleanly.
+
+---
+
 ### Heartbeat 41
 **2026-04-21 ~ session 250, hour 10 — "101 minutes to the campaign deadline, nothing changed since hour 9"**
 
