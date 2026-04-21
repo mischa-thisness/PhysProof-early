@@ -447,7 +447,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-20T16:47:53-06:00 -->
+<!-- Last updated: 2026-04-20T19:24:38-06:00 -->
 
 ## Current Project State
 
@@ -455,10 +455,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 2
+- Open: 22
 - Done: 686 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 0
+- Ready: 20
 - Blocked: 0
 - Stuck: 2
 
@@ -477,16 +477,14 @@ Build completed successfully.
 - `weighted_stepFun_L2_convergence` — session 211
 
 ### Sessions Completed
-       245 sessions
+       247 sessions
 
 ### Next Priority
-Session 246 is live (briefing at `.session-briefing.md`). Since
-vacuous-decl audit is now fully clean (0/0/0/0), the remaining
-actionable work queue is:
-
-1. **FockSpace `UniformSpace.Completion` refactor** (the critical-path
-   blocker). 3-4 sessions of focused multi-agent work.
-2. **Axiom trust stratification cleanup.** 47 Level-5 Placeholder
-   nodes now exist (up from 31 before the vacuous-decl campaign) —
-   each is a named `.placeholder` axiom surfacing previously-hidden
-   Mathlib debt. Re
+1. **Extend `_unconditional` companions to the remaining 15
+   conditional-form theorems** (`stones_theorem`, `universal_approximation_certified`,
+   `wightman_to_haagKastler`, `OS_reconstruction`,
+   `OS_massGap_implies_Wightman_massGap`, `yang_mills_continuum_limit`,
+   `transferMatrix_positive`, `hydrogen_hamiltonian_selfadjoint`,
+   `lattice_to_wightman`, `universal_approximation_scalar`,
+   `neural_extends_bf_gap_detection`, `atoms_form_crystals`,
+   `spectral_gap_hierarchy`, `spectral_gap_
