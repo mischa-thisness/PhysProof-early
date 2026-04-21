@@ -44,11 +44,25 @@ immediately provable.
   ## Current Mathlib Gaps (as of v4.30.0-rc1, April 2026)
 
   1. **SymmetricPower InnerProductSpace**: Mathlib has `SymmetricPower` as a type
-     but no `InnerProductSpace` instance. Blocks all FockSpace n-particle sector sorrys.
-     Reference: Reed & Simon Vol. II, Ch. X.7.
+     but no `InnerProductSpace` instance. Blocks FockSpace n-particle sector inner-product
+     reasoning. Reference: Reed & Simon Vol. II, Ch. X.7.
 
   2. **ExteriorPower InnerProductSpace**: Same issue for fermionic sectors.
      Reference: Reed & Simon Vol. II, Ch. X.7.
+
+  ## Separate: FockSpace `instCompleteSpace` is NOT a Mathlib debt (session 251)
+
+  The 2 open sorrys at `FockSpace.lean:1418,2108` (`BosonNParticleSpace.instCompleteSpace`
+  and `FermionNParticleSpace.instCompleteSpace`) are NOT resolved by items 1-2 above.
+  Session 251 re-probe (agent 4): algebraic `Sym[ℂ]^n h` / `⋀[ℂ]^n h` are NOT complete
+  as metric spaces when `h` is infinite-dimensional (the actual use case is
+  `L²(ℝ³, dΩ_m)` in `ScalarField.lean:622-623`). Adding IPS instances to Mathlib
+  would not make the algebraic tensor complete.
+
+  Correct fix is a PhysProof-side refactor to `UniformSpace.Completion`-based
+  n-particle spaces (Reed-Simon Vol. II Ch. X.7, "Fock space as Hilbert completion of
+  algebraic symmetric tensor algebra"). Estimated 500+ lines. Not a Mathlib-upstream
+  blocker; tracked separately.
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic
