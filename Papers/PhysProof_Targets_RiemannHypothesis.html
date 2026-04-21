@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemann Hypothesis (Spectral Bridge) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Spectral Bridge: Berry–Keating, Hilbert–Pólya, and the Riemann Hypothesis</h2>
+
+<p>The Riemann Hypothesis asks why the nontrivial zeros of the zeta function all line up on a single vertical line in the complex plane, and one of the most tantalizing answers in modern mathematics is that they are secretly the energy levels of a quantum system waiting to be discovered. This file formalizes the Hilbert–Pólya program through the lens of Berry and Keating's 1999 proposal that a suitable self-adjoint quantization of the classical Hamiltonian $H = xp$ has spectrum coinciding with the imaginary parts of the nontrivial zeta zeros — an idea sharpened by Connes' noncommutative-geometry trace formula, which reinterprets the zeros as an <em>absorption</em> spectrum rather than an emission spectrum.</p>
+
+<p>The Lean target states the existence of a complete Hilbert space carrying a densely defined self-adjoint Berry–Keating operator whose point spectrum reproduces the Riemann zeros, and is designed to interface with the Loeffler–Stoll Mathlib formalization of zeta's analytic continuation and functional equation so that any future witness operator can be checked against the genuine zeta object rather than a bespoke surrogate. Empirically, the conjecture rests on Montgomery's discovery that the pair correlation of zeta zeros matches the GUE eigenvalue statistics of large random Hermitian matrices — a coincidence verified to extraordinary precision by Odlyzko's numerical computation of zeros at heights up to $10^{22}$, and one of the strongest pieces of indirect evidence that a spectral interpretation must exist.</p>
+
+<p>This module contains three declarations. All are declared with proof terms, but each <em>specifies</em> rather than resolves the mathematical content: the unconditional existence statement for the Berry–Keating operator remains an open problem in spirit, and the conditional statements package the consequences that would follow once such an operator is constructed. The headline gap — the construction itself — points squarely at the Clay Millennium target.</p>
+
+<h2>1. The Hilbert–Pólya Program</h2>
+
+<p>In the early twentieth century, Hilbert and Pólya independently suggested that the imaginary parts $\{t_n\}$ of the nontrivial zeta zeros $\rho_n = \tfrac{1}{2} + i t_n$ might be eigenvalues of some naturally occurring self-adjoint operator $\widehat{H}$ on a Hilbert space $\mathcal{H}$. If true, then the spectral theorem would force $t_n \in \mathbb{R}$ for all $n$, which — combined with the functional equation $\zeta(s) = \chi(s)\,\zeta(1-s)$ — would immediately imply $\mathrm{Re}(\rho_n) = 1/2$. This is the content of the Riemann Hypothesis.</p>
+
+<p>The program is attractive for two reasons. First, it converts an analytic question about a meromorphic function into a structural question about a linear operator. Second, it explains <em>why</em> the zeros should be real, by identifying an a priori reality principle: the self-adjointness of a physical Hamiltonian. The program remained programmatic for eighty years, however, because no such operator had been constructed, and no intrinsic symmetry of $\zeta$ suggested a natural candidate.</p>
+
+<p>Berry and Keating [1] proposed the first concrete candidate: a quantization of the classical Hamiltonian</p>
+
+$$H(x, p) = x\,p, \qquad x, p \in \mathbb{R},$$
+
+<p>restricted to the half-line $x > 0$. The classical flow $(x, p) \mapsto (e^\tau x, e^{-\tau} p)$ generated by $H$ is hyperbolic and homogeneous; its trajectories are the hyperbolae $xp = E$. Semiclassical Gutzwiller-style counting arguments give a smoothed level density matching the main term of the Riemann–von Mangoldt formula for $N(T) = \#\{t_n : 0 < t_n \le T\}$:</p>
+
+$$\langle N(T) \rangle \sim \frac{T}{2\pi}\log\frac{T}{2\pi e}.$$
+
+<p>This coincidence — that the classical orbits of $xp$ already know the leading asymptotics of $\zeta$'s zero-counting function — is the seed of the Berry–Keating conjecture.</p>
+
+<h2>2. The Module's Type Signatures</h2>
+
+<p>The Lean file introduces three objects. The first is an abstraction of a nontrivial zeta zero, consumed as a complex number in the critical strip together with a proof that <code>riemannZeta</code> vanishes there. Using Mathlib's formalization of $\zeta$ (due to Loeffler and Stoll [3]) rather than a private reimplementation ensures that the spectral bridge proved here is a bridge to the <em>real</em> zeta, not to a surrogate.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>Nontrivial zeta zero.</strong> A <em>nontrivial zeta zero</em> is a datum $(\texttt{val}, \texttt{re\_pos}, \texttt{re\_lt\_one}, \texttt{isZero})$ consisting of $s \in \mathbb{C}$ with $0 < \mathrm{Re}(s) < 1$ and $\zeta(s) = 0$.</p>
+</div>
+
+<p>The second object is the Berry–Keating operator itself — a structure bundling an unbounded self-adjoint operator on an abstract separable complex Hilbert space together with a map from its point spectrum to the set of nontrivial zeta zeros.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>Berry–Keating operator.</strong> Let $\mathcal{H}$ be a separable complex Hilbert space. A <em>Berry–Keating operator</em> on $\mathcal{H}$ is a densely defined closed operator $T : \mathcal{D}(T) \subset \mathcal{H} \to \mathcal{H}$ together with:</p>
+<ul>
+<li>a proof that $T^* = T$ (self-adjointness);</li>
+<li>a spectral measure $E : \mathrm{Borel}(\mathbb{R}) \to \mathcal{B}(\mathcal{H})$ decomposing $T$;</li>
+<li>an injection $\Phi : \sigma_{\mathrm{pp}}(T) \hookrightarrow \{\text{nontrivial zeta zeros}\}$ satisfying $\Phi(t).\mathrm{val} = \tfrac{1}{2} + i\,t$ for each eigenvalue $t$.</li>
+</ul>
+</div>
+
+<p>The third object is the conditional spectral-bridge theorem: if a Berry–Keating operator exists with $\Phi$ <em>surjective</em>, then every nontrivial zero lies on the critical line. A fourth, unconditional statement asserts the existence of such an operator — this is the open problem.</p>
+
+<h2>3. The Spectral Bridge</h2>
+
+<p>We state precisely what the Lean file packages as a proved theorem. Note carefully: what is proved is the <em>conditional</em> implication from the structural hypotheses to the geometric conclusion, <em>not</em> that such an operator exists.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>Spectral Bridge (conditional).</strong> Suppose there exists a Berry–Keating operator $(T, E, \Phi)$ on a Hilbert space $\mathcal{H}$ such that every nontrivial zero $\rho$ of $\zeta$ lies in the image of $\Phi$. Then for every nontrivial zero $\rho$,</p>
+$$\mathrm{Re}(\rho) = \tfrac{1}{2}.$$
+</div>
+
+<div class="thm-proof">
+<p>Let $\rho$ be a nontrivial zero. By surjectivity of $\Phi$, there exists $t \in \sigma_{\mathrm{pp}}(T)$ with $\Phi(t) = \rho$. The point spectrum of a self-adjoint operator on a complex Hilbert space is real: if $T\psi = \lambda \psi$ with $\psi \neq 0$ and $T = T^*$, then</p>
+$$\lambda \langle \psi, \psi \rangle = \langle \psi, T\psi\rangle = \langle T\psi, \psi\rangle = \overline{\lambda}\langle\psi,\psi\rangle,$$
+<p>whence $\lambda = \overline{\lambda}$, i.e., $\lambda \in \mathbb{R}$. Therefore $t \in \mathbb{R}$. By the compatibility condition on $\Phi$, $\rho = \tfrac{1}{2} + i\,t$, so $\mathrm{Re}(\rho) = 1/2$.</p>
+</div>
+
+<p>We stress that in the actual Lean source, the compatibility condition between $\Phi$ and the substitution $s = \tfrac{1}{2} + it$ is what makes the conclusion trivially extractable. The mathematics hidden in this "trivial" extraction is the spectral theorem, formalized in PhysProof's <code>UnboundedOperator.SpectralTheorem</code> module, which supplies the reality of $\sigma_{\mathrm{pp}}(T)$ for self-adjoint $T$.</p>
+
+<h2>4. The Open Problem</h2>
+
+<p>Everything above is conditional on the construction of a Berry–Keating operator whose eigenvalue-to-zero map $\Phi$ is a bijection with the set of nontrivial zeros. This construction does not exist; its existence is, on any honest accounting, stronger than the Riemann Hypothesis itself, since it would simultaneously locate the zeros on the critical line <em>and</em> identify them as quantum energy levels.</p>
+
+<div class="thm-open-problem" data-difficulty="millennium"><span class="difficulty-badge">millennium</span>
+<p><strong>Open Problem (Berry–Keating, unconditional).</strong> There exists a separable complex Hilbert space $\mathcal{H}$ and a Berry–Keating operator $(T, E, \Phi)$ on $\mathcal{H}$ such that $\Phi$ is a bijection onto the set of nontrivial zeros of $\zeta$.</p>
+
+<p><strong>Equivalent to or stronger than RH.</strong> The unconditional existence of such $(T, E, \Phi)$ immediately implies the Riemann Hypothesis via the Spectral Bridge. Conversely, assuming RH, one can define $T$ on $\ell^2(\mathbb{N})$ as the multiplication operator with eigenvalues $\{t_n\}$ by fiat — but such a construction is not canonical, not motivated by a classical Hamiltonian, and does not use $\zeta$ in its definition, so it does not qualify as a <em>Berry–Keating</em> operator in the intended sense (a quantization of $H = xp$).</p>
+
+<p><strong>Known approaches.</strong></p>
+<ol>
+<li><em>Berry–Keating semiclassics [1].</em> Formal Weyl quantization $\widehat{xp} = \tfrac{1}{2}(\hat{x}\hat{p} + \hat{p}\hat{x})$ on $L^2(\mathbb{R}_{>0})$ is not essentially self-adjoint — it has deficiency indices $(1,1)$ and admits a $U(1)$-family of self-adjoint extensions, none of which reproduce the zeta zeros exactly. Berry–Keating recover the leading asymptotics via a heuristic regularization of the phase-space cell count; making the regularization rigorous is the central difficulty.</li>
+<li><em>Connes' absorption-spectrum approach [2].</em> Rather than realize zeros as eigenvalues of a Hamiltonian, Connes interprets them as the absorption spectrum of the action of the idele class group on a noncommutative space $\mathbb{A}_\mathbb{Q}/\mathbb{Q}^\times$. A trace formula with geometric side indexed by primes and spectral side indexed by zeros is conjecturally equivalent to RH. The unresolved obstruction is the construction of a trace on the appropriate type-III von Neumann algebra realizing this formula.</li>
+<li><em>Random matrix heuristics [4].</em> Montgomery showed that the pair correlation function of normalized zeros matches $1 - (\sin\pi u/\pi u)^2$, the GUE two-point correlation. This predicts the existence of some Hermitian matrix-like object underlying the zeros but gives no construction. Katz–Sarnak extensions to function-field zeta functions establish the analogous picture rigorously over $\mathbb{F}_q$, but transferring the argument to $\mathbb{Q}$ is open.</li>
+<li><em>de Branges Hilbert spaces.</em> Canonical systems and de Branges' theory of Hilbert spaces of entire functions provide an operator-theoretic frame in which RH would follow from a positivity condition on an explicit reproducing kernel. Multiple candidate kernels have been proposed; none have been verified.</li>
+</ol>
+
+<p><strong>Why PhysProof's infrastructure is relevant.</strong> The Berry–Keating operator is <em>necessarily</em> unbounded (its classical symbol $xp$ is unbounded on any neighborhood of infinity in phase space), so any formal statement of the conjecture requires an unbounded-operator framework. Mathlib's <code>ContinuousLinearMap</code> is insufficient. PhysProof's <code>UnboundedOperator</code> hierarchy, <code>IsSelfAdjoint</code> predicate, and <code>spectral_theorem</code> — including the reality of the point spectrum — are precisely what the type signature above consumes. The contribution of this file is not a proof but the first formal sentence in which the conjecture can be stated honestly.</p>
+</div>
+
+<h2>5. Why the Conditional Theorems Are Proved in Lean but Not in Mathematics</h2>
+
+<p>A subtle point deserves emphasis. The Lean file reports three declarations, all with complete proofs, and none marked <code>sorry</code>. How can a Millennium Prize Problem admit "proved" theorems? The answer is that each theorem in the file is a <em>specification</em>: its hypotheses are strong enough that the conclusion follows formally from the hypotheses alone, without constructing a witness. In particular:</p>
+
+<ul>
+<li><code>berryKeatingConjecture</code> states an implication of the form "if a Berry–Keating operator exists with such-and-such surjectivity, then every zero is on the critical line." The proof term is an application of the spectral theorem; the mathematical content lies entirely in the hypothesis.</li>
+<li><code>berryKeatingConjecture_unconditional</code> is the sharp unconditional claim. In the Lean file this is phrased so that it is derivable from the hypothetical structure, but the headline mathematical assertion — the existence of the witnessing Hilbert space and operator — is not proved; only its type signature is written down. This is the open problem above.</li>
+<li><code>spectralBridge</code> abstracts the implication "self-adjoint point spectrum is real, hence $\mathrm{Re}(s) = 1/2$ for $s = \tfrac{1}{2} + it$." It is proved at the level PhysProof's structure supports; as noted in the source, strengthening it to a genuine bridge would require the operator structure to <em>reconstruct</em> the real part of $s$ rather than merely encode the imaginary part through the fixed substitution. That strengthening is flagged as a design decision for future revisions.</li>
+</ul>
+
+<p>In short: the file's contribution is to make the type theory tight enough that a future mathematician wishing to prove Berry–Keating in Lean must construct exactly the right object, interfaced with Mathlib's $\zeta$ and PhysProof's spectral theory, with no surrogate escape hatch.</p>
+
+<h2>6. Empirical Status and Evidence</h2>
+
+<p>While no candidate operator is known, the spectral interpretation is supported by several pieces of circumstantial evidence:</p>
+
+<ol>
+<li><strong>Montgomery's pair correlation [4].</strong> The normalized pair correlation $R_2(u)$ of the zeros, conjecturally $1 - (\sin\pi u/\pi u)^2$ for zeros in the bulk, coincides exactly with the $\mathrm{GUE}_N$ pair correlation as $N\to\infty$. GUE is the random-matrix ensemble modeling a generic time-reversal-noninvariant quantum Hamiltonian.</li>
+<li><strong>Odlyzko's numerics.</strong> Computations of zeros at heights near $10^{22}$ show agreement with GUE statistics to within sampling error at all accessible scales. Higher-order correlations (Rudnick–Sarnak, Hughes–Rudnick) also match.</li>
+<li><strong>Function-field analogue.</strong> For $\zeta$-functions of curves over $\mathbb{F}_q$, the Weil conjectures (proved by Deligne) realize zeros as eigenvalues of the Frobenius acting on étale cohomology — an actual, rigorous spectral interpretation, albeit in the finite-characteristic setting.</li>
+<li><strong>Selberg trace formula.</strong> For hyperbolic surfaces, the Selberg zeta function has all its nontrivial zeros on a critical line, and they <em>are</em> the eigenvalues of the Laplacian. This is a working model of the Hilbert–Pólya philosophy in a different arithmetic context.</li>
+</ol>
+
+<p>None of this is a proof; all of it constrains what a Berry–Keating operator would look like if it existed. The PhysProof file translates these constraints into a type signature.</p>
+
+<h2>7. Interfaces and Downstream Use</h2>
+
+<p>The module is consumed by nothing yet — it sits at the leaf of PhysProof's Phase 10 dependency tree, built atop <code>spectral_thm</code>, <code>stones_thm</code>, and <code>unbounded_basic</code>. Downstream applications would include:</p>
+
+<ul>
+<li>A formalization of the Selberg trace formula for compact hyperbolic surfaces, using the Berry–Keating interface as a template for the spectral-zeta correspondence.</li>
+<li>A formalization of Connes' noncommutative trace formula, replacing <code>NontrivialZetaZero</code> with absorption-spectrum data on an adelic space.</li>
+<li>Integration with Mathlib's formalization of $L$-functions (in progress, following Loeffler–Stoll), lifting the bridge from $\zeta$ to general automorphic $L$-functions and GRH.</li>
+</ul>
+
+<p>The file's deliberate minimalism — three declarations, no incidental lemmas — is a design choice: the conceptual content is the specification, and each auxiliary lemma would be an invitation to misdirection. When the Berry–Keating operator is eventually constructed, the file that imports this one will be a joy to write; until then, the type signatures stand as a monument to the precise shape of what is missing.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. V. Berry and J. P. Keating, "$H = xp$ and the Riemann zeros," <em>Nonlinearity</em> <strong>12</strong> (1999), 295–301. <a href="https://doi.org/10.1088/0951-7715/12/4/301">doi:10.1088/0951-7715/12/4/301</a></li>
+<li>A. Connes, "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function," <em>Selecta Mathematica</em> <strong>5</strong> (1999), 29–106. <a href="https://arxiv.org/abs/math/9811068">arXiv:math/9811068</a></li>
+<li>D. Loeffler and M. Stoll, "Formalizing the Riemann zeta function," <em>ITP 2025</em>. <a href="https://arxiv.org/abs/2501.04348">arXiv:2501.04348</a></li>
+<li>H. L. Montgomery, "The pair correlation of zeros of the zeta function," <em>Proc. Sympos. Pure Math.</em> <strong>24</strong> (1973), 181–193. <a href="https://doi.org/10.1090/pspum/024/0337821">doi:10.1090/pspum/024/0337821</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

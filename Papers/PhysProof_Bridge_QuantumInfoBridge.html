@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVM-POVM Bridge — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The PVM–POVM Bridge: From Spectral Measures to Quantum Information and the Area Law</h2>
+
+<p>This paper documents the module <code>PhysProof/Bridge/QuantumInfoBridge.lean</code>, a cross-project interoperability layer that connects PhysProof's unbounded-operator spectral theory to the finite-dimensional calculus of quantum information. The module is small but load-bearing: it is the formal joint across which two very different mathematical vocabularies — the von Neumann spectral theorem on one side, and the Kraus–Choi–Stinespring calculus on the other — are made to speak to one another inside Lean 4. It also encodes, as a first-class definition, the folklore physical statement that a mass gap $\Delta > 0$ implies exponentially decaying correlations, a statement whose rigorous content is one of the central bridges between the Yang–Mills millennium problem and the theory of entanglement area laws.</p>
+
+<h2>1. Physical Motivation</h2>
+
+<p>A working quantum field theorist thinks about "a measurement" in several different ways simultaneously. In the Dirac–von Neumann formalism inherited from textbook quantum mechanics, an observable is a self-adjoint operator $A$ on a Hilbert space $\mathcal{H}$, and the outcome of measuring $A$ in state $\psi$ is governed by the projection-valued spectral measure $E_A$ supplied by the spectral theorem: the probability of finding the outcome in a Borel set $B \subseteq \mathbb{R}$ is $\langle \psi, E_A(B)\,\psi \rangle$. This is the picture that PhysProof formalizes in its <code>UnboundedOperator.SpectralMeasure</code> development, and it is the picture demanded by Wightman-axiomatic quantum field theory: observables like the Hamiltonian, the momentum, and smeared field operators are unbounded self-adjoint operators, and their spectra must be handled with the full machinery of projection-valued measures.</p>
+
+<p>The quantum information community, by contrast, works overwhelmingly in finite dimensions and with a more permissive notion of measurement: a <em>POVM</em>, or positive operator-valued measure, is simply a family of positive operators $\{E_i\}$ summing to the identity. POVMs are the natural language for noisy measurement, ancilla-based measurement, and quantum channels, and they subsume projection measurements as the idealized "sharp" limit. The <code>QuantumInfo</code> Lean library — a sibling project that PhysProof depends on through its lakefile — axiomatizes POVMs, CPTP maps, von Neumann and relative entropy, and the Petz recovery map, but it does so entirely in the finite-dimensional setting where unbounded operators do not appear.</p>
+
+<p>The present module is the surface where these two traditions meet. It fulfills two bridging functions. First, it witnesses the elementary but foundational statement that every finite-outcome PVM on a Hilbert space $\mathcal{H}$ <em>is</em> a POVM: specifically, the sub-POVM consisting of orthogonal projections. Second, it introduces a structure, <code>InformationMassGap</code>, that packages the Yang–Mills mass gap $\Delta > 0$ together with an exponential-decay prefactor into a single object from which one can derive correlation bounds — the rigorous mathematical content of the Hastings area law and the Brandão–Horodecki gap-to-decay-to-area-law theorem. The latter theorems are not yet formalized in Lean; what the module provides is the data layer and two fully proved monotonicity lemmas on which future formalization of those results will rest.</p>
+
+<h2>2. Bridge 1: Projection-Valued Measures as Sharp POVMs</h2>
+
+<p>We begin by recalling the relevant definitions. Throughout, $\mathcal{H}$ denotes a complex Hilbert space; for the finite-outcome bridge we take $\mathcal{H}$ to be finite-dimensional, though the structure below only uses the inner-product space axioms and thus extends unchanged to infinite dimensions whenever the index set of outcomes is finite.</p>
+
+<div class="thm-env thm-definition">
+Let $\mathcal{H}$ be a complex Hilbert space and let $n \in \mathbb{N}$. A <em>finite-outcome projection-valued measure</em> on $\mathcal{H}$ with $n$ outcomes is a family $P = (P_i)_{i=1}^{n}$ of bounded linear operators $P_i \colon \mathcal{H} \to \mathcal{H}$ satisfying the three conditions
+$$P_i^2 = P_i, \qquad P_i P_j = 0 \text{ for } i \neq j, \qquad \sum_{i=1}^{n} P_i = \mathrm{id}_{\mathcal{H}}.$$
+</div>
+
+<p>In the Lean source this is the structure <code>PVMFiniteOutcome H n</code>. The three fields <code>isProjection</code>, <code>orthogonal</code>, and <code>complete</code> encode exactly the three defining conditions above.  No adjointness condition is imposed separately because, over a Hilbert space, the idempotent-plus-pairwise-orthogonality-plus-completeness conditions together force $P_i^* = P_i$: the decomposition $\mathrm{id} = \sum_j P_j$ identifies $\mathrm{ran}(P_i)$ as an orthogonal complement of $\bigoplus_{j \neq i} \mathrm{ran}(P_j)$.</p>
+
+<div class="thm-env thm-definition">
+A <em>finite-outcome POVM</em> on $\mathcal{H}$ is a family $E = (E_i)_{i=1}^{n}$ of bounded positive operators $E_i \geq 0$ with $\sum_{i=1}^{n} E_i = \mathrm{id}_{\mathcal{H}}$.
+</div>
+
+<p>The identification promised by the bridge is then:</p>
+
+<div class="thm-env thm-lemma">
+Every finite-outcome PVM is a finite-outcome POVM. Explicitly, if $(P_i)_{i=1}^{n}$ satisfies the PVM axioms then $E_i := P_i$ satisfies $E_i \geq 0$ and $\sum_i E_i = \mathrm{id}_{\mathcal{H}}$.
+</div>
+
+<div class="thm-proof">
+Projections on a Hilbert space are self-adjoint and positive: if $P^2 = P$ and $P$ has orthogonal range–kernel decomposition (which follows from mutual orthogonality together with completeness in our setting), then for any $\psi \in \mathcal{H}$ we have $\langle \psi, P \psi \rangle = \langle \psi, P^2 \psi \rangle = \langle P \psi, P \psi \rangle = \| P \psi \|^2 \geq 0$. Completeness $\sum_i P_i = \mathrm{id}$ is immediate from the corresponding PVM axiom. Hence $(P_i)_i$ meets every defining condition of a POVM.
+</div>
+
+<p>The interpretive content is what one should remember: a PVM is the "sharp" or "ideal" special case of a POVM in which each measurement operator is not merely positive but an orthogonal projection. On the physics side, POVMs capture measurements performed with ancillary degrees of freedom or under classical noise; PVMs capture the von Neumann ideal measurement of a self-adjoint observable with discrete spectrum. The identification $P_i \mapsto E_i$ therefore functorially embeds the category of finite-dimensional PVMs into the category of finite-dimensional POVMs, and it is this embedding that allows theorems proved about POVMs in the <code>QuantumInfo</code> library — e.g. statements about the Holevo information, the classical capacity of a measurement, or the Petz recovery map — to be applied to spectral measurements of self-adjoint operators originating on the PhysProof side.</p>
+
+<p>We note one subtlety. The full machinery PhysProof supplies in <code>SpectralMeasure.lean</code> concerns Borel projection-valued measures $E \colon \mathrm{Bor}(\mathbb{R}) \to \mathcal{B}(\mathcal{H})$ for unbounded self-adjoint $A$; the present bridge handles only the finite-outcome case. For a self-adjoint operator $A$ with purely discrete spectrum $\sigma(A) = \{\lambda_1, \ldots, \lambda_n\}$ and eigenprojections $P_i = E(\{\lambda_i\})$, the PVM $(P_i)_i$ is precisely an instance of <code>PVMFiniteOutcome H n</code>. The bridge to the continuous-spectrum case — which would require $\sigma$-additive POVMs on measurable spaces — is not formalized here and is flagged as future work.</p>
+
+<h2>3. Bridge 2: The Information-Theoretic Mass Gap</h2>
+
+<p>The second, and physically deeper, bridge point is the structure <code>InformationMassGap</code>. Its purpose is to encode, as a Lean datum, the chain of implications</p>
+
+$$\text{Mass gap } \Delta > 0 \;\Longrightarrow\; \text{Exponential correlation decay } \sim e^{-\Delta r} \;\Longrightarrow\; \text{Area law for entanglement entropy},$$
+
+<p>which is one of the most important conceptual bridges in modern mathematical physics. The first implication, in its strongest general form, is Hastings's theorem (for 1D gapped lattice systems) and Nachtergaele–Sims-type Lieb–Robinson bounds (for broader settings); the second implication is the Brandão–Horodecki theorem for 1D spin chains. For relativistic quantum field theories — the setting ultimately relevant to Yang–Mills — the analogous statement is part of the folklore going back to Wightman and made quantitative for conformal and gapped QFTs by Calabrese and Cardy.</p>
+
+<div class="thm-env thm-definition">
+An <em>information-theoretic mass gap</em> is a tuple $(\Delta, C)$ where $\Delta \in \mathbb{R}$ with $\Delta > 0$ is the <em>spectral gap</em> of the Hamiltonian above the vacuum and $C \in \mathbb{R}$ is a geometric <em>prefactor</em> capturing the dependence of the correlation bound on the boundary area of the separating region. The associated <em>correlation bound</em> at separation $r \geq 0$ is the function
+$$\mathrm{CorrBound}_{(\Delta, C)}(r) := C \, e^{-\Delta r}.$$
+</div>
+
+<p>In the Lean source this is the structure <code>InformationMassGap</code>. The field <code>gap : ℝ</code> with <code>gap_pos : 0 < gap</code> is $\Delta$; the field <code>decayRate : ℝ</code> defaults to <code>gap</code>, reflecting the identification $\xi^{-1} = \Delta$ of the inverse correlation length with the gap in natural units; and the field <code>prefactor : ℝ</code> is $C$. The physical content of the object is: given a gapped quantum system and any pair $A, B$ of spacelike-separated regions at distance $r$, the connected two-point function of operators supported on $A$ and $B$ is bounded in absolute value by $\mathrm{CorrBound}(r)$.</p>
+
+<h3>3.1 Proved Results</h3>
+
+<p>The module provides two elementary but essential results about the correlation bound. Both are fully proved in Lean (the module contains zero <code>sorry</code> declarations).</p>
+
+<div class="thm-env thm-theorem">
+(<code>correlationBound_pos</code>) Let $G = (\Delta, C)$ be an <code>InformationMassGap</code> with $C \geq 0$. Then for every $r \geq 0$,
+$$\mathrm{CorrBound}_{G}(r) = C\, e^{-\Delta r} \geq 0.$$
+</div>
+
+<div class="thm-proof">
+The exponential function $e^{-\Delta r}$ is strictly positive for every real $\Delta r$, in particular $e^{-\Delta r} > 0$. Since the product of a non-negative real $C$ and a strictly positive real is non-negative, $C \cdot e^{-\Delta r} \geq 0$. In Lean this is discharged by <code>Real.exp_pos</code> combined with <code>mul_nonneg</code>.
+</div>
+
+<div class="thm-env thm-theorem">
+(<code>correlationBound_decreasing</code>) Let $G = (\Delta, C)$ be an <code>InformationMassGap</code> with $C \geq 0$ and let $0 \leq r_1 \leq r_2$. Then
+$$\mathrm{CorrBound}_{G}(r_2) \leq \mathrm{CorrBound}_{G}(r_1).$$
+</div>
+
+<div class="thm-proof">
+Since $\Delta > 0$ and $r_1 \leq r_2$, we have $-\Delta r_2 \leq -\Delta r_1$. Monotonicity of the real exponential function (<code>Real.exp_le_exp.mpr</code>) then yields $e^{-\Delta r_2} \leq e^{-\Delta r_1}$. Multiplying both sides by the non-negative constant $C$ preserves the inequality:
+$$C \, e^{-\Delta r_2} \leq C \, e^{-\Delta r_1},$$
+which is the desired conclusion.
+</div>
+
+<p>These two lemmas may appear slight, but they serve as the algebraic spine of any subsequent formalization of mass-gap-driven correlation decay: every more refined statement — be it the Nachtergaele–Sims Lieb–Robinson exponential tail, the Araki-relative-entropy form of cluster decomposition, or the area-law upper bound on the von Neumann entropy of a reduced state — is a statement of the form "the connected correlator or information-theoretic functional is sandwiched between zero and a decreasing exponential". The lemmas <code>correlationBound_pos</code> and <code>correlationBound_decreasing</code> are precisely the two endpoints of that sandwich.</p>
+
+<h3>3.2 Physical Interpretation and the Road to the Area Law</h3>
+
+<p>To connect this structure to the Yang–Mills mass gap, recall the working definition of a mass gap in a Wightman-axiomatic QFT: the Hamiltonian $H$ has a unique vacuum $\Omega$, $H \Omega = 0$, and $\sigma(H) \setminus \{0\} \subseteq [\Delta, \infty)$ for some $\Delta > 0$. The Clay Millennium conjecture for $SU(N)$ Yang–Mills posits that $\Delta > 0$, exhibiting a nontrivial gap despite the theory being classically massless.</p>
+
+<p>The link to information theory proceeds in three steps, corresponding to the three references [4,5,6]:</p>
+
+<ol>
+<li><strong>Gap implies exponential correlation decay.</strong> Hastings [4] showed, for 1D gapped lattice Hamiltonians, that connected correlators of local observables separated by distance $r$ satisfy $|\langle A B \rangle_c| \leq \|A\|\|B\| \cdot C e^{-\Delta r / v}$ where $v$ is a Lieb–Robinson velocity. In the QFT setting, an analogous statement follows from the spectral representation of the two-point function together with the mass gap: inserting a complete set of states above the vacuum, the gap $\Delta$ controls the exponential decay. The <code>CorrBound</code> function of the present module is the universal template for such a bound.</li>
+
+<li><strong>Correlation decay implies area law.</strong> Brandão and Horodecki [5] proved, again in the 1D lattice setting, that exponential decay of correlations <em>at any rate</em> implies that the entanglement entropy $S(\rho_A)$ of the reduced ground state on a contiguous region $A$ is bounded by a constant — the "area" of the boundary of $A$, which in 1D is just a number. The general expected form is $S(\rho_A) \leq \alpha |\partial A|$.</li>
+
+<li><strong>Mass gap sets the entanglement scale.</strong> Calabrese and Cardy [6] showed, using CFT techniques and integrable perturbations thereof, that in 1+1D gapped field theories the entanglement entropy of an interval of length $\ell$ saturates to a constant on the scale $\ell \sim \xi = \Delta^{-1}$, with the saturation value proportional to the central charge and $\log \xi$. This pins down both the prefactor and the crossover scale in the area law, and it is the physical origin of the <code>prefactor</code> field in <code>InformationMassGap</code>.</li>
+</ol>
+
+<p>Taken together, an established mass gap for Yang–Mills would, through the chain above, imply not only that glueball correlators decay exponentially — a phenomenologically well-tested statement from lattice QCD — but also that the vacuum of the theory exhibits an area-law entanglement structure, a statement with deep consequences for the computational tractability of the theory via tensor network methods and, conjecturally, for the holographic dictionary in gauge/gravity duality.</p>
+
+<p>The present Lean module does not formalize any of the three non-trivial implications above. What it does is provide a clean, proved data layer — the <code>InformationMassGap</code> structure plus the two monotonicity lemmas — that can be cited unambiguously by later modules attempting to formalize Hastings's theorem or the Brandão–Horodecki chain. This matters because most sorry-free bridging modules in a large formalization project end up being the anchor points against which later, more ambitious, partially-sorried results are tested for type consistency.</p>
+
+<h2>4. Relation to PhysProof's Wider Architecture</h2>
+
+<p>The <code>QuantumInfoBridge</code> module sits at a specific, and somewhat unusual, location in the PhysProof dependency graph. It depends only on <code>PhysProof.Analysis.UnboundedOperator.SpectralMeasure</code> — the theory of projection-valued measures and their Borel functional calculus — and exposes its two structures and two lemmas to any downstream module that wishes to apply QuantumInfo tools.</p>
+
+<p>Three prospective clients are worth naming. First, any future module that constructs explicit Wightman-axiom-compliant QFTs with a mass gap — even toy examples like the free massive scalar or the two-dimensional Schwinger model — can instantiate <code>InformationMassGap</code> from the spectral data of the Hamiltonian and immediately access the monotone correlation bound. Second, any module formalizing measurement postulates for lattice gauge theory can use <code>PVMFiniteOutcome</code> to encode projective measurements of gauge-invariant observables on finite lattices, then apply <code>QuantumInfo</code>'s entropy calculus to derive information-theoretic bounds. Third, and most speculatively, a future formalization of the Osterwalder–Schrader reconstruction of a Euclidean QFT from its reflection-positive moments can use the two-point function's spectral representation — itself a PVM — to derive, via the bridge, an <em>a priori</em> correlation bound from any established mass gap, without leaving Lean.</p>
+
+<p>It is worth emphasizing what the bridge is <em>not</em>. It is not a formalization of the area law, nor of Hastings's theorem, nor of the Brandão–Horodecki theorem. None of those results are within current reach in Lean: they require a developed theory of quasi-local algebras, Lieb–Robinson bounds, and matrix-product-state approximation error estimates, none of which yet exist in the Mathlib + PhysProof + QuantumInfo ecosystem. The module is a <em>load-bearing stub</em>: it fixes the types, proves the trivial monotonicity results that any downstream consumer must rely on, and provides a citation target for the informal physics claim.</p>
+
+<h2>5. Remarks on the Lean Formalization</h2>
+
+<p>Two design choices in the Lean source deserve comment. First, <code>PVMFiniteOutcome</code> is parameterized by an arbitrary <code>NormedAddCommGroup</code> + <code>InnerProductSpace ℂ</code> on <code>H</code> rather than specialized to a finite-dimensional space. This is deliberate: a finite-outcome PVM on an <em>infinite</em>-dimensional Hilbert space is still a perfectly good object — indeed, it arises whenever a self-adjoint operator has a finite number of spectral bands each of finite or infinite multiplicity. Specializing to finite dimensions would be needlessly restrictive and would prevent the structure from being instantiated on Fock space or $L^2(\mathbb{R}^d)$.</p>
+
+<p>Second, the <code>decayRate</code> field of <code>InformationMassGap</code> is defaulted to <code>gap</code> rather than being a separate free parameter. This reflects the fact that in natural units $\hbar = c = 1$ and with the Hamiltonian gap $\Delta$ measured in inverse length, the inverse correlation length <em>equals</em> the mass gap exactly. Any physical convention introducing a separate decay rate (e.g. a Lieb–Robinson velocity $v$ producing a decay $e^{-\Delta r/v}$) can override the default. The design keeps the common case zero-configuration while leaving the general case accessible.</p>
+
+<h2>6. Outlook</h2>
+
+<p>The natural next steps, in roughly increasing order of difficulty, are: (i) formalize the general $\sigma$-additive POVM structure and prove that the Borel PVM of an unbounded self-adjoint operator is a POVM in that sense, extending Bridge 1 to the continuous-spectrum case; (ii) formalize the spectral representation of the two-point function in a Wightman QFT and deduce, from a mass-gap hypothesis, an explicit instance of <code>InformationMassGap</code>; (iii) formalize a 1D lattice version of Hastings's theorem, which would be the first fully-rigorous area law result inside any proof assistant; (iv) formalize the Brandão–Horodecki gap-to-decay-to-area-law chain. Step (iv) is a research-level undertaking whose informal proof runs to dozens of pages and depends on non-trivial matrix-product-state theory; it is unlikely to be tractable without substantial new infrastructure.</p>
+
+<p>In the meantime, the present module provides a minimal, clean, zero-sorry anchor through which PhysProof's spectral theory and QuantumInfo's measurement calculus can be cross-referenced. Its role in the wider Yang–Mills formalization program is modest but structural: it is the type-level statement that a mass gap is an information-theoretic object, and that the first nontrivial consequences of a positive gap — monotone, exponentially decreasing correlators — are machine-checked.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics I: Functional Analysis</em>, Academic Press (1980). Chapters VII–VIII treat projection-valued measures and the spectral theorem for self-adjoint operators.</li>
+<li>D. Petz, <em>Quantum Information Theory and Quantum Statistics</em>, Springer (2008), doi:10.1007/978-3-540-74636-2. Reference for POVM measurements, quantum entropies, and the Petz recovery map.</li>
+<li>M. A. Nielsen and I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, Cambridge University Press (2010), doi:10.1017/CBO9780511976667. Chapter 2.2 on the POVM formalism; Chapter 11 on quantum entropy and channel capacities.</li>
+<li>M. B. Hastings, "An area law for one-dimensional quantum systems", <em>J. Stat. Mech.</em> P08024 (2007), arXiv:0705.2024, doi:10.1088/1742-5468/2007/08/P08024. Mass gap implies exponential decay of correlations and area law in 1D.</li>
+<li>F. G. S. L. Brandão and M. Horodecki, "Exponential decay of correlations implies area law", <em>Commun. Math. Phys.</em> 333, 761 (2015), arXiv:1206.2947, doi:10.1007/s00220-014-2213-8. The general gap-to-decay-to-area-law chain.</li>
+<li>P. Calabrese and J. Cardy, "Entanglement entropy and quantum field theory", <em>J. Stat. Mech.</em> P06002 (2004), arXiv:hep-th/0405152, doi:10.1088/1742-5468/2004/06/P06002. Mass gap sets the entanglement entropy saturation scale.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

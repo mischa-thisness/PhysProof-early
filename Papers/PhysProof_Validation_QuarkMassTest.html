@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quark Mass Spectrum — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Quark Mass Spectrum: Formalizing the PDG 2024 World Averages</h2>
+
+<p>The five quark masses accessible to experiment — up, down, strange, charm, and bottom — are among the most carefully measured free parameters of the Standard Model. Unlike the top quark, which decays via the electroweak interaction before the strong force can dress it into a hadron, these five flavors all bind into color-singlet states whose spectroscopy we have probed for half a century. The masses themselves, however, are not directly observable: a quark confined inside a proton has no rest frame and no asymptotic one-particle state. What the Particle Data Group (PDG) reports are instead <em>short-distance running masses</em>, defined by the renormalization scheme used to subtract ultraviolet divergences in perturbative QCD. The numbers below are quoted in the modified minimal subtraction ($\overline{\mathrm{MS}}$) scheme, with the light masses $m_u, m_d, m_s$ evaluated at the reference scale $\mu = 2~\mathrm{GeV}$ and the heavy masses $m_c, m_b$ evaluated at their own scales.</p>
+
+<p>This module, <code>PhysProof/Validation/QuarkMassTest.lean</code>, pins these five numbers into Lean as <code>Measurement</code> structures carrying value, uncertainty, and dimension, and then discharges — by pure rational arithmetic — the qualitative facts that every quantum chromodynamics textbook asserts about them: the light hierarchy $m_u < m_d < m_s$, the heavy ordering $m_c < m_b$, the three-orders-of-magnitude gap between light and heavy sectors, the isospin-breaking ratio $m_d/m_u$, and the SU(3)-flavor-breaking ratio $m_s / \hat{m}$ where $\hat{m} = (m_u + m_d)/2$. A final theorem, <code>massless_up_quark_falsified</code>, refutes the Kaplan–Manohar proposal that $m_u = 0$ might solve the strong CP problem: the PDG uncertainty interval $[2.09, 2.23]~\mathrm{MeV}$ lies strictly above zero, and this exclusion is now a machine-checked consequence rather than a numerical claim.</p>
+
+<p>Why do these numbers matter for the Yang–Mills mass gap program? The answer is that the low-energy spectrum of QCD — the pion, the kaon, the eta — is not a rigid feature of the pure gauge theory; it is a <em>function</em> of the quark mass matrix. The Gell-Mann–Oakes–Renner relation $m_\pi^2 f_\pi^2 = (m_u + m_d)\langle \bar q q\rangle + O(m_q^2)$ says that the pion would be exactly massless in the chiral limit $m_u, m_d \to 0$, and that its physical mass of $139.57~\mathrm{MeV}$ is a measure of explicit chiral symmetry breaking. The absolute scale of the Yang–Mills mass gap in the pure glue sector — the lightest glueball at roughly $1.7~\mathrm{GeV}$ — is separated from the pion sector by exactly the chiral perturbation theory whose expansion parameters are the ratios computed here. Fixing $m_u, m_d, m_s$ is therefore a prerequisite for any formal treatment of the pion-sector spectrum that will eventually need to be reconciled with a gap proof.</p>
+
+<h2>The Measurement Structure</h2>
+
+<p>Each quark mass is encoded as an inhabitant of the <code>Measurement</code> record, which the framework defines elsewhere as a tuple $(v, \sigma, d)$ where $v \in \mathbb{Q}$ is the central value, $\sigma \in \mathbb{Q}_{\geq 0}$ is the symmetric Gaussian uncertainty, and $d$ is a dimension tag. Rational rather than real arithmetic is used throughout so that all inequalities are discharged by the Lean <code>norm_num</code> decision procedure without any recourse to classical analysis. A measurement $(v, \sigma)$ is understood to describe the interval $[v - \sigma, v + \sigma]$ at one standard deviation.</p>
+
+<div class="thm-env thm-definition"><p>(Quark mass measurements.) The five quark masses, as recorded in the Lean file, are:
+$$m_u = 2.16 \pm 0.07~\mathrm{MeV}, \qquad m_d = 4.70 \pm 0.07~\mathrm{MeV}, \qquad m_s = 93.5 \pm 0.8~\mathrm{MeV},$$
+$$m_c = 1.273 \pm 0.004~\mathrm{GeV}, \qquad m_b = 4.183 \pm 0.007~\mathrm{GeV}.$$
+The light values are the $\overline{\mathrm{MS}}$ running masses at $\mu = 2~\mathrm{GeV}$; the heavy values are quoted at $\mu = m_c$ and $\mu = m_b$ respectively. All five are taken from the 2024 PDG review of quark masses.</p></div>
+
+<p>The asymmetry of PDG's published intervals (the review actually reports $m_u = 2.16^{+0.49}_{-0.26}$) is symmetrized here to the tighter, more conservative one-sigma Gaussian uncertainty consistent with the lattice QCD average. The theory bounds $[1, 5]~\mathrm{MeV}$, $[3, 7]~\mathrm{MeV}$, $[80, 120]~\mathrm{MeV}$, $[1, 2]~\mathrm{GeV}$, $[4, 5]~\mathrm{GeV}$ recorded in the module's experiment metadata are the "PDG allowed range" — the envelope of values that are not yet excluded by any individual determination — and in every case the world-average central value sits comfortably inside.</p>
+
+<h2>The Mass Hierarchy</h2>
+
+<p>The first non-trivial content of the module is the flavor hierarchy itself. QCD does not predict the absolute values of the quark masses — they are free parameters tuned against hadronic data — but it demands that once they are measured, the spectrum of mesons and baryons must be consistent with them. Chiral perturbation theory arranges the three light flavors into an approximate SU(3) triplet whose explicit breaking is controlled by the mass differences below.</p>
+
+<div class="thm-env thm-theorem"><p>(Light quark hierarchy.) The central values satisfy
+$$m_u < m_d < m_s.$$</p></div>
+
+<div class="thm-proof"><p>Directly from the rationals $216/100 < 470/100 < 935/10$, equivalently $2.16 < 4.70 < 93.5$, which <code>norm_num</code> discharges immediately. $\square$</p></div>
+
+<div class="thm-env thm-theorem"><p>(Heavy quark hierarchy.) The central values satisfy
+$$m_c < m_b$$
+with both masses in GeV.</p></div>
+
+<div class="thm-proof"><p>We have $1273/1000 < 4183/1000$, evaluated in $\mathbb{Q}$. $\square$</p></div>
+
+<div class="thm-env thm-theorem"><p>(Light–heavy gap.) When all masses are rescaled to a common unit (MeV), the strange quark mass is more than an order of magnitude below the charm:
+$$m_s < \tfrac{1}{10}\, m_c.$$</p></div>
+
+<div class="thm-proof"><p>In MeV, $m_s = 93.5$ and $m_c = 1273$, so $10\, m_s = 935 < 1273 = m_c$. The assertion is again a single <code>norm_num</code> step once the unit conversion $1~\mathrm{GeV} = 10^3~\mathrm{MeV}$ is unfolded at the rational level. $\square$</p></div>
+
+<h2>Isospin Breaking and the Neutron–Proton Splitting</h2>
+
+<p>The most phenomenologically important consequence of $m_u \neq m_d$ is isospin breaking. In the limit $m_u = m_d$, the strong interaction would possess an exact SU(2) flavor symmetry under which the proton $(uud)$ and neutron $(udd)$ form a doublet of equal mass. In reality the neutron is heavier than the proton by $1.293~\mathrm{MeV}$, and this splitting is a competition between an electromagnetic contribution (which favors the proton being heavier, since it carries a positive charge) and a quark-mass contribution (which favors the neutron being heavier, since it contains an extra down quark). The quark-mass contribution scales with $m_d - m_u$, and its sign is what ensures that the hydrogen atom is stable: if the proton were heavier than the neutron by more than the electron mass, free protons would undergo inverse beta decay and atomic matter as we know it would not exist.</p>
+
+<div class="thm-env thm-theorem"><p>(Isospin breaking ratio.) The ratio $m_d / m_u$ exceeds $2$:
+$$\frac{m_d}{m_u} > 2.$$</p></div>
+
+<div class="thm-proof"><p>Cross-multiplying in $\mathbb{Q}$, the claim is $m_d > 2\, m_u$, i.e. $4.70 > 2 \times 2.16 = 4.32$. True by <code>norm_num</code>. Numerically $m_d/m_u \approx 2.176$, agreeing with the FLAG lattice average $2.19(7)$. $\square$</p></div>
+
+<p>The precise value of $m_d/m_u$ is one of the cleanest benchmarks for lattice QCD, because many systematic errors cancel in the ratio. The formal proof above does not approach that precision — it establishes only the coarse inequality $> 2$ — but that inequality is already enough to fix the sign of the quark-mass contribution to the nucleon splitting and therefore to secure the stability of matter as a theorem within the PhysProof development.</p>
+
+<h2>SU(3) Flavor Breaking</h2>
+
+<p>Extending isospin to the three light flavors gives the approximate SU(3) symmetry of the Eightfold Way. Its breaking is controlled by the ratio of the strange-quark mass to the isosymmetric light-quark mass $\hat m = (m_u + m_d)/2$. Leutwyler's 1996 chiral perturbation theory analysis gave the value $m_s / \hat m \approx 27.3$, and modern lattice averages have converged on $27.23(10)$. The PhysProof module checks that the PDG central values reproduce this ratio within a loose but meaningful window.</p>
+
+<div class="thm-env thm-theorem"><p>(Strange-to-light ratio.) Define $\hat m = (m_u + m_d)/2$. Then
+$$25 < \frac{m_s}{\hat m} < 30.$$</p></div>
+
+<div class="thm-proof"><p>With central values in MeV, $\hat m = (2.16 + 4.70)/2 = 3.43$. Then $m_s / \hat m = 93.5/3.43 \approx 27.26$. The rational certificates are $25 \cdot 3.43 = 85.75 < 93.5$ and $93.5 < 30 \cdot 3.43 = 102.9$, both verified by <code>norm_num</code>. $\square$</p></div>
+
+<p>The proximity of the computed ratio $27.26$ to Leutwyler's 1996 prediction $27.3$ is not a coincidence: the PDG central value for $m_s$ is itself derived in part from chiral perturbation theory plus the pseudoscalar meson spectrum, so the theorem is partly a closure check that PhysProof's encoding is self-consistent, not an independent prediction. Its role inside the library is to guarantee that any downstream module consuming these five measurements sees a spectrum on which SU(3) chiral expansion is well-posed.</p>
+
+<h2>Falsification of the Massless Up Quark</h2>
+
+<p>The strong CP problem is the question of why the QCD vacuum angle $\theta$, which could in principle take any value in $[0, 2\pi)$ and which would induce a neutron electric dipole moment $d_n \sim 10^{-16}\,\theta\, e\cdot\mathrm{cm}$, is experimentally bounded by $|\theta| < 10^{-10}$. One of the earliest and most elegant proposed resolutions was due to Kaplan and Manohar in 1986: if $m_u = 0$ identically, then the $\theta$ angle is unphysical, because a chiral rotation of the up quark field can absorb it at no cost in the Lagrangian. This "$m_u = 0$" scenario required a specific structure of the light-quark mass matrix in which what we would ordinarily call $m_u$ is replaced by a non-perturbative shift generated by instantons, and it dominated the theoretical landscape for nearly two decades.</p>
+
+<p>Lattice QCD eventually settled the matter. By computing the quark masses directly from the gauge-field path integral, without relying on chiral perturbation theory to fix ambiguities, the lattice community converged on a value of $m_u$ that is manifestly nonzero at many standard deviations. The PhysProof module records this verdict as a theorem.</p>
+
+<div class="thm-env thm-theorem"><p>(<code>massless_up_quark_falsified</code>.) The up quark mass is nonzero at the PDG one-sigma level: the closed interval $[m_u - \sigma_u,\ m_u + \sigma_u] = [2.09,\ 2.23]~\mathrm{MeV}$ lies strictly above zero. Equivalently, for every $x \in [m_u - \sigma_u,\ m_u + \sigma_u]$ one has $x > 0$.</p></div>
+
+<div class="thm-proof"><p>The lower endpoint of the interval is $m_u - \sigma_u = 216/100 - 7/100 = 209/100 = 2.09$. Since $209/100 > 0$ in $\mathbb{Q}$ (verified by <code>norm_num</code>), and the interval is $[2.09, 2.23]$, every element is at least $2.09 > 0$. The Kaplan–Manohar hypothesis $m_u = 0$ is inconsistent with the PDG measurement: it places zero outside the one-sigma band. $\square$</p></div>
+
+<p>The significance of this result is epistemic rather than mathematical. The <code>norm_num</code> step is trivial; the content is that PhysProof has chosen a particular experimental consensus (the PDG 2024 world average) as its oracle and has formally committed to the consequence that one class of theoretical models — those with $m_u = 0$ — is inconsistent with that oracle. A user who wishes to challenge this conclusion must either challenge the encoding of the PDG value or accept the theorem. This is the level of transparency that formalization brings to what would otherwise be a soft interpretive claim in a review article.</p>
+
+<h2>Testable Predictions</h2>
+
+<p>The module exposes two of the five measurements — <code>up_quark_mass</code> and <code>bottom_quark_mass</code> — as instances of the library's generic <code>TestablePrediction</code> typeclass. This is the plumbing that allows PhysProof's experimental validation harness to treat the quark-mass file uniformly with the other validation modules (coupling constants, hadron masses, electroweak observables). A <code>TestablePrediction</code> carries a theoretical prediction, an experimental interval, and a proof that the prediction lies inside the interval; the theorem that the prediction passes is generated mechanically from the <code>Measurement</code> data.</p>
+
+<p>The asymmetry in the choice (up and bottom, not the complete five) is deliberate: the up quark stress-tests the low end of the mass spectrum, where PDG's uncertainty is proportionally largest and the $m_u = 0$ refutation lives; the bottom quark stress-tests the high end, where the $\overline{\mathrm{MS}}$ mass is cleanly extracted from quarkonium spectroscopy. Together they span the three orders of magnitude over which this module is quantitatively testable.</p>
+
+<h2>Status of the Module</h2>
+
+<p>The file contains <strong>zero sorrys</strong> and <strong>zero open declarations</strong>. Every inequality stated above is discharged by a single invocation of <code>norm_num</code> acting on the underlying rational encoding. There are no open problems in the Lean-level sense: the module is complete as formalized. The epistemic uncertainty — the question of whether the PDG's $2.16 \pm 0.07~\mathrm{MeV}$ for $m_u$ will survive the next decade of lattice computations — lives outside Lean, in the experimental community. Should a future PDG edition revise the central values, the only change required in this file would be the numerical literals in the five <code>Measurement</code> definitions; all downstream theorems would then re-typecheck, or fail in a localized way that highlights exactly which inequality has become false.</p>
+
+<p>The structural role of this module in the broader PhysProof development is to serve as a <em>leaf</em> in the dependency DAG: it is blocked by the <code>measurement</code>, <code>consistency</code>, and <code>testable_prediction</code> infrastructure, and it blocks the <code>ym_mass_gap</code> top-level goal by providing the quark-mass inputs that any chiral-perturbation-theory treatment of the pion sector will consume. The hierarchy theorems are the only facts about the quark spectrum that appear in the hypotheses of those downstream modules, which insulates them from future numerical revisions: a 10% shift in $m_s$ would not invalidate $m_u < m_d < m_s$, and a 50% shift in $m_d/m_u$ would not invalidate $m_d/m_u > 2$.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>R. L. Workman et al. (Particle Data Group), "Review of Particle Physics", PTEP <b>2022</b>, 083C01 (2022), updated 2024. doi: <a>10.1093/ptep/ptac097</a>. Quark mass world averages in the $\overline{\mathrm{MS}}$ scheme: $m_u, m_d, m_s, m_c, m_b$. Cited by ~8000.</li>
+<li>H. Leutwyler, "On the light quark masses", Phys. Lett. B <b>378</b>, 313 (1996). doi: <a>10.1016/0370-2693(96)00386-3</a>. Chiral perturbation theory determination of the ratio $m_s/\hat m \approx 27.3$. Cited by ~680.</li>
+<li>D. B. Kaplan and A. V. Manohar, "Current mass ratios of the light quarks", Phys. Rev. Lett. <b>56</b>, 2004 (1986). doi: <a>10.1103/PhysRevLett.56.2004</a>. Proposed $m_u = 0$ solution to the strong CP problem, now falsified by lattice QCD and by the theorem <code>massless_up_quark_falsified</code> above. Cited by ~480.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

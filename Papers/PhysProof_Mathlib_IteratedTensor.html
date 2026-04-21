@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterated Tensor Power (IPS) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Iterated Tensor Powers with Inner Product Structure: A Bundled Recursion</h2>
+
+<p>Tensor products of Hilbert spaces are the algebraic backbone of quantum mechanics. A single particle lives in a Hilbert space $\mathcal{H}$; a two-particle system lives in $\mathcal{H} \otimes \mathcal{H}$; an $n$-particle system in $\mathcal{H}^{\otimes n}$; and the full Fock space of a bosonic or fermionic field theory is the direct sum $\mathcal{F}(\mathcal{H}) = \bigoplus_{n=0}^{\infty} \mathcal{H}^{\otimes n}$, with bosonic and fermionic sectors carved out by symmetrization and antisymmetrization respectively. Every textbook treatment of quantum field theory — from Reed and Simon's Volume II to Folland's harmonic analysis text — takes for granted that $\mathcal{H}^{\otimes n}$ carries a canonical inner product, inherited pointwise from $\mathcal{H}$, satisfying $\langle \phi_1 \otimes \cdots \otimes \phi_n, \psi_1 \otimes \cdots \otimes \psi_n \rangle = \prod_{i=1}^n \langle \phi_i, \psi_i \rangle$ on elementary tensors and extending by sesquilinearity and continuity to the Hilbert completion.</p>
+
+<p>In the Lean 4 proof assistant, this object is not freely available. Mathlib supplies two partial pieces. The module <code>Analysis.InnerProductSpace.TensorProduct</code> provides the <em>binary</em> case: given $\mathcal{H}_1$ and $\mathcal{H}_2$ as inner product spaces over a field $\mathbb{K}$, the algebraic tensor product $\mathcal{H}_1 \otimes_{\mathbb{K}} \mathcal{H}_2$ is equipped with an <code>InnerProductSpace</code> instance. Separately, <code>LinearAlgebra.PiTensorProduct</code> defines the symmetric-looking $n$-fold tensor product $\bigotimes_{i \in \iota} \mathcal{H}_i$ over an index type $\iota$, but with no inner product structure at all. There is no off-the-shelf instance <code>InnerProductSpace 𝕜 (⊗[𝕜]^n h)</code> for the iterated self-tensor $\mathcal{H}^{\otimes n}$. This file fills that gap.</p>
+
+<p>The construction is conceptually trivial: iterate the binary tensor product $n$ times. The implementation, however, hits a subtle obstruction in Lean's typeclass-inference system, and the resolution — bundling the carrier type together with its structural instances into a single inductive datum — is the mathematically interesting feature of this module. We describe the construction, prove the sanity checks that pin down its definitional behaviour, and sketch how it feeds the downstream Fock-space positivity arguments that any rigorous formalization of Yang-Mills theory must eventually supply.</p>
+
+<h2>1. The Typeclass Obstruction</h2>
+
+<p>The naive definition of the iterated tensor power in Lean would be a recursion on $n \in \mathbb{N}$:</p>
+
+<p>$$\operatorname{IterTensor}(\mathcal{H}, 0) := \mathbb{K}, \qquad \operatorname{IterTensor}(\mathcal{H}, n+1) := \mathcal{H} \otimes_{\mathbb{K}} \operatorname{IterTensor}(\mathcal{H}, n).$$</p>
+
+<p>Mathematically this is unambiguous. In Lean, it fails to type-check. The reason is that <code>TensorProduct 𝕜 M N</code> is only well-formed as a type when both <code>M</code> and <code>N</code> carry <code>Module 𝕜</code> instances, and constructing the <code>InnerProductSpace</code> instance on the tensor product further requires <code>NormedAddCommGroup</code> and <code>InnerProductSpace 𝕜</code> instances on both factors. When one defines <code>IterTensor 𝕜 h n</code> by recursion, the expression appearing on the right-hand side at step $n+1$ is the <em>type</em> <code>IterTensor 𝕜 h n</code>, but Lean's typeclass-inference engine has no way to synthesize the necessary instances on this type: the instances themselves would have to be defined by a parallel recursion that depends on <code>IterTensor</code> already existing.</p>
+
+<p>This is a classical instance of what functional programmers call the "mutual-recursion between data and proof of structure" problem. The resolution is standard: bundle the data and the structure together into a single inductively-defined object, so that the recursion produces all three layers (the type, the norm structure, the inner product structure) simultaneously in lock-step.</p>
+
+<h2>2. The Bundled Carrier</h2>
+
+<div class="thm-env thm-definition">
+Let $\mathbb{K}$ be an <code>RCLike</code> field (either $\mathbb{R}$ or $\mathbb{C}$ in Mathlib's formulation). A <em>tensor bundle with inner product structure</em> is a triple
+$$\mathcal{T} = (C, \alpha, \iota)$$
+where $C$ is a type in universe $\max(u_{\mathbb{K}}, u_h)$, $\alpha$ is a <code>NormedAddCommGroup</code> instance on $C$, and $\iota$ is an <code>InnerProductSpace</code> $\mathbb{K}$ instance on $C$ (depending on $\alpha$). The collection of such bundles is denoted $\operatorname{TensorWithIPS}(\mathbb{K})$.
+</div>
+
+<p>In Lean, this is the private structure</p>
+
+<p>$$\texttt{structure TensorWithIPS 𝕜 where carrier; acg; ips}$$</p>
+
+<p>The key design choice is the <em>universe level</em> of the carrier. The zero-fold tensor must be (a lift of) $\mathbb{K}$ itself, living in universe $u_{\mathbb{K}}$; the $n$-fold tensor involves $\mathcal{H}$, living in universe $u_h$. To fit both into the same slot, we take the carrier to live in $\max(u_{\mathbb{K}}, u_h)$, and use <code>ULift.{u_h} 𝕜</code> to promote the scalar field $\mathbb{K}$ into the larger universe. This is a universe-polymorphism bureaucracy issue rather than a mathematical one, but it is essential for the recursion to be well-typed; the companion module <code>ULiftInnerProduct.lean</code> supplies the lifted inner product instance.</p>
+
+<div class="thm-env thm-definition">
+The <em>iterated tensor bundle</em> is the function $\mathcal{B} : \mathbb{N} \to \operatorname{TensorWithIPS}(\mathbb{K})$ defined by
+$$\mathcal{B}(0) := (\operatorname{ULift}_{u_h} \mathbb{K},\ \alpha_0,\ \iota_0),$$
+$$\mathcal{B}(n+1) := (\mathcal{H} \otimes_{\mathbb{K}} \mathcal{B}(n).\text{carrier},\ \alpha_{n+1},\ \iota_{n+1}),$$
+where $\alpha_{n+1}$ and $\iota_{n+1}$ are synthesized by Lean's typeclass machinery from the binary tensor-product IPS instance applied to $\mathcal{H}$ and to $\mathcal{B}(n).\text{carrier}$ with its instances $\mathcal{B}(n).\text{acg}$ and $\mathcal{B}(n).\text{ips}$. The <em>iterated tensor power</em> is
+$$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n) := \mathcal{B}(n).\text{carrier}.$$
+</div>
+
+<p>The two instances</p>
+
+<p>$$\text{instNormedAddCommGroup}(n) := \mathcal{B}(n).\text{acg}, \qquad \text{instInnerProductSpace}(n) := \mathcal{B}(n).\text{ips}$$</p>
+
+<p>then give <code>IterTensor 𝕜 h n</code> the full Hilbert-space structure, uniformly in $n$.</p>
+
+<h2>3. Definitional Behaviour</h2>
+
+<p>Because <code>IterTensor</code> is defined by <code>Nat.rec</code> rather than as an opaque constant, its value at each small $n$ unfolds to a concrete type by <code>rfl</code>. This is essential for downstream use: proofs that inspect the structure of $\mathcal{H}^{\otimes n}$ at a specific $n$ (say in a degree-2 positivity argument) must be able to rewrite the tensor power to its explicit tensor expression without additional lemmas.</p>
+
+<div class="thm-env thm-lemma">
+For any $\mathbb{K}$-Hilbert space $\mathcal{H}$:
+<ol type="a">
+<li>$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, 0) = \operatorname{ULift}_{u_h} \mathbb{K}$ definitionally.</li>
+<li>$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, 1) = \mathcal{H} \otimes_{\mathbb{K}} \operatorname{ULift}_{u_h} \mathbb{K}$ definitionally.</li>
+<li>$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, 2) = \mathcal{H} \otimes_{\mathbb{K}} (\mathcal{H} \otimes_{\mathbb{K}} \operatorname{ULift}_{u_h} \mathbb{K})$ definitionally.</li>
+<li>More generally, $\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n+1) = \mathcal{H} \otimes_{\mathbb{K}} \operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n)$ definitionally.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+All four statements reduce to <code>rfl</code> after <code>Nat.rec</code> unfolds and the <code>TensorWithIPS</code> projections are applied. The explicit <code>example</code> declarations in the file act as regression tests: any future change to the definition that breaks definitional equality at $n = 0, 1, 2$ would cause these checks to fail at elaboration time.
+</div>
+
+<p>A consequence worth emphasizing: the iterated power is <em>left-associated</em> (or, more precisely, right-associated depending on reading direction — the new tensor factor $\mathcal{H}$ is added on the <em>left</em> at each step). Thus</p>
+
+<p>$$\mathcal{H}^{\otimes n} \cong \mathcal{H} \otimes (\mathcal{H} \otimes (\mathcal{H} \otimes \cdots \otimes (\mathcal{H} \otimes \mathbb{K})))$$</p>
+
+<p>with parentheses nested to the right. The associator $(\mathcal{H} \otimes \mathcal{H}) \otimes \mathcal{H} \cong \mathcal{H} \otimes (\mathcal{H} \otimes \mathcal{H})$ is an isometric isomorphism at the level of Hilbert spaces (Folland §7.3), so this convention is harmless up to unitary equivalence. It is, however, asymmetric with respect to the natural $\mathfrak{S}_n$-action permuting tensor factors, and the symmetrization map required for bosonic Fock space must be built explicitly rather than inherited from a manifestly-symmetric definition.</p>
+
+<h2>4. The Inner Product on Elementary Tensors</h2>
+
+<p>Though the formula is inherited rather than proved from scratch in this module (it is supplied by the binary <code>TensorProduct.InnerProductSpace</code> instance applied recursively), it is worth recording what inner product the construction produces, since downstream positivity arguments depend on it.</p>
+
+<div class="thm-env thm-theorem">
+Let $\phi_1, \ldots, \phi_n, \psi_1, \ldots, \psi_n \in \mathcal{H}$. Then the elementary tensor
+$$\phi_1 \otimes \phi_2 \otimes \cdots \otimes \phi_n \otimes 1 \in \operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n)$$
+(where the trailing $1 \in \operatorname{ULift}_{u_h} \mathbb{K}$ is the scalar unit) satisfies
+$$\langle \phi_1 \otimes \cdots \otimes \phi_n \otimes 1,\ \psi_1 \otimes \cdots \otimes \psi_n \otimes 1 \rangle = \prod_{i=1}^n \langle \phi_i, \psi_i \rangle.$$
+</div>
+
+<div class="thm-proof">
+Induction on $n$. The base case $n = 0$ reduces to the inner product on $\operatorname{ULift}_{u_h} \mathbb{K}$, which by construction satisfies $\langle \operatorname{up}(a), \operatorname{up}(b) \rangle = \overline{a} \cdot b$, agreeing with the empty product (equal to $1$) after the scalar normalization. For the inductive step, by the defining property of <code>TensorProduct.InnerProductSpace</code>, for any $\phi, \psi \in \mathcal{H}$ and $u, v \in \operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n)$,
+$$\langle \phi \otimes u, \psi \otimes v \rangle = \langle \phi, \psi \rangle \cdot \langle u, v \rangle.$$
+Applying this with $u = \phi_2 \otimes \cdots \otimes \phi_n \otimes 1$ and $v = \psi_2 \otimes \cdots \otimes \psi_n \otimes 1$ and invoking the inductive hypothesis on the tail yields the claim.
+</div>
+
+<p>This formula is the content of Reed–Simon Proposition X.7.1 transcribed into Lean, modulo the universe-lift bureaucracy introduced to make the recursion well-typed.</p>
+
+<h2>5. Elementary Tensors and the Symmetrization Bridge</h2>
+
+<p>The file concludes with the beginning of a definition</p>
+
+<p>$$\operatorname{elemTensor} : (\operatorname{Fin}\,n \to \mathcal{H}) \to \operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n),$$</p>
+
+<p>sending a tuple $(f_0, f_1, \ldots, f_{n-1})$ to the elementary tensor $f_0 \otimes f_1 \otimes \cdots \otimes f_{n-1} \otimes 1$. This map is the computational kernel of the symmetrization operator</p>
+
+<p>$$S_n : \mathcal{H}^{\otimes n} \to \mathcal{H}^{\otimes n}, \qquad S_n(\phi_1 \otimes \cdots \otimes \phi_n) := \frac{1}{n!} \sum_{\sigma \in \mathfrak{S}_n} \phi_{\sigma(1)} \otimes \cdots \otimes \phi_{\sigma(n)},$$</p>
+
+<p>whose image is the bosonic $n$-particle sector $\operatorname{Sym}^n \mathcal{H}$ of Fock space. The critical identity driving the positivity of the bosonic inner product is</p>
+
+<p>$$\langle S_n(\phi_1 \otimes \cdots \otimes \phi_n), S_n(\psi_1 \otimes \cdots \otimes \psi_n) \rangle = \frac{1}{n!} \operatorname{perm}\bigl(\langle \phi_i, \psi_j \rangle_{i,j}\bigr),$$</p>
+
+<p>where $\operatorname{perm}$ denotes the matrix permanent. Because permanents of Gram matrices are non-negative real when $\mathcal{H}$ is an inner product space — the content of the downstream <code>PermanentPosSemidef</code> module — this identity implies the positive semi-definiteness of the bosonic Fock inner product. The present file is the structural prerequisite: without a genuine $\operatorname{InnerProductSpace}$ instance on $\mathcal{H}^{\otimes n}$, neither side of the identity would type-check in Lean.</p>
+
+<h2>6. Relation to Mathlib's PiTensorProduct</h2>
+
+<p>Mathlib's <code>PiTensorProduct</code> over an index type $\iota$ and a family $(M_i)_{i \in \iota}$ of $\mathbb{K}$-modules gives the universal multilinear object $\bigotimes_{i \in \iota} M_i$. Taking $\iota = \operatorname{Fin}\,n$ and $M_i = \mathcal{H}$ for all $i$ yields a <em>symmetric</em> (in the sense of treating all factors equally) candidate for $\mathcal{H}^{\otimes n}$. However, Mathlib v4.30 does not supply an <code>InnerProductSpace</code> instance on <code>PiTensorProduct</code>, and supplying one requires a nontrivial argument: the universal multilinear map out of $(\mathcal{H})^n$ must be shown to factor through a form that descends to a positive-definite Hermitian form on the tensor product.</p>
+
+<p>The present construction trades symmetry for tractability. It is definitionally a nested sequence of binary tensor products, so every structural property — normedness, completeness (at the algebraic level), the inner product formula — is inherited from Mathlib's binary <code>TensorProduct.InnerProductSpace</code> by a one-step typeclass resolution at each level of the recursion. An isometric isomorphism</p>
+
+<p>$$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n) \cong \bigotimes_{i \in \operatorname{Fin}\,n} \mathcal{H}$$</p>
+
+<p>exists and could be proved as a separate lemma (it is a variant of Folland Theorem 7.16), but for the purposes of the PhysProof Fock-space machinery it is not needed: all downstream consumers can be written against the iterated construction directly.</p>
+
+<h2>7. Downstream Consumers</h2>
+
+<p>The <code>IterTensor</code> module is a pure infrastructure piece — zero <code>sorry</code>s, zero open declarations — and its consumers are the Fock-space and symmetric-power modules tracked in <code>Axioms/MathLibDebt.lean</code>. Three specific uses are already planned or in flight:</p>
+
+<p><strong>PermanentPosSemidef.</strong> The matrix permanent of a Gram matrix $M_{ij} = \langle f_i, f_j \rangle$ is non-negative real. The standard proof realizes $n! \cdot \operatorname{perm}(M)$ as the squared norm of a symmetrized vector in $\mathcal{H}^{\otimes n}$; this requires the inner product on $\mathcal{H}^{\otimes n}$ that <code>IterTensor</code> provides.</p>
+
+<p><strong>FockSpace.bosonSym_re_inner_nonneg.</strong> The bosonic symmetric Fock sector, realized as the image of $S_n$, has a positive semi-definite inner product. The proof is a direct corollary of <code>PermanentPosSemidef</code> once the symmetrization map into <code>IterTensor</code> is constructed.</p>
+
+<p><strong>SymmetricPower and ExteriorPower IPS axioms.</strong> Mathlib's <code>SymmetricPower</code> and <code>ExteriorPower</code> have no <code>InnerProductSpace</code> instance. The PhysProof plan is to define them as subspaces of <code>IterTensor</code> (the image of the symmetrization / antisymmetrization projector, respectively) and inherit the IPS instance by restriction, removing the corresponding axioms from the <code>MathLibDebt</code> tracker.</p>
+
+<p>In the larger trajectory toward Yang-Mills, the Fock space $\mathcal{F}(\mathcal{H}) = \bigoplus_n \mathcal{H}^{\otimes n}$ is the arena in which the free gauge-field Hilbert space is constructed before interactions are turned on. Any rigorous formalization must eventually produce creation and annihilation operators $a^*(\phi), a(\phi)$ on $\mathcal{F}(\mathcal{H})$ satisfying the canonical commutation (resp. anticommutation) relations, and the domain calculations that make these operators self-adjoint on suitable cores all take place in the algebraic direct sum of iterated tensor powers. The construction in this file is the lowest layer of that tower.</p>
+
+<h2>8. Summary</h2>
+
+<p>We have formalized the $n$-fold iterated tensor power of a Hilbert space with itself as an inner product space in Lean 4 / Mathlib, filling a gap between the binary <code>TensorProduct.InnerProductSpace</code> and the unindexed <code>PiTensorProduct</code>. The key technical device is a bundled <code>TensorWithIPS</code> carrier that propagates type, norm, and inner product through a <code>Nat.rec</code> recursion in lock-step, circumventing the circular typeclass-resolution problem that blocks the naive definition. The resulting iterated tensor unfolds definitionally at each finite level, carries a canonical inner product satisfying the product formula on elementary tensors, and serves as the structural foundation for the PhysProof bosonic/fermionic Fock-space and permanent-positivity modules.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</em>, Academic Press (1975), Chapter X.7. Available at <a href="https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness">sciencedirect.com</a>.</li>
+<li>G. B. Folland, <em>A Course in Abstract Harmonic Analysis</em>, 2nd edition, CRC Press (2016), §7.3 on Hilbert tensor products and their induced inner products. DOI: <a href="https://doi.org/10.1201/b19172">10.1201/b19172</a>.</li>
+<li>The Mathlib4 Community, <em>Mathlib: <code>Analysis.InnerProductSpace.TensorProduct</code></em>. Provides the binary tensor-product inner-product-space instance used as the base case of this construction. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/TensorProduct.html">Documentation</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

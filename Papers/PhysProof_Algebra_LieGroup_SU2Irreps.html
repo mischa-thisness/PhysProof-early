@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SU(2) Spin-j Irreps — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>SU(2) Spin-j Irreducible Representations: The Algebraic Backbone of Angular Momentum</h2>
+
+<p>The irreducible representations of the special unitary group $SU(2)$ occupy a privileged position at the confluence of mathematics and physics. They classify quantum angular momentum, determine the spin quantum numbers of elementary particles, dictate the selection rules of atomic spectroscopy, and—in the modern reformulation of gravity due to Ashtekar, Rovelli, and Smolin—label the edges of the spin networks that span the kinematical Hilbert space of loop quantum gravity. This module formalizes the combinatorial skeleton of this representation theory inside Lean 4, providing a rigorous foundation on which higher structures such as intertwiners, spin networks, and spin foam amplitudes may eventually be built.</p>
+
+<p>The core insight, due originally to Cartan and Weyl and given its modern textbook treatment in Hall's <em>Lie Groups, Lie Algebras, and Representations</em>, is that the finite-dimensional irreducible representations of $SU(2)$ are classified—up to unitary equivalence—by a single non-negative half-integer $j \in \{0, \tfrac{1}{2}, 1, \tfrac{3}{2}, \ldots\}$ called the <em>spin</em>. The representation $V_j$ has complex dimension $2j+1$, and on it the quadratic Casimir element $C = J_x^2 + J_y^2 + J_z^2$ acts as the scalar $j(j+1)$. The tensor product of two such representations decomposes according to the celebrated Clebsch–Gordan rule,</p>
+
+$$ V_{j_1} \otimes V_{j_2} \;\cong\; \bigoplus_{j = |j_1 - j_2|}^{j_1 + j_2} V_j, $$
+
+<p>which is the algebraic heart of angular momentum coupling in quantum mechanics. The summation runs in integer steps, and the resulting <em>triangle inequality</em> $|j_1 - j_2| \le j_3 \le j_1 + j_2$ is precisely the admissibility condition that governs whether three spins may meet at a trivalent vertex of a spin network with a nonzero intertwiner. The same inequality appears in laboratory spectroscopy as the selection rule for electric-dipole transitions between atomic levels.</p>
+
+<h2>The Twice-Spin Encoding</h2>
+
+<p>A choice that pervades the formalization is to represent spin labels by natural numbers encoding <em>twice</em> the physical spin. This is an old trick of the trade: working with $2j \in \mathbb{N}$ rather than with $j \in \tfrac{1}{2}\mathbb{N}$ avoids half-integer arithmetic entirely while losing no representation-theoretic content. Under this convention:</p>
+
+<ul>
+<li>$j = 0$ denotes the trivial representation (physical spin $0$, dimension $1$);</li>
+<li>$j = 1$ denotes the fundamental representation (physical spin $\tfrac{1}{2}$, dimension $2$);</li>
+<li>$j = 2$ denotes the adjoint representation (physical spin $1$, dimension $3$);</li>
+<li>$j = 2n$ corresponds to integer spin $n$, while $j = 2n+1$ corresponds to half-integer spin $n + \tfrac{1}{2}$.</li>
+</ul>
+
+<p>The dimension formula $\dim V_j = 2j + 1$ (physical) becomes simply $\dim V_j = j + 1$ (twice-spin), and the Casimir eigenvalue $j(j+1)$ (physical) becomes $\tfrac{j(j+2)}{4}$ (twice-spin). The integrality condition on Clebsch–Gordan couplings—that $j_1 + j_2 + j_3$ be an integer—is most naturally expressed in the twice-spin encoding as the parity condition $j_1 + j_2 + j_3 \equiv 0 \pmod 2$.</p>
+
+<div class="thm-env thm-definition">
+<strong>Spin label.</strong> A <em>spin label</em> is an element $j \in \mathbb{N}$, interpreted as twice the physical spin $j/2$. The type <code>SpinLabel</code> is defined as <code>ℕ</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>Spin dimension.</strong> For $j \in \mathbb{N}$, the <em>spin dimension</em> is
+$$ \operatorname{spinDim}(j) \;:=\; j + 1. $$
+This is the complex dimension of the irreducible representation $V_{j/2}$ of $SU(2)$.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>Casimir eigenvalue.</strong> For $j \in \mathbb{N}$, the <em>Casimir eigenvalue</em> is the real number
+$$ C(j) \;:=\; \frac{j(j+2)}{4} \;\in\; \mathbb{R}. $$
+Under the identification $s = j/2$, this equals $s(s+1)$, as expected from the physical formula.
+</div>
+
+<h2>Elementary Properties</h2>
+
+<p>The first theorems in the module verify that the definitions correctly reproduce the dimensions of the lowest-weight representations by definitional reduction.</p>
+
+<div class="thm-env thm-theorem">
+The trivial, fundamental, and adjoint representations have dimensions $1$, $2$, and $3$ respectively; that is, $\operatorname{spinDim}(0) = 1$, $\operatorname{spinDim}(1) = 2$, $\operatorname{spinDim}(2) = 3$. Moreover, $\operatorname{spinDim}(j) > 0$ for every $j \in \mathbb{N}$.
+</div>
+
+<div class="thm-proof">
+Each of the three specific identities holds by <code>rfl</code>: since $\operatorname{spinDim}(j) := j + 1$, the values at $j = 0, 1, 2$ reduce to $1, 2, 3$ definitionally. Positivity follows from the fact that $j + 1 = \operatorname{succ}(j) \ge 1$ for all $j \in \mathbb{N}$.
+</div>
+
+<div class="thm-env thm-lemma">
+The Casimir eigenvalue vanishes on the trivial representation, $C(0) = 0$, and is non-negative: $C(j) \ge 0$ for every $j \in \mathbb{N}$.
+</div>
+
+<div class="thm-proof">
+The first claim follows by unfolding the definition: $C(0) = 0 \cdot 2 / 4 = 0$. For non-negativity, observe that $j \ge 0$, $j + 2 > 0$, and $4 > 0$ as real numbers, so the quotient $j(j+2)/4$ is a product and quotient of non-negative reals. In Lean this is dispatched by the <code>positivity</code> tactic after unfolding <code>casimirEigenvalue</code>.
+</div>
+
+<p>These elementary results, though simple, play an important role: they ensure that the Casimir-derived quantities appearing throughout loop quantum gravity—most prominently the area operator eigenvalues</p>
+
+$$ A_j \;=\; 8\pi\, \gamma\, \ell_P^2 \sqrt{j(j+1)} \;=\; 8\pi\, \gamma\, \ell_P^2 \sqrt{C(j) + \tfrac{j}{2}}, $$
+
+<p>where $\gamma$ is the Barbero–Immirzi parameter and $\ell_P$ the Planck length—are well-defined real numbers, since one is always taking the square root of a non-negative quantity.</p>
+
+<h2>The Triangle Inequality and Admissibility</h2>
+
+<p>We now turn to the combinatorial heart of the module: the admissibility condition governing when three spins may couple at a trivalent vertex.</p>
+
+<div class="thm-env thm-definition">
+<strong>Triangle admissibility.</strong> Three spin labels $j_1, j_2, j_3 \in \mathbb{N}$ are said to satisfy the <em>triangle admissibility condition</em> if all four of the following hold:
+<ol>
+<li>$j_3 \le j_1 + j_2$,</li>
+<li>$j_1 \le j_2 + j_3$,</li>
+<li>$j_2 \le j_1 + j_3$,</li>
+<li>$(j_1 + j_2 + j_3) \bmod 2 = 0$.</li>
+</ol>
+Conditions (1)–(3) together are equivalent to the classical inequality $|j_1 - j_2| \le j_3 \le j_1 + j_2$; condition (4) is the integrality constraint, which in the twice-spin encoding asserts that the sum of twice-spins is even (equivalently, the sum of physical spins is a non-negative integer).
+</div>
+
+<p>The predicate is decidable: each of the four clauses is a decidable proposition on $\mathbb{N}$, so their conjunction admits a <code>Decidable</code> instance by instance inference. This is what enables the module to discharge concrete admissibility checks by <code>native_decide</code>.</p>
+
+<div class="thm-env thm-theorem">
+<strong>Trivial coupling.</strong> For every $j \in \mathbb{N}$, the triple $(0, j, j)$ is triangle-admissible.
+</div>
+
+<div class="thm-proof">
+The three inequalities $j \le 0 + j$, $0 \le j + j$, and $j \le 0 + j$ are immediate from $0 \le j$ and the fact that addition by $0$ is the identity. For the parity condition, compute $0 + j + j = 2j$, which is even:
+$$ (2j) \bmod 2 \;=\; (2 \cdot j) \bmod 2 \;=\; 0, $$
+by the general lemma $n + n = 2n$ combined with $\operatorname{Nat.mul\_mod\_right}$. This corresponds physically to the coupling of the trivial representation with itself: $V_0 \otimes V_j \cong V_j$.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Singlet coupling.</strong> The triple $(1, 1, 0)$—two spin-$\tfrac{1}{2}$ particles coupling to a spin-$0$ singlet—is triangle-admissible.
+</div>
+
+<div class="thm-proof">
+All four conditions are finite arithmetic statements: $0 \le 1+1$, $1 \le 1+0$, $1 \le 1+0$, and $(1+1+0) \bmod 2 = 0$. Each is verified by <code>native_decide</code>, which reduces the claim to kernel-level computation. Physically, this is the statement that two spin-$\tfrac{1}{2}$ fermions (e.g., the two electrons of a helium ground state, or the two quarks of a pion) can form a total-spin-$0$ singlet; the other admissible coupling is the spin-$1$ triplet $(1,1,2)$, which also passes the decidability test.
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>Symmetry under $1 \leftrightarrow 2$.</strong> If $(j_1, j_2, j_3)$ is triangle-admissible, then so is $(j_2, j_1, j_3)$.
+</div>
+
+<div class="thm-proof">
+Suppose $(j_1, j_2, j_3)$ is admissible, giving hypotheses $h_1 : j_3 \le j_1 + j_2$, $h_2 : j_1 \le j_2 + j_3$, $h_3 : j_2 \le j_1 + j_3$, and $h_4 : (j_1 + j_2 + j_3) \bmod 2 = 0$. For the swapped triple, the first inequality $j_3 \le j_2 + j_1$ follows from $h_1$ by commutativity of addition on $\mathbb{N}$; the second and third are $h_3$ and $h_2$ respectively; and the parity condition transforms via $j_2 + j_1 + j_3 = j_1 + j_2 + j_3$.
+</div>
+
+<p>Full $S_3$-symmetry follows by composing this $1\leftrightarrow 2$ transposition with the analogous $2\leftrightarrow 3$ swap (or by direct unfolding); the reader may verify that the four defining clauses are already written in a manifestly $S_3$-symmetric form up to reordering.</p>
+
+<h2>Connection to Spin Networks and Loop Quantum Gravity</h2>
+
+<p>The significance of admissibility for quantum gravity is best appreciated by recalling the definition of a <em>spin network</em> in the sense of Rovelli and Smolin (1995). A spin network is an embedded graph $\Gamma \subset \Sigma$ in a spatial slice, whose edges $e$ carry spin labels $j_e \in \tfrac{1}{2}\mathbb{N}$ (equivalently, $j_e \in \mathbb{N}$ in the twice-spin encoding), and whose vertices $v$ carry <em>intertwiners</em>—equivariant linear maps</p>
+
+$$ \iota_v : \bigotimes_{e \text{ incoming at } v} V_{j_e} \;\longrightarrow\; \bigotimes_{e \text{ outgoing at } v} V_{j_e}. $$
+
+<p>At a trivalent vertex with edge spins $(j_1, j_2, j_3)$, the space of intertwiners $\mathrm{Hom}_{SU(2)}(V_{j_1} \otimes V_{j_2}, V_{j_3})$ is one-dimensional when the triple is admissible and zero-dimensional otherwise. Thus <em>triangle admissibility is exactly the combinatorial condition for a trivalent vertex to support a nontrivial state</em>. The module's predicate <code>triangleAdmissible</code> is the formal counterpart of this selection rule.</p>
+
+<p>The identical selection rule governs the coupling of angular momenta in atomic physics: the electric-dipole transition $|\ell, m\rangle \to |\ell', m'\rangle$ proceeds if and only if $(\ell, 1, \ell')$ satisfies the triangle inequality and the parity condition. The same combinatorics that organizes the Lyman and Balmer series of hydrogen also organizes the vertex amplitudes of the EPRL spin foam model—a remarkable example of mathematical unity across scales of $10^{35}$ orders of magnitude.</p>
+
+<h2>The Clebsch–Gordan Decomposition: An Upstream Dependency</h2>
+
+<p>The module declares the Clebsch–Gordan decomposition in the form of a combinatorial range of output spins, and the full decomposition theorem is the natural next step. In its complete representation-theoretic form, the statement reads:</p>
+
+<div class="thm-env thm-theorem">
+<strong>Clebsch–Gordan decomposition (classical, informal).</strong> Let $j_1, j_2 \in \tfrac{1}{2}\mathbb{N}$. Then there is an isomorphism of $SU(2)$-representations
+$$ V_{j_1} \otimes V_{j_2} \;\cong\; \bigoplus_{j = |j_1 - j_2|}^{j_1 + j_2} V_j, $$
+where the direct sum runs in integer steps. In the twice-spin encoding with $j_1, j_2 \in \mathbb{N}$, the sum runs over $j \in \{|j_1 - j_2|, |j_1 - j_2| + 2, \ldots, j_1 + j_2\}$—equivalently, over those $j$ for which $(j_1, j_2, j)$ is triangle-admissible.
+</div>
+
+<p>A complete Lean 4 proof of this theorem requires a substantial body of representation-theoretic infrastructure that is not yet present in Mathlib, notably a treatment of tensor products of finite-dimensional representations of a compact Lie group together with the associated character theory. In the current module the full statement appears only as a <code>True</code> placeholder annotated with <code>@[nolint vacuousDecl]</code>, making explicit that the combinatorial content (the range of output spins, the admissibility predicate) has been formalized, but the algebraic decomposition itself remains an upstream dependency.</p>
+
+<div class="thm-open-problem" data-difficulty="HIGH">
+<span class="difficulty-badge">HIGH</span>
+<strong>Open Problem (Clebsch–Gordan decomposition for $SU(2)$).</strong> Construct, inside Mathlib/PhysProof, an explicit $SU(2)$-equivariant isomorphism
+$$ \Phi_{j_1, j_2} \;:\; V_{j_1} \otimes V_{j_2} \;\xrightarrow{\;\cong\;}\; \bigoplus_{\substack{j = |j_1 - j_2| \\ (j_1, j_2, j) \text{ admissible}}}^{j_1 + j_2} V_j $$
+for every pair $(j_1, j_2) \in \mathbb{N}^2$.
+<br><br>
+<strong>Known approaches.</strong>
+(i) <em>Highest-weight method.</em> Following Hall (Ch. 4), realize $V_j$ as homogeneous polynomials of degree $j$ in two variables, so that $V_{j_1} \otimes V_{j_2}$ sits inside a four-variable polynomial ring. The highest-weight vector of each summand is then computable via the lowering operator $J_-$, and orthogonality of Clebsch–Gordan coefficients provides an explicit decomposition.
+(ii) <em>Character-theoretic method.</em> Compute the character $\chi_{j_1} \cdot \chi_{j_2}$ as a Laurent polynomial in the torus variable and compare with the character of the right-hand side; by complete reducibility of unitary representations of the compact group $SU(2)$, equality of characters implies equivalence of representations.
+(iii) <em>Peter–Weyl approach.</em> Expand both sides in the basis of matrix coefficients and match dimensions.
+<br><br>
+<strong>Difficulty.</strong> HIGH. The theorem is mathematically elementary and appears in every graduate textbook on representation theory, but the Lean formalization requires: (a) a formal treatment of tensor products of group representations on finite-dimensional vector spaces; (b) character theory of compact Lie groups, including the Weyl integration formula or at least the orthogonality relations for $SU(2)$; (c) a proof of complete reducibility (Weyl's unitarian trick or averaging); (d) explicit Clebsch–Gordan coefficients with their recursion relations. Each of these is a nontrivial Mathlib PR in its own right. A minimal first step would be to formalize the polynomial realization of $V_j$ on $\operatorname{Sym}^j(\mathbb{C}^2)$ and prove the decomposition for the special case $j_1 = 1$ (the Pauli–fundamental tensor product).
+</div>
+
+<h2>Physical Interpretation and Outlook</h2>
+
+<p>The material of this module is, in the terminology of Rovelli, the <em>kinematic algebra</em> of loop quantum gravity: the labels that may decorate spin networks, the selection rules at their vertices, and the eigenvalues of geometric operators acting on them. The area operator, whose spectrum</p>
+
+$$ \operatorname{Spec}(\hat{A}_S) \;=\; \Bigl\{\, 8\pi\gamma\ell_P^2 \sum_i \sqrt{j_i(j_i+1)} \;:\; j_i \in \tfrac{1}{2}\mathbb{N} \,\Bigr\} $$
+
+<p>encodes the prediction that area is quantized in units of the Planck scale, is built directly from the Casimir eigenvalues formalized here. The volume operator of Ashtekar and Lewandowski similarly depends on intertwiners at vertices, whose classification reduces—via repeated Clebsch–Gordan decomposition—to the combinatorics of admissible triangles. Thus the present module, modest as its proved content may appear, supplies the combinatorial vocabulary in which any formal statement of LQG kinematics must ultimately be phrased.</p>
+
+<p>Looking beyond loop quantum gravity, the spin-$j$ irreps of $SU(2)$ govern the color-singlet structure of mesons and baryons (via the isospin and spin $SU(2)$ subgroups of flavor $SU(3)$), the selection rules of atomic and molecular spectroscopy, and the decomposition of tensor products that underlies the Wigner–Eckart theorem. A complete Lean formalization of this representation theory—extending the combinatorial skeleton given here to the full Clebsch–Gordan isomorphism, Wigner $3j$ and $6j$ symbols, and eventually the Racah algebra—would provide formal-verification-grade foundations for large portions of theoretical physics. The present module is a first stone in that wall.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations: An Elementary Introduction</em>, Graduate Texts in Mathematics, vol. 222, 2nd ed., Springer, 2015. Chapter 4: <em>The representations of $\mathfrak{su}(2)$</em>. DOI: <a href="https://doi.org/10.1007/978-3-319-13467-3">10.1007/978-3-319-13467-3</a>.</li>
+<li>C. Rovelli and L. Smolin, <em>Spin Networks and Quantum Gravity</em>, Physical Review D <strong>52</strong> (1995), 5743–5759. arXiv: <a href="https://arxiv.org/abs/gr-qc/9505006">gr-qc/9505006</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

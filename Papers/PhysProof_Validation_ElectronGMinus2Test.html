@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electron g-2 Precision Test — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Electron Anomalous Magnetic Moment: Formalizing the Most Precise Test in Physics</h2>
+
+<p>Among all numerical confrontations between theory and experiment in the history of science, none is as sharp as the one encoded in this module. The electron's magnetic moment — expressed through the dimensionless ratio $g$ relating spin to magnetic dipole — is predicted by the Dirac equation to be exactly $g = 2$. Quantum electrodynamics (QED) corrects this prediction through an infinite series of radiative loop diagrams, producing a tiny but nonzero deviation $a_e = (g-2)/2$, the so-called <em>anomalous</em> magnetic moment. The 2023 Northwestern measurement by Fan et al. pinned this number to thirteen significant figures; the 2019 five-loop QED calculation by Aoyama, Hayakawa, Kinoshita and Nio — assembling contributions from 12{,}672 Feynman diagrams — agrees with experiment to parts in $10^{12}$. This file formalizes both numbers inside Lean 4, together with the cross-check that they lie within a common QED window and that any classical theory predicting $a_e = 0$ is decisively falsified.</p>
+
+<p>The module is deliberately shallow in Lean-theoretic content and deliberately deep in physical content. No QED machinery is imported; no path integrals are constructed; no dimensional regularization is invoked. Instead, the measurements are encoded as rational-valued <code>Measurement</code> structures with explicit uncertainty intervals, and every theorem is a computable arithmetic comparison discharged by <code>decide</code> or <code>norm_num</code>. The purpose is to establish an <em>empirical anchor</em>: a kernel-verified statement of what physical reality has measured, against which any future formalization of QED radiative corrections within PhysProof must be checked. When the library one day proves Schwinger's $a_e = \alpha/(2\pi)$ from first principles — and beyond that the four-loop and five-loop terms — the output must land inside the bounds proved here, or the formalization is wrong.</p>
+
+<h2>1. Physical Background</h2>
+
+<p>An electron in a uniform magnetic field $\vec{B}$ precesses at the Larmor frequency $\omega_L = g \cdot (eB)/(2m_e)$. The Dirac equation, in the non-relativistic limit, coupling a spin-$1/2$ fermion minimally to the electromagnetic field, predicts</p>
+
+$$g_{\text{Dirac}} = 2, \qquad a_e^{\text{Dirac}} := \frac{g-2}{2} = 0.$$
+
+<p>This prediction is wrong. In 1948, Julian Schwinger computed the one-loop QED vertex correction and found</p>
+
+$$a_e^{(1)} = \frac{\alpha}{2\pi} \approx 0.00116141\ldots,$$
+
+<p>where $\alpha \approx 1/137.036$ is the fine-structure constant. Schwinger's result — engraved on his tombstone — was the first quantitative triumph of renormalized QED. The full QED series takes the form</p>
+
+$$a_e^{\text{QED}} = \sum_{n=1}^{\infty} C_n \left(\frac{\alpha}{\pi}\right)^n,$$
+
+<p>with $C_1 = 1/2$ (Schwinger), $C_2$ computed analytically by Petermann and Sommerfield in 1957, $C_3$ by Laporta and Remiddi in 1996, $C_4$ numerically by Kinoshita and collaborators beginning in the 1970s and completed analytically only in 2015, and $C_5$ by Aoyama, Hayakawa, Kinoshita and Nio in 2019. The fifth-order coefficient $C_5$ required automated generation and evaluation of 12{,}672 Feynman diagrams — a computation that took roughly a decade of dedicated supercomputing.</p>
+
+<p>Non-QED contributions (hadronic vacuum polarization, hadronic light-by-light, and electroweak) enter at the $10^{-12}$ level and are subleading relative to current theoretical uncertainty, which is dominated by the input value of $\alpha$ itself.</p>
+
+<h2>2. The Two Numbers</h2>
+
+<div class="thm-env thm-definition"><strong>The measured anomaly.</strong> Following Fan, Myers, Sukra and Gabrielse (2023), using a single electron confined in a cylindrical Penning trap at $100$ mK and resolving transitions between spin and cyclotron levels via quantum non-demolition measurement, the electron anomalous magnetic moment is
+$$a_e^{\text{exp}} = 1.159{,}652{,}180{,}59 \times 10^{-3}, \qquad \delta a_e^{\text{exp}} = 0.13 \times 10^{-12}.$$
+This improves on Hanneke, Fogwell and Gabrielse (2008) by a factor of $2.2$ and constitutes the most precise measurement of any quantity in the physical sciences, with relative uncertainty $\sim 1.1 \times 10^{-13}$.</div>
+
+<div class="thm-env thm-definition"><strong>The QED prediction.</strong> Following Aoyama, Hayakawa, Kinoshita and Nio (2019), summing QED contributions through order $\alpha^5$ with $\alpha^{-1} = 137.035{,}999{,}046(27)$ from Cs-atom recoil interferometry (Parker et al. 2018),
+$$a_e^{\text{QED}} = 1.159{,}652{,}181{,}61 \times 10^{-3}, \qquad \delta a_e^{\text{QED}} = 0.23 \times 10^{-12}.$$
+The uncertainty is dominated by the experimental uncertainty in $\alpha$; the intrinsic five-loop numerical integration uncertainty is smaller by roughly a factor of ten.</div>
+
+<p>Both numbers are encoded in <code>ElectronGMinus2Test.lean</code> as instances of the <code>Measurement</code> structure with rational value and rational uncertainty:</p>
+
+$$\text{value} = \frac{115{,}965{,}218{,}059}{10^{14}}, \qquad \text{uncertainty} = \frac{13}{10^{17}},$$
+
+<p>and analogously for the QED prediction with numerator $115{,}965{,}218{,}161$ and uncertainty $23/10^{17}$. Because these are exact rationals, the comparison theorems below are decidable.</p>
+
+<h2>3. Formal Results</h2>
+
+<div class="thm-env thm-theorem"><strong>Positivity of the anomaly.</strong> The measured lower bound of $a_e$ is strictly positive:
+$$a_e^{\text{exp}} - \delta a_e^{\text{exp}} > 0.$$
+Consequently, the Dirac prediction $g = 2$ is falsified: radiative quantum corrections to the electron's magnetic moment are real physical effects, not artifacts of perturbation theory.</div>
+
+<div class="thm-proof">Computing in $\mathbb{Q}$: the lower bound is $\tfrac{115{,}965{,}218{,}059}{10^{14}} - \tfrac{13}{10^{17}} = \tfrac{115{,}965{,}218{,}058{,}987}{10^{17}} > 0$. In Lean this is discharged by <code>norm_num</code> after unfolding the definitions. The statistical significance of nonzero $a_e$ is approximately $a_e^{\text{exp}}/\delta a_e^{\text{exp}} \approx 0.00116/(1.3 \times 10^{-13}) \approx 9 \times 10^{9}$ standard deviations.</div>
+
+<div class="thm-env thm-theorem"><strong>The $\alpha$-tension.</strong> The $1\sigma$ intervals of the measured and predicted values are disjoint:
+$$\left[a_e^{\text{exp}} - \delta a_e^{\text{exp}},\; a_e^{\text{exp}} + \delta a_e^{\text{exp}}\right] \cap \left[a_e^{\text{QED}} - \delta a_e^{\text{QED}},\; a_e^{\text{QED}} + \delta a_e^{\text{QED}}\right] = \emptyset.$$</div>
+
+<div class="thm-proof">The measured upper endpoint equals
+$$a_e^{\text{exp}} + \delta a_e^{\text{exp}} = 0.001{,}159{,}652{,}180{,}72,$$
+while the QED lower endpoint equals
+$$a_e^{\text{QED}} - \delta a_e^{\text{QED}} = 0.001{,}159{,}652{,}181{,}38.$$
+The gap is $0.66 \times 10^{-13}$ in absolute terms — positive, hence the intervals do not overlap. In Lean the claim is phrased through <code>Measurement.disjointFrom_of_upper_lt_lower</code> and closed by <code>norm_num</code>.</div>
+
+<p>The discrepancy is often quoted as approximately $2.4\sigma$ in the combined quadrature uncertainty $\sqrt{\delta_{\text{exp}}^2 + \delta_{\text{QED}}^2}$. However, the dominant uncertainty in $a_e^{\text{QED}}$ is the input value of $\alpha$, and here a separate tension resides: the Cs-atom determination $\alpha^{-1}_{\text{Cs}} = 137.035{,}999{,}046(27)$ (Parker et al. 2018) and the Rb-atom determination $\alpha^{-1}_{\text{Rb}} = 137.035{,}999{,}206(11)$ (Morel et al. 2020) differ at roughly $5\sigma$. If one uses $\alpha_{\text{Rb}}$ in place of $\alpha_{\text{Cs}}$ in the Aoyama et al. formula, the sign of the $a_e$ discrepancy flips. The present module encodes the Cs-based prediction because that is what Aoyama et al. published; the tension proved here is the one visible when this prediction is compared to Fan et al.</p>
+
+<div class="thm-env thm-lemma"><strong>Common QED window.</strong> Both intervals lie inside the loose bound $[1.159 \times 10^{-3},\; 1.160 \times 10^{-3}]$:
+$$a_e^{\text{exp}} \pm \delta a_e^{\text{exp}} \subset [0.001159, 0.001160], \qquad a_e^{\text{QED}} \pm \delta a_e^{\text{QED}} \subset [0.001159, 0.001160].$$</div>
+
+<div class="thm-proof">Both central values begin $0.00115965\ldots$, and the uncertainties are of order $10^{-13}$ while the window has width $10^{-6}$. The inclusions follow by direct rational arithmetic. The width of the QED window is set wide enough to tolerate any reasonable recalculation of $\alpha$ at the part-per-million level; it functions as a sanity bound rather than a precision check.</div>
+
+<div class="thm-env thm-theorem"><strong>Falsification of the classical prediction.</strong> Any theory $\mathcal{T}$ predicting $a_e = 0$ (i.e., $g = 2$ exactly) lies outside the measured $1\sigma$ interval and is therefore falsified by Fan et al. (2023).</div>
+
+<div class="thm-proof">By the positivity theorem, $a_e^{\text{exp}} - \delta a_e^{\text{exp}} > 0$, so $0 \notin [a_e^{\text{exp}} - \delta a_e^{\text{exp}},\; a_e^{\text{exp}} + \delta a_e^{\text{exp}}]$. The Dirac equation in isolation — without QED loops — predicts exactly $a_e = 0$ and is thereby excluded.</div>
+
+<h2>4. Schwinger's Leading Term as a Consistency Check</h2>
+
+<p>The leading-order QED contribution is</p>
+
+$$a_e^{(1)} = \frac{\alpha}{2\pi} = \frac{1}{2\pi \cdot 137.035{,}999\ldots} \approx 0.001{,}161{,}409{,}7\ldots$$
+
+<p>Comparing to the measured value $a_e^{\text{exp}} \approx 0.001{,}159{,}652{,}2$:</p>
+
+$$\frac{a_e^{(1)}}{a_e^{\text{exp}}} - 1 \approx 1.5 \times 10^{-3}.$$
+
+<p>Thus Schwinger's one-loop result captures $a_e$ to about three parts in a thousand. The higher-order terms $C_2(\alpha/\pi)^2 + C_3(\alpha/\pi)^3 + \cdots$ supply the remaining $\sim 10^{-6}$ correction, and the extraordinary precision of Aoyama et al. comes from pushing this series to $n=5$ and demonstrating that the residual numerical uncertainty is below experimental error.</p>
+
+<p>This order-of-magnitude consistency is remarked in the module's expository narrative but is not stated as a separate theorem, because the relevant rational inequality would require importing a decidable approximation to $\alpha$. The cross-check is deferred to future work that formalizes the fine-structure constant and Schwinger's derivation.</p>
+
+<h2>5. Relation to the Yang–Mills Program</h2>
+
+<p>The electron anomalous magnetic moment is not directly tied to Yang–Mills existence and mass gap — QED is an abelian gauge theory, and its perturbative expansion is well-controlled precisely because the coupling runs only weakly at laboratory energies. Nevertheless, the module occupies a strategic position in the PhysProof validation layer for three reasons.</p>
+
+<p><strong>First, it fixes the empirical target for gauge theory amplitudes.</strong> Any formalization of vertex corrections, dimensional regularization, renormalization, and the Callan–Symanzik equation within PhysProof must ultimately reproduce the five-loop computation of Aoyama et al., or at least its first few orders. The rational bounds proved here define what "reproducing" means at the level of the Lean kernel.</p>
+
+<p><strong>Second, it anchors the meaning of "prediction" in the library.</strong> The <code>Falsifiability</code> and <code>TestablePrediction</code> modules imported here provide a general framework for treating a physical theory as a machine that outputs intervals, and comparing intervals to measurements. The electron anomaly is the canonical success case for this framework: a theory that outputs $[a_e^{\text{QED}} - \delta,\; a_e^{\text{QED}} + \delta]$ passes the validation test when the experiment lies in (or nearly in) that interval. The $\alpha$-tension formalized above is a textbook example of a theory and experiment that would <em>both</em> pass their respective falsification tests and yet fail to agree with each other, a scenario the framework must accommodate.</p>
+
+<p><strong>Third, it provides a sanity check on the notion of spectral quantities.</strong> Within PhysProof, $g$-factors are ultimately to be defined as expectation values of a magnetic-moment operator in eigenstates of a Hamiltonian $H = H_0 + \alpha H_I$ on a suitable Hilbert space $\mathcal{H}$. The perturbative expansion of $g$ in $\alpha$ — of which Schwinger's term is the first entry — is thus a concrete instance of Rayleigh–Schrödinger perturbation theory for unbounded self-adjoint operators. The present module gives the numerical target that any such spectral-theoretic construction must hit.</p>
+
+<h2>6. Kernel-Level Verification Status</h2>
+
+<p>This module contains <em>zero</em> <code>sorry</code> entries. Every theorem in it is a proposition about rational numbers, decidable in principle by the Lean kernel via <code>decide</code>, and in practice discharged by <code>norm_num</code> acting on <code>Measurement</code> field projections. The entire file therefore constitutes a statement of empirical fact that has been machine-verified: the numbers reported by Fan et al. (2023) and Aoyama et al. (2019), taken as given, possess the stated arithmetic relationships among themselves and with zero.</p>
+
+<p>What remains open — and is explicitly <em>not</em> claimed here — is the derivation of $a_e^{\text{QED}}$ from the Lagrangian of QED within PhysProof. That derivation, which would require formalization of path integration, renormalization, and the Feynman rules for the photon and electron propagators, belongs to later phases of the library. The present module establishes the boundary condition such a formalization must satisfy.</p>
+
+<h2>7. Historical and Philosophical Note</h2>
+
+<p>Richard Feynman, in <em>QED: The Strange Theory of Light and Matter</em> (1985), likened the precision of the electron anomalous magnetic moment to measuring the distance from New York to Los Angeles to the width of a human hair. With the 2023 Fan et al. measurement, the analogy is closer to measuring that same distance to the width of a single atom. That such precision can be achieved in a tabletop Penning trap, and matched by a theoretical calculation executed on commercial supercomputers using algebraic methods traceable back to Schwinger's 1948 paper, is perhaps the strongest single argument for the reliability of quantum field theory as a description of nature. Formalizing this agreement — even at the crude level of rational comparison — embeds that argument into a proof-checkable artifact, one that future extensions of PhysProof must respect or explain away.</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>X. Fan, T. G. Myers, B. A. D. Sukra, and G. Gabrielse, <em>Measurement of the Electron Magnetic Moment</em>, Physical Review Letters <strong>130</strong>, 071801 (2023). doi:10.1103/PhysRevLett.130.071801.</li>
+  <li>T. Aoyama, T. Kinoshita, and M. Nio, <em>Theory of the Anomalous Magnetic Moment of the Electron</em>, Atoms <strong>7</strong>, 28 (2019). doi:10.3390/atoms7010028.</li>
+  <li>J. Schwinger, <em>On Quantum-Electrodynamics and the Magnetic Moment of the Electron</em>, Physical Review <strong>73</strong>, 416 (1948). doi:10.1103/PhysRev.73.416.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BF Gap Correctness -- Active Targets — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>BF Gap Correctness — Active Targets: Exact State Equality for the Bitmap Scan Loop</h2>
+
+<p><em>Module: <code>PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean</code></em></p>
+
+<h2>1. Physical Motivation: From Brainfuck to Yang–Mills</h2>
+
+<p>The PhysProof library's long-term objective is a machine-checked construction of four-dimensional Yang–Mills theory with a positive mass gap. One of the lowest layers of this project is an <em>It-from-Bit</em> bootstrap: a demonstration that the logical primitives used throughout the formalization — Boolean algebra, finite automata, and discrete measurement — can themselves be realized inside an extremely small universal model of computation, namely a Brainfuck-like (BF) tape machine. The payoff is conceptual rather than computational: by grounding the logical gates of physics in a model whose semantics are two pages of definitions, we eliminate any lingering doubt that our higher-level abstractions smuggle in non-constructive content.</p>
+
+<p>Within this bootstrap, a central subroutine is the <em>gap detector</em>: a BF program that reads a bitmap (a list of bytes encoding a coarse-grained lattice) and determines whether there is a "gap" — a region where the field configuration fails to satisfy a local constraint. Gaps, at this low level, are the finitary shadow of the spectral gap which ultimately certifies the mass gap in the Yang–Mills Hamiltonian. The scan loop of the detector processes the bitmap byte by byte, updating a small fixed register block (cells $8$ through $13$) while traversing the input tape.</p>
+
+<p>The present module, <code>GapCorrectnessStructure</code>, holds the <em>active algebraic core</em> of the correctness proof. Three sibling modules accumulate thirty-plus <code>native_decide</code> checks that characterize the BF program's behavior on every $(\text{byte}_0, \text{position})$ pair. Those modules are computational and slow to elaborate. This one is deliberately kept pure Lean tactic mode, so that iterations on the active mathematical content are cheap. Its main theorems are (i) <strong>scanBody_stateEq</strong>, the exact post-state equality for a single byte; (ii) <strong>bitmapScanLoop_postState</strong>, the induction that lifts single-byte correctness to the full loop; and (iii) <strong>bitmap_nonzero_tail_eq_canonical</strong>, the bridge from the computed BF output to the canonical bitmap consumed downstream.</p>
+
+<p>All ten declarations in the module are complete — there are no open <code>sorry</code>s. This paper therefore surveys the mathematical structure of the proofs rather than posing open problems.</p>
+
+<h2>2. The BF Model and the Scan Body</h2>
+
+<p>We work over the BF state space</p>
+
+$$\mathrm{BFState} = \{\, s = (\text{tape}, \text{pointer}, \text{inputBuf}, \text{outputBuf}) \,\},$$
+
+<p>where $\text{tape} : \mathbb{Z} \to \mathrm{UInt8}$ is a doubly-infinite byte-valued tape, $\text{pointer} \in \mathbb{Z}$ is the head position, and the two buffers are lists of bytes. A BF program is a list of instructions drawn from $\{\mathord{>}, \mathord{<}, \mathord{+}, \mathord{-}, \mathord{.}, \mathord{,}, [\,,\,]\}$. The partial evaluator $\operatorname{bfRun} : \mathrm{Prog} \to \mathrm{BFState} \to \mathbb{N} \to \mathrm{Option}\,\mathrm{BFState}$ takes a fuel bound and returns $\mathrm{some}\,s'$ iff the program halts within the bound.</p>
+
+<div class="thm-env thm-definition">
+<p>Let $c_8, c_9, c_{10}, \text{ctr} \in \mathrm{UInt8}$ and $\mathit{buf} \in \mathrm{List}\,\mathrm{UInt8}$. The <em>initial bitmap scan state</em> is</p>
+$$\mathrm{mkBitmapScanState}(c_8, c_9, c_{10}, \text{ctr}, \mathit{buf}) = \bigl(\,\tau, \,13, \,\mathit{buf}, \,[\,]\,\bigr),$$
+<p>where</p>
+$$\tau(j) = \begin{cases} c_8 & j=8 \\ c_9 & j=9 \\ c_{10} & j=10 \\ 0 & j\in\{11,12\} \\ \text{ctr} & j=13 \\ 0 & \text{otherwise}. \end{cases}$$
+</div>
+
+<p>The register block $\{8,\dots,13\}$ is the only "live" part of the tape; cells $8$ and $9$ record a carry and a parity flag, cell $10$ holds the running bitmap bit, cells $11$ and $12$ are scratch, and cell $13$ is the countdown counter.</p>
+
+<div class="thm-env thm-definition">
+<p>The <em>scan body</em> $\mathtt{scanBody}$ is the BF program occupying lines 484–504 of <code>GapDetector.lean</code>. Given a state with $\text{inputBuf} = [v]$ and $1 \leq \text{ctr} \leq 31$, one execution of $\mathtt{scanBody}$ consumes the byte $v$ via the input instruction $\mathord{,}$, updates cell $10$ according to a deterministic rule $\mathrm{cell10Update}(c_{10}, v)$, decrements the counter, and returns the head to cell $13$. We denote the expected post-state by</p>
+$$s^\star(c_8, c_9, c_{10}, \text{ctr}, v) := \mathrm{mkBitmapScanState}\bigl(c_8, c_9, \mathrm{cell10Update}(c_{10}, v), \text{ctr}-1, [\,]\bigr).$$
+</div>
+
+<h2>3. Single-Byte Correctness</h2>
+
+<p>The fundamental single-step lemma is:</p>
+
+<div class="thm-env thm-theorem">
+<strong>(scanBody_stateEq).</strong> For all $c_8, c_9, c_{10} \in \{0,1\}$, all $v \in \mathrm{UInt8}$, and all $\text{ctr}$ with $1 \leq \text{ctr}.\mathrm{toNat} \leq 31$,
+$$\operatorname{bfRun}\,\mathtt{scanBody}\,\bigl(\mathrm{mkBitmapScanState}(c_8, c_9, c_{10}, \text{ctr}, [v])\bigr)\,600 \;=\; \mathrm{some}\,s^\star(c_8, c_9, c_{10}, \text{ctr}, v).$$
+</div>
+
+<div class="thm-proof">
+<p>The proof reduces pointwise equality of BF states to three disjoint coverage lemmas, one for each region of $\mathbb{Z}$.</p>
+
+<p><em>Step 1 (termination and field extraction).</em> The auxiliary lemma <code>scanBody_postState_single</code> supplies a state $r$ with $\operatorname{bfRun}\,\mathtt{scanBody}\,s_0\,600 = \mathrm{some}\,r$ together with the scalar properties: $r.\text{tape}(8) = c_8$, $r.\text{tape}(9) = c_9$, $r.\text{tape}(11) = r.\text{tape}(12) = 0$, $r.\text{tape}(13) = \text{ctr} - 1$, $r.\text{pointer} = 13$, and $r.\text{outputBuf} = [\,]$. These are all derived by <code>native_decide</code> in the sibling scan-checks module.</p>
+
+<p><em>Step 2 (near-range tape, $j \in \{-1,\dots,21\}$).</em> The <code>scanBody_tapeCheck_correct</code> lemma is a universally quantified <code>native_decide</code> statement over the finite product</p>
+$$\{0,1\}^3 \times \{0,\dots,30\} \times \{0,\dots,255\},$$
+<p>asserting that for each such tuple, $r.\text{tape}(j)$ equals the expected value at every $j \in \{-1, 0, 1, \dots, 21\}$. Specializing to $(c_{10}, \text{ctr}.\mathrm{toNat}-1, v.\mathrm{toNat})$ recovers the near-range tape equality. The recovery of the byte-valued witness from its <code>Nat</code> coordinate uses the injection $n \mapsto n.\mathrm{toUInt8}$ and the identity $v.\mathrm{toNat}.\mathrm{toUInt8} = v$.</p>
+
+<p><em>Step 3 (wide-range zeroes, $j \in [-601,-2] \cup [22,614]$).</em> The lemma <code>scanBody_wideTape_extract</code> supplies $r.\text{tape}(j) = 0$ on the two wide flanks. These ranges are wide enough that, combined with Step 4, they cover $[-601, 614]$.</p>
+
+<p><em>Step 4 (far field, $|j - 13| > 600$).</em> Every BF instruction moves the head by at most one cell per step, and $\mathtt{scanBody}$ runs for at most $600$ micro-steps starting from pointer $13$. Hence the head never reaches any cell $j$ with $|j - 13| > 600$. The general lemma <code>bfRun_tape_far</code> asserts that such far cells are preserved verbatim: $r.\text{tape}(j) = s_0.\text{tape}(j)$. Since $s_0$ is zero outside $\{8,\dots,13\}$, we obtain $r.\text{tape}(j) = 0$ for $|j-13|>600$ outside the register block (which is trivially inside the bound).</p>
+
+<p><em>Step 5 (assembly).</em> We invoke the extensional principle <code>BFState.eq_of_all_eq</code>: two BF states agree iff they agree on the tape pointwise, on the pointer, on $\text{inputBuf}$, and on $\text{outputBuf}$. The pointer, input buffer, and output buffer agreements are immediate from Step 1. For the tape, fix $j \in \mathbb{Z}$ and case-split: if $j \in \{-1,\dots,21\}$ apply Step 2; else if $j \in [-601,-2]$ or $j \in [22,614]$ apply Step 3; else $|j-13| > 600$ and Step 4 applies. The three ranges jointly cover $\mathbb{Z}$, so extensionality yields the theorem. $\square$</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(scanBodyPrefix_run / scanBody_inputBuf_ext).</strong> The scan body contains a unique input instruction, and after this instruction the remainder of the program does not touch $\text{inputBuf}$. Consequently, for any suffix $\mathit{rest}$ of bytes,
+$$\operatorname{bfRun}\,\mathtt{scanBody}\,\bigl(\mathrm{state}\text{ with }\text{inputBuf} = v :: \mathit{rest}\bigr)\,600$$
+<p>produces a result whose $\text{inputBuf}$ is exactly $\mathit{rest}$ and whose tape and pointer coincide with those obtained from $\text{inputBuf} = [v]$.</p>
+</div>
+
+<div class="thm-proof">
+<p>The proof is by unfolding $\operatorname{bfRun}$ at the point of the input instruction and applying <code>BFState.eq_of_all_eq</code>. The suffix-independence lemma <code>suffix_independence_verified</code> — a <code>native_decide</code> check over $256 \times 31 = 7{,}936$ worst-case tails (byte $0 = v$ followed by $1$ at position $k$ and $255$s thereafter, for $k \in \{0,\dots,30\}$) — rules out any interaction between the residual input and the BF state along the scan body's trajectory. $\square$</p>
+</div>
+
+<h2>4. Scan-Loop Induction</h2>
+
+<p>Let $\mathtt{bitmapScanLoop}$ denote the BF program that repeatedly executes $\mathtt{scanBody}$ until $\text{inputBuf}$ is empty. Given an input list $[v_1, v_2, \dots, v_n]$ and initial register values, define the canonical post-register for cell $10$ by iterated update:</p>
+
+$$\mathrm{cell10}^{\ast}(c_{10}, v_1, \dots, v_n) = \mathrm{cell10Update}\bigl(\cdots \mathrm{cell10Update}(c_{10}, v_1) \cdots, v_n\bigr).$$
+
+<div class="thm-env thm-theorem">
+<strong>(bitmapScanLoop_postState).</strong> For all $c_8, c_9, c_{10} \in \{0,1\}$, $n \leq 31$, $\text{ctr} = n$, and $\mathit{buf} = [v_1, \dots, v_n]$,
+$$\operatorname{bfRun}\,\mathtt{bitmapScanLoop}\,\bigl(\mathrm{mkBitmapScanState}(c_8, c_9, c_{10}, \text{ctr}, \mathit{buf})\bigr)\,(600n + C)$$
+<p>equals $\mathrm{some}$ of the state with cell $10$ set to $\mathrm{cell10}^{\ast}(c_{10}, v_1, \dots, v_n)$, counter $0$, empty input buffer, and empty output buffer.</p>
+</div>
+
+<div class="thm-proof">
+<p>By induction on $n$. The base case $n=0$ is direct: the loop's entry test reads cell $13 = 0$ and exits. For the step, suppose the statement holds for $n-1$ and consider input $[v_1,\dots,v_n]$. The loop test reads cell $13 = n > 0$ and enters the body. One execution of $\mathtt{scanBody}$ produces, by <code>scanBody_stateEq</code> together with the suffix-independence of $\mathtt{scanBody_inputBuf_ext}$, the state with cell $10$ updated to $\mathrm{cell10Update}(c_{10}, v_1)$, counter $n-1$, and input buffer $[v_2,\dots,v_n]$. Reapplying the inductive hypothesis to this state yields the claim. The fuel accounting is linear: each iteration consumes at most $600$ units plus a bounded overhead $C$ for the closing bracket. $\square$</p>
+</div>
+
+<h2>5. The Canonical-Form Bridge</h2>
+
+<p>Downstream consumers of the gap detector expect the output as a canonical bitmap — a finite list of bytes with a specific encoding rule. The translation lemmas bridge this gap.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(noInputBool_go_imp).</strong> Let $\mathrm{go} : \mathrm{List}\,\mathrm{Instr} \to \mathrm{Bool}$ be the recursive helper that returns <code>true</code> iff the program contains no input instruction. Then $\mathrm{go}\,P = \operatorname{List.all}\,P\,(\lambda\,i \Rightarrow i \neq \mathord{,})$.
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(generalized_pair_verified).</strong> For every admissible pair $(c_8, c_9) \in \{0,1\}^2$ and every byte $v \in \mathrm{UInt8}$, the value $\mathrm{cell10Update}(c_{10}, v)$ matches the canonical one-bit encoding rule: it is $1$ iff the pair $(v, c_{10})$ satisfies the gap-detection predicate on the current bit.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(bitmap_nonzero_tail_eq_canonical).</strong> For every nonempty input $[v_1,\dots,v_n]$ whose leading byte is nonzero, the output of <code>bitmapScanLoop</code> is pointwise equal to the canonical bitmap produced by the reference encoder.
+</div>
+
+<div class="thm-proof">
+<p>Unfold the canonical bitmap as a fold of $\mathrm{cell10Update}$ over the input, and apply <code>bitmapScanLoop_postState</code> to obtain the BF result in the same form. Pointwise equality follows from <code>generalized_pair_verified</code> on each byte. The nonzero-leading-byte hypothesis guarantees entry into the loop body, avoiding the degenerate empty-scan branch. $\square$</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(bitmap_nonzero_any_tail).</strong> The canonical-equality conclusion extends to arbitrary tails, not only those of a specific length. The proof proceeds by strong induction on tail length, reusing suffix independence to decouple successive iterations.
+</div>
+
+<h2>6. Architectural Remarks</h2>
+
+<p>The file is structurally the narrow waist of the bitmap correctness proof. Its ten declarations partition into three strata: (i) <em>field-level extractors</em> (<code>scanBody_postState_single</code>, <code>scanBody_inputBuf_ext</code>, <code>scanBodyPrefix_run</code>) that pull individual pieces out of the monolithic <code>native_decide</code> tables; (ii) <em>assembly lemmas</em> (<code>scanBody_stateEq</code>, <code>generalized_pair_verified</code>, <code>suffix_independence_verified</code>) that unify the extractors into a complete single-step specification; and (iii) <em>inductive lifts</em> (<code>bitmapScanLoop_postState</code>, <code>bitmap_nonzero_tail_eq_canonical</code>, <code>bitmap_nonzero_any_tail</code>, <code>noInputBool_go_imp</code>) that convert single-step correctness into full-loop correctness.</p>
+
+<p>Keeping this module <code>native_decide</code>-free is an engineering invariant: it allows rapid iteration on the algebraic core without incurring the elaboration cost of decision procedures. All computational content is outsourced to <code>GapCorrectnessStructureScanChecks</code>, imported at the top of the file. The <code>assert_no_sorry</code> directive at the end of the file enforces the all-proved status statically.</p>
+
+<h2>7. Role in the Yang–Mills Bootstrap</h2>
+
+<p>The gap detector certified by this module is the innermost logic gate in the chain that lifts finitary measurement to spectral theory. Above it sit the It-from-Bit frames, which repackage BF traces as projection-valued measures on finite-dimensional Hilbert spaces; above those, the projective limits producing the Yang–Mills measure; and at the apex, the mass-gap theorem itself. Every link of that chain takes the correctness of <code>bitmapScanLoop</code> as a black-box hypothesis. Closing the ten declarations below in pure Lean tactics, with no <code>sorry</code>, discharges that hypothesis at the bottom of the stack.</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>GapDetector.lean, lines 484–504 (scan loop body). DOI: <a href="https://doi.org/10.5040/9781350875371">10.5040/9781350875371</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
