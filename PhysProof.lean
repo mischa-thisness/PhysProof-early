@@ -155,6 +155,7 @@ import PhysProof.Foundations.ComputableAnalysis.ComputableReal
 import PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation
 import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
 import PhysProof.Foundations.ComputableAnalysis.NeuralApproximation
+import PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection
 import PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence
 
 -- Foundations: Constructor Theory (Phase 6B)

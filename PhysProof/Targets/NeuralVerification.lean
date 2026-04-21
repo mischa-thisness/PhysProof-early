@@ -1085,25 +1085,23 @@ theorem neural_extends_bf_gap_detection
   -- SORRY STATUS: conditional form — MLP + approximation bound are hypotheses.
   --   REFERENCE: George et al. (2026), Appendix E; Cybenko (1989); Hornik (1991)
 
-/-- **UNCONDITIONAL neural gap detection extension — OPEN.**
-
-    For any `n`, `ε > 0`, and `R > 0`, there actually exists a ReLU MLP
-    approximating the spectral gap function to within `ε` on the compact
-    set of Hermitian matrices with entries bounded by `R`. Composes UAT +
-    spectral gap continuity. No pre-built MLP supplied on input.
-
-    Companion to conditional-form `neural_extends_bf_gap_detection` (session 247). -/
-theorem neural_extends_bf_gap_detection_unconditional
-    (n : ℕ) (_hn : 2 ≤ n) (ε : ℝ) (_hε : 0 < ε) (R : ℝ) (_hR : 0 < R) :
-    ∃ (m : ℕ)
-      (W₁ : Matrix (Fin m) (Fin (n * n)) ℝ) (b₁ : Fin m → ℝ)
-      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
-      ∀ (H : Matrix (Fin n) (Fin n) ℝ) (hH : H.IsHermitian),
-        (∀ i j, |H i j| ≤ R) →
-        |reluMLP W₁ b₁ W₂ b₂ (flattenMatrix H) 0 -
-          spectralGapMatrix H hH| ≤ ε := by
-  sorry
-  -- NOTE: honest companion added session 247 — must actually build the MLP.
+-- **UNCONDITIONAL neural gap detection extension — CLOSED in session 250.**
+--
+-- Proved in `PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean`
+-- by composing the multivariate Universal Approximation Theorem (session 250
+-- Mathlib-debt axiom `multivariate_UAT_relu_mlp_certified`) with a new
+-- Mathlib-debt axiom `hermitian_eigenvalues₀_continuous` for Weyl's
+-- eigenvalue perturbation theorem. The construction uses entry-wise
+-- symmetrization `M_ij ↦ (M_ij + M_ji)/2` as a continuous extension of
+-- the spectral gap from the Hermitian submanifold to the full ambient
+-- space of `n×n` real matrices.
+--
+-- The theorem is declared downstream (in `NeuralGapDetection.lean`, which
+-- imports both `NeuralVerification` and `NeuralApproximation`) because its
+-- proof requires the UAT infrastructure from
+-- `Foundations.ComputableAnalysis.NeuralApproximation`, which itself
+-- imports this file. See `neural_extends_bf_gap_detection_unconditional`
+-- in that module.
 
 /-! ## Part VI: The Neural Simulation Thesis
 
