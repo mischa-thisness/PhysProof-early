@@ -444,5 +444,6 @@ assert_no_sorry schrodinger_equation
 -- assert_no_sorry schrodinger_unitarity  -- skip: transitive sorry (auto)
 assert_no_sorry born_rule_preserved
 assert_no_sorry hydrogen_hamiltonian_selfadjoint
+assert_no_sorry hydrogen_hamiltonian_selfadjoint_unconditional
 end PhysProof
 -- ============================================================

@@ -1,134 +1,54 @@
 {
-  "generated": "2026-04-20T23:45:07.638088",
-  "total_scored": 16,
-  "frontier_count": 0,
+  "generated": "2026-04-21T11:43:46.293703",
+  "total_scored": 4,
+  "frontier_count": 2,
   "targets": [
     {
-      "name": "transferMatrix_positive_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 362,
-      "kind": "theorem",
+      "name": "BosonNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1416,
+      "kind": "instance",
       "difficulty": "hard",
-      "score": 30,
+      "score": 20,
       "components": {
-        "base": 15,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "lattice_to_wightman_unconditional",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1422,
-      "kind": "theorem",
-      "difficulty": "millennium",
-      "score": 23,
-      "components": {
-        "base": 8,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "yang_mills_existence_and_mass_gap_unconditional",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 316,
-      "kind": "theorem",
-      "difficulty": "millennium",
-      "score": 18,
-      "components": {
-        "base": 18,
-        "contagion_frontier": 0,
+        "base": 5,
+        "contagion_frontier": 15,
         "poison_penalty": 0,
         "sketch_progress": 0,
         "triage_adjustment": 0,
         "cascade_estimate": 0
       },
-      "is_frontier": false,
+      "is_frontier": true,
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "wightman_to_haagKastler_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 631,
-      "kind": "theorem",
+      "name": "FermionNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2106,
+      "kind": "instance",
       "difficulty": "hard",
-      "score": 15,
+      "score": 20,
       "components": {
-        "base": 15,
-        "contagion_frontier": 0,
+        "base": 5,
+        "contagion_frontier": 15,
         "poison_penalty": 0,
         "sketch_progress": 0,
         "triage_adjustment": 0,
         "cascade_estimate": 0
       },
-      "is_frontier": false,
+      "is_frontier": true,
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "OS_massGap_implies_Wightman_massGap_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1595,
+      "name": "areaSpectrum_discrete",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 251,
       "kind": "theorem",
-      "difficulty": "hard",
-      "score": 15,
-      "components": {
-        "base": 15,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "yang_mills_3d_mass_gap_unconditional",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 437,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 15,
-      "components": {
-        "base": 15,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "spectral_gap_halting_reduction_unconditional",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 638,
-      "kind": "theorem",
-      "difficulty": "millennium",
+      "difficulty": "unknown",
       "score": 8,
       "components": {
         "base": 8,
@@ -144,14 +64,14 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "BosonNParticleSpace.instCompleteSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1416,
-      "kind": "instance",
-      "difficulty": "hard",
-      "score": 5,
+      "name": "bdAction_2d_chain_example",
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 320,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": -2,
       "components": {
-        "base": 5,
+        "base": -2,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -162,166 +82,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "FermionNParticleSpace.instCompleteSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2106,
-      "kind": "instance",
-      "difficulty": "hard",
-      "score": 5,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "os_reconstruction_with_mass_gap_unconditional",
-      "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 563,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 5,
-      "components": {
-        "base": 5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "berryKeatingConjecture_unconditional",
-      "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 236,
-      "kind": "theorem",
-      "difficulty": "millennium",
-      "score": 3,
-      "components": {
-        "base": -12,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "stones_theorem_unconditional",
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2053,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 0,
-      "components": {
-        "base": 25,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -25,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "cpt_theorem_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 360,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "cpt_implies_equal_masses_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 424,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "neural_extends_bf_gap_detection_unconditional",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1096,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "spectral_gap_hierarchy_unconditional",
-      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 258,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -30,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -25,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
     }
   ]
 }

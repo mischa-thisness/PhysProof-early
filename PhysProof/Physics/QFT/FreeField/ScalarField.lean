@@ -1293,5 +1293,6 @@ assert_no_sorry massShellDensity_pos
 assert_no_sorry massShellMeasure_sigmaFinite
 assert_no_sorry massShellMeasure_isOpenPosMeasure
 assert_no_sorry massShellRestriction_nonzero
+assert_no_sorry freeScalarField_massGap
 end PhysProof
 -- ============================================================

@@ -1,26 +1,6 @@
 {
   "nodes": [
     {
-      "id": "transferMatrix_positive_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "heat": 0.4,
-      "score": 30,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "lattice_to_wightman_unconditional",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "heat": 0.365,
-      "score": 23,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "heat": 0.35,
@@ -41,58 +21,8 @@
       "poisons": []
     },
     {
-      "id": "yang_mills_existence_and_mass_gap_unconditional",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "heat": 0.34,
-      "score": 18,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "wightman_to_haagKastler_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "heat": 0.325,
-      "score": 15,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "OS_massGap_implies_Wightman_massGap_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "heat": 0.325,
-      "score": 15,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "yang_mills_3d_mass_gap_unconditional",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "heat": 0.325,
-      "score": 15,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "universal_approximation_certified_unconditional",
-      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "heat": 0.32,
-      "score": 14,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "spectral_gap_halting_reduction_unconditional",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "id": "areaSpectrum_discrete",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
       "heat": 0.29,
       "score": 8,
       "is_frontier": false,
@@ -101,75 +31,15 @@
       "poisons": []
     },
     {
-      "id": "os_reconstruction_with_mass_gap_unconditional",
-      "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "heat": 0.275,
-      "score": 5,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "berryKeatingConjecture_unconditional",
-      "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "heat": 0.265,
-      "score": 3,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "stones_theorem_unconditional",
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "heat": 0.25,
-      "score": 0,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "cpt_theorem_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "heat": 0.225,
-      "score": -5,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "cpt_implies_equal_masses_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "heat": 0.225,
-      "score": -5,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "neural_extends_bf_gap_detection_unconditional",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "heat": 0.225,
-      "score": -5,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "spectral_gap_hierarchy_unconditional",
-      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "heat": 0.1,
-      "score": -30,
+      "id": "bdAction_2d_chain_example",
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "heat": 0.24,
+      "score": -2,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
     }
   ],
-  "generated": "2026-04-20T22:40:22.853217"
+  "generated": "2026-04-21T11:43:46.293896"
 }

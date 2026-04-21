@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T08:21:57.264920+00:00",
+  "generated": "2026-04-21T17:43:47.906555+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -29,7 +29,7 @@
     {
       "name": "phases14_phase6_gives_expected",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
-      "line": 977,
+      "line": 1011,
       "unused": [
         "hc8",
         "hc9",
@@ -155,7 +155,7 @@
     {
       "name": "bfExecOne_preserves_noInput",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
-      "line": 427,
+      "line": 459,
       "unused": [
         "p'",
         "s'"
@@ -199,7 +199,7 @@
     {
       "name": "ibp_affine_relu_sound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 914,
+      "line": 888,
       "unused": [
         "hbounds",
         "hx"
@@ -232,7 +232,7 @@
     {
       "name": "universal_approximation_scalar_unconditional",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 676,
+      "line": 650,
       "unused": [
         "hab",
         "h\u03b5"
@@ -254,12 +254,22 @@
     {
       "name": "InformationMassGap.correlationBound_decreasing",
       "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
-      "line": 141,
+      "line": 191,
       "unused": [
         "hr"
       ],
       "total_hypotheses": 2,
       "proof_preview": "by   unfold correlationBound   apply mul_le_mul_of_nonneg_left _ img.prefactor_nn   apply Real.exp_le_exp_of_le   nlinarith [img.gap_pos]"
+    },
+    {
+      "name": "areaSpectrum_discrete",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 251,
+      "unused": [
+        "hg"
+      ],
+      "total_hypotheses": 2,
+      "proof_preview": "by   sorry                                                                                                                     opaque VolumeZeroLowValenceHolds "
     },
     {
       "name": "asymptotic_freedom_SUN",
@@ -314,7 +324,7 @@
     {
       "name": "bfRun_succ_exec",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
-      "line": 487,
+      "line": 519,
       "unused": [
         "s'"
       ],
@@ -404,7 +414,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 578,
+      "line": 618,
       "unused": [
         "hv"
       ],
@@ -414,7 +424,7 @@
     {
       "name": "cybenkoMLP_eq_PL_of_le",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 438,
+      "line": 410,
       "unused": [
         "hx"
       ],
@@ -424,7 +434,7 @@
     {
       "name": "cybenkoPL_linear_on_subinterval",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 482,
+      "line": 454,
       "unused": [
         "hi"
       ],
@@ -434,7 +444,7 @@
     {
       "name": "cybenkoSegment_succ",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 458,
+      "line": 430,
       "unused": [
         "hh"
       ],
@@ -454,7 +464,7 @@
     {
       "name": "dotProduct_hadamard_mulVec_eq_kronecker",
       "file": "PhysProof/Mathlib/SchurHadamard.lean",
-      "line": 72,
+      "line": 111,
       "unused": [
         "x'"
       ],
@@ -594,7 +604,7 @@
     {
       "name": "linear_interp_error_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 533,
+      "line": 505,
       "unused": [
         "ht\u2081"
       ],
@@ -614,7 +624,7 @@
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1209,
+      "line": 1183,
       "unused": [
         "h\u03b4"
       ],
@@ -650,16 +660,6 @@
       ],
       "total_hypotheses": 7,
       "proof_preview": "by      have huv_null : isNull (u + v) := by     unfold isNull SymBilinForm.eval at hu hv \u22a2     rw [minkowskiMetric.add_left u v (u + v), minkowskiMetric.add_ri"
-    },
-    {
-      "name": "os_reconstruction_with_mass_gap_unconditional",
-      "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 563,
-      "unused": [
-        "hgap"
-      ],
-      "total_hypotheses": 4,
-      "proof_preview": "by   sorry"
     },
     {
       "name": "petzRecoveryBound_antitone",
@@ -704,7 +704,7 @@
     {
       "name": "reluMLP_cybenko_eq",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 580,
+      "line": 552,
       "unused": [
         "hN"
       ],
@@ -734,7 +734,7 @@
     {
       "name": "scanBodyPrefix_run",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
-      "line": 526,
+      "line": 560,
       "unused": [
         "hctr"
       ],
@@ -744,7 +744,7 @@
     {
       "name": "scan_loop_step_invariant",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 843,
+      "line": 878,
       "unused": [
         "st'"
       ],
@@ -784,7 +784,7 @@
     {
       "name": "star_dotProduct_hadamard_mulVec_eq_kronecker",
       "file": "PhysProof/Mathlib/SchurHadamard.lean",
-      "line": 80,
+      "line": 119,
       "unused": [
         "x'"
       ],

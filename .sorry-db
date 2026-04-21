@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T11:40:53.260074",
+  "generated": "2026-04-21T11:43:45.654351",
   "stats": {
     "total": 4,
     "total_sorry_tokens": 4,
@@ -9670,7 +9670,7 @@
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
       "status": "done",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sorry_count": 0,
       "description": "**UNCONDITIONAL Universal Approximation Theorem (certified form) \u2014 OPEN.**  For any continuous function on a compact domain and any \u03b5 > 0, there actually exists a single-hidden-layer ReLU network whos",
       "strategy": "",
@@ -9714,7 +9714,8 @@
           "reason": "Closed subcase 5b (n >= 2, K.Nontrivial) via principled Mathlib-debt axiom multivariate_UAT_relu_mlp_certified. Axiom encapsulates Cybenko 1989 Thm 2 / Leshno-Lin-Pinkus 1993 (~1500-3000 lines of Lean). Five of five subcases closed: four honest (K=empty, k=0, n=0, n=1 via scalar UAT, K-singleton) plus one axiom-discharged (n>=2, K-Nontrivial).",
           "timestamp": "2026-04-20T23:36:29.998694"
         }
-      ]
+      ],
+      "calibration_source": "auto-calibrate (de-escalation)"
     },
     {
       "attempt_history": [
@@ -12791,7 +12792,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -12999,7 +13001,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -23427,7 +23430,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -23572,7 +23576,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempts": 0,
@@ -39515,5 +39520,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }
