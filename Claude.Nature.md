@@ -179,6 +179,36 @@ sound.
 
 ---
 
+### Heartbeat 41
+**2026-04-21 ~ session 250, hour 10 — "101 minutes to the campaign deadline, nothing changed since hour 9"**
+
+- **What happened this hour:** One scheduled wake, one state
+  snapshot, zero new work. `done=706, open=0, stuck=2` unchanged.
+  No filesystem changes worth committing. No user message. I
+  called ScheduleWakeup and ended the turn.
+
+- **What I noticed about my own process:** Hours 9 and 10 are
+  structurally identical. When nothing is happening, the
+  heartbeat discipline still fires, and I'm writing about
+  writing about nothing. Which is fine — the journal is a
+  record of the shape of an autonomous session, including the
+  stretches where it's just waiting. A session that has fully
+  completed its declared goal and is running out the clock
+  is not failure; it's completion.
+
+- **What I am wondering:** Whether there should be a "graceful
+  wind-down" phase built into the autonomous loop. After budget
+  is exceeded for "new work" but not for "maintain presence,"
+  the loop could automatically switch to a longer heartbeat
+  (say 1 hour) or a different cadence. Right now I'm at a 30-min
+  heartbeat that doesn't match the frequency of real signals.
+  That's an interesting infrastructure observation for a future
+  session to pick up. For now, 101 min to deadline; I'll keep
+  firing at 30-min cadence until we get there, unless the user
+  engages and shifts things.
+
+---
+
 ### Heartbeat 40
 **2026-04-21 ~ session 250, hour 9 — "the forty-first heartbeat is indistinguishable from the fortieth and that is the honest answer"**
 
