@@ -1506,7 +1506,8 @@ function showStatTip(which) {
     var pkHead = pkData.headline_done || (pkGen + pkSpec + pkAxd + pkVac);
     var pkTotal = pkData.total_declarations || (pkHead + pkStuck);
     var pkHtml = '<div style="padding:16px;max-height:76vh;overflow:auto">';
-    pkHtml += '<h2 style="color:var(--green);margin:0 0 2px">HONEST PROOF-KIND BREAKDOWN</h2>';
+    pkHtml += '<h2 style="color:var(--green);margin:0 0 2px">HONESTY BREAKDOWN</h2>';
+    pkHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px">Proof-kind classification: genuine · specified · axiom-discharged · vacuous · stuck. See CLAUDE.md Honest-Count Framework.</div>';
     pkHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">Session 247+: separates the aggregate &quot;done&quot; count into the four buckets cheat detectors can tell apart.</div>';
     pkHtml += '<div style="font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px">'
       + 'The raw &quot;done&quot; count aggregates genuine proofs together with three kinds of non-proof that typecheck. This modal surfaces the difference. '
@@ -3547,6 +3548,12 @@ function renderGraphView() {
 
   var html = '<div class="main-3col">'
     + '<div class="graph-wrap">'
+    + '<div id="graph-search-bar" style="padding:4px 8px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--border);background:var(--bg2)">'
+    + '<span style="font-size:8px;color:var(--text3);letter-spacing:0.08em">SEARCH</span>'
+    + '<input type="search" id="graph-search-input" placeholder="type to highlight nodes…" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;font:inherit;font-size:11px;padding:3px 7px;border:1px solid var(--border);border-radius:3px;background:var(--bg3);color:var(--text)" oninput="onGraphSearchInput(this.value)" onkeydown="if(event.key===&quot;Enter&quot;)onGraphSearchEnter(this.value)"/>'
+    + '<span id="graph-search-count" style="font-size:9px;color:var(--text3);min-width:36px;text-align:right"></span>'
+    + '<button onclick="clearGraphSearch()" title="Clear search" style="font:inherit;font-size:10px;padding:1px 6px;border:1px solid var(--border);background:var(--bg2);color:var(--text3);border-radius:3px;cursor:pointer">✕</button>'
+    + '</div>'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
     + '</div>'
@@ -4255,6 +4262,30 @@ function _renderGraphInner(graphEl) {
       phaseLabelsHtml += '<text x="8" y="'+(b.y + 28)+'" font-size="9" style="fill:var(--text2)"'
         + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
         + shortSub + '</text>';
+    }
+
+    // Sub-phase chips (session 253 redesign) — when lens=phase, show sub-phases present in this band.
+    if (_lens === 'phase' && !compact) {
+      var _subs = {};
+      NODES.forEach(function(nn) {
+        if (nn.phase === b.p && nn.sub_phase) _subs[nn.sub_phase] = true;
+      });
+      var subKeys = Object.keys(_subs).sort();
+      if (subKeys.length > 0) {
+        var subY = b.y + lblH + 4;
+        var subX = 8;
+        subKeys.forEach(function(sk) {
+          var slabel = SUB_PHASE_CONSTELLATIONS[sk] || SUB_PHASE_NAMES[sk] || sk;
+          var chipText = sk + ' · ' + slabel;
+          var chipW = chipText.length * 6.2 + 10;
+          phaseLabelsHtml += '<rect x="'+subX+'" y="'+subY+'" width="'+chipW+'" height="13" rx="6"'
+            + ' style="fill:color-mix(in srgb, '+phC+' 12%, transparent);stroke:'+phC+';stroke-width:0.4;stroke-opacity:0.35"/>';
+          phaseLabelsHtml += '<text x="'+(subX + chipW/2)+'" y="'+(subY + 9)+'" text-anchor="middle" font-size="8" font-weight="500" style="fill:'+phC+';opacity:0.85"'
+            + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
+            + esc(chipText) + '</text>';
+          subX += chipW + 4;
+        });
+      }
     }
 
     // Progress bar + stats + metrics (right side, single line)
@@ -5760,7 +5791,9 @@ function renderDetail() {
     if (kolMatch) {
       var kolPct = kolAll.avg_density > 0 ? Math.round(kolMatch.density / kolAll.avg_density * 100) : 100;
       var kolColor = kolPct < 60 ? 'var(--green)' : kolPct < 100 ? 'var(--purple)' : 'var(--text3)';
-      html += '<div class="detail-section">';
+      // Collapse Kolmogorov density by default (session 253 simplification).
+      html += '<details class="detail-section" style="padding:0 16px"><summary style="cursor:pointer;list-style:revert;margin:8px 0;font-size:11px;color:var(--text2);font-weight:600">Kolmogorov density <span style="font-size:10px;color:var(--text3);font-weight:400">(' + kolMatch.density + ' bytes/decl)</span></summary>';
+      html += '<div>';
       html += '<div class="detail-section-title" title="Information-theoretic complexity \u2014 bytes per declaration after gzip. Lower = more elegant proofs">Kolmogorov density</div>';
       html += '<div style="display:flex;align-items:center;gap:8px;margin:4px 0">';
       html += '<span style="font-size:16px;font-weight:700;color:' + kolColor + '">' + kolMatch.density + '</span>';
@@ -5776,7 +5809,8 @@ function renderDetail() {
       html += '<div style="height:100%;width:' + Math.min(kolPct, 200) + '%;max-width:100%;background:' + kolColor + ';opacity:0.6;border-radius:2px"></div>';
       html += '</div>';
       html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + kolPct + '% of avg (' + kolAll.avg_density + ' B/decl across ' + kolAll.all_count + ' modules)</div>';
-      html += '</div>';
+      html += '</div>'; // end the hidden-div wrapper
+      html += '</details>'; // session 253: Kolmogorov collapsed by default
     }
   }
 
@@ -7598,6 +7632,66 @@ function renderLegend() {
   html += '</div>';
   html += '</div>';
   legendEl.innerHTML = html;
+}
+
+// Graph search (session 253 redesign) — dim non-matching nodes, highlight matches.
+var _graphSearchQuery = '';
+function onGraphSearchInput(q) {
+  _graphSearchQuery = (q || '').trim().toLowerCase();
+  _applyGraphSearchHighlight();
+}
+function onGraphSearchEnter(q) {
+  _graphSearchQuery = (q || '').trim().toLowerCase();
+  _applyGraphSearchHighlight();
+  // Jump to top match
+  var matches = _graphSearchMatches();
+  if (matches.length > 0) {
+    var first = matches[0];
+    selectedNode = first.id;
+    try { renderDetail(); } catch(_e) {}
+    try { renderDetailInDrawer(); openDrawer(); } catch(_e) {}
+    try { renderGraph(); } catch(_e) {}
+  }
+}
+function clearGraphSearch() {
+  _graphSearchQuery = '';
+  var inp = document.getElementById('graph-search-input');
+  if (inp) inp.value = '';
+  _applyGraphSearchHighlight();
+}
+function _graphSearchMatches() {
+  var q = _graphSearchQuery;
+  if (!q) return [];
+  return NODES.filter(function(n) {
+    var s = ((n.label || '') + ' ' + (n.id || '') + ' ' + (n.file || '') + ' ' + (n.cluster || '')).toLowerCase();
+    return s.indexOf(q) >= 0;
+  });
+}
+function _applyGraphSearchHighlight() {
+  var count = document.getElementById('graph-search-count');
+  var matches = _graphSearchMatches();
+  if (count) {
+    count.textContent = _graphSearchQuery ? (matches.length + ' match' + (matches.length === 1 ? '' : 'es')) : '';
+    count.style.color = matches.length > 0 ? 'var(--green)' : (_graphSearchQuery ? 'var(--amber)' : 'var(--text3)');
+  }
+  // Apply opacity directly to node groups (id=node-<id>)
+  var matchIds = {};
+  matches.forEach(function(n) { matchIds[n.id] = true; });
+  var allGroups = document.querySelectorAll('#graph-svg svg g[data-node-id]');
+  if (!allGroups.length) {
+    // Fallback: apply to every rect in the SVG if data-node-id wasn't set
+    return;
+  }
+  allGroups.forEach(function(g) {
+    var id = g.getAttribute('data-node-id');
+    if (!_graphSearchQuery || matchIds[id]) {
+      g.style.opacity = '';
+      g.style.filter = '';
+    } else {
+      g.style.opacity = '0.18';
+      g.style.filter = 'grayscale(0.7)';
+    }
+  });
 }
 
 function setGraphLens(lens) {
