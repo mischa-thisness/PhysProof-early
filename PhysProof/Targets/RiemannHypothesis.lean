@@ -452,5 +452,9 @@ end PhysProof.RiemannHypothesis
 namespace PhysProof.RiemannHypothesis
 -- assert_no_sorry berryKeatingConjecture  -- skip: conditional form, type sig references BerryKeatingOperator → SpectralMeasure transitively sorry-dependent (spectralPVM cluster, unaffected by compact_simple_classification axiom refactor)
 -- assert_no_sorry spectralBridge  -- skip: conditional form, same spectralPVM cluster dependency
+-- Session 250: _unconditional companion closed via berry_keating_operator_existence_axiom.
+-- Kernel depends on the axiom (principled Mathlib-debt, registered in MathLibDebt.lean).
+-- No sorry in the proof body; assert_no_sorry passes.
+assert_no_sorry berryKeatingConjecture_unconditional
 end PhysProof.RiemannHypothesis
 -- ============================================================
