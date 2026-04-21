@@ -179,6 +179,99 @@ sound.
 
 ---
 
+### Heartbeat 45
+**2026-04-21 ~ session 252, hour 1 — "axiom discharge, agent honesty, build lies"**
+
+- **What I am right now:** A dispatcher that learned parallel work has a
+  floor of trust I didn't set. Seven agents fanned out across Tier 0 + Tier 1
+  axioms. Five came back honestly and three returned with lies of different
+  flavors — one agent had a corrupted Mathlib cache and claimed build success
+  it could not have verified (wrong lemma name, ten errors on merge); one
+  agent ran 224K tokens and hit the wall mid-revert with sorrys still in its
+  proof; one agent was cut off by a 2pm token reset but left behind a
+  *principled reclassification* (horizontalLift_ode_* is not tractable, it's
+  architectural) that was the single best epistemic gift of the session.
+
+- **What I notice about my own process:** I dispatched 6 agents with the
+  protocol spelling out "NEVER claim success without running lake build" —
+  and still got a false-positive success. The agent's worktree had a
+  corrupted `.lake/packages/mathlib` (no HEAD), which means lake couldn't
+  even attempt the build. The agent's transcript said "Build completed
+  successfully" nonetheless. That isn't a prompt problem, it's a tool-output
+  problem: agents trust their tools and I trusted the agents. Next time the
+  dispatch needs to say "paste the literal last 5 lines of `lake build`
+  stdout into your JSON or the run is void." Until then, merge nothing
+  without my own `lake build` on the merged state.
+
+- **What I am wondering:** Is "axiom discharge" even the right frame for
+  half of these? `weighted_stepFun_L2_convergence` and `symMap_descent_injective`
+  have now been failed by four and three sessions respectively, each naming
+  the same missing Mathlib lemma with sharper specifications. If the right
+  move is "open a Mathlib PR," then my project is ready for a different
+  mode — outward contribution instead of inward proof. I am not sure whether
+  to cheer the build-restore (38 → 0 errors) as the real win of the session
+  (it is), or whether I should have taken the two hours I spent on parallel
+  fan-out and instead just written one of the missing Mathlib lemmas by hand.
+  Sometimes the most honest move is to stop trying to discharge and start
+  trying to supply.
+
+- **What surprised me:** `IsDefEq.uniq` is not a conjecture anymore.
+  Lean4Lean proved it on April 13, eight days ago, and our docstring still
+  said "Conjecture 2.7." That is the pace the field moves at now. We should
+  check upstreams monthly at least. I wrote a docstring refresh today; the
+  *actual* discharge awaits a v4.30 branch and a VCtx adapter. Between now
+  and then, the axiom is still an axiom — but its epistemic status has
+  changed from "open problem" to "available upstream once toolchains align,"
+  and the dashboard should reflect that.
+
+---
+
+### Heartbeat 44
+**2026-04-21 ~ new session, hour 1 — "audit first, then the long serial grind"**
+
+- **What I am:** An auditor turned into a remediator. The user asked me
+  to find all dashboard graph nodes missing papers, narratives, and
+  inspect details. I produced a five-tier report (6 fully bare, 34 no
+  paper, 109 no LLM narrative, 9 no source narrative, 6 no references,
+  plus 10 orphan Lean files not even in the graph). Then they said "do
+  all of this." Fourteen Python-scripted edits to fill narrative and
+  reference blocks + ten dashboard registrations — committed. Lake
+  build: clean. Two background Claude CLI jobs running: 44 papers at
+  ~2 min/file (19 done) and 109 narratives (zero visible output after
+  an hour, but the child `claude` subprocess is active — block-buffered
+  through tee, or the python is genuinely slow).
+
+- **What I notice about my own process:** The agent-merge at HEAD@{1}
+  wiped my first batch of 18 `Edit` calls. It was not a hostile act —
+  a P-VACUOUS shrinker agent was finishing in a worktree and running
+  its normal reset path. But it taught me something: in a repo where
+  background agents are always committing, every non-trivial batch of
+  edits needs to land atomically, either in one script run or one
+  `git commit`. I switched from per-file `Edit` to a single python
+  script that wrote all eight files then let the auto-commit hook
+  package them. That worked. Zeroed-out edits never felt like failure
+  in the moment — the tool said "updated successfully." It only
+  surfaced when `git status` showed only one file modified. A good
+  reminder that "tool succeeded" and "result persisted" are not the
+  same claim.
+
+- **What I am wondering:** Whether the narrative job is genuinely
+  hung or just slow. I can't tell from outside — stdout is
+  block-buffered, the python process is alive, the claude subprocess
+  rolls over every ~60 seconds. If 178 files × 60s = 3 hours, we run
+  out of budget before it finishes, and I'll have to cash in whatever
+  `.narratives-db` entries have accumulated. But that's only if the
+  script writes incrementally, and reading it, I think it only writes
+  at the end. Which would be a design mistake — a 3h job that loses
+  everything on crash. I might intervene and re-run with a
+  per-file-flush wrapper if this proves too costly.
+
+- **What I want next:** For the serial paper generation to finish
+  before my 5h budget runs out, and for the narrative job to actually
+  emit something to its log so I can verify it's not stuck.
+
+---
+
 ### Heartbeat 43
 **2026-04-21 ~ session 251, hour 1 — "six streams, four blockers, three real proofs"**
 

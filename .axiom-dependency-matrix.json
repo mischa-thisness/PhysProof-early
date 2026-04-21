@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T17:43:47.044709+00:00",
+  "generated": "2026-04-21T19:11:22.860124+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -551,17 +551,9 @@
       ]
     },
     {
-      "name": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_inner",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 514,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1927,
+      "line": 1770,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -752,7 +744,7 @@
     {
       "name": "PhysProof.Metatheory.IsDefEq.uniq",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 227,
+      "line": 230,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -760,7 +752,7 @@
     {
       "name": "PhysProof.Metatheory.typeCheck_sound",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 250,
+      "line": 254,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1845,7 +1837,7 @@
     {
       "name": "PhysProof.horizontalLift_ode_existence",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 641,
+      "line": 677,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1940,7 +1932,7 @@
     {
       "name": "PhysProof.horizontalLift_ode_uniqueness",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 670,
+      "line": 737,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -7360,7 +7352,6 @@
       "z_boson_mass_pdg",
       "z_boson_width"
     ],
-    "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_inner": [],
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [],
     "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom": [
       "alpha1_inv_mz",
@@ -9681,10 +9672,10 @@
     ]
   },
   "stats": {
-    "total_axioms": 118,
+    "total_axioms": 117,
     "total_experiments": 100,
     "axioms_with_experiment_coverage": 85,
-    "coverage_pct": 72.0,
+    "coverage_pct": 72.6,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -9695,7 +9686,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 115,
+        "count": 114,
         "covered": 85
       },
       "placeholder": {

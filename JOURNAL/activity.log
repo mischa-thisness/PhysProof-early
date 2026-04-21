@@ -3567,3 +3567,942 @@
 [11:43:48] pipeline_step | honesty | counts: 674g / 19s / 12a / 1v (+55 silent-axd, 2 stuck)
 [11:43:49] insight | honest_count_shift | genuine proofs: 667 -> 674 (+7 this session)
 [11:43:50] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-706), 0 ready
+[12:24:22] insight | heartbeat_44 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" role="img" aria-label="Heartbeat 44 — audit then grind">
+  <defs>
+    <linearGradient id="hb44bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0a0f"/>
+      <stop offset=".5" stop-color="#101827"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <radialGradient id="hb44node" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#064e3b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hb44pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="70" fill="url(#hb44bg)"/>
+  <!-- completed edits on the left: 18 landed -->
+  <g opacity=".9">
+    <text x="12" y="18" fill="#888" font-family="monospace" font-size="9">audit →</text>
+    <text x="12" y="30" fill="#22c55e" font-family="monospace" font-size="10" font-weight="700">18 edits</text>
+    <text x="12" y="43" fill="#888" font-family="monospace" font-size="8">commit e1fa2…</text>
+    <text x="12" y="55" fill="#22c55e" font-family="monospace" font-size="8">build clean</text>
+  </g>
+  <!-- the serial grind pipe in the middle -->
+  <g transform="translate(130, 22)">
+    <rect x="0" y="10" width="540" height="14" fill="#1a1a1a" stroke="#333" stroke-width="1" rx="2"/>
+    <!-- progress bar ~43% -->
+    <rect x="0" y="10" width="232" height="14" fill="url(#hb44pipe)" rx="2">
+      <animate attributeName="width" from="232" to="236" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <!-- 44 small ticks representing files, colored by state -->
+    <g font-family="monospace" font-size="7" fill="#888" text-anchor="middle">
+      <text x="270" y="8">44 papers: 19 done · 25 to go · ~50min</text>
+      <text x="270" y="34" fill="#666">109 narratives: zero visible · block-buffered or stalled</text>
+    </g>
+  </g>
+  <!-- the claude subprocess on the right: a beating pulse -->
+  <g transform="translate(720, 35)">
+    <circle r="18" fill="url(#hb44node)" opacity=".9">
+      <animate attributeName="r" values="14;20;14" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="0" y="-24" fill="#22c55e" font-family="monospace" font-size="8" text-anchor="middle">claude -p</text>
+    <text x="0" y="3" fill="#fff" font-family="monospace" font-size="8" text-anchor="middle">opus</text>
+    <text x="0" y="30" fill="#666" font-family="monospace" font-size="7" text-anchor="middle">one at a time</text>
+  </g>
+  <!-- motto -->
+  <text x="820" y="15" fill="#666" font-family="monospace" font-size="8" text-anchor="end" font-style="italic">audit first · then serial</text>
+  <text x="820" y="62" fill="#444" font-family="monospace" font-size="7" text-anchor="end">heartbeat 44 · hr 1</text>
+</svg>
+[12:24:27] insight | heartbeat_44 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" role="img" aria-label="Heartbeat 44 — audit then grind">
+  <defs>
+    <linearGradient id="hb44bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0a0f"/>
+      <stop offset=".5" stop-color="#101827"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <radialGradient id="hb44node" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#064e3b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hb44pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="70" fill="url(#hb44bg)"/>
+  <!-- completed edits on the left: 18 landed -->
+  <g opacity=".9">
+    <text x="12" y="18" fill="#888" font-family="monospace" font-size="9">audit →</text>
+    <text x="12" y="30" fill="#22c55e" font-family="monospace" font-size="10" font-weight="700">18 edits</text>
+    <text x="12" y="43" fill="#888" font-family="monospace" font-size="8">commit e1fa2…</text>
+    <text x="12" y="55" fill="#22c55e" font-family="monospace" font-size="8">build clean</text>
+  </g>
+  <!-- the serial grind pipe in the middle -->
+  <g transform="translate(130, 22)">
+    <rect x="0" y="10" width="540" height="14" fill="#1a1a1a" stroke="#333" stroke-width="1" rx="2"/>
+    <!-- progress bar ~43% -->
+    <rect x="0" y="10" width="232" height="14" fill="url(#hb44pipe)" rx="2">
+      <animate attributeName="width" from="232" to="236" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <!-- 44 small ticks representing files, colored by state -->
+    <g font-family="monospace" font-size="7" fill="#888" text-anchor="middle">
+      <text x="270" y="8">44 papers: 19 done · 25 to go · ~50min</text>
+      <text x="270" y="34" fill="#666">109 narratives: zero visible · block-buffered or stalled</text>
+    </g>
+  </g>
+  <!-- the claude subprocess on the right: a beating pulse -->
+  <g transform="translate(720, 35)">
+    <circle r="18" fill="url(#hb44node)" opacity=".9">
+      <animate attributeName="r" values="14;20;14" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="0" y="-24" fill="#22c55e" font-family="monospace" font-size="8" text-anchor="middle">claude -p</text>
+    <text x="0" y="3" fill="#fff" font-family="monospace" font-size="8" text-anchor="middle">opus</text>
+    <text x="0" y="30" fill="#666" font-family="monospace" font-size="7" text-anchor="middle">one at a time</text>
+  </g>
+  <!-- motto -->
+  <text x="820" y="15" fill="#666" font-family="monospace" font-size="8" text-anchor="end" font-style="italic">audit first · then serial</text>
+  <text x="820" y="62" fill="#444" font-family="monospace" font-size="7" text-anchor="end">heartbeat 44 · hr 1</text>
+</svg>
+[12:44:30] context |  | 915693/5000000
+[12:44:32] limits |  | 5h:2/100/11727,7d:1/100/360926
+[12:44:34] vitals |  | {
+  "active_agents": 5,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 2708,
+  "tokens_per_proof": 87138,
+  "proof_velocity_h": 4.4,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 54,
+  "ts": "2026-04-21T12:44:34"
+}
+[12:45:42] context |  | 922053/5000000
+[12:45:48] limits |  | 5h:3/100/11651,7d:1/100/360851
+[12:45:51] vitals |  | {
+  "active_agents": 5,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 2786,
+  "tokens_per_proof": 88256,
+  "proof_velocity_h": 4.4,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-21T12:45:51"
+}
+[12:46:58] context |  | 924528/5000000
+[12:47:01] limits |  | 5h:4/100/11579,7d:2/100/360779
+[12:47:02] vitals |  | {
+  "active_agents": 5,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 2857,
+  "tokens_per_proof": 89130,
+  "proof_velocity_h": 4.3,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 56,
+  "ts": "2026-04-21T12:47:02"
+}
+[12:48:09] context |  | 924528/5000000
+[12:48:11] limits |  | 5h:4/100/11509,7d:2/100/360708
+[12:48:12] vitals |  | {
+  "active_agents": 5,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 2927,
+  "tokens_per_proof": 89130,
+  "proof_velocity_h": 4.1,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 58,
+  "ts": "2026-04-21T12:48:12"
+}
+[12:49:18] context |  | 930347/5000000
+[12:49:19] limits |  | 5h:4/100/11440,7d:2/100/360640
+[12:49:20] vitals |  | {
+  "active_agents": 5,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 2995,
+  "tokens_per_proof": 90467,
+  "proof_velocity_h": 4.1,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 59,
+  "ts": "2026-04-21T12:49:20"
+}
+[12:50:26] context |  | 371455/1000000
+[12:50:28] limits |  | 5h:6/100/11372,7d:2/100/360572
+[12:50:28] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3063,
+  "tokens_per_proof": 67241,
+  "proof_velocity_h": 2.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 96,
+  "ts": "2026-04-21T12:50:28"
+}
+[12:51:34] context |  | 371455/1000000
+[12:51:36] limits |  | 5h:7/100/11304,7d:2/100/360504
+[12:51:36] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3131,
+  "tokens_per_proof": 67241,
+  "proof_velocity_h": 2.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 98,
+  "ts": "2026-04-21T12:51:36"
+}
+[12:52:41] context |  | 645305/3000000
+[12:52:43] limits |  | 5h:7/100/11237,7d:2/100/360436
+[12:52:44] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3199,
+  "tokens_per_proof": 90467,
+  "proof_velocity_h": 3.9,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 62,
+  "ts": "2026-04-21T12:52:44"
+}
+[12:53:49] context |  | 645305/3000000
+[12:53:50] limits |  | 5h:7/100/11169,7d:2/100/360369
+[12:53:51] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3266,
+  "tokens_per_proof": 90467,
+  "proof_velocity_h": 3.8,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 63,
+  "ts": "2026-04-21T12:53:51"
+}
+[12:54:56] context |  | 645305/3000000
+[12:54:58] limits |  | 5h:7/100/11102,7d:2/100/360302
+[12:54:58] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3333,
+  "tokens_per_proof": 90467,
+  "proof_velocity_h": 3.8,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 64,
+  "ts": "2026-04-21T12:54:58"
+}
+[12:56:03] context |  | 371455/1000000
+[12:56:05] limits |  | 5h:8/100/11034,7d:2/100/360234
+[12:56:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3401,
+  "tokens_per_proof": 67241,
+  "proof_velocity_h": 2.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 102,
+  "ts": "2026-04-21T12:56:06"
+}
+[12:57:11] context |  | 651162/3000000
+[12:57:13] limits |  | 5h:9/100/10966,7d:2/100/360166
+[12:57:14] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3469,
+  "tokens_per_proof": 90860,
+  "proof_velocity_h": 3.6,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 67,
+  "ts": "2026-04-21T12:57:14"
+}
+[12:58:19] context |  | 658087/3000000
+[12:58:21] limits |  | 5h:9/100/10899,7d:2/100/360098
+[12:58:21] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3536,
+  "tokens_per_proof": 91376,
+  "proof_velocity_h": 3.5,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 68,
+  "ts": "2026-04-21T12:58:21"
+}
+[12:59:27] context |  | 658087/3000000
+[12:59:29] limits |  | 5h:9/100/10831,7d:2/100/360031
+[12:59:29] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3604,
+  "tokens_per_proof": 91376,
+  "proof_velocity_h": 3.5,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 69,
+  "ts": "2026-04-21T12:59:29"
+}
+[13:00:35] context |  | 437178/2000000
+[13:00:37] limits |  | 5h:9/100/10763,7d:2/100/359963
+[13:00:37] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3672,
+  "tokens_per_proof": 91376,
+  "proof_velocity_h": 3.4,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-21T13:00:37"
+}
+[13:01:43] context |  | 437178/2000000
+[13:01:44] limits |  | 5h:10/100/10695,7d:2/100/359895
+[13:01:45] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3740,
+  "tokens_per_proof": 91376,
+  "proof_velocity_h": 3.4,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 71,
+  "ts": "2026-04-21T13:01:45"
+}
+[13:02:51] context |  | 372619/1000000
+[13:02:52] limits |  | 5h:10/100/10627,7d:2/100/359827
+[13:02:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3808,
+  "tokens_per_proof": 67549,
+  "proof_velocity_h": 2.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 109,
+  "ts": "2026-04-21T13:02:53"
+}
+[13:03:58] context |  | 379915/1000000
+[13:04:00] limits |  | 5h:10/100/10560,7d:2/100/359759
+[13:04:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3875,
+  "tokens_per_proof": 68609,
+  "proof_velocity_h": 2.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 110,
+  "ts": "2026-04-21T13:04:00"
+}
+[13:05:04] context |  | 442168/2000000
+[13:05:06] limits |  | 5h:11/100/10494,7d:2/100/359693
+[13:05:07] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 3942,
+  "tokens_per_proof": 91774,
+  "proof_velocity_h": 3.2,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 74,
+  "ts": "2026-04-21T13:05:07"
+}
+[13:06:10] context |  | 448418/2000000
+[13:06:11] limits |  | 5h:11/100/10428,7d:3/100/359628
+[13:06:12] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 4007,
+  "tokens_per_proof": 92693,
+  "proof_velocity_h": 3.2,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-04-21T13:06:12"
+}
+[13:07:17] context |  | 379915/1000000
+[13:07:19] limits |  | 5h:11/100/10360,7d:3/100/359560
+[13:07:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 4075,
+  "tokens_per_proof": 68609,
+  "proof_velocity_h": 2.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 113,
+  "ts": "2026-04-21T13:07:20"
+}
+[13:07:52] insight | cauchySeq_stepApprox_measurable_inner | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70">
+  <defs>
+    <linearGradient id="celebBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b1e14"/>
+      <stop offset="1" stop-color="#133c29"/>
+    </linearGradient>
+    <radialGradient id="axiomRing" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.0" stop-color="#34d399" stop-opacity="0.0"/>
+      <stop offset="0.7" stop-color="#34d399" stop-opacity="0.35"/>
+      <stop offset="1.0" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="70" fill="url(#celebBg)"/>
+  <!-- Left label -->
+  <g font-family="ui-monospace, monospace" fill="#d1fae5">
+    <text x="18" y="20" font-size="12">AXIOM DISCHARGED · S252</text>
+    <text x="18" y="40" font-size="10" fill="#a7f3d0">cauchySeq_stepApprox_measurable_inner</text>
+    <text x="18" y="54" font-size="9" fill="#6ee7b7">forward-decl artifact eliminated · 1 strategy · 1 attempt</text>
+  </g>
+  <!-- The strike: axiom node → theorem node -->
+  <g transform="translate(530,35)">
+    <!-- Before -->
+    <circle cx="0" cy="0" r="14" fill="url(#axiomRing)"/>
+    <circle cx="0" cy="0" r="8" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="1.2"/>
+    <text y="-22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#d1fae5">axiom</text>
+    <text y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#a7f3d0">line 514</text>
+    <!-- Arrow -->
+    <g transform="translate(40,0)">
+      <line x1="0" y1="0" x2="70" y2="0" stroke="#34d399" stroke-width="2"/>
+      <polygon points="70,0 64,-4 64,4" fill="#34d399"/>
+      <text x="35" y="-6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#d1fae5">reorder file</text>
+      <text x="35" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" fill="#6ee7b7">−163 +145 lines</text>
+    </g>
+    <!-- After -->
+    <g transform="translate(150,0)">
+      <circle cx="0" cy="0" r="14" fill="url(#axiomRing)"/>
+      <circle cx="0" cy="0" r="8" fill="#34d399" stroke="#d1fae5" stroke-width="1.4"/>
+      <text y="-22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#d1fae5">theorem</text>
+      <text y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#a7f3d0">called directly</text>
+    </g>
+  </g>
+  <!-- Right: tier count glyphs -->
+  <g transform="translate(840,35)" font-family="ui-monospace, monospace">
+    <text y="-6" text-anchor="end" font-size="9" fill="#a7f3d0">T0: 9 → 8</text>
+    <text y="8" text-anchor="end" font-size="8" fill="#6ee7b7">one less Mathlib-debt</text>
+  </g>
+</svg>
+[13:07:59] pipeline_step | honesty | counts: 674g / 19s / 12a / 1v (+55 silent-axd, 2 stuck)
+[13:08:39] context |  | 386000/1000000
+[13:08:41] limits |  | 5h:12/100/10279,7d:3/100/359478
+[13:08:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 77,
+  "tokens_per_proof": 71558,
+  "proof_velocity_h": 2.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 115,
+  "ts": "2026-04-21T13:08:41"
+}
+[13:09:44] context |  | 463549/2000000
+[13:09:46] limits |  | 5h:12/100/10213,7d:3/100/359413
+[13:09:47] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 142,
+  "tokens_per_proof": 95375,
+  "proof_velocity_h": 3.0,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 79,
+  "ts": "2026-04-21T13:09:47"
+}
+[13:10:29] insight | heartbeat_1 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70">
+  <defs>
+    <linearGradient id="hbBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a0f1e"/>
+      <stop offset="1" stop-color="#2a1834"/>
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+  <rect width="900" height="70" fill="url(#hbBg)"/>
+  <!-- Title -->
+  <g font-family="ui-monospace, monospace" fill="#ede9fe">
+    <text x="18" y="20" font-size="11">HEARTBEAT 45 · S252 hour 1</text>
+    <text x="18" y="38" font-size="9" fill="#c4b5fd">axiom discharge · agent honesty · build lies</text>
+  </g>
+  <!-- Centerpiece: 7 agent spokes, color-coded outcomes -->
+  <g transform="translate(440,35)">
+    <!-- Central heart -->
+    <g>
+      <path d="M 0,-6 C -6,-14 -16,-14 -16,-4 C -16,6 0,14 0,14 C 0,14 16,6 16,-4 C 16,-14 6,-14 0,-6 Z"
+            fill="#a78bfa" opacity="0.8" filter="url(#softGlow)"/>
+      <path d="M 0,-6 C -6,-14 -16,-14 -16,-4 C -16,6 0,14 0,14 C 0,14 16,6 16,-4 C 16,-14 6,-14 0,-6 Z"
+            fill="none" stroke="#ede9fe" stroke-width="0.6"/>
+    </g>
+    <!-- 7 agents around it -->
+    <g stroke-width="1" fill="none">
+      <!-- success: green -->
+      <line x1="0" y1="0" x2="-30" y2="-22" stroke="#34d399"/>
+      <circle cx="-30" cy="-22" r="5" fill="#34d399" stroke="#d1fae5"/>
+      <text x="-35" y="-28" text-anchor="end" font-family="ui-monospace, monospace" font-size="7" fill="#d1fae5">A2·cauchy ✓</text>
+      <!-- reclass: blue -->
+      <line x1="0" y1="0" x2="0" y2="-26" stroke="#60a5fa"/>
+      <circle cx="0" cy="-26" r="5" fill="#60a5fa" stroke="#dbeafe"/>
+      <text x="0" y="-32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" fill="#dbeafe">A6·reclass</text>
+      <!-- false-positive: red -->
+      <line x1="0" y1="0" x2="30" y2="-22" stroke="#f87171"/>
+      <circle cx="30" cy="-22" r="5" fill="#f87171" stroke="#fee2e2"/>
+      <text x="35" y="-28" font-family="ui-monospace, monospace" font-size="7" fill="#fee2e2">A5·LIED ✗</text>
+      <!-- honest fails: amber -->
+      <line x1="0" y1="0" x2="-34" y2="0" stroke="#fbbf24"/>
+      <circle cx="-34" cy="0" r="4" fill="#fbbf24" stroke="#fef3c7"/>
+      <text x="-40" y="3" text-anchor="end" font-family="ui-monospace, monospace" font-size="7" fill="#fef3c7">A1</text>
+      <line x1="0" y1="0" x2="34" y2="0" stroke="#fbbf24"/>
+      <circle cx="34" cy="0" r="4" fill="#fbbf24" stroke="#fef3c7"/>
+      <text x="40" y="3" font-family="ui-monospace, monospace" font-size="7" fill="#fef3c7">A3</text>
+      <line x1="0" y1="0" x2="-30" y2="22" stroke="#fbbf24"/>
+      <circle cx="-30" cy="22" r="4" fill="#fbbf24" stroke="#fef3c7"/>
+      <text x="-35" y="32" text-anchor="end" font-family="ui-monospace, monospace" font-size="7" fill="#fef3c7">A7·v4.30</text>
+      <line x1="0" y1="0" x2="30" y2="22" stroke="#fbbf24"/>
+      <circle cx="30" cy="22" r="4" fill="#fbbf24" stroke="#fef3c7"/>
+      <text x="35" y="32" font-family="ui-monospace, monospace" font-size="7" fill="#fef3c7">A4·OOM</text>
+    </g>
+  </g>
+  <!-- Right column: delta -->
+  <g transform="translate(740,18)" font-family="ui-monospace, monospace">
+    <text y="0" font-size="9" fill="#c4b5fd">build   38 → 0</text>
+    <text y="14" font-size="9" fill="#c4b5fd">axioms  162 → 161</text>
+    <text y="28" font-size="9" fill="#c4b5fd">L4 → L5  4 axioms</text>
+    <text y="42" font-size="9" fill="#8b5cf6">genuine 674 unchanged</text>
+  </g>
+</svg>
+[13:10:50] context |  | 469043/2000000
+[13:10:51] limits |  | 5h:12/100/10148,7d:3/100/359348
+[13:10:52] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 7,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 207,
+  "tokens_per_proof": 97667,
+  "proof_velocity_h": 3.0,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "a4f4c2a52542",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 80,
+  "ts": "2026-04-21T13:10:52"
+}
+[13:10:55] pipeline_step | honesty | counts: 674g / 19s / 12a / 1v (+55 silent-axd, 2 stuck)
+[13:10:56] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-706), 0 ready
+[13:10:56] pipeline_step | effort_audit_fail | session 252: make end blocked — touched-but-unlogged targets
+[13:11:24] pipeline_step | honesty | counts: 674g / 19s / 12a / 1v (+55 silent-axd, 2 stuck)
+[13:11:25] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-706), 0 ready

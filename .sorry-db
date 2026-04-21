@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T11:43:45.654351",
+  "generated": "2026-04-21T13:11:21.477186",
   "stats": {
     "total": 4,
     "total_sorry_tokens": 4,
@@ -4648,74 +4648,6 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 533,
-      "name": "theorem stepApprox_convergence",
-      "kind": "theorem",
-      "decl_name": "stepApprox_convergence",
-      "status": "done",
-      "difficulty": "very-hard",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": "(1) Add Measurable f, prove via bounded martingale convergence on dyadic",
-      "reference": "Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "pvm_bridge"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-04-15T21:25:25.313932",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "genuine"
-    },
-    {
-      "attempts": 0,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "pvm_bridge"
-      ],
-      "decl_name": "integralBounded",
-      "description": "",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "is_axiom_candidate": false,
-      "kind": "def",
-      "known_elaborator_errors": "session 98: false statement detected",
-      "last_attempt": "2026-04-13T11:44:38.413360",
-      "last_attempt_notes": "",
-      "line": 643,
-      "missing_typeclasses": [],
-      "name": "def integralBounded",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine"
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "line": 1886,
       "name": "theorem weighted_stepFun_L2_convergence",
       "kind": "theorem",
@@ -4769,9 +4701,77 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2223,
+      "line": 2066,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2174,
+      "name": "theorem stepApprox_convergence",
+      "kind": "theorem",
+      "decl_name": "stepApprox_convergence",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "(1) Add Measurable f, prove via bounded martingale convergence on dyadic",
+      "reference": "Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-15T21:25:25.313932",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "genuine"
+    },
+    {
+      "attempts": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "decl_name": "integralBounded",
+      "description": "",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "is_axiom_candidate": false,
+      "kind": "def",
+      "known_elaborator_errors": "session 98: false statement detected",
+      "last_attempt": "2026-04-13T11:44:38.413360",
+      "last_attempt_notes": "",
+      "line": 2278,
+      "missing_typeclasses": [],
+      "name": "def integralBounded",
       "reference": "",
       "required_mathlib_imports": [],
       "sorry_count": 0,
@@ -4803,7 +4803,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 2527,
+      "line": 2509,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -4837,7 +4837,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 2788,
+      "line": 2770,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -4871,7 +4871,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3013,
+      "line": 2995,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -4886,7 +4886,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3163,
+      "line": 3145,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -9683,9 +9683,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-20T23:36:52.549718",
-      "last_attempt_notes": "[success] mathlib-debt-axiom: Closed subcase 5b (n >= 2, K.Nontrivial) via principled Mathlib-debt axiom multivariate_UAT_relu_mlp_certified. Axiom encapsulates Cybenko 1989 Thm 2 / Leshno-Lin-Pinkus 1993 (~1500-3000 lines of Lean). Five of five subcases closed: four honest (K=empty, k=0, n=0, n=1 via scalar UAT, K-singleton) plus one axiom-discharged (n>=2, K-Nontrivial).",
+      "attempts": 3,
+      "last_attempt": "2026-04-21T13:11:16.702498",
+      "last_attempt_notes": "[success] audit-only:docstring-refresh-and-classifier-rerun: Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
       "tags": [
         "honest-unconditional"
       ],
@@ -9713,6 +9713,13 @@
           "result": "success",
           "reason": "Closed subcase 5b (n >= 2, K.Nontrivial) via principled Mathlib-debt axiom multivariate_UAT_relu_mlp_certified. Axiom encapsulates Cybenko 1989 Thm 2 / Leshno-Lin-Pinkus 1993 (~1500-3000 lines of Lean). Five of five subcases closed: four honest (K=empty, k=0, n=0, n=1 via scalar UAT, K-singleton) plus one axiom-discharged (n>=2, K-Nontrivial).",
           "timestamp": "2026-04-20T23:36:29.998694"
+        },
+        {
+          "session": 252,
+          "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
+          "result": "success",
+          "reason": "Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
+          "timestamp": "2026-04-21T13:11:16.702498"
         }
       ],
       "calibration_source": "auto-calibrate (de-escalation)"
@@ -12504,7 +12511,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] Cantor pairing",
-      "line": 312,
+      "line": 316,
       "missing_typeclasses": [],
       "name": "def godelEncode",
       "reference": "",
@@ -12550,7 +12557,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] weak existential",
-      "line": 334,
+      "line": 338,
       "missing_typeclasses": [],
       "name": "theorem typeCheck_rm_simulable",
       "reference": "Cutland, \"Computability\" (1980), Chapter 4",
@@ -12596,7 +12603,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] weak existential",
-      "line": 378,
+      "line": 382,
       "missing_typeclasses": [],
       "name": "theorem verified_typeCheck_bf_simulable",
       "reference": "",
@@ -15003,7 +15010,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-11T12:42:48.894123",
       "last_attempt_notes": "[session 78] [success] +5 cascade",
-      "line": 693,
+      "line": 760,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_exists",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -15057,7 +15064,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
-      "line": 711,
+      "line": 778,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_unique",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -15104,7 +15111,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 742,
+      "line": 809,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -15151,7 +15158,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 795,
+      "line": 862,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -15197,7 +15204,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 823,
+      "line": 890,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -15244,7 +15251,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 844,
+      "line": 911,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -15290,7 +15297,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 882,
+      "line": 949,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -20877,9 +20884,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-20T19:56:51.549543",
-      "last_attempt_notes": "[success] direct: freeScalarField 1 one_pos + freeScalarField_isWightman: clean inhabitation proof; ignores os input as statement allows",
+      "attempts": 3,
+      "last_attempt": "2026-04-21T13:11:16.522532",
+      "last_attempt_notes": "[success] audit-only:docstring-refresh-and-classifier-rerun: Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
       "tags": [
         "capstone",
         "honest-unconditional"
@@ -20909,6 +20916,13 @@
           "reason": "clean inhabitation proof; ignores os input as statement allows",
           "timestamp": "2026-04-20T19:49:46.216177",
           "lines_written": 3
+        },
+        {
+          "session": 252,
+          "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
+          "result": "success",
+          "reason": "Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
+          "timestamp": "2026-04-21T13:11:16.522532"
         }
       ],
       "calibration_source": "auto-calibrate (de-escalation)"
@@ -21796,9 +21810,9 @@
         "lattice_limit",
         "ym_mass_gap"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-20T19:56:51.549760",
-      "last_attempt_notes": "[success] direct: \u0394'=1, gap=const 1, tendsto_const_nhds: 1-line proof, build passes",
+      "attempts": 3,
+      "last_attempt": "2026-04-21T13:11:16.461770",
+      "last_attempt_notes": "[success] audit-only:docstring-refresh-and-classifier-rerun: Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
       "tags": [
         "millennium-prize",
         "capstone",
@@ -21829,6 +21843,13 @@
           "reason": "1-line proof, build passes",
           "timestamp": "2026-04-20T19:41:20.493567",
           "lines_written": 2
+        },
+        {
+          "session": 252,
+          "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
+          "result": "success",
+          "reason": "Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
+          "timestamp": "2026-04-21T13:11:16.461770"
         }
       ]
     },
@@ -26304,9 +26325,9 @@
         "digital_physics",
         "wheeler_dewitt"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-20T19:56:51.551020",
-      "last_attempt_notes": "[success] direct: freeScalarField's energy-momentum op P_0 (self-adjoint via Wightman structure): term-mode witness uses (freeScalarField 1 _).energyMomentumOp 0 + .momentum_selfAdjoint 0 \u2014 axiom-backed but valid witness",
+      "attempts": 2,
+      "last_attempt": "2026-04-21T13:11:16.582984",
+      "last_attempt_notes": "[success] audit-only:docstring-refresh-and-classifier-rerun: Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
       "tags": [
         "honest-unconditional"
       ],
@@ -26328,6 +26349,13 @@
           "reason": "term-mode witness uses (freeScalarField 1 _).energyMomentumOp 0 + .momentum_selfAdjoint 0 \u2014 axiom-backed but valid witness",
           "timestamp": "2026-04-20T19:52:16.688989",
           "lines_written": 3
+        },
+        {
+          "session": 252,
+          "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
+          "result": "success",
+          "reason": "Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
+          "timestamp": "2026-04-21T13:11:16.582984"
         }
       ]
     },
@@ -28212,9 +28240,9 @@
       "blocks": [
         "neural_approx"
       ],
-      "attempts": 4,
-      "last_attempt": "2026-04-20T20:51:13.080975",
-      "last_attempt_notes": "[partial] direct: full Cybenko construction. Main theorem body proves everything except the final reluMLP \u2194 cybenkoMLP equality (reluMLP_cybenko_eq, a separate lemma). Build clean with 1 sorry remaining (the Fin \u2194 range mechanical step).: Math complete: uniform continuity \u2192 \u03b4 \u2192 partition \u2192 PL interpolant \u2192 linear piece on subinterval \u2192 uniform continuity bound \u2192 triangle inequality. Build typechecks. One remaining mechanical sorry on Fin-Finset sum conversion dispatched to parallel agent.",
+      "attempts": 5,
+      "last_attempt": "2026-04-21T13:11:16.641908",
+      "last_attempt_notes": "[success] audit-only:docstring-refresh-and-classifier-rerun: Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
       "tags": [
         "honest-unconditional"
       ],
@@ -28256,6 +28284,13 @@
           "result": "partial",
           "reason": "Math complete: uniform continuity \u2192 \u03b4 \u2192 partition \u2192 PL interpolant \u2192 linear piece on subinterval \u2192 uniform continuity bound \u2192 triangle inequality. Build typechecks. One remaining mechanical sorry on Fin-Finset sum conversion dispatched to parallel agent.",
           "timestamp": "2026-04-20T20:42:55.181298"
+        },
+        {
+          "session": 252,
+          "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
+          "result": "success",
+          "reason": "Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
+          "timestamp": "2026-04-21T13:11:16.641908"
         }
       ]
     },
@@ -28600,9 +28635,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-20T19:56:51.551685",
-      "last_attempt_notes": "[success] direct: \u0394_qcd/2 witness with half_pos + linarith: clean 2-line proof, build passes",
+      "attempts": 3,
+      "last_attempt": "2026-04-21T13:11:16.399884",
+      "last_attempt_notes": "[success] audit-only:docstring-refresh-and-classifier-rerun: Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
       "tags": [
         "honest-unconditional"
       ],
@@ -28631,6 +28666,13 @@
           "reason": "clean 2-line proof, build passes",
           "timestamp": "2026-04-20T19:37:51.511480",
           "lines_written": 2
+        },
+        {
+          "session": 252,
+          "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
+          "result": "success",
+          "reason": "Not a proof attempt. Existing _unconditional companion (session 247+) was touched by session 252's proof-kind classifier rerun and file-level docstring refreshes. No semantic change to proof or statement.",
+          "timestamp": "2026-04-21T13:11:16.399884"
         }
       ],
       "calibration_source": "auto-calibrate (de-escalation)"
@@ -30889,7 +30931,7 @@
           "type": "source"
         }
       ],
-      "axiom_count": 2,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T18:46:02.935891+00:00",
+  "generated": "2026-04-21T19:11:22.306005+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -68,7 +68,7 @@
     {
       "name": "weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1927,
+      "line": 1770,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lebesgue DCT application (Reed-Simon Vol I, Mathlib gap)"
@@ -136,14 +136,6 @@
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "Physics standard: Wightman axiom: adjoint field existence"
-    },
-    {
-      "name": "cauchySeq_stepApprox_measurable_inner",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 514,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Physics standard (references: reed, simon)"
     },
     {
       "name": "compact_simple_classification",
@@ -1996,15 +1988,6 @@
       ]
     },
     {
-      "node_id": "pvm_integration",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "cauchySeq_stepApprox_measurable_inner",
-        "weighted_stepFun_L2_convergence"
-      ]
-    },
-    {
       "node_id": "qd_density_operator",
       "trust_level": 3,
       "trust_name": "Physics Standard",
@@ -2090,6 +2073,14 @@
         "IsDefEq.isType",
         "IsDefEq.uniq",
         "typeCheck_sound"
+      ]
+    },
+    {
+      "node_id": "pvm_integration",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "weighted_stepFun_L2_convergence"
       ]
     },
     {
@@ -2724,16 +2715,16 @@
     }
   ],
   "stats": {
-    "total_axioms": 118,
+    "total_axioms": 117,
     "by_level": {
       "2": 9,
-      "3": 24,
+      "3": 23,
       "4": 14,
       "5": 71
     },
-    "avg_trust_level": 2.64,
+    "avg_trust_level": 2.63,
     "nodes_total": 193,
     "nodes_at_level_0_1": 105,
-    "nodes_at_level_3_plus": 86
+    "nodes_at_level_3_plus": 85
   }
 }
