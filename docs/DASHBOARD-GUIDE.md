@@ -34,6 +34,18 @@ Empirical coverage reads from paradigm data (loaded lazily from `/api/paradigm`)
 | `calibration` | Scatter plot: predicted difficulty (x) vs actual difficulty from attempts (y). Green = exact, amber = off-by-1, red = off-by-2+ | `.sorry-db` sorrys with difficulty + attempts |
 | `strategies` | Horizontal bar chart: win rate per proof strategy (2+ uses). RECOMMENDED/AVOID verdicts | `.sorry-db` attempt history |
 
+**Proof-kind breakdown modal (session 247):** the `proved` stat pill itself is clickable. Clicking it opens a modal that splits the aggregate "proved" count into 5 honest buckets:
+
+| Bucket | Color | Meaning |
+|--------|-------|---------|
+| **Genuine** | green | Proof does real mathematical work |
+| **Specified** | cyan | Conditional-form: hypotheses include the conclusion |
+| **Axiom-discharged** | purple | Body is `some_axiom args` |
+| **Vacuous** | red | Exfalso-on-false-hypothesis or True-conclusion |
+| **Stuck** | amber | Open sorry blocked on external work |
+
+Data source: `.proof-kind-summary.json` (produced by `scripts/classify-proof-kind.py` during `make session`, `make end`, `make superend`). Bundled by `push-dashboard.sh` into `intelligence.proof_kind` on KV, served via `/api/intelligence`. The modal also lists "silent findings" (axiom-discharged theorems detected in source but not tracked in `.sorry-db`).
+
 The **burndown sparkline** (dual-line: green ascending, amber descending) appears inline in the stats bar. Click to open the full chart modal.
 
 ### Narrative Banner

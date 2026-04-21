@@ -493,7 +493,34 @@ echo "  Deadends: $(echo "$DEADEND_OUT" | tail -1)"
 DEPS_OUT=$(python3 scripts/validate-deps.py --fix --summary 2>&1 || echo "(deps check failed)")
 echo "  Deps: $(echo "$DEPS_OUT" | head -1)"
 
-mark_phase "B_calibration" "PASS" "calibrated, $DEADEND_COUNT deadends flagged"
+# ── Honesty audit (session 247+) ─────────────────────────────────────
+# Structural fraud detectors + proof-kind classifier. All detectors run
+# in parallel; classifier runs last (consumes the 3 detector reports).
+echo "  Honesty audit (session 247):"
+(
+    python3 scripts/detect-axiom-discharge.py --json > /dev/null 2>&1 \
+        && echo "    Axiom-discharge: updated .axiom-discharge-report.json" \
+        || echo "    (axiom-discharge unavailable)"
+) > "$TMPDIR_END/se-hon-axd" &
+PID_SE_AXD=$!
+(
+    python3 scripts/detect-exfalso-vacuous.py --json > /dev/null 2>&1 \
+        && echo "    Exfalso-vacuous: updated .exfalso-vacuous-report.json" \
+        || echo "    (exfalso-vacuous unavailable)"
+) > "$TMPDIR_END/se-hon-exf" &
+PID_SE_EXF=$!
+(
+    python3 scripts/detect-unused-hypothesis.py --json > /dev/null 2>&1 \
+        && echo "    Unused-hypothesis: updated .unused-hypothesis-report.json" \
+        || echo "    (unused-hypothesis unavailable)"
+) > "$TMPDIR_END/se-hon-uh" &
+PID_SE_UH=$!
+wait $PID_SE_AXD $PID_SE_EXF $PID_SE_UH 2>/dev/null || true
+cat "$TMPDIR_END/se-hon-axd" "$TMPDIR_END/se-hon-exf" "$TMPDIR_END/se-hon-uh" 2>/dev/null || true
+SE_PKIND_OUT=$(python3 scripts/classify-proof-kind.py --summary 2>/dev/null || echo "(proof-kind unavailable)")
+echo "    Proof-kind: $SE_PKIND_OUT"
+
+mark_phase "B_calibration" "PASS" "calibrated, $DEADEND_COUNT deadends flagged, honesty audit refreshed"
 
 # ══════════════════════════════════════════════════════════════════════
 # PHASE C: Documentation + artifacts

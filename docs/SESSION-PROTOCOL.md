@@ -115,6 +115,7 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, target knowledge bundles, reclassify unblocked, triage, sketches, priority, **axiom stratification**, **conditional-form detection**, **axiom-experiment matrix**, **experiment benchmark**, git context, hypothesis, history) run concurrently with Wave 1
+   - **Steps 5k-5n (session 247)** run concurrently too: `detect-unused-hypothesis.py`, `detect-axiom-discharge.py`, `detect-exfalso-vacuous.py`, `classify-proof-kind.py` (produces `.proof-kind-summary.json`). Their output is folded into the briefing as "Honest proof-kind breakdown".
 5. **Lean file index** — compact table of all `.lean` files with line counts and open sorry counts (Claude reads file contents on-demand via Read/Grep/Glob)
 6. **Integrity summary** — `integrity-summary.py` classifies each check as PASS/WARNING/CRITICAL, only expanding detail for findings
 7. **History synthesis** — last 5 sessions' context + activity log highlights (no full archive)
@@ -130,10 +131,10 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
 ### `make end MSG="session NNN: what was done"`
 
 Pipeline:
-- **Phase A (11 parallel integrity jobs + learning loop + empirical alignment + intelligence loop):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Then learning loop: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index (with effectiveness scoring), triage, sketches, priority ranking, axiom debt. Then **empirical alignment**: regenerate axiom stratification, conditional-form report, axiom-experiment dependency matrix, experiment benchmark. Then intelligence loop: auto-calibrate difficulty from attempt signals, auto-emit thinking events from session behavior, emission analytics update. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
+- **Phase A (11 parallel integrity jobs + learning loop + empirical alignment + honesty audit + intelligence loop):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Then learning loop: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index (with effectiveness scoring), triage, sketches, priority ranking, axiom debt. Then **empirical alignment**: regenerate axiom stratification, conditional-form report, axiom-experiment dependency matrix, experiment benchmark. Then **honesty audit (session 247)**: axiom-discharge detector, exfalso-vacuous detector, unused-hypothesis detector (all in parallel, ~1.3s), followed by the proof-kind classifier that consumes them to produce `.proof-kind-summary.json`. Then intelligence loop: auto-calibrate difficulty from attempt signals, auto-emit thinking events from session behavior, emission analytics update. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **journal quality scoring** (0-100 across 7 dimensions), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup + activity log rotation
-- **Phase D (commit):** `git add` + `git commit` + `git push origin main`
+- **Phase D (commit):** `git add` + `git commit` + `git push origin main`. **Phantom-session guard (session 247)**: if the journal is a fresh auto-stub and `NEW_PROOFS == 0`, Phase D is SKIPPED (no commit, no push) so the next start-session reuses the session number. Override with `ALLOW_PHANTOM_COMMIT=1`.
 - **Phase E (parallel sync + emit):** dashboard sync, SourceHut sync, session recap emit, proved events, **retrospective recording** (target prediction accuracy, difficulty calibration accuracy)
 
 Integrity gates in Phase A catch regressions BEFORE commit:
@@ -142,6 +143,11 @@ Integrity gates in Phase A catch regressions BEFORE commit:
 - `!! NEW CONTAGION` — sorry'd definitions poisoning milestone theorems
 - `!! FALSE-DONE` — tautological proofs marked 'done' in sorry-db
 - `!! TRUE PLACEHOLDER FIELDS` — structure fields weakened to `True`
+
+Honesty-audit outputs in Phase A (session 247+) are reported but do not gate
+the commit. They feed `.proof-kind-summary.json` → `/api/intelligence` →
+dashboard proof-kind modal for transparency about the genuine vs specified
+vs axiom-discharged vs vacuous split.
 
 Core integrity steps increment a `PHASE_FAILURES` counter on failure. If any core step fails, `make end` exits with code 1 after completing all phases.
 

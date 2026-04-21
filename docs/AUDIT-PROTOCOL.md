@@ -43,6 +43,25 @@ Four additional analysis tools run during session lifecycle (steps 5g-5j in `mak
 | **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. 22 found, all counted as "done". Genuine proof count: 625, not 647. | `make conditional-form` |
 | **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts 100 formalized experiments to `data/experiment-benchmark.json`. 7 domains, 28 sorry-free files. First standalone experiment dataset for proof assistants. | `make benchmark` |
 
+## Honest-Count Checks (Session 247)
+
+Four new detectors target structural fraud patterns that the token-counting
+`detect-vacuous.py` scanner cannot see. All run in parallel during
+`make session` (steps 5k-5n), `make end` / `make superend` (Phase A
+"Honesty audit" block), and by extension `make loop-start` / `make loop-end`.
+Wall-clock cost: ~1-2 seconds.
+
+| Check | Script | Report | What it catches | Standalone |
+|-------|--------|--------|-----------------|------------|
+| **Axiom-discharge** | `detect-axiom-discharge.py` | `.axiom-discharge-report.json` | Theorems whose body is `some_axiom args` (term-mode, `by exact`, `by apply`, or `by refine`). Session 247: 71 findings, 60 silent (not in .sorry-db). | `make axiom-discharge` |
+| **Exfalso-vacuous** | `detect-exfalso-vacuous.py` | `.exfalso-vacuous-report.json` | Proofs opening with `exfalso`/`absurd` from an unsatisfiable hypothesis (False → anything). Session 247: 1 high-severity (`bit_implies_it`). | `make exfalso` |
+| **Unused-hypothesis** | `detect-unused-hypothesis.py` | `.unused-hypothesis-report.json` | Theorems with cosmetic binders that never appear in conclusion, proof body, or any other binder's type. Session 247: 76 findings, 7 with 3+ unused. | `make unused-hyp` |
+| **Proof-kind classifier** | `classify-proof-kind.py` | `.proof-kind-summary.json` | Joins the above + conditional-form + vacuous into a bucketed breakdown per `.sorry-db` entry: `genuine` / `specified` / `axiom_discharged` / `vacuous`. Session 247: 653 genuine / 20 specified / 12 axiom_discharged / 1 vacuous of 686 "done". | `make proof-kind` (or `make honest` for markdown) |
+
+`make honesty` runs all four plus the classifier with human-readable output.
+Every capstone theorem flagged as conditional-form has an honest `*_unconditional`
+companion (session 247 established this pattern for all 20 flagged theorems).
+
 ## Scan Deduplication
 
 `make end` skips redundant read-only checks when no `.lean` files changed since `make session`:

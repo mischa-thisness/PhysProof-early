@@ -26,7 +26,16 @@ Before marking any task complete, show validation output (`lake build` for Lean,
    - **NEVER weaken a type signature to `True` or `∃ x, True`.**
    - **NEVER replace `sorry` with `trivial` on a vacuous statement.**
    - **NEVER claim sorry-free by weakening statements.**
-   - **The sorry scanner counts tokens. You are responsible for honesty beyond what scanners detect.** A `def foo : True := trivial` is fraud.
+   - **NEVER repackage hypotheses as the conclusion via tuple projection.** If
+     your theorem takes `(hgap : hasMassGap Δ)` and concludes `∃ Δ, hasMassGap Δ`,
+     it is a specification, not a proof — run `make conditional-form` to detect
+     this pattern, and add a `*_unconditional` sorry companion (see below).
+   - **NEVER discharge a theorem via `theorem foo := some_axiom_name args` if
+     that axiom IS the conclusion.** Run `make axiom-discharge` to detect.
+   - **NEVER close a theorem with `exfalso` from an unsatisfiable hypothesis**
+     (False → anything). Run `make exfalso` to detect.
+   - **The sorry scanner counts tokens. You are responsible for honesty beyond what scanners detect.** A `def foo : True := trivial` is fraud. So is
+     `theorem foo (hgap : G) : ∃ x, G := ⟨x, hgap⟩`.
    - When in doubt: `sorry` is always the right answer.
 
 6. **Test inline with `#check` and `example`.** After definitions, write `#check` statements. After theorems, instantiate on concrete cases. These go in the same file, not separate test files.
@@ -37,10 +46,40 @@ Before marking any task complete, show validation output (`lake build` for Lean,
 
 1. **Vacuity check:** Can the hypotheses be instantiated at all? (Session 150: `bit_implies_it` was vacuously true — universal quantifier over empty list.)
 2. **Circularity check:** Does the strategy's premises require the conclusion? (Session 151: `cpt_implies_equal_masses` assumed mass equality to derive mass equality.)
-3. **Type constraint check:** Are there hidden constraints? (e.g., ℕ vs ℚ for approximation, bounded vs unbounded operators)
-4. **Counterexample search:** Try `norm_num`, `decide`, or small examples to find counterexamples before investing in a proof.
+3. **Conditional-form check** (session 247): Does the theorem take the conclusion as a hypothesis and repackage it? If the body is `⟨a, b, c, ...⟩` projecting binder names into an existential, that's specification, not proof. `make conditional-form` detects this.
+4. **Type constraint check:** Are there hidden constraints? (e.g., ℕ vs ℚ for approximation, bounded vs unbounded operators)
+5. **Counterexample search:** Try `norm_num`, `decide`, or small examples to find counterexamples before investing in a proof.
 
 If a sorry has survived 2+ sessions unproved, **verify the statement before attempting again**. Check `.sorry-db` attempt history with `python3 scripts/attempt-log.py <name> --show`.
+
+## Honest-Count Framework (session 247)
+
+Not every typechecking declaration counts as a "proof." The project tracks
+four structurally distinct kinds of "done" declarations, aggregated by
+`scripts/classify-proof-kind.py` into `.proof-kind-summary.json`:
+
+| Kind | Meaning | Detector |
+|------|---------|----------|
+| **genuine** | Proof does real mathematical work | default (what the dashboard's "honest proved" count shows) |
+| **specified** | Conditional-form: theorem takes conclusion as input, projects via tuple | `detect-conditional-form.py` |
+| **axiom-discharged** | Proof body is `some_axiom args` | `detect-axiom-discharge.py` |
+| **vacuous** | `exfalso` from false hypothesis, or conclusion is `True`, or structured triviality | `detect-vacuous.py` + `detect-exfalso-vacuous.py` |
+
+Run `make honest` for the markdown breakdown. Run `make honesty` to execute
+all four detectors plus the classifier. The dashboard's "proved" pill is
+clickable — the modal shows the same breakdown live.
+
+**Policy**: Every headline-class theorem (capstone, milestone, Clay-class)
+must have an honest `_unconditional` companion alongside its conditional-form
+variant. The companion states the claim *without* taking the conclusion as
+input and has a `sorry` body. Session 247 established this pattern for all
+20 conditional-form capstones; see `yang_mills_existence_and_mass_gap_unconditional`
+and siblings as the template.
+
+**Silent findings**: 60 theorems are detected as axiom-discharged but are not
+tracked in `.sorry-db`. These inflate the total theorem count without counting
+as "done" — but also without counting as "open." Future work should either
+convert them into honest theorems or into tracked open sorrys.
 
 ## Blocker Classification
 
@@ -50,6 +89,8 @@ When stuck on a sorry, classify it:
 |------|---------|----------|
 | **Architectural** | Entire pipeline blocked, needs infrastructure not proof | Build the infrastructure first (e.g., `stepApprox_convergence` blocking 6 downstream) |
 | **Circular** | Strategy assumes its conclusion | Restructure the theorem statement or decompose differently |
+| **Conditional-form** | Theorem takes conclusion as hypothesis (detected by `make conditional-form`) | Keep as reduction lemma; add `*_unconditional` honest companion with `sorry` |
+| **Axiom-discharged** | Body is `some_axiom args` where axiom IS the conclusion (detected by `make axiom-discharge`) | Keep the axiom for now; prefer shrinking to Mathlib-debt or eliminating entirely |
 | **False** | Provably impossible or malformed | Tag with `@audit false-statement`, document, move on |
 | **Mathlib-blocked** | Missing upstream Mathlib infrastructure | Tag as `mathlib-blocker` in `.sorry-db`, don't waste time |
 
@@ -88,6 +129,32 @@ After attempting a sorry, **recalibrate its difficulty** — sessions consistent
 ### Private Lemma Convention
 
 **Avoid `private` on lemmas that may be useful in other files.** Session 150 wasted an agent because a proved lemma was private and inaccessible cross-file. If a lemma might be needed downstream, make it public.
+
+### Honest `_unconditional` Companion Convention (session 247)
+
+When a capstone theorem is conditional-form (takes conclusion as hypothesis),
+**keep it** as a valid reduction lemma AND add an honest `*_unconditional`
+companion that:
+- States the same conclusion WITHOUT taking it as a hypothesis
+- Has `sorry` as the body
+- Links back to the conditional variant in the docstring
+- Is tagged `honest-unconditional` in `.sorry-db`
+
+Template (see `yang_mills_existence_and_mass_gap_unconditional` for the canonical example):
+
+```lean
+/-- **UNCONDITIONAL <Name> — OPEN.**
+
+    <Honest statement without smuggled hypotheses.>
+
+    Companion to the conditional-form `<name>` above (session N). -/
+theorem <name>_unconditional (<only-really-given-inputs>) :
+    <same conclusion> := by
+  sorry
+  -- NOTE: honest companion added session N.
+```
+
+All 20 flagged conditional-form capstones have companions as of session 247.
 
 ## Proof Patterns (Reusable)
 
@@ -222,10 +289,12 @@ Automated quality monitoring runs at session boundaries. Summaries appear in the
 - **Session sparkline** — tiny polyline on each graph node showing proof activity over recent sessions
 
 **Lifecycle integration:**
-- `make session`: Step 0 runs freshness watchdog with auto-repair; steps 5g-5j run empirical alignment tools in parallel (stratification, conditional-form, axiom matrix, benchmark); briefing includes intelligence + empirical alignment summaries
-- `make end`: Phase A learning loop includes auto-calibration + auto-emit thinking + analytics + empirical alignment regeneration (stratification, conditional-form, axiom matrix, benchmark); Phase B scores journal quality + records emission compliance; Phase E runs retrospective
-- `push-dashboard.sh`: Bundles all 7 intelligence JSON files into the sync payload (~150KB). Served from Cloudflare KV via `/api/intelligence`, lazy-fetched by the dashboard on first graph render
+- `make session`: Step 0 runs freshness watchdog with auto-repair; steps 5g-5j run empirical alignment tools in parallel (stratification, conditional-form, axiom matrix, benchmark); steps 5k-5n (session 247) run the honest-count detectors in parallel (unused-hyp, axiom-discharge, exfalso, proof-kind classifier); briefing includes intelligence + empirical alignment + proof-kind summaries
+- `make end`: Phase A learning loop includes auto-calibration + auto-emit thinking + analytics + empirical alignment regeneration (stratification, conditional-form, axiom matrix, benchmark); Phase B scores journal quality + records emission compliance; Phase D has **phantom-session guard** (session 247) refusing to commit auto-stubs with zero proof events; Phase E runs retrospective
+- `push-dashboard.sh`: Bundles all intelligence JSON files (including the 4 session-247 reports: proof-kind-summary, axiom-discharge, exfalso-vacuous, unused-hypothesis) into the sync payload (~180KB). Served from Cloudflare KV via `/api/intelligence`, lazy-fetched by the dashboard on first graph render
 - `make loop-start`/`loop-end`: inherits all above via start-session.sh and end-session.sh
+- **Phantom-session guard** (session 247, `start-session.sh:36`): before incrementing SESSION_NUM, check whether the previous journal is a fresh auto-stub (<600s) with no new `proved` events. If so, reuse the session number — prevents the 237/245 recurring bug
+- **Stop-reason logging** (session 247, `session-loop.sh:75`): every non-trivial exit path calls `log_stop_reason <kind> <detail>`. Writes to `.session-loop-stops.log` + emits pipeline events. Answers "why did the loop stop?" without wading through logs
 
 ## Autonomous Proof Loop
 
@@ -251,6 +320,31 @@ Seven new analysis tools, two new Lean modules, seven new Makefile targets:
 | `make axiom-debt` | `axiom-debt.py` | Track Mathlib debt axioms (principled, not sorry'd) |
 | `make prove TARGET=X` | `parallel-prove.sh` | Multi-strategy parallel proof search (3 agents, first-wins) |
 | `make watch F=Module` | `watch-build.sh` | File watcher + incremental build + heartbeat monitoring |
+
+## Honest-Count Tooling (Session 247)
+
+Five new analysis tools exposing structural fraud the token-counter cannot see.
+All four detectors run automatically during `make session`, `make end`,
+`make loop-start`, and `make loop-end` (parallel fan-out; adds <10s wall
+time to session bookends).
+
+| Command | Script | Purpose |
+|---------|--------|---------|
+| `make conditional-form` | `detect-conditional-form.py` | Theorems taking conclusion as input (hypothesis → conclusion tuple projection). Session 247 finds 20. |
+| `make axiom-discharge` | `detect-axiom-discharge.py` | Theorems whose body is `some_axiom args`. Session 247 finds 71; 60 are silent (not in sorry-db). |
+| `make exfalso` | `detect-exfalso-vacuous.py` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. Session 247 finds 1 high-severity: `bit_implies_it`. |
+| `make unused-hyp` | `detect-unused-hypothesis.py` | Cosmetic binders never referenced in conclusion, body, or any other binder's type. Session 247 finds 76, 7 with 3+ unused. |
+| `make proof-kind` | `classify-proof-kind.py` | Writes `proof_kind` field on every `.sorry-db` entry + `.proof-kind-summary.json`. Headline target. |
+| `make honest` | `classify-proof-kind.py --markdown` | Print the honest breakdown as a markdown table. |
+| `make honesty` | aggregate | Run all five detectors + print the markdown summary. |
+
+**Dashboard integration:** Click the "proved" pill in the status bar → opens
+the proof-kind modal. Shows five bucket cards (genuine/specified/axiom-discharged/
+vacuous/stuck), the headline→honest delta, and any silent findings.
+
+**`_unconditional` companion pattern:** Every capstone theorem flagged as
+conditional-form has an honest `*_unconditional` companion with `sorry`. See
+"Honest `_unconditional` Companion Convention" under Coding Standards.
 
 **Lean modules:**
 - `PhysProof/Axioms/MathLibDebt.lean` — Principled axiom declarations for Mathlib gaps (SymmetricPower IPS)

@@ -5,6 +5,8 @@
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics journal-quality retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor triage sketches priority obligations axiom-debt prove watch benchmark
+# Session 247 honest-count tooling
+.PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
 
 help:
 	@echo "PhysProof Commands"
@@ -82,6 +84,17 @@ help:
 	@echo "  make axiom-debt        Track Mathlib axiom debt"
 	@echo "  make prove             Parallel prove (TARGET=name or auto)"
 	@echo "  make watch F=...       File watcher + incremental build"
+	@echo ""
+	@echo "  Honest-count tooling (session 247)"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make honest            Print honest proof-kind breakdown (markdown table)"
+	@echo "  make honesty           Run all honesty detectors + classifier"
+	@echo "  make proof-kind        Classify every done entry as genuine/specified/"
+	@echo "                         axiom_discharged/vacuous. Writes .proof-kind-summary.json"
+	@echo "  make unused-hyp        Detect theorems with cosmetic hypothesis binders"
+	@echo "  make axiom-discharge   Detect theorems whose body is one axiom invocation"
+	@echo "  make exfalso           Detect exfalso-on-false-hypothesis proofs"
+	@echo "  make conditional-form  Detect conditional-form tautology capstones"
 	@echo ""
 	@echo "  Housekeeping"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -489,3 +502,31 @@ monitor: ; @python3 scripts/emit-sysmetrics.py --interval 5
 build-dashboard: ; @cd dashboard && npm run build
 axiom-matrix: ; @python3 scripts/axiom-dependency-matrix.py
 conditional-form: ; @python3 scripts/detect-conditional-form.py
+
+# ── Honest-count tooling (session 247) ───────────────────────
+# These detectors expose structured fraud that the token-counting
+# `vacuous` scanner cannot see. The `honest` target is the headline
+# one-line answer: how many of the "done" proofs are actually genuine?
+
+unused-hyp: ; @python3 scripts/detect-unused-hypothesis.py
+axiom-discharge: ; @python3 scripts/detect-axiom-discharge.py
+exfalso: ; @python3 scripts/detect-exfalso-vacuous.py
+proof-kind: ; @python3 scripts/classify-proof-kind.py
+honest: ; @python3 scripts/classify-proof-kind.py --markdown
+
+# Aggregate: all four cheat detectors + classifier, for session-end auditing
+honesty:
+	@echo "── Conditional-form capstones ──────────────────────────────"
+	@python3 scripts/detect-conditional-form.py --summary 2>&1 | tail -4
+	@echo ""
+	@echo "── Axiom-discharged theorems ──────────────────────────────"
+	@python3 scripts/detect-axiom-discharge.py --summary
+	@echo ""
+	@echo "── Unused (cosmetic) hypotheses ───────────────────────────"
+	@python3 scripts/detect-unused-hypothesis.py --summary
+	@echo ""
+	@echo "── Exfalso-on-false-hypothesis ────────────────────────────"
+	@python3 scripts/detect-exfalso-vacuous.py --summary
+	@echo ""
+	@echo "── Honest proof-kind breakdown ────────────────────────────"
+	@python3 scripts/classify-proof-kind.py --markdown

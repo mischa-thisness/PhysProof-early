@@ -323,6 +323,33 @@ python3 scripts/detect-conditional-form.py --json > /dev/null 2>&1 && echo "    
 python3 scripts/axiom-dependency-matrix.py > /dev/null 2>&1 && echo "    Axiom matrix: updated .axiom-dependency-matrix.json" || echo "    (axiom matrix unavailable)"
 python3 scripts/extract-experiment-benchmark.py > /dev/null 2>&1 && echo "    Benchmark: updated data/experiment-benchmark.json" || echo "    (benchmark unavailable)"
 
+# Honesty audit (session 247+) — structural fraud detectors + proof-kind classifier
+# These refresh in parallel because they're independent of each other.
+echo "  Honesty audit (session 247):"
+(
+    python3 scripts/detect-axiom-discharge.py --json > /dev/null 2>&1 \
+        && echo "    Axiom-discharge: updated .axiom-discharge-report.json" \
+        || echo "    (axiom-discharge unavailable)"
+) > "$TMPDIR_END/honesty-axd" &
+PID_HON_AXD=$!
+(
+    python3 scripts/detect-exfalso-vacuous.py --json > /dev/null 2>&1 \
+        && echo "    Exfalso-vacuous: updated .exfalso-vacuous-report.json" \
+        || echo "    (exfalso-vacuous unavailable)"
+) > "$TMPDIR_END/honesty-exf" &
+PID_HON_EXF=$!
+(
+    python3 scripts/detect-unused-hypothesis.py --json > /dev/null 2>&1 \
+        && echo "    Unused-hypothesis: updated .unused-hypothesis-report.json" \
+        || echo "    (unused-hypothesis unavailable)"
+) > "$TMPDIR_END/honesty-uh" &
+PID_HON_UH=$!
+wait $PID_HON_AXD $PID_HON_EXF $PID_HON_UH 2>/dev/null || true
+cat "$TMPDIR_END/honesty-axd" "$TMPDIR_END/honesty-exf" "$TMPDIR_END/honesty-uh" 2>/dev/null || true
+# Classifier runs LAST — consumes the 3 reports above to produce .proof-kind-summary.json
+PKIND_OUT=$(python3 scripts/classify-proof-kind.py --summary 2>/dev/null || echo "(proof-kind classifier unavailable)")
+echo "    Proof-kind: $PKIND_OUT"
+
 # Intelligence loop: auto-calibrate difficulty, auto-emit thinking events, emission analytics
 echo "  Intelligence loop:"
 AUTOCAL_OUT=$(python3 scripts/calibrate-difficulty.py --auto --apply 2>/dev/null || echo "(auto-calibrate unavailable)")
