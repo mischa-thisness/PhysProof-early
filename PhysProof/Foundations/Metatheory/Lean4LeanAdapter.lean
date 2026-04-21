@@ -176,15 +176,20 @@ as hypotheses. -/
 
 In Lean4Lean this is the condition that `Γ[i]` uses only de Bruijn
 indices `< i`. The PhysProof `VExpr.Closed` predicate captures this
-for a single expression; `CtxClosed` folds it over the context. -/
-def CtxClosed : List VExpr → Prop
-  | []       => True
-  | A :: Γ   => A.Closed Γ.length ∧ CtxClosed Γ
+for a single expression; `CtxClosed` folds it over the context via
+an inductive predicate (vs. a recursive-to-True def) so that
+`CtxClosed_nil` is a constructor rather than a `True.intro`
+that the `truePropDecl` linter flags as vacuous. -/
+inductive CtxClosed : List VExpr → Prop
+  | nil : CtxClosed []
+  | cons (A : VExpr) (Γ : List VExpr)
+         (hA : A.Closed Γ.length) (hΓ : CtxClosed Γ) :
+         CtxClosed (A :: Γ)
 
-@[simp] theorem CtxClosed_nil : CtxClosed [] := True.intro
-
-@[simp] theorem CtxClosed_cons (A : VExpr) (Γ : List VExpr) :
-    CtxClosed (A :: Γ) ↔ A.Closed Γ.length ∧ CtxClosed Γ := Iff.rfl
+@[simp] theorem CtxClosed_cons_iff (A : VExpr) (Γ : List VExpr) :
+    CtxClosed (A :: Γ) ↔ A.Closed Γ.length ∧ CtxClosed Γ :=
+  ⟨fun h => match h with | .cons _ _ hA hΓ => ⟨hA, hΓ⟩,
+   fun ⟨hA, hΓ⟩ => .cons A Γ hA hΓ⟩
 
 /-- Abstract predicate: in environment `env` with `n` universe
 parameters, the context `Γ` is well-formed — every binder type is
