@@ -62,6 +62,7 @@ a concrete proof strategy.
 -/
 
 import PhysProof.Foundations.Metatheory.VExpr
+import PhysProof.Foundations.Metatheory.Lean4LeanAdapter
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Util.AssertNoSorry
@@ -168,13 +169,19 @@ If `Γ ⊢ e ≡ e' : α` and `Γ` is closed, then `e`, `e'`, and `α` are
 closed (all de Bruijn indices are bound, no dangling variables).
 
 Proved in Lean4Lean as `IsDefEq.closedN'`.
-Reference: arXiv:2403.14064, Lemma 2.1.1 -/
+Reference: arXiv:2403.14064, Lemma 2.1.1
+
+**Discharge target (session 253):** `Lean4LeanAdapter.closedN'_through_adapter`.
+When Lean4Lean publishes a v4.30 branch, replace this axiom with a
+`theorem` whose body invokes the adapter after feeding in the
+`WFEnv`, `OnCtx`, `CtxClosed` side conditions. -/
 axiom IsDefEq.closedN' (env : VEnv) (n : Nat) (ctx : VCtx)
     (e e' α : VExpr) :
     IsDefEq env n ctx e e' α →
       e.Closed ctx.length ∧ e'.Closed ctx.length ∧ α.Closed ctx.length
   -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.closedN'
   -- REFERENCE: arXiv:2403.14064, Lemma 2.1.1
+  -- DISCHARGE PATH: Lean4LeanAdapter.closedN'_through_adapter
   -- Upgraded (session 242) from `→ True` placeholder to the real
   -- closedness claim using the new `VExpr.Closed` predicate. Axiom
   -- itself still stands as Mathlib/Lean4Lean debt — a real proof
@@ -187,13 +194,19 @@ If `Γ ⊢ e ≡ e' : α`, then `Γ, Δ ⊢ e ≡ e' : α` — typing is preserv
 when the context is extended with additional declarations.
 
 Proved in Lean4Lean as `IsDefEq.weakN`.
-Reference: arXiv:2403.14064, Lemma 2.1.2 -/
+Reference: arXiv:2403.14064, Lemma 2.1.2
+
+**Discharge target (session 253):** `Lean4LeanAdapter.weakN_through_adapter`.
+PhysProof's `ctx ++ ctx'` corresponds to the upstream concatenation case of
+`Ctx.LiftN` under `toVExprCtx`, so the adapter glue discharges this axiom
+once the v4.30 Lean4Lean branch is importable. -/
 axiom IsDefEq.weakN (env : VEnv) (n : Nat) (ctx ctx' : VCtx)
     (e e' α : VExpr) :
     IsDefEq env n ctx e e' α →
     IsDefEq env n (ctx ++ ctx') e e' α
   -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.weakN
   -- REFERENCE: arXiv:2403.14064, Lemma 2.1.2
+  -- DISCHARGE PATH: Lean4LeanAdapter.weakN_through_adapter
 
 /-- **Type is a type (Theorem 2.5).**
 
@@ -201,13 +214,16 @@ If `Γ ⊢ e : α` (well-typed), then `α` is itself well-typed: `Γ ⊢ α : So
 for some universe level `u`.
 
 Proved in Lean4Lean as `IsDefEq.isType`.
-Reference: arXiv:2403.14064, Theorem 2.5 -/
+Reference: arXiv:2403.14064, Theorem 2.5
+
+**Discharge target (session 253):** `Lean4LeanAdapter.isType_through_adapter`. -/
 axiom IsDefEq.isType (env : VEnv) (n : Nat) (ctx : VCtx)
     (e α : VExpr) :
     HasType env n ctx e α →
     ∃ u : VLevel, HasType env n ctx α (VExpr.sort u)
   -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.isType
   -- REFERENCE: arXiv:2403.14064, Theorem 2.5
+  -- DISCHARGE PATH: Lean4LeanAdapter.isType_through_adapter
 
 /-- **Type uniqueness (originally Conjecture 2.7 — now proved upstream).**
 
@@ -217,16 +233,24 @@ of a well-typed expression is unique up to definitional equality.
 Listed as a conjecture in the original Carneiro paper (arXiv:2403.14064,
 Conjecture 2.7) because the proof hits a stratification issue with mutual
 induction between typing and definitional equality. **Session 252 update:**
-Lean4Lean master (commit 9e068dc, 2026-04-13) now has a proof. Discharge
-is blocked only by (a) Lean4Lean not yet having a v4.30.0-rc1-compatible
-branch and (b) the need for a PhysProof→Lean4Lean adapter layer
-(VCtx = List VLocalDecl vs. List VExpr).
+Lean4Lean master (commit 9e068dc, 2026-04-13) now has a proof.
+
+**Session 253 update:** Re-verified upstream toolchain state —
+Lean4Lean master remains on `leanprover/lean4:v4.29.0` while PhysProof
+uses `v4.30.0-rc1`. The upstream repo exposes the branches
+`{bitvec_example, cpp2025, cpp2026, itp2024, logrel, master, types2025,
+v4.27.0-rc1}` with no v4.30 line. Direct `[[require]]` still fails at
+`Batteries/Data/List/Basic.lean:114:4` (`List.splitOnP` collision).
+The adapter layer needed for mechanical discharge has been laid down in
+`PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean` (session 253).
 
 This theorem validates PhysProof's signature drift detector: if a type
 signature changes, it genuinely represents a DIFFERENT mathematical statement.
 
 Reference: arXiv:2403.14064, Conjecture 2.7 (IsDefEq.uniq); Lean4Lean's
-`Lean4Lean.Theory.Typing.Uniq.IsDefEq.uniq`. -/
+`Lean4Lean.Theory.Typing.Uniq.IsDefEq.uniq`.
+
+**Discharge target (session 253):** `Lean4LeanAdapter.uniq_through_adapter`. -/
 axiom IsDefEq.uniq (env : VEnv) (n : Nat) (ctx : VCtx)
     (e α β : VExpr) :
     HasType env n ctx e α →
@@ -236,9 +260,10 @@ axiom IsDefEq.uniq (env : VEnv) (n : Nat) (ctx : VCtx)
     -- The actual statement says α ≡ β at their common sort, which requires
     -- IsDefEq.isType to extract.
   -- SORRY STATUS: proved in Lean4Lean master; PhysProof discharge blocked on
-  --   (i) no v4.30 Lean4Lean branch yet, (ii) VCtx adapter layer needed.
-  -- DIFFICULTY: feasible once Lean4Lean ships v4.30 branch (see session 252)
+  --   (i) no v4.30 Lean4Lean branch yet, (ii) VCtx adapter layer ready locally.
+  -- DIFFICULTY: feasible once Lean4Lean ships v4.30 branch (see session 253)
   -- REFERENCE: arXiv:2403.14064, Conjecture 2.7, Section 2.4
+  -- DISCHARGE PATH: Lean4LeanAdapter.uniq_through_adapter
 
 /-- **Soundness of the verified typechecker.**
 
@@ -250,12 +275,20 @@ The proof is compositional: each function in the typechecker (`inferType`,
 `whnf`, `isDefEqCore`) is verified against its specification independently,
 then composed.
 
-Reference: arXiv:2403.14064, Section 4 (Methods.WF, inferLambda.WF) -/
+Reference: arXiv:2403.14064, Section 4 (Methods.WF, inferLambda.WF).
+
+**Session 253 note:** Since PhysProof's local `typeCheck` stub always
+returns `.outOfFuel`, the hypothesis `typeCheck env decl fuel = .accepted`
+is currently vacuous — the axiom is trivially satisfiable. When Lean4Lean
+lands, `typeCheck` will be replaced with the real fuel-bounded checker, at
+which point this axiom becomes discharge-able via the Lean4Lean adapter
+(combining `closedN'_through_adapter` + `isType_through_adapter`). -/
 axiom typeCheck_sound (env : VEnv) (decl : VConstant) (fuel : Nat) :
     typeCheck env decl fuel = .accepted →
     ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)
   -- SORRY STATUS: Proved in Lean4Lean (Methods.WF + inferType.WF)
   -- REFERENCE: arXiv:2403.14064, Section 4
+  -- DISCHARGE PATH: Lean4LeanAdapter.isType_through_adapter (+ closedN')
 
 /-! ## Part III: The Kernel-BF Simulation Bridge
 
