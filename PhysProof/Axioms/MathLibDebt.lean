@@ -70,7 +70,8 @@ def mathlibDebtItems : List String :=
   [ "SymmetricPower_normedAddCommGroup_innerProductSpace",
     "ExteriorPower_normedAddCommGroup_innerProductSpace",
     "symMap_descent_injective",
-    "exterior_gramDet_quadForm_definite" ]
+    "exterior_gramDet_quadForm_definite",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom" ]
 
 /-- Number of outstanding Mathlib debt items. -/
 def mathlibDebtCount : ℕ := mathlibDebtItems.length
