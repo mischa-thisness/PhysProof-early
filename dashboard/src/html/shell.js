@@ -1248,7 +1248,7 @@ function showStatTip(which) {
         axHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:8px">' + m.desc + '</div>';
         axHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:6px">' + items.length + ' axiom' + (items.length === 1 ? '' : 's') + '</div>';
         items.slice(0, 30).forEach(function(a) {
-          var fileDisp = (a.file || '').replace(/^PhysProof\//, '');
+          var fileDisp = (a.file || '').replace(new RegExp('^PhysProof/'), '');
           axHtml += '<div style="padding:3px 0;border-bottom:1px dotted var(--border);font-size:10px">';
           axHtml += '<div style="color:var(--text);font-weight:500;word-break:break-all">' + esc(a.name || '') + '</div>';
           if (a.reason) axHtml += '<div style="color:var(--text3);font-size:9px;margin-top:1px">' + esc(a.reason) + '</div>';
