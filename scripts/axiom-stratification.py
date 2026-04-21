@@ -192,12 +192,24 @@ def classify_axiom(ax):
     if 'IsDefEq' in name or 'typeCheck' in name:
         return 2, "Lean kernel metatheory (proved in Lean4Lean)"
 
-    # -- Specific name-based level 4 overrides (before generic reference checks) --
+    # -- Specific name-based level overrides (before generic reference checks) --
 
-    # Horizontal lift ODE axioms -- these are mathematical (Picard-Lindelof)
-    # but axiomatized due to missing smooth manifold infrastructure
-    if 'horizontalLift_ode' in name or 'pathVelocity' in name:
-        return 4, "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
+    # Horizontal lift ODE axioms -- Picard-Lindelof assertions that are
+    # *provably unprovable* in the current placeholder framework because
+    # pathVelocity_coords is opaque and P lacks SmoothManifoldWithCorners
+    # structure. Demoted to Level 5 (Placeholder) in session 252 after a
+    # thorough effort-protocol investigation: no construction of σ can force
+    # the axiomatic pathVelocity_coords σ to land in ker(ω), and no
+    # counter-proof of uniqueness exists either. Discharge requires wiring
+    # Mathlib's ODE.PicardLindelof against a real TangentSpace built on a
+    # smooth manifold -- architectural upgrade, not a proof task.
+    if name in ('horizontalLift_ode_existence', 'horizontalLift_ode_uniqueness'):
+        return 5, ("Placeholder: ODE theorem unprovable without "
+                   "SmoothManifoldWithCorners on P + Mathlib ODE.PicardLindelof "
+                   "(session 252 analysis)")
+    if 'pathVelocity' in name:
+        return 5, ("Placeholder: tangent/velocity axiom awaiting "
+                   "SmoothManifoldWithCorners + MFDeriv wiring")
 
     # Hermite function integral bounds -- established math, axiomatized for convenience
     if 'hermiteFunction' in name:

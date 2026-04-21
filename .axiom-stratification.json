@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T17:43:46.481172+00:00",
+  "generated": "2026-04-21T18:46:02.935891+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -28,7 +28,7 @@
     {
       "name": "IsDefEq.uniq",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 227,
+      "line": 230,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
@@ -60,7 +60,7 @@
     {
       "name": "typeCheck_sound",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 250,
+      "line": 254,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
@@ -346,22 +346,6 @@
       "reason": "Unclassified axiom (default level 4)"
     },
     {
-      "name": "horizontalLift_ode_existence",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 641,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
-    },
-    {
-      "name": "horizontalLift_ode_uniqueness",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 670,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
-    },
-    {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 380,
@@ -376,22 +360,6 @@
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "pathVelocity_const_coords",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 577,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
-    },
-    {
-      "name": "pathVelocity_coords",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 548,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "ODE/manifold infrastructure gap (Picard-Lindelof, Kobayashi-Nomizu)"
     },
     {
       "name": "stones_theorem_bijection_nontrivial_axiom",
@@ -944,6 +912,38 @@
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
+    },
+    {
+      "name": "horizontalLift_ode_existence",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 677,
+      "level": 5,
+      "level_name": "Placeholder",
+      "reason": "Placeholder: ODE theorem unprovable without SmoothManifoldWithCorners on P + Mathlib ODE.PicardLindelof (session 252 analysis)"
+    },
+    {
+      "name": "horizontalLift_ode_uniqueness",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 737,
+      "level": 5,
+      "level_name": "Placeholder",
+      "reason": "Placeholder: ODE theorem unprovable without SmoothManifoldWithCorners on P + Mathlib ODE.PicardLindelof (session 252 analysis)"
+    },
+    {
+      "name": "pathVelocity_const_coords",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 577,
+      "level": 5,
+      "level_name": "Placeholder",
+      "reason": "Placeholder: tangent/velocity axiom awaiting SmoothManifoldWithCorners + MFDeriv wiring"
+    },
+    {
+      "name": "pathVelocity_coords",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 548,
+      "level": 5,
+      "level_name": "Placeholder",
+      "reason": "Placeholder: tangent/velocity axiom awaiting SmoothManifoldWithCorners + MFDeriv wiring"
     }
   ],
   "trust_scores": [
@@ -2728,8 +2728,8 @@
     "by_level": {
       "2": 9,
       "3": 24,
-      "4": 18,
-      "5": 67
+      "4": 14,
+      "5": 71
     },
     "avg_trust_level": 2.64,
     "nodes_total": 193,

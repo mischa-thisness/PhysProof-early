@@ -631,11 +631,47 @@ structure HorizontalPath
     3. ω(dσ/dt) = 0  (σ is horizontal)
 
     This axiomatizes the Picard-Lindelof existence theorem applied to the horizontal
-    lift ODE on the total space P. In the placeholder framework, `pathVelocity_coords`
-    is axiomatized (P lacks smooth manifold structure), so ODE existence cannot be
-    derived and must be taken as an axiom. Once smooth manifold infrastructure and
-    `Mathlib.Analysis.ODE.PicardLindelof` are available, this axiom should be replaced
-    by a genuine proof.
+    lift ODE on the total space P.
+
+    ## Why this is an axiom and not a theorem (session 252 analysis)
+
+    Session 252 attempted to discharge this as a theorem and found it *provably
+    unprovable* in the current placeholder framework:
+
+    - The velocity used in the conclusion is `pathVelocity σ t`, which unfolds
+      to `⟨σ t, pathVelocity_coords σ t⟩`. The function `pathVelocity_coords`
+      is itself an `axiom` with NO specification beyond its type
+      `(σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) : ℕ → ℝ`.
+    - The only axiom constraining its values is `pathVelocity_const_coords`,
+      which forces `fun _ => 0` ONLY for constant paths. For *any* non-constant
+      γ (hence non-constant σ covering γ), we have no way to bound
+      `pathVelocity_coords σ t`. In particular, we cannot prove
+      `ω.form.apply (σ t) (pathVelocity σ t) = 0` for any non-constant σ.
+    - Mathlib's `IsPicardLindelof.exists_forall_mem_Icc_hasDerivWithinAt`
+      (`Mathlib/Analysis/ODE/PicardLindelof.lean`) requires `[NormedAddCommGroup E]
+      [NormedSpace ℝ E]` on the state space and `HasDerivAt` semantics — our
+      `P` has only `[TopologicalSpace P]`.
+    - Architectural upgrade required: re-type `TangentData P` as
+      `TangentSpace I p` for a smooth atlas `I` on `P`, replace
+      `pathVelocity_coords` with `mfderivWithin I (modelWithCornersSelf ℝ ℝ)
+      σ t`, then apply Mathlib's Picard-Lindelöf. This is a multi-session
+      refactor that touches all of `Connection.lean` (roughly 900 lines) plus
+      `Curvature.lean` and the Yang-Mills pipeline that depend on it.
+
+    Classified as **Level 5 (Placeholder)** in `.axiom-stratification.json`
+    starting session 252 — this is a genuine epistemic gap awaiting smooth-
+    manifold infrastructure, not a physics-extended construction axiom.
+
+    ## Missing Mathlib infrastructure
+
+    To upgrade this to a theorem we need:
+    * `SmoothManifoldWithCorners I P` (Mathlib, ready)
+    * `MFDeriv` for paths in `P` (Mathlib, ready)
+    * `IsPicardLindelof f t₀ x₀ a r L K` instance for the horizontal-lift
+      vector field on `TangentSpace I p` (gap — needs manifold-valued
+      Picard-Lindelöf; Mathlib has only Banach-space version)
+    * Local-to-global extension: composing local flows to cover `[0,1]`
+      (standard but unformalized for manifolds in Mathlib)
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 -/
 axiom horizontalLift_ode_existence
@@ -661,10 +697,41 @@ axiom horizontalLift_ode_existence
     and the horizontal lift is a linear projection). Picard-Lindelof gives local
     uniqueness; compactness of [0,1] gives global uniqueness.
 
-    In the placeholder framework, `pathVelocity_coords` is axiomatized and opaque,
-    so ODE uniqueness cannot be derived from more primitive facts. Once smooth
-    manifold infrastructure is available, this axiom should be replaced by a proof
-    using `Mathlib.Analysis.ODE.PicardLindelof`.
+    ## Why this is an axiom and not a theorem (session 252 analysis)
+
+    Session 252 attempted to discharge this as a theorem and found it *provably
+    unprovable* in the current placeholder framework:
+
+    - Even if both hypotheses `h_horiz₁`, `h_horiz₂` hold vacuously (because
+      `pathVelocity_coords` is an opaque axiom with no value constraints),
+      there is no machinery in the placeholder framework to conclude
+      `σ₁ t = σ₂ t` pointwise. Two distinct functions `[0,1] → P` can
+      both satisfy `π ∘ σᵢ = γ`, start at the same point, and each carry
+      an opaque axiomatic velocity; nothing in the placeholder tangent
+      apparatus connects σ's trajectory to its velocity in the way
+      Gronwall's lemma requires.
+    - Mathlib's `ODE_solution_unique` and `ODE_solution_unique_of_eventually`
+      (`Mathlib/Analysis/ODE/Gronwall.lean`) operate on curves in a Banach
+      space and require `HasDerivAt f (v t (f t)) t` — a derivative relation
+      between the curve and a vector field. We have no such relation here:
+      `pathVelocity σ t` is an axiomatic function of σ, not the derivative
+      of σ.
+    - Architectural upgrade required: see `horizontalLift_ode_existence`
+      docstring. This uniqueness axiom is downstream of the same smooth-
+      manifold refactor.
+
+    Classified as **Level 5 (Placeholder)** in `.axiom-stratification.json`
+    starting session 252. See `horizontalLift_ode_existence` for the
+    missing-Mathlib-infrastructure inventory.
+
+    ## Missing Mathlib infrastructure
+
+    To upgrade this to a theorem we need (in addition to the existence
+    prerequisites):
+    * `ODE_solution_unique_of_eventually` or an equivalent manifold-valued
+      uniqueness statement (gap — Mathlib has Banach-space version)
+    * A bridge showing the horizontal-lift right-hand side is Lipschitz
+      in the TangentSpace metric (requires a metric/bundle metric on TP)
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2 -/
 axiom horizontalLift_ode_uniqueness

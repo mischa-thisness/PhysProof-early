@@ -209,21 +209,24 @@ axiom IsDefEq.isType (env : VEnv) (n : Nat) (ctx : VCtx)
   -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.isType
   -- REFERENCE: arXiv:2403.14064, Theorem 2.5
 
-/-- **Type uniqueness (Conjecture 2.7 — partially proved).**
+/-- **Type uniqueness (originally Conjecture 2.7 — now proved upstream).**
 
 If `Γ ⊢ e : α` and `Γ ⊢ e : β`, then `α ≡ β`. In other words: the type
 of a well-typed expression is unique up to definitional equality.
 
-This is listed as a conjecture in the paper because the proof hits a
-technical issue with stratification of the typing judgment (mutual induction
-between typing and def.eq. doesn't commute with substitution at the right
-stratum). Nevertheless, the result is believed true and is used in the
-correctness proof of the typechecker.
+Listed as a conjecture in the original Carneiro paper (arXiv:2403.14064,
+Conjecture 2.7) because the proof hits a stratification issue with mutual
+induction between typing and definitional equality. **Session 252 update:**
+Lean4Lean master (commit 9e068dc, 2026-04-13) now has a proof. Discharge
+is blocked only by (a) Lean4Lean not yet having a v4.30.0-rc1-compatible
+branch and (b) the need for a PhysProof→Lean4Lean adapter layer
+(VCtx = List VLocalDecl vs. List VExpr).
 
 This theorem validates PhysProof's signature drift detector: if a type
 signature changes, it genuinely represents a DIFFERENT mathematical statement.
 
-Reference: arXiv:2403.14064, Conjecture 2.7 (IsDefEq.uniq) -/
+Reference: arXiv:2403.14064, Conjecture 2.7 (IsDefEq.uniq); Lean4Lean's
+`Lean4Lean.Theory.Typing.Uniq.IsDefEq.uniq`. -/
 axiom IsDefEq.uniq (env : VEnv) (n : Nat) (ctx : VCtx)
     (e α β : VExpr) :
     HasType env n ctx e α →
@@ -232,8 +235,9 @@ axiom IsDefEq.uniq (env : VEnv) (n : Nat) (ctx : VCtx)
     -- Note: the universe level in the conclusion is a placeholder.
     -- The actual statement says α ≡ β at their common sort, which requires
     -- IsDefEq.isType to extract.
-  -- SORRY STATUS: Conjectured in Lean4Lean (Conjecture 2.7)
-  -- DIFFICULTY: Open problem — involves stratification of mutual induction
+  -- SORRY STATUS: proved in Lean4Lean master; PhysProof discharge blocked on
+  --   (i) no v4.30 Lean4Lean branch yet, (ii) VCtx adapter layer needed.
+  -- DIFFICULTY: feasible once Lean4Lean ships v4.30 branch (see session 252)
   -- REFERENCE: arXiv:2403.14064, Conjecture 2.7, Section 2.4
 
 /-- **Soundness of the verified typechecker.**

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-21T17:43:48.454383+00:00",
-  "total_axioms": 162,
+  "generated": "2026-04-21T19:08:14.559241+00:00",
+  "total_axioms": 161,
   "total_findings": 66,
   "findings": [
     {
@@ -30,9 +30,9 @@
     {
       "theorem": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3163,
+      "line": 3145,
       "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3148",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3130",
       "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x  private theorem integralDomain_dense (E : ProjectionValuedMeasure H)     (f : \u211d \u2192 "
     },
     {
@@ -310,9 +310,9 @@
     {
       "theorem": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 711,
+      "line": 778,
       "axiom": "horizontalLift_ode_uniqueness",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:670",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:737",
       "proof_preview": "by         exact horizontalLift_ode_uniqueness \u03c9 \u03b3 hp\u2081.lift hp\u2082.lift     h_start hp\u2081.covers hp\u2082.covers hp\u2081.is_horizontal hp\u2082.is_horizontal"
     },
     {
