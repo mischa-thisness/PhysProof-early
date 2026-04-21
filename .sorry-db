@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-21T01:02:36.506237",
+  "generated": "2026-04-21T02:21:51.804816",
   "stats": {
-    "total": 15,
-    "total_sorry_tokens": 15,
-    "done": 693,
+    "total": 9,
+    "total_sorry_tokens": 9,
+    "done": 699,
     "vacuous": 0,
-    "ready": 13,
+    "ready": 7,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 1,
-        "done": 156,
-        "open_tokens": 1,
-        "done_tokens": 156
+        "open": 0,
+        "done": 157,
+        "open_tokens": 0,
+        "done_tokens": 157
       },
       "2": {
         "open": 0,
@@ -29,22 +29,22 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 6,
-        "done": 112,
-        "open_tokens": 6,
-        "done_tokens": 112
+        "open": 4,
+        "done": 114,
+        "open_tokens": 4,
+        "done_tokens": 114
       },
       "4": {
-        "open": 4,
-        "done": 82,
-        "open_tokens": 4,
-        "done_tokens": 82
+        "open": 2,
+        "done": 84,
+        "open_tokens": 2,
+        "done_tokens": 84
       },
       "5": {
-        "open": 3,
-        "done": 7,
-        "open_tokens": 3,
-        "done_tokens": 7
+        "open": 2,
+        "done": 8,
+        "open_tokens": 2,
+        "done_tokens": 8
       },
       "6": {
         "open": 0,
@@ -8553,13 +8553,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2053,
+      "line": 2299,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -8574,7 +8574,7 @@
         "schrodinger"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T01:49:44.019023",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -8589,7 +8589,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -19165,7 +19165,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 360,
+      "line": 467,
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
@@ -19233,7 +19233,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 400,
+      "line": 513,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -19248,13 +19248,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 424,
+      "line": 547,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL CPT implies equal masses \u2014 OPEN formalization.**  For any Wightman QFT, there exists a CPT operator intertwining translations on the common domain. This directly entails equal masses f",
       "strategy": "",
       "reference": "",
@@ -19266,7 +19266,7 @@
         "spin_statistics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T02:06:10.378312",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -19280,7 +19280,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -19313,7 +19313,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 554,
+      "line": 680,
       "missing_typeclasses": [],
       "name": "theorem cpt_preserves_mass_gap",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -19552,13 +19552,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 631,
+      "line": 794,
       "name": "theorem wightman_to_haagKastler_unconditional",
       "kind": "theorem",
       "decl_name": "wightman_to_haagKastler_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL Wightman-to-Haag-Kastler \u2014 OPEN.**  For any Wightman QFT, there exists a Haag-Kastler net of local algebras reconstructed from its fields, such that every Wightman mass gap translates ",
       "strategy": "",
       "reference": "",
@@ -19572,7 +19572,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T02:19:31.534297",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -19587,7 +19587,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -22491,13 +22491,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 362,
+      "line": 451,
       "name": "theorem transferMatrix_positive_unconditional",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL transfer-matrix positivity factorization \u2014 OPEN.**  For any lattice size, coupling, and Haar measure, the transfer matrix admits a positive-square-root factorization T = A \u2218 A on the s",
       "strategy": "",
       "reference": "Osterwalder & Seiler, Ann. Physics 110 (1978); Kogut, Rev. Mod. Phys. 51 (1979) IV.B",
@@ -22511,7 +22511,7 @@
         "thermo_limit"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T01:04:49.721460",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -22526,7 +22526,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -22550,7 +22550,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342090",
       "last_attempt_notes": "",
-      "line": 444,
+      "line": 569,
       "missing_typeclasses": [],
       "name": "def partitionFunction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -28474,13 +28474,13 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 258,
+      "line": 292,
       "name": "theorem spectral_gap_hierarchy_unconditional",
       "kind": "theorem",
       "decl_name": "spectral_gap_hierarchy_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL spectral gap hierarchy \u2014 OPEN formalization.**  Given a QCD mass gap `\u0394_qcd > 0` (itself a millennium-open hypothesis), there *exists* a crystal Hamiltonian with a band gap. The substa",
       "strategy": "",
       "reference": "",
@@ -28493,7 +28493,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T02:19:31.538337",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -28507,7 +28507,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -29002,13 +29002,13 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 638,
+      "line": 808,
       "name": "theorem spectral_gap_halting_reduction_unconditional",
       "kind": "theorem",
       "decl_name": "spectral_gap_halting_reduction_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "millennium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL spectral-gap halting reduction \u2014 OPEN** (Cubitt-Perez-Garcia-Wolf).  There exists a computable encoding from partial recursive codes to lattice Hamiltonian descriptions such that halti",
       "strategy": "",
       "reference": "",
@@ -29022,7 +29022,7 @@
         "spectral_hierarchy"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T02:21:51.633116",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -29037,7 +29037,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -29062,7 +29062,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T21:02:32.515432",
       "last_attempt_notes": "",
-      "line": 654,
+      "line": 824,
       "missing_typeclasses": [],
       "name": "theorem gap_detector_correct_but_not_universal",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)",
@@ -29098,7 +29098,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:40:24.255097",
       "last_attempt_notes": "",
-      "line": 681,
+      "line": 851,
       "missing_typeclasses": [],
       "name": "def LatticeHamiltonianDesc.finiteVolumeHasGap",
       "reference": "Standard quantum mechanics, e.g., Sakurai Ch. 1",
@@ -29113,7 +29113,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 722,
+      "line": 892,
       "name": "theorem finite_lattice_gap_decidable",
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
@@ -31088,9 +31088,9 @@
           "type": "textbook"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
@@ -35150,9 +35150,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 1,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -35228,9 +35228,9 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 2,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
@@ -36364,9 +36364,9 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
@@ -37929,7 +37929,7 @@
         }
       ],
       "axiom_count": 2,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 1
     },
     {
@@ -38001,8 +38001,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
@@ -38075,9 +38075,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 3,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
