@@ -647,6 +647,498 @@ var PHASE_NARRATIVES = {
   }
 };
 
+// =====================================================// Semantic axes (session 253 redesign)
+// Sub-phases, tracks, layers, pillars, clusters — derived from file path at runtime.
+// See docs/ARCHITECTURE.md for the authoritative taxonomy.
+
+var SUB_PHASE_NAMES = {
+  "1A": "Unbounded Operators",
+  "1B": "Spectral Theorem",
+  "1C": "Stone's Theorem",
+  "1D": "Hille-Yosida",
+  "1E": "Perron-Frobenius",
+  "2A": "Fiber Bundles",
+  "2B": "Gauge Geometry",
+  "2C": "Hodge & Classical YM",
+  "6A": "Algorithmic Substrate",
+  "6B": "Constructor Theory",
+  "6C": "Probability from Bits",
+  "6D": "Quantum Darwinism",
+  "6E": "Self-Checking Kernel",
+  "6F": "Causal Sets",
+  "6G": "Regge & CDT",
+  "6H": "Tensor Networks",
+  "6J": "Jacobson & WdW",
+  "6K": "Dimensional Emergence"
+};
+
+var SUB_PHASE_CONSTELLATIONS = {
+  "1A": "The Unbounded Reach",
+  "1B": "The Spectral Cathedral",
+  "1C": "Stone's Bridge",
+  "1D": "The Semigroup Descent",
+  "1E": "Perron's Crown",
+  "2A": "Fibers & Frames",
+  "2B": "Connections in Motion",
+  "2C": "The Classical Field",
+  "6A": "Algorithmic Substrate",
+  "6B": "Possible & Impossible",
+  "6C": "Probability from Bits",
+  "6D": "The Decoherence Sieve",
+  "6E": "The Self-Checking Kernel",
+  "6F": "Causal Sets",
+  "6G": "The Regge Mesh",
+  "6H": "Entangled Geometry",
+  "6J": "Thermodynamic Spacetime",
+  "6K": "Dimensional Emergence"
+};
+
+var PHASE_CONSTELLATIONS = {
+  0: "Primordial Computation",
+  1: "The Spectral Cathedral",
+  2: "Fibers & Frames",
+  3: "Wightman's Seven Pillars",
+  4: "The Lattice Descent",
+  5: "The Millennium Summit",
+  6: "Spacetime from Information",
+  7: "Physics You Can Run",
+  8: "One Force",
+  9: "It from Bit"
+};
+
+var TRACK_NAMES = {
+  A: "Analysis",
+  B: "Geometry",
+  C: "Prerequisites",
+  D: "Computation",
+  E: "Information",
+  F: "Computable",
+  G: "Pregeometry",
+  H: "Grand Unified"
+};
+
+var TRACK_COLORS = {
+  A: "var(--phase-1)",
+  B: "var(--phase-2)",
+  C: "var(--phase-3)",
+  D: "var(--phase-0)",
+  E: "var(--phase-6)",
+  F: "var(--phase-7)",
+  G: "var(--phase-5)",
+  H: "var(--phase-8)"
+};
+
+var LAYER_NAMES = {
+  1: "Layer 1 — Computation",
+  2: "Layer 2 — Information Bridge",
+  3: "Layer 3 — Physics"
+};
+
+var LAYER_SUBTITLES = {
+  1: "bottom-up: BF, Turing, Kolmogorov",
+  2: "Landauer, Bekenstein, Darwinism, Born rule",
+  3: "top-down: spectral theory, Wightman, Fock, YM, GUT"
+};
+
+var PILLAR_NAMES = {
+  yang_mills: "Yang-Mills Mass Gap",
+  gut: "Grand Unified Proof",
+  bootstrap: "Bootstrap / It From Bit",
+  riemann: "Riemann Spectral Bridge"
+};
+
+var PILLAR_COLORS = {
+  yang_mills: "var(--phase-5)",
+  gut: "var(--phase-8)",
+  bootstrap: "var(--phase-9)",
+  riemann: "var(--coral)"
+};
+
+// Path prefix → derived axes.
+// Order matters: most specific first.
+var SEMANTIC_PATH_RULES = [
+  // Track D — Computation
+  { match: /^(PhysProof\/)?Foundations\/ItFromBit\//, sub_phase: "6E", track: "D", layer: 1, pillar: "bootstrap", cluster: "it-from-bit" },
+  { match: /^(PhysProof\/)?Foundations\/CellularAutomata/, sub_phase: "6A", track: "D", layer: 1, pillar: "bootstrap", cluster: "cellular-automata" },
+  { match: /^(PhysProof\/)?Foundations\/ReversibleComputation/, sub_phase: "6A", track: "D", layer: 1, pillar: "bootstrap", cluster: "reversible-computation" },
+  { match: /^(PhysProof\/)?Foundations\/Metatheory\//, sub_phase: "6E", track: "D", layer: 1, pillar: "bootstrap", cluster: "metatheory" },
+  // Track E — Information
+  { match: /^(PhysProof\/)?Foundations\/AlgorithmicInfo\//, sub_phase: "6A", track: "E", layer: 2, pillar: "bootstrap", cluster: "algorithmic-information" },
+  { match: /^(PhysProof\/)?Foundations\/ConstructorTheory\//, sub_phase: "6B", track: "E", layer: 2, pillar: "bootstrap", cluster: "constructor-theory" },
+  { match: /^(PhysProof\/)?Foundations\/Probability\//, sub_phase: "6C", track: "E", layer: 2, pillar: "bootstrap", cluster: "born-rule" },
+  { match: /^(PhysProof\/)?Foundations\/QuantumDarwinism\//, sub_phase: "6D", track: "E", layer: 2, pillar: "bootstrap", cluster: "quantum-darwinism" },
+  // Track F — Computable
+  { match: /^(PhysProof\/)?Foundations\/ComputableAnalysis\//, sub_phase: null, track: "F", layer: 2, pillar: "bootstrap", cluster: "computable-analysis" },
+  { match: /^(PhysProof\/)?Computable\//, sub_phase: null, track: "F", layer: 2, pillar: "bootstrap", cluster: "computable-physics" },
+  // Track G — Pregeometry
+  { match: /^(PhysProof\/)?Foundations\/Pregeometry\/(CausalSet|FaithfulEmbedding|Sprinkling|ClassicalSequentialGrowth|BenincasaDowkerAction)/, sub_phase: "6F", track: "G", layer: 2, pillar: "bootstrap", cluster: "causal-sets" },
+  { match: /^(PhysProof\/)?Foundations\/Pregeometry\/(ReggeCalculus|CausalDynamicalTriangulations)/, sub_phase: "6G", track: "G", layer: 2, pillar: "bootstrap", cluster: "regge-cdt" },
+  { match: /^(PhysProof\/)?Foundations\/Pregeometry\/(SpinNetwork|SpinfoamModel|TensorNetwork)/, sub_phase: "6H", track: "G", layer: 2, pillar: "bootstrap", cluster: "spin-networks" },
+  { match: /^(PhysProof\/)?Foundations\/Pregeometry\/DimensionalEmergence/, sub_phase: "6K", track: "G", layer: 2, pillar: "bootstrap", cluster: "dimensional-emergence" },
+  { match: /^(PhysProof\/)?Foundations\/Pregeometry\//, sub_phase: "6F", track: "G", layer: 2, pillar: "bootstrap", cluster: "pregeometry" },
+  // Track A — Analysis
+  { match: /^(PhysProof\/)?Analysis\/UnboundedOperator\/(Basic|Adjoint|Spectrum)/, sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "unbounded-operators" },
+  { match: /^(PhysProof\/)?Analysis\/UnboundedOperator\/(SpectralMeasure|SpectralTheorem|PVMIntegration)/, sub_phase: "1B", track: "A", layer: 3, pillar: "yang_mills", cluster: "spectral-theorem" },
+  { match: /^(PhysProof\/)?Analysis\/UnboundedOperator\/StonesTheorem/, sub_phase: "1C", track: "A", layer: 3, pillar: "yang_mills", cluster: "stones-theorem" },
+  { match: /^(PhysProof\/)?Analysis\/UnboundedOperator\/(Semigroup|HilleYosida)/, sub_phase: "1D", track: "A", layer: 3, pillar: "yang_mills", cluster: "semigroup" },
+  { match: /^(PhysProof\/)?Analysis\/PerronFrobenius/, sub_phase: "1E", track: "A", layer: 3, pillar: "yang_mills", cluster: "perron-frobenius" },
+  { match: /^(PhysProof\/)?Analysis\/HilbertSchmidt/, sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "hilbert-schmidt" },
+  { match: /^(PhysProof\/)?Analysis\/SpectralTheory\//, sub_phase: "1B", track: "A", layer: 3, pillar: "yang_mills", cluster: "spectral-bridge" },
+  { match: /^(PhysProof\/)?Analysis\/SpectralGap\//, sub_phase: "1B", track: "A", layer: 3, pillar: "yang_mills", cluster: "spectral-gap" },
+  { match: /^(PhysProof\/)?Analysis\/Distribution\//, sub_phase: null, track: "C", layer: 3, pillar: "yang_mills", cluster: "distributions" },
+  { match: /^(PhysProof\/)?Analysis\/FunctionalIntegral\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "functional-integral" },
+  { match: /^(PhysProof\/)?Analysis\//, sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "analysis" },
+  // Track B — Geometry
+  { match: /^(PhysProof\/)?Geometry\/FiberBundle\//, sub_phase: "2A", track: "B", layer: 3, pillar: "yang_mills", cluster: "fiber-bundles" },
+  { match: /^(PhysProof\/)?Geometry\/Riemannian\//, sub_phase: "2C", track: "B", layer: 3, pillar: "yang_mills", cluster: "riemannian" },
+  { match: /^(PhysProof\/)?Geometry\//, sub_phase: "2A", track: "B", layer: 3, pillar: "yang_mills", cluster: "geometry" },
+  // Track C — Prerequisites (Poincaré, OVD)
+  { match: /^(PhysProof\/)?Physics\/QFT\/Axioms\/PoincareGroup/, sub_phase: null, track: "C", layer: 3, pillar: "yang_mills", cluster: "poincare" },
+  // Track A/B — Algebra (Lie groups feed GUT too)
+  { match: /^(PhysProof\/)?Algebra\/LieGroup\//, sub_phase: "2B", track: "B", layer: 3, pillar: "gut", cluster: "lie-groups" },
+  { match: /^(PhysProof\/)?Algebra\//, sub_phase: null, track: "B", layer: 3, pillar: "gut", cluster: "algebra" },
+  // Track H — GUT
+  { match: /^(PhysProof\/)?Physics\/GUT\//, sub_phase: null, track: "H", layer: 3, pillar: "gut", cluster: "grand-unified" },
+  // Track A — Physics (QFT)
+  { match: /^(PhysProof\/)?Physics\/QFT\/Axioms\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "wightman-axioms" },
+  { match: /^(PhysProof\/)?Physics\/QFT\/FreeField\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "free-field" },
+  { match: /^(PhysProof\/)?Physics\/QFT\/Constructive\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "lattice-gauge" },
+  { match: /^(PhysProof\/)?Physics\/QFT\/TwoDimensional\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "2d-ym" },
+  { match: /^(PhysProof\/)?Physics\/QFT\/Renormalization\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "renormalization" },
+  { match: /^(PhysProof\/)?Physics\/QFT\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "qft" },
+  { match: /^(PhysProof\/)?Physics\/Classical\/YangMillsClassical/, sub_phase: "2C", track: "B", layer: 3, pillar: "yang_mills", cluster: "classical-ym" },
+  { match: /^(PhysProof\/)?Physics\/Classical\//, sub_phase: null, track: "B", layer: 3, pillar: "yang_mills", cluster: "classical-physics" },
+  { match: /^(PhysProof\/)?Physics\/Quantum\/BekensteinBound/, sub_phase: "6A", track: "E", layer: 2, pillar: "bootstrap", cluster: "bekenstein" },
+  { match: /^(PhysProof\/)?Physics\/Quantum\/BellTheorem/, sub_phase: "6C", track: "E", layer: 2, pillar: "bootstrap", cluster: "bell" },
+  { match: /^(PhysProof\/)?Physics\/Quantum\/(JacobsonDerivation|WheelerDeWitt)/, sub_phase: "6J", track: "G", layer: 2, pillar: "bootstrap", cluster: "jacobson-wdw" },
+  { match: /^(PhysProof\/)?Physics\/Quantum\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "quantum-mechanics" },
+  { match: /^(PhysProof\/)?Physics\/CondensedMatter\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "condensed-matter" },
+  // Targets — varies by target
+  { match: /^(PhysProof\/)?Targets\/YangMillsMassGap/, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "ym-target" },
+  { match: /^(PhysProof\/)?Targets\/MassGapFromLattice/, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "ym-target" },
+  { match: /^(PhysProof\/)?Targets\/MassGapFromOS/, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "ym-target" },
+  { match: /^(PhysProof\/)?Targets\/(ConstructiveProofChain|SpectralGap)/, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "ym-strategy" },
+  { match: /^(PhysProof\/)?Targets\/(ItFromBitBridge|ItFromBitUAT|DigitalPhysicsBootstrap|NeuralVerification)/, sub_phase: null, track: "D", layer: 2, pillar: "bootstrap", cluster: "bootstrap-target" },
+  { match: /^(PhysProof\/)?Targets\/(HolographicEntropy|PregeometryTarget)/, sub_phase: "6H", track: "G", layer: 2, pillar: "bootstrap", cluster: "pregeometry-target" },
+  { match: /^(PhysProof\/)?Targets\/GrandUnification/, sub_phase: null, track: "H", layer: 3, pillar: "gut", cluster: "gut-target" },
+  { match: /^(PhysProof\/)?Targets\/RiemannHypothesis/, sub_phase: null, track: "A", layer: 3, pillar: "riemann", cluster: "riemann" },
+  { match: /^(PhysProof\/)?Targets\//, sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "targets" },
+  // Foundations — plain files
+  { match: /^(PhysProof\/)?Foundations\/Units/, sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "foundations-core" },
+  { match: /^(PhysProof\/)?Foundations\/PhysicalConstants/, sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "foundations-core" },
+  { match: /^(PhysProof\/)?Foundations\/Convention/, sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "foundations-core" },
+  { match: /^(PhysProof\/)?Foundations\//, sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "foundations" },
+  // Axioms, Bridge, Validation, Interactive
+  { match: /^(PhysProof\/)?Axioms\//, sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "axiom-debt" },
+  { match: /^(PhysProof\/)?Bridge\//, sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "bridge" },
+  { match: /^(PhysProof\/)?Validation\//, sub_phase: null, track: null, layer: 3, pillar: null, cluster: "validation" },
+  { match: /^(PhysProof\/)?Interactive\//, sub_phase: null, track: null, layer: null, pillar: null, cluster: "interactive" },
+  { match: /^(PhysProof\/)?Mathlib\//, sub_phase: null, track: "C", layer: 2, pillar: null, cluster: "mathlib-shim" }
+];
+
+// Fallback overrides for curated FALLBACK_NODES whose file is short-form.
+var SEMANTIC_ID_OVERRIDES = {
+  "riemann_hypothesis": { pillar: "riemann" },
+  "ym_mass_gap": { pillar: "yang_mills" },
+  "digital_physics": { pillar: "bootstrap", layer: 2 },
+  "neural_verification": { pillar: "bootstrap" },
+  "mathlib_debt": { track: "C", layer: 2 }
+};
+
+function deriveSemanticAxes(node) {
+  var filepath = node.file || '';
+  // The dashboard strips the leading "PhysProof/" from file paths (see buildNodes()).
+  // Re-add for matching if missing.
+  var mk = filepath;
+  if (mk && mk.indexOf('PhysProof/') !== 0) mk = 'PhysProof/' + mk;
+  var out = { sub_phase: null, track: null, layer: null, pillar: null, cluster: null };
+  for (var i = 0; i < SEMANTIC_PATH_RULES.length; i++) {
+    var r = SEMANTIC_PATH_RULES[i];
+    if (r.match.test(mk) || r.match.test(filepath)) {
+      out.sub_phase = r.sub_phase;
+      out.track = r.track;
+      out.layer = r.layer;
+      out.pillar = r.pillar;
+      out.cluster = r.cluster;
+      break;
+    }
+  }
+  // Per-ID overrides
+  var ov = SEMANTIC_ID_OVERRIDES[node.id];
+  if (ov) {
+    Object.keys(ov).forEach(function(k) { out[k] = ov[k]; });
+  }
+  // Derive sub_phase from phase when not explicit:
+  // Phase 0 → no sub-phase (flat). Phase 1 → 1A unless mapped. Phase 2 → 2A.
+  // Phase 6 nodes MUST have a sub-phase (we set one). Others fall through.
+  return out;
+}
+
+// =====================================================// Named pathways (curated narrative sequences)
+
+var NAMED_PATHWAYS = [
+  {
+    id: "critical-path",
+    label: "The Critical Path",
+    description: "Every node is a Millennium Prize blocker.",
+    color: "var(--coral)",
+    steps: ["bf_syntax", "bf_interpreter", "bf_gap_detector", "bf_it_from_bit", "spectral_measure", "spectral_thm", "stones_thm", "wightman", "fock", "ym_mass_gap"]
+  },
+  {
+    id: "bootstrap-loop",
+    label: "The Bootstrap Loop",
+    description: "Wheeler's self-referential closure — physics verifies its own verifier.",
+    color: "var(--phase-9)",
+    steps: ["bf_interpreter", "bf_it_from_bit", "hardware_in_loop", "spectral_measure", "ym_mass_gap", "digital_physics"]
+  },
+  {
+    id: "information-bridge",
+    label: "The Information Bridge",
+    description: "Layer 2 — information is physical, physics is information.",
+    color: "var(--phase-6)",
+    steps: ["bekenstein", "kolmogorov", "algorithmic_probability", "envariance", "born_rule", "quantum_darwinism"]
+  },
+  {
+    id: "gut-ladder",
+    label: "The GUT Ladder",
+    description: "Every fermion in one spinor.",
+    color: "var(--phase-8)",
+    steps: ["sm_group", "georgi_glashow", "pati_salam", "spin10", "anomaly_cancellation", "symmetry_breaking", "coupling_unification", "gut_capstone"]
+  },
+  {
+    id: "it-from-bit",
+    label: "Wheeler's It From Bit",
+    description: "From cellular automata to pregeometry — the phase-spanning thesis.",
+    color: "var(--phase-0)",
+    steps: ["cellular_automata", "reversible_computation", "bf_turing_complete", "kolmogorov", "bekenstein", "quantum_darwinism", "born_rule", "bf_it_from_bit", "pregeometry_target"]
+  },
+  {
+    id: "constructive-qft",
+    label: "The Constructive QFT Pipeline",
+    description: "Lattice → continuum, the only known non-perturbative path.",
+    color: "var(--phase-4)",
+    steps: ["lattice", "wilson", "transfer", "cluster_expansion", "thermodynamic_limit", "wick_rotation", "renormalization_group", "continuum", "lattice_limit"]
+  },
+  {
+    id: "riemann-bridge",
+    label: "The Riemann Spectral Bridge",
+    description: "Hilbert-Pólya — RH zeros as eigenvalues of a self-adjoint operator.",
+    color: "var(--coral)",
+    steps: ["unbounded_basic", "adjoint", "spectral_thm", "stones_thm", "riemann_hypothesis"]
+  }
+];
+
+// =====================================================// Lens / color / overlay state (persisted to URL)
+// Lens = layout rule. Color = hue scheme. Overlay = additive edges/glow.
+var GRAPH_LENS = 'phase'; // phase | track | layer | pillar | frontier
+var GRAPH_COLOR_MODE = 'status'; // status | kind | trust | heat | recency
+var GRAPH_OVERLAYS = { sorryDeps: false, criticalPath: false, contagion: false, pathway: null };
+var GRAPH_FILTERS = {}; // { phase: Set, track: Set, ... } — non-matching nodes fade
+
+function _readGraphStateFromURL() {
+  if (typeof URLSearchParams !== 'function' || typeof location === 'undefined') return;
+  try {
+    var p = new URLSearchParams(location.search || location.hash.replace(/^#/, '?'));
+    var l = p.get('lens'); if (l && ['phase','track','layer','pillar','frontier'].indexOf(l) >= 0) GRAPH_LENS = l;
+    var c = p.get('color'); if (c && ['status','kind','trust','heat','recency'].indexOf(c) >= 0) GRAPH_COLOR_MODE = c;
+    var pw = p.get('pathway'); if (pw) GRAPH_OVERLAYS.pathway = pw;
+    if (p.get('deps') === '1') GRAPH_OVERLAYS.sorryDeps = true;
+    if (p.get('cpath') === '1') GRAPH_OVERLAYS.criticalPath = true;
+    if (p.get('contagion') === '1') GRAPH_OVERLAYS.contagion = true;
+  } catch(_e) {}
+}
+function _writeGraphStateToURL() {
+  if (typeof URL !== 'function' || typeof history === 'undefined' || typeof location === 'undefined') return;
+  try {
+    var url = new URL(location.href);
+    url.searchParams.set('lens', GRAPH_LENS);
+    url.searchParams.set('color', GRAPH_COLOR_MODE);
+    if (GRAPH_OVERLAYS.pathway) url.searchParams.set('pathway', GRAPH_OVERLAYS.pathway); else url.searchParams.delete('pathway');
+    if (GRAPH_OVERLAYS.sorryDeps) url.searchParams.set('deps', '1'); else url.searchParams.delete('deps');
+    if (GRAPH_OVERLAYS.criticalPath) url.searchParams.set('cpath', '1'); else url.searchParams.delete('cpath');
+    if (GRAPH_OVERLAYS.contagion) url.searchParams.set('contagion', '1'); else url.searchParams.delete('contagion');
+    history.replaceState(null, '', url.toString());
+  } catch(_e) {}
+}
+
+// =====================================================// Graph-derived scalars
+// Compute per-node: blocks_count, ym_distance, bootstrap_distance, isFrontier boost.
+// Called after NODES and ADJ are populated.
+function _computeGraphDerivedScalars(nodes, nodeMap, edges) {
+  if (!nodes || !nodes.length) return;
+  var blocksTo = {}; // forward: who does n block?
+  var blockedBy = {}; // reverse: who blocks n?
+  edges.forEach(function(e) {
+    if (e.simulation) return; // exclude synthetic simulation edges
+    if (!blocksTo[e.from]) blocksTo[e.from] = {};
+    blocksTo[e.from][e.to] = true;
+    if (!blockedBy[e.to]) blockedBy[e.to] = {};
+    blockedBy[e.to][e.from] = true;
+  });
+  // blocks_count = forward out-degree
+  nodes.forEach(function(n) {
+    n.blocks_count = Object.keys(blocksTo[n.id] || {}).length;
+    n.blocked_count = Object.keys(blockedBy[n.id] || {}).length;
+  });
+  // BFS distance from a target set over reverse edges (what does the target depend on?)
+  function bfsFrom(startIds) {
+    var dist = {};
+    var q = [];
+    startIds.forEach(function(id) { if (nodeMap[id]) { dist[id] = 0; q.push(id); } });
+    while (q.length) {
+      var cur = q.shift();
+      var bb = blockedBy[cur] || {};
+      Object.keys(bb).forEach(function(pre) {
+        if (dist[pre] === undefined) {
+          dist[pre] = dist[cur] + 1;
+          q.push(pre);
+        }
+      });
+    }
+    return dist;
+  }
+  var ymTargets = ['ym_mass_gap', 'yang_mills_existence_and_mass_gap_unconditional', 'mass_gap_lattice', 'mass_gap_os'];
+  var bootstrapTargets = ['digital_physics', 'bf_it_from_bit', 'neural_verification'];
+  var ymDist = bfsFrom(ymTargets);
+  var bootDist = bfsFrom(bootstrapTargets);
+  nodes.forEach(function(n) {
+    n.ym_distance = (ymDist[n.id] !== undefined) ? ymDist[n.id] : null;
+    n.bootstrap_distance = (bootDist[n.id] !== undefined) ? bootDist[n.id] : null;
+  });
+  // Trust max: placeholder — set to 1 for nodes with axioms, 0 otherwise.
+  // A full implementation would walk axiom-stratification.json's transitive closure.
+  nodes.forEach(function(n) {
+    if (n.axiom_count && n.axiom_count > 0) n.trust_max = 2; // physics-level axioms
+    else if (n.sorry && n.sorry > 0) n.trust_max = 3; // open sorry = trust unknown
+    else n.trust_max = 0;
+  });
+  // Last proved session: mined from attempt history if present on sorrys list.
+  // (Already reflected in node.session_last for proved nodes via mergeApiData.)
+}
+
+// =====================================================// Lens band-key, label, color helpers.
+// Band key is a numeric sort key used by the layout engine to stack nodes into rows.
+// Different lenses map nodes to different band keys; visuals come from LABEL/COLOR lookups.
+var _TRACK_KEY_OFFSET = 100;
+var _PILLAR_KEY_OFFSET = 200;
+var _LAYER_KEY_OFFSET = 300;
+var _TRACK_KEYS = {A: 101, B: 102, C: 103, D: 104, E: 105, F: 106, G: 107, H: 108};
+var _PILLAR_KEYS = {yang_mills: 201, gut: 202, bootstrap: 203, riemann: 204};
+var _LAYER_KEYS = {1: 301, 2: 302, 3: 303};
+
+function _bandKeyForLens(lens, node) {
+  if (lens === 'layer') {
+    var l = node.layer || 3;
+    return _LAYER_KEYS[l] || 304;
+  }
+  if (lens === 'track') {
+    if (!node.track) return 109; // "unassigned track" bucket
+    return _TRACK_KEYS[node.track] || 109;
+  }
+  if (lens === 'pillar') {
+    if (!node.pillar) return 205;
+    return _PILLAR_KEYS[node.pillar] || 205;
+  }
+  if (lens === 'frontier') {
+    if (node.status === 'open' || node.status === 'stuck' || node.isFrontier) return 0;
+    // 1-hop context: at least one neighbor is open/stuck
+    var adj = ADJ && ADJ[node.id] ? Object.keys(ADJ[node.id]) : [];
+    var ctx = false;
+    for (var i = 0; i < adj.length; i++) {
+      var nb = NODE_MAP[adj[i]];
+      if (nb && (nb.status === 'open' || nb.status === 'stuck')) { ctx = true; break; }
+    }
+    return ctx ? 1 : -1; // -1 = exclude from frontier lens
+  }
+  // phase default
+  return typeof node.phase === 'number' ? node.phase : 0;
+}
+
+function _bandLabel(key, lens) {
+  if (lens === 'layer') {
+    var l = key - _LAYER_KEY_OFFSET;
+    return LAYER_NAMES[l] || 'Layer ' + l;
+  }
+  if (lens === 'track') {
+    if (key === 109) return 'Unassigned';
+    var tk = Object.keys(_TRACK_KEYS).find(function(k) { return _TRACK_KEYS[k] === key; });
+    return tk ? ('Track ' + tk + ' — ' + TRACK_NAMES[tk]) : 'Track';
+  }
+  if (lens === 'pillar') {
+    if (key === 205) return 'Unassigned';
+    var pk = Object.keys(_PILLAR_KEYS).find(function(k) { return _PILLAR_KEYS[k] === key; });
+    return pk ? PILLAR_NAMES[pk] : 'Pillar';
+  }
+  if (lens === 'frontier') {
+    return key === 0 ? 'Frontier — Active Work' : 'Context — 1 Hop Away';
+  }
+  return PHASE_NAMES[key] || ('Group ' + key);
+}
+
+function _bandColor(key, lens) {
+  if (lens === 'layer') {
+    var l = key - _LAYER_KEY_OFFSET;
+    if (l === 1) return 'var(--phase-0)';
+    if (l === 2) return 'var(--phase-6)';
+    if (l === 3) return 'var(--phase-5)';
+    return 'var(--text2)';
+  }
+  if (lens === 'track') {
+    var tk = Object.keys(_TRACK_KEYS).find(function(k) { return _TRACK_KEYS[k] === key; });
+    return tk ? TRACK_COLORS[tk] : 'var(--text2)';
+  }
+  if (lens === 'pillar') {
+    var pk = Object.keys(_PILLAR_KEYS).find(function(k) { return _PILLAR_KEYS[k] === key; });
+    return pk ? PILLAR_COLORS[pk] : 'var(--text2)';
+  }
+  if (lens === 'frontier') {
+    return key === 0 ? 'var(--coral)' : 'var(--text3)';
+  }
+  return PHASE_COLORS[key] || 'var(--text2)';
+}
+
+function _bandSubtitle(key, lens) {
+  if (lens === 'layer') {
+    var l = key - _LAYER_KEY_OFFSET;
+    return LAYER_SUBTITLES[l] || '';
+  }
+  if (lens === 'track' || lens === 'pillar' || lens === 'frontier') {
+    return '';
+  }
+  return PHASE_SUBTITLES[key] || '';
+}
+
+function _bandDisplayPrefix(key, lens, compact) {
+  if (lens === 'phase') {
+    return PHASE_DISPLAY[key] ? PHASE_DISPLAY[key] : (compact ? 'P' + key : 'PHASE ' + key);
+  }
+  if (lens === 'layer') {
+    var l = key - _LAYER_KEY_OFFSET;
+    return 'L' + l;
+  }
+  if (lens === 'track') {
+    var tk = Object.keys(_TRACK_KEYS).find(function(k) { return _TRACK_KEYS[k] === key; });
+    return tk || 'T';
+  }
+  if (lens === 'pillar') {
+    var pk = Object.keys(_PILLAR_KEYS).find(function(k) { return _PILLAR_KEYS[k] === key; });
+    return pk ? ({yang_mills:'YM',gut:'GUT',bootstrap:'BOOT',riemann:'RH'}[pk] || 'P') : 'P';
+  }
+  if (lens === 'frontier') return key === 0 ? '●' : '○';
+  return '';
+}
+
+// Returns sub-phase info for nodes when lens=phase. Used for nested sub-sections.
+// Each entry: { subKey: '6A', subLabel: 'Algorithmic Substrate', constellation: 'Algorithmic Substrate' }
+function _subPhaseInfo(node) {
+  if (!node.sub_phase) return null;
+  return {
+    key: node.sub_phase,
+    label: SUB_PHASE_NAMES[node.sub_phase] || node.sub_phase,
+    constellation: SUB_PHASE_CONSTELLATIONS[node.sub_phase] || node.sub_phase
+  };
+}
+
 function relTime(iso) {
   if (!iso) return "never";
   var d = new Date(iso);
@@ -723,6 +1215,60 @@ function toggleJournal(sid) {
 }
 
 function showStatTip(which) {
+  if (which === 'axioms') {
+    // Axiom ledger (session 253 redesign)
+    loadIntelData().then(function() {
+      var ax = intelData && intelData.axiom_stratification;
+      var axList = (ax && ax.axioms) || [];
+      // Bucket by level
+      var buckets = {0:[], 1:[], 2:[], 3:[]};
+      axList.forEach(function(a) { var lv = (typeof a.level === 'number') ? a.level : 2; if (!buckets[lv]) buckets[lv] = []; buckets[lv].push(a); });
+      var bucketMeta = [
+        {level:0, name:'Kernel', color:'var(--green)', desc:'Lean kernel axioms (propext, Classical.choice, Quot.*)'},
+        {level:1, name:'Mathlib Debt', color:'var(--cyan)', desc:'Well-established mathematics not yet in Mathlib'},
+        {level:2, name:'Physics Standards', color:'var(--amber)', desc:'Wightman, OS reconstruction, Killing-Cartan'},
+        {level:3, name:'Placeholders', color:'var(--coral)', desc:'Type shells awaiting replacement'}
+      ];
+      var axHtml = '<div style="padding:16px;max-height:72vh;overflow-y:auto">';
+      axHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Axiom Ledger</div>';
+      axHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:14px">The honest inventory of every load-bearing assumption in PhysProof. ' + axList.length + ' total.</div>';
+      axHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">';
+      bucketMeta.forEach(function(m) {
+        var items = buckets[m.level] || [];
+        axHtml += '<div style="background:var(--bg2);border-left:3px solid ' + m.color + ';padding:10px 12px;border-radius:0 6px 6px 0">';
+        axHtml += '<div style="font-size:13px;font-weight:700;color:' + m.color + '">Level ' + m.level + ' — ' + m.name + '</div>';
+        axHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:8px">' + m.desc + '</div>';
+        axHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:6px">' + items.length + ' axiom' + (items.length === 1 ? '' : 's') + '</div>';
+        items.slice(0, 30).forEach(function(a) {
+          var fileDisp = (a.file || '').replace(/^PhysProof\//, '');
+          axHtml += '<div style="padding:3px 0;border-bottom:1px dotted var(--border);font-size:10px">';
+          axHtml += '<div style="color:var(--text);font-weight:500;word-break:break-all">' + esc(a.name || '') + '</div>';
+          if (a.reason) axHtml += '<div style="color:var(--text3);font-size:9px;margin-top:1px">' + esc(a.reason) + '</div>';
+          if (fileDisp) axHtml += '<div style="color:var(--text4);font-size:9px;margin-top:1px">' + esc(fileDisp) + (a.line ? ':' + a.line : '') + '</div>';
+          axHtml += '</div>';
+        });
+        if (items.length > 30) axHtml += '<div style="font-size:9px;color:var(--text3);margin-top:4px">+ ' + (items.length - 30) + ' more</div>';
+        axHtml += '</div>';
+      });
+      axHtml += '</div></div>';
+      var axModal = document.getElementById('axiom-ledger-modal');
+      if (!axModal) {
+        axModal = document.createElement('div');
+        axModal.id = 'axiom-ledger-modal';
+        axModal.className = 'modal-overlay';
+        axModal.setAttribute('role', 'dialog');
+        axModal.setAttribute('aria-modal', 'true');
+        axModal.onclick = function(e) { if (e.target === axModal) closeModal('axiom-ledger-modal'); };
+        axModal.innerHTML = '<div class="modal-content" style="max-width:1100px;width:95%">'
+          + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;axiom-ledger-modal&apos;)">&times;</button>'
+          + '<div class="modal-body" id="axiom-ledger-modal-body"></div></div>';
+        document.body.appendChild(axModal);
+      }
+      document.getElementById('axiom-ledger-modal-body').innerHTML = axHtml;
+      openModal('axiom-ledger-modal');
+    });
+    return;
+  }
   if (which === 'bootstrap') {
     var bChain = [
       { stage: 'Lean kernel', desc: 'Type-checks proofs via dependent type theory', node: null },
@@ -1370,6 +1916,16 @@ function buildNodes(apiNodes, sorrys) {
       nodeMap[id].phase = VALIDATION_PHASE_MAP[id];
     }
   });
+  // Apply semantic axes derivation (sub_phase, track, layer, pillar, cluster).
+  // File-based rules in SEMANTIC_PATH_RULES + per-ID overrides.
+  Object.keys(nodeMap).forEach(function(id) {
+    var axes = deriveSemanticAxes(nodeMap[id]);
+    nodeMap[id].sub_phase = axes.sub_phase;
+    nodeMap[id].track = axes.track;
+    nodeMap[id].layer = axes.layer;
+    nodeMap[id].pillar = axes.pillar;
+    nodeMap[id].cluster = axes.cluster;
+  });
   NODES = [];
   Object.keys(nodeMap).forEach(function(id) { NODES.push(nodeMap[id]); });
   NODE_MAP = {};
@@ -1414,6 +1970,14 @@ function buildNodes(apiNodes, sorrys) {
   CRITICAL_PATH_SPECTRAL_BRIDGE.forEach(function(id) { CRITICAL_NODES[id] = true; });
   AUDIT_NODES = {};
   NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
+
+  // Compute graph-derived scalars: blocks_count, ym_distance, bootstrap_distance.
+  // These feed the Frontier lens, glyph sizing, and inspect-panel intelligence.
+  try {
+    _computeGraphDerivedScalars(NODES, NODE_MAP, EDGES);
+  } catch (err) {
+    console.warn('[PhysProof] derived-scalars computation failed:', err && err.message);
+  }
 
   // Merge audit data (integrity, findings, contagion, auditDate, split scores) into nodes
   if (appData && appData.state && appData.state.audit && appData.state.audit.nodes) {
@@ -2623,6 +3187,14 @@ function renderStats() {
     html += '<div class="pp-stat"><div class="pp-stat-value" style="color:' + ecColor + '">' + ecPct + '%</div><div class="pp-stat-label">empirical</div></div>';
   }
 
+  // Axiom ledger (session 253 redesign) — count axioms from intelligence data if available
+  var axStrat = (intelData && intelData.axiom_stratification) || null;
+  var axCount = (axStrat && axStrat.axioms) ? axStrat.axioms.length : null;
+  if (axCount !== null) {
+    html += sep;
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;axioms&quot;)" title="Axiom ledger: trust strata + cascade counts. Click for full breakdown."><div class="pp-stat-value" style="color:var(--coral)">' + axCount + '</div><div class="pp-stat-label">axioms</div></div>';
+  }
+
   // Stats toggle button (visible on phone only via CSS)
   html += '<button class="pp-stats-toggle" id="stats-toggle-btn" aria-expanded="false" aria-label="Toggle stats">more</button>';
 
@@ -3132,13 +3704,16 @@ function _renderGraphInner(graphEl) {
   // Determine max columns that fit
   var maxCols = Math.max(2, Math.floor((containerW - offX * 2) / colW));
 
-  // Simple grid: always reflow all nodes into maxCols columns per phase.
+  // Simple grid: always reflow all nodes into maxCols columns per band.
+  // Band = lens-dependent group key (phase / layer / track / pillar / frontier).
   // Barycenter heuristic reduces edge crossings within each row.
+  var _lens = (typeof GRAPH_LENS === 'string') ? GRAPH_LENS : 'phase';
   var layoutNodes = NODES.map(function(n) {
     var nx = typeof n.x === 'number' ? n.x : 0;
     var ny = typeof n.y === 'number' ? n.y : 0;
-    return { id: n.id, phase: n.phase, ox: nx, oy: ny, lx: 0, ly: 0 };
-  });
+    var bk = _bandKeyForLens(_lens, n);
+    return { id: n.id, phase: bk, _origPhase: (typeof n.phase === 'number' ? n.phase : 0), ox: nx, oy: ny, lx: 0, ly: 0 };
+  }).filter(function(ln) { return ln.phase >= 0; });
 
   var phaseNodes = {};
   layoutNodes.forEach(function(ln) {
@@ -3149,7 +3724,9 @@ function _renderGraphInner(graphEl) {
   var layoutMap = {};
   layoutNodes.forEach(function(ln) { layoutMap[ln.id] = ln; });
 
-  [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
+  var _bandKeysPresent = Object.keys(phaseNodes).map(Number).sort(function(a,b){ return a - b; });
+
+  _bandKeysPresent.forEach(function(p) {
     var pn = phaseNodes[p];
     if (!pn) return;
     var bary = {};
@@ -3209,11 +3786,11 @@ function _renderGraphInner(graphEl) {
     if (ln.lx > phaseMeta[ln.phase].maxX) phaseMeta[ln.phase].maxX = ln.lx;
   });
 
-  // Compute cumulative Y offsets so phases stack with gaps
+  // Compute cumulative Y offsets so bands stack with gaps
   var phaseGap = compact ? 16 : 24;
   var phaseYStart = {};
   var cumY = 0;
-  [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
+  _bandKeysPresent.forEach(function(p) {
     var m = phaseMeta[p];
     if (!m) return;
     phaseYStart[p] = cumY;
@@ -3247,31 +3824,33 @@ function _renderGraphInner(graphEl) {
   var W = offX * 2 + (maxLX + 1) * colW;
   var svgH = cumY - phaseGap + 10;
 
-  var phaseBgs = [0,1,2,3,4,5,6,7,8,9].map(function(p) {
+  var phaseBgs = _bandKeysPresent.map(function(p) {
     var m = phaseMeta[p];
     if (!m) return null;
     var rows = m.maxY - m.minY;
     return { p: p, y: phaseYStart[p], h: offY + rows * rowH + nodeH + pad * 2 };
   }).filter(Boolean);
 
-  // Phase progress: read from sorry_db.stats.phases (authoritative, computed by sorry-scan.sh)
+  // Band progress: compute from NODES for the current lens. For phase lens, we also
+  // fold in sorry_db.stats.phases where available (authoritative token counts).
   var phaseStats = {};
-  for (var pp = 0; pp <= 9; pp++) phaseStats[pp] = { total: 0, done: 0 };
+  _bandKeysPresent.forEach(function(p) { phaseStats[p] = { total: 0, done: 0 }; });
   var _db = (appData && appData.state && appData.state.sorry_db) || {};
   var apiPhases = ((_db.stats || {}).phases) || {};
-  if (Object.keys(apiPhases).length > 0) {
-    for (var pp = 0; pp <= 9; pp++) {
-      var ap = apiPhases[String(pp)] || {};
-      phaseStats[pp].done = ap.done_tokens || 0;
-      phaseStats[pp].total = (ap.open_tokens || 0) + (ap.done_tokens || 0);
-    }
+  if (_lens === 'phase' && Object.keys(apiPhases).length > 0) {
+    _bandKeysPresent.forEach(function(p) {
+      var ap = apiPhases[String(p)] || {};
+      phaseStats[p].done = ap.done_tokens || 0;
+      phaseStats[p].total = (ap.open_tokens || 0) + (ap.done_tokens || 0);
+    });
   } else {
-    // Fallback: compute from NODES if sorry-db has no phase stats yet
     NODES.forEach(function(n) {
       if (n.status === 'planned') return;
-      if (!phaseStats[n.phase]) phaseStats[n.phase] = { total: 0, done: 0 };
-      phaseStats[n.phase].total += n.sorry;
-      if (n.status === 'done') phaseStats[n.phase].done += n.sorry;
+      var bk = _bandKeyForLens(_lens, n);
+      if (bk < 0) return;
+      if (!phaseStats[bk]) phaseStats[bk] = { total: 0, done: 0 };
+      phaseStats[bk].total += (n.sorry || 0);
+      if (n.status === 'done') phaseStats[bk].done += (n.sorry || 0);
     });
   }
 
@@ -3484,32 +4063,47 @@ function _renderGraphInner(graphEl) {
   var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:var(--bg3);border-radius:8px">'
     + SVG_DEFS;
 
-  // Phase tinted backgrounds (drawn first, behind everything)
+  // Band tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
-    var phC = PHASE_COLORS[b.p];
-    var bandOpacity = b.p === 9 ? '0.92' : b.p === 8 ? '0.25' : '0.12';
+    var phC = _bandColor(b.p, _lens);
+    var isPhase9 = (_lens === 'phase' && b.p === 9);
+    var isPhase8 = (_lens === 'phase' && b.p === 8);
+    var bandOpacity = isPhase9 ? '0.92' : isPhase8 ? '0.25' : (_lens === 'layer' ? '0.18' : '0.12');
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
 
-  // Physics motif overlays on each phase band
-  phaseBgs.forEach(function(b) {
-    if (b.p === 9) return; // Phase X has its own styling
-    var motifOpacity = b.p === 9 ? '0.04' : '0.06';
-    var phC = PHASE_COLORS[b.p];
-    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-'+b.p+')" style="color:'+phC+';opacity:'+motifOpacity+'"/>';
-  });
-  // Phase 9 (Simulation/PHASE X) motif with different opacity
-  phaseBgs.forEach(function(b) {
-    if (b.p !== 9) return;
-    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-9)" style="color:var(--simulation-text);opacity:0.08"/>';
-  });
+  // Physics motif overlays (only in phase lens — motifs are phase-specific)
+  if (_lens === 'phase') {
+    phaseBgs.forEach(function(b) {
+      if (b.p === 9) return;
+      var motifOpacity = '0.06';
+      var phC = _bandColor(b.p, _lens);
+      svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-'+b.p+')" style="color:'+phC+';opacity:'+motifOpacity+'"/>';
+    });
+    phaseBgs.forEach(function(b) {
+      if (b.p !== 9) return;
+      svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-9)" style="color:var(--simulation-text);opacity:0.08"/>';
+    });
+  } else if (_lens === 'layer') {
+    // Layer lens: add subtle radial glow on Layer 2 (the bridge)
+    phaseBgs.forEach(function(b) {
+      var l = b.p - _LAYER_KEY_OFFSET;
+      if (l !== 2) return;
+      var gid = 'layer2-glow-' + b.p;
+      svg += '<defs><radialGradient id="'+gid+'" cx="50%" cy="50%" r="70%">'
+        + '<stop offset="0%" style="stop-color:var(--phase-6)" stop-opacity="0.25"/>'
+        + '<stop offset="100%" style="stop-color:var(--phase-6)" stop-opacity="0"/>'
+        + '</radialGradient></defs>';
+      svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#'+gid+')"/>';
+    });
+  }
 
-  // Phase divider lines between adjacent phase bands (gradient fade: transparent -> color -> transparent)
+  // Band divider lines between adjacent bands (gradient fade: transparent -> color -> transparent)
   for (var pdi = 0; pdi < phaseBgs.length - 1; pdi++) {
     var pdCurr = phaseBgs[pdi];
     var pdNext = phaseBgs[pdi + 1];
     var pdY = pdCurr.y + pdCurr.h;
-    var pdColor = PHASE_COLORS[pdNext.p];
+    var pdColor = _bandColor(pdNext.p, _lens);
     var pdGradId = 'pd-grad-' + pdi;
     svg += '<defs><linearGradient id="'+pdGradId+'" x1="0" y1="0" x2="1" y2="0">'
       + '<stop offset="0%" style="stop-color:'+pdColor+'" stop-opacity="0"/>'
@@ -3547,7 +4141,7 @@ function _renderGraphInner(graphEl) {
     var gpad = 5;
     var bx = x0 - gpad, by = y0 - gpad;
     var bw = x1 - x0 + gpad * 2, bh = y1 - y0 + gpad * 2;
-    var phC = PHASE_COLORS[mg.p] || 'var(--text3)';
+    var phC = PHASE_COLORS[mg.p] || 'var(--text3)'; // keep original phase palette for module groups
     svg += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="8"'
       + ' style="fill:' + phC + ';opacity:0.05;stroke:' + phC + ';stroke-width:0.6;stroke-opacity:0.15;stroke-dasharray:4 3"/>';
     var parts = mg.m.split('/');
@@ -3558,32 +4152,36 @@ function _renderGraphInner(graphEl) {
       + lbl + '</text>';
   });
 
-  // Edges drawn next (see below), then phase labels drawn on top after edges
+  // Edges drawn next (see below), then band labels drawn on top after edges
   var phaseLabelsHtml = '';
   phaseBgs.forEach(function(b) {
     var ps = phaseStats[b.p];
     var pct = ps.total > 0 ? Math.round((ps.done / ps.total) * 100) : 0;
     var pctW = ps.total > 0 ? (ps.done / ps.total) * 100 : 0;
-    var phC = PHASE_COLORS[b.p];
+    var phC = _bandColor(b.p, _lens);
     var phLabelFontSize = compact ? 10 : 14;
-    var phPrefix = PHASE_DISPLAY[b.p] ? PHASE_DISPLAY[b.p] : (compact ? 'P'+b.p : 'PHASE '+b.p);
-    var phLabel = phPrefix+': '+PHASE_NAMES[b.p].toUpperCase();
+    var phPrefix = _bandDisplayPrefix(b.p, _lens, compact);
+    var phLabelName = _bandLabel(b.p, _lens) || '';
+    var phLabel = (_lens === 'phase' ? (phPrefix + ': ' + phLabelName.toUpperCase()) : phLabelName.toUpperCase());
     var lblCharW = compact ? 6.5 : 8.5;
     var lblW = phLabel.length * lblCharW + 16;
     var lblH = compact ? 22 : 26;
-    var titleBgFill = b.p === 9 ? 'var(--simulation-stripe-bg)' : 'var(--bg3)';
-    var titleColor = b.p === 9 ? 'var(--simulation-stripe-text)' : phC;
+    var isSimPhase = (_lens === 'phase' && b.p === 9);
+    var titleBgFill = isSimPhase ? 'var(--simulation-stripe-bg)' : 'var(--bg3)';
+    var titleColor = isSimPhase ? 'var(--simulation-stripe-text)' : phC;
 
-    // Phase status: complete / active / blocked
+    // Band status: complete / active / blocked
     var phaseStatus = pct === 100 ? 'complete' : (ps.done > 0 ? 'active' : 'planned');
     var statusIcon = phaseStatus === 'complete' ? '\\u2713' : phaseStatus === 'active' ? '\\u25C9' : '\\u25cb';
     var statusColor = phaseStatus === 'complete' ? 'var(--green)' : phaseStatus === 'active' ? phC : 'var(--text3)';
 
-    // Compute phase-level metrics
+    // Compute band-level metrics (scoped to current lens)
     var phHawking = 0, phConfined = 0, phGrounded = 0;
     var phSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
     var phaseNodeFiles = {};
-    NODES.forEach(function(nn) { if (nn.phase === b.p && nn.file) phaseNodeFiles[nn.file.replace(/\\.lean$/, '')] = true; });
+    NODES.forEach(function(nn) {
+      if (_bandKeyForLens(_lens, nn) === b.p && nn.file) phaseNodeFiles[nn.file.replace(/\\.lean$/, '')] = true;
+    });
     var phOpenNames = {};
     phSorrys.forEach(function(s) {
       if (!s.file) return;
@@ -3591,7 +4189,6 @@ function _renderGraphInner(graphEl) {
       var inPhase = Object.keys(phaseNodeFiles).some(function(pf) { return sf.indexOf(pf) >= 0 || pf.indexOf(sf) >= 0; });
       if (!inPhase) return;
       if (s.status !== 'done') phOpenNames[s.name] = true;
-      // Hawking: blocks outside this phase
       (s.blocks || []).forEach(function(bid) {
         var ts = phSorrys.find(function(t) { return t.name === bid; });
         if (ts && ts.file) {
@@ -3601,7 +4198,6 @@ function _renderGraphInner(graphEl) {
         }
       });
     });
-    // Confinement within phase
     phSorrys.forEach(function(s) {
       if (!s.file || s.status === 'done') return;
       var sf = s.file.replace(/\\.lean$/, '');
@@ -3609,10 +4205,11 @@ function _renderGraphInner(graphEl) {
       if (!inPhase) return;
       (s.blocks || []).forEach(function(bid) { if (phOpenNames[bid]) phConfined++; });
     });
-    // Grounded nodes in this phase
-    NODES.forEach(function(nn) { if (nn.phase === b.p && nodeHasGrounding(nn)) phGrounded++; });
+    NODES.forEach(function(nn) {
+      if (_bandKeyForLens(_lens, nn) === b.p && nodeHasGrounding(nn)) phGrounded++;
+    });
 
-    var subtitle = PHASE_SUBTITLES[b.p] || '';
+    var subtitle = _bandSubtitle(b.p, _lens) || '';
     var metricParts = [];
     if (phGrounded > 0) metricParts.push({ label: phGrounded + ' grounded', color: 'var(--cyan)' });
     if (phHawking > 0) metricParts.push({ label: phHawking + ' hawking', color: 'var(--amber)' });
@@ -4039,6 +4636,37 @@ function _renderGraphInner(graphEl) {
         + ' stroke-dasharray="30 30"'
         + ' class="dp-rainbow-border"'
         + ' style="display:'+(dpSelected ? 'inline' : 'none')+';animation:rainbow-flow 3s ease-in-out infinite"/>';
+    }
+
+    // Kind badge (session 253 redesign) — top-right corner, shows declaration kind
+    var kindBadgeCx = px + nw/2 - 10;
+    var kindBadgeCy = py - nh/2 + 10;
+    var kindBadgeColor = 'var(--text3)';
+    var nk = (n.kind || '').toLowerCase();
+    if (!n.tainted) {
+      if (nk === 'def' || n.id === 'register_machine' || n.id === 'bf_compiler') {
+        svg += '<circle cx="' + kindBadgeCx + '" cy="' + kindBadgeCy + '" r="3" style="fill:none;stroke:' + kindBadgeColor + ';stroke-width:0.8;opacity:0.5"/>';
+      } else if (nk === 'instance') {
+        svg += '<polygon points="' + kindBadgeCx + ',' + (kindBadgeCy - 3.2) + ' ' + (kindBadgeCx + 3.2) + ',' + kindBadgeCy + ' ' + kindBadgeCx + ',' + (kindBadgeCy + 3.2) + ' ' + (kindBadgeCx - 3.2) + ',' + kindBadgeCy + '" style="fill:none;stroke:' + kindBadgeColor + ';stroke-width:0.8;opacity:0.5"/>';
+      } else if (nk === 'axiom') {
+        svg += '<polygon points="' + kindBadgeCx + ',' + (kindBadgeCy - 3) + ' ' + (kindBadgeCx + 3) + ',' + (kindBadgeCy + 2.5) + ' ' + (kindBadgeCx - 3) + ',' + (kindBadgeCy + 2.5) + '" style="fill:var(--cyan);stroke:var(--cyan);stroke-width:0.8;opacity:0.7"/>';
+      } else if (nk === 'structure' || nk === 'class') {
+        // Hexagon
+        var hx = kindBadgeCx, hy = kindBadgeCy;
+        var pts = [];
+        for (var _hi = 0; _hi < 6; _hi++) {
+          var _ang = (_hi * 60 - 30) * Math.PI / 180;
+          pts.push((hx + 3 * Math.cos(_ang)).toFixed(2) + ',' + (hy + 3 * Math.sin(_ang)).toFixed(2));
+        }
+        svg += '<polygon points="' + pts.join(' ') + '" style="fill:none;stroke:' + kindBadgeColor + ';stroke-width:0.8;opacity:0.5"/>';
+      }
+      // theorem/lemma → no badge (default)
+    }
+    // Frontier breathing pulse (session 253)
+    if (n.isFrontier || (n.status === 'stuck')) {
+      svg += '<rect x="'+(px-nw/2-1)+'" y="'+(py-nh/2-1)+'" width="'+(nw+2)+'" height="'+(nh+2)+'" rx="'+(nrx+1)+'"'
+        + ' fill="none" stroke="var(--coral)" stroke-width="1.2" opacity="0.5"'
+        + ' style="animation:nodeBreath 4s ease-in-out infinite"/>';
     }
 
     // Status indicator: skip for validation, diamond for audit, spinner for active, glyph for normal
@@ -4469,7 +5097,57 @@ function _renderGraphInner(graphEl) {
     svg += '<path d="' + pipePath + '" fill="none" stroke="var(--purple)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.4"/>';
   }
 
+  // Named pathway overlay (session 253 redesign) — draw colored arc + numbered step badges
+  if (GRAPH_OVERLAYS.pathway) {
+    var pw = NAMED_PATHWAYS.find(function(p) { return p.id === GRAPH_OVERLAYS.pathway; });
+    if (pw && pw.steps) {
+      var pwColor = pw.color || 'var(--amber)';
+      var pwPath = '';
+      var pwPoints = [];
+      pw.steps.forEach(function(nid) {
+        var pn = NODE_MAP[nid];
+        if (!pn) return;
+        var px = gx(pn), py = gy(pn);
+        pwPoints.push({ id: nid, x: px, y: py });
+      });
+      // Draw thick glow arc behind
+      pwPoints.forEach(function(pt, idx) {
+        if (idx === 0) pwPath = 'M' + pt.x + ' ' + pt.y;
+        else {
+          var prev = pwPoints[idx - 1];
+          // Slight bezier curve to distinguish from dependency edges
+          var mx = (prev.x + pt.x) / 2;
+          var my = (prev.y + pt.y) / 2 - Math.min(20, Math.abs(pt.x - prev.x) * 0.1);
+          pwPath += ' Q' + mx + ' ' + my + ' ' + pt.x + ' ' + pt.y;
+        }
+      });
+      if (pwPath) {
+        svg += '<path d="' + pwPath + '" fill="none" stroke="' + pwColor + '" stroke-width="7" opacity="0.15" stroke-linecap="round"/>';
+        svg += '<path d="' + pwPath + '" fill="none" stroke="' + pwColor + '" stroke-width="2.5" opacity="0.85" stroke-linecap="round"/>';
+      }
+      // Numbered step badges
+      pwPoints.forEach(function(pt, idx) {
+        var bx = pt.x - 42, by = pt.y - 42;
+        svg += '<circle cx="' + bx + '" cy="' + by + '" r="10" fill="' + pwColor + '" stroke="var(--bg3)" stroke-width="2"/>';
+        svg += '<text x="' + bx + '" y="' + (by + 4) + '" text-anchor="middle" font-size="11" font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="700" fill="#fff">' + (idx + 1) + '</text>';
+      });
+    }
+  }
+
   svg += '</svg>';
+
+  // Pathway caption below the graph
+  if (GRAPH_OVERLAYS.pathway) {
+    var pwCap = NAMED_PATHWAYS.find(function(p) { return p.id === GRAPH_OVERLAYS.pathway; });
+    if (pwCap) {
+      var capColor = pwCap.color || 'var(--amber)';
+      svg += '<div style="margin-top:6px;padding:8px 12px;background:var(--bg2);border-left:3px solid ' + capColor + ';border-radius:0 6px 6px 0;font-size:12px">'
+        + '<strong style="color:' + capColor + '">' + esc(pwCap.label) + '</strong>'
+        + ' <span style="color:var(--text2)">' + esc(pwCap.description || '') + '</span>'
+        + '</div>';
+    }
+  }
+
   graphEl.innerHTML = svg;
 
   // Set up SVG as listbox container with roving tabindex
@@ -6864,15 +7542,75 @@ function renderLegend() {
     html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--amber);vertical-align:middle"></span> med (2-4)</div>';
     html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> critical chain</div>';
   }
-  // Toggle buttons
-  html += '<div class="legend-item" style="margin-left:auto;display:flex;gap:4px">';
+  // Unified Lens / Color / Overlay control bar (session 253 redesign)
+  html += '<div class="legend-item" style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
   var btnStyle = 'font-size:8px;padding:2px 6px;border-radius:3px;cursor:pointer;font-family:inherit;';
-  html += '<button onclick="toggleSorryDeps()" style="' + btnStyle + 'border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + '">' + (showSorryDeps ? 'Hide deps' : 'Deps') + '</button>';
-  html += '<button onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + '">' + (showTimeline ? 'Hide timeline' : 'Timeline') + '</button>';
-  html += '<button onclick="toggleGraphColorMode()" style="' + btnStyle + 'border:1px solid var(--border);background:var(--bg2);color:var(--text2)">' + (graphColorMode === 'grounding' ? 'Status' : 'Grounding') + '</button>';
+  // --- Lens selector ---
+  var lensChoices = [
+    {k:'phase', label:'Phase', title:'Stack by formalization phase (0-9 with sub-phases)'},
+    {k:'layer', label:'Layer', title:'Wheeler: Computation / Information Bridge / Physics'},
+    {k:'track', label:'Track', title:'Parallel build tracks A-H'},
+    {k:'pillar', label:'Pillar', title:'Attack pillars: Yang-Mills / GUT / Bootstrap / Riemann'},
+    {k:'frontier', label:'Frontier', title:'Only open/stuck + 1-hop context'}
+  ];
+  html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">LENS</span>';
+  lensChoices.forEach(function(c) {
+    var act = GRAPH_LENS === c.k;
+    html += '<button title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '600' : '400') + '">' + c.label + '</button>';
+  });
+  html += '</div>';
+  // --- Color scheme ---
+  var colorChoices = [
+    {k:'status', label:'Status'},
+    {k:'kind', label:'Kind'},
+    {k:'trust', label:'Trust'},
+    {k:'heat', label:'Heat'},
+    {k:'recency', label:'Recency'}
+  ];
+  html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">COLOR</span>';
+  colorChoices.forEach(function(c) {
+    var act = GRAPH_COLOR_MODE === c.k;
+    html += '<button onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '600' : '400') + '">' + c.label + '</button>';
+  });
+  html += '</div>';
+  // --- Overlay toggles ---
+  html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">OVERLAY</span>';
+  html += '<button title="Show sorry-level dependency edges" onclick="toggleSorryDeps()" style="' + btnStyle + 'border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + '">' + (showSorryDeps ? 'Deps ✓' : 'Deps') + '</button>';
+  html += '<button title="Show proof timeline panel" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
+  html += '</div>';
+  // --- Pathway dropdown ---
+  var pwSelect = '<select onchange="setGraphPathway(this.value)" style="' + btnStyle + 'border:1px solid var(--border);background:var(--bg2);color:var(--text2)">';
+  pwSelect += '<option value="">Story: — none —</option>';
+  NAMED_PATHWAYS.forEach(function(p) {
+    var sel = (GRAPH_OVERLAYS.pathway === p.id) ? ' selected' : '';
+    pwSelect += '<option value="'+p.id+'"'+sel+'>'+esc(p.label)+'</option>';
+  });
+  pwSelect += '</select>';
+  html += pwSelect;
   html += '</div>';
   html += '</div>';
   legendEl.innerHTML = html;
+}
+
+function setGraphLens(lens) {
+  if (['phase','track','layer','pillar','frontier'].indexOf(lens) < 0) return;
+  GRAPH_LENS = lens;
+  _writeGraphStateToURL();
+  renderGraph();
+  renderLegend();
+}
+function setGraphColorMode(mode) {
+  if (['status','kind','trust','heat','recency'].indexOf(mode) < 0) return;
+  GRAPH_COLOR_MODE = mode;
+  _groundingCache = null;
+  _writeGraphStateToURL();
+  renderGraph();
+  renderLegend();
+}
+function setGraphPathway(pid) {
+  GRAPH_OVERLAYS.pathway = pid || null;
+  _writeGraphStateToURL();
+  renderGraph();
 }
 
 function toggleSorryDeps() {
@@ -11219,7 +11957,32 @@ window.addEventListener('popstate', function(e) {
 // Handle hash changes within the data view (no-op — single mode now)
 window.addEventListener('hashchange', function() {
   // Data view no longer has narrative/explorer toggle
+  _tryOpenNodeFromHash();
 });
+
+// Permalink support (session 253 redesign) — #node:DECL_NAME opens inspect panel on load.
+function _tryOpenNodeFromHash() {
+  try {
+    var h = location.hash || '';
+    var m = h.match(/^#node:([\\w.]+)/);
+    if (!m) return;
+    var target = m[1];
+    var found = NODE_MAP[target] || NODES.find(function(n) {
+      if (!n) return false;
+      if (n.label && n.label.replace(/\\s+/g,'_').toLowerCase() === target.toLowerCase()) return true;
+      if (n.file && n.file.replace(/\\.lean$/,'').split('/').pop().toLowerCase() === target.toLowerCase()) return true;
+      return false;
+    });
+    if (found) {
+      selectedNode = found.id;
+      if (currentView !== 'graph') {
+        try { setView('graph'); } catch (_) {}
+      }
+      renderDetail();
+      renderGraph();
+    }
+  } catch (_e) {}
+}
 
 // =====================================================// Data fetching & initialization
 async function fetchData(retries) {
@@ -11419,6 +12182,9 @@ async function fetchData(retries) {
     // Build NODES from API @dashboard data + fallbacks + layout
     var sdb = (appData && appData.state && appData.state.sorry_db) || {};
     buildNodes(sdb.nodes || [], sdb.sorrys || []);
+
+    // Permalink support: open inspect panel for node referenced in URL hash (session 253).
+    try { _tryOpenNodeFromHash(); } catch (_e) {}
 
     // Preserve scroll positions and open journal entries across data refreshes
     var openEntries = {};
@@ -11956,6 +12722,9 @@ if (currentView === 'learn') {
 } else {
   document.getElementById('content').innerHTML = '<div class="loading">Loading PhysProof state...</div>';
 }
+
+// Read lens/color/overlay state from URL (session 253 redesign)
+_readGraphStateFromURL();
 
 // Fetch data and render
 fetchData();
