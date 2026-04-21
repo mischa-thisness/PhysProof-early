@@ -117,7 +117,12 @@
   </g>
 
   <!-- Right panel: the buddy creature (octopus) -->
-  <g transform="translate(780 205)" class="drift">
+  <!-- Nested groups: outer applies SVG transform for positioning,
+       inner applies CSS transform for drift animation. If you combine them
+       on one <g>, the CSS transform replaces the attribute transform and
+       the creature renders at (0,0). See session-250 post-mortem. -->
+  <g transform="translate(780 205)">
+   <g class="drift">
     <ellipse cx="0" cy="-25" rx="30" ry="24" fill="#a855f7" opacity="0.9"/>
     <ellipse cx="0" cy="-28" rx="26" ry="20" fill="#c084fc" opacity="0.8"/>
     <circle cx="-10" cy="-32" r="4" fill="#f8fafc"/>
@@ -150,6 +155,7 @@
       <text x="-74" y="-10" fill="#f1f5f9" font-family="monospace" font-size="7.5">eight arms, nine agents,</text>
       <text x="-74" y="0"   fill="#f1f5f9" font-family="monospace" font-size="7.5">one lucid night.</text>
     </g>
+   </g>
   </g>
 
   <!-- Footer — the hidden ledger disclosure -->

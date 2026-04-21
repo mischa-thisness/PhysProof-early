@@ -2077,12 +2077,17 @@ def generate_svg(info: dict) -> str:
     buddy_crawl_dur = random.uniform(5, 12)
     parts.append(f'''
   <!-- Claude Code Buddy: {buddy_name} -->
+  <!-- Three-level nesting: outer translate, middle scale, inner animation.
+       Collapsing scale + animation onto one <g> would let the CSS transform
+       override the SVG transform attribute (same bug as session-250.svg). -->
   <g transform="translate({buddy_x}, {buddy_y})">
-  <g transform="scale({buddy_scale})" style="animation: slugCrawl {buddy_crawl_dur:.1f}s ease-in-out infinite">
+  <g transform="scale({buddy_scale})">
+  <g style="animation: slugCrawl {buddy_crawl_dur:.1f}s ease-in-out infinite">
 {buddy_svg}
     <!-- Label -->
     <text x="3" y="8.5" text-anchor="middle" font-family="monospace" font-size="1.1"
           fill="{buddy_color}" opacity="0.6">{buddy_name}</text>
+  </g>
   </g>
   <!-- Speech bubble -->
   <g opacity="0.75">
