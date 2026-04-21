@@ -64,6 +64,7 @@ import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.Multilinear.Curry
 import Mathlib.LinearAlgebra.PiTensorProduct
+import Mathlib.LinearAlgebra.ExteriorPower.Basic
 import PhysProof.Mathlib.ULiftInnerProduct
 
 /-!
@@ -512,6 +513,63 @@ theorem inner_antiTensor_antiTensor (𝕜 : Type u_𝕜) [RCLike 𝕜]
     linear_combination ((Equiv.Perm.sign ρ : ℤ) : 𝕜) * P * this
   simp_rw [Function.comp_apply, key]
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+
+/-- **Alternating property of `antiTensor`.**
+
+    If `f i = f j` for two distinct indices `i ≠ j`, then
+    `antiTensor 𝕜 h n f = 0`.
+
+    This is the fundamental alternating-multilinear property of the
+    antisymmetrized tensor. It is the piece that is needed to upgrade
+    `antiMap : ⨂[𝕜] Fin n, h →ₗ[𝕜] IterTensor 𝕜 h n` to an
+    alternating-linear map on `⋀[𝕜]^n h` via the universal property of
+    the exterior power (`exteriorPower.alternatingMapLinearEquiv`).
+
+    **Proof idea (involution `σ ↦ swap i j * σ`).** Pair the permutation
+    `σ` with `τ · σ` where `τ = Equiv.swap i j`. Then
+    `sign(τ · σ) = -sign(σ)` (since `sign(τ) = -1`), while
+    `f ∘ (τ · σ) = f ∘ σ` (because `f i = f j`, so applying the swap `τ`
+    after `σ` does not change the composed function by
+    `Equiv.apply_swap_eq_self`). Thus the two summands cancel. -/
+theorem antiTensor_eq_zero_of_eq (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) {i j : Fin n} (hf : f i = f j) (hij : i ≠ j) :
+    antiTensor 𝕜 h n f = 0 := by
+  -- Unfold antiTensor to the sum.
+  unfold antiTensor
+  -- Apply Finset.sum_involution with g σ = swap i j * σ.
+  refine Finset.sum_involution (fun σ (_ : σ ∈ Finset.univ) => Equiv.swap i j * σ)
+    (fun σ _ => ?pair_sum)
+    (fun σ _ _ => ?not_fixed)
+    (fun σ _ => Finset.mem_univ _)
+    (fun σ _ => ?involutive)
+  case pair_sum =>
+    -- Goal: (sign σ : 𝕜) • elemTensor(f ∘ σ)
+    --     + (sign (swap i j * σ) : 𝕜) • elemTensor(f ∘ (swap i j * σ)) = 0.
+    -- First: f ∘ (swap i j * σ) = f ∘ σ (pointwise, via apply_swap_eq_self).
+    have hfunc : (f ∘ ((Equiv.swap i j * σ : Equiv.Perm (Fin n)) : Fin n → Fin n))
+        = f ∘ (σ : Fin n → Fin n) := by
+      funext k
+      change f (Equiv.swap i j (σ k)) = f (σ k)
+      exact Equiv.apply_swap_eq_self hf (σ k)
+    -- sign (swap i j * σ) = -sign σ.
+    have hsign : ((Equiv.Perm.sign ((Equiv.swap i j) * σ) : ℤ) : 𝕜) =
+        -((Equiv.Perm.sign σ : ℤ) : 𝕜) := by
+      rw [Equiv.Perm.sign_mul, Equiv.Perm.sign_swap hij]
+      push_cast
+      ring
+    rw [hfunc, hsign]
+    -- Goal: (sign σ) • v + (-sign σ) • v = 0 for v = elemTensor (f ∘ σ).
+    rw [neg_smul]
+    exact add_neg_cancel _
+  case not_fixed =>
+    -- Goal: swap i j * σ ≠ σ.  We use swap_mul_eq_iff: swap i j * σ = σ ↔ i = j,
+    -- combined with hij : i ≠ j.
+    intro heq
+    exact hij (Equiv.swap_mul_eq_iff.mp heq)
+  case involutive =>
+    -- swap i j * (swap i j * σ) = σ.
+    exact Equiv.swap_mul_involutive i j σ
 
 /-- Fermion meta-Gram quadratic form has non-negative real part: for any
     finite collection `(f : Fin d → (Fin n → h))` and `(c : Fin d → 𝕜)`:
@@ -1085,6 +1143,100 @@ theorem inner_antiMap_self_smul (𝕜 : Type u_𝕜) [RCLike 𝕜]
   rw [antiMap_smul, inner_smul_left, inner_smul_right]
   simp only [starRingEnd_apply]
   ring
+
+/-! ### Alternating-map structure on `antiTensor` and lift to `⋀[𝕜]^n h`
+    (session 253)
+
+This section upgrades `antiTensorMulti` to a full `AlternatingMap` (using the
+alternating property `antiTensor_eq_zero_of_eq` proved above) and uses the
+universal property of the exterior power
+(`exteriorPower.alternatingMapLinearEquiv`) to lift it to a linear map
+`antiExtLift : ⋀[𝕜]^n h →ₗ[𝕜] IterTensor 𝕜 h n`. This is the piece needed
+to reduce the fermionic Gram-determinant definiteness axiom to the strictly
+smaller axiom of injectivity of `antiExtLift`. -/
+
+/-- `antiTensorMulti` agrees with `antiTensor` as a function. -/
+theorem antiTensorMulti_apply (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    antiTensorMulti 𝕜 h n f = antiTensor 𝕜 h n f := by
+  unfold antiTensorMulti antiTensor
+  rw [MultilinearMap.sum_apply]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [MultilinearMap.smul_apply, MultilinearMap.domDomCongr_apply, elemTensorMulti_apply]
+  rfl
+
+/-- `antiTensorMulti` is alternating (vanishes when two arguments are equal).
+    This transfers `antiTensor_eq_zero_of_eq` through `antiTensorMulti_apply`. -/
+theorem antiTensorMulti_eq_zero_of_eq (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) {i j : Fin n} (hf : f i = f j) (hij : i ≠ j) :
+    antiTensorMulti 𝕜 h n f = 0 := by
+  rw [antiTensorMulti_apply]
+  exact antiTensor_eq_zero_of_eq 𝕜 h n f hf hij
+
+/-- `antiTensor` packaged as an `AlternatingMap` via the proved alternating
+    property. -/
+noncomputable def antiAlt (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) : h [⋀^Fin n]→ₗ[𝕜] IterTensor 𝕜 h n :=
+  { toMultilinearMap := antiTensorMulti 𝕜 h n
+    map_eq_zero_of_eq' := fun v i j hij i_ne_j =>
+      antiTensorMulti_eq_zero_of_eq 𝕜 h n v hij i_ne_j }
+
+@[simp]
+theorem antiAlt_apply (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    antiAlt 𝕜 h n f = antiTensor 𝕜 h n f := antiTensorMulti_apply 𝕜 h n f
+
+/-- The antisymmetric lift to the exterior power,
+    `antiExtLift : ⋀[𝕜]^n h →ₗ[𝕜] IterTensor 𝕜 h n`,
+    built by applying `exteriorPower.alternatingMapLinearEquiv` to
+    `antiAlt`. This is the canonical factoring of `antiTensor` through the
+    exterior power, using the universal property of
+    `exteriorPower.ιMulti`. -/
+noncomputable def antiExtLift (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) : ⋀[𝕜]^n h →ₗ[𝕜] IterTensor 𝕜 h n :=
+  exteriorPower.alternatingMapLinearEquiv (antiAlt 𝕜 h n)
+
+/-- `antiExtLift` on `ιMulti f` equals `antiTensor f`. -/
+@[simp]
+theorem antiExtLift_ιMulti (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    antiExtLift 𝕜 h n (exteriorPower.ιMulti 𝕜 n f) = antiTensor 𝕜 h n f := by
+  unfold antiExtLift
+  rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
+  exact antiAlt_apply 𝕜 h n f
+
+/-- Reformulation of `inner_antiTensor_antiTensor` using `Matrix.det`:
+
+    `⟨antiTensor f, antiTensor g⟩ = (n!) · det(⟨f p, g q⟩_{p,q})`.
+
+    This is the form used by the fermionic Gram-determinant definiteness
+    shrinker (session 253) to reduce the definiteness axiom to the pure
+    injectivity of `antiExtLift`. -/
+theorem inner_antiTensor_antiTensor_eq_factorial_det (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f g : Fin n → h) :
+    inner 𝕜 (antiTensor 𝕜 h n f) (antiTensor 𝕜 h n g) =
+      (Fintype.card (Equiv.Perm (Fin n)) : 𝕜) *
+        Matrix.det (Matrix.of (fun p q : Fin n => inner 𝕜 (f p) (g q))) := by
+  rw [inner_antiTensor_antiTensor]
+  -- Remaining: ∑_ρ sign(ρ) * ∏_k ⟨f k, g (ρ k)⟩ = det(M) where M(p,q) = ⟨f p, g q⟩.
+  -- Use det_transpose: det(M) = det(M^T). Then det(M^T) = ∑_σ sign(σ) ∏_p M^T(σ p, p)
+  -- = ∑_σ sign(σ) ∏_p M(p, σ p) = ∑_σ sign(σ) ∏_p ⟨f p, g (σ p)⟩.
+  congr 1
+  set M : Matrix (Fin n) (Fin n) 𝕜 :=
+    Matrix.of (fun p q : Fin n => inner 𝕜 (f p) (g q)) with hM_def
+  rw [← Matrix.det_transpose M, Matrix.det_apply]
+  refine Finset.sum_congr rfl fun ρ _ => ?_
+  rw [Units.smul_def, zsmul_eq_mul]
+  -- Goal: (sign ρ : 𝕜) * ∏_k ⟨f k, g (ρ k)⟩ = (sign ρ : ℤ : 𝕜) * ∏_p M^T(ρ p, p).
+  -- The product entries coincide: M^T(ρ p, p) = M(p, ρ p) = ⟨f p, g (ρ p)⟩.
+  rfl
 
 /-! ### End-to-end positivity examples
 
