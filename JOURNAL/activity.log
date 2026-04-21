@@ -3170,3 +3170,35 @@
 0 sorry)
 [22:40:25] pipeline_step | honesty | counts: 658g / 20s / 12a / 1v (+60 silent-axd, 2 stuck)
 [22:40:26] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-691), 0 ready
+[22:41:31] session_end | 250 | The user kicked off a 12-hour autonomous proof campaign. 0 open, 0 done
+[22:41:31] context |  | 453458/2000000
+[22:41:33] limits |  | 5h:65/100/1107,7d:41/100/224307
+[22:41:34] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 4,
+  "sorrys_open": 17,
+  "sorrys_done": 691,
+  "build_status": "clean",
+  "build_age_s": 728,
+  "tokens_per_proof": 82028,
+  "proof_velocity_h": 2.6,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "a026fc7aade1",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17
+  ],
+  "session_elapsed_min": 92,
+  "ts": "2026-04-20T22:41:34"
+}
