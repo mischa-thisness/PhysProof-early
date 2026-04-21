@@ -2,6 +2,55 @@
 Copyright (c) 2024 PhysProof Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+
+/- @dashboard
+id: linter
+label: PhysProof Compile-Time Linters
+phase: 0
+difficulty: easy
+blocks:
+blockedBy:
+desc: Three compile-time linters -- vacuousDecl, sorryInDef, barePropField -- that catch fraud patterns the token-counting sorry scanner cannot see.
+relevance: The integrity layer. vacuousDecl catches True-typed conclusions; sorryInDef catches silent axiom contagion via "def ... := sorry"; barePropField catches structure fields typed as bare Prop.
+ref: detect-vacuous.py, axiom-contagion.py, vacuous-axiom-audit.py
+integrity: 100
+findings: 0
+contagion: 0
+---
+# PhysProof Compile-Time Linters
+
+Three build-gated linters that catch fraud patterns at compile time.
+-/
+
+/- NARRATIVE
+This file is PhysProof's elaborator-level honesty enforcement. Three
+custom Lean linters run during compilation and refuse to let the worst
+fraud patterns past the type checker: vacuousDecl catches any declaration
+whose conclusion reduces to True; sorryInDef catches sorry in a def body,
+which silently poisons every downstream declaration that uses its value;
+barePropField catches structure fields typed as the raw Prop sort, which
+can be instantiated with True and trivialize every theorem that depends on
+them. These patterns were caught repeatedly in audits before the linters
+existed; they now cause hard compile errors instead of being merely reported
+by offline scripts, closing the "merge-and-hope" loophole.
+-/
+
+/- REFERENCES
+TEXTBOOK: Avigad, Theorem Proving in Lean 4 (online textbook, 2024)
+  url: https://leanprover.github.io/theorem_proving_in_lean4/
+  "Reference for Lean 4 elaborator hooks and custom linters"
+
+PAPER: de Moura & Ullrich, "The Lean 4 Theorem Prover and Programming Language", CADE 28 (2021)
+  url: https://doi.org/10.1007/978-3-030-79876-5_37
+  doi: 10.1007/978-3-030-79876-5_37
+  "Meta-programming facilities used to implement vacuousDecl/sorryInDef/barePropField"
+
+PAPER: Ringer et al., "QED at Large: A Survey of Engineering of Formally Verified Software", Found. Trends Program. Lang. 5 (2019)
+  url: https://doi.org/10.1561/2500000045
+  doi: 10.1561/2500000045
+  "Compile-time discipline as a prerequisite for large verification projects"
+-/
+
 import Mathlib.Tactic.Linter.Lint
 
 /-! # PhysProof Compile-Time Linters

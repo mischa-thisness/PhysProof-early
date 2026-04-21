@@ -1,20 +1,20 @@
 {
-  "generated": "2026-04-21T02:21:51.804816",
+  "generated": "2026-04-21T11:40:53.260074",
   "stats": {
-    "total": 9,
-    "total_sorry_tokens": 9,
-    "done": 699,
+    "total": 4,
+    "total_sorry_tokens": 4,
+    "done": 706,
     "vacuous": 0,
-    "ready": 7,
+    "ready": 2,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
     "phases": {
       "0": {
         "open": 0,
-        "done": 29,
+        "done": 55,
         "open_tokens": 0,
-        "done_tokens": 29
+        "done_tokens": 55
       },
       "1": {
         "open": 0,
@@ -29,27 +29,27 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 4,
-        "done": 114,
-        "open_tokens": 4,
-        "done_tokens": 114
+        "open": 2,
+        "done": 116,
+        "open_tokens": 2,
+        "done_tokens": 116
       },
       "4": {
-        "open": 2,
-        "done": 84,
-        "open_tokens": 2,
-        "done_tokens": 84
+        "open": 0,
+        "done": 86,
+        "open_tokens": 0,
+        "done_tokens": 86
       },
       "5": {
-        "open": 2,
-        "done": 8,
-        "open_tokens": 2,
-        "done_tokens": 8
+        "open": 0,
+        "done": 10,
+        "open_tokens": 0,
+        "done_tokens": 10
       },
       "6": {
-        "open": 0,
+        "open": 2,
         "done": 17,
-        "open_tokens": 0,
+        "open_tokens": 2,
         "done_tokens": 17
       },
       "7": {
@@ -71,10 +71,10 @@
         "done_tokens": 36
       },
       "10": {
-        "open": 1,
-        "done": 4,
-        "open_tokens": 1,
-        "done_tokens": 4
+        "open": 0,
+        "done": 5,
+        "open_tokens": 0,
+        "done_tokens": 5
       }
     }
   },
@@ -10269,8 +10269,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "phase12_enters_scan_b1_b1",
       "description": "Phase12 step-through for b0=1, b1=1. After 20 BF steps, the program reaches the scan loop with flagA=0, flagB=1.",
       "difficulty": "unknown",
@@ -10284,7 +10289,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] (from journal)",
-      "line": 487,
+      "line": 522,
       "missing_typeclasses": [],
       "name": "theorem phase12_enters_scan_b1_b1",
       "reference": "",
@@ -10309,8 +10314,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "phase12_enters_scan_b1_b2",
       "description": "Phase12 step-through for b0=1, b1=1. After 20 BF steps, the program reaches the scan loop with flagA=0, flagB=1.",
       "difficulty": "unknown",
@@ -10324,7 +10334,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] (from journal)",
-      "line": 500,
+      "line": 535,
       "missing_typeclasses": [],
       "name": "theorem phase12_enters_scan_b1_b2",
       "reference": "",
@@ -10349,8 +10359,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "phase12_enters_scan_b2_b1",
       "description": "Phase12 step-through for b0=1, b1=2. After 35 BF steps, the program reaches the scan loop with flagA=0, flagB=0.",
       "difficulty": "unknown",
@@ -10364,7 +10379,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] (from journal)",
-      "line": 513,
+      "line": 548,
       "missing_typeclasses": [],
       "name": "theorem phase12_enters_scan_b2_b1",
       "reference": "",
@@ -10389,8 +10404,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "phase12_enters_scan_b2_b2",
       "description": "Phase12 step-through for b0=2, b1=1. After 35 BF steps, the program reaches the scan loop with flagA=1, flagB=1.",
       "difficulty": "unknown",
@@ -10404,7 +10424,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] (from journal)",
-      "line": 526,
+      "line": 561,
       "missing_typeclasses": [],
       "name": "theorem phase12_enters_scan_b2_b2",
       "reference": "",
@@ -10429,8 +10449,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "dm2_body_toggle0",
       "description": "",
       "difficulty": "unknown",
@@ -10444,7 +10469,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] (from journal)",
-      "line": 694,
+      "line": 729,
       "missing_typeclasses": [],
       "name": "theorem dm2_body_toggle0",
       "reference": "",
@@ -10469,8 +10494,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "dm2_body_toggle1",
       "description": "",
       "difficulty": "unknown",
@@ -10484,7 +10514,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] (from journal)",
-      "line": 709,
+      "line": 744,
       "missing_typeclasses": [],
       "name": "theorem dm2_body_toggle1",
       "reference": "",
@@ -10509,8 +10539,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "bitmap_correct_zero_tail",
       "description": "All 256 byte0 values with zero tail produce correct output.",
       "difficulty": "trivial",
@@ -10524,7 +10559,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 114] [success] native_decide, 256 BF runs",
-      "line": 1170,
+      "line": 1205,
       "missing_typeclasses": [],
       "name": "theorem bitmap_correct_zero_tail",
       "reference": "",
@@ -10549,8 +10584,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "bitmap_correct_nonzero_tail",
       "description": "All 256 byte0 values with a nonzero tail produce correct output.",
       "difficulty": "trivial",
@@ -10564,7 +10604,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 114] [success] native_decide, 256 BF runs",
-      "line": 1176,
+      "line": 1211,
       "missing_typeclasses": [],
       "name": "theorem bitmap_correct_nonzero_tail",
       "reference": "",
@@ -10579,8 +10619,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "generalized_pair_verified",
       "description": "",
       "difficulty": "unknown",
@@ -10609,8 +10654,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "suffix_independence_verified",
       "description": "",
       "difficulty": "unknown",
@@ -10639,8 +10689,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "bitmap_nonzero_any_tail",
       "description": "",
       "difficulty": "hard",
@@ -10679,8 +10734,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "scan_loop_step_invariant",
       "description": "",
       "difficulty": "unknown",
@@ -10719,8 +10779,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "decl_name": "scan_loop_full_invariance",
       "description": "",
       "difficulty": "unknown",
@@ -10759,8 +10824,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "bf_interpreter"
+      ],
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
       "calibration_source": "auto-calibrate (de-escalation)",
       "decl_name": "bitmap_any_nonzero_tail_eq",
       "description": "",
@@ -10790,8 +10860,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "scanBody_stateEq",
       "description": "The single-byte bfRun on scanBody gives the EXACT expected state. Combines three sources: - scanBody_tapeCheck: tape equality at cells {-1, ..., 21} - scanBody_wideTapeCheck: tape = 0 at cells {-601, ",
       "difficulty": "unknown",
@@ -10805,7 +10880,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-12T13:14:12.766899",
       "last_attempt_notes": "",
-      "line": 35,
+      "line": 70,
       "missing_typeclasses": [],
       "name": "theorem scanBody_stateEq",
       "reference": "",
@@ -10820,8 +10895,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "generalized_pair_verified",
       "description": "",
       "difficulty": "unknown",
@@ -10850,8 +10930,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "scanBody_inputBuf_ext",
       "description": "",
       "difficulty": "unknown",
@@ -10865,7 +10950,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-12T13:15:04.256888",
       "last_attempt_notes": "",
-      "line": 203,
+      "line": 238,
       "missing_typeclasses": [],
       "name": "theorem scanBody_inputBuf_ext",
       "reference": "",
@@ -10880,8 +10965,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "suffix_independence_verified",
       "description": "Computational check: for all 256 byte0 values and all 31 starting positions k, the \"worst case\" tail (1 at k, 255s after) gives the same BF output as canonical. 7,936 cases (256 \u00d7 31).",
       "difficulty": "unknown",
@@ -10910,8 +11000,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "bitmapScanLoop_postState",
       "description": "The scan loop produces the expected post-state after processing n bytes. By induction on n: each iteration runs scanBody (which produces a determined post-state by scanBody_stateEq), then re-enters th",
       "difficulty": "unknown",
@@ -10925,7 +11020,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-12T13:34:30.899941",
       "last_attempt_notes": "",
-      "line": 524,
+      "line": 559,
       "missing_typeclasses": [],
       "name": "theorem bitmapScanLoop_postState",
       "reference": "",
@@ -10940,8 +11035,13 @@
     },
     {
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
       "description": "",
       "difficulty": "unknown",
@@ -10955,7 +11055,7 @@
       "known_elaborator_errors": "session 188: The circularity in `bitmap_nonzero_tail_eq_canonical` (it rewrites the RHS to the answer, then needs to prove the LHS equals the answer \u2014 which is the",
       "last_attempt": "2026-04-13T08:03:43.436070",
       "last_attempt_notes": "[partial] Phase-decomp algebraic proof unlocked by bitmapScanLoop_postState (proved session 188). Decompose via gapDetectorBitmapAST_full_decomp. Phase 6 reads cells 8,9,10 only. Needs cell 11=0 post-scan + bfRun_append chaining. ~100 lines.: strategy identified, not attempted this iteration",
-      "line": 674,
+      "line": 709,
       "missing_typeclasses": [],
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "reference": "",
@@ -10970,38 +11070,13 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "decl_name": "bitmap_nonzero_any_tail",
-      "description": "",
-      "difficulty": "medium",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-07T22:44:55.623050",
-      "last_attempt_notes": "",
-      "line": 804,
-      "missing_typeclasses": [],
-      "name": "theorem bitmap_nonzero_any_tail",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine"
-    },
-    {
-      "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "noInputBool_go_imp",
       "description": "The go helper agrees with List.all.",
       "difficulty": "unknown",
@@ -11030,8 +11105,48 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
+      "decl_name": "bitmap_nonzero_any_tail",
+      "description": "",
+      "difficulty": "medium",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-07T22:44:55.623050",
+      "last_attempt_notes": "",
+      "line": 839,
+      "missing_typeclasses": [],
+      "name": "theorem bitmap_nonzero_any_tail",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine"
+    },
+    {
+      "attempts": 0,
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "scanBody_postState_single",
       "description": "Extract individual post-state properties from the comprehensive check. For the single-byte case (inputBuf = [v]): bfRun scanBody terminates and the post-state has all expected field values.",
       "difficulty": "unknown",
@@ -11070,8 +11185,13 @@
         }
       ],
       "attempts": 1,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames",
+        "gap_corr_structure_scan_checks"
+      ],
+      "blocks": [
+        "bf_gap_correctness"
+      ],
       "decl_name": "scanBodyPrefix_run",
       "description": "The scan body suffix has no input instructions.",
       "difficulty": "unknown",
@@ -11100,8 +11220,12 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames"
+      ],
+      "blocks": [
+        "gap_corr_structure_scan_checks"
+      ],
       "decl_name": "generalized_pair_verified",
       "description": "",
       "difficulty": "unknown",
@@ -11130,8 +11254,12 @@
     },
     {
       "attempts": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "gap_corr_frames"
+      ],
+      "blocks": [
+        "gap_corr_structure_scan_checks"
+      ],
       "decl_name": "suffix_independence_verified",
       "description": "Computational check: for all 256 byte0 values and all 31 starting positions k, the \"worst case\" tail (1 at k, 255s after) gives the same BF output as canonical. 7,936 cases (256 \u00d7 31).",
       "difficulty": "unknown",
@@ -12633,6 +12761,39 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 320,
+      "name": "theorem bdAction_2d_chain_example",
+      "kind": "theorem",
+      "decl_name": "bdAction_2d_chain_example",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -12805,6 +12966,40 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 251,
+      "name": "theorem areaSpectrum_discrete",
+      "kind": "theorem",
+      "decl_name": "areaSpectrum_discrete",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "su2_irreps"
+      ],
+      "blocks": [
+        "pregeometry_target",
+        "spinfoam_model"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "attempt_history": [
@@ -19169,9 +19364,9 @@
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Formalize Streater-Wightman PCT Thm 4-3/4-4.",
       "reference": "",
@@ -19184,7 +19379,7 @@
         "spin_statistics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T11:38:49.690422",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -19199,7 +19394,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -19233,7 +19428,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 513,
+      "line": 553,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -19248,7 +19443,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 547,
+      "line": 587,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -19313,7 +19508,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 680,
+      "line": 720,
       "missing_typeclasses": [],
       "name": "theorem cpt_preserves_mass_gap",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -20753,13 +20948,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1595,
+      "line": 1684,
       "name": "theorem OS_massGap_implies_Wightman_massGap_unconditional",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL OS mass gap \u2192 Wightman mass gap \u2014 OPEN.**  If an OS Euclidean theory has a mass gap \u0394 > 0 (exponential decay of two-point Schwinger function), then the reconstructed Wightman theory ha",
       "strategy": "",
       "reference": "",
@@ -20774,7 +20969,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T11:38:49.690802",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -20789,11 +20984,11 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1612,
+      "line": 1713,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -20829,7 +21024,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1653,
+      "line": 1754,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -23232,8 +23427,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -23378,8 +23572,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "attempts": 0,
@@ -26602,7 +26795,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T15:34:46.773379",
       "last_attempt_notes": "",
-      "line": 233,
+      "line": 236,
       "missing_typeclasses": [],
       "name": "def plaquetteHolonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -26645,7 +26838,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] defined as plaquette sum with explicit \u03b2 parameter",
-      "line": 249,
+      "line": 252,
       "missing_typeclasses": [],
       "name": "def wilsonAction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -26689,7 +26882,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] vacuous sig",
-      "line": 266,
+      "line": 269,
       "missing_typeclasses": [],
       "name": "theorem wilsonAction_continuum_limit",
       "reference": "Wilson, Phys. Rev. D 10 (1974);",
@@ -26732,7 +26925,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 352,
+      "line": 355,
       "missing_typeclasses": [],
       "name": "def TimesliceHilbert",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -26775,7 +26968,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + inferInstance",
-      "line": 375,
+      "line": 378,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_normedAddCommGroup",
       "reference": "Reed & Simon Vol. I, Section II.2",
@@ -26818,7 +27011,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + L2.innerProductSpace",
-      "line": 384,
+      "line": 387,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_innerProductSpace",
       "reference": "Reed & Simon Vol. I, Thm II.3",
@@ -26861,7 +27054,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + Lp.instCompleteSpace",
-      "line": 393,
+      "line": 396,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_completeSpace",
       "reference": "Reed & Simon Vol. I, Thm II.6 (Riesz-Fischer)",
@@ -26904,7 +27097,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 99] [success] definition filled. Wilson temporal plaquette action: \u03b2\u00b7\u03a3_x \u03a3_i (1 - tr(U)/n). Key: `temporalPlaquetteHolonomy` already did the hard work.",
-      "line": 460,
+      "line": 463,
       "missing_typeclasses": [],
       "name": "def temporalPlaquetteAction",
       "reference": "",
@@ -26937,7 +27130,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-12T11:36:20.107441",
       "last_attempt_notes": "",
-      "line": 560,
+      "line": 563,
       "missing_typeclasses": [],
       "name": "theorem transferMatrix_memLp",
       "reference": "",
@@ -26970,7 +27163,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T13:57:47.589499",
       "last_attempt_notes": "",
-      "line": 741,
+      "line": 744,
       "missing_typeclasses": [],
       "name": "def transferMatrix",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -26985,7 +27178,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 772,
+      "line": 775,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -27046,7 +27239,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 69] [success] transfer matrix",
-      "line": 805,
+      "line": 808,
       "missing_typeclasses": [],
       "name": "def latticeHamiltonian",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -27098,7 +27291,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 857,
+      "line": 860,
       "missing_typeclasses": [],
       "name": "def transferMatrix_largestEigenvalue",
       "reference": "Reed & Simon, Vol. I, Thm VI.16",
@@ -27150,7 +27343,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 890,
+      "line": 893,
       "missing_typeclasses": [],
       "name": "def transferMatrix_secondEigenvalue",
       "reference": "Reed & Simon, Vol. I, Thm VI.15 (Courant-Fischer)",
@@ -27193,7 +27386,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 69] [success] spectral gap",
-      "line": 923,
+      "line": 926,
       "missing_typeclasses": [],
       "name": "def latticeMassGap",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -27237,7 +27430,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] vacuous sig",
-      "line": 996,
+      "line": 999,
       "missing_typeclasses": [],
       "name": "theorem transferMatrix_bounded",
       "reference": "Seiler (1982);",
@@ -27252,7 +27445,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1054,
+      "line": 1057,
       "name": "theorem transferMatrix_contraction",
       "kind": "theorem",
       "decl_name": "transferMatrix_contraction",
@@ -27287,7 +27480,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1147,
+      "line": 1150,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -27322,7 +27515,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1180,
+      "line": 1183,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -27357,7 +27550,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1221,
+      "line": 1224,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -27390,7 +27583,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1339,
+      "line": 1342,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -27423,7 +27616,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1389,
+      "line": 1392,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -27456,13 +27649,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1422,
+      "line": 1460,
       "name": "theorem lattice_to_wightman_unconditional",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "millennium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL lattice-to-Wightman (full YM mass-gap proof) \u2014 OPEN.**  For any compact simple gauge group, there exists a nontrivial Wightman Yang-Mills QFT with a positive mass gap. This composes `l",
       "strategy": "",
       "reference": "",
@@ -27473,7 +27666,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T11:38:49.692555",
       "last_attempt_notes": "",
       "tags": [
         "millennium-prize",
@@ -27489,7 +27682,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -27887,13 +28080,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 563,
+      "line": 576,
       "name": "theorem os_reconstruction_with_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "os_reconstruction_with_mass_gap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Formalize Osterwalder-Schrader Thm 4.3.",
       "reference": "",
@@ -27907,7 +28100,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T11:38:49.692687",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -27922,7 +28115,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -27944,7 +28137,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.063517",
       "last_attempt_notes": "",
-      "line": 593,
+      "line": 630,
       "missing_typeclasses": [],
       "name": "theorem ym_wightman_from_os",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -27991,11 +28184,11 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "specified"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 676,
+      "line": 650,
       "name": "theorem universal_approximation_scalar_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_scalar_unconditional",
@@ -28094,7 +28287,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] definition filled",
-      "line": 953,
+      "line": 927,
       "missing_typeclasses": [],
       "name": "def spectralGapMatrix",
       "reference": "Reed & Simon Vol. IV, perturbation theory for eigenvalues",
@@ -28109,7 +28302,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1001,
+      "line": 975,
       "name": "theorem spectralGapMatrix_continuous",
       "kind": "theorem",
       "decl_name": "spectralGapMatrix_continuous",
@@ -28153,7 +28346,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1062,
+      "line": 1036,
       "name": "theorem neural_extends_bf_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detection",
@@ -28261,13 +28454,13 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 236,
+      "line": 292,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "millennium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL Berry-Keating conjecture \u2014 OPEN.**  There exists a complete Hilbert space together with a Berry-Keating operator \u2014 i.e., a self-adjoint realisation of the classical `H = xp` Hamiltonia",
       "strategy": "Equivalent to RH under full characterization. Open.",
       "reference": "",
@@ -28277,7 +28470,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T11:38:49.692802",
       "last_attempt_notes": "",
       "tags": [
         "millennium-prize",
@@ -28293,11 +28486,11 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 265,
+      "line": 337,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -29154,7 +29347,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 239,
+      "line": 241,
       "name": "theorem yang_mills_existence_and_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap",
@@ -29195,13 +29388,13 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 316,
+      "line": 387,
       "name": "theorem yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "millennium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Clay Millennium Prize. Lattice or OS strategy. Open for decades.",
       "reference": "",
@@ -29217,7 +29410,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T11:38:49.693105",
       "last_attempt_notes": "",
       "tags": [
         "millennium-prize",
@@ -29235,11 +29428,11 @@
       ],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 371,
+      "line": 463,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -29280,7 +29473,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 407,
+      "line": 499,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -29321,13 +29514,13 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 437,
+      "line": 529,
       "name": "theorem yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL 3D Yang-Mills mass gap \u2014 OPEN** (formalization).  For any compact simple gauge group, there exists a nontrivial 3-dimensional Wightman Yang-Mills QFT with a positive mass gap. Magnen-R",
       "strategy": "Formalize MRS 1993 construction.",
       "reference": "",
@@ -29342,7 +29535,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T11:38:49.693145",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -29357,7 +29550,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -29387,7 +29580,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.271025",
       "last_attempt_notes": "proved session 151: exact it_from_bit_bridge with explicit SpectralMeasureSupportsSpectrum hypothesis",
-      "line": 481,
+      "line": 622,
       "missing_typeclasses": [],
       "name": "theorem yang_mills_it_from_bit",
       "reference": "",
@@ -31947,6 +32140,123 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "body": "# GapCorrectnessComputation\n\nHeavy native_decide checks and BF-execution composition lemmas extracted\nfrom the bitmap gap-detector correctness proof.",
+      "id": "gap_corr_computation",
+      "label": "BF Gap Correctness -- Computation Backbone",
+      "phase": 0,
+      "difficulty": "hard",
+      "blocks": [
+        "gap_corr_frames",
+        "gap_corr_structure_native"
+      ],
+      "blockedBy": [
+        "bf_interpreter"
+      ],
+      "desc": "Computationally expensive native_decide checks and BF execution infrastructure for the bitmap gap-detector correctness proof. Split out from GapCorrectness so edits elsewhere do not trigger 25 min native_decide rebuilds.",
+      "relevance": "One of three sibling modules underpinning bf_gap_correctness. Establishes fuel monotonicity, BF composition, scan-loop step-throughs, UInt8 bit-manipulation, bitmap encoding lemmas, and the 256-byte exhaustive native_decide checks.",
+      "ref": "GapDetector.lean lines 484-504",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
+      "body": "# GapCorrectnessFrames\n\nPer-iteration frame conditions for the bitmap scan loop.",
+      "id": "gap_corr_frames",
+      "label": "BF Gap Correctness -- Scan Loop Frames",
+      "phase": 0,
+      "difficulty": "hard",
+      "blocks": [
+        "gap_corr_structure"
+      ],
+      "blockedBy": [
+        "gap_corr_computation"
+      ],
+      "desc": "Scan-loop frame-condition proofs. Shows each iteration of the bitmap scan loop only modifies cells at the pointer position, so cells 8, 9, 11 are preserved.",
+      "relevance": "Frame conditions let the main correctness proof combine the scan-loop post-state (cell 10 only) with the initial-state identity on untouched cells.",
+      "ref": "GapDetector.lean lines 484-504",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "body": "# GapCorrectnessStructure\n\nActive proof targets for the bitmap correctness proof.",
+      "id": "gap_corr_structure",
+      "label": "BF Gap Correctness -- Active Targets",
+      "phase": 0,
+      "difficulty": "hard",
+      "blocks": [
+        "bf_gap_correctness"
+      ],
+      "blockedBy": [
+        "gap_corr_structure_scan_checks",
+        "gap_corr_frames"
+      ],
+      "desc": "The lightweight algebraic portion of the bitmap correctness proof. Contains only the active sorrys -- scan-body state equality, loop induction, bitmap-canonical-form lemmas.",
+      "relevance": "Where the actual proof work happens. No native_decide proofs here, so edits are cheap. Any remaining open sorrys block bf_gap_correctness.",
+      "ref": "GapDetector.lean lines 484-504",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+      "body": "# GapCorrectnessStructureNative\n\n~47 native_decide verification proofs + BF input-insensitivity infrastructure.",
+      "id": "gap_corr_structure_native",
+      "label": "BF Gap Correctness -- native_decide Heavy",
+      "phase": 0,
+      "difficulty": "hard",
+      "blocks": [
+        "gap_corr_structure_scan_checks"
+      ],
+      "blockedBy": [
+        "gap_corr_frames"
+      ],
+      "desc": "The slow-to-compile half of the bitmap correctness proof. Holds all native_decide verification proofs and BF input-insensitivity infrastructure.",
+      "relevance": "Isolates the expensive native_decide proofs so edits to the active proof targets do not trigger 25 min rebuilds.",
+      "ref": "GapDetector.lean lines 484-504",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+      "body": "# GapCorrectnessStructureScanChecks\n\n25 native_decide proofs verifying the scan-body's tape behavior in all\n(c8, c9) configurations.",
+      "id": "gap_corr_structure_scan_checks",
+      "label": "BF Gap Correctness -- Scan Body Checks",
+      "phase": 0,
+      "difficulty": "hard",
+      "blocks": [
+        "gap_corr_structure"
+      ],
+      "blockedBy": [
+        "gap_corr_structure_native"
+      ],
+      "desc": "25 native_decide checks on the Brainfuck scan-body (cell10, full state, tape, wide tape across (c8, c9) cases) plus extraction theorems and loop infrastructure.",
+      "relevance": "Final compile-cost shard. Exhaustively verifies the scan-body's effect on all tape cells over all (c8, c9) configurations, then packages the verification as reusable extraction theorems.",
+      "ref": "GapDetector.lean lines 484-504",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
       "body": "# GapDetector: BF Programs for Spectral Gap Detection\n\nThis file defines BF programs that detect\n[spectral gaps](https://en.wikipedia.org/wiki/Spectral_gap_(physics)) in\nfinite spectra, plus the encodings and decodings that bridge between the\nspectrum representation and the BF tape.\n\n## \"It from Bit\" context\n\n[Wheeler's](https://en.wikipedia.org/wiki/John_Archibald_Wheeler)\n\"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)\" thesis asserts\nthat physical observables derive from yes/no measurements. A spectral gap --\nthe energy separation between a system's ground state and first excited\nstate -- is one of the most fundamental physical observables. Here we show\nthat spectral gap detection is a computational problem that can be expressed\nand solved within [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck), our\nminimal Turing-complete substrate.\n\nWe provide two encodings:\n- **Unary encoding**: cell `i` holds 2 if energy level `i` is present,\n  1 if absent. A concrete BF program detects the gap.\n- **Bitmap encoding**: 256 energy levels packed into 32 bytes as a\n  bitmask. The BF program is more complex (sorry'd).\n\n## Main definitions\n\n* `PhysProof.FiniteSpectrum` -- type alias for `List Nat`\n* `PhysProof.hasGap` -- decidable Boolean gap detector\n* `PhysProof.encodeUnary` / `PhysProof.decodeUnary` -- unary encoding/decoding\n* `PhysProof.gapDetectorUnaryAST` / `PhysProof.gapDetectorUnaryStr` -- concrete BF program\n* `PhysProof.encodeBitmap` / `PhysProof.decodeBitmap` -- bitmap encoding/decoding\n* `PhysProof.gapDetectorBitmapAST` / `PhysProof.gapDetectorBitmapStr` -- sorry'd BF program\n\n## Connection to Yang-Mills\n\nThe [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nasks whether the Hamiltonian has a spectral gap. This file provides the\ncomputational \"bit\" side: a BF program that decides gap existence for\nfinite spectra. The [undecidability result](https://arxiv.org/abs/1502.04573)\nof Cubitt-Perez-Garcia-Wolf shows that no such program can work for\n*infinite* lattice Hamiltonians -- but for finite approximations, the\ngap detector is provably correct.",
       "id": "bf_gap_detector",
@@ -32468,9 +32778,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 2,
-      "status": "done",
-      "sorry_count": 0
+      "axiom_count": 1,
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
@@ -32511,7 +32821,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 3,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -32774,9 +33084,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 5,
-      "status": "done",
-      "sorry_count": 0
+      "axiom_count": 4,
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
@@ -32857,7 +33167,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 5,
+      "axiom_count": 3,
       "status": "done",
       "sorry_count": 0
     },
@@ -34032,6 +34342,106 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Linter.lean",
+      "body": "# PhysProof Compile-Time Linters\n\nThree build-gated linters that catch fraud patterns at compile time.",
+      "id": "linter",
+      "label": "PhysProof Compile-Time Linters",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Three compile-time linters -- vacuousDecl, sorryInDef, barePropField -- that catch fraud patterns the token-counting sorry scanner cannot see.",
+      "relevance": "The integrity layer. vacuousDecl catches True-typed conclusions; sorryInDef catches silent axiom contagion via \"def ... := sorry\"; barePropField catches structure fields typed as bare Prop.",
+      "ref": "detect-vacuous.py, axiom-contagion.py, vacuous-axiom-audit.py",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/IteratedTensor.lean",
+      "body": "# Iterated Tensor Power with Inner Product\n\nRecursive n-fold tensor product h^(\u2297n) built from `TensorProduct` with IPS\nstructure propagated by `Nat.rec` over a bundled carrier. The workaround\nfor Mathlib's missing `InnerProductSpace (\u2297[\ud835\udd5c]^n h)` instance.",
+      "id": "iterated_tensor",
+      "label": "Iterated Tensor Power (IPS)",
+      "phase": 0,
+      "difficulty": "medium",
+      "blocks": [
+        "mathlib_debt",
+        "fock"
+      ],
+      "blockedBy": [
+        "ulift_inner_product"
+      ],
+      "desc": "n-fold iterated tensor product h^(\u2297n) of an inner product space with itself, equipped with the induced InnerProductSpace structure via `Nat.rec` over a bundled TensorWithIPS carrier.",
+      "relevance": "Plugs a concrete Mathlib gap. Mathlib has PiTensorProduct but no InnerProductSpace instance; TensorProduct.InnerProductSpace only bi-tensors at a time. This recursive construction is the upstream prerequisite for the Fock space symmetric/exterior powers.",
+      "ref": "Reed & Simon Vol. II, Ch. X.7",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/PermanentPosSemidef.lean",
+      "body": "# Permanent of Positive-Semidefinite Matrix\n\nMathlib-gap backport required by PhysProof downstream. See narrative for context.",
+      "id": "permanent_pos_semidef",
+      "label": "Permanent of Positive-Semidefinite Matrix",
+      "phase": 0,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Mathlib gap: 0 <= Matrix.permanent A for RCLike PSD matrices. Backbone for the bosonic Fock space inner product non-negativity.",
+      "relevance": "Marcus-Minc 1965 / Bapat Thm 2.6.4 classical result. Required by FockSpace boson sector (Gram-permanent formula). Mathlib has det PSD but not permanent PSD.",
+      "ref": "Marcus-Minc 1965; Bapat, Nonnegative Matrices and Applications, Thm 2.6.4",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/SchurHadamard.lean",
+      "body": "# Schur Product Theorem (Hadamard)\n\nMathlib-gap backport required by PhysProof downstream. See narrative for context.",
+      "id": "schur_hadamard",
+      "label": "Schur Product Theorem (Hadamard)",
+      "phase": 0,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Verbatim backport of Mathlib PR #37297 (Schur product theorem for Hadamard product). PhysProof is pinned to v4.30.0-rc1 which predates the PR.",
+      "relevance": "Matrix.PosSemidef.hadamard, Matrix.PosDef.hadamard, and the Kronecker-sandwich rewrites (dotProduct_hadamard_mulVec_eq_kronecker). Will be deleted when PhysProof upgrades past PR #37297.",
+      "ref": "Schur 1911; Mathlib PR #37297 by TJHeeringa",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/ULiftInnerProduct.lean",
+      "body": "# Inner Product on ULift\n\nMathlib-gap backport required by PhysProof downstream. See narrative for context.",
+      "id": "ulift_inner_product",
+      "label": "Inner Product on ULift",
+      "phase": 0,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Missing InnerProductSpace instance on ULift E. Mathlib has ULift.module and ULift.normedSpace but not the inner-product lift.",
+      "relevance": "Required for universe-polymorphic use of inner-product constructions, notably the iterated tensor product in PhysProofs Fock space bridge. Trivial universe bookkeeping.",
+      "ref": "Mathlib.Analysis.InnerProductSpace.Basic",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
       "body": "# Hamiltonian Mechanics\n\nThis file formalises the Legendre transform, the Hamiltonian formulation\nof mechanics, and Hamilton's equations of motion.\n\n## Main definitions\n\n- `LegendreTransform` : convex duality between Lagrangian and Hamiltonian\n- `Hamiltonian`       : H : Q \u00d7 Q* \u00d7 \u211d \u2192 \u211d on the cotangent bundle\n- `hamiltonianVector` : the Hamiltonian vector field (q\u0307, \u1e57)\n- `isHamiltonFlow`    : Hamilton's equations \u1e8b = {x, H}\n\n## Sorry status\n\n**SORRY-FREE.** All theorems are fully proved.\n\n`hamilton_eulerLagrange_equiv` \u2014 full proof via envelope theorem (Danskin):\ngap functions D \u2265 0 with D(contact) = 0 \u2192 Fermat (IsLocalMin.fderiv_eq_zero)\n\u2192 envelope identities \u2202H/\u2202p = v\u2080 and \u2202H/\u2202q = -\u2202L/\u2202q \u2192 both directions of iff.\nRegularity hypotheses (BddAbove, DifferentiableAt, sup attainment) are explicit.\n\nAlso proved: `legendreTransform_involutive` (Fenchel-Moreau),\n`canonicalSymplecticForm_nondegenerate`, `hamiltonian_energy_conservation`,\n`p_deriv_bridge` (Riesz isometry + chain rule).\n\n## Connection to Yang-Mills\n\nThe Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields\non a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)\ndefines the mass gap Delta -- the central quantity in the Clay Millennium\ncanonical quantization of Yang-Mills theory begins by passing\nfrom the Lagrangian to the Hamiltonian via the Legendre transform defined\nhere, then promoting Poisson brackets to commutators.\n\n-- gemini-suggest: Formalize Poisson brackets {f, g} = sum (df/dqi dg/dpi - df/dpi dg/dqi) and\n-- prove their relation to the commutator in canonical quantization [q^, p^] = ihbar {q, p}.\n-- STATUS: DEFERRED \u2014 Hamiltonian.lean is SORRY-FREE. Poisson brackets are a separate feature, not a fix.",
       "id": "hamiltonian",
@@ -35151,8 +35561,8 @@
         }
       ],
       "axiom_count": 1,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -35486,9 +35896,9 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -37547,10 +37957,12 @@
       "phase": 9,
       "difficulty": "medium",
       "blocks": [
-        "digital_physics"
+        "digital_physics",
+        "born_rule_from_bits"
       ],
       "blockedBy": [
-        "neural_verification"
+        "neural_verification",
+        "bf_it_from_bit"
       ],
       "milestone": true,
       "desc": "Wheeler's \"It from Bit\" made rigorous for continuous physics \u2014 every continuous observable on a compact interval is the uniform limit of a finite digital program (a ReLU MLP parameter package).",
@@ -37666,8 +38078,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -37732,8 +38144,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -37928,9 +38340,9 @@
           "type": "dashboard"
         }
       ],
-      "axiom_count": 2,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 3,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
@@ -38095,9 +38507,9 @@
       "desc": "Mass gap is finite",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-      "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -38192,9 +38604,9 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",

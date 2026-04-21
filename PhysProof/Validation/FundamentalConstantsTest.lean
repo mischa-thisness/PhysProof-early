@@ -146,6 +146,25 @@ structure constant for shift detection.
 - doi: 10.1103/RevModPhys.97.025002
 -/
 
+/- NARRATIVE
+This file is the primary numeric anchor for PhysProof's encoding of the
+Standard Model. Eight fundamental constants from the CODATA 2022 adjustment
+are exhibited as rationals with the officially reported uncertainties; each
+is proved to fall inside a tight theoretical window set by QED/QCD/electroweak
+consistency. The most dramatic entry is the fine structure constant: the 2022
+adjustment moved alpha inverse by 3.1 sigma relative to 2018, traced to a single
+new measurement of the electron g-2 by the Gabrielse group at Northwestern,
+and this file formally proves the shift is statistically significant -- making
+PhysProof one of the few places where a real-world tension in the metrology
+record is a machine-checkable theorem rather than a narrative claim in a
+review. Beyond alpha, the file encodes the Rydberg constant, proton-electron
+mass ratio, weak mixing angle, strong coupling alpha_s(M_Z), Newton's G, and
+the proton charge radius (whose 2022 value resolves the muonic-hydrogen
+puzzle with 3x improved precision). These constants feed every downstream
+validation file and ensure that PhysProof's predictions are consistent with
+the present state of experimental physics at the ppb level where it matters.
+-/
+
 /- REFERENCES
 PAPER: Tiesinga et al., "CODATA recommended values of the fundamental physical constants: 2022", Rev. Mod. Phys. 97, 025002 (2025)
   url: https://doi.org/10.1103/RevModPhys.97.025002

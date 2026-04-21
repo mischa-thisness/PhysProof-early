@@ -68,7 +68,48 @@ and should be tightened.
   IEEE TSE 37(5):649-678, 2011
 -/
 
-import PhysProof.Validation.ParticleZooTest
+/- NARRATIVE
+This file flips PhysProof's validation framework on its head: instead of
+proving that correct experimental values are accepted, it proves that
+deliberately wrong values are rejected. Four canonical mutation classes from
+the software-testing literature are instantiated on physics data -- value shift
+(move Z mass by 10 GeV outside the electroweak precision window), digit
+transposition (common transcription error on alpha inverse), unit confusion (MeV vs
+GeV substitution), and sign flip -- and each mutant is formally shown to fall
+outside its theoretical bound. The significance is epistemic: interval
+containment theorems alone are a one-sided specification; they can always be
+satisfied by a sufficiently lax bound. Mutation testing proves the
+complementary half -- that the bounds are tight enough to catch plausible
+errors -- so the two together give a soundness-and-completeness contract for
+the experimental validation layer. If any mutant slips through, the bound is
+too wide and the specification is too weak; this criterion doubles as an
+ongoing consistency check when CODATA adjustments or PDG revisions tighten
+experimental uncertainties below the bounds we originally hard-coded.
+-/
+
+/- REFERENCES
+PAPER: DeMillo, Lipton, Sayward, "Hints on Test Data Selection: Help for the Practicing Programmer", IEEE Computer 11(4):34-41 (1978)
+  url: https://doi.org/10.1109/C-M.1978.218136
+  doi: 10.1109/C-M.1978.218136
+  "Seminal paper introducing mutation testing as specification-strength validation"
+
+PAPER: Jia & Harman, "An Analysis and Survey of the Development of Mutation Testing", IEEE TSE 37(5):649-678 (2011)
+  url: https://doi.org/10.1109/TSE.2010.62
+  doi: 10.1109/TSE.2010.62
+  "Definitive survey of mutation-testing taxonomy and coverage metrics"
+
+PAPER: Yang et al., "Finding and Understanding Bugs in C Compilers", PLDI (2011)
+  url: https://doi.org/10.1145/1993498.1993532
+  doi: 10.1145/1993498.1993532
+  "Csmith: random differential testing methodology that inspired this file"
+
+PAPER: Klein et al., "seL4: Formal verification of an OS kernel", SOSP (2009)
+  url: https://doi.org/10.1145/1629575.1629596
+  doi: 10.1145/1629575.1629596
+  "Refinement methodology -- correctness needs tight spec, not just any spec"
+-/
+
+
 import PhysProof.Validation.FundamentalConstantsTest
 
 set_option autoImplicit false

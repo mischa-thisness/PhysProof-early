@@ -61,7 +61,57 @@ to quantum information measurement theory.
   4. Information-theoretic mass gap bounds via QuantumInfo entropy tools
 -/
 
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+/- NARRATIVE
+This file is the interoperability surface between PhysProof's unbounded-operator
+spectral theory and the Lean-QuantumInfo library's finite-dimensional quantum
+information calculus. PhysProof owns infrastructure that no other proof
+assistant currently has -- a full projection-valued measure theory, Wightman
+axioms, functional calculus for unbounded self-adjoint operators, and a
+first-class mass gap definition -- while QuantumInfo brings CPTP maps, von
+Neumann and relative entropies, POVM measurements, and quantum channels. The
+bridge exposes two structures: a reduction from PVMs to POVMs that identifies
+orthogonal projections as the "sharp measurement" limit of positive operators,
+and an InformationMassGap object that turns a Yang-Mills mass gap Delta into an
+exponential upper bound on connected correlators -- the formal analogue of the
+physics folklore that a gap implies an area law for entanglement entropy, in
+the sense of Hastings 2007 and the Brandao-Horodecki decay-of-correlations
+theorem. Both correlationBound_pos and correlationBound_decreasing are
+fully proved, making this one of the few 0-sorry cross-project bridges that
+lets quantum-information-theoretic tools act on the Clay-class mass gap target.
+-/
+
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (1980)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  "Ch. VII-VIII: projection-valued measures and the spectral theorem for self-adjoint operators"
+
+TEXTBOOK: Petz, Quantum Information Theory and Quantum Statistics, Springer (2008)
+  url: https://doi.org/10.1007/978-3-540-74636-2
+  doi: 10.1007/978-3-540-74636-2
+  "POVM measurements, quantum entropies, and the Petz recovery map"
+
+TEXTBOOK: Nielsen & Chuang, Quantum Computation and Quantum Information, Cambridge (2010)
+  url: https://doi.org/10.1017/CBO9780511976667
+  doi: 10.1017/CBO9780511976667
+  "Ch. 2.2: POVM formalism; Ch. 11: quantum entropy and channel capacities"
+
+PAPER: Hastings, "An area law for one-dimensional quantum systems", J. Stat. Mech. P08024 (2007)
+  url: https://arxiv.org/abs/0705.2024
+  doi: 10.1088/1742-5468/2007/08/P08024
+  "Mass gap implies exponential decay of correlations and area law in 1D"
+
+PAPER: Brandao & Horodecki, "Exponential decay of correlations implies area law", Commun. Math. Phys. 333, 761 (2015)
+  url: https://arxiv.org/abs/1206.2947
+  doi: 10.1007/s00220-014-2213-8
+  "General gap-to-decay-to-area-law chain"
+
+PAPER: Calabrese & Cardy, "Entanglement entropy and quantum field theory", J. Stat. Mech. P06002 (2004)
+  url: https://arxiv.org/abs/hep-th/0405152
+  doi: 10.1088/1742-5468/2004/06/P06002
+  "Mass gap sets entanglement entropy saturation scale"
+-/
+
+
 -- Note: QuantumInfo imports are available through lakefile dependency
 
 namespace PhysProof.Bridge

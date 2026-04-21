@@ -227,6 +227,26 @@ prediction ranges.
 - doi: 10.1103/PhysRevD.110.030001
 -/
 
+/- NARRATIVE
+This file is PhysProof's complete encoding of the measured particle spectrum
+-- 13 masses, one width, and two lifetimes from the PDG 2024 Review of Particle
+Physics. Every entry is represented as a rational with its official uncertainty
+and is proved to fall inside a Standard-Model-consistent theoretical window.
+Beyond the raw numbers, three cross-validation theorems formally encode
+qualitative structure that the Standard Model must reproduce: the neutron is
+heavier than the proton (isospin breaking by the d-u quark mass difference
+and electromagnetic self-energy), the charged pion is heavier than the neutral
+(leading-order electromagnetic splitting), and the lepton mass hierarchy
+m_e < m_mu < m_tau orders the three generations. These inequalities are proved
+directly from the encoded values, meaning they become regressions that fire
+the moment a PDG update reshuffles central values. Physically, this file
+supplies the experimental anchors for every downstream Yang-Mills and
+GUT-target theorem: the proton mass is where ~99% of ordinary matter's mass
+comes from via QCD binding, making it the numerical witness of the mass gap
+problem Yang-Mills aims to solve; the Z mass and width anchor electroweak
+fits; the charmonium and bottomonium entries test heavy-quark effective theory.
+-/
+
 /- REFERENCES
 PAPER: S. Navas et al. (Particle Data Group), "Review of Particle Physics", Phys. Rev. D 110, 030001 (2024)
   url: https://doi.org/10.1103/PhysRevD.110.030001

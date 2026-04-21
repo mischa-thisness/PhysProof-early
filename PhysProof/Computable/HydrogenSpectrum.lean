@@ -85,6 +85,24 @@ its energy levels, we certainly cannot compute the Yang-Mills mass gap.
 This file establishes the pattern for computable QFT predictions.
 -/
 
+/- NARRATIVE
+This file is the first place in PhysProof where a physical prediction comes
+out as an actual number. Most of the Hilbert-space machinery is
+noncomputable -- it rests on classical logic, choice, and real-valued
+functions that Lean's kernel cannot reduce -- but a thin layer of rational
+approximations built on Q recovers computability for the closed-form parts
+of the spectrum. The Bohr-model hydrogen energy E_n = -E_R/n^2 is exhibited
+as a #eval-reducible function with the Rydberg energy approximated as a
+rational, and similar treatment is given to harmonic-oscillator levels
+E_n = (n+1/2) hbar omega and particle-in-a-box levels E_n = n^2 pi^2 hbar^2/(2mL^2).
+Each computed value is cross-checked against the same validation framework used
+for PDG-encoded experimental data, so that the bound-satisfaction theorem is
+the same whether the input comes from CERN or from #eval. This pattern --
+noncomputable proof-side definitions with parallel rational-approximation
+companions -- is the template for future constructive predictions in QFT,
+including the Yang-Mills mass gap once a numerical extraction method exists.
+-/
+
 /- REFERENCES
 TEXTBOOK: Griffiths, "Introduction to Quantum Mechanics", Cambridge University Press, 3rd ed. (2018)
   url: https://doi.org/10.1017/9781316995433

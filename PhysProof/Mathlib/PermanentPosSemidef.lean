@@ -4,6 +4,46 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PhysProof
 -/
 
+/- @dashboard
+id: permanent_pos_semidef
+label: Permanent of Positive-Semidefinite Matrix
+phase: 0
+difficulty: medium
+blocks:
+blockedBy:
+desc: Mathlib gap: 0 <= Matrix.permanent A for RCLike PSD matrices. Backbone for the bosonic Fock space inner product non-negativity.
+relevance: Marcus-Minc 1965 / Bapat Thm 2.6.4 classical result. Required by FockSpace boson sector (Gram-permanent formula). Mathlib has det PSD but not permanent PSD.
+ref: Marcus-Minc 1965; Bapat, Nonnegative Matrices and Applications, Thm 2.6.4
+integrity: 100
+findings: 0
+contagion: 0
+---
+# Permanent of Positive-Semidefinite Matrix
+
+Mathlib-gap backport required by PhysProof downstream. See narrative for context.
+-/
+
+/- NARRATIVE
+This file plugs a specific Mathlib gap: the non-negativity of the permanent of a positive-semidefinite matrix over an RCLike scalar field. The determinant analogue is the classical Schur lemma -- Mathlib has it -- and it underpins the fermionic Fock space inner product (antisymmetric tensors, Gram determinants). The permanent version is the bosonic analogue: the inner product on n-boson states is the permanent of the Gram matrix G_ij = <f_i, g_j>, and the permanent of a PSD matrix must be non-negative for the boson sector to carry a true inner product structure rather than just a bilinear form. The proof follows the "path C" strategy sketched in Bapat's textbook (Thm 2.6.4): express the permanent as a sum over permutations, factor each term through Cauchy-Schwarz on the Gram vectors, and bound the resulting polynomial. Without this file, the boson-sector FockSpace would have to use a weaker quadratic-form-only structure, losing the full inner product needed for n-particle wavefunction reasoning.
+-/
+
+/- REFERENCES
+PAPER: Marcus & Minc, "Permanents", Amer. Math. Monthly 72, 577 (1965)
+  url: https://doi.org/10.2307/2313846
+  doi: 10.2307/2313846
+  "Classical exposition of permanent non-negativity for PSD matrices"
+
+TEXTBOOK: Bapat, Nonnegative Matrices and Applications, Cambridge (1997)
+  url: https://doi.org/10.1017/CBO9780511529979
+  doi: 10.1017/CBO9780511529979
+  "Thm 2.6.4: permanent-of-PSD theorem with a constructive proof"
+
+PAPER: Minc, "Permanents", Encyclopedia of Mathematics and its Applications 6, Addison-Wesley (1978)
+  url: https://doi.org/10.1017/CBO9781107340688
+  doi: 10.1017/CBO9781107340688
+  "Comprehensive monograph on permanents; the canonical reference"
+-/
+
 import Mathlib.LinearAlgebra.Matrix.Permanent
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Order

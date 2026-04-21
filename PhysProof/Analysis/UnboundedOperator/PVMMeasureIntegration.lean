@@ -43,7 +43,41 @@ indicators = simple functions) that all downstream uses can compose.
    linearity step that connects to Pythagorean sums.
 -/
 
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+/- NARRATIVE
+This file bridges two independently-developed languages for spectral integration:
+the PhysProof-side projection-valued integration built around `integralBounded`
+and `stepApprox` (which produces Pythagorean sums of projection norms), and
+Mathlib's Lebesgue integral `int f dmu` applied to the scalar spectral measure
+`scalarPVMMeasure E x` derived from a projection-valued measure. The two base
+cases proved here -- indicator integration on half-open intervals and linearity
+over simple functions -- are precisely what is needed to invoke Mathlib's
+`MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure` and close the
+uniqueness step of the spectral theorem. Physically, this bridge is what lets
+us translate between the operator-theoretic language of quantum mechanics (where
+observables are unbounded self-adjoint operators with PVM resolutions of the
+identity) and the measure-theoretic language of probability (where measurement
+outcomes are distributed according to the scalar measure <x, E(.)x>). Both base
+cases are fully proved; the contribution is purely compositional, enabling the
+downstream uniqueness theorem without re-deriving Mathlib's integration theory.
+-/
+
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (1980)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/C2013-0-10345-9
+  "Section VII.2: the scalar spectral measure is the unique finite Borel measure whose indicator integral equals the squared norm of E(S)x"
+
+TEXTBOOK: Folland, Real Analysis: Modern Techniques and Their Applications, 2nd ed., Wiley (1999)
+  url: https://www.wiley.com/en-us/Real+Analysis%3A+Modern+Techniques+and+Their+Applications%2C+2nd+Edition-p-9780471317166
+  "Ch. 2-3: Lebesgue integral and its extension via simple functions"
+
+TEXTBOOK: Conway, A Course in Functional Analysis, 2nd ed., Springer (1990)
+  url: https://doi.org/10.1007/978-1-4757-4383-8
+  doi: 10.1007/978-1-4757-4383-8
+  "Ch. IX section 2: projection-valued measures and spectral integration"
+-/
+
+
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order

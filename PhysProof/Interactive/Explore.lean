@@ -30,7 +30,52 @@ to see results. Modify parameters to explore different physical systems.
 5. **Try it yourself** -- Templates for adding new experiments
 -/
 
-import PhysProof.Validation.ParticleZooTest
+/- NARRATIVE
+This file is PhysProof's interactive entry point -- a guided physics REPL built
+inside the Lean 4 elaborator. Unlike static proof files, it uses #check,
+#eval, and example to expose PhysProof's three modes of operation in one
+place: (i) computation -- the Brainfuck interpreter, cellular automata step
+functions, and spectral gap detector all reduce to concrete numeric outputs via
+#eval, demonstrating that the library is not purely classical but produces
+actual physical predictions; (ii) validation -- Bell tests, fundamental constants,
+and particle masses are cross-checked against experimental intervals imported
+from PDG 2024 and CODATA 2022; (iii) proof -- theorem signatures like
+yang_mills_existence_and_mass_gap and bell_chsh_inequality are exhibited as
+scientific claims readable by anyone who can read a type. The file deliberately
+has zero new theorems of its own; it is a curated tour over the existing library
+aimed at physicists, philosophers, and teachers who want to verify what
+PhysProof delivers without first learning tactic mode. The design follows the
+"executable specification" philosophy pioneered by CompCert and seL4, where the
+type system itself is the primary documentation surface.
+-/
+
+/- REFERENCES
+TEXTBOOK: de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, Springer CADE 28 (2021)
+  url: https://doi.org/10.1007/978-3-030-79876-5_37
+  doi: 10.1007/978-3-030-79876-5_37
+  "#check, #eval, and elaboration as user-facing introspection"
+
+TEXTBOOK: Avigad, Theorem Proving in Lean 4 (online textbook, 2024)
+  url: https://leanprover.github.io/theorem_proving_in_lean4/
+  "Interactive mode and the example idiom for pedagogy"
+
+PAPER: Leroy et al., "CompCert -- A Formally Verified Optimizing C Compiler", Commun. ACM 52(7):107 (2009)
+  url: https://doi.org/10.1145/1538788.1538814
+  doi: 10.1145/1538788.1538814
+  "Executable specification philosophy: the type is the primary documentation"
+
+PAPER: Klein et al., "seL4: Formal verification of an OS kernel", SOSP (2009)
+  url: https://doi.org/10.1145/1629575.1629596
+  doi: 10.1145/1629575.1629596
+  "Functional correctness via refinement; spec readable independently of proof"
+
+PAPER: S. Navas et al. (PDG), "Review of Particle Physics", Phys. Rev. D 110, 030001 (2024)
+  url: https://doi.org/10.1103/PhysRevD.110.030001
+  doi: 10.1103/PhysRevD.110.030001
+  "Experimental anchor for validation-mode demonstrations"
+-/
+
+
 import PhysProof.Validation.FundamentalConstantsTest
 import PhysProof.Validation.BellTest
 import PhysProof.Foundations.ItFromBit.Interpreter

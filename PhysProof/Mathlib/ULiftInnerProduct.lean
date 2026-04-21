@@ -4,6 +4,43 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PhysProof
 -/
 
+/- @dashboard
+id: ulift_inner_product
+label: Inner Product on ULift
+phase: 0
+difficulty: medium
+blocks:
+blockedBy:
+desc: Missing InnerProductSpace instance on ULift E. Mathlib has ULift.module and ULift.normedSpace but not the inner-product lift.
+relevance: Required for universe-polymorphic use of inner-product constructions, notably the iterated tensor product in PhysProofs Fock space bridge. Trivial universe bookkeeping.
+ref: Mathlib.Analysis.InnerProductSpace.Basic
+integrity: 100
+findings: 0
+contagion: 0
+---
+# Inner Product on ULift
+
+Mathlib-gap backport required by PhysProof downstream. See narrative for context.
+-/
+
+/- NARRATIVE
+This file provides the InnerProductSpace instance on Lean's universe-lift type ULift E, which Mathlib v4.30 curiously omits even though it supplies ULift.module, ULift.normedSpace, and ULift.seminormedAddCommGroup. The missing instance blocks universe-polymorphic inner-product constructions in PhysProof, most visibly the iterated tensor power in IteratedTensor.lean, which needs to traverse universe levels to stack Hilbert spaces recursively. The construction is trivial (the inner product on ULift E is literally <x.down, y.down>, and conjugate-symmetry and positivity follow from the underlying E's instance) but the absence from Mathlib is a hard stop without this shim. The instance is scoped to the PhysProof namespace to avoid shadowing a future upstream Mathlib version.
+-/
+
+/- REFERENCES
+PAPER: Lean Mathlib, Analysis.InnerProductSpace.Basic (module)
+  url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html
+  "Base InnerProductSpace typeclass this file instantiates on ULift"
+
+PAPER: Lean Mathlib, Data.ULift (module)
+  url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ULift.html
+  "ULift.module, ULift.normedSpace, and the other partial instances this file completes"
+
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics I, Ch. II (Hilbert Spaces), Academic Press (1980)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  "Reference for the inner-product structure being lifted"
+-/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Module.Basic
 

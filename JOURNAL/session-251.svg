@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 251 — transparency pass after the campaign">
+  <defs>
+    <linearGradient id="sky251full" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="auditGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="honestGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blockedGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softblur">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#sky251full)"/>
+
+  <g opacity="0.22" fill="#94a3b8">
+    <circle cx="60" cy="40" r="0.9"/>
+    <circle cx="130" cy="70" r="0.7"/>
+    <circle cx="215" cy="35" r="1.1"/>
+    <circle cx="280" cy="82" r="0.7"/>
+    <circle cx="360" cy="48" r="0.8"/>
+    <circle cx="445" cy="25" r="1"/>
+    <circle cx="530" cy="62" r="0.75"/>
+    <circle cx="615" cy="40" r="0.95"/>
+    <circle cx="700" cy="78" r="0.7"/>
+    <circle cx="780" cy="30" r="1.05"/>
+    <circle cx="855" cy="68" r="0.8"/>
+  </g>
+
+  <text x="450" y="30" text-anchor="middle" font-family="ui-monospace" font-size="13" fill="#e2e8f0" font-weight="bold">Session 251 — transparency pass after the campaign</text>
+  <text x="450" y="48" text-anchor="middle" font-family="ui-monospace" font-size="9" fill="#94a3b8">six parallel streams · one deletion · three real proofs · two honest sorrys · two published audits</text>
+
+  <g transform="translate(30,75)">
+    <text x="0" y="0" font-family="ui-monospace" font-size="9" fill="#e2e8f0" font-weight="bold">Parallel streams (6)</text>
+    <g transform="translate(0,15)">
+      <circle cx="8" cy="6" r="6" fill="url(#blockedGlow)"/><circle cx="8" cy="6" r="3" fill="#ef4444"/>
+      <text x="22" y="10" font-family="ui-monospace" font-size="8" fill="#fecaca">Weyl perturbation — BLOCKED (Mathlib PR ~500 lines)</text>
+    </g>
+    <g transform="translate(0,30)">
+      <circle cx="8" cy="6" r="6" fill="url(#blockedGlow)"/><circle cx="8" cy="6" r="3" fill="#ef4444"/>
+      <text x="22" y="10" font-family="ui-monospace" font-size="8" fill="#fecaca">symMap descent — BLOCKED (SymmetricPower UP + PiTensor.cons)</text>
+    </g>
+    <g transform="translate(0,45)">
+      <circle cx="8" cy="6" r="6" fill="url(#auditGlow)"/><circle cx="8" cy="6" r="3" fill="#f59e0b"/>
+      <text x="22" y="10" font-family="ui-monospace" font-size="8" fill="#fde68a">71-finding axiom-discharge audit — COMPLETE (59 P-VACUOUS / 12 D-PRINCIPLED)</text>
+    </g>
+    <g transform="translate(0,60)">
+      <circle cx="8" cy="6" r="6" fill="url(#blockedGlow)"/><circle cx="8" cy="6" r="3" fill="#ef4444"/>
+      <text x="22" y="10" font-family="ui-monospace" font-size="8" fill="#fecaca">FockSpace v4.30 re-probe — BLOCKED-SAME (statement false for infinite-dim h)</text>
+    </g>
+    <g transform="translate(0,75)">
+      <circle cx="8" cy="6" r="6" fill="url(#auditGlow)"/><circle cx="8" cy="6" r="3" fill="#f59e0b"/>
+      <text x="22" y="10" font-family="ui-monospace" font-size="8" fill="#fde68a">20 conditional-form + 3 weak-closure audit — COMPLETE (1 TAUTOLOGICAL)</text>
+    </g>
+    <g transform="translate(0,90)">
+      <circle cx="8" cy="6" r="6" fill="url(#honestGlow)"/><circle cx="8" cy="6" r="3" fill="#10b981"/>
+      <text x="22" y="10" font-family="ui-monospace" font-size="8" fill="#6ee7b7">P-VACUOUS shrinker — 3 real proofs + 2 honest sorrys</text>
+    </g>
+  </g>
+
+  <g transform="translate(500,75)">
+    <text x="0" y="0" font-family="ui-monospace" font-size="9" fill="#e2e8f0" font-weight="bold">Real proofs landed</text>
+    <g transform="translate(0,14)">
+      <circle cx="5" cy="5" r="3" fill="#34d399"/>
+      <text x="15" y="9" font-family="ui-monospace" font-size="8" fill="#ecfdf5">sprinklingLocallyFinite    · Set.toFinite _</text>
+    </g>
+    <g transform="translate(0,28)">
+      <circle cx="5" cy="5" r="3" fill="#34d399"/>
+      <text x="15" y="9" font-family="ui-monospace" font-size="8" fill="#ecfdf5">sprinklingIsFaithful       · ⟨inj, Iff.rfl⟩</text>
+    </g>
+    <g transform="translate(0,42)">
+      <circle cx="5" cy="5" r="3" fill="#34d399"/>
+      <text x="15" y="9" font-family="ui-monospace" font-size="8" fill="#ecfdf5">cdtReggeLimit             · unfold; ring</text>
+    </g>
+    <g transform="translate(0,60)">
+      <text x="0" y="0" font-family="ui-monospace" font-size="9" fill="#e2e8f0" font-weight="bold">Shrunk to honest sorry</text>
+    </g>
+    <g transform="translate(0,74)">
+      <circle cx="5" cy="5" r="3" fill="#fbbf24"/>
+      <text x="15" y="9" font-family="ui-monospace" font-size="8" fill="#fef3c7">areaSpectrum_discrete     · Ashtekar-Lewandowski</text>
+    </g>
+    <g transform="translate(0,88)">
+      <circle cx="5" cy="5" r="3" fill="#fbbf24"/>
+      <text x="15" y="9" font-family="ui-monospace" font-size="8" fill="#fef3c7">bdAction_2d_chain_example · corrected value 2→6</text>
+    </g>
+  </g>
+
+  <g transform="translate(30,205)">
+    <text x="0" y="0" font-family="ui-monospace" font-size="9" fill="#e2e8f0" font-weight="bold">Honest count deltas</text>
+    <g transform="translate(0,18)">
+      <text x="0" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">Genuine</text>
+      <text x="85" y="0" font-family="ui-monospace" font-size="8" fill="#e2e8f0">673</text>
+      <text x="120" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">→</text>
+      <text x="140" y="0" font-family="ui-monospace" font-size="8" fill="#10b981" font-weight="bold">674</text>
+      <text x="175" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">(+1)</text>
+    </g>
+    <g transform="translate(0,32)">
+      <text x="0" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">Specified</text>
+      <text x="85" y="0" font-family="ui-monospace" font-size="8" fill="#e2e8f0">20</text>
+      <text x="120" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">→</text>
+      <text x="140" y="0" font-family="ui-monospace" font-size="8" fill="#10b981" font-weight="bold">19</text>
+      <text x="175" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">(−1)</text>
+    </g>
+    <g transform="translate(0,46)">
+      <text x="0" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">AD silent</text>
+      <text x="85" y="0" font-family="ui-monospace" font-size="8" fill="#e2e8f0">60</text>
+      <text x="120" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">→</text>
+      <text x="140" y="0" font-family="ui-monospace" font-size="8" fill="#10b981" font-weight="bold">55</text>
+      <text x="175" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">(−5)</text>
+    </g>
+    <g transform="translate(0,60)">
+      <text x="0" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">Open tracked</text>
+      <text x="85" y="0" font-family="ui-monospace" font-size="8" fill="#e2e8f0">0</text>
+      <text x="120" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">→</text>
+      <text x="140" y="0" font-family="ui-monospace" font-size="8" fill="#fbbf24" font-weight="bold">2</text>
+      <text x="175" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">(+2)</text>
+    </g>
+    <g transform="translate(0,74)">
+      <text x="0" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">Headline done</text>
+      <text x="85" y="0" font-family="ui-monospace" font-size="8" fill="#e2e8f0">706</text>
+      <text x="120" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">→</text>
+      <text x="140" y="0" font-family="ui-monospace" font-size="8" fill="#e2e8f0">706</text>
+      <text x="175" y="0" font-family="ui-monospace" font-size="8" fill="#94a3b8">(−)</text>
+    </g>
+  </g>
+
+  <g transform="translate(300,205)">
+    <text x="0" y="0" font-family="ui-monospace" font-size="9" fill="#e2e8f0" font-weight="bold">Pregeometry remains</text>
+    <g transform="translate(0,18)">
+      <rect x="0" y="-4" width="220" height="10" rx="2" fill="#1e293b" stroke="#334155"/>
+      <rect x="0" y="-4" width="35" height="10" rx="2" fill="#10b981"/>
+      <rect x="35" y="-4" width="185" height="10" fill="#dc2626" fill-opacity="0.8"/>
+      <text x="110" y="4" text-anchor="middle" font-family="ui-monospace" font-size="7" fill="#fff">5 of 32 Pregeometry P-VACUOUS retired</text>
+    </g>
+    <text x="0" y="34" font-family="ui-monospace" font-size="7" fill="#94a3b8">27 left, ~4 per cluster — future batched refactor</text>
+
+    <text x="0" y="54" font-family="ui-monospace" font-size="9" fill="#e2e8f0" font-weight="bold">Commits landed on main</text>
+    <text x="0" y="68" font-family="ui-monospace" font-size="7" fill="#cbd5e1">bb1b4ea7 · 1470b8be · f666ba2f · 1b0c41ed ·</text>
+    <text x="0" y="80" font-family="ui-monospace" font-size="7" fill="#cbd5e1">5088e11f · f7c2c236 · e1922211 · 617b43af · 1023e3c8</text>
+  </g>
+
+  <g transform="translate(690,195)">
+    <g transform="translate(0,10)">
+      <ellipse cx="50" cy="50" rx="48" ry="28" fill="#0891b2" fill-opacity="0.65" stroke="#0e7490" stroke-width="0.8"/>
+      <ellipse cx="50" cy="44" rx="36" ry="20" fill="#06b6d4" fill-opacity="0.4"/>
+      <circle cx="38" cy="42" r="3.2" fill="#fef3c7"/>
+      <circle cx="38" cy="42" r="1.5" fill="#0f172a"/>
+      <circle cx="62" cy="42" r="3.2" fill="#fef3c7"/>
+      <circle cx="62" cy="42" r="1.5" fill="#0f172a"/>
+      <path d="M 44 52 Q 50 56 56 52" fill="none" stroke="#0f172a" stroke-width="1"/>
+      <g stroke="#0891b2" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M 20 68 Q 12 76 16 92">
+          <animate attributeName="d" values="M 20 68 Q 12 76 16 92; M 20 68 Q 10 80 22 96; M 20 68 Q 12 76 16 92" dur="4s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 35 72 Q 28 84 34 95">
+          <animate attributeName="d" values="M 35 72 Q 28 84 34 95; M 35 72 Q 30 86 42 96; M 35 72 Q 28 84 34 95" dur="3.5s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 50 74 L 50 97">
+          <animate attributeName="d" values="M 50 74 L 50 97; M 50 74 Q 52 85 48 98; M 50 74 L 50 97" dur="4.5s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 65 72 Q 72 84 66 95">
+          <animate attributeName="d" values="M 65 72 Q 72 84 66 95; M 65 72 Q 70 86 58 96; M 65 72 Q 72 84 66 95" dur="3.7s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 80 68 Q 88 76 84 92">
+          <animate attributeName="d" values="M 80 68 Q 88 76 84 92; M 80 68 Q 90 80 78 96; M 80 68 Q 88 76 84 92" dur="4.2s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+    <g transform="translate(105,35)">
+      <rect x="0" y="0" width="105" height="50" rx="4" fill="#0f172a" stroke="#334155"/>
+      <path d="M 0 10 L -6 15 L 0 20 Z" fill="#0f172a" stroke="#334155"/>
+      <text x="52" y="15" text-anchor="middle" font-family="ui-monospace" font-size="7" fill="#cbd5e1">octopus, again:</text>
+      <text x="52" y="28" text-anchor="middle" font-family="ui-monospace" font-size="7" fill="#e2e8f0">"eight arms for six</text>
+      <text x="52" y="39" text-anchor="middle" font-family="ui-monospace" font-size="7" fill="#e2e8f0">streams, two to audit</text>
+      <text x="52" y="50" text-anchor="middle" font-family="ui-monospace" font-size="7" fill="#94a3b8">what is already done."</text>
+    </g>
+  </g>
+
+  <g transform="translate(30,290)">
+    <text x="0" y="0" font-family="ui-monospace" font-size="7" fill="#64748b">Build: lake build — 8488 jobs clean · open 2 → 4 (2 shrunk-sorry) · stuck 2 (FockSpace)</text>
+    <text x="530" y="0" font-family="ui-monospace" font-size="7" fill="#64748b">honest 673 → 674 · specified 20 → 19 · AD-silent 60 → 55</text>
+  </g>
+</svg>

@@ -4,6 +4,45 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PhysProof (backport of Mathlib PR #37297 by TJHeeringa)
 -/
 
+/- @dashboard
+id: schur_hadamard
+label: Schur Product Theorem (Hadamard)
+phase: 0
+difficulty: medium
+blocks:
+blockedBy:
+desc: Verbatim backport of Mathlib PR #37297 (Schur product theorem for Hadamard product). PhysProof is pinned to v4.30.0-rc1 which predates the PR.
+relevance: Matrix.PosSemidef.hadamard, Matrix.PosDef.hadamard, and the Kronecker-sandwich rewrites (dotProduct_hadamard_mulVec_eq_kronecker). Will be deleted when PhysProof upgrades past PR #37297.
+ref: Schur 1911; Mathlib PR #37297 by TJHeeringa
+integrity: 100
+findings: 0
+contagion: 0
+---
+# Schur Product Theorem (Hadamard)
+
+Mathlib-gap backport required by PhysProof downstream. See narrative for context.
+-/
+
+/- NARRATIVE
+This file is a verbatim backport of Mathlib pull request #37297 by TJHeeringa: the Schur product theorem, which states that the Hadamard (entrywise) product of two positive-semidefinite matrices is again positive semidefinite. PhysProof is pinned to Mathlib v4.30.0-rc1, which does not yet contain the PR, and the theorem is needed inline so that the PermanentPosSemidef module can reduce the permanent bound to a tensor-of-PSD-matrices argument. The canonical proof uses the vectorization of a PSD matrix M as M = sum_i (u_i u_i^*) and the identity (A circ B) = diag(vec a)^T (A otimes B) diag(vec a), turning the Hadamard product into a Kronecker sandwich between "vectorized diagonals". The backport will be deleted when PhysProof upgrades past the Mathlib pin that includes PR #37297.
+-/
+
+/- REFERENCES
+PAPER: Schur, "Bemerkungen zur Theorie der beschrankten Bilinearformen mit unendlich vielen Veranderlichen", J. Reine Angew. Math. 140, 1 (1911)
+  url: https://doi.org/10.1515/crll.1911.140.1
+  doi: 10.1515/crll.1911.140.1
+  "Original statement and proof of the Schur product theorem"
+
+PAPER: TJHeeringa, Mathlib PR #37297 (Schur product theorem for the Hadamard product)
+  url: https://github.com/leanprover-community/mathlib4/pull/37297
+  "The upstream PR this file backports verbatim"
+
+TEXTBOOK: Horn & Johnson, Matrix Analysis, 2nd ed., Cambridge (2012)
+  url: https://doi.org/10.1017/CBO9781139020411
+  doi: 10.1017/CBO9781139020411
+  "Ch. 5: comprehensive treatment of Hadamard product and Schur theorem"
+-/
+
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 import Mathlib.LinearAlgebra.Matrix.Kronecker

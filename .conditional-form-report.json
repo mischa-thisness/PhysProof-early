@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T08:21:55.239416+00:00",
+  "generated": "2026-04-21T17:38:59.250381+00:00",
   "conditional_form": [
     {
       "name": "stones_theorem",
@@ -31,7 +31,7 @@
     {
       "name": "cpt_implies_equal_masses",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 513,
+      "line": 553,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0398, h_intertwine",
       "self_annotated": true,
@@ -94,7 +94,7 @@
     {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1389,
+      "line": 1392,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -110,18 +110,9 @@
       "counted_as_done": true
     },
     {
-      "name": "universal_approximation_scalar",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 384,
-      "classification": "CONDITIONAL-FORM",
-      "reason": "Anonymous constructor with 6/6 elements from hypotheses: m, W\u2081, b\u2081, W\u2082, b\u2082, h_uat",
-      "self_annotated": true,
-      "counted_as_done": true
-    },
-    {
       "name": "neural_extends_bf_gap_detection",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1062,
+      "line": 1036,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: m, W\u2081, b\u2081, W\u2082, b\u2082, h_approx",
       "self_annotated": true,
@@ -166,7 +157,7 @@
     {
       "name": "yang_mills_existence_and_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 239,
+      "line": 241,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 10/10 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -175,7 +166,7 @@
     {
       "name": "yang_mills_3d_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 407,
+      "line": 499,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -184,9 +175,9 @@
   ],
   "tautological": [],
   "stats": {
-    "total_theorems": 1471,
-    "conditional_count": 20,
+    "total_theorems": 1470,
+    "conditional_count": 19,
     "tautological_count": 0
   },
-  "done_count_adjustment": "20 theorems counted as 'done' are actually conditional-form"
+  "done_count_adjustment": "19 theorems counted as 'done' are actually conditional-form"
 }

@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-21T08:21:54.394607+00:00",
-  "total_axioms": 164,
-  "total_findings": 71,
+  "generated": "2026-04-21T17:39:00.507285+00:00",
+  "total_axioms": 162,
+  "total_findings": 66,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -73,38 +73,22 @@
       "line": 291,
       "axiom": "BDActionContinuumLimitHolds.placeholder",
       "axiom_location": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean:289",
-      "proof_preview": "BDActionContinuumLimitHolds.placeholder                                                                             opaque BDAction2dChainEx"
-    },
-    {
-      "theorem": "bdAction_2d_chain_example",
-      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 308,
-      "axiom": "BDAction2dChainExampleHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean:299",
-      "proof_preview": "BDAction2dChainExampleHolds.placeholder"
-    },
-    {
-      "theorem": "cdtReggeLimit",
-      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 199,
-      "axiom": "CdtReggeLimitHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:197",
-      "proof_preview": "CdtReggeLimitHolds.placeholder                                                                                                              "
+      "proof_preview": "BDActionContinuumLimitHolds.placeholder"
     },
     {
       "theorem": "cdtPhaseStructure",
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 223,
+      "line": 236,
       "axiom": "CdtPhaseStructureHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:221",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:234",
       "proof_preview": "CdtPhaseStructureHolds.placeholder                                                                                                          "
     },
     {
       "theorem": "cdtSpectralDimensionReduction",
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 246,
+      "line": 259,
       "axiom": "CdtSpectralDimensionReductionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:244",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:257",
       "proof_preview": "CdtSpectralDimensionReductionHolds.placeholder"
     },
     {
@@ -188,43 +172,35 @@
       "proof_preview": "ReggeParallelsWilsonHolds.placeholder"
     },
     {
-      "theorem": "areaSpectrum_discrete",
-      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 243,
-      "axiom": "AreaSpectrumDiscreteHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:233",
-      "proof_preview": "AreaSpectrumDiscreteHolds.placeholder                                                                                                       "
-    },
-    {
       "theorem": "volumeZero_lowValence",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 269,
+      "line": 282,
       "axiom": "VolumeZeroLowValenceHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:256",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:269",
       "proof_preview": "VolumeZeroLowValenceHolds.placeholder                                                                                                 opaque"
     },
     {
       "theorem": "volumeOperator_selfAdjoint",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 287,
+      "line": 300,
       "axiom": "VolumeOperatorSelfAdjointHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:278",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:291",
       "proof_preview": "VolumeOperatorSelfAdjointHolds.placeholder                                                                                                  "
     },
     {
       "theorem": "spinNetwork_from_triangulation",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 314,
+      "line": 327,
       "axiom": "SpinNetworkFromTriangulationHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:300",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:313",
       "proof_preview": "SpinNetworkFromTriangulationHolds.placeholder                                                                                               "
     },
     {
       "theorem": "spinNetwork_holonomy",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 337,
+      "line": 350,
       "axiom": "SpinNetworkHolonomyHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:323",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean:336",
       "proof_preview": "SpinNetworkHolonomyHolds.placeholder"
     },
     {
@@ -284,43 +260,27 @@
       "proof_preview": "SpinfoamCompositionHolds.placeholder"
     },
     {
-      "theorem": "sprinklingIsFaithful",
-      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 159,
-      "axiom": "SprinklingIsFaithfulHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:153",
-      "proof_preview": "SprinklingIsFaithfulHolds.placeholder                                                                      opaque SprinklingExpectedCountHol"
-    },
-    {
       "theorem": "sprinklingExpectedCount",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 173,
+      "line": 186,
       "axiom": "SprinklingExpectedCountHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:167",
-      "proof_preview": "SprinklingExpectedCountHolds.placeholder                                                                      opaque SprinklingLocallyFinite"
-    },
-    {
-      "theorem": "sprinklingLocallyFinite",
-      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 187,
-      "axiom": "SprinklingLocallyFiniteHolds.placeholder",
       "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:180",
-      "proof_preview": "SprinklingLocallyFiniteHolds.placeholder                                                                                                    "
+      "proof_preview": "SprinklingExpectedCountHolds.placeholder"
     },
     {
       "theorem": "myrheimMeyerDimension",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 215,
+      "line": 233,
       "axiom": "MyrheimMeyerDimensionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:213",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:231",
       "proof_preview": "MyrheimMeyerDimensionHolds.placeholder                                                               opaque MyrheimMeyer2dHolds : Prop"
     },
     {
       "theorem": "myrheimMeyer_2d",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 233,
+      "line": 251,
       "axiom": "MyrheimMeyer2dHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:223",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:241",
       "proof_preview": "MyrheimMeyer2dHolds.placeholder"
     },
     {
@@ -550,17 +510,17 @@
     {
       "theorem": "montgomeryPairCorrelation",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 322,
+      "line": 394,
       "axiom": "MontgomeryPairCorrelationHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:320",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:392",
       "proof_preview": "MontgomeryPairCorrelationHolds.placeholder                                                                                                  "
     },
     {
       "theorem": "connesTraceFormula",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 350,
+      "line": 422,
       "axiom": "ConnesTraceFormulaHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:348",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:420",
       "proof_preview": "ConnesTraceFormulaHolds.placeholder"
     },
     {
