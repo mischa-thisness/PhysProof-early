@@ -184,7 +184,7 @@ export async function handleApiRequest(request, env, path, url) {
         // Normal events: dedup via hash set (O(1) lookup instead of O(n) scan)
         const events = await env.PHYSPROOF.get("events", "json") || [];
         const dedupKey = event.type + '|' + event.target + '|' + event.message;
-        const recentKeys = new Set(events.slice(-100).map(e => e.type + '|' + e.target + '|' + e.message));
+        const recentKeys = new Set(events.slice(-500).map(e => e.type + '|' + e.target + '|' + e.message));
         if (!recentKeys.has(dedupKey)) events.push(event);
         await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
         await env.PHYSPROOF.put("last-activity", event.received_at);

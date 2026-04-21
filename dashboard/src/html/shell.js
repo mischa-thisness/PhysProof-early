@@ -2469,9 +2469,18 @@ function renderStats() {
   // Find the most recent event per target (dedup) and the latest overall message
   var latestByTarget = {};
   var latestEvent = null;
+  // Session 248: expanded "current activity" set. Previously only proof-loop event
+  // types counted (attempt/strategy/code/proved/stuck/error); that left the status
+  // line stuck on "no activity" during tooling + audit sessions. Now honest-count
+  // events, milestones, insights, axiom alarms, and discoveries all register.
+  var CURRENT_ACTIVITY_TYPES = {
+    attempt:1, strategy:1, code:1, proved:1, stuck:1, error:1,
+    insight:1, milestone:1, axiom_alarm:1, note:1,
+    discovery:1, pattern:1, pivot:1, eureka:1
+  };
   for (var sei = 0; sei < sessionEvents.length; sei++) {
     var sev = sessionEvents[sei];
-    if (sev.type === 'attempt' || sev.type === 'strategy' || sev.type === 'code' || sev.type === 'proved' || sev.type === 'stuck' || sev.type === 'error') {
+    if (CURRENT_ACTIVITY_TYPES[sev.type]) {
       if (sev.target) latestByTarget[sev.target] = sev;
       latestEvent = sev;
     }
@@ -2487,6 +2496,12 @@ function renderStats() {
       currentActivity = '<span style="color:var(--red)">\u2717</span> ' + desc;
     } else if (latestEvent.type === 'error') {
       currentActivity = '<span style="color:var(--red)">\u26a0</span> ' + desc;
+    } else if (latestEvent.type === 'axiom_alarm') {
+      currentActivity = '<span style="color:var(--amber)">\u26a0</span> ' + desc;
+    } else if (latestEvent.type === 'milestone') {
+      currentActivity = '<span style="color:var(--coral)">\u2605</span> ' + desc;
+    } else if (latestEvent.type === 'insight') {
+      currentActivity = '<span style="color:#a28de8">\u2726</span> ' + desc;
     } else {
       currentActivity = desc;
     }
@@ -7047,7 +7062,17 @@ var TYPE_COLORS = {
   reasoning:'var(--ev-discovery)',
   goal_state:'var(--cyan)', tactic_progress:'var(--text2)', eureka:'#FFD700', loogle_hit:'var(--ev-discovery)', leansearch_hit:'var(--ev-discovery)',
   struggle:'var(--red)', explain:'var(--cyan)', connection:'var(--ev-translation)',
-  wrong:'#ff4444', question:'var(--amber)', calibration:'var(--warning-text)'
+  wrong:'#ff4444', question:'var(--amber)', calibration:'var(--warning-text)',
+  // Session 248 — fills for every type the lifecycle scripts actually emit.
+  // Previously these fell through to var(--text3) (gray) and looked like errors or noise.
+  note:'#8bb4d4',                    // low-severity audit flag (muted blue)
+  pipeline_step:'var(--text3)',      // automated telemetry
+  vitals:'var(--text3)',             // session vitals heartbeat
+  inverter:'var(--text2)',           // home-assistant inverter gauge
+  session_start:'var(--green)',      // session beginning
+  session_end:'var(--coral)',        // session ending (matches milestone)
+  build:'var(--cyan)',               // unified with lakebuild
+  code:'var(--blue)'                 // "key change" events; same family as attempt
 };
 
 function formatEventMessage(e) {
@@ -8218,6 +8243,7 @@ function renderLiveView() {
     + '<button class="nav-link event-filter-btn" data-filter="process" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['strategy'] || 'var(--text3)') + '44">' + '\u2699 process</button>'
     + '<button class="nav-link event-filter-btn" data-filter="build" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['error'] || 'var(--text3)') + '44">' + '\u2692 build</button>'
     + '<button class="nav-link event-filter-btn" data-filter="milestone" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['milestone'] || 'var(--text3)') + '44">' + '\u2691 sessions</button>'
+    + '<button class="nav-link event-filter-btn" data-filter="honesty" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['axiom_alarm'] || 'var(--text3)') + '44" title="Honest-count audit events (session 247+)">' + '\u2696 honesty</button>'
     + '<span style="flex:1"></span>'
     + '</div>'
     + '<div id="new-events-badge" style="display:none;position:sticky;top:0;z-index:2;text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));border-bottom:1px solid var(--green)" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></div>'
@@ -8270,7 +8296,11 @@ function renderLiveView() {
     thinking: ['pivot','wrong','question','calibration','connection','counterexample','struggle','explain','difficulty_revision','translation','dependency','pattern'],
     process: ['strategy','stuck','attempt'],
     build: ['build','lakebuild','error','axiom_alarm'],
-    milestone: ['milestone','session_start','session_end']
+    milestone: ['milestone','session_start','session_end'],
+    // Session 248: honesty filter bundles the emissions produced by
+    // detect-axiom-discharge / detect-exfalso-vacuous / detect-unused-hypothesis
+    // / classify-proof-kind plus per-session phantom-guard markers.
+    honesty: ['axiom_alarm','note','insight','milestone','pipeline_step']
   };
   function applyEventFilters() {
     var activeBtn = document.querySelector('.event-filter-btn.active');

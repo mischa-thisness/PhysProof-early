@@ -60,7 +60,7 @@ if [ -f "$PREV_JOURNAL" ] && grep -q 'Auto-generated: yes' "$PREV_JOURNAL" 2>/de
         echo "  ⚠ Phantom-session guard: previous session $PREV_NUM is a fresh auto-stub (age: ${JOURNAL_AGE}s, no new proofs). Reusing session number $PREV_NUM."
         SESSION_NUM=$PREV_NUM
         # Emit so the dashboard records the reuse
-        bash scripts/emit.sh pipeline_step "session_$PREV_NUM" "phantom-guard: reusing session $PREV_NUM (previous stub was only ${JOURNAL_AGE}s old)" 2>/dev/null || true
+        bash scripts/emit.sh pipeline_step "session_$(printf '%03d' "$PREV_NUM")" "phantom-guard: reusing session $PREV_NUM (previous stub was only ${JOURNAL_AGE}s old)" 2>/dev/null || true
     fi
 fi
 
@@ -78,7 +78,10 @@ echo "+==========================================+"
 # BUILD CACHE: Skip if no .lean files changed since last clean build.
 # The cache marker is .build-clean-stamp — touched after each clean build.
 # ══════════════════════════════════════════════════════════════════════
-# ── Step 0: Freshness watchdog (quick, pre-build) ──
+# ── Step 0a: Proactive activity.log rotation (prevent unbounded growth) ──
+bash "$(dirname "$0")/rotate-activity-log.sh" 2>/dev/null || true
+
+# ── Step 0b: Freshness watchdog (quick, pre-build) ──
 echo "-> [0/10] Freshness check..."
 FRESHNESS_OUT=$(python3 scripts/freshness-watchdog.py --repair 2>/dev/null | tail -15 || echo "(freshness check unavailable)")
 echo "   $(python3 scripts/freshness-watchdog.py --summary 2>/dev/null || echo '(unavailable)')"

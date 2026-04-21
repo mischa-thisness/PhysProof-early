@@ -123,11 +123,38 @@ print(json.dumps(d))
     echo "Inverter: ${battery_v}V ${load_w}W ${output_v}VAC ${temp_f}F Solar:${solar_w}W"
 }
 
+# ── Heartbeat update ──────────────────────────────────────────────
+# Writes the current time + our PID into .daemon-registry.json so the
+# freshness watchdog can tell a live daemon from a stale one. Called
+# at the top of each loop iteration (best-effort, silent on failure).
+update_heartbeat() {
+    local registry="$PROJECT_DIR/.daemon-registry.json"
+    [ -f "$registry" ] || return 0
+    local my_pid="$$"
+    python3 - "$registry" "$my_pid" <<'PY' 2>/dev/null || true
+import json, os, sys, time
+path, pid = sys.argv[1], int(sys.argv[2])
+try:
+    with open(path) as f:
+        r = json.load(f)
+    r.setdefault("daemons", {}).setdefault("inverter", {})
+    r["daemons"]["inverter"]["heartbeat"] = int(time.time())
+    r["daemons"]["inverter"]["pid"] = pid
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(r, f, indent=2)
+    os.replace(tmp, path)
+except Exception:
+    pass
+PY
+}
+
 # Main
 LOOP_INTERVAL="${2:-}"
 if [ "${1:-}" = "--loop" ] && [ -n "$LOOP_INTERVAL" ]; then
     echo "Pushing inverter data every ${LOOP_INTERVAL}s (Ctrl+C to stop)"
     while true; do
+        update_heartbeat
         push_once || true
         sleep "$LOOP_INTERVAL"
     done

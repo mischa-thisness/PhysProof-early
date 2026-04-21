@@ -31,6 +31,24 @@ fi
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
 
+# ── Offline-mode warning ─────────────────────────────────────────────
+# Previously, missing env vars caused silent event drops — a remote
+# observer watching the dashboard saw nothing and had no idea why.
+# Now emit a one-per-process warning to stderr so scripts don't spam.
+OFFLINE_WARN_MARKER="/tmp/physproof-emit-offline-warned.$$"
+if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
+    if [ ! -f "$OFFLINE_WARN_MARKER" ]; then
+        touch "$OFFLINE_WARN_MARKER" 2>/dev/null || true
+        if [ -z "$DASH_URL" ]; then
+            echo "emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only." >&2
+        fi
+        if [ -z "$SYNC_KEY" ]; then
+            echo "emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only." >&2
+        fi
+        echo "emit.sh: (set via .env or environment; this warning prints once per process.)" >&2
+    fi
+fi
+
 # ── Core push function (used by events + queue flush) ────────────────
 push_event() {
     local payload="$1"
@@ -55,9 +73,32 @@ push_event() {
 }
 
 # ── Queue management ─────────────────────────────────────────────────
+# Max queue depth before rotating old events to archive.
+# Prevents runaway .emit-queue if dashboard is down for long periods.
+QUEUE_MAX_LINES=1000
+QUEUE_ARCHIVE="$PROJECT_DIR/.emit-queue-archive"
+
 queue_event() {
     local payload="$1"
     echo "$payload" >> "$QUEUE_FILE"
+    # Rotate if oversized: keep latest QUEUE_MAX_LINES/2 in queue,
+    # append the rest (oldest) to .emit-queue-archive.
+    if [ -f "$QUEUE_FILE" ]; then
+        local lines
+        lines=$(wc -l < "$QUEUE_FILE" 2>/dev/null || echo 0)
+        if [ "$lines" -gt "$QUEUE_MAX_LINES" ]; then
+            local keep=$((QUEUE_MAX_LINES / 2))
+            local archive_count=$((lines - keep))
+            head -n "$archive_count" "$QUEUE_FILE" >> "$QUEUE_ARCHIVE" 2>/dev/null || true
+            local tmp
+            tmp=$(mktemp)
+            tail -n "$keep" "$QUEUE_FILE" > "$tmp" 2>/dev/null
+            mv "$tmp" "$QUEUE_FILE"
+            printf '[%s] queue_rotate | archived %d old events (queue was %d lines, kept latest %d)\n' \
+                "$(date '+%H:%M:%S')" "$archive_count" "$lines" "$keep" \
+                >> "$PROJECT_DIR/JOURNAL/activity.log"
+        fi
+    fi
 }
 
 flush_queue() {

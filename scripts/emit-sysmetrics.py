@@ -28,6 +28,32 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
 EMIT_SH = os.path.join(SCRIPT_DIR, "emit.sh")
 PID_FILE = os.path.join(PROJECT_DIR, ".sysmetrics.pid")
+REGISTRY_FILE = os.path.join(PROJECT_DIR, ".daemon-registry.json")
+
+
+def update_heartbeat():
+    """Update the sysmetrics heartbeat in the daemon registry.
+
+    Called at the top of each loop iteration so the freshness watchdog
+    reflects actual daemon health — not the frozen spawn timestamp.
+    Best-effort: fails silently if registry is missing or malformed.
+    """
+    try:
+        if not os.path.exists(REGISTRY_FILE):
+            return
+        with open(REGISTRY_FILE) as f:
+            r = json.load(f)
+        daemons = r.setdefault("daemons", {})
+        entry = daemons.setdefault("sysmetrics", {})
+        entry["heartbeat"] = int(time.time())
+        entry["pid"] = os.getpid()
+        # Atomic write
+        tmp = REGISTRY_FILE + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(r, f, indent=2)
+        os.replace(tmp, REGISTRY_FILE)
+    except Exception:
+        pass
 
 # Disk I/O rate tracking (need previous sample to compute delta)
 _prev_disk = None
@@ -388,6 +414,8 @@ def main():
     actual_sleep = interval  # adaptive: updated each iteration
 
     while _running:
+        # Heartbeat first — keeps freshness watchdog honest about daemon health
+        update_heartbeat()
         try:
             metrics = collect_metrics()
             emit(metrics)
@@ -410,15 +438,10 @@ def main():
                 )
             except Exception as e:
                 print(f"emit-stats error: {e}", file=sys.stderr)
-            try:
-                subprocess.run(
-                    ["bash", inverter_script],
-                    timeout=15,
-                    capture_output=True,
-                    text=True,
-                )
-            except Exception as e:
-                print(f"emit-inverter error: {e}", file=sys.stderr)
+            # Inverter one-shot push REMOVED (session 248): the inverter daemon
+            # already runs push-inverter.sh --loop 60 independently. Double-invoking
+            # caused duplicate `inverter` events on the dashboard and racing processes
+            # (see pgrep findings during session 248 audit).
 
             # Watchdog: flush emit queue if backlog > 50
             queue_file = os.path.join(PROJECT_DIR, ".emit-queue")

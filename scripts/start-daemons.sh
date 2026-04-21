@@ -96,7 +96,7 @@ print('stale' if stale else 'fresh')
 kill_daemon() {
     local name="$1"
 
-    # Try registry first
+    # 1. Try registry first (cheap, accurate when registry is fresh)
     if [ -f "$REGISTRY" ]; then
         local pid
         pid=$(python3 -c "
@@ -109,7 +109,7 @@ print(r.get('daemons', {}).get('$name', {}).get('pid', 0))
         fi
     fi
 
-    # Also try legacy PID file
+    # 2. Try legacy PID file
     local pid_file="$PROJECT_DIR/.${name}.pid"
     if [ -f "$pid_file" ]; then
         local pid
@@ -118,6 +118,36 @@ print(r.get('daemons', {}).get('$name', {}).get('pid', 0))
             kill "$pid" 2>/dev/null
         fi
         rm -f "$pid_file"
+    fi
+
+    # 3. pgrep for ORPHANS — daemons alive but not in registry or PID file.
+    #    (Fixes session 248 bug: two push-inverter daemons ran side-by-side.)
+    #    Uses anchored patterns against the full command line so shell/IDE
+    #    processes that mention the daemon name in a string don't match.
+    local pattern=""
+    case "$name" in
+        sysmetrics) pattern="^python3? [^ ]*emit-sysmetrics\.py" ;;
+        inverter)   pattern="^bash [^ ]*push-inverter\.sh --loop" ;;
+    esac
+    if [ -n "$pattern" ]; then
+        local orphans
+        # -a prints full command; we filter with grep -E then strip leading PID
+        orphans=$(pgrep -u "$USER" -a -f "push-inverter\.sh|emit-sysmetrics\.py" 2>/dev/null \
+                  | grep -E "$pattern" \
+                  | awk '{print $1}' \
+                  | grep -v "^$$$" || true)
+        if [ -n "$orphans" ]; then
+            local count
+            count=$(echo "$orphans" | wc -l)
+            echo "   $name: killing $count orphan(s): $(echo "$orphans" | tr '\n' ' ')"
+            echo "$orphans" | xargs -r kill 2>/dev/null || true
+            sleep 0.5
+            # SIGKILL stragglers
+            orphans=$(pgrep -u "$USER" -a -f "push-inverter\.sh|emit-sysmetrics\.py" 2>/dev/null \
+                      | grep -E "$pattern" \
+                      | awk '{print $1}' || true)
+            [ -n "$orphans" ] && echo "$orphans" | xargs -r kill -9 2>/dev/null || true
+        fi
     fi
 }
 
