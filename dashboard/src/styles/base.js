@@ -687,6 +687,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .pp-header h1 a[onclick*="deep400"] { display: none; }
   .pp-header h1 a[onclick*="honest500"] { display: none; }
   .pp-header h1 a[onclick*="patient600"] { display: none; }
+  .pp-header h1 a[onclick*="lucid700"] { display: none; }
   .pp-header h1 span[style*="text-muted"] { display: none; }
   .alffa-wrap { margin-top: 0 !important; }
   .alffa-wrap svg { height: 11px !important; }

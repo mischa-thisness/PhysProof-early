@@ -396,6 +396,7 @@ curious300  = _read_milestone('CURIOUS-300-DONE.md')
 deep400     = _read_milestone('DEEP-400-DONE.md')
 honest500   = _read_milestone('HONEST-500-DONE.md')
 patient600  = _read_milestone('PATIENT-600-DONE.md')
+lucid700    = _read_milestone('LUCID-700-DONE.md')
 
 statement_audit = ''
 if os.path.isfile('JOURNAL/statement-audit-147.md'):
@@ -603,6 +604,7 @@ payload = {
     'deep400': deep400,
     'honest500': honest500,
     'patient600': patient600,
+    'lucid700': lucid700,
     'statement_audit': statement_audit,
     'formalization_telescope': formalization_telescope,
     'references': references,
