@@ -65,6 +65,44 @@ immediately provable.
   blocker; tracked separately.
 -/
 
+/- NARRATIVE
+This file is the principled tracker for Mathlib infrastructure gaps that block
+PhysProof downstream. Unlike `sorry`d theorems, which are local placeholders,
+Mathlib debts are named axioms that make the upstream dependency explicit and
+auditable via `#print axioms`. Two gaps are currently tracked: the absence of
+`InnerProductSpace` instances on `SymmetricPower` and `ExteriorPower` of a
+Hilbert space, which block boson and fermion n-particle sector reasoning in
+`FockSpace.lean`. Both are standard textbook facts (Reed-Simon Vol. II Ch. X.7)
+whose Lean formalization is estimated at hundreds of lines of upstream tensor
+algebra work. The file also separates a closely-related but distinct issue,
+`instCompleteSpace` for the algebraic tensor powers: session 251 verified these
+are NOT completed by the IPS gap and require a PhysProof-side `UniformSpace.Completion`
+refactor — an architectural move towards "Fock space as Hilbert completion of
+algebraic symmetric tensor algebra" in the sense of Reed-Simon, not a Mathlib
+upstream blocker. The file contains zero sorrys by design; its purpose is to
+make the epistemic boundary between "proved", "axiom-discharged", and
+"upstream-pending" a first-class, machine-checkable object in the project.
+-/
+
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness, Academic Press (1975)
+  url: https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness
+  "Ch. X.7: Fock space as Hilbert completion of the algebraic symmetric tensor algebra; inner product on symmetric and exterior powers"
+
+TEXTBOOK: Bourbaki, Algebra I, Ch. III (Tensor Algebras, Exterior Algebras, Symmetric Algebras), Springer (1989)
+  url: https://doi.org/10.1007/978-3-662-07539-1
+  doi: 10.1007/978-3-662-07539-1
+  "§III.6-7: universal property and structure of symmetric and exterior powers"
+
+PAPER: Lean Mathlib, LinearAlgebra.TensorPower.Symmetric (module)
+  url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/TensorPower/Symmetric.html
+  "Type-level definition of SymmetricPower; InnerProductSpace instance still open"
+
+PAPER: Lean Mathlib, LinearAlgebra.ExteriorPower.Basic (module)
+  url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorPower/Basic.html
+  "Type-level definition of ExteriorPower; InnerProductSpace instance still open"
+-/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.LinearAlgebra.TensorPower.Symmetric

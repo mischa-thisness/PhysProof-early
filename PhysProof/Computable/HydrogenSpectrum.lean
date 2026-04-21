@@ -85,12 +85,48 @@ its energy levels, we certainly cannot compute the Yang-Mills mass gap.
 This file establishes the pattern for computable QFT predictions.
 -/
 
+/- NARRATIVE
+This file is the first place in PhysProof where a physical prediction comes
+out as an actual number. Most of the Hilbert-space machinery is
+`noncomputable` — it rests on classical logic, choice, and real-valued
+functions that Lean's kernel cannot reduce — but a thin layer of rational
+approximations built on `ℚ` recovers computability for the closed-form parts
+of the spectrum. The Bohr-model hydrogen energy E_n = -E_R/n² is exhibited
+as a `#eval`-reducible function with the Rydberg energy approximated as a
+rational, and similar treatment is given to harmonic-oscillator levels
+E_n = (n+1/2)ℏω and particle-in-a-box levels E_n = n²π²ℏ²/(2mL²). Each
+computed value is cross-checked against the same validation framework used
+for PDG-encoded experimental data, so that the bound-satisfaction theorem is
+the same whether the input comes from CERN or from `#eval`. This pattern —
+noncomputable proof-side definitions with parallel rational-approximation
+companions — is the template for future constructive predictions in QFT,
+including the Yang-Mills mass gap once a numerical extraction method exists.
+-/
+
 /- REFERENCES
 TEXTBOOK: Griffiths, "Introduction to Quantum Mechanics", Cambridge University Press, 3rd ed. (2018)
   url: https://doi.org/10.1017/9781316995433
   doi: 10.1017/9781316995433
   cited_by: 15000
   "Standard undergraduate QM textbook with exact hydrogen solutions"
+
+TEXTBOOK: Sakurai & Napolitano, "Modern Quantum Mechanics", 3rd ed., Cambridge (2020)
+  url: https://doi.org/10.1017/9781108587280
+  doi: 10.1017/9781108587280
+  cited_by: 7000
+  "Ch. 3-4: hydrogen atom, harmonic oscillator, spectrum derivations"
+
+PAPER: Tiesinga et al. (CODATA), "CODATA recommended values of the fundamental physical constants: 2022", Rev. Mod. Phys. 97, 025002 (2025)
+  url: https://doi.org/10.1103/RevModPhys.97.025002
+  doi: 10.1103/RevModPhys.97.025002
+  cited_by: 50
+  "Rydberg constant value used in the rational approximation"
+
+PAPER: Bohr, "On the Constitution of Atoms and Molecules", Phil. Mag. 26, 1 (1913)
+  url: https://doi.org/10.1080/14786441308634955
+  doi: 10.1080/14786441308634955
+  cited_by: 3500
+  "Original derivation of the E_n = -E_R/n² spectrum"
 -/
 
 import PhysProof.Validation.Consistency

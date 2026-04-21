@@ -1,3 +1,41 @@
+/- @dashboard
+id: gap_corr_structure_native
+label: BF Gap Correctness — native_decide & BF Infra
+phase: 0
+difficulty: hard
+blocks: gap_corr_structure_scan_checks
+blockedBy: gap_corr_frames
+desc: The slow-to-compile half of the bitmap correctness proof. Holds all native_decide verification proofs and BF input-insensitivity infrastructure (~47 native_decide, ~25 min compile).
+relevance: Isolates the expensive native_decide proofs so that edits to the active proof targets in Structure.lean don't trigger 25 min rebuilds. Verifies position matching, monotone flag property, generalized pair checks, and suffix independence.
+ref: GapDetector.lean lines 484-504
+integrity: 100
+findings: 0
+contagion: 0
+---
+# GapCorrectnessStructureNative
+
+The ~47 native_decide verification proofs + BF input-insensitivity
+infrastructure. Split from Structure to stop its edits from causing full
+native-compile rebuilds.
+-/
+
+/- NARRATIVE
+This module is the slow-to-compile half of the bitmap correctness proof —
+the wall where the native_decide proofs that burn ~25 minutes of compile
+time pile up. These proofs exhaustively verify what the Brainfuck gap
+detector does at the byte level: position matching for every one of the 31
+single-nonzero-byte positions; the monotone-flag property on cell 10 that
+drives the scan loop's correctness; a generalized pair check covering all
+(byte0, byteK) combinations; and worst-case suffix-independence showing that
+the scan loop's output depends only on whether the tail has any nonzero
+byte. It also carries the BF input-insensitivity infrastructure
+(`agreeModInput`, `noInput`, `bfRun_agreeModInput_noInput`) that lets the
+main proof treat the BF program as a pure function of its bytecode. The
+whole file is a performance firewall: shielding human-edited lemmas from
+the cost of re-running native_decide makes the gap-correctness proof
+tractable in practice.
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

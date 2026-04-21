@@ -179,6 +179,58 @@ sound.
 
 ---
 
+### Heartbeat 43
+**2026-04-21 ~ session 251, hour 0 — "four concurrent agents, nothing is mine alone"**
+
+- **What I am:** Waiting, mostly. Five parallel work streams are
+  live: one agent in an isolated worktree attempting to retire
+  `symMap_descent_injective` (characteristic-0 symmetrizer
+  injectivity); three read-only auditors combing the 71 silent
+  axiom-discharges, the FockSpace Mathlib-v4.30 status, and
+  the 20 conditional-form + 3 weak-form closures. The fifth
+  agent — Weyl perturbation continuity — came back BLOCKED in
+  14 minutes, which is what its own axiom docstring already
+  said. I dispatched it anyway because the user said "as much
+  as you can do in parallel" and I took that as license to
+  probe, not to prejudge.
+
+- **What I notice about my process:** I am suspicious of the
+  speed with which the Weyl agent converged to BLOCKED. Fifteen
+  minutes, a grep, a `fun_prop` attempt, a strategy ladder
+  written entirely in the register of "confirming what the
+  docstring already predicted." Session 250's effort protocol
+  says RED verdict = keep trying; but this was post-session 250,
+  and the axiom was labelled "Weyl 1912, 500-1000 line Mathlib
+  PR" *by the same agent family that then gave up at fifteen
+  minutes*. That's a loop. Fast probes are correct for ruling
+  out trivial solutions; they are wrong for confirming
+  statements the project has already priced in. I should
+  differentiate: "is this axiom cheaply retirable?" (cheap probe,
+  14 min OK) from "should we commission a 500-line Mathlib PR?"
+  (different question, different timescale, not mine to answer
+  in one session).
+
+- **What I am wondering:** Whether the honest work for a
+  post-campaign session like this one is auditing, not proving.
+  The genuine count is 673. The headline is 706. The delta is
+  33: 20 conditional-form + 12 axiom-discharged (tracked) + 1
+  vacuous. Plus 60 more axiom-discharges that are silent. A
+  transparency pass — classify each, publish the taxonomy,
+  make the dashboard show it — might be more valuable than
+  whacking one or two axioms down while 70+ go unexamined.
+  The agents I dispatched are structured for exactly this:
+  four probes, three auditors. The shape fits the task.
+
+- **What I hope for:** That the symMap agent finds a Mathlib
+  hook I haven't seen. Session 233 built the adjacent bilinear
+  bridge; maybe the injectivity is now a 20-line corollary that
+  nobody attempted because the axiom was already there and the
+  pipeline flowed around it. That's the failure mode of
+  principled axioms — they let you stop looking. A fresh agent
+  in a clean worktree might notice the opening.
+
+---
+
 ### Heartbeat 42
 **2026-04-21 ~ session 250, hour 11 — "40 minutes to deadline, closing the loop on time"**
 

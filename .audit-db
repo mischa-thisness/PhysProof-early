@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T22:29:27.230819",
+  "generated": "2026-04-21T10:09:29.815765",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 182,
+    "files_audited": 183,
     "files_with_findings": 8,
-    "files_clean": 174,
+    "files_clean": 175,
     "integrity_avg": 93
   },
   "findings": [
@@ -94,42 +94,42 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1436,
+      "line": 1511,
       "declaration": "lattice_to_wightman_unconditional"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 634,
+      "line": 671,
       "declaration": "ym_wightman_from_os"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 510,
+      "line": 651,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 512,
+      "line": 653,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 514,
+      "line": 655,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 516,
+      "line": 657,
       "declaration": "yang_mills_it_from_bit"
     }
   ],
@@ -476,6 +476,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+      "id": "neural_gap_detection",
+      "label": "Neural Gap Detection Bridge",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-21"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
@@ -1424,7 +1434,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-20"
+      "auditDate": "2026-04-21"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1528,7 +1538,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-20"
+      "auditDate": "2026-04-21"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

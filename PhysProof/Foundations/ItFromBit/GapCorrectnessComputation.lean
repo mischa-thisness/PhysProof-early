@@ -1,3 +1,41 @@
+/- @dashboard
+id: gap_corr_computation
+label: BF Gap Correctness — Computation Backbone
+phase: 0
+difficulty: hard
+blocks: gap_corr_frames, gap_corr_structure_native
+blockedBy: bf_interpreter
+desc: Computationally expensive native_decide checks and BF execution infrastructure for the bitmap gap-detector correctness proof. Split out from GapCorrectness so edits elsewhere don't trigger ~25 min native_decide rebuilds.
+relevance: One of three sibling modules underpinning bf_gap_correctness. Establishes fuel monotonicity, BF composition, scan-loop step-throughs, UInt8 bit-manipulation, bitmap encoding lemmas, and the 256-byte exhaustive native_decide checks. The compile-cost split keeps the logical-assembly file editable at human speed.
+ref: GapDetector.lean lines 484-504
+integrity: 100
+findings: 0
+contagion: 0
+---
+# GapCorrectnessComputation
+
+Heavy native_decide checks and BF-execution composition lemmas extracted
+from the bitmap gap-detector correctness proof. Keeps the three sibling
+modules (`Frames`, `StructureNative`, `StructureScanChecks`) at editable
+compile times.
+-/
+
+/- NARRATIVE
+This file is the computational-weight-bearing half of the bitmap gap-detector
+correctness proof. The original monolithic GapCorrectness module collected
+~57 native_decide proofs into a single unit and hit Lean's compiled-code
+size limit, crashing with exit code 134; the fix (session 157) was to shard
+the proof into four modules by compile cost, and this one holds the heaviest
+shard — fuel monotonicity, BF execution composition, per-iteration scan-loop
+step-throughs, UInt8 bit manipulation, bitmap encoding foldl invariants, and
+the 256-byte exhaustive checks on byte0. Every theorem here composes into
+the proof that the Brainfuck program at GapDetector.lean:484-504 really does
+compute the spectral gap function from the bitmap encoding, which in turn is
+the load-bearing step of the "It from Bit" bootstrap: the physical machine
+that runs Lean IS the witness that the gap exists. The file has no open
+sorrys and is regression-guarded by assertNoSorry.
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

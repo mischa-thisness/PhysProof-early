@@ -1,3 +1,40 @@
+/- @dashboard
+id: gap_corr_structure_scan_checks
+label: BF Gap Correctness — Scan Body Checks
+phase: 0
+difficulty: hard
+blocks: gap_corr_structure
+blockedBy: gap_corr_structure_native
+desc: 25 native_decide checks on the Brainfuck scan-body (cell10/FullState/Tape/WideTape × c8/c9 cases) plus extraction theorems, loop infrastructure, and prefix-suffix decomposition.
+relevance: Final compile-cost shard. Exhaustively verifies the scan-body's effect on all tape cells over all (c8, c9) configurations, then packages the verification as reusable extraction theorems (scanBody_postState_single, scanBody_wideTape_extract).
+ref: GapDetector.lean lines 484-504
+integrity: 100
+findings: 0
+contagion: 0
+---
+# GapCorrectnessStructureScanChecks
+
+25 native_decide proofs verifying the scan-body's tape behavior in all
+(c8, c9) configurations. Provides the extraction theorems used by the
+scan-loop induction in Structure.
+-/
+
+/- NARRATIVE
+This file contains the 25 native_decide checks that pin down the exact
+tape behavior of the Brainfuck scan-loop body, one step before the full
+loop iteration — the load-bearing computational verification that the
+logical-assembly proof in Structure can cite as a black box. The four
+check families (Cell10, FullState, Tape, WideTape) cross four (c8, c9)
+configurations to give the 16 exhaustive cases, plus nine supporting
+extraction theorems that reformulate the raw byte-level checks as
+structured claims about the scan body's effect on individual tape regions
+(`scanBody_postState_single`, `scanBody_wideTape_extract`). The file also
+holds prefix/suffix decomposition lemmas that let the main proof iterate
+across the 31-byte tail. Splitting these checks out of Structure stops
+Lean from having to re-run the ~16-min native_decide pass every time the
+human edits a tactic proof elsewhere in the gap-correctness chain.
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

@@ -1,3 +1,42 @@
+/- @dashboard
+id: gap_corr_structure
+label: BF Gap Correctness — Active Targets
+phase: 0
+difficulty: hard
+blocks: bf_gap_correctness
+blockedBy: gap_corr_structure_scan_checks, gap_corr_frames
+desc: The lightweight algebraic portion of the bitmap correctness proof. Contains only the active sorrys — scan-body state equality, loop induction, bitmap-canonical-form lemmas.
+relevance: Where the actual proof work happens. No native_decide proofs here, so edits are cheap. Depends on the pre-verified scan-body properties from StructureScanChecks. Any remaining open sorrys block bf_gap_correctness.
+ref: GapDetector.lean lines 484-504
+integrity: 100
+findings: 0
+contagion: 0
+---
+# GapCorrectnessStructure
+
+Active proof targets for the bitmap correctness proof: scan-body state
+equality, scan-loop induction, bitmap canonical form. No native_decide
+proofs — edits here do not trigger heavyweight recompilation.
+-/
+
+/- NARRATIVE
+This file is the human-edited front face of the bitmap gap-detector
+correctness proof. While the three sibling modules accumulate the 30+
+native_decide checks that characterize the BF program's tape behavior on
+each byte pair and each loop iteration, this file is kept deliberately
+lightweight — pure Lean tactic mode, zero native_decide — so that iterating
+on the active sorrys is fast. The main theorems it owns are
+`scanBody_stateEq` (the exact post-state equality combining tape, wide-tape,
+and tape-preservation-at-infinity lemmas), `bitmapScanLoop_postState` (the
+induction on tail length that turns single-byte correctness into full-loop
+correctness), and `bitmap_nonzero_tail_eq_canonical` (the bridge from
+computed output to the canonical bitmap expected by downstream BF code).
+Any open sorry here blocks `bf_gap_correctness`, which is the critical-path
+node for the entire It-from-Bit bootstrap: if the BF program's output
+cannot be formally related to the gap function, Wheeler's thesis that
+"physics is computation" has no Lean witness.
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

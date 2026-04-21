@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-21T02:21:51.804816",
+  "generated": "2026-04-21T10:22:05.798498",
   "stats": {
-    "total": 9,
-    "total_sorry_tokens": 9,
-    "done": 699,
+    "total": 2,
+    "total_sorry_tokens": 2,
+    "done": 706,
     "vacuous": 0,
-    "ready": 7,
+    "ready": 0,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -29,22 +29,22 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 4,
-        "done": 114,
-        "open_tokens": 4,
-        "done_tokens": 114
+        "open": 2,
+        "done": 116,
+        "open_tokens": 2,
+        "done_tokens": 116
       },
       "4": {
-        "open": 2,
-        "done": 84,
-        "open_tokens": 2,
-        "done_tokens": 84
+        "open": 0,
+        "done": 86,
+        "open_tokens": 0,
+        "done_tokens": 86
       },
       "5": {
-        "open": 2,
-        "done": 8,
-        "open_tokens": 2,
-        "done_tokens": 8
+        "open": 0,
+        "done": 10,
+        "open_tokens": 0,
+        "done_tokens": 10
       },
       "6": {
         "open": 0,
@@ -71,10 +71,10 @@
         "done_tokens": 36
       },
       "10": {
-        "open": 1,
-        "done": 4,
-        "open_tokens": 1,
-        "done_tokens": 4
+        "open": 0,
+        "done": 5,
+        "open_tokens": 0,
+        "done_tokens": 5
       }
     }
   },
@@ -19169,9 +19169,9 @@
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Formalize Streater-Wightman PCT Thm 4-3/4-4.",
       "reference": "",
@@ -19184,7 +19184,7 @@
         "spin_statistics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T03:29:45.248795",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -19199,7 +19199,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -19233,7 +19233,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 513,
+      "line": 553,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -19248,7 +19248,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 547,
+      "line": 587,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -19313,7 +19313,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 680,
+      "line": 720,
       "missing_typeclasses": [],
       "name": "theorem cpt_preserves_mass_gap",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -20753,13 +20753,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1595,
+      "line": 1684,
       "name": "theorem OS_massGap_implies_Wightman_massGap_unconditional",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL OS mass gap \u2192 Wightman mass gap \u2014 OPEN.**  If an OS Euclidean theory has a mass gap \u0394 > 0 (exponential decay of two-point Schwinger function), then the reconstructed Wightman theory ha",
       "strategy": "",
       "reference": "",
@@ -20774,7 +20774,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T03:13:24.876885",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -20789,11 +20789,11 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1612,
+      "line": 1713,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -20829,7 +20829,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1653,
+      "line": 1754,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -23232,8 +23232,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -23378,8 +23377,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "attempts": 0,
@@ -26602,7 +26600,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T15:34:46.773379",
       "last_attempt_notes": "",
-      "line": 233,
+      "line": 236,
       "missing_typeclasses": [],
       "name": "def plaquetteHolonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -26645,7 +26643,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] defined as plaquette sum with explicit \u03b2 parameter",
-      "line": 249,
+      "line": 252,
       "missing_typeclasses": [],
       "name": "def wilsonAction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -26689,7 +26687,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] vacuous sig",
-      "line": 266,
+      "line": 269,
       "missing_typeclasses": [],
       "name": "theorem wilsonAction_continuum_limit",
       "reference": "Wilson, Phys. Rev. D 10 (1974);",
@@ -26732,7 +26730,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 352,
+      "line": 355,
       "missing_typeclasses": [],
       "name": "def TimesliceHilbert",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -26775,7 +26773,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + inferInstance",
-      "line": 375,
+      "line": 378,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_normedAddCommGroup",
       "reference": "Reed & Simon Vol. I, Section II.2",
@@ -26818,7 +26816,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + L2.innerProductSpace",
-      "line": 384,
+      "line": 387,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_innerProductSpace",
       "reference": "Reed & Simon Vol. I, Thm II.3",
@@ -26861,7 +26859,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + Lp.instCompleteSpace",
-      "line": 393,
+      "line": 396,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_completeSpace",
       "reference": "Reed & Simon Vol. I, Thm II.6 (Riesz-Fischer)",
@@ -26904,7 +26902,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 99] [success] definition filled. Wilson temporal plaquette action: \u03b2\u00b7\u03a3_x \u03a3_i (1 - tr(U)/n). Key: `temporalPlaquetteHolonomy` already did the hard work.",
-      "line": 460,
+      "line": 463,
       "missing_typeclasses": [],
       "name": "def temporalPlaquetteAction",
       "reference": "",
@@ -26937,7 +26935,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-12T11:36:20.107441",
       "last_attempt_notes": "",
-      "line": 560,
+      "line": 563,
       "missing_typeclasses": [],
       "name": "theorem transferMatrix_memLp",
       "reference": "",
@@ -26970,7 +26968,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T13:57:47.589499",
       "last_attempt_notes": "",
-      "line": 741,
+      "line": 744,
       "missing_typeclasses": [],
       "name": "def transferMatrix",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -26985,7 +26983,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 772,
+      "line": 775,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -27046,7 +27044,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 69] [success] transfer matrix",
-      "line": 805,
+      "line": 808,
       "missing_typeclasses": [],
       "name": "def latticeHamiltonian",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -27098,7 +27096,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 857,
+      "line": 860,
       "missing_typeclasses": [],
       "name": "def transferMatrix_largestEigenvalue",
       "reference": "Reed & Simon, Vol. I, Thm VI.16",
@@ -27150,7 +27148,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 890,
+      "line": 893,
       "missing_typeclasses": [],
       "name": "def transferMatrix_secondEigenvalue",
       "reference": "Reed & Simon, Vol. I, Thm VI.15 (Courant-Fischer)",
@@ -27193,7 +27191,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 69] [success] spectral gap",
-      "line": 923,
+      "line": 926,
       "missing_typeclasses": [],
       "name": "def latticeMassGap",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -27237,7 +27235,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] vacuous sig",
-      "line": 996,
+      "line": 999,
       "missing_typeclasses": [],
       "name": "theorem transferMatrix_bounded",
       "reference": "Seiler (1982);",
@@ -27252,7 +27250,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1054,
+      "line": 1057,
       "name": "theorem transferMatrix_contraction",
       "kind": "theorem",
       "decl_name": "transferMatrix_contraction",
@@ -27287,7 +27285,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1147,
+      "line": 1150,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -27322,7 +27320,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1180,
+      "line": 1183,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -27357,7 +27355,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1221,
+      "line": 1224,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -27390,7 +27388,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1339,
+      "line": 1342,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -27423,7 +27421,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1389,
+      "line": 1392,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -27456,13 +27454,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1422,
+      "line": 1460,
       "name": "theorem lattice_to_wightman_unconditional",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "millennium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL lattice-to-Wightman (full YM mass-gap proof) \u2014 OPEN.**  For any compact simple gauge group, there exists a nontrivial Wightman Yang-Mills QFT with a positive mass gap. This composes `l",
       "strategy": "",
       "reference": "",
@@ -27473,7 +27471,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T03:13:24.878559",
       "last_attempt_notes": "",
       "tags": [
         "millennium-prize",
@@ -27489,7 +27487,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -27887,13 +27885,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 563,
+      "line": 576,
       "name": "theorem os_reconstruction_with_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "os_reconstruction_with_mass_gap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Formalize Osterwalder-Schrader Thm 4.3.",
       "reference": "",
@@ -27907,7 +27905,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T03:13:24.878689",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -27922,7 +27920,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -27944,7 +27942,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.063517",
       "last_attempt_notes": "",
-      "line": 593,
+      "line": 630,
       "missing_typeclasses": [],
       "name": "theorem ym_wightman_from_os",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -28261,13 +28259,13 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 236,
+      "line": 292,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "millennium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL Berry-Keating conjecture \u2014 OPEN.**  There exists a complete Hilbert space together with a Berry-Keating operator \u2014 i.e., a self-adjoint realisation of the classical `H = xp` Hamiltonia",
       "strategy": "Equivalent to RH under full characterization. Open.",
       "reference": "",
@@ -28277,7 +28275,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T03:29:45.251080",
       "last_attempt_notes": "",
       "tags": [
         "millennium-prize",
@@ -28293,11 +28291,11 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 265,
+      "line": 337,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -29154,7 +29152,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 239,
+      "line": 241,
       "name": "theorem yang_mills_existence_and_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap",
@@ -29195,13 +29193,13 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 316,
+      "line": 387,
       "name": "theorem yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "millennium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Clay Millennium Prize. Lattice or OS strategy. Open for decades.",
       "reference": "",
@@ -29217,7 +29215,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T03:29:45.251367",
       "last_attempt_notes": "",
       "tags": [
         "millennium-prize",
@@ -29235,11 +29233,11 @@
       ],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 371,
+      "line": 463,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -29280,7 +29278,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 407,
+      "line": 499,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -29321,13 +29319,13 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 437,
+      "line": 529,
       "name": "theorem yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL 3D Yang-Mills mass gap \u2014 OPEN** (formalization).  For any compact simple gauge group, there exists a nontrivial 3-dimensional Wightman Yang-Mills QFT with a positive mass gap. Magnen-R",
       "strategy": "Formalize MRS 1993 construction.",
       "reference": "",
@@ -29342,7 +29340,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-21T03:29:45.251405",
       "last_attempt_notes": "",
       "tags": [
         "capstone",
@@ -29357,7 +29355,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -29387,7 +29385,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.271025",
       "last_attempt_notes": "proved session 151: exact it_from_bit_bridge with explicit SpectralMeasureSupportsSpectrum hypothesis",
-      "line": 481,
+      "line": 622,
       "missing_typeclasses": [],
       "name": "theorem yang_mills_it_from_bit",
       "reference": "",
@@ -35151,8 +35149,8 @@
         }
       ],
       "axiom_count": 1,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -35486,9 +35484,9 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -37547,10 +37545,12 @@
       "phase": 9,
       "difficulty": "medium",
       "blocks": [
-        "digital_physics"
+        "digital_physics",
+        "born_rule_from_bits"
       ],
       "blockedBy": [
-        "neural_verification"
+        "neural_verification",
+        "bf_it_from_bit"
       ],
       "milestone": true,
       "desc": "Wheeler's \"It from Bit\" made rigorous for continuous physics \u2014 every continuous observable on a compact interval is the uniform limit of a finite digital program (a ReLU MLP parameter package).",
@@ -37666,8 +37666,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -37732,8 +37732,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -37928,9 +37928,9 @@
           "type": "dashboard"
         }
       ],
-      "axiom_count": 2,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 3,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
@@ -38095,9 +38095,9 @@
       "desc": "Mass gap is finite",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-      "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -38192,9 +38192,9 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",

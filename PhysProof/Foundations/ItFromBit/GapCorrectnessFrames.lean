@@ -1,3 +1,40 @@
+/- @dashboard
+id: gap_corr_frames
+label: BF Gap Correctness — Scan Loop Frames
+phase: 0
+difficulty: hard
+blocks: gap_corr_structure
+blockedBy: gap_corr_computation
+desc: Scan-loop frame-condition proofs. Shows each iteration of the bitmap scan loop only modifies cells at the pointer position, so cells 8, 9, 11 are preserved.
+relevance: Frame conditions let the main correctness proof combine the scan-loop post-state (cell 10 only) with the initial-state identity on untouched cells. Split from Computation to keep native_decide recompilation scoped.
+ref: GapDetector.lean lines 484-504
+integrity: 100
+findings: 0
+contagion: 0
+---
+# GapCorrectnessFrames
+
+Per-iteration frame conditions for the bitmap scan loop. The scan loop's
+pointer only visits cells {10, 12, 13}, so cells 8, 9, 11 are preserved.
+Combined with the monotone flag property on cell 10, the full post-scan
+state is determined by byte0 and whether any tail byte is nonzero.
+-/
+
+/- NARRATIVE
+This is the frame-condition shard of the bitmap gap-detector correctness
+proof. In classical imperative reasoning, a frame condition specifies which
+memory locations a routine may modify; here, the "routine" is one iteration
+of the Brainfuck scan loop and the "memory" is the BF tape. The critical
+structural lemma `bfExecOne_tape_away` proves that each BF instruction
+modifies only the tape cell at the current pointer, and combining this with
+the scan loop's explicit pointer trace {13, 12, 10, 12, 13} yields that
+cells outside {10, 12, 13} are pointwise unchanged after any number of
+iterations. This is exactly what the loop-invariant proof in
+`GapCorrectnessStructure` needs to treat the scan loop as a black box
+setting cell 10 on nonzero input, with the rest of the tape frozen. The
+file has zero open sorrys and is assertNoSorry-guarded.
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

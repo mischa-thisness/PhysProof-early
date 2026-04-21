@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T08:21:57.264920+00:00",
+  "generated": "2026-04-21T16:09:30.040194+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -404,7 +404,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 578,
+      "line": 618,
       "unused": [
         "hv"
       ],
@@ -652,16 +652,6 @@
       "proof_preview": "by      have huv_null : isNull (u + v) := by     unfold isNull SymBilinForm.eval at hu hv \u22a2     rw [minkowskiMetric.add_left u v (u + v), minkowskiMetric.add_ri"
     },
     {
-      "name": "os_reconstruction_with_mass_gap_unconditional",
-      "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 563,
-      "unused": [
-        "hgap"
-      ],
-      "total_hypotheses": 4,
-      "proof_preview": "by   sorry"
-    },
-    {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "line": 919,
@@ -843,7 +833,7 @@
     }
   ],
   "stats": {
-    "total_findings": 81,
+    "total_findings": 80,
     "findings_with_3plus": 7
   }
 }
