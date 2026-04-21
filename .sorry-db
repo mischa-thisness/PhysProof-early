@@ -9683,9 +9683,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 3,
+      "last_attempt": "2026-04-20T22:19:27.661558",
+      "last_attempt_notes": "[partial] n1-k-stacking-via-scalar-UAT: Closed n=1 case for arbitrary k via multi_output_scalar_uat (induction on k using mlpConcat{W1,B1,W2,B2} concatenation). 4 of 5 subcases now honestly closed: K=\u2205, k=0, n=0, n=1 with K nonempty. Remaining sorry is n\u22652,k\u22651,K\u2260\u2205 \u2014 truly needs multivariate Cybenko UAT (not in Mathlib v4.30).",
       "tags": [
         "honest-unconditional"
       ],
@@ -9698,7 +9698,32 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 250,
+          "strategy": "plan-degenerate-case-split",
+          "result": "partial",
+          "reason": "plan to handle K=\u2205, k=0 in full then leave honest sorry for n\u22651,k\u22651,K nonempty with multivariate Stone-Weierstrass unavailable",
+          "timestamp": "2026-04-20T21:36:52.252499"
+        },
+        {
+          "session": 250,
+          "strategy": "case-analysis-3-degenerates",
+          "result": "partial",
+          "reason": "Closed K=\u2205, k=0, n=0 subcases honestly; general n\u22651,k\u22651,K\u2260\u2205 factored to helper with single sorry + 70-line POSTMORTEM documenting 3 strategy families + named missing lemma multivariate_UAT_relu_mlp",
+          "timestamp": "2026-04-20T22:12:36.426538",
+          "lines_written": 150
+        },
+        {
+          "session": 250,
+          "strategy": "n1-k-stacking-via-scalar-UAT",
+          "result": "partial",
+          "reason": "Closed n=1 case for arbitrary k via multi_output_scalar_uat (induction on k using mlpConcat{W1,B1,W2,B2} concatenation). 4 of 5 subcases now honestly closed: K=\u2205, k=0, n=0, n=1 with K nonempty. Remaining sorry is n\u22652,k\u22651,K\u2260\u2205 \u2014 truly needs multivariate Cybenko UAT (not in Mathlib v4.30).",
+          "timestamp": "2026-04-20T22:19:27.661558",
+          "lines_written": 200
+        }
+      ]
     },
     {
       "attempt_history": [

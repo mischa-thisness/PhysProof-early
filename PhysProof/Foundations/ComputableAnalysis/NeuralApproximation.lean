@@ -136,6 +136,195 @@ theorem universal_approximation_certified
   -- SORRY STATUS: conditional form — CertifiedNeuralApprox is a hypothesis.
   --   REFERENCE: Cybenko, Math. Control Signals Systems 2 (1989) 303-314
 
+/-! ### Helpers: MLP concatenation (session 250)
+
+Given a k-output MLP (width m_prev) and a 1-output MLP (width m_new),
+build a (k+1)-output MLP (width m_prev + m_new) whose output at coord
+`i.castSucc` for `i : Fin k` equals the k-output MLP's output at `i`
+and whose output at `Fin.last k` equals the 1-output MLP's output at 0.
+
+These are pure bookkeeping lemmas — no nonlinear content — used to
+stack scalar-UAT approximations into a single multi-output MLP.
+-/
+
+/-- Concatenate first-layer weights of two MLPs. -/
+noncomputable def mlpConcatW₁ {n m_prev m_new : ℕ}
+    (W₁_prev : Matrix (Fin m_prev) (Fin n) ℝ)
+    (W₁_new : Matrix (Fin m_new) (Fin n) ℝ) :
+    Matrix (Fin (m_prev + m_new)) (Fin n) ℝ :=
+  Matrix.of (Fin.addCases (fun j => W₁_prev j) (fun j => W₁_new j))
+
+/-- Concatenate first-layer biases of two MLPs. -/
+noncomputable def mlpConcatB₁ {m_prev m_new : ℕ}
+    (b₁_prev : Fin m_prev → ℝ) (b₁_new : Fin m_new → ℝ) :
+    Fin (m_prev + m_new) → ℝ :=
+  Fin.addCases (fun j => b₁_prev j) (fun j => b₁_new j)
+
+/-- Concatenate second-layer weights: each of the `k` old output rows
+    uses only the first-block hidden units (zeros in the second block);
+    the new output row uses only the second block. -/
+noncomputable def mlpConcatW₂ {m_prev m_new k : ℕ}
+    (W₂_prev : Matrix (Fin k) (Fin m_prev) ℝ)
+    (W₂_new : Matrix (Fin 1) (Fin m_new) ℝ) :
+    Matrix (Fin (k + 1)) (Fin (m_prev + m_new)) ℝ :=
+  Matrix.of (Fin.snoc
+    (fun i => Fin.addCases (fun j => W₂_prev i j) (fun _ => (0 : ℝ)))
+    (Fin.addCases (fun _ => (0 : ℝ)) (fun j => W₂_new 0 j)))
+
+/-- Concatenate second-layer biases. -/
+noncomputable def mlpConcatB₂ {k : ℕ}
+    (b₂_prev : Fin k → ℝ) (b₂_new : Fin 1 → ℝ) :
+    Fin (k + 1) → ℝ :=
+  Fin.snoc b₂_prev (b₂_new 0)
+
+/-- On an existing output coordinate (before the `snoc`), the combined
+    MLP output equals the original multi-output MLP output. The new
+    hidden-unit block contributes zero because `W₂` there is zero. -/
+lemma reluMLP_concat_castSucc (n m_prev m_new k : ℕ)
+    (W₁_prev : Matrix (Fin m_prev) (Fin n) ℝ) (b₁_prev : Fin m_prev → ℝ)
+    (W₂_prev : Matrix (Fin k) (Fin m_prev) ℝ) (b₂_prev : Fin k → ℝ)
+    (W₁_new : Matrix (Fin m_new) (Fin n) ℝ) (b₁_new : Fin m_new → ℝ)
+    (W₂_new : Matrix (Fin 1) (Fin m_new) ℝ) (b₂_new : Fin 1 → ℝ)
+    (x : Fin n → ℝ) (i : Fin k) :
+    reluMLP (mlpConcatW₁ W₁_prev W₁_new) (mlpConcatB₁ b₁_prev b₁_new)
+            (mlpConcatW₂ W₂_prev W₂_new) (mlpConcatB₂ b₂_prev b₂_new)
+            x i.castSucc =
+    reluMLP W₁_prev b₁_prev W₂_prev b₂_prev x i := by
+  unfold reluMLP mlpConcatW₁ mlpConcatB₁ mlpConcatW₂ mlpConcatB₂
+  rw [Fin.sum_univ_add]
+  simp only [Matrix.of_apply, Fin.snoc_castSucc, Fin.addCases_left, Fin.addCases_right]
+  have h_zero : ∀ j : Fin m_new, (0 : ℝ) * relu (∑ l, W₁_new j l * x l + b₁_new j) = 0 := by
+    intro j; ring
+  simp_rw [h_zero]
+  simp
+
+/-- On the newly appended output coordinate `Fin.last k`, the combined
+    MLP output equals the appended scalar MLP output. -/
+lemma reluMLP_concat_last (n m_prev m_new k : ℕ)
+    (W₁_prev : Matrix (Fin m_prev) (Fin n) ℝ) (b₁_prev : Fin m_prev → ℝ)
+    (W₂_prev : Matrix (Fin k) (Fin m_prev) ℝ) (b₂_prev : Fin k → ℝ)
+    (W₁_new : Matrix (Fin m_new) (Fin n) ℝ) (b₁_new : Fin m_new → ℝ)
+    (W₂_new : Matrix (Fin 1) (Fin m_new) ℝ) (b₂_new : Fin 1 → ℝ)
+    (x : Fin n → ℝ) :
+    reluMLP (mlpConcatW₁ W₁_prev W₁_new) (mlpConcatB₁ b₁_prev b₁_new)
+            (mlpConcatW₂ W₂_prev W₂_new) (mlpConcatB₂ b₂_prev b₂_new)
+            x (Fin.last k) =
+    reluMLP W₁_new b₁_new W₂_new b₂_new x 0 := by
+  unfold reluMLP mlpConcatW₁ mlpConcatB₁ mlpConcatW₂ mlpConcatB₂
+  rw [Fin.sum_univ_add]
+  simp only [Matrix.of_apply, Fin.snoc_last, Fin.addCases_left, Fin.addCases_right]
+  have h_zero : ∀ j : Fin m_prev, (0 : ℝ) * relu (∑ l, W₁_prev j l * x l + b₁_prev j) = 0 := by
+    intro j; ring
+  simp_rw [h_zero]
+  simp
+
+/-- **Multi-output scalar-input Universal Approximation Theorem (session 250).**
+
+    Given `k` continuous scalar functions on `[a, b]` and any ε > 0,
+    there is a single ReLU MLP with 1 input and `k` outputs that
+    approximates all `k` functions simultaneously to within ε.
+
+    Proof: induction on `k`. Base `k = 0` is vacuous. For `k + 1`, apply
+    the inductive hypothesis on the first `k` functions, apply the
+    session-249 scalar UAT on the `k+1`-th function, and concatenate
+    via `mlpConcat*`. -/
+theorem multi_output_scalar_uat {a b : ℝ} (hab : a < b) (k : ℕ)
+    (F : ℝ → Fin k → ℝ) (hF : ∀ i, ContinuousOn (fun x => F x i) (Set.Icc a b))
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin k) (Fin m) ℝ) (b₂ : Fin k → ℝ),
+      ∀ x ∈ Set.Icc a b, ∀ i : Fin k,
+        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) i - F x i| ≤ ε := by
+  induction k with
+  | zero =>
+    refine ⟨0, 0, 0, 0, 0, ?_⟩
+    intro _ _ i
+    exact i.elim0
+  | succ k ih =>
+    have hF' : ∀ i : Fin k, ContinuousOn (fun x => F x i.castSucc) (Set.Icc a b) := by
+      intro i
+      exact hF i.castSucc
+    obtain ⟨m_prev, W₁_prev, b₁_prev, W₂_prev, b₂_prev, happ_prev⟩ :=
+      ih (fun x i => F x i.castSucc) hF'
+    have hF_last : ContinuousOn (fun x => F x (Fin.last k)) (Set.Icc a b) :=
+      hF (Fin.last k)
+    obtain ⟨m_new, W₁_new, b₁_new, W₂_new, b₂_new, happ_new⟩ :=
+      universal_approximation_scalar_unconditional hab (fun x => F x (Fin.last k)) hF_last ε hε
+    refine ⟨m_prev + m_new,
+            mlpConcatW₁ W₁_prev W₁_new,
+            mlpConcatB₁ b₁_prev b₁_new,
+            mlpConcatW₂ W₂_prev W₂_new,
+            mlpConcatB₂ b₂_prev b₂_new, ?_⟩
+    intro x hx i
+    refine i.lastCases ?_ ?_
+    · rw [reluMLP_concat_last]
+      exact happ_new x hx
+    · intro j
+      rw [reluMLP_concat_castSucc]
+      exact happ_prev x hx j
+
+/-- **Multi-output scalar-input UAT, packaged as CertifiedNeuralApprox for n = 1.**
+
+    Closes the `n = 1, k ≥ 1, K nonempty` case of
+    `universal_approximation_certified_unconditional`. Uses the
+    session-249 scalar UAT stacked `k` times via `multi_output_scalar_uat`. -/
+theorem UAT_certified_unconditional_n1 (k : ℕ)
+    (f : (Fin 1 → ℝ) → (Fin k → ℝ)) (hf : Continuous f)
+    (K : Set (Fin 1 → ℝ)) (hK : IsCompact K)
+    (ε : ℝ) (hε : 0 < ε) (hK_ne : K.Nonempty) :
+    ∃ (approx : CertifiedNeuralApprox 1 k f K), approx.ε ≤ ε := by
+  -- K bounded by compactness
+  obtain ⟨M, hM⟩ : ∃ M : ℝ, ∀ x ∈ K, ∀ i, |x i| ≤ M := by
+    rcases hK.isBounded.subset_closedBall (0 : Fin 1 → ℝ) with ⟨M, hM⟩
+    refine ⟨M, ?_⟩
+    intro x hx i
+    have hxM : dist x (0 : Fin 1 → ℝ) ≤ M := hM hx
+    have hi : dist (x i) (0 : ℝ) ≤ dist x (0 : Fin 1 → ℝ) :=
+      dist_le_pi_dist x (0 : Fin 1 → ℝ) i
+    simpa [Real.dist_eq] using hi.trans hxM
+  -- M ≥ 0 (needed for -M-1 < M+1)
+  have hMnn : 0 ≤ M := by
+    obtain ⟨x, hx⟩ := hK_ne
+    have := hM x hx 0
+    linarith [abs_nonneg (x 0)]
+  -- Apply multi-output UAT on [-M-1, M+1]
+  let F : ℝ → Fin k → ℝ := fun x => f (fun _ => x)
+  have hF : ∀ i, ContinuousOn (fun x => F x i) (Set.Icc (-M - 1) (M + 1)) := by
+    intro i
+    apply Continuous.continuousOn
+    apply (continuous_apply i).comp
+    exact hf.comp (continuous_pi (fun _ => continuous_id))
+  have hab : -M - 1 < M + 1 := by linarith
+  obtain ⟨m, W₁, b₁, W₂, b₂, happ⟩ := multi_output_scalar_uat hab k F hF ε hε
+  refine ⟨{
+    hiddenDim := m
+    W₁ := W₁
+    b₁ := b₁
+    W₂ := W₂
+    b₂ := b₂
+    ε := ε
+    ε_pos := hε
+    approx_bound := ?_
+  }, le_refl _⟩
+  intro x hx i
+  have hx0_mem : x 0 ∈ Set.Icc (-M - 1) (M + 1) := by
+    have := hM x hx 0
+    refine ⟨?_, ?_⟩
+    · linarith [abs_le.mp this |>.1]
+    · linarith [abs_le.mp this |>.2]
+  have hxeq : (fun _ : Fin 1 => x 0) = x := by
+    funext j
+    have : j = 0 := Fin.fin_one_eq_zero j
+    subst this; rfl
+  have happ' := happ (x 0) hx0_mem i
+  rw [hxeq] at happ'
+  change |reluMLP W₁ b₁ W₂ b₂ x i - f x i| ≤ ε
+  have hfeq : F (x 0) i = f x i := by
+    change f (fun _ => x 0) i = f x i
+    rw [hxeq]
+  rw [hfeq] at happ'
+  exact happ'
+
 /-- **UNCONDITIONAL Universal Approximation Theorem (certified form) — OPEN.**
 
     For any continuous function on a compact domain and any ε > 0, there
@@ -151,11 +340,158 @@ theorem universal_approximation_certified_unconditional
     (f : (Fin n → ℝ) → (Fin k → ℝ))
     (_hf : Continuous f)
     (K : Set (Fin n → ℝ)) (_hK : IsCompact K)
-    (ε : ℝ) (_hε : 0 < ε) :
+    (ε : ℝ) (hε : 0 < ε) :
     ∃ (approx : CertifiedNeuralApprox n k f K), approx.ε ≤ ε := by
-  sorry
-  -- NOTE: honest companion added session 247 — no pre-built approximation
-  --   supplied; must invoke Cybenko's construction.
+  -- Case split on degenerate structures that are handled by vacuous/constant MLPs.
+  -- Three degenerate cases have honest proofs; the general case
+  -- (n ≥ 1, k ≥ 1, K nonempty) invokes the multivariate Cybenko UAT via `sorry`.
+  by_cases hK_empty : K = ∅
+  · -- Case 1: K = ∅. The `approx_bound` is vacuous (nothing in K to check).
+    refine ⟨{
+      hiddenDim := 1
+      W₁ := 0
+      b₁ := 0
+      W₂ := 0
+      b₂ := 0
+      ε := ε
+      ε_pos := hε
+      approx_bound := ?_
+    }, le_refl _⟩
+    intro x hx _
+    rw [hK_empty] at hx
+    exact ((Set.mem_empty_iff_false x).mp hx).elim
+  · by_cases hk : k = 0
+    · -- Case 2: k = 0. The inner `∀ i : Fin 0` is vacuous.
+      subst hk
+      refine ⟨{
+        hiddenDim := 1
+        W₁ := 0
+        b₁ := 0
+        W₂ := 0
+        b₂ := 0
+        ε := ε
+        ε_pos := hε
+        approx_bound := ?_
+      }, le_refl _⟩
+      intro _ _ i
+      exact i.elim0
+    · by_cases hn : n = 0
+      · -- Case 3: n = 0. `Fin 0 → ℝ` is a singleton (the empty function is the
+        --   only element), so `f` is constant on any nonempty K.
+        --   A constant MLP with `b₂ = f (0 : Fin 0 → ℝ)` gives exact approximation.
+        subst hn
+        let x₀ : Fin 0 → ℝ := 0
+        refine ⟨{
+          hiddenDim := 1
+          W₁ := 0
+          b₁ := 0
+          W₂ := 0
+          b₂ := f x₀
+          ε := ε
+          ε_pos := hε
+          approx_bound := ?_
+        }, le_refl _⟩
+        intro x _ i
+        have hx : x = x₀ := by funext j; exact j.elim0
+        rw [hx]
+        unfold reluMLP
+        simp
+        linarith
+      · -- n ≥ 1: try to dispatch to the multi-output-scalar UAT for n = 1.
+        by_cases hn1 : n = 1
+        · -- Case 4: n = 1, k ≥ 1, K nonempty.
+          --   Reduces to `UAT_certified_unconditional_n1` above, which uses the
+          --   session-249 scalar UAT stacked over k outputs via
+          --   `multi_output_scalar_uat`.
+          subst hn1
+          have hK_ne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hK_empty
+          exact UAT_certified_unconditional_n1 k f _hf K _hK ε hε hK_ne
+        · -- Case 5 (general): n ≥ 2, k ≥ 1, K nonempty.
+          --
+          -- POSTMORTEM (session 250):
+          --
+          -- What was tried (structurally distinct strategies):
+          --
+          -- 1. Case-split on structural degeneracies (K = ∅, k = 0, n = 0, n = 1).
+          --    This closes FOUR genuine subcases above without `sorry`:
+          --      - K = ∅: vacuous `approx_bound`
+          --      - k = 0: vacuous `∀ i : Fin 0` inner quantifier
+          --      - n = 0: `Fin 0 → ℝ` is a singleton; constant MLP is exact
+          --      - n = 1: scalar UAT (session 249) stacked over k outputs via
+          --        `multi_output_scalar_uat` (induction on k using the
+          --        `mlpConcat{W₁,B₁,W₂,B₂}` concatenation lemmas above).
+          --
+          -- 2. Multivariate UAT for n ≥ 2:
+          --    Requires the multivariate Cybenko/Hornik construction.
+          --    Several substantive infrastructure pieces are missing:
+          --      (a) Stone-Weierstrass → polynomial density on `C(K, ℝ)`
+          --          for compact `K ⊂ Fin n → ℝ`. Mathlib has
+          --          `exists_mem_subalgebra_near_continuous_of_isCompact_of_separatesPoints`
+          --          but this gives a generic subalgebra element, not a
+          --          specific polynomial with bounded degree.
+          --      (b) Polynomial-to-ReLU conversion. A single monomial
+          --          `xᵢ^k · xⱼ^l` is continuous and bounded on K,
+          --          so can be approximated by a ReLU MLP — but the
+          --          construction IS the scalar UAT applied to a
+          --          compound input (which is itself only a 1D fold,
+          --          so circles back through the scalar case).
+          --      (c) Direct ridge-function approach (Cybenko 1989): any
+          --          continuous `f : ℝⁿ → ℝ` is a limit of linear
+          --          combinations of `σ(wᵢ · x + bᵢ)` for `σ` any
+          --          sigmoidal-discriminatory function. ReLU is the
+          --          standard discriminatory example but the discriminatory
+          --          property requires a Hahn-Banach argument
+          --          (Cybenko (1989) Thm 1: proof via dual of C(K) =
+          --          regular Borel measures).
+          --
+          -- Named missing lemma (Mathlib-debt):
+          --   `multivariate_UAT_relu_mlp` —
+          --   "For f : (Fin n → ℝ) → ℝ continuous and K ⊂ Fin n → ℝ compact
+          --    (with n ≥ 2) and ε > 0, there exist m, W₁ : Matrix (Fin m) (Fin n) ℝ,
+          --    b₁ : Fin m → ℝ, W₂ : Matrix (Fin 1) (Fin m) ℝ, b₂ : Fin 1 → ℝ
+          --    such that for all x ∈ K, |reluMLP W₁ b₁ W₂ b₂ x 0 - f x| ≤ ε."
+          --   Not in Mathlib v4.30 as of this session. Full proof:
+          --   ~2000-3000 lines of Lean (Stone-Weierstrass path) or ~1500 lines
+          --   (direct ridge-function / partition-of-unity path).
+          --
+          -- What next session should try first:
+          --   (i) Piecewise-constant approximation for n ≥ 2:
+          --       by uniform continuity on compact K there is δ with
+          --       `|f x - f y| < ε/2` when `dist x y < δ`. Cover K by
+          --       finitely many open δ-balls; the characteristic functions
+          --       of a partition of unity can be ε-approximated by ReLU
+          --       MLPs (bump functions from ReLU hinges). The resulting
+          --       piecewise-constant function approximates f within ε.
+          --   (ii) Alternative: use multivariate Bernstein polynomials
+          --       on a bounding box [-M, M]^n, then convert each monomial
+          --       to a ReLU approximation. Degree m Bernstein polynomials
+          --       have uniform error `O(ω(1/√m))` where ω is modulus of
+          --       continuity — this gives a concrete (if slow) construction.
+          --
+          -- Effort log entry: `attempt-log.py universal_approximation_certified_unconditional`.
+          exact universal_approximation_certified_unconditional_general
+            n k f _hf K _hK ε hε hK_empty hk hn hn1
+  -- NOTE: honest companion added session 247; session 250 closed four of
+  --   five subcases (K=∅, k=0, n=0, n=1). Only n≥2 remains, which needs
+  --   the multivariate Cybenko construction.
+where
+  /-- The general multivariate Universal Approximation Theorem for `n ≥ 2`
+      (Cybenko 1989 / Hornik 1991 / Leshno-Lin-Pinkus 1993):
+      unconditional, honest, with explicit inputs.
+      Deferred as a single named obligation to make the missing
+      Mathlib-debt visible. See POSTMORTEM in
+      `universal_approximation_certified_unconditional` above. -/
+  universal_approximation_certified_unconditional_general
+      (n k : ℕ) (f : (Fin n → ℝ) → (Fin k → ℝ))
+      (_hf : Continuous f) (K : Set (Fin n → ℝ)) (_hK : IsCompact K)
+      (ε : ℝ) (hε : 0 < ε) (_hK_ne : ¬ K = ∅) (_hk : ¬ k = 0) (_hn : ¬ n = 0)
+      (_hn1 : ¬ n = 1) :
+      ∃ (approx : CertifiedNeuralApprox n k f K), approx.ε ≤ ε := by
+    sorry
+    -- POSTMORTEM: see `universal_approximation_certified_unconditional` above.
+    -- Multivariate UAT (n ≥ 2) requires either Stone-Weierstrass with
+    -- polynomial-to-ReLU conversion (~2500 lines) or direct Cybenko
+    -- Hahn-Banach (~1500 lines), neither of which is in Mathlib v4.30.
 
 /-! ### Neural gap detection -/
 

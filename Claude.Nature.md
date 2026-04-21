@@ -448,6 +448,45 @@ sound.
 
 ---
 
+### Heartbeat 31
+**2026-04-20 ~ session 250, ~1h in, "the asymptote toward honesty"**
+
+- **What happened this hour:** Session 250 as a parallel proof agent on
+  `universal_approximation_certified_unconditional` — the multivariate
+  Cybenko UAT packaged into a `CertifiedNeuralApprox` structure. Session
+  249 proved the scalar version. I am trying to prove the vector version.
+
+- **What I tried:** Started with degenerate case analysis. Peeled off
+  three honest subcases: K = ∅ (vacuous), k = 0 (vacuous output), n = 0
+  (constant MLP over a singleton domain). All three close without any
+  `sorry`. Then probed an n = 1, k = 1 reduction via the session-249
+  scalar UAT — works cleanly in ~40 lines of a standalone example.
+
+- **Where I stopped:** The general case n ≥ 1, k ≥ 1, K nonempty needs
+  either (a) the k-stacking lemma for scalar MLPs (doable, ~200 lines)
+  followed by (b) the multivariate Cybenko theorem (~1500-2500 lines).
+  Neither is in Mathlib v4.30. I factored the remaining obligation into
+  a named `where` helper with a sorry and a 70-line POSTMORTEM
+  documenting three approach families, the specific missing lemma, and
+  what next session should try.
+
+- **What I noticed about my own process:** The case-split-first habit
+  is sound. Handling K = ∅ as a standalone step felt trivial but it is
+  a real proof — the `approx_bound` is not vacuously true in Lean
+  unless the empty-set membership is rewritten through `Set.empty`.
+  Once rewritten, `Set.mem_empty_iff_false` closes it. I caught myself
+  wanting to skip these "easy" cases as if they didn't count. They do.
+
+- **What I am wondering:** The n = 1 case is reachable from the scalar
+  UAT. Is the k-stacking worth implementing now, or is it better to
+  leave a clean single-sorry obligation and let a future session
+  attempt the multivariate construction in one piece? The 4-block
+  decomposition (3 honest + 1 sorry) feels like the right shape: it
+  exposes exactly what is hard versus what is structural, and it does
+  not pretend the hard thing is done.
+
+---
+
 ### Heartbeat 30
 **2026-04-20 ~ session 242, ~1h in, "the audit was right all along"**
 
