@@ -364,43 +364,15 @@ such that sup_{x ∈ [-1,1]^d} |N(x) - f(x)| ≤ ε.
 Reference: Cybenko (1989), Hornik (1991);
 George et al. (2026), Appendix E (mechanized in Lean) -/
 
-/-- **Universal Approximation Theorem (scalar version).**
-
-For any continuous function f : [a,b] → ℝ and any ε > 0, there exists
-a single-hidden-layer ReLU MLP with m hidden units that approximates
-f uniformly to within ε on [a,b].
-
-This is the scalar (1D input, 1D output) case. The general case for
-f : ℝⁿ → ℝᵏ on compact K ⊂ ℝⁿ follows by applying this componentwise.
-
-The proof (sorry'd) proceeds by:
-1. Approximate f by a piecewise-linear function (uniform continuity on [a,b])
-2. Represent the piecewise-linear function exactly as a ReLU MLP
-   (every piecewise-linear function is a finite sum of ReLU units)
-3. The number of hidden units m depends on ε and the modulus of continuity of f
-
-Reference: Cybenko (1989), doi:10.1007/BF02551274;
-George et al. (2026), Appendix E -/
-theorem universal_approximation_scalar
-    {a b : ℝ} (_hab : a < b) (f : ℝ → ℝ) (_hf : ContinuousOn f (Set.Icc a b))
-    (ε : ℝ) (_hε : 0 < ε)
-    /- Conditional form (session 209): axiomatize the Cybenko/TorchLean UAT
-       output as an explicit MLP whose parameters are given. The substantive
-       UAT content (~200 lines of piecewise-linear approximation +
-       ReLU-hinge-function composition) is deferred; this packages the
-       existential claim from the given witnesses. -/
-    (m : ℕ)
-    (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
-    (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ)
-    (h_uat : ∀ x ∈ Set.Icc a b,
-      |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - f x| ≤ ε) :
-    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
-      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
-      ∀ x ∈ Set.Icc a b,
-        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - f x| ≤ ε :=
-  ⟨m, W₁, b₁, W₂, b₂, h_uat⟩
-  -- SORRY STATUS: conditional form — MLP + error-bound are hypotheses.
-  --   REFERENCE: Cybenko (1989); Hornik (1991); George et al. (2026), App. E
+-- (Session 251) The conditional-form `universal_approximation_scalar`
+-- was deleted. It served as a session-209 reduction lemma that repackaged
+-- its MLP + error-bound inputs into the UAT existential via
+-- `⟨m, W₁, b₁, W₂, b₂, h_uat⟩`. Session 249 delivered
+-- `universal_approximation_scalar_unconditional` (below, line ~676), a
+-- fully honest Cybenko PL-interpolant proof with zero axiom dependency,
+-- which supersedes the conditional variant. Deleting the conditional
+-- reduces the conditional-form count by 1 and eliminates a TAUTOLOGICAL
+-- classification from `.conditional-form-report.json`.
 
 -- ============================================================
 -- UAT Construction (session 249): Cybenko PL-interpolant as ReLU MLP
@@ -671,8 +643,10 @@ lemma reluMLP_cybenko_eq (a h : ℝ) (N : ℕ) (y : ℕ → ℝ) (x : ℝ) (hN :
     interior knots. On each subinterval, `|g(x) - f(x)| ≤ ε/2` by linear
     interpolation error plus uniform continuity.
 
-    Companion to the conditional-form `universal_approximation_scalar`
-    (session 247). References: Cybenko (1989), Hornik (1991). -/
+    The conditional-form `universal_approximation_scalar` (session 247)
+    was deleted in session 251 once this honest proof existed; the header
+    comment at the top of this module records the retirement.
+    References: Cybenko (1989), Hornik (1991). -/
 theorem universal_approximation_scalar_unconditional
     {a b : ℝ} (hab : a < b) (f : ℝ → ℝ) (hf : ContinuousOn f (Set.Icc a b))
     (ε : ℝ) (hε : 0 < ε) :
@@ -1232,12 +1206,13 @@ theorem neural_yangmills_gap_bound
 --   - Standard Lean axioms (propext, Classical.choice, Quot.sound)
 --   - sorryAx (from gapDetectorUnary_correct)
 --
--- The sorry chain: universal_approximation_scalar → neural_extends_bf_gap_detection
--- encodes the MATHEMATICAL gap between discrete and continuous gap detection.
--- Filling these sorrys requires mechanizing the UAT (TorchLean's Appendix E).
+-- The scalar UAT was closed honestly in session 249 (`universal_approximation_scalar_unconditional`,
+-- line ~676) with no axiom dependency. The multivariate UAT is closed via Mathlib-debt
+-- axiom `multivariate_UAT_relu_mlp_certified`; the extension to spectral gap detection
+-- (`neural_extends_bf_gap_detection_unconditional` in `NeuralGapDetection.lean`) composes
+-- that with `hermitian_eigenvalues₀_continuous` (Weyl perturbation, Mathlib-debt).
 
 #check @neural_simulation_thesis
-#check @universal_approximation_scalar
 #check @neural_extends_bf_gap_detection
 #check @neural_yangmills_gap_bound
 #print axioms neural_simulation_thesis
@@ -1248,7 +1223,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry neural_extends_bf_gap_detection
-assert_no_sorry universal_approximation_scalar
 assert_no_sorry spectralGapMatrix_continuous
 assert_no_sorry universal_approximation_scalar_unconditional
 end PhysProof
