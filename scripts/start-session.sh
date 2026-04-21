@@ -33,7 +33,14 @@ TMPDIR_SESSION=$(umask 077 && mktemp -d /tmp/physproof-session-XXXXXX)
 trap 'rm -rf "$TMPDIR_SESSION"' EXIT
 
 # ── Determine session number ──────────────────────────────────────────
-SESSION_NUM=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's/.*session-0*//' | sed 's/\.md//' | sort -n | tail -1 || echo 0)
+# Filters to strictly-numeric session IDs only: session-247.md counts;
+# session-247-continuation.md, session-247-draft.md etc. are IGNORED.
+# (Prevents bash arithmetic errors from non-numeric suffixes — session 247 bug.)
+SESSION_NUM=$(ls -1 JOURNAL/session-*.md 2>/dev/null \
+    | sed 's/.*session-0*//' \
+    | sed 's/\.md$//' \
+    | grep -E '^[0-9]+$' \
+    | sort -n | tail -1 || echo 0)
 SESSION_NUM=${SESSION_NUM:-0}
 SESSION_NUM=$((SESSION_NUM + 1))
 

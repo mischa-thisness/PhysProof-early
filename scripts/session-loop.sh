@@ -108,7 +108,7 @@ case "$ACTION" in
         bash scripts/start-daemons.sh 2>/dev/null || true
 
         # Write loop state
-        write_loop_state "$(printf '%03d' "$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)")" "true" 1
+        write_loop_state "$(printf '%03d' "$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | wc -l)")" "true" 1
 
         # Write autonomous loop protocol for Claude to follow
         cat > .session-loop-protocol.md << 'PROTOCOL'
@@ -214,7 +214,7 @@ PROTOCOL
         echo "╚══════════════════════════════════════════════════════════════╝"
 
         # Check/generate journal for current session
-        CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)
+        CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | wc -l)
         EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SESSION").md"
         if [ ! -f "$EXPECTED_JOURNAL" ]; then
             echo ""
@@ -248,7 +248,7 @@ PROTOCOL
         bash scripts/start-daemons.sh 2>/dev/null || true
 
         # Update loop state
-        write_loop_state "$(printf '%03d' "$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)")" "true" "$ITER"
+        write_loop_state "$(printf '%03d' "$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | wc -l)")" "true" "$ITER"
 
         echo ""
         echo "  Loop iteration $ITER ready — do proof work, then: bash scripts/session-loop.sh resume \"what you did\""
@@ -263,7 +263,7 @@ PROTOCOL
         echo "╚══════════════════════════════════════════════════════════════╝"
 
         # Check/generate journal for current session
-        CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)
+        CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | wc -l)
         EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SESSION").md"
         if [ ! -f "$EXPECTED_JOURNAL" ]; then
             echo ""
