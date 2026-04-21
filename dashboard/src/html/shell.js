@@ -923,8 +923,8 @@ function showStatTip(which) {
     var pkData = intelData && intelData.proof_kind;
     var pkBody = document.getElementById('proof-kind-modal-body');
     if (!pkData) {
-      pkBody.innerHTML = "<div style=\"padding:14px\"><h2 style=\"color:var(--amber);margin:0 0 8px\">Proof-kind breakdown unavailable</h2>"
-        + "<div style=\"font-size:11px;color:var(--text2)\">Run <code>python3 scripts/classify-proof-kind.py</code> and push-dashboard.sh to populate.</div></div>";
+      pkBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Proof-kind breakdown unavailable</h2>'
+        + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/classify-proof-kind.py</code> and push-dashboard.sh to populate.</div></div>';
       openModal('proof-kind-modal');
       return;
     }
@@ -937,57 +937,57 @@ function showStatTip(which) {
     var pkStuck = pkCounts.stuck || 0;
     var pkHead = pkData.headline_done || (pkGen + pkSpec + pkAxd + pkVac);
     var pkTotal = pkData.total_declarations || (pkHead + pkStuck);
-    var pkHtml = "<div style=\"padding:16px;max-height:76vh;overflow:auto\">";
-    pkHtml += "<h2 style=\"color:var(--green);margin:0 0 2px\">HONEST PROOF-KIND BREAKDOWN</h2>";
-    pkHtml += "<div style=\"font-size:10px;color:var(--text3);margin-bottom:12px\">Session 247+: separates the aggregate \"done\" count into the four buckets cheat detectors can tell apart.</div>";
-    pkHtml += "<div style=\"font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px\">"
-      + "The raw \"done\" count aggregates genuine proofs together with three kinds of non-proof that typecheck. This modal surfaces the difference. "
-      + "See <code>scripts/detect-conditional-form.py</code>, <code>detect-axiom-discharge.py</code>, <code>detect-exfalso-vacuous.py</code>, and <code>classify-proof-kind.py</code>.</div>";
-    pkHtml += "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px\">";
+    var pkHtml = '<div style="padding:16px;max-height:76vh;overflow:auto">';
+    pkHtml += '<h2 style="color:var(--green);margin:0 0 2px">HONEST PROOF-KIND BREAKDOWN</h2>';
+    pkHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">Session 247+: separates the aggregate &quot;done&quot; count into the four buckets cheat detectors can tell apart.</div>';
+    pkHtml += '<div style="font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px">'
+      + 'The raw &quot;done&quot; count aggregates genuine proofs together with three kinds of non-proof that typecheck. This modal surfaces the difference. '
+      + 'See <code>scripts/detect-conditional-form.py</code>, <code>detect-axiom-discharge.py</code>, <code>detect-exfalso-vacuous.py</code>, and <code>classify-proof-kind.py</code>.</div>';
+    pkHtml += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">';
     var pkCats = [
-      { key: "genuine", label: "Genuine", color: "var(--green)", desc: "Proof does real mathematical work." },
-      { key: "specified", label: "Specified", color: "var(--cyan)", desc: "Conditional-form: hypotheses include the conclusion, body is a tuple projection." },
-      { key: "axiom_discharged", label: "Axiom-discharged", color: "var(--purple)", desc: "Body is a single invocation of a project axiom." },
-      { key: "vacuous", label: "Vacuous", color: "var(--red)", desc: "exfalso on false hypothesis or True-conclusion." },
-      { key: "stuck", label: "Stuck", color: "var(--amber)", desc: "Open sorry blocked on external work." }
+      { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Proof does real mathematical work.' },
+      { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'Conditional-form: hypotheses include the conclusion, body is a tuple projection.' },
+      { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Body is a single invocation of a project axiom.' },
+      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'exfalso on false hypothesis or True-conclusion.' },
+      { key: 'stuck', label: 'Stuck', color: 'var(--amber)', desc: 'Open sorry blocked on external work.' }
     ];
     pkCats.forEach(function(c) {
       var cnt = pkCounts[c.key] || 0;
-      pkHtml += "<div style=\"border:1px solid var(--border);border-left:3px solid " + c.color + ";border-radius:4px;padding:10px 12px;background:var(--bg2)\">";
-      pkHtml += "<div style=\"font-size:20px;font-weight:700;color:" + c.color + "\">" + cnt + "</div>";
-      pkHtml += "<div style=\"font-size:11px;font-weight:600;color:var(--text);margin-top:2px\">" + esc(c.label) + "</div>";
-      pkHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4\">" + esc(c.desc) + "</div>";
-      pkHtml += "</div>";
+      pkHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + c.color + ';border-radius:4px;padding:10px 12px;background:var(--bg2)">';
+      pkHtml += '<div style="font-size:20px;font-weight:700;color:' + c.color + '">' + cnt + '</div>';
+      pkHtml += '<div style="font-size:11px;font-weight:600;color:var(--text);margin-top:2px">' + esc(c.label) + '</div>';
+      pkHtml += '<div style="font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4">' + esc(c.desc) + '</div>';
+      pkHtml += '</div>';
     });
-    pkHtml += "</div>";
-    pkHtml += "<div style=\"font-size:11px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--green);border-radius:3px\">"
-      + "<span style=\"color:var(--text3)\">Headline \"done\":</span> <strong style=\"color:var(--text)\">" + pkHead + "</strong>"
-      + " <span style=\"color:var(--text3)\">&rarr; Honest \"proved\" (genuine only):</span> <strong style=\"color:var(--green)\">" + pkGen + "</strong>"
-      + "</div>";
+    pkHtml += '</div>';
+    pkHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--green);border-radius:3px">'
+      + '<span style="color:var(--text3)">Headline &quot;done&quot;:</span> <strong style="color:var(--text)">' + pkHead + '</strong>'
+      + ' <span style="color:var(--text3)">&rarr; Honest &quot;proved&quot; (genuine only):</span> <strong style="color:var(--green)">' + pkGen + '</strong>'
+      + '</div>';
     var silentTotal = (pkSilent.specified || 0) + (pkSilent.axiom_discharged || 0) + (pkSilent.vacuous || 0);
     if (silentTotal > 0) {
-      pkHtml += "<h3 style=\"color:var(--amber);margin:14px 0 6px\">Silent findings (not in sorry-db but detectable in source)</h3>";
-      pkHtml += "<div style=\"font-size:11px;color:var(--text2);margin-bottom:8px\">These theorems are declared in Lean without a sorry-db entry; they would still be flagged if the detection tooling encountered them.</div>";
-      pkHtml += "<table style=\"width:100%;font-size:11px;border-collapse:collapse\">";
-      pkHtml += "<tr><th style=\"text-align:left;color:var(--text3);padding:4px 8px;border-bottom:1px solid var(--border)\">Category</th><th style=\"text-align:right;color:var(--text3);padding:4px 8px;border-bottom:1px solid var(--border)\">Count</th></tr>";
-      ["specified", "axiom_discharged", "vacuous"].forEach(function(k) {
+      pkHtml += '<h3 style="color:var(--amber);margin:14px 0 6px">Silent findings (not in sorry-db but detectable in source)</h3>';
+      pkHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:8px">These theorems are declared in Lean without a sorry-db entry; they would still be flagged if the detection tooling encountered them.</div>';
+      pkHtml += '<table style="width:100%;font-size:11px;border-collapse:collapse">';
+      pkHtml += '<tr><th style="text-align:left;color:var(--text3);padding:4px 8px;border-bottom:1px solid var(--border)">Category</th><th style="text-align:right;color:var(--text3);padding:4px 8px;border-bottom:1px solid var(--border)">Count</th></tr>';
+      ['specified', 'axiom_discharged', 'vacuous'].forEach(function(k) {
         var v = pkSilent[k] || 0;
-        pkHtml += "<tr><td style=\"padding:4px 8px;border-bottom:1px solid var(--border3)\">" + esc(k) + "</td><td style=\"text-align:right;padding:4px 8px;border-bottom:1px solid var(--border3);color:" + (v > 0 ? "var(--amber)" : "var(--text3)") + ";font-weight:" + (v > 0 ? "700" : "400") + "\">" + v + "</td></tr>";
+        pkHtml += '<tr><td style="padding:4px 8px;border-bottom:1px solid var(--border3)">' + esc(k) + '</td><td style="text-align:right;padding:4px 8px;border-bottom:1px solid var(--border3);color:' + (v > 0 ? 'var(--amber)' : 'var(--text3)') + ';font-weight:' + (v > 0 ? '700' : '400') + '">' + v + '</td></tr>';
       });
-      pkHtml += "</table>";
+      pkHtml += '</table>';
     }
-    pkHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)\">"
-      + "Total declarations tracked: <strong>" + pkTotal + "</strong>. "
-      + "Source: <code>.proof-kind-summary.json</code> &mdash; refreshed every session by <code>classify-proof-kind.py</code>.</div>";
-    pkHtml += "</div>";
+    pkHtml += '<div style="font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">'
+      + 'Total declarations tracked: <strong>' + pkTotal + '</strong>. '
+      + 'Source: <code>.proof-kind-summary.json</code> &mdash; refreshed every session by <code>classify-proof-kind.py</code>.</div>';
+    pkHtml += '</div>';
     pkBody.innerHTML = pkHtml;
     openModal('proof-kind-modal');
   } else if (which === 'effort') {
     var efData = intelData && intelData.effort;
     var efBody = document.getElementById('effort-modal-body');
     if (!efData) {
-      efBody.innerHTML = "<div style=\"padding:14px\"><h2 style=\"color:var(--amber);margin:0 0 8px\">Effort audit unavailable</h2>"
-        + "<div style=\"font-size:11px;color:var(--text2)\">Run <code>python3 scripts/effort-check.py --write-json .effort-summary.json</code> and push-dashboard.sh to populate.</div></div>";
+      efBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Effort audit unavailable</h2>'
+        + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/effort-check.py --write-json .effort-summary.json</code> and push-dashboard.sh to populate.</div></div>';
       openModal('effort-modal');
       return;
     }
@@ -1001,7 +1001,7 @@ function showStatTip(which) {
       var va = vOrder[a.verdict] || 3, vb = vOrder[b.verdict] || 3;
       if (va !== vb) return va - vb;
       if ((a.attempts || 0) !== (b.attempts || 0)) return (a.attempts || 0) - (b.attempts || 0);
-      return (a.name || "").localeCompare(b.name || "");
+      return (a.name || '').localeCompare(b.name || '');
     });
 
     var efRed = efCounts.red || 0;
@@ -1011,83 +1011,83 @@ function showStatTip(which) {
     var efZero = efCounts.zero_attempts || 0;
     var efPM = efCounts.with_postmortem || 0;
 
-    var efHtml = "<div style=\"padding:16px;max-height:80vh;overflow:auto\">";
-    efHtml += "<h2 style=\"color:var(--amber);margin:0 0 2px\">EFFORT PROTOCOL — INVESTMENT VERDICT</h2>";
-    efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-bottom:12px\">Session 248+: per-target minimums before a sorry fallback is authorized. Docs: <code>docs/EFFORT-PROTOCOL.md</code>.</div>";
-    efHtml += "<div style=\"font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px\">"
-      + "Claude under-invests in proofs by default. This pill tracks how many open sorrys have insufficient logged effort: "
-      + "< 5 attempts, < 3 strategy families, < 3 probes, or missing the pre-bail post-mortem. "
-      + "RED verdict = KEEP TRYING, regardless of how blocked it feels.</div>";
+    var efHtml = '<div style="padding:16px;max-height:80vh;overflow:auto">';
+    efHtml += '<h2 style="color:var(--amber);margin:0 0 2px">EFFORT PROTOCOL — INVESTMENT VERDICT</h2>';
+    efHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">Session 248+: per-target minimums before a sorry fallback is authorized. Docs: <code>docs/EFFORT-PROTOCOL.md</code>.</div>';
+    efHtml += '<div style="font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px">'
+      + 'Claude under-invests in proofs by default. This pill tracks how many open sorrys have insufficient logged effort: '
+      + '&lt; 5 attempts, &lt; 3 strategy families, &lt; 3 probes, or missing the pre-bail post-mortem. '
+      + 'RED verdict = KEEP TRYING, regardless of how blocked it feels.</div>';
 
     // Verdict cards
-    efHtml += "<div style=\"display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px\">";
+    efHtml += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">';
     var verds = [
-      { key: "red",    label: "RED",    color: "var(--red)",    desc: "Insufficient investment. Keep trying.",            count: efRed },
-      { key: "yellow", label: "YELLOW", color: "var(--amber)",  desc: "Most thresholds met; bail discouraged.",           count: efYel },
-      { key: "green",  label: "GREEN",  color: "var(--green)",  desc: "All thresholds met + post-mortem. Bail authorized.", count: efGrn }
+      { key: 'red',    label: 'RED',    color: 'var(--red)',    desc: 'Insufficient investment. Keep trying.',              count: efRed },
+      { key: 'yellow', label: 'YELLOW', color: 'var(--amber)',  desc: 'Most thresholds met; bail discouraged.',             count: efYel },
+      { key: 'green',  label: 'GREEN',  color: 'var(--green)',  desc: 'All thresholds met + post-mortem. Bail authorized.', count: efGrn }
     ];
     verds.forEach(function(v) {
-      efHtml += "<div style=\"border:1px solid var(--border);border-left:3px solid " + v.color + ";border-radius:4px;padding:10px 12px;background:var(--bg2)\">";
-      efHtml += "<div style=\"font-size:22px;font-weight:700;color:" + v.color + "\">" + v.count + "</div>";
-      efHtml += "<div style=\"font-size:11px;font-weight:600;color:var(--text);margin-top:2px\">" + esc(v.label) + "</div>";
-      efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4\">" + esc(v.desc) + "</div>";
-      efHtml += "</div>";
+      efHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + v.color + ';border-radius:4px;padding:10px 12px;background:var(--bg2)">';
+      efHtml += '<div style="font-size:22px;font-weight:700;color:' + v.color + '">' + v.count + '</div>';
+      efHtml += '<div style="font-size:11px;font-weight:600;color:var(--text);margin-top:2px">' + esc(v.label) + '</div>';
+      efHtml += '<div style="font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4">' + esc(v.desc) + '</div>';
+      efHtml += '</div>';
     });
-    efHtml += "</div>";
+    efHtml += '</div>';
 
     // Summary strip
-    efHtml += "<div style=\"font-size:11px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--amber);border-radius:3px\">"
-      + "<span style=\"color:var(--text3)\">Open sorrys:</span> <strong>" + efTotal + "</strong>"
-      + " · <span style=\"color:var(--text3)\">Zero attempts logged:</span> <strong style=\"color:var(--red)\">" + efZero + "</strong>"
-      + " · <span style=\"color:var(--text3)\">With post-mortem:</span> <strong style=\"color:var(--green)\">" + efPM + "</strong>"
-      + "</div>";
+    efHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--amber);border-radius:3px">'
+      + '<span style="color:var(--text3)">Open sorrys:</span> <strong>' + efTotal + '</strong>'
+      + ' · <span style="color:var(--text3)">Zero attempts logged:</span> <strong style="color:var(--red)">' + efZero + '</strong>'
+      + ' · <span style="color:var(--text3)">With post-mortem:</span> <strong style="color:var(--green)">' + efPM + '</strong>'
+      + '</div>';
 
     // Thresholds row
-    efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-bottom:10px\">"
-      + "<strong style=\"color:var(--text2)\">Thresholds:</strong> "
-      + "attempts ≥ " + (efThr.attempts || 5)
-      + " · families ≥ " + (efThr.distinct_families || 3)
-      + " · probes ≥ " + (efThr.probes || 3)
-      + " · mathlib searches ≥ " + (efThr.mathlib_searches || 1)
-      + " · counterexample attempts ≥ " + (efThr.counterexample_attempts || 1)
-      + "</div>";
+    efHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px">'
+      + '<strong style="color:var(--text2)">Thresholds:</strong> '
+      + 'attempts ≥ ' + (efThr.attempts || 5)
+      + ' · families ≥ ' + (efThr.distinct_families || 3)
+      + ' · probes ≥ ' + (efThr.probes || 3)
+      + ' · mathlib searches ≥ ' + (efThr.mathlib_searches || 1)
+      + ' · counterexample attempts ≥ ' + (efThr.counterexample_attempts || 1)
+      + '</div>';
 
     // Top under-invested targets table (up to 20 RED/YELLOW)
-    var underRows = efRows.filter(function(r) { return r.verdict !== "GREEN"; }).slice(0, 20);
+    var underRows = efRows.filter(function(r) { return r.verdict !== 'GREEN'; }).slice(0, 20);
     if (underRows.length > 0) {
-      efHtml += "<h3 style=\"color:var(--amber);margin:14px 0 6px;font-size:13px\">Under-invested targets (top " + underRows.length + ")</h3>";
-      efHtml += "<table style=\"width:100%;font-size:11px;border-collapse:collapse\">";
-      efHtml += "<tr>"
-        + "<th style=\"text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">V</th>"
-        + "<th style=\"text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Target</th>"
-        + "<th style=\"text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Attempts</th>"
-        + "<th style=\"text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Fams</th>"
-        + "<th style=\"text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Probes</th>"
-        + "<th style=\"text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)\">Diff</th>"
-        + "</tr>";
+      efHtml += '<h3 style="color:var(--amber);margin:14px 0 6px;font-size:13px">Under-invested targets (top ' + underRows.length + ')</h3>';
+      efHtml += '<table style="width:100%;font-size:11px;border-collapse:collapse">';
+      efHtml += '<tr>'
+        + '<th style="text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">V</th>'
+        + '<th style="text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Target</th>'
+        + '<th style="text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Attempts</th>'
+        + '<th style="text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Fams</th>'
+        + '<th style="text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Probes</th>'
+        + '<th style="text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Diff</th>'
+        + '</tr>';
       underRows.forEach(function(r) {
-        var rc = r.verdict === "RED" ? "var(--red)" : "var(--amber)";
-        var bareName = (r.name || "").replace(/^(theorem|def|instance|lemma|abbrev|structure) /, "");
-        efHtml += "<tr>"
-          + "<td style=\"padding:4px 6px;border-bottom:1px solid var(--border3);color:" + rc + ";font-weight:700\">" + esc(r.verdict) + "</td>"
-          + "<td style=\"padding:4px 6px;border-bottom:1px solid var(--border3);font-family:monospace;font-size:10px\">" + esc(bareName) + "</td>"
-          + "<td style=\"text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)\">" + (r.attempts || 0) + "</td>"
-          + "<td style=\"text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)\">" + (r.distinct_families || 0) + "</td>"
-          + "<td style=\"text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)\">" + (r.probes || 0) + "</td>"
-          + "<td style=\"padding:4px 6px;border-bottom:1px solid var(--border3);color:var(--text3);font-size:10px\">" + esc(r.difficulty || "?") + "</td>"
-          + "</tr>";
+        var rc = r.verdict === 'RED' ? 'var(--red)' : 'var(--amber)';
+        var bareName = (r.name || '').replace(/^(theorem|def|instance|lemma|abbrev|structure) /, '');
+        efHtml += '<tr>'
+          + '<td style="padding:4px 6px;border-bottom:1px solid var(--border3);color:' + rc + ';font-weight:700">' + esc(r.verdict) + '</td>'
+          + '<td style="padding:4px 6px;border-bottom:1px solid var(--border3);font-family:monospace;font-size:10px">' + esc(bareName) + '</td>'
+          + '<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)">' + (r.attempts || 0) + '</td>'
+          + '<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)">' + (r.distinct_families || 0) + '</td>'
+          + '<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)">' + (r.probes || 0) + '</td>'
+          + '<td style="padding:4px 6px;border-bottom:1px solid var(--border3);color:var(--text3);font-size:10px">' + esc(r.difficulty || '?') + '</td>'
+          + '</tr>';
       });
-      efHtml += "</table>";
+      efHtml += '</table>';
       if (efRows.length > underRows.length) {
-        efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:6px\">(+" + (efRows.length - underRows.length) + " more targets below the top 20; run <code>make effort-report</code> for full list.)</div>";
+        efHtml += '<div style="font-size:10px;color:var(--text3);margin-top:6px">(+' + (efRows.length - underRows.length) + ' more targets below the top 20; run <code>make effort-report</code> for full list.)</div>';
       }
     }
 
-    efHtml += "<div style=\"font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)\">"
-      + "Strategy ladder: <code>mathlib-lookup</code> → <code>direct</code> → <code>decomposition</code> → <code>alt</code> → <code>parallel</code> (make prove) → <code>verification</code>. "
-      + "Log each attempt: <code>python3 scripts/attempt-log.py &lt;name&gt; --session N --strategy &apos;&lt;prefix&gt;:&lt;what&gt;&apos; --result &lt;r&gt; --reason &apos;&lt;why&gt;&apos;</code>. "
-      + "Source: <code>.effort-summary.json</code> (session 248).</div>";
-    efHtml += "</div>";
+    efHtml += '<div style="font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">'
+      + 'Strategy ladder: <code>mathlib-lookup</code> → <code>direct</code> → <code>decomposition</code> → <code>alt</code> → <code>parallel</code> (make prove) → <code>verification</code>. '
+      + 'Log each attempt: <code>python3 scripts/attempt-log.py &lt;name&gt; --session N --strategy &apos;&lt;prefix&gt;:&lt;what&gt;&apos; --result &lt;r&gt; --reason &apos;&lt;why&gt;&apos;</code>. '
+      + 'Source: <code>.effort-summary.json</code> (session 248).</div>';
+    efHtml += '</div>';
     efBody.innerHTML = efHtml;
     openModal('effort-modal');
   }
