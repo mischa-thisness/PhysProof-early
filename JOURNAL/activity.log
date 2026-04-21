@@ -4782,3 +4782,287 @@
 [13:20:20] pipeline_step | honesty | counts: 674g / 19s / 12a / 1v (+55 silent-axd, 2 stuck)
 [13:20:21] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-706), 0 ready
 [15:11:29] insight | heartbeat_3 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" role="img" aria-label="Heartbeat 46 - adapter scaffold"><defs><linearGradient id="sky46" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0e27"/><stop offset="0.5" stop-color="#1a1e4a"/><stop offset="1" stop-color="#0a0e27"/></linearGradient><radialGradient id="glow46"><stop offset="0" stop-color="#ffcf5c" stop-opacity="0.9"/><stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/></radialGradient></defs><rect width="900" height="70" fill="url(#sky46)"/><g><circle cx="140" cy="35" r="12" fill="url(#glow46)"><animate attributeName="r" values="10;13;10" dur="4s" repeatCount="indefinite"/></circle><text x="140" y="38" text-anchor="middle" font-family="monospace" font-size="11" fill="#ffcf5c" font-weight="bold">PhysProof</text><text x="140" y="55" text-anchor="middle" font-family="monospace" font-size="8" fill="#7388c7">v4.30.0-rc1</text></g><g><line x1="250" y1="35" x2="420" y2="35" stroke="#2a3566" stroke-width="1" stroke-dasharray="4,3"/><text x="335" y="28" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6fa5">toVExprCtx</text><text x="335" y="47" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5585">VCtx -&gt; List VExpr</text><circle cx="335" cy="35" r="3" fill="#7388c7"><animate attributeName="cx" from="260" to="410" dur="3s" repeatCount="indefinite"/></circle></g><g><circle cx="530" cy="35" r="10" fill="none" stroke="#5a6fa5" stroke-width="1.5" stroke-dasharray="3,2"><animate attributeName="stroke-dashoffset" values="0;-10" dur="8s" repeatCount="indefinite"/></circle><text x="530" y="38" text-anchor="middle" font-family="monospace" font-size="10" fill="#8aa0d9" font-weight="bold">L4L</text><text x="530" y="55" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6fa5">v4.29.0 (locked)</text></g><g font-family="monospace" font-size="9"><text x="630" y="20" fill="#d9a441">4 glue axioms</text><text x="630" y="34" fill="#ffcf5c">uniq closedN</text><text x="630" y="48" fill="#ffcf5c">weakN isType</text><text x="630" y="62" fill="#5a6fa5">discharge-ready</text></g><g><text x="820" y="32" text-anchor="middle" font-family="monospace" font-size="22" fill="#ffcf5c" font-weight="bold">253</text><text x="820" y="50" text-anchor="middle" font-family="monospace" font-size="9" fill="#7388c7">h 3</text></g></svg>
+[15:15:12] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[15:15:13] lakebuild | full | FAIL 0
+0 errors: 
+[15:15:25] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[15:15:26] lakebuild | full | FAIL 0
+0 errors: 
+[15:15:29] context |  | 1093336/5000000
+[15:15:31] limits |  | 5h:64/100/2669,7d:10/100/351869
+[15:15:31] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 13,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 358,
+  "tokens_per_proof": 185782,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "aaf87ab3311c",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 205,
+  "ts": "2026-04-21T15:15:31"
+}
+[15:15:36] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[15:15:37] lakebuild | full | FAIL 0
+0 errors: 
+[15:16:34] context |  | 429008/1000000
+[15:16:36] limits |  | 5h:64/100/2603,7d:10/100/351803
+[15:16:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 3,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 424,
+  "tokens_per_proof": 127376,
+  "proof_velocity_h": 2.3,
+  "max_agent_ctx_pct": 13,
+  "max_agent_name": "aa169d9c245e",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 106,
+  "ts": "2026-04-21T15:16:37"
+}
+[15:16:49] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[15:16:50] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[15:17:10] adapter_drafted | Lean4LeanAdapter | Agent D: v4.30 branch still missing upstream; drafted PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean (330 lines, 4 glue axioms, opaque Props, inductive CtxClosed). When Lean4Lean publishes v4.30 branch, each IsDefEq axiom converts in one edit. Merged + linter fix.
+[15:17:40] context |  | 1105710/5000000
+[15:17:41] limits |  | 5h:64/100/2538,7d:10/100/351738
+[15:17:42] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 13,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 52,
+  "tokens_per_proof": 188491,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "aaf87ab3311c",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 207,
+  "ts": "2026-04-21T15:17:42"
+}
+[15:18:45] context |  | 1107124/5000000
+[15:18:47] limits |  | 5h:65/100/2473,7d:10/100/351672
+[15:18:48] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 13,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 118,
+  "tokens_per_proof": 188539,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "aaf87ab3311c",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 208,
+  "ts": "2026-04-21T15:18:48"
+}
+[15:19:51] context |  | 1107124/5000000
+[15:19:52] limits |  | 5h:65/100/2408,7d:10/100/351607
+[15:19:53] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 13,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 183,
+  "tokens_per_proof": 188539,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "aaf87ab3311c",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 209,
+  "ts": "2026-04-21T15:19:53"
+}
+[15:20:56] context |  | 1107124/5000000
+[15:20:58] limits |  | 5h:65/100/2342,7d:10/100/351542
+[15:20:58] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 13,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 249,
+  "tokens_per_proof": 188539,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "aaf87ab3311c",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 210,
+  "ts": "2026-04-21T15:20:58"
+}
+[15:22:02] context |  | 1107124/5000000
+[15:22:04] limits |  | 5h:65/100/2276,7d:10/100/351476
+[15:22:04] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 13,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 314,
+  "tokens_per_proof": 188539,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "aaf87ab3311c",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 211,
+  "ts": "2026-04-21T15:22:04"
+}
+[15:23:07] context |  | 1112675/5000000
+[15:23:08] limits |  | 5h:65/100/2211,7d:10/100/351411
+[15:23:09] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 13,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 379,
+  "tokens_per_proof": 189275,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "aaf87ab3311c",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 213,
+  "ts": "2026-04-21T15:23:09"
+}
+[15:24:12] context |  | 1115985/5000000
+[15:24:14] limits |  | 5h:66/100/2145,7d:10/100/351345
+[15:24:15] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 13,
+  "session_proofs": 4,
+  "sorrys_open": 4,
+  "sorrys_done": 706,
+  "build_status": "clean",
+  "build_age_s": 445,
+  "tokens_per_proof": 190206,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 22,
+  "max_agent_name": "aaf87ab3311c",
+  "compressions": 2,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17,
+    2
+  ],
+  "session_elapsed_min": 214,
+  "ts": "2026-04-21T15:24:15"
+}
