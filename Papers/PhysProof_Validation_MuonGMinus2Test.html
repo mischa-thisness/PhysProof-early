@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muon g-2 Anomaly — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Muon Anomalous Magnetic Moment: Formalizing a Five-Sigma Anomaly</h2>
+
+<p>Among all experimental numbers in physics, the muon's anomalous magnetic moment $a_\mu = (g_\mu - 2)/2$ occupies a privileged position: it is simultaneously one of the most precisely <em>measured</em> quantities in nature and one of the most precisely <em>calculable</em> ones. Every charged particle that couples to the muon — every lepton, every quark, every hadronic resonance, and potentially every undiscovered state below a few TeV — contributes to $a_\mu$ through virtual loops in the Feynman expansion of the muon-photon vertex. The ratio of sensitivity to computational control is extraordinary: Fermilab's 2023 measurement (combining Run-1 through Run-3 data) pins $a_\mu$ to $0.20$ parts per million, while the Standard Model prediction reported in the 2020 Theory Initiative White Paper claims comparable precision. The two numbers disagree. The module <code>PhysProof/Validation/MuonGMinus2Test.lean</code> formalizes this disagreement.</p>
+
+<p>This paper documents the formalization. We do not attempt to <em>derive</em> $a_\mu$ from a Lean proof of quantum electrodynamics — such a derivation would require the full apparatus of renormalized QED at five loops, plus a non-perturbative treatment of hadronic vacuum polarization and hadronic light-by-light scattering, which sits far downstream of PhysProof's current Yang–Mills scaffolding. Instead, the module treats the Fermilab measurement and the Standard Model prediction as <strong>empirical data points</strong>, encoded as structured <code>Measurement</code> values with propagated uncertainties, and proves decidable arithmetic relationships between them. The payoff is a machine-checked statement that the one-sigma intervals are disjoint, that both values are consistent with the QED order-of-magnitude scale $\alpha/(2\pi) \approx 0.00116$, and that classical electrodynamics — which predicts $a_\mu = 0$ — is formally falsified. All proofs close with <code>norm_num</code>; the module carries zero <code>sorry</code>s.</p>
+
+<h2>Physical Background</h2>
+
+<p>For a spin-$1/2$ particle of charge $e$ and mass $m$, the Dirac equation predicts a magnetic moment</p>
+
+$$\vec{\mu} = g \, \frac{e}{2m} \, \vec{S}, \qquad g_{\text{Dirac}} = 2.$$
+
+<p>The anomalous magnetic moment is the fractional deviation</p>
+
+$$a_\ell \;=\; \frac{g_\ell - 2}{2},$$
+
+<p>which vanishes identically in classical electrodynamics and in the tree-level Dirac theory. Loop corrections generate a nonzero value. Schwinger's celebrated 1948 one-loop calculation gives</p>
+
+$$a_\ell^{(1)} \;=\; \frac{\alpha}{2\pi} \;\approx\; 1.161 \times 10^{-3},$$
+
+<p>independent of the lepton species. Higher-order corrections depend on $m_\ell$ through ratios $m_\ell / m_{\ell'}$ appearing in vacuum polarization diagrams, and through the scale at which hadronic contributions enter. The muon is especially sensitive to heavy virtual states because its contribution from a particle of mass $M \gg m_\mu$ scales as $(m_\mu/M)^2$, roughly $(m_\mu/m_e)^2 \approx 4 \times 10^4$ times larger than the corresponding electron sensitivity. This is why the muon, not the electron, is the preferred probe of physics beyond the Standard Model.</p>
+
+<p>The Standard Model prediction decomposes as</p>
+
+$$a_\mu^{\text{SM}} \;=\; a_\mu^{\text{QED}} \;+\; a_\mu^{\text{EW}} \;+\; a_\mu^{\text{HVP}} \;+\; a_\mu^{\text{HLbL}},$$
+
+<p>with QED contributions computed to five loops, electroweak contributions to two loops, and hadronic contributions (vacuum polarization HVP and hadronic light-by-light HLbL) determined from a combination of $e^+e^- \to$ hadrons data, lattice QCD, and dispersive methods. The Aoyama et al. 2020 White Paper quotes</p>
+
+$$a_\mu^{\text{SM}} \;=\; 116591810(43) \times 10^{-11},$$
+
+<p>while the Fermilab Muon g-2 collaboration reports</p>
+
+$$a_\mu^{\text{FNAL}} \;=\; 116592059(22) \times 10^{-11}.$$
+
+<p>The difference $\Delta a_\mu \equiv a_\mu^{\text{FNAL}} - a_\mu^{\text{SM}} = 249(48) \times 10^{-11}$ corresponds to roughly $5.1\sigma$ when the errors are combined in quadrature — though as of this writing the status of $a_\mu^{\text{SM}}$ is contested, since recent lattice-QCD calculations of the HVP contribution (notably the BMW 2021 result) lie closer to the experimental value than the data-driven White Paper number. The formalization in PhysProof adopts the White Paper prediction as the reference theoretical value, treats it as a fixed empirical input, and proves the resulting tension.</p>
+
+<h2>Formal Definitions</h2>
+
+<p>The module builds on a <code>Measurement</code> structure (defined in <code>PhysProof.Validation.TestablePrediction</code>) carrying a central value, a nonnegative uncertainty, a dimension tag, and bibliographic metadata.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Fermilab measurement).</strong> The Fermilab 2023 measurement of the muon anomalous magnetic moment is the <code>Measurement</code>
+$$\texttt{muon\_amu\_fnal} \;=\; \left( \text{value} = \tfrac{116592059}{10^{11}},\; \text{uncertainty} = \tfrac{22}{10^{11}},\; \text{dimension} = \text{dimensionless} \right).$$
+Numerically, $a_\mu^{\text{FNAL}} = 1.16592059 \times 10^{-3}$ with $\sigma_{\text{FNAL}} = 2.2 \times 10^{-10}$.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(Standard Model prediction).</strong> The Aoyama et al. 2020 Theory White Paper prediction is
+$$\texttt{muon\_amu\_sm} \;=\; \left( \text{value} = \tfrac{116591810}{10^{11}},\; \text{uncertainty} = \tfrac{43}{10^{11}},\; \text{dimension} = \text{dimensionless} \right).$$
+Numerically, $a_\mu^{\text{SM}} = 1.16591810 \times 10^{-3}$ with $\sigma_{\text{SM}} = 4.3 \times 10^{-10}$.
+</div>
+
+<p>Both values are represented as exact rational numbers — the tenth decimal digit is retained faithfully. This is essential because the anomaly lives in the eleventh significant figure, well beyond the range where floating-point arithmetic is reliable. All downstream proofs are therefore reduced to rational-number inequalities, discharged by Lean's <code>norm_num</code> tactic without any numerical approximation.</p>
+
+<p>The notion of two measurements being in tension is captured by the predicate <code>Measurement.disjointFrom</code>, which asserts that the closed one-sigma intervals $[v_1 - \sigma_1,\, v_1 + \sigma_1]$ and $[v_2 - \sigma_2,\, v_2 + \sigma_2]$ have empty intersection. Consistency with a theoretical range is encoded by <code>Measurement.consistentWith</code>, which asks that the central value lie in the given set.</p>
+
+<h2>Main Theorems and Proofs</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(Positivity).</strong> The measured muon anomalous magnetic moment is strictly positive even after subtracting its one-sigma uncertainty:
+$$a_\mu^{\text{FNAL}} - \sigma_{\text{FNAL}} \;>\; 0.$$
+</div>
+
+<div class="thm-proof">
+Substituting the rational values,
+$$\frac{116592059}{10^{11}} \;-\; \frac{22}{10^{11}} \;=\; \frac{116592037}{10^{11}} \;>\; 0.$$
+The inequality is decidable and is closed by <code>simp [muon_amu_fnal]; norm_num</code>. Physically, this confirms that the Schwinger term $\alpha/(2\pi)$, which gives $a_\mu \approx 0.00116$ at one loop in QED, has the correct sign — loop corrections enhance the Dirac value $g = 2$ rather than suppress it.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Muon g-2 tension).</strong> The one-sigma intervals of <code>muon_amu_sm</code> and <code>muon_amu_fnal</code> are disjoint. Formally,
+$$\texttt{muon\_amu\_sm}.\texttt{disjointFrom}\;\texttt{muon\_amu\_fnal}.$$
+</div>
+
+<div class="thm-proof">
+The Standard Model upper endpoint is
+$$a_\mu^{\text{SM}} + \sigma_{\text{SM}} \;=\; \frac{116591810 + 43}{10^{11}} \;=\; \frac{116591853}{10^{11}},$$
+while the Fermilab lower endpoint is
+$$a_\mu^{\text{FNAL}} - \sigma_{\text{FNAL}} \;=\; \frac{116592059 - 22}{10^{11}} \;=\; \frac{116592037}{10^{11}}.$$
+Since $116591853 < 116592037$ in $\mathbb{Z}$, the SM interval lies strictly below the FNAL interval, so their intersection is empty. The Lean proof invokes the lemma <code>Measurement.disjointFrom_of_upper_lt_lower</code> with the rational inequality discharged by <code>norm_num</code>.
+
+The gap $\Delta a_\mu - (\sigma_{\text{FNAL}} + \sigma_{\text{SM}}) = (249 - 65) \times 10^{-11} = 184 \times 10^{-11}$ is the amount by which the intervals miss each other. Interval disjointness is a strictly weaker statement than a $5\sigma$ discrepancy — it corresponds roughly to a $1\sigma$ separation on each side of the midpoint — but it is the strongest rigorous claim that can be made without committing to a particular statistical model for combining uncorrelated Gaussian errors. Upgrading to a formally proved $\sqrt{\sigma_{\text{FNAL}}^2 + \sigma_{\text{SM}}^2}$ significance would require a <code>Real.sqrt</code>-based formalization; the integer-arithmetic version proved here is weaker but decidable. $\qed$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(QED scale consistency).</strong> The Fermilab measurement is consistent with the QED order-of-magnitude range $[10^{-3},\, 2 \times 10^{-3}]$:
+$$a_\mu^{\text{FNAL}} \;\in\; \left[\tfrac{1}{1000},\, \tfrac{2}{1000}\right].$$
+</div>
+
+<div class="thm-proof">
+The central value $116592059/10^{11} = 1.16592059 \times 10^{-3}$ satisfies both endpoint inequalities by direct rational computation. The Lean proof applies <code>Measurement.consistentWith_Icc</code>, which reduces the set-membership to two numerical comparisons, both closed by <code>norm_num</code>. This is a sanity check: whatever the resolution of the anomaly, $a_\mu$ must be within a factor of two of the Schwinger prediction $\alpha/(2\pi) = 1.1614 \times 10^{-3}$. The theorem confirms that the leading one-loop QED calculation captures the correct order of magnitude — an elementary but non-trivial statement, since it is the first quantitative test any proposed theory of $a_\mu$ must pass. $\qed$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Falsification of the classical value).</strong> Any theoretical prediction placing $a_\mu$ in the interval $[0, 10^{-3}]$ is inconsistent with the Fermilab measurement:
+$$\neg\,\big(\,\texttt{muon\_amu\_fnal}.\texttt{consistentWith}\, [0, \tfrac{1}{1000}]\,\big).$$
+</div>
+
+<div class="thm-proof">
+Assume for contradiction that $a_\mu^{\text{FNAL}} \in [0, 10^{-3}]$. By <code>Measurement.consistentWith_Icc_iff</code>, this would imply
+$$\frac{116592059}{10^{11}} \;\le\; \frac{1}{1000} \;=\; \frac{10^{8}}{10^{11}},$$
+i.e., $116592059 \le 10^8 = 100000000$, which is false. The Lean proof unfolds the definition and closes with <code>linarith</code> applied to the extracted upper-bound conjunct.
+
+Three theoretical positions are falsified simultaneously: (i) classical electrodynamics, which predicts $a_\mu = 0$; (ii) tree-level Dirac theory, likewise $a_\mu = 0$; (iii) any beyond-Standard-Model scenario that cancels the one-loop QED contribution. The Schwinger term is therefore not merely predicted but <em>required</em> by experiment, at a level far above the decimal-places at which the PhysProof inequality operates. $\qed$
+</div>
+
+<h2>Epistemic Status and Limitations</h2>
+
+<p>It is important to be precise about what this module does and does not establish. What is proved is a collection of arithmetic relations among rational numbers that have been taken, verbatim, from two published sources. What is <em>not</em> proved is that either number is correct. In particular:</p>
+
+<p><strong>The Fermilab value</strong> rests on a blinded analysis of muon spin precession in a $1.45\,\text{T}$ magnetic storage ring at the Muon Campus, with systematic controls on the beam dynamics, the magnetic field mapping (measured via NMR probes), and the muon decay positron detection. PhysProof does not formalize any of this detector physics. The value enters as an empirical datum, and its $22 \times 10^{-11}$ uncertainty is assumed to correctly summarize all known systematic and statistical errors.</p>
+
+<p><strong>The Standard Model prediction</strong> is more delicate. The QED contribution (five-loop) and electroweak contribution (two-loop) are under firm perturbative control. The hadronic vacuum polarization contribution, at $\sim 6845 \times 10^{-11}$, is the dominant source of theoretical uncertainty. The 2020 White Paper adopts a dispersive evaluation based on $e^+e^- \to$ hadrons data, but lattice-QCD calculations — notably BMW 2021 — disagree with the dispersive estimate at a level comparable to the FNAL-SM tension itself. If the lattice value is correct, the anomaly may shrink or vanish. PhysProof encodes the White Paper number because it was the consensus theory value at the time of the Fermilab publication; a future <code>muon_amu_lattice</code> definition would be a natural extension.</p>
+
+<p><strong>The statistical interpretation</strong> of the disjointness claim requires care. Interval non-overlap at one sigma corresponds to roughly $2\sigma$ significance under the Gaussian combination $\sqrt{\sigma_1^2 + \sigma_2^2}$, not the $5.1\sigma$ quoted in the Fermilab paper. To recover the full significance one must form the quadrature-combined error, which requires square roots and therefore transcendental-number reasoning beyond the decidable fragment used here. The module deliberately proves the weaker, fully decidable statement.</p>
+
+<h2>Connection to the PhysProof Program</h2>
+
+<p>Within the broader architecture of PhysProof — whose long-range target is a formal proof of Yang–Mills existence and the mass gap — the muon g-2 module plays the role of a validation benchmark rather than a derivation. It sits in the <code>Validation</code> namespace alongside other experiment–theory comparisons, and it depends on the <code>TestablePrediction</code> and <code>Falsifiability</code> infrastructure that formalizes the Popperian criteria for scientific content. Any future formalization of non-perturbative QCD contributions to $a_\mu^{\text{HVP}}$ — a problem deeply entangled with the mass-gap problem, since the spectral density of the hadronic vacuum polarization tensor is controlled by the QCD glueball and meson spectrum — will have to reproduce the numerical value $a_\mu^{\text{SM}}$ within the uncertainties stated here to be credible. In this sense the module fixes the arithmetic endpoint that a downstream theoretical edifice is obliged to hit.</p>
+
+<p>The module also illustrates a methodological point: formalization of experimental physics need not wait for formalization of the underlying theory. The structured recording of measurement values, uncertainties, and provenance — together with decidable proofs of arithmetic relations among them — constitutes a form of machine-checked scientific bookkeeping that is independently valuable, and that will remain correct regardless of how the theoretical landscape around $a_\mu$ evolves in the coming decade.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Fermilab Muon g-2 Collaboration, "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm", <em>Physical Review Letters</em> <strong>131</strong>, 161802 (2023). DOI: <a href="https://doi.org/10.1103/PhysRevLett.131.161802">10.1103/PhysRevLett.131.161802</a>.</li>
+<li>T. Aoyama et al., "The anomalous magnetic moment of the muon in the Standard Model", <em>Physics Reports</em> <strong>887</strong>, 1 (2020). DOI: <a href="https://doi.org/10.1016/j.physrep.2020.07.006">10.1016/j.physrep.2020.07.006</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

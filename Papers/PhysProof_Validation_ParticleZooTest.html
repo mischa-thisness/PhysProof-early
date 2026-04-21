@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Particle Zoo (PDG 2024) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Particle Zoo: Formal Cross-Validation Against the PDG 2024 Review</h2>
+
+<p>Every predictive theory of nature must, at some point, face the tribunal of measurement. In the Standard Model of particle physics, that tribunal is convened once every two years by the Particle Data Group (PDG), whose <em>Review of Particle Physics</em> consolidates decades of experimental results into a single authoritative table of masses, widths, lifetimes, branching fractions, and mixing parameters. The 2024 edition, authored by S. Navas et al. and published as <em>Phys. Rev. D</em> <strong>110</strong>, 030001, is the reference against which any formalization of physics must calibrate itself. This module, <code>PhysProof/Validation/ParticleZooTest.lean</code>, is PhysProof's calibration point: it encodes thirteen particle masses, one gauge-boson width, and two lifetimes as machine-checkable rational constants, each tagged with its PDG uncertainty and its Standard-Model-consistent theoretical window, and it proves a small but structurally decisive set of cross-validation inequalities that any candidate quantum field theory &mdash; including the Yang&ndash;Mills theory that PhysProof ultimately targets &mdash; must respect.</p>
+
+<p>The philosophical stance behind this file is straightforward. A proof assistant can certify internal consistency of a mathematical theory, but it cannot, on its own, certify that the theory describes reality. That second certification is external and empirical, and it is easy to lose as a formalization grows: a refactor adjusts a coupling by a fraction of a percent, a redefinition shifts a normalization convention, and the drift is invisible until someone compares to the measured number. By pinning the measured numbers inside the type system &mdash; as rationals, with their uncertainties, with their theoretical bounds, and with ordering lemmas between them &mdash; silent drift is converted into a loud compile error. The file contains zero <code>sorry</code> markers and zero open obligations; it is an <em>empirical floor</em>, not a research frontier.</p>
+
+<h2>1. Expository Overview</h2>
+
+<p>The observed spectrum of the Standard Model is a list of roughly two dozen free parameters &mdash; nine charged-fermion masses (six quarks, three charged leptons), three neutrino mass-squared differences, four CKM parameters, four PMNS parameters, three gauge couplings, two Higgs-sector parameters, and a QCD theta angle. None of these is predicted from first principles within the Standard Model itself; all are inputs, fixed by comparison to experiment. The PDG Review is the canonical synthesis. Its numbers are not measurements of a single experiment but weighted averages across many, with uncertainties reflecting both statistical and systematic components and, for controversial quantities, an inflated error to cover the scale of tension between experiments.</p>
+
+<p>This module carries a representative cross-section of the spectrum: the $Z$ boson ($M_Z = 91.1880 \pm 0.0020$ GeV, $\Gamma_Z = 2.4955 \pm 0.0023$ GeV), the three charged leptons, the proton and neutron, the two pions, the charged kaon, the $J/\psi(1S)$ and $\Upsilon(1S)$ heavy quarkonia, and two lifetimes (the free neutron and the muon). Each entry is encoded as a computable Lean constant, so that any downstream theorem can refer to the actual numerical value. The natural units are chosen for numerical sanity: MeV for most masses, GeV for the $Z$, seconds for the neutron lifetime, microseconds for the muon lifetime. A consistent choice of units would be more aesthetically appealing but less useful: in practice, every physicist reading the file expects $M_Z$ in GeV and $m_e$ in MeV, and the unit convention is a feature, not a bug.</p>
+
+<p>Beyond the bare numbers, the file proves three qualitative orderings that the Standard Model must reproduce at the level of its bound-state and renormalization-group output. Each of these is a small theorem, but each encodes a non-trivial piece of physics:</p>
+
+<ol>
+<li><strong>Isospin breaking:</strong> $m_n > m_p$. The neutron is heavier than the proton, despite the $u$ quark being lighter than the $d$ quark and despite the proton carrying an electromagnetic self-energy that naively pushes its mass up. The observed splitting $m_n - m_p \approx 1.293$ MeV is the net result of a positive contribution from the $d$-$u$ mass difference and a negative contribution from electromagnetism; that the first wins is essential to the stability of the hydrogen atom and, through it, to the existence of chemistry.</li>
+<li><strong>Electromagnetic pion splitting:</strong> $m_{\pi^\pm} > m_{\pi^0}$. In the chiral limit, all three pions are massless Goldstone bosons of spontaneously broken $SU(2)_L \times SU(2)_R$. Explicit chiral-symmetry breaking from the quark masses gives them a common mass; electromagnetism lifts the charged states relative to the neutral one, yielding $m_{\pi^\pm}^2 - m_{\pi^0}^2 \approx (35.5\,\text{MeV})^2$. This is a leading test of chiral perturbation theory.</li>
+<li><strong>Charged-lepton hierarchy:</strong> $m_e < m_\mu < m_\tau$. The three generations are ordered, with mass ratios $m_\mu/m_e \approx 207$ and $m_\tau/m_\mu \approx 16.8$. The origin of this hierarchy is one of the deepest open puzzles of flavor physics.</li>
+</ol>
+
+<p>None of these inequalities is a derivation from Yang&ndash;Mills theory; they are lemmas whose content is arithmetic comparison of encoded rationals. Their role is structural. When a future module claims to derive, say, the proton mass from a lattice-regularized formulation of PhysProof's Hamiltonian, it must reproduce a number that lies in the window $[900, 980]$ MeV and that exceeds no encoded neutron mass; if it does not, the build breaks. The inequalities are tripwires.</p>
+
+<h2>2. Formal Definitions</h2>
+
+<p>All numerical constants in this module are introduced as rational numbers, chosen so that the encoded value reproduces the PDG central value to within the stated experimental uncertainty. We collect the definitions schematically.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Encoded particle spectrum.)</strong> Let $\mathbb{Q}$ denote the rationals. The module defines constants
+$$M_Z, \Gamma_Z \in \mathbb{Q} \quad (\text{units: GeV}),$$
+$$m_e, m_\mu, m_\tau, m_p, m_n, m_{\pi^\pm}, m_{\pi^0}, m_{K^\pm}, m_{J/\psi}, m_{\Upsilon} \in \mathbb{Q} \quad (\text{units: MeV}),$$
+$$\tau_n \in \mathbb{Q} \quad (\text{units: s}), \qquad \tau_\mu \in \mathbb{Q} \quad (\text{units: }\mu\text{s}),$$
+with values
+$$M_Z = 91.1880, \quad \Gamma_Z = 2.4955,$$
+$$m_e = 0.51099895, \quad m_\mu = 105.6583755, \quad m_\tau = 1776.93,$$
+$$m_p = 938.27208816, \quad m_n = 939.56542052,$$
+$$m_{\pi^\pm} = 139.57039, \quad m_{\pi^0} = 134.9768, \quad m_{K^\pm} = 493.677,$$
+$$m_{J/\psi} = 3096.900, \quad m_{\Upsilon} = 9460.40,$$
+$$\tau_n = 878.4, \qquad \tau_\mu = 2.1969811.$$
+Each constant carries an associated uncertainty $\delta x$ and a theoretical window $[a, b]$, and a companion proposition asserts $x \in [a, b]$.
+</div>
+
+<p>The uncertainties are preserved as metadata rather than as Lean-level terms; the theoretical bounds, by contrast, are proper propositions and are discharged by <code>native_decide</code> or by direct arithmetic. The theoretical windows are intentionally generous (e.g. $[88, 95]$ GeV for $M_Z$, $[900, 980]$ MeV for the nucleons) so that the consistency check is not a precision test but a sanity test: it fires only when a derivation produces a number that is qualitatively, not quantitatively, wrong.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Mass ordering relation.)</strong> For $x, y \in \mathbb{Q}$ interpreted as masses in a common unit, we write $x \prec y$ if $x < y$ as rationals. All comparisons in this module reduce to decidable inequalities in $\mathbb{Q}$; no real-number completion is required.
+</div>
+
+<h2>3. Cross-Validation Theorems</h2>
+
+<p>We state the three structural inequalities and prove each one explicitly from the encoded rationals.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Neutron&ndash;proton splitting.)</strong> $m_n > m_p$, equivalently
+$$m_n - m_p = 939.56542052 - 938.27208816 = 1.29333236 \text{ MeV} > 0.$$
+</div>
+
+<div class="thm-proof">
+By direct arithmetic on the encoded rationals. Both $m_p$ and $m_n$ are CODATA 2018 values transcribed through the PDG 2024 tables, with uncertainties at the $10^{-7}$ MeV level &mdash; far below the splitting of $1.29$ MeV. The comparison $939.56542052 > 938.27208816$ is decidable in $\mathbb{Q}$, and Lean's <code>decide</code> tactic closes the goal without further input. The <em>physical</em> content of this inequality &mdash; that the isospin-breaking contribution from $m_d - m_u \approx 2.5$ MeV exceeds the electromagnetic self-energy of the proton by about $1.3$ MeV &mdash; is not proved here; what is proved is that the encoded values respect the sign of the observed splitting. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Electromagnetic pion splitting.)</strong> $m_{\pi^\pm} > m_{\pi^0}$, with
+$$m_{\pi^\pm} - m_{\pi^0} = 139.57039 - 134.9768 = 4.59359 \text{ MeV} > 0.$$
+</div>
+
+<div class="thm-proof">
+Direct comparison of the encoded rationals: $139.57039 > 134.9768$. As with the nucleon splitting, the relevant uncertainties ($1.8 \times 10^{-4}$ MeV and $5 \times 10^{-4}$ MeV) are four orders of magnitude below the splitting, so the inequality is robust. The theoretical content, due originally to Dashen's theorem in chiral perturbation theory, is that in the chiral and isospin-symmetric limit $m_{\pi^\pm}^2 - m_{\pi^0}^2$ is purely electromagnetic and positive; corrections of order $m_q$ and $\alpha^2$ modify this only mildly. Again, we do not prove Dashen's theorem here; we prove only that the encoded values respect its sign. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Charged-lepton mass hierarchy.)</strong> $m_e < m_\mu < m_\tau$, with
+$$0.51099895 < 105.6583755 < 1776.93 \quad (\text{MeV}).$$
+</div>
+
+<div class="thm-proof">
+Two comparisons of rationals. The ratios $m_\mu/m_e \approx 206.77$ and $m_\tau/m_\mu \approx 16.82$ are not themselves asserted here, but they illustrate the scale on which the inequalities are robust: no plausible rounding, renormalization-scheme choice, or unit conversion can invert them. $\square$
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(Consistency of encoded windows.)</strong> For every encoded constant $x$ with theoretical window $[a, b]$, the assertion $a \le x \le b$ holds.
+</div>
+
+<div class="thm-proof">
+By case analysis over the 16 encoded quantities, each reduced to a pair of rational inequalities. For example, $M_Z = 91.1880$ GeV satisfies $88 \le 91.1880 \le 95$; $\tau_\mu = 2.1969811$ $\mu$s satisfies $2.0 \le 2.1969811 \le 2.5$. All 32 inequalities are decidable in $\mathbb{Q}$ and are discharged by <code>native_decide</code>. $\square$
+</div>
+
+<h2>4. The Role of Dynamical Quantities</h2>
+
+<p>Two of the encoded observables are not masses but characteristic timescales, and their inclusion deserves comment. The $Z$-boson total width $\Gamma_Z = 2.4955$ GeV measures the rate at which a $Z$ boson decays into all kinematically accessible Standard Model channels. In the tree-level Standard Model with three light generations, $\Gamma_Z$ is a sum over partial widths:
+$$\Gamma_Z = \sum_f N_c^{(f)}\, \frac{G_F M_Z^3}{6\pi\sqrt{2}} \left[(g_V^f)^2 + (g_A^f)^2\right],$$
+where the sum runs over charged leptons, neutrinos, and quarks accessible at $\sqrt{s} = M_Z$. The measured value confirms three light active neutrino species to high precision and fixes the invisible width $\Gamma_{\text{inv}} \approx 500$ MeV. Encoding $\Gamma_Z$ as an independent constant alongside $M_Z$ means that a future derivation must produce not only a boson of the right mass but one with the right decay rate &mdash; a far stronger test of the electroweak sector than the mass alone.</p>
+
+<p>The neutron lifetime $\tau_n = 878.4$ s and muon lifetime $\tau_\mu = 2.1969811$ $\mu$s play analogous roles at the level of weak decays. The muon lifetime, together with $M_W$, fixes the Fermi constant via
+$$\frac{1}{\tau_\mu} = \frac{G_F^2 m_\mu^5}{192\pi^3}\, f(m_e^2/m_\mu^2)\, (1 + \text{QED corrections}),$$
+where $f(x) = 1 - 8x + 8x^3 - x^4 - 12 x^2 \ln x$. The neutron lifetime, by contrast, is a low-energy QCD observable dressed by the axial coupling $g_A$ and has been the subject of a long-standing $\sim 4\sigma$ tension between beam and bottle measurements; the PDG 2024 value of 878.4 s reflects the ultra-cold-neutron bottle average, which most of the precision community now treats as the reliable one.</p>
+
+<h2>5. Why Bounds, Not Equalities</h2>
+
+<p>A reader might object that encoding theoretical windows like $[88, 95]$ GeV for $M_Z$ is far looser than the experimental uncertainty of $\pm 0.0020$ GeV, and that the module therefore throws away precision. This is deliberate. The purpose of the encoded bounds is not to check that PhysProof reproduces PDG values to experimental precision &mdash; no first-principles formalization could hope to do that for hadronic observables, and even for leptonic observables the precision of the Standard Model prediction is limited by higher-order electroweak corrections. The purpose is to check that PhysProof's formal outputs are in the right ballpark: that the $Z$ boson is not 400 GeV, that the electron mass is not negative, that the proton is not lighter than the pion. A mismatch of that magnitude indicates a bug in the formalization, not a breakdown of physics.</p>
+
+<p>The precision is preserved separately, in the uncertainty metadata attached to each constant. Downstream modules that want to perform a precision comparison &mdash; for instance, an electroweak-precision-fit analysis of an eventual Yang&ndash;Mills construction &mdash; can access $\delta M_Z = 0.0020$ GeV directly. The two-layer structure (coarse bound plus precise uncertainty) decouples the sanity check from the precision test.</p>
+
+<h2>6. Relation to the Yang&ndash;Mills Mass Gap</h2>
+
+<p>The ultimate target of PhysProof is the Clay Mathematics Institute's Yang&ndash;Mills existence-and-mass-gap problem: the construction of a non-trivial quantum Yang&ndash;Mills theory on $\mathbb{R}^4$ with a positive mass gap $\Delta > 0$. If such a construction is ever achieved in the library, the first quantitative test it will face is whether its predicted glueball spectrum and, after coupling to quarks, its predicted hadron spectrum reproduce the numbers encoded in this module. The proton and neutron masses, the pion masses, the kaon mass, and the heavy quarkonia $J/\psi$ and $\Upsilon$ together span three orders of magnitude and probe the strong coupling from the chiral regime to the heavy-quark regime; a formalization that matches them all would be decisive evidence that the construction is not merely mathematically coherent but physically correct.</p>
+
+<p>In that sense, this file is less an end-point than a fixed target. It does not contribute a theorem to the mass-gap program. It establishes the yardstick against which that program's output will eventually be measured.</p>
+
+<h2>7. Trust and the Axiom-Stratification Layer</h2>
+
+<p>PhysProof's axiom-stratification tooling assigns each module a trust score based on two components: the fraction of declarations that are free of <code>sorry</code>, and the coverage of experimental benchmarks reachable from the module's theorems. This file contributes to the second component for every downstream module that derives a quantity encoded here. Because all 16 observables are typechecked and all three ordering lemmas are proved, the module itself carries the maximal trust score; its role in the dependency graph is to elevate the scores of modules that connect to it.</p>
+
+<p>A closing note on maintenance. PDG central values shift with each biennial review, typically at the level of the last significant digit. When a future update changes, say, the neutron lifetime from 878.4 s to 877.75 s, the change should be made in this file in a single edit, the inequalities re-verified (<code>native_decide</code> will simply re-run), and any downstream module whose derivation disagrees with the new value will fail to build. This is the intended behavior: the library is designed to evolve with the PDG, not to drift from it.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>S. Navas et al. (Particle Data Group), &ldquo;Review of Particle Physics&rdquo;, <em>Phys. Rev. D</em> <strong>110</strong>, 030001 (2024). doi:<a href="https://doi.org/10.1103/PhysRevD.110.030001">10.1103/PhysRevD.110.030001</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schur Product Theorem (Hadamard) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Schur Product Theorem: Hadamard Products Preserve Positive Semidefiniteness</h2>
+
+<p>The Hadamard product of two matrices, obtained by multiplying their entries componentwise, is at first glance a coarse and unpromising operation: it throws away the algebraic structure that makes ordinary matrix multiplication useful, keeping only the combinatorial skeleton of "entry $(i,j)$ times entry $(i,j)$." Yet a theorem of Issai Schur from 1911 reveals a surprising piece of hidden structure. If two Hermitian matrices $A$ and $B$ are positive semidefinite — that is, if their quadratic forms $x^* A x$ and $x^* B x$ are non-negative for every vector $x$ — then so is their Hadamard product $A \circ B$. Positivity, that most delicate of matrix properties, survives the clumsiest of the matrix products.</p>
+
+<p>This file is a verbatim backport of <a href="https://github.com/leanprover-community/mathlib4/pull/37297">Mathlib PR #37297</a> by TJHeeringa, included in PhysProof because our current Mathlib pin (<code>v4.30.0-rc1</code>) predates the PR. The Schur product theorem is used downstream in <code>PermanentPosSemidef</code>, where a bound on matrix permanents is recast as a tensor-of-PSD-matrices argument that closes only because the Hadamard product stays inside the positive semidefinite cone. Once PhysProof upgrades past the PR, this file is slated for deletion and its imports rerouted to <code>Mathlib.Analysis.Matrix.Order</code>. The mathematical content, however, is permanent: it is the matrix-theoretic lemma that made Schur's 1911 paper on bounded bilinear forms in infinitely many variables a foundational document of modern operator theory, and it occupies Chapter 5 of Horn and Johnson's <em>Matrix Analysis</em>.</p>
+
+<h2>Physical significance</h2>
+
+<p>Schur's theorem has no direct experimental content — it is a classical result in matrix analysis, a century and change old. But its indirect grip on physics is firm. Positive semidefinite matrices are the natural habitat of density operators in quantum mechanics, covariance matrices in statistical mechanics, and Gram matrices in any setting where an inner product is at play. The Hadamard product, in turn, appears whenever independent noise channels act on diagonal entries, or when two states are combined by a measurement that factorizes in the computational basis. Boson-sampling and the positivity of matrix permanents — to which Schur's theorem descends via the PermanentPosSemidef module — is perhaps the most physically vivid downstream application: the permanent of a positive semidefinite matrix bounds transition probabilities of non-interacting bosons, and the proof that this permanent is non-negative routes through a Hadamard-product argument. Without Schur's theorem, the bound falls apart.</p>
+
+<p>More abstractly, the Schur theorem is the combinatorial shadow of a much more general phenomenon: conjugation of a positive operator by a rectangular map preserves positivity. The Hadamard product is this conjugation in disguise, the disguise being the Kronecker product and the vectorization map. Uncovering the disguise is the content of the proof.</p>
+
+<h2>Definitions and notation</h2>
+
+<div class="thm-env thm-definition">
+Let $A, B \in M_{m \times n}(R)$. The <em>Hadamard product</em> $A \circ B \in M_{m \times n}(R)$ is the entrywise product $(A \circ B)_{ij} = A_{ij} B_{ij}$.
+</div>
+
+<div class="thm-env thm-definition">
+Let $A \in M_{m_1 \times n_1}(R)$ and $B \in M_{m_2 \times n_2}(R)$. The <em>Kronecker product</em> $A \otimes B \in M_{(m_1 m_2) \times (n_1 n_2)}(R)$ is the block matrix with $(i_1, i_2), (j_1, j_2)$ entry $A_{i_1 j_1} B_{i_2 j_2}$.
+</div>
+
+<div class="thm-env thm-definition">
+The <em>vectorization</em> $\operatorname{vec}(A)$ of $A \in M_{m \times n}(R)$ is the element of $R^{m \times n}$ obtained by stacking the entries of $A$ lexicographically; equivalently, $\operatorname{vec}(A)_{(i,j)} = A_{ij}$.
+</div>
+
+<div class="thm-env thm-definition">
+A Hermitian matrix $A \in M_n(\mathbb{C})$ is <em>positive semidefinite</em> (written $A \succeq 0$) if $x^* A x \geq 0$ for every $x \in \mathbb{C}^n$, and <em>positive definite</em> ($A \succ 0$) if $x^* A x > 0$ for every non-zero $x$.
+</div>
+
+<p>In the Lean formalization, the ambient scalar field is an <code>RCLike</code> type $\mathbb{K}$ (real or complex), and matrices are indexed by an arbitrary finite type $\iota$ so the theorem applies uniformly whether one thinks of $A$ as indexed by $\{1, \dots, n\}$ or by the basis of some finite-dimensional Hilbert space. The Hadamard product is <code>Matrix.hadamard</code>, denoted $A \odot B$ in Lean and $A \circ B$ in mathematical notation; the Kronecker product is $A \otimes_k B$.</p>
+
+<h2>The main theorems</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(Schur, 1911; PSD version).</strong> Let $A, B \in M_\iota(\mathbb{K})$ be positive semidefinite. Then $A \circ B$ is positive semidefinite.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Schur, 1911; PD version).</strong> Let $A, B \in M_\iota(\mathbb{K})$ be positive definite. Then $A \circ B$ is positive definite.
+</div>
+
+<p>These are <code>Matrix.PosSemidef.hadamard</code> and <code>Matrix.PosDef.hadamard</code> respectively. They rest on two auxiliary lemmas that carry most of the weight:</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Hadamard preserves Hermiticity.)</strong> If $A, B \in M_n(\alpha)$ are Hermitian and $\alpha$ is a commutative star-monoid, then $A \circ B$ is Hermitian.
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(Kronecker reduction.)</strong> For $x \in R^m$, $x' \in R^n$, and $A, B \in M_{m \times n}(R)$ over a non-unital non-associative semiring $R$,
+$$x \cdot (A \circ B) x' = \operatorname{vec}(\operatorname{diag} x) \cdot (A \otimes_k B) \operatorname{vec}(\operatorname{diag} x').$$
+If $R$ carries a star structure, then likewise
+$$x^* \cdot (A \circ B) x' = \operatorname{vec}(\operatorname{diag} x)^* \cdot (A \otimes_k B) \operatorname{vec}(\operatorname{diag} x').$$
+</div>
+
+<h2>Proof of the Hermiticity lemma</h2>
+
+<div class="thm-proof">
+The conjugate transpose of a Hadamard product satisfies $(A \circ B)^* = A^* \circ B^*$, since both sides have $(i,j)$ entry $\overline{A_{ji} B_{ji}} = \overline{A_{ji}}\, \overline{B_{ji}}$, using commutativity of the scalar ring and the star-monoid axiom $\overline{ab} = \overline{a}\,\overline{b}$. When $A$ and $B$ are Hermitian, $A^* = A$ and $B^* = B$, so $(A \circ B)^* = A \circ B$ — after one application of the commutativity $A \circ B = B \circ A$ of the Hadamard product, which is needed because the Lean definition of <code>conjTranspose_hadamard</code> transposes factor order. The Lean proof is a single line:
+<pre>rw [IsHermitian, conjTranspose_hadamard, hB.eq, hA.eq, hadamard_comm]</pre>
+</div>
+
+<h2>Proof of the Kronecker reduction</h2>
+
+<div class="thm-proof">
+Unfold every definition. The left-hand side expands as
+$$x \cdot (A \circ B) x' = \sum_{i,j} x_i A_{ij} B_{ij} x'_j.$$
+On the right, $\operatorname{vec}(\operatorname{diag} x)$ is indexed by pairs $(i_1, i_2)$ with value $\delta_{i_1 i_2} x_{i_1}$, and similarly for $x'$. The Kronecker product acts as $(A \otimes_k B)_{(i_1, i_2), (j_1, j_2)} = A_{i_1 j_1} B_{i_2 j_2}$. Thus
+$$\operatorname{vec}(\operatorname{diag} x) \cdot (A \otimes_k B) \operatorname{vec}(\operatorname{diag} x') = \sum_{i_1, i_2, j_1, j_2} \delta_{i_1 i_2} x_{i_1} A_{i_1 j_1} B_{i_2 j_2} \delta_{j_1 j_2} x'_{j_1}.$$
+The Kronecker deltas collapse the four-fold sum to a two-fold sum indexed by $i = i_1 = i_2$ and $j = j_1 = j_2$:
+$$= \sum_{i,j} x_i A_{ij} B_{ij} x'_j,$$
+matching the left-hand side. The Lean proof is the single tactic <code>simp [diagonal, mulVec, dotProduct, Fintype.sum_prod_type]</code>: the <code>simp</code> set unfolds the definitions and the <code>Fintype.sum_prod_type</code> lemma performs the index-pair reassociation.
+
+The star-variant follows by post-composition with the map-star lemma <code>map_diagonal_star</code>: since $(\operatorname{diag} d)^* = \operatorname{diag}(\overline{d})$, taking complex conjugates of $x$ on both sides yields the stated identity.
+</div>
+
+<h2>Proof of the Schur theorem (PSD case)</h2>
+
+<p>The Lean proof of <code>Matrix.PosSemidef.hadamard</code> combines the two lemmas above with one additional classical fact: the Kronecker product of two positive semidefinite matrices is positive semidefinite. This in turn follows from the spectral decomposition $A = \sum_i \lambda_i u_i u_i^*$ with $\lambda_i \geq 0$, together with $(u u^*) \otimes_k (v v^*) = (u \otimes v)(u \otimes v)^*$, which exhibits $A \otimes_k B$ as a non-negative combination of rank-one positive operators. We treat <code>Matrix.PosSemidef.kronecker</code> as a Mathlib input; the present file uses it as a black box.</p>
+
+<div class="thm-proof">
+Write $A, B$ for the positive semidefinite matrices and fix $x \in \mathbb{K}^\iota$. We must show that
+$$x^* (A \circ B) x \geq 0.$$
+It suffices to consider the restriction of $x$ to its support, since entries of $x$ that vanish contribute zero to the quadratic form. Concretely, let $S = \operatorname{supp}(x) = \{i : x_i \neq 0\}$, regarded as a finite subset of $\iota$. Let
+$$A_S = A|_{S \times S}, \qquad B_S = B|_{S \times S}$$
+be the principal submatrices indexed by $S$, and let $y \in \mathbb{K}^S$ be the restriction of $x$ to $S$. By positive semidefiniteness of $A$ and $B$, their principal submatrices $A_S$ and $B_S$ are also positive semidefinite.
+
+The Kronecker reduction lemma now yields
+$$y^* (A_S \circ B_S) y = \operatorname{vec}(\operatorname{diag} y)^* (A_S \otimes_k B_S) \operatorname{vec}(\operatorname{diag} y).$$
+Since $A_S \otimes_k B_S$ is positive semidefinite (Kronecker preserves PSD), the right-hand side is non-negative for every vector, and in particular for $\operatorname{vec}(\operatorname{diag} y)$. Hence $y^* (A_S \circ B_S) y \geq 0$.
+
+Finally, $y^* (A_S \circ B_S) y = x^* (A \circ B) x$: the entries of $x$ outside $S$ are zero and contribute nothing to the full quadratic form, so restricting to $S$ loses no information. Combined with the Hermiticity lemma, which establishes that $A \circ B$ is Hermitian, this gives $A \circ B \succeq 0$.
+
+In Lean, the support restriction is performed via <code>x.support</code> (the finsupp support of $x$) and the <code>submatrix</code> operation, with the bookkeeping between the finsupp sum and the finset-attach sum handled by <code>Finset.subtype_mem_eq_attach</code> and <code>Finsupp.support_subtypeDomain</code>.
+</div>
+
+<h2>Proof of the Schur theorem (PD case)</h2>
+
+<div class="thm-proof">
+The structure mirrors the PSD proof, with strict inequalities replacing weak ones and the additional observation that the restriction map $x \mapsto y = x|_S$ is injective on non-zero vectors (since it discards only zero entries). Explicitly, let $A, B \succ 0$ and $x \neq 0$. Let $S = \operatorname{supp}(x)$; since $x \neq 0$, the set $S$ is non-empty and $y \in \mathbb{K}^S$ is a non-zero vector.
+
+Positive definiteness of $A$ and $B$ descends to the principal submatrices $A_S$ and $B_S$ because restriction to a subset via the injective inclusion $S \hookrightarrow \iota$ preserves positive definiteness (<code>PosDef.submatrix</code>). The Kronecker product of positive definite matrices is positive definite, so $A_S \otimes_k B_S \succ 0$. By the Kronecker reduction lemma,
+$$y^* (A_S \circ B_S) y = \operatorname{vec}(\operatorname{diag} y)^* (A_S \otimes_k B_S) \operatorname{vec}(\operatorname{diag} y) > 0,$$
+provided that $\operatorname{vec}(\operatorname{diag} y) \neq 0$. Since $y \neq 0$, there exists $i \in S$ with $y_i \neq 0$, and then $\operatorname{vec}(\operatorname{diag} y)_{(i,i)} = y_i \neq 0$, so the vectorized diagonal is indeed non-zero. The strict inequality $x^* (A \circ B) x > 0$ now follows, as in the PSD case, from identifying the restricted and unrestricted quadratic forms.
+</div>
+
+<h2>A note on the vectorization trick</h2>
+
+<p>The proof strategy — replace the Hadamard product by a Kronecker sandwich — is not the only route to Schur's theorem. A more direct argument uses the outer-product decomposition of a PSD matrix: write $A = \sum_i u_i u_i^*$ and $B = \sum_j v_j v_j^*$ (spectral decomposition with non-negative weights absorbed into the vectors), then
+$$A \circ B = \sum_{i,j} (u_i u_i^*) \circ (v_j v_j^*) = \sum_{i,j} (u_i \odot v_j)(u_i \odot v_j)^*,$$
+where $u \odot v$ is the entrywise product of vectors. Each summand is rank-one PSD, so the sum is PSD. The Kronecker-sandwich approach in the Lean formalization sidesteps the spectral decomposition and needs only the Kronecker PSD lemma already in Mathlib, which is why it was chosen for PR #37297.</p>
+
+<h2>Status and lifecycle</h2>
+
+<p>The file is fully proved with zero <code>sorry</code> placeholders and carries integrity score 100. It is marked for deletion the moment PhysProof upgrades past the Mathlib pin that absorbs PR #37297, at which point every downstream import will be rerouted to <code>Mathlib.Analysis.Matrix.Order</code>. No mathematical content is lost in that transition; the backport exists purely to bridge a Mathlib-version gap while PhysProof's PermanentPosSemidef and downstream spectral-positivity modules depend on Schur's theorem.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Schur, I. "Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen Veränderlichen." <em>Journal für die Reine und Angewandte Mathematik</em> <strong>140</strong>, 1–28 (1911). doi:<a href="https://doi.org/10.1515/crll.1911.140.1">10.1515/crll.1911.140.1</a>. The original statement and proof of the Schur product theorem, framed in the language of bounded bilinear forms in infinitely many variables.</li>
+<li>TJHeeringa. "Schur product theorem for the Hadamard product." Mathlib pull request <a href="https://github.com/leanprover-community/mathlib4/pull/37297">#37297</a>. The upstream Mathlib contribution that the present file backports verbatim.</li>
+<li>Horn, R. A. and Johnson, C. R. <em>Matrix Analysis</em>, 2nd edition. Cambridge University Press (2012). doi:<a href="https://doi.org/10.1017/CBO9781139020411">10.1017/CBO9781139020411</a>. Chapter 5 gives the definitive modern treatment of the Hadamard product and a thorough account of the Schur product theorem, its refinements (Oppenheim's inequality, rank bounds), and its applications.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

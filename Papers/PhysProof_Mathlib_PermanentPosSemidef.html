@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permanent of Positive-Semidefinite Matrix — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Non-negativity of the Permanent of a Positive-Semidefinite Matrix</h2>
+
+<p>The <em>permanent</em> is the determinant's combinatorial twin: the same symmetric-group sum, but stripped of the alternating signature. Where the determinant is signed and hence cancellation-prone, the permanent is a positive-cone object whose evaluation can be exponentially harder to compute — this is the content of Valiant's #P-completeness theorem — yet whose structural properties are, in many ways, simpler to state. The theorem formalized in this module is one such statement: if $A$ is an $n \times n$ Hermitian matrix that is positive semidefinite, then its permanent $\operatorname{per}(A)$ is a non-negative real number.</p>
+
+<p>The physical motivation is direct. In quantum mechanics, indistinguishable particles come in two flavors. For <em>fermions</em> the many-body wavefunction is antisymmetric, and the inner product of two $n$-fermion states built from orbitals $f_1,\dots,f_n$ and $g_1,\dots,g_n$ equals the determinant of the Gram matrix $G_{ij} = \langle f_i, g_j \rangle$; positivity of the norm is Schur's classical lemma. For <em>bosons</em> the wavefunction is symmetric, and the same computation produces the <em>permanent</em> of the Gram matrix rather than its determinant. A positive-definite bosonic Fock inner product therefore requires exactly the theorem proved in this file. The stakes are not merely formal: in linear-optical quantum computing, the transition probability for $n$ photons traversing an interferometer with scattering matrix $U$ is $|\operatorname{per}(U_{S,T})|^2$ for appropriate submatrices $U_{S,T}$ — the Hong–Ou–Mandel dip is the $n=2$ instance, and Aaronson–Arkhipov boson sampling generalizes this to arbitrary $n$. That these probabilities are non-negative reflects, at bottom, the theorem below.</p>
+
+<p>Within PhysProof the file sits in the <code>PhysProof/Mathlib/</code> shim layer: Mathlib 4 provides both <code>Matrix.permanent</code> and the <code>Matrix.PosSemidef</code> predicate, but as of the <code>v4.30.0-rc1</code> pin no lemma connects them. We therefore supply an upstream-candidate proof following the factorization strategy of Bapat's textbook (Theorem 2.6.4), with Marcus–Minc [1] and Minc [3] as cross-checks.</p>
+
+<h2>Formal setting</h2>
+
+<p>Throughout, $n$ is a finite type with decidable equality and $\mathbb{K}$ is an <code>RCLike</code> field (so $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$). Matrices are indexed functions $A : n \times n \to \mathbb{K}$.</p>
+
+<div class="thm-env thm-definition">
+The <em>permanent</em> of $A : \operatorname{Matrix}(n, n, \mathbb{K})$ is
+$$\operatorname{per}(A) \;=\; \sum_{\sigma \in S_n} \prod_{i \in n} A_{i, \sigma(i)},$$
+where $S_n$ is the symmetric group on $n$. The definition differs from $\det A$ only by the absence of the sign character $\operatorname{sgn}(\sigma)$.
+</div>
+
+<div class="thm-env thm-definition">
+A Hermitian matrix $A \in \operatorname{Matrix}(n, n, \mathbb{K})$ is <em>positive semidefinite</em>, written $A.\mathrm{PosSemidef}$ or $A \succeq 0$, if $A^* = A$ and $\langle v, A v \rangle \geq 0$ for every $v : n \to \mathbb{K}$. Equivalently (under $\mathrm{RCLike}$ and the $C^\ast$-algebra order on matrices), there exists $B$ with $A = B^* B$.
+</div>
+
+<p>The main theorem of the module is:</p>
+
+<div class="thm-env thm-theorem">
+(<b>Permanent of a PSD matrix is non-negative.</b>)
+Let $A : \operatorname{Matrix}(n, n, \mathbb{K})$ satisfy $A \succeq 0$. Then
+$$0 \;\leq\; \operatorname{per}(A)$$
+in the <code>ComplexOrder</code> partial order on $\mathbb{K}$.
+</div>
+
+<p>In the Lean source this is <code>permanent_nonneg_of_posSemidef</code>. The module is sorry-free as of session 219, and the proof rests on four supporting lemmas we now describe.</p>
+
+<h2>The combinatorial identity</h2>
+
+<p>The crux of Bapat's argument is to express $n! \cdot \operatorname{per}(A)$ as a manifestly non-negative sum of squared moduli. The route proceeds in two stages: a permutation-averaging identity that holds for <em>any</em> matrix, followed by a Cholesky-style factorization that converts the averaged double sum into a sum of squares.</p>
+
+<div class="thm-env thm-lemma">
+(<code>inner_sum_eq_permanent</code>.) For every matrix $A$ and every fixed $\tau \in S_n$,
+$$\sum_{\sigma \in S_n} \prod_{i \in n} A_{\sigma(i),\,\tau(i)} \;=\; \operatorname{per}(A).$$
+</div>
+
+<div class="thm-proof">
+Substitute $\sigma = \rho \tau$ via the bijection $\operatorname{Equiv.mulRight}\,\tau$ on $S_n$. The summand becomes $\prod_i A_{\rho(\tau(i)),\, \tau(i)}$, and reindexing $j = \tau(i)$ (via $\operatorname{Equiv.prod\_comp}\,\tau$) yields $\prod_j A_{\rho(j),\, j}$. Summing over $\rho$ gives $\operatorname{per}(A^\top) = \operatorname{per}(A)$ by the transpose-invariance built into the definition (and in fact the intermediate form $\prod_j A_{\rho(j),j}$ <em>is</em> the permanent up to the convention used). ∎
+</div>
+
+<div class="thm-env thm-lemma">
+(<code>card_perm_smul_permanent_eq_double_sum</code>.) For every matrix $A$,
+$$|S_n| \cdot \operatorname{per}(A) \;=\; \sum_{\sigma \in S_n} \sum_{\tau \in S_n} \prod_{i \in n} A_{\sigma(i),\, \tau(i)}.$$
+</div>
+
+<div class="thm-proof">
+By the previous lemma, the inner $\sigma$-sum is $\operatorname{per}(A)$ for every $\tau$; summing over $\tau$ produces $|S_n| \cdot \operatorname{per}(A)$. The Lean proof swaps the two summations (<code>Finset.sum_comm</code>) so that the $\tau$-summation is outermost, then applies the previous lemma pointwise. Note $|S_n| = n!$. ∎
+</div>
+
+<h2>The Cholesky step</h2>
+
+<p>A positive-semidefinite matrix over $\mathbb{R}$ or $\mathbb{C}$ admits a factorization $A = B^* B$. In Mathlib this is routed through the $C^\ast$-algebraic characterization of positivity: <code>CStarAlgebra.nonneg_iff_eq_star_mul_self</code> gives the existence of a $B$ with $A = B^\ast B$ in any $C^\ast$-algebra, and matrices over $\mathrm{RCLike}$ form such an algebra under the operator norm.</p>
+
+<div class="thm-env thm-lemma">
+(<code>PosSemidef.exists_conjTranspose_mul_self_eq</code>.) If $A \succeq 0$, there exists $B$ with $A = B^H B$, where $B^H$ denotes the conjugate transpose.
+</div>
+
+<div class="thm-proof">
+Apply <code>CStarAlgebra.nonneg_iff_eq_star_mul_self</code> to the $C^\ast$-algebra positivity witness supplied by <code>hA.nonneg</code>; translate <code>star B</code> to <code>conjTranspose B</code> via <code>star_eq_conjTranspose</code>. ∎
+</div>
+
+<h2>Sum-of-squares expansion</h2>
+
+<p>The final, and hardest, supporting lemma converts the symmetric double sum of Lemma&nbsp;2 — applied to the factored matrix $A = B^H B$ — into a sum of squared moduli indexed by all functions $\varphi : n \to n$.</p>
+
+<div class="thm-env thm-lemma">
+(<code>doubleSum_conjTranspose_mul_self_eq_sum_norm_sq</code>.)
+For every matrix $B$,
+$$\sum_{\sigma \in S_n} \sum_{\tau \in S_n} \prod_{i \in n} (B^H B)_{\sigma(i),\, \tau(i)} \;=\; \sum_{\varphi : n \to n} \overline{Z(\varphi)} \cdot Z(\varphi),$$
+where
+$$Z(\varphi) \;:=\; \sum_{\sigma \in S_n} \prod_{i \in n} B_{\varphi(i),\, \sigma(i)}.$$
+</div>
+
+<div class="thm-proof">
+Expand $(B^H B)_{\sigma(i),\tau(i)} = \sum_{k \in n} \overline{B_{k,\,\sigma(i)}}\, B_{k,\,\tau(i)}$. The product $\prod_i$ of these sums becomes, by <code>Fintype.prod_sum</code>, a sum over functions $\varphi : n \to n$ of $\prod_i \overline{B_{\varphi(i),\,\sigma(i)}}\, B_{\varphi(i),\,\tau(i)}$. Factor each summand as
+$$\prod_i \overline{B_{\varphi(i),\,\sigma(i)}} \;\cdot\; \prod_i B_{\varphi(i),\,\tau(i)}.$$
+Swap the three summations (over $\sigma$, $\tau$, $\varphi$) so that $\varphi$ is outermost, then the $\sigma$- and $\tau$-sums separate:
+$$\sum_\varphi \Big(\sum_\sigma \prod_i \overline{B_{\varphi(i),\,\sigma(i)}}\Big)\Big(\sum_\tau \prod_i B_{\varphi(i),\,\tau(i)}\Big).$$
+The second factor is $Z(\varphi)$ by definition, and the first factor is $\overline{Z(\varphi)}$ after pulling complex conjugation through finite sums and products (using <code>star_sum</code> and <code>star_prod</code>; these rely on commutativity of $\mathbb{K}$). The claim follows. ∎
+</div>
+
+<p>The significance of the right-hand side is that each summand is of the form $\overline{z}\, z = |z|^2$, which under the $\mathrm{ComplexOrder}$ partial order on $\mathbb{K}$ is non-negative by <code>star_mul_self_nonneg</code>.</p>
+
+<h2>Proof of the main theorem</h2>
+
+<div class="thm-env thm-theorem">
+(<code>permanent_nonneg_of_posSemidef</code>.)
+For $A : \operatorname{Matrix}(n, n, \mathbb{K})$ with $A \succeq 0$,
+$$0 \;\leq\; \operatorname{per}(A)$$
+in the <code>ComplexOrder</code> partial order.
+</div>
+
+<div class="thm-proof">
+By Lemma 3 choose $B$ with $A = B^H B$. Then
+$$|S_n| \cdot \operatorname{per}(A) \;\overset{(2)}{=}\; \sum_{\sigma,\tau} \prod_i A_{\sigma(i),\tau(i)} \;=\; \sum_{\sigma,\tau} \prod_i (B^H B)_{\sigma(i),\tau(i)} \;\overset{(4)}{=}\; \sum_\varphi \overline{Z(\varphi)}\, Z(\varphi).$$
+Every summand on the right is $\geq 0$ (by <code>star_mul_self_nonneg</code>), so the whole sum is $\geq 0$, hence $|S_n| \cdot \operatorname{per}(A) \geq 0$.
+
+<p>It remains to divide by $|S_n| = n!$. Because the <code>ComplexOrder</code> on $\mathrm{RCLike}$ is a <em>partial</em>, not linear, order, we cannot invoke field-ordered division directly; instead we unfold $0 \leq z$ via <code>RCLike.le_iff_re_im</code> to the conjunction $\operatorname{Re}(z) \geq 0 \wedge \operatorname{Im}(z) = 0$. The cast $(n! : \mathbb{K})$ satisfies $\operatorname{Im} = 0$ and $\operatorname{Re} = n! > 0$ (the latter as a strictly positive real), so multiplication by $(n!)^{-1}$ preserves the partial order. ∎</p>
+</div>
+
+<h2>Remarks and extensions</h2>
+
+<p><b>Marcus–Minc vs. Bapat.</b> The original Marcus–Minc 1965 <em>Monthly</em> exposition [1] proves the same theorem via a continuity-plus-induction argument: positive-definite matrices are dense in PSD, so it suffices to prove $\operatorname{per}(A) > 0$ for $A \succ 0$, which they handle by Laplace-like expansion along a row. Bapat's [2] proof used here — expressing $n! \cdot \operatorname{per}(A)$ as a sum of squares of <em>generalized matrix functions</em> indexed by maps $\varphi : n \to n$ — is more constructive and avoids any topological input. This is decisive for formalization: the Bapat proof consists entirely of finite-sum algebra, whereas the Marcus–Minc proof would demand density and continuity lemmas not yet in Mathlib at the required generality.</p>
+
+<p><b>Stronger statements.</b> Schur's inequality $\operatorname{per}(A) \geq \det(A)$ for $A \succeq 0$ is a classical strengthening, due to Schur himself and surveyed in Minc [3]. The <em>permanent-on-top conjecture</em> — that $\operatorname{per}(A) \geq (\text{any normalized immanant})$ — remains open in general, though many special cases are known. Our file proves only the base-level non-negativity statement; the stronger inequalities are potential downstream targets once the permanent API in Mathlib matures.</p>
+
+<p><b>Connection to boson sampling.</b> Aaronson and Arkhipov's boson-sampling proposal rests on the hardness of computing $|\operatorname{per}(X)|^2$ for $X$ a Gaussian random matrix, combined with the physical realization that a linear-optical network samples exactly from this distribution. Our theorem is the elementary fact that, for $X = U_{S,T}$ a submatrix of a unitary, the probabilities are non-negative — automatic from the PSD-Gram structure. The <em>hardness</em> is orthogonal and not formalized here.</p>
+
+<p><b>Use in PhysProof.</b> The bosonic Fock space $\mathcal{F}_+ (\mathcal{H}) = \bigoplus_{n \geq 0} \operatorname{Sym}^n(\mathcal{H})$ is constructed downstream as a direct sum of symmetric tensor powers. The inner product on $\operatorname{Sym}^n(\mathcal{H})$, evaluated on simple tensors $f_1 \vee \cdots \vee f_n$ and $g_1 \vee \cdots \vee g_n$, is
+$$\langle f_1 \vee \cdots \vee f_n,\; g_1 \vee \cdots \vee g_n \rangle \;=\; \operatorname{per}\bigl(\langle f_i, g_j \rangle\bigr)_{ij}.$$
+Positivity of this inner product on diagonal simple tensors reduces exactly to Theorem 1 applied to the Gram matrix, which is PSD by construction. Without this lemma the bosonic sector could carry only a sesquilinear form, not a genuine pre-Hilbert structure, which in turn would obstruct the Cauchy-completion step that produces the full $n$-boson Hilbert space.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Marcus, M.; Minc, H. "Permanents." <em>American Mathematical Monthly</em> <b>72</b> (1965), 577–591. <a href="https://doi.org/10.2307/2313846">doi:10.2307/2313846</a>.</li>
+<li>Bapat, R. B. <em>Nonnegative Matrices and Applications</em>. Encyclopedia of Mathematics and its Applications. Cambridge University Press, 1997, Theorem 2.6.4. <a href="https://doi.org/10.1017/CBO9780511529979">doi:10.1017/CBO9780511529979</a>.</li>
+<li>Minc, H. <em>Permanents</em>. Encyclopedia of Mathematics and its Applications, vol. 6. Addison-Wesley, 1978. <a href="https://doi.org/10.1017/CBO9781107340688">doi:10.1017/CBO9781107340688</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

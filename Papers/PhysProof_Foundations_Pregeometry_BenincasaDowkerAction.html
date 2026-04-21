@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benincasa-Dowker Action — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Benincasa–Dowker Action: Discrete Gravity on Causal Sets</h2>
+
+<p>One of the boldest proposals for a theory of quantum gravity replaces the smooth Lorentzian manifold of general relativity with a locally finite partially ordered set — a <em>causal set</em> — whose order relation is the discrete shadow of causality. In this picture, spacetime is fundamentally atomic: each element is an event, and the relation $x \preceq y$ encodes the statement that $x$ lies in the causal past of $y$. The continuum is to emerge only in a suitable coarse-graining limit. The program, initiated by Bombelli, Lee, Meyer, and Sorkin in 1987, confronts a decisive question: what plays the role of the Einstein–Hilbert action $S_{\mathrm{EH}} = \tfrac{1}{16\pi G}\int R\sqrt{-g}\, d^d x$ on a combinatorial structure with no metric, no connection, and no tangent spaces?</p>
+
+<p>The answer, due to Benincasa and Dowker (2010), is the subject of this module. Given a finite causal set $C$, one assigns to each pair $x \prec y$ a list of integers: the number of order-intervals of cardinality $0, 1, 2, \dots$ lying strictly between them. Weighting these counts by a fixed sequence of dimension-dependent combinatorial coefficients $C_k^{(d)}$ and summing over all causally related pairs yields a real number $S_{\mathrm{BD}}(C)$ — the Benincasa–Dowker action. The remarkable theorem, proved by Benincasa and Dowker for $d=2,4$ and extended by Dowker and Glaser (2013) to all dimensions, is that when $C$ is obtained by Poisson sprinkling into a Lorentzian manifold $(\mathcal{M}, g)$ at density $\rho$, the expectation value $\mathbb{E}[S_{\mathrm{BD}}(C)]$ converges, as $\rho \to \infty$, to a linear combination of the Einstein–Hilbert action and a boundary term. Scalar curvature — the local invariant that governs the dynamics of general relativity — thus emerges from pure combinatorics on a discrete order.</p>
+
+<p>This file formalizes the combinatorial skeleton of that construction. We define the open causal interval $(x,y) := \{z : x \prec z \prec y\}$, count its $k$-element subsets, write down the exact $d=2$ coefficients $(C_0, C_1, C_2) = (2, -8, 8)$ as integers, record the Glaser closed-form expression for the general-dimensional coefficients as a $\Gamma$-function sum, and assemble the full action. The continuum limit theorem itself — a statement involving Poisson processes on Lorentzian manifolds — is beyond the reach of present-day Mathlib and is left as a placeholder. What is formalized here is the rigorous discrete side: the definitions, the finiteness, and the structural lemmas that any future continuum-limit proof must rest upon.</p>
+
+<h2>1. The Causal Set Framework</h2>
+
+<p>A causal set is a set $C$ equipped with a partial order $\preceq$ that is (i) reflexive, (ii) antisymmetric, (iii) transitive, and (iv) <em>locally finite</em>: for all $x \preceq y$, the causal interval $[x,y] = \{z : x \preceq z \preceq y\}$ is finite. Local finiteness is the discreteness condition; it excludes continuum orders like $(\mathbb{R}, \leq)$ while admitting any sprinkling of a Lorentzian manifold. Our Lean development assumes $C$ to be a finite type equipped with the typeclass <code>CausalSet C</code> together with decidability of the order relation.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Open causal interval.)</strong> For $x, y \in C$, the <em>open causal interval</em> is the finite set
+$$(x,y) := \{ z \in C : x \prec z \prec y \} = [x,y] \setminus \{x, y\}.$$
+</div>
+
+<p>The open interval is the combinatorial analog of an Alexandrov diamond $I^+(x) \cap I^-(y)$ with its two "corner" events deleted. In a Poisson sprinkling of Minkowski spacetime, its expected cardinality is $\rho \cdot V(x,y)$, where $V(x,y)$ is the volume of the Alexandrov set — a fact we will use heuristically below to motivate the coefficients $C_k^{(d)}$.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Order-interval count.)</strong> For $x, y \in C$ and $k \in \mathbb{N}$, define
+$$N_k(x,y) := \#\{\, S \subseteq (x,y) : |S| = k \,\} = \binom{|(x,y)|}{k}.$$
+</div>
+
+<p>The Lean definition, <code>orderIntervalCount x y k</code>, is implemented directly as the cardinality of the filtered powerset of <code>openCausalInterval x y</code>. We note the elementary identity $N_k(x,y) = \binom{n}{k}$ where $n = |(x,y)|$; the combinatorial content of the BD action is entirely encoded in how the cardinalities $n$ are distributed across pairs.</p>
+
+<h2>2. The Benincasa–Dowker Coefficients</h2>
+
+<p>The heart of the construction is the sequence of real numbers $C_k^{(d)}$ — one per "layer" $k$ and spacetime dimension $d$ — designed so that, upon Poisson sprinkling, the weighted sum $\sum_k C_k^{(d)} N_k(x,y)$ acts as a discrete second-order differential operator. The coefficients are chosen precisely so that the expectation value of the BD d'Alembertian $\Box_{\mathrm{BD}} \phi$ applied to a smooth scalar field converges, in the continuum limit, to the ordinary d'Alembertian $\Box \phi$ plus a term proportional to $R\phi$. Plugging $\phi \equiv 1$ then extracts $R$ alone, yielding the action.</p>
+
+<h3>2.1 The two-dimensional coefficients</h3>
+
+<div class="thm-env thm-definition">
+<strong>(2D BD coefficients.)</strong> For $d = 2$,
+$$C_0^{(2)} = 2, \qquad C_1^{(2)} = -8, \qquad C_2^{(2)} = 8, \qquad C_k^{(2)} = 0 \text{ for } k \geq 3.$$
+</div>
+
+<p>These are encoded exactly in Lean as <code>bdCoefficient2d : ℕ → ℤ</code>, avoiding any floating-point approximation. The fact that the 2D coefficients are integers is a combinatorial miracle: it reflects the simple polynomial structure of the causal diamond volume $V(u,v) = \tfrac{1}{2} uv$ in 1+1 dimensions, where $u, v$ are the light-cone coordinates. In higher dimensions this simplicity is lost and the coefficients involve $\Gamma$-values.</p>
+
+<h3>2.2 The general-dimension closed form</h3>
+
+<p>For $d \geq 2$ and $i \geq 1$, Glaser (2014) and Dowker–Glaser (2013) derived a closed-form expression for the BD d'Alembertian coefficients, which we reproduce below.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Glaser closed form.)</strong> For $d \in \mathbb{N}_{\geq 1}$ and $i \in \mathbb{N}_{\geq 1}$, writing $h := d/2$,
+$$C_i^{(d)} = \sum_{j=0}^{i-1} \binom{i-1}{j}(-1)^j \cdot \Phi_d(j),$$
+where
+$$\Phi_d(j) = \begin{cases} \dfrac{\Gamma\bigl(h(j+1)+2\bigr)}{\Gamma(h+2)\,\Gamma(jh+1)} & d \text{ even,}\\[6pt] \dfrac{\Gamma\bigl(h(j+1)+\tfrac{3}{2}\bigr)}{\Gamma\bigl((d+3)/2\bigr)\,\Gamma(jh+1)} & d \text{ odd.}\end{cases}$$
+By convention $C_0^{(d)} = 0$, and one checks $C_1^{(d)} = 1$ for all $d$.
+</div>
+
+<p>The formula is implemented as <code>glaserCoefficient (d i : ℕ) : ℝ</code> using <code>Real.Gamma</code> from Mathlib's special functions library. It is <em>noncomputable</em>: even for $d=4$, $C_1^{(4)}, C_2^{(4)}, \dots$ are irrational. For physical 4-dimensional spacetime one has, for instance,
+$$C_0^{(4)} = \tfrac{4}{\sqrt{6}}, \qquad C_1^{(4)} = -\tfrac{4}{\sqrt{6}}\cdot 4, \qquad C_2^{(4)} = -\tfrac{4}{\sqrt{6}}\cdot 18,\quad \ldots$$
+up to an overall normalization that depends on the density $\rho$ and dimension $d$ through the factor $\alpha_d$ (the Lean definition <code>causalDiamondVolumeCoeff</code> collects the geometric coefficient $c_d$ that arises from the volume of the flat causal diamond).</p>
+
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<strong>Open Problem (bdCoefficient unified formula).</strong> Define a single function <code>bdCoefficient (d k : ℕ) : ℝ</code> such that:
+<ol>
+<li>for $d = 2$ and $k \in \{0,1,2\}$, it returns $(C_k^{(2)} : \mathbb{R})$ as given above with $C_k^{(2)} = 0$ for $k \geq 3$;</li>
+<li>for $d \geq 3$ and $k \geq 1$, it agrees with <code>glaserCoefficient d k</code>;</li>
+<li>for $d \geq 3$ and $k = 0$, it returns the appropriate boundary-term coefficient $c_d$.</li>
+</ol>
+<p><em>Known approaches.</em> The formula is documented in Dowker–Glaser (2013, Table 1) and verified numerically against the original BD expressions. The obstacle is purely structural: combining the exact integer case with the $\Gamma$-function case requires coercing $\mathbb{Z} \to \mathbb{R}$ and branching on $d$. The combinatorial identities that would prove agreement between the 2D restriction of the Glaser formula and the integers $(2,-8,8)$ involve $\Gamma$-reflection and duplication — tractable but bookkeeping-heavy in Mathlib.</p>
+<p><em>Difficulty.</em> Medium. No genuinely new mathematics is required; the task is to finalize the definitional unification and prove the 2D compatibility lemma $\mathtt{bdCoefficient}\,2\,k = (C_k^{(2)} : \mathbb{R})$.</p>
+</div>
+
+<h2>3. The Benincasa–Dowker Action</h2>
+
+<div class="thm-env thm-definition">
+<strong>(Benincasa–Dowker action.)</strong> For a finite causal set $C$ and dimension $d$,
+$$S_{\mathrm{BD}}^{(d)}(C) := \sum_{x \prec y} \sum_{k = 0}^{K_d} C_k^{(d)} \cdot N_k(x,y),$$
+where the outer sum is over all pairs of distinct comparable elements of $C$ and $K_d$ is the truncation order (for $d=2$, $K_2 = 2$).
+</div>
+
+<p>This is a finite sum of a finite sum of rationals (respectively reals, for $d\geq 3$), hence well-defined on any finite causal set. The action is manifestly <em>local</em> in a causal-set-theoretic sense: only pairs that are causally related contribute, and each contribution depends only on the internal combinatorics of the Alexandrov interval between them. Locality in the causal-set sense differs sharply from locality in a manifold sense — a single pair $(x,y)$ may contribute arbitrarily far down the discrete causal future of $x$ — and this nonlocality is precisely what the coefficients $C_k^{(d)}$ are engineered to tame in the continuum limit.</p>
+
+<h3>3.1 The singleton case</h3>
+
+<div class="thm-env thm-lemma">
+For any $x \in C$, the BD action of the singleton causal set $\{x\}$ is zero:
+$$S_{\mathrm{BD}}^{(d)}(\{x\}) = 0.$$
+</div>
+
+<div class="thm-proof">
+The outer sum ranges over pairs $y \prec z$ with $y, z \in \{x\}$. The only candidate pair is $(x,x)$, which is excluded because $\prec$ is irreflexive (antisymmetry plus distinctness). Hence the indexing set of the outer sum is empty and the total evaluates to $0$. In Lean, after substituting $y = z = x$, the open causal interval $(x,x)$ is empty by <code>Finset.filter_false</code>, so every <code>orderIntervalCount x x k = 0</code>; the inner and outer sums collapse accordingly. □
+</div>
+
+<h3>3.2 A two-element chain</h3>
+
+<p>Consider the causal set $C = \{x, y\}$ with $x \prec y$ and $d=2$. The open interval $(x,y)$ is empty, so $N_0(x,y) = 1$ (the empty subset) and $N_k(x,y) = 0$ for $k \geq 1$. The inner sum at the pair $(x,y)$ therefore reduces to
+$$C_0^{(2)} \cdot 1 = 2.$$
+Hence $S_{\mathrm{BD}}^{(2)}(\{x,y\}) = 2$. This is a useful sanity check: a two-point chain carries a nonzero discrete action, reflecting the fact that even a minimal causal link contributes to the discrete geometric content of the set.</p>
+
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<strong>Open Problem (bdAction_2d_chain_example).</strong> Prove in Lean that the two-element causal set $\{x,y\}$ with the single relation $x \prec y$ satisfies $S_{\mathrm{BD}}^{(2)}(\{x,y\}) = 2$.
+<p><em>Known approaches.</em> The mathematical content of the statement is trivial (see the computation above). The Lean obstacle is the machinery required to instantiate an explicit finite causal set: one must construct a type with exactly two inhabitants, equip it with a <code>CausalSet</code> instance, provide decidable order, and evaluate finite sums symbolically. This requires either (i) a <code>decide</code>-style kernel computation which may be blocked by the noncomputability of <code>bdCoefficient</code> for $d \neq 2$, or (ii) an explicit symbolic unfolding of <code>Finset.sum</code> over a two-element <code>Fintype</code>.</p>
+<p><em>Difficulty.</em> Unknown. If <code>bdCoefficient</code> can be specialized to return integers in the $d=2$ branch without forcing evaluation of the $\Gamma$-function branch, the proof should be a matter of simp-normal-form computation. If not, a dedicated 2D-only variant of the action may be needed.</p>
+</div>
+
+<h2>4. The Continuum Limit</h2>
+
+<p>The physical justification for this entire construction is the continuum limit theorem of Benincasa and Dowker (2010), extended to general dimension by Dowker and Glaser (2013).</p>
+
+<div class="thm-env thm-theorem">
+<strong>(BD continuum limit, informal.)</strong> Let $(\mathcal{M}, g)$ be a globally hyperbolic $d$-dimensional Lorentzian manifold with a compact causal region $\Omega$, and let $C_\rho$ be a Poisson sprinkling of $\Omega$ at density $\rho$. Then
+$$\lim_{\rho \to \infty} \rho^{-2/d}\, \mathbb{E}[S_{\mathrm{BD}}^{(d)}(C_\rho)] = \alpha_d \int_{\Omega} R\, \sqrt{-g}\, d^d x + \text{boundary terms},$$
+where $\alpha_d$ is an explicit dimensional constant (see <code>causalDiamondVolumeCoeff</code>) and $R$ is the scalar curvature.
+</div>
+
+<p>This is the promise that the BD action is not merely a combinatorial curiosity: in the regime where the causal set faithfully approximates a Lorentzian manifold, its discrete action reproduces — on average — the Einstein–Hilbert action that drives general relativity. The strategy of proof is to (i) expand $\mathbb{E}[N_k(x,y)]$ for a sprinkled pair using Poisson statistics, obtaining integrals over Alexandrov volumes; (ii) introduce Riemann normal coordinates around $x$ and expand to second order in $(y - x)$; (iii) perform the Alexandrov integral in closed form, producing a $\Gamma$-function expansion; (iv) verify that the Glaser coefficients $C_k^{(d)}$ are precisely the sequence that cancels the zeroth- and first-order terms, leaving exactly $\int R\sqrt{-g}\, d^dx$.</p>
+
+<p>Formalizing this theorem is far beyond the scope of the present module. It requires, at a minimum: Lorentzian geometry in Lean (Mathlib currently has only rudimentary pseudo-Riemannian geometry), Poisson point processes on measure spaces (Mathlib has general measure theory but not Poisson processes), Riemann normal coordinates and curvature expansions, and a controlled exchange of the $\rho \to \infty$ limit with the expectation. In the Lean source, the continuum limit is therefore marked as a <code>True</code> placeholder pending the maturation of these prerequisites.</p>
+
+<h2>5. Structural Properties and Future Directions</h2>
+
+<p>Several structural properties of the BD action are worth recording for future formalization. They are elementary consequences of the definitions but do not yet appear in this module.</p>
+
+<ul>
+<li><strong>Labeling invariance.</strong> $S_{\mathrm{BD}}$ depends only on the isomorphism type of $C$ as a partial order, not on any labeling. This is the discrete analog of diffeomorphism invariance.</li>
+<li><strong>Additivity under disjoint union.</strong> If $C = C_1 \sqcup C_2$ with no relations between $C_1$ and $C_2$, then $S_{\mathrm{BD}}(C) = S_{\mathrm{BD}}(C_1) + S_{\mathrm{BD}}(C_2)$. The outer sum decomposes trivially.</li>
+<li><strong>Antichain vanishing.</strong> If $C$ is an antichain (no two elements are comparable), then $S_{\mathrm{BD}}(C) = 0$. This is because the outer sum over $x \prec y$ is empty.</li>
+<li><strong>Locality scale.</strong> The BD action is only the first in a family $S_{\mathrm{BD}}^{(d, \varepsilon)}$ of "smeared" actions introduced by Sorkin, where $\varepsilon \in (0,1)$ is a nonlocality parameter. The original BD action corresponds to $\varepsilon = 1$. The smeared versions suppress fluctuations and are expected to have better stochastic properties.</li>
+</ul>
+
+<p>From the viewpoint of the PhysProof program, this module provides the last missing ingredient for a causal-set path integral. With the BD action formalized, one can in principle define the partition function
+$$Z = \sum_{C \in \mathcal{C}_n} e^{i S_{\mathrm{BD}}(C)}$$
+over the (finite but astronomically large) set $\mathcal{C}_n$ of $n$-element causal sets, giving the causal-set program its first discrete analog of the gravitational path integral. The mathematical structure of this sum — dominated in numerical simulations by a phase transition between "Kleitman–Rothschild" layered sets and manifold-like sprinklings — is an active area of research in causal-set quantum gravity. Formalizing it in Lean would require, first, a combinatorial enumeration of finite causal sets, for which the present module supplies the action evaluator.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>D. M. T. Benincasa and F. Dowker, <em>The Scalar Curvature of a Causal Set</em>, Physical Review Letters <strong>104</strong> (2010) 181301. arXiv:1001.2725. DOI:10.1103/PhysRevLett.104.181301.</li>
+<li>S. Surya, <em>The causal set approach to quantum gravity</em>, Living Reviews in Relativity <strong>22</strong> (2019) 5. DOI:10.1007/s41114-019-0023-1.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

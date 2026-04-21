@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysProof Compile-Time Linters — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Compile-Time Integrity Linters: Catching Vacuous Declarations, Definitional Sorries, and Bare-Prop Fields in the PhysProof Kernel</h2>
+
+<p>Every large formalization project eventually confronts the same problem: how do you keep honest people honest when the temptation to "just close the goal" is one keystroke away? In a project the size of PhysProof — roughly seven hundred declarations on the path toward a rigorous treatment of Yang–Mills theory — the distance between a theorem statement and a proof term that actually discharges it is mediated by thousands of small elaborator decisions, and a handful of pathological patterns can silently inflate the apparent progress of the library. This module, <code>PhysProof/Linter.lean</code>, defines three custom Lean 4 linters — <code>vacuousDecl</code>, <code>sorryInDef</code>, and <code>barePropField</code> — that run at compile time to catch exactly these failure modes: declarations whose type collapses to $\top$ or an existentially wrapped triviality, definitions (not just theorems) that hide a <code>sorry</code> inside their value and thereby silently poison every downstream use site, and structure fields of bare <code>Prop</code> type that accept any proof and therefore assert nothing.</p>
+
+<p>The implementation follows the elaborator-hook pattern documented in Avigad's <em>Theorem Proving in Lean 4</em> and uses the meta-programming facilities described by de Moura and Ullrich in their CADE 28 paper, attaching to the command-elaboration phase so that violations block <code>lake build</code> rather than surfacing only in post-hoc audits. While these linters guard the Lean layer rather than any physical claim, they are the mechanism by which the project's empirical content stays trustworthy: a mass-gap theorem whose proof reduces to a vacuous field is scientifically worthless, and catching that at compile time is the discipline Ringer et al. identify as a prerequisite for verification projects at this scale. The file contains no theorems and no <code>sorry</code>s — it is pure infrastructure — so there is nothing mathematical to leave open; its correctness is exercised continuously by the declarations it polices on every build.</p>
+
+<h2>1. Why Linters Are Part of the Mathematics</h2>
+
+<p>A reader trained in physics may reasonably ask why a paper on compile-time linters appears in a library whose end goal is the Yang–Mills existence and mass gap problem. The answer is that in a proof assistant the distinction between "infrastructure" and "mathematics" is not where physicists expect it to be. Every theorem $T$ in PhysProof is, at bottom, a term $t : T$ inhabiting a dependent type, and the meaning of $T$ is determined by the elaborator that constructed it. If the elaborator accepts a term whose stated type is $T$ but whose effective type is $\top$, then the claim "$T$ is proved" is a typographic coincidence rather than a mathematical fact. The linters in this module are the formal analogue of a physics journal's editorial policy against tautological abstracts: they do not produce new theorems, but they enforce a minimum information content for every declaration that claims to be one.</p>
+
+<p>Three patterns are of particular concern, each corresponding to a historically observed failure mode in large Lean libraries. First, <em>vacuous conclusions</em>: a declaration of the form</p>
+
+$$\vdash \text{MassGap}(\mathcal{H}, H) \longrightarrow \top$$
+
+<p>is trivially inhabited by <code>fun _ =&gt; trivial</code> and contributes nothing. Second, <em>definitional sorries</em>: a Lean <code>def</code> of the form <code>def foo : X := sorry</code> produces a term whose value is the sorry axiom but whose type signature appears legitimate; any downstream declaration mentioning <code>foo</code> inherits the axiom dependency invisibly. Third, <em>bare <code>Prop</code> fields</em>: a structure field typed as the raw sort <code>Prop</code> rather than a specific proposition admits <code>True</code> as a valid instantiation, so any theorem quantified over such a structure can be discharged by supplying the trivial instance.</p>
+
+<p>The cost of each failure scales differently. A vacuous declaration is a local error: it misleads anyone who reads the statement but does not corrupt the rest of the library. A definitional <code>sorry</code>, by contrast, is a global contamination: every theorem whose proof term mentions the afflicted definition silently inherits the hidden axiom, and the standard <code>#print axioms</code> audit will surface <code>sorryAx</code> in places where no <code>sorry</code> appears in the source. A bare-<code>Prop</code> field sits between the two: it is a local design flaw that becomes global once clients begin quantifying over structures of that type.</p>
+
+<h2>2. Elaborator Hooks and the Environment Linter Framework</h2>
+
+<p>Before describing the three linters, we recall the meta-programming substrate on which they are built. A Lean 4 environment $\mathcal{E}$ is, for the purposes of this paper, a finite map</p>
+
+$$\mathcal{E} : \text{Name} \rightharpoonup \text{ConstantInfo}$$
+
+<p>where <code>ConstantInfo</code> is a sum type whose constructors distinguish <em>axioms</em>, <em>definitions</em> (<code>defnInfo</code>), <em>theorems</em> (<code>thmInfo</code>), <em>opaque</em> constants, <em>inductive</em> types, <em>constructors</em>, <em>recursors</em>, and <em>quotient</em> types. An <em>environment linter</em>, in the sense formalized by the Mathlib <code>Batteries.Tactic.Lint</code> framework, is a function</p>
+
+$$L : \text{Name} \to \text{MetaM}\,(\mathrm{Option}\ \text{MessageData})$$
+
+<p>that returns <code>some msg</code> on names it flags and <code>none</code> on names it accepts. The framework iterates $L$ over the entire environment and surfaces any non-<code>none</code> results as compile-time diagnostics when the linter is registered with the <code>@[env_linter]</code> attribute.</p>
+
+<div class="thm-env thm-definition"><strong>Definition (Vacuous conclusion).</strong> Let $T$ be a closed <code>Prop</code>-valued type of the form $\forall x_1 \ldots x_n, C$, where $C$ is a proposition not beginning with a $\forall$-binder. We say $T$ has a <em>vacuous conclusion</em> if, after weak head normalization in the empty local context,
+$$\operatorname{whnf}(C) = \top, \qquad \text{or} \qquad C = \exists x : \alpha, \top, \qquad \text{or} \qquad C \text{ is a structure whose some field reduces to } \top.$$
+Here $\top$ denotes the Lean constant <code>True</code>.</div>
+
+<div class="thm-env thm-definition"><strong>Definition (Definitional sorry).</strong> A constant $c \in \mathcal{E}$ is said to <em>contain a definitional sorry</em> if $\mathcal{E}(c)$ is of the form <code>defnInfo val</code> (so $c$ is introduced by <code>def</code> or <code>abbrev</code>, not <code>theorem</code>) and the expression <code>val.value</code> contains a subterm of head constant <code>sorryAx</code>.</div>
+
+<div class="thm-env thm-definition"><strong>Definition (Bare <code>Prop</code> field).</strong> Let $S$ be a structure declared in $\mathcal{E}$ with field names $f_1, \ldots, f_k$. A field $f_i$ is a <em>bare <code>Prop</code> field</em> if the type of the projection $S.f_i$, after telescoping out its universally quantified arguments, reduces to the sort <code>Prop</code> rather than to a specific proposition $P : \text{Prop}$.</div>
+
+<p>These three definitions are not independent: a bare-<code>Prop</code> field can be instantiated with <code>True</code>, yielding a structure whose corresponding projection has vacuous conclusion, so <code>barePropField</code> is a conservative over-approximation of the set of structures that could produce vacuous-conclusion witnesses under adversarial instantiation. The implementation keeps them separate because the remediation differs: a vacuous conclusion must be strengthened to a real statement, whereas a bare-<code>Prop</code> field must be retyped to the specific proposition the designer intended.</p>
+
+<h2>3. The <code>vacuousDecl</code> Linter</h2>
+
+<p>We describe the predicate computed by <code>vacuousDecl</code> in full, since it is the most mathematically substantive of the three.</p>
+
+<div class="thm-env thm-theorem"><strong>Proposition (Soundness of <code>vacuousDecl</code>).</strong> <em>Let $c$ be a declaration in $\mathcal{E}$ whose root namespace is <code>PhysProof</code>, which is not auto-generated, and which is not a field projection of a structure bearing <code>@[nolint vacuousDecl]</code>. If <code>checkVacuousConclusion</code> returns <code>some msg</code> on input $c$, then $c$ has vacuous conclusion in the sense of Definition 2.</em></div>
+
+<div class="thm-proof">We reason by case analysis on the branches of <code>checkVacuousConclusion</code> in the source. The function first tests <code>isProp info.type</code>; if true, it enters <code>forallTelescopeReducing info.type</code>, binding the universally quantified arguments and exposing the conclusion $C$. Three sub-branches follow.
+<br><br>
+<em>Branch 1: direct <code>True</code>.</em> The helper <code>isTrueExpr</code> performs a single whnf step and checks whether the head is the constant <code>True</code>. If so, $C$ reduces definitionally to $\top$, so by Definition 2 the declaration has vacuous conclusion.
+<br><br>
+<em>Branch 2: existential with trivial body.</em> The code matches $C$ against <code>Exists</code> applied to two arguments, extracts the predicate <code>pred</code>, requires <code>pred</code> to be a lambda, and applies <code>isTrueExpr</code> to its body. If all four conditions hold, $C$ has the form $\exists x : \alpha, \top$ up to whnf, and Definition 2 again applies.
+<br><br>
+<em>Branch 3: structure with vacuous field.</em> If <code>declName</code> names a structure, the code iterates over its declared field names, fetches each projection's <code>ConstantInfo</code>, telescopes its type, and tests whether the conclusion reduces to $\top$. A positive hit produces the field-level message; Definition 2's third clause is satisfied.
+<br><br>
+Each branch's hypothesis is strictly stronger than Definition 2's corresponding clause, so in every case the message is a valid diagnostic.<span style="float:right;">$\square$</span></div>
+
+<p>The soundness proposition is worth stating precisely because the linter is <em>not</em> complete: there are vacuous declarations it will fail to flag. For instance, a conclusion of the form $\exists x, x = x$ is vacuous in any reasonable sense but does not match the textual pattern $\exists x, \top$, and a conclusion whose triviality is only visible after unfolding a user-defined definition will not be caught because <code>whnf</code> halts at the outermost head symbol. This incompleteness is intentional: a complete vacuity detector would reduce to the halting problem for Lean's definitional equality checker, and even a generous heuristic approximation would generate false positives that the maintainer culture could not absorb. The narrow pattern matched by <code>vacuousDecl</code> was chosen because it covers every instance previously caught by the offline <code>scripts/detect-vacuous.py</code> audit, giving the linter a clear empirical floor.</p>
+
+<h2>4. The <code>sorryInDef</code> Linter</h2>
+
+<p>The second linter targets a subtler failure. In Lean 4, <code>sorry</code> is elaborated to <code>sorryAx</code>, an axiom of type $\forall\, \alpha : \text{Sort}\,u, \alpha$. When a user writes <code>theorem foo : P := sorry</code>, the resulting <code>thmInfo</code> constant has a <em>proof</em> term mentioning <code>sorryAx</code>, and any downstream theorem citing <code>foo</code> will also show <code>sorryAx</code> under <code>#print axioms</code>. This is the honest case — the debt is visible.</p>
+
+<p>The dishonest case arises when the author writes <code>def bar : X := sorry</code>. Now <code>bar</code> is a <code>defnInfo</code> whose <em>value</em> is <code>sorryAx X</code>, but <code>bar</code> is used as a term-level object rather than a proof, so downstream code writes expressions like <code>f bar + 1</code> where the dependency on <code>sorryAx</code> is hidden behind a value-level indirection. Because value-level sorries do not generate obvious proof-irrelevant obligations, an author can cause wide contamination before the next axiom audit fires.</p>
+
+<div class="thm-env thm-lemma"><strong>Lemma (Contagion of definitional sorries).</strong> <em>Let $c$ be a constant containing a definitional sorry in the sense of Definition 2, and let $d$ be any constant whose term mentions $c$ transitively. Then the axiom closure of $d$ contains <code>sorryAx</code>.</em></div>
+
+<div class="thm-proof">The axiom closure of $d$ is computed by Lean as the least fixed point of the relation "$a$ appears as a constant in the body of $b$". If $d$ mentions $c$ and $c$'s body mentions <code>sorryAx</code>, then <code>sorryAx</code> lies in the transitive closure starting from $d$, regardless of whether $d$ is a <code>def</code> or a <code>theorem</code>. The distinction between <code>def</code> and <code>theorem</code> affects visibility — Lean reports the closure on request — but not membership.<span style="float:right;">$\square$</span></div>
+
+<p>The linter's check is therefore simple: for each <code>PhysProof.*</code> constant whose <code>ConstantInfo</code> is <code>defnInfo</code>, test whether <code>val.value.hasSorry</code> holds. The <code>hasSorry</code> predicate recursively walks the expression tree looking for the <code>sorryAx</code> constant, so it is sound up to the correctness of Lean's own expression traversal.</p>
+
+<p>Two design choices merit comment. First, <code>instance</code> declarations are elaborated through the same <code>defnInfo</code> pathway and are therefore subject to the linter — a sorry inside an instance body is at least as dangerous as inside an ordinary definition, since instance resolution may substitute the afflicted term across many type-class-polymorphic theorems without any source-level mention. Second, <code>opaque</code> constants are <em>exempt</em>: an <code>opaque</code> declaration is officially a named axiom whose value is hidden, and using <code>sorry</code> to populate one is, under the meta-theoretic view, indistinguishable from writing <code>axiom foo : X</code>. PhysProof uses this discipline deliberately: placeholder values that cannot yet be constructed are marked <code>opaque</code> and tracked in a separate axiom manifest, rather than hidden inside <code>def</code>-with-<code>sorry</code>.</p>
+
+<h2>5. The <code>barePropField</code> Linter</h2>
+
+<p>The third linter addresses a design pattern peculiar to the structure mechanism of dependent type theory. When a physicist formalizes, say, the axioms of a Wightman quantum field theory, the natural encoding is a Lean structure whose fields carry the axiomatic content: positivity of energy, locality, covariance under the Poincaré group, and so on. Each such field should have a <em>specific</em> propositional type, for instance</p>
+
+$$\text{locality} : \forall (x,y : \mathbb{R}^{1,3}),\ (x - y) \text{ spacelike} \Rightarrow [\phi(x), \phi(y)] = 0.$$
+
+<p>A subtler and more dangerous pattern is to declare the field with the type <code>Prop</code> alone:</p>
+
+<pre><code>structure WightmanAxioms where
+  locality : Prop
+  positivity : Prop
+  -- ...
+</code></pre>
+
+<p>Each such field now has type <code>Prop</code> rather than a specific proposition, and any instance of <code>WightmanAxioms</code> can supply <code>True</code> as the value of every field. The structure becomes a trivial inhabitant of itself, and theorems of the shape "for every <code>w : WightmanAxioms</code>, such-and-such holds" become vacuous the moment anyone constructs a witness using <code>True</code>.</p>
+
+<div class="thm-env thm-lemma"><strong>Lemma (Triviality of bare-<code>Prop</code> structures).</strong> <em>Let $S$ be a structure all of whose fields have type <code>Prop</code>. Then $S$ admits a canonical inhabitant $\iota_S$ with every field equal to <code>True</code>, and for any theorem $\forall s : S, Q(s, \ldots)$ whose proof does not constrain the field values, substituting $s := \iota_S$ reduces the theorem to $Q(\iota_S, \ldots)$, which carries no information about the intended axiomatic content of $S$.</em></div>
+
+<p>The linter enforces the remedy: each field type must be a concrete proposition, not the sort <code>Prop</code> itself. At the implementation level, this is a structural test on the declared type of each field projection, carried out by telescoping the field type and checking whether the exposed body is syntactically the sort <code>Prop</code>. As with <code>vacuousDecl</code>, the check is conservative: a user can evade it by introducing an intermediate abbreviation <code>def MyProp : Prop := True</code> and typing the field as <code>MyProp</code>. This evasion is exactly what <code>vacuousDecl</code>'s field-level branch is designed to catch at the call site, so the three linters together form a layered defence.</p>
+
+<h2>6. Scope, Nolint Discipline, and False Positives</h2>
+
+<p>All three linters restrict their attention to declarations whose root namespace is <code>PhysProof</code>, and they skip auto-generated declarations (match-equation lemmas, recursor specializations, and similar elaborator-emitted artefacts) by deferring to <code>Batteries.Tactic.Lint.isAutoDecl</code>. This scoping is critical because Mathlib and its transitive dependencies contain many legitimate vacuous or <code>Prop</code>-typed declarations — <code>True.intro</code> being the most obvious — whose appearance in a PhysProof build would swamp the signal of interest.</p>
+
+<p>A secondary escape valve is the <code>@[nolint vacuousDecl]</code> attribute, honoured by the linter framework. The linter propagates nolint annotations from a structure to its field projections via the helper <code>isNolintedFieldProjection</code>: if a maintainer has deliberately marked <code>Foo</code> as exempt from <code>vacuousDecl</code>, the projections <code>Foo.field_i</code> are exempt as well, preventing a single nolint from forcing the author to annotate every generated projection separately. This matches the semantics physicists expect from a "whitelist": you opt out a conceptual unit, not its syntactic shards.</p>
+
+<h2>7. Correctness, Testing, and the Absence of <code>sorry</code></h2>
+
+<p>Because this file contains no theorems, there is no mathematical obligation to discharge. Its correctness is <em>performative</em>: the linters either do or do not fire on the declarations they are run against, and the build succeeds or fails accordingly. The repository's continuous-integration configuration invokes <code>lake build</code> with <code>vacuousDecl</code> enabled by default; <code>sorryInDef</code> and <code>barePropField</code> are opt-in via <code>#lint- only</code> directives and are exercised by dedicated CI jobs that target the entire project environment. A regression in any of the three linters would manifest either as a false positive blocking a legitimate merge — an event the maintainers would notice immediately — or as a false negative letting a known-bad declaration through, which is guarded against by a suite of <em>negative test cases</em>: files containing intentionally vacuous or sorry-laden definitions that the linters are asserted to flag.</p>
+
+<p>The broader lesson, emphasized by Ringer et al. in their survey of large-scale verification projects, is that the engineering of such projects is not secondary to their mathematics. A library that claims to formalize Yang–Mills theory must be able to demonstrate, mechanically and at every commit, that the claim rests on theorems with non-trivial content, proofs whose axiom closures are exactly the advertised ones, and structures whose fields carry the stipulated propositions. The three linters of this module provide the most fundamental layer of that demonstration; everything else in PhysProof presupposes them.</p>
+
+<h2>8. Relation to Offline Audit Scripts</h2>
+
+<p>Each linter corresponds to a pre-existing offline audit script retained in the repository: <code>scripts/detect-vacuous.py</code> for <code>vacuousDecl</code>, <code>scripts/axiom-contagion.py</code> for <code>sorryInDef</code>, and <code>scripts/vacuous-axiom-audit.py</code> for <code>barePropField</code>. The offline scripts parse Lean source text with regular expressions and simple scope heuristics; they are necessarily less precise than the elaborator-level linters, which see the fully elaborated <code>Expr</code> rather than the surface syntax. The scripts remain useful for two reasons. First, they can be run against a repository snapshot without invoking <code>lake build</code>, which is valuable for quick external audits. Second, any discrepancy between the scripts and the linters is diagnostic: if the offline script flags a declaration that the linter passes, either the linter has a blind spot or the script has a false positive, and in either case the discrepancy is a bug worth investigating. This redundancy is the compile-time analogue of independent code review, and it is precisely the kind of layered verification discipline that distinguishes a trustworthy formalization from a merely plausible one.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>L. de Moura and S. Ullrich, "The Lean 4 Theorem Prover and Programming Language", in <em>Proceedings of the 28th International Conference on Automated Deduction (CADE 28)</em>, Lecture Notes in Computer Science, Springer, 2021. DOI: <a href="https://doi.org/10.1007/978-3-030-79876-5_37">10.1007/978-3-030-79876-5_37</a>.</li>
+<li>J. Avigad, <em>Theorem Proving in Lean 4</em>, online textbook, 2024. Available at <a href="https://leanprover.github.io/theorem_proving_in_lean4/">https://leanprover.github.io/theorem_proving_in_lean4/</a>.</li>
+<li>T. Ringer, K. Palmskog, I. Sergey, M. Gligoric, and Z. Tatlock, "QED at Large: A Survey of Engineering of Formally Verified Software", <em>Foundations and Trends in Programming Languages</em>, vol. 5, 2019. DOI: <a href="https://doi.org/10.1561/2500000045">10.1561/2500000045</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

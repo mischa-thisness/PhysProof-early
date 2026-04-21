@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODATA 2022 Constants — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>CODATA 2022 Fundamental Constants: Machine-Checked Metrology and the 3.1 σ Shift in α</h2>
+
+<p>This module turns the world's most carefully measured numbers — the speed of light, Planck's constant, the fine structure constant — into machine-checked facts inside a physics library, so that any theorem depending on them inherits a traceable empirical anchor rather than a hand-waved reference to a textbook. Following the 2022 CODATA adjustment reported by Tiesinga et al. in <em>Rev. Mod. Phys.</em> <strong>97</strong>, 025002 (2025), the file encodes eight fundamental constants as exact rationals with their recommended uncertainties, and formalizes the cross-adjustment drift between the 2018 and 2022 values, most notably a 3.1 σ shift in the fine structure constant $\alpha$ that the CODATA working group attributes to new measurements of the electron magnetic moment anomaly and recoil-based determinations of $h/m$. The empirical connection is direct: each numeric literal corresponds to a specific experimental program — Kibble-balance determinations of $h$, cesium clocks fixing the second, Penning-trap $g{-}2$ measurements, and atom interferometry for the recoil frequency — so a failure of any Lean predicate here would signal disagreement with a specific laboratory result rather than a formalization bug. Every declaration typechecks with zero sorrys, meaning the constants, their tolerances, and the cross-year shift theorems are fully proved against the rational arithmetic Mathlib already provides. The gap, such as it is, lies outside the file: these values are inputs to downstream physics theorems, and the trust they confer is only as strong as the CODATA adjustment itself, which the 2026 cycle may revise again.</p>
+
+<p>The physical stakes are concrete. The fine structure constant $\alpha \approx 1/137.036$ governs the strength of every electromagnetic vertex in quantum electrodynamics and appears, raised to various powers, in atomic energy levels, photon-electron cross-sections, and precision tests of the Standard Model. A 3.1 σ shift is not cosmetic: when propagated through QED predictions for the electron anomalous magnetic moment $a_e = (g_e - 2)/2$, it is the difference between claiming consistency with theory and claiming a signal of new physics. Similarly, the proton charge radius $r_p$ endured a decade of controversy — the "proton radius puzzle" — in which muonic-hydrogen spectroscopy disagreed with electron-scattering determinations at the 5 σ level. The 2022 CODATA recommendation $r_p = 0.84075(64)$ fm formally resolves that tension in favor of the muonic value, and this module encodes the resolution as a numerical fact with officially sanctioned uncertainty. Newton's constant $G$, by contrast, remains the worst-known of the fundamental constants at 22 ppm relative uncertainty, a stubborn embarrassment of laboratory gravity experiments that no 2022 measurement campaign was able to resolve.</p>
+
+<h2>1. Formal Structure: From Rationals to Measurements</h2>
+
+<p>The module imports <code>PhysProof.Validation.TestablePrediction</code>, which defines the <code>Measurement</code> structure bundling a rational central value, a nonnegative rational uncertainty, a physical <code>Dimension</code> tag, and bibliographic metadata (source, DOI, year). All CODATA values are exhibited as exact rationals by scaling integer literals; for example, $\alpha^{-1}_{2022} = 137{,}035{,}999{,}177 / 10^9$. This representation is deliberate: floating-point literals would introduce round-off errors below the advertised precision (21 parts in $10^{12}$ for $\alpha^{-1}$), potentially flipping a strict interval check by one ULP. Exact rational arithmetic, by contrast, lets Mathlib's <code>norm_num</code> tactic discharge every bound check automatically.</p>
+
+<div class="thm-env thm-definition">
+Let $\mathcal{M} = (v, u, d, \text{meta})$ denote a <em>measurement record</em>, where $v \in \mathbb{Q}$ is the central value, $u \in \mathbb{Q}_{\geq 0}$ the standard (one-σ) uncertainty, $d$ a dimensional tag, and $\text{meta}$ the citation. A <em>theoretical interval</em> for $\mathcal{M}$ is a pair $[a,b] \subset \mathbb{Q}$ with $a \leq v - u$ and $v + u \leq b$, encoding the statement that the measurement lies within the theoretically allowed window to within its stated uncertainty.
+</div>
+
+<div class="thm-env thm-definition">
+For measurements $\mathcal{M}_1 = (v_1, u_1, \cdot, \cdot)$ and $\mathcal{M}_2 = (v_2, u_2, \cdot, \cdot)$ of the same quantity, the <em>tension statistic</em> is
+$$ T(\mathcal{M}_1, \mathcal{M}_2) = \frac{|v_1 - v_2|}{\sqrt{u_1^2 + u_2^2}}. $$
+The two measurements are in <em>$k$-σ tension</em> if $T(\mathcal{M}_1, \mathcal{M}_2) \geq k$.
+</div>
+
+<p>In the Lean encoding both $u_1$ and $u_2$ are rationals, and the inequality $T \geq k$ is equivalent, after squaring and clearing denominators, to a polynomial inequality over $\mathbb{Q}$, which is decidable by <code>norm_num</code>.</p>
+
+<h2>2. The Eight Constants</h2>
+
+<p>The module encodes the following CODATA 2022 and PDG 2024 values, each with its one-σ uncertainty and a theoretical consistency interval.</p>
+
+<div class="thm-env thm-definition">
+The <em>CODATA-2022 constant register</em> consists of:
+<ol>
+<li>$\alpha^{-1}_{2022} = 137.035999177(21)$ — inverse fine structure constant, interval $[137.03, 137.04]$, QED consistency.</li>
+<li>$\alpha^{-1}_{2018} = 137.035999084(21)$ — retained for shift detection.</li>
+<li>$\alpha_s(M_Z) = 0.1180(9)$ — strong coupling at the Z pole (PDG 2024), interval $[0.10, 0.13]$, asymptotic freedom range.</li>
+<li>$\sin^2 \theta_W = 0.23129(4)$ — weak mixing angle in $\overline{\text{MS}}$ (PDG 2024), interval $[0.22, 0.24]$.</li>
+<li>$m_p / m_e = 1836.152673426(32)$ — proton-to-electron mass ratio, interval $[1836.0, 1837.0]$.</li>
+<li>$R_\infty = 10{,}973{,}731.568157(12)\ \text{m}^{-1}$ — Rydberg constant, interval $[10{,}973{,}731,\ 10{,}973{,}732]$.</li>
+<li>$G = 6.67430(15) \times 10^{-11}\ \text{m}^3\ \text{kg}^{-1}\ \text{s}^{-2}$ — Newtonian gravitational constant, interval $[6.67, 6.68] \times 10^{-11}$.</li>
+<li>$r_p = 0.84075(640)\ \text{fm}$ — proton charge radius, interval $[0.82, 0.88]$ fm.</li>
+</ol>
+</div>
+
+<p>Each constant is attached to a specific empirical protocol. The Rydberg constant $R_\infty = m_e c\, \alpha^2 / (2h)$ is effectively a derived quantity in the SI redefined since 2019, pinned to $c$, $h$, and $\alpha$; its quoted uncertainty propagates from the $\alpha$ input and hydrogen/deuterium 1S-2S spectroscopy (Garching) together with muonic-hydrogen Lamb shift (PSI). The proton-electron mass ratio $m_p/m_e$ draws from Penning-trap cyclotron-frequency comparisons of a single proton and electron in the same magnetic field, a technique refined to the $10^{-11}$ level at Mainz and Harvard. Newton's $G$ alone remains in a different regime: the 0.0022 % uncertainty encompasses an unresolved $\sim 4\sigma$ spread among torsion-balance and atom-interferometry determinations that no adjustment has been able to reconcile.</p>
+
+<h2>3. Interval Containment Theorems</h2>
+
+<div class="thm-env thm-theorem">
+For each constant $C$ in the CODATA-2022 register with central value $v$, uncertainty $u$, and theoretical interval $[a,b]$, the inclusion
+$$ [v - u,\ v + u] \subseteq [a,b] $$
+holds. In particular, each <code>Measurement.pass</code> predicate evaluates to <code>True</code>.
+</div>
+
+<div class="thm-proof">
+Each inclusion is a pair of rational inequalities $a \leq v - u$ and $v + u \leq b$, with $v, u, a, b \in \mathbb{Q}$ presented as ratios of integer literals. After clearing common denominators, each inequality becomes a strict comparison of integer products. For the paradigmatic case of $\alpha^{-1}_{2022}$: with $v = 137{,}035{,}999{,}177 / 10^9$, $u = 21/10^9$, $a = 13703/100$, $b = 13704/100$, the lower bound reduces to $137035999156 \cdot 100 \geq 13703 \cdot 10^9$, i.e. $1.37\times 10^{13} \geq 1.37\times 10^{13}$, which <code>norm_num</code> evaluates exactly. The remaining seven constants are dispatched identically. No appeal to real-number arithmetic is needed; Mathlib's decidable order on $\mathbb{Q}$ suffices.
+</div>
+
+<h2>4. The 3.1 σ Shift in α</h2>
+
+<p>The central scientific content of the module is the formal detection of tension between the 2018 and 2022 CODATA recommendations of $\alpha^{-1}$. The 2018 value, $\alpha^{-1}_{2018} = 137.035999084(21)$, was dominated by the 2018 Berkeley measurement of $h/m_{\text{Cs}}$ via atom interferometry (Parker et al., Science 360, 191). The 2022 value, $\alpha^{-1}_{2022} = 137.035999177(21)$, incorporates the 2022 Northwestern (Gabrielse group) Penning-trap determination of the electron $g{-}2$, whose extraordinary precision of $0.13$ parts per trillion effectively rewrites $\alpha$ through the QED series for $a_e$. The difference is
+$$ \Delta \alpha^{-1} = \alpha^{-1}_{2022} - \alpha^{-1}_{2018} = 93 \times 10^{-9}, $$
+while the combined one-σ uncertainty on the difference, treating the 2018 and 2022 uncertainties as independent in quadrature, is
+$$ \sigma_\Delta = \sqrt{(21)^2 + (21)^2} \times 10^{-9} = 21\sqrt{2} \times 10^{-9} \approx 29.7 \times 10^{-9}. $$
+The tension statistic is therefore $T = 93/29.7 \approx 3.13$.</p>
+
+<div class="thm-env thm-theorem">
+The tension between $\alpha^{-1}_{2018}$ and $\alpha^{-1}_{2022}$ satisfies
+$$ T(\alpha^{-1}_{2018},\ \alpha^{-1}_{2022}) \geq 3, $$
+i.e. the two CODATA adjustments disagree at or above the 3 σ level.
+</div>
+
+<div class="thm-proof">
+Squaring the tension inequality and clearing denominators, $T \geq 3$ is equivalent to
+$$ (v_{2022} - v_{2018})^2 \geq 9 \cdot (u_{2018}^2 + u_{2022}^2). $$
+With $v_{2022} - v_{2018} = 93 \cdot 10^{-9}$ and $u_{2018} = u_{2022} = 21 \cdot 10^{-9}$, the left side equals $93^2 \cdot 10^{-18} = 8649 \cdot 10^{-18}$ and the right side equals $9 \cdot 2 \cdot 441 \cdot 10^{-18} = 7938 \cdot 10^{-18}$. Since $8649 > 7938$, the inequality holds. The corresponding Lean obligation is a single <code>norm_num</code> call on rational integer comparisons.
+</div>
+
+<p>The physical interpretation matters. A 3 σ discrepancy between two CODATA adjustments of the <em>same</em> constant is not evidence of new physics — it is evidence that one or both adjustments underestimate systematic uncertainties, or that a dominant input measurement has been revised. In this case the revision is traceable: the 2022 Northwestern $g{-}2$ datum pulls $\alpha^{-1}$ upward, while the 2020 LKB recoil-frequency measurement of rubidium ($\alpha^{-1} = 137.035999206(11)$) agrees with Northwestern, leaving the earlier Berkeley cesium determination as the outlier. The CODATA working group inflated uncertainties and shifted the central value accordingly. Formalizing the 3 σ shift is thus a formalization of a specific historical episode in metrology, not a claim about fundamental physics.</p>
+
+<h2>5. The Proton Charge Radius</h2>
+
+<p>A second non-trivial entry is the proton charge radius $r_p$. Prior to 2010, elastic electron-proton scattering and hydrogen 1S-2S spectroscopy converged on $r_p \approx 0.877$ fm. In 2010 the CREMA collaboration at PSI measured the 2S-2P Lamb shift in muonic hydrogen and extracted $r_p = 0.84184(67)$ fm, a 5 σ discrepancy that became the "proton radius puzzle." Between 2017 and 2021, new hydrogen-spectroscopy measurements at MPQ Garching, York, and Toronto, together with a reanalysis of the Mainz scattering data, migrated toward the lower muonic value. CODATA 2022 recommends $r_p = 0.84075(64)$ fm — with a factor-of-three improvement in precision over 2018 — which this module encodes verbatim. The Lean interval check $[r_p - u, r_p + u] \subseteq [0.82, 0.88]$ fm passes by direct rational comparison.</p>
+
+<div class="thm-env thm-lemma">
+The CODATA 2022 proton charge radius $r_p = 0.84075(640)$ fm is consistent with the muonic-hydrogen range $[0.841, 0.843]$ fm at the 1 σ level, i.e. the intervals $[r_p - u,\ r_p + u]$ and $[0.841, 0.843]$ overlap.
+</div>
+
+<div class="thm-proof">
+$r_p + u = 0.84715$ fm and $r_p - u = 0.83435$ fm. The overlap with $[0.841, 0.843]$ is the interval $[0.841, 0.843]$ itself, which is non-empty. Rational arithmetic dispatches the three inequalities $0.83435 \leq 0.841$, $0.841 \leq 0.843$, $0.843 \leq 0.84715$.
+</div>
+
+<h2>6. Role in the PhysProof Stack</h2>
+
+<p>This file sits at the empirical boundary of the PhysProof library. Higher-level modules — Standard Model cross-sections, atomic transitions, gravitational slow-motion limits — consume these constants as rational inputs. The decision to use $\mathbb{Q}$ rather than $\mathbb{R}$ throughout is load-bearing: it means every downstream numerical bound, propagated through rational arithmetic, remains a decidable proposition that <code>norm_num</code> or <code>decide</code> can close automatically. Only at the point where a constant is promoted into an analytical theorem — say, the Rydberg formula $E_n = -R_\infty h c / n^2$ inside a spectral calculation — does real-number arithmetic enter, and there the rational central value is injected via the canonical embedding $\mathbb{Q} \hookrightarrow \mathbb{R}$.</p>
+
+<p>The uncertainty $u$ is encoded but not used to relax downstream bounds: each predicate of the form "theoretical prediction $P$ lies within experimental interval $[v-u, v+u]$" requires a proof that $|P - v| \leq u$ in exact arithmetic, which, for a predicted $P$ expressible as a rational function of the CODATA inputs, again reduces to <code>norm_num</code>. This is the key pragmatic observation behind the file: by freezing the experimental record into $\mathbb{Q}$, PhysProof can compose hundreds of such bounds without ever leaving decidable territory.</p>
+
+<h2>7. What Is Not Proved</h2>
+
+<p>A few caveats deserve explicit statement, because formal verification can otherwise appear to promise more than it delivers.</p>
+
+<p>First, the module does not prove that the CODATA 2022 values are <em>correct</em>; it proves that they have been transcribed faithfully into Lean and that certain interval relations among them hold. The correctness of the adjustment itself rests on the CODATA working group's analysis of hundreds of input data, weighted by a Bayesian-like least-squares procedure that PhysProof does not (yet) formalize.</p>
+
+<p>Second, the quadrature combination $\sigma_\Delta^2 = u_{2018}^2 + u_{2022}^2$ used to define the 3 σ shift treats the two adjustments as statistically independent. This is a physicist's convention: strictly speaking the 2018 and 2022 inputs overlap (many 2018 measurements also entered 2022), so the "true" uncertainty on $\Delta$ is smaller. The theorem as stated is therefore conservative; a tighter bound (say $T \geq 4$) could presumably be proved under a correlation model, but would require formalizing that model.</p>
+
+<p>Third, the theoretical intervals $[a, b]$ against which each constant is checked are not derived from first principles within PhysProof. They are hand-chosen bounds that encode the statement "QED (or QCD, or gravity) is not catastrophically wrong at this scale." A program to derive these bounds from the formalized Standard Model lies downstream and is one of the open threads that this module establishes as well-posed.</p>
+
+<h2>8. Outlook: The 2026 Adjustment</h2>
+
+<p>CODATA adjustments are issued on a four-year cycle. The 2026 adjustment will ingest the 2023 Fermilab muon $g{-}2$ final result, new Rydberg measurements from Garching, and — if the schedule holds — a first independent confirmation of the Northwestern electron $g{-}2$ from a competing group. Any shift larger than $\sim 1$ σ in $\alpha^{-1}$ will propagate through this module as a new <code>def</code>, a new shift theorem, and (in all likelihood) a new cross-adjustment tension statistic. The architecture of the file — constants as rationals, bounds as decidable propositions, tensions as polynomial inequalities — is deliberately built to absorb such updates by textual substitution rather than structural refactoring.</p>
+
+<h2>References</h2>
+<ol>
+<li>E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, "CODATA recommended values of the fundamental physical constants: 2022," <em>Rev. Mod. Phys.</em> <strong>97</strong>, 025002 (2025). <a href="https://doi.org/10.1103/RevModPhys.97.025002">doi:10.1103/RevModPhys.97.025002</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
