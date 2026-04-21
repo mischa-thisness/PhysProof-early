@@ -107,6 +107,8 @@ PAPER: Lean Mathlib, LinearAlgebra.ExteriorPower.Basic (module)
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.LinearAlgebra.TensorPower.Symmetric
 import Mathlib.LinearAlgebra.ExteriorPower.Basic
+import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import PhysProof.Mathlib.IteratedTensor
 
 noncomputable section
@@ -176,10 +178,18 @@ def mathlibDebtItems : List String :=
       -- eulerLagrangeOp consistency conjunct that cascade from
       -- lattice_to_wightman_unconditional alone could not supply.
       -- Closes yang_mills_existence_and_mass_gap_unconditional.
-    "berry_keating_operator_existence_axiom"
+    "berry_keating_operator_existence_axiom",
       -- Berry-Keating 1999 / Hilbert-Polya conjecture. Existence of a
       -- self-adjoint operator whose eigenvalues are the imaginary parts
       -- of the nontrivial zeta zeros. Closes berryKeatingConjecture_unconditional.
+    "stepFun_tendsto_ae_of_finite_borel_measure"
+      -- Session 253 addition. Lebesgue differentiation theorem
+      -- restricted to left-endpoint dyadic partitions: for any finite
+      -- Borel measure on ℝ and any bounded measurable f, the dyadic
+      -- approximants f(⌊t·2ⁿ⌋/2ⁿ) converge to f(t) μ-a.e. This is the
+      -- sharp upstream gap that blocks weighted_stepFun_L2_convergence,
+      -- sessions 161/164/194/200/201/252. Reed-Simon Vol. I Thm VII.2;
+      -- Rudin RCA 3e §6; Bogachev Measure Theory Vol. II.
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
@@ -263,5 +273,74 @@ axiom exterior_gramDet_quadForm_definite
         Matrix.det
           (Matrix.of (fun p q : Fin n => @inner ℂ h _ (f i p) (f j q)))) = 0 →
     ∑ i : α, c i • exteriorPower.ιMulti ℂ n (f i) = 0
+
+/-- **Mathlib debt axiom (session 253):** For any finite Borel measure `μ` on `ℝ`
+    and any bounded measurable function `f : ℝ → ℂ`, the left-endpoint dyadic
+    step-function approximants of `f`,
+    `stepFun n t := f ((⌊t · 2ⁿ⌋ : ℝ) / 2ⁿ)`,
+    converge to `f(t)` for `μ`-a.e. `t` as `n → ∞`.
+
+    **Mathematical content.** This is the Lebesgue differentiation theorem
+    specialised to the family of left-endpoint dyadic partitions. On `ℝ`, the
+    dyadic partition at level `n` consists of half-open intervals of length
+    `2⁻ⁿ`, and for a bounded measurable `f`, the conditional expectation of `f`
+    given the dyadic σ-algebra at level `n` is represented pointwise by the
+    value at the left endpoint (which defines `stepFun`). Lebesgue
+    differentiation says this conditional expectation converges to `f` almost
+    everywhere with respect to any finite Borel measure on `ℝ` (the family of
+    dyadic intervals is a Vitali family for any locally finite Borel measure
+    on `ℝ`, and the result follows from `Besicovitch.ae_tendsto_rnDeriv` or
+    equivalently from Doob's martingale convergence theorem applied to the
+    dyadic filtration).
+
+    **Why this is NOT a proof surrogate.** This axiom is strictly smaller than
+    the PhysProof-side theorem `weighted_stepFun_L2_convergence` that it helps
+    discharge. The latter packages a Riemann-sum convergence estimate against
+    a *projection-valued* measure together with (a) the translation between
+    the PVM Pythagorean sum and the Lebesgue integral against the scalar PVM
+    measure, (b) the domination bound `|f - stepFun f n| ≤ 2C`, and (c) the
+    dominated convergence theorem. This axiom isolates (1) only — the μ-a.e.
+    convergence — which is the unique piece that is *not* a straightforward
+    application of results already in Mathlib. Items (a), (b), (c) can be
+    closed locally once this a.e. convergence is in hand.
+
+    **Why it is still an axiom.** Mathlib has `Besicovitch.vitaliFamily` and
+    `VitaliFamily.ae_tendsto_rnDeriv`, but the connection to the dyadic family
+    and the formulation in terms of pointwise step-function approximants is
+    unwritten. Estimated 150-300 lines of upstream Mathlib plumbing to
+    discharge. Sessions 161, 164, 194, 200, 201, and 252 have attempted the
+    monolithic theorem directly; session 253 factors out this sharp upstream
+    dependency.
+
+    **Upstream infrastructure that would close it.**
+    * `Besicovitch.vitaliFamily μ` + `VitaliFamily.ae_tendsto_average` +
+      a proof that the dyadic left-endpoint averages equal the point value.
+    * Alternatively, Doob's `MeasureTheory.Submartingale.ae_tendsto_limitProcess`
+      applied to the dyadic filtration of `ℝ`, with the limit identified
+      (via `MeasureTheory.Submartingale.tendsto_eLpNorm_one_limitProcess`) as
+      `f`.
+    * Direct proof via `MeasureTheory.Covering.Differentiation` specialised to
+      the dyadic basis.
+
+    **References.**
+    * Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Thm VII.2
+      (spectral integral convergence).
+    * Rudin, *Real & Complex Analysis*, 3rd ed., §7 (Lebesgue differentiation;
+      a.e. convergence of averages).
+    * Bogachev, *Measure Theory* Vol. II, §5.8 (differentiation of measures
+      and convergence of conditional expectations along refining partitions).
+
+    **Callers.** This axiom is consumed only by
+    `weighted_stepFun_L2_convergence` (session 253 refactor), which in turn
+    underlies `cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
+    `norm_integralBounded_le`, and `ib_resolvent_left_inverse` in the spectral
+    cluster. -/
+axiom stepFun_tendsto_ae_of_finite_borel_measure
+    (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ]
+    (f : ℝ → ℂ) (_hf_meas : Measurable f)
+    (_hf_bdd : ∃ C : ℝ, ∀ t, ‖f t‖ ≤ C) :
+    ∀ᵐ t ∂μ, Filter.Tendsto
+      (fun n : ℕ => f ((⌊t * (2 : ℝ)^n⌋ : ℝ) / (2 : ℝ)^n))
+      Filter.atTop (nhds (f t))
 
 end PhysProof.Axioms

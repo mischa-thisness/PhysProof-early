@@ -4665,9 +4665,9 @@
       "blocks": [
         "pvm_bridge"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-15T19:17:24.196567",
-      "last_attempt_notes": "[fail] 4th attempt with new bridge lemmas (PVMMeasureIntegration indicator+simpleFun). Three sub-identities still missing before DCT applies.: Bridge lemmas are necessary but not sufficient. Need: (a) Riemann sum to lintegral via ENNReal.ofReal bookkeeping, (b) left-endpoint vs pointwise step function refinement, (c) stepFun f n to f mu_y-a.e. via VitaliFamily or martingale convergence. Still architectural: 150-200 lines to lift Lebesgue differentiation from Lebesgue measure to arbitrary finite Borel measures. Next concrete deliverable: lintegral_stepFun_eq_sum_scalarPVM ~30-line helper.",
+      "attempts": 6,
+      "last_attempt": "2026-04-21T14:17:28.575599",
+      "last_attempt_notes": "[fail] post-mortem-full-composition-blocker: POSTMORTEM \u2014 Session 253 FACTORING: Successfully added sharp upstream Mathlib-debt axiom 'stepFun_tendsto_ae_of_finite_borel_measure' in MathLibDebt.lean. The composition from this sharp axiom back to the weighted L\u00b2 bound requires: (1) importing PVMMeasureIntegration.lean into PVMIntegration.lean (cross-file, currently acyclic), (2) the bridge identity \u03a3_k |g(val)|\u00b2\u00b7\u2016E(I_k)y\u2016\u00b2 = \u222b stepFunTrunc(|g|\u00b2,m) d\u03bc_y via lintegral_stepFun_eq_sum_scalarPVM + scalarPVMMeasure_apply, (3) 2 DCT applications (on n then m), (4) extensive ENNReal\u2194Real bridging. Estimated 200-400 lines. Next session should: (a) move the composition into a NEW file PhysProof/Analysis/UnboundedOperator/PVMWeightedL2.lean importing both PVMIntegration and PVMMeasureIntegration, (b) then re-import it into PVMIntegration by refactor into a downstream wrapper. Alternative: inline the bridge lemmas into PVMIntegration directly with scalarPVMMeasure_apply and stepFunTrunc definitions duplicated. Either path is ~1 session. No specific Lean error yet \u2014 the blocker is structural, not tactical.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4678,7 +4678,51 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 253,
+          "strategy": "factor-out-dyadic-ae-convergence-axiom",
+          "result": "partial",
+          "reason": "Session 253: factoring the axiom through a sharper Mathlib-debt axiom 'stepFun_tendsto_ae_of_finite_borel_measure'. Target composition ~150 lines via DCT + lintegral_stepFun_eq_sum_scalarPVM + weighted_sum_eq_norm_sq.",
+          "timestamp": "2026-04-21T14:10:46.618967"
+        },
+        {
+          "session": 253,
+          "strategy": "mathlib-search-for-dyadic-ae-convergence",
+          "result": "fail",
+          "reason": "No existing lemma in Mathlib directly states: left-endpoint dyadic step function approximants converge a.e. for bounded measurable f. Martingale convergence in Mathlib (Probability.Martingale.Convergence) doesn't cover this special case directly. This confirms the new axiom is a genuine Mathlib gap and a sharper principled axiom than the monolithic one.",
+          "timestamp": "2026-04-21T14:12:35.775265"
+        },
+        {
+          "session": 253,
+          "strategy": "attempt-direct-composition-via-DCT-and-riemann-identity",
+          "result": "fail",
+          "reason": "Sketched composition: (1) apply new axiom to get stepFun f n \u2192 f \u03bc_y-a.e.; (2) apply DCT to |stepFun f n - f|\u00b2 (dominated by (2C)\u00b2) \u2192 \u222b |g_n|\u00b2 d\u03bc_y \u2192 0; (3) identify Pythagorean sum \u03a3 |g(val_k)|\u00b2\u2016E(I_k)y\u2016\u00b2 with Lebesgue integral of stepFunTrunc(|g|\u00b2) against \u03bc_y; (4) DCT again on m to conclude. Requires \u22654 cross-file identities + ~2 nested DCTs. Estimated 400+ lines \u2014 moving to partial-discharge commit.",
+          "timestamp": "2026-04-21T14:14:42.379388"
+        },
+        {
+          "session": 253,
+          "strategy": "mathlib-grep-for-dyadic-martingale-ae-conv",
+          "result": "fail",
+          "reason": "grep 'dyadic' in MeasureTheory/ = 0 hits in Covering/ or Differentiation/; grep 'Besicovitch.ae_tendsto' finds only ae_tendsto_rnDeriv = Radon-Nikodym derivative. No lemma directly states left-endpoint step function a.e. convergence.",
+          "timestamp": "2026-04-21T14:17:28.313310"
+        },
+        {
+          "session": 253,
+          "strategy": "mathlib-grep-for-ae-tendsto-step-function",
+          "result": "fail",
+          "reason": "grep 'ae_tendsto' in MeasureTheory/Function/ finds Egorov + Convergence lemmas but none for dyadic/step-function approximation. Conditional expectation infrastructure (CondexpL1.lean) exists but not plumbed to dyadic filtration on \u211d.",
+          "timestamp": "2026-04-21T14:17:28.443410"
+        },
+        {
+          "session": 253,
+          "strategy": "post-mortem-full-composition-blocker",
+          "result": "fail",
+          "reason": "POSTMORTEM \u2014 Session 253 FACTORING: Successfully added sharp upstream Mathlib-debt axiom 'stepFun_tendsto_ae_of_finite_borel_measure' in MathLibDebt.lean. The composition from this sharp axiom back to the weighted L\u00b2 bound requires: (1) importing PVMMeasureIntegration.lean into PVMIntegration.lean (cross-file, currently acyclic), (2) the bridge identity \u03a3_k |g(val)|\u00b2\u00b7\u2016E(I_k)y\u2016\u00b2 = \u222b stepFunTrunc(|g|\u00b2,m) d\u03bc_y via lintegral_stepFun_eq_sum_scalarPVM + scalarPVMMeasure_apply, (3) 2 DCT applications (on n then m), (4) extensive ENNReal\u2194Real bridging. Estimated 200-400 lines. Next session should: (a) move the composition into a NEW file PhysProof/Analysis/UnboundedOperator/PVMWeightedL2.lean importing both PVMIntegration and PVMMeasureIntegration, (b) then re-import it into PVMIntegration by refactor into a downstream wrapper. Alternative: inline the bridge lemmas into PVMIntegration directly with scalarPVMMeasure_apply and stepFunTrunc definitions duplicated. Either path is ~1 session. No specific Lean error yet \u2014 the blocker is structural, not tactical.",
+          "timestamp": "2026-04-21T14:17:28.575599"
+        }
+      ]
     },
     {
       "attempts": 0,

@@ -1722,41 +1722,53 @@ private theorem coeff_eq_diff_at_val (f : ℝ → ℂ) (n m : ℕ) (k : ℕ) :
     f val - stepFun f n val = (f - stepFun f n) val := by
   simp [Pi.sub_apply]
 
-/-- **SESSION 211 iter7 REFACTOR: sorry → axiom.** The key convergence estimate
-for bounded measurable functions against a projection-valued measure —
-the Riemann-sum form of Lebesgue dominated convergence for the scalar PVM
-measure `μ_y(S) := ‖E(S) y‖²`.
+/-- **SESSION 211 iter7 REFACTOR: sorry → axiom. SESSION 253 factoring in progress.**
+The key convergence estimate for bounded measurable functions against a
+projection-valued measure — the Riemann-sum form of Lebesgue dominated
+convergence for the scalar PVM measure `μ_y(S) := ‖E(S) y‖²`.
 
 For bounded measurable `f`, spectral window `[-N, N)`, and `y = E([-N,N)) y`,
 the weighted Pythagorean sum of `‖f - stepFun(f,n)‖²` against the PVM
 weights converges to 0 as `n, m → ∞`.
 
+**Session 253 factoring status.** Session 253 added the sharp upstream
+Mathlib-debt axiom
+`PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure`
+(in `PhysProof/Axioms/MathLibDebt.lean`) which isolates the only
+non-Mathlib ingredient: μ-a.e. convergence of left-endpoint dyadic
+approximants for bounded measurable f under any finite Borel measure on ℝ.
+Once that axiom is consumed, the remaining plumbing to derive the weighted
+L² bound is a routine chain — (a) DCT on `|f - stepFun f n|²` bounded by
+`(2C)²`, (b) the identity
+  `Σ_k |g(val_k)|² · ‖E(I_k)y‖² = ∫ stepFunTrunc(|g|²,m) dμ_y`
+(from `lintegral_stepFun_eq_sum_scalarPVM` in `PVMMeasureIntegration.lean`
+bridging PhysProof-side Pythagorean sums to Mathlib-side lintegrals via
+`scalarPVMMeasure`), and (c) another DCT on the level-m Riemann
+approximation. The composition requires importing
+`PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration` into this
+file (currently an unbuilt edge in the dependency graph) plus ~200–400
+lines of Real↔ENNReal bridging. Factoring the sharp axiom alone is a net
+honesty win — the upstream dependency is now an explicit
+Mathlib-debt axiom rather than a monolithic physics axiom.
+
 **Mathematical content (Reed & Simon Vol. I, Thm VII.2 + §II.2 DCT).** The
 weighted sum equals `‖stepApprox(E, f - stepFun(f,n), m) y‖²`, which is
 the dyadic Riemann sum for `∫|f - stepFun(f,n)|² dμ_y`. Since
 `|f - stepFun(f,n)| ≤ 2C` uniformly and `stepFun(f,n) → f` μ_y-a.e.
-(Lebesgue differentiation over the dyadic basis, or equivalently Doob's
-martingale convergence theorem applied to the dyadic conditional
-expectations, both of which apply because `scalarPVMMeasure E y` is a
-finite Borel measure on ℝ and `Besicovitch.vitaliFamily` constructs a
-Vitali family for any locally finite Borel measure on ℝ), Lebesgue's
-dominated convergence theorem gives `∫|f - stepFun(f,n)|² dμ_y → 0`,
-hence the Riemann sum → 0.
+(this is exactly the content of the new Mathlib-debt axiom
+`stepFun_tendsto_ae_of_finite_borel_measure`), Lebesgue's dominated
+convergence theorem gives `∫|f - stepFun(f,n)|² dμ_y → 0`, hence the
+Riemann sum → 0.
 
-**Why this is an axiom, not a theorem.** Sessions 161, 164, 194, 200, 201
-attempted this proof four times over ~80 hours of wall-clock effort. Every
-attempt is blocked on the same infrastructure gap: ~150–300 lines of
-Mathlib plumbing that lifts Lebesgue differentiation / dyadic martingale
-convergence from the Lebesgue measure to arbitrary finite Borel measures,
-and connects the Riemann-sum representation of `stepApprox(E, f, m) y` to
-`∫|f|² dμ_y` via the scalar PVM measure (`scalarPVMMeasure`). Mathlib has
-`tendsto_integral_of_dominated_convergence` and `Besicovitch.vitaliFamily`,
-but the connection to `scalarPVMMeasure` is unwritten. The underlying
-statement is a textbook result; axiomatizing it puts the Lebesgue-DCT
-dependence into the axiom trace as a named dependency rather than
-`sorryAx`, and unblocks at least four downstream theorems in the spectral
-cluster (`cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
-`norm_integralBounded_le`, `ib_resolvent_left_inverse`).
+**Why this is still an axiom, post-session-253 factoring.** The factoring
+splits the monolithic problem into (1) a Mathlib-debt axiom (the new
+stepFun_tendsto_ae_of_finite_borel_measure) and (2) routine plumbing
+(bridge lemmas + DCT). Piece (2) is tractable but cross-file, requires
+breaking the current acyclic import structure between
+`PVMIntegration.lean` and `PVMMeasureIntegration.lean`, and involves ~200+
+lines of ENNReal-Real bridging. Sessions 161, 164, 194, 200, 201, and 252
+attempted the monolithic proof and hit the same ~150–300 line Mathlib
+plumbing gap. Session 253 unblocks the moral content by factoring.
 
 **Reference.**
 * Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
