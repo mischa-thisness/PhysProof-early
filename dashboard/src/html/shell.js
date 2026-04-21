@@ -6703,13 +6703,14 @@ function renderLeanFile(code, filePath) {
     return;
   }
   body.innerHTML = '<span style="color:var(--text3)">Loading syntax highlighter...</span>';
-  import('https://esm.sh/shiki@3.4.2').then(function(mod) {
+  // Use cdn.jsdelivr.net (already in CSP script-src); esm.sh is CSP-blocked, which would silently drop us to the monochrome fallback.
+  import('https://cdn.jsdelivr.net/npm/shiki@3.4.2/+esm').then(function(mod) {
     return mod.createHighlighter({ themes: ['github-dark', 'github-light'], langs: ['lean4'] });
   }).then(function(hl) {
     shikiHighlighter = hl;
     finishRender(hl.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() }));
-  }).catch(function() {
-    // Fallback: plain pre with line numbers
+  }).catch(function(err) {
+    if (window.console && console.warn) console.warn('[lean-viewer] Shiki load failed, falling back to plain text:', err);
     var fallbackHtml = '<pre><code>' + code.split('\\n').map(function(l) { return '<span class="line">' + esc(l) + '</span>'; }).join('\\n') + '</code></pre>';
     finishRender(fallbackHtml);
   });
