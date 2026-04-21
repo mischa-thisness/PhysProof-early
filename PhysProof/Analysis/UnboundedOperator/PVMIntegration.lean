@@ -500,169 +500,12 @@ theorem tendsto_proj_Ico_to_id (E : ProjectionValuedMeasure H) (x : H) :
   -- DIFFICULTY: Medium (cast arithmetic)
   -- STRATEGY: Standard dyadic interval arguments, similar to dyadicFamily proofs
 
-/-- **Forward declaration (axiom):** Inner CauchySeq for bounded measurable f
-on a fixed spectral window. This fact is proved later in the file as
-`cauchySeq_stepApprox_measurable_fixed` (using the `weighted_stepFun_L2_convergence`
-axiom + Pythagorean orthogonality), but is needed here due to Lean file ordering.
-
-The axiom states: for bounded measurable f and y = E([-N,N))y, the step
-approximations `(stepApprox E f k) y` form a Cauchy sequence. This is the
-L2(mu_y) dominated convergence theorem in disguise -- stepFun(f,n) -> f
-a.e. under the scalar PVM measure, dominated by 2C, finite total mass.
-
-Reference: Reed & Simon Vol. I, Thm VII.2; Rudin RCA 3e, section 6. -/
-axiom cauchySeq_stepApprox_measurable_inner
-    (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f)
-    (N : ℕ) (y : H)
-    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
-    CauchySeq (fun k => (stepApprox E f k) y)
-
-/-- Convergence of PVM step approximations for bounded measurable f.
-
-**Proof structure (session 158):** Outer/inner decomposition + CompleteSpace.
-  1. Reduce to CauchySeq via `cauchySeq_tendsto_of_complete` (H is complete).
-  2. **Outer:** Choose N₁ via `tendsto_proj_Ico_to_id` so ‖x - E([-N₁,N₁))x‖ < ε/(4(C+1)).
-  3. **Inner:** CauchySeq on y = E([-N₁,N₁))x via `cauchySeq_stepApprox_measurable_inner`.
-  4. **Triangle inequality:** ‖T_m x - T_n x‖ ≤ 2C*‖x-y‖ + ‖T_m y - T_n y‖ < ε.
-
-All four steps proved. The inner CauchySeq (step 3) uses the
-`cauchySeq_stepApprox_measurable_inner` axiom (forward declaration of
-`cauchySeq_stepApprox_measurable_fixed`, which appears later in the file). -/
-private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hf_meas : Measurable f) :
-    ∀ x, ∃ l, Filter.Tendsto
-      (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
-  -- Reduce to CauchySeq via CompleteSpace (H is complete).
-  intro x
-  apply cauchySeq_tendsto_of_complete
-  -- Extract C and its properties
-  obtain ⟨C, hC_bound⟩ := hf_bdd
-  have hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC_bound 0)
-  -- Outer/inner decomposition (same structure as cauchySeq_stepApprox).
-  rw [Metric.cauchySeq_iff]
-  intro ε hε
-  -- Step 1: E([-n,n))x → x as n → ∞ (from PVM σ-additivity + E(ℝ) = id).
-  have h_proj_tend := tendsto_proj_Ico_to_id E x
-  have h_outer : Filter.Tendsto
-      (fun n : ℕ => ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖)
-      Filter.atTop (nhds 0) := by
-    have h0 : Filter.Tendsto
-        (fun n : ℕ => x - (E.proj (Ico (-(n : ℝ)) n)).toClm x)
-        Filter.atTop (nhds 0) := by
-      rw [show (0 : H) = x - x from (sub_self x).symm]
-      exact Filter.Tendsto.sub tendsto_const_nhds h_proj_tend
-    rw [show (0 : ℝ) = ‖(0 : H)‖ from by simp]
-    exact h0.norm
-  obtain ⟨N₁, hN₁⟩ := (Filter.Tendsto.eventually h_outer
-    (Metric.ball_mem_nhds 0 (div_pos hε (mul_pos (by norm_num : (0:ℝ) < 4)
-      (show (0:ℝ) < C + 1 from by linarith))))).exists_forall_of_atTop
-  -- Step 2: For fixed N₁, inner CauchySeq on y = E([-N₁,N₁))x
-  set y := (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x
-  have hy_proj : y = (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm y := by
-    show (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x =
-      (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm
-        ((E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x)
-    rw [(E.proj (Ico (-(N₁ : ℝ)) N₁)).apply_apply]
-  -- Inner CauchySeq for bounded measurable f on fixed window.
-  -- Proved by cauchySeq_stepApprox_measurable_fixed (defined later in file),
-  -- but can't reference it here due to Lean file ordering.
-  -- The public-facing cauchySeq_stepApprox_measurable uses the helper directly.
-  have hcauchy_y : CauchySeq (fun k => (stepApprox E f k) y) :=
-    cauchySeq_stepApprox_measurable_inner E f C hC_nn hC_bound hf_meas N₁ y hy_proj
-  rw [Metric.cauchySeq_iff] at hcauchy_y
-  obtain ⟨N₂, hN₂⟩ := hcauchy_y (ε / 2) (half_pos hε)
-  -- Step 3: M = max(N₁, N₂) works for the full sequence
-  refine ⟨max N₁ N₂, fun m hm n hn => ?_⟩
-  have hm_N₂ : N₂ ≤ m := le_trans (le_max_right _ _) hm
-  have hn_N₂ : N₂ ≤ n := le_trans (le_max_right _ _) hn
-  rw [dist_eq_norm]
-  -- Decompose: T_m x - T_n x = T_m(x-y) + (T_m y - T_n y) + T_n(y-x)
-  have h1 : (stepApprox E f m) x - (stepApprox E f n) x =
-      (stepApprox E f m) (x - y) +
-      ((stepApprox E f m) y - (stepApprox E f n) y) +
-      (stepApprox E f n) (y - x) := by simp [map_sub]
-  have hxy_small : ‖x - y‖ < ε / (4 * (C + 1)) := by
-    have := hN₁ N₁ (le_refl N₁)
-    rwa [Real.dist_0_eq_abs, abs_of_nonneg (norm_nonneg _)] at this
-  have hinner : ‖(stepApprox E f m) y -
-      (stepApprox E f n) y‖ < ε / 2 := by
-    rw [← dist_eq_norm]; exact hN₂ m hm_N₂ n hn_N₂
-  have htri : ‖(stepApprox E f m) x -
-      (stepApprox E f n) x‖ ≤
-      ‖(stepApprox E f m) (x - y)‖ +
-      ‖(stepApprox E f m) y - (stepApprox E f n) y‖ +
-      ‖(stepApprox E f n) (y - x)‖ := by
-    rw [h1]
-    calc ‖_ + _ + _‖
-        ≤ ‖_ + _‖ + ‖(stepApprox E f n) (y - x)‖ :=
-          norm_add_le _ _
-      _ ≤ (‖(stepApprox E f m) (x - y)‖ +
-           ‖(stepApprox E f m) y -
-            (stepApprox E f n) y‖) +
-          ‖(stepApprox E f n) (y - x)‖ := by
-        gcongr; exact norm_add_le _ _
-      _ = _ := by ring
-  calc ‖(stepApprox E f m) x - (stepApprox E f n) x‖
-      ≤ ‖(stepApprox E f m) (x - y)‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ +
-        ‖(stepApprox E f n) (y - x)‖ := htri
-    _ ≤ C * ‖x - y‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ +
-        C * ‖x - y‖ := by
-        gcongr
-        · exact norm_stepApprox_le E f C hC_nn hC_bound m _
-        · rw [norm_sub_rev]
-          exact norm_stepApprox_le E f C hC_nn hC_bound n _
-    _ = 2 * C * ‖x - y‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ := by ring
-    _ < 2 * C * (ε / (4 * (C + 1))) + ε / 2 := by
-        have hCn : 0 ≤ 2 * C := by linarith
-        have := mul_le_mul_of_nonneg_left
-          (le_of_lt hxy_small) hCn
-        linarith
-    _ ≤ ε := by
-        suffices h : 2 * C * (ε / (4 * (C + 1))) ≤ ε / 2
-          by linarith
-        have h2C1 : (0 : ℝ) < 2 * (C + 1) := by positivity
-        have key : 2 * C * (ε / (4 * (C + 1))) =
-            ε * C / (2 * (C + 1)) := by
-          field_simp; ring
-        rw [key, div_le_div_iff₀ h2C1 two_pos]
-        nlinarith
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
-  -- SESSION NOTE: Proof structure complete. One sorry remains:
-  --   Inner CauchySeq for measurable f (genuinely open — needs L²(μ_y) DCT)
-  --   tendsto_proj_Ico_to_id sorry eliminated by moving definitions earlier in file.
-
-noncomputable def integralBounded (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hf_meas : Measurable f) :
-    H →L[ℂ] H :=
-  have hconv := stepApprox_convergence E f hf_bdd hf_meas
-  InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
-
-theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    {hf_meas : Measurable f}
-    (hconv : ∀ x, ∃ l, Filter.Tendsto
-        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
-    integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv := by
-  ext x
-  apply @ext_inner_right ℂ
-  intro y
-  -- integralBounded unfolds to continuousLinearMapOfBilin(sesquilinearFormOfBounded E f hf_bdd hconv')
-  -- where hconv' is the internal sorry'd proof. By proof irrelevance, hconv' = hconv.
-  change @inner ℂ H _ (InnerProductSpace.continuousLinearMapOfBilin
-    (sesquilinearFormOfBounded E f hf_bdd _) x) y = _
-  rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
-  rfl
-
+-- Session 252: The forward-declaration axiom `cauchySeq_stepApprox_measurable_inner`
+-- was eliminated by restructuring the file so that
+-- `cauchySeq_stepApprox_measurable_fixed` is defined before `stepApprox_convergence`.
+-- `stepApprox_convergence`, `integralBounded`, and `integralBounded_eq_pvmIntegralOp`
+-- are now defined later in the file, after `cauchySeq_stepApprox_measurable_fixed`
+-- (see the block right after `cauchySeq_stepApprox_measurable_fixed` below).
 -- integralBounded_tendsto_stepApprox and const_one_bdd are defined after
 -- cauchySeq_stepApprox (which they depend on). See below tendsto_proj_Ico_to_id.
 
@@ -2316,6 +2159,145 @@ theorem cauchySeq_stepApprox_measurable (E : ProjectionValuedMeasure H)
           field_simp; ring
         rw [key, div_le_div_iff₀ h2C1 two_pos]
         nlinarith
+
+/-- Convergence of PVM step approximations for bounded measurable f.
+
+**Proof structure (session 158):** Outer/inner decomposition + CompleteSpace.
+  1. Reduce to CauchySeq via `cauchySeq_tendsto_of_complete` (H is complete).
+  2. **Outer:** Choose N₁ via `tendsto_proj_Ico_to_id` so ‖x - E([-N₁,N₁))x‖ < ε/(4(C+1)).
+  3. **Inner:** CauchySeq on y = E([-N₁,N₁))x via `cauchySeq_stepApprox_measurable_fixed`.
+  4. **Triangle inequality:** ‖T_m x - T_n x‖ ≤ 2C*‖x-y‖ + ‖T_m y - T_n y‖ < ε.
+
+Session 252: the `cauchySeq_stepApprox_measurable_inner` forward-declaration
+axiom has been eliminated — the proof now calls `cauchySeq_stepApprox_measurable_fixed`
+directly because the file has been reordered so that helper is defined first. -/
+private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hf_meas : Measurable f) :
+    ∀ x, ∃ l, Filter.Tendsto
+      (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
+  -- Reduce to CauchySeq via CompleteSpace (H is complete).
+  intro x
+  apply cauchySeq_tendsto_of_complete
+  -- Extract C and its properties
+  obtain ⟨C, hC_bound⟩ := hf_bdd
+  have hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC_bound 0)
+  -- Outer/inner decomposition (same structure as cauchySeq_stepApprox).
+  rw [Metric.cauchySeq_iff]
+  intro ε hε
+  -- Step 1: E([-n,n))x → x as n → ∞ (from PVM σ-additivity + E(ℝ) = id).
+  have h_proj_tend := tendsto_proj_Ico_to_id E x
+  have h_outer : Filter.Tendsto
+      (fun n : ℕ => ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖)
+      Filter.atTop (nhds 0) := by
+    have h0 : Filter.Tendsto
+        (fun n : ℕ => x - (E.proj (Ico (-(n : ℝ)) n)).toClm x)
+        Filter.atTop (nhds 0) := by
+      rw [show (0 : H) = x - x from (sub_self x).symm]
+      exact Filter.Tendsto.sub tendsto_const_nhds h_proj_tend
+    rw [show (0 : ℝ) = ‖(0 : H)‖ from by simp]
+    exact h0.norm
+  obtain ⟨N₁, hN₁⟩ := (Filter.Tendsto.eventually h_outer
+    (Metric.ball_mem_nhds 0 (div_pos hε (mul_pos (by norm_num : (0:ℝ) < 4)
+      (show (0:ℝ) < C + 1 from by linarith))))).exists_forall_of_atTop
+  -- Step 2: For fixed N₁, inner CauchySeq on y = E([-N₁,N₁))x
+  set y := (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x
+  have hy_proj : y = (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm y := by
+    show (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x =
+      (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm
+        ((E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x)
+    rw [(E.proj (Ico (-(N₁ : ℝ)) N₁)).apply_apply]
+  -- Inner CauchySeq for bounded measurable f on fixed window.
+  -- Session 252: call `cauchySeq_stepApprox_measurable_fixed` directly (no more axiom).
+  have hcauchy_y : CauchySeq (fun k => (stepApprox E f k) y) :=
+    cauchySeq_stepApprox_measurable_fixed E f C hC_nn hC_bound hf_meas N₁ y hy_proj
+  rw [Metric.cauchySeq_iff] at hcauchy_y
+  obtain ⟨N₂, hN₂⟩ := hcauchy_y (ε / 2) (half_pos hε)
+  -- Step 3: M = max(N₁, N₂) works for the full sequence
+  refine ⟨max N₁ N₂, fun m hm n hn => ?_⟩
+  have hm_N₂ : N₂ ≤ m := le_trans (le_max_right _ _) hm
+  have hn_N₂ : N₂ ≤ n := le_trans (le_max_right _ _) hn
+  rw [dist_eq_norm]
+  -- Decompose: T_m x - T_n x = T_m(x-y) + (T_m y - T_n y) + T_n(y-x)
+  have h1 : (stepApprox E f m) x - (stepApprox E f n) x =
+      (stepApprox E f m) (x - y) +
+      ((stepApprox E f m) y - (stepApprox E f n) y) +
+      (stepApprox E f n) (y - x) := by simp [map_sub]
+  have hxy_small : ‖x - y‖ < ε / (4 * (C + 1)) := by
+    have := hN₁ N₁ (le_refl N₁)
+    rwa [Real.dist_0_eq_abs, abs_of_nonneg (norm_nonneg _)] at this
+  have hinner : ‖(stepApprox E f m) y -
+      (stepApprox E f n) y‖ < ε / 2 := by
+    rw [← dist_eq_norm]; exact hN₂ m hm_N₂ n hn_N₂
+  have htri : ‖(stepApprox E f m) x -
+      (stepApprox E f n) x‖ ≤
+      ‖(stepApprox E f m) (x - y)‖ +
+      ‖(stepApprox E f m) y - (stepApprox E f n) y‖ +
+      ‖(stepApprox E f n) (y - x)‖ := by
+    rw [h1]
+    calc ‖_ + _ + _‖
+        ≤ ‖_ + _‖ + ‖(stepApprox E f n) (y - x)‖ :=
+          norm_add_le _ _
+      _ ≤ (‖(stepApprox E f m) (x - y)‖ +
+           ‖(stepApprox E f m) y -
+            (stepApprox E f n) y‖) +
+          ‖(stepApprox E f n) (y - x)‖ := by
+        gcongr; exact norm_add_le _ _
+      _ = _ := by ring
+  calc ‖(stepApprox E f m) x - (stepApprox E f n) x‖
+      ≤ ‖(stepApprox E f m) (x - y)‖ +
+        ‖(stepApprox E f m) y -
+         (stepApprox E f n) y‖ +
+        ‖(stepApprox E f n) (y - x)‖ := htri
+    _ ≤ C * ‖x - y‖ +
+        ‖(stepApprox E f m) y -
+         (stepApprox E f n) y‖ +
+        C * ‖x - y‖ := by
+        gcongr
+        · exact norm_stepApprox_le E f C hC_nn hC_bound m _
+        · rw [norm_sub_rev]
+          exact norm_stepApprox_le E f C hC_nn hC_bound n _
+    _ = 2 * C * ‖x - y‖ +
+        ‖(stepApprox E f m) y -
+         (stepApprox E f n) y‖ := by ring
+    _ < 2 * C * (ε / (4 * (C + 1))) + ε / 2 := by
+        have hCn : 0 ≤ 2 * C := by linarith
+        have := mul_le_mul_of_nonneg_left
+          (le_of_lt hxy_small) hCn
+        linarith
+    _ ≤ ε := by
+        suffices h : 2 * C * (ε / (4 * (C + 1))) ≤ ε / 2
+          by linarith
+        have h2C1 : (0 : ℝ) < 2 * (C + 1) := by positivity
+        have key : 2 * C * (ε / (4 * (C + 1))) =
+            ε * C / (2 * (C + 1)) := by
+          field_simp; ring
+        rw [key, div_le_div_iff₀ h2C1 two_pos]
+        nlinarith
+
+noncomputable def integralBounded (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hf_meas : Measurable f) :
+    H →L[ℂ] H :=
+  have hconv := stepApprox_convergence E f hf_bdd hf_meas
+  InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
+
+theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    {hf_meas : Measurable f}
+    (hconv : ∀ x, ∃ l, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
+    integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv := by
+  ext x
+  apply @ext_inner_right ℂ
+  intro y
+  -- integralBounded unfolds to continuousLinearMapOfBilin(sesquilinearFormOfBounded E f hf_bdd hconv')
+  -- where hconv' is the internal proof derived from stepApprox_convergence.
+  -- By proof irrelevance, hconv' = hconv.
+  change @inner ℂ H _ (InnerProductSpace.continuousLinearMapOfBilin
+    (sesquilinearFormOfBounded E f hf_bdd _) x) y = _
+  rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
+  rfl
 
 theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
