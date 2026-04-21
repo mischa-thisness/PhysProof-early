@@ -447,7 +447,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-20T22:40:26-06:00 -->
+<!-- Last updated: 2026-04-21T10:37:20-06:00 -->
 
 ## Current Project State
 
@@ -455,10 +455,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 17
-- Done: 691 (genuine proofs)
+- Open: 2
+- Done: 706 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 15
+- Ready: 0
 - Blocked: 0
 - Stuck: 2
 

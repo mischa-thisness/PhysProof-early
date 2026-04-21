@@ -194,6 +194,7 @@ PhysProof/
 │       ├── SpectralGapUndecidability.lean       # Undecidability of spectral gap
 │       ├── DigitalPhysicsBootstrap.lean         # Wheeler's "It from Bit" as self-referential bootstrap
 │       ├── NeuralVerification.lean              # Verified neural networks as universal gap detectors
+│       ├── ItFromBitUAT.lean                    # UAT It-from-Bit kernel: continuous observables as finite digital programs
 │       ├── HolographicEntropy.lean              # Ryu-Takayanagi, Bousso bound, Casini proof (Phase 6H)
 │       ├── PregeometryTarget.lean               # Wheeler's thesis: spacetime from information (Phase 6K)
 │       ├── ConstructiveProofChain.lean          # DAG tracking constructive QFT pipeline status
@@ -387,8 +388,8 @@ Constructive pipeline: `Physics/QFT/Constructive/` — Lattice → Transfer Matr
 6D: Quantum Darwinism (DensityOperator, QuantumInfoBridge, Einselection, Redundancy, SpectrumBroadcast, Envariance, NonlocalRealism (SORRY-FREE)).
 6E: Metatheory (VExpr, Soundness), DigitalPhysicsBootstrap.
 
-### Phase 7: Computable Physics (6 nodes)
-ComputableReal, CertifiedApproximation, FiniteDimSpectral, NeuralApproximation, PredictionEquivalence, NeuralVerification.
+### Phase 7: Computable Physics (7 nodes)
+ComputableReal, CertifiedApproximation, FiniteDimSpectral, NeuralApproximation, PredictionEquivalence, NeuralVerification, ItFromBitUAT (kernel theorem: every continuous observable on a compact interval is the uniform ε-limit of a finite ReLU MLP "bit package" — Wheeler's "It from Bit" for continuous physics, 0 sorry, session 250).
 
 ### Phase 8: Pregeometry (17 nodes)
 CausalSet, FaithfulEmbedding, BenincasaDowkerAction, ClassicalSequentialGrowth, Sprinkling, ReggeCalculus, CausalDynamicalTriangulations, SU2Irreps, SpinNetwork, SpinfoamModel, TensorNetwork, DimensionalEmergence, LCQFT, JacobsonDerivation, WheelerDeWitt, HolographicEntropy, PregeometryTarget.

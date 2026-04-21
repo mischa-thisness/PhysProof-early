@@ -127,10 +127,10 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 182 |
-| Lines of Lean | 114883 |
+| Lean source files | 183 |
+| Lines of Lean | 116769 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
-| Open sorrys | 17 (precisely typed) |
+| Open sorrys | 2 (precisely typed) |
 | Proven (sorry -> done) | 579 |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 173 (across 10 phases) |
@@ -337,6 +337,7 @@ PhysProof/
     SpectralGapHierarchy.lean           QCD gap → crystal band gap (proved!)
     DigitalPhysicsBootstrap.lean        The self-referential loop
     NeuralVerification.lean             Verified neural nets as gap detectors
+    ItFromBitUAT.lean                   "It from Bit" kernel: continuous observables are finite digital programs (UAT, 0 sorry)
     HolographicEntropy.lean             Ryu-Takayanagi, covariant entropy bound, Casini's proof
     PregeometryTarget.lean              Capstone: spacetime emerges from information (typed sorry)
     GrandUnification.lean               THE Grand Unified Proof capstone

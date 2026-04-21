@@ -3,8 +3,8 @@ id: uat_it_from_bit
 label: UAT It-from-Bit Kernel
 phase: 9
 difficulty: medium
-blocks: digital_physics
-blockedBy: neural_verification
+blocks: digital_physics, born_rule_from_bits
+blockedBy: neural_verification, bf_it_from_bit
 milestone: true
 desc: Wheeler's "It from Bit" made rigorous for continuous physics — every continuous observable on a compact interval is the uniform limit of a finite digital program (a ReLU MLP parameter package).
 relevance: A ReLU MLP is, at bottom, a computer program — finitely many weights, a fixed architecture, deterministic evaluation. The Universal Approximation Theorem (session 249, fully proved unconditionally) says every continuous function on a compact interval is ε-approximable by such a program. This is the most striking formalization of Wheeler's "It from Bit" for continuous physics: the "It" (continuous observable f — mass gap, Hubble constant, any computable continuous quantity) is approximated to arbitrary precision by "Bits" (finite MLP parameters). Every computable continuous observable is digital at the end.
