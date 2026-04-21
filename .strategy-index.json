@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T16:48:43.974622",
+  "generated": "2026-04-20T18:11:07.754125",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10623,6 +10623,12 @@
       "session": 246,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "*anywhere in the signature post-binding-site* NOR in the proof",
+      "session": 247,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -12463,7 +12469,13 @@
       "difficulty": "easy"
     }
   ],
-  "activity_strategies": [],
+  "activity_strategies": [
+    {
+      "type": "discovery",
+      "context": "honest_counts",
+      "description": "686 done \u2192 653 genuine + 20 specified + 12 axiom_discharged + 1 vacuous; 60 silent axiom-discharged detected outside sorry-db"
+    }
+  ],
   "effectiveness": [
     {
       "strategy": "addcon.induction_on + bridge + axiom symmap_descent_injective",
@@ -15987,10 +15999,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1457,
+    "journal_insights": 1458,
     "successful_attempts": 259,
     "failed_attempts": 3,
-    "activity_events": 0,
+    "activity_events": 1,
     "effectiveness_scored": 234
   },
   "by_module": {

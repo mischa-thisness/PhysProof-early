@@ -1,10 +1,169 @@
 {
-  "generated": "2026-04-20T17:07:56.992675",
-  "total_triaged": 2,
+  "generated": "2026-04-20T18:12:11.665742",
+  "total_triaged": 22,
   "verdicts": {
-    "UNKNOWN": 2
+    "SUSPICIOUS": 3,
+    "UNKNOWN": 16,
+    "LIKELY_TRUE": 3
   },
   "results": [
+    {
+      "name": "stones_theorem_unconditional",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 2053,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "hydrogen_hamiltonian_selfadjoint_unconditional",
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "line": 409,
+      "status": "open",
+      "difficulty": "medium",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        },
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem without explicit domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "spectral_gap_hierarchy_unconditional",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 251,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        },
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem without explicit domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "yang_mills_continuum_limit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 285,
+      "status": "open",
+      "difficulty": "millennium",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 4
+    },
+    {
+      "name": "wightman_to_haagKastler_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 631,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "OS_reconstruction_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1523,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "OS_massGap_implies_Wightman_massGap_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1580,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "yang_mills_existence_and_mass_gap_unconditional",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 316,
+      "status": "open",
+      "difficulty": "millennium",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "yang_mills_3d_mass_gap_unconditional",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 437,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 3
+    },
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -32,6 +191,155 @@
         "has completeness condition"
       ],
       "blocks_count": 2
+    },
+    {
+      "name": "os_reconstruction_with_mass_gap_unconditional",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 563,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "spectral_gap_halting_reduction_unconditional",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 638,
+      "status": "open",
+      "difficulty": "millennium",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "universal_approximation_certified_unconditional",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 149,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "cpt_theorem_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 360,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "cpt_implies_equal_masses_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 424,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "universal_approximation_scalar_unconditional",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 413,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "neural_extends_bf_gap_detection_unconditional",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 654,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "atoms_form_crystals_unconditional",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 189,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "transferMatrix_positive_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 362,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "lattice_to_wightman_unconditional",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1422,
+      "status": "open",
+      "difficulty": "millennium",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "berryKeatingConjecture_unconditional",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 236,
+      "status": "open",
+      "difficulty": "millennium",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 0
     }
   ]
 }

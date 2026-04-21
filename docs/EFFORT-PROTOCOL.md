@@ -1,0 +1,168 @@
+# Effort Protocol
+
+Reference document for how Claude must invest in a proof target before declaring it blocked or falling back to `sorry`.
+
+This protocol exists because Claude's default behavior under-invests. Self-reported introspection (session 247 conversation with Mischa): concision bias + first-strategy anchoring + "deliver progress" pressure cause abandonment at 2–5 attempts / ~100k tokens when the target is still tractable. The cost of premature abandonment is high — each unresolved sorry is a session 6+ months later re-reading the same file from scratch.
+
+**The protocol is enforceable.** `scripts/effort-check.py` reads `.sorry-db` attempt history and reports GREEN / YELLOW / RED per target. Every open sorry with <5 attempts is listed in the session briefing as "under-invested."
+
+## Core principle
+
+> Tokens are not scarce. The 5-hour budget exists to be spent. The rare failure mode is "Claude burned 500k tokens on a sorry"; the common failure mode is "Claude touched 6 sorrys, abandoned each at attempt 2, shipped nothing."
+>
+> When in doubt: keep trying.
+
+## Per-target investment minimums
+
+Before declaring a target blocked, or falling back to `sorry`, or writing "this needs infrastructure" in a journal:
+
+| Minimum | Threshold | Rationale |
+|---------|-----------|-----------|
+| **Attempts logged** | ≥ 5 | Covers 5 structurally distinct strategies, not 5 tactic tweaks |
+| **Strategy diversity** | ≥ 3 distinct families | E.g., "direct induction" + "Mathlib-search" + "decomposition via helper lemma" |
+| **Experiments written** | ≥ 3 `example` / `#check` probes | Validate type behavior before committing to a 20+-line proof |
+| **Mathlib search** | ≥ 1 documented `grep`/`exact?` session | Record what was searched and what was or wasn't found |
+| **Counterexample search** | ≥ 1 `decide` / `norm_num` on concrete instance | Catches vacuity + false statements early |
+| **Token investment** | ≥ 200k tokens *on this target* | Not session-wide — per target |
+
+Effort check verdict:
+
+- **GREEN** (bail allowed): all minimums met, written post-mortem present
+- **YELLOW** (bail discouraged): most minimums met, warning issued, proceed at your judgment
+- **RED** (no bail): insufficient investment — **keep trying**
+
+A RED verdict overrides any subjective sense that the target is blocked. If effort-check is RED, you have not earned the right to declare the sorry blocked. The budget exists; spend it.
+
+## Pre-attempt checklist (5 checks, 2–5 minutes)
+
+Run this before the first real proof attempt. It catches the 12% false-statement rate that killed sessions 148–153.
+
+1. **Vacuity check.** Can the hypotheses be instantiated at all? Try `example : <hypotheses> := ...` with a concrete case. If you can't construct even one witness, the theorem is vacuously true and the statement is wrong.
+2. **Circularity check.** Does your intended strategy's premises require the conclusion? Write the strategy as prose first: *"To prove P, I need Q. To prove Q, I need P."* — stop immediately if P appears on the right.
+3. **Conditional-form check.** Does the theorem take the conclusion as a hypothesis and repackage it via tuple projection? Run `make conditional-form`; if listed, it's a specification not a proof — add an `*_unconditional` companion with `sorry` and move on.
+4. **Type constraint scan.** Hidden constraints — ℕ vs ℚ, bounded vs unbounded, `MeasurableSet` vs `BorelMeasurable`, `HasCompactSupport` assumptions. Read the type signature character-by-character; half the stuck sessions are a missing instance, not a missing proof.
+5. **Counterexample search.** Try `decide`, `norm_num`, or hand-pick 2–3 small instances. Find counterexamples before investing in a proof.
+
+If any of 1–5 fails, **stop and verify the statement before proving**. Tag the sorry appropriately (`@audit false-statement` or run `update-sorry.py --tag false-statement`) and move on.
+
+## Attempt ladder (what to try, in order)
+
+Do not anchor on the first strategy. Escalate through structurally distinct approaches.
+
+1. **Mathlib lookup.** `exact?`, `apply?`, `rw?`. Grep `.lake/packages/mathlib/` for keywords in the goal. Log what you searched for and what you found (or didn't).
+2. **Direct approach.** Whatever the statement most naturally suggests — induction, case analysis, unfold the definition, `simp`.
+3. **Decomposition.** Identify the 1–2 key lemmas your proof needs; stub them as `axiom` or `sorry`; check that the composition typechecks. If the decomposition works, now you have 1–2 easier sub-targets.
+4. **Alternative strategy.** Fundamentally different approach. If #2 was induction, try #4 as a direct construction. If #2 was bare `simp`, try `push_neg` + contradiction.
+5. **Parallel dispatch.** `make prove TARGET=<name>` — 3 agents try 3 strategies in parallel. First-wins. This kills single-strategy lock-in and gets structurally different proof attempts for free.
+6. **Statement verification (re-run).** If 1–5 all fail, the most likely explanation is the statement itself. Re-run the pre-attempt checklist with extra scrutiny. Consider whether the theorem needs restructuring (e.g., swap hypothesis for definition).
+7. **Mathlib-gap classification.** Only after 1–6 fail and no counterexample is found: formally classify as Mathlib-blocked. This requires naming the specific missing lemma (not "we need more analysis infrastructure" — a specific lemma name or signature).
+
+An attempt is logged **on the ladder step it belongs to**, not as a free-form narrative. Use:
+
+```bash
+python3 scripts/attempt-log.py <target> \
+    --session $SESSION_NUM \
+    --strategy "mathlib-lookup:densely-defined-operator-has-extension" \
+    --result fail \
+    --reason "Mathlib has `DenselyDefinedOperator.extend` but requires closed graph; ours isn't closed by hypothesis"
+```
+
+The `strategy` prefix (`mathlib-lookup:`, `direct:`, `decomposition:`, `alt:`, `parallel:`, `verification:`) documents which ladder step you were on.
+
+## Vocabulary ban (no empty bailouts)
+
+The following phrases are **not allowed** in journals, commits, or `.sorry-db` notes without the specified proof:
+
+| Banned phrase | Required proof before use |
+|---------------|---------------------------|
+| "Mathlib-blocked" | Specific missing lemma named, with signature sketch and `grep` output showing absence |
+| "Needs infrastructure" | Name the infrastructure — the specific definition, instance, or tactic that's missing |
+| "Circular" | Show the circle: *"This proof step needs X; X currently unfolds to Y; Y depends on our target."* |
+| "False statement" | Provide a counterexample (concrete instance making hypotheses true and conclusion false) |
+| "Too hard" | Log ≥ 5 attempts first; reclassify as "blocked-by-X" with named blocker |
+| "Stuck" | Cite the specific error message + line number that you cannot advance past |
+
+These aren't rhetorical rules. They're operational: bail-reasons without named referents are indistinguishable from "I got bored." The bans force the diagnosis to be concrete and checkable.
+
+## Bail post-mortem format
+
+Before falling back to `sorry` on a target, write a post-mortem. Format:
+
+```bash
+python3 scripts/attempt-log.py <target> \
+    --session $SESSION_NUM \
+    --strategy "POSTMORTEM" \
+    --result fail \
+    --reason "<150-word post-mortem, see structure below>"
+```
+
+Post-mortem structure (in the `--reason` string):
+
+1. **What I tried** (one line per strategy, mapped to ladder steps 1–6)
+2. **What specifically failed** (the Lean error message, not a paraphrase)
+3. **What would unblock this** (named lemma / missing instance / restructured statement — *not* "more time" or "better approach")
+4. **What the next session should try first** (the ladder step or strategy I did not reach)
+
+A post-mortem of "couldn't figure it out, moving on" is not a post-mortem; it's resignation theater. Re-write it.
+
+## Pivot rules (when to escalate vs persist)
+
+- **Same strategy, 2 tactic tweaks, still failing:** escalate to next ladder step. Don't tune.
+- **3 strategies exhausted, nothing promising:** `make prove TARGET=X` — get 3 parallel fresh attempts.
+- **5 strategies exhausted, no counterexample found:** re-run pre-attempt checklist. Suspect the statement.
+- **All ladder steps exhausted + post-mortem written:** tag as blocked with named referent, move to next target.
+
+Pivot *fast* between strategies; persist *long* on the target.
+
+## Session-wide effort audit
+
+At the end of every session, `scripts/effort-check.py --session` scans activity log for targets touched but not logged. Outputs a list of "under-invested targets this session."
+
+The session journal must either:
+- Account for each under-invested target (why it was set aside), or
+- Log the missing attempts before `make end`
+
+The audit is informational but surfaces the premature-abandonment pattern so it's visible across sessions.
+
+## Tokens-as-quota mindset
+
+The 5-hour session budget is ~1.5M tokens of headroom. A typical proof burns 50–150k tokens including reading, searching, writing, and building. A session should prove 2–4 sorrys *or* deeply invest in 1–2 hard ones — not touch 8 and abandon 6.
+
+**Explicit budget suggestions per target:**
+
+| Target difficulty | Expected token spend | Bail threshold |
+|-------------------|---------------------|----------------|
+| TRIVIAL (mathlib one-liner) | 10–30k | Bail at 50k — either proved or mis-classified |
+| EASY | 50–100k | Bail at 150k + post-mortem |
+| MEDIUM | 100–300k | Bail at 400k + post-mortem + parallel-prove attempt |
+| HARD | 300k–1M | Bail at 1.2M + post-mortem; expect 2–3 sessions |
+| CLAY-CLASS | Multi-session | Never bail in a single session; decompose instead |
+
+If you're under the expected spend and thinking about bailing, **keep going**. If you're over the bail threshold without a proof, **post-mortem and move on** (the marginal return has dropped).
+
+## Integration with existing tooling
+
+- **`make prove TARGET=X`** — parallel strategy dispatch (session 192). Use at ladder step 5.
+- **`make priority`** — contagion-aware target ranking (session 192). Use to choose what to invest in.
+- **`make triage`** — statement-level triage (session 192). Run before attempt on suspect targets.
+- **`make obligations TARGET=X`** — unified obligation extraction across 6 data stores. Use at ladder step 3.
+- **`make knowledge-query ARGS="--target X"`** — prior-session knowledge. Use at ladder step 1.
+- **`scripts/attempt-log.py`** — the canonical attempt log. Every attempt, every strategy, every failure.
+- **`make effort TARGET=X`** — per-target effort verdict.
+- **`make effort-report`** — under-invested targets across all open sorrys.
+- **`make effort-audit`** — this-session targets touched but not invested in.
+
+## Known failure modes this protocol addresses
+
+From the session 247 introspection:
+
+1. **Concision bias.** Defaults trend toward short responses. Counter: token-as-quota framing, per-target spend floors.
+2. **First-strategy anchoring.** Commit to first natural approach, don't explore. Counter: attempt ladder requires ≥ 3 *distinct families*.
+3. **"Deliver progress" pressure.** Documenting 3 failed strategies feels shippable; 500k tokens on one sorry feels like failure. Counter: effort-check reports 500k+ as GREEN, not red.
+4. **Error-message fatigue.** After 4–5 unifier errors, start hunting for bail reasons. Counter: vocabulary ban — bail reasons must be concrete.
+5. **No experiments before commitment.** Jump to 50-line proof without validating type behavior. Counter: ≥ 3 `example` probes minimum.
+6. **Silent sorry fallback.** Drop a `sorry` in and move on. Counter: mandatory post-mortem before fallback.
+
+## Amendments
+
+This protocol is a living document. When a session reveals a new premature-abandonment pattern or a new effort mechanism that works, append to this doc and update `scripts/effort-check.py` accordingly. Proposed amendments should cite the specific session journal entry that motivated them.

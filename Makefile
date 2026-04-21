@@ -7,6 +7,8 @@
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor triage sketches priority obligations axiom-debt prove watch benchmark
 # Session 247 honest-count tooling
 .PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
+# Session 248 effort protocol
+.PHONY: effort effort-report effort-briefing effort-audit
 
 help:
 	@echo "PhysProof Commands"
@@ -84,6 +86,15 @@ help:
 	@echo "  make axiom-debt        Track Mathlib axiom debt"
 	@echo "  make prove             Parallel prove (TARGET=name or auto)"
 	@echo "  make watch F=...       File watcher + incremental build"
+	@echo ""
+	@echo "  Effort Protocol (session 248)"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make effort            One-line effort summary (or per-target with TARGET=)"
+	@echo "  make effort TARGET=X   Per-target verdict (GREEN/YELLOW/RED) + next actions"
+	@echo "  make effort-report     All open sorrys ranked by investment"
+	@echo "  make effort-briefing   Markdown block for session briefing"
+	@echo "  make effort-audit      Under-invested targets only (RED/YELLOW)"
+	@echo "                         Protocol: docs/EFFORT-PROTOCOL.md"
 	@echo ""
 	@echo "  Honest-count tooling (session 247)"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -473,6 +484,31 @@ ifndef F
 	$(error Usage: make watch F=Analysis.UnboundedOperator.PVMIntegration)
 endif
 	@bash scripts/watch-build.sh $(F)
+
+# ── Effort Protocol (session 248) ────────────────────────────
+# Enforces per-target investment minimums before any `sorry` fallback.
+# See docs/EFFORT-PROTOCOL.md for the full protocol.
+
+effort:
+ifndef TARGET
+	@python3 scripts/effort-check.py --summary
+	@echo ""
+	@echo "Usage: make effort TARGET=<name>      # per-target verdict + next actions"
+	@echo "       make effort-report             # all open sorrys ranked by investment"
+	@echo "       make effort-briefing           # markdown block for session briefing"
+	@echo "       make effort-audit              # this-session audit (touched but not invested)"
+else
+	@python3 scripts/effort-check.py --target "$(TARGET)"
+endif
+
+effort-report:
+	@python3 scripts/effort-check.py --report
+
+effort-briefing:
+	@python3 scripts/effort-check.py --briefing
+
+effort-audit:
+	@python3 scripts/effort-check.py --report --under-invested
 
 # ── Housekeeping ─────────────────────────────────────────────
 
