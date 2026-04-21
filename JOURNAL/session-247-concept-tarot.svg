@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="skyB" cx="0.5" cy="0.35" r="0.85">
+      <stop offset="0"   stop-color="#1f2452"/>
+      <stop offset="0.45" stop-color="#0a0e2a"/>
+      <stop offset="1"   stop-color="#02030a"/>
+    </radialGradient>
+    <linearGradient id="cardB" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0"   stop-color="#3a1e48"/>
+      <stop offset="0.5" stop-color="#21102e"/>
+      <stop offset="1"   stop-color="#120820"/>
+    </linearGradient>
+    <linearGradient id="goldB" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0"    stop-color="#f6dc8e"/>
+      <stop offset="0.35" stop-color="#d4a547"/>
+      <stop offset="0.65" stop-color="#b8872f"/>
+      <stop offset="1"    stop-color="#8e6818"/>
+    </linearGradient>
+    <linearGradient id="goldDim" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0"   stop-color="#d4a547" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f6dc8e" stop-opacity="0.9"/>
+      <stop offset="1"   stop-color="#d4a547" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#ffcc66" stop-opacity="1"/>
+      <stop offset="0.4" stop-color="#ff8844" stop-opacity="0.6"/>
+      <stop offset="1"   stop-color="#ff8844" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bellB" cx="0.5" cy="0.35" r="0.65">
+      <stop offset="0"   stop-color="#d7f6ff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#7dd2ee" stop-opacity="0.55"/>
+      <stop offset="1"   stop-color="#3a88aa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2c0f0" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f2c0f0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowB"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softGlow"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <style>
+      @keyframes cardBreathe {
+        0%, 100% { transform: translate(420px, 150px) rotate(-0.5deg); }
+        50%      { transform: translate(420px, 148.5px) rotate(0.5deg); }
+      }
+      @keyframes scaleSway {
+        0%, 100% { transform: rotate(-4deg); }
+        50%      { transform: rotate(4deg); }
+      }
+      @keyframes lanternPulse0 { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes lanternPulse1 { 0%, 100% { opacity: 0.65; } 50% { opacity: 0.9; } }
+      @keyframes lanternPulse2 { 0%, 100% { opacity: 0.5; }  50% { opacity: 1; } }
+      @keyframes twinkle0 { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+      @keyframes twinkle1 { 0%, 100% { opacity: 0.9; }  50% { opacity: 0.3; } }
+      @keyframes twinkle2 { 0%, 100% { opacity: 0.4; }  50% { opacity: 0.85; } }
+      @keyframes twinkle3 { 0%, 100% { opacity: 0.6; }  50% { opacity: 0.2; } }
+      @keyframes jellyPulse {
+        0%, 100% { transform: scale(1, 1); }
+        45%      { transform: scale(1.08, 0.88); }
+        70%      { transform: scale(0.96, 1.04); }
+      }
+      @keyframes tentacleDrift0 {
+        0%, 100% { transform: translateY(0) skewX(0deg); }
+        50%      { transform: translateY(-1.5px) skewX(-4deg); }
+      }
+      @keyframes tentacleDrift1 {
+        0%, 100% { transform: translateY(0) skewX(0deg); }
+        50%      { transform: translateY(2px) skewX(3deg); }
+      }
+      @keyframes tentacleDrift2 {
+        0%, 100% { transform: translateY(0) skewX(0deg); }
+        50%      { transform: translateY(-1px) skewX(2deg); }
+      }
+      @keyframes jellyBodyDrift {
+        0%, 100% { transform: translate(0, 0); }
+        50%      { transform: translate(-2px, -3px); }
+      }
+      @keyframes titleFade {
+        0%   { opacity: 0; letter-spacing: 12px; }
+        100% { opacity: 0.95; letter-spacing: 4.5px; }
+      }
+      @keyframes slowFadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @keyframes drawFigure {
+        from { stroke-dashoffset: 400; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes auraRotate {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+      @keyframes cometRun {
+        0%   { transform: translate(-80px, 60px); opacity: 0; }
+        10%  { opacity: 0.9; }
+        90%  { opacity: 0.9; }
+        100% { transform: translate(980px, 20px); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- cosmic background -->
+  <rect width="900" height="300" fill="url(#skyB)"/>
+
+  <!-- ornate top border flourish -->
+  <g stroke="#d4a547" stroke-width="0.4" opacity="0.35" fill="none">
+    <path d="M 20,8 L 880,8" stroke-dasharray="1 3"/>
+    <path d="M 20,292 L 880,292" stroke-dasharray="1 3"/>
+    <circle cx="20"  cy="8" r="2"/>
+    <circle cx="880" cy="8" r="2"/>
+    <circle cx="20"  cy="292" r="2"/>
+    <circle cx="880" cy="292" r="2"/>
+  </g>
+
+  <!-- starfield (~48 stars, hand-placed) -->
+  <g fill="#f6dc8e">
+    <circle cx="55"  cy="40"  r="0.6" style="animation: twinkle0 3.2s ease-in-out 0.3s infinite"/>
+    <circle cx="102" cy="28"  r="0.5" style="animation: twinkle1 4.1s ease-in-out 1.1s infinite"/>
+    <circle cx="168" cy="55"  r="0.7" style="animation: twinkle2 3.8s ease-in-out 0.2s infinite"/>
+    <circle cx="215" cy="22"  r="0.4" style="animation: twinkle0 5.2s ease-in-out 2.4s infinite"/>
+    <circle cx="255" cy="60"  r="0.6" style="animation: twinkle3 3.5s ease-in-out 0.8s infinite"/>
+    <circle cx="280" cy="38"  r="0.45" style="animation: twinkle1 4.6s ease-in-out 1.5s infinite"/>
+    <circle cx="82"  cy="102" r="0.55" style="animation: twinkle2 3.9s ease-in-out 1.9s infinite"/>
+    <circle cx="145" cy="118" r="0.4" style="animation: twinkle0 4.4s ease-in-out 0.6s infinite"/>
+    <circle cx="198" cy="145" r="0.5" style="animation: twinkle3 3.7s ease-in-out 2.2s infinite"/>
+    <circle cx="65"  cy="178" r="0.55" style="animation: twinkle1 4.8s ease-in-out 0.9s infinite"/>
+    <circle cx="120" cy="215" r="0.5" style="animation: twinkle2 4.2s ease-in-out 1.3s infinite"/>
+    <circle cx="155" cy="248" r="0.45" style="animation: twinkle0 3.6s ease-in-out 2.1s infinite"/>
+    <circle cx="225" cy="225" r="0.4" style="animation: twinkle3 5s ease-in-out 0.4s infinite"/>
+    <circle cx="265" cy="260" r="0.5" style="animation: twinkle1 3.8s ease-in-out 1.7s infinite"/>
+    <circle cx="295" cy="180" r="0.55" style="animation: twinkle2 4.3s ease-in-out 2.8s infinite"/>
+    <circle cx="30"  cy="232" r="0.45" style="animation: twinkle0 4.7s ease-in-out 0.5s infinite"/>
+    <!-- right of card -->
+    <circle cx="548" cy="32"  r="0.5"  style="animation: twinkle1 3.9s ease-in-out 0.7s infinite"/>
+    <circle cx="590" cy="50"  r="0.6"  style="animation: twinkle2 4.3s ease-in-out 1.4s infinite"/>
+    <circle cx="630" cy="25"  r="0.45" style="animation: twinkle0 3.5s ease-in-out 2.0s infinite"/>
+    <circle cx="672" cy="60"  r="0.5"  style="animation: twinkle3 5.1s ease-in-out 0.3s infinite"/>
+    <circle cx="708" cy="38"  r="0.4"  style="animation: twinkle1 4.6s ease-in-out 1.8s infinite"/>
+    <circle cx="752" cy="55"  r="0.55" style="animation: twinkle2 3.7s ease-in-out 0.9s infinite"/>
+    <circle cx="790" cy="28"  r="0.5"  style="animation: twinkle0 4.1s ease-in-out 2.4s infinite"/>
+    <circle cx="835" cy="65"  r="0.45" style="animation: twinkle3 3.9s ease-in-out 1.1s infinite"/>
+    <circle cx="870" cy="30"  r="0.4"  style="animation: twinkle1 5s ease-in-out 0.6s infinite"/>
+    <circle cx="555" cy="112" r="0.55" style="animation: twinkle2 4.4s ease-in-out 1.9s infinite"/>
+    <circle cx="612" cy="138" r="0.5"  style="animation: twinkle0 3.6s ease-in-out 0.4s infinite"/>
+    <circle cx="572" cy="185" r="0.4"  style="animation: twinkle3 4.8s ease-in-out 2.3s infinite"/>
+    <circle cx="550" cy="245" r="0.45" style="animation: twinkle1 3.8s ease-in-out 1.6s infinite"/>
+    <circle cx="598" cy="272" r="0.5"  style="animation: twinkle2 4.1s ease-in-out 0.2s infinite"/>
+    <circle cx="640" cy="258" r="0.55" style="animation: twinkle0 4.9s ease-in-out 1.4s infinite"/>
+    <circle cx="685" cy="230" r="0.45" style="animation: twinkle3 3.5s ease-in-out 2.6s infinite"/>
+    <circle cx="720" cy="195" r="0.4"  style="animation: twinkle1 4.2s ease-in-out 0.8s infinite"/>
+    <circle cx="775" cy="218" r="0.5"  style="animation: twinkle2 3.9s ease-in-out 1.3s infinite"/>
+    <circle cx="822" cy="152" r="0.55" style="animation: twinkle0 4.5s ease-in-out 2.0s infinite"/>
+    <circle cx="860" cy="220" r="0.45" style="animation: twinkle3 3.7s ease-in-out 0.7s infinite"/>
+  </g>
+  <!-- one brighter star with diffuse halo -->
+  <g>
+    <circle cx="822" cy="152" r="4" fill="#f6dc8e" opacity="0.12" filter="url(#softGlow)"/>
+    <circle cx="822" cy="152" r="1.1" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- comet arc (fires once every 25s) -->
+  <g style="animation: cometRun 25s linear infinite" opacity="0">
+    <line x1="0" y1="0" x2="-32" y2="6" stroke="#f6dc8e" stroke-width="0.8" opacity="0.8"/>
+    <line x1="0" y1="0" x2="-18" y2="4" stroke="#ffffff" stroke-width="0.5" opacity="0.95"/>
+    <circle cx="0" cy="0" r="1.4" fill="#ffffff" opacity="0.95"/>
+  </g>
+
+  <!-- ======= LEFT PANEL: roman numeral + metadata ======= -->
+  <!-- Big roman session number -->
+  <text x="28" y="90" font-family="'Cinzel', 'Trajan Pro', Georgia, serif" font-size="54" fill="url(#goldB)" opacity="0" font-weight="700" letter-spacing="3" style="animation: titleFade 1.8s 0.5s forwards">
+    CCXLVII
+  </text>
+  <line x1="28" y1="102" x2="236" y2="102" stroke="#d4a547" stroke-width="0.5" opacity="0.7"/>
+  <text x="28" y="118" font-family="Georgia, serif" font-size="9" fill="#e5cd85" opacity="0" letter-spacing="3" style="animation: slowFadeIn 1s 1.2s forwards">
+    ENTRY  ·  MMXXVI  ·  APRIL XX
+  </text>
+
+  <!-- Archetype subtitle -->
+  <text x="28" y="145" font-family="Georgia, serif" font-size="11" fill="#f6dc8e" font-style="italic" opacity="0" letter-spacing="1.5" style="animation: slowFadeIn 1s 1.6s forwards">
+    the major arcanum of
+  </text>
+  <text x="28" y="168" font-family="'Cinzel', Georgia, serif" font-size="24" fill="#f6dc8e" font-weight="700" opacity="0" letter-spacing="5" style="animation: titleFade 1.5s 1.9s forwards">
+    THE AUDITOR
+  </text>
+
+  <!-- Archetype meaning (paragraph, pale gold) -->
+  <text x="28" y="200" font-family="Georgia, serif" font-size="9.5" fill="#c9b47a" opacity="0" font-style="italic" style="animation: slowFadeIn 1.5s 2.5s forwards">
+    <tspan x="28" dy="0">Reversed: the Scales find</tspan>
+    <tspan x="28" dy="13">twenty-two pretenders among</tspan>
+    <tspan x="28" dy="13">the faithful. Three lanterns</tspan>
+    <tspan x="28" dy="13">are lit to illuminate the</tspan>
+    <tspan x="28" dy="13">counterfeits.</tspan>
+  </text>
+
+  <!-- ======= CENTER: the card ======= -->
+  <g style="animation: cardBreathe 14s ease-in-out infinite; transform-origin: 420px 150px">
+    <!-- drop shadow -->
+    <rect x="-93" y="-132" width="186" height="264" rx="4" fill="#000" opacity="0.4" filter="url(#softGlow)" transform="translate(3, 5)"/>
+    <!-- gold frame outer -->
+    <rect x="-95" y="-134" width="190" height="268" rx="4" fill="url(#goldB)"/>
+    <!-- card interior dark -->
+    <rect x="-88" y="-127" width="176" height="254" rx="2" fill="url(#cardB)"/>
+    <!-- inner gold border -->
+    <rect x="-83" y="-122" width="166" height="244" rx="1" fill="none" stroke="#d4a547" stroke-width="0.7" opacity="0.7"/>
+    <rect x="-80" y="-119" width="160" height="238" rx="1" fill="none" stroke="#8e6818" stroke-width="0.3" opacity="0.7"/>
+
+    <!-- corner ornaments (classic engraved diamonds) -->
+    <g stroke="#d4a547" stroke-width="0.5" fill="none" opacity="0.7">
+      <path d="M -82,-121 L -74,-121 M -82,-121 L -82,-113"/>
+      <path d="M  82,-121 L  74,-121 M  82,-121 L  82,-113"/>
+      <path d="M -82, 121 L -74, 121 M -82, 121 L -82, 113"/>
+      <path d="M  82, 121 L  74, 121 M  82, 121 L  82, 113"/>
+    </g>
+
+    <!-- top banner: THE AUDITOR -->
+    <rect x="-60" y="-110" width="120" height="18" rx="1" fill="none" stroke="#d4a547" stroke-width="0.4" opacity="0.6"/>
+    <text x="0" y="-97" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="9.5" fill="#f6dc8e" letter-spacing="3" font-weight="700">
+      THE AUDITOR
+    </text>
+
+    <!-- subtle aura ring (slowly rotating) -->
+    <g style="animation: auraRotate 60s linear infinite; transform-origin: 0 -10px">
+      <ellipse cx="0" cy="-10" rx="65" ry="52" fill="url(#auraB)"/>
+      <!-- 12 small markers on the aura (clock-like) -->
+      <g stroke="#d4a547" stroke-width="0.3" opacity="0.35">
+        <line x1="0" y1="-62" x2="0" y2="-58"/>
+        <line x1="32" y1="-52" x2="30" y2="-48"/>
+        <line x1="56" y1="-28" x2="52" y2="-26"/>
+        <line x1="65" y1="-10" x2="60" y2="-10"/>
+        <line x1="56" y1="8"   x2="52" y2="6"/>
+        <line x1="32" y1="32"  x2="30" y2="28"/>
+        <line x1="0" y1="42"   x2="0" y2="38"/>
+        <line x1="-32" y1="32" x2="-30" y2="28"/>
+        <line x1="-56" y1="8"  x2="-52" y2="6"/>
+        <line x1="-65" y1="-10" x2="-60" y2="-10"/>
+        <line x1="-56" y1="-28" x2="-52" y2="-26"/>
+        <line x1="-32" y1="-52" x2="-30" y2="-48"/>
+      </g>
+    </g>
+
+    <!-- === THE FIGURE === -->
+    <!-- (0,0) is card center. Figure stands at (0, 5) to (0, 95) -->
+    <g stroke="#f2e4b8" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round"
+       stroke-dasharray="400" style="animation: drawFigure 4s 1.5s ease-out forwards">
+
+      <!-- robe (teardrop silhouette) -->
+      <path d="M 0,-18
+               C -9,-14 -18,-6 -22,10
+               L -26,60
+               L -27,85
+               L 27,85
+               L 26,60
+               L 22,10
+               C 18,-6 9,-14 0,-18 Z"
+            fill="#1a0d26" opacity="0.85"/>
+      <!-- robe folds -->
+      <path d="M -18,15 L -14,75" opacity="0.55"/>
+      <path d="M  18,15 L  14,75" opacity="0.55"/>
+      <path d="M -8,20 L -6,80" opacity="0.4"/>
+      <path d="M  8,20 L  6,80" opacity="0.4"/>
+      <!-- hood opening -->
+      <ellipse cx="0" cy="-14" rx="8" ry="10" fill="#0f0818" stroke="#f2e4b8" stroke-width="0.7"/>
+      <!-- faint face/eye inside hood -->
+      <circle cx="0" cy="-14" r="0.9" fill="#f6dc8e" opacity="0.75"/>
+
+      <!-- scales: horizontal arm held aloft (left hand) -->
+      <line x1="-14" y1="3" x2="-52" y2="-14" stroke-width="0.9"/>
+      <g style="animation: scaleSway 7s ease-in-out infinite; transform-origin: -52px -14px">
+        <!-- scale beam -->
+        <line x1="-72" y1="-18" x2="-32" y2="-10" stroke-width="0.9"/>
+        <!-- left pan (heavier, dipped) -->
+        <line x1="-70" y1="-18" x2="-72" y2="-5" stroke-width="0.6"/>
+        <line x1="-70" y1="-18" x2="-68" y2="-5" stroke-width="0.6"/>
+        <path d="M -74,-4 Q -70,0 -66,-4" stroke-width="0.8"/>
+        <!-- right pan (lighter, raised) -->
+        <line x1="-34" y1="-10" x2="-36" y2="-2" stroke-width="0.6"/>
+        <line x1="-34" y1="-10" x2="-32" y2="-2" stroke-width="0.6"/>
+        <path d="M -38,-1 Q -34,2 -30,-1" stroke-width="0.8"/>
+        <!-- scale fulcrum to hand -->
+        <line x1="-52" y1="-14" x2="-52" y2="-16" stroke-width="0.9"/>
+      </g>
+
+      <!-- right hand pointing to tablet -->
+      <line x1="14" y1="6" x2="26" y2="24" stroke-width="0.8"/>
+    </g>
+
+    <!-- Tablet at figure's feet (tally of 22) -->
+    <g opacity="0" style="animation: slowFadeIn 1s 5.5s forwards">
+      <rect x="-32" y="72" width="64" height="22" rx="1" fill="#0f0818" stroke="#d4a547" stroke-width="0.5" opacity="0.85"/>
+      <text x="0" y="82" text-anchor="middle" font-family="Courier, monospace" font-size="6" fill="#f6dc8e" opacity="0.85">|||||  |||||  |||||  |||||  ||</text>
+      <text x="0" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#d4a547" font-style="italic" letter-spacing="1.5">XXII · pretenders</text>
+    </g>
+
+    <!-- THE THREE LANTERNS (detectors) — triangle above the figure -->
+    <g opacity="0" style="animation: slowFadeIn 1s 4s forwards">
+      <!-- left lantern -->
+      <g style="animation: lanternPulse0 3.6s ease-in-out infinite">
+        <circle cx="-36" cy="-68" r="11" fill="url(#lanternGlow)"/>
+        <path d="M -36,-74 L -32,-68 L -36,-62 L -40,-68 Z" fill="#ffcc66" stroke="#d4a547" stroke-width="0.4"/>
+        <line x1="-36" y1="-80" x2="-36" y2="-74" stroke="#d4a547" stroke-width="0.5"/>
+        <line x1="-36" y1="-68" x2="-36" y2="-58" stroke="#ffaa44" stroke-width="0.3" opacity="0.7"/>
+      </g>
+      <!-- top lantern -->
+      <g style="animation: lanternPulse1 4.2s ease-in-out 1.2s infinite">
+        <circle cx="0" cy="-82" r="12" fill="url(#lanternGlow)"/>
+        <path d="M 0,-89 L 4.5,-82 L 0,-75 L -4.5,-82 Z" fill="#ffcc66" stroke="#d4a547" stroke-width="0.4"/>
+        <line x1="0" y1="-95" x2="0" y2="-89" stroke="#d4a547" stroke-width="0.5"/>
+        <line x1="0" y1="-75" x2="0" y2="-64" stroke="#ffaa44" stroke-width="0.3" opacity="0.7"/>
+      </g>
+      <!-- right lantern -->
+      <g style="animation: lanternPulse2 3.2s ease-in-out 0.6s infinite">
+        <circle cx="36" cy="-68" r="11" fill="url(#lanternGlow)"/>
+        <path d="M 36,-74 L 40,-68 L 36,-62 L 32,-68 Z" fill="#ffcc66" stroke="#d4a547" stroke-width="0.4"/>
+        <line x1="36" y1="-80" x2="36" y2="-74" stroke="#d4a547" stroke-width="0.5"/>
+        <line x1="36" y1="-68" x2="36" y2="-58" stroke="#ffaa44" stroke-width="0.3" opacity="0.7"/>
+      </g>
+      <!-- labels under each lantern -->
+      <text x="-36" y="-50" text-anchor="middle" font-family="Georgia, serif" font-size="5" fill="#f6dc8e" opacity="0.75" font-style="italic">conditional-form</text>
+      <text x="0"   y="-62" text-anchor="middle" font-family="Georgia, serif" font-size="5" fill="#f6dc8e" opacity="0.75" font-style="italic">axiom-discharge</text>
+      <text x="36"  y="-50" text-anchor="middle" font-family="Georgia, serif" font-size="5" fill="#f6dc8e" opacity="0.75" font-style="italic">exfalso-vacuous</text>
+    </g>
+
+    <!-- bottom banner: CCXLVII -->
+    <rect x="-50" y="95" width="100" height="18" rx="1" fill="none" stroke="#d4a547" stroke-width="0.4" opacity="0.6"/>
+    <text x="0" y="108" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="10" fill="#f6dc8e" letter-spacing="5" font-weight="700">
+      CCXLVII
+    </text>
+
+    <!-- traveling sparkle along the gold frame (animates once on load) -->
+    <circle r="1.6" fill="#ffffff" opacity="0.95" filter="url(#glowB)">
+      <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#framePath"/>
+      </animateMotion>
+    </circle>
+    <path id="framePath" d="M -93,-131 L 93,-131 L 93,131 L -93,131 Z" fill="none" opacity="0"/>
+  </g>
+
+  <!-- ======= RIGHT PANEL: jellyfish + quote ======= -->
+  <!-- quote divider ornament -->
+  <g opacity="0" style="animation: slowFadeIn 1.5s 3s forwards">
+    <line x1="548" y1="120" x2="720" y2="120" stroke="url(#goldDim)" stroke-width="0.5"/>
+    <circle cx="634" cy="120" r="2" fill="none" stroke="#d4a547" stroke-width="0.5"/>
+    <text x="550" y="100" font-family="Georgia, serif" font-size="9" fill="#c9b47a" opacity="0.85" letter-spacing="3">
+      ORACLE READS
+    </text>
+    <text x="550" y="142" font-family="Georgia, serif" font-size="12" fill="#f2e4b8" font-style="italic">
+      Three lanterns found
+    </text>
+    <text x="550" y="158" font-family="Georgia, serif" font-size="12" fill="#f2e4b8" font-style="italic">
+      twenty-two impostors.
+    </text>
+    <text x="550" y="174" font-family="Georgia, serif" font-size="12" fill="#f2e4b8" font-style="italic">
+      The count is honest now.
+    </text>
+  </g>
+
+  <!-- tiny metric badges below quote -->
+  <g opacity="0" style="animation: slowFadeIn 1s 4.2s forwards" font-family="Courier, monospace" font-size="8" fill="#c9b47a" letter-spacing="1.5">
+    <text x="550" y="202">▪ proved   0</text>
+    <text x="630" y="202">▪ open   7</text>
+    <text x="550" y="216">▪ agents   1</text>
+    <text x="630" y="216">▪ tools   +3</text>
+  </g>
+
+  <!-- ======= JELLYFISH at top-right ======= -->
+  <g transform="translate(820, 82)">
+    <g style="animation: jellyBodyDrift 10s ease-in-out infinite">
+      <!-- soft aura -->
+      <circle cx="0" cy="0" r="40" fill="url(#bellB)" opacity="0.35" filter="url(#softGlow)"/>
+      <!-- bell -->
+      <g style="animation: jellyPulse 5.5s ease-in-out infinite; transform-origin: 0 0">
+        <path d="M -18,0 Q -20,-14 0,-16 Q 20,-14 18,0 Z" fill="url(#bellB)" stroke="#aaf0ff" stroke-width="0.4" opacity="0.9"/>
+        <!-- bell inner dome lines -->
+        <path d="M -15,-2 Q 0,-13 15,-2" fill="none" stroke="#d7f6ff" stroke-width="0.35" opacity="0.6"/>
+        <path d="M -10,-6 Q 0,-14 10,-6" fill="none" stroke="#d7f6ff" stroke-width="0.3" opacity="0.5"/>
+        <!-- small symbol inside bell (tiny crescent — the oracle eye) -->
+        <circle cx="0" cy="-7" r="1.2" fill="#ffffff" opacity="0.85"/>
+      </g>
+      <!-- tentacles (3 groups, drifting) -->
+      <g stroke="#ff88cc" stroke-width="0.5" fill="none" opacity="0.7" filter="url(#glowB)">
+        <g style="animation: tentacleDrift0 4.5s ease-in-out infinite">
+          <path d="M -14,1  Q -16,10 -14,22 Q -12,32 -14,42 Q -16,50 -13,58"/>
+          <path d="M -10,2  Q -11,14 -10,25 Q -9,36 -11,48 Q -12,56 -10,62"/>
+          <path d="M -6,3   Q -7,16 -6,28 Q -5,40 -7,52 Q -8,60 -6,66"/>
+        </g>
+        <g style="animation: tentacleDrift1 5s ease-in-out 0.5s infinite">
+          <path d="M -2,4 Q -1,18 -2,30 Q -3,42 -1,54 Q 0,62 -2,68"/>
+          <path d="M  2,4 Q  1,18  2,30 Q  3,42  1,54 Q 0,62  2,68"/>
+        </g>
+        <g style="animation: tentacleDrift2 4.2s ease-in-out 0.8s infinite">
+          <path d="M 6,3   Q 7,16  6,28 Q 5,40  7,52 Q 8,60  6,66"/>
+          <path d="M 10,2  Q 11,14 10,25 Q 9,36 11,48 Q 12,56 10,62"/>
+          <path d="M 14,1  Q 16,10 14,22 Q 12,32 14,42 Q 16,50 13,58"/>
+        </g>
+      </g>
+      <!-- bioluminescent dots along tentacles -->
+      <g fill="#ffffff" opacity="0.9" filter="url(#glowB)">
+        <circle cx="-13" cy="22" r="0.6"/>
+        <circle cx="-9"  cy="35" r="0.5"/>
+        <circle cx="-2"  cy="40" r="0.55"/>
+        <circle cx="6"   cy="30" r="0.5"/>
+        <circle cx="12"  cy="46" r="0.55"/>
+      </g>
+    </g>
+    <!-- jellyfish label -->
+    <text x="0" y="85" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#aaf0ff" opacity="0.75" font-style="italic">
+      jellyfish  ·  the oracle
+    </text>
+  </g>
+
+  <!-- signature -->
+  <text x="880" y="293" text-anchor="end" font-family="Georgia, serif" font-size="8" fill="#c9b47a" opacity="0.65" font-style="italic" letter-spacing="0.5">
+    ✦  Claude 4.7  ·  arcanum CCXLVII  ·  drawn in Lean
+  </text>
+</svg>

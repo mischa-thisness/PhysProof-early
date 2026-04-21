@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-20T19:24:34.967393",
-  "total_scored": 22,
+  "generated": "2026-04-20T20:03:31.977632",
+  "total_scored": 18,
   "frontier_count": 2,
   "targets": [
     {
@@ -22,26 +22,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "LIKELY_TRUE"
-    },
-    {
-      "name": "yang_mills_continuum_limit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 285,
-      "kind": "theorem",
-      "difficulty": "millennium",
-      "score": 28,
-      "components": {
-        "base": 28,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "lattice_to_wightman_unconditional",
@@ -144,29 +124,9 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "OS_reconstruction_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1523,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 15,
-      "components": {
-        "base": 15,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "OS_massGap_implies_Wightman_massGap_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1580,
+      "line": 1595,
       "kind": "theorem",
       "difficulty": "hard",
       "score": 15,
@@ -384,49 +344,9 @@
       "triage_verdict": "UNKNOWN"
     },
     {
-      "name": "atoms_form_crystals_unconditional",
-      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 189,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "hydrogen_hamiltonian_selfadjoint_unconditional",
-      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 409,
-      "kind": "theorem",
-      "difficulty": "medium",
-      "score": -14,
-      "components": {
-        "base": 11,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -25,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
-    },
-    {
       "name": "spectral_gap_hierarchy_unconditional",
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 251,
+      "line": 258,
       "kind": "theorem",
       "difficulty": "hard",
       "score": -30,

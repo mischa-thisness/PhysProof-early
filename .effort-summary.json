@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-21T01:24:35Z",
+  "generated_at": "2026-04-21T02:03:32Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 22,
-    "red": 22,
+    "total_open": 18,
+    "red": 18,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 20,
+    "zero_attempts": 16,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -35,66 +35,11 @@
     {
       "name": "theorem OS_massGap_implies_Wightman_massGap_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1580,
+      "line": 1595,
       "status": "open",
       "difficulty": "hard",
       "tags": [
         "capstone",
-        "honest-unconditional"
-      ],
-      "verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem OS_reconstruction_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1523,
-      "status": "open",
-      "difficulty": "hard",
-      "tags": [
-        "capstone",
-        "honest-unconditional"
-      ],
-      "verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem atoms_form_crystals_unconditional",
-      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 189,
-      "status": "open",
-      "difficulty": "hard",
-      "tags": [
         "honest-unconditional"
       ],
       "verdict": "RED",
@@ -179,33 +124,6 @@
       "difficulty": "hard",
       "tags": [
         "capstone",
-        "honest-unconditional"
-      ],
-      "verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem hydrogen_hamiltonian_selfadjoint_unconditional",
-      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 409,
-      "status": "open",
-      "difficulty": "medium",
-      "tags": [
         "honest-unconditional"
       ],
       "verdict": "RED",
@@ -341,7 +259,7 @@
     {
       "name": "theorem spectral_gap_hierarchy_unconditional",
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 251,
+      "line": 258,
       "status": "open",
       "difficulty": "hard",
       "tags": [
@@ -510,35 +428,6 @@
       "status": "open",
       "difficulty": "hard",
       "tags": [
-        "capstone",
-        "honest-unconditional"
-      ],
-      "verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem yang_mills_continuum_limit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 285,
-      "status": "open",
-      "difficulty": "millennium",
-      "tags": [
-        "millennium-prize",
         "capstone",
         "honest-unconditional"
       ],

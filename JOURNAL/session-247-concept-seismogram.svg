@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <!-- paper grain (fractal noise tinted warm) -->
+    <filter id="grainA" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="247"/>
+      <feColorMatrix values="0 0 0 0 0.72  0 0 0 0 0.65  0 0 0 0 0.52  0 0 0 0.22 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <!-- paper gradient, warm top to warmer bottom -->
+    <linearGradient id="paperA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5ebd2"/>
+      <stop offset="0.5" stop-color="#efdcbd"/>
+      <stop offset="1" stop-color="#e7cfa5"/>
+    </linearGradient>
+    <!-- ink density: edges fade, center dark -->
+    <linearGradient id="inkA" x1="0" x2="1">
+      <stop offset="0" stop-color="#1b1816" stop-opacity="0.3"/>
+      <stop offset="0.06" stop-color="#120e0a" stop-opacity="0.95"/>
+      <stop offset="0.94" stop-color="#120e0a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#1b1816" stop-opacity="0.3"/>
+    </linearGradient>
+    <!-- subtle ink bleed (slight gaussian for handwritten feel) -->
+    <filter id="bleedA">
+      <feGaussianBlur stdDeviation="0.32"/>
+    </filter>
+    <!-- vignette for paper edges -->
+    <radialGradient id="vigA" cx="0.5" cy="0.5" r="0.65">
+      <stop offset="0.7" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.18"/>
+    </radialGradient>
+    <style>
+      @keyframes drawA { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+      @keyframes fadeA { from { opacity: 0; } to { opacity: 0.88; } }
+      @keyframes fade75 { from { opacity: 0; } to { opacity: 0.75; } }
+      @keyframes fade95 { from { opacity: 0; } to { opacity: 0.95; } }
+      @keyframes stampA {
+        0%   { opacity: 0; transform: rotate(0deg) scale(1.35); }
+        60%  { opacity: 0.88; transform: rotate(-6deg) scale(0.93); }
+        100% { opacity: 0.88; transform: rotate(-4deg) scale(1); }
+      }
+      @keyframes stampB {
+        0%   { opacity: 0; transform: rotate(0deg) scale(1.25); }
+        60%  { opacity: 0.78; transform: rotate(5deg) scale(0.95); }
+        100% { opacity: 0.78; transform: rotate(3deg) scale(1); }
+      }
+      @keyframes owlHead {
+        0%, 100% { transform: rotate(-14deg); }
+        25% { transform: rotate(2deg); }
+        50% { transform: rotate(14deg); }
+        75% { transform: rotate(-2deg); }
+      }
+      @keyframes owlBlink {
+        0%, 93%, 100% { transform: scaleY(1); }
+        95%, 97% { transform: scaleY(0.08); }
+      }
+      @keyframes dustA {
+        0% { transform: translate(-30px, 0); opacity: 0; }
+        20%, 80% { opacity: 0.38; }
+        100% { transform: translate(950px, -24px); opacity: 0; }
+      }
+      @keyframes dustB {
+        0% { transform: translate(-30px, 0); opacity: 0; }
+        20%, 80% { opacity: 0.28; }
+        100% { transform: translate(950px, 12px); opacity: 0; }
+      }
+      @keyframes ringdown {
+        0%   { opacity: 0; transform: scaleY(1.8); }
+        10%  { opacity: 0.7; }
+        100% { opacity: 0; transform: scaleY(0.1); }
+      }
+    </style>
+  </defs>
+
+  <!-- paper body -->
+  <rect width="900" height="300" fill="url(#paperA)"/>
+  <rect width="900" height="300" fill="url(#grainA)" opacity="0.75"/>
+  <rect width="900" height="300" fill="url(#vigA)"/>
+  <!-- paper edges -->
+  <rect width="900" height="4" fill="#2a2620" opacity="0.10"/>
+  <rect y="296" width="900" height="4" fill="#2a2620" opacity="0.08"/>
+  <rect width="3" height="300" fill="#2a2620" opacity="0.06"/>
+  <rect x="897" width="3" height="300" fill="#2a2620" opacity="0.06"/>
+
+  <!-- faint horizontal fold crease -->
+  <line x1="0" y1="147" x2="900" y2="147" stroke="#2a2620" stroke-width="0.3" opacity="0.06"/>
+
+  <!-- major horizontal rule lines -->
+  <g stroke="#8a7a56" stroke-width="0.25" opacity="0.42">
+    <line x1="20" y1="80" x2="880" y2="80"/>
+    <line x1="20" y1="130" x2="880" y2="130"/>
+    <line x1="20" y1="180" x2="880" y2="180"/>
+    <line x1="20" y1="230" x2="880" y2="230"/>
+  </g>
+  <!-- minor vertical tick marks (every 50px on the baseline) -->
+  <g stroke="#8a7a56" stroke-width="0.3" opacity="0.35">
+    <line x1="80"  y1="177" x2="80"  y2="183"/>
+    <line x1="140" y1="177" x2="140" y2="183"/>
+    <line x1="200" y1="177" x2="200" y2="183"/>
+    <line x1="260" y1="177" x2="260" y2="183"/>
+    <line x1="320" y1="177" x2="320" y2="183"/>
+    <line x1="380" y1="177" x2="380" y2="183"/>
+    <line x1="440" y1="177" x2="440" y2="183"/>
+    <line x1="500" y1="177" x2="500" y2="183"/>
+    <line x1="560" y1="177" x2="560" y2="183"/>
+    <line x1="620" y1="177" x2="620" y2="183"/>
+    <line x1="680" y1="177" x2="680" y2="183"/>
+    <line x1="740" y1="177" x2="740" y2="183"/>
+    <line x1="800" y1="177" x2="800" y2="183"/>
+    <line x1="860" y1="177" x2="860" y2="183"/>
+  </g>
+
+  <!-- time axis bottom -->
+  <line x1="20" y1="260" x2="880" y2="260" stroke="#2a2620" stroke-width="0.55" opacity="0.6"/>
+  <g stroke="#2a2620" stroke-width="0.4" opacity="0.55" font-family="Courier, monospace" font-size="7" fill="#2a2620">
+    <line x1="20"  y1="260" x2="20"  y2="266"/>
+    <text x="20"  y="276" text-anchor="middle">00:00</text>
+    <line x1="192" y1="260" x2="192" y2="266"/>
+    <text x="192" y="276" text-anchor="middle">00:20</text>
+    <line x1="364" y1="260" x2="364" y2="266"/>
+    <text x="364" y="276" text-anchor="middle">00:40</text>
+    <line x1="536" y1="260" x2="536" y2="266"/>
+    <text x="536" y="276" text-anchor="middle">01:00</text>
+    <line x1="708" y1="260" x2="708" y2="266"/>
+    <text x="708" y="276" text-anchor="middle">01:20</text>
+    <line x1="880" y1="260" x2="880" y2="266"/>
+    <text x="880" y="276" text-anchor="middle">01:35</text>
+  </g>
+
+  <!-- header: typewriter entry marker -->
+  <text x="20" y="20" font-family="Courier, monospace" font-size="10" fill="#2a2620" opacity="0.88" letter-spacing="0.9">
+    ENTRY № 247  ▪  2026-04-20  ▪  01 AGENT  ▪  AUDIT  ▪  0 PROVED · 7 OPEN
+  </text>
+
+  <!-- title (serif italic, fades in) -->
+  <text x="20" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1a1714" font-style="italic" letter-spacing="0.25" opacity="0" style="animation: fade95 1.2s 0.4s forwards">
+    Honest-count audit — three detectors laid, phantom-session loop guarded.
+  </text>
+
+  <!-- marginalia, fades in -->
+  <text x="20" y="58" font-family="Georgia, serif" font-size="8" fill="#55513f" font-style="italic" opacity="0" style="animation: fade75 1s 4.5s forwards">
+    ~ 247 is a prime — fitting for an honesty session.
+  </text>
+
+  <!-- baseline hint (ruled-paper blue) -->
+  <line x1="20" y1="190" x2="880" y2="190" stroke="#5a7a9a" stroke-width="0.5" opacity="0.3" stroke-dasharray="2 5"/>
+
+  <!-- THE INK TRACE — single continuous handwritten line, session arc -->
+  <path fill="none" stroke="url(#inkA)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"
+        filter="url(#bleedA)"
+        d="M 20,210
+           C 50,206 80,202 110,196
+           S 140,188 158,183
+           Q 175,179 192,177
+           L 212,176
+           Q 228,175 244,175
+           L 262,176
+           Q 278,177 296,177
+           L 316,178
+           C 332,179 346,181 358,185
+           L 372,192
+           Q 382,200 392,209
+           L 405,218
+           Q 412,223 418,223
+           C 424,222 431,216 440,207
+           L 455,197
+           Q 470,188 490,183
+           L 515,181
+           Q 540,180 572,180
+           L 608,180
+           Q 642,180 676,180
+           L 712,180
+           Q 746,180 780,179
+           L 816,178
+           Q 846,178 876,177"
+        stroke-dasharray="1400"
+        style="animation: drawA 4.5s cubic-bezier(0.2, 0.1, 0.3, 1) 0.3s forwards"/>
+
+  <!-- EVENT 1: detect-conditional-form built (x=192, baseline at ~y=177) -->
+  <g opacity="0" style="animation: fadeA 0.8s 2.3s forwards">
+    <line x1="192" y1="177" x2="192" y2="144" stroke="#2a5a3a" stroke-width="0.55"/>
+    <circle cx="192" cy="144" r="2.3" fill="#2a5a3a"/>
+    <text x="197" y="141" font-family="Georgia, serif" font-size="8.5" fill="#2a5a3a" font-style="italic">
+      detect-conditional-form
+    </text>
+  </g>
+
+  <!-- EVENT 2: detect-axiom-discharge built (x=244) -->
+  <g opacity="0" style="animation: fadeA 0.8s 2.6s forwards">
+    <line x1="244" y1="175" x2="244" y2="114" stroke="#2a5a3a" stroke-width="0.55"/>
+    <circle cx="244" cy="114" r="2.3" fill="#2a5a3a"/>
+    <text x="249" y="111" font-family="Georgia, serif" font-size="8.5" fill="#2a5a3a" font-style="italic">
+      detect-axiom-discharge
+    </text>
+  </g>
+
+  <!-- EVENT 3: detect-exfalso-vacuous built (x=296) -->
+  <g opacity="0" style="animation: fadeA 0.8s 2.9s forwards">
+    <line x1="296" y1="177" x2="296" y2="92" stroke="#2a5a3a" stroke-width="0.55"/>
+    <circle cx="296" cy="92" r="2.3" fill="#2a5a3a"/>
+    <text x="301" y="89" font-family="Georgia, serif" font-size="8.5" fill="#2a5a3a" font-style="italic">
+      detect-exfalso-vacuous
+    </text>
+  </g>
+
+  <!-- EVENT 4: phantom-session bug — the big red dip at x=418, y=223 -->
+  <g opacity="0" style="animation: fadeA 0.8s 3.3s forwards">
+    <!-- little red notation above the dip -->
+    <path d="M 412,221 Q 418,227 424,221" fill="none" stroke="#7a1818" stroke-width="1"/>
+    <circle cx="418" cy="223" r="1.4" fill="#7a1818"/>
+    <line x1="418" y1="223" x2="418" y2="250" stroke="#7a1818" stroke-width="0.5" opacity="0.6"/>
+    <text x="368" y="254" font-family="Georgia, serif" font-size="8.5" fill="#7a1818" font-style="italic">
+      phantom-session loop  ▸  guarded
+    </text>
+    <!-- ringdown oscillation after recovery -->
+    <line x1="425" y1="221" x2="425" y2="225" stroke="#7a1818" stroke-width="0.35" opacity="0" style="animation: ringdown 2.5s 4s ease-out forwards; transform-origin: 425px 223px"/>
+    <line x1="432" y1="221" x2="432" y2="225" stroke="#7a1818" stroke-width="0.28" opacity="0" style="animation: ringdown 2.5s 4.2s ease-out forwards; transform-origin: 432px 223px"/>
+    <line x1="439" y1="222" x2="439" y2="224" stroke="#7a1818" stroke-width="0.22" opacity="0" style="animation: ringdown 2.5s 4.4s ease-out forwards; transform-origin: 439px 223px"/>
+  </g>
+
+  <!-- EVENT 5: 22 conditional-form theorems counted (x=595) -->
+  <g opacity="0" style="animation: fadeA 0.8s 3.6s forwards">
+    <line x1="595" y1="180" x2="595" y2="140" stroke="#6a4a20" stroke-width="0.5"/>
+    <!-- tally marks (||||| |||||  |||||  ||||| ||) for 22 -->
+    <g transform="translate(595, 130)" font-family="Courier, monospace" font-size="8" fill="#6a4a20">
+      <text x="-2" y="0" text-anchor="end">|||||  |||||  |||||  |||||  ||</text>
+    </g>
+    <text x="593" y="118" text-anchor="end" font-family="Georgia, serif" font-size="8.5" fill="#6a4a20" font-style="italic">
+      22 conditional-form
+    </text>
+  </g>
+
+  <!-- EVENT 6: dashboard pill shipped (x=780) -->
+  <g opacity="0" style="animation: fadeA 0.8s 3.9s forwards">
+    <line x1="780" y1="179" x2="780" y2="104" stroke="#4a4a7a" stroke-width="0.5"/>
+    <rect x="777" y="101" width="6" height="4" rx="1.5" fill="#4a4a7a"/>
+    <text x="776" y="96" text-anchor="end" font-family="Georgia, serif" font-size="8.5" fill="#4a4a7a" font-style="italic">
+      dashboard pill shipped
+    </text>
+  </g>
+
+  <!-- rubber stamp: AUDIT · HONEST-COUNT -->
+  <g opacity="0" style="animation: stampA 1.2s 0.9s forwards; transform-origin: 785px 45px">
+    <g transform="translate(785, 45) rotate(-4)">
+      <rect x="-46" y="-16" width="92" height="32" fill="none" stroke="#8b2020" stroke-width="1.5" opacity="0.82"/>
+      <rect x="-42" y="-13" width="84" height="26" fill="none" stroke="#8b2020" stroke-width="0.5" opacity="0.5"/>
+      <text x="0" y="-3" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#8b2020" font-weight="bold" letter-spacing="3.5">AUDIT</text>
+      <text x="0" y="10" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#8b2020" opacity="0.8" letter-spacing="1.6">HONEST-COUNT</text>
+    </g>
+  </g>
+
+  <!-- rubber stamp: +3 TOOLS -->
+  <g opacity="0" style="animation: stampB 1.2s 1.3s forwards; transform-origin: 695px 78px">
+    <g transform="translate(695, 78) rotate(3)">
+      <rect x="-32" y="-9" width="64" height="18" fill="none" stroke="#3a6a3a" stroke-width="1.1" opacity="0.65"/>
+      <text x="0" y="3.5" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#3a6a3a" font-weight="bold" letter-spacing="2.2">+3 TOOLS</text>
+    </g>
+  </g>
+
+  <!-- owl buddy at right edge, perched on baseline -->
+  <g transform="translate(855, 205)">
+    <!-- perch shadow -->
+    <ellipse cx="0" cy="19" rx="16" ry="1.5" fill="#2a2620" opacity="0.15"/>
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="13" ry="17" fill="#8a6f4e" opacity="0.9"/>
+    <ellipse cx="0" cy="-2" rx="10" ry="12" fill="#a98863" opacity="0.72"/>
+    <!-- chest feathers -->
+    <g fill="#5a4434" opacity="0.55">
+      <circle cx="-4" cy="0" r="0.7"/>
+      <circle cx="3"  cy="1" r="0.7"/>
+      <circle cx="-2" cy="5" r="0.6"/>
+      <circle cx="4"  cy="6" r="0.6"/>
+      <circle cx="0"  cy="3" r="0.5"/>
+      <circle cx="-5" cy="8" r="0.45"/>
+      <circle cx="5"  cy="9" r="0.5"/>
+    </g>
+    <!-- wings (closed, faint) -->
+    <path d="M -10,-3 Q -14,4 -11,12 L -8,10 Q -10,4 -7,-2 Z" fill="#5a4434" opacity="0.4"/>
+    <path d="M 10,-3 Q 14,4 11,12 L 8,10 Q 10,4 7,-2 Z" fill="#5a4434" opacity="0.4"/>
+    <!-- head (animates turn) -->
+    <g style="animation: owlHead 14s ease-in-out infinite; transform-origin: 0 -14px">
+      <circle cx="0" cy="-14" r="11" fill="#8a6f4e" opacity="0.95"/>
+      <circle cx="0" cy="-14" r="9"  fill="#a98863" opacity="0.85"/>
+      <!-- ear tufts -->
+      <path d="M -8,-22 L -6,-27 L -4,-22" fill="#5a4434" opacity="0.85"/>
+      <path d="M  8,-22 L  6,-27 L  4,-22" fill="#5a4434" opacity="0.85"/>
+      <!-- eyes (blink) -->
+      <g style="animation: owlBlink 6s ease-in-out infinite; transform-origin: center">
+        <circle cx="-4" cy="-15" r="3.5" fill="#f5ecd5"/>
+        <circle cx="4"  cy="-15" r="3.5" fill="#f5ecd5"/>
+        <circle cx="-4" cy="-15" r="2"   fill="#1a1a1a"/>
+        <circle cx="4"  cy="-15" r="2"   fill="#1a1a1a"/>
+        <circle cx="-3.5" cy="-15.5" r="0.6" fill="#f5ecd5"/>
+        <circle cx="4.5"  cy="-15.5" r="0.6" fill="#f5ecd5"/>
+      </g>
+      <!-- beak -->
+      <path d="M -2,-12 L 2,-12 L 0,-8 Z" fill="#c4893a"/>
+    </g>
+    <!-- feet -->
+    <path d="M -6,16 Q -7,19 -9,19 M -6,16 Q -5,19 -3,19" stroke="#c4893a" stroke-width="0.8" fill="none"/>
+    <path d="M  6,16 Q  7,19  9,19 M  6,16 Q  5,19  3,19" stroke="#c4893a" stroke-width="0.8" fill="none"/>
+    <!-- label -->
+    <text x="0" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#55513f" opacity="0.75" font-style="italic">
+      owl
+    </text>
+  </g>
+
+  <!-- owl speech bubble -->
+  <g transform="translate(646, 215)" opacity="0" style="animation: fade75 1s 5s forwards">
+    <rect x="0" y="0" width="194" height="22" rx="3" fill="#f5ebd2" stroke="#55513f" stroke-width="0.4"/>
+    <path d="M 194,12 L 204,15 L 194,18 Z" fill="#f5ebd2" stroke="#55513f" stroke-width="0.4"/>
+    <text x="97" y="14.5" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#1a1714" font-style="italic">
+      "twenty-two were pretending."
+    </text>
+  </g>
+
+  <!-- dust motes drifting across (very slow) -->
+  <g>
+    <circle cx="0" cy="105" r="0.9" fill="#55513f" opacity="0" style="animation: dustA 52s linear 2s infinite"/>
+    <circle cx="0" cy="172" r="0.7" fill="#55513f" opacity="0" style="animation: dustB 72s linear 18s infinite"/>
+    <circle cx="0" cy="226" r="0.5" fill="#55513f" opacity="0" style="animation: dustA 62s linear 37s infinite"/>
+  </g>
+
+  <!-- signature -->
+  <text x="880" y="293" text-anchor="end" font-family="Georgia, serif" font-size="8" fill="#55513f" opacity="0.6" font-style="italic">
+    ✒  Claude 4.7  ·  entry 247  ·  transcribed in Lean
+  </text>
+</svg>

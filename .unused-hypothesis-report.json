@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T01:24:36.512352+00:00",
+  "generated": "2026-04-21T02:03:33.550453+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -249,16 +249,6 @@
       ],
       "total_hypotheses": 2,
       "proof_preview": "by   unfold correlationBound   apply mul_le_mul_of_nonneg_left _ img.prefactor_nn   apply Real.exp_le_exp_of_le   nlinarith [img.gap_pos]"
-    },
-    {
-      "name": "OS_reconstruction_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1523,
-      "unused": [
-        "os"
-      ],
-      "total_hypotheses": 1,
-      "proof_preview": "by   sorry"
     },
     {
       "name": "asymptotic_freedom_SUN",
@@ -763,7 +753,7 @@
     {
       "name": "timeTranslateTestFn_preserves_positiveTime",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 533,
+      "line": 534,
       "unused": [
         "h\u03c4"
       ],
@@ -792,7 +782,7 @@
     }
   ],
   "stats": {
-    "total_findings": 76,
+    "total_findings": 75,
     "findings_with_3plus": 7
   }
 }

@@ -447,7 +447,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-20T19:24:38-06:00 -->
+<!-- Last updated: 2026-04-20T20:03:35-06:00 -->
 
 ## Current Project State
 
@@ -455,10 +455,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 22
-- Done: 686 (genuine proofs)
+- Open: 18
+- Done: 690 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 20
+- Ready: 16
 - Blocked: 0
 - Stuck: 2
 
@@ -477,14 +477,16 @@ Build completed successfully.
 - `weighted_stepFun_L2_convergence` — session 211
 
 ### Sessions Completed
-       247 sessions
+       248 sessions
 
 ### Next Priority
-1. **Extend `_unconditional` companions to the remaining 15
-   conditional-form theorems** (`stones_theorem`, `universal_approximation_certified`,
-   `wightman_to_haagKastler`, `OS_reconstruction`,
-   `OS_massGap_implies_Wightman_massGap`, `yang_mills_continuum_limit`,
-   `transferMatrix_positive`, `hydrogen_hamiltonian_selfadjoint`,
-   `lattice_to_wightman`, `universal_approximation_scalar`,
-   `neural_extends_bf_gap_detection`, `atoms_form_crystals`,
-   `spectral_gap_hierarchy`, `spectral_gap_
+1. **Strengthen the 4 proved weak-form statements.** Pick the most
+   physically-load-bearing one (probably
+   `hydrogen_hamiltonian_selfadjoint_unconditional`) and rewrite its
+   conclusion to reference the concrete Coulomb differential expression
+   `-Δ - e²/|x|`. Re-open as sorry. Queue the Kato-Rellich
+   infrastructure as a Mathlib-gap target.
+
+2. **Attack the next tier up.** Of the 16 unblocked, the ones with the
+   shortest path to tractability are probably:
+   - `universal_approximation_

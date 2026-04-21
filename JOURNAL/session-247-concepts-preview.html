@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Session 247 — SVG redesign concepts</title>
+<style>
+  :root {
+    --bg: #06080f;
+    --bg2: #0a0e18;
+    --panel: #0e1220;
+    --edge: #1e2438;
+    --text: #d7e3f2;
+    --dim:  #7a88a0;
+    --accent: #71e1f7;
+    --warm: #e5c078;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    color: var(--text);
+    padding: 28px 32px 48px;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .sub {
+    font-size: 13px;
+    color: var(--dim);
+    margin: 0 0 28px;
+    line-height: 1.55;
+    max-width: 820px;
+  }
+  .concept {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  }
+  .concept-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .tag {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1.6px;
+    padding: 2px 8px;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+  }
+  .concept h2 {
+    font-size: 17px;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .concept .buddy {
+    font-size: 12px;
+    color: var(--warm);
+    font-style: italic;
+  }
+  .concept .desc {
+    font-size: 12.5px;
+    color: var(--dim);
+    margin: 6px 0 14px;
+    line-height: 1.6;
+    max-width: 820px;
+  }
+  .frame {
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--edge);
+  }
+  .frame svg { display: block; width: 100%; height: auto; }
+  .meta {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 11px;
+    color: var(--dim);
+    margin-top: 10px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .meta b { color: var(--text); font-weight: 500; }
+  .foot {
+    text-align: center;
+    font-size: 11px;
+    color: var(--dim);
+    margin-top: 28px;
+    font-style: italic;
+  }
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  @media (min-width: 1600px) {
+    .compare { grid-template-columns: 1fr 1fr; gap: 18px; }
+  }
+</style>
+</head>
+<body>
+  <h1>Session 247 · SVG redesign — three concepts</h1>
+  <p class="sub">
+    Hand-composed. Each is the full session header SVG (900 × 300, landscape)
+    that would appear at the top of the journal entry on the dashboard.
+    Every animation is subtle &amp; algorithmic — refresh the page to
+    re-trigger the one-shot draw-ins (ink trace, figure linework, stamps).
+  </p>
+
+  <div class="concept">
+    <div class="concept-head">
+      <span class="tag">CONCEPT&nbsp;A</span>
+      <h2>Seismogram Tape</h2>
+      <span class="buddy">· owl buddy</span>
+    </div>
+    <p class="desc">
+      Aged instrument-paper. A single continuous ink trace draws itself across
+      the canvas — the session as one uninterrupted signal. Tool-build events
+      rise as pivots; the phantom-session bug reads as a sharp red dip with
+      decaying ringdown; dashboard ship registers as a small square marker.
+      Rubber stamps hit the page from above. An owl watches from the right edge,
+      turning its head and blinking. Tally marks count the 22 impostors.
+    </p>
+    <div class="frame">
+      <object data="session-247-concept-seismogram.svg" type="image/svg+xml" aria-label="seismogram"></object>
+    </div>
+    <div class="meta">
+      <span><b>Palette</b>&nbsp;&nbsp;aged ivory · india ink · muted sepia</span>
+      <span><b>Primary animations</b>&nbsp;&nbsp;ink-draw, stamp impact, dust drift, owl head-turn</span>
+      <span><b>Mood</b>&nbsp;&nbsp;lab notebook · forensic · honest</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head">
+      <span class="tag">CONCEPT&nbsp;B</span>
+      <h2>Tarot Archetype — <span style="color:var(--warm)">THE AUDITOR</span></h2>
+      <span class="buddy">· jellyfish oracle</span>
+    </div>
+    <p class="desc">
+      Each session becomes a major arcanum. A gold-framed portrait card floats
+      in the center of a starfield; a hooded figure holds scales; three
+      lanterns (the three new detectors) hover above; a tablet at the figure's
+      feet records the 22 pretenders in Roman tally. A sparkle traces the
+      frame's perimeter once per 9s. A jellyfish drifts in the upper-right
+      delivering the oracle's reading. Stars twinkle at unique frequencies.
+      A comet crosses the sky every 25s.
+    </p>
+    <div class="frame">
+      <object data="session-247-concept-tarot.svg" type="image/svg+xml" aria-label="tarot"></object>
+    </div>
+    <div class="meta">
+      <span><b>Palette</b>&nbsp;&nbsp;midnight indigo · burnished gold · plum · bioluminescent cyan</span>
+      <span><b>Primary animations</b>&nbsp;&nbsp;card breathe, scale sway, lantern pulse, aura rotation, jellyfish drift, star twinkle</span>
+      <span><b>Mood</b>&nbsp;&nbsp;mythic · symbolic · dignified</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-head">
+      <span class="tag">CONCEPT&nbsp;C</span>
+      <h2>Zen Garden</h2>
+      <span class="buddy">· tardigrade gardener</span>
+    </div>
+    <p class="desc">
+      Top-down view of a raked sand garden — a kare-sansui strip. Three major
+      stones (foundation · open · milestones) anchor the composition with
+      concentric ripple arcs. Three new pebbles mark the new detectors. A
+      smoothed-over patch records where the phantom-session loop bug was
+      guarded — old diagonal raking visible as ghost under the fresh parallel
+      lines. A tardigrade walks left→right across 80 seconds dragging a tiny
+      rake; its trail of freshly-raked lines draws itself in behind. A haiku
+      hides at the bottom edge.
+    </p>
+    <div class="frame">
+      <object data="session-247-concept-garden.svg" type="image/svg+xml" aria-label="garden"></object>
+    </div>
+    <div class="meta">
+      <span><b>Palette</b>&nbsp;&nbsp;warm sand · mossy stone · vermilion accent · bamboo shadow</span>
+      <span><b>Primary animations</b>&nbsp;&nbsp;tardigrade walk, rake-trail draw, leg gait, leaf drift, pebble glow, sand turbulence</span>
+      <span><b>Mood</b>&nbsp;&nbsp;meditative · patient · zen</span>
+    </div>
+  </div>
+
+  <p class="foot">
+    Pick one (A, B, or C) — or tell me to mix or restart. Once chosen, I'll
+    replace <code>session-247.svg</code> with the winner and rewrite
+    <code>scripts/generate-session-svg.py</code> so every future session is
+    generated in that aesthetic.
+  </p>
+</body>
+</html>

@@ -326,5 +326,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry spectral_gap_hierarchy
 assert_no_sorry atoms_form_crystals
+assert_no_sorry atoms_form_crystals_unconditional
 end PhysProof
 -- ============================================================

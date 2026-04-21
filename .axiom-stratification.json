@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T01:24:35.138648+00:00",
+  "generated": "2026-04-21T02:03:32.160302+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -888,8 +888,8 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "[open sorry in continuum]",
         "WickTwoPointCompatible.placeholder",
+        "[open sorry in os_recon]",
         "adjointFieldMap_exists_axiom",
         "OSHamiltonian_axiom",
         "GaussianCharFunctionHolds.placeholder"
@@ -908,7 +908,7 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "[open sorry in continuum]",
+        "[open sorry in os_recon]",
         "OSHamiltonian_axiom",
         "adjointFieldMap_exists_axiom",
         "GaussianCharFunctionHolds.placeholder"
@@ -934,8 +934,8 @@
         "pathVelocity_const_coords",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
-        "[open sorry in continuum]",
         "LieAlgValued2FormIsSmooth.placeholder",
+        "[open sorry in fock]",
         "GaussianCharFunctionHolds.placeholder",
         "hermiteFunction_integral_g'_lower_bound_axiom",
         "adjointFieldMap_exists_axiom",
@@ -1062,7 +1062,7 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "[open sorry in continuum]",
+        "[open sorry in os_recon]",
         "OSHamiltonian_axiom",
         "adjointFieldMap_exists_axiom",
         "GaussianCharFunctionHolds.placeholder"
@@ -1298,7 +1298,7 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "[open sorry in schrodinger]"
+        "[open sorry in stones_thm]"
       ]
     },
     {
@@ -1341,7 +1341,7 @@
         "WdwVsStoneHolds.placeholder",
         "PageWoottersMechanismHolds.placeholder",
         "HartleHawkingNoBoundaryHolds.placeholder",
-        "[open sorry in schrodinger]"
+        "[open sorry in stones_thm]"
       ]
     },
     {

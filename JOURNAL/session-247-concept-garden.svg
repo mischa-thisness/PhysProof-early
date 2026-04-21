@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="sandGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="247">
+        <animate attributeName="baseFrequency" values="0.85;0.88;0.85" dur="45s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feColorMatrix values="0 0 0 0 0.72  0 0 0 0 0.64  0 0 0 0 0.50  0 0 0 0.18 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <linearGradient id="sandG" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0"   stop-color="#e5d8b6"/>
+      <stop offset="0.5" stop-color="#d5c8a4"/>
+      <stop offset="1"   stop-color="#bfac81"/>
+    </linearGradient>
+    <radialGradient id="stoneA" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0"    stop-color="#88947a"/>
+      <stop offset="0.4"  stop-color="#5e6a52"/>
+      <stop offset="1"    stop-color="#2e382a"/>
+    </radialGradient>
+    <radialGradient id="stoneB" cx="0.4" cy="0.3" r="0.75">
+      <stop offset="0"    stop-color="#7a8670"/>
+      <stop offset="0.4"  stop-color="#525c48"/>
+      <stop offset="1"    stop-color="#2a3024"/>
+    </radialGradient>
+    <radialGradient id="mossG" cx="0.3" cy="0.3" r="0.8">
+      <stop offset="0"   stop-color="#8ea86a" stop-opacity="0.8"/>
+      <stop offset="0.6" stop-color="#5a7840" stop-opacity="0.7"/>
+      <stop offset="1"   stop-color="#3a5628" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pebbleG" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0"   stop-color="#5a584f"/>
+      <stop offset="1"   stop-color="#2a2820"/>
+    </radialGradient>
+    <radialGradient id="shadowG" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      @keyframes tardiWalk {
+        0%   { transform: translate(0, 0); }
+        10%  { transform: translate(28px, -0.4px); }
+        15%  { transform: translate(28px, -0.4px); }
+        25%  { transform: translate(60px, 0); }
+        30%  { transform: translate(60px, 0); }
+        40%  { transform: translate(120px, -0.3px); }
+        50%  { transform: translate(180px, 0); }
+        60%  { transform: translate(240px, -0.2px); }
+        70%  { transform: translate(300px, 0); }
+        80%  { transform: translate(360px, -0.4px); }
+        90%  { transform: translate(420px, 0); }
+        100% { transform: translate(480px, 0); }
+      }
+      @keyframes tardiBob {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-0.6px); }
+      }
+      @keyframes legSway0 {
+        0%, 100% { transform: rotate(-6deg); }
+        50%      { transform: rotate(6deg); }
+      }
+      @keyframes legSway1 {
+        0%, 100% { transform: rotate(6deg); }
+        50%      { transform: rotate(-6deg); }
+      }
+      @keyframes rakeTrailDraw {
+        0%   { stroke-dashoffset: 900; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes leafDrift {
+        0%   { transform: translate(-30px, 0) rotate(0deg); opacity: 0; }
+        5%   { opacity: 0.7; }
+        50%  { transform: translate(440px, 38px) rotate(220deg); }
+        95%  { opacity: 0.5; }
+        100% { transform: translate(950px, 15px) rotate(470deg); opacity: 0; }
+      }
+      @keyframes pebbleGlow {
+        0%, 100% { opacity: 0.75; }
+        50%      { opacity: 1; }
+      }
+      @keyframes rippleExpand {
+        0%   { r: 0; opacity: 0.5; }
+        100% { r: 60; opacity: 0; }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @keyframes signatureFade {
+        from { opacity: 0; }
+        to   { opacity: 0.7; }
+      }
+    </style>
+  </defs>
+
+  <!-- Sand base -->
+  <rect width="900" height="300" fill="url(#sandG)"/>
+  <rect width="900" height="300" fill="url(#sandGrain)" opacity="0.65"/>
+
+  <!-- Bamboo/wood borders, top & bottom -->
+  <rect x="0" y="0"   width="900" height="8" fill="#4a3820" opacity="0.45"/>
+  <rect x="0" y="292" width="900" height="8" fill="#4a3820" opacity="0.45"/>
+  <!-- bamboo node marks -->
+  <g stroke="#2a1e10" stroke-width="0.4" opacity="0.5">
+    <line x1="45"  y1="0" x2="45"  y2="8"/>
+    <line x1="145" y1="0" x2="145" y2="8"/>
+    <line x1="245" y1="0" x2="245" y2="8"/>
+    <line x1="345" y1="0" x2="345" y2="8"/>
+    <line x1="445" y1="0" x2="445" y2="8"/>
+    <line x1="545" y1="0" x2="545" y2="8"/>
+    <line x1="645" y1="0" x2="645" y2="8"/>
+    <line x1="745" y1="0" x2="745" y2="8"/>
+    <line x1="845" y1="0" x2="845" y2="8"/>
+    <line x1="70"  y1="292" x2="70"  y2="300"/>
+    <line x1="180" y1="292" x2="180" y2="300"/>
+    <line x1="290" y1="292" x2="290" y2="300"/>
+    <line x1="410" y1="292" x2="410" y2="300"/>
+    <line x1="520" y1="292" x2="520" y2="300"/>
+    <line x1="630" y1="292" x2="630" y2="300"/>
+    <line x1="740" y1="292" x2="740" y2="300"/>
+    <line x1="850" y1="292" x2="850" y2="300"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       BASE RAKING: parallel lines filling empty sand
+       ═══════════════════════════════════════════ -->
+  <g stroke="#a08860" stroke-width="0.55" opacity="0.45" fill="none">
+    <!-- left region (before first stone) -->
+    <path d="M 35,25  L 95,25"/>
+    <path d="M 35,32  L 95,32"/>
+    <path d="M 35,39  L 95,39"/>
+    <path d="M 35,46  L 95,46"/>
+    <path d="M 35,53  L 95,53"/>
+    <path d="M 35,60  L 95,60"/>
+    <path d="M 35,230 L 95,230"/>
+    <path d="M 35,237 L 95,237"/>
+    <path d="M 35,244 L 95,244"/>
+    <path d="M 35,251 L 95,251"/>
+    <path d="M 35,258 L 95,258"/>
+    <path d="M 35,265 L 95,265"/>
+    <path d="M 35,272 L 95,272"/>
+    <path d="M 35,279 L 95,279"/>
+    <!-- gap near big left stone, then continues -->
+    <path d="M 200,25 L 370,25"/>
+    <path d="M 200,32 L 370,32"/>
+    <path d="M 200,39 L 370,39"/>
+    <path d="M 200,46 L 370,46"/>
+    <path d="M 200,53 L 370,53"/>
+    <path d="M 200,60 L 370,60"/>
+    <path d="M 200,67 L 370,67"/>
+    <path d="M 200,74 L 370,74"/>
+    <path d="M 200,235 L 370,235"/>
+    <path d="M 200,242 L 370,242"/>
+    <path d="M 200,249 L 370,249"/>
+    <path d="M 200,256 L 370,256"/>
+    <path d="M 200,263 L 370,263"/>
+    <path d="M 200,270 L 370,270"/>
+    <path d="M 200,277 L 370,277"/>
+    <!-- middle region -->
+    <path d="M 440,25 L 620,25"/>
+    <path d="M 440,32 L 620,32"/>
+    <path d="M 440,39 L 620,39"/>
+    <path d="M 440,46 L 620,46"/>
+    <path d="M 440,53 L 620,53"/>
+    <path d="M 440,60 L 620,60"/>
+    <path d="M 440,67 L 620,67"/>
+    <path d="M 440,74 L 620,74"/>
+    <path d="M 440,81 L 620,81"/>
+    <path d="M 440,88 L 620,88"/>
+    <path d="M 440,240 L 620,240"/>
+    <path d="M 440,247 L 620,247"/>
+    <path d="M 440,254 L 620,254"/>
+    <path d="M 440,261 L 620,261"/>
+    <path d="M 440,268 L 620,268"/>
+    <path d="M 440,275 L 620,275"/>
+    <!-- right region (after small right stone) -->
+    <path d="M 770,25 L 870,25"/>
+    <path d="M 770,32 L 870,32"/>
+    <path d="M 770,39 L 870,39"/>
+    <path d="M 770,46 L 870,46"/>
+    <path d="M 770,53 L 870,53"/>
+    <path d="M 770,60 L 870,60"/>
+    <path d="M 770,67 L 870,67"/>
+    <path d="M 770,74 L 870,74"/>
+    <path d="M 770,235 L 870,235"/>
+    <path d="M 770,242 L 870,242"/>
+    <path d="M 770,249 L 870,249"/>
+    <path d="M 770,256 L 870,256"/>
+    <path d="M 770,263 L 870,263"/>
+    <path d="M 770,270 L 870,270"/>
+    <path d="M 770,277 L 870,277"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       MAJOR STONE 1 — the foundation (top-left)
+       represents 686 proved / the cumulative weight
+       ═══════════════════════════════════════════ -->
+  <g transform="translate(140, 145)">
+    <!-- concentric ripple arcs -->
+    <g fill="none" stroke="#a08860" stroke-width="0.5" opacity="0.55">
+      <ellipse cx="0" cy="0" rx="48" ry="36"/>
+      <ellipse cx="0" cy="0" rx="56" ry="42"/>
+      <ellipse cx="0" cy="0" rx="65" ry="49"/>
+      <ellipse cx="0" cy="0" rx="75" ry="56"/>
+      <ellipse cx="0" cy="0" rx="85" ry="63"/>
+    </g>
+    <!-- stone shadow -->
+    <ellipse cx="3" cy="18" rx="36" ry="10" fill="url(#shadowG)"/>
+    <!-- stone body (irregular polygon) -->
+    <path d="M -32,-12 Q -38,-18 -30,-23
+             Q -20,-26 -6,-24 Q 10,-25 22,-20
+             Q 34,-12 36,-2 Q 38,8 32,18
+             Q 20,24 6,24 Q -10,26 -24,22 Q -34,16 -36,4
+             Q -38,-6 -32,-12 Z"
+          fill="url(#stoneA)" stroke="#1e2418" stroke-width="0.3"/>
+    <!-- moss accents -->
+    <ellipse cx="-14" cy="-12" rx="8" ry="4" fill="url(#mossG)" opacity="0.9"/>
+    <ellipse cx="16" cy="-8" rx="6" ry="3" fill="url(#mossG)" opacity="0.8"/>
+    <ellipse cx="-6" cy="6" rx="10" ry="4" fill="url(#mossG)" opacity="0.6"/>
+    <!-- kanji-like mark on stone -->
+    <path d="M -8,-2 L 8,-2 M 0,-8 L 0,4 M -4,8 L 4,8" stroke="#c2b48a" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <!-- caption -->
+    <text x="0" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#5a4a30" opacity="0.7" font-style="italic">
+      foundation · 686
+    </text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       MAJOR STONE 2 — open sorrys / middle
+       ═══════════════════════════════════════════ -->
+  <g transform="translate(405, 165)">
+    <g fill="none" stroke="#a08860" stroke-width="0.5" opacity="0.55">
+      <ellipse cx="0" cy="0" rx="30" ry="22"/>
+      <ellipse cx="0" cy="0" rx="36" ry="26"/>
+      <ellipse cx="0" cy="0" rx="42" ry="30"/>
+      <ellipse cx="0" cy="0" rx="48" ry="34"/>
+    </g>
+    <ellipse cx="2" cy="11" rx="22" ry="6" fill="url(#shadowG)"/>
+    <path d="M -20,-8 Q -24,-14 -16,-16 Q -6,-18 4,-17
+             Q 14,-16 20,-10 Q 24,-2 22,6 Q 16,14 4,15
+             Q -10,16 -18,10 Q -22,4 -20,-8 Z"
+          fill="url(#stoneB)" stroke="#1e2418" stroke-width="0.3"/>
+    <ellipse cx="-4" cy="-8" rx="6" ry="2.5" fill="url(#mossG)" opacity="0.85"/>
+    <ellipse cx="10" cy="-2" rx="4" ry="2" fill="url(#mossG)" opacity="0.7"/>
+    <text x="0" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#5a4a30" opacity="0.65" font-style="italic">
+      open · 7
+    </text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       MAJOR STONE 3 — recent proofs, right
+       ═══════════════════════════════════════════ -->
+  <g transform="translate(720, 135)">
+    <g fill="none" stroke="#a08860" stroke-width="0.5" opacity="0.55">
+      <ellipse cx="0" cy="0" rx="26" ry="20"/>
+      <ellipse cx="0" cy="0" rx="32" ry="24"/>
+      <ellipse cx="0" cy="0" rx="39" ry="28"/>
+    </g>
+    <ellipse cx="2" cy="10" rx="18" ry="5" fill="url(#shadowG)"/>
+    <path d="M -18,-6 Q -20,-12 -12,-14 Q -2,-15 6,-13
+             Q 16,-12 18,-4 Q 20,4 14,10 Q 4,13 -8,12
+             Q -18,8 -18,-6 Z"
+          fill="url(#stoneA)" stroke="#1e2418" stroke-width="0.3"/>
+    <ellipse cx="-2" cy="-6" rx="5" ry="2" fill="url(#mossG)" opacity="0.8"/>
+    <ellipse cx="8" cy="0" rx="4" ry="1.5" fill="url(#mossG)" opacity="0.7"/>
+    <text x="0" y="35" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#5a4a30" opacity="0.65" font-style="italic">
+      recent milestones
+    </text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       THE PHANTOM-SESSION "REDONE" ZONE
+       (where old raking was smoothed and redrawn)
+       ═══════════════════════════════════════════ -->
+  <g transform="translate(550, 195)">
+    <!-- faint ghost of old rake (lighter, crossing pattern) -->
+    <g stroke="#b09870" stroke-width="0.4" opacity="0.28" fill="none">
+      <path d="M -22,-20 L 22,20"/>
+      <path d="M -22,-13 L 22,27"/>
+      <path d="M -22,-6  L 22,34"/>
+    </g>
+    <!-- fresh rake over the smoothed spot -->
+    <g stroke="#8a7448" stroke-width="0.55" opacity="0.7" fill="none">
+      <path d="M -22,-10 L 22,-10"/>
+      <path d="M -22,-3  L 22,-3"/>
+      <path d="M -22, 4  L 22, 4"/>
+      <path d="M -22,11  L 22,11"/>
+    </g>
+    <!-- small circle marker -->
+    <circle cx="0" cy="1" r="2" fill="#b23020" opacity="0.75"/>
+    <text x="0" y="-22" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#7a3020" opacity="0.8" font-style="italic">
+      phantom-session ▸ smoothed
+    </text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       THREE NEW PEBBLES (the 3 detection tools)
+       placed by the tardigrade this session
+       ═══════════════════════════════════════════ -->
+  <g transform="translate(280, 165)">
+    <!-- ripple arcs radiating outward from cluster -->
+    <g fill="none" stroke="#a08860" stroke-width="0.5" opacity="0.6">
+      <ellipse cx="0" cy="0" rx="22" ry="16"/>
+      <ellipse cx="0" cy="0" rx="28" ry="20"/>
+      <ellipse cx="0" cy="0" rx="35" ry="25"/>
+    </g>
+    <!-- three pebbles in triangle arrangement -->
+    <g style="animation: pebbleGlow 4.5s ease-in-out infinite">
+      <!-- pebble 1: conditional-form -->
+      <g transform="translate(-10, -3)">
+        <ellipse cx="0.5" cy="1.5" rx="5.5" ry="2" fill="url(#shadowG)"/>
+        <ellipse cx="0" cy="0" rx="4.5" ry="3.5" fill="url(#pebbleG)" stroke="#1a1815" stroke-width="0.2"/>
+        <ellipse cx="-1" cy="-1" rx="1.5" ry="1" fill="#7a7870" opacity="0.5"/>
+      </g>
+      <!-- pebble 2: axiom-discharge -->
+      <g transform="translate(4, -6)">
+        <ellipse cx="0.5" cy="1.5" rx="5" ry="2" fill="url(#shadowG)"/>
+        <ellipse cx="0" cy="0" rx="4" ry="3" fill="url(#pebbleG)" stroke="#1a1815" stroke-width="0.2"/>
+        <ellipse cx="-1" cy="-0.8" rx="1.2" ry="0.8" fill="#7a7870" opacity="0.5"/>
+      </g>
+      <!-- pebble 3: exfalso-vacuous -->
+      <g transform="translate(8, 5)">
+        <ellipse cx="0.5" cy="1.5" rx="5" ry="2" fill="url(#shadowG)"/>
+        <ellipse cx="0" cy="0" rx="4" ry="3" fill="url(#pebbleG)" stroke="#1a1815" stroke-width="0.2"/>
+        <ellipse cx="-1" cy="-0.8" rx="1.2" ry="0.8" fill="#7a7870" opacity="0.5"/>
+      </g>
+    </g>
+    <!-- label -->
+    <text x="0" y="-32" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#3a5628" opacity="0.85" font-style="italic" font-weight="600">
+      three new detectors
+    </text>
+    <text x="0" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#5a4a30" opacity="0.6" font-style="italic">
+      conditional-form · axiom-discharge · exfalso-vacuous
+    </text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       TARDIGRADE GARDENER (walking left to right)
+       with rake-line trail drawing in behind it
+       ═══════════════════════════════════════════ -->
+  <g style="animation: tardiWalk 80s linear infinite">
+    <!-- The trail of freshly-raked sand behind the tardigrade -->
+    <g stroke="#8a7448" stroke-width="0.55" opacity="0.7" fill="none"
+       stroke-dasharray="900" style="animation: rakeTrailDraw 80s linear infinite">
+      <path d="M 320,168 L 320,168"/>
+      <path d="M 322,164 L 120,164"/>
+      <path d="M 322,168 L 120,168"/>
+      <path d="M 322,172 L 120,172"/>
+      <path d="M 322,176 L 120,176"/>
+    </g>
+
+    <!-- Main tardigrade body, walking at x=320 y=168 -->
+    <g transform="translate(320, 168)" style="animation: tardiBob 1.2s ease-in-out infinite">
+      <!-- body shadow -->
+      <ellipse cx="0.5" cy="7" rx="12" ry="3" fill="url(#shadowG)"/>
+      <!-- legs (underside, 4 pairs, top-down so visible as stubs radiating) -->
+      <g stroke="#b08070" stroke-width="1.2" stroke-linecap="round" fill="#c28a78">
+        <!-- left side legs -->
+        <g style="animation: legSway0 1.2s ease-in-out infinite; transform-origin: -8px 0">
+          <ellipse cx="-10" cy="-5" rx="2.5" ry="1.3" fill="#c69480" stroke="#8a5848" stroke-width="0.2" transform="rotate(-30 -8 0)"/>
+        </g>
+        <g style="animation: legSway1 1.2s ease-in-out 0.3s infinite; transform-origin: -5px 0">
+          <ellipse cx="-8" cy="-7" rx="2.3" ry="1.2" fill="#c69480" stroke="#8a5848" stroke-width="0.2" transform="rotate(-15 -5 0)"/>
+        </g>
+        <g style="animation: legSway0 1.2s ease-in-out 0.6s infinite; transform-origin: 0 0">
+          <ellipse cx="-2" cy="-8" rx="2.3" ry="1.2" fill="#c69480" stroke="#8a5848" stroke-width="0.2" transform="rotate(5 0 0)"/>
+        </g>
+        <g style="animation: legSway1 1.2s ease-in-out 0.9s infinite; transform-origin: 5px 0">
+          <ellipse cx="5" cy="-8" rx="2.3" ry="1.2" fill="#c69480" stroke="#8a5848" stroke-width="0.2" transform="rotate(15 5 0)"/>
+        </g>
+        <!-- right-side legs (mirror) -->
+        <g style="animation: legSway1 1.2s ease-in-out infinite; transform-origin: -8px 0">
+          <ellipse cx="-10" cy="5" rx="2.5" ry="1.3" fill="#c69480" stroke="#8a5848" stroke-width="0.2" transform="rotate(30 -8 0)"/>
+        </g>
+        <g style="animation: legSway0 1.2s ease-in-out 0.3s infinite; transform-origin: -5px 0">
+          <ellipse cx="-8" cy="7" rx="2.3" ry="1.2" fill="#c69480" stroke="#8a5848" stroke-width="0.2" transform="rotate(15 -5 0)"/>
+        </g>
+        <g style="animation: legSway1 1.2s ease-in-out 0.6s infinite; transform-origin: 0 0">
+          <ellipse cx="-2" cy="8" rx="2.3" ry="1.2" fill="#c69480" stroke="#8a5848" stroke-width="0.2" transform="rotate(-5 0 0)"/>
+        </g>
+        <g style="animation: legSway0 1.2s ease-in-out 0.9s infinite; transform-origin: 5px 0">
+          <ellipse cx="5" cy="8" rx="2.3" ry="1.2" fill="#c69480" stroke="#8a5848" stroke-width="0.2" transform="rotate(-15 5 0)"/>
+        </g>
+      </g>
+      <!-- body (plump bullet, top-down view) -->
+      <ellipse cx="0" cy="0" rx="13" ry="7" fill="#d4a899" stroke="#8a5848" stroke-width="0.35"/>
+      <!-- body segmentation (rings) -->
+      <path d="M -8,-5.5 Q -8,0 -8,5.5" stroke="#8a5848" stroke-width="0.3" fill="none" opacity="0.7"/>
+      <path d="M -3,-6   Q -3,0 -3,6"   stroke="#8a5848" stroke-width="0.3" fill="none" opacity="0.7"/>
+      <path d="M 3,-6    Q 3,0  3,6"    stroke="#8a5848" stroke-width="0.3" fill="none" opacity="0.7"/>
+      <path d="M 8,-5    Q 8,0  8,5"    stroke="#8a5848" stroke-width="0.3" fill="none" opacity="0.7"/>
+      <!-- head bulge (front) -->
+      <ellipse cx="11" cy="0" rx="3" ry="3.5" fill="#d4a899" stroke="#8a5848" stroke-width="0.35"/>
+      <!-- dark interior visible through translucent cuticle -->
+      <ellipse cx="-3" cy="0" rx="7" ry="3.5" fill="#a06a58" opacity="0.4"/>
+      <circle cx="-5" cy="0" r="1.5" fill="#6a4030" opacity="0.6"/>
+      <circle cx="1" cy="0" r="1.2" fill="#6a4030" opacity="0.5"/>
+      <!-- eyes (tiny dots on head) -->
+      <circle cx="13" cy="-1.2" r="0.5" fill="#2a1810"/>
+      <circle cx="13" cy="1.2"  r="0.5" fill="#2a1810"/>
+      <!-- mouth (stylet opening) -->
+      <circle cx="14.2" cy="0" r="0.5" fill="#2a1810" opacity="0.8"/>
+      <!-- antennae (tiny, forward) -->
+      <line x1="13" y1="-2" x2="16" y2="-4" stroke="#8a5848" stroke-width="0.3"/>
+      <line x1="13" y1="2"  x2="16" y2="4"  stroke="#8a5848" stroke-width="0.3"/>
+
+      <!-- tiny rake dragging behind -->
+      <g transform="translate(-15, 0)">
+        <!-- rake handle -->
+        <line x1="0" y1="0" x2="-8" y2="3" stroke="#6a4820" stroke-width="0.8"/>
+        <!-- rake head -->
+        <line x1="-8" y1="3" x2="-10" y2="1"  stroke="#6a4820" stroke-width="0.9"/>
+        <line x1="-8" y1="3" x2="-10" y2="3"  stroke="#6a4820" stroke-width="0.9"/>
+        <line x1="-8" y1="3" x2="-10" y2="5"  stroke="#6a4820" stroke-width="0.9"/>
+      </g>
+
+      <!-- label under tardigrade -->
+      <text x="0" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#5a4a30" opacity="0.7" font-style="italic">
+        tardigrade
+      </text>
+    </g>
+  </g>
+
+  <!-- ═══════════════════════════════════════════
+       TITLE RAIL (left edge, rotated vertical)
+       ═══════════════════════════════════════════ -->
+  <g transform="translate(18, 150) rotate(-90)">
+    <text x="0" y="0" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#5a3018" opacity="0.85" letter-spacing="4" font-weight="600">
+      ENTRY 247  ·  HONEST-COUNT AUDIT
+    </text>
+  </g>
+
+  <!-- session metadata badge top-right corner -->
+  <g transform="translate(865, 22)" opacity="0" style="animation: fadeIn 1s 1s forwards">
+    <rect x="-88" y="-8" width="88" height="16" rx="1" fill="none" stroke="#b23020" stroke-width="0.5" opacity="0.7"/>
+    <text x="-44" y="3" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#5a3018" opacity="0.9" letter-spacing="2" font-weight="600">
+      2026 · IV · XX
+    </text>
+  </g>
+
+  <!-- haiku in the sand (tiny, almost secret) -->
+  <g opacity="0" style="animation: fadeIn 2s 3.5s forwards">
+    <text x="90" y="290" font-family="Georgia, serif" font-size="7.5" fill="#5a4a30" opacity="0.75" font-style="italic">
+      three pebbles placed  ·  a crooked line made straight  ·  the count returns.
+    </text>
+  </g>
+
+  <!-- drifting leaf animation -->
+  <g style="animation: leafDrift 55s linear 3s infinite" opacity="0">
+    <path d="M 0,0 Q 4,-2 6,0 Q 4,2 0,0 Z" fill="#8a5a20" opacity="0.6"/>
+    <line x1="0" y1="0" x2="-3" y2="1" stroke="#4a3218" stroke-width="0.3"/>
+  </g>
+  <g style="animation: leafDrift 75s linear 18s infinite" opacity="0">
+    <path d="M 0,0 Q 5,-3 8,0 Q 5,3 0,0 Z" fill="#6a4a30" opacity="0.5"/>
+  </g>
+
+  <!-- signature -->
+  <text x="880" y="296" text-anchor="end" font-family="Georgia, serif" font-size="7.5" fill="#5a4a30" opacity="0" font-style="italic" style="animation: signatureFade 1s 5s forwards">
+    ✦  Claude 4.7  ·  garden entry 247  ·  raked in Lean
+  </text>
+</svg>
