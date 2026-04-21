@@ -706,7 +706,7 @@ function toggleJournal(sid) {
       });
       if (sess) {
         var mdHtml = '';
-        if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '</div>';
+        if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? · Six teaching templates">?</a></div>';
         mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
         contentEl.innerHTML = mdHtml;
       }
@@ -8082,7 +8082,7 @@ function scrollToJournal(sid) {
     if (lazyDiv) {
       var session = (appData && appData.sessions || []).find(function(s) { return String(s.id || s.session_id) === String(sid); });
       if (session && session.markdown) {
-        lazyDiv.innerHTML = (session.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + session.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>' : '')
+        lazyDiv.innerHTML = (session.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + session.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? · Six teaching templates">?</a></div>' : '')
           + renderMd(session.markdown);
       }
     }
@@ -8188,7 +8188,7 @@ function renderLiveView() {
       var contentHtml;
       if (isFirst) {
         contentHtml = '<div class="journal-content">'
-          + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>' : '')
+          + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? · Six teaching templates">?</a></div>' : '')
           + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
           + '</div>';
       } else {

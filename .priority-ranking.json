@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T20:56:09.859662",
+  "generated": "2026-04-20T22:40:22.852419",
   "total_scored": 17,
   "frontier_count": 2,
   "targets": [
@@ -164,6 +164,26 @@
       "triage_verdict": "UNKNOWN"
     },
     {
+      "name": "universal_approximation_certified_unconditional",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 338,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 14,
+      "components": {
+        "base": -11,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 25,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0.86,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
       "name": "spectral_gap_halting_reduction_unconditional",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "line": 638,
@@ -242,26 +262,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "SUSPICIOUS"
-    },
-    {
-      "name": "universal_approximation_certified_unconditional",
-      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 149,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": -5,
-      "components": {
-        "base": -5,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "cpt_theorem_unconditional",

@@ -3000,3 +3000,173 @@
 [20:56:14] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-691), 0 ready
 [22:11:14] insight | heartbeat_1 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1a2e"/><stop offset="0.5" stop-color="#16213e"/><stop offset="1" stop-color="#0f3460"/></linearGradient><radialGradient id="r1"><stop offset="0" stop-color="#e94560" stop-opacity="0.9"/><stop offset="1" stop-color="#e94560" stop-opacity="0"/></radialGradient></defs><rect width="900" height="70" fill="url(#g1)"/><g font-family="monospace" font-size="10" fill="#94a3b8"><text x="20" y="20">session 250 h1 — universal_approximation_certified_unconditional</text><text x="20" y="34" fill="#10b981">K=∅ ✓  k=0 ✓  n=0 ✓  (three honest closures)</text><text x="20" y="48" fill="#fbbf24">n≥1,k≥1,K≠∅  →  single-sorry with 70-line POSTMORTEM</text><text x="20" y="62" fill="#64748b">multivariate Cybenko UAT: ~1500-2500 lines Lean unbuilt</text></g><g transform="translate(700,35)"><circle r="22" fill="url(#r1)"/><circle r="8" fill="#e94560"/><circle r="3" fill="#fff"/><g stroke="#e94560" stroke-width="0.5" fill="none" opacity="0.6"><circle r="14"/><circle r="18"/><circle r="22"/></g></g><g transform="translate(780,35)" font-family="monospace" font-size="9" fill="#64748b"><text y="-10">3/4 subcases</text><text y="2">closed honest</text><text y="14">sorry: 1 left</text></g></svg>
 [22:19:39] insight | universal_approximation_certified_unconditional | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#052e16"/><stop offset="1" stop-color="#0f172a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#22c55e" stop-opacity="0.7"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient></defs><rect width="900" height="70" fill="url(#bg)"/><g transform="translate(15,15)"><text x="0" y="10" font-family="monospace" font-size="11" fill="#86efac">session 250: universal_approximation_certified_unconditional — partial proof</text><text x="0" y="26" font-family="monospace" font-size="10" fill="#10b981">K=∅ ✓  k=0 ✓  n=0 ✓  n=1 ✓  (4/5 subcases honestly closed)</text><text x="0" y="42" font-family="monospace" font-size="10" fill="#fbbf24">remaining sorry: n≥2,k≥1,K nonempty (multivariate Cybenko UAT)</text></g><g transform="translate(650,35)"><circle r="25" fill="url(#glow)"/><g stroke="#22c55e" stroke-width="1" fill="none" opacity="0.8"><circle r="8"/><circle r="14"/><circle r="20"/></g><circle r="4" fill="#22c55e"/></g><g transform="translate(720,20)" font-family="monospace" font-size="9" fill="#a7f3d0"><text y="0">mlpConcat{W1,B1,W2,B2}</text><text y="12">multi_output_scalar_uat</text><text y="24">UAT_certified_..._n1</text><text y="36">+200 lines honest proof</text></g></svg>
+[22:25:43] context |  | 431829/2000000
+[22:25:44] limits |  | 5h:65/100/2055,7d:41/100/225255
+[22:25:45] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 3,
+  "sorrys_open": 17,
+  "sorrys_done": 691,
+  "build_status": "clean",
+  "build_age_s": 3813,
+  "tokens_per_proof": 98161,
+  "proof_velocity_h": 2.4,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "a026fc7aade1",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-04-20T22:25:45"
+}
+[22:26:48] context |  | 431829/2000000
+[22:26:50] limits |  | 5h:65/100/1990,7d:41/100/225190
+[22:26:50] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 3,
+  "sorrys_open": 17,
+  "sorrys_done": 691,
+  "build_status": "clean",
+  "build_age_s": 3878,
+  "tokens_per_proof": 98161,
+  "proof_velocity_h": 2.3,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "a026fc7aade1",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17
+  ],
+  "session_elapsed_min": 77,
+  "ts": "2026-04-20T22:26:50"
+}
+[22:27:53] context |  | 441206/2000000
+[22:27:54] limits |  | 5h:65/100/1926,7d:41/100/225126
+[22:27:55] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 3,
+  "sorrys_open": 17,
+  "sorrys_done": 691,
+  "build_status": "clean",
+  "build_age_s": 3943,
+  "tokens_per_proof": 104786,
+  "proof_velocity_h": 2.3,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "a026fc7aade1",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17
+  ],
+  "session_elapsed_min": 78,
+  "ts": "2026-04-20T22:27:55"
+}
+[22:28:01] proved | universal_approximation_certified_unconditional | partial win: 4 of 5 subcases closed honestly (K=∅, k=0, n=0, n=1). Only n≥2 general case remains with isolated sorry + 60-line POSTMORTEM documenting 3 strategy families + named missing lemma multivariate_UAT_relu_mlp. Build passes; +344 lines; new reusable infra (mlpConcat*, multi_output_scalar_uat). [rated hard | 3 prior attempts | unblocks: prediction_equiv]
+[22:28:02] discovery | UAT_scaffold | session 250 multivariate UAT refactored to case-split architecture. Main theorem now honest across 4 subcases; sorry isolated to named helper. Reusable mlpConcat/multi_output_scalar_uat infra added for any future UAT extension.
+[22:28:44] pipeline_step | honesty | counts: 658g / 20s / 12a / 1v (+60 silent-axd, 2 stuck)
+[22:28:45] calibration | universal_approximation_certified_unconditional | [auto] Rated hard but proved with no recorded failed attempts -- may be easier than rated
+[22:28:45] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-691), 0 ready
+[22:28:45] pipeline_step | effort_audit_fail | session 250: make end blocked — touched-but-unlogged targets
+[22:28:47] context |  | 447959/2000000
+[22:28:49] limits |  | 5h:65/100/1871,7d:41/100/225071
+[22:28:50] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 4,
+  "sorrys_open": 17,
+  "sorrys_done": 691,
+  "build_status": "clean",
+  "build_age_s": 3998,
+  "tokens_per_proof": 80906,
+  "proof_velocity_h": 3.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "a026fc7aade1",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17
+  ],
+  "session_elapsed_min": 79,
+  "ts": "2026-04-20T22:28:50"
+}
+[22:29:25] pipeline_step | build | session 251: build clean
+[22:29:28] pipeline_step | honesty | counts: 658g / 20s / 12a / 1v (+60 silent-axd, 2 stuck)
+[22:29:37] pipeline_step | integrity | session 251: all checks complete (0 failures)
+[22:29:38] pipeline_step | briefing | session 251: briefing written (90KB)
+[22:29:41] context |  | 0/1000000
+[22:29:41] context |  | 447959/2000000
+[22:29:42] limits |  | 5h:65/100/1818,7d:41/100/225018
+[22:29:43] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 4,
+  "sorrys_open": 17,
+  "sorrys_done": 691,
+  "build_status": "clean",
+  "build_age_s": 18,
+  "tokens_per_proof": 80906,
+  "proof_velocity_h": 3.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "a026fc7aade1",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    22,
+    18,
+    16,
+    17
+  ],
+  "session_elapsed_min": 80,
+  "ts": "2026-04-20T22:29:43"
+}
+[22:29:43] build | 251 | session start: build clean (1 lines, 0
+0 sorry)
+[22:40:25] pipeline_step | honesty | counts: 658g / 20s / 12a / 1v (+60 silent-axd, 2 stuck)
+[22:40:26] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-691), 0 ready

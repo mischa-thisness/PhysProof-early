@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-21T02:56:09Z",
+  "generated_at": "2026-04-21T04:40:22Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -12,7 +12,7 @@
     "red": 17,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 15,
+    "zero_attempts": 14,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -340,33 +340,6 @@
       ]
     },
     {
-      "name": "theorem universal_approximation_certified_unconditional",
-      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 149,
-      "status": "open",
-      "difficulty": "hard",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
       "name": "theorem wightman_to_haagKastler_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "line": 631,
@@ -492,6 +465,35 @@
         "mathlib-blocker",
         "completeness",
         "infinite-dim-algebraic-tensor"
+      ],
+      "verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 1/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem universal_approximation_certified_unconditional",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 338,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "honest-unconditional"
       ],
       "verdict": "RED",
       "attempts": 1,

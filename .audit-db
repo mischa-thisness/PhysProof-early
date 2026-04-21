@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T20:12:18.928616",
+  "generated": "2026-04-20T22:29:27.230819",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 181,
+    "files_audited": 182,
     "files_with_findings": 8,
-    "files_clean": 173,
+    "files_clean": 174,
     "integrity_avg": 93
   },
   "findings": [
@@ -1443,6 +1443,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Targets/ItFromBitUAT.lean",
+      "id": "uat_it_from_bit",
+      "label": "UAT It-from-Bit Kernel",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-20"
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",

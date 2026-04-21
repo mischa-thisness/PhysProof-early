@@ -214,6 +214,7 @@ import PhysProof.Targets.SpectralGapUndecidability
 import PhysProof.Targets.SpectralGapHierarchy
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.NeuralVerification
+import PhysProof.Targets.ItFromBitUAT
 import PhysProof.Targets.HolographicEntropy
 import PhysProof.Targets.PregeometryTarget
 import PhysProof.Targets.RiemannHypothesis

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-20T20:56:09.570107",
+  "generated": "2026-04-20T22:40:22.581809",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12669,11 +12669,6 @@
   "activity_strategies": [
     {
       "type": "discovery",
-      "context": "honest_counts",
-      "description": "686 done \u2192 653 genuine + 20 specified + 12 axiom_discharged + 1 vacuous; 60 silent axiom-discharged detected outside sorry-db"
-    },
-    {
-      "type": "discovery",
       "context": "yang_mills_continuum_limit_unconditional",
       "description": "Cascade unlock: yang_mills_continuum_limit_unconditional proved, unblocking 4 sorrys (constructive_proof_chain,digital_physics,lattice_limit,ym_mass_gap)"
     },
@@ -12696,6 +12691,11 @@
       "type": "pattern",
       "context": "segment_recurrence_pattern",
       "description": "Proof pattern: for PL/PP interpolants, introduce a segment function G(i, x) = y_i + s_i(x - t_i). Prove one-step recurrence G(i+1, x) = G(i, x) + \u0394s_i(x - t_{i+1}). Induction on i + Finset.sum_range_succ collapses the Finset sum to the segment value in 3 lines per case."
+    },
+    {
+      "type": "discovery",
+      "context": "UAT_scaffold",
+      "description": "session 250 multivariate UAT refactored to case-split architecture. Main theorem now honest across 4 subcases; sorry isolated to named helper. Reusable mlpConcat/multi_output_scalar_uat infra added for any future UAT extension."
     }
   ],
   "effectiveness": [
