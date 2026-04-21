@@ -71,9 +71,12 @@ def value creates silent axiom contagion: downstream code inherits an invisible
 sorry dependency. Matches the patterns detected by `scripts/axiom-contagion.py`.
 
 ## `barePropField` (disabled — opt-in via `#lint- only barePropField`)
-Catches structure fields typed as bare `Prop` (not a specific proposition).
-These can be instantiated with `True`, making dependent theorems trivially
-satisfiable. Matches the patterns detected by `scripts/vacuous-axiom-audit.py`.
+Catches structure fields whose raw type is the bare `Prop` sort
+(e.g. `smooth : Prop`). These can be instantiated with `True`, making
+dependent theorems trivially satisfiable. Fields that are relations
+(`T → T → Prop`), sets (`Set T`), or predicates (`T → Prop`) carry real
+content via the caller's choice of instance and are **not** flagged.
+Matches the patterns detected by `scripts/vacuous-axiom-audit.py`.
 
 All linters only check `PhysProof.*` declarations; skip auto-generated names.
 -/
@@ -222,8 +225,19 @@ fields (caught by `vacuousDecl`), bare `Prop` fields are unrestricted:
 the structure can be given instances where every field is `True`, making
 all dependent theorems trivially satisfiable.
 
-Only flags fields whose type, after stripping all ∀-binders, IS `Prop`
-(Sort 0) — not fields whose type is a specific proposition like `0 < n`. -/
+**Only flags fields whose raw type (without stripping any binders)
+whnf-reduces to `Prop` (Sort 0).**
+
+Rationale (session 253 tightening): earlier versions used
+`forallTelescopeReducing`, which stripped every `∀`-binder before checking
+the conclusion. That flagged any function-to-`Prop`, including relations
+(`R : T → T → Prop`), sets (`A : Set T` unfolds to `T → Prop`), and
+predicates (`p : T → Prop`). Those are structurally typeclass-style flex
+slots — instantiated by the caller with a concrete relation/set/predicate
+— not "bare Prop" declarations in the vacuous sense. Session 240 documents
+this distinction explicitly. The tightened check catches only fields of
+the form `field : Prop` (no binders), which is the actual fraud pattern
+the linter was designed to catch. -/
 private def checkBarePropField (declName : Name) : MetaM (Option MessageData) := do
   unless declName.getRoot == `PhysProof do return none
   if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
@@ -234,14 +248,13 @@ private def checkBarePropField (declName : Name) : MetaM (Option MessageData) :=
   for fieldName in structInfo.fieldNames do
     let fullName := declName ++ fieldName
     if let some fieldInfo := env.find? fullName then
-      -- Strip all ∀-binders to get the conclusion type of the field
-      let isPureProp ← forallTelescopeReducing fieldInfo.type fun _ ty => do
-        let ty ← whnf ty
-        -- Check if the type IS Prop (Sort 0), not just in Prop
-        -- field : Prop → ty = Sort 0 ✓ (flag it)
-        -- field : 0 < n → ty = (0 < n) which is NOT Sort 0 (don't flag)
-        return ty.isProp
-      if isPureProp then
+      -- Check ONLY whether the raw type is literally `Prop` (Sort 0).
+      -- Do NOT strip `∀`-binders: a field `R : T → T → Prop` is a
+      -- relation, not a bare Prop — it carries content via the caller's
+      -- choice of R. Only a field whose entire type is the sort `Prop`
+      -- (e.g., `smooth : Prop`, `compatible : Prop`) is "bare".
+      let ty ← whnf fieldInfo.type
+      if ty.isProp then
         bareFields := bareFields.push fieldName
   if bareFields.isEmpty then return none
   let fieldList := bareFields.map (fun n => m!"`{n}`") |>.toList
@@ -258,13 +271,16 @@ fields (caught by `vacuousDecl`), bare `Prop` fields are unrestricted:
 the structure can be given instances where every field is `True`, making
 all dependent theorems trivially satisfiable.
 
-Examples of bare Prop fields that should be caught:
+Examples of bare Prop fields that ARE caught:
 - `smooth : Prop` — should be `smooth : ContDiff ℝ ⊤ f` or similar
 - `compatible : Prop` — should state what compatibility means
 
-Examples NOT caught (these are specific propositions, which is fine):
+Examples NOT caught (the linter recognizes these as content-carrying):
 - `h : 0 < n` — specific proposition about a natural number
 - `inst : Fintype α` — typeclass constraint
+- `R : T → T → Prop` — a relation, instantiated by the caller
+- `A : Set T` — a set (unfolds to `T → Prop`), instantiated by the caller
+- `p : T → Prop` — a predicate, instantiated by the caller
 
 Use `@[nolint barePropField]` to suppress for intentional cases. -/
 @[env_linter] public def barePropField : Batteries.Tactic.Lint.Linter where

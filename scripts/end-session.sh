@@ -920,7 +920,7 @@ fi
 echo "|   Done:   $(printf '%-30s' "$DONE (of $((TOTAL + DONE)))")|"
 echo "|   Open:   $(printf '%-30s' "$TOTAL remaining")|"
 echo "|   Ready:  $(printf '%-30s' "$READY for next session")|"
-WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ | bc 2>/dev/null || echo "0")
+WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" --exclude=Linter.lean 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ | bc 2>/dev/null || echo "0")
 echo "|   Weak:   $(printf '%-30s' "$WEAK_AXIOMS bare-Prop structures")|"
 if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
 echo "|                                          |"
