@@ -464,6 +464,10 @@ wait $PID_UNUSED_HYP  || echo "   (unused-hypothesis failed)"
 wait $PID_AXIOM_DISCHARGE || echo "   (axiom-discharge failed)"
 wait $PID_EXFALSO     || echo "   (exfalso failed)"
 wait $PID_PROOF_KIND  || echo "   (proof-kind failed)"
+
+# Emit honesty events to the live feed (counts + deltas + alarms)
+bash scripts/emit-honesty-events.sh "$SESSION_NUM" 2>/dev/null || true
+
 wait $PID_GIT         || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HYPOTHESIS  || { echo "   (hypothesis failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HISTORY     || { echo "   (history failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }

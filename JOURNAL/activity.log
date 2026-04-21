@@ -5305,3 +5305,12 @@
 }
 [18:12:31] build | 248 | session start: build clean (1 lines, 0
 0 sorry)
+[18:18:07] pipeline_step | honesty | counts: 653g / 20s / 12a / 1v (+60 silent-axd, 2 stuck)
+[18:18:08] milestone | session_248 | honest-count baseline: 653 genuine / 20 specified / 12 axiom-discharged / 1 vacuous / 2 stuck (of 708 declarations)
+[18:18:18] pipeline_step | honesty | counts: 653g / 20s / 12a / 1v (+60 silent-axd, 2 stuck)
+[18:18:18] insight | honest_count_shift | genuine proofs: 650 -> 653 (+3 this session)
+[18:18:19] axiom_alarm | session_249 | silent axiom-discharged theorems grew: 55 -> 60 (+5). These theorems are not tracked in sorry-db but detect-axiom-discharge.py sees them.
+[18:18:20] note | conditional_form_new | +5 new conditional-form theorem(s) in sorry-db (now 20). They take the conclusion as a hypothesis and tuple-project.
+[18:19:45] pipeline_step | honesty | counts: 653g / 20s / 12a / 1v (+60 silent-axd, 2 stuck)
+[18:19:46] insight | honest_count_shift | genuine proofs: 652 -> 653 (+1 this session)
+[18:19:47] axiom_alarm | session_247 | silent axiom-discharged theorems grew: 58 -> 60 (+2). These theorems are not tracked in sorry-db but detect-axiom-discharge.py sees them.

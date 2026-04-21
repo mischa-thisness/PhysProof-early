@@ -520,6 +520,9 @@ cat "$TMPDIR_END/se-hon-axd" "$TMPDIR_END/se-hon-exf" "$TMPDIR_END/se-hon-uh" 2>
 SE_PKIND_OUT=$(python3 scripts/classify-proof-kind.py --summary 2>/dev/null || echo "(proof-kind unavailable)")
 echo "    Proof-kind: $SE_PKIND_OUT"
 
+# Emit honesty events to the live feed (counts + deltas + alarms)
+bash scripts/emit-honesty-events.sh 2>/dev/null || true
+
 mark_phase "B_calibration" "PASS" "calibrated, $DEADEND_COUNT deadends flagged, honesty audit refreshed"
 
 # ══════════════════════════════════════════════════════════════════════

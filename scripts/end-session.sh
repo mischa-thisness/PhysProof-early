@@ -350,6 +350,14 @@ cat "$TMPDIR_END/honesty-axd" "$TMPDIR_END/honesty-exf" "$TMPDIR_END/honesty-uh"
 PKIND_OUT=$(python3 scripts/classify-proof-kind.py --summary 2>/dev/null || echo "(proof-kind classifier unavailable)")
 echo "    Proof-kind: $PKIND_OUT"
 
+# Emit honesty events to the live feed (counts + deltas + alarms).
+# Uses .proof-kind-summary.prev.json to detect session-over-session changes:
+#   - insight honest_count_shift   on genuine-count change
+#   - axiom_alarm session_NNN      on silent axiom-discharged growth
+#   - note conditional_form_new    on new conditional-form findings
+#   - note vacuous_new             on new vacuous/exfalso findings
+bash scripts/emit-honesty-events.sh 2>/dev/null || true
+
 # Intelligence loop: auto-calibrate difficulty, auto-emit thinking events, emission analytics
 echo "  Intelligence loop:"
 AUTOCAL_OUT=$(python3 scripts/calibrate-difficulty.py --auto --apply 2>/dev/null || echo "(auto-calibrate unavailable)")

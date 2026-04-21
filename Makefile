@@ -566,3 +566,5 @@ honesty:
 	@echo ""
 	@echo "── Honest proof-kind breakdown ────────────────────────────"
 	@python3 scripts/classify-proof-kind.py --markdown
+	@echo ""
+	@bash scripts/emit-honesty-events.sh 2>/dev/null || true
