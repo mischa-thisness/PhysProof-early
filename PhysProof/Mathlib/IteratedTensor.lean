@@ -4,6 +4,62 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: PhysProof
 -/
 
+/- @dashboard
+id: iterated_tensor
+label: Iterated Tensor Power (IPS)
+phase: 0
+difficulty: medium
+blocks: mathlib_debt, fock
+blockedBy: ulift_inner_product
+desc: n-fold iterated tensor product h^(⊗n) of an inner product space with itself, equipped with the induced InnerProductSpace structure via `Nat.rec` over a bundled TensorWithIPS carrier.
+relevance: Plugs a concrete Mathlib gap. Mathlib has PiTensorProduct but no InnerProductSpace instance; TensorProduct.InnerProductSpace only bi-tensors at a time. This recursive construction is the upstream prerequisite for the Fock space symmetric/exterior powers.
+ref: Reed & Simon Vol. II, Ch. X.7
+integrity: 100
+findings: 0
+contagion: 0
+---
+# Iterated Tensor Power with Inner Product
+
+Recursive n-fold tensor product h^(⊗n) built from `TensorProduct` with IPS
+structure propagated by `Nat.rec` over a bundled carrier. The workaround
+for Mathlib's missing `InnerProductSpace (⊗[𝕜]^n h)` instance.
+-/
+
+/- NARRATIVE
+This file plugs one of the two concrete Mathlib gaps tracked in
+`Axioms/MathLibDebt.lean`: the absence of an `InnerProductSpace` instance on
+the iterated tensor power of a Hilbert space. Mathlib provides
+`PiTensorProduct` but without an IPS instance, and the binary `TensorProduct`
+has one but only at a time. The construction here builds the n-fold tensor
+product via `Nat.rec` over a bundled `TensorWithIPS` carrier that packages
+the underlying type, the normed additive commutative group, and the IPS
+instance into a single structural object; recursion then propagates all
+three levels simultaneously, sidestepping the typeclass-recursion issue that
+arises when `IterTensor 𝕜 h n` is defined recursively but each step requires
+`Module 𝕜` on the partially-constructed argument. The construction is less
+symmetric than a symmetric `n`-fold tensor product (it's left-associated,
+`h ⊗ (h ⊗ (h ⊗ ...))`), but it has a full Hilbert-space structure, which is
+what Fock space needs. This module is the upstream prerequisite for
+`PermanentPosSemidef` and the boson sector inner-product proofs in
+`FockSpace.lean`.
+-/
+
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness, Academic Press (1975)
+  url: https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness
+  "Ch. X.7: iterated tensor product inner product on Fock spaces"
+
+TEXTBOOK: Folland, A Course in Abstract Harmonic Analysis, 2nd ed., CRC (2016)
+  url: https://doi.org/10.1201/b19172
+  doi: 10.1201/b19172
+  cited_by: 1800
+  "§7.3: Hilbert tensor products and their induced inner products"
+
+PAPER: Lean Mathlib, Analysis.InnerProductSpace.TensorProduct (module)
+  url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/TensorProduct.html
+  "Binary TensorProduct IPS — the base case of this construction"
+-/
+
 import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.Multilinear.Curry
