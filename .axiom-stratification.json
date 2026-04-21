@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T21:43:27.176602+00:00",
+  "generated": "2026-04-21T23:55:50.435328+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -524,7 +524,7 @@
     {
       "name": "ConstructorRetainsAbility.placeholder",
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
-      "line": 228,
+      "line": 227,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -540,7 +540,7 @@
     {
       "name": "CsgOriginaryHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
-      "line": 260,
+      "line": 257,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -628,7 +628,7 @@
     {
       "name": "HauptvermutungHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 128,
+      "line": 127,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -668,7 +668,7 @@
     {
       "name": "KleitmanRothschildHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 180,
+      "line": 179,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -716,7 +716,7 @@
     {
       "name": "MalamentTheoremHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 153,
+      "line": 152,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -796,7 +796,7 @@
     {
       "name": "RideoutSorkinClassificationHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
-      "line": 242,
+      "line": 239,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -804,7 +804,7 @@
     {
       "name": "SpinNetworkFromTriangulationHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 330,
+      "line": 340,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -812,7 +812,7 @@
     {
       "name": "SpinNetworkHolonomyHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 353,
+      "line": 363,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -900,7 +900,7 @@
     {
       "name": "VolumeOperatorSelfAdjointHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 308,
+      "line": 318,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -908,7 +908,7 @@
     {
       "name": "VolumeZeroLowValenceHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 286,
+      "line": 296,
       "level": 5,
       "level_name": "Placeholder",
       "reason": "Name contains placeholder/stub"
@@ -971,17 +971,6 @@
     }
   ],
   "trust_scores": [
-    {
-      "node_id": "benincasa_dowker",
-      "trust_level": 6,
-      "trust_name": "Open Sorry",
-      "axioms_in_closure": [
-        "BDActionContinuumLimitHolds.placeholder",
-        "[open sorry in benincasa_dowker]",
-        "order_plus_number_eq_geometry",
-        "dilworth_statement"
-      ]
-    },
     {
       "node_id": "digital_physics",
       "trust_level": 6,
@@ -1183,7 +1172,6 @@
         "LawWithoutLawHolds.placeholder",
         "BitCountDeterminesDimensionHolds.placeholder",
         "BDActionContinuumLimitHolds.placeholder",
-        "[open sorry in benincasa_dowker]",
         "RideoutSorkinClassificationHolds.placeholder",
         "CsgOriginaryHolds.placeholder",
         "SprinklingExpectedCountHolds.placeholder",
@@ -1212,6 +1200,7 @@
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "LieAlgValued2FormIsSmooth.placeholder",
+        "[open sorry in fock]",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1224,43 +1213,6 @@
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom",
         "ClebschGordanDecompHolds.placeholder"
-      ]
-    },
-    {
-      "node_id": "spin_network",
-      "trust_level": 6,
-      "trust_name": "Open Sorry",
-      "axioms_in_closure": [
-        "VolumeZeroLowValenceHolds.placeholder",
-        "VolumeOperatorSelfAdjointHolds.placeholder",
-        "SpinNetworkFromTriangulationHolds.placeholder",
-        "SpinNetworkHolonomyHolds.placeholder",
-        "[open sorry in spin_network]",
-        "ClebschGordanDecompHolds.placeholder",
-        "LieGroupRepIsSmooth.placeholder"
-      ]
-    },
-    {
-      "node_id": "spinfoam_model",
-      "trust_level": 6,
-      "trust_name": "Open Sorry",
-      "axioms_in_closure": [
-        "SpinfoamBoundaryHolds.placeholder",
-        "BarrettCraneAmplitudeHolds.placeholder",
-        "EPRLAmplitudeHolds.placeholder",
-        "SpinfoamReggeLimitHolds.placeholder",
-        "SpinfoamPartitionFunctionHolds.placeholder",
-        "SpinfoamCosmologicalConstantHolds.placeholder",
-        "SpinfoamCompositionHolds.placeholder",
-        "VolumeZeroLowValenceHolds.placeholder",
-        "VolumeOperatorSelfAdjointHolds.placeholder",
-        "SpinNetworkFromTriangulationHolds.placeholder",
-        "SpinNetworkHolonomyHolds.placeholder",
-        "[open sorry in spin_network]",
-        "CheegerMullerSchraderHolds.placeholder",
-        "ReggeParallelsWilsonHolds.placeholder",
-        "ClebschGordanDecompHolds.placeholder",
-        "LieGroupRepIsSmooth.placeholder"
       ]
     },
     {
@@ -1297,6 +1249,16 @@
       "trust_name": "Placeholder",
       "axioms_in_closure": [
         "KraftInequalityHolds.placeholder"
+      ]
+    },
+    {
+      "node_id": "benincasa_dowker",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "BDActionContinuumLimitHolds.placeholder",
+        "order_plus_number_eq_geometry",
+        "dilworth_statement"
       ]
     },
     {
@@ -1703,6 +1665,41 @@
         "MontgomeryPairCorrelationHolds.placeholder",
         "ConnesTraceFormulaHolds.placeholder",
         "stones_theorem_bijection_nontrivial_axiom"
+      ]
+    },
+    {
+      "node_id": "spin_network",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "VolumeZeroLowValenceHolds.placeholder",
+        "VolumeOperatorSelfAdjointHolds.placeholder",
+        "SpinNetworkFromTriangulationHolds.placeholder",
+        "SpinNetworkHolonomyHolds.placeholder",
+        "ClebschGordanDecompHolds.placeholder",
+        "LieGroupRepIsSmooth.placeholder"
+      ]
+    },
+    {
+      "node_id": "spinfoam_model",
+      "trust_level": 5,
+      "trust_name": "Placeholder",
+      "axioms_in_closure": [
+        "SpinfoamBoundaryHolds.placeholder",
+        "BarrettCraneAmplitudeHolds.placeholder",
+        "EPRLAmplitudeHolds.placeholder",
+        "SpinfoamReggeLimitHolds.placeholder",
+        "SpinfoamPartitionFunctionHolds.placeholder",
+        "SpinfoamCosmologicalConstantHolds.placeholder",
+        "SpinfoamCompositionHolds.placeholder",
+        "VolumeZeroLowValenceHolds.placeholder",
+        "VolumeOperatorSelfAdjointHolds.placeholder",
+        "SpinNetworkFromTriangulationHolds.placeholder",
+        "SpinNetworkHolonomyHolds.placeholder",
+        "CheegerMullerSchraderHolds.placeholder",
+        "ReggeParallelsWilsonHolds.placeholder",
+        "ClebschGordanDecompHolds.placeholder",
+        "LieGroupRepIsSmooth.placeholder"
       ]
     },
     {
@@ -2757,7 +2754,7 @@
       "4": 17,
       "5": 71
     },
-    "avg_trust_level": 2.62,
+    "avg_trust_level": 2.61,
     "nodes_total": 194,
     "nodes_at_level_0_1": 106,
     "nodes_at_level_3_plus": 85

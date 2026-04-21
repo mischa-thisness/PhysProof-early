@@ -102,7 +102,6 @@ labeled 0, 1, 2, ..., n-1 in birth order.
 The label records the order in which elements were born during
 sequential growth. Element 0 was born first, element 1 second, etc.
 The causal relations between them form a partial order. -/
-@[nolint barePropField]
 structure LabeledCauset where
   /-- Number of elements (growth stage) -/
   size : ℕ
@@ -162,7 +161,6 @@ their own pasts, then the transition probabilities are equal.
 This is the discrete analog of relativistic causality: the birth
 of a new element is influenced only by events in its causal past,
 not by spacelike-separated events. -/
-@[nolint barePropField]
 structure BellCausality (rule : TransitionRule) : Prop where
   /-- Transitions depend only on the past of the new element.
       If two orderings agree on the restriction to the past set
@@ -182,7 +180,6 @@ maps one past set to another, the probabilities are equal.
 
 This is the discrete analog of diffeomorphism invariance: the laws
 of physics don't depend on how you label the spacetime points. -/
-@[nolint barePropField]
 structure GeneralCovariance (rule : TransitionRule) : Prop where
   /-- Probabilities are invariant under relabeling.
       An order-preserving bijection that maps past set S1 to S2

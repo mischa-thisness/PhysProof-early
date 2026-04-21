@@ -55,6 +55,7 @@ import PhysProof.Linter
 import PhysProof.Algebra.LieGroup.SU2Irreps
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Data.Real.Sqrt
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # Spin Networks and LQG Operators
@@ -251,30 +252,40 @@ axiom-discharge -- to a tracked sorry on a real statement. -/
 theorem areaSpectrum_discrete {gamma_lP2 : ℝ} (hg : 0 < gamma_lP2)
     (edges : List SpinLabel) (hne : ∃ j ∈ edges, (j : ℝ) > 0) :
     area_gap gamma_lP2 ≤ areaEigenvalue gamma_lP2 edges := by
-  sorry
-  -- SORRY STATUS: Area gap is a lower bound on every nonzero-spin
-  --   area eigenvalue on the concrete `areaEigenvalue` formula
-  --   (the computational surrogate for LQG discreteness).
-  -- DIFFICULTY: medium
-  -- STRATEGY: pick the witness j from `hne`, reduce
-  --   `areaEigenvalue` on the singleton `[j]` via
-  --   `Real.sqrt_le_sqrt` monotonicity, and bound the per-edge
-  --   contribution `8 π γ ℓ_P² Real.sqrt (j*(j+2)/4)` below by
-  --   `8 π γ ℓ_P² Real.sqrt (3/4)` (the j=1 spin-1/2 value). Remaining
-  --   edges contribute non-negatively, so the list sum dominates the
-  --   singleton bound. The key missing Mathlib lemma is the numeric
-  --   bound `(3:ℝ)/4 ≤ j*(j+2)/4` for `j ≥ 1` (trivial algebra) plus
-  --   `Real.sqrt` monotonicity (in Mathlib as `Real.sqrt_le_sqrt`).
+  obtain ⟨j, hj_mem, hj_pos⟩ := hne
+  have hj_ge_one_nat : 1 ≤ j := by
+    have : (0 : ℝ) < (j : ℝ) := hj_pos
+    exact_mod_cast this
+  have hj_ge_one_real : (1 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj_ge_one_nat
+  have hratio : (3 : ℝ) / 4 ≤ (j : ℝ) * ((j : ℝ) + 2) / 4 := by
+    have hjj2 : (3 : ℝ) ≤ (j : ℝ) * ((j : ℝ) + 2) := by nlinarith [hj_ge_one_real]
+    linarith
+  have hfactor_nonneg : 0 ≤ 8 * Real.pi * gamma_lP2 := by
+    have := Real.pi_pos
+    positivity
+  unfold area_gap areaEigenvalue
+  apply mul_le_mul_of_nonneg_left _ hfactor_nonneg
+  apply le_trans (Real.sqrt_le_sqrt hratio)
+  apply List.single_le_sum
+  · intro x hx
+    rw [List.mem_map] at hx
+    obtain ⟨k, _, rfl⟩ := hx
+    exact Real.sqrt_nonneg _
+  · rw [List.mem_map]
+    refine ⟨(j : ℝ), ?_, rfl⟩
+    simp only [List.pure_def, List.bind_eq_flatMap, List.mem_flatMap,
+               List.mem_singleton]
+    exact ⟨j, hj_mem, rfl⟩
+  -- Session 254: proved via List.single_le_sum. Strategy worked as stated
+  -- in session 251's note: factor 8πγ_lP² (positive), reduce to
+  -- sqrt(3/4) ≤ Σ sqrt(j(j+2)/4). The witness j ≥ 1 gives j(j+2) ≥ 3
+  -- via nlinarith; Real.sqrt_le_sqrt lifts this under the square root;
+  -- List.single_le_sum extends the witness term to the full list sum
+  -- (all other terms are nonneg via Real.sqrt_nonneg).
   -- REFERENCE: Ashtekar & Lewandowski (1997), Section 4, "Quantum
   --   Theory of Geometry I: Area Operators", Class. Quantum Grav. 14
   --   A55-A82. See also Rovelli & Smolin (1995) for the original area
   --   spectrum calculation.
-  -- BLOCKER-CLASS: Mathlib-blocked (needs monotonicity of
-  --   `Real.sqrt (j*(j+2)/4)` on `j ≥ 1`; this is elementary but
-  --   not yet packaged). See `blocked_by: su2_irreps` in `.sorry-db`.
-  -- NOTE: Session 251 restructured from opaque-Prop wrapper
-  --   (`AreaSpectrumDiscreteHolds.placeholder`) to tracked sorry on
-  --   a real statement.
 
 -- ============================================================
 -- VOLUME OPERATOR
@@ -371,3 +382,10 @@ theorem spinNetwork_holonomy : SpinNetworkHolonomyHolds :=
   -- REFERENCE: Thiemann, "Modern Canonical Quantum GR" (2007), Section 5
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry areaSpectrum_discrete
+end PhysProof.Pregeometry
+-- ============================================================

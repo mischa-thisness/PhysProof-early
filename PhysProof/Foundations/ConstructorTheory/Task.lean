@@ -155,7 +155,6 @@ is "performed" when a system in any state in the input attribute is
 transformed to some state in the output attribute.
 
 Reference: Deutsch (2013), Definition 1. -/
-@[nolint barePropField]
 structure Task (S : Type*) where
   /-- The input attribute: the set of states the task accepts. -/
   input : Attribute S

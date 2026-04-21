@@ -213,7 +213,6 @@ measure at most 2^{n-m} · 2^{-n} = 2^{-m}.
 
 Reference: Martin-Löf (1966), Definition 1;
            Li & Vitanyi (2019), Definition 2.4.1. -/
-@[nolint barePropField]
 structure MLTest where
   /-- The m-th level of the test: a set of "suspicious" sequences. -/
   level : ℕ → Set InfSequence

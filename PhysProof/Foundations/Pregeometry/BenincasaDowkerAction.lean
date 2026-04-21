@@ -294,6 +294,14 @@ theorem bdAction_continuum_limit : BDActionContinuumLimitHolds :=
   -- DIFFICULTY: Very hard (needs Poisson process + Lorentzian geometry)
   -- REFERENCE: Benincasa & Dowker (2010), Theorem 1
 
+/-- Local `CausalSet` instance on `Fin 2` used only by `bdAction_2d_chain_example`.
+    `Fin n` has a canonical `LinearOrder` (giving `PartialOrder`), Mathlib's
+    `Fin.instLocallyFiniteOrder`, and is `Countable` via `Fintype`. -/
+private instance causalSetFin2 : CausalSet (Fin 2) where
+  toPartialOrder := inferInstance
+  toLocallyFiniteOrder := inferInstance
+  countable := inferInstance
+
 /-- **2D BD action on a 2-element chain is well-defined and finite**.
 
 For any 2-element causal set (a chain `x <= y`), the Benincasa-Dowker
@@ -321,27 +329,57 @@ theorem bdAction_2d_chain_example :
     ∃ (C : Type) (_inst1 : CausalSet C) (_inst2 : DecidableEq C)
       (_inst3 : Fintype C) (_inst4 : DecidableLE C),
       @benincasaDowkerAction C _inst1 _inst2 _inst3 _inst4 2 2 = 6 := by
-  sorry
-  -- SORRY STATUS: Existence of a 2-element causal chain whose 2D
-  --   Benincasa-Dowker action evaluates to the concrete value 6.
-  -- DIFFICULTY: medium
-  -- STRATEGY: provide `C := Fin 2` witness with the natural `<`
-  --   order, the standard `DecidableEq`/`Fintype`/`DecidableLE`
-  --   instances, and a `CausalSet` instance. Then `decide`/`rfl` or
-  --   explicit `Finset.sum` evaluation should discharge the equation:
-  --   on a 2-element chain {x, y} with x < y the three ordered pairs
-  --   (x,x), (y,y), (x,y) each contribute `bdCoefficient2d 0 = 2`
-  --   via the k=0 term (open interval empty, powerset of ∅ has one
-  --   subset of cardinality 0), totalling 6. Blocked on providing
-  --   a `CausalSet (Fin 2)` instance — see `blocked_by: causal_set`
-  --   in `.sorry-db`.
-  -- REFERENCE: Benincasa & Dowker (2010), Table I; see the docstring
-  --   on `bdCoefficient2d` above for the coefficient derivation.
-  -- BLOCKER-CLASS: Architectural (needs `CausalSet (Fin 2)` instance
-  --   infrastructure; the equation itself is a finite computation).
-  -- NOTE: Session 251 restructured from opaque wrapper to tracked
-  --   sorry on a real statement (specific value 6, not 2 as the
-  --   prior docstring miscounted).
+  refine ⟨Fin 2, inferInstance, inferInstance, inferInstance, inferInstance, ?_⟩
+  -- Step 1: Every open causal interval on Fin 2 is empty.
+  have h_oc : ∀ x y : Fin 2, openCausalInterval x y = ∅ := by
+    intro x y
+    ext z
+    simp only [openCausalInterval, causalInterval, Finset.mem_filter,
+               Finset.mem_Icc, Finset.notMem_empty, ne_eq]
+    fin_cases x <;> fin_cases y <;> fin_cases z <;> decide
+  -- Step 2: Hence orderIntervalCount x y k = (1 if k=0 else 0).
+  have h_oic : ∀ (x y : Fin 2) (k : ℕ),
+      (orderIntervalCount x y k : ℝ) = if k = 0 then 1 else 0 := by
+    intro x y k
+    unfold orderIntervalCount
+    rw [h_oc x y, Finset.powerset_empty]
+    by_cases hk : k = 0
+    · subst hk
+      rw [Finset.filter_singleton]
+      simp
+    · rw [Finset.filter_singleton]
+      simp [hk, Ne.symm hk]
+  -- Step 3: bdCoefficient 2 k reduces to the integer bdCoefficient2d k.
+  have h_bdc : ∀ k, bdCoefficient 2 k = (bdCoefficient2d k : ℝ) := by
+    intro k
+    unfold bdCoefficient
+    simp
+  -- Step 4: Inner sum = bdCoefficient2d 0 = 2 for any (x,y) with x ≤ y.
+  have h_inner : ∀ x y : Fin 2,
+      (Finset.range (2 + 1)).sum
+        (fun k => bdCoefficient 2 k * (orderIntervalCount x y k : ℝ)) = 2 := by
+    intro x y
+    simp only [h_bdc, h_oic]
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
+    simp [bdCoefficient2d]
+  -- Step 5: Three ordered pairs (0,0), (0,1), (1,1) each contribute 2.
+  unfold benincasaDowkerAction
+  rw [Fin.sum_univ_two]
+  rw [Fin.sum_univ_two (f := fun y => _), Fin.sum_univ_two (f := fun y => _)]
+  have h00 : (0 : Fin 2) ≤ 0 := le_refl _
+  have h01 : (0 : Fin 2) ≤ 1 := by decide
+  have h10 : ¬((1 : Fin 2) ≤ 0) := by decide
+  have h11 : (1 : Fin 2) ≤ 1 := le_refl _
+  simp only [if_pos h00, if_pos h01, if_neg h10, if_pos h11]
+  rw [h_inner, h_inner, h_inner]
+  norm_num
+  -- Session 254: proved via direct computation. Strategy from session 251
+  -- worked: CausalSet (Fin 2) via anonymous-structure syntax inheriting from
+  -- Fin's LinearOrder/LocallyFiniteOrder/Fintype. All open causal intervals
+  -- are empty on Fin 2 (no middle elements), so orderIntervalCount x y k
+  -- reduces to (1 if k=0 else 0). Inner sum per pair = bdCoefficient2d 0 = 2.
+  -- Three pairs with x ≤ y ((0,0), (0,1), (1,1)) → total 6.
+  -- REFERENCE: Benincasa & Dowker (2010), Table I.
 
 end PhysProof.Pregeometry
 
@@ -350,5 +388,6 @@ end PhysProof.Pregeometry
 namespace PhysProof.Pregeometry
 -- bdCoefficient is now sorry-free; bdAction_singleton depends only on sorry-free defs
 assert_no_sorry bdAction_singleton
+assert_no_sorry bdAction_2d_chain_example
 end PhysProof.Pregeometry
 -- ============================================================

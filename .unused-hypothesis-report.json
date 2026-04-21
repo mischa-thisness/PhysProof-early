@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T21:43:28.603728+00:00",
+  "generated": "2026-04-21T23:55:51.875347+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -269,7 +269,7 @@
         "hg"
       ],
       "total_hypotheses": 2,
-      "proof_preview": "by   sorry                                                                                                                                                      "
+      "proof_preview": "by   obtain \u27e8j, hj_mem, hj_pos\u27e9 := hne   have hj_ge_one_nat : 1 \u2264 j := by     have : (0 : \u211d) < (j : \u211d) := hj_pos     exact_mod_cast this   have hj_ge_one_real :"
     },
     {
       "name": "asymptotic_freedom_SUN",
@@ -374,7 +374,7 @@
     {
       "name": "cluster_expansion_exponentialDecay",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 383,
+      "line": 382,
       "unused": [
         "hm"
       ],
@@ -394,7 +394,7 @@
     {
       "name": "compressibleAtLength_eq",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 429,
+      "line": 428,
       "unused": [
         "hmn"
       ],
@@ -554,7 +554,7 @@
     {
       "name": "kpMargin_pos",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 720,
+      "line": 719,
       "unused": [
         "h"
       ],
@@ -564,7 +564,7 @@
     {
       "name": "kpMargin_resilient",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 738,
+      "line": 737,
       "unused": [
         "hbound"
       ],

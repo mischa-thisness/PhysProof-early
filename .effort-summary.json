@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-21T21:43:27Z",
+  "generated_at": "2026-04-21T23:55:50Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,8 +8,8 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 4,
-    "red": 4,
+    "total_open": 2,
+    "red": 2,
     "yellow": 0,
     "green": 0,
     "zero_attempts": 0,
@@ -74,60 +74,6 @@
         "completeness",
         "infinite-dim-algebraic-tensor"
       ],
-      "verdict": "RED",
-      "attempts": 1,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {
-        "legacy": 1
-      },
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 1/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem areaSpectrum_discrete",
-      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 251,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "verdict": "RED",
-      "attempts": 1,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {
-        "legacy": 1
-      },
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 1/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem bdAction_2d_chain_example",
-      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 320,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
       "verdict": "RED",
       "attempts": 1,
       "distinct_families": 0,

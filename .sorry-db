@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-21T15:43:26.333766",
+  "generated": "2026-04-21T17:55:49.613886",
   "stats": {
-    "total": 4,
-    "total_sorry_tokens": 4,
-    "done": 706,
+    "total": 2,
+    "total_sorry_tokens": 2,
+    "done": 708,
     "vacuous": 0,
-    "ready": 2,
+    "ready": 0,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -47,10 +47,10 @@
         "done_tokens": 10
       },
       "6": {
-        "open": 2,
-        "done": 17,
-        "open_tokens": 2,
-        "done_tokens": 17
+        "open": 0,
+        "done": 19,
+        "open_tokens": 0,
+        "done_tokens": 19
       },
       "7": {
         "open": 0,
@@ -9899,7 +9899,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] (from journal)",
-      "line": 172,
+      "line": 171,
       "missing_typeclasses": [],
       "name": "def classicalMedium",
       "reference": "",
@@ -9944,7 +9944,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] statement fix + proof",
-      "line": 249,
+      "line": 248,
       "missing_typeclasses": [],
       "name": "theorem quantum_no_cloning_from_constructors",
       "reference": "Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5",
@@ -9988,7 +9988,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 85] [success] statement fix + proof",
-      "line": 307,
+      "line": 306,
       "missing_typeclasses": [],
       "name": "theorem finiteSpectrum_is_classical_info",
       "reference": "",
@@ -12661,7 +12661,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] outOfFuel stub",
-      "line": 328,
+      "line": 327,
       "missing_typeclasses": [],
       "name": "def typeCheck",
       "reference": "Lean4Lean addDecl (arXiv:2403.14064, Section 7)",
@@ -12703,7 +12703,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] Set.ncard",
-      "line": 356,
+      "line": 355,
       "missing_typeclasses": [],
       "name": "def VEnv.size",
       "reference": "",
@@ -12786,13 +12786,13 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 320,
+      "line": 328,
       "name": "theorem bdAction_2d_chain_example",
       "kind": "theorem",
       "decl_name": "bdAction_2d_chain_example",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "provide `C := Fin 2` witness with the natural `<`",
       "reference": "",
@@ -12804,8 +12804,8 @@
         "pregeometry_target"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-21T15:22:34.981230",
-      "last_attempt_notes": "[partial] documentation pass: added SORRY STATUS / DIFFICULTY / STRATEGY / REFERENCE / BLOCKER-CLASS inline; no proof attempt",
+      "last_attempt": "2026-04-21T17:46:19.929838",
+      "last_attempt_notes": "[success] direct: CausalSet (Fin 2) instance + Finset.filter_singleton: Private instance causalSetFin2 + fin_cases on all pairs to show open intervals empty; Finset.filter_singleton reduces orderIntervalCount to (k=0?1:0); inner sum=2 per pair, 3 pairs=6",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -12816,7 +12816,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 254,
+          "strategy": "direct: CausalSet (Fin 2) instance + Finset.filter_singleton",
+          "result": "success",
+          "reason": "Private instance causalSetFin2 + fin_cases on all pairs to show open intervals empty; Finset.filter_singleton reduces orderIntervalCount to (k=0?1:0); inner sum=2 per pair, 3 pairs=6",
+          "timestamp": "2026-04-21T17:46:19.929838"
+        }
+      ]
     },
     {
       "attempt_history": [
@@ -12998,9 +13007,9 @@
       "name": "theorem areaSpectrum_discrete",
       "kind": "theorem",
       "decl_name": "areaSpectrum_discrete",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "pick the witness j from `hne`, reduce",
       "reference": "",
@@ -13013,8 +13022,8 @@
         "spinfoam_model"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-21T15:22:36.527296",
-      "last_attempt_notes": "[partial] documentation pass: added SORRY STATUS / DIFFICULTY / STRATEGY / REFERENCE / BLOCKER-CLASS inline; no proof attempt",
+      "last_attempt": "2026-04-21T17:37:03.398576",
+      "last_attempt_notes": "[success] direct: List.single_le_sum + sqrt monotonicity + nlinarith: Witness j>=1 gives j(j+2)>=3; Real.sqrt_le_sqrt + single_le_sum close the proof in 15 lines",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -13025,7 +13034,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 254,
+          "strategy": "direct: List.single_le_sum + sqrt monotonicity + nlinarith",
+          "result": "success",
+          "reason": "Witness j>=1 gives j(j+2)>=3; Real.sqrt_le_sqrt + single_le_sum close the proof in 15 lines",
+          "timestamp": "2026-04-21T17:37:03.398576"
+        }
+      ]
     },
     {
       "attempt_history": [
@@ -13150,7 +13168,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] (from journal)",
-      "line": 255,
+      "line": 254,
       "missing_typeclasses": [],
       "name": "def MLRandom",
       "reference": "",
@@ -21566,7 +21584,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] KP condition + exp(a(\u03b3))\u22651",
-      "line": 310,
+      "line": 309,
       "missing_typeclasses": [],
       "name": "theorem cluster_expansion_convergence",
       "reference": "Brydges, Les Houches (1984), Thm 2.1",
@@ -21614,7 +21632,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] Bridge polymer union bound",
-      "line": 383,
+      "line": 382,
       "missing_typeclasses": [],
       "name": "theorem cluster_expansion_exponentialDecay",
       "reference": "Glimm, Jaffe & Spencer (1975), Thm 4.1",
@@ -21662,7 +21680,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] \u03b2_c=1, \u0394=\u03b2/2",
-      "line": 480,
+      "line": 479,
       "missing_typeclasses": [],
       "name": "theorem weakCoupling_massGap",
       "reference": "Seiler (1982), Ch. 4; Osterwalder & Seiler (1978)",
@@ -32885,8 +32903,8 @@
         }
       ],
       "axiom_count": 1,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
@@ -33191,8 +33209,8 @@
         }
       ],
       "axiom_count": 4,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
