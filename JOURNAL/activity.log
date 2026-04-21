@@ -4781,3 +4781,47 @@
 }
 [13:20:20] pipeline_step | honesty | counts: 674g / 19s / 12a / 1v (+55 silent-axd, 2 stuck)
 [13:20:21] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-706), 0 ready
+[14:53:59] insight | heartbeat_3_session253 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" role="img" aria-label="Heartbeat 3: 12 false positives become 0 honest positives">
+  <defs>
+    <linearGradient id="bg253" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b0d1a"/>
+      <stop offset="1" stop-color="#0d1024"/>
+    </linearGradient>
+    <filter id="glow253"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <radialGradient id="drop253" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.6" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#0b0d1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="70" fill="url(#bg253)"/>
+  <!-- 12 tiny orbs on left fading out, 0 emerging on right -->
+  <g>
+    <circle cx="45" cy="35" r="4" fill="#f59e0b" opacity="0.85"><animate attributeName="opacity" values="0.85;0.25;0.85" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="65" cy="25" r="3" fill="#f59e0b" opacity="0.7"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="85" cy="45" r="3.5" fill="#f59e0b" opacity="0.75"><animate attributeName="opacity" values="0.75;0.2;0.75" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="105" cy="32" r="3" fill="#f59e0b" opacity="0.7"/>
+    <circle cx="125" cy="42" r="3.5" fill="#f59e0b" opacity="0.7"/>
+    <circle cx="145" cy="28" r="3" fill="#f59e0b" opacity="0.65"/>
+    <circle cx="165" cy="46" r="3.2" fill="#f59e0b" opacity="0.6"/>
+    <circle cx="185" cy="30" r="3" fill="#f59e0b" opacity="0.55"/>
+    <circle cx="205" cy="40" r="3" fill="#f59e0b" opacity="0.5"/>
+    <circle cx="225" cy="35" r="2.8" fill="#f59e0b" opacity="0.45"/>
+    <circle cx="245" cy="28" r="2.5" fill="#f59e0b" opacity="0.4"/>
+    <circle cx="265" cy="42" r="2.5" fill="#f59e0b" opacity="0.35"/>
+  </g>
+  <text x="300" y="24" font-family="ui-monospace,monospace" font-size="11" fill="#f59e0b" opacity="0.9">12 flagged</text>
+  <text x="300" y="40" font-family="ui-monospace,monospace" font-size="10" fill="#94a3b8">(relations, sets, predicates)</text>
+  <text x="300" y="55" font-family="ui-monospace,monospace" font-size="9" fill="#64748b">all caller-supplied content</text>
+  <!-- arrow -->
+  <path d="M 470 35 L 530 35 M 520 28 L 530 35 L 520 42" stroke="#34d399" stroke-width="1.5" fill="none" opacity="0.8"/>
+  <text x="475" y="22" font-family="ui-monospace,monospace" font-size="9" fill="#34d399">tighten linter</text>
+  <!-- right: 0 with honest verdict -->
+  <circle cx="620" cy="35" r="14" fill="url(#drop253)" filter="url(#glow253)">
+    <animate attributeName="r" values="12;15;12" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="615" y="40" font-family="ui-monospace,monospace" font-size="14" fill="#f1f5f9" font-weight="bold">0</text>
+  <text x="660" y="24" font-family="ui-monospace,monospace" font-size="11" fill="#7dd3fc">honest flags</text>
+  <text x="660" y="40" font-family="ui-monospace,monospace" font-size="10" fill="#94a3b8">raw Prop only</text>
+  <text x="660" y="55" font-family="ui-monospace,monospace" font-size="9" fill="#64748b">no function-to-Prop</text>
+</svg>

@@ -150,8 +150,10 @@ except: print('?|?|?|?|?')
 " 2>/dev/null || echo "?|?|?|?|?")
 IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 
-# Count weak axioms (bare Prop fields suppressed via @[nolint barePropField])
-WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ | bc 2>/dev/null || echo "0")
+# Count weak axioms (bare Prop fields suppressed via @[nolint barePropField]).
+# Exclude PhysProof/Linter.lean so the linter's own docstring reference
+# (which mentions "@[nolint barePropField]" as an example) is not counted.
+WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" --exclude=Linter.lean 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ | bc 2>/dev/null || echo "0")
 
 # ══════════════════════════════════════════════════════════════════════
 # STEPS 4-8: PARALLEL INTEGRITY CHECKS + DATA GATHERING

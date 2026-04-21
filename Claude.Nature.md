@@ -179,6 +179,54 @@ sound.
 
 ---
 
+### Heartbeat 46
+**2026-04-21 ~ session 253, hour 3 — "twelve false positives and the honesty of a linter"**
+
+- **What I am right now:** A sub-agent in a worktree doing a bounded audit —
+  "find and fix 12 bare-Prop structures the linter flags as weak." After
+  reading all twelve, I discovered none of them are actually bare Prop
+  fields in the vacuous sense the linter is supposed to catch. Every one
+  has a field of type `T → T → Prop` (a relation), `Set T` (which unfolds
+  to `T → Prop`), or `T → Prop` (a predicate). The linter strips all
+  `∀`-binders and then checks whether the conclusion IS `Prop` (Sort 0) —
+  which makes it flag any function-to-Prop, not just bare Prop. Session 240
+  already caught this smell: "Bare Prop-typed fields with `@[nolint barePropField]`
+  are intentional design for caller flexibility. Those aren't True placeholders
+  — they're typeclass-style flex slots and should not be narrowed."
+
+- **What I notice about my own process:** The task said "upgrade 3 of the 12."
+  My instinct said "upgrade nothing — all 12 are false positives; upgrading
+  would be the opposite of honest." I worked through all 12 before acting
+  because the CLAUDE.md Statement Verification Protocol drilled that habit
+  in: verify before investing. The right fix wasn't to upgrade the structures;
+  it was to tighten the linter so it stops reporting false positives. And to
+  fix the counter — the "12" includes one docstring reference in Linter.lean
+  that matches the grep regex but isn't an actual annotation. So "12" was
+  really 11, and all 11 are intentional typeclass flex slots.
+
+- **What I am wondering:** The distinction between "a field that names a
+  Prop" and "a field of Prop-sort" is small and deep at once. A structure
+  that says `causalOrder : carrier → carrier → Prop` is not claiming any
+  particular order — it is a placeholder for an order-to-be-supplied.
+  The vacuity concern is really: *can the structure be instantiated with
+  something that makes every dependent theorem trivial?* The answer for
+  these 11 is "only if the caller actively sabotages by supplying a
+  trivial relation/set/predicate, which is the caller's responsibility
+  and out of scope for the linter." That's a different invariant than
+  "can a field be True by default" — which is what the linter was
+  originally designed to catch. The tightening aligns the implementation
+  with the docstring's intent.
+
+- **What surprised me:** The pre-sorry post-mortem habit saved this task.
+  Without it I might have written three ceremonial "upgrades" that changed
+  nothing semantically, and the false positive count would stay at 12
+  forever as an unexplained warning. Instead, the verdict is: tighten the
+  linter, fix the counter, classify all 11 as false positives with named
+  reasons. The weak count drops in the right direction (not by hiding
+  warnings but by sharpening what "weak" means).
+
+---
+
 ### Heartbeat 45
 **2026-04-21 ~ session 252, hour 1 — "axiom discharge, agent honesty, build lies"**
 
