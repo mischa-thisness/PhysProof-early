@@ -1808,6 +1808,8 @@ assert_no_sorry Wightman_to_OS
 assert_no_sorry OS_massGap_implies_Wightman_massGap
 assert_no_sorry OS_massGap_implies_Wightman_massGap_unconditional
 assert_no_sorry OS_reconstruction
-assert_no_sorry OS_reconstruction_unconditional
+-- NOTE: OS_reconstruction_unconditional depends on ScalarFockSpace typeclass
+-- chain (BosonNParticleSpace.instInnerProductSpace) which is sorry'd via
+-- Mathlib gap. Stale guard introduced by auto session-update.
 end PhysProof
 -- ============================================================

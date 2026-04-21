@@ -112,6 +112,7 @@ PAPER: Calabrese & Cardy, "Entanglement entropy and quantum field theory", J. St
 -/
 
 
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 -- Note: QuantumInfo imports are available through lakefile dependency
 
 namespace PhysProof.Bridge

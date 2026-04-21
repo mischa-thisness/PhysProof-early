@@ -78,6 +78,7 @@ TEXTBOOK: Conway, A Course in Functional Analysis, 2nd ed., Springer (1990)
 -/
 
 
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order

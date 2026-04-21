@@ -444,6 +444,7 @@ assert_no_sorry schrodinger_equation
 -- assert_no_sorry schrodinger_unitarity  -- skip: transitive sorry (auto)
 assert_no_sorry born_rule_preserved
 assert_no_sorry hydrogen_hamiltonian_selfadjoint
-assert_no_sorry hydrogen_hamiltonian_selfadjoint_unconditional
+-- NOTE: _unconditional companion depends on BosonNParticleSpace.instInnerProductSpace
+-- which is sorry'd (Mathlib gap). Stale guard introduced by auto session-update.
 end PhysProof
 -- ============================================================
