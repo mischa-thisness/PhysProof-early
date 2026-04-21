@@ -488,6 +488,8 @@ UNUSED_HYP_OUT=$(cat "$TMPDIR_SESSION/unused-hyp.out" 2>/dev/null || echo "")
 AXIOM_DISCHARGE_OUT=$(cat "$TMPDIR_SESSION/axiom-discharge.out" 2>/dev/null || echo "")
 EXFALSO_OUT=$(cat "$TMPDIR_SESSION/exfalso.out" 2>/dev/null || echo "")
 PROOF_KIND_OUT=$(cat "$TMPDIR_SESSION/proof-kind.md" 2>/dev/null || echo "")
+EFFORT_BRIEFING=$(python3 scripts/effort-check.py --briefing 2>/dev/null || echo "")
+EFFORT_SUMMARY=$(python3 scripts/effort-check.py --summary 2>/dev/null || echo "")
 GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
 HYPOTHESIS_MD=$(cat "$TMPDIR_SESSION/hypothesis.md")
 HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
@@ -636,6 +638,14 @@ $(python3 scripts/integrity-summary.py "$TMPDIR_SESSION" 2>/dev/null || echo "(i
 ## Top proof targets (ranked by impact)
 $TARGETS
 
+## Effort audit — under-invested targets
+
+> $EFFORT_SUMMARY
+
+Before declaring ANY target blocked or falling back to \`sorry\`, you must meet the per-target effort minimums (≥ 5 attempts, ≥ 3 strategy families, ≥ 3 probes, ≥ 1 Mathlib search, ≥ 1 counterexample, + post-mortem). See **docs/EFFORT-PROTOCOL.md** for the full protocol. Log every attempt with \`scripts/attempt-log.py\` using strategy prefixes (\`mathlib-lookup:\`, \`direct:\`, \`decomposition:\`, \`alt:\`, \`parallel:\`, \`verification:\`, \`probe:\`, \`POSTMORTEM\`).
+
+$EFFORT_BRIEFING
+
 ## Contagion-aware priority ranking
 $PRIORITY_OUT
 
@@ -746,17 +756,23 @@ $LEAN_FILE_INDEX
    \`./scripts/emit.sh insight <target> "[hypothesis] <what the annotation contributes>"\`
    Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
 5. **Otherwise**: pick the top-ranked ready sorry from the targets above
-6. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
-7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg> [depth]\` throughout the session. Aim for 15-25 events per session.
+6. **Apply the Effort Protocol** (docs/EFFORT-PROTOCOL.md) — the default bias is to under-invest. Before bailing on any target:
+   - Climb the attempt ladder (mathlib-lookup -> direct -> decomposition -> alt -> \`make prove TARGET=<name>\` -> verification)
+   - Log every attempt: \`python3 scripts/attempt-log.py <name> --session $SESSION_ID --strategy '<prefix>:<what>' --result <r> --reason '<why>'\`
+   - Check investment: \`make effort TARGET=<name>\` — **RED verdict means KEEP TRYING**, regardless of how blocked it feels
+   - If genuinely bailing: write POSTMORTEM first (\`--strategy POSTMORTEM --reason '<4-part post-mortem>'\`). No silent \`sorry\` fallbacks.
+   - Tokens are not scarce — the 5h budget exists to be spent. Per-target floors: TRIVIAL 10-30k, EASY 50-100k, MEDIUM 100-300k, HARD 300k-1M.
+7. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
+8. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg> [depth]\` throughout the session. Aim for 15-25 events per session.
    Standard: strategy, attempt, code, error, insight, proved, stuck, build.
    Reasoning (emit 6-10 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
    Audience (emit 3-5 per session): struggle, explain, connection. These educate viewers — write for a general audience.
    Optional depth: 1=general, 2=math-literate (default), 3=Lean-specific. Proved events auto-enrich from sorry-db.
-8. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in docs/SESSION-PROTOCOL.md "Session Journal Requirements" (12 minimum).
+9. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in docs/SESSION-PROTOCOL.md "Session Journal Requirements" (12 minimum).
    Full template with examples: \`JOURNAL/TEMPLATE.md\`. Include \`## Hypothesis annotations\` if any were relevant.
    Update \`.sorry-db\` for any sorry you touched:
    \`python3 scripts/update-sorry.py <name> --status done\`
-9. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
+10. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
    This handles: sorry scan -> CLAUDE.md dynamic section update -> journal bridge -> git commit/push -> dashboard sync -> SourceHut sync.
    For parallel sessions: merge agent worktrees, commit, write journal FIRST, then run \`make end\`.
    \`make end\` must run on the **main** branch (it will refuse to run from worktree branches).

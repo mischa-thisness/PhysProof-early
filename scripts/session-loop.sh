@@ -170,13 +170,20 @@ Priority order:
 - EMIT your approach before writing any code
 - If the statement looks wrong (vacuous, circular, false), EMIT that finding
 
-### 4. Prove + Emit
+### 4. Prove + Emit (under the Effort Protocol)
 - Edit the file, try the approach
 - Use `lake build PhysProof.Module.Name` for fast iteration (NOT full `lake build`)
 - EMIT after each build attempt: what happened, what you learned
+- **Log every attempt** to `.sorry-db`: `python3 scripts/attempt-log.py <name> --session $SESSION_ID --strategy '<prefix>:<what>' --result <fail|partial|success> --reason '<why>'`
+  - Strategy prefixes (the attempt ladder): `mathlib-lookup:`, `direct:`, `decomposition:`, `alt:`, `parallel:`, `verification:`, `probe:`, `POSTMORTEM`
 - On success: `emit.sh proved TARGET "method"` + `python3 scripts/update-sorry.py TARGET --status done`
-- On stuck after genuine effort: EMIT why, classify (architectural/circular/false/mathlib-blocked), pivot
-- NEVER spend more than ~15 minutes on one target. Emit stuck + pivot.
+- On stuck: BEFORE pivoting, check effort verdict: `make effort TARGET=<name>`
+  - **RED verdict = KEEP TRYING**, regardless of how blocked it feels. Climb the next ladder step.
+  - YELLOW = most thresholds met, pivot is acceptable
+  - GREEN = all thresholds met + post-mortem written, pivot is authorized
+- Classify only after ladder-exhausted (architectural/circular/false/mathlib-blocked). Classification requires a **named** referent, not a vague "needs infrastructure" — see docs/EFFORT-PROTOCOL.md vocabulary ban.
+- **No silent sorry fallback.** Before any `sorry`, log POSTMORTEM: `attempt-log.py <name> --strategy POSTMORTEM --result fail --reason '<4-part: tried / errored / would-unblock / next-session>'`
+- **Time is not the bail trigger.** Tokens-as-quota: per-target floors TRIVIAL 10–30k, EASY 50–100k, MEDIUM 100–300k, HARD 300k–1M. If under the floor and thinking of bailing, keep going.
 
 ### 5. Budget check
 Run: `bash scripts/session-loop.sh budget`
@@ -194,6 +201,10 @@ Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
 ## KEY RULES
 - NEVER fake a proof. `sorry` is always better than weakening a statement.
 - NEVER go silent. If you're thinking, emit what you're thinking.
+- **NEVER bail early.** Tokens are not scarce — the 5h budget exists to be spent. Before any `sorry` fallback: run `make effort TARGET=<name>`. RED verdict means KEEP TRYING. See docs/EFFORT-PROTOCOL.md.
+- **Log every attempt** with `scripts/attempt-log.py` using the strategy-prefix convention (mathlib-lookup / direct / decomposition / alt / parallel / verification / probe / POSTMORTEM). An un-logged attempt is an un-earned bail.
+- **Vocabulary ban.** "Mathlib-blocked" / "needs infrastructure" / "circular" / "false" / "too hard" / "stuck" are banned without a concrete named referent (specific missing lemma, exact Lean error, concrete counterexample). No vague abandonment.
+- **Pivot fast between strategies, persist long on the target.** Same strategy failing twice → escalate to next ladder step; don't tactic-tune. 3 strategies exhausted → `make prove TARGET=<name>` for 3 parallel agents.
 - Trust the target ranking — it accounts for impact, difficulty, dependencies.
 - When you learn something reusable, emit it as `pattern` or `discovery`.
 - Build errors are content too — emit them, viewers learn from the process.
