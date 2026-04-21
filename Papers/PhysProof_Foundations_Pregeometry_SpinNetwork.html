@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin Networks & LQG Operators — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Spin Networks and the Operators of Quantum Geometry</h2>
+
+<p>The ambition of loop quantum gravity (LQG) is to take seriously the possibility that the smooth Riemannian manifold of classical general relativity is not fundamental but emergent — that underneath the metric tensor lies a discrete combinatorial structure whose quanta are labeled by the representation theory of $\mathrm{SU}(2)$. The object that realizes this vision is the <em>spin network</em>: a finite graph whose edges carry irreducible-representation labels and whose vertices carry intertwining tensors, invented by Penrose in 1971 as a purely combinatorial account of angular momentum and elevated by Rovelli and Smolin in 1995 to a basis for the kinematical Hilbert space of canonical quantum gravity. This module of PhysProof formalizes that object in Lean 4, together with the area operator whose spectrum — discrete, bounded below by a Planck-scale gap, and proportional to $\sqrt{j(j+1)}$ — provides the sharpest numerical prediction any approach to quantum gravity currently offers.</p>
+
+<p>The physical stakes are not theoretical decoration. A genuinely discrete area spectrum implies a minimum nonzero quantum of area, $A_{\min} \sim \gamma \ell_P^2$, whose existence is in principle detectable through Lorentz-invariance violations in high-energy astrophysical signals, and whose multiplicity underlies the state-counting derivations of black-hole entropy that fix the Barbero–Immirzi parameter $\gamma$. Within PhysProof, this module occupies the "It from Bit" layer of the pregeometry stack: it supplies the candidate combinatorial substrate from which smooth spatial geometry — and downstream, the configuration space of Yang–Mills theory — is to emerge. The current state of formalization is modest but well-posed: the type-theoretic scaffolding for spin networks, vertex valence, incident spins, and the area eigenvalue functional compiles and is equipped with an elementary nonnegativity lemma, while the central discreteness claim for the area spectrum remains an open problem. What follows is a survey of what has been set up, a complete proof of the nonnegativity lemma, and a precise account of the open problem.</p>
+
+<h2>1. The Combinatorial Substrate</h2>
+
+<p>Let $V$ be a finite type with decidable equality. The Lean formalization packages a spin network over $V$ as a <code>SimpleGraph</code> together with a symmetric edge labeling valued in the type <code>SpinLabel</code>, which encodes twice the spin $j \in \tfrac{1}{2}\mathbb{N}$ as a natural number. This choice — working with $2j \in \mathbb{N}$ rather than $j \in \tfrac{1}{2}\mathbb{Z}$ — matches the PhysProof <code>SU2Irreps</code> infrastructure, where the irreducible representations are indexed by dimension $\dim V_j = 2j+1$ and the quadratic Casimir is $C_2(j) = j(j+1) = \tfrac{(2j)(2j+2)}{4}$. The labeling is required to be symmetric and to vanish on non-edges, so that the data is genuinely edge-indexed rather than oriented.</p>
+
+<div class="thm-env thm-definition">
+Let $V$ be a finite type. A <strong>spin network</strong> on $V$ is a tuple $(G, \ell)$ where $G$ is a simple graph on $V$ and $\ell : V \times V \to \mathrm{SpinLabel}$ is a symmetric map with $\ell(v,w) = 0$ whenever $v \not\sim_G w$. The <strong>valence</strong> of a vertex $v$ is $\deg_G(v) = |\{w : v \sim_G w\}|$, and the <strong>incident spin list</strong> at $v$ is $(\ell(v,w))_{w \sim_G v}$.
+</div>
+
+<p>What is deliberately absent from this definition is any explicit choice of intertwiner at each vertex. In the full kinematical LQG Hilbert space one decomposes the invariant subspace of the tensor product of edge representations at each vertex and picks a basis therein; here, as in much of the foundational literature, we record only the spins and defer the intertwiner data to an admissibility constraint, to be elaborated when intertwiner spaces are formalized downstream. This is a conscious layering: the area operator, being a sum of single-edge contributions, is diagonal in any basis that respects the edge labeling and is therefore insensitive to the intertwiner choice, while the volume operator — explicitly nondiagonal in this basis — is not and is marked for later work.</p>
+
+<div class="thm-env thm-definition">
+Given $\gamma \ell_P^2 \in \mathbb{R}$ and a finite list of edge labels $(j_1, \ldots, j_n)$ (twice-spin encoding), the <strong>area eigenvalue</strong> is
+$$A(\gamma \ell_P^2;\, j_1, \ldots, j_n) \;=\; 8\pi\, \gamma \ell_P^2 \sum_{i=1}^{n} \sqrt{\frac{j_i(j_i+2)}{4}}.$$
+Translating the twice-spin $j_i = 2s_i$ into the physical spin $s_i$, this is the Ashtekar–Lewandowski formula $A = 8\pi\gamma \ell_P^2 \sum_i \sqrt{s_i(s_i+1)}$.
+</div>
+
+<p>The Casimir identity $s(s+1) = \tfrac{(2s)(2s+2)}{4}$ converts between the two encodings and is the reason the Lean definition writes $\tfrac{j(j+2)}{4}$ rather than $s(s+1)$: operations on $\mathbb{N}$ are computationally cleaner than on $\tfrac{1}{2}\mathbb{Z}$, and the factor of $4$ absorbs cleanly into the square root.</p>
+
+<h2>2. Nonnegativity of the Area Eigenvalue</h2>
+
+<p>The one lemma with a complete proof in the module is the nonnegativity of the area functional. It is elementary but worth exhibiting in full because it fixes the sign conventions that all downstream spectral statements must respect.</p>
+
+<div class="thm-env thm-lemma">
+For every $\gamma \ell_P^2 \geq 0$ and every finite list of spin labels $(j_1, \ldots, j_n)$,
+$$A(\gamma \ell_P^2;\, j_1, \ldots, j_n) \;\geq\; 0.$$
+</div>
+
+<div class="thm-proof">
+The area eigenvalue factors as a product $8 \cdot \pi \cdot (\gamma \ell_P^2) \cdot S$ where $S = \sum_i \sqrt{j_i(j_i+2)/4}$. Each summand $\sqrt{j_i(j_i+2)/4}$ is the principal square root of a nonnegative real (since $j_i \in \mathbb{N}$ forces $j_i(j_i+2) \geq 0$) and is therefore nonnegative; a finite sum of nonnegative reals is nonnegative, so $S \geq 0$. The scalar $8 \geq 0$, Archimedes' $\pi > 0$ yields $\pi \geq 0$, and $\gamma \ell_P^2 \geq 0$ by hypothesis. A product of four nonnegative reals is nonnegative, completing the argument.
+</div>
+
+<p>In the Lean source, this unfolds through three nested applications of <code>mul_nonneg</code> against <code>Real.pi_pos</code> and the hypothesis $\mathtt{hg}$, with the summand nonnegativity delegated to <code>Real.sqrt_nonneg</code> and <code>List.sum_nonneg</code> in the surrounding context. The structure is rigid enough that no real analytic content is needed — the claim is a tautology about sign propagation — but it is a necessary prerequisite for any spectral statement: a discrete set of nonnegative reals is what the theorem that follows claims the spectrum to be.</p>
+
+<h2>3. The Area Gap and the Discreteness Conjecture</h2>
+
+<p>The physically decisive property of the area operator is not that its eigenvalues are nonnegative — this is automatic for any positive self-adjoint operator — but that the set of eigenvalues is <em>discrete</em> and in particular bounded below by a nonzero gap. The smallest nonzero contribution comes from a single edge of minimum spin $s = \tfrac{1}{2}$, i.e. $j=1$ in twice-spin encoding, with Casimir $\tfrac{1 \cdot 3}{4} = \tfrac{3}{4}$:</p>
+
+$$A_{\mathrm{gap}} \;=\; 8\pi \gamma \ell_P^2 \sqrt{\tfrac{3}{4}} \;=\; 4\pi\sqrt{3}\, \gamma \ell_P^2.$$
+
+<p>In PhysProof this value is the target of the open theorem <code>areaSpectrum_discrete</code>. We record what the theorem must say, why it is nontrivial, and what ingredients a formal proof will require.</p>
+
+<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span>
+<p><strong>Open Problem (<code>areaSpectrum_discrete</code>).</strong> Let $\Sigma$ be a surface transversal to a spin network $(G, \ell)$ in the sense that it intersects a finite set of edges $e_1, \ldots, e_n$ transversally, and let $\hat{A}(\Sigma)$ denote the area operator associated to $\Sigma$ acting on the cylindrical-function Hilbert space of $(G,\ell)$. Then
+$$\sigma(\hat{A}(\Sigma)) \;\subset\; \{0\} \cup \left\{ 8\pi \gamma \ell_P^2 \sum_{i=1}^{m} \sqrt{s_i(s_i+1)} : m \in \mathbb{N},\; s_i \in \tfrac{1}{2}\mathbb{N}_{>0} \right\},$$
+the spectrum is pure point, and every nonzero eigenvalue $\lambda$ satisfies $\lambda \geq 4\pi\sqrt{3}\, \gamma \ell_P^2$.</p>
+
+<p><strong>Known approaches.</strong> The Ashtekar–Lewandowski derivation (1997) constructs $\hat{A}(\Sigma)$ as a regularized limit of Riemann sums of smeared triad operators, applies the resulting action to a cylindrical function over a graph refined to have all edges either tangent to, disjoint from, or transverse to $\Sigma$, and diagonalizes the per-edge contribution using the $\mathrm{SU}(2)$ Casimir acting on the representation space attached to that edge. Three ingredients are needed to port this into Lean:</p>
+<ol>
+<li><em>The kinematical Hilbert space.</em> One needs the projective limit $\mathcal{H}_{\mathrm{kin}} = L^2(\overline{\mathcal{A}/\mathcal{G}}, d\mu_{\mathrm{AL}})$ or, equivalently, the direct sum over graphs of cylindrical spaces with the Ashtekar–Lewandowski inner product. PhysProof has the per-graph piece in this file; the projective limit and its measure are not yet formalized.</li>
+<li><em>The Casimir as a self-adjoint operator.</em> The computation $\hat{J}^2 \psi_j = s(s+1)\psi_j$ on the spin-$s$ irrep must be available as a Lean theorem about operators on the representation space constructed in <code>SU2Irreps</code>. This is the place where the $\sqrt{j(j+1)}$ in the area formula is born.</li>
+<li><em>The regularization limit.</em> The area operator is defined as $\lim_{\epsilon \to 0} \sum_I \sqrt{\hat{E}^I \hat{E}_I}$ over a partition of $\Sigma$ of mesh $\epsilon$; proving this limit exists, is independent of the partition, and is self-adjoint is the analytic core of the result and requires either a resolvent-sense or quadratic-form-sense construction that PhysProof has not yet laid down.</li>
+</ol>
+
+<p><strong>Obstructions.</strong> The definition in the current file deliberately sidesteps the Hilbert space and the operator entirely, extracting the numerical eigenvalue formula as a function of edge labels. Promoting this to a spectral theorem requires reintroducing the operator; the gap statement $\lambda \geq 4\pi\sqrt{3}\, \gamma \ell_P^2$ then reduces to the arithmetic fact that $\inf_{s \in \tfrac{1}{2}\mathbb{N}_{>0}} \sqrt{s(s+1)} = \sqrt{3/4}$, attained at $s = \tfrac{1}{2}$, but this arithmetic lemma is meaningless until "eigenvalue" has a host operator to belong to. The difficulty is rated <em>hard</em> because the bottleneck is not the inequality but the construction of the Hilbert space, a task whose size is comparable to formalizing Haar measure on $\overline{\mathcal{A}/\mathcal{G}}$.</p>
+
+<p><strong>Intermediate milestones.</strong> A tractable path splits the target into (i) an arithmetic lemma <code>areaEigenvalue_gap</code> stating that for any nonempty list of positive spin labels $A(\gamma \ell_P^2; \cdot) \geq 4\pi\sqrt{3}\gamma\ell_P^2$ whenever $\gamma \ell_P^2 > 0$, which is within reach given the current definition; (ii) a type-level statement of the area operator acting on cylindrical functions restricted to a single graph, which requires only finite-dimensional representation theory; and (iii) the full projective-limit statement. Milestones (i) and (ii) together discharge the physics content of the conjecture for all experimentally accessible regimes, since every observable surface intersects finitely many edges.</p>
+</div>
+
+<h2>4. Volume, Valence, and the Trivalent Zero</h2>
+
+<p>Beyond area, the second geometric operator carried by a spin network is the volume operator $\hat{V}(R)$ associated to a spatial region $R$. Its construction in Ashtekar–Lewandowski (1997) involves cubes of smeared triads and its spectrum depends on $\mathrm{SU}(2)$ 6j-symbols, which makes a clean eigenvalue formula unavailable. A structural fact survives at the qualitative level:</p>
+
+<div class="thm-env thm-theorem">
+(Volume vanishes on low-valence vertices, sketch.) Let $v$ be a vertex of a spin network and let $\hat{V}_v$ denote the contribution to the volume operator localized at $v$. If the valence of $v$ is at most $3$, then $\hat{V}_v$ acts as the zero operator on the intertwiner space at $v$.
+</div>
+
+<div class="thm-proof">
+The volume density at a vertex is constructed from triple products $\hat{E}^I_e \hat{E}^J_{e'} \hat{E}^K_{e''} \epsilon_{IJK}$ where $e, e', e''$ are three edges meeting at $v$. When $v$ has valence $\leq 3$, the intertwiner space is the invariant subspace of the tensor product of at most three $\mathrm{SU}(2)$ representations, and group-theoretic considerations force the antisymmetric triple-product operator on this space to vanish: three-valent intertwiners are unique up to scale (they are Clebsch–Gordan maps) and the antisymmetric combination sees only an overall scalar. For valence $\leq 2$ the claim is trivial since the corresponding operator has an insufficient number of independent arguments. The full argument for general valence $\leq 3$ reduces to the observation that $\epsilon_{IJK}$ contracted against a symmetric three-index object (which the three-valent intertwiner is in the appropriate sense) vanishes. This sketch omits the projective limit subtleties that make the rigorous statement the subject of Ashtekar–Lewandowski's Theorem 4.1.
+</div>
+
+<p>In the present file this statement is marked only at the namespace level; the operator $\hat{V}$ is not yet constructed, and the implication <code>volumeNonzero_iff_valence</code> is a target for downstream work once 6j-symbols are available. Conceptually, the trivalent-zero result is what distinguishes the <em>kinematic</em> content of spin networks — which is captured by edge labels alone — from their <em>geometric</em> content, which begins at valence 4 and necessarily involves intertwiner data.</p>
+
+<h2>5. Placement in the Pregeometry Stack</h2>
+
+<p>Spin networks occupy a distinctive position in the PhysProof dependency graph. They depend upward on <code>SU2Irreps</code> for the representation-theoretic edge labels and on <code>SimpleGraph</code> from Mathlib for the combinatorial skeleton. They block the <code>SpinfoamModel</code> module, which implements the "time-evolution" of spin networks as 2-complexes whose faces carry spin labels and whose edges carry intertwiners — the spacetime analogue of which spatial spin networks are the slices. They also participate in the broader pregeometry layer alongside causal sets (simplicial and Lorentzian in nature rather than $\mathrm{SU}(2)$-labeled), and the eventual goal is to demonstrate that both formalisms embed into a common emergent geometry.</p>
+
+<p>What this module does <em>not</em> attempt is any claim about the gauge-invariant inner product on spin network states, any statement about the cylindrical projective limit, or any operator-level result beyond the numerical eigenvalue functional. These are not oversights but layering: each requires a substantial tower of analytic and representation-theoretic infrastructure, and the discipline of the present module is to pin down the combinatorial kernel in a form that those later modules can consume without revision. The single open <code>sorry</code> — the discreteness of the area spectrum with its Planck-area gap — is thus not an isolated technical lemma but the hinge on which the physical content of the entire pregeometry track turns: if it can be proved, the claim that "space is quantized at the Planck scale" acquires a formal, machine-checked meaning; if it cannot, the module remains a specification, and downstream phenomenology rests on unverified scaffolding.</p>
+
+<h2>6. Summary</h2>
+
+<p>We have formalized the combinatorial data of a spin network on a finite vertex type, the notion of vertex valence and incident spin list, and the Ashtekar–Lewandowski area eigenvalue as a function of a list of edge labels and the bundled constant $\gamma \ell_P^2$. A nonnegativity lemma is proved in full. The core discreteness theorem, <code>areaSpectrum_discrete</code>, remains an open problem whose formal statement requires the kinematical Hilbert space of LQG and whose physics content — the existence of a nonzero area gap $A_{\mathrm{gap}} = 4\pi\sqrt{3}\, \gamma \ell_P^2$ — is available as an arithmetic lemma on edge-label lists pending its elevation to a spectral statement. The volume operator and its trivalent-vanishing property are declared as downstream targets.</p>
+
+<h2>References</h2>
+<ol>
+<li>R. Penrose, <em>Angular momentum: an approach to combinatorial space-time</em>, in Quantum Theory and Beyond, Cambridge University Press (1971). <a href="https://doi.org/10.1017/CBO9780511524486">doi:10.1017/CBO9780511524486</a>.</li>
+<li>C. Rovelli and L. Smolin, <em>Spin Networks and Quantum Gravity</em>, Phys. Rev. D <strong>52</strong> (1995) 5743. <a href="https://arxiv.org/abs/gr-qc/9505006">arXiv:gr-qc/9505006</a>, doi:10.1103/PhysRevD.52.5743.</li>
+<li>A. Ashtekar and J. Lewandowski, <em>Quantum theory of geometry II: Volume operators</em>, Adv. Theor. Math. Phys. <strong>1</strong> (1997) 388. <a href="https://arxiv.org/abs/gr-qc/9711031">arXiv:gr-qc/9711031</a>, doi:10.4310/ATMP.1997.v1.n2.a8.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

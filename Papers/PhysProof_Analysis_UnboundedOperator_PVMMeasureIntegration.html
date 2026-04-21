@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVM Measure Integration Bridge — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The PVM–Lebesgue Bridge: Base Cases for Spectral Measure Uniqueness</h2>
+
+<p>One of the most consequential achievements of twentieth-century mathematical physics is the realization that every self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$ — bounded or unbounded — is, in a precise sense, <em>diagonal</em>. The spectral theorem asserts the existence of a projection-valued measure (PVM) $E$ on the Borel sets of $\mathbb{R}$ such that</p>
+
+$$T = \int_{\mathbb{R}} \lambda \, dE(\lambda),$$
+
+<p>and moreover this resolution is <em>unique</em>. Physically, $E(S)$ is the orthogonal projection onto the subspace of states for which a measurement of the observable $T$ yields an outcome in the Borel set $S \subseteq \mathbb{R}$. Given any state $x \in \mathcal{H}$ with $\|x\| = 1$, the map $S \mapsto \|E(S)x\|^2 = \langle x, E(S)x \rangle$ is a Borel probability measure on $\mathbb{R}$ — the <em>scalar spectral measure</em> $\mu_x$ — and it encodes the statistical distribution of measurement outcomes predicted by quantum mechanics.</p>
+
+<p>This module, <code>PVMMeasureIntegration.lean</code>, occupies a small but architecturally critical position in the PhysProof formalization. It does not prove the spectral theorem, nor does it construct the projection-valued measure. Rather, it supplies two base-case lemmas that reconcile two independently developed integration languages in the library: the <em>PhysProof-side</em> machinery of <code>integralBounded</code> and <code>stepApprox</code>, which expresses spectral integrals as Pythagorean sums of projection norms, and the <em>Mathlib-side</em> Lebesgue integral $\int^{-} f \, d\mu$ applied to the scalar PVM measure. Without such a bridge, the two worlds cannot communicate, and downstream results — in particular the uniqueness clause of the spectral theorem and the $L^2$-convergence of weighted step-function sums — cannot be closed.</p>
+
+<h2>1. Physical Motivation</h2>
+
+<p>In elementary quantum mechanics, observables with discrete spectra (such as the Hamiltonian of a harmonic oscillator or the angular momentum $L_z$) admit eigenvalue decompositions $T = \sum_n \lambda_n P_n$, where $P_n$ projects onto the eigenspace of eigenvalue $\lambda_n$. The probability that a measurement of $T$ in state $x$ yields the eigenvalue $\lambda_n$ is $\|P_n x\|^2$, and the expectation value is $\langle x, Tx \rangle = \sum_n \lambda_n \|P_n x\|^2$.</p>
+
+<p>For observables with continuous spectrum — position, momentum, the Hamiltonian of a free particle, the field operators of quantum field theory — discrete sums must be replaced by integrals against projection-valued measures. The analog of $\|P_n x\|^2$ is $\mu_x(S) = \|E(S)x\|^2$, the probability that the measured value lies in $S$. The analog of the Pythagorean identity $\|x\|^2 = \sum_n \|P_n x\|^2$ is the normalization $\mu_x(\mathbb{R}) = \|x\|^2$.</p>
+
+<p>The key technical fact that makes the spectral theorem <em>useful</em> — and not merely a structural existence result — is that spectral integrals reduce to ordinary Lebesgue integrals against the scalar measures $\mu_x$. Specifically,</p>
+
+$$\langle x, f(T)\, x \rangle = \int_{\mathbb{R}} f(\lambda) \, d\mu_x(\lambda),$$
+
+<p>for any bounded Borel function $f$. This identity is the bridge between the operator-theoretic universe (left side) and the probability-theoretic universe (right side). Turning this bridge into Lean code requires decomposing the correspondence into its measure-theoretic atoms: indicators and simple functions.</p>
+
+<h2>2. The Scalar PVM Measure</h2>
+
+<div class="thm-env thm-definition">
+Let $E : \mathcal{B}(\mathbb{R}) \to \mathcal{B}(\mathcal{H})$ be a projection-valued measure on the Borel sets of $\mathbb{R}$, and let $x \in \mathcal{H}$. The <em>scalar PVM measure</em> associated with $(E, x)$ is the Borel measure
+$$\mu_x(S) \;:=\; \langle x, E(S)\, x \rangle \;=\; \|E(S)\, x\|^2,$$
+where the second equality follows from $E(S) = E(S)^2 = E(S)^*$. This is a finite Borel measure with $\mu_x(\mathbb{R}) = \|x\|^2$.
+</div>
+
+<p>In the Lean formalization this measure is denoted <code>scalarPVMMeasure E x</code> and is constructed as a <code>MeasureTheory.Measure ℝ</code>. Its Lebesgue integral $\int^{-} f \, d\mu_x$, for a non-negative measurable function $f : \mathbb{R} \to [0,\infty]$, is written <code>lintegral (scalarPVMMeasure E x) f</code> or, in Mathlib notation, $\int^{-} t, f(t) \, \partial(\mu_x)$.</p>
+
+<h2>3. The Bridge Problem</h2>
+
+<p>Two independently developed integration formalisms meet in this file. The first, native to PhysProof, approximates a bounded Borel function $f$ by step functions on an increasing partition $a_0 < a_1 < \cdots < a_n$ of $\mathbb{R}$ (or of a spectral window large enough to carry $E$):</p>
+
+$$s_n(\lambda) \;=\; \sum_{k=0}^{n-1} c_k \cdot \mathbf{1}_{[a_k, a_{k+1})}(\lambda),$$
+
+<p>and defines the operator integral via its action on a state vector $x$:</p>
+
+$$\left(\int s_n \, dE\right) x \;=\; \sum_{k=0}^{n-1} c_k \, E([a_k, a_{k+1}))\, x.$$
+
+<p>The key Pythagorean identity, which makes this construction an isometry when $|c_k|$ are interpreted via the squared norm, reads</p>
+
+$$\left\| \sum_{k=0}^{n-1} c_k\, E([a_k, a_{k+1}))\, x \right\|^2 \;=\; \sum_{k=0}^{n-1} |c_k|^2 \cdot \|E([a_k, a_{k+1}))\, x\|^2,$$
+
+<p>since $E([a_k, a_{k+1}))$ and $E([a_j, a_{j+1}))$ are <em>orthogonal</em> projections when $j \neq k$, by the multiplicativity axiom of a PVM on disjoint sets.</p>
+
+<p>The second formalism, inherited from Mathlib, is Lebesgue integration against an arbitrary $\sigma$-finite measure. For a non-negative simple function $\sum_k c_k \mathbf{1}_{S_k}$, the Lebesgue integral against $\mu$ is defined to be $\sum_k c_k \, \mu(S_k)$, and the integral of a general non-negative measurable function is then obtained as a supremum.</p>
+
+<p>The bridge identity we need is the obvious one:</p>
+
+$$\int^{-}_{\mathbb{R}} \sum_{k=0}^{n-1} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t) \, d\mu_x(t) \;=\; \sum_{k=0}^{n-1} c_k \cdot \mu_x([a_k, a_{k+1})) \;=\; \sum_{k=0}^{n-1} c_k \cdot \|E([a_k, a_{k+1}))\, x\|^2.$$
+
+<p>The middle and right expressions connect directly to the PhysProof Pythagorean sum (with $c_k$ replaced by $|c_k|^2$ if one is computing operator-norm squared). The leftmost expression is exactly the form in which Mathlib's uniqueness-of-measure theorem demands its hypotheses.</p>
+
+<h2>4. Why the Bridge Is Non-Trivial</h2>
+
+<p>Mathematically, the identity of Section 3 is a one-line consequence of the definition of the Lebesgue integral. What makes it worth isolating as a separate file is <em>syntactic</em>, not <em>mathematical</em>: in Lean 4 / Mathlib, the PhysProof expression</p>
+
+<pre><code>Set.indicator (Set.Ico a b) (fun _ =&gt; (1 : ℝ≥0∞)) t</code></pre>
+
+<p>and Mathlib's canonical</p>
+
+<pre><code>Set.indicator (Set.Ico a b) (1 : ℝ → ℝ≥0∞) t</code></pre>
+
+<p>differ only by the reduction <code>(fun _ => 1) = (1 : ℝ → ℝ≥0∞)</code>, which is definitional but not always unfolded automatically by simp. Without an explicit bridge lemma, every downstream proof would have to rediscover this normalization. The file also collects the measurability side-conditions (<code>measurableSet_Ico</code>, measurability of constant multiples of indicators) in one place, so consumers can invoke the result without carrying hypotheses.</p>
+
+<p>The architectural payoff is that Mathlib's <code>MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure</code> — the standard uniqueness-by-integrals extensionality — can be invoked in <code>SpectralTheorem.lean</code> with the PhysProof-side Pythagorean sums rewritten directly into its hypothesis shape.</p>
+
+<h2>5. Base Case 1: Indicator Integration</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(lintegral_indicator_scalarPVMMeasure).</strong> Let $E$ be a projection-valued measure on $\mathbb{R}$ with values in $\mathcal{B}(\mathcal{H})$, let $x \in \mathcal{H}$, and let $a, b \in \mathbb{R}$. Then
+$$\int^{-}_{\mathbb{R}} \mathbf{1}_{[a, b)}(t) \, d\mu_x(t) \;=\; \mu_x([a, b)) \;=\; \|E([a, b))\, x\|^2,$$
+where $\mu_x = \langle x, E(\cdot)\, x \rangle$ is the scalar PVM measure.
+</div>
+
+<div class="thm-proof">
+The set $[a, b) \subseteq \mathbb{R}$ is Borel measurable (Mathlib: <code>measurableSet_Ico</code>). The Lebesgue integral of the indicator function of a measurable set, weighted by the constant $1 \in [0, \infty]$, against any measure $\mu$ is, by definition,
+$$\int^{-}_{X} \mathbf{1}_{S}(t) \cdot 1 \, d\mu(t) \;=\; \mu(S).$$
+In Mathlib this is packaged as <code>lintegral_indicator_one</code>. The only subtlety is that the PhysProof source uses the pointwise expression <code>(fun _ => (1 : ℝ≥0∞))</code> whereas Mathlib's lemma expects the lattice-one <code>(1 : ℝ → ℝ≥0∞)</code>; these are propositionally — indeed definitionally — equal via <code>funext _ ; rfl</code>. After this rewrite, the claim is immediate:
+$$\int^{-} t, \; \mathbf{1}_{[a,b)}(t)\, d\mu_x(t) \;=\; \mu_x([a, b)).$$
+The second equality in the theorem statement, $\mu_x([a,b)) = \|E([a,b))x\|^2$, is the definition of the scalar PVM measure (Conway, Ch. IX §2). $\square$
+</div>
+
+<p>The proof in Lean mirrors this argument exactly. A brief <code>change</code> tactic normalizes the integrand into Mathlib's shape, <code>rw [hone]</code> rewrites the anonymous-lambda one into the function-one, and <code>exact lintegral_indicator_one hIco</code> closes the goal. No induction, no approximation, no Dominated Convergence — the result is structural.</p>
+
+<h2>6. Base Case 2: Linearity over Simple Functions</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(lintegral_simpleFun_scalarPVMMeasure).</strong> Let $E$, $x$, and $\mu_x$ be as above. Let $n \in \mathbb{N}$, let $a : \mathbb{N} \to \mathbb{R}$ be a sequence of real numbers (the partition points, intended to be monotone but this is not used in the proof), and let $c : \mathbb{N} \to [0, \infty]$ be the coefficient sequence. Then
+$$\int^{-}_{\mathbb{R}} \sum_{k=0}^{n-1} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t) \, d\mu_x(t) \;=\; \sum_{k=0}^{n-1} c_k \cdot \mu_x([a_k, a_{k+1})).$$
+</div>
+
+<div class="thm-proof">
+The proof is a three-step unfolding of the standard properties of the Lebesgue integral.
+
+<em>Step 1 (Linearity over finite sums).</em> Each summand $t \mapsto c_k \cdot \mathbf{1}_{[a_k, a_{k+1})}(t)$ is a Borel-measurable function $\mathbb{R} \to [0, \infty]$: it is a constant-multiple of the indicator of a measurable set. Mathlib's <code>lintegral_finset_sum</code> therefore applies and yields
+$$\int^{-} \sum_{k=0}^{n-1} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t) \, d\mu_x(t) \;=\; \sum_{k=0}^{n-1} \int^{-} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t).$$
+
+<em>Step 2 (Scalar extraction).</em> For each $k$, the constant $c_k$ pulls out of the Lebesgue integral by <code>lintegral_const_mul</code> (or its left-variant <code>lintegral_const_mul'</code>, which tolerates $c_k = \infty$):
+$$\int^{-} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t) \;=\; c_k \int^{-} \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t).$$
+
+<em>Step 3 (Indicator base case).</em> Apply Theorem 1 (<code>lintegral_indicator_scalarPVMMeasure</code>) termwise:
+$$\int^{-} \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t) \;=\; \mu_x([a_k, a_{k+1})).$$
+
+Substituting and summing,
+$$\int^{-} \sum_{k=0}^{n-1} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t) \, d\mu_x(t) \;=\; \sum_{k=0}^{n-1} c_k \cdot \mu_x([a_k, a_{k+1})),$$
+which is the claimed identity. $\square$
+</div>
+
+<p>A remark on the monotonicity hypothesis: the parameter <code>h_mono : Monotone a</code> in the Lean signature is marked as unused (the underscore prefix <code>_h_mono</code>). The identity holds for arbitrary $a : \mathbb{N} \to \mathbb{R}$. The hypothesis is preserved in the signature purely as documentation: downstream callers (in <code>PVMIntegration.lean</code>) instantiate the partition as a monotone subdivision of a spectral interval, and keeping the hypothesis visible at the type level warns the reader that the intended semantics is a genuine partition, not an arbitrary sequence of intervals that might overlap.</p>
+
+<h2>7. Role in the Spectral Theorem Uniqueness Argument</h2>
+
+<p>The uniqueness clause of the spectral theorem states: if $E_1, E_2$ are two PVMs representing the same self-adjoint operator $T$, then $E_1 = E_2$ as set functions. The standard strategy is to pass to scalar measures: show that for every $x \in \mathcal{H}$ the scalar measures $\mu_x^{E_1}$ and $\mu_x^{E_2}$ coincide, and then polarize.</p>
+
+<p>To show two finite Borel measures on $\mathbb{R}$ are equal, Mathlib offers <code>MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure</code>: it suffices to prove $\int f \, d\mu_1 = \int f \, d\mu_2$ for all $f$ in a suitable test class (bounded continuous functions, or integrable simple functions). The PhysProof-side hypothesis available at this stage is that the operator-integrals $\langle x, \int f \, dE_1\, x\rangle$ and $\langle x, \int f \, dE_2\, x\rangle$ agree for all step functions $f$, which, via Pythagoras, reduces to the coefficient-weighted sum of squared projection norms being equal on both sides.</p>
+
+<p>Theorem 2 of this file is precisely the rewrite that turns those Pythagorean sums into $\int^{-} f \, d\mu_x$ on both sides, thereby matching the hypothesis shape demanded by <code>ext_of_forall_integral_eq</code>. The base case (Theorem 1) is the atom; the simple-function case (Theorem 2) is the linear combination. Standard measure-theoretic density (Folland, Ch. 2–3) extends from simple functions to arbitrary bounded Borel functions, but this extension is already provided by Mathlib and need not be redone in PhysProof.</p>
+
+<h2>8. Role in $L^2$-Convergence of Step-Function Approximations</h2>
+
+<p>The second downstream consumer, <code>weighted_stepFun_L2_convergence</code> in <code>PVMIntegration.lean</code>, shows that for a bounded Borel $f$ and an increasing sequence of partitions whose mesh tends to zero, the operator step-function approximations $(\int s_n \, dE)\,x$ converge in $\mathcal{H}$ to $(\int f\, dE)\,x$. The convergence rate is controlled by the $L^2(\mu_x)$-norm of $f - s_n$, and the identification of the PhysProof-side Pythagorean expression for $\|(\int s_n \, dE)\,x - (\int s_m \, dE)\,x\|^2$ with $\int^{-} |s_n - s_m|^2\, d\mu_x$ uses exactly the simple-function bridge of Theorem 2.</p>
+
+<p>In both cases the pattern is the same: PhysProof produces operator-norm expressions, and Mathlib expects measure-integral expressions. This file is the translator.</p>
+
+<h2>9. Module Status</h2>
+
+<p>Both theorems in this module are fully proved in Lean 4 (see the <code>#check</code> assertions and the file's inclusion under <code>Mathlib.Util.AssertNoSorry</code>). There are no open problems, no sorry placeholders, and no remaining technical debt in this file. Its correctness reduces entirely to Mathlib's <code>lintegral_indicator_one</code>, <code>lintegral_finset_sum</code>, and <code>lintegral_const_mul</code>, all of which are established in Mathlib's measure theory library.</p>
+
+<p>The module's <em>contribution</em> is compositional rather than foundational: it does not introduce new mathematical content, but it collects in one place the minimal set of base-case bridge lemmas that allow two large independently developed integration frameworks — PhysProof's operator-theoretic machinery and Mathlib's measure-theoretic machinery — to interoperate. Without this bridge, the uniqueness half of the spectral theorem in <code>SpectralTheorem.lean</code> would be unreachable; with it, the proof closes in a few lines.</p>
+
+<h2>10. Outlook</h2>
+
+<p>Downstream of this file, the roadmap toward Yang–Mills in PhysProof proceeds as follows. The spectral theorem with full uniqueness is the last structural ingredient for the functional calculus of unbounded self-adjoint operators, which in turn underlies Stone's theorem on one-parameter unitary groups, the construction of $e^{-tH}$ for the Yang–Mills Hamiltonian, and the Osterwalder–Schrader reconstruction of a Hilbert-space quantum theory from Euclidean correlation functions. Each of these steps relies on the same bridge pattern — translating between operator norms and scalar spectral measures — extended to broader classes of functions (bounded Borel, $L^2$, semibounded). The two base cases proved here are the seed from which that entire translation machinery grows.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics I: Functional Analysis</em>, Academic Press (1980). See §VII.2 for the characterization of the scalar spectral measure as the unique finite Borel measure whose indicator integral equals $\|E(S)x\|^2$. DOI: 10.1016/C2013-0-10345-9.</li>
+<li>G. B. Folland, <em>Real Analysis: Modern Techniques and Their Applications</em>, 2nd ed., Wiley (1999). Chapters 2–3 develop the Lebesgue integral as the monotone-limit extension of its values on simple functions, which is the measure-theoretic backbone underlying Theorem 2.</li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>, 2nd ed., Springer (1990). Chapter IX §2 gives the construction of projection-valued measures and the corresponding spectral-integration calculus, including the identity $\mu_x(S) = \|E(S)x\|^2$ used in Theorem 1. DOI: 10.1007/978-1-4757-4383-8.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

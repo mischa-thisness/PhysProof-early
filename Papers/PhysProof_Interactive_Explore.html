@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Explorer — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Interactive Exploration as a First-Class Proof Artifact: The PhysProof REPL</h2>
+
+<p>Formal libraries have a notorious accessibility problem. A physicist who wants to know what a Lean development actually <em>says</em> — as opposed to what its README claims it says — is typically forced to clone a repository, install a toolchain, learn tactic mode, and navigate a maze of imports before reaching the first statement of scientific content. For a library whose ambitions include the Yang–Mills existence and mass-gap problem, this barrier is not merely an inconvenience: it threatens the social trust that formalization is supposed to create in the first place. The module <code>PhysProof/Interactive/Explore.lean</code> is an attempt to lower that barrier to the height of a single mouse-hover. Open it in VS Code, point the cursor at any <code>#check</code>, <code>#eval</code>, or <code>example</code>, and the Lean elaborator responds with a type, a reduced value, or a goal. No tactics, no imports, no detour through the library's internal geography.</p>
+
+<p>This paper describes the design of that module and the philosophical commitments it embodies. Unlike every other paper in the PhysProof series, <code>Explore.lean</code> proves nothing new. It contains zero theorems, zero <code>sorry</code>s, and zero axioms beyond those already incurred by the objects it references. Its contribution is rhetorical and pedagogical: it reorganizes the existing library into a guided interactive tour, structured around four questions a visiting physicist is likely to ask — <em>what can this thing compute, what can it validate against experiment, what has it actually proved, and where does the frontier lie?</em> The answer to each question is given not in prose but in Lean syntax that the reader can evaluate, modify, and re-evaluate. The module thus inherits its methodological idiom from Avigad's <em>Theorem Proving in Lean 4</em> [2] and the elaboration facilities catalogued by de Moura and Ullrich [1], and its epistemic stance from the executable-specification tradition of CompCert [3] and seL4 [4]: the type is the primary documentation, and the proof is a separately auditable artifact.</p>
+
+<h2>1. Design Philosophy: The Type as a Scientific Claim</h2>
+
+<p>The central design decision of <code>Explore.lean</code> is to treat Lean's <code>#check</code> command as the readers' default probe. A command of the form</p>
+
+$$\texttt{\#check yang\_mills\_existence\_and\_mass\_gap}$$
+
+<p>does not execute a proof, verify a lemma, or produce numerical output. It prints a type. But in a dependently typed foundation that type is precisely the statement of the Yang–Mills theorem — including its hypotheses, its quantifier structure, and the exact function space over which the mass gap is claimed. For a reader who can parse the notation $\exists m > 0, \forall \psi \in \mathcal{H} \ominus \mathbb{C}\Omega, \langle \psi, H \psi \rangle \geq m \|\psi\|^2$, the type <em>is</em> the claim, whether or not the accompanying proof term has been completed.</p>
+
+<p>This is the CompCert move [3], translated from compilers to physics. Leroy's insight was that a formally verified artifact is trustworthy only to the extent that its <em>specification</em> is independently readable; the proof is necessary but not sufficient. A proof of the wrong theorem is worse than no proof at all, because it pretends to discharge an obligation it has not met. The seL4 team made the same observation in a different register [4]: their refinement hierarchy is organized so that a security auditor can read the abstract specification without understanding the proof, and a kernel hacker can read the executable implementation without understanding either. <code>Explore.lean</code> carries this tradition into a setting — first-principles physics — where the need for an inspectable specification layer is if anything greater, because the community of potential auditors (physicists, philosophers of science, experimentalists) overlaps only partially with the community of Lean users.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Interactive surface of a Lean module.)</strong> The <em>interactive surface</em> of a Lean 4 module $M$ is the triple $(\mathcal{C}_M, \mathcal{E}_M, \mathcal{X}_M)$ where $\mathcal{C}_M$ is the set of <code>#check</code> declarations (type-level introspection), $\mathcal{E}_M$ is the set of <code>#eval</code> declarations (term-level reduction to normal form), and $\mathcal{X}_M$ is the set of <code>example</code> declarations (anonymous proofs whose only purpose is exhibition). A module is called <em>exploratory</em> if it contains no non-<code>example</code> theorems and introduces no axioms; its contribution is entirely through $(\mathcal{C}_M, \mathcal{E}_M, \mathcal{X}_M)$.
+</div>
+
+<p>Under this definition, <code>Explore.lean</code> is exploratory by construction. Its content is curated rather than created; its role in the dependency graph of PhysProof is that of a leaf, not an intermediate node.</p>
+
+<h2>2. The Four-Part Structure</h2>
+
+<p>The module organizes its interactive surface into four curricular parts, each answering one question. We describe them in turn.</p>
+
+<h2>2.1 What Can We Compute?</h2>
+
+<p>A recurring criticism of classical formalization is that it produces proofs of existence without extracting computations. A Lean 4 definition of a function $f : A \to B$ is, generically, <em>definitionally</em> executable: provided it avoids the axiom of choice and other non-computable constructs, the elaborator can reduce <code>f a</code> to normal form whenever <code>a</code> is a closed term. The first part of <code>Explore.lean</code> exploits this to exhibit three computational witnesses.</p>
+
+<p>The first is the Brainfuck interpreter. Brainfuck is a Turing-complete language with eight instructions, and its formalization in PhysProof serves a dual purpose: it provides a concrete universal machine against which Kolmogorov-complexity claims can be stated, and it exposes Lean as a programming language capable of evaluating such claims rather than merely reasoning about them. The command <code>#eval (bfParse "+++[.-]").map (fun p => p.length)</code> reduces to <code>some 6</code>, confirming that the parser correctly tokenizes three increments followed by a loop containing two operations.</p>
+
+<p>The second is the mass-gap detector, arguably the most philosophically loaded <code>#eval</code> in the library. A finite spectrum $S = \{\lambda_0 < \lambda_1 < \cdots < \lambda_n\} \subset \mathbb{R}_{\geq 0}$ is said to have a <em>mass gap</em> if $\lambda_1 - \lambda_0 > 0$. The Lean function <code>hasGap : List ℚ → Bool</code> encodes this predicate, and the corresponding Brainfuck program <code>gapDetectorUnaryAST</code> encodes it in the universal language. The striking fact, exposed by a single <code>#eval</code>, is that the program has length exactly 95.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Kolmogorov bound for gap detection, informal.)</strong> Let $K_{\mathrm{BF}}(f)$ denote the Kolmogorov complexity of a computable predicate $f$ relative to the Brainfuck universal machine. Then
+$$K_{\mathrm{BF}}(\texttt{hasGap}) \leq 95.$$
+</div>
+
+<div class="thm-proof">
+The bound is witnessed by the program <code>gapDetectorUnaryAST</code>, whose length is verified by reduction: <code>#eval gapDetectorUnaryAST.length</code> evaluates to <code>95</code>. By definition of Kolmogorov complexity, any universal program computing $\texttt{hasGap}$ establishes an upper bound equal to its length, so the claim follows. The optimality of the bound is open and is not the claim here.
+</div>
+
+<p>The reader may object that 95 is not small by the standards of compressed physics; but the point is not the numerical value. The point is that <em>the number is a definite, verifiable, post-hoc-unforgeable consequence of the library's code</em>. A skeptical visitor can hover, evaluate, and confirm. No appeal to authority is required.</p>
+
+<p>The third computational demonstration is cellular-automaton evolution. A one-dimensional CA with local rule $r : \{0,1\}^3 \to \{0,1\}$ induces a global evolution operator $G_r : (\mathbb{Z} \to \{0,1\}) \to (\mathbb{Z} \to \{0,1\})$ via $(G_r c)(i) = r(c(i-1), c(i), c(i+1))$. The module evaluates one step of the XOR rule (Rule 90) starting from a delta function at the origin, exhibiting the expected three live cells at positions $-1, 0, 1$ becoming $-1, 1$ after one step. The deeper theorems about reversibility and information conservation live in the <code>CellularAutomata</code> module; <code>Explore.lean</code> merely points at them.</p>
+
+<h2>2.2 What Can We Validate?</h2>
+
+<p>Part 2 shifts the mode of interaction from computation to comparison with experiment. The PhysProof library encodes every numerical constant as a <code>Measurement</code> structure carrying a central value, a symmetric or asymmetric uncertainty interval, and a citation handle pointing to the originating publication — typically the PDG <em>Review of Particle Physics</em> [5] for particle data and CODATA 2022 for fundamental constants.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Measurement, consistency.)</strong> A <em>measurement</em> is a tuple $\mu = (v, \delta, c)$ where $v \in \mathbb{R}$ is the central value, $\delta \geq 0$ is the standard uncertainty, and $c$ is an opaque citation token. The measurement is <em>consistent with</em> an interval $I \subseteq \mathbb{R}$, written $\mu \vDash I$, iff $[v - \delta, v + \delta] \subseteq I$. Two measurements $\mu_1, \mu_2$ are <em>disjoint</em>, written $\mu_1 \perp \mu_2$, iff $[v_1 - \delta_1, v_1 + \delta_1] \cap [v_2 - \delta_2, v_2 + \delta_2] = \emptyset$.
+</div>
+
+<p>Under this definition, consistency claims become ordinary theorems: the statement <em>"the Z-boson mass is consistent with $[88, 95]$ GeV"</em> is formalized as the type <code>z_boson_mass.consistentWith (Set.Icc 88 95)</code>, which a user can inspect via <code>#check z_boson_mass_consistent</code>. The elaborator prints the type; the proof is elsewhere.</p>
+
+<p>Two validation vignettes deserve particular attention. The first is the lepton mass hierarchy $m_e < m_\mu < m_\tau$, formalized as a conjunction of strict inequalities between measurement-derived rationals. The PDG 2024 central values $m_e = 0.51099895$ MeV, $m_\mu = 105.6583745$ MeV, $m_\tau = 1776.86$ MeV [5] leave the inequality uncontested by many orders of magnitude, but the formalization is not trivial: it requires interval arithmetic that accounts for uncertainty bands, so that the <em>proved</em> statement is not $m_e < m_\mu$ but rather $m_e^{\mathrm{upper}} < m_\mu^{\mathrm{lower}}$, a stronger claim robust to measurement noise.</p>
+
+<p>The second is the fine-structure-constant shift between CODATA 2018 and CODATA 2022. The 2018 recommended value was $\alpha^{-1} = 137.035\,999\,084(21)$; the 2022 value is $\alpha^{-1} = 137.035\,999\,177(21)$. The difference is $9.3 \times 10^{-8}$, approximately 3.1 combined standard uncertainties apart. PhysProof formalizes this as a disjointness claim.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(CODATA fine-structure shift, as formalized.)</strong> Let $\alpha^{-1}_{2018}$ and $\alpha^{-1}_{2022}$ denote the CODATA recommended inverse fine-structure constants with their respective standard uncertainties. Then
+$$\alpha^{-1}_{2018} \perp \alpha^{-1}_{2022},$$
+i.e., the one-sigma intervals do not overlap.
+</div>
+
+<p>The proof is arithmetic: it reduces to evaluating two closed rational expressions and comparing them. The theorem's scientific content is that between 2018 and 2022 the metrology community's best estimate of $\alpha$ shifted by more than its own stated uncertainty. Whether this reflects a genuine change in the underlying electromagnetic-coupling measurement or a reclassification of systematic uncertainties is a question for metrologists; the formalization merely makes the shift auditable.</p>
+
+<h2>2.3 What Have We Proved?</h2>
+
+<p>The third part exhibits type signatures of theorems deemed significant enough to be landmarks on the road to Yang–Mills. These are not restated in the module; they are <em>pointed at</em> with <code>#check</code>. The pedagogical purpose is to let the reader see, in a single scroll, the shape of the library's load-bearing claims.</p>
+
+<p>Representative signatures include the Bell–CHSH inequality (a bound on classical two-point correlations that quantum mechanics violates), Noether's first theorem (every continuous symmetry of a Lagrangian induces a conserved current), and the statement of the Yang–Mills existence and mass gap. The last of these is reproduced here in informal notation to give the reader a sense of what a <code>#check</code> in this part returns.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Yang–Mills existence and mass gap, Clay problem statement, informal.)</strong> For every compact simple gauge group $G$, there exists a quantum Yang–Mills theory on $\mathbb{R}^4$ satisfying the Osterwalder–Schrader axioms, whose Hamiltonian $H$ on the physical Hilbert space $\mathcal{H}$ has a unique ground state $\Omega$ (the vacuum) and satisfies
+$$\inf \sigma(H \upharpoonright_{\mathcal{H} \ominus \mathbb{C}\Omega}) \geq \Delta > 0$$
+for some $\Delta > 0$ depending only on $G$.
+</div>
+
+<p>The corresponding Lean type is <code>yang_mills_existence_and_mass_gap : Prop</code>, and its definition makes the existential and the quantifier structure explicit. The <em>proof</em> of this proposition is not a fact claimed by PhysProof; it is the target toward which the library is organized. In the taxonomy maintained by the PhysProof dashboard it appears as an open problem of the highest difficulty, and other papers in this series describe the critical path leading toward it.</p>
+
+<h2>2.4 What's Still Open?</h2>
+
+<p>The fourth part surfaces the frontier. PhysProof is aggressively honest about <code>sorry</code>s: every unproved declaration is annotated with a difficulty label, a known-approaches summary, and a block/blocked-by relation in the dependency graph. <code>Explore.lean</code> does not reproduce this information; it provides hyperlinked <code>#check</code> commands that let the reader jump to the relevant modules. The key invariant is that <em>this module itself contains no <code>sorry</code>s</em>. The exploration surface is complete; what it explores is partial.</p>
+
+<h2>2.5 Try It Yourself</h2>
+
+<p>The final part consists of skeletal templates — empty <code>example</code> blocks, undefined <code>#eval</code> lines with comments indicating how to extend them, and a short worked pattern showing how to define a new <code>Measurement</code> and prove it consistent with a theoretical interval. The goal is to convert the passive reader into an active user with the smallest possible activation energy.</p>
+
+<h2>3. Meta-Theoretic Properties of an Exploratory Module</h2>
+
+<p>Although <code>Explore.lean</code> proves nothing new, it is not proof-theoretically trivial. Two properties are worth isolating.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Conservativity of exploration.)</strong> Let $\mathcal{L}$ be a Lean 4 development and let $M$ be an exploratory module depending on a subset $\mathcal{L}_0 \subseteq \mathcal{L}$. Then the consistency of $\mathcal{L} \cup \{M\}$ is equivalent to the consistency of $\mathcal{L}_0$.
+</div>
+
+<div class="thm-proof">
+An exploratory module introduces no axioms and no non-<code>example</code> theorems. The <code>example</code> declarations produce anonymous proof terms that are type-checked and discarded; they add no names to the global environment. The <code>#check</code> and <code>#eval</code> commands are elaboration-time actions with no effect on the kernel state. Hence the environment after elaborating $M$ on top of $\mathcal{L}_0$ is, modulo the anonymous proof terms that contribute nothing to the logical signature, identical to $\mathcal{L}_0$. Any inconsistency in $\mathcal{L} \cup \{M\}$ must therefore already be present in $\mathcal{L}_0$, and conversely. $\square$
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(Build-time validation of <code>#eval</code>.)</strong> In Lean 4's default compilation mode, a <code>#eval</code> command that fails to reduce to a closed normal form causes the build to fail. Hence every <code>#eval</code> in an exploratory module is a lightweight regression test for the library it depends on.
+</div>
+
+<p>The second lemma is operationally important. If a downstream change in <code>Validation.FundamentalConstantsTest</code> renames <code>alpha_inverse_codata2022</code>, the <code>#check</code> in <code>Explore.lean</code> breaks and the build fails. The exploratory module is therefore not merely documentation; it is executable documentation, and in the sense of CompCert [3] and seL4 [4], it is part of the verified envelope. This is the strongest form of pedagogical document: one that cannot go silently out of date.</p>
+
+<h2>4. What the Module Does Not Claim</h2>
+
+<p>To prevent overreading, three non-claims should be stated explicitly.</p>
+
+<p>First, the module does not claim that physics is computation. The <code>#eval</code> demonstrations exhibit computable fragments of the library; they do not entail that every physical prediction reduces to a closed term. Many of PhysProof's deeper theorems concern uncountable spaces (Hilbert spaces, operator algebras, distributions) and have no <code>#eval</code> analogue. The interactive surface is a lower bound on the library's usefulness, not a characterization of its content.</p>
+
+<p>Second, the module does not claim that experimental validation via <code>Measurement</code>-consistency constitutes confirmation in the epistemic sense. A proof that the Z-boson mass lies in $[88, 95]$ GeV is a proof about the encoded measurement, not about nature. The citation handle $c$ in a <code>Measurement</code> is a pointer to the literature, not a guarantee that the literature is correct. The formalization is downstream of experiment; it inherits whatever trust experiment has already earned.</p>
+
+<p>Third, the module does not claim to be a substitute for learning Lean. Readers who want to contribute proofs, rather than merely read them, will eventually need to learn tactic mode. But the bar to reaching <em>first contact</em> with PhysProof has been lowered to the bar for reading a type, and that is a meaningful reduction.</p>
+
+<h2>5. The Remaining Gap Is Social</h2>
+
+<p>Because <code>Explore.lean</code> has no <code>sorry</code>s and no axioms, it has no formal open problems. The gap it leaves is of a different kind: whether the intended audience — physicists, philosophers, teachers, experimentalists — actually uses the module as the on-ramp it is designed to be. This is measured not in Lean's kernel but in the project's engagement metrics: clones, hover events, modifications of the <code>#eval</code> parameters, pull requests that extend the templates.</p>
+
+<p>This is an unusual form of open problem for a formalization project, and we state it as such to be explicit about the category.</p>
+
+<div class="thm-open-problem" data-difficulty="SOCIAL">
+<span class="difficulty-badge">SOCIAL</span>
+<strong>Open Problem (Adoption of the interactive surface).</strong> Let $U$ be the set of users who have interacted with <code>Explore.lean</code> in the sense of evaluating at least one <code>#check</code> or <code>#eval</code> command in their own toolchain. Is $U$ large enough, and diverse enough across professional communities (physics, philosophy of science, formal methods, pedagogy), to fulfill the stated goal of converting PhysProof into an inspectable artifact for non-Lean users?
+<br><br>
+<strong>Known approaches.</strong> Dashboard telemetry, citation tracking, educational adoption in graduate courses, and qualitative feedback from invited readers. None of these yields a proof; all yield evidence.
+<br><br>
+<strong>Difficulty.</strong> This is not a mathematical problem and admits no formal resolution. It is recorded here for the same reason the seL4 team recorded the operational assumptions of their proof [4]: to mark the boundary between what the formalization establishes and what remains a matter of practice.
+</div>
+
+<h2>6. Conclusion</h2>
+
+<p>An exploratory module is a deliberate act of hospitality. It says: the library is available for inspection, the types are the claims, the evaluations are the evidence, and the reader is invited to begin wherever a question presents itself. In a project whose target — Yang–Mills existence and the mass gap — will take years to reach, the cultivation of such an entry point is not ornamental. It is the mechanism by which the formalization earns the trust of communities that will never read its proofs but whose endorsement is nonetheless a precondition for the claim to matter. <code>Explore.lean</code> is the smallest file in PhysProof by theorem count and, by a certain measure, one of the most consequential: it is where the library meets the world.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>L. de Moura and S. Ullrich, <em>The Lean 4 Theorem Prover and Programming Language</em>, Springer, Proc. CADE 28 (2021). <a href="https://doi.org/10.1007/978-3-030-79876-5_37">doi:10.1007/978-3-030-79876-5_37</a>.</li>
+<li>J. Avigad, <em>Theorem Proving in Lean 4</em>, online textbook (2024). <a href="https://leanprover.github.io/theorem_proving_in_lean4/">leanprover.github.io/theorem_proving_in_lean4</a>.</li>
+<li>X. Leroy et al., "CompCert — A Formally Verified Optimizing C Compiler", <em>Communications of the ACM</em> <strong>52</strong>(7):107 (2009). <a href="https://doi.org/10.1145/1538788.1538814">doi:10.1145/1538788.1538814</a>.</li>
+<li>G. Klein et al., "seL4: Formal Verification of an OS Kernel", <em>Proc. SOSP</em> (2009). <a href="https://doi.org/10.1145/1629575.1629596">doi:10.1145/1629575.1629596</a>.</li>
+<li>S. Navas et al. (Particle Data Group), "Review of Particle Physics", <em>Phys. Rev. D</em> <strong>110</strong>, 030001 (2024). <a href="https://doi.org/10.1103/PhysRevD.110.030001">doi:10.1103/PhysRevD.110.030001</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

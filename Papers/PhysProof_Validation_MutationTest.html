@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutation Testing — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Mutation Testing: Specification-Strength Validation for Formalized Physics</h2>
+
+<p>A formal proof is only as meaningful as the specification it proves. A theorem of the form "the measured Z-boson mass lies in the interval $[0, 10^{100}]$ GeV" is trivially true, typechecks instantly, and says nothing about nature. The danger in any formalization project — and especially in one that aspires to certify physical laws — is that the bounds encoded into the specification drift over time into looseness, so that the validation layer silently accepts values that any competent physicist would reject. The module <code>PhysProof/Validation/MutationTest.lean</code> addresses this danger head-on by inverting the usual question: instead of asking <em>does the correct value pass?</em>, it asks <em>does the wrong value fail?</em>. If a deliberately corrupted measurement survives the validation check, the bound is too wide and the specification is too weak.</p>
+
+<p>This paper documents the mathematical content of the mutation-testing module. Its significance is methodological rather than foundational: it does not extend the physics of the Standard Model, but it provides the epistemic infrastructure that allows every downstream physical claim in PhysProof to be audited for specification adequacy. We describe the four mutation classes instantiated in the file — value shift, digit transposition, unit confusion, and sign flip — prove the rejection theorems for the two canonical representatives (shifted Z mass and transposed fine-structure constant), and explain how the test suite converts the abstract software-engineering discipline of mutation testing into a concrete regression harness for formalized metrology.</p>
+
+<h2>1. Epistemic Motivation: Soundness Is Not Enough</h2>
+
+<p>Let $M$ denote a measurement record consisting of a central value $v \in \mathbb{R}$, an uncertainty $\sigma \geq 0$, and a dimensional tag. PhysProof's validation layer associates to every published experiment an interval $I = [a, b] \subset \mathbb{R}$ representing the theoretical prediction's $1\sigma$ band, and defines consistency as non-empty overlap of the measurement's error bar $[v - \sigma, v + \sigma]$ with $I$. The interval-containment theorem for each experiment takes the form</p>
+
+$$ M \operatorname{consistentWith} I, $$
+
+<p>which is a one-sided specification. Such theorems certify that correct values are <em>accepted</em>, but they say nothing about whether incorrect values would be <em>rejected</em>. In the language of refinement verification pioneered by Klein et al. [4] for seL4, they establish soundness of the validator but not its completeness: a vacuous bound $I = \mathbb{R}$ would trivially satisfy every containment theorem, yet would possess zero discriminating power.</p>
+
+<p>Mutation testing, introduced by DeMillo, Lipton, and Sayward [1] and surveyed definitively by Jia and Harman [2], supplies the missing half. The classical mutation-testing protocol perturbs a program by a syntactic operator drawn from a fixed taxonomy — negate a Boolean, increment a constant, swap an operator — and asks whether the test suite detects the perturbation. The <em>mutation score</em>, defined as the fraction of mutants killed by the existing tests, is an operational proxy for specification strength. A high score certifies that the tests are tight; a low score exposes a specification that tolerates error.</p>
+
+<p>The adaptation to formalized physics is direct. Each mutant is a <code>Measurement</code> value whose numerical content has been deliberately corrupted along one of the four axes below, and the "test" is a Lean theorem of the form $\neg (M^{\text{mut}} \operatorname{consistentWith} I)$. If the theorem typechecks, the mutant is killed; if it cannot be proved, the bound $I$ is too wide and must be tightened. This is the same logic by which Yang et al. [3] used randomly generated programs to uncover miscompilations in production C compilers: the adversary is an automated mutation generator, and the oracle is the existing specification.</p>
+
+<h2>2. The Measurement Framework</h2>
+
+<div class="thm-env thm-definition">
+A <em>measurement</em> is a record $M = (v, \sigma, d)$ consisting of a central value $v \in \mathbb{R}$, a non-negative uncertainty $\sigma \in \mathbb{R}_{\geq 0}$, and a dimension tag $d \in \mathcal{D}$. The <em>error interval</em> of $M$ is $[v - \sigma, v + \sigma]$.
+</div>
+
+<div class="thm-env thm-definition">
+A measurement $M = (v, \sigma, d)$ is <em>consistent</em> with a theoretical interval $I \subseteq \mathbb{R}$, written $M \operatorname{consistentWith} I$, iff $[v - \sigma, v + \sigma] \cap I \neq \emptyset$. When $I = [a, b]$ is a closed interval, this is equivalent to the pair of inequalities
+$$ v - \sigma \leq b \quad \text{and} \quad v + \sigma \geq a. $$
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(consistentWith_Icc_iff).</strong> For any measurement $M = (v, \sigma, d)$ and any $a, b \in \mathbb{R}$ with $a \leq b$,
+$$ M \operatorname{consistentWith} [a, b] \iff v - \sigma \leq b \;\land\; v + \sigma \geq a. $$
+</div>
+
+<div class="thm-proof">
+This is the elementary overlap criterion for closed intervals on the real line: two closed intervals $[x_1, y_1]$ and $[x_2, y_2]$ intersect iff $x_1 \leq y_2$ and $x_2 \leq y_1$. Specializing to $[v - \sigma, v + \sigma]$ and $[a, b]$ yields the stated biconditional. The lemma is proved elsewhere in PhysProof's measurement library and is used as a rewrite in every mutation proof below.
+</div>
+
+<p>A <em>mutant</em> is a measurement whose central value $v$ has been replaced by a corrupted value $\tilde v$ while $\sigma$ and $d$ are left unchanged (or adjusted only to reflect a realistic transcription scenario). The mutation operators fall into four classes.</p>
+
+<h2>3. The Four Mutation Operators</h2>
+
+<div class="thm-env thm-definition">
+Let $M = (v, \sigma, d)$ be a reference measurement.
+<ol>
+<li><strong>Value shift</strong> $\mathrm{VS}_k(M) = (v + k\sigma, \sigma, d)$ for some $k \in \mathbb{R}$ with $|k|$ large compared to the specification tolerance. In this file $k$ is chosen so the shifted value lies outside the PDG-derived bound by a large margin.</li>
+<li><strong>Digit transposition</strong> $\mathrm{DT}_{i,j}(M) = (\tilde v, \sigma, d)$ where $\tilde v$ is obtained from $v$ by swapping the $i$-th and $j$-th decimal digits. This models the most common human transcription error documented in metrological record-keeping.</li>
+<li><strong>Unit confusion</strong> $\mathrm{UC}_{u \to u'}(M) = (c_{u \to u'} \cdot v, \sigma, d)$ where $c_{u \to u'}$ is the conversion factor between two units of the same dimension but differing by an inappropriate scale (e.g. MeV entered into a GeV field, a factor of $10^3$).</li>
+<li><strong>Sign flip</strong> $\mathrm{SF}(M) = (-v, \sigma, d)$, which violates positivity constraints on quantities like mass, energy density, or squared norms.</li>
+</ol>
+</div>
+
+<p>A mutation operator $\mu$ is said to be <em>killed</em> by the theoretical bound $I$ when $\mu(M)$ fails to be consistent with $I$. The central mathematical content of the module is the collection of theorems asserting that each mutant is killed by its corresponding bound.</p>
+
+<h2>4. Mutant 1: Shifted Z-Boson Mass</h2>
+
+<p>The electroweak precision measurements constrain the pole mass of the $Z^0$ boson to $m_Z = 91.1876 \pm 0.0021$ GeV; PhysProof encodes the theoretical band $I_Z = [88, 95]$ GeV, a comfortably conservative $\sim 3.8\%$ window around the measured central value. The value-shift mutant</p>
+
+$$ M_Z^{\text{mut}} = (100, 0.002, \text{energy}) $$
+
+<p>corresponds to a plausible transcription error — a reviewer typing $100$ instead of $91.19$ — and sits roughly $9$ GeV outside the upper bound.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(z_mass_mutant_rejected).</strong> The mutant measurement $M_Z^{\text{mut}}$ is not consistent with the electroweak precision interval $[88, 95]$:
+$$ \neg \bigl( M_Z^{\text{mut}} \operatorname{consistentWith} [88, 95] \bigr). $$
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction that $M_Z^{\text{mut}} \operatorname{consistentWith} [88, 95]$. By the interval consistency lemma, this entails
+$$ v - \sigma \leq 95, \qquad v + \sigma \geq 88, $$
+with $v = 100$ and $\sigma = 0.002$. The first inequality reduces to $99.998 \leq 95$, a contradiction derivable by linear arithmetic. In Lean the proof is
+<pre>intro h
+have := (Measurement.consistentWith_Icc_iff z_mass_mutant 88 95).mp h
+simp [z_mass_mutant] at this
+linarith [this.2]</pre>
+The <code>this.2</code> projection extracts $v - \sigma \leq 95$, and <code>linarith</code> closes the goal against $v = 100$, $\sigma = 2/1000$.
+</div>
+
+<h2>5. Mutant 2: Transposed Digits in $\alpha^{-1}$</h2>
+
+<p>The CODATA 2022 recommended value of the inverse fine-structure constant is</p>
+
+$$ \alpha^{-1} = 137.035\,999\,177 \pm 0.000\,000\,021. $$
+
+<p>The mutant in the module swaps the penultimate digit trio $177 \to 717$, a textbook transposition of adjacent digits. The resulting mutant measurement is</p>
+
+$$ M_\alpha^{\text{mut}} = \left( \frac{137{,}035{,}999{,}717}{10^9}, \; \frac{21}{10^9}, \; \text{dimensionless} \right). $$
+
+<p>The theoretical interval is the CODATA $1\sigma$ band</p>
+
+$$ I_\alpha = \left[ \tfrac{137{,}035{,}999{,}156}{10^9}, \; \tfrac{137{,}035{,}999{,}198}{10^9} \right]. $$
+
+<div class="thm-env thm-theorem">
+<strong>(alpha_mutant_rejected).</strong> The transposed-digit mutant is rejected:
+$$ \neg \bigl( M_\alpha^{\text{mut}} \operatorname{consistentWith} I_\alpha \bigr). $$
+</div>
+
+<div class="thm-proof">
+Assume $M_\alpha^{\text{mut}} \operatorname{consistentWith} I_\alpha$. Writing $v = 137.035\,999\,717$ and $\sigma = 2.1 \times 10^{-8}$, the consistency criterion gives in particular
+$$ v - \sigma \leq 137.035\,999\,198. $$
+But $v - \sigma = 137.035\,999\,696$, which exceeds the upper bound by $4.98 \times 10^{-7}$ — more than an order of magnitude larger than $\sigma$ itself. The inequality $137.035\,999\,696 \leq 137.035\,999\,198$ is false. In Lean the argument is identical in shape to Mutant 1, with a <code>push_cast</code> to clear the division by $10^9$ before <code>linarith</code> closes the goal.
+</div>
+
+<p>This mutant is the most delicate of the five because the corruption occurs nine decimal places into the value; the fact that the CODATA $1\sigma$ bound catches it is a nontrivial sanity check on the tightness of the specification. A looser bound — say, the PDG "enlarged" uncertainty some communities adopt — would let this mutant through, which is itself a valuable datum about specification strength.</p>
+
+<h2>6. Mutants 3–5: Unit Confusion, Sign Flip, and the Stale Constant</h2>
+
+<p>The remaining three mutants are encoded in the same pattern. Mutant 3 addresses unit confusion: the proton mass is $m_p \approx 0.938$ GeV or equivalently $938.27$ MeV, and the mutant</p>
+
+$$ M_p^{\text{mut}} = (938.27, 0.01, \text{energy}) $$
+
+<p>represents a MeV numerical value entered into a GeV field. The theoretical bound $[0.8, 1.2]$ GeV rejects this mutant by a margin of nearly three orders of magnitude; the proof is a one-line <code>linarith</code> after unfolding the measurement.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(proton_unit_mutant_rejected).</strong> $\neg \bigl( M_p^{\text{mut}} \operatorname{consistentWith} [0.8, 1.2] \bigr).$
+</div>
+
+<div class="thm-proof">
+From the consistency criterion, $v - \sigma = 938.26 \leq 1.2$ is required; this fails by a factor of $\sim 780$. The Lean proof matches the template used for Mutant 1 verbatim.
+</div>
+
+<p>Mutant 4 (sign flip) and Mutant 5 (stale 2018 fine-structure value) follow the same pattern. The sign-flip mutant produces a negative mass, rejected by the positivity-bearing lower endpoint of the theoretical interval; the stale-constant mutant produces a value outside the current CODATA 2022 band because the 2018 central value drifted when the updated QED and recoil measurements were folded in.</p>
+
+<p>A noteworthy empirical outcome, documented in the module's accompanying narrative, is that a sixth planned mutant — a value-shifted strong coupling $\alpha_s$ — is <em>not</em> rejected by PhysProof's current bound. This is not a theorem failure but a discovered calibration defect: the encoded interval for $\alpha_s$ is wider than the measurement resolution would permit a competent reviewer to accept. The mutation test has exposed a concrete place where the specification is too weak, which is exactly the kind of finding the methodology is designed to surface.</p>
+
+<h2>7. Soundness and Completeness as a Joint Contract</h2>
+
+<p>Together with the interval-containment theorems proved elsewhere in PhysProof's validation tree, the mutation-rejection theorems establish a two-sided contract on the validation layer. Let $\mathcal{E}$ denote the indexed family of encoded experiments, with $M_e$ the measured record and $I_e$ the theoretical bound for each $e \in \mathcal{E}$. Define:</p>
+
+<ul>
+<li><strong>Soundness:</strong> for every $e \in \mathcal{E}$, $M_e \operatorname{consistentWith} I_e$. (Proved by the positive validation theorems.)</li>
+<li><strong>Mutation completeness:</strong> for every $e$ and every canonical mutation operator $\mu$ in the four classes above, $\neg (\mu(M_e) \operatorname{consistentWith} I_e)$ holds whenever $\mu$ perturbs $M_e$ by more than the specification tolerance.</li>
+</ul>
+
+<p>Mutation completeness is strictly weaker than logical completeness — it does not claim that <em>every</em> wrong value is rejected, only that every wrong value in the canonical mutation taxonomy is rejected. This is precisely the analogue of the "mutation adequacy" coverage criterion of Jia and Harman [2]: a specification is adequate if it distinguishes the original from each of its syntactic perturbations under a fixed set of operators. The two-sided contract gives PhysProof a soundness-and-adequacy guarantee that is operationally meaningful without requiring the undecidable full completeness claim.</p>
+
+<h2>8. Relation to seL4 and Csmith</h2>
+
+<p>The closest intellectual cousins of this module in the formal-methods literature are the seL4 refinement proofs of Klein et al. [4] and the Csmith differential-testing work of Yang et al. [3]. Both draw on the same underlying observation: a proof of correctness with respect to a specification is only trustworthy to the extent that the specification is tight. seL4 attacks this through a refinement discipline in which the abstract specification is kept deliberately simple so that its adequacy can be audited by human inspection. Csmith attacks it through adversarial generation: random well-formed programs are compiled with multiple compilers, and divergent outputs flag bugs without any a priori specification at all.</p>
+
+<p>PhysProof's mutation-testing module sits between these two extremes. Like seL4, the specifications are explicit and inspectable — the bounds $I_e$ are concrete closed intervals of rationals. Like Csmith, adversarial perturbations are used to stress-test the specification rather than the implementation. The novelty, such as it is, lies in treating physical constants as first-class code: the CODATA recommended values are both what we are trying to certify and what we are trying to audit, and mutation testing gives a principled way to do the audit without introducing a second, independent physics source (which would merely push the trust problem up one level).</p>
+
+<h2>9. Regression Value and Future Work</h2>
+
+<p>The module currently contains zero <code>sorry</code> entries; every mutation-rejection theorem is fully mechanized. Its continuing value is as a regression harness. When CODATA issues a new recommended value for $\alpha^{-1}$, the theoretical band $I_\alpha$ will narrow; the existing mutant may move from "barely outside the band" to "grossly outside the band," or — more interestingly — a finer-grained mutant may need to be introduced to maintain the adequacy of the specification at the new tolerance. Each such revision is itself a Lean proof obligation, so the adequacy of the specification is itself mechanically tracked rather than relying on human memory.</p>
+
+<p>Three natural extensions suggest themselves but lie outside the current module's scope. First, a general mutation-generator tactic could automate the enumeration of the four operator classes over every registered <code>Measurement</code>, removing the manual instantiation that the present file performs. Second, the coverage metric — what fraction of registered experiments have been subjected to each mutation class — could be computed as a Lean meta-program and reported in the project dashboard. Third, the methodology can be extended to non-numerical mutations: permuting the dimension tag on a measurement, or corrupting a gauge-theoretic parameter such as the $\theta$-angle to test whether the consistency criterion correctly distinguishes dimensional classes. None of these extensions changes the mathematical content of the present file; they scale it.</p>
+
+<h2>10. Conclusion</h2>
+
+<p>The mutation-testing module is the narrowest and most operational file in the PhysProof validation tree, yet it carries disproportionate epistemic weight. It is the mechanism by which the project's numerical specifications are held honest, and it converts an otherwise one-sided accept-only validation discipline into a two-sided accept-and-reject contract. The five mutants documented here — and the one surviving mutant which has, by its survival, flagged a genuine calibration defect in the $\alpha_s$ bound — demonstrate that the methodology is not merely decorative: it finds real problems. As PhysProof progresses toward its long-range target of the Yang–Mills existence and mass-gap problem, the same discipline will apply to any numerical input that enters a formalized physical argument, from lattice-QCD coupling extractions to renormalization-group running constants. The specification is only as strong as the mutants it kills.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>R. A. DeMillo, R. J. Lipton, F. G. Sayward, "Hints on Test Data Selection: Help for the Practicing Programmer", <em>IEEE Computer</em> <strong>11</strong>(4):34–41 (1978). doi:10.1109/C-M.1978.218136.</li>
+<li>Y. Jia, M. Harman, "An Analysis and Survey of the Development of Mutation Testing", <em>IEEE Transactions on Software Engineering</em> <strong>37</strong>(5):649–678 (2011). doi:10.1109/TSE.2010.62.</li>
+<li>X. Yang, Y. Chen, E. Eide, J. Regehr, "Finding and Understanding Bugs in C Compilers", <em>Proc. PLDI</em> (2011). doi:10.1145/1993498.1993532.</li>
+<li>G. Klein et al., "seL4: Formal Verification of an OS Kernel", <em>Proc. SOSP</em> (2009). doi:10.1145/1629575.1629596.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

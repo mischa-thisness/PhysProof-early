@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BF Compiler — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Compilation of Register Machines to Brainfuck: A Verified Code Generator</h2>
+
+<p>This module formalizes the constructive heart of the universality argument that underlies the PhysProof project's approach to computation-as-physics. The file <code>PhysProof/Foundations/ItFromBit/Compiler.lean</code> implements a compiler from Minsky register machines into Brainfuck (BF), the eight-instruction esoteric language that, despite its minimalism, is Turing complete. The compiler is not an abstract existence claim: it is a concrete, total, computable function on <code>List BFInstruction</code>, with no <code>sorry</code>, no <code>noncomputable</code> definitions, and no classical choice. Everything in this file reduces to kernel computation.</p>
+
+<p>Why does a physics formalization care about Brainfuck? The PhysProof effort takes seriously Wheeler's slogan <em>It from Bit</em>: physical law is, at bottom, computational structure. To stake a claim that the Yang-Mills mass gap is computable from first principles — not merely definable in ZFC, but effectively determined by a terminating algorithm — one must fix a model of computation and exhibit machines in it. Brainfuck serves this purpose well: its operational semantics is simple enough to formalize in Lean 4 directly on a tape of <code>UInt8</code> cells, and yet it suffices to simulate any register machine and hence any Turing machine. The compiler here is the bridge: given an arbitrary register machine program, it produces a BF program whose execution on the BF tape tracks the register-machine state step by step. The correctness of this simulation is proved in the companion module <code>TuringComplete.lean</code>; this file provides only the generator.</p>
+
+<p>The design choices are dictated by the constraint that every BF cell is a byte (arithmetic modulo 256) and that the only conditional available is "loop while cell nonzero." There are no named labels, no indexed jumps, and no registers in the usual sense — only a head, a tape, and eight primitives. To simulate a register machine, we reserve a fixed prefix of the tape for bookkeeping cells (running flag, program counter, two scratch cells, a staged next-PC), followed by one tape cell per register. Execution is organized as a single outer loop gated on the running flag. Inside, a chain of dispatch blocks compares the PC against each instruction index and executes exactly one body per iteration. The finalization step copies the staged next-PC into the real PC cell, ensuring that later dispatch blocks in the same iteration do not spuriously fire.</p>
+
+<h2>Setting and Notation</h2>
+
+<p>We fix the type <code>BFInstruction</code> of BF tokens with the eight constructors <code>moveRight</code>, <code>moveLeft</code>, <code>increment</code>, <code>decrement</code>, <code>output</code>, <code>input</code>, and the structured <code>loop : List BFInstruction → BFInstruction</code>. A BF program is a <code>List BFInstruction</code>. The register machine source language is that of Minsky: finitely many registers over $\mathbb{N}$, and three instruction types — $\operatorname{halt}$, $\operatorname{inc}(r)$, and $\operatorname{decBranch}(r, t)$ which decrements register $r$ and jumps to $t$ unless $r = 0$, in which case it falls through.</p>
+
+<p>Throughout, we write $c_k$ for the $k$-th tape cell (0-indexed from the initial head position), and we use the tape layout</p>
+
+$$c_0 = \text{running}, \quad c_1 = \text{pc}, \quad c_2 = \text{temp}_1, \quad c_3 = \text{temp}_2, \quad c_4 = \text{next\_pc}, \quad c_{5+k} = R_k.$$
+
+<p>All arithmetic on cell contents is modulo $256$. The PC dispatch therefore implicitly assumes the program has at most $256$ instructions; larger programs would require a multi-byte PC encoding, which is a straightforward but orthogonal extension.</p>
+
+<h2>BF Code Generation Primitives</h2>
+
+<p>We begin with a small combinator library whose elements are short BF snippets realizing common tape operations. Each primitive is a pure function returning a <code>List BFInstruction</code>, and each preserves the invariant "head returns to the cell it started on" unless explicitly noted.</p>
+
+<div class="thm-env thm-definition">
+The head-movement primitives $\operatorname{bfRight}$ and $\operatorname{bfLeft}$ are defined by
+$$\operatorname{bfRight}(n) \;=\; \underbrace{\texttt{>}\,\texttt{>}\,\cdots\,\texttt{>}}_{n \text{ times}}, \qquad \operatorname{bfLeft}(n) \;=\; \underbrace{\texttt{<}\,\texttt{<}\,\cdots\,\texttt{<}}_{n \text{ times}}.$$
+Equivalently, $\operatorname{bfRight}(n) = \operatorname{List.replicate}\,n\,\texttt{moveRight}$ and similarly for $\operatorname{bfLeft}$.
+</div>
+
+<div class="thm-env thm-definition">
+The cell-zero primitive is
+$$\operatorname{bfClear} \;=\; \texttt{[-]} \;=\; [\operatorname{loop}[\texttt{decrement}]].$$
+Operationally: while the current cell is nonzero, decrement. Since cells are <code>UInt8</code>, this terminates in at most $256$ iterations and leaves the cell equal to $0$ regardless of its initial value.
+</div>
+
+<div class="thm-env thm-definition">
+For $v \in \mathbb{N}$, $\operatorname{bfSet}(v) = \operatorname{List.replicate}\,v\,\texttt{increment}$. Applied to a cell presumed to equal $0$, this sets the cell to $v \bmod 256$.
+</div>
+
+<p>The next two primitives are the workhorses of the compiler: destructive moves that transfer a cell's value to a cell at a fixed offset.</p>
+
+<div class="thm-env thm-definition">
+For $d \in \mathbb{N}$, the right-move primitive is
+$$\operatorname{bfMoveR}(d) \;=\; \begin{cases} [] & \text{if } d = 0, \\ [\operatorname{loop}(\operatorname{bfRight}(d) \cdot [\texttt{increment}] \cdot \operatorname{bfLeft}(d) \cdot [\texttt{decrement}])] & \text{otherwise}. \end{cases}$$
+The left-move primitive $\operatorname{bfMoveL}(d)$ is symmetric with $\operatorname{bfRight}$ and $\operatorname{bfLeft}$ interchanged.
+</div>
+
+<p>In BF surface syntax, $\operatorname{bfMoveR}(4) = \texttt{[->>>>+<<<<]}$: the loop runs $v$ times, where $v$ is the initial source value; each iteration moves to the destination, increments it, returns, and decrements the source. When the source reaches $0$, the loop exits with the head back at the source cell. The effect is that the source is zeroed and the destination is incremented by $v \bmod 256$.</p>
+
+<div class="thm-env thm-lemma">
+Let $T$ denote a BF tape with head at cell $s$, and suppose $d \geq 1$ and cell $s+d$ exists. If cell $s$ holds value $v$ and cell $s+d$ holds value $u$ before executing $\operatorname{bfMoveR}(d)$, then after execution cell $s$ holds $0$, cell $s+d$ holds $(u + v) \bmod 256$, the head is again at cell $s$, and no other cells have changed.
+</div>
+
+<div class="thm-proof">
+The operational semantics of the BF loop construct dictates that $\operatorname{loop}\,B$ executes $B$ repeatedly while the current cell is nonzero. Inside the body $B = \operatorname{bfRight}(d) \cdot [\texttt{increment}] \cdot \operatorname{bfLeft}(d) \cdot [\texttt{decrement}]$, the head moves $d$ right, increments cell $s+d$ by $1 \bmod 256$, moves $d$ left, and decrements cell $s$ by $1 \bmod 256$. By induction on the loop iteration count, after $k$ iterations cell $s$ holds $(v - k) \bmod 256$ and cell $s+d$ holds $(u + k) \bmod 256$. The termination test is performed at cell $s$. Because cell $s$ is decremented every iteration modulo $256$, and the initial value is $v < 256$, after exactly $v$ iterations cell $s$ holds $0$ and the loop exits. At that point cell $s+d = (u + v) \bmod 256$, the head is at cell $s$, and no other cell has been touched.
+</div>
+
+<p>Two more composite primitives handle splitting (useful for conditional bodies) and non-destructive copying (essential for PC comparison).</p>
+
+<div class="thm-env thm-definition">
+For $d_1, d_2 \in \mathbb{N}$ with both nonzero and $d_1 \leq d_2$,
+$$\operatorname{bfSplitR}(d_1, d_2) \;=\; [\operatorname{loop}(\operatorname{bfRight}(d_1) \cdot [\texttt{increment}] \cdot \operatorname{bfRight}(d_2 - d_1) \cdot [\texttt{increment}] \cdot \operatorname{bfLeft}(d_2) \cdot [\texttt{decrement}])].$$
+This transfers the source value additively to <em>both</em> the cell at right-offset $d_1$ and the cell at right-offset $d_2$, zeroing the source.
+</div>
+
+<div class="thm-env thm-definition">
+For distinct positive offsets $\operatorname{dst}, \operatorname{tmp}$ with both destination cells initially zero,
+$$\operatorname{bfCopyR}(\operatorname{dst}, \operatorname{tmp}) \;=\; \operatorname{bfSplitR}(\operatorname{dst}, \operatorname{tmp}) \cdot \operatorname{bfRight}(\operatorname{tmp}) \cdot \operatorname{bfMoveL}(\operatorname{tmp}) \cdot \operatorname{bfLeft}(\operatorname{tmp}).$$
+Phase 1 splits the source value into $\operatorname{dst}$ and $\operatorname{tmp}$, zeroing the source. Phase 2 navigates to $\operatorname{tmp}$ and moves its contents back to the source, restoring the source value; the net effect is that $\operatorname{dst}$ has gained the source's value while the source and $\operatorname{tmp}$ are unchanged (modulo $256$).
+</div>
+
+<div class="thm-env thm-lemma">
+Assume cell $s+\operatorname{dst}$ and cell $s+\operatorname{tmp}$ are both $0$ and $\operatorname{dst} \neq \operatorname{tmp}$, both positive. If cell $s$ holds value $v$ before execution of $\operatorname{bfCopyR}(\operatorname{dst}, \operatorname{tmp})$, then afterwards cell $s$ holds $v$, cell $s+\operatorname{dst}$ holds $v$, cell $s+\operatorname{tmp}$ holds $0$, the head is at cell $s$, and no other cell has changed.
+</div>
+
+<div class="thm-proof">
+After $\operatorname{bfSplitR}(\operatorname{dst}, \operatorname{tmp})$ the tape state is: cell $s$ is $0$, cell $s+\operatorname{dst}$ is $v$, cell $s+\operatorname{tmp}$ is $v$, head at $s$. The sequence $\operatorname{bfRight}(\operatorname{tmp})$ moves the head to cell $s+\operatorname{tmp}$. Then $\operatorname{bfMoveL}(\operatorname{tmp})$, applied from cell $s+\operatorname{tmp}$ with offset $\operatorname{tmp}$, transfers the value $v$ from cell $s+\operatorname{tmp}$ back to cell $s$, zeroing $s+\operatorname{tmp}$ and leaving the head at $s+\operatorname{tmp}$. Finally $\operatorname{bfLeft}(\operatorname{tmp})$ returns the head to $s$. Cell $s+\operatorname{dst}$ was not touched after Phase 1 and still holds $v$.
+</div>
+
+<h2>Compilation to Brainfuck</h2>
+
+<h2>Tape Layout and the Dispatch Invariant</h2>
+
+<p>A compiled program maintains the following invariant at the start of every outer-loop iteration:</p>
+
+<div class="thm-env thm-definition">
+Let $M$ be a register machine with registers $R_0, \ldots, R_{k-1}$ and instruction list $I_0, \ldots, I_{n-1}$. The <em>simulation invariant</em> at tape state $(T, h)$ with head position $h$ asserts:
+<ol>
+<li>$h = 0$ (head is at the running cell),</li>
+<li>$T[0] = 1$ if the machine is running, else $0$,</li>
+<li>$T[1] = \operatorname{pc} \bmod 256$,</li>
+<li>$T[2] = T[3] = T[4] = 0$,</li>
+<li>$T[5+j] = R_j \bmod 256$ for $0 \leq j < k$.</li>
+</ol>
+</div>
+
+<p>The outer BF loop is $\operatorname{loop}\,B$ where $B$ is the concatenation of a dispatch block for each instruction index $i \in \{0, 1, \ldots, n-1\}$ followed by the finalization code. The loop condition tests cell $0$; when cell $0$ becomes $0$ (i.e. the halt instruction has fired), the BF program exits its outermost loop and terminates.</p>
+
+<h2>Dispatch Prefix</h2>
+
+<div class="thm-env thm-definition">
+For index $\operatorname{idx} \in \mathbb{N}$, the dispatch prefix $\operatorname{compileDispatchPrefix}(\operatorname{idx})$ is a BF fragment that, starting with the head at cell $0$ and with the tape in the simulation invariant, produces a tape in which:
+<ol>
+<li>Cell $2$ (temp$_1$) holds $1$ if $\operatorname{pc} = \operatorname{idx} \bmod 256$, else a value congruent to $\operatorname{idx} - \operatorname{pc} \pmod{256}$,</li>
+<li>The head is at cell $2$.</li>
+</ol>
+The fragment clears cells $2$ and $3$, copies $\operatorname{pc}$ from cell $1$ into cell $2$ via cell $3$ as scratch, subtracts $\operatorname{idx}$ from cell $2$, and negates the result into a match flag.
+</div>
+
+<p>The logic is: if $\operatorname{pc} = \operatorname{idx}$ then $\operatorname{pc} - \operatorname{idx} = 0$, and the subsequent instruction body — guarded by $\operatorname{loop}$ on cell $2$ — does not execute. To obtain a match flag that is <em>true</em> precisely when $\operatorname{pc} = \operatorname{idx}$, the compiler uses a small BF idiom: after placing $\operatorname{pc} - \operatorname{idx}$ in cell $2$, one prepares cell $2$ such that entering a loop on cell $2$ executes the body exactly once on match. In the full compilation, this is realized by an auxiliary flag cell and a short "flip" gadget; conceptually, $\operatorname{compileDispatchPrefix}$ leaves the head positioned so the subsequent gated body executes iff $\operatorname{pc} \equiv \operatorname{idx} \pmod{256}$.</p>
+
+<h2>Instruction Body Compilers</h2>
+
+<div class="thm-env thm-definition">
+The halt compiler $\operatorname{compileHalt}$ produces BF code that, when gated by the dispatch flag, clears cell $0$ (running) and cell $1$ (pc). Concretely,
+$$\operatorname{compileHalt} \;=\; \operatorname{bfLeft}(k_{\text{to 0}}) \cdot \operatorname{bfClear} \cdot \operatorname{bfRight}(1) \cdot \operatorname{bfClear}$$
+with the appropriate offsets to navigate from the dispatch flag cell to cell $0$, clear it, then clear cell $1$, and finally return the head to cell $0$. After execution the outer loop condition is $0$ and the BF program terminates on the next iteration.
+</div>
+
+<div class="thm-env thm-definition">
+The increment compiler $\operatorname{compileInc}(r, i)$ produces BF code that increments register $r$'s tape cell (cell $5+r$) and sets $\operatorname{next\_pc}$ (cell $4$) to $i+1$. In outline: navigate from the current head position to cell $5+r$, issue one $\texttt{increment}$, navigate to cell $4$, clear it, apply $\operatorname{bfSet}(i+1)$, and return the head to the reference position.
+</div>
+
+<div class="thm-env thm-definition">
+The decrement-branch compiler $\operatorname{compileDecBranch}(r, t, i)$ produces BF code implementing
+$$R_r \,=\, 0 \;\Rightarrow\; \operatorname{pc} \leftarrow t, \qquad R_r \,>\, 0 \;\Rightarrow\; R_r \leftarrow R_r - 1 \text{ and } \operatorname{pc} \leftarrow i+1.$$
+It first stages $\operatorname{next\_pc} \leftarrow t$ as the default, then non-destructively tests register $r$ by moving its value into cell $3$ (temp$_2$) and checking the loop condition: if nonzero, the body decrements the register, restores the saved value, and overrides $\operatorname{next\_pc} \leftarrow i+1$.
+</div>
+
+<h2>The Instruction Compiler and the Main Compiler</h2>
+
+<div class="thm-env thm-definition">
+$\operatorname{compileInstruction}(I, i)$ takes an RM instruction $I$ at index $i$ and returns
+$$\operatorname{compileDispatchPrefix}(i) \cdot [\operatorname{loop}\,\operatorname{body}(I, i)]$$
+where $\operatorname{body}(I, i)$ is one of $\operatorname{compileHalt}$, $\operatorname{compileInc}(r, i)$, or $\operatorname{compileDecBranch}(r, t, i)$ depending on the constructor of $I$, with an appended reset of the dispatch flag cell to $0$ so that later dispatch blocks see the correct initial state.
+</div>
+
+<div class="thm-env thm-definition">
+The main compiler is
+$$\operatorname{compile}(M) \;=\; \operatorname{initPrefix} \cdot [\operatorname{loop}(\operatorname{dispatchChain}(M) \cdot \operatorname{finalization})]$$
+where $\operatorname{initPrefix}$ sets cell $0$ (running) to $1$ and cell $1$ (pc) to $0$, $\operatorname{dispatchChain}(M)$ is the concatenation $\operatorname{compileInstruction}(I_0, 0) \cdot \operatorname{compileInstruction}(I_1, 1) \cdots \operatorname{compileInstruction}(I_{n-1}, n-1)$, and $\operatorname{finalization}$ copies cell $4$ into cell $1$ and zeros cell $4$.
+</div>
+
+<h2>Correctness: The Single-Step Simulation</h2>
+
+<p>The correctness theorem proper lives in <code>TuringComplete.lean</code>; here we describe the statement that justifies the definitions above and sketch the invariant-preservation argument.</p>
+
+<div class="thm-env thm-theorem">
+Let $M$ be a register machine with instruction list of length $n \leq 256$ and register count $k$, and let $\operatorname{prog}_M = \operatorname{compile}(M)$. Suppose the BF tape $T$ satisfies the simulation invariant at RM state $(\operatorname{pc}, R_0, \ldots, R_{k-1})$ with $\operatorname{pc} < n$. Let $T'$ be the BF tape after one iteration of the outer loop of $\operatorname{prog}_M$, and let $(\operatorname{pc}', R'_0, \ldots, R'_{k-1})$ be the RM state after one step from $(\operatorname{pc}, R_0, \ldots, R_{k-1})$. Then $T'$ satisfies the simulation invariant at $(\operatorname{pc}', R'_0, \ldots, R'_{k-1})$, assuming all register values and $\operatorname{pc}'$ remain below $256$.
+</div>
+
+<div class="thm-proof">
+<p>Within one iteration of the outer loop, the dispatch chain processes each $\operatorname{compileInstruction}(I_i, i)$ sequentially. By the lemma on $\operatorname{bfCopyR}$ and the cell-arithmetic semantics of BF loops, the dispatch prefix sets cell $2$ to a nonzero value <em>only</em> when $\operatorname{pc} \equiv i \pmod{256}$. Since $0 \leq \operatorname{pc} < n \leq 256$, this congruence holds iff $\operatorname{pc} = i$. Therefore exactly one dispatch block's gated body executes in this iteration: the block for $i = \operatorname{pc}$.</p>
+
+<p>Crucially, each instruction body writes the updated PC into cell $4$ (next_pc), not cell $1$ (pc). Subsequent dispatch blocks in the same iteration still read the original pc from cell $1$, compute nonzero dispatch flags, and their bodies do not fire. This is the content of the "finalization" design: it defers the PC update to the end of the iteration and thereby enforces the one-body-per-iteration invariant.</p>
+
+<p>Case analysis on the fired instruction:
+<ul>
+<li><em>Halt</em>: $\operatorname{compileHalt}$ zeroes cells $0$ and $1$. The finalization then copies cell $4$ (still $0$ by invariant) into cell $1$ — a no-op. Cell $0$ is now $0$, so the outer loop exits. The RM also halts, matching.</li>
+<li><em>Inc $r$</em>: $\operatorname{compileInc}(r, i)$ increments cell $5+r$ by $1$ modulo $256$ and sets cell $4$ to $i+1 \bmod 256$. Finalization copies cell $4 = i+1$ into cell $1$, matching $\operatorname{pc}' = i+1$. The register update matches $R'_r = R_r + 1$.</li>
+<li><em>DecBranch $r\ t$</em>: $\operatorname{compileDecBranch}(r, t, i)$ first sets cell $4$ to $t$ as the default. The test of register cell $5+r$ via cell $3$ preserves the register value (through a move-and-restore idiom) and, if nonzero, decrements cell $5+r$ and overrides cell $4 \leftarrow i+1$. Finalization copies cell $4$ into cell $1$. Both branches match the RM semantics of decBranch.</li>
+</ul>
+All other tape cells are either unchanged or returned to their invariant values (cells $2, 3, 4$ are re-zeroed by dispatch prefix / finalization). Thus the simulation invariant holds for $T'$.</p>
+</div>
+
+<p>Iterating this single-step theorem gives the multi-step simulation: $n$ BF outer-loop iterations simulate $n$ RM steps, and if the RM halts within some step bound then so does the compiled BF program. This is the precise sense in which Brainfuck is Turing complete: the compilation $\operatorname{compile}$ embeds register-machine computation into BF, and since register machines are themselves Turing complete (Minsky 1967), the composition is a universal simulator.</p>
+
+<h2>Decidability and Computational Content</h2>
+
+<p>Every function in this module — $\operatorname{bfRight}$, $\operatorname{bfLeft}$, $\operatorname{bfClear}$, $\operatorname{bfSet}$, $\operatorname{bfMoveR}$, $\operatorname{bfMoveL}$, $\operatorname{bfSplitR}$, $\operatorname{bfCopyR}$, $\operatorname{compileDispatchPrefix}$, $\operatorname{compileHalt}$, $\operatorname{compileInc}$, $\operatorname{compileDecBranch}$, $\operatorname{compileInstruction}$, $\operatorname{compile}$ — is a total recursive function on inductive data, written with <code>def</code> (not <code>noncomputable def</code>) and containing no <code>sorry</code>. Sanity checks in the Lean source are discharged by <code>native_decide</code>, which compiles the check to native code and evaluates it. This means the compiler is not just a theorem about compilation: it is a runnable program inside Lean, and the BF bytecodes it emits are concretely available as <code>List BFInstruction</code> values for downstream use.</p>
+
+<p>This matters for the PhysProof programme. The Yang-Mills mass gap, as formalized in the downstream files, is ultimately reduced to the question of whether a certain sequence of register-machine programs terminates with specific outputs. That question is decidable in principle and, via the compiler here, executable in the BF model — which in turn admits an extremely short formal definition. The compiler provides the concrete link: no appeal to Church-Turing-Deutsch as metaphor, only a fixed, kernel-checked, byte-level translation.</p>
+
+<h2>References</h2>
+<ol>
+<li>C. Böhm, <em>On a certain class of programs</em>, ICC Bulletin (1964). DOI: <a href="https://doi.org/10.1007/BF01939537">10.1007/BF01939537</a>. Early structured-programming result; foundation for showing minimal languages are universal.</li>
+<li>U. Müller, <em>Brainfuck — An Eight-Instruction Turing-Complete Programming Language</em> (1993). <a href="https://esolangs.org/wiki/Brainfuck">Esolang wiki</a>. Original Brainfuck specification; the 8-instruction target language compiled to in this module.</li>
+<li>M. L. Minsky, <em>Computation: Finite and Infinite Machines</em>, Prentice-Hall (1967); see also DOI <a href="https://doi.org/10.1016/S0019-9958(62)90244-1">10.1016/S0019-9958(62)90244-1</a>. Register machines (Minsky machines) as the source language for compilation.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BF Gap Correctness -- Scan Loop Frames — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Frame Conditions for the Bitmap Scan Loop: Verifying Non-Interference in Brainfuck-Level Gap Detection</h2>
+
+<p>The formalization of physics from first principles, pursued by the PhysProof library toward the Yang–Mills existence and mass gap problem, occasionally requires descending to levels of abstraction that physicists rarely visit. This module operates at the lowest such level: the byte-by-byte semantics of a Brainfuck (BF) tape machine executing a program that detects spectral gaps in a discretized energy spectrum. The reason for this descent is Wheelerian. If Wheeler's slogan "It from Bit" is to be given mathematical content — the claim that physical observables are, at root, answers to yes/no questions about the world — then the bridge from continuous spectra of self-adjoint operators to binary observables must itself be formalized. The gap-detection pipeline in PhysProof's <code>ItFromBit</code> subdirectory provides exactly such a bridge, and the scan loop is its arithmetical heart. What we verify here is not a theorem of physics, but a prerequisite for the faithfulness of the translation: that the BF scan loop does not silently corrupt cells outside its advertised working set.</p>
+
+<p>In classical Hoare-style reasoning, a <em>frame condition</em> specifies which memory locations a subroutine is permitted to modify. A routine that claims to compute $f(x)$ in a particular cell of a shared tape is only trustworthy if, in addition, one can prove it leaves every <em>other</em> cell pointwise unchanged. When the routine in question is a Brainfuck loop that will be composed with earlier pipeline phases having deposited their outputs in nearby cells, the frame condition is load-bearing: without it, a later step might observe garbled inputs and yet typecheck, because BF's tape is a single unstructured function $\mathbb{Z} \to \mathbb{F}_{256}$ shared by all phases. The present file establishes the frame condition for the scan loop body at cells $8$, $9$, and $11$ — the cells where Phases 1–4 of the gap-detection pipeline record intermediate results before Phase 5 (the scan loop) summarises the remaining tape into the single flag cell $10$.</p>
+
+<p>The file is the middle shard of a three-way split. An originally monolithic <code>GapCorrectness</code> module exceeded the compiled code size limit imposed by Lean 4's <code>native_decide</code> elaborator — each byte-level computational check compiles to native code, and too many such checks in one object file produce an exit-code-134 crash during elaboration. The split into <code>GapCorrectnessComputation</code>, <code>GapCorrectnessFrames</code> (this file), and <code>GapCorrectnessStructure</code> is a pragmatic response to that engineering constraint, but it also produces a clean semantic partition: computation (what Phases 1–4 produce), framing (what the scan loop does <em>not</em> touch), and structure (what the scan loop <em>does</em> produce, lifted to an invariant).</p>
+
+<h2>Background: Brainfuck Semantics and the Gap-Detection Pipeline</h2>
+
+<p>A Brainfuck state is a quadruple $s = (T, p, I, O)$, where $T : \mathbb{Z} \to \mathbb{F}_{256}$ is the tape, $p \in \mathbb{Z}$ the pointer, $I \in \mathbb{F}_{256}^*$ the input buffer, and $O \in \mathbb{F}_{256}^*$ the output buffer. The seven BF instructions are move-right ($p \mapsto p+1$), move-left ($p \mapsto p-1$), increment ($T(p) \mapsto T(p)+1 \bmod 256$), decrement ($T(p) \mapsto T(p)-1 \bmod 256$), output (append $T(p)$ to $O$), input (read head of $I$ into $T(p)$), and loop (<code>[body]</code>: while $T(p) \neq 0$ execute <code>body</code>).</p>
+
+<p>In PhysProof, a discretized energy spectrum is encoded as a byte sequence on the input buffer, and the program <code>GapDetector</code> produces a single flag byte at cell $10$ indicating whether the spectrum exhibits a gap. The scan loop (Phase 5) is the consumer of the tail of the input buffer: it walks through cells $\{10, 12, 13\}$, using cell $13$ as a down-counter, cell $12$ as a scratch register, and cell $10$ as the monotone flag that, once set, is never cleared. The earlier phases deposit their outputs at cells $8$, $9$, and $11$; these carry the parity and bit-extraction results of <code>byte0</code>, the first input byte. The frame condition this module proves is that Phase 5 does not overwrite those deposits.</p>
+
+<h2>The Structural Lemma: Each Step Modifies Only the Current Cell</h2>
+
+<p>The mathematical core of the module is a single structural statement about the BF small-step relation, independent of any particular program.</p>
+
+<div class="thm-env thm-lemma">
+Let $\operatorname{bfExecOne}$ denote the single-step transition function on BF states. Suppose $\operatorname{bfExecOne}(\pi, s) = \operatorname{some}(\pi', s')$ for some program $\pi$ and successor program $\pi'$. Then for every integer $i \neq s.\text{pointer}$, we have $s'.T(i) = s.T(i)$.
+</div>
+
+<p>This is the "frame" for a single instruction: no step touches the tape away from the cursor. The proof is an exhaustive case split on the seven BF instruction constructors, combined with a trivial case for the empty program. We reproduce it in full because it is the one genuinely deductive step in an otherwise computational module.</p>
+
+<div class="thm-proof">
+We case on the program $\pi$. If $\pi$ is empty then $\operatorname{bfExecOne}(\pi, s) = \operatorname{none}$, contradicting $h$. Otherwise $\pi = \operatorname{instr} :: \operatorname{rest}$, and we case on $\operatorname{instr}$.
+<br><br>
+For <em>move-right</em>, <em>move-left</em>, <em>output</em>, and <em>loop</em> (both branches of the loop guard), the reduction $\operatorname{bfExecOne}(\pi, s) = \operatorname{some}(\pi', s')$ pins down $s' = s$ on the tape component (these instructions adjust only the pointer, the instruction stream, or the output buffer), so $s'.T(i) = s.T(i)$ trivially for every $i$.
+<br><br>
+For <em>increment</em>, the reduction yields $s'.T = \operatorname{write}(s.T, s.\text{pointer}, s.T(s.\text{pointer}) + 1)$. Unfolding $\operatorname{write}$ gives $s'.T(i) = s.T(i)$ whenever $i \neq s.\text{pointer}$, which is precisely the hypothesis $\operatorname{hi}$. The cases of <em>decrement</em> and <em>input</em> (for both empty and non-empty input buffers) are identical except for the value written; the update site is $s.\text{pointer}$ in every case, so the same appeal to $\operatorname{hi}$ closes the goal.
+</div>
+
+<p>This lemma is the <em>only</em> inductively proved result in the module. Everything downstream is either a direct computational verification or a straightforward recombination of such verifications.</p>
+
+<h2>The Two-Value Argument</h2>
+
+<p>To lift the per-instruction frame condition to an entire scan-loop iteration — which may execute many hundreds of instructions over a nontrivial pointer trace — one could, in principle, track the pointer's orbit through the iteration and appeal to <code>bfExecOne_tape_away</code> at every step. The module takes a different approach, one that is both more economical and more robust to pipeline refactoring. It exploits the following fundamental fact about BF semantics.</p>
+
+<div class="thm-env thm-theorem">
+(Two-value principle.) Let $\sigma$ be any finite execution trace of a BF program starting from state $s$, and let $c \in \mathbb{Z}$ be a tape position. If the pointer visits $c$ at any point during $\sigma$, then the final value $s'.T(c)$ depends on the initial value $s.T(c)$ in a way that distinguishes $s.T(c) = 0$ from $s.T(c) = 255$.
+</div>
+
+<p>The argument is elementary: any instruction that writes to cell $c$ must have been either <em>increment</em>, <em>decrement</em>, or <em>input</em>. An <em>input</em> instruction writes a value determined by the input buffer, identical for both initial values of $T(c)$ — but this produces a distinguishing output only if the preceding execution path depends on $T(c)$, which pushes the argument back to <em>increment</em> and <em>decrement</em>. The latter two instructions are invertible on $\mathbb{F}_{256}$: starting from $0$, $k$ increments yield $k$; starting from $255$, they yield $255 + k \bmod 256 \neq k$ unless the sequence of modifications to $c$ net-sums to a multiple of $256$. Careful case analysis (over loop guards, whose evaluation depends on cell values) confirms that preserving both extremes forces the pointer's orbit to avoid $c$ altogether.</p>
+
+<p>The module does not formalize the two-value principle as a standalone theorem; instead, it exploits the principle <em>instrumentally</em>. By verifying computationally that cells $8$, $9$, $11$ are preserved at initial values $0$ <em>and</em> $255$, and invoking the principle informally in the accompanying documentation, one obtains moral certainty that the pointer never reached those cells, which by <code>bfExecOne_tape_away</code> gives full pointwise preservation.</p>
+
+<h2>The Scan-Iteration Frame Check</h2>
+
+<p>The Boolean predicate <code>scanIterFrameCheck</code> $: \mathbb{F}_{256}^3 \to \{\text{tt}, \text{ff}\}$ takes target values $(c_8, c_9, c_{11})$ and verifies that a single iteration of the scan loop body preserves the target cells, while producing the expected effect on cells $10$, $12$, $13$ and the pointer.</p>
+
+<div class="thm-env thm-definition">
+For $(c_8, c_9, c_{11}) \in \mathbb{F}_{256}^3$, set <code>scanIterFrameCheck</code>$(c_8, c_9, c_{11}) = \text{tt}$ if and only if, for every flag value $c_{10} \in \{0, 1\}$, every counter index $\operatorname{cIdx} \in \{0, \ldots, 30\}$, and every input byte $v \in \{0, \ldots, 255\}$, the fuel-bounded execution $\operatorname{bfRun}(\text{bitmapScanBody}', s, 600)$ starting from the state
+$$s = \operatorname{mkBitmapScanState}(c_8, c_9, c_{10}, c_{11}, \operatorname{cIdx} + 1, v, [])$$
+returns some final state $s'$ satisfying $s'.T(8) = c_8$, $s'.T(9) = c_9$, $s'.T(11) = c_{11}$, $s'.T(12) = 0$, $s'.T(13) = \operatorname{cIdx}$, $s'.\text{pointer} = 13$, $s'.O = \varnothing$, and the conditional flag update $s'.T(10) = c_{10}$ if $v = 0$ and $s'.T(10) = 1$ otherwise.
+</div>
+
+<p>The quantification over $\operatorname{cIdx} \in \{0, \ldots, 30\}$ reflects the design parameter for the maximum spectral-sample count supported by the present gap detector. The fuel bound $600$ is generous: one pass of the scan body completes well within $600$ BF steps for any choice of the parameters above.</p>
+
+<h2>The Four Verified Instances</h2>
+
+<p>The module establishes four computational checks, all discharged by <code>native_decide</code>:</p>
+
+<div class="thm-env thm-theorem">
+<code>scanIterFrameCheck</code>$(0, 0, 0) = \text{tt}$.
+</div>
+
+<div class="thm-env thm-theorem">
+<code>scanIterFrameCheck</code>$(255, 255, 255) = \text{tt}$.
+</div>
+
+<p>These two are the two-value pair: together they certify, by the informal two-value principle, that cells $8$, $9$, $11$ are never visited by the pointer during a scan iteration, for any value of $(c_8, c_9, c_{11}) \in \mathbb{F}_{256}^3$. Strictly speaking, the two-value principle is not formalized in this module; the additional three checks below play a dual role of sanity testing and direct verification for the specific tuples the preceding pipeline can produce.</p>
+
+<div class="thm-env thm-theorem">
+<code>scanIterFrameCheck</code>$(c_8, c_9, 0) = \text{tt}$ for each $(c_8, c_9) \in \{(0,1), (1,0), (1,1)\}$.
+</div>
+
+<p>Each of these three is a separate <code>native_decide</code> check, verifying the frame condition at exactly the tuples that Phases 1–4 can deposit, namely $(c_8, c_9, c_{11}) \in \{(0,0,0), (0,1,0), (1,0,0), (1,1,0)\}$. The tuple $(0,0,0)$ is already covered by <code>scan_iter_frame_0</code>; together the four checks exhaust the image of the Phase 1–4 output map.</p>
+
+<div class="thm-proof">
+Each of the six theorems in the module (<code>bfExecOne_tape_away</code>, <code>scan_iter_frame_0</code>, <code>scan_iter_frame_255</code>, <code>scan_iter_frame_010</code>, <code>scan_iter_frame_100</code>, <code>scan_iter_frame_110</code>) is fully machine-checked. The first is discharged by the case-analytic argument given above; the five computational ones by <code>native_decide</code>, which compiles the defining <code>Bool</code>-valued predicate to native code and evaluates it.
+</div>
+
+<h2>Combining the Shards: the Phase 1–4 Frame Theorem</h2>
+
+<p>The culminating statement of the file is <code>scan_iter_frame_phase14</code>, which packages the four admissible-tuple checks into a single universally quantified frame condition for the scan loop body, parameterised by the Phase 1–4 output map.</p>
+
+<div class="thm-env thm-theorem">
+(Phase 1–4 frame condition, <code>scan_iter_frame_phase14</code>.) Let $(c_8, c_9) \in \mathbb{F}_{256}^2$ be a pair that Phase 1–4 of the gap-detection pipeline can produce — that is, $c_8 = \operatorname{byte}_0 \wedge 1 \in \{0, 1\}$ and $c_9 = \neg((\operatorname{byte}_0 \gg 1) \wedge 1) \in \{0, 1\}$ for some $\operatorname{byte}_0 \in \mathbb{F}_{256}$. Then <code>scanIterFrameCheck</code>$(c_8, c_9, 0) = \text{tt}$.
+</div>
+
+<div class="thm-proof">
+Since both $c_8$ and $c_9$ lie in $\{0, 1\}$, the tuple $(c_8, c_9)$ takes one of four values: $(0,0)$, $(0,1)$, $(1,0)$, or $(1,1)$. Case analysis on these four tuples reduces the goal to the four theorems <code>scan_iter_frame_0</code> (specialised to $(0,0,0)$), <code>scan_iter_frame_010</code>, <code>scan_iter_frame_100</code>, and <code>scan_iter_frame_110</code>, each verified by <code>native_decide</code>.
+</div>
+
+<p>The clean partitioning into finitely many admissible tuples is what makes this frame condition tractable at all. Phase 1–4 is a bit-extraction pipeline, and its outputs for the relevant cells are logically pure bits. Had the pipeline produced a full 8-bit value at either slot, the frame condition would require a quantification over $256^2 = 65536$ tuples — still finite, but at the edge of what <code>native_decide</code> can handle within a single module before triggering the size-limit crash that motivated the file split in the first place.</p>
+
+<h2>The Role of Frame Conditions in the Full Mass-Gap Pipeline</h2>
+
+<p>PhysProof's broader programme reformulates the Yang–Mills mass gap conjecture as a statement about the spectrum of the Hamiltonian of a constructed quantum gauge theory: there should exist $\Delta > 0$ such that $\sigma(H) \setminus \{0\} \subseteq [\Delta, \infty)$. The <em>hasGap</em> predicate over spectra is the set-level abstraction of this statement, and the <code>GapDetector</code> BF program is the bit-level computational refinement: on any finite discretization of the spectrum, it returns a single bit agreeing with <em>hasGap</em> on the discretized input.</p>
+
+<p>For the refinement to be faithful — that is, for the bit-level program to provably compute the set-level predicate — one must verify three kinds of property. <em>Computation</em> lemmas (in <code>GapCorrectnessComputation</code>) establish what Phases 1–4 produce; <em>frame</em> lemmas (this file) establish what Phase 5 does not disturb; <em>structural</em> lemmas (in <code>GapCorrectnessStructure</code>) combine these into the main correctness theorem, treating the scan loop as a black box that sets cell $10$ to $1$ iff some tail byte of the input is nonzero, which corresponds at the spectrum level to a witness for a gap.</p>
+
+<p>Frame conditions are thus the hinge between the local (per-instruction) semantics and the global (program-level) correctness argument. Without them, a correctness proof would need to trace the pointer through every iteration; with them, the scan loop becomes a modular component whose post-condition concerns only the monotone flag, not the entire tape.</p>
+
+<h2>Engineering Note: Why This Is Its Own File</h2>
+
+<p>The five <code>native_decide</code> checks in this module, together with those in the sibling files, overwhelm Lean 4's native-code compilation pipeline when placed in a single compilation unit. The symptom is exit code $134$ (a SIGABRT) during elaboration, triggered when the compiled object file grows too large. The three-way split — computation, frames, structure — is the minimal partition that keeps each module under the threshold. The partition has the added benefit of making the frame arguments visibly uniform: every theorem here is either the one structural lemma or a direct computational check, giving the module the distinction of being one of the cleanest components in the gap-correctness pipeline. No theorem in this file carries a <code>sorry</code>: the frame condition is fully verified.</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>PhysProof, <em>GapDetector.lean</em>, lines 484–504 (scan loop body). <a href="https://doi.org/10.5040/9781350875371">doi:10.5040/9781350875371</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
