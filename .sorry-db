@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T13:20:17.988299",
+  "generated": "2026-04-21T15:43:26.333766",
   "stats": {
     "total": 4,
     "total_sorry_tokens": 4,
@@ -4717,7 +4717,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2066,
+      "line": 2078,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -4732,7 +4732,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2174,
+      "line": 2186,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -4785,7 +4785,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 2278,
+      "line": 2290,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -4819,7 +4819,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 2509,
+      "line": 2521,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -4853,7 +4853,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 2770,
+      "line": 2782,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -4887,7 +4887,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 2995,
+      "line": 3007,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -4902,7 +4902,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3145,
+      "line": 3157,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -12527,7 +12527,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] Cantor pairing",
-      "line": 316,
+      "line": 349,
       "missing_typeclasses": [],
       "name": "def godelEncode",
       "reference": "",
@@ -12573,7 +12573,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] weak existential",
-      "line": 338,
+      "line": 371,
       "missing_typeclasses": [],
       "name": "theorem typeCheck_rm_simulable",
       "reference": "Cutland, \"Computability\" (1980), Chapter 4",
@@ -12619,7 +12619,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] weak existential",
-      "line": 382,
+      "line": 415,
       "missing_typeclasses": [],
       "name": "theorem verified_typeCheck_bf_simulable",
       "reference": "",
@@ -12794,7 +12794,7 @@
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "provide `C := Fin 2` witness with the natural `<`",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -12816,16 +12816,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open",
-      "attempt_history": [
-        {
-          "session": 253,
-          "strategy": "documentation pass",
-          "result": "partial",
-          "reason": "added SORRY STATUS / DIFFICULTY / STRATEGY / REFERENCE / BLOCKER-CLASS inline; no proof attempt",
-          "timestamp": "2026-04-21T15:22:34.981230"
-        }
-      ]
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -13011,7 +13002,7 @@
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "pick the witness j from `hne`, reduce",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -13034,16 +13025,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open",
-      "attempt_history": [
-        {
-          "session": 253,
-          "strategy": "documentation pass",
-          "result": "partial",
-          "reason": "added SORRY STATUS / DIFFICULTY / STRATEGY / REFERENCE / BLOCKER-CLASS inline; no proof attempt",
-          "timestamp": "2026-04-21T15:22:36.527296"
-        }
-      ]
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -23486,20 +23468,11 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "attempt_history": [
-        {
-          "session": 253,
-          "strategy": "documentation pass",
-          "result": "partial",
-          "reason": "added STRATEGY and refreshed REFERENCE / BLOCKER-CLASS inline; no proof attempt",
-          "timestamp": "2026-04-21T15:22:38.460146"
-        }
-      ]
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2032,
+      "line": 2037,
       "name": "def fermionSectorCore",
       "kind": "def",
       "decl_name": "fermionSectorCore",
@@ -23560,7 +23533,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062722",
       "last_attempt_notes": "",
-      "line": 2078,
+      "line": 2083,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -23593,7 +23566,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062732",
       "last_attempt_notes": "",
-      "line": 2095,
+      "line": 2100,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -23608,7 +23581,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2106,
+      "line": 2111,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -23641,16 +23614,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "attempt_history": [
-        {
-          "session": 253,
-          "strategy": "documentation pass",
-          "result": "partial",
-          "reason": "added STRATEGY / BLOCKER-CLASS inline; no proof attempt",
-          "timestamp": "2026-04-21T15:22:39.899676"
-        }
-      ]
+      "proof_kind": "stuck"
     },
     {
       "attempts": 0,
@@ -23672,7 +23636,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681734",
       "last_attempt_notes": "",
-      "line": 2137,
+      "line": 2153,
       "missing_typeclasses": [],
       "name": "opaque BoseFockSpace",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -23705,7 +23669,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177008",
       "last_attempt_notes": "",
-      "line": 2153,
+      "line": 2169,
       "missing_typeclasses": [],
       "name": "instance instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -23738,7 +23702,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177021",
       "last_attempt_notes": "",
-      "line": 2162,
+      "line": 2178,
       "missing_typeclasses": [],
       "name": "instance instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -23771,7 +23735,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177035",
       "last_attempt_notes": "",
-      "line": 2170,
+      "line": 2186,
       "missing_typeclasses": [],
       "name": "instance instCompleteSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -23804,7 +23768,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342145",
       "last_attempt_notes": "",
-      "line": 2181,
+      "line": 2197,
       "missing_typeclasses": [],
       "name": "def vacuum",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -23847,7 +23811,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] Nat.rec sector infrastructure",
-      "line": 2194,
+      "line": 2210,
       "missing_typeclasses": [],
       "name": "theorem vacuum_norm",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -23880,7 +23844,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177065",
       "last_attempt_notes": "",
-      "line": 2319,
+      "line": 2335,
       "missing_typeclasses": [],
       "name": "def creationComponent",
       "reference": "",
@@ -23923,7 +23887,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] (from journal)",
-      "line": 2435,
+      "line": 2451,
       "missing_typeclasses": [],
       "name": "lemma annihilationOnPiTensor_respects",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -23956,7 +23920,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T13:04:13.497068",
       "last_attempt_notes": "",
-      "line": 2512,
+      "line": 2528,
       "missing_typeclasses": [],
       "name": "def annihilationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -23971,7 +23935,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2746,
+      "line": 2762,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -24026,7 +23990,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423922",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs creationComponent (sorry-d) to be defined first",
-      "line": 2993,
+      "line": 3009,
       "missing_typeclasses": [],
       "name": "def creation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -24059,7 +24023,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423934",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs annihilationComponent (sorry-d) to be defined first",
-      "line": 3017,
+      "line": 3033,
       "missing_typeclasses": [],
       "name": "def annihilation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -24074,7 +24038,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3216,
+      "line": 3232,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -24111,7 +24075,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3422,
+      "line": 3438,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -24174,7 +24138,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 3486,
+      "line": 3502,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -24217,7 +24181,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 3508,
+      "line": 3524,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -24260,7 +24224,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 3532,
+      "line": 3548,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -24275,7 +24239,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4006,
+      "line": 4022,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -24338,7 +24302,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 4027,
+      "line": 4043,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -25742,7 +25706,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T17:03:20.044853",
       "last_attempt_notes": "",
-      "line": 2090,
+      "line": 2400,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_agmon_squared",
       "reference": "",
@@ -25776,7 +25740,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T13:08:37.681595",
       "last_attempt_notes": "Refactored: main theorem body closed via helper hermiteFunction_agmon_squared. Pure algebra: sq_le_sq monotonicity + arithmetic that 2\u00b7\u221a((2n+1)/2) \u2264 2\u00b7(n+1) since 2n+1 \u2264 2(n+1)\u00b2. C = \u221a2.",
-      "line": 2132,
+      "line": 2442,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_pointwise_bound",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2",
@@ -25820,7 +25784,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 106] [success] **PROVED** (18 lines). Comparison test: \u221a(n+1)\u22642^n, bound by (2r)^n/\u221a(n!).",
-      "line": 2243,
+      "line": 2553,
       "missing_typeclasses": [],
       "name": "theorem summable_sqrt_rpow_div_sqrt_factorial",
       "reference": "",
@@ -25854,7 +25818,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T14:26:56.200554",
       "last_attempt_notes": "",
-      "line": 2319,
+      "line": 2629,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_pointwise_bound",
       "reference": "",
@@ -25888,7 +25852,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T13:34:25.776797",
       "last_attempt_notes": "Refactored: main theorem body closed via helper hermiteFunction_deriv_pointwise_bound. Summability via n+1 \u2264 2^n reduction to summable_rpow_div_sqrt_factorial(2\u2016\u03b1\u2016). Pointwise via deriv_const_mul_field + helper.",
-      "line": 2448,
+      "line": 2758,
       "missing_typeclasses": [],
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
@@ -25922,7 +25886,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T21:32:48.826619",
       "last_attempt_notes": "",
-      "line": 2647,
+      "line": 2957,
       "missing_typeclasses": [],
       "name": "theorem coherentState_eigenstate",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -31422,7 +31386,7 @@
           "type": "book"
         }
       ],
-      "axiom_count": 2,
+      "axiom_count": 3,
       "status": "done",
       "sorry_count": 0
     },
@@ -32659,6 +32623,49 @@
         }
       ],
       "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "body": "# Lean4Lean Adapter (Local Stub)\n\nThis file is the **adapter layer** that prepares PhysProof for the\nmechanical discharge of its `IsDefEq` axiom family once Lean4Lean\npublishes a v4.30-compatible branch. Session 252 (Agent 7) found the\ntwo APIs diverged in four structural ways:\n\n- PhysProof: `IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx) (e e' \u03b1 : VExpr) : Prop`\n  \u2014 free-standing axiom.\n  Lean4Lean: `VEnv.IsDefEq (env : VEnv) (uvars : Nat) : List VExpr \u2192`\n  `VExpr \u2192 VExpr \u2192 VExpr \u2192 Prop` \u2014 inductive method.\n- PhysProof: `VCtx = List VLocalDecl` (lambda or let entries).\n  Lean4Lean: `\u0393 : List VExpr` (flat list of binder types).\n- PhysProof: no explicit side conditions.\n  Lean4Lean: requires `CtxClosed`, `OnCtx`, `VEnv.WF`.\n- PhysProof: `IsDefEq.weakN : ctx ++ ctx'` extension.\n  Lean4Lean: `Ctx.LiftN n k \u0393 \u0393'` lift relation.\n\nSession 253 (2026-04-21) re-verified that Lean4Lean master is still on\n`leanprover/lean4:v4.29.0` (commit `9e068dc21e6bebb8642e00c91305d03794355c46`,\n2026-04-13) with branches {bitvec_example, cpp2025, cpp2026, itp2024,\nlogrel, master, types2025, v4.27.0-rc1} and no tags. No v4.30 branch\nexists; the direct `[[require]]` still fails at\n`Batteries/Data/List/Basic.lean:114:4` with the `List.splitOnP` clash.\n\nThis file therefore builds the **adapter locally** so that when Lean4Lean\nlands, each `IsDefEq.*` axiom in `Soundness.lean` can be replaced with\na thin wrapper theorem delegating through `toVExprCtx`.\n\n## Contents\n\n1. `toVExpr : VLocalDecl \u2192 VExpr` \u2014 extract the type component of a\n   local decl (vlam stores type; vlet stores type+value, we take type).\n2. `toVExprCtx : VCtx \u2192 List VExpr` \u2014 pointwise map.\n3. `CtxClosed`, `OnCtx`, `WFCtx` \u2014 structural side conditions.\n4. Glue axioms linking PhysProof's `IsDefEq env n ctx e e' \u03b1` to the\n   to-be-imported `env.IsDefEq uvars (toVExprCtx ctx) e e' \u03b1`.\n5. **No proofs of the IsDefEq metatheorems themselves** \u2014 only the\n   adapter shape. Discharge is blocked on the upstream toolchain bump.\n\n## Discharge Path (future)\n\nWhen Lean4Lean v4.30 lands:\n\n1. Add `[[require]] name = \"Lean4Lean\"` pointing at the v4.30 branch.\n2. Replace each `axiom` in this file with a `theorem` delegating to\n   `Lean4Lean.VEnv.IsDefEq.*`.\n3. In `Soundness.lean`, replace each `axiom IsDefEq.*` with a\n   `theorem IsDefEq.*` whose body is one line: `adapter_name args`.\n4. Run `#print axioms` on each discharged theorem \u2014 the new axiom set\n   should reference only Lean4Lean + Lean kernel axioms.",
+      "id": "metatheory_lean4lean_adapter",
+      "label": "Lean4Lean Adapter (Local Stub)",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "metatheory_soundness"
+      ],
+      "blockedBy": [
+        "metatheory_vexpr"
+      ],
+      "desc": "Local adapter layer bridging PhysProof's VCtx = List VLocalDecl to \\",
+      "relevance": "Session 253 re-verified upstream Lean4Lean is still on v4.29.0 \\",
+      "diffRationale": "Medium. The adapter itself is a structural mapping. \\",
+      "ref": "Carneiro (2024), arXiv:2403.14064, Section 2.4",
+      "url": "https://arxiv.org/abs/2403.14064",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-04-21",
+      "links": [
+        {
+          "title": "Lean4Lean paper",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "type": "paper"
+        },
+        {
+          "title": "Lean4Lean Theory/Typing/Basic.lean",
+          "url": "https://github.com/digama0/lean4lean/blob/master/Lean4Lean/Theory/Typing/Basic.lean",
+          "type": "code"
+        },
+        {
+          "title": "Lean4Lean Theory/VExpr.lean",
+          "url": "https://github.com/digama0/lean4lean/blob/master/Lean4Lean/Theory/VExpr.lean",
+          "type": "code"
+        }
+      ],
+      "axiom_count": 4,
       "status": "done",
       "sorry_count": 0
     },
@@ -37422,7 +37429,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
