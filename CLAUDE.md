@@ -225,6 +225,14 @@ These patterns appear across multiple sessions. Use them before reinventing:
 Practical limits from 10+ parallel sessions:
 - **4-6 agents is the sweet spot.** 8+ agents hit API rate limits (8/12 throttled in one session).
 - **Agents editing Lean files MUST use `isolation: "worktree"`.** Without isolation, agents edit in the shared worktree. Each edit invalidates .olean cache, each `lake build` spawns a fresh compilation of all dependencies. Lake doesn't lock — you get N concurrent compilations of the same .olean. Session 187: 9 concurrent ScanChecks compilations (16 min each) from one agent.
+- **All build invocations MUST go through `bash scripts/lake-build.sh`.** The existing wrapper already has flock protection at `.lake-build.lock` (per-worktree), dashboard emission, and target-aware log reuse. When you or an agent fires raw `lake build`, you bypass the lock. Session 253 discovered agents were invoking `lake build` back-to-back within one worktree, producing intra-worktree stampede (load avg 119, 3× concurrent compiles of the same `.lean`). Mandatory replacement:
+  ```bash
+  bash scripts/lake-build.sh                       # full build (replaces `lake build`)
+  bash scripts/lake-build.sh PhysProof.X.Y         # targeted
+  LAKE_QUIET=1 bash scripts/lake-build.sh ...      # no -v flag
+  LAKE_NO_EMIT=1 bash scripts/lake-build.sh ...    # skip dashboard emission
+  ```
+  Agent dispatch prompts MUST say "use `bash scripts/lake-build.sh`, never raw `lake build`." Also protects against Bash-tool timeout orphans: a timed-out parent's lake child keeps the lock, so the next invocation queues instead of racing.
 - **Never mix infrastructure and proof agents.** Dashboard/docs agents context-switch and bleed proof velocity.
 - **After proving sorrys, regenerate guards:** `python3 scripts/generate-guards.py` (run `make contagion` first).
 - See `docs/PARALLEL-SESSIONS.md` for full protocol.
