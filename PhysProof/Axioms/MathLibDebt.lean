@@ -129,7 +129,10 @@ def mathlibDebtItems : List String :=
     "SymmetricPower_normedAddCommGroup_innerProductSpace",
     "ExteriorPower_normedAddCommGroup_innerProductSpace",
     "symMap_descent_injective",
-    "exterior_gramDet_quadForm_definite",
+    -- Session 253: exterior_gramDet_quadForm_definite (session 233) has been
+    -- shrunk to antiExtLift_injective plus two PhysProof theorems
+    -- (antiTensor_eq_zero_of_eq + inner_antiTensor_antiTensor_eq_factorial_det).
+    "antiExtLift_injective",
     -- Session 250 additions (behind the 15 _unconditional closures)
     "multivariate_UAT_relu_mlp_certified",
       -- Cybenko 1989 / Leshno-Lin-Pinkus 1993. Multivariate UAT for ReLU MLPs
@@ -229,39 +232,101 @@ axiom symMap_descent_injective
     ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a :
         Sym[ℂ] (Fin n) h) = 0
 
-/-- **Mathlib debt axiom (session 233):** Definiteness of the fermionic Gram-
-    determinant quadratic form on `⋀[ℂ]^n h`.
+/-- **Mathlib debt axiom (session 253, sharpens session-233 axiom):**
+    Injectivity of the exterior-power embedding
+    `antiExtLift : ⋀[ℂ]^n h →ₗ[ℂ] IterTensor ℂ h n`.
 
-    Concretely: for any finite family `f : α → Fin n → h` and scalars `c : α → ℂ`,
-    if the Hermitian quadratic form
-    `Q(c) := ∑_{i,j} star(c i) * c j * det(⟨(f i)_p, (f j)_q⟩_{p,q})` vanishes,
-    then the linear combination `∑_i c i • ιMulti(f i)` vanishes in `⋀[ℂ]^n h`.
+    `antiExtLift` is the canonical linear map induced (via the universal
+    property of the exterior power, `exteriorPower.alternatingMapLinearEquiv`)
+    from the antisymmetrized tensor `antiTensor`, which was proved alternating
+    in session 253 as `PhysProof.antiTensor_eq_zero_of_eq`.
 
-    **Mathematical content.** `Q` is the Hermitian quadratic form associated to
-    the Gram determinant pairing on the exterior power; it is positive
-    semidefinite (proved in `fermionExteriorInner_self_re_nonneg`, session 232)
-    and its kernel coincides with the kernel of the embedding
-    `⋀[ℂ]^n h ↪ (IterTensor ℂ h n)` induced by `antiMap`. The embedding is
-    injective because Mathlib's `exteriorPower.ιMulti` is the universal
-    alternating multilinear map, and `antiMap` factors through it.
+    **Mathematical content.** This is the statement that the exterior power
+    `⋀[ℂ]^n h` embeds injectively into the full iterated tensor power
+    `IterTensor ℂ h n` via antisymmetrization. Equivalently: the kernel of
+    `antiExtLift` is trivial, i.e., the image of `antiTensor` spans a subspace
+    of `IterTensor ℂ h n` isomorphic (as a vector space) to `⋀[ℂ]^n h`.
 
-    **Why this is principled, not a proof surrogate.** This is the fermionic
-    analogue of `symMap_descent_injective`. A fully formalized proof requires
-    (1) an alternating-map lift of `antiMap` through `exteriorPower.ιMulti`
-    (using `exteriorPower.alternatingMapLinearEquiv`), (2) the inner-product
-    identity `⟨antiMap_f, antiMap_g⟩ = (n!) · det(⟨f_i, g_j⟩)` (already proved as
-    `inner_antiTensor_antiTensor`), and (3) injectivity of the exterior power
-    embedding. Only piece (3) is missing from Mathlib/PhysProof. Standard fact
-    (Bourbaki, Algèbre, Ch. III §7; Reed & Simon Vol. II, Ch. X.7).
+    **Why this is principled.** This is a strictly smaller axiom than the
+    session-233 `exterior_gramDet_quadForm_definite` (now a theorem,
+    `exterior_gramDet_quadForm_definite` below). The shrinking (session 253)
+    factored the original axiom into (1) the alternating property of
+    `antiTensor` — PROVED as `antiTensor_eq_zero_of_eq`, (2) the
+    `inner_antiTensor_antiTensor` identity — PROVED, and (3) the present
+    injectivity axiom. Standard fact (Bourbaki, Algèbre, Ch. III §7;
+    Reed & Simon Vol. II, Ch. X.7). When Mathlib adds injectivity of
+    `exteriorPower.alternatingMapLinearEquiv` composed with general
+    alternating embeddings (or a direct `ker` computation), replace this
+    axiom with a proof.
 
     **Universe note.** `exteriorPower.ιMulti` is polymorphic, so `h` may live
     in any universe `u`. -/
-axiom exterior_gramDet_quadForm_definite
+axiom antiExtLift_injective
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
-    {α : Type*} [Fintype α] (f : α → Fin n → h) (c : α → ℂ) :
-    (∑ i : α, ∑ j : α, starRingEnd ℂ (c i) * c j *
-        Matrix.det
-          (Matrix.of (fun p q : Fin n => @inner ℂ h _ (f i p) (f j q)))) = 0 →
-    ∑ i : α, c i • exteriorPower.ιMulti ℂ n (f i) = 0
+    (x : ⋀[ℂ]^n h) :
+    PhysProof.antiExtLift ℂ h n x = 0 → x = 0
+
+/-- **Definiteness of the fermionic Gram-determinant quadratic form**
+    (session 253, proved from `antiExtLift_injective` — previously a standalone
+    axiom in session 233).
+
+    For any finite family `f : α → Fin n → h` and scalars `c : α → ℂ`, if the
+    Hermitian quadratic form
+    `Q(c) := ∑_{i,j} star(c i) * c j * det(⟨(f i)_p, (f j)_q⟩_{p,q})` vanishes,
+    then the linear combination `∑_i c i • ιMulti(f i)` vanishes in `⋀[ℂ]^n h`.
+
+    **Proof structure (session 253 shrinker).** The proof factors into three
+    pieces, two of which are now PhysProof theorems:
+    1. `PhysProof.inner_antiTensor_antiTensor_eq_factorial_det`: the inner-
+       product identity `⟨antiTensor f, antiTensor g⟩ = n! · det(Gram(f, g))`.
+    2. `PhysProof.antiTensor_eq_zero_of_eq`: the alternating property of
+       `antiTensor`, promoting it to an `AlternatingMap` and hence a linear
+       map `antiExtLift : ⋀[ℂ]^n h →ₗ[ℂ] IterTensor ℂ h n`.
+    3. `antiExtLift_injective` (the remaining axiom above): triviality of the
+       kernel of `antiExtLift`. This is the only pure-algebra step still
+       unproved in PhysProof. -/
+theorem exterior_gramDet_quadForm_definite
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    {α : Type*} [Fintype α] (f : α → Fin n → h) (c : α → ℂ)
+    (hQ : (∑ i : α, ∑ j : α, starRingEnd ℂ (c i) * c j *
+              Matrix.det
+                (Matrix.of (fun p q : Fin n => @inner ℂ h _ (f i p) (f j q)))) = 0) :
+    ∑ i : α, c i • exteriorPower.ιMulti ℂ n (f i) = 0 := by
+  classical
+  -- By antiExtLift_injective, it suffices to show
+  --   antiExtLift ℂ h n (∑ i, c_i • ιMulti(f_i)) = 0.
+  apply antiExtLift_injective h
+  -- Distribute antiExtLift through the sum + smul, landing on antiTensor(f_i).
+  rw [map_sum]
+  simp_rw [map_smul, PhysProof.antiExtLift_ιMulti]
+  -- Goal: ∑ i, c_i • antiTensor(f_i) = 0 in IterTensor ℂ h n.
+  set Y : PhysProof.IterTensor ℂ h n :=
+    ∑ i : α, c i • PhysProof.antiTensor ℂ h n (f i)
+  -- Show ⟨Y, Y⟩ = 0 in ℂ; then use inner_self_eq_zero.
+  suffices hYY : @inner ℂ _ _ Y Y = 0 by
+    exact inner_self_eq_zero.mp hYY
+  -- Expand ⟨Y, Y⟩ using bilinearity + the det identity:
+  -- ⟨Y, Y⟩ = ∑_{i,j} star(c_i) c_j ⟨antiTensor(f_i), antiTensor(f_j)⟩
+  --       = ∑_{i,j} star(c_i) c_j · (card Perm) · det(Gram(f_i, f_j))
+  --       = (card Perm) · Q(c) = (card Perm) · 0 = 0.
+  have hYY_eq :
+      @inner ℂ _ _ Y Y =
+        (Fintype.card (Equiv.Perm (Fin n)) : ℂ) *
+          ∑ i : α, ∑ j : α, starRingEnd ℂ (c i) * c j *
+            Matrix.det
+              (Matrix.of
+                (fun p q : Fin n => @inner ℂ h _ (f i p) (f j q))) := by
+    change @inner ℂ _ _ (∑ i : α, c i • PhysProof.antiTensor ℂ h n (f i))
+        (∑ j : α, c j • PhysProof.antiTensor ℂ h n (f j)) = _
+    rw [sum_inner]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [inner_sum]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [inner_smul_left, inner_smul_right]
+    rw [PhysProof.inner_antiTensor_antiTensor_eq_factorial_det]
+    ring
+  rw [hYY_eq, hQ, mul_zero]
 
 end PhysProof.Axioms
