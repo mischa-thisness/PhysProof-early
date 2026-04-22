@@ -620,183 +620,59 @@ fi
 echo "   Index: ${#LEAN_FILE_INDEX} chars (was ~4.4MB as full snapshot)"
 
 # ══════════════════════════════════════════════════════════════════════
-# STEP 10: WRITE BRIEFING (comprehensive — use all 1M context)
+# STEP 10: WRITE BRIEFING (delegated to compose-briefing.py — v2 format)
+#
+# The comprehensive briefing is composed by scripts/compose-briefing.py, which
+# reads TMPDIR_SESSION/*.out scanner results + runs synthesis helpers
+# (heartbeat digest, carry-forward, plausible plays, strategy cards, Mathlib
+# blocker inventory, cross-session digest, briefing self-audit, etc.).
+#
+# Section ordering follows attention economics:
+#   BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT
+# Size is intentionally unbounded (1M context).  See the audit document for
+# the full rationale.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [10/10] Writing briefing..."
-cat > .session-briefing.md << BRIEF
+echo "-> [10/10] Writing briefing (compose-briefing.py)..."
+
+# Export env for the composer
+export SESSION_ID
+export ERRORS
+export BUILD_ERRORS
+export TOTAL DONE READY BLOCKED STUCK SORRY_COUNT WEAK_AXIOMS
+export TMPDIR_SESSION
+export PROJECT_DIR
+if [ "$BUILD_CACHED" = true ]; then export BUILD_CACHED=true; else export BUILD_CACHED=false; fi
+if $WARM_START; then export WARM_START=true; else export WARM_START=false; fi
+
+python3 scripts/compose-briefing.py 2> >(sed 's/^/   /' >&2) || {
+    echo "   ⚠ compose-briefing.py failed; falling back to minimal briefing"
+    cat > .session-briefing.md <<MINIMAL
 # Session $SESSION_ID Briefing — $(date '+%Y-%m-%d %H:%M')
 
+⚠ **compose-briefing.py failed — this is a minimal fallback.**
+
 ## Build status
-$([ "$ERRORS" -eq 0 ] && echo "Project compiles cleanly." || echo "**$ERRORS build errors — FIX THESE FIRST**")
-$([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && echo '```')
+$([ "$ERRORS" -eq 0 ] && echo "Project compiles cleanly." || echo "**$ERRORS build errors**")
 
 ## Sorry progress
-| Metric | Count |
-|--------|-------|
-| Open sorry's | $TOTAL |
-| Proven (done) | $DONE |
-| Ready to attempt | $READY |
-| Blocked | $BLOCKED |
-| Stuck | $STUCK |
-| Raw sorry tokens | $SORRY_COUNT |
-| Weak axioms (bare Prop) | $WEAK_AXIOMS |
+- Open: $TOTAL · Done: $DONE · Ready: $READY · Blocked: $BLOCKED · Stuck: $STUCK
 
-## Integrity check (22 dimensions)
-
-$(python3 scripts/integrity-summary.py "$TMPDIR_SESSION" 2>/dev/null || echo "(integrity summary generation failed)")
-
-## Top proof targets (ranked by impact)
-$TARGETS
-
-## Effort audit — under-invested targets
-
-> $EFFORT_SUMMARY
-
-Before declaring ANY target blocked or falling back to \`sorry\`, you must meet the per-target effort minimums (≥ 5 attempts, ≥ 3 strategy families, ≥ 3 probes, ≥ 1 Mathlib search, ≥ 1 counterexample, + post-mortem). See **docs/EFFORT-PROTOCOL.md** for the full protocol. Log every attempt with \`scripts/attempt-log.py\` using strategy prefixes (\`mathlib-lookup:\`, \`direct:\`, \`decomposition:\`, \`alt:\`, \`parallel:\`, \`verification:\`, \`probe:\`, \`POSTMORTEM\`).
-
-$EFFORT_BRIEFING
-
-## Contagion-aware priority ranking
-$PRIORITY_OUT
-
-## Statement triage (false/poisoned/suspicious/likely-true)
-$TRIAGE_OUT
-
-## Near-complete proof sketches (>70% done)
-$SKETCHES_OUT
-
-## Empirical alignment (session 213+)
-
-### Axiom stratification (trust levels)
-$STRATIFICATION_OUT
-
-### Conditional-form tautologies (done count inflation)
-$CONDITIONAL_OUT
-
-### Axiom-experiment dependency matrix
-$AXIOM_MATRIX_OUT
-
-### Experiment benchmark
-$BENCHMARK_OUT
-
-## Honest proof-kind breakdown (session 247+)
-
-$PROOF_KIND_OUT
-
-### Cheat detectors (session 247)
-
-- **Unused-hypothesis scan:** $UNUSED_HYP_OUT
-- **Axiom-discharge scan:** $AXIOM_DISCHARGE_OUT
-- **Exfalso-vacuous scan:** $EXFALSO_OUT
-
-Detail: \`.unused-hypothesis-report.json\`, \`.axiom-discharge-report.json\`, \`.exfalso-vacuous-report.json\`, \`.proof-kind-summary.json\`.
-
-## Target knowledge (accumulated learning from prior sessions)
-$TARGET_KNOWLEDGE
-
-$([ -n "$RECLASSIFY_OUT" ] && echo "**Blocker reclassification:** $RECLASSIFY_OUT" || true)
-
-## Batch targets (easy/trivial sorrys grouped by file)
-
-$(python3 scripts/session_helpers.py batch-targets 2>/dev/null || echo "(sorry-db not available — run make scan)")
-
-## Codebase audit (dynamic)
-
-$(python3 scripts/session_helpers.py codebase-audit 2>/dev/null || echo "(sorry-db not available — run make scan)")
-
-## Changes since last session
-$GIT_CONTEXT
-
-## Hypothesis annotations
-$HYPOTHESIS_MD
-
-$HISTORY_SYNTHESIS
-
-## Intelligence summary
-
-$(python3 scripts/emission-compliance.py --summary 2>/dev/null || echo "(compliance data unavailable)")
-$(python3 scripts/retrospective.py --summary 2>/dev/null || echo "(retrospective data unavailable)")
-$(python3 scripts/journal-quality.py --summary 2>/dev/null || echo "(journal quality data unavailable)")
-$(python3 scripts/emission-analytics.py --summary 2>/dev/null || echo "(analytics unavailable)")
-
-## Emission health
-
-$(
-# Daemon status
-SYSMETRICS_PID=""
-if [ -f "$PROJECT_DIR/.sysmetrics.pid" ]; then
-    SYSMETRICS_PID=$(cat "$PROJECT_DIR/.sysmetrics.pid" 2>/dev/null)
-    if [ -n "$SYSMETRICS_PID" ] && kill -0 "$SYSMETRICS_PID" 2>/dev/null; then
-        echo "- Sysmetrics daemon: RUNNING (pid $SYSMETRICS_PID)"
-    else
-        echo "- Sysmetrics daemon: DEAD (stale pid $SYSMETRICS_PID) -- will restart via start-daemons.sh"
-    fi
-else
-    echo "- Sysmetrics daemon: NOT RUNNING -- will start via start-daemons.sh"
-fi
-# Queue depth
-if [ -f "$PROJECT_DIR/.emit-queue" ]; then
-    QUEUE_DEPTH=$(wc -l < "$PROJECT_DIR/.emit-queue" 2>/dev/null || echo 0)
-    if [ "$QUEUE_DEPTH" -gt 0 ] 2>/dev/null; then
-        echo "- Emit queue: $QUEUE_DEPTH events pending (dashboard may be unreachable)"
-    else
-        echo "- Emit queue: empty (all events delivered)"
-    fi
-else
-    echo "- Emit queue: empty (all events delivered)"
-fi
-# Last activity log entry age
-if [ -f "$PROJECT_DIR/JOURNAL/activity.log" ]; then
-    LAST_LINE=$(tail -1 "$PROJECT_DIR/JOURNAL/activity.log" 2>/dev/null | grep -oP '^\[\K[0-9:]+' || echo "")
-    if [ -n "$LAST_LINE" ]; then
-        echo "- Last emission: $LAST_LINE today"
-    fi
-fi
-)
-
-$LEAN_FILE_INDEX
-
-## Your instructions for this session
-
-1. **Read this briefing** — see docs/DASHBOARD-GUIDE.md "Live Feed Emit Protocol" for event types and frequency (15-25 events/session)
-2. **Emit session_start with your strategy** (single combined event — do NOT emit a separate strategy event):
-   \`./scripts/emit.sh session_start "$SESSION_ID" "Your session strategy here"\`
-3. **If build is broken**: fix compilation errors first
-4. **Check Hypothesis annotations above** — if any are relevant to the session's proving or tooling work, emit an insight event:
-   \`./scripts/emit.sh insight <target> "[hypothesis] <what the annotation contributes>"\`
-   Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
-5. **Otherwise**: pick the top-ranked ready sorry from the targets above
-6. **Apply the Effort Protocol** (docs/EFFORT-PROTOCOL.md) — the default bias is to under-invest. Before bailing on any target:
-   - Climb the attempt ladder (mathlib-lookup -> direct -> decomposition -> alt -> \`make prove TARGET=<name>\` -> verification)
-   - Log every attempt: \`python3 scripts/attempt-log.py <name> --session $SESSION_ID --strategy '<prefix>:<what>' --result <r> --reason '<why>'\`
-   - Check investment: \`make effort TARGET=<name>\` — **RED verdict means KEEP TRYING**, regardless of how blocked it feels
-   - If genuinely bailing: write POSTMORTEM first (\`--strategy POSTMORTEM --reason '<4-part post-mortem>'\`). No silent \`sorry\` fallbacks.
-   - Tokens are not scarce — the 5h budget exists to be spent. Per-target floors: TRIVIAL 10-30k, EASY 50-100k, MEDIUM 100-300k, HARD 300k-1M.
-7. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
-8. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg> [depth]\` throughout the session. Aim for 15-25 events per session.
-   Standard: strategy, attempt, code, error, insight, proved, stuck, build.
-   Reasoning (emit 6-10 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
-   Audience (emit 3-5 per session): struggle, explain, connection. These educate viewers — write for a general audience.
-   Optional depth: 1=general, 2=math-literate (default), 3=Lean-specific. Proved events auto-enrich from sorry-db.
-9. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in docs/SESSION-PROTOCOL.md "Session Journal Requirements" (12 minimum).
-   Full template with examples: \`JOURNAL/TEMPLATE.md\`. Include \`## Hypothesis annotations\` if any were relevant.
-   Update \`.sorry-db\` for any sorry you touched:
-   \`python3 scripts/update-sorry.py <name> --status done\`
-10. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
-   This handles: sorry scan -> CLAUDE.md dynamic section update -> journal bridge -> git commit/push -> dashboard sync -> SourceHut sync.
-   For parallel sessions: merge agent worktrees, commit, write journal FIRST, then run \`make end\`.
-   \`make end\` must run on the **main** branch (it will refuse to run from worktree branches).
-BRIEF
+## Raw scanner outputs
+Inspect \`$TMPDIR_SESSION\` for individual scanner \`.out\` files.
+MINIMAL
+}
 
 BRIEFING_SIZE=$(stat -c%s .session-briefing.md 2>/dev/null || stat -f%z .session-briefing.md 2>/dev/null || echo 0)
 emit_pipeline "briefing" "session $SESSION_ID: briefing written ($((BRIEFING_SIZE / 1024))KB)"
 
-# ── Briefing size guard ───────────────────────────────────────────────
-# Compact briefing should be ~200-400KB. Warn if it exceeds 500KB.
+# Preserve previous briefing (compose-briefing.py handles this too, but be safe).
 BRIEFING_KB=$((BRIEFING_SIZE / 1024))
-if [ "$BRIEFING_SIZE" -gt 512000 ] 2>/dev/null; then
-    echo ""
-    echo "   WARNING: Briefing is ${BRIEFING_KB}KB (>500KB)"
+# Note: v2 briefings are intentionally large (full heartbeats + cross-session
+# digest + history + open questions + docs excerpts). Informational print only.
+if [ "$BRIEFING_SIZE" -gt 2097152 ] 2>/dev/null; then
+    echo "   ℹ Briefing is ${BRIEFING_KB}KB (>2MB) — comprehensive v2 with full history."
+elif [ "$BRIEFING_SIZE" -lt 20480 ] 2>/dev/null; then
+    echo "   ⚠ Briefing is only ${BRIEFING_KB}KB — composer may have failed silently."
     echo "   Expected ~200-400KB with compact format. Check for regressions."
     echo "   Consider: reduce --recent count in synthesize-history.py."
 fi

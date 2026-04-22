@@ -1,0 +1,987 @@
+#!/usr/bin/env python3
+"""
+compose-briefing.py — Render the comprehensive session briefing.
+
+Replaces the heredoc at scripts/start-session.sh lines 626-789. Reads:
+  - environment variables (SESSION_ID, ERRORS, TOTAL, DONE, READY, BLOCKED, STUCK,
+    SORRY_COUNT, WEAK_AXIOMS, BUILD_CACHED, TMPDIR_SESSION, PROJECT_DIR, etc.)
+  - TMPDIR_SESSION/<name>.out files for pre-computed sections
+  - TMPDIR_SESSION/briefing-vars.json for any string-heavy values
+  - static project files (Claude.Nature.md, JOURNAL/, docs/, .sorry-db, etc.)
+  - runs the new synthesis helpers (heartbeat, carry-forward, plays, ...) itself
+
+Outputs:
+  - .session-briefing.md (primary)
+  - .session-briefing.prev.md is preserved from the previous run for diffing
+
+Ordering:
+  [BRIEF] Header → meta → diff-since-last → budget capsule → heartbeat digest →
+          strategic carry-forward → today's plays → top-target strategy card
+  [AWARENESS] Build → sorry/honest-kind stats → integrity → Mathlib blocker inventory
+  [INVESTIGATIVE] Priority → triage → sketches → axiom-per-target → empirical alignment
+                  → cross-session digest → cheat detectors
+  [REFERENCE] Open questions → docs excerpts → intelligence → emission health
+              → session context → git → hypothesis → Lean file index
+  [SELF-AUDIT] Blind spots + closing instructions
+
+Design goals:
+  - Comprehensive (1M context — no truncation)
+  - Creative (ASCII art banners, section fingerprints, signal density)
+  - Intelligent (long-chain reasoning affordances — carry-forward, cross-session digest,
+    per-target strategy cards, named blocker inventory, plausible plays)
+  - Durable to missing/failed scanner outputs (graceful fallbacks)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import difflib
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Environment + helpers
+# ──────────────────────────────────────────────────────────────────────────────
+
+PROJECT_DIR = Path(os.environ.get("PROJECT_DIR", os.getcwd()))
+TMPDIR_SESSION = Path(os.environ.get("TMPDIR_SESSION", "/tmp/physproof-session"))
+SESSION_ID = os.environ.get("SESSION_ID", "???")
+WARM_START = os.environ.get("WARM_START", "false") == "true"
+
+BUILD_CACHED = os.environ.get("BUILD_CACHED", "false") == "true"
+ERRORS = int(os.environ.get("ERRORS", "0") or "0")
+BUILD_ERRORS = os.environ.get("BUILD_ERRORS", "")
+
+TOTAL = os.environ.get("TOTAL", "?")
+DONE = os.environ.get("DONE", "?")
+READY = os.environ.get("READY", "?")
+BLOCKED = os.environ.get("BLOCKED", "?")
+STUCK = os.environ.get("STUCK", "?")
+SORRY_COUNT = os.environ.get("SORRY_COUNT", "?")
+WEAK_AXIOMS = os.environ.get("WEAK_AXIOMS", "?")
+
+
+def read_section(name: str, fallback: str = "") -> str:
+    """Read a pre-computed scanner output from TMPDIR_SESSION.
+    Tries .out first (default for Python helpers), then .md (used for
+    markdown-producing scanners like targets/history/proof-kind)."""
+    for ext in (".out", ".md"):
+        p = TMPDIR_SESSION / f"{name}{ext}"
+        if p.exists():
+            try:
+                return p.read_text(encoding="utf-8", errors="replace").rstrip()
+            except Exception:
+                continue
+    return fallback
+
+
+def run_helper(script: str, *args: str, timeout: int = 30) -> str:
+    """Run a Python helper; return stdout. Never raise — degrade to '(helper failed)'."""
+    cmd = ["python3", str(PROJECT_DIR / "scripts" / script), *args]
+    try:
+        r = subprocess.run(
+            cmd,
+            cwd=str(PROJECT_DIR),
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+        out = r.stdout.strip()
+        if not out and r.stderr:
+            return f"_(helper `{script}` stderr: {r.stderr.strip()[:300]})_"
+        return out or f"_(helper `{script}` produced no output)_"
+    except subprocess.TimeoutExpired:
+        return f"_(helper `{script}` timed out after {timeout}s)_"
+    except FileNotFoundError:
+        return f"_(helper `{script}` not installed)_"
+    except Exception as exc:
+        return f"_(helper `{script}` crashed: {exc})_"
+
+
+def fingerprint(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8", errors="replace")).hexdigest()[:8]
+
+
+def now_iso() -> str:
+    return dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+
+
+def strip_ascii_banners(text: str) -> str:
+    """Remove ASCII-art `======` banners and decorative box characters produced by
+    Python scripts, leaving the markdown content that follows."""
+    lines = text.splitlines()
+    out = []
+    for ln in lines:
+        stripped = ln.strip()
+        if re.match(r"^[=\-*#_~]{10,}$", stripped):
+            continue
+        out.append(ln)
+    return "\n".join(out)
+
+
+def banner(title: str, glyph: str = "─") -> str:
+    bar = glyph * 72
+    return f"\n{bar}\n{title}\n{bar}\n"
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Prev briefing diff
+# ──────────────────────────────────────────────────────────────────────────────
+
+
+def diff_prev(current_main_sections: Dict[str, str]) -> str:
+    """
+    Compare the 'headline' sections of this briefing vs the previous one. Report on:
+    - Change in open-sorry count
+    - Change in done count
+    - Sessions since last briefing
+    - New proved events
+    - Changed top targets
+    """
+    prev = PROJECT_DIR / ".session-briefing.prev.md"
+    if not prev.exists():
+        return "_(no previous briefing — first run or fresh clone)_"
+
+    try:
+        prev_text = prev.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return "_(previous briefing unreadable)_"
+
+    bits: List[str] = []
+
+    m_prev_sess = re.search(r"# Session (\d+) Briefing", prev_text)
+    if m_prev_sess:
+        prev_sess = int(m_prev_sess.group(1))
+        cur_sess = int(re.sub(r"\D", "", SESSION_ID) or "0")
+        gap = cur_sess - prev_sess
+        if gap == 1:
+            bits.append(f"Last briefing was session {prev_sess} (this is the next one).")
+        elif gap > 1:
+            bits.append(f"Last briefing was session {prev_sess} — {gap} sessions ago.")
+
+    # Parse prev sorry totals
+    m_prev_open = re.search(r"\|\s*Open sorry'?s\s*\|\s*(\d+)\s*\|", prev_text)
+    if m_prev_open:
+        prev_open = int(m_prev_open.group(1))
+        try:
+            cur_open = int(TOTAL)
+            delta = cur_open - prev_open
+            if delta == 0:
+                bits.append(f"Open sorrys: unchanged at {cur_open}.")
+            else:
+                sign = "+" if delta > 0 else ""
+                bits.append(f"Open sorrys: {prev_open} → {cur_open} ({sign}{delta}).")
+        except ValueError:
+            pass
+
+    m_prev_done = re.search(r"\|\s*Proven \(done\)\s*\|\s*(\d+)\s*\|", prev_text)
+    if m_prev_done:
+        prev_done = int(m_prev_done.group(1))
+        try:
+            cur_done = int(DONE)
+            delta = cur_done - prev_done
+            if delta > 0:
+                bits.append(f"Proved: +{delta} since last briefing ({prev_done} → {cur_done}).")
+            elif delta < 0:
+                bits.append(f"Proved count *decreased* by {-delta} ({prev_done} → {cur_done}) — "
+                            f"investigate: a proof may have been reverted or reclassified.")
+            else:
+                bits.append(f"Proved count unchanged at {cur_done}.")
+        except ValueError:
+            pass
+
+    # Section fingerprint changes
+    prev_sections = split_headings(prev_text)
+    for name, cur_text in current_main_sections.items():
+        prev_body = prev_sections.get(name, "")
+        if prev_body and fingerprint(prev_body) != fingerprint(cur_text):
+            bits.append(f"Section `{name}` changed.")
+
+    return "\n".join(f"- {b}" for b in bits) if bits else "_(no meaningful changes detected)_"
+
+
+def split_headings(text: str) -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    cur_name = None
+    cur_buf: List[str] = []
+    for ln in text.splitlines():
+        m = re.match(r"^##\s+(.+)$", ln)
+        if m:
+            if cur_name:
+                out[cur_name] = "\n".join(cur_buf)
+            cur_name = m.group(1).strip()
+            cur_buf = []
+        else:
+            cur_buf.append(ln)
+    if cur_name:
+        out[cur_name] = "\n".join(cur_buf)
+    return out
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Ascii art / creative banner
+# ──────────────────────────────────────────────────────────────────────────────
+
+
+def creative_header() -> str:
+    """A deliberately distinctive header so Claude notices this is the new-format briefing."""
+    art = [
+        "╔══════════════════════════════════════════════════════════════════════╗",
+        f"║  PhysProof · Session {SESSION_ID:<6}                                          ║",
+        "║  briefing v2 — comprehensive · creative · intelligent                ║",
+        "║  ordering: brief → awareness → investigative → reference → self-audit ║",
+        "╚══════════════════════════════════════════════════════════════════════╝",
+    ]
+    return "```\n" + "\n".join(art) + "\n```"
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Section renderers
+# ──────────────────────────────────────────────────────────────────────────────
+
+
+def s_meta() -> str:
+    warm = " · warm-start" if WARM_START else ""
+    cached = " · build cached" if BUILD_CACHED else ""
+    return (
+        f"*Generated {now_iso()}{warm}{cached}.* "
+        f"*Fingerprint reset per session — section hashes below indicate drift.*"
+    )
+
+
+def s_budget() -> str:
+    return run_helper("budget-capsule.py")
+
+
+def s_diff(main_sections: Dict[str, str]) -> str:
+    return diff_prev(main_sections)
+
+
+def s_heartbeat_digest() -> str:
+    out = run_helper("extract-heartbeat-digest.py", "--last", "3")
+    return out
+
+
+def s_carryforward() -> str:
+    return run_helper("extract-carryforward.py", "--last", "5", "--top", "8")
+
+
+def s_plausible_plays() -> str:
+    return run_helper("plausible-plays.py")
+
+
+def s_strategy_cards() -> str:
+    return run_helper("strategy-card.py")
+
+
+def s_top_targets() -> str:
+    """Read the pre-computed next-target.py output."""
+    return read_section("targets", fallback="").strip() or "_(no ready targets surfaced)_"
+
+
+def s_effort_audit() -> str:
+    """Combined effort summary + per-target briefing from effort-check.py."""
+    try:
+        summary = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "effort-check.py"), "--summary"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=15, check=False
+        ).stdout.strip()
+    except Exception:
+        summary = ""
+    try:
+        briefing = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "effort-check.py"), "--briefing"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=15, check=False
+        ).stdout.strip()
+    except Exception:
+        briefing = ""
+    parts: List[str] = []
+    if summary:
+        parts.append(f"> {summary}")
+    parts.append(
+        "*Before declaring ANY target blocked or falling back to `sorry`, you must meet the "
+        "per-target effort minimums (≥ 5 attempts · ≥ 3 strategy families · ≥ 3 probes · ≥ 1 "
+        "Mathlib search · ≥ 1 counterexample · POSTMORTEM). See `docs/EFFORT-PROTOCOL.md`. "
+        "Log attempts with `scripts/attempt-log.py` using strategy prefixes.*"
+    )
+    if briefing:
+        parts.append(briefing)
+    else:
+        parts.append("_(effort-check not available)_")
+    return "\n\n".join(parts)
+
+
+def s_build_status() -> str:
+    if ERRORS == 0:
+        head = "✅ Project compiles cleanly."
+    else:
+        head = f"❌ **{ERRORS} build errors — FIX THESE FIRST**"
+    lines = [head]
+    if BUILD_CACHED:
+        lines.append("*(build was cached — no changes since last clean compile)*")
+    if BUILD_ERRORS:
+        lines.append("")
+        lines.append("```")
+        lines.append(BUILD_ERRORS)
+        lines.append("```")
+    return "\n".join(lines)
+
+
+def s_sorry_table() -> str:
+    rows = [
+        "| Metric | Count |",
+        "|--------|------:|",
+        f"| Open sorry's | {TOTAL} |",
+        f"| Proven (done) | {DONE} |",
+        f"| Ready to attempt | {READY} |",
+        f"| Blocked | {BLOCKED} |",
+        f"| Stuck | {STUCK} |",
+        f"| Raw sorry tokens | {SORRY_COUNT} |",
+        f"| Weak axioms (bare Prop) | {WEAK_AXIOMS} |",
+    ]
+    return "\n".join(rows)
+
+
+def s_honest_breakdown() -> str:
+    return strip_ascii_banners(read_section("proof-kind", read_section("honest")))
+
+
+def s_integrity() -> str:
+    raw = read_section("integrity-summary") or read_section("integrity")
+    if not raw:
+        # try to call integrity-summary.py with TMPDIR as arg
+        try:
+            r = subprocess.run(
+                ["python3", str(PROJECT_DIR / "scripts" / "integrity-summary.py"), str(TMPDIR_SESSION)],
+                capture_output=True, text=True, timeout=30, check=False
+            )
+            raw = r.stdout.strip()
+        except Exception:
+            raw = ""
+    return strip_ascii_banners(raw) or "_(integrity summary unavailable)_"
+
+
+def s_mathlib_blockers() -> str:
+    return run_helper("mathlib-blocker-inventory.py")
+
+
+def s_priority() -> str:
+    return strip_ascii_banners(read_section("priority"))
+
+
+def s_triage() -> str:
+    return strip_ascii_banners(read_section("triage"))
+
+
+def s_sketches() -> str:
+    return strip_ascii_banners(read_section("sketches"))
+
+
+def s_axiom_deps() -> str:
+    return run_helper("axiom-target-deps.py")
+
+
+def s_stratification() -> str:
+    return strip_ascii_banners(read_section("stratification"))
+
+
+def s_conditional() -> str:
+    return strip_ascii_banners(read_section("conditional-form"))
+
+
+def s_axiom_matrix() -> str:
+    return strip_ascii_banners(read_section("axiom-matrix"))
+
+
+def s_benchmark() -> str:
+    return strip_ascii_banners(read_section("benchmark"))
+
+
+def s_cross_session_digest() -> str:
+    return run_helper("cross-session-digest.py", "--last-sessions", "20", "--top", "6", timeout=45)
+
+
+def s_cheat_detectors() -> str:
+    u = strip_ascii_banners(read_section("unused-hyp"))
+    a = strip_ascii_banners(read_section("axiom-discharge"))
+    e = strip_ascii_banners(read_section("exfalso"))
+    bits = []
+    if u:
+        bits.append(f"**Unused-hypothesis scan:**\n{u}")
+    if a:
+        bits.append(f"**Axiom-discharge scan:**\n{a}")
+    if e:
+        bits.append(f"**Exfalso-vacuous scan:**\n{e}")
+    bits.append(
+        "Detail files: `.unused-hypothesis-report.json`, `.axiom-discharge-report.json`, "
+        "`.exfalso-vacuous-report.json`, `.proof-kind-summary.json`"
+    )
+    return "\n\n".join(bits)
+
+
+def s_open_questions() -> str:
+    """Unresolved open questions from two complementary sources:
+      (1) Claude.Nature.md "## Open questions" — 5 core koans at the project level
+      (2) synthesize-history.py "## Open questions" — per-session unresolved
+      carry-overs (each `**Session N:**` block)
+
+    We surface both for long-chain reasoning: the project-level koans anchor
+    philosophy, the per-session entries show what Claude has flagged as
+    unresolved across recent work.
+    """
+    out: List[str] = []
+
+    # Source 1: Claude.Nature.md core koans
+    p = PROJECT_DIR / "Claude.Nature.md"
+    if p.exists():
+        text = p.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"## Open questions I hold as koans(.*?)(?=\n## |\Z)", text, flags=re.DOTALL)
+        if not m:
+            m = re.search(r"## Open questions(.*?)(?=\n## |\Z)", text, flags=re.DOTALL)
+        if m:
+            koans = m.group(1).strip()
+            if koans:
+                out.append("### Core project koans (`Claude.Nature.md`)")
+                out.append("")
+                out.append(koans[:2500])
+                if len(koans) > 2500:
+                    out.append(f"\n_(+{len(koans) - 2500} more chars — see `Claude.Nature.md`)_")
+                out.append("")
+
+    # Source 2: per-session open questions from history synthesis
+    hist = read_section("history")
+    if not hist or len(hist) < 5000:
+        try:
+            r = subprocess.run(
+                ["python3", str(PROJECT_DIR / "scripts" / "synthesize-history.py"),
+                 "--recent", "24", "--no-archive"],
+                cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=60, check=False
+            )
+            hist = r.stdout
+        except Exception:
+            hist = ""
+
+    if hist:
+        entries = _extract_per_session_open_questions(hist)
+        # Filter "(possibly resolved)" per-entry and sort by session descending
+        unresolved: List[Tuple[int, str]] = []
+        for sess, body in entries:
+            if "*(possibly resolved)*" in body:
+                # Keep if there's substantive remaining content
+                stripped = re.sub(r"\*\(possibly resolved\)\*", "", body).strip()
+                if len(stripped) > 40:
+                    unresolved.append((sess, stripped))
+                continue
+            unresolved.append((sess, body))
+        unresolved.sort(key=lambda x: -x[0])
+
+        if unresolved:
+            out.append(f"### Per-session unresolved carry-overs (top {min(8, len(unresolved))} by recency)")
+            out.append("")
+            for sess, body in unresolved[:8]:
+                body = re.sub(r"\s+", " ", body).strip()
+                if len(body) > 800:
+                    body = body[:800].rsplit(" ", 1)[0] + "…"
+                out.append(f"**Session {sess}:** {body}")
+                out.append("")
+
+    if not out:
+        return "_(no open questions surfaced — Claude.Nature.md missing and history synthesis unavailable)_"
+    return "\n".join(out).rstrip()
+
+
+def s_docs_excerpts() -> str:
+    return run_helper("docs-excerpts.py", timeout=10)
+
+
+def s_intelligence() -> str:
+    bits = []
+    for name, script in [
+        ("Emission compliance", "emission-compliance.py"),
+        ("Retrospective learning", "retrospective.py"),
+        ("Journal quality", "journal-quality.py"),
+        ("Emission analytics", "emission-analytics.py"),
+    ]:
+        try:
+            r = subprocess.run(
+                ["python3", str(PROJECT_DIR / "scripts" / script), "--summary"],
+                cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=20, check=False
+            )
+            out = r.stdout.strip()
+            if out:
+                bits.append(f"**{name}:** {out}")
+        except Exception:
+            pass
+    return "\n\n".join(bits) if bits else "_(intelligence scanners unavailable)_"
+
+
+def s_emission_health() -> str:
+    out: List[str] = []
+    pid_file = PROJECT_DIR / ".sysmetrics.pid"
+    if pid_file.exists():
+        try:
+            pid = int(pid_file.read_text().strip())
+            os.kill(pid, 0)
+            out.append(f"- Sysmetrics daemon: RUNNING (pid {pid})")
+        except (OSError, ValueError):
+            out.append(f"- Sysmetrics daemon: DEAD (stale pid file) — will restart via start-daemons.sh")
+    else:
+        out.append("- Sysmetrics daemon: NOT RUNNING — will start via start-daemons.sh")
+
+    inv = PROJECT_DIR / ".inverter.pid"
+    if inv.exists():
+        try:
+            pid = int(inv.read_text().strip())
+            os.kill(pid, 0)
+            out.append(f"- Push-inverter daemon: RUNNING (pid {pid})")
+        except (OSError, ValueError):
+            out.append(f"- Push-inverter daemon: DEAD (stale pid file)")
+    else:
+        out.append("- Push-inverter daemon: NOT RUNNING")
+
+    q = PROJECT_DIR / ".emit-queue"
+    if q.exists():
+        try:
+            depth = sum(1 for _ in q.open())
+            out.append(f"- Emit queue: {depth} events pending")
+        except Exception:
+            out.append("- Emit queue: unreadable")
+    else:
+        out.append("- Emit queue: empty (all delivered)")
+
+    log = PROJECT_DIR / "JOURNAL" / "activity.log"
+    if log.exists():
+        try:
+            last_line = subprocess.run(
+                ["tail", "-1", str(log)], capture_output=True, text=True, timeout=5, check=False
+            ).stdout.strip()
+            m = re.match(r"^\[([0-9:]+)\]", last_line)
+            if m:
+                out.append(f"- Last emission timestamp: {m.group(1)}")
+        except Exception:
+            pass
+    return "\n".join(out)
+
+
+def s_session_context() -> str:
+    """Compact session-history table + top-1-or-2 highlights per session."""
+    jd = PROJECT_DIR / "JOURNAL"
+    if not jd.exists():
+        return "_(JOURNAL directory missing)_"
+    files = []
+    for f in jd.glob("session-*.md"):
+        m = re.match(r"session-(\d+)\.md$", f.name)
+        if m:
+            files.append((int(m.group(1)), f))
+    files.sort(key=lambda x: x[0])
+    files = files[-8:]  # last 8 sessions
+    if not files:
+        return "_(no recent journals)_"
+
+    rows = ["| Session | Proved | Auto | Goal (trimmed) |", "|--------:|-------:|:----:|----------------|"]
+    for sess, f in files:
+        try:
+            body = f.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        goal_m = re.search(r"(?:\*\*Goal:\*\*|## Goal)\s*(.*?)(?=\n\n|\n\*\*|\n## )", body, flags=re.DOTALL)
+        goal = ""
+        if goal_m:
+            goal = goal_m.group(1).strip()
+        goal = re.sub(r"\s+", " ", goal)[:140]
+
+        proved_count = len(re.findall(r"(?m)^\s*[-*]\s+`[^`]+`", body[:2000]))
+        is_auto = "✓" if "Auto-generated: yes" in body else ""
+        rows.append(f"| {sess} | {proved_count} | {is_auto} | {goal} |")
+    return "\n".join(rows) + "\n\n*Full bodies in `JOURNAL/session-NNN.md`.*"
+
+
+HISTORY_DUPLICATE_SECTIONS = (
+    "## Activity log highlights",
+    "## Difficulty calibrations",
+    "## Open questions",
+)
+
+
+def _strip_duplicate_subsections(text: str, headers: Tuple[str, ...]) -> str:
+    """Drop named ## subsections from synthesize-history.py output so we don't
+    double up on content that dedicated helper sections already render."""
+    if not text:
+        return text
+    lines = text.splitlines()
+    out: List[str] = []
+    skipping = False
+    for ln in lines:
+        stripped = ln.strip()
+        if any(stripped == h or stripped.startswith(h + " ") for h in headers):
+            skipping = True
+            continue
+        if skipping and ln.startswith("## ") and not any(
+            ln.strip() == h or ln.strip().startswith(h + " ") for h in headers
+        ):
+            skipping = False
+        if not skipping:
+            out.append(ln)
+    return "\n".join(out).rstrip() + "\n"
+
+
+def s_history_synthesis() -> str:
+    """Full history synthesis — ALWAYS regenerate directly.
+
+    Previously read from TMPDIR_SESSION/history.md, but the parallel write in
+    start-session.sh occasionally truncates the file. Regenerating costs ~2s
+    of subprocess time and guarantees a complete, fresh synthesis. We strip
+    subsections that our own helpers already render (Activity log highlights,
+    Difficulty calibrations, Open questions)."""
+    raw = ""
+    try:
+        r = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "synthesize-history.py"),
+             "--recent", "5", "--no-archive"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=90, check=False
+        )
+        raw = r.stdout.strip()
+    except Exception as exc:
+        raw = read_section("history")
+        if not raw:
+            return f"_(history synthesis failed: {exc})_"
+    if not raw:
+        return "_(history synthesis produced no output)_"
+    return _strip_duplicate_subsections(raw, HISTORY_DUPLICATE_SECTIONS)
+
+
+def _extract_per_session_open_questions(history_raw: str) -> List[Tuple[int, str]]:
+    """From synthesize-history.py raw output, pull the `## Open questions`
+    section and parse per-session blocks. Returns [(session_num, body), ...]."""
+    m = re.search(r"## Open questions(.*?)(?=\n## |\Z)", history_raw, flags=re.DOTALL)
+    if not m:
+        return []
+    oq_text = m.group(1)
+    entries: List[Tuple[int, str]] = []
+    blocks = re.split(r"\n\*\*Session (\d+):\*\*", oq_text)
+    for i in range(1, len(blocks) - 1, 2):
+        try:
+            sess = int(blocks[i])
+            body = blocks[i + 1].strip()
+            if body:
+                entries.append((sess, body))
+        except ValueError:
+            continue
+    return entries
+
+
+def s_difficulty_calibrations() -> str:
+    """Compact synthesis of difficulty miscalibrations from last 20 sessions.
+    Replaces the 200-line wall with a grouped view."""
+    log = PROJECT_DIR / "JOURNAL" / "activity.log"
+    if not log.exists():
+        return "_(activity.log missing — difficulty calibrations unavailable)_"
+    try:
+        text = log.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return "_(activity.log unreadable)_"
+    # Match difficulty_revision events
+    events = re.findall(r"\[[0-9:]+\] difficulty_revision \| ([^|]+) \| (.+)", text)
+    if not events:
+        return "_(no difficulty_revision events recorded — run `make calibrate`)_"
+
+    # Bucket by direction
+    over = []  # rated hard, actually easy
+    under = []  # rated easy, actually hard
+    correct = []
+    for target, msg in events[-80:]:
+        ml = msg.lower()
+        if re.search(r"rated[^a-z]+(hard|very-hard|millennium|critical)", ml) and re.search(
+            r"actually[^a-z]+(easy|trivial|medium)", ml
+        ):
+            over.append((target.strip(), msg.strip()))
+        elif re.search(r"rated[^a-z]+(easy|trivial|medium|unknown)", ml) and re.search(
+            r"actually[^a-z]+(hard|very-hard|false)", ml
+        ):
+            under.append((target.strip(), msg.strip()))
+        else:
+            correct.append((target.strip(), msg.strip()))
+
+    def fmt_items(items, limit=6):
+        if not items:
+            return "_(none)_"
+        out = []
+        for t, m in items[-limit:]:
+            snippet = m
+            if len(snippet) > 160:
+                snippet = snippet[:160].rsplit(" ", 1)[0] + "…"
+            out.append(f"- `{t}`: {snippet}")
+        return "\n".join(out)
+
+    return "\n".join(
+        [
+            f"**Over-rated** (rated hard, actually easy/medium) — {len(over)} in window:",
+            fmt_items(over),
+            "",
+            f"**Under-rated** (rated easy/unknown, actually hard/false) — {len(under)} in window:",
+            fmt_items(under),
+            "",
+            f"**Correctly-rated** — {len(correct)} in window. Run `make calibrate` for full history.",
+        ]
+    )
+
+
+def s_hypothesis() -> str:
+    return read_section("hypothesis") or "_(no Hypothesis annotations)_"
+
+
+def s_git_context() -> str:
+    return read_section("git-context") or "_(no git context)_"
+
+
+def s_target_knowledge() -> str:
+    raw = read_section("target-knowledge")
+    extra = read_section("reclassify")
+    bits = []
+    if raw:
+        bits.append(raw)
+    if extra:
+        bits.append(f"**Blocker reclassification:** {extra}")
+    return "\n\n".join(bits) or "_(no per-target knowledge this session)_"
+
+
+def s_batch_targets() -> str:
+    try:
+        r = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "session_helpers.py"), "batch-targets"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=10, check=False
+        )
+        return r.stdout.strip() or "_(no batch targets)_"
+    except Exception:
+        return "_(batch-targets helper failed)_"
+
+
+def s_codebase_audit() -> str:
+    try:
+        r = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "session_helpers.py"), "codebase-audit"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=15, check=False
+        )
+        return r.stdout.strip() or "_(codebase audit unavailable)_"
+    except Exception:
+        return "_(codebase audit failed)_"
+
+
+def s_lean_index() -> str:
+    """Filtered Lean file index: only files with open sorrys + modified this week."""
+    try:
+        import time
+
+        jd = PROJECT_DIR / "PhysProof"
+        if not jd.exists():
+            return "_(PhysProof/ missing)_"
+
+        # Files with open sorrys (from sorry-db)
+        sorry_files: Dict[str, int] = {}
+        db_path = PROJECT_DIR / ".sorry-db"
+        if db_path.exists():
+            try:
+                db = json.loads(db_path.read_text(encoding="utf-8", errors="replace"))
+                for s in db.get("sorrys", []):
+                    if s.get("status") in ("open", "stuck", "blocked", "ready"):
+                        f = s.get("file", "")
+                        if f:
+                            sorry_files[f] = sorry_files.get(f, 0) + 1
+            except Exception:
+                pass
+
+        # Files modified in last 7 days
+        week_ago = time.time() - 7 * 86400
+        recent_files = set()
+        for p in jd.rglob("*.lean"):
+            try:
+                if p.stat().st_mtime > week_ago:
+                    rel = str(p.relative_to(PROJECT_DIR))
+                    recent_files.add(rel)
+            except Exception:
+                pass
+
+        union = sorted(set(sorry_files.keys()) | recent_files)
+        if not union:
+            return "_(no files with open sorrys or recent modifications)_"
+
+        rows = ["| File | Lines | Open sorrys | Reason |", "|------|------:|------------:|--------|"]
+        for rel in union:
+            fp = PROJECT_DIR / rel
+            try:
+                lines = sum(1 for _ in fp.open(encoding="utf-8", errors="replace"))
+            except Exception:
+                lines = 0
+            open_count = sorry_files.get(rel, 0)
+            reasons = []
+            if open_count:
+                reasons.append(f"{open_count} open")
+            if rel in recent_files:
+                reasons.append("recent")
+            rows.append(f"| `{rel}` | {lines} | {open_count or ''} | {', '.join(reasons)} |")
+
+        total_lean = sum(1 for _ in jd.rglob("*.lean"))
+        rows.append("")
+        rows.append(
+            f"*Filtered: showing {len(union)} of {total_lean} .lean files. "
+            f"Use `Glob`, `Grep`, `Read` to access others on-demand.*"
+        )
+        return "\n".join(rows)
+    except Exception as exc:
+        return f"_(Lean index generation failed: {exc})_"
+
+
+def s_self_audit() -> str:
+    return run_helper("briefing-self-audit.py")
+
+
+def s_instructions(session_file: str) -> str:
+    """Short, task-relevant checklist. No longer the generic 10-step block."""
+    return "\n".join([
+        f"1. **Acknowledge briefing** → `bash scripts/mark-briefing-ingested.sh`",
+        f"2. **Emit session_start** with chosen play → "
+        f"`./scripts/emit.sh session_start \"{SESSION_ID}\" \"<play name + strategy>\"`",
+        f"3. **Build is broken?** fix compilation errors first "
+        f"(currently: {'clean' if ERRORS == 0 else f'{ERRORS} errors'})",
+        f"4. **Hypothesis annotations** — if any were fresh, incorporate them + emit "
+        f"`insight` event tagged `[hypothesis]`",
+        f"5. **Pick a play** from §'Today's plausible plays' OR propose another and emit "
+        f"`strategy` event explaining why",
+        f"6. **Effort Protocol** (see §'Docs excerpts · Effort Protocol'): per-target "
+        f"minimums before any `sorry` fallback (≥5 attempts · ≥3 families · ≥3 probes · "
+        f"≥1 Mathlib search · ≥1 counterexample · POSTMORTEM)",
+        f"7. **Log every attempt**: "
+        f"`python3 scripts/attempt-log.py <name> --session {SESSION_ID} "
+        f"--strategy '<prefix>:<what>' --result <fail|partial|success> --reason '<why>'`",
+        f"8. **Emit 25-40 events** throughout the session — see "
+        f"`docs/DASHBOARD-GUIDE.md` for types + depth levels",
+        f"9. **Before ending**, hand-write `{session_file}` — template: "
+        f"`JOURNAL/TEMPLATE.md`, required sections: 12+ from `docs/SESSION-PROTOCOL.md`",
+        f"10. **End the session**: `make end MSG=\"session {SESSION_ID}: "
+        f"[one-sentence what-you-did]\"` (must run on `main` branch)",
+    ])
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Main composition
+# ──────────────────────────────────────────────────────────────────────────────
+
+
+def compose() -> str:
+    """Render the full briefing. Section order follows attention economics:
+    BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT.
+    Size is unbounded by design (1M context)."""
+    session_file = f"JOURNAL/session-{int(SESSION_ID):03d}.md" if SESSION_ID.isdigit() else f"JOURNAL/session-{SESSION_ID}.md"
+
+    # Collect main sections for diff
+    main_sections_for_diff: Dict[str, str] = {}
+
+    # ── BRIEF layer ────────────────────────────────────────────────────────
+    blocks: List[Tuple[str, str]] = []
+    blocks.append(("Briefing meta", s_meta()))
+    blocks.append(("Budget capsule", s_budget()))
+
+    # Need the main_sections_for_diff populated before diff — use fingerprints afterwards
+    # So compute this diff without section cross-checks first, add them in closing self-audit.
+    diff_block = diff_prev({})  # initial diff without sections
+    blocks.append(("Δ since last briefing", diff_block))
+
+    blocks.append(("Heartbeat digest (your own most-recent voice)", s_heartbeat_digest()))
+    blocks.append(("Strategic carry-forward (what you told yourself to do)", s_carryforward()))
+    blocks.append(("Today's plausible plays", s_plausible_plays()))
+    blocks.append(("Per-target strategy cards", s_strategy_cards()))
+    blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
+    blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
+
+    # ── AWARENESS layer ────────────────────────────────────────────────────
+    blocks.append(("Build status", s_build_status()))
+    blocks.append(("Sorry progress", s_sorry_table()))
+    blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
+    blocks.append(("Integrity check (22 dimensions)", s_integrity()))
+    blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
+
+    # ── INVESTIGATIVE layer ────────────────────────────────────────────────
+    blocks.append(("Contagion-aware priority ranking", s_priority()))
+    blocks.append(("Statement triage", s_triage()))
+    blocks.append(("Near-complete proof sketches (>70% done)", s_sketches()))
+    blocks.append(("Axiom dependency per target (trust + experiments)", s_axiom_deps()))
+    blocks.append(("Axiom stratification (trust levels)", s_stratification()))
+    blocks.append(("Conditional-form tautologies (done-count inflation check)", s_conditional()))
+    blocks.append(("Axiom-experiment dependency matrix", s_axiom_matrix()))
+    blocks.append(("Experiment benchmark (empirical grounding)", s_benchmark()))
+    blocks.append(("Cross-session digest (last 20 sessions)", s_cross_session_digest()))
+    blocks.append(("Difficulty calibration errors (last 80 events)", s_difficulty_calibrations()))
+    blocks.append(("Cheat detectors", s_cheat_detectors()))
+    blocks.append(("Target knowledge (accumulated, per target)", s_target_knowledge()))
+    blocks.append(("Batch targets (easy/trivial grouped by file)", s_batch_targets()))
+    blocks.append(("Codebase audit (dynamic, by difficulty + file)", s_codebase_audit()))
+
+    # ── REFERENCE layer ────────────────────────────────────────────────────
+    blocks.append(("Open questions carried forward (unresolved koans)", s_open_questions()))
+    blocks.append(("Docs excerpts (pitfalls · pillars · effort ladder)", s_docs_excerpts()))
+    blocks.append(("Intelligence summary (compliance · retro · journal · analytics)", s_intelligence()))
+    blocks.append(("Emission health (daemons · queue · last activity)", s_emission_health()))
+    blocks.append(("Recent session context (last 8, compact)", s_session_context()))
+    blocks.append(("Session history synthesis (last 5, full bodies)", s_history_synthesis()))
+    blocks.append(("Changes since last session (git)", s_git_context()))
+    blocks.append(("Hypothesis annotations", s_hypothesis()))
+    blocks.append(("Lean file index (filtered: open-sorrys + recent)", s_lean_index()))
+
+    # ── SELF-AUDIT + instructions ──────────────────────────────────────────
+    blocks.append(("Known blind spots (what this briefing didn't tell you)", s_self_audit()))
+    blocks.append((f"Your instructions for session {SESSION_ID}", s_instructions(session_file)))
+
+    # Collect fingerprints for the main sections (for next-briefing diff).
+    for title, body in blocks:
+        main_sections_for_diff[title] = body
+
+    # ── Render ────────────────────────────────────────────────────────────
+    out: List[str] = []
+    out.append(f"# Session {SESSION_ID} Briefing — {now_iso()}")
+    out.append("")
+    out.append(creative_header())
+    out.append("")
+    for title, body in blocks:
+        fp = fingerprint(body or "")
+        out.append(f"## {title}   <!-- fp:{fp} -->")
+        out.append("")
+        out.append(body.strip() if body else "_(empty)_")
+        out.append("")
+
+    # Final closing
+    out.append("```")
+    out.append(f"· end of briefing · session {SESSION_ID} · "
+               f"{len(blocks)} sections · "
+               f"{sum(len(b) for _, b in blocks)} bytes · "
+               f"{now_iso()} ·")
+    out.append("```")
+    return "\n".join(out)
+
+
+def main() -> int:
+    # Preserve previous briefing for diffing
+    current = PROJECT_DIR / ".session-briefing.md"
+    prev = PROJECT_DIR / ".session-briefing.prev.md"
+    if current.exists():
+        try:
+            shutil.copy2(current, prev)
+        except Exception:
+            pass
+
+    text = compose()
+    current.write_text(text, encoding="utf-8")
+    size = current.stat().st_size
+    print(f"Briefing composed: {size} bytes ({size // 1024}KB)", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
