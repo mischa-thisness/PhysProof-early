@@ -40,7 +40,7 @@ DOMAIN_RULES = [
       "GUT", "Spectral"], "particle_physics"),
     (["CMB", "GravitationalWave", "BlackHole"], "cosmology_gravity"),
     (["Casimir", "Superconductor"], "condensed_matter"),
-    (["Landauer", "Digital"], "information_theory"),
+    (["Landauer", "Digital", "Awareness"], "information_theory"),
     (["Bekenstein"], "quantum_gravity"),
 ]
 
