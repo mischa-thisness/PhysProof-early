@@ -1,19 +1,19 @@
 {
-  "generated": "2026-04-21T17:55:49.613886",
+  "generated": "2026-04-21T18:37:10.812083",
   "stats": {
-    "total": 2,
-    "total_sorry_tokens": 2,
+    "total": 6,
+    "total_sorry_tokens": 6,
     "done": 708,
     "vacuous": 0,
-    "ready": 0,
+    "ready": 4,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 0,
+        "open": 1,
         "done": 55,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 55
       },
       "1": {
@@ -35,9 +35,9 @@
         "done_tokens": 116
       },
       "4": {
-        "open": 0,
+        "open": 3,
         "done": 86,
-        "open_tokens": 0,
+        "open_tokens": 3,
         "done_tokens": 86
       },
       "5": {
@@ -13003,7 +13003,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 251,
+      "line": 252,
       "name": "theorem areaSpectrum_discrete",
       "kind": "theorem",
       "decl_name": "areaSpectrum_discrete",
@@ -22387,7 +22387,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] (from journal)",
-      "line": 168,
+      "line": 169,
       "missing_typeclasses": [],
       "name": "theorem thermodynamic_limit_preserves_OS",
       "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.2.2",
@@ -22434,7 +22434,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] (from journal)",
-      "line": 190,
+      "line": 191,
       "missing_typeclasses": [],
       "name": "theorem thermodynamic_limit_preserves_gap",
       "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.2.3",
@@ -22446,6 +22446,120 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 263,
+      "name": "theorem thermodynamic_limit_exists_unconditional",
+      "kind": "theorem",
+      "decl_name": "thermodynamic_limit_exists_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "constructive_proof_chain",
+        "continuum",
+        "lattice_limit",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 285,
+      "name": "theorem thermodynamic_limit_preserves_OS_unconditional",
+      "kind": "theorem",
+      "decl_name": "thermodynamic_limit_preserves_OS_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL thermodynamic_limit_preserves_OS \u2014 OPEN.**  Honest companion to `thermodynamic_limit_preserves_OS` above. Same issue: the original is `exact hOS 1 one_pos`. The unconditional variant p",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "constructive_proof_chain",
+        "continuum",
+        "lattice_limit",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 310,
+      "name": "theorem thermodynamic_limit_preserves_gap_unconditional",
+      "kind": "theorem",
+      "decl_name": "thermodynamic_limit_preserves_gap_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "constructive_proof_chain",
+        "continuum",
+        "lattice_limit",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -22481,7 +22595,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 29 lines. Telescoping via dist_le_Ico_sum_dist + geometric partial sum bound via geom_sum_Ico_le_of_lt_one. Key: exp(-mk) = exp(-m)^k via exp_nsmul factoring.",
-      "line": 256,
+      "line": 340,
       "missing_typeclasses": [],
       "name": "theorem geometric_cauchy_bound",
       "reference": "Standard analysis, see e.g. Rudin, Principles, Ch. 3",
@@ -22528,7 +22642,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 317,
+      "line": 401,
       "missing_typeclasses": [],
       "name": "theorem schwinger_cauchy",
       "reference": "Standard real analysis",
@@ -22575,7 +22689,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 413,
+      "line": 497,
       "missing_typeclasses": [],
       "name": "theorem schwinger_limit_tendsto",
       "reference": "Standard real analysis",
@@ -22590,7 +22704,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 477,
+      "line": 561,
       "name": "def thermodynamic_limit_full",
       "kind": "def",
       "decl_name": "thermodynamic_limit_full",
@@ -26841,6 +26955,43 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "vacuous"
+    },
+    {
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 401,
+      "name": "theorem bit_implies_it_unconditional",
+      "kind": "theorem",
+      "decl_name": "bit_implies_it_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit",
+        "spectral_measure"
+      ],
+      "blocks": [
+        "band_gap",
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -36831,8 +36982,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -38070,8 +38221,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Targets/ItFromBitUAT.lean",
@@ -39639,8 +39790,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

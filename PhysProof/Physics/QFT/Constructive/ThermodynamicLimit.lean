@@ -150,7 +150,8 @@ theorem thermodynamic_limit_exists (d : ℕ) (hd : 2 ≤ d)
   -- meaningful statement should construct the limiting OS theory as the
   -- pointwise limit of finite-volume Schwinger functions and prove that THIS
   -- specific theory has the mass gap. See `InfiniteVolumeLimitData` below for
-  -- the stronger formulation.
+  -- the stronger formulation. The `_unconditional` companion below
+  -- (session 255) makes the construction explicit.
   exact huniform 1 one_pos
 
 /-- The infinite-volume Schwinger functions satisfy the OS axioms.
@@ -233,6 +234,89 @@ structure InfiniteVolumeLimitData (d : ℕ) (family : FiniteVolumeSchwingerFamil
         (nhds (limitTheory.schwingerFn n f))
   /-- The limiting theory has mass gap ≥ Δ₀ -/
   limit_hasMassGap : limitTheory.hasMassGap Δ₀
+
+/-- **UNCONDITIONAL thermodynamic_limit_exists — OPEN.**
+
+    Honest companion to `thermodynamic_limit_exists` above. The original
+    theorem is proved by `exact huniform 1 one_pos`: it picks `L = 1` from
+    `huniform` and returns that finite-volume OS theory directly, ignoring
+    the dimension `d`, the family of finite-volume theories, and the
+    intended `L → ∞` limit. The conclusion `∃ os_inf, hasMassGap` is
+    satisfied by the L=1 witness, not by a constructed limiting theory.
+
+    This unconditional variant strengthens the conclusion to
+    `Nonempty (InfiniteVolumeLimitData d family Δ₀)`, which forces the
+    proof to construct a SPECIFIC limiting OS theory and verify both
+    pointwise convergence of finite-volume Schwinger functions AND mass
+    gap survival of the limit. The L=1 trick is no longer accepted.
+
+    **Intended proof path** (Glimm-Jaffe Thm 18.1.1 +
+    `geometric_cauchy_bound` below): use the cluster-expansion exponential
+    decay to show that the finite-volume Schwinger functions form a
+    Cauchy sequence in L (uniformly in the test function). Apply
+    completeness of ℝ to extract the limit `S_n^{(∞)}`. Verify the OS
+    axioms transfer to the limit. Conclude that the mass gap survives
+    because the limiting 2-point function inherits the exponential decay
+    bound `|S₂^{(∞)}(τ)| ≤ C exp(-Δ₀ τ)`.
+
+    Session 255: honest `_unconditional` companion established. -/
+theorem thermodynamic_limit_exists_unconditional
+    (d : ℕ) (_hd : 2 ≤ d)
+    (family : FiniteVolumeSchwingerFamily d)
+    (_hdecay : ∃ (m C : ℝ), 0 < m ∧ 0 < C)
+    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
+    (_huniform : ∀ (L : ℕ), 0 < L → ∃ (os_L : OSTheory), os_L.hasMassGap Δ₀) :
+    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
+  sorry
+  -- NOTE: honest companion added session 255. Cluster-expansion Cauchy
+  -- argument from Glimm-Jaffe Thm 18.1.1, plus OS-axiom transfer to the
+  -- limit. Real proof requires `geometric_cauchy_bound` + completeness.
+
+/-- **UNCONDITIONAL thermodynamic_limit_preserves_OS — OPEN.**
+
+    Honest companion to `thermodynamic_limit_preserves_OS` above. Same
+    issue: the original is `exact hOS 1 one_pos`. The unconditional
+    variant produces an `InfiniteVolumeLimitData` whose `limitTheory`
+    actually satisfies the OS axioms (witnessed via the `OSTheory` field
+    of the structure, plus the `schwinger_converges` field tying it to
+    the finite-volume family).
+
+    Session 255: honest `_unconditional` companion established. -/
+theorem thermodynamic_limit_preserves_OS_unconditional
+    (d : ℕ) (_hd : 2 ≤ d)
+    (family : FiniteVolumeSchwingerFamily d)
+    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
+    (_hOS : ∀ (L : ℕ), 0 < L → ∃ (os_L : OSTheory), os_L.hasMassGap Δ₀) :
+    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
+  sorry
+  -- NOTE: honest companion added session 255. OS-axiom-preservation is
+  -- a corollary of constructing the limit with `_unconditional` above
+  -- plus pointwise transfer of (OS0-OS4) through ε/δ limits.
+
+/-- **UNCONDITIONAL thermodynamic_limit_preserves_gap — OPEN.**
+
+    Honest companion to `thermodynamic_limit_preserves_gap` above. The
+    original `exact huniform 1 one_pos` doesn't actually exhibit gap
+    survival in the limit; it just selects a single L. The unconditional
+    variant produces an `InfiniteVolumeLimitData` whose `limit_hasMassGap`
+    field is exactly the surviving gap, witnessed by the construction.
+
+    The proof idea (Glimm-Jaffe Thm 18.2.3): the 2-point function
+    bound `|S₂^{(L)}(τ)| ≤ C exp(-Δ₀ τ)` is uniform in L, hence survives
+    the pointwise limit by limit-comparison theorems for ℝ. Combined
+    with the OS reconstruction, this gives `os_inf.hasMassGap Δ₀`.
+
+    Session 255: honest `_unconditional` companion established. -/
+theorem thermodynamic_limit_preserves_gap_unconditional
+    (d : ℕ) (_hd : 2 ≤ d)
+    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
+    (family : FiniteVolumeSchwingerFamily d)
+    (_huniform : ∀ (L : ℕ), 0 < L → ∃ (os_L : OSTheory), os_L.hasMassGap Δ₀) :
+    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
+  sorry
+  -- NOTE: honest companion added session 255. Gap survival via uniform
+  -- exponential bound on 2-point functions; pointwise limit preserves
+  -- the bound; OS reconstruction lifts to mass gap on the limit theory.
 
 /-! ### Cauchy sequence infrastructure for the thermodynamic limit
 

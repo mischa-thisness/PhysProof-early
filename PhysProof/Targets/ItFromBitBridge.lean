@@ -371,6 +371,49 @@ theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
   simp only [List.mem_singleton] at he_mem
   linarith [he_mem ▸ he_ge]
 
+/-- **UNCONDITIONAL bit_implies_it — OPEN.**
+
+    Honest companion to `bit_implies_it` above. The original theorem is
+    technically true but proved by `exfalso` from a self-contradictory
+    instantiation of `hgap` at the singleton spectrum `[0]`: applying
+    `hgap [0]` demands both `0 < Δ` and `∃ e ∈ [0], Δ ≤ e`, the latter
+    forcing `Δ ≤ 0`. So every instance of `bit_implies_it` vacuously
+    discharges via the impossibility of its *input*, not via the gap
+    detector actually constraining the spectrum.
+
+    This unconditional variant restricts `hgap` to spectra that contain an
+    excited state (`∃ e ∈ spec, e ≠ 0`), removing the singleton-only path
+    and forcing a *genuine* gap argument to close the conclusion. It also
+    adds `h_excited` — the existence of a non-ground spectral value of
+    `T` — to guarantee that the ℚ-density argument in the docstring can
+    be applied (without an excited state there is no gap to lift).
+
+    **Intended proof path** (follows the docstring sketch of
+    `bit_implies_it`): contrapose; suppose for every ε > 0 some spectral
+    value `r ∈ (0, ε)` exists; use rational density to choose `q ∈ ℚ`
+    with `|q - r| < ε/2` and build `spec := [0, q]`; apply `hgap` (now
+    legal since `q ≠ 0`) and derive a rational gap `Δ'` that contradicts
+    `|q - 0| < Δ'` for ε small enough.
+
+    Session 255: honest `_unconditional` companion established per the
+    session-247 pattern. Open sorry ≠ axiom — this is tracked as open
+    work rather than silently "done" via vacuous proof. -/
+theorem bit_implies_it_unconditional (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa)
+    (hgap : ∀ (spec : RationalSpectrum),
+      (0 : ℚ) ∈ spec →
+      (∃ e ∈ spec, e ≠ 0) →
+      RationalSpectrumEmbedsInSpectrum spec T →
+      ∃ Δ : ℚ, RationalSpectrumHasGap spec Δ)
+    (h0_spec : ((0 : ℝ) : ℂ) ∈ T.spectrum)
+    (h_excited : ∃ e : ℂ, e ∈ T.spectrum ∧ e ≠ 0) :
+    ∃ Δ : ℝ, 0 < Δ ∧ HasMassGap T hsa E Δ := by
+  sorry
+  -- NOTE: honest companion added session 255. Proof path outlined in
+  -- docstring; see `docs/EFFORT-PROTOCOL.md` for the attempt ladder
+  -- (ℚ-density + gap detector reduction is a genuine argument, not
+  -- an exfalso manipulation).
+
 end PhysProof
 
 -- ============================================================
