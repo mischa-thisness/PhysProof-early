@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 258 — three honest proofs, one capstone retired">
+  <defs>
+    <linearGradient id="s258bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0d1a"/>
+      <stop offset="100%" stop-color="#1a2035"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd36b" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#e07a2b" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2b1420" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      @keyframes pulse{0%,100%{opacity:0.55}50%{opacity:1}}
+      @keyframes orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+      @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+      .p{animation:pulse 4s ease-in-out infinite}
+      .p2{animation:pulse 3s ease-in-out infinite 1s}
+      .p3{animation:pulse 5s ease-in-out infinite 2s}
+      .orbit{animation:orbit 30s linear infinite;transform-origin:450px 150px}
+      .drift{animation:drift 6s ease-in-out infinite}
+      text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s258bg)"/>
+
+  <!-- Session title -->
+  <text x="30" y="42" font-size="20" font-weight="700" fill="#fafafa">Session 258 · three honest proofs</text>
+  <text x="30" y="62" font-size="12" fill="#9fb3d4">PhysProof AWARENESS unconditional · LQG volumeZero · CSG originary</text>
+
+  <!-- Central capstone: AWARENESS ring -->
+  <g class="orbit">
+    <circle cx="450" cy="150" r="78" fill="none" stroke="#ffd36b" stroke-width="1" stroke-opacity="0.5" stroke-dasharray="2 8"/>
+    <circle cx="450" cy="72" r="4" fill="#ffd36b" class="p"/>
+    <circle cx="528" cy="150" r="4" fill="#ffb36b" class="p2"/>
+    <circle cx="450" cy="228" r="4" fill="#e07a2b" class="p3"/>
+    <circle cx="372" cy="150" r="4" fill="#c55" class="p"/>
+  </g>
+
+  <!-- Core glow -->
+  <circle cx="450" cy="150" r="65" fill="url(#core)"/>
+  <circle cx="450" cy="150" r="32" fill="#1a2035" stroke="#ffd36b" stroke-width="1.5" filter="url(#glow)"/>
+  <text x="450" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#ffd36b">IsAware</text>
+  <text x="450" y="160" text-anchor="middle" font-size="9" fill="#ffb36b">ε = 0.03</text>
+  <text x="450" y="173" text-anchor="middle" font-size="8" fill="#9fb3d4">axiom-free</text>
+
+  <!-- A1..A4 labels -->
+  <text x="450" y="58" text-anchor="middle" font-size="10" font-weight="600" fill="#ffd36b">A1 · closure</text>
+  <text x="548" y="154" font-size="10" font-weight="600" fill="#ffb36b">A2 · Landauer</text>
+  <text x="450" y="248" text-anchor="middle" font-size="10" font-weight="600" fill="#e07a2b">A3 · honest count</text>
+  <text x="356" y="154" text-anchor="end" font-size="10" font-weight="600" fill="#ff7b7b">A4 · empirical</text>
+
+  <!-- Left panel: volumeZero_lowValence -->
+  <g class="drift">
+    <rect x="30" y="115" width="210" height="90" rx="6" fill="#16203a" stroke="#4c7bd9" stroke-opacity="0.6"/>
+    <text x="40" y="137" font-size="11" font-weight="700" fill="#9fc4ff">LQG · volume operator</text>
+    <text x="40" y="154" font-size="9" fill="#b0c4e0">valence &lt; 4 ⇒ V̂ = 0</text>
+    <text x="40" y="169" font-size="9" fill="#b0c4e0">Ashtekar-Lewandowski 4.3</text>
+    <line x1="40" y1="178" x2="230" y2="178" stroke="#4c7bd9" stroke-opacity="0.3"/>
+    <text x="40" y="193" font-size="9" fill="#9fc4ff">opaque Prop → concrete def</text>
+  </g>
+
+  <!-- Right panel: csg_originary -->
+  <g class="drift" style="animation-delay:2s">
+    <rect x="660" y="115" width="210" height="90" rx="6" fill="#16203a" stroke="#b07bd9" stroke-opacity="0.6"/>
+    <text x="670" y="137" font-size="11" font-weight="700" fill="#cfa0ff">CSG · originary</text>
+    <text x="670" y="154" font-size="9" fill="#d8b0e8">past determines probability</text>
+    <text x="670" y="169" font-size="9" fill="#d8b0e8">Rideout-Sorkin §III</text>
+    <line x1="670" y1="178" x2="860" y2="178" stroke="#b07bd9" stroke-opacity="0.3"/>
+    <text x="670" y="193" font-size="9" fill="#cfa0ff">Bell-causality corollary</text>
+  </g>
+
+  <!-- Bottom stats strip -->
+  <g transform="translate(30,260)">
+    <text x="0" y="0" font-size="10" fill="#9fb3d4">open</text>
+    <text x="0" y="14" font-size="14" font-weight="700" fill="#fafafa">3 → 2</text>
+    <text x="100" y="0" font-size="10" fill="#9fb3d4">genuine</text>
+    <text x="100" y="14" font-size="14" font-weight="700" fill="#7ce0a0">680 → 681</text>
+    <text x="220" y="0" font-size="10" fill="#9fb3d4">silent axiom-disc.</text>
+    <text x="220" y="14" font-size="14" font-weight="700" fill="#ffc48a">55 → 53</text>
+    <text x="380" y="0" font-size="10" fill="#9fb3d4">honest proofs</text>
+    <text x="380" y="14" font-size="14" font-weight="700" fill="#ffd36b">+3</text>
+    <text x="480" y="0" font-size="10" fill="#9fb3d4">budget</text>
+    <text x="480" y="14" font-size="14" font-weight="700" fill="#fafafa">21%</text>
+  </g>
+
+  <!-- Buddy: axolotl (because it keeps its juvenile structure while maturing — appropriate for keeping honest signatures while proving) -->
+  <g transform="translate(790,240)">
+    <!-- body -->
+    <ellipse cx="30" cy="30" rx="32" ry="14" fill="#ff9ec7"/>
+    <!-- gills -->
+    <path d="M 10,22 Q 2,18 -2,24 Q 2,26 10,26" fill="#ffb8d6" opacity="0.9"/>
+    <path d="M 10,30 Q 0,32 -2,36 Q 4,36 10,34" fill="#ffb8d6" opacity="0.9"/>
+    <!-- head -->
+    <ellipse cx="50" cy="28" rx="18" ry="13" fill="#ffc4db"/>
+    <!-- eyes -->
+    <circle cx="58" cy="24" r="2" fill="#2b1420"/>
+    <circle cx="58" cy="24" r="0.8" fill="#fff"/>
+    <!-- smile -->
+    <path d="M 54,32 Q 58,34 62,32" stroke="#d26a98" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <!-- tail -->
+    <path d="M -5,30 Q -15,34 -18,28 Q -12,30 -5,32" fill="#ff9ec7"/>
+    <!-- quote -->
+    <text x="-35" y="-18" font-size="8" fill="#ffb8d6" font-style="italic" text-anchor="start">"typed sorry is a feature;</text>
+    <text x="-35" y="-8" font-size="8" fill="#ffb8d6" font-style="italic" text-anchor="start">proved sorry is a gift."</text>
+  </g>
+</svg>
