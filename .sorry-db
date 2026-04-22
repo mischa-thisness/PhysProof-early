@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T11:37:09.243371",
+  "generated": "2026-04-22T12:45:12.622940",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -23667,9 +23667,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-22T11:15:22.837303",
-      "last_attempt_notes": "[fail] POSTMORTEM: (1) Tried (this session): mathlib-lookup for CompleteSpace/InnerProductSpace on TensorPower/SymmetricPower. No new Mathlib infrastructure since session 239. (2) Errored with: no compilation attempted \u2014 statement is provably false for infinite-dim h (algebraic Sym[\u2102]^n h is not complete), documented explicitly in source comment 1438-1442, and session 239's axiomatization was REVERTED for violating CLAUDE.md rule 5. (3) What would unblock: a Mathlib 'instance : CompleteSpace (Completion (E \u2297[\ud835\udd5c] F))' via UniformSpace.Completion on algebraic tensor product, PLUS a refactor of BosonNParticleSpace to use the completed tensor (not algebraic symmetric power). ETA unknown \u2014 this is a 500+ line refactor per Reed-Simon Vol. II Ch. X.7. Alternative: add [FiniteDimensional \u2102 h] constraint (~10 line local change, cascades through BoseFockSpace breaking infinite-dim generality). (4) Next session should try first: check Mathlib master branch (not just v4.30) for an in-progress PR adding Hilbert tensor product; if none, accept FATIGUED status as correctly classified and leave the sorry as the honest 2-count open debt.",
+      "attempts": 1,
+      "last_attempt": "2026-04-22T12:45:36.127618",
+      "last_attempt_notes": "[fail] mathlib-lookup:v4.30-tensorproduct-completeness: Mathlib v4.30 Analysis.InnerProductSpace.TensorProduct has InnerProductSpace on E\u2297F but no CompleteSpace. Named missing lemma: 'instance : CompleteSpace (E \u2297[\ud835\udd5c] F)'. Algebraic tensor is not complete for infinite-dim. See full POSTMORTEM under 'instance BosonNParticleSpace.instCompleteSpace' attempt log.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -23684,7 +23684,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "stuck",
+      "attempt_history": [
+        {
+          "session": 266,
+          "strategy": "mathlib-lookup:v4.30-tensorproduct-completeness",
+          "result": "fail",
+          "reason": "Mathlib v4.30 Analysis.InnerProductSpace.TensorProduct has InnerProductSpace on E\u2297F but no CompleteSpace. Named missing lemma: 'instance : CompleteSpace (E \u2297[\ud835\udd5c] F)'. Algebraic tensor is not complete for infinite-dim. See full POSTMORTEM under 'instance BosonNParticleSpace.instCompleteSpace' attempt log.",
+          "timestamp": "2026-04-22T12:45:36.127618"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -23814,8 +23823,8 @@
         "free_field"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-22T11:15:22.900737",
-      "last_attempt_notes": "[fail] POSTMORTEM: Same root cause as BosonNParticleSpace: exterior power \u22c0[\u2102]^n h lacks CompleteSpace for infinite-dim h, same Mathlib debt. No new progress possible this session without UniformSpace.Completion refactor. Classified correctly as FATIGUED / mathlib-blocker. Session 266 mathlib-lookup confirms Mathlib v4.30 has not added CompleteSpace on algebraic tensor/exterior products.",
+      "last_attempt": "2026-04-22T12:45:36.190997",
+      "last_attempt_notes": "[fail] mathlib-lookup:v4.30-exterior-power-completeness: Same root cause as BosonN: \u22c0[\u2102]^n h lacks CompleteSpace for infinite-dim h. Mathlib v4.30 confirmed unchanged. POSTMORTEM logged under 'instance FermionNParticleSpace.instCompleteSpace'.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -23830,7 +23839,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "stuck",
+      "attempt_history": [
+        {
+          "session": 266,
+          "strategy": "mathlib-lookup:v4.30-exterior-power-completeness",
+          "result": "fail",
+          "reason": "Same root cause as BosonN: \u22c0[\u2102]^n h lacks CompleteSpace for infinite-dim h. Mathlib v4.30 confirmed unchanged. POSTMORTEM logged under 'instance FermionNParticleSpace.instCompleteSpace'.",
+          "timestamp": "2026-04-22T12:45:36.190997"
+        }
+      ]
     },
     {
       "attempts": 0,
@@ -29958,7 +29976,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 135,
+      "line": 136,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -30004,7 +30022,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] QCD validation",
-      "line": 146,
+      "line": 147,
       "missing_typeclasses": [],
       "name": "theorem proton_mass_supports_gap",
       "reference": "",
@@ -39065,6 +39083,7 @@
       "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.330\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, from tau hadronic width\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
@@ -39092,6 +39111,7 @@
       "body": "/- @experiment\n- name: awareness_A1_witness_length\n  display_name: \"AWARENESS A1 \u2014 alphabetization-closure witness length\"\n  lean_def: awareness_A1_witness_length\n  value: 0\n  uncertainty: 0\n  unit: \"characters\"\n  theory_bound: \"[0, infinity)\"\n  theory_bound_name: \"A1 Alphabetization closure (\u2203 code, ...)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.1 (2026)\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A2_temperature_kelvin\n  display_name: \"AWARENESS A2 \u2014 substrate temperature (ambient)\"\n  lean_def: awareness_A2_temperature\n  value: 295\n  uncertainty: 5\n  unit: \"K\"\n  theory_bound: \"(0, 500]\"\n  theory_bound_name: \"A2 Landauer-Bekenstein positivity (T > 0)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.2 (2026); Landauer 1961\"\n  doi: \"10.1147/rd.53.0183\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A3_genuine_fibre_distinct_kinds\n  display_name: \"AWARENESS A3 \u2014 honest-count classifier distinct buckets\"\n  lean_def: awareness_A3_classifier_buckets\n  value: 2\n  uncertainty: 0\n  unit: \"buckets\"\n  theory_bound: \"[1, 5]\"\n  theory_bound_name: \"A3 Honest self-accounting (nontrivial classifier)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.3 (2026); session 247 classifier\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A4_error_budget\n  display_name: \"AWARENESS A4 \u2014 empirical-coupling error budget\"\n  lean_def: awareness_A4_error_budget\n  value: 3\n  uncertainty: 0\n  unit: \"percent\"\n  theory_bound: \"[0, 10]\"\n  theory_bound_name: \"A4 Empirical anchoring (|pred - meas| \u2264 \u03b5\u00b7err)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.4 (2026); PDG 2024\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"",
       "id": "awareness_test",
       "label": "AWARENESS Witness \u2014 Self-Measurements",
+      "domain": "information_theory",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [],
@@ -39116,6 +39136,7 @@
       "body": "/- @experiment\n- name: sgrA_mass\n  display_name: \"Sgr A* mass (EHT 2022)\"\n  lean_def: sgrA_mass\n  value: 4.15\n  uncertainty: 0.13\n  unit: \"1e6 M_sun\"\n  theory_bound: \"[0, 100]\"\n  theory_bound_name: \"Positive mass range\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 930, L12 (2022)\"\n  doi: \"10.3847/2041-8213/ac6674\"\n  year: 2022\n  lab: \"EHT\"\n- name: m87_mass\n  display_name: \"M87* mass (EHT 2019)\"\n  lean_def: m87_mass\n  value: 6.5\n  uncertainty: 0.7\n  unit: \"1e9 M_sun\"\n  theory_bound: \"[0, 100]\"\n  theory_bound_name: \"Positive mass range\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"",
       "id": "bekenstein_test",
       "label": "Bekenstein Test",
+      "domain": "quantum_gravity",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [
@@ -39145,6 +39166,7 @@
       "body": "/- @experiment\n- name: hensen2015\n  display_name: \"Hensen et al. 2015 (loophole-free Bell test)\"\n  lean_def: hensen2015\n  value: 2.42\n  uncertainty: 0.20\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 2*sqrt(2)]\"\n  theory_bound_name: \"Tsirelson bound\"\n  pass: true\n  reference: \"Hensen et al., Nature 526, 682-686 (2015)\"\n  doi: \"10.1038/nature15759\"\n  year: 2015\n  lab: \"TU Delft\"\n- name: aspect1982\n  display_name: \"Aspect et al. 1982 (first CHSH violation)\"\n  lean_def: aspect1982\n  value: 2.70\n  uncertainty: 0.015\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 2*sqrt(2)]\"\n  theory_bound_name: \"Tsirelson bound\"\n  pass: true\n  reference: \"Aspect et al., Phys. Rev. Lett. 49, 1804 (1982)\"\n  doi: \"10.1103/PhysRevLett.49.1804\"\n  year: 1982\n  lab: \"Orsay\"\n- name: giustina2015\n  display_name: \"Giustina et al. 2015 (loophole-free Bell test, photonic)\"\n  lean_def: giustina2015\n  value: 2.36\n  uncertainty: 0.10\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 2*sqrt(2)]\"\n  theory_bound_name: \"Tsirelson bound\"\n  pass: true\n  reference: \"Giustina et al., Phys. Rev. Lett. 115, 250401 (2015)\"\n  doi: \"10.1103/PhysRevLett.115.250401\"\n  year: 2015\n  lab: \"Vienna\"\n- name: shalm2015\n  display_name: \"Shalm et al. 2015 (loophole-free Bell test, NIST)\"\n  lean_def: shalm2015\n  value: 2.37\n  uncertainty: 0.09\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 2*sqrt(2)]\"\n  theory_bound_name: \"Tsirelson bound\"\n  pass: true\n  reference: \"Shalm et al., Phys. Rev. Lett. 115, 250402 (2015)\"\n  doi: \"10.1103/PhysRevLett.115.250402\"\n  year: 2015\n  lab: \"NIST\"",
       "id": "bell_test",
       "label": "Bell Test Showcase",
+      "domain": "quantum_info",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [
@@ -39173,6 +39195,7 @@
       "body": "/- @experiment\n- name: bd_2d_coeff_c0\n  display_name: \"BD 2D coefficient C_0 (Benincasa-Dowker 2010)\"\n  lean_def: bd_2d_coeff_c0\n  value: 2\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[1, 3]\"\n  theory_bound_name: \"BD 2D C_0 = 2 exact\"\n  pass: true\n  reference: \"Benincasa & Dowker, Phys. Rev. Lett. 104, 181301 (2010), Table I\"\n  doi: \"10.1103/PhysRevLett.104.181301\"\n  year: 2010\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: bd_2d_coeff_c1\n  display_name: \"BD 2D coefficient C_1 (Benincasa-Dowker 2010)\"\n  lean_def: bd_2d_coeff_c1\n  value: -8\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[-10, -6]\"\n  theory_bound_name: \"BD 2D C_1 = -8 exact\"\n  pass: true\n  reference: \"Benincasa & Dowker, Phys. Rev. Lett. 104, 181301 (2010), Table I\"\n  doi: \"10.1103/PhysRevLett.104.181301\"\n  year: 2010\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: bd_2d_coeff_c2\n  display_name: \"BD 2D coefficient C_2 (Benincasa-Dowker 2010)\"\n  lean_def: bd_2d_coeff_c2\n  value: 8\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[6, 10]\"\n  theory_bound_name: \"BD 2D C_2 = 8 exact\"\n  pass: true\n  reference: \"Benincasa & Dowker, Phys. Rev. Lett. 104, 181301 (2010), Table I\"\n  doi: \"10.1103/PhysRevLett.104.181301\"\n  year: 2010\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: bd_2d_chain_action\n  display_name: \"BD 2D action on 2-element chain (session 254 theorem)\"\n  lean_def: bd_2d_chain_action\n  value: 6\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 20]\"\n  theory_bound_name: \"BD action on minimal chain (closed form)\"\n  pass: true\n  reference: \"PhysProof session 254; Benincasa & Dowker (2010)\"\n  doi: \"10.1103/PhysRevLett.104.181301\"\n  year: 2026\n  lab: \"PhysProof (causal-set self-measurement)\"",
       "id": "benincasa_dowker_test",
       "label": "Benincasa-Dowker Action \u2014 2-Chain Self-Measurement",
+      "domain": "quantum_gravity",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [],
@@ -39197,6 +39220,7 @@
       "body": "/- @experiment\n- name: m87_shadow_diameter\n  display_name: \"M87* shadow diameter (EHT 2019)\"\n  lean_def: m87_shadow_diameter\n  value: 42\n  uncertainty: 3\n  unit: \"\u03bcas\"\n  theory_bound: \"[38, 46]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: m87_bh_mass\n  display_name: \"M87* black hole mass (EHT 2019)\"\n  lean_def: m87_bh_mass\n  value: 6.5\n  uncertainty: 0.7\n  unit: \"10^9 M_sun\"\n  theory_bound: \"[4, 10]\"\n  theory_bound_name: \"Stellar dynamics + gas dynamics\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: sgra_shadow_diameter\n  display_name: \"Sgr A* shadow diameter (EHT 2022)\"\n  lean_def: sgra_shadow_diameter\n  value: 51.8\n  uncertainty: 2.3\n  unit: \"\u03bcas\"\n  theory_bound: \"[47, 56]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 930, L12 (2022)\"\n  doi: \"10.3847/2041-8213/ac6674\"\n  year: 2022\n  lab: \"EHT\"",
       "id": "black_hole_test",
       "label": "Black Hole Shadow Validation",
+      "domain": "cosmology_gravity",
       "phase": 3,
       "difficulty": "easy",
       "blocks": [
@@ -39224,6 +39248,7 @@
       "body": "/- @experiment\n- name: cmb_temperature\n  display_name: \"CMB temperature (Planck 2018)\"\n  lean_def: cmb_temperature\n  value: 2.7255\n  uncertainty: 0.0006\n  unit: \"K\"\n  theory_bound: \"[2.0, 3.5]\"\n  theory_bound_name: \"Big Bang nucleosynthesis\"\n  pass: true\n  reference: \"Fixsen, ApJ 707, 916 (2009); Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1088/0004-637X/707/2/916\"\n  year: 2018\n  lab: \"Planck/COBE\"\n- name: hubble_planck\n  display_name: \"Hubble constant H0 (Planck 2018)\"\n  lean_def: hubble_planck\n  value: 67.36\n  uncertainty: 0.54\n  unit: \"km/s/Mpc\"\n  theory_bound: \"[60, 80]\"\n  theory_bound_name: \"Concordance cosmology\"\n  pass: true\n  reference: \"Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1051/0004-6361/201833910\"\n  year: 2018\n  lab: \"Planck\"\n- name: hubble_shoes\n  display_name: \"Hubble constant H0 (SH0ES 2022)\"\n  lean_def: hubble_shoes\n  value: 73.04\n  uncertainty: 1.04\n  unit: \"km/s/Mpc\"\n  theory_bound: \"[60, 80]\"\n  theory_bound_name: \"Concordance cosmology\"\n  pass: true\n  reference: \"Riess et al., ApJ 934, L7 (2022)\"\n  doi: \"10.3847/2041-8213/ac5c5b\"\n  year: 2022\n  lab: \"SH0ES\"\n- name: dark_energy_density\n  display_name: \"Dark energy density Omega_Lambda (Planck 2018)\"\n  lean_def: dark_energy_density\n  value: 0.6847\n  uncertainty: 0.0073\n  unit: \"dimensionless\"\n  theory_bound: \"[0.5, 0.8]\"\n  theory_bound_name: \"Lambda-CDM prediction\"\n  pass: true\n  reference: \"Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1051/0004-6361/201833910\"\n  year: 2018\n  lab: \"Planck\"",
       "id": "cmb_test",
       "label": "CMB & Cosmological Validation",
+      "domain": "cosmology_gravity",
       "phase": 3,
       "difficulty": "easy",
       "blocks": [
@@ -39251,6 +39276,7 @@
       "body": "/- @experiment\n- name: ckm_vud\n  display_name: \"|V_ud| from superallowed beta decays (PDG 2024)\"\n  lean_def: ckm_vud\n  value: 0.97435\n  uncertainty: 0.00016\n  unit: \"dimensionless\"\n  theory_bound: \"[0.97, 0.98]\"\n  theory_bound_name: \"CKM unitarity constraint\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: ckm_vus\n  display_name: \"|V_us| from kaon decays (PDG 2024)\"\n  lean_def: ckm_vus\n  value: 0.22500\n  uncertainty: 0.00067\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.23]\"\n  theory_bound_name: \"Cabibbo angle\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: ckm_vcb\n  display_name: \"|V_cb| from B meson decays (PDG 2024)\"\n  lean_def: ckm_vcb\n  value: 0.04182\n  uncertainty: 0.00085\n  unit: \"dimensionless\"\n  theory_bound: \"[0.03, 0.06]\"\n  theory_bound_name: \"CKM second generation\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: jarlskog_invariant\n  display_name: \"Jarlskog invariant J (PDG 2024)\"\n  lean_def: jarlskog_invariant\n  value: 0.0000308\n  uncertainty: 0.0000015\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 0.0001)\"\n  theory_bound_name: \"CP violation measure\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "cp_violation_test",
       "label": "CP Violation & CKM Matrix",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
@@ -39278,6 +39304,7 @@
       "body": "/- @experiment\n- name: casimir_force_lamoreaux\n  display_name: \"Casimir force ratio (Lamoreaux 1997)\"\n  lean_def: casimir_force_lamoreaux\n  value: 1.01\n  uncertainty: 0.05\n  unit: \"dimensionless\"\n  theory_bound: \"[0.9, 1.1]\"\n  theory_bound_name: \"QFT Casimir prediction\"\n  pass: true\n  reference: \"Lamoreaux, PRL 78, 5-8 (1997)\"\n  doi: \"10.1103/PhysRevLett.78.5\"\n  year: 1997\n  lab: \"Los Alamos\"\n- name: casimir_force_decca\n  display_name: \"Casimir force ratio (Decca 2003)\"\n  lean_def: casimir_force_decca\n  value: 1.000\n  uncertainty: 0.005\n  unit: \"dimensionless\"\n  theory_bound: \"[0.99, 1.01]\"\n  theory_bound_name: \"QFT Casimir prediction (precision)\"\n  pass: true\n  reference: \"Decca et al., PRL 91, 050402 (2003)\"\n  doi: \"10.1103/PhysRevLett.91.050402\"\n  year: 2003\n  lab: \"IUPUI\"\n- name: qhe_resistance\n  display_name: \"Quantum Hall resistance quantization (NIST)\"\n  lean_def: qhe_resistance\n  value: 1\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"Exact quantization\"\n  pass: true\n  reference: \"NIST QHE standard; von Klitzing, PRL 45, 494 (1980)\"\n  doi: \"10.1103/PhysRevLett.45.494\"\n  year: 2019\n  lab: \"NIST\"\n- name: qhe_alpha_inverse\n  display_name: \"Fine structure constant alpha^-1 (QHE + CODATA)\"\n  lean_def: qhe_alpha_inverse\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED prediction\"\n  pass: true\n  reference: \"CODATA 2018, Morel et al., Nature 588, 61 (2020)\"\n  doi: \"10.1038/s41586-020-2964-7\"\n  year: 2020\n  lab: \"LKB Paris\"",
       "id": "casimir_qhe_test",
       "label": "Casimir Effect & Quantum Hall Validation",
+      "domain": "condensed_matter",
       "phase": 3,
       "difficulty": "easy",
       "blocks": [
@@ -39336,6 +39363,7 @@
       "body": "/- @experiment\n- name: beta_coefficient_su2\n  display_name: \"Beta coefficient SU(2) (Gross-Wilczek 1973)\"\n  lean_def: betaCoefficient_SUN\n  value: 0.04647\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Asymptotic freedom\"\n  pass: true\n  reference: \"Gross & Wilczek, Phys. Rev. Lett. 30 (1973)\"\n  doi: \"10.1103/PhysRevLett.30.1343\"\n  year: 1973\n  lab: \"N/A\"\n- name: mass_gap_2d_su2_g1\n  display_name: \"2D YM mass gap SU(2) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.0\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Exact 2D solution\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"\n- name: mass_gap_2d_su3_g1\n  display_name: \"2D YM mass gap SU(3) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.5\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Exact 2D solution\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"",
       "id": "constructive_qft_test",
       "label": "Constructive QFT Validation",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
@@ -39388,6 +39416,7 @@
       "body": "/- @experiment\n- name: planck_length_codata\n  display_name: \"Planck length l_P (CODATA 2018)\"\n  lean_def: planck_length_codata\n  value: 1616255\n  uncertainty: 18\n  unit: \"1e-40 m\"\n  theory_bound: \"[1600000, 1700000]\"\n  theory_bound_name: \"Planck scale\"\n  pass: true\n  reference: \"CODATA 2018, Tiesinga et al.\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2018\n  lab: \"CODATA\"\n- name: holometer_null_result\n  display_name: \"Fermilab Holometer null result (2016)\"\n  lean_def: holometer_null_result\n  value: 0\n  uncertainty: 1\n  unit: \"dimensionless\"\n  theory_bound: \"[-1, 1]\"\n  theory_bound_name: \"Holographic noise sensitivity\"\n  pass: true\n  reference: \"Chou et al., Phys. Rev. Lett. 117, 111102 (2016)\"\n  doi: \"10.1103/PhysRevLett.117.111102\"\n  year: 2016\n  lab: \"Fermilab\"",
       "id": "digital_test",
       "label": "Digital Physics & Spacetime Noise",
+      "domain": "information_theory",
       "phase": 10,
       "difficulty": "medium",
       "blocks": [
@@ -39409,6 +39438,7 @@
       "body": "/- @experiment\n- name: electron_ae_measured\n  display_name: \"Electron anomalous magnetic moment (Fan et al. 2023)\"\n  lean_def: electron_ae_measured\n  value: 0.00115965218059\n  uncertainty: 0.00000000000013\n  unit: \"dimensionless\"\n  theory_bound: \"[0.001159, 0.001160]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Fan et al., PRL 130, 071801 (2023)\"\n  doi: \"10.1103/PhysRevLett.130.071801\"\n  year: 2023\n  lab: \"Northwestern\"\n- name: electron_ae_qed\n  display_name: \"Electron a_e QED prediction (Aoyama et al. 2019)\"\n  lean_def: electron_ae_qed\n  value: 0.00115965218161\n  uncertainty: 0.00000000000023\n  unit: \"dimensionless\"\n  theory_bound: \"[0.001159, 0.001160]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Aoyama et al., Atoms 7, 28 (2019)\"\n  doi: \"10.3390/atoms7010028\"\n  year: 2019\n  lab: \"Theory\"",
       "id": "electron_gminus2_test",
       "label": "Electron g-2 Precision Test",
+      "domain": "particle_physics",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [
@@ -39467,6 +39497,7 @@
       "body": "/- @experiment\n- name: alpha_inverse_codata2022\n  display_name: \"Inverse fine structure constant (CODATA 2022)\"\n  lean_def: alpha_inverse_codata2022\n  value: 137.035999177\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: alpha_inverse_codata2018\n  display_name: \"Inverse fine structure constant (CODATA 2018)\"\n  lean_def: alpha_inverse_codata2018\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2021\n  lab: \"CODATA\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling constant alpha_s(M_Z) (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0.10, 0.13]\"\n  theory_bound_name: \"Asymptotic freedom range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: sin2_theta_w\n  display_name: \"Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)\"\n  lean_def: sin2_theta_w\n  value: 0.23129\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_electron_mass_ratio\n  display_name: \"Proton-to-electron mass ratio (CODATA 2022)\"\n  lean_def: proton_electron_mass_ratio\n  value: 1836.152673426\n  uncertainty: 0.000000032\n  unit: \"dimensionless\"\n  theory_bound: \"[1836.0, 1837.0]\"\n  theory_bound_name: \"QCD+QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: rydberg_constant\n  display_name: \"Rydberg constant R_inf (CODATA 2022)\"\n  lean_def: rydberg_constant\n  value: 10973731.568157\n  uncertainty: 0.000012\n  unit: \"m^-1\"\n  theory_bound: \"[10973731, 10973732]\"\n  theory_bound_name: \"QED hydrogen spectroscopy\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: gravitational_constant\n  display_name: \"Newtonian gravitational constant G (CODATA 2022)\"\n  lean_def: gravitational_constant_scaled\n  value: 6.67430\n  uncertainty: 0.00015\n  unit: \"10^-11 m^3 kg^-1 s^-2\"\n  theory_bound: \"[6.67, 6.68]\"\n  theory_bound_name: \"Gravity measurement range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: proton_charge_radius\n  display_name: \"Proton charge radius (CODATA 2022)\"\n  lean_def: proton_charge_radius\n  value: 0.84075\n  uncertainty: 0.00640\n  unit: \"fm\"\n  theory_bound: \"[0.82, 0.88]\"\n  theory_bound_name: \"Hydrogen spectroscopy range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"",
       "id": "fundamental_constants_test",
       "label": "CODATA 2022 Constants",
+      "domain": "particle_physics",
       "phase": 1,
       "difficulty": "easy",
       "blocks": [
@@ -39493,6 +39524,7 @@
       "body": "/- @experiment\n- name: proton_lifetime_limit\n  display_name: \"Proton lifetime p -> e+ pi0 (Super-K 2020)\"\n  lean_def: proton_lifetime_limit\n  value: 2.4e34\n  uncertainty: 0\n  unit: \"years\"\n  theory_bound: \"[1e34, inf)\"\n  theory_bound_name: \"GUT proton stability\"\n  pass: true\n  reference: \"Takenaka et al., Phys. Rev. D 102, 112011 (2020)\"\n  doi: \"10.1103/PhysRevD.102.112011\"\n  year: 2020\n  lab: \"Super-Kamiokande\"\n- name: weak_mixing_angle_pdg\n  display_name: \"Weak mixing angle sin^2 theta_W(M_Z) (PDG 2024)\"\n  lean_def: weak_mixing_angle_pdg\n  value: 0.23121\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"SM electroweak fit\"\n  pass: true\n  reference: \"PDG 2024 MS-bar scheme\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
+      "domain": "particle_physics",
       "phase": 10,
       "difficulty": "medium",
       "blocks": [
@@ -39514,6 +39546,7 @@
       "body": "/- @experiment\n- name: glueball_0pp\n  display_name: \"Lightest scalar glueball 0++ (lattice QCD)\"\n  lean_def: glueball_0pp\n  value: 1.710\n  uncertainty: 0.050\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass gap\"\n  pass: true\n  reference: \"Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)\"\n  doi: \"10.1103/PhysRevD.60.034509\"\n  year: 1999\n  lab: \"Lattice QCD\"\n- name: glueball_2pp\n  display_name: \"Tensor glueball 2++ (lattice QCD)\"\n  lean_def: glueball_2pp\n  value: 2.390\n  uncertainty: 0.030\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass\"\n  pass: true\n  reference: \"Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)\"\n  doi: \"10.1103/PhysRevD.60.034509\"\n  year: 1999\n  lab: \"Lattice QCD\"\n- name: glueball_0mp\n  display_name: \"Pseudoscalar glueball 0-+ (lattice QCD)\"\n  lean_def: glueball_0mp\n  value: 2.560\n  uncertainty: 0.035\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass\"\n  pass: true\n  reference: \"Chen et al., Phys. Rev. D 73, 014516 (2006)\"\n  doi: \"10.1103/PhysRevD.73.014516\"\n  year: 2006\n  lab: \"Lattice QCD\"\n- name: string_tension\n  display_name: \"QCD string tension sqrt(sigma) (lattice)\"\n  lean_def: string_tension\n  value: 0.440\n  uncertainty: 0.010\n  unit: \"GeV\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Confinement scale\"\n  pass: true\n  reference: \"Bali et al., Phys. Rev. D 62, 054503 (2000)\"\n  doi: \"10.1103/PhysRevD.62.054503\"\n  year: 2000\n  lab: \"Lattice QCD\"\n- name: pion_mass_pdg\n  display_name: \"Charged pion mass m_pi (PDG 2024)\"\n  lean_def: pion_mass_pdg\n  value: 139.57039\n  uncertainty: 0.00018\n  unit: \"MeV\"\n  theory_bound: \"[100, 200]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "glueball_test",
       "label": "Glueball Mass Gap Validation",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "medium",
       "blocks": [
@@ -39541,6 +39574,7 @@
       "body": "/- @experiment\n- name: gw150914_final_mass\n  display_name: \"GW150914 final BH mass (LIGO 2016)\"\n  lean_def: gw150914_final_mass\n  value: 62.2\n  uncertainty: 3.7\n  unit: \"M_sun\"\n  theory_bound: \"[50, 80]\"\n  theory_bound_name: \"GR BBH merger prediction\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_energy_radiated\n  display_name: \"GW150914 energy radiated (LIGO 2016)\"\n  lean_def: gw150914_energy_radiated\n  value: 3.0\n  uncertainty: 0.5\n  unit: \"M_sun c^2\"\n  theory_bound: \"(0, 10)\"\n  theory_bound_name: \"GR energy emission\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: speed_of_gravity\n  display_name: \"Speed of gravity c_g/c (GW170817)\"\n  lean_def: speed_of_gravity\n  value: 1.00\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR prediction c_g = c\"\n  pass: true\n  reference: \"Abbott et al., ApJL 848, L13 (2017)\"\n  doi: \"10.3847/2041-8213/aa920c\"\n  year: 2017\n  lab: \"LIGO/Virgo\"\n- name: ligo_bbh_count\n  display_name: \"LIGO/Virgo BBH merger count (O1-O3)\"\n  lean_def: ligo_bbh_count\n  value: 90\n  uncertainty: 5\n  unit: \"events\"\n  theory_bound: \"[10, 500]\"\n  theory_bound_name: \"GR merger rate prediction\"\n  pass: true\n  reference: \"GWTC-3, Abbott et al. (2023)\"\n  doi: \"10.1103/PhysRevX.13.041039\"\n  year: 2023\n  lab: \"LIGO/Virgo\"",
       "id": "gravitational_wave_test",
       "label": "Gravitational Wave Validation",
+      "domain": "cosmology_gravity",
       "phase": 3,
       "difficulty": "easy",
       "blocks": [
@@ -39568,6 +39602,7 @@
       "body": "/- @experiment\n- name: higgs_mass_combined\n  display_name: \"Higgs boson mass (ATLAS+CMS combined)\"\n  lean_def: higgs_mass_combined\n  value: 125.25\n  uncertainty: 0.17\n  unit: \"GeV\"\n  theory_bound: \"[100, 200]\"\n  theory_bound_name: \"SM perturbative + LEP exclusion\"\n  pass: true\n  reference: \"ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)\"\n  doi: \"10.1038/s41586-022-04893-w\"\n  year: 2022\n  lab: \"CERN\"\n- name: higgs_vev\n  display_name: \"Higgs vacuum expectation value\"\n  lean_def: higgs_vev\n  value: 246.22\n  uncertainty: 0.01\n  unit: \"GeV\"\n  theory_bound: \"[200, 300]\"\n  theory_bound_name: \"Electroweak scale\"\n  pass: true\n  reference: \"PDG 2024, derived from G_F\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "higgs_test",
       "label": "Higgs Boson Mass Validation",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
@@ -39594,6 +39629,7 @@
       "body": "/- @experiment\n- name: lamb_shift_2s_2p\n  display_name: \"Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)\"\n  lean_def: lamb_shift_2s_2p\n  value: 1057.845\n  uncertainty: 0.009\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Lundeen & Pipkin, PRL 46, 232 (1981)\"\n  doi: \"10.1103/PhysRevLett.46.232\"\n  year: 1981\n  lab: \"Harvard\"\n- name: lamb_shift_qed_prediction\n  display_name: \"Lamb shift QED prediction (Eides et al. 2001)\"\n  lean_def: lamb_shift_qed_prediction\n  value: 1057.833\n  uncertainty: 0.004\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Eides et al., Phys. Rep. 342, 63 (2001)\"\n  doi: \"10.1016/S0370-1573(00)00077-6\"\n  year: 2001\n  lab: \"Theory\"",
       "id": "lamb_shift_test",
       "label": "Hydrogen Lamb Shift Validation",
+      "domain": "particle_physics",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [
@@ -39621,6 +39657,7 @@
       "body": "/- @experiment\n- name: landauer_erasure_berut\n  display_name: \"Landauer erasure heat (Berut 2012)\"\n  lean_def: landauer_erasure_berut\n  value: 0.71\n  uncertainty: 0.05\n  unit: \"kT ln 2\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Landauer principle\"\n  pass: true\n  reference: \"Berut et al., Nature 483, 187-189 (2012)\"\n  doi: \"10.1038/nature10872\"\n  year: 2012\n  lab: \"Lyon\"\n- name: landauer_erasure_jun\n  display_name: \"Landauer erasure heat (Jun 2014)\"\n  lean_def: landauer_erasure_jun\n  value: 0.99\n  uncertainty: 0.04\n  unit: \"kT ln 2\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Landauer principle\"\n  pass: true\n  reference: \"Jun et al., PRL 113, 190601 (2014)\"\n  doi: \"10.1103/PhysRevLett.113.190601\"\n  year: 2014\n  lab: \"Maryland\"",
       "id": "landauer_test",
       "label": "Landauer Erasure Validation",
+      "domain": "information_theory",
       "phase": 3,
       "difficulty": "easy",
       "blocks": [
@@ -39692,6 +39729,7 @@
       "body": "/- @experiment\n- name: muon_amu_fnal\n  display_name: \"Muon anomalous magnetic moment (Fermilab 2023)\"\n  lean_def: muon_amu_fnal\n  value: 0.00116592059\n  uncertainty: 0.00000000022\n  unit: \"dimensionless\"\n  theory_bound: \"[0.00116, 0.00117]\"\n  theory_bound_name: \"SM QED scale\"\n  pass: true\n  reference: \"Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023)\"\n  doi: \"10.1103/PhysRevLett.131.161802\"\n  year: 2023\n  lab: \"Fermilab\"\n- name: muon_amu_sm\n  display_name: \"Muon a_mu SM prediction (Aoyama et al. 2020)\"\n  lean_def: muon_amu_sm\n  value: 0.00116591810\n  uncertainty: 0.00000000043\n  unit: \"dimensionless\"\n  theory_bound: \"[0.00116, 0.00117]\"\n  theory_bound_name: \"SM QED scale\"\n  pass: true\n  reference: \"Aoyama et al., Phys. Rep. 887, 1 (2020)\"\n  doi: \"10.1016/j.physrep.2020.07.006\"\n  year: 2020\n  lab: \"Theory (White Paper)\"",
       "id": "muon_gminus2_test",
       "label": "Muon g-2 Anomaly",
+      "domain": "particle_physics",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [
@@ -39719,6 +39757,7 @@
       "body": "/- @experiment\n- name: z_mass_mutant_rejected\n  display_name: \"Z mass mutant (wrong value) correctly rejected\"\n  lean_def: z_mass_mutant\n  value: 100.0\n  uncertainty: 0.0020\n  unit: \"GeV\"\n  theory_bound: \"[88, 95]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: false\n  reference: \"Mutation test (wrong Z mass)\"\n  doi: \"N/A\"\n  year: 2026\n  lab: \"PhysProof mutation test\"\n- name: alpha_inverse_mutant_rejected\n  display_name: \"alpha^-1 mutant (transposed digits) correctly rejected\"\n  lean_def: alpha_inverse_mutant\n  value: 137.035999717\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.035999156, 137.035999198]\"\n  theory_bound_name: \"CODATA 2022 1-sigma\"\n  pass: false\n  reference: \"Mutation test (transposed digits)\"\n  doi: \"N/A\"\n  year: 2026\n  lab: \"PhysProof mutation test\"",
       "id": "mutation_test",
       "label": "Mutation Testing",
+      "domain": "other",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [],
@@ -39741,6 +39780,7 @@
       "body": "/- @experiment\n- name: neutrino_mass_katrin\n  display_name: \"Neutrino mass upper bound (KATRIN 2024)\"\n  lean_def: neutrino_mass_katrin\n  value: 0.45\n  uncertainty: 0\n  unit: \"eV\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Seesaw mechanism prediction\"\n  pass: true\n  reference: \"KATRIN Collaboration, Nature Physics (2024)\"\n  doi: \"10.1038/s41567-024-02436-w\"\n  year: 2024\n  lab: \"KATRIN\"\n- name: delta_m21_squared\n  display_name: \"Neutrino mass-squared difference (solar)\"\n  lean_def: delta_m21_squared\n  value: 7.53\n  uncertainty: 0.18\n  unit: \"1e-5 eV^2\"\n  theory_bound: \"[6, 9]\"\n  theory_bound_name: \"Solar neutrino oscillation\"\n  pass: true\n  reference: \"Super-Kamiokande + SNO, PDG 2024\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"Super-Kamiokande\"\n- name: neutrino_generations_lep\n  display_name: \"Number of neutrino generations N_nu (LEP)\"\n  lean_def: neutrino_generations_lep\n  value: 2.9840\n  uncertainty: 0.0082\n  unit: \"dimensionless\"\n  theory_bound: \"[2.9, 3.1]\"\n  theory_bound_name: \"SM 3-generation prediction\"\n  pass: true\n  reference: \"LEP EWWG, Phys. Rept. 427, 257 (2006)\"\n  doi: \"10.1016/j.physrep.2005.12.006\"\n  year: 2006\n  lab: \"LEP\"",
       "id": "neutrino_test",
       "label": "Neutrino Mass & LEP Validation",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
@@ -39768,6 +39808,7 @@
       "body": "/- @experiment\n- name: z_boson_mass\n  display_name: \"Z boson mass (PDG 2024)\"\n  lean_def: z_boson_mass\n  value: 91.1880\n  uncertainty: 0.0020\n  unit: \"GeV\"\n  theory_bound: \"[88, 95]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CERN LEP/LHC\"\n- name: z_boson_width\n  display_name: \"Z boson total width (PDG 2024)\"\n  lean_def: z_boson_width\n  value: 2.4955\n  uncertainty: 0.0023\n  unit: \"GeV\"\n  theory_bound: \"[2.0, 3.0]\"\n  theory_bound_name: \"SM 3-generation prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CERN LEP\"\n- name: tau_lepton_mass\n  display_name: \"Tau lepton mass (PDG 2024)\"\n  lean_def: tau_lepton_mass\n  value: 1776.93\n  uncertainty: 0.09\n  unit: \"MeV\"\n  theory_bound: \"[1700, 1900]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: electron_mass\n  display_name: \"Electron mass (CODATA 2018 via PDG)\"\n  lean_def: electron_mass_mev\n  value: 0.51099895\n  uncertainty: 0.00000001\n  unit: \"MeV\"\n  theory_bound: \"[0.1, 1.0]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CODATA\"\n- name: muon_mass\n  display_name: \"Muon mass (PDG 2024)\"\n  lean_def: muon_mass_mev\n  value: 105.6583755\n  uncertainty: 0.0000023\n  unit: \"MeV\"\n  theory_bound: \"[100, 120]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_mass\n  display_name: \"Proton mass (CODATA 2018 via PDG)\"\n  lean_def: proton_mass_mev\n  value: 938.27208816\n  uncertainty: 0.00000029\n  unit: \"MeV\"\n  theory_bound: \"[900, 980]\"\n  theory_bound_name: \"QCD bound state range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CODATA\"\n- name: neutron_mass\n  display_name: \"Neutron mass (CODATA 2018 via PDG)\"\n  lean_def: neutron_mass_mev\n  value: 939.56542052\n  uncertainty: 0.00000054\n  unit: \"MeV\"\n  theory_bound: \"[900, 980]\"\n  theory_bound_name: \"QCD bound state range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CODATA\"\n- name: pion_charged_mass\n  display_name: \"Charged pion mass (PDG 2024)\"\n  lean_def: pion_charged_mass\n  value: 139.57039\n  uncertainty: 0.00018\n  unit: \"MeV\"\n  theory_bound: \"[130, 150]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: pion_neutral_mass\n  display_name: \"Neutral pion mass (PDG 2024)\"\n  lean_def: pion_neutral_mass\n  value: 134.9768\n  uncertainty: 0.0005\n  unit: \"MeV\"\n  theory_bound: \"[130, 145]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: kaon_charged_mass\n  display_name: \"Charged kaon mass (PDG 2024)\"\n  lean_def: kaon_charged_mass\n  value: 493.677\n  uncertainty: 0.013\n  unit: \"MeV\"\n  theory_bound: \"[480, 510]\"\n  theory_bound_name: \"SU(3) flavor range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: jpsi_mass\n  display_name: \"J/psi(1S) mass (PDG 2024)\"\n  lean_def: jpsi_mass\n  value: 3096.900\n  uncertainty: 0.006\n  unit: \"MeV\"\n  theory_bound: \"[3000, 3200]\"\n  theory_bound_name: \"Charmonium spectroscopy\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: upsilon_mass\n  display_name: \"Upsilon(1S) mass (PDG 2024)\"\n  lean_def: upsilon_mass\n  value: 9460.40\n  uncertainty: 0.10\n  unit: \"MeV\"\n  theory_bound: \"[9300, 9600]\"\n  theory_bound_name: \"Bottomonium spectroscopy\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: neutron_lifetime\n  display_name: \"Neutron mean lifetime (PDG 2024)\"\n  lean_def: neutron_lifetime\n  value: 878.4\n  uncertainty: 0.5\n  unit: \"seconds\"\n  theory_bound: \"[870, 890]\"\n  theory_bound_name: \"SM weak decay prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG (UCN average)\"\n- name: muon_lifetime\n  display_name: \"Muon mean lifetime (PDG 2024)\"\n  lean_def: muon_lifetime_us\n  value: 2.1969811\n  uncertainty: 0.0000022\n  unit: \"microseconds\"\n  theory_bound: \"[2.0, 2.5]\"\n  theory_bound_name: \"SM weak decay prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "particle_zoo_test",
       "label": "Particle Zoo (PDG 2024)",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
@@ -39795,6 +39836,7 @@
       "body": "/- @experiment\n- name: ppn_gamma\n  display_name: \"PPN parameter \u03b3 (Cassini Shapiro delay)\"\n  lean_def: ppn_gamma\n  value: 1.000021\n  uncertainty: 0.000023\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: \u03b3 = 1\"\n  pass: true\n  reference: \"Bertotti, Iess, Tortora, Nature 425, 374 (2003)\"\n  doi: \"10.1038/nature01997\"\n  year: 2003\n  lab: \"Cassini / ESA-NASA\"\n- name: ppn_beta\n  display_name: \"PPN parameter \u03b2 (Lunar Laser Ranging)\"\n  lean_def: ppn_beta\n  value: 1.000041\n  uncertainty: 0.000078\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: \u03b2 = 1\"\n  pass: true\n  reference: \"Williams, Turyshev, Boggs, Class. Quantum Grav. 29, 184004 (2012); Hofmann et al. (2010)\"\n  doi: \"10.1088/0264-9381/29/18/184004\"\n  year: 2012\n  lab: \"APOLLO / Lunar Laser Ranging\"\n- name: hulse_taylor_ratio\n  display_name: \"Hulse-Taylor orbital decay P_dot ratio\"\n  lean_def: hulse_taylor_ratio\n  value: 0.9983\n  uncertainty: 0.0016\n  unit: \"dimensionless\"\n  theory_bound: \"[0.99, 1.01]\"\n  theory_bound_name: \"GR-predicted P_b_dot\"\n  pass: true\n  reference: \"Weisberg & Huang, ApJ 829, 55 (2016)\"\n  doi: \"10.3847/0004-637X/829/1/55\"\n  year: 2016\n  lab: \"Arecibo / PSR B1913+16\"\n- name: gw_speed_ratio\n  display_name: \"Gravitational wave speed / c (GW170817)\"\n  lean_def: gw_speed_ratio\n  value: 1\n  uncertainty: 0.000000000000003\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: v_GW = c\"\n  pass: true\n  reference: \"Abbott et al., ApJ Lett. 848, L13 (2017)\"\n  doi: \"10.3847/2041-8213/aa920c\"\n  year: 2017\n  lab: \"LIGO-Virgo / Fermi / INTEGRAL\"",
       "id": "precision_gr_test",
       "label": "Precision Tests of General Relativity",
+      "domain": "cosmology_gravity",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [],
@@ -39820,6 +39862,7 @@
       "body": "/- @experiment\n- name: strong_coupling_mz\n  display_name: \"Strong coupling alpha_s(M_Z) (PDG 2024)\"\n  lean_def: strong_coupling_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 0.5)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_mass_pdg\n  display_name: \"Proton mass m_p (PDG 2024)\"\n  lean_def: proton_mass_pdg\n  value: 938.272088\n  uncertainty: 0.000006\n  unit: \"MeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass gap\"\n  pass: true\n  reference: \"PDG 2024 world average\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "qcd_test",
       "label": "QCD & Mass Gap Validation",
+      "domain": "particle_physics",
       "phase": 10,
       "difficulty": "medium",
       "blocks": [
@@ -39841,6 +39884,7 @@
       "body": "/- @experiment\n- name: up_quark_mass\n  display_name: \"Up quark mass m_u (PDG 2024)\"\n  lean_def: up_quark_mass\n  value: 2.16\n  uncertainty: 0.07\n  unit: \"MeV\"\n  theory_bound: \"[1, 5]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: down_quark_mass\n  display_name: \"Down quark mass m_d (PDG 2024)\"\n  lean_def: down_quark_mass\n  value: 4.70\n  uncertainty: 0.07\n  unit: \"MeV\"\n  theory_bound: \"[3, 7]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: strange_quark_mass\n  display_name: \"Strange quark mass m_s (PDG 2024)\"\n  lean_def: strange_quark_mass\n  value: 93.5\n  uncertainty: 0.8\n  unit: \"MeV\"\n  theory_bound: \"[80, 120]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: charm_quark_mass\n  display_name: \"Charm quark mass m_c (PDG 2024)\"\n  lean_def: charm_quark_mass\n  value: 1.273\n  uncertainty: 0.004\n  unit: \"GeV\"\n  theory_bound: \"[1, 2]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: bottom_quark_mass\n  display_name: \"Bottom quark mass m_b (PDG 2024)\"\n  lean_def: bottom_quark_mass\n  value: 4.183\n  uncertainty: 0.007\n  unit: \"GeV\"\n  theory_bound: \"[4, 5]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "quark_mass_test",
       "label": "Quark Mass Spectrum",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
@@ -39867,6 +39911,7 @@
       "body": "/- @experiment\n- name: rydbergFrequency\n  display_name: \"Rydberg frequency R_inf * c (CODATA 2018)\"\n  lean_def: rydbergFrequency\n  value: 3289841960250800\n  uncertainty: 2400\n  unit: \"Hz\"\n  theory_bound: \"[3289841957000000, 3289841963000000]\"\n  theory_bound_name: \"CODATA Rydberg constant\"\n  pass: true\n  reference: \"CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2018\n  lab: \"CODATA\"\n- name: hydrogen_1s_2s\n  display_name: \"Hydrogen 1S-2S transition (Parthey 2011)\"\n  lean_def: hydrogen_1s_2s\n  value: 2466061413187018\n  uncertainty: 11\n  unit: \"Hz\"\n  theory_bound: \"[2465000000000000, 2468000000000000]\"\n  theory_bound_name: \"Rydberg prediction interval\"\n  pass: true\n  reference: \"Parthey et al., Phys. Rev. Lett. 107, 203001 (2011)\"\n  doi: \"10.1103/PhysRevLett.107.203001\"\n  year: 2011\n  lab: \"MPQ Garching\"",
       "id": "spectral_test",
       "label": "Spectral Test",
+      "domain": "particle_physics",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [
@@ -39894,6 +39939,7 @@
       "body": "/- @experiment\n- name: lqg_min_nonzero_spin_label\n  display_name: \"LQG minimum nonzero SpinLabel j (twice-spin encoding)\"\n  lean_def: lqg_min_nonzero_spin_label\n  value: 1\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[1, 1]\"\n  theory_bound_name: \"Minimum nonzero spin is spin-1/2 (j=1 in twice-spin)\"\n  pass: true\n  reference: \"Rovelli & Smolin, Phys. Rev. D 52, 5743 (1995); Ashtekar-Lewandowski (1997)\"\n  doi: \"10.1103/PhysRevD.52.5743\"\n  year: 1995\n  lab: \"PhysProof (LQG self-measurement)\"\n- name: lqg_spin_half_casimir\n  display_name: \"LQG spin-1/2 Casimir eigenvalue under square root (area quantum)\"\n  lean_def: lqg_spin_half_casimir\n  value: 0.75\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.5, 1.0]\"\n  theory_bound_name: \"Spin-1/2 Casimir = j(j+2)/4 = 3/4 (exact rational)\"\n  pass: true\n  reference: \"Ashtekar & Lewandowski, Quantum theory of geometry II, arXiv:gr-qc/9711031 (1997)\"\n  doi: \"10.4310/ATMP.1997.v1.n2.a8\"\n  year: 1997\n  lab: \"PhysProof (LQG self-measurement)\"\n- name: lqg_barbero_immirzi_parameter\n  display_name: \"Barbero-Immirzi parameter \u03b3 (Meissner black-hole entropy)\"\n  lean_def: lqg_barbero_immirzi_parameter\n  value: 0.2375\n  uncertainty: 0.001\n  unit: \"dimensionless\"\n  theory_bound: \"[0.2, 0.3]\"\n  theory_bound_name: \"\u03b3 = ln 2 / (\u03c0\u221a3) \u2248 0.2375 from BH entropy matching\"\n  pass: true\n  reference: \"Meissner, Class. Quantum Grav. 21, 5245 (2004); Domagala-Lewandowski (2004)\"\n  doi: \"10.1088/0264-9381/21/22/015\"\n  year: 2004\n  lab: \"PhysProof (LQG literature value)\"",
       "id": "spin_network_test",
       "label": "LQG Spin Network \u2014 Area Quantization Self-Measurement",
+      "domain": "quantum_gravity",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [],
@@ -39918,6 +39964,7 @@
       "body": "/- @experiment\n- name: bcs_gap_ratio\n  display_name: \"BCS gap ratio 2Delta/kT_c (conventional)\"\n  lean_def: bcs_gap_ratio\n  value: 3.53\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[3.50, 3.56]\"\n  theory_bound_name: \"BCS universal prediction 3.528\"\n  pass: true\n  reference: \"Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961)\"\n  doi: \"10.1098/rspa.1961.0189\"\n  year: 1961\n  lab: \"Various\"\n- name: london_penetration_al\n  display_name: \"London penetration depth (aluminum)\"\n  lean_def: london_penetration_al\n  value: 50\n  uncertainty: 5\n  unit: \"nm\"\n  theory_bound: \"[30, 70]\"\n  theory_bound_name: \"BCS/London theory\"\n  pass: true\n  reference: \"Tinkham, Introduction to Superconductivity (2004)\"\n  doi: \"10.1007/b97452\"\n  year: 2004\n  lab: \"Various\"\n- name: nb_critical_temp\n  display_name: \"Niobium critical temperature T_c\"\n  lean_def: nb_critical_temp\n  value: 9.25\n  uncertainty: 0.02\n  unit: \"K\"\n  theory_bound: \"[9, 10]\"\n  theory_bound_name: \"BCS conventional range\"\n  pass: true\n  reference: \"PDG/CRC Handbook\"\n  doi: \"\"\n  year: 2024\n  lab: \"Various\"\n- name: ybco_critical_temp\n  display_name: \"YBCO critical temperature T_c\"\n  lean_def: ybco_critical_temp\n  value: 92\n  uncertainty: 1\n  unit: \"K\"\n  theory_bound: \"[85, 100]\"\n  theory_bound_name: \"High-Tc cuprate range\"\n  pass: true\n  reference: \"Wu et al., PRL 58, 908 (1987)\"\n  doi: \"10.1103/PhysRevLett.58.908\"\n  year: 1987\n  lab: \"University of Houston\"",
       "id": "superconductor_test",
       "label": "Superconductor BCS Validation",
+      "domain": "condensed_matter",
       "phase": 10,
       "difficulty": "easy",
       "blocks": [
@@ -39945,6 +39992,7 @@
       "body": "/- @experiment\n- name: teleportation_fidelity\n  display_name: \"Quantum teleportation fidelity (Micius 2017)\"\n  lean_def: teleportation_fidelity\n  value: 0.80\n  uncertainty: 0.01\n  unit: \"dimensionless\"\n  theory_bound: \"[2/3, 1]\"\n  theory_bound_name: \"QM fidelity > classical limit\"\n  pass: true\n  reference: \"Ren et al., Nature 549, 70-73 (2017)\"\n  doi: \"10.1038/nature23675\"\n  year: 2017\n  lab: \"USTC/Micius\"\n- name: entanglement_distance\n  display_name: \"Entanglement distribution distance (Micius 2017)\"\n  lean_def: entanglement_distance\n  value: 1400\n  uncertainty: 0\n  unit: \"km\"\n  theory_bound: \"[0, inf)\"\n  theory_bound_name: \"No distance limit in QM\"\n  pass: true\n  reference: \"Yin et al., Science 356, 1140-1144 (2017)\"\n  doi: \"10.1126/science.aan3211\"\n  year: 2017\n  lab: \"USTC/Micius\"\n- name: sycamore_xeb\n  display_name: \"Sycamore random circuit XEB fidelity (2019)\"\n  lean_def: sycamore_xeb\n  value: 0.002\n  uncertainty: 0.0001\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"XEB fidelity bound\"\n  pass: true\n  reference: \"Arute et al., Nature 574, 505-510 (2019)\"\n  doi: \"10.1038/s41586-019-1666-5\"\n  year: 2019\n  lab: \"Google\"",
       "id": "teleportation_test",
       "label": "Quantum Teleportation Validation",
+      "domain": "quantum_info",
       "phase": 3,
       "difficulty": "easy",
       "blocks": [
@@ -40017,6 +40065,7 @@
       "body": "/- @experiment\n- name: top_mass_cms\n  display_name: \"Top quark mass (CMS 2024)\"\n  lean_def: top_mass_cms\n  value: 172.52\n  uncertainty: 0.33\n  unit: \"GeV\"\n  theory_bound: \"[150, 200]\"\n  theory_bound_name: \"SM naturalness window\"\n  pass: true\n  reference: \"CMS Collaboration, Phys. Rev. Lett. 132, 252001 (2024)\"\n  doi: \"10.1103/PhysRevLett.132.252001\"\n  year: 2024\n  lab: \"CERN CMS\"\n- name: top_mass_atlas\n  display_name: \"Top quark mass (ATLAS 2024)\"\n  lean_def: top_mass_atlas\n  value: 172.52\n  uncertainty: 0.42\n  unit: \"GeV\"\n  theory_bound: \"[150, 200]\"\n  theory_bound_name: \"SM naturalness window\"\n  pass: true\n  reference: \"ATLAS Collaboration, arXiv:2404.06586 (2024)\"\n  doi: \"10.48550/arXiv.2404.06586\"\n  year: 2024\n  lab: \"CERN ATLAS\"\n- name: top_mass_world\n  display_name: \"Top quark mass (PDG 2024 world average)\"\n  lean_def: top_mass_world\n  value: 172.57\n  uncertainty: 0.29\n  unit: \"GeV\"\n  theory_bound: \"[150, 200]\"\n  theory_bound_name: \"SM naturalness window\"\n  pass: true\n  reference: \"PDG 2024 world average\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "top_quark_test",
       "label": "Top Quark Mass Validation",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
@@ -40043,6 +40092,7 @@
       "body": "/- @experiment\n- name: w_boson_mass_cms\n  display_name: \"W boson mass (CMS 2024)\"\n  lean_def: w_boson_mass_cms\n  value: 80.3602\n  uncertainty: 0.0099\n  unit: \"GeV\"\n  theory_bound: \"[80.2, 80.5]\"\n  theory_bound_name: \"SM prediction\"\n  pass: true\n  reference: \"CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature\"\n  doi: \"10.48550/arXiv.2412.13872\"\n  year: 2024\n  lab: \"CERN CMS\"\n- name: z_boson_mass_pdg\n  display_name: \"Z boson mass (PDG 2024)\"\n  lean_def: z_boson_mass_pdg\n  value: 91.1876\n  uncertainty: 0.0021\n  unit: \"GeV\"\n  theory_bound: \"[91.0, 91.3]\"\n  theory_bound_name: \"LEP precision\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"",
       "id": "wboson_test",
       "label": "W Boson Mass Validation",
+      "domain": "particle_physics",
       "phase": 4,
       "difficulty": "easy",
       "blocks": [
