@@ -251,15 +251,16 @@ if os.path.isfile('CLAUDE.md'):
         claude_md = f.read()[:130000]
 
 # Claude.Nature.md — Claude's self-authored nature doc with hourly heartbeats.
-# The dashboard shows "last update" + what was added / removed / changed.
-# We compare the CURRENT file against the version that existed BEFORE the most
-# recent commit that touched it. This way:
-#   * If the working tree has uncommitted edits on top of HEAD, we compare
-#     working-tree vs HEAD (visible edits are "new").
-#   * If the working tree matches HEAD (common — file just committed),
-#     we compare HEAD vs HEAD~1-for-that-file (show the delta of the last
-#     commit that touched the file). Without this, a just-committed file
-#     shows an empty diff and the badge never appears.
+# Shared metadata computation in scripts/_nature_meta.py — both this script
+# and scripts/sync-nature.sh consume it.  (The two scripts carried copies of
+# the ~100-line logic and drifted; the shared module is the fix.)
+sys.path.insert(0, 'scripts')
+try:
+    from _nature_meta import compute_meta as _compute_nature_meta
+except Exception as _e:
+    _compute_nature_meta = None
+    print(f"[warn] _nature_meta not importable: {_e}", file=sys.stderr)
+
 claude_nature = ''
 claude_nature_meta = {
     'updated_at': '',
@@ -271,102 +272,10 @@ claude_nature_meta = {
     'is_new': False,
     'mtime_iso': '',
 }
-if os.path.isfile('Claude.Nature.md'):
-    with open('Claude.Nature.md') as f:
-        claude_nature = f.read()[:260000]
-    claude_nature_meta['updated_at'] = datetime.now().isoformat()
-    try:
-        claude_nature_meta['mtime_iso'] = datetime.fromtimestamp(
-            os.path.getmtime('Claude.Nature.md')).isoformat()
-    except Exception:
-        pass
-    # Parse current heading list (## and ###)
-    def _headings(text):
-        hs = []
-        for line in text.splitlines():
-            s = line.rstrip()
-            if s.startswith('### '):
-                hs.append(('h3', s[4:].strip()))
-            elif s.startswith('## '):
-                hs.append(('h2', s[3:].strip()))
-        return hs
-    cur_headings = _headings(claude_nature)
-
-    # Obtain previous version to diff against.
-    # Step 1: get HEAD version.
-    head_text = ''
-    try:
-        head_text = subprocess.check_output(
-            ['git', 'show', 'HEAD:Claude.Nature.md'],
-            stderr=subprocess.DEVNULL, timeout=5).decode('utf-8', 'replace')
-    except Exception:
-        head_text = ''
-
-    # Step 2: if working tree differs from HEAD, the working edits ARE the delta.
-    #         Otherwise, walk back through git log to find the prior version of
-    #         the file (skip the most recent commit that touched it, since that
-    #         IS our current HEAD).
-    prev_text = ''
-    if head_text and claude_nature.strip() != head_text.strip():
-        prev_text = head_text
-    else:
-        # Find last 2 commits that touched the file; diff against the 2nd.
-        try:
-            log_out = subprocess.check_output(
-                ['git', 'log', '-n', '2', '--pretty=format:%H', '--', 'Claude.Nature.md'],
-                stderr=subprocess.DEVNULL, timeout=5).decode('utf-8', 'replace')
-            commits = [c for c in log_out.strip().split('\n') if c]
-            if len(commits) >= 2:
-                prev_text = subprocess.check_output(
-                    ['git', 'show', f'{commits[1]}:Claude.Nature.md'],
-                    stderr=subprocess.DEVNULL, timeout=5).decode('utf-8', 'replace')
-            # len(commits) == 1 means the file was just introduced — treat as new.
-        except Exception:
-            pass
-
-    if not prev_text:
-        claude_nature_meta['is_new'] = True
-        claude_nature_meta['added_lines'] = len(claude_nature.splitlines())
-        claude_nature_meta['added_sections'] = [h[1] for h in cur_headings]
-    else:
-        prev_headings = _headings(prev_text)
-        cur_set = {h[1]: h[0] for h in cur_headings}
-        prev_set = {h[1]: h[0] for h in prev_headings}
-        claude_nature_meta['added_sections'] = [h for h in cur_set if h not in prev_set]
-        claude_nature_meta['removed_sections'] = [h for h in prev_set if h not in cur_set]
-        # Count plain added/removed lines via unified diff
-        import difflib as _dl
-        diff = list(_dl.unified_diff(
-            prev_text.splitlines(), claude_nature.splitlines(),
-            lineterm='', n=0))
-        added = sum(1 for l in diff if l.startswith('+') and not l.startswith('+++'))
-        removed = sum(1 for l in diff if l.startswith('-') and not l.startswith('---'))
-        claude_nature_meta['added_lines'] = added
-        claude_nature_meta['removed_lines'] = removed
-        # "Changed sections" = sections in both but with different body content
-        # Cheap heuristic: split by h3 headings, compare slices by name.
-        def _slice_by_h3(text):
-            out = {}
-            cur_name, cur_buf = None, []
-            for line in text.splitlines():
-                if line.startswith('### '):
-                    if cur_name is not None:
-                        out[cur_name] = '\n'.join(cur_buf)
-                    cur_name = line[4:].strip()
-                    cur_buf = []
-                elif cur_name is not None:
-                    cur_buf.append(line)
-            if cur_name is not None:
-                out[cur_name] = '\n'.join(cur_buf)
-            return out
-        prev_slices = _slice_by_h3(prev_text)
-        cur_slices = _slice_by_h3(claude_nature)
-        changed = []
-        for name, body in cur_slices.items():
-            if name in prev_slices and prev_slices[name] != body \
-               and name not in claude_nature_meta['added_sections']:
-                changed.append(name)
-        claude_nature_meta['changed_sections'] = changed
+if _compute_nature_meta is not None and os.path.isfile('Claude.Nature.md'):
+    _nm = _compute_nature_meta('Claude.Nature.md')
+    claude_nature = _nm['content']
+    claude_nature_meta = _nm['meta']
 
 readme = ''
 if os.path.isfile('README.md'):
