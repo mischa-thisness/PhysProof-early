@@ -1,6 +1,7 @@
 /- @dashboard
 id: lamb_shift_test
 label: Hydrogen Lamb Shift Validation
+domain: particle_physics
 phase: 10
 difficulty: easy
 blocks: spectral_hierarchy

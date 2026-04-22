@@ -1,6 +1,7 @@
 /- @dashboard
 id: casimir_qhe_test
 label: Casimir Effect & Quantum Hall Validation
+domain: condensed_matter
 phase: 3
 difficulty: easy
 blocks: ym_mass_gap

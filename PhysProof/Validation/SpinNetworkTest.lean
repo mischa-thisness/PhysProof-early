@@ -1,6 +1,7 @@
 /- @dashboard
 id: spin_network_test
 label: LQG Spin Network — Area Quantization Self-Measurement
+domain: quantum_gravity
 phase: 10
 difficulty: easy
 blocks:

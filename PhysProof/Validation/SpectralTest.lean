@@ -1,6 +1,7 @@
 /- @dashboard
 id: spectral_test
 label: Spectral Test
+domain: particle_physics
 phase: 10
 difficulty: easy
 blocks: ym_mass_gap

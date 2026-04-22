@@ -1,6 +1,7 @@
 /- @dashboard
 id: gravitational_wave_test
 label: Gravitational Wave Validation
+domain: cosmology_gravity
 phase: 3
 difficulty: easy
 blocks: ym_mass_gap, pregeometry_target

@@ -1,6 +1,7 @@
 /- @dashboard
 id: neutrino_test
 label: Neutrino Mass & LEP Validation
+domain: particle_physics
 phase: 4
 difficulty: easy
 blocks: grand_unification

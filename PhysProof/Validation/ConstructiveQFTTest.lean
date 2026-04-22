@@ -1,6 +1,7 @@
 /- @dashboard
 id: constructive_qft_test
 label: Constructive QFT Validation
+domain: particle_physics
 phase: 4
 difficulty: easy
 blocks: ym_mass_gap

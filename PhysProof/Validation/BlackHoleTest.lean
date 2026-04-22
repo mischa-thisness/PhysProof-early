@@ -1,6 +1,7 @@
 /- @dashboard
 id: black_hole_test
 label: Black Hole Shadow Validation
+domain: cosmology_gravity
 phase: 3
 difficulty: easy
 blocks: pregeometry_target

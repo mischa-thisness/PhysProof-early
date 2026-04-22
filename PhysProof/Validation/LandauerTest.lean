@@ -1,6 +1,7 @@
 /- @dashboard
 id: landauer_test
 label: Landauer Erasure Validation
+domain: information_theory
 phase: 3
 difficulty: easy
 blocks: digital_physics

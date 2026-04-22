@@ -1,6 +1,7 @@
 /- @dashboard
 id: particle_zoo_test
 label: Particle Zoo (PDG 2024)
+domain: particle_physics
 phase: 4
 difficulty: easy
 blocks: ym_mass_gap, grand_unification

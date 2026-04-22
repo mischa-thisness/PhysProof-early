@@ -1,6 +1,7 @@
 /- @dashboard
 id: quark_mass_test
 label: Quark Mass Spectrum
+domain: particle_physics
 phase: 4
 difficulty: easy
 blocks: ym_mass_gap

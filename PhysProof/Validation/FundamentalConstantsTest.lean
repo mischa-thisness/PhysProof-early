@@ -1,6 +1,7 @@
 /- @dashboard
 id: fundamental_constants_test
 label: CODATA 2022 Constants
+domain: particle_physics
 phase: 1
 difficulty: easy
 blocks: phys_constants

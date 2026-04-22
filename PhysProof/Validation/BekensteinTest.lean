@@ -1,6 +1,7 @@
 /- @dashboard
 id: bekenstein_test
 label: Bekenstein Test
+domain: quantum_gravity
 phase: 10
 difficulty: easy
 blocks: pregeometry_target, digital_physics

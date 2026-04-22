@@ -1,6 +1,7 @@
 /- @dashboard
 id: qcd_test
 label: QCD & Mass Gap Validation
+domain: particle_physics
 phase: 10
 difficulty: medium
 blocks: ym_mass_gap

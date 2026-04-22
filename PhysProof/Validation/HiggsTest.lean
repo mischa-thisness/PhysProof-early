@@ -1,6 +1,7 @@
 /- @dashboard
 id: higgs_test
 label: Higgs Boson Mass Validation
+domain: particle_physics
 phase: 4
 difficulty: easy
 blocks: grand_unification

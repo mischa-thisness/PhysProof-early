@@ -1,6 +1,7 @@
 /- @dashboard
 id: bell_test
 label: Bell Test Showcase
+domain: quantum_info
 phase: 10
 difficulty: easy
 blocks: digital_physics

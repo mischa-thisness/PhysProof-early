@@ -1,6 +1,7 @@
 /- @dashboard
 id: cmb_test
 label: CMB & Cosmological Validation
+domain: cosmology_gravity
 phase: 3
 difficulty: easy
 blocks: pregeometry_target

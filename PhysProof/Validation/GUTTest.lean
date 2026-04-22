@@ -1,6 +1,7 @@
 /- @dashboard
 id: gut_test
 label: GUT & Symmetry Breaking Validation
+domain: particle_physics
 phase: 10
 difficulty: medium
 blocks: grand_unification

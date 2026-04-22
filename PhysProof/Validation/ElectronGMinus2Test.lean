@@ -1,6 +1,7 @@
 /- @dashboard
 id: electron_gminus2_test
 label: Electron g-2 Precision Test
+domain: particle_physics
 phase: 10
 difficulty: easy
 blocks: spectral_hierarchy

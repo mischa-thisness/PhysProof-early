@@ -1,6 +1,7 @@
 /- @dashboard
 id: cp_violation_test
 label: CP Violation & CKM Matrix
+domain: particle_physics
 phase: 4
 difficulty: easy
 blocks: grand_unification

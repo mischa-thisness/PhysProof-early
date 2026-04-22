@@ -1,6 +1,7 @@
 /- @dashboard
 id: asymptotic_freedom_test
 label: Asymptotic Freedom Validation
+domain: particle_physics
 phase: 4
 difficulty: easy
 blocks: ym_mass_gap

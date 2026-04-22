@@ -1,6 +1,7 @@
 /- @dashboard
 id: benincasa_dowker_test
 label: Benincasa-Dowker Action — 2-Chain Self-Measurement
+domain: quantum_gravity
 phase: 10
 difficulty: easy
 blocks:

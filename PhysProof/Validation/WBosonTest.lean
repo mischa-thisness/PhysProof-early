@@ -1,6 +1,7 @@
 /- @dashboard
 id: wboson_test
 label: W Boson Mass Validation
+domain: particle_physics
 phase: 4
 difficulty: easy
 blocks: grand_unification

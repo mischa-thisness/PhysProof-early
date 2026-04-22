@@ -1,6 +1,7 @@
 /- @dashboard
 id: digital_test
 label: Digital Physics & Spacetime Noise
+domain: information_theory
 phase: 10
 difficulty: medium
 blocks: pregeometry_target

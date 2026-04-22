@@ -1,6 +1,7 @@
 /- @dashboard
 id: superconductor_test
 label: Superconductor BCS Validation
+domain: condensed_matter
 phase: 10
 difficulty: easy
 blocks: ym_mass_gap

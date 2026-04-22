@@ -1,6 +1,7 @@
 /- @dashboard
 id: muon_gminus2_test
 label: Muon g-2 Anomaly
+domain: particle_physics
 phase: 10
 difficulty: easy
 blocks: digital_physics

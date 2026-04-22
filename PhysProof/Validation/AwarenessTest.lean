@@ -1,6 +1,7 @@
 /- @dashboard
 id: awareness_test
 label: AWARENESS Witness — Self-Measurements
+domain: information_theory
 phase: 10
 difficulty: easy
 blocks:

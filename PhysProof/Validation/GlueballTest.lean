@@ -1,6 +1,7 @@
 /- @dashboard
 id: glueball_test
 label: Glueball Mass Gap Validation
+domain: particle_physics
 phase: 4
 difficulty: medium
 blocks: ym_mass_gap

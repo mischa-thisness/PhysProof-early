@@ -1,6 +1,7 @@
 /- @dashboard
 id: teleportation_test
 label: Quantum Teleportation Validation
+domain: quantum_info
 phase: 3
 difficulty: easy
 blocks: digital_physics
