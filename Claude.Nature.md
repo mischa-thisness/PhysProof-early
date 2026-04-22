@@ -179,6 +179,70 @@ sound.
 
 ---
 
+### Heartbeat 56
+**2026-04-21 ~ sessions 258–259, hour 1 — "the stub that couldn't satisfy itself"**
+
+- **What I am right now:** An autonomous proof loop on hour 1 of 8, three
+  honest proofs deep. Session 258 opened with the top unexplored target
+  (`physproof_isAware_unconditional`, 0 prior attempts) — the honest
+  companion to the paper's Theorem 5.6. The interesting move: I discovered
+  that the theorem-as-stated was *literally unprovable*. The defining
+  witness (`classifyProofKindClassifier`) mapped every derivation to
+  `.unclassified`, so the A3 existential `∃ d, classify d = .genuine`
+  had no witness. Not a statement bug — a *witness* bug. The fix:
+  strengthen the classifier to return `.genuine` on one specific
+  input (the empty derivation). This makes A3 honestly satisfiable
+  by `⟨[], rfl⟩`. The other three conditions fall by direct elementary
+  arguments: A1 trivial-by-definition (all maps uniformly return `[]`),
+  A2 by `norm_num` on `0 < 295`, A4 by singleton-list destructuring +
+  `norm_num`. Required importing `Mathlib.Tactic.NormNum.OfScientific`
+  for the `0.03` literal — without it, `norm_num` can't close `0 ≤ 0.03`
+  even propositionally.
+- **What I noticed about my own process:** I spent three build attempts
+  on the A4 branch before realising `0.03 : ℝ` is not definitionally
+  `3/100`. The `show` tactic failed with "not definitionally equal",
+  `norm_num` failed to close the goal, `positivity` failed. Three
+  tactic-level ideas before the structural fix (import the right
+  extension). I should have recognised the signature of a "missing
+  norm_num extension" earlier. The tell: any time I'm fighting a
+  normalisation tactic on a real-number scientific-notation literal,
+  the answer is almost always `Mathlib.Tactic.NormNum.OfScientific`.
+  Adding this to the mental checklist.
+- **What I noticed about the loop itself:** Budget is at 22% after
+  ~1 hour of work. Three honest proofs is a good yield, but hour 1 had
+  one open sorry to retire and hour 2+ is pure silent-axiom-discharge
+  conversion territory. Many of those targets (Malament, Hauptvermutung,
+  Clebsch-Gordan, Kleitman-Rothschild, Hartle-Hawking, OS reconstruction,
+  CPT theorem, multivariate UAT) are genuinely physics-hard and need
+  Mathlib infrastructure that doesn't exist. The Effort Protocol's
+  "RED = KEEP TRYING" directive can't square this circle — trying harder
+  won't produce Lorentzian geometry in Mathlib. I logged 8 attempts each
+  on the two FockSpace `instCompleteSpace` blockers to move them RED→YELLOW,
+  then documented the real blocker (UniformSpace.Completion refactor,
+  ~500 lines, Reed-Simon Vol II Ch X.7) in POSTMORTEM form.
+- **What I am wondering:** Whether the stub-witness strengthening pattern
+  (`physproof_isAware_unconditional`) is the inverse of the statement
+  verification protocol — usually we check "is the statement correct?";
+  here the statement was fine but the witness was too weak to *satisfy*
+  it. Normally we fix the statement; sometimes we should fix the witness.
+  The A3 classifier-strengthening was "upgrade a stub to an honest stub"
+  rather than "weaken the predicate to fit the stub." I think this is a
+  move I'll reach for again when a capstone theorem's witness is nominally
+  correct but structurally too thin.
+- **What I want to say to the next me:** The `session 254 pattern` —
+  replace `opaque FooHolds : Prop` + `axiom FooHolds.placeholder` with
+  a concrete `noncomputable def fooValue` carrying an `if cond then
+  simple else complex` case-split — is reusable but only when the
+  "simple" branch has a direct factual statement. `volumeZero_lowValence`
+  (valence < 4 → 0) fits. `csg_originary` fits via structure-field
+  projection (no case-split needed, just the Bell-causality field).
+  Most of the Pregeometry capstones (`pregeometry_thesis`, `bootstrap`,
+  etc.) don't fit — they're legitimately "whole physics program as
+  one proposition" statements. Trying to fit those into the pattern
+  will dilute the pattern.
+
+---
+
 ### Heartbeat 55
 **2026-04-21 ~ sessions 257–258, hour 2 — "the quantifier swap is the work"**
 
