@@ -7671,12 +7671,20 @@ function renderLegend() {
 function renderGraphControls() {
   var el = document.getElementById('graph-controls');
   if (!el) return;
-  var groupStyle = 'display:flex;gap:3px;align-items:center;padding:4px 9px 4px 7px;border-radius:6px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
-  var labelStyle = 'font-size:9px;color:var(--text3);font-weight:700;letter-spacing:0.1em;margin-right:5px;text-transform:uppercase;';
-  var btnStyle = 'font-size:11px;padding:4px 9px;border-radius:4px;cursor:pointer;font-family:inherit;line-height:1.2;transition:background 120ms,border-color 120ms;';
-  // Two explicit rows: lens/color/filter on top (lens-height tight),
-  // overlay/story below.
-  var html = '<div class="graph-controls-row graph-controls-row-1">';
+  // Chips are now compact: each row needs to fit within ~22px to pack two
+  // rows + 4px gap into the 52px lens-height budget.
+  var groupStyle = 'display:flex;gap:3px;align-items:center;padding:2px 7px 2px 5px;border-radius:5px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
+  var labelStyle = 'font-size:9px;color:var(--text3);font-weight:700;letter-spacing:0.1em;margin-right:4px;text-transform:uppercase;';
+  var btnStyle = 'font-size:10px;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;line-height:1.3;transition:background 120ms,border-color 120ms;';
+  // Structure:
+  //   [lens-icon (standalone, spans both rows)]  [stack:
+  //                                                 [row 1: Lens chip | Color | Filter]
+  //                                                 [row 2: Overlay | Story]
+  //                                              ]
+  // Total height = lens height (52px). No dedicated icon slot inside the
+  // Lens chip — the button row carries the choices, the icon carries the
+  // visual identity + mouse tracking.
+  var html = '';
   // --- Lens selector (primary control - amber) ---
   var lensChoices = [
     {k:'phase', label:'Phase', title:'Stack by formalization phase (0-9 with sub-phases)'},
@@ -7783,7 +7791,11 @@ function renderGraphControls() {
     // Filter indicator dot stays at SVG root (not in body-shift) so it doesn't move.
     + '<circle class="lens-filter-dot" cx="25.0" cy="25.0" r="1.4"/>'
     + '</svg>';
-  html += '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped">' + lensIcon;
+  // Emit standalone lens icon first, then open the stack + row 1 + lens chip.
+  html += lensIcon
+       + '<div class="graph-controls-stack">'
+       + '<div class="graph-controls-row graph-controls-row-1">'
+       + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped">';
   lensChoices.forEach(function(c) {
     var act = GRAPH_LENS === c.k;
     html += '<button title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
@@ -7823,7 +7835,7 @@ function renderGraphControls() {
   html += '<button title="Show proof timeline panel" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
   html += '</div>';
   // --- Pathway dropdown ---
-  var selectStyle = 'font-size:11px;padding:5px 9px;border-radius:5px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--bg2);color:var(--text2);';
+  var selectStyle = 'font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--bg2);color:var(--text2);line-height:1.3;';
   var pwSelect = '<select onchange="setGraphPathway(this.value)" style="' + selectStyle + '">';
   pwSelect += '<option value="">Story: — none —</option>';
   NAMED_PATHWAYS.forEach(function(p) {
@@ -7833,6 +7845,7 @@ function renderGraphControls() {
   pwSelect += '</select>';
   html += pwSelect;
   html += '</div>'; // close row 2
+  html += '</div>'; // close stack
   el.innerHTML = html;
   setupLensMouseTracking();
 }
