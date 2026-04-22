@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T10:01:50.494507",
+  "generated": "2026-04-22T10:07:56.133004",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11519,6 +11519,60 @@
       "session": 263,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**`ext <;> simp [...]` is the right hammer for all six identities.**",
+      "session": 264,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ext <;> simp [...]"
+      ]
+    },
+    {
+      "description": "**Trailing-underscore convention scales beyond temperature_.**",
+      "session": 264,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Three-minute roundtrip per definition.** Each new `def` +",
+      "session": 264,
+      "heading": "What worked",
+      "sorry_refs": [
+        "def"
+      ]
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 264,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Physical identities are additive in Dimension, not multiplicative.**",
+      "session": 264,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Angular momentum is definitionally `action`, not an alias.**",
+      "session": 264,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "action"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising this session.**",
+      "session": 264,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Three of the six physical identities I picked are also",
+      "session": 264,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -13535,6 +13589,11 @@
       "type": "discovery",
       "context": "axiom-matrix",
       "description": "session 261 item 3 auto-resolved: the 4 AWARENESS axioms (A1 alphabetization, Landauer-Bekenstein, honest-count, PDG-CODATA) each now show 4 experiments (A1/A2/A3/A4 witness self-measurements). No matrix-generator extension needed \u2014 the sorry-db graph (awareness_test blockedBy awareness_capstone) wa"
+    },
+    {
+      "type": "strategy",
+      "context": "session_264",
+      "description": "session 263 done. Session 264 pivot: extend Units.lean with more common dimensions (power, pressure, current_, frequency identities). Broader utility than another benchmark file, builds on session 262's Dimension.temperature_+frequency addition."
     }
   ],
   "effectiveness": [
@@ -17288,10 +17347,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1586,
+    "journal_insights": 1594,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 3,
+    "activity_events": 4,
     "effectiveness_scored": 249
   },
   "by_module": {

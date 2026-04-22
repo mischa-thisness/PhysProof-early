@@ -482,7 +482,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T10:01:54-06:00 -->
+<!-- Last updated: 2026-04-22T10:07:59-06:00 -->
 
 ## Current Project State
 
@@ -512,15 +512,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       263 sessions
+       264 sessions
 
 ### Next Priority
-1. **All three of session 262's hour-2 recommendations are now
-   completed** (Dimension.temperature_ + frequency, BD 2-chain
-   benchmark, AWARENESS axiom matrix). Session 263's addition — the
-   LQG SpinNetwork benchmark — was the natural continuation. The
-   quantum-gravity domain is now at 9 experiments, above its
-   previous under-representation threshold.
-2. **The `quantum_info` domain is now the smallest at 7 experiments.**
-   Existing files there: BellTest (2), TeleportationTest (3),
-   
+1. **Type-level physical formulas are now expressible more naturally.**
+   A future `Physics/Mechanics/*.lean` file can declare `force :
+   Quantity force` and `velocity : Quantity velocity` and compute
+   `force.mul velocity : Quantity (force + velocity) = Quantity
+   power` by definitional equality plus `force_add_velocity`. The
+   bookkeeping that would otherwise require manual unfolding is now
+   automatic.
+2. **Still-missing dimensions.** Magnetic flux (Tesla · m² = kg / (A
+   s²)), electri

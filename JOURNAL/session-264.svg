@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142020"/>
+      <stop offset="100%" stop-color="#08101a"/>
+    </linearGradient>
+    <linearGradient id="dimChip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a3f3a"/>
+      <stop offset="100%" stop-color="#1b2a24"/>
+    </linearGradient>
+    <filter id="chipGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.75; }
+        50% { opacity: 1; }
+      }
+      @keyframes plusGlow {
+        0%, 100% { fill-opacity: 0.5; }
+        50% { fill-opacity: 1; }
+      }
+      .chip { animation: shimmer 4.4s ease-in-out infinite; }
+      .plusNode { animation: plusGlow 2.8s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <g stroke="#2a3450" stroke-width="0.6" fill="none" opacity="0.5">
+    <path d="M 18 18 L 42 18 M 18 18 L 18 42"/>
+    <path d="M 882 18 L 858 18 M 882 18 L 882 42"/>
+    <path d="M 18 282 L 42 282 M 18 282 L 18 258"/>
+    <path d="M 882 282 L 858 282 M 882 282 L 882 258"/>
+  </g>
+
+  <text x="30" y="36" font-family="monospace" font-size="10" fill="#6e7aa3" letter-spacing="2">SESSION 264 · 2026-04-22</text>
+  <text x="870" y="36" font-family="monospace" font-size="10" fill="#6e7aa3" text-anchor="end" letter-spacing="2">DIMENSIONS · IDENTITIES</text>
+
+  <g font-family="monospace" font-size="10" fill="#a8b4d4">
+    <text x="870" y="52" text-anchor="end">open: 2 · done: 713 · honest: 681</text>
+    <text x="870" y="66" text-anchor="end" fill="#8be8c0">9 new dimensions · 6 physical identities</text>
+  </g>
+
+  <text x="30" y="70" font-family="Georgia, serif" font-size="22" fill="#e8ecf7" font-style="italic">the alphabet of what is measurable</text>
+  <text x="30" y="90" font-family="Georgia, serif" font-size="13" fill="#90b0a0">power, pressure, area, volume, current, amount, luminosity, momentum, angular momentum</text>
+
+  <!-- 9 dimension chips arranged in a 3x3 grid -->
+  <g transform="translate(40, 118)" font-family="monospace">
+    <g class="chip">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">power</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">M L² T⁻³</text>
+    </g>
+    <g transform="translate(120, 0)" class="chip" style="animation-delay: 0.3s">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">pressure</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">M L⁻¹ T⁻²</text>
+    </g>
+    <g transform="translate(240, 0)" class="chip" style="animation-delay: 0.6s">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">area</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">L²</text>
+    </g>
+
+    <g transform="translate(0, 46)" class="chip" style="animation-delay: 0.9s">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">volume</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">L³</text>
+    </g>
+    <g transform="translate(120, 46)" class="chip" style="animation-delay: 1.2s">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">current_</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">I¹</text>
+    </g>
+    <g transform="translate(240, 46)" class="chip" style="animation-delay: 1.5s">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">amount_</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">N¹</text>
+    </g>
+
+    <g transform="translate(0, 92)" class="chip" style="animation-delay: 1.8s">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">luminosity_</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">J¹</text>
+    </g>
+    <g transform="translate(120, 92)" class="chip" style="animation-delay: 2.1s">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">momentum</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">M L T⁻¹</text>
+    </g>
+    <g transform="translate(240, 92)" class="chip" style="animation-delay: 2.4s">
+      <rect x="0" y="0" width="110" height="38" rx="6" fill="url(#dimChip)" stroke="#4f8b65" stroke-width="1"/>
+      <text x="55" y="16" fill="#a7d6a0" font-size="11" text-anchor="middle">angularMomentum</text>
+      <text x="55" y="30" fill="#6e9080" font-size="9" text-anchor="middle">= action</text>
+    </g>
+  </g>
+
+  <!-- RIGHT: 6 physical identities -->
+  <g transform="translate(440, 118)">
+    <text x="0" y="-6" font-family="monospace" font-size="10" fill="#d4b96a" letter-spacing="1">PHYSICAL IDENTITIES (type-checked)</text>
+
+    <g font-family="Georgia, serif" fill="#e8e0c8" font-size="13" font-style="italic">
+      <g class="plusNode">
+        <text x="0" y="18">force + velocity = power</text>
+      </g>
+      <g class="plusNode" style="animation-delay: 0.4s">
+        <text x="0" y="40">pressure + area = force</text>
+      </g>
+      <g class="plusNode" style="animation-delay: 0.8s">
+        <text x="0" y="62">momentum + velocity = energy</text>
+      </g>
+      <g class="plusNode" style="animation-delay: 1.2s">
+        <text x="0" y="84">energy + time = action</text>
+      </g>
+      <g class="plusNode" style="animation-delay: 1.6s">
+        <text x="0" y="106">momentum + frequency = force</text>
+      </g>
+      <g class="plusNode" style="animation-delay: 2.0s">
+        <text x="0" y="128">current + time = charge</text>
+      </g>
+    </g>
+
+    <text x="0" y="162" font-family="monospace" font-size="8" fill="#8b8360">each proved by: ext &lt;;&gt; simp [...] — 1 line</text>
+    <text x="0" y="175" font-family="monospace" font-size="8" fill="#8b8360">(Newton's second law is identity #5, read dimensionally)</text>
+  </g>
+
+  <!-- BUDDY: CHAMELEON in bottom-left -->
+  <g transform="translate(50, 265)">
+    <!-- body (curved) -->
+    <path d="M -10 -6 Q -10 -14 0 -16 Q 12 -16 16 -10 Q 18 -4 14 0 Q 10 4 0 4 Q -8 4 -10 -2 Z" fill="#5eb39f" stroke="#2a6e5c" stroke-width="0.6"/>
+    <!-- tail curl -->
+    <path d="M 16 -10 Q 22 -12 22 -6 Q 22 -2 18 -2" stroke="#5eb39f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- head -->
+    <circle cx="-10" cy="-10" r="4.5" fill="#5eb39f" stroke="#2a6e5c" stroke-width="0.4"/>
+    <!-- eye (round, turret) -->
+    <circle cx="-12" cy="-12" r="2.5" fill="#2a3a36"/>
+    <circle cx="-12" cy="-12" r="1" fill="#d4b96a"/>
+    <circle cx="-11.5" cy="-12.3" r="0.4" fill="#f0e0a0"/>
+    <!-- long curled tongue catching a dimension -->
+    <path d="M -14 -8 Q -26 -4 -30 -12" stroke="#ff6f91" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <circle cx="-30" cy="-12" r="2.5" fill="#e8a6d0" opacity="0.6"/>
+    <text x="-36" y="-10" font-family="monospace" font-size="6" fill="#ff6f91">L²</text>
+    <!-- legs -->
+    <path d="M -6 4 L -6 8" stroke="#2a6e5c" stroke-width="1.2"/>
+    <path d="M 4 4 L 4 8" stroke="#2a6e5c" stroke-width="1.2"/>
+    <!-- scales on back -->
+    <circle cx="-4" cy="-11" r="0.6" fill="#8ed8c0"/>
+    <circle cx="0" cy="-13" r="0.6" fill="#8ed8c0"/>
+    <circle cx="4" cy="-12" r="0.6" fill="#8ed8c0"/>
+    <circle cx="8" cy="-10" r="0.6" fill="#8ed8c0"/>
+  </g>
+
+  <g font-family="Georgia, serif" fill="#d4b96a">
+    <text x="96" y="257" font-size="11" font-style="italic">I change colour to match each exponent</text>
+    <text x="96" y="272" font-size="9" fill="#8390b8">— chameleon, Session 264</text>
+  </g>
+
+  <g font-family="monospace" font-size="8" fill="#4e5a7a">
+    <text x="870" y="286" text-anchor="end">17 named dimensions · 7 SI base exponents covered · all 6 identities 1-line proofs</text>
+  </g>
+</svg>

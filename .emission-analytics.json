@@ -1,41 +1,42 @@
 {
-  "updated": "2026-04-22T10:01:54.031883",
+  "updated": "2026-04-22T10:07:59.772277",
   "trends": {
     "sessions_analyzed": 3,
-    "total_proved": 4,
-    "avg_proved_per_session": 1.33,
+    "total_proved": 5,
+    "avg_proved_per_session": 1.67,
     "proved_trend": [
       0.0,
       1.5,
-      1.33
+      1.67
     ],
     "signal_trend": [
-      0.005,
-      0.026,
-      0.027
+      0.012,
+      0.029,
+      0.031
     ],
     "stuck_to_proved_rate": 0,
     "anomalies": [
-      "Session None: 0.5% signal ratio (almost pure telemetry)"
+      "Session None: 1.2% signal ratio (almost pure telemetry)"
     ],
     "top_modules": {
       "Dimension.temperature_+frequency": 1,
       "BenincasaDowkerTest.lean": 1,
-      "SpinNetworkTest.lean": 1
+      "SpinNetworkTest.lean": 1,
+      "Units.lean+dimensions": 1
     },
-    "latest_proved_avg": 1.33,
-    "latest_signal_avg": 0.027
+    "latest_proved_avg": 1.67,
+    "latest_signal_avg": 0.031
   },
   "session_stats": [
     {
       "session_id": null,
-      "total_events": 407,
+      "total_events": 170,
       "manual_events": 2,
-      "auto_events": 401,
+      "auto_events": 164,
       "proved": 0,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.005,
+      "signal_ratio": 0.012,
       "stuck_to_proved": 0,
       "stuck_total": 0
     },
@@ -53,13 +54,13 @@
     },
     {
       "session_id": 262,
-      "total_events": 35,
-      "manual_events": 1,
-      "auto_events": 33,
-      "proved": 1,
+      "total_events": 89,
+      "manual_events": 3,
+      "auto_events": 82,
+      "proved": 2,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.029,
+      "signal_ratio": 0.034,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }

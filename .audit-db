@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T09:09:23.137513",
+  "generated": "2026-04-22T10:03:33.677719",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 187,
+    "files_audited": 189,
     "files_with_findings": 8,
-    "files_clean": 179,
+    "files_clean": 181,
     "integrity_avg": 93
   },
   "findings": [
@@ -1703,6 +1703,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/BenincasaDowkerTest.lean",
+      "id": "benincasa_dowker_test",
+      "label": "Benincasa-Dowker Action \u2014 2-Chain Self-Measurement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/BlackHoleTest.lean",
       "id": "black_hole_test",
       "label": "Black Hole Shadow Validation",
@@ -1918,6 +1927,15 @@
       "file": "PhysProof/Validation/SpectralTest.lean",
       "id": "spectral_test",
       "label": "Spectral Test",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/SpinNetworkTest.lean",
+      "id": "spin_network_test",
+      "label": "LQG Spin Network \u2014 Area Quantization Self-Measurement",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

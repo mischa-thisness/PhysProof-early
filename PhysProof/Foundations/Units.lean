@@ -291,6 +291,66 @@ theorem Dimension.frequency_add_time :
     Dimension.frequency + Dimension.time_ = 0 := by
   ext <;> simp [Dimension.frequency, Dimension.time_]
 
+/-- Power dimension: M L² T⁻³ (watt = joule per second). -/
+def Dimension.power : Dimension := ⟨2, 1, -3, 0, 0, 0, 0⟩
+
+/-- Pressure dimension: M L⁻¹ T⁻² (pascal = newton per square metre). -/
+def Dimension.pressure : Dimension := ⟨-1, 1, -2, 0, 0, 0, 0⟩
+
+/-- Area dimension: L². -/
+def Dimension.area : Dimension := ⟨2, 0, 0, 0, 0, 0, 0⟩
+
+/-- Volume dimension: L³. -/
+def Dimension.volume : Dimension := ⟨3, 0, 0, 0, 0, 0, 0⟩
+
+/-- Electric current dimension: I¹.
+    Trailing underscore avoids collision with the `current` field projection. -/
+def Dimension.current_ : Dimension := ⟨0, 0, 0, 1, 0, 0, 0⟩
+
+/-- Amount-of-substance dimension: N¹ (mole).
+    Trailing underscore avoids collision with the `amount` field projection. -/
+def Dimension.amount_ : Dimension := ⟨0, 0, 0, 0, 0, 1, 0⟩
+
+/-- Luminosity dimension: J¹ (candela).
+    Trailing underscore avoids collision with the `luminosity` field projection. -/
+def Dimension.luminosity_ : Dimension := ⟨0, 0, 0, 0, 0, 0, 1⟩
+
+/-- Momentum dimension: M L T⁻¹ (kg·m/s). -/
+def Dimension.momentum : Dimension := ⟨1, 1, -1, 0, 0, 0, 0⟩
+
+/-- Angular momentum has the same dimension as `action`. -/
+def Dimension.angularMomentum : Dimension := Dimension.action
+
+/-- Power equals force times velocity: `force + velocity = power`. -/
+theorem Dimension.force_add_velocity :
+    Dimension.force + Dimension.velocity = Dimension.power := by
+  ext <;> simp [Dimension.force, Dimension.velocity, Dimension.power]
+
+/-- Force equals pressure times area: `pressure + area = force`. -/
+theorem Dimension.pressure_add_area :
+    Dimension.pressure + Dimension.area = Dimension.force := by
+  ext <;> simp [Dimension.pressure, Dimension.area, Dimension.force]
+
+/-- Momentum times velocity is energy (kinetic-energy relation, per unit). -/
+theorem Dimension.momentum_add_velocity :
+    Dimension.momentum + Dimension.velocity = Dimension.energy := by
+  ext <;> simp [Dimension.momentum, Dimension.velocity, Dimension.energy]
+
+/-- Action equals energy times time. -/
+theorem Dimension.energy_add_time :
+    Dimension.energy + Dimension.time_ = Dimension.action := by
+  ext <;> simp [Dimension.energy, Dimension.time_, Dimension.action]
+
+/-- Force is the time derivative of momentum (same dimension per unit time). -/
+theorem Dimension.momentum_add_frequency :
+    Dimension.momentum + Dimension.frequency = Dimension.force := by
+  ext <;> simp [Dimension.momentum, Dimension.frequency, Dimension.force]
+
+/-- Charge equals current times time. -/
+theorem Dimension.current_add_time :
+    Dimension.current_ + Dimension.time_ = Dimension.charge := by
+  ext <;> simp [Dimension.current_, Dimension.time_, Dimension.charge]
+
 -- ============================================================
 -- Typed physical quantities
 -- ============================================================
