@@ -3616,12 +3616,6 @@ function renderGraphView() {
   var html = '<div class="main-3col">'
     + '<div class="graph-wrap">'
     + '<div id="graph-controls" class="graph-controls"></div>'
-    + '<div id="graph-search-bar" style="padding:4px 8px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--border);background:var(--bg2)">'
-    + '<span style="font-size:8px;color:var(--text3);letter-spacing:0.08em">SEARCH</span>'
-    + '<input type="search" id="graph-search-input" placeholder="type to highlight nodes…" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;font:inherit;font-size:11px;padding:3px 7px;border:1px solid var(--border);border-radius:3px;background:var(--bg3);color:var(--text)" oninput="onGraphSearchInput(this.value)" onkeydown="if(event.key===&quot;Enter&quot;)onGraphSearchEnter(this.value)"/>'
-    + '<span id="graph-search-count" style="font-size:9px;color:var(--text3);min-width:36px;text-align:right"></span>'
-    + '<button onclick="clearGraphSearch()" title="Clear search" style="font:inherit;font-size:10px;padding:1px 6px;border:1px solid var(--border);background:var(--bg2);color:var(--text3);border-radius:3px;cursor:pointer">✕</button>'
-    + '</div>'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
     + '</div>'
@@ -7939,66 +7933,6 @@ function setupLensMouseTracking() {
       }
     });
   }, { passive: true });
-}
-
-// Graph search (session 253 redesign) — dim non-matching nodes, highlight matches.
-var _graphSearchQuery = '';
-function onGraphSearchInput(q) {
-  _graphSearchQuery = (q || '').trim().toLowerCase();
-  _applyGraphSearchHighlight();
-}
-function onGraphSearchEnter(q) {
-  _graphSearchQuery = (q || '').trim().toLowerCase();
-  _applyGraphSearchHighlight();
-  // Jump to top match
-  var matches = _graphSearchMatches();
-  if (matches.length > 0) {
-    var first = matches[0];
-    selectedNode = first.id;
-    try { renderDetail(); } catch(_e) {}
-    try { renderDetailInDrawer(); openDrawer(); } catch(_e) {}
-    try { renderGraph(); } catch(_e) {}
-  }
-}
-function clearGraphSearch() {
-  _graphSearchQuery = '';
-  var inp = document.getElementById('graph-search-input');
-  if (inp) inp.value = '';
-  _applyGraphSearchHighlight();
-}
-function _graphSearchMatches() {
-  var q = _graphSearchQuery;
-  if (!q) return [];
-  return NODES.filter(function(n) {
-    var s = ((n.label || '') + ' ' + (n.id || '') + ' ' + (n.file || '') + ' ' + (n.cluster || '')).toLowerCase();
-    return s.indexOf(q) >= 0;
-  });
-}
-function _applyGraphSearchHighlight() {
-  var count = document.getElementById('graph-search-count');
-  var matches = _graphSearchMatches();
-  if (count) {
-    count.textContent = _graphSearchQuery ? (matches.length + ' match' + (matches.length === 1 ? '' : 'es')) : '';
-    count.style.color = matches.length > 0 ? 'var(--green)' : (_graphSearchQuery ? 'var(--amber)' : 'var(--text3)');
-  }
-  // Apply opacity directly to node groups (id=node-<id>)
-  var matchIds = {};
-  matches.forEach(function(n) { matchIds[n.id] = true; });
-  var allGroups = document.querySelectorAll('#graph-svg svg g[data-node-id]');
-  if (!allGroups.length) {
-    // Fallback: apply to every rect in the SVG if data-node-id wasn't set
-    return;
-  }
-  allGroups.forEach(function(g) {
-    var id = g.getAttribute('data-node-id');
-    if (!_graphSearchQuery || matchIds[id]) {
-      g.style.opacity = '';
-      g.style.filter = '';
-    } else {
-      g.style.opacity = '0.18';
-      g.style.filter = 'grayscale(0.7)';
-    }
-  });
 }
 
 function setGraphLens(lens) {
