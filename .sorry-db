@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T09:03:50.675997",
+  "generated": "2026-04-22T09:30:53.904146",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -39161,6 +39161,30 @@
       "diffRationale": "Easy. All proofs are mechanical applications of two generic lemmas with norm_num discharge. Research-verified patterns.",
       "ref": "Hensen et al. (2015), Aspect et al. (1982), Giustina et al. (2015), Shalm et al. (2015)",
       "url": "https://en.wikipedia.org/wiki/Bell_test",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/BenincasaDowkerTest.lean",
+      "body": "/- @experiment\n- name: bd_2d_coeff_c0\n  display_name: \"BD 2D coefficient C_0 (Benincasa-Dowker 2010)\"\n  lean_def: bd_2d_coeff_c0\n  value: 2\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[1, 3]\"\n  theory_bound_name: \"BD 2D C_0 = 2 exact\"\n  pass: true\n  reference: \"Benincasa & Dowker, Phys. Rev. Lett. 104, 181301 (2010), Table I\"\n  doi: \"10.1103/PhysRevLett.104.181301\"\n  year: 2010\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: bd_2d_coeff_c1\n  display_name: \"BD 2D coefficient C_1 (Benincasa-Dowker 2010)\"\n  lean_def: bd_2d_coeff_c1\n  value: -8\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[-10, -6]\"\n  theory_bound_name: \"BD 2D C_1 = -8 exact\"\n  pass: true\n  reference: \"Benincasa & Dowker, Phys. Rev. Lett. 104, 181301 (2010), Table I\"\n  doi: \"10.1103/PhysRevLett.104.181301\"\n  year: 2010\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: bd_2d_coeff_c2\n  display_name: \"BD 2D coefficient C_2 (Benincasa-Dowker 2010)\"\n  lean_def: bd_2d_coeff_c2\n  value: 8\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[6, 10]\"\n  theory_bound_name: \"BD 2D C_2 = 8 exact\"\n  pass: true\n  reference: \"Benincasa & Dowker, Phys. Rev. Lett. 104, 181301 (2010), Table I\"\n  doi: \"10.1103/PhysRevLett.104.181301\"\n  year: 2010\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: bd_2d_chain_action\n  display_name: \"BD 2D action on 2-element chain (session 254 theorem)\"\n  lean_def: bd_2d_chain_action\n  value: 6\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 20]\"\n  theory_bound_name: \"BD action on minimal chain (closed form)\"\n  pass: true\n  reference: \"PhysProof session 254; Benincasa & Dowker (2010)\"\n  doi: \"10.1103/PhysRevLett.104.181301\"\n  year: 2026\n  lab: \"PhysProof (causal-set self-measurement)\"",
+      "id": "benincasa_dowker_test",
+      "label": "Benincasa-Dowker Action \u2014 2-Chain Self-Measurement",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "benincasa_dowker",
+        "testable_prediction"
+      ],
+      "desc": "Numeric self-measurements of the Benincasa-Dowker causal-set action on the minimal 2-element chain in 2D, exposing the discharged combinatorial content of `bdAction_2d_chain_example`.",
+      "relevance": "Session 254 closed `bdAction_2d_chain_example` with a kernel-verified computation that the 2D Benincasa-Dowker action on a 2-element chain causal set equals 6, using the exact coefficients C_0 = 2, C_1 = -8, C_2 = 8 from Benincasa & Dowker (2010), Table I. This file converts that proof's numeric content into TestablePrediction instances so each coefficient and the resulting action value appear as benchmark entries. Domain: quantum_gravity (currently at 2 experiments; this file adds 4, closing the under-representation gap flagged in session 260's briefing).",
+      "diffRationale": "Four Measurement structures + four consistency theorems + four TestablePrediction instances. All values derive from exact integer coefficients in `PhysProof.Foundations.Pregeometry.BenincasaDowkerAction`. No sorrys, no axiom dependencies beyond the kernel.",
+      "ref": "Benincasa & Dowker (2010), Surya (2019), session 254 journal",
+      "url": "https://arxiv.org/abs/1001.2725",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

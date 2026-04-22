@@ -187,7 +187,7 @@ def awareness_A2_temperature : Measurement where
   value := 295
   uncertainty := 5
   uncertainty_nonneg := by norm_num
-  dimension := Dimension.dimensionless -- K not in Dimension.* table; tracked in docstring
+  dimension := Dimension.temperature_
 
 /-! ## A3 — honest-count classifier buckets
 

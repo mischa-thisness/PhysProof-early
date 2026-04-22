@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T09:03:51.039356",
+  "generated": "2026-04-22T09:30:54.275113",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11395,6 +11395,77 @@
       "session": 261,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Pattern re-use from AwarenessTest.** The template",
+      "session": 262,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Trailing-underscore convention for field-colliding dimensions.**",
+      "session": 262,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Benchmark classifier's prefix-based rules stayed simple.** Adding",
+      "session": 262,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Axiom-experiment matrix auto-resolved session 261 item 3.** No",
+      "session": 262,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 262,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Type of `Measurement.value`.** The existing `Measurement` structure",
+      "session": 262,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Measurement.value",
+        "Measurement"
+      ]
+    },
+    {
+      "description": "*integers* in the paper and in the formal definition \u2014 this forces",
+      "session": 262,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Dimension field collision with abbreviation.** The `Dimension`",
+      "session": 262,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Dimension"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising this session.**",
+      "session": 262,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Free resolution of item 3.** I had expected to extend the",
+      "session": 262,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The 2-element chain action literally reduces to counting pairs.**",
+      "session": 262,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -13396,7 +13467,23 @@
       "difficulty": "hard"
     }
   ],
-  "activity_strategies": [],
+  "activity_strategies": [
+    {
+      "type": "strategy",
+      "context": "session_262",
+      "description": "selected: validation additions (not proofs). Reasoning: both open sorrys are FATIGUED Mathlib-gap completeness instances requiring architectural UniformSpace.Completion refactor (500 lines, 2-4 sessions, needs named phase). Proof attempts would be theater. Session 260's close-out explicitly named qu"
+    },
+    {
+      "type": "strategy",
+      "context": "Dimension.temperature_+frequency",
+      "description": "approach: add convenience abbreviations in Units.lean following existing trailing-underscore convention for field-name collisions (length_/mass_/time_). temperature_ = Theta^1, frequency = T^-1. Session 261 journal explicitly requested this as a 20-line PR that removes the 'dimensionless' caveat on "
+    },
+    {
+      "type": "discovery",
+      "context": "axiom-matrix",
+      "description": "session 261 item 3 auto-resolved: the 4 AWARENESS axioms (A1 alphabetization, Landauer-Bekenstein, honest-count, PDG-CODATA) each now show 4 experiments (A1/A2/A3/A4 witness self-measurements). No matrix-generator extension needed \u2014 the sorry-db graph (awareness_test blockedBy awareness_capstone) wa"
+    }
+  ],
   "effectiveness": [
     {
       "strategy": "direct:four-conjunction-from-stub-witnesses",
@@ -17148,10 +17235,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1567,
+    "journal_insights": 1578,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 0,
+    "activity_events": 3,
     "effectiveness_scored": 249
   },
   "by_module": {

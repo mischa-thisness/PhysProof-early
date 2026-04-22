@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T15:03:52.061895+00:00",
+  "generated": "2026-04-22T15:30:55.319292+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -856,6 +856,10 @@
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
+        "bd_2d_chain_action",
+        "bd_2d_coeff_c0",
+        "bd_2d_coeff_c1",
+        "bd_2d_coeff_c2",
         "cmb_temperature",
         "dark_energy_density",
         "gw150914_energy_radiated",
@@ -928,6 +932,10 @@
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
+        "bd_2d_chain_action",
+        "bd_2d_coeff_c0",
+        "bd_2d_coeff_c1",
+        "bd_2d_coeff_c2",
         "cmb_temperature",
         "dark_energy_density",
         "gw150914_energy_radiated",
@@ -952,6 +960,10 @@
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
+        "bd_2d_chain_action",
+        "bd_2d_coeff_c0",
+        "bd_2d_coeff_c1",
+        "bd_2d_coeff_c2",
         "cmb_temperature",
         "dark_energy_density",
         "gw150914_energy_radiated",
@@ -4358,6 +4370,50 @@
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.pathVelocity_const_coords",
         "PhysProof.pathVelocity_coords"
+      ]
+    },
+    {
+      "name": "bd_2d_coeff_c0",
+      "display_name": "BD 2D coefficient C_0 (Benincasa-Dowker 2010)",
+      "file": "PhysProof/Validation/BenincasaDowkerTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder",
+        "PhysProof.Pregeometry.dilworth_statement",
+        "PhysProof.Pregeometry.order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "name": "bd_2d_coeff_c1",
+      "display_name": "BD 2D coefficient C_1 (Benincasa-Dowker 2010)",
+      "file": "PhysProof/Validation/BenincasaDowkerTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder",
+        "PhysProof.Pregeometry.dilworth_statement",
+        "PhysProof.Pregeometry.order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "name": "bd_2d_coeff_c2",
+      "display_name": "BD 2D coefficient C_2 (Benincasa-Dowker 2010)",
+      "file": "PhysProof/Validation/BenincasaDowkerTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder",
+        "PhysProof.Pregeometry.dilworth_statement",
+        "PhysProof.Pregeometry.order_plus_number_eq_geometry"
+      ]
+    },
+    {
+      "name": "bd_2d_chain_action",
+      "display_name": "BD 2D action on 2-element chain (session 254 theorem)",
+      "file": "PhysProof/Validation/BenincasaDowkerTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder",
+        "PhysProof.Pregeometry.dilworth_statement",
+        "PhysProof.Pregeometry.order_plus_number_eq_geometry"
       ]
     },
     {
@@ -8088,6 +8144,10 @@
     "PhysProof.Metatheory.IsDefEq.uniq": [],
     "PhysProof.Metatheory.typeCheck_sound": [],
     "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder": [
+      "bd_2d_chain_action",
+      "bd_2d_coeff_c0",
+      "bd_2d_coeff_c1",
+      "bd_2d_coeff_c2",
       "cmb_temperature",
       "dark_energy_density",
       "gw150914_energy_radiated",
@@ -8139,6 +8199,10 @@
       "speed_of_gravity"
     ],
     "PhysProof.Pregeometry.order_plus_number_eq_geometry": [
+      "bd_2d_chain_action",
+      "bd_2d_coeff_c0",
+      "bd_2d_coeff_c1",
+      "bd_2d_coeff_c2",
       "cmb_temperature",
       "dark_energy_density",
       "gw150914_energy_radiated",
@@ -8156,6 +8220,10 @@
       "speed_of_gravity"
     ],
     "PhysProof.Pregeometry.dilworth_statement": [
+      "bd_2d_chain_action",
+      "bd_2d_coeff_c0",
+      "bd_2d_coeff_c1",
+      "bd_2d_coeff_c2",
       "cmb_temperature",
       "dark_energy_density",
       "gw150914_energy_radiated",
@@ -10533,7 +10601,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 104,
+    "total_experiments": 108,
     "axioms_with_experiment_coverage": 91,
     "coverage_pct": 71.1,
     "by_level": {

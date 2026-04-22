@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T08:52:32.233323",
+  "generated": "2026-04-22T09:09:23.137513",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 186,
+    "files_audited": 187,
     "files_with_findings": 8,
-    "files_clean": 178,
+    "files_clean": 179,
     "integrity_avg": 93
   },
   "findings": [
@@ -1671,6 +1671,15 @@
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
       "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "id": "awareness_test",
+      "label": "AWARENESS Witness \u2014 Self-Measurements",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

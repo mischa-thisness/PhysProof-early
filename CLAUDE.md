@@ -482,7 +482,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T09:03:54-06:00 -->
+<!-- Last updated: 2026-04-22T09:30:57-06:00 -->
 
 ## Current Project State
 
@@ -512,15 +512,14 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       261 sessions
+       262 sessions
 
 ### Next Priority
-1. **Quantum-gravity domain is still at 2 experiments.** A symmetric
-   exercise on the `paper/awareness/` or `Foundations/Pregeometry/`
-   subtree — turn existing `*_unconditional` or placeholder theorems
-   into testable measurements of their numeric content — would close
-   that gap. Benincasa-Dowker action's 2-d chain example from session
-   254 is an obvious candidate.
-
-2. **Add `Dimension.temperature` and `Dimension.frequency` to
-   `PhysProof/Foundations/Units.lean`.** 20-line PR; removes
+1. **Session 261 recommended a 20-line PR; this session did 18 lines
+   of Units additions + 4 lines in AwarenessTest + 312 lines in
+   BenincasaDowkerTest.** The core directive is complete; the
+   quantum-gravity benchmark domain is no longer the smallest (now at
+   6, behind `quantum_info` at 7 and everything else at 8+). If the
+   next session wants to keep closing domain gaps, `quantum_info` (7)
+   and `information_theory` (8) are the next-smallest.
+2. **The `UniformSpace.Completion` refacto

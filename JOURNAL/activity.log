@@ -3514,3 +3514,821 @@
 }
 [09:03:53] pipeline_step | honesty | counts: 681g / 19s / 12a / 1v (+53 silent-axd, 2 stuck)
 [09:03:54] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-713), 0 ready
+[09:03:58] pipeline_step | phase_d | end: pushed fc21c270 to Forgejo
+[09:03:58] session_end | 261 | Session 260's close-out explicitly named "validation additions" as a. 0 open, 0 done
+[09:03:58] context |  | 167015/1000000
+[09:03:59] limits |  | 5h:16/100/14160,7d:24/100/287760
+[09:04:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 286,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 12,
+  "ts": "2026-04-22T09:04:00"
+}
+[09:04:48] context |  | 167015/1000000
+[09:04:50] limits |  | 5h:16/100/14110,7d:24/100/287710
+[09:04:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 337,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 13,
+  "ts": "2026-04-22T09:04:50"
+}
+[09:05:02] pipeline_step | complete | session 261 complete: +-713 proofs, 0 done, 73s
+[09:08:18] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[09:08:20] context |  | 51568/1000000
+[09:08:21] limits |  | 5h:17/100/13898,7d:25/100/287498
+[09:08:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 548,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-22T09:08:22"
+}
+[09:08:50] context |  | 359286/1000000
+[09:08:51] limits |  | 5h:17/100/13869,7d:25/100/287469
+[09:08:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 577,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 831,
+  "ts": "2026-04-22T09:08:51"
+}
+[09:09:21] pipeline_step | build | session 262: build clean
+[09:09:24] pipeline_step | honesty | counts: 681g / 19s / 12a / 1v (+53 silent-axd, 2 stuck)
+[09:09:34] pipeline_step | integrity | session 262: all checks complete (0 failures)
+[09:09:34] pipeline_step | briefing | session 262: briefing written (92KB)
+[09:09:38] context |  | 0/1000000
+[09:09:38] context |  | 360764/1000000
+[09:09:40] limits |  | 5h:17/100/13819,7d:25/100/287419
+[09:09:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 627,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 832,
+  "ts": "2026-04-22T09:09:40"
+}
+[09:09:41] build | 262 | session start: build clean (1 lines, 0
+0 sorry)
+[09:09:43] context |  | 51568/1000000
+[09:09:44] limits |  | 5h:17/100/13815,7d:25/100/287415
+[09:09:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 630,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-22T09:09:44"
+}
+[09:10:04] session_start | session_262 | autonomous loop: proof pool exhausted (2 FATIGUED FockSpace Mathlib-blockers). Pivoting to validation additions per session 260's explicit guidance: (1) add Dimension.temperature + Dimension.frequency to Foundations/Units.lean, (2) quantum-gravity domain benchmark via Benincasa-Dowker 2-d chain.
+[09:10:06] strategy | session_262 | selected: validation additions (not proofs). Reasoning: both open sorrys are FATIGUED Mathlib-gap completeness instances requiring architectural UniformSpace.Completion refactor (500 lines, 2-4 sessions, needs named phase). Proof attempts would be theater. Session 260's close-out explicitly named quantum-gravity benchmark (currently 2 experiments) + Units dimensions as productive hour-2 work.
+[09:10:09] context |  | 67245/1000000
+[09:10:09] limits |  | 5h:17/100/13790,7d:25/100/287390
+[09:10:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 656,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-04-22T09:10:10"
+}
+[09:10:41] strategy | Dimension.temperature_+frequency | approach: add convenience abbreviations in Units.lean following existing trailing-underscore convention for field-name collisions (length_/mass_/time_). temperature_ = Theta^1, frequency = T^-1. Session 261 journal explicitly requested this as a 20-line PR that removes the 'dimensionless' caveat on AWARENESS A2 temperature measurement.
+[09:10:47] context |  | 79772/1000000
+[09:10:49] limits |  | 5h:17/100/13751,7d:25/100/287350
+[09:10:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 696,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-04-22T09:10:50"
+}
+[09:11:22] lakebuild | raw:Foundations.Units | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:11:23] lakebuild | Foundations.Units | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[09:11:37] lakebuild | raw:Foundations.Units | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:11:38] lakebuild | Foundations.Units | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[09:11:49] proved | Dimension.temperature_+frequency | added via direct: 2 definitions + 14 simp lemmas + 1 composition theorem. Build clean. Removes the 'dimensionless' caveat on AWARENESS A2's 295 K measurement.
+[09:11:52] context |  | 87772/1000000
+[09:11:53] limits |  | 5h:17/100/13687,7d:25/100/287286
+[09:11:54] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 760,
+  "tokens_per_proof": 28668,
+  "proof_velocity_h": 20.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 3,
+  "ts": "2026-04-22T09:11:54"
+}
+[09:12:22] lakebuild | raw:Validation.AwarenessTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:12:23] lakebuild | Validation.AwarenessTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[09:12:44] proved | AwarenessTest A2 dimension | A2 substrate-temperature measurement now carries Dimension.temperature_ instead of Dimension.dimensionless. Caveat removed. Build clean.
+[09:12:57] context |  | 99468/1000000
+[09:12:59] limits |  | 5h:21/100/13621,7d:25/100/287221
+[09:12:59] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 825,
+  "tokens_per_proof": 158721,
+  "proof_velocity_h": 0.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 835,
+  "ts": "2026-04-22T09:12:59"
+}
+[09:14:02] context |  | 115608/1000000
+[09:14:03] limits |  | 5h:21/100/13556,7d:25/100/287156
+[09:14:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 890,
+  "tokens_per_proof": 22726,
+  "proof_velocity_h": 24.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 5,
+  "ts": "2026-04-22T09:14:04"
+}
+[09:15:06] context |  | 127150/1000000
+[09:15:08] limits |  | 5h:21/100/13491,7d:25/100/287091
+[09:15:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 955,
+  "tokens_per_proof": 23225,
+  "proof_velocity_h": 17.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 7,
+  "ts": "2026-04-22T09:15:09"
+}
+[09:15:30] lakebuild | raw:Validation.BenincasaDowkerTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:15:31] lakebuild | Validation.BenincasaDowkerTest | FAIL 0
+0 errors: 
+[09:16:11] context |  | 134638/1000000
+[09:16:13] limits |  | 5h:21/100/13426,7d:25/100/287026
+[09:16:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1019,
+  "tokens_per_proof": 35657,
+  "proof_velocity_h": 15.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 8,
+  "ts": "2026-04-22T09:16:13"
+}
+[09:17:16] context |  | 142026/1000000
+[09:17:18] limits |  | 5h:22/100/13362,7d:25/100/286961
+[09:17:18] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1085,
+  "tokens_per_proof": 39745,
+  "proof_velocity_h": 13.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 9,
+  "ts": "2026-04-22T09:17:18"
+}
+[09:17:25] lakebuild | raw:Validation.BenincasaDowkerTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:17:26] lakebuild | Validation.BenincasaDowkerTest | FAIL 0
+0 errors: 
+[09:18:21] context |  | 148611/1000000
+[09:18:23] limits |  | 5h:22/100/13297,7d:25/100/286896
+[09:18:23] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1150,
+  "tokens_per_proof": 46112,
+  "proof_velocity_h": 12.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 10,
+  "ts": "2026-04-22T09:18:23"
+}
+[09:19:26] context |  | 156250/1000000
+[09:19:28] limits |  | 5h:23/100/13232,7d:25/100/286831
+[09:19:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1215,
+  "tokens_per_proof": 49994,
+  "proof_velocity_h": 10.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-22T09:19:29"
+}
+[09:19:58] lakebuild | raw:Validation.BenincasaDowkerTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:19:59] lakebuild | Validation.BenincasaDowkerTest | FAIL 0
+0 errors: 
+[09:20:12] lakebuild | raw:Validation.BenincasaDowkerTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:20:12] lakebuild | Validation.BenincasaDowkerTest | FAIL 0
+0 errors: 
+[09:20:31] context |  | 161469/1000000
+[09:20:33] limits |  | 5h:23/100/13167,7d:25/100/286766
+[09:20:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1279,
+  "tokens_per_proof": 57316,
+  "proof_velocity_h": 10.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 12,
+  "ts": "2026-04-22T09:20:33"
+}
+[09:20:42] lakebuild | raw:Validation.BenincasaDowkerTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:20:43] lakebuild | Validation.BenincasaDowkerTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[09:20:55] lakebuild | raw:Validation.BenincasaDowkerTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:20:55] lakebuild | Validation.BenincasaDowkerTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[09:21:36] context |  | 166338/1000000
+[09:21:37] limits |  | 5h:23/100/13102,7d:25/100/286702
+[09:21:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1344,
+  "tokens_per_proof": 58759,
+  "proof_velocity_h": 9.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 13,
+  "ts": "2026-04-22T09:21:38"
+}
+[09:21:53] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:21:54] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[09:22:19] proved | BenincasaDowkerTest.lean | new file: 4 TestablePrediction benchmarks (BD 2D coefficients C_0=2, C_1=-8, C_2=8 + 2-chain action=6) from session 254's bdAction_2d_chain_example theorem. Quantum-gravity domain 2 -> 6 experiments. Build clean, all 106/108 benchmarks pass.
+[09:22:23] explain | BenincasaDowkerTest.lean | The Benincasa-Dowker action is to causal-set quantum gravity what the Einstein-Hilbert action is to general relativity: it gives the theory its dynamics. Session 254 kernel-verified that the action on the minimal causal set (a 2-element chain) evaluates to exactly 6. This test file turns that buried numeric content into 4 visible benchmark entries so the dashboard can track it.
+[09:22:41] context |  | 168500/1000000
+[09:22:42] limits |  | 5h:23/100/13038,7d:25/100/286638
+[09:22:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 49,
+  "tokens_per_proof": 41038,
+  "proof_velocity_h": 12.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 14,
+  "ts": "2026-04-22T09:22:43"
+}
+[09:22:44] pipeline_step | budget | 23% used, 218m remaining. Continuing with session 261's item 3: back-populate axiom-dependency-matrix.json to cover AWARENESS witness axioms.
+[09:23:46] context |  | 363510/1000000
+[09:23:47] limits |  | 5h:23/100/12972,7d:25/100/286572
+[09:23:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 115,
+  "tokens_per_proof": 106336,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 846,
+  "ts": "2026-04-22T09:23:48"
+}
+[09:24:51] context |  | 185377/1000000
+[09:24:52] limits |  | 5h:23/100/12907,7d:25/100/286507
+[09:24:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 179,
+  "tokens_per_proof": 45196,
+  "proof_velocity_h": 11.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 16,
+  "ts": "2026-04-22T09:24:53"
+}
+[09:25:16] discovery | axiom-matrix | session 261 item 3 auto-resolved: the 4 AWARENESS axioms (A1 alphabetization, Landauer-Bekenstein, honest-count, PDG-CODATA) each now show 4 experiments (A1/A2/A3/A4 witness self-measurements). No matrix-generator extension needed — the sorry-db graph (awareness_test blockedBy awareness_capstone) was already correct. Regeneration triggered by today's benchmark extraction picked it up automatically.
+[09:25:56] context |  | 190874/1000000
+[09:25:58] limits |  | 5h:24/100/12842,7d:25/100/286442
+[09:25:58] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 245,
+  "tokens_per_proof": 47696,
+  "proof_velocity_h": 10.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 17,
+  "ts": "2026-04-22T09:25:58"
+}
+[09:27:01] context |  | 195891/1000000
+[09:27:02] limits |  | 5h:24/100/12777,7d:25/100/286377
+[09:27:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 309,
+  "tokens_per_proof": 50059,
+  "proof_velocity_h": 10.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 18,
+  "ts": "2026-04-22T09:27:03"
+}
+[09:28:06] context |  | 367592/1000000
+[09:28:08] limits |  | 5h:24/100/12712,7d:25/100/286312
+[09:28:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 375,
+  "tokens_per_proof": 107154,
+  "proof_velocity_h": 0.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 850,
+  "ts": "2026-04-22T09:28:08"
+}
+[09:29:11] context |  | 198297/1000000
+[09:29:12] limits |  | 5h:24/100/12647,7d:25/100/286247
+[09:29:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 440,
+  "tokens_per_proof": 57721,
+  "proof_velocity_h": 8.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 21,
+  "ts": "2026-04-22T09:29:13"
+}
+[09:30:16] context |  | 206023/1000000
+[09:30:18] limits |  | 5h:25/100/12582,7d:25/100/286182
+[09:30:18] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 505,
+  "tokens_per_proof": 62719,
+  "proof_velocity_h": 8.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 22,
+  "ts": "2026-04-22T09:30:18"
+}
+[09:30:21] insight | session_262 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a1e2e"... [full 900x300 session art in JOURNAL/session-262.svg]
+[09:30:56] pipeline_step | honesty | counts: 681g / 19s / 12a / 1v (+53 silent-axd, 2 stuck)
+[09:30:57] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-713), 0 ready

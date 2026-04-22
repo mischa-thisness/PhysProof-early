@@ -249,6 +249,48 @@ def Dimension.action : Dimension := ⟨2, 1, -1, 0, 0, 0, 0⟩
 /-- Charge dimension: I T (ampere·second = coulomb). -/
 def Dimension.charge : Dimension := ⟨0, 0, 1, 1, 0, 0, 0⟩
 
+/-- Temperature dimension: Θ¹ (kelvin).
+    Trailing underscore avoids collision with the `temperature` field projection. -/
+def Dimension.temperature_ : Dimension := ⟨0, 0, 0, 0, 1, 0, 0⟩
+
+/-- Frequency dimension: T⁻¹ (hertz = inverse second). -/
+def Dimension.frequency : Dimension := ⟨0, 0, -1, 0, 0, 0, 0⟩
+
+@[simp] theorem Dimension.temperature_length :
+    Dimension.temperature_.length = 0 := rfl
+@[simp] theorem Dimension.temperature_mass :
+    Dimension.temperature_.mass = 0 := rfl
+@[simp] theorem Dimension.temperature_time :
+    Dimension.temperature_.time = 0 := rfl
+@[simp] theorem Dimension.temperature_current :
+    Dimension.temperature_.current = 0 := rfl
+@[simp] theorem Dimension.temperature_temperature :
+    Dimension.temperature_.temperature = 1 := rfl
+@[simp] theorem Dimension.temperature_amount :
+    Dimension.temperature_.amount = 0 := rfl
+@[simp] theorem Dimension.temperature_luminosity :
+    Dimension.temperature_.luminosity = 0 := rfl
+
+@[simp] theorem Dimension.frequency_length :
+    Dimension.frequency.length = 0 := rfl
+@[simp] theorem Dimension.frequency_mass :
+    Dimension.frequency.mass = 0 := rfl
+@[simp] theorem Dimension.frequency_time :
+    Dimension.frequency.time = -1 := rfl
+@[simp] theorem Dimension.frequency_current :
+    Dimension.frequency.current = 0 := rfl
+@[simp] theorem Dimension.frequency_temperature :
+    Dimension.frequency.temperature = 0 := rfl
+@[simp] theorem Dimension.frequency_amount :
+    Dimension.frequency.amount = 0 := rfl
+@[simp] theorem Dimension.frequency_luminosity :
+    Dimension.frequency.luminosity = 0 := rfl
+
+/-- Frequency is reciprocal of time: `frequency + time = 0`. -/
+theorem Dimension.frequency_add_time :
+    Dimension.frequency + Dimension.time_ = 0 := by
+  ext <;> simp [Dimension.frequency, Dimension.time_]
+
 -- ============================================================
 -- Typed physical quantities
 -- ============================================================
