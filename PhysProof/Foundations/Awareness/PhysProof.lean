@@ -21,6 +21,7 @@ import PhysProof.Foundations.Awareness.Core
 import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # PhysProof.Foundations.Awareness.PhysProof
@@ -269,3 +270,10 @@ theorem physproof_isAware_unconditional :
     norm_num
 
 end PhysProof.Awareness
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Awareness
+assert_no_sorry physproof_isAware_unconditional
+end PhysProof.Awareness
+-- ============================================================

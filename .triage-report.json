@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-21T22:28:53.341471",
-  "total_triaged": 3,
+  "generated": "2026-04-21T23:45:12.727836",
+  "total_triaged": 2,
   "verdicts": {
-    "UNKNOWN": 3
+    "FATIGUED": 2
   },
   "results": [
     {
@@ -11,9 +11,15 @@
       "line": 1416,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
+      "attempts": 8,
+      "verdict": "FATIGUED",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "8 attempts, marked stuck"
+        }
+      ],
       "good_patterns": [
         "has completeness condition"
       ],
@@ -25,25 +31,19 @@
       "line": 2111,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
+      "attempts": 7,
+      "verdict": "FATIGUED",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "7 attempts, marked stuck"
+        }
+      ],
       "good_patterns": [
         "has completeness condition"
       ],
       "blocks_count": 2
-    },
-    {
-      "name": "physproof_isAware_unconditional",
-      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 227,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 0
     }
   ]
 }
