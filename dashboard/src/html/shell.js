@@ -860,7 +860,13 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Validation/"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "validation" },
   // Interactive REPL -> V (validation/exploration)
   { match: new RegExp("^(PhysProof/)?Interactive/"), sub_phase: null, track: "V", layer: null, pillar: null, cluster: "interactive" },
-  { match: new RegExp("^(PhysProof/)?Mathlib/"), sub_phase: null, track: "C", layer: 2, pillar: null, cluster: "mathlib-shim" }
+  { match: new RegExp("^(PhysProof/)?Mathlib/"), sub_phase: null, track: "C", layer: 2, pillar: null, cluster: "mathlib-shim" },
+  // Compile-time linters (build-gated quality gates) -> track V
+  { match: new RegExp("^(PhysProof/)?Linter"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "linters" },
+  // External audits (LeanDojo comparison etc.) -> track V
+  { match: new RegExp("^(PhysProof/)?Audit/"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "audit" },
+  // Final safety net: anything still unmatched lands in V rather than UNASSIGNED.
+  { match: /.*/, sub_phase: null, track: "V", layer: null, pillar: null, cluster: "other" }
 ];
 
 // Fallback overrides for curated FALLBACK_NODES whose file is short-form.
