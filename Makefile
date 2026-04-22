@@ -546,6 +546,8 @@ conditional-form: ; @python3 scripts/detect-conditional-form.py
 
 unused-hyp: ; @python3 scripts/detect-unused-hypothesis.py
 axiom-discharge: ; @python3 scripts/detect-axiom-discharge.py
+register-axiom-discharge: axiom-discharge
+	@python3 scripts/register-axiom-discharged.py
 exfalso: ; @python3 scripts/detect-exfalso-vacuous.py
 proof-kind: ; @python3 scripts/classify-proof-kind.py
 honest: ; @python3 scripts/classify-proof-kind.py --markdown

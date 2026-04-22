@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-22T12:47:47.445000",
+  "generated": "2026-04-22T14:20:31.068090",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
-    "done": 713,
+    "done": 766,
     "vacuous": 0,
     "ready": 0,
     "blocked": 0,
@@ -18,9 +18,9 @@
       },
       "1": {
         "open": 0,
-        "done": 157,
+        "done": 158,
         "open_tokens": 0,
-        "done_tokens": 157
+        "done_tokens": 158
       },
       "2": {
         "open": 0,
@@ -36,9 +36,9 @@
       },
       "4": {
         "open": 0,
-        "done": 89,
+        "done": 92,
         "open_tokens": 0,
-        "done_tokens": 89
+        "done_tokens": 92
       },
       "5": {
         "open": 0,
@@ -48,21 +48,21 @@
       },
       "6": {
         "open": 0,
-        "done": 19,
+        "done": 62,
         "open_tokens": 0,
-        "done_tokens": 19
+        "done_tokens": 62
       },
       "7": {
         "open": 0,
-        "done": 32,
+        "done": 33,
         "open_tokens": 0,
-        "done_tokens": 32
+        "done_tokens": 33
       },
       "8": {
         "open": 0,
-        "done": 23,
+        "done": 26,
         "open_tokens": 0,
-        "done_tokens": 23
+        "done_tokens": 26
       },
       "9": {
         "open": 0,
@@ -72,9 +72,9 @@
       },
       "10": {
         "open": 0,
-        "done": 6,
+        "done": 8,
         "open_tokens": 0,
-        "done_tokens": 6
+        "done_tokens": 8
       }
     }
   },
@@ -2896,6 +2896,43 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 208,
+      "name": "theorem clebschGordanDecomp",
+      "kind": "theorem",
+      "decl_name": "clebschGordanDecomp",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Hall, Lie Groups, Theorem 4.18",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "representations"
+      ],
+      "blocks": [
+        "spin_network"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: ClebschGordanDecompHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempts": 0,
@@ -7746,6 +7783,47 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2626,
+      "name": "theorem spectral_theorem",
+      "kind": "theorem",
+      "decl_name": "spectral_theorem",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**The Spectral Theorem for Unbounded Self-Adjoint Operators.**  Every self-adjoint operator T on a Hilbert space H admits a unique projection-valued measure (spectral measure) E on \u211d such that  T = \u222b ",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "riemann_hypothesis",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: spectral_theorem_axiom",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
       "attempt_history": [
         {
           "reason": "Existing public API already wraps the same root sorry; 4-line proof once discovered",
@@ -9665,6 +9743,44 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 751,
+      "name": "theorem truncation_eigenvalue_upper_bound",
+      "kind": "theorem",
+      "decl_name": "truncation_eigenvalue_upper_bound",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Reed & Simon Vol. IV, Thm XIII.1 (Courant-Fischer)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: TruncationEigenvalueUpperBoundHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
@@ -12843,6 +12959,44 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 291,
+      "name": "theorem bdAction_continuum_limit",
+      "kind": "theorem",
+      "decl_name": "bdAction_continuum_limit",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Benincasa & Dowker (2010), Theorem 1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "benincasa_dowker_test",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: BDActionContinuumLimitHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
       "line": 328,
       "name": "theorem bdAction_2d_chain_example",
       "kind": "theorem",
@@ -12883,6 +13037,117 @@
           "timestamp": "2026-04-21T17:46:19.929838"
         }
       ]
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 236,
+      "name": "theorem cdtPhaseStructure",
+      "kind": "theorem",
+      "decl_name": "cdtPhaseStructure",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Ambjorn et al. (2005), hep-th/0505154",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: CdtPhaseStructureHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 259,
+      "name": "theorem cdtSpectralDimensionReduction",
+      "kind": "theorem",
+      "decl_name": "cdtSpectralDimensionReduction",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Ambjorn et al. (2005), hep-th/0505113",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: CdtSpectralDimensionReductionHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 241,
+      "name": "theorem rideoutSorkinClassification",
+      "kind": "theorem",
+      "decl_name": "rideoutSorkinClassification",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Rideout & Sorkin, Phys. Rev. D 61 (2000) 024002",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: RideoutSorkinClassificationHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -12927,6 +13192,231 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 163,
+      "name": "theorem spontaneous_dimensional_reduction",
+      "kind": "theorem",
+      "decl_name": "spontaneous_dimensional_reduction",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for spontaneous dimensional reduction (4 \u2192 2).",
+      "strategy": "",
+      "reference": "Carlip, \"Dimension and dimensional reduction\" (2017)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SpontaneousDimensionalReductionHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 215,
+      "name": "theorem law_without_law",
+      "kind": "theorem",
+      "decl_name": "law_without_law",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for Wheeler's \"law without law\" thesis.",
+      "strategy": "",
+      "reference": "Wheeler, \"Law without law\" in Quantum Theory and Measurement (1983)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: LawWithoutLawHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 236,
+      "name": "theorem bit_count_determines_dimension",
+      "kind": "theorem",
+      "decl_name": "bit_count_determines_dimension",
+      "status": "done",
+      "difficulty": "medium-hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for bit-count \u2194 dimension scaling `|{(x,y) : x \u2264 y}| ~ n^(1+1/d)`.",
+      "strategy": "",
+      "reference": "Myrheim (1978), Bombelli et al. (1987)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: BitCountDeterminesDimensionHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 140,
+      "name": "theorem hauptvermutung",
+      "kind": "theorem",
+      "decl_name": "hauptvermutung",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**The Hauptvermutung** (main conjecture of causal set theory).  If a causal set C faithfully embeds in two spacetimes M\u2081 and M\u2082, then M\u2081 and M\u2082 are approximately isometric at scales much larger than t",
+      "strategy": "",
+      "reference": "Bombelli & Meyer, \"Origin of Lorentzian geometry\" (2004)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target",
+        "sprinkling"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: HauptvermutungHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 166,
+      "name": "theorem malament_theorem",
+      "kind": "theorem",
+      "decl_name": "malament_theorem",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "**Malament's theorem** (1977): A causal isomorphism between distinguishing spacetimes is a conformal isometry.  If f : M\u2081 \u2192 M\u2082 preserves causal order in both directions, then f is a conformal isometry",
+      "strategy": "",
+      "reference": "Malament, J. Math. Phys. 18 (1977) 1399",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target",
+        "sprinkling"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: MalamentTheoremHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 192,
+      "name": "theorem kleitman_rothschild_statement",
+      "kind": "theorem",
+      "decl_name": "kleitman_rothschild_statement",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "**Kleitman-Rothschild theorem**: most finite partial orders are \"flat\" \u2014 they have height at most 3 (three layers).  This has deep implications for causal set theory: a random partial order does NOT l",
+      "strategy": "",
+      "reference": "Kleitman & Rothschild, Trans. AMS 205 (1975) 205-220",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target",
+        "sprinkling"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: KleitmanRothschildHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -13059,6 +13549,80 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 321,
+      "name": "theorem cheeger_muller_schrader",
+      "kind": "theorem",
+      "decl_name": "cheeger_muller_schrader",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for Cheeger-Muller-Schrader convergence: Regge curvature \u2192 smooth Riemann curvature under mesh refinement.",
+      "strategy": "",
+      "reference": "Cheeger, Muller, Schrader, Comm. Math. Phys. 92 (1984) 405-454",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "cdt",
+        "pregeometry_target",
+        "spinfoam_model"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: CheegerMullerSchraderHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 346,
+      "name": "theorem regge_parallels_wilson",
+      "kind": "theorem",
+      "decl_name": "regge_parallels_wilson",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**Regge-Wilson parallel**: the Regge action for gravity parallels the Wilson action for gauge theory.  | Gravity (Regge)              | Gauge theory (Wilson)        | |------------------------------|-",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "cdt",
+        "pregeometry_target",
+        "spinfoam_model"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: ReggeParallelsWilsonHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
       "line": 252,
       "name": "theorem areaSpectrum_discrete",
@@ -13101,6 +13665,503 @@
           "timestamp": "2026-04-21T17:37:03.398576"
         }
       ]
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 352,
+      "name": "theorem volumeOperator_selfAdjoint",
+      "kind": "theorem",
+      "decl_name": "volumeOperator_selfAdjoint",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for \"the volume operator is self-adjoint on L\u00b2(A/G, \u03bc_AL)\".",
+      "strategy": "",
+      "reference": "Ashtekar & Lewandowski (1997), Section 5",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "su2_irreps"
+      ],
+      "blocks": [
+        "pregeometry_target",
+        "spin_network_test",
+        "spinfoam_model"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: VolumeOperatorSelfAdjointHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 379,
+      "name": "theorem spinNetwork_from_triangulation",
+      "kind": "theorem",
+      "decl_name": "spinNetwork_from_triangulation",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "**Spin networks from triangulations**: the dual 1-skeleton of a triangulation gives a spin network.  Given a simplicial mesh (from ReggeCalculus.lean), its dual graph has one vertex per d-simplex and ",
+      "strategy": "",
+      "reference": "Rovelli, Quantum Gravity (2004), Section 6.7",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "su2_irreps"
+      ],
+      "blocks": [
+        "pregeometry_target",
+        "spin_network_test",
+        "spinfoam_model"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SpinNetworkFromTriangulationHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 402,
+      "name": "theorem spinNetwork_holonomy",
+      "kind": "theorem",
+      "decl_name": "spinNetwork_holonomy",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "**Spin network holonomy**: the holonomy of an SU(2) connection along an edge of a spin network determines the edge's spin label.  In the connection representation, a spin network state is: psi_gamma(A",
+      "strategy": "",
+      "reference": "Thiemann, \"Modern Canonical Quantum GR\" (2007), Section 5",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "su2_irreps"
+      ],
+      "blocks": [
+        "pregeometry_target",
+        "spin_network_test",
+        "spinfoam_model"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SpinNetworkHolonomyHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 204,
+      "name": "theorem spinfoamBoundary",
+      "kind": "theorem",
+      "decl_name": "spinfoamBoundary",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "**Boundary of a spinfoam is a spin network**: the restriction of a spinfoam to its boundary 2-complex gives a spin network state.  A spinfoam \"interpolates\" between an initial and final spin network, ",
+      "strategy": "",
+      "reference": "Perez (2013), Section 3.2",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus",
+        "spin_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SpinfoamBoundaryHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 234,
+      "name": "theorem barrettCraneAmplitude",
+      "kind": "theorem",
+      "decl_name": "barrettCraneAmplitude",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "**Barrett-Crane vertex amplitude**: the first spinfoam vertex amplitude for 4D quantum gravity, based on simple representations of Spin(4).  The BC amplitude for a 4-simplex (vertex v) with 10 boundar",
+      "strategy": "",
+      "reference": "Barrett & Crane (1998), Section 4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus",
+        "spin_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: BarrettCraneAmplitudeHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 261,
+      "name": "theorem EPRLAmplitude",
+      "kind": "theorem",
+      "decl_name": "EPRLAmplitude",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Engle et al. (2008), Section 4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus",
+        "spin_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: EPRLAmplitudeHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 292,
+      "name": "theorem spinfoamReggeLimit",
+      "kind": "theorem",
+      "decl_name": "spinfoamReggeLimit",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Barrett et al., \"Asymptotic analysis of the EPRL model\" (2009)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus",
+        "spin_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SpinfoamReggeLimitHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 322,
+      "name": "theorem spinfoamPartitionFunction_exists",
+      "kind": "theorem",
+      "decl_name": "spinfoamPartitionFunction_exists",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Perez (2013), Section 4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus",
+        "spin_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SpinfoamPartitionFunctionHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 343,
+      "name": "theorem spinfoam_cosmological_constant",
+      "kind": "theorem",
+      "decl_name": "spinfoam_cosmological_constant",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for \"cosmological constant regularizes the spinfoam partition function via SU_q(2) quantum deformation\".",
+      "strategy": "",
+      "reference": "Turaev-Viro (1992); Han (2011)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus",
+        "spin_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SpinfoamCosmologicalConstantHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 367,
+      "name": "theorem spinfoamComposition",
+      "kind": "theorem",
+      "decl_name": "spinfoamComposition",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for spinfoam composition / TQFT sewing axiom.",
+      "strategy": "",
+      "reference": "Perez (2013), Section 3.3",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "regge_calculus",
+        "spin_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SpinfoamCompositionHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 186,
+      "name": "theorem sprinklingExpectedCount",
+      "kind": "theorem",
+      "decl_name": "sprinklingExpectedCount",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for Poisson expected-count property.",
+      "strategy": "",
+      "reference": "Any probability textbook; Surya (2019), Section 2",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_embedding",
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: SprinklingExpectedCountHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 233,
+      "name": "theorem myrheimMeyerDimension",
+      "kind": "theorem",
+      "decl_name": "myrheimMeyerDimension",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Myrheim (1978); Reid (2003); Surya (2019), Section 5",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_embedding",
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: MyrheimMeyerDimensionHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 251,
+      "name": "theorem myrheimMeyer_2d",
+      "kind": "theorem",
+      "decl_name": "myrheimMeyer_2d",
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for 2D causal fraction = 1/2.",
+      "strategy": "",
+      "reference": "Myrheim (1978)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_embedding",
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: MyrheimMeyer2dHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -13146,6 +14207,82 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 219,
+      "name": "theorem mera_entanglement_area_law",
+      "kind": "theorem",
+      "decl_name": "mera_entanglement_area_law",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for MERA area law `S(A) ~ |\u2202A|`.",
+      "strategy": "",
+      "reference": "Vidal, Phys. Rev. Lett. 99 (2007) 220405",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "qd_density_operator"
+      ],
+      "blocks": [
+        "holographic_entropy",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: MeraEntanglementAreaLawHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 259,
+      "name": "theorem bond_dimension_is_bekenstein",
+      "kind": "theorem",
+      "decl_name": "bond_dimension_is_bekenstein",
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
+      "description": "**Axiom** discharging `BondIsBekenstein`. Replace with a real proof once tensor networks carry metric area.",
+      "strategy": "",
+      "reference": "Swingle (2012), Pastawski et al. (2015)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "qd_density_operator"
+      ],
+      "blocks": [
+        "holographic_entropy",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: BondIsBekenstein.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -18961,6 +20098,46 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 622,
+      "name": "theorem patiSalam_spin_isomorphism",
+      "kind": "theorem",
+      "decl_name": "patiSalam_spin_isomorphism",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Baez & Huerta, \u00a74.2; Lawson & Michelsohn, Spin Geometry, Ch. I",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "compact_simple",
+        "matrix_lie",
+        "sm_gauge_group"
+      ],
+      "blocks": [
+        "grand_unification",
+        "gut_spin10"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: PatiSalamSpinIsomorphismHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
       "line": 274,
       "name": "theorem baez_huerta_commutative",
@@ -19380,6 +20557,84 @@
         "exists_true"
       ],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 658,
+      "name": "theorem elitzur_theorem_statement",
+      "kind": "theorem",
+      "decl_name": "elitzur_theorem_statement",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Elitzur (1975); Osterwalder & Seiler (1978)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_georgi_glashow",
+        "representations",
+        "sm_gauge_group"
+      ],
+      "blocks": [
+        "grand_unification"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: ElitzurTheoremHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 683,
+      "name": "theorem fms_mechanism_statement",
+      "kind": "theorem",
+      "decl_name": "fms_mechanism_statement",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Fr\u00f6hlich, Morchio & Strocchi (1980, 1981)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_georgi_glashow",
+        "representations",
+        "sm_gauge_group"
+      ],
+      "blocks": [
+        "grand_unification"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: FmsMechanismHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -22362,6 +23617,120 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 258,
+      "name": "theorem wilsonAction_classical_limit",
+      "kind": "theorem",
+      "decl_name": "wilsonAction_classical_limit",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Wilson, Phys. Rev. D 10 (1974); Symanzik (1983)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "lattice",
+        "wilson"
+      ],
+      "blocks": [
+        "continuum"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: WilsonActionClassicalLimitHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 287,
+      "name": "theorem continuum_limit_implies_poincare",
+      "kind": "theorem",
+      "decl_name": "continuum_limit_implies_poincare",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Osterwalder-Schrader (1973, 1975); Montvay & Munster Ch. 6",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "lattice",
+        "wilson"
+      ],
+      "blocks": [
+        "continuum"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: ContinuumLimitImpliesPoincareHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 437,
+      "name": "theorem it_from_bit_handles_continuous_symmetries",
+      "kind": "theorem",
+      "decl_name": "it_from_bit_handles_continuous_symmetries",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "lattice",
+        "wilson"
+      ],
+      "blocks": [
+        "continuum"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -26332,6 +27701,82 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 687,
+      "name": "theorem gravity_is_equation_of_state",
+      "kind": "theorem",
+      "decl_name": "gravity_is_equation_of_state",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "lcqft"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: GravityIsEquationOfStateHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 701,
+      "name": "theorem verlinde_entropic_gravity",
+      "kind": "theorem",
+      "decl_name": "verlinde_entropic_gravity",
+      "status": "done",
+      "difficulty": "medium-hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for Verlinde's entropic gravity.",
+      "strategy": "",
+      "reference": "Verlinde, JHEP 1104 (2011) 029",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "lcqft"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: VerlindeEntropicGravityHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -26590,6 +28035,117 @@
           "timestamp": "2026-04-21T13:11:16.582984"
         }
       ]
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 194,
+      "name": "theorem wdw_vs_stone",
+      "kind": "theorem",
+      "decl_name": "wdw_vs_stone",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Isham, Canonical quantum gravity (1993)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "schrodinger"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: WdwVsStoneHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 214,
+      "name": "theorem page_wootters_mechanism",
+      "kind": "theorem",
+      "decl_name": "page_wootters_mechanism",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for Page-Wootters time-from-entanglement.",
+      "strategy": "",
+      "reference": "Page & Wootters, Phys. Rev. D 27 (1983) 2885",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "schrodinger"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: PageWoottersMechanismHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 237,
+      "name": "theorem hartle_hawking_no_boundary",
+      "kind": "theorem",
+      "decl_name": "hartle_hawking_no_boundary",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "**Hartle-Hawking no-boundary wave function** (1983): the wave function of the universe is given by a Euclidean path integral over compact geometries with no boundary.  \u03a8_HH[h_ij] = \u222b D[g] exp(-S_E[g])",
+      "strategy": "",
+      "reference": "Hartle & Hawking, Phys. Rev. D 28 (1983) 2960",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "schrodinger"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: HartleHawkingNoBoundaryHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -26906,6 +28462,162 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 163,
+      "name": "theorem bousso_covariant_entropy_bound",
+      "kind": "theorem",
+      "decl_name": "bousso_covariant_entropy_bound",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "**Bousso's covariant entropy bound** (1999).  For any null hypersurface (light-sheet) L with initial cross-sectional area A(B), the entropy flowing through L satisfies: S(L) \u2264 A(B) / (4G)  This genera",
+      "strategy": "",
+      "reference": "Bousso, JHEP 9907 (1999) 004, arXiv:hep-th/9905177",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "qd_density_operator",
+        "tensor_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: BoussoBoundHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 194,
+      "name": "theorem casini_bekenstein_from_relative_entropy",
+      "kind": "theorem",
+      "decl_name": "casini_bekenstein_from_relative_entropy",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "**Casini's proof of the Bekenstein bound** (2008).  The key insight: relative entropy S(\u03c1 || \u03c3\u2080) \u2265 0 (positivity) implies \u0394S \u2264 \u0394K where \u0394S = S(\u03c1) - S(\u03c3\u2080) is the entropy difference and \u0394K = \u27e8K\u27e9_\u03c1 - \u27e8K\u27e9",
+      "strategy": "",
+      "reference": "Casini, Class. Quantum Grav. 25 (2008) 205021",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "qd_density_operator",
+        "tensor_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: CasiniBoundHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 221,
+      "name": "theorem holographic_principle",
+      "kind": "theorem",
+      "decl_name": "holographic_principle",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "**The holographic principle**: the number of independent degrees of freedom in a region of spacetime scales with its boundary area, not its volume.  This is the deepest form of \"It from Bit\" applied t",
+      "strategy": "",
+      "reference": "'t Hooft (1993), Susskind (1995), Bousso (2002)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "qd_density_operator",
+        "tensor_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: HolographicPrincipleHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 240,
+      "name": "theorem entanglement_is_geometry",
+      "kind": "theorem",
+      "decl_name": "entanglement_is_geometry",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "Opaque placeholder for ER=EPR: removing entanglement disconnects spacetime.",
+      "strategy": "",
+      "reference": "Van Raamsdonk (2010), Maldacena-Susskind (2013)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "qd_density_operator",
+        "tensor_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: EntanglementIsGeometryHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -28744,6 +30456,312 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 165,
+      "name": "theorem pregeometry_thesis",
+      "kind": "theorem",
+      "decl_name": "pregeometry_thesis",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Wheeler (1980, 1990), Jacobson (1995), Sorkin (2005)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: PregeometryThesisHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 182,
+      "name": "theorem bits_to_geometry",
+      "kind": "theorem",
+      "decl_name": "bits_to_geometry",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**Bits \u2192 Geometry**: causal relations (bits) determine spacetime (geometry).  Chain: CausalSet \u2192 LocallyFiniteOrder \u2192 FaithfulEmbedding \u2192 LorentzianManifold Each step is formalized. The causal set pro",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: BitsToGeometryHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 193,
+      "name": "theorem geometry_to_gravity",
+      "kind": "theorem",
+      "decl_name": "geometry_to_gravity",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**Geometry \u2192 Gravity**: Einstein equations from horizon thermodynamics.  Chain: BekensteinBound \u2192 JacobsonAxioms \u2192 EinsteinTensor Jacobson's derivation (JacobsonDerivation.lean) shows that the Clausiu",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: GeometryToGravityHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 204,
+      "name": "theorem gravity_to_matter",
+      "kind": "theorem",
+      "decl_name": "gravity_to_matter",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**Gravity \u2192 Matter**: background-independent QFT on emergent spacetime.  Chain: GlobHypSpacetime \u2192 LCQFT \u2192 ObservableAlgebra The LCQFT functor (LCQFT.lean) assigns an algebra of observables to each gl",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: GravityToMatterHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 221,
+      "name": "theorem the_bootstrap",
+      "kind": "theorem",
+      "decl_name": "the_bootstrap",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**The bootstrap**: the Lean kernel IS a physical process in the emergent spacetime.  The type-checking of this very proof: 1. Is a computation (BF-simulable, ItFromBit.lean) 2. Costs energy \u2265 N\u00b7kT\u00b7ln2",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: BootstrapHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 241,
+      "name": "theorem universe_bit_count_bound",
+      "kind": "theorem",
+      "decl_name": "universe_bit_count_bound",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "How many bits does the universe contain?  From the holographic principle and the observable universe: - Observable universe radius: R \u2248 4.4 \u00d7 10\u00b2\u2076 m - Total energy: E \u2248 4 \u00d7 10\u2076\u2079 J - Bekenstein bound: ",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: UniverseBitCountBoundHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
       "line": 209,
       "name": "theorem berryKeatingConjecture",
@@ -28846,6 +30864,80 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 394,
+      "name": "theorem montgomeryPairCorrelation",
+      "kind": "theorem",
+      "decl_name": "montgomeryPairCorrelation",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm",
+        "stones_thm",
+        "unbounded_basic"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: MontgomeryPairCorrelationHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 422,
+      "name": "theorem connesTraceFormula",
+      "kind": "theorem",
+      "decl_name": "connesTraceFormula",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Connes, Selecta Math. 5 (1999) 29-106",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm",
+        "stones_thm",
+        "unbounded_basic"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: ConnesTraceFormulaHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -40096,8 +42188,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

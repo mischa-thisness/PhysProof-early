@@ -54,7 +54,9 @@ def load_json(path, default=None):
 
 
 def ensure_fresh_reports():
-    """Refresh the 3 auxiliary reports if they're older than sorry-db."""
+    """Refresh the 3 auxiliary reports if they're older than sorry-db, then
+    sync silent axiom-discharge findings into .sorry-db so the classifier
+    sees them as tracked entries."""
     if not os.path.exists(SORRY_DB):
         return
     ref_mtime = os.path.getmtime(SORRY_DB)
@@ -73,6 +75,12 @@ def ensure_fresh_reports():
                 ["python3", f"scripts/{script}", "--summary"],
                 cwd=PROJECT_DIR, capture_output=True,
             )
+    # Silent axiom-discharge findings → tracked entries (idempotent no-op
+    # when nothing is silent). Must run AFTER detect-axiom-discharge.py.
+    subprocess.run(
+        ["python3", "scripts/register-axiom-discharged.py"],
+        cwd=PROJECT_DIR, capture_output=True,
+    )
 
 
 def build_classifier():
