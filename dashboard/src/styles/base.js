@@ -183,8 +183,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
 .graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
 @media (max-width: 720px) { .graph-controls { padding: 6px 8px; gap: 6px; } }
-.graph-wrap svg.lens-icon, svg.lens-icon { width: 52px !important; min-width: 0 !important; height: 52px !important; flex-shrink: 0; margin-right: 8px; color: var(--amber); display: block; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 38%, transparent)); cursor: pointer; }
-.lens-icon.color-status   { color: var(--amber); }
+/* Lens icon — base color matches the sysmetrics widget (#a08be4 violet).
+   Per-COLOR-mode classes still override when the user picks a non-default
+   palette, but the default + status mode read as the sysmetrics tint. */
+.graph-wrap svg.lens-icon, svg.lens-icon { width: 52px !important; min-width: 0 !important; height: 52px !important; flex-shrink: 0; margin-right: 8px; color: #a08be4; display: block; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 38%, transparent)); cursor: pointer; }
+.lens-icon.color-status   { color: #a08be4; }
 .lens-icon.color-kind     { color: var(--cyan); }
 .lens-icon.color-trust    { color: var(--blue, #4588e8); }
 .lens-icon.color-heat     { color: var(--red); }
