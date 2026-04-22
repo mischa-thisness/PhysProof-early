@@ -192,3 +192,53 @@ Build: clean (8489 jobs).
 - Glimm & Jaffe, *Quantum Physics*, Thm 18.1.1, 18.2.2, 18.2.3 —
   thermodynamic-limit references cited in the three companion
   docstrings.
+
+## Iter 2 Follow-up (same session)
+
+After committing the first-pass companions, I realized the
+thermodynamic_limit_*_unconditional statements might be *unprovable* as
+written — their hypotheses (`hdecay : ∃ m C, 0 < m ∧ 0 < C` free-standing;
+`huniform : ∀ L, ∃ os_L, hasMassGap Δ₀` with no linkage to family) did not
+actually constrain `family.schwingerAtVolume`, yet the conclusion
+`Nonempty (InfiniteVolumeLimitData d family Δ₀)` requires the limiting
+theory's Schwinger functions to be pointwise limits *of the family's*.
+
+Reading `thermodynamic_limit_full` (line 561) showed the correct hypothesis
+shape: `hdecay` tied to `family.schwingerAtVolume`, and `huniform` requiring
+each `os_L.schwingerFn n f = family.schwingerAtVolume L n f`. My first-pass
+companions were strictly WEAKER than the existing conditional-form
+`thermodynamic_limit_full`, which is backwards — an `_unconditional` variant
+should be at least as strong.
+
+**Commit c86a18ae** strengthens the three thermodynamic_limit_*_unconditional
+companions to match the `thermodynamic_limit_full` input shape. Now the
+statements are provable in principle:
+- Use `hdecay` + `schwinger_cauchy` + `schwinger_limit_tendsto` to
+  construct the pointwise limit.
+- Use `huniform`'s OS-theory-per-volume hypothesis + limit-transfer
+  arguments to verify OS axioms on the limit.
+- Use `uniform_bound_transfers_to_limit` for mass gap transfer.
+
+The hard remaining work (~150 lines) is OS-axiom verification on the limit.
+Left as `sorry` for future session.
+
+## Meta-lesson
+
+**"Honest sorry" is not one criterion but three**:
+1. Statement is not vacuous (can the hypotheses be instantiated?)
+2. Statement is not trivially derivable from hypotheses (do the hypotheses
+   give more than the conclusion already?)
+3. Statement is not *unprovable* from hypotheses (do the hypotheses
+   provide enough structure to derive the conclusion?)
+
+My first-pass bit_implies_it_unconditional failed (1): hypotheses too
+weak to constrain the theorem. (Triaged SUSPICIOUS.) My first-pass
+thermodynamic_limit_*_unconditional failed (3): hypotheses too weak to
+derive the conclusion, even though they weren't vacuous. Both
+failures are the same class of mistake viewed from opposite angles —
+the hypotheses don't match the conclusion's requirements.
+
+The lesson: before sorrying a new theorem, ask "is there a plausible
+proof using hypotheses I've provided?" Not "is the proof in my head?"
+but "do the hypotheses provide the right kinds of constraints?" If no,
+strengthen the hypotheses.
