@@ -7683,19 +7683,25 @@ function renderGraphControls() {
     {k:'pillar', label:'Pillar', title:'Attack pillars: Yang-Mills / GUT / Bootstrap / Riemann'},
     {k:'frontier', label:'Frontier', title:'Only open/stuck + 1-hop context'}
   ];
-  // Camera-lens icon: rotating aperture, breathing pupil, glinting catch-light.
-  // Honors prefers-reduced-motion (animations disabled in CSS @media block).
-  var lensIcon = '<svg class="lens-icon" viewBox="0 0 32 32" aria-label="Lens" role="img">'
+  // Camera-lens icon (52x52): rotating aperture, breathing pupil, per-lens center
+  // symbol, rim tint follows COLOR mode, aperture goes dashed when any FILTER
+  // is active. Pupil group transform is updated on mousemove via
+  // setupLensMouseTracking() (installed at end of this function).
+  // Honors prefers-reduced-motion via CSS @media block.
+  var lensColorClass = 'color-' + ((typeof GRAPH_COLOR_MODE === 'string' && GRAPH_COLOR_MODE) ? GRAPH_COLOR_MODE : 'status');
+  var anyFilterActive = !!(GRAPH_FILTERS && (GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
+  var lensFilterClass = anyFilterActive ? ' has-filter' : '';
+  var lensIcon = '<svg class="lens-icon ' + lensColorClass + lensFilterClass + '" viewBox="0 0 32 32" aria-label="Lens" role="img">'
     + '<defs>'
     + '<radialGradient id="lensRim" cx="0.35" cy="0.35" r="0.85">'
-    + '<stop offset="0%" style="stop-color:color-mix(in srgb, var(--amber) 70%, white)"/>'
-    + '<stop offset="55%" style="stop-color:var(--amber)"/>'
-    + '<stop offset="100%" style="stop-color:color-mix(in srgb, var(--amber) 30%, black)"/>'
+    + '<stop offset="0%" style="stop-color:color-mix(in srgb, currentColor 70%, white)"/>'
+    + '<stop offset="55%" style="stop-color:currentColor"/>'
+    + '<stop offset="100%" style="stop-color:color-mix(in srgb, currentColor 30%, black)"/>'
     + '</radialGradient>'
     + '<radialGradient id="lensIris" cx="0.5" cy="0.5" r="0.5">'
-    + '<stop offset="0%" style="stop-color:var(--amber);stop-opacity:0"/>'
-    + '<stop offset="65%" style="stop-color:var(--amber);stop-opacity:0.22"/>'
-    + '<stop offset="100%" style="stop-color:var(--amber);stop-opacity:0.55"/>'
+    + '<stop offset="0%" style="stop-color:currentColor;stop-opacity:0"/>'
+    + '<stop offset="65%" style="stop-color:currentColor;stop-opacity:0.22"/>'
+    + '<stop offset="100%" style="stop-color:currentColor;stop-opacity:0.55"/>'
     + '</radialGradient>'
     + '</defs>'
     + '<circle cx="16" cy="16" r="14.5" fill="none" stroke="url(#lensRim)" stroke-width="2.2"/>'
@@ -7711,9 +7717,17 @@ function renderGraphControls() {
     +   '<line x1="6.91" y1="21.25" x2="9.5" y2="19.75"/>'
     +   '<line x1="6.91" y1="10.75" x2="9.5" y2="12.25"/>'
     + '</g>'
-    + '<circle class="lens-pupil" cx="16" cy="16" r="2.6" style="fill:color-mix(in srgb, var(--amber) 70%, black)"/>'
+    // Mouse-tracking group: JS updates transform="translate(x y)" on mousemove.
+    // Inner group hosts the CSS breathing scale so the two compose cleanly.
+    + '<g class="lens-pupil-track" transform="translate(0 0)">'
+    +   '<g class="lens-pupil-breathe">'
+    +     _lensCenterSymbol(GRAPH_LENS)
+    +   '</g>'
+    + '</g>'
     + '<circle class="lens-glint" cx="13.5" cy="13.5" r="0.95" fill="white" opacity="0.85"/>'
     + '<circle cx="19" cy="19.5" r="0.4" fill="white" opacity="0.55"/>'
+    // Filter indicator: small dot at lower-right, lights green when any filter is active.
+    + '<circle class="lens-filter-dot" cx="24.5" cy="24.5" r="1.4"/>'
     + '</svg>';
   html += '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped">' + lensIcon;
   lensChoices.forEach(function(c) {
@@ -7763,6 +7777,82 @@ function renderGraphControls() {
   pwSelect += '</select>';
   html += pwSelect;
   el.innerHTML = html;
+  setupLensMouseTracking();
+}
+
+// Per-lens center symbol drawn inside the camera-aperture. Symbols are
+// stroke-based (use currentColor) so they pick up the COLOR-mode tint.
+function _lensCenterSymbol(lens) {
+  var sw = 'stroke-width="1.35" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  switch (lens) {
+    case 'layer':
+      // 3 stacked horizontal lines = computation / bridge / physics layers
+      return '<line x1="11.5" y1="13" x2="20.5" y2="13" ' + sw + '/>'
+           + '<line x1="11.5" y1="16" x2="20.5" y2="16" ' + sw + '/>'
+           + '<line x1="11.5" y1="19" x2="20.5" y2="19" ' + sw + '/>';
+    case 'track':
+      // 4 vertical parallel lines = parallel build tracks
+      return '<line x1="12.2" y1="11.5" x2="12.2" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="14.7" y1="11.5" x2="14.7" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="17.3" y1="11.5" x2="17.3" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="19.8" y1="11.5" x2="19.8" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>';
+    case 'pillar':
+      // 4 columns under a cap: attack-pillars
+      return '<line x1="11"   y1="11.5" x2="21"   y2="11.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="12.5" y1="11.5" x2="12.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="15"   y1="11.5" x2="15"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="17.5" y1="11.5" x2="17.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="20"   y1="11.5" x2="20"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="11"   y1="20.5" x2="21"   y2="20.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>';
+    case 'frontier':
+      // Sun on horizon = the work-frontier
+      return '<circle cx="16" cy="14.6" r="2.4" fill="currentColor"/>'
+           + '<line x1="11" y1="19.6" x2="21" y2="19.6" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="13" y1="21.4" x2="19" y2="21.4" stroke-width="1.0" stroke="currentColor" stroke-linecap="round" opacity="0.55"/>';
+    case 'phase':
+    default:
+      // Clock-like dial = phase-progression (0-9 sub-phases sweeping clockwise)
+      return '<circle cx="16" cy="16" r="3.2" stroke-width="1.2" stroke="currentColor" fill="none"/>'
+           + '<line x1="16" y1="16" x2="16" y2="13.4"  stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+           + '<line x1="16" y1="16" x2="17.7" y2="17.2" stroke-width="1.05" stroke="currentColor" stroke-linecap="round"/>'
+           + '<circle cx="16" cy="16" r="0.6" fill="currentColor"/>';
+  }
+}
+
+// Mouse tracking for the lens pupil — installed once, idempotent on re-render.
+// Single document mousemove listener; rAF-throttled; updates the pupil group's
+// SVG transform so the camera-pupil "looks toward" the cursor with a small
+// bounded offset. Composes with the CSS breathing scale on the inner group.
+var _lensMouseRaf = null;
+var _lensMouseLastEvt = null;
+function setupLensMouseTracking() {
+  if (typeof window === 'undefined') return;
+  if (window.__lensMouseInstalled) return;
+  window.__lensMouseInstalled = true;
+  document.addEventListener('mousemove', function(e) {
+    _lensMouseLastEvt = e;
+    if (_lensMouseRaf) return;
+    _lensMouseRaf = requestAnimationFrame(function() {
+      _lensMouseRaf = null;
+      var icon = document.querySelector('svg.lens-icon');
+      if (!icon || !_lensMouseLastEvt) return;
+      var grp = icon.querySelector('.lens-pupil-track');
+      if (!grp) return;
+      var rect = icon.getBoundingClientRect();
+      if (!rect.width) return;
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var dx = _lensMouseLastEvt.clientX - cx;
+      var dy = _lensMouseLastEvt.clientY - cy;
+      var dist = Math.sqrt(dx*dx + dy*dy);
+      // Max 4 SVG units of travel; direction = toward cursor; magnitude saturates fast.
+      var max = 4.0;
+      var sat = Math.min(1, dist / 60);
+      var ox = dist > 0.1 ? (dx / dist) * max * sat : 0;
+      var oy = dist > 0.1 ? (dy / dist) * max * sat : 0;
+      grp.setAttribute('transform', 'translate(' + ox.toFixed(2) + ' ' + oy.toFixed(2) + ')');
+    });
+  }, { passive: true });
 }
 
 // Graph search (session 253 redesign) — dim non-matching nodes, highlight matches.

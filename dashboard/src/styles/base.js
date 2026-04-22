@@ -183,17 +183,28 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
 .graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
 @media (max-width: 720px) { .graph-controls { padding: 6px 8px; gap: 6px; } }
-.graph-wrap svg.lens-icon, svg.lens-icon { width: 26px !important; min-width: 0 !important; height: 26px !important; flex-shrink: 0; margin-right: 6px; color: var(--amber); display: block; overflow: visible; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--amber) 35%, transparent)); }
-.lens-icon .lens-aperture { transform-origin: 16px 16px; animation: lens-rotate 18s linear infinite; }
-.lens-icon .lens-pupil { transform-origin: 16px 16px; transform-box: fill-box; animation: lens-breathe 3.4s ease-in-out infinite; }
-.lens-icon .lens-glint { animation: lens-glint 4.2s ease-in-out infinite; }
-.lens-icon .lens-iris-fill { animation: lens-iris-fill 3.4s ease-in-out infinite; }
-@keyframes lens-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes lens-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.62); } }
-@keyframes lens-iris-fill { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.42; } }
-@keyframes lens-glint { 0%, 80%, 100% { opacity: 0.85; } 40% { opacity: 0.35; } }
+.graph-wrap svg.lens-icon, svg.lens-icon { width: 52px !important; min-width: 0 !important; height: 52px !important; flex-shrink: 0; margin-right: 8px; color: var(--amber); display: block; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 38%, transparent)); cursor: pointer; }
+.lens-icon.color-status   { color: var(--amber); }
+.lens-icon.color-kind     { color: var(--cyan); }
+.lens-icon.color-trust    { color: var(--blue, #4588e8); }
+.lens-icon.color-heat     { color: var(--red); }
+.lens-icon.color-recency  { color: var(--green); }
+.lens-icon .lens-aperture       { transform-origin: 16px 16px; transform-box: view-box; animation: lens-rotate 18s linear infinite; }
+.lens-icon .lens-pupil-track    { transition: transform 90ms cubic-bezier(.2,.7,.3,1); }
+.lens-icon .lens-pupil-breathe  { transform-origin: 16px 16px; transform-box: view-box; animation: lens-breathe 3.4s ease-in-out infinite; }
+.lens-icon .lens-glint          { animation: lens-glint 4.2s ease-in-out infinite; }
+.lens-icon .lens-iris-fill      { animation: lens-iris-fill 3.4s ease-in-out infinite; }
+.lens-icon.has-filter .lens-aperture { stroke-dasharray: 1.6 1.1; }
+.lens-icon.has-filter .lens-filter-dot { fill: var(--green); opacity: 0.95; animation: lens-filter-pulse 1.6s ease-in-out infinite; }
+.lens-icon .lens-filter-dot { fill: currentColor; opacity: 0; transition: opacity 200ms; }
+@keyframes lens-rotate        { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes lens-breathe       { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.78); } }
+@keyframes lens-iris-fill     { 0%, 100% { opacity: 0.20; } 50% { opacity: 0.45; } }
+@keyframes lens-glint         { 0%, 80%, 100% { opacity: 0.85; } 40% { opacity: 0.30; } }
+@keyframes lens-filter-pulse  { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) {
-  .lens-icon .lens-aperture, .lens-icon .lens-pupil, .lens-icon .lens-glint, .lens-icon .lens-iris-fill { animation: none; }
+  .lens-icon .lens-aperture, .lens-icon .lens-pupil-breathe, .lens-icon .lens-glint, .lens-icon .lens-iris-fill, .lens-icon .lens-filter-dot { animation: none; }
+  .lens-icon .lens-pupil-track { transition: none; }
 }
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
 .sidebar-mascot { position: fixed; bottom: 32px; right: 0; width: 386px; pointer-events: none; z-index: 0; display: flex; justify-content: center; }
