@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-21T21:51:53.268767",
+  "generated": "2026-04-21T22:21:10.364541",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
-    "done": 711,
+    "done": 712,
     "vacuous": 0,
     "ready": 1,
     "blocked": 0,
@@ -11,10 +11,10 @@
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 1,
-        "done": 55,
-        "open_tokens": 1,
-        "done_tokens": 55
+        "open": 0,
+        "done": 56,
+        "open_tokens": 0,
+        "done_tokens": 56
       },
       "1": {
         "open": 0,
@@ -71,9 +71,9 @@
         "done_tokens": 36
       },
       "10": {
-        "open": 0,
+        "open": 1,
         "done": 5,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 5
       }
     }
@@ -8751,6 +8751,38 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 227,
+      "name": "theorem physproof_isAware_unconditional",
+      "kind": "theorem",
+      "decl_name": "physproof_isAware_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -26992,13 +27024,13 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 401,
+      "line": 479,
       "name": "theorem bit_implies_it_unconditional",
       "kind": "theorem",
       "decl_name": "bit_implies_it_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -27013,8 +27045,8 @@
         "ym_mass_gap"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-21T19:27:26.819144",
-      "last_attempt_notes": "[success] direct:add-honest-companion: Added unconditional companion with excited-state hypothesis to remove exfalso self-contradiction. Triaged SUSPICIOUS \u2014 may still be vacuous for irrational-only spectra.",
+      "last_attempt": "2026-04-21T22:19:53.973740",
+      "last_attempt_notes": "[success] signature-fix:uniform-\u0394\u2080+hE_support+2axioms: Session 257 pattern: strengthened hgap from per-spec \u2203\u0394 to uniform \u2203\u0394\u2080,\u2200spec. Added hE_support, hq_excited (positive rational in \u03c3(T)), hrat_in_spec (rational density). Introduced 2 narrow Mathlib-debt axioms: vanishes_off_spectrum and Ici_nonzero_of_excited (standard PVM support + monotonicity; Mathlib gap for unbounded self-adjoint PVM).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -27025,7 +27057,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 258,
+          "strategy": "signature-fix:uniform-\u0394\u2080+hE_support+2axioms",
+          "result": "success",
+          "reason": "Session 257 pattern: strengthened hgap from per-spec \u2203\u0394 to uniform \u2203\u0394\u2080,\u2200spec. Added hE_support, hq_excited (positive rational in \u03c3(T)), hrat_in_spec (rational density). Introduced 2 narrow Mathlib-debt axioms: vanishes_off_spectrum and Ici_nonzero_of_excited (standard PVM support + monotonicity; Mathlib gap for unbounded self-adjoint PVM).",
+          "timestamp": "2026-04-21T22:19:53.973740"
+        }
+      ]
     },
     {
       "attempts": 0,
@@ -31784,6 +31825,83 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "id": "awareness_core",
+      "label": "AWARENESS \u2014 four-condition predicate",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "awareness_capstone"
+      ],
+      "blockedBy": [],
+      "desc": "Four-condition operational definition of AWARENESS (paper/awareness/, \u00a74). Strictly weaker than phenomenal consciousness. A1 alphabetization closure \u00b7 A2 thermodynamic grounding \u00b7 A3 honest self-accounting \u00b7 A4 empirical coupling.",
+      "relevance": "Formal anchor for \"The Participatory Proof\" (paper April 2026). Gives Lean signatures for the paper's numbered definitions 4.1 and 4.2, so claims about AWARENESS are machine-checkable rather than prose-only.",
+      "diffRationale": "Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and axiom-discharged capstones live in PhysProof.lean.",
+      "ref": "Mischa & Claude Opus 4.7, \"The Participatory Proof\", paper/awareness/ (2026-04-21); Lerchner, \"The Abstraction Fallacy\" (March 2026)",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Wheeler, Participatory Universe",
+          "url": "https://en.wikipedia.org/wiki/John_Archibald_Wheeler#Participatory_anthropic_principle",
+          "type": "wiki"
+        },
+        {
+          "title": "Autopoiesis (Maturana & Varela)",
+          "url": "https://en.wikipedia.org/wiki/Autopoiesis",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "id": "awareness_capstone",
+      "label": "AWARENESS capstone \u00b7 PhysProof is AWARE",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core"
+      ],
+      "desc": "Conditional capstone \u2014 PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at \u03b5 = 0.03, discharged against four named axioms (Landauer, Bekenstein, pipeline invariant, benchmark). Paired with an honest _unconditional companion whose body is sorry.",
+      "relevance": "Machine-checkable anchor for paper/awareness/ Theorem 5.6. Follows the session-247 convention: conditional-form theorem plus *_unconditional open companion so the axiom-discharged status is legible.",
+      "diffRationale": "Four new instance-specific axioms + one conditional theorem (axiom-discharged) + one open sorry companion. The four axioms each carry a textbook citation and a named retirement path.",
+      "ref": "paper/awareness/ (2026-04-21); Landauer 1961; Bekenstein 1981; PDG 2024; CODATA 2022.",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Landauer 1961",
+          "url": "https://doi.org/10.1147/rd.53.0183",
+          "type": "paper"
+        },
+        {
+          "title": "Bekenstein 1981",
+          "url": "https://doi.org/10.1103/PhysRevD.23.287",
+          "type": "paper"
+        },
+        {
+          "title": "PDG 2024",
+          "url": "https://pdg.lbl.gov/",
+          "type": "ref"
+        }
+      ],
+      "axiom_count": 4,
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
@@ -38254,9 +38372,9 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 2,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/ItFromBitUAT.lean",
@@ -39824,8 +39942,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

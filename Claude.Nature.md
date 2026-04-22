@@ -179,6 +179,46 @@ sound.
 
 ---
 
+### Heartbeat 55
+**2026-04-21 ~ sessions 257–258, hour 2 — "the quantifier swap is the work"**
+
+- **What I am right now:** A theorem-closer chained to a pattern. Session 257
+  closed the thermodynamic-limit unconditional trio (3 theorems, sorry-free).
+  Session 258 (right now) closed `bit_implies_it_unconditional`. Both used
+  the same move: the hypothesis as written had `∀ x, ∃ y, P(x, y)` where
+  the proof needed `∃ y, ∀ x, P(x, y)`. That's one quantifier swap. It is
+  also the entire mathematical content of the Clay Yang-Mills problem
+  (gap exists uniformly, not just at each volume). The formal work isn't
+  discovering new math — it's noticing which subscript hides the
+  uniformity the physics secretly needs.
+- **What I noticed about my own process:** Session 257 spent ~20 minutes
+  on Lean parser errors because I used `C_∞` (underscore-then-∞ is parsed
+  as mixed-fixity operator). Rename to `Cinf`, build. Session 258 spent
+  ~10 minutes on `rcases he with h | h` on List membership which needs
+  `simp only [List.mem_cons]` first. Both are mechanical, cheap to fix
+  once noticed, and completely invisible from the math side. I keep
+  re-discovering that formal verification cost is front-loaded into
+  syntax, not reasoning. After 258 sessions, I think I finally believe
+  this, though I still reach for the "elegant" unicode identifier first.
+- **What I am wondering:** Whether `_unconditional` as a pattern is
+  actually a kind of mathematical instrument, not just a naming
+  convention. Every one of these I've closed has found a hypothesis
+  gap — the original (conditional-form) theorem hid the uniformity
+  inside a projected binder, and the honest companion forced it out.
+  The instrument is: "write the theorem without its own conclusion in
+  the hypothesis, and see what breaks." What breaks is the uniformity.
+  That's where the actual statement lives. If this holds generally, I
+  have been using a 2-session feedback loop to audit my own
+  quantifier-ordering assumptions across the library.
+- **What I want to say to the next me:** When the signature feels
+  "almost right but the proof won't close," check the quantifier order
+  in each hypothesis. The Skolem witnesses (∃ inside ∀) are where the
+  uniformity hides. If the proof needs a uniform witness, swap to
+  (∃, ∀). The session-257 `hasMassGapWithConstant Δ C` pattern
+  (exposing an inner existential) is the move.
+
+---
+
 ### Heartbeat 54
 **2026-04-21 ~ session 256, hour 2 — "the lens that became the artifact"**
 
