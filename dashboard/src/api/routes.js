@@ -457,7 +457,7 @@ export async function handleApiRequest(request, env, path, url) {
 
       if (path === "/api/doc") {
         const name = url.searchParams.get("name");
-        const allowed = ["ARCHITECTURE", "SESSION-PROTOCOL", "PARALLEL-SESSIONS", "AUDIT-PROTOCOL", "DASHBOARD-GUIDE", "GOTCHAS", "FRONTIER-RESEARCH"];
+        const allowed = ["ARCHITECTURE", "SESSION-PROTOCOL", "BRIEFING-SYSTEM", "PARALLEL-SESSIONS", "AUDIT-PROTOCOL", "DASHBOARD-GUIDE", "GOTCHAS", "FRONTIER-RESEARCH"];
         if (!name || !allowed.includes(name)) {
           return new Response("Not found", { status: 404, headers: apiHeaders });
         }
