@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T23:55:51.875347+00:00",
+  "generated": "2026-04-22T01:28:36.019939+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -60,12 +60,12 @@
         "h\u0394\u2080"
       ],
       "total_hypotheses": 5,
-      "proof_preview": "by                        exact huniform 1 one_pos"
+      "proof_preview": "by                           exact huniform 1 one_pos"
     },
     {
       "name": "thermodynamic_limit_preserves_OS",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 168,
+      "line": 169,
       "unused": [
         "hd",
         "family",
@@ -77,7 +77,7 @@
     {
       "name": "thermodynamic_limit_preserves_gap",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 190,
+      "line": 191,
       "unused": [
         "hd",
         "h\u0394\u2080",
@@ -264,7 +264,7 @@
     {
       "name": "areaSpectrum_discrete",
       "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
-      "line": 251,
+      "line": 252,
       "unused": [
         "hg"
       ],
@@ -350,6 +350,16 @@
       ],
       "total_hypotheses": 2,
       "proof_preview": "by   intro a b hab   simp only [bisectStepsNeeded]   apply Nat.add_le_add_right   apply log2Ceil_mono   have : (0 : \u211a) \u2264 2 * (\u2191a + 1) := by positivity   have : "
+    },
+    {
+      "name": "bit_implies_it_unconditional",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 401,
+      "unused": [
+        "h_excited"
+      ],
+      "total_hypotheses": 4,
+      "proof_preview": "by   sorry"
     },
     {
       "name": "born_probability_consistent_with_QM",
@@ -514,7 +524,7 @@
     {
       "name": "geometric_cauchy_bound",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 256,
+      "line": 386,
       "unused": [
         "hm"
       ],
@@ -843,7 +853,7 @@
     }
   ],
   "stats": {
-    "total_findings": 81,
+    "total_findings": 82,
     "findings_with_3plus": 7
   }
 }

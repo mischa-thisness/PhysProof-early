@@ -179,6 +179,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-wrap::-webkit-scrollbar-track { background: transparent; }
 .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 .graph-wrap svg { width: 100%; min-width: 320px; display: block; }
+.graph-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--bg2) 80%, transparent), var(--bg1)); position: sticky; top: 0; z-index: 5; }
+.graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
+.graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
+@media (max-width: 720px) { .graph-controls { padding: 6px 8px; gap: 6px; } }
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
 .sidebar-mascot { position: fixed; bottom: 32px; right: 0; width: 386px; pointer-events: none; z-index: 0; display: flex; justify-content: center; }
 .sidebar-mascot svg { width: 160%; max-width: none; display: block; height: auto; opacity: 0.85; }

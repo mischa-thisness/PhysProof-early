@@ -1,10 +1,77 @@
 {
-  "generated": "2026-04-21T17:55:50.028220",
-  "total_triaged": 2,
+  "generated": "2026-04-21T19:28:34.079252",
+  "total_triaged": 6,
   "verdicts": {
-    "UNKNOWN": 2
+    "SUSPICIOUS": 1,
+    "UNKNOWN": 5
   },
   "results": [
+    {
+      "name": "bit_implies_it_unconditional",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 401,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 1,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        },
+        {
+          "check": "type_constraint",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem without explicit domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "thermodynamic_limit_exists_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 273,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 4
+    },
+    {
+      "name": "thermodynamic_limit_preserves_OS_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 308,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 4
+    },
+    {
+      "name": "thermodynamic_limit_preserves_gap_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 346,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 4
+    },
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",

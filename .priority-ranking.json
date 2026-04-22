@@ -1,8 +1,68 @@
 {
-  "generated": "2026-04-21T17:55:50.255788",
-  "total_scored": 2,
+  "generated": "2026-04-21T19:28:34.309729",
+  "total_scored": 6,
   "frontier_count": 2,
   "targets": [
+    {
+      "name": "thermodynamic_limit_exists_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 273,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 28,
+      "components": {
+        "base": 28,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "thermodynamic_limit_preserves_OS_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 308,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 28,
+      "components": {
+        "base": 28,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "thermodynamic_limit_preserves_gap_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 346,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 26,
+      "components": {
+        "base": 26,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -42,6 +102,26 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "bit_implies_it_unconditional",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 401,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": -9,
+      "components": {
+        "base": 16,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "SUSPICIOUS"
     }
   ]
 }

@@ -3554,6 +3554,7 @@ function renderGraphView() {
     + '<span id="graph-search-count" style="font-size:9px;color:var(--text3);min-width:36px;text-align:right"></span>'
     + '<button onclick="clearGraphSearch()" title="Clear search" style="font:inherit;font-size:10px;padding:1px 6px;border:1px solid var(--border);background:var(--bg2);color:var(--text3);border-radius:3px;cursor:pointer">✕</button>'
     + '</div>'
+    + '<div id="graph-controls" class="graph-controls"></div>'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
     + '</div>'
@@ -7592,10 +7593,22 @@ function renderLegend() {
     html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--amber);vertical-align:middle"></span> med (2-4)</div>';
     html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> critical chain</div>';
   }
-  // Unified Lens / Color / Overlay control bar (session 253 redesign)
-  html += '<div class="legend-item" style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
-  var btnStyle = 'font-size:8px;padding:2px 6px;border-radius:3px;cursor:pointer;font-family:inherit;';
-  // --- Lens selector ---
+  html += '</div>';
+  legendEl.innerHTML = html;
+  renderGraphControls();
+}
+
+// Top-of-graph control bar: Lens / Color / Filter / Overlay / Story.
+// Renders into #graph-controls (above the SVG) so primary navigation is
+// front-and-center; the legend below shows only status icons + edge meanings.
+function renderGraphControls() {
+  var el = document.getElementById('graph-controls');
+  if (!el) return;
+  var groupStyle = 'display:flex;gap:3px;align-items:center;padding:4px 9px 4px 7px;border-radius:6px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
+  var labelStyle = 'font-size:9px;color:var(--text3);font-weight:700;letter-spacing:0.1em;margin-right:5px;text-transform:uppercase;';
+  var btnStyle = 'font-size:11px;padding:4px 9px;border-radius:4px;cursor:pointer;font-family:inherit;line-height:1.2;transition:background 120ms,border-color 120ms;';
+  var html = '';
+  // --- Lens selector (primary control - amber) ---
   var lensChoices = [
     {k:'phase', label:'Phase', title:'Stack by formalization phase (0-9 with sub-phases)'},
     {k:'layer', label:'Layer', title:'Wheeler: Computation / Information Bridge / Physics'},
@@ -7603,10 +7616,10 @@ function renderLegend() {
     {k:'pillar', label:'Pillar', title:'Attack pillars: Yang-Mills / GUT / Bootstrap / Riemann'},
     {k:'frontier', label:'Frontier', title:'Only open/stuck + 1-hop context'}
   ];
-  html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">LENS</span>';
+  html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Lens</span>';
   lensChoices.forEach(function(c) {
     var act = GRAPH_LENS === c.k;
-    html += '<button title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '600' : '400') + '">' + c.label + '</button>';
+    html += '<button title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
   });
   html += '</div>';
   // --- Color scheme ---
@@ -7617,31 +7630,32 @@ function renderLegend() {
     {k:'heat', label:'Heat'},
     {k:'recency', label:'Recency'}
   ];
-  html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">COLOR</span>';
+  html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Color</span>';
   colorChoices.forEach(function(c) {
     var act = GRAPH_COLOR_MODE === c.k;
-    html += '<button onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '600' : '400') + '">' + c.label + '</button>';
+    html += '<button onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
   });
   html += '</div>';
-  // --- Filter chips (session 253 redesign task #12) ---
+  // --- Filter chips ---
   var filterChoices = [
     {k:'hideProved', label:'Hide proved', title:'Fade fully-proved nodes to de-emphasize completed work'},
     {k:'onlyFrontier', label:'Frontier only', title:'Show only is_frontier + open/stuck nodes'},
     {k:'axiomOnly', label:'Axioms only', title:'Show only axiom declarations'}
   ];
-  html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">FILTER</span>';
+  html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Filter</span>';
   filterChoices.forEach(function(c) {
     var act = !!GRAPH_FILTERS[c.k];
-    html += '<button title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '600' : '400') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
+    html += '<button title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
   });
   html += '</div>';
   // --- Overlay toggles ---
-  html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">OVERLAY</span>';
-  html += '<button title="Show sorry-level dependency edges" onclick="toggleSorryDeps()" style="' + btnStyle + 'border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + '">' + (showSorryDeps ? 'Deps ✓' : 'Deps') + '</button>';
-  html += '<button title="Show proof timeline panel" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
+  html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Overlay</span>';
+  html += '<button title="Show sorry-level dependency edges" onclick="toggleSorryDeps()" style="' + btnStyle + 'border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + ';font-weight:' + (showSorryDeps ? '700' : '500') + '">' + (showSorryDeps ? 'Deps ✓' : 'Deps') + '</button>';
+  html += '<button title="Show proof timeline panel" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
   html += '</div>';
   // --- Pathway dropdown ---
-  var pwSelect = '<select onchange="setGraphPathway(this.value)" style="' + btnStyle + 'border:1px solid var(--border);background:var(--bg2);color:var(--text2)">';
+  var selectStyle = 'font-size:11px;padding:5px 9px;border-radius:5px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--bg2);color:var(--text2);';
+  var pwSelect = '<select onchange="setGraphPathway(this.value)" style="' + selectStyle + '">';
   pwSelect += '<option value="">Story: — none —</option>';
   NAMED_PATHWAYS.forEach(function(p) {
     var sel = (GRAPH_OVERLAYS.pathway === p.id) ? ' selected' : '';
@@ -7649,9 +7663,7 @@ function renderLegend() {
   });
   pwSelect += '</select>';
   html += pwSelect;
-  html += '</div>';
-  html += '</div>';
-  legendEl.innerHTML = html;
+  el.innerHTML = html;
 }
 
 // Graph search (session 253 redesign) — dim non-matching nodes, highlight matches.

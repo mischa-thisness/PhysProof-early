@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T18:37:10.812083",
+  "generated": "2026-04-21T19:28:33.651204",
   "stats": {
     "total": 6,
     "total_sorry_tokens": 6,
@@ -4665,9 +4665,9 @@
       "blocks": [
         "pvm_bridge"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-21T14:31:13.507593",
-      "last_attempt_notes": "[success] DIRECT_REWRITE_FROM_SCRATCH: Proof completed \u2014 reused hermiteFunction_inner_deriv_integrable pattern for integrability, memLp_two_iff_integrable_sq_norm for MemLp, integral_ofReal for complex-to-real bridge, calc-chain for the sq_bridge identity, hasDerivAt uniqueness for deriv conj",
+      "attempts": 3,
+      "last_attempt": "2026-04-21T19:25:47.156592",
+      "last_attempt_notes": "[fail] POSTMORTEM: Tried: 100-line DCT helper inline in PVMIntegration.lean using stepFun_tendsto_ae_of_finite_borel_measure + tendsto_lintegral_of_dominated_convergence. Errored: 5 Mathlib API issues \u2014 unimported Mathlib.MeasureTheory.Function.Floor, \u222b\u207b ... \u2202\u03bc parsing inside nested fun, \u2016\u00b7\u2016\u208a vs ENNReal.ofReal coercion mismatches, pow_le_pow_left type issues. Would unblock: clean starting point with PVMWeightedL2.lean as new file importing both PVMIntegration and PVMMeasureIntegration. Next session: create the new file first; the cross-file plumbing requires a fresh import structure not the inline approach.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4693,6 +4693,13 @@
           "result": "success",
           "reason": "Proof completed \u2014 reused hermiteFunction_inner_deriv_integrable pattern for integrability, memLp_two_iff_integrable_sq_norm for MemLp, integral_ofReal for complex-to-real bridge, calc-chain for the sq_bridge identity, hasDerivAt uniqueness for deriv conj",
           "timestamp": "2026-04-21T14:31:13.507593"
+        },
+        {
+          "session": 255,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "Tried: 100-line DCT helper inline in PVMIntegration.lean using stepFun_tendsto_ae_of_finite_borel_measure + tendsto_lintegral_of_dominated_convergence. Errored: 5 Mathlib API issues \u2014 unimported Mathlib.MeasureTheory.Function.Floor, \u222b\u207b ... \u2202\u03bc parsing inside nested fun, \u2016\u00b7\u2016\u208a vs ENNReal.ofReal coercion mismatches, pow_le_pow_left type issues. Would unblock: clean starting point with PVMWeightedL2.lean as new file importing both PVMIntegration and PVMMeasureIntegration. Next session: create the new file first; the cross-file plumbing requires a fresh import structure not the inline approach.",
+          "timestamp": "2026-04-21T19:25:47.156592"
         }
       ]
     },
@@ -22449,7 +22456,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 263,
+      "line": 273,
       "name": "theorem thermodynamic_limit_exists_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_exists_unconditional",
@@ -22487,14 +22494,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 285,
+      "line": 308,
       "name": "theorem thermodynamic_limit_preserves_OS_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_OS_unconditional",
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "**UNCONDITIONAL thermodynamic_limit_preserves_OS \u2014 OPEN.**  Honest companion to `thermodynamic_limit_preserves_OS` above. Same issue: the original is `exact hOS 1 one_pos`. The unconditional variant p",
+      "description": "",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
@@ -22525,7 +22532,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 310,
+      "line": 346,
       "name": "theorem thermodynamic_limit_preserves_gap_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_gap_unconditional",
@@ -22546,9 +22553,9 @@
         "lattice_limit",
         "renormalization_group"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-21T19:27:26.888190",
+      "last_attempt_notes": "[success] direct:add-honest-companion: Iter 1: weak hypotheses (free-standing decay, no family linkage). Iter 2: strengthened hypotheses to match thermodynamic_limit_full input shape. Sorry body retained.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22595,7 +22602,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 29 lines. Telescoping via dist_le_Ico_sum_dist + geometric partial sum bound via geom_sum_Ico_le_of_lt_one. Key: exp(-mk) = exp(-m)^k via exp_nsmul factoring.",
-      "line": 340,
+      "line": 386,
       "missing_typeclasses": [],
       "name": "theorem geometric_cauchy_bound",
       "reference": "Standard analysis, see e.g. Rudin, Principles, Ch. 3",
@@ -22642,7 +22649,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 401,
+      "line": 447,
       "missing_typeclasses": [],
       "name": "theorem schwinger_cauchy",
       "reference": "Standard real analysis",
@@ -22689,7 +22696,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 497,
+      "line": 543,
       "missing_typeclasses": [],
       "name": "theorem schwinger_limit_tendsto",
       "reference": "Standard real analysis",
@@ -22704,7 +22711,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 561,
+      "line": 607,
       "name": "def thermodynamic_limit_full",
       "kind": "def",
       "decl_name": "thermodynamic_limit_full",
@@ -26978,16 +26985,16 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-21T19:27:26.819144",
+      "last_attempt_notes": "[success] direct:add-honest-companion: Added unconditional companion with excited-state hypothesis to remove exfalso self-contradiction. Triaged SUSPICIOUS \u2014 may still be vacuous for irrational-only spectra.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 255: - **Is `bit_implies_it_unconditional` still vacuous?** The triage",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
@@ -39790,5 +39797,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }
