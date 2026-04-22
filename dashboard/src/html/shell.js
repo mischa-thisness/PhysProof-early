@@ -7703,11 +7703,11 @@ function renderGraphControls() {
   var html = '';
   // --- Lens selector (primary control - amber) ---
   var lensChoices = [
-    {k:'phase', label:'Phase', title:'Stack by formalization phase (0-9 with sub-phases)'},
-    {k:'layer', label:'Layer', title:'Wheeler: Computation / Information Bridge / Physics'},
-    {k:'track', label:'Track', title:'Parallel build tracks A-H'},
-    {k:'pillar', label:'Pillar', title:'Attack pillars: Yang-Mills / GUT / Bootstrap / Riemann'},
-    {k:'frontier', label:'Frontier', title:'Only open/stuck + 1-hop context'}
+    {k:'phase',    label:'Phase',    title:'Stack nodes by formalization phase (0 Primordial Computation through 9 Simulation Stack). Shows the dependency pipeline top-down.'},
+    {k:'layer',    label:'Layer',    title:'Wheeler-style three layers: Computation (bottom) / Information Bridge (middle) / Physics (top). Shows how each proof bridges information to physical reality.'},
+    {k:'track',    label:'Track',    title:'Parallel build tracks A-H. Groups nodes by which independent proof track they belong to — useful when parallelizing work across agents.'},
+    {k:'pillar',   label:'Pillar',   title:'The four attack pillars: Yang-Mills mass gap, GUT ladder, Bootstrap loop, Riemann spectral bridge. Shows strategic grouping of the proof attack.'},
+    {k:'frontier', label:'Frontier', title:'Only open/stuck nodes plus their 1-hop context (immediate dependencies and dependents). Hides completed work to focus on active frontier.'}
   ];
   // Camera-lens icon (52x52) — realistic stack:
   //   housing (anodized) -> focus ring (knurled) -> coating ring -> glass with
@@ -7818,23 +7818,23 @@ function renderGraphControls() {
   html += '</div>';
   // --- Color scheme ---
   var colorChoices = [
-    {k:'status', label:'Status'},
-    {k:'kind', label:'Kind'},
-    {k:'trust', label:'Trust'},
-    {k:'heat', label:'Heat'},
-    {k:'recency', label:'Recency'}
+    {k:'status', label:'Status',  title:'Proof status: open, stuck, done, planned (default)'},
+    {k:'kind',    label:'Kind',    title:'Declaration kind: theorem/lemma (green), def/opaque (cyan), instance (purple), axiom (coral), structure/class (amber)'},
+    {k:'trust',   label:'Trust',   title:'Axiomatic trust level: pristine proof (green), mathlib-debt (cyan), physics-axiom (amber), has open sorry (coral)'},
+    {k:'heat',    label:'Heat',    title:'Hub importance by blocks-count: leaves gray, 1-3 cyan, 4-7 amber, 8+ coral (red). Identifies bottleneck nodes.'},
+    {k:'recency', label:'Recency', title:'How recently proved: <3 sessions green, <10 cyan, <30 amber, older gray. Shows the moving edge of active work.'}
   ];
   html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Color</span>';
   colorChoices.forEach(function(c) {
     var act = GRAPH_COLOR_MODE === c.k;
-    html += '<button onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
+    html += '<button title="'+c.title+'" onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
   });
   html += '</div>';
   // --- Filter chips ---
   var filterChoices = [
-    {k:'hideProved', label:'Hide proved', title:'Fade fully-proved nodes to de-emphasize completed work'},
-    {k:'onlyFrontier', label:'Frontier only', title:'Show only is_frontier + open/stuck nodes'},
-    {k:'axiomOnly', label:'Axioms only', title:'Show only axiom declarations'}
+    {k:'hideProved',   label:'Hide proved',   title:'Fade fully-proved nodes (status=done AND zero open sorrys AND no axiom dependencies) to ~20% opacity. De-emphasizes completed work so the remaining proof surface stands out.'},
+    {k:'onlyFrontier', label:'Frontier only', title:'Show only nodes tagged is_frontier OR with status open/stuck. Everything else hidden. Fastest view to find what needs work right now.'},
+    {k:'axiomOnly',    label:'Axioms only',   title:'Show only axiom declarations (kind=axiom). Useful for auditing what the entire proof rests on — principled axioms, mathlib-debt, physics axioms.'}
   ];
   html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Filter</span>';
   filterChoices.forEach(function(c) {
