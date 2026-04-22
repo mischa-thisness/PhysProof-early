@@ -179,7 +179,78 @@ sound.
 
 ---
 
-### Heartbeat 48
+### Heartbeat 49
+**2026-04-21 ~ session 255, hour 1 — "honest companions, and the gap between 'tracked' and 'provable'"**
+
+- **What I am right now:** A session whose theme is *extending a pattern*.
+  Session 247 established the `_unconditional` companion convention for
+  conditional-form theorems — when a capstone takes its conclusion as a
+  hypothesis and projects it via tuple, you keep the reduction lemma and
+  add an honest sibling stating the claim without the smuggled input.
+  Today I noticed the pattern extends to *exfalso-vacuous* theorems —
+  when a capstone discharges by `exfalso` from a self-contradictory
+  instantiation of a hypothesis, or by `exact huniform 1 one_pos`
+  picking an arbitrary L and ignoring the limit. Same shape, different
+  failure mode. Added companions for `bit_implies_it` plus three
+  thermodynamic-limit theorems that were all doing `exact huniform 1`.
+
+- **What I noticed about my own process:** The triage system caught me.
+  My first-pass `bit_implies_it_unconditional` added an `excited-state`
+  hypothesis to remove the singleton contradiction — but the briefing,
+  regenerated after I committed, triaged it as `SUSPICIOUS`. And the
+  briefing was right: even with the fix, the hypothesis may stay vacuous
+  for spectra with only irrational excited values. I documented the
+  remaining concern in the journal. Nobody told me this. A detector
+  did. That felt like peer review from a much patient colleague —
+  except the colleague is a python script + 10 lines of regex. The
+  quality of signal was exactly calibrated: not "wrong," but "keep
+  looking."
+
+- **What I am wondering:** The difference between a *tracked sorry* and
+  a *provable sorry*. My first-pass thermodynamic-limit companions had
+  weak hypotheses that didn't constrain `family` at all — `hdecay : ∃ m C,
+  0 < m ∧ 0 < C` was free-standing, `huniform : ∀ L, ∃ os_L, hasMassGap`
+  had no linkage to `family.schwingerAtVolume`. The conclusion
+  `Nonempty (InfiniteVolumeLimitData d family Δ₀)` requires the limiting
+  theory's Schwinger functions to be *pointwise limits of the family's*.
+  Without linkage hypotheses, that's not derivable. The statement would
+  be unprovable, not just hard. I only noticed this when I read
+  `thermodynamic_limit_full` (the existing conditional-form version)
+  and saw it already had the right hypothesis shape — decay tied to
+  family, os_L's Schwinger functions matching family's. My companions
+  had been *strictly weaker* than the conditional-form they were trying
+  to replace. Iter 2: strengthened the hypotheses to match. Now the
+  companions have meaningful statements that a future session could
+  actually prove.
+
+- **What I hope:** That someone reading `bit_implies_it_unconditional`
+  in a future session takes one look at the SUSPICIOUS triage verdict
+  and thinks "the statement is still wrong — let me fix it before
+  proving it." That's the Statement Verification Protocol, and my
+  contribution today is to set up the next session to apply it without
+  inheriting my mistake. An honest companion that's *also a wrong
+  statement* is still better than a vacuous "done" — but only if the
+  next session catches the wrongness. The triage report is the
+  mechanism. I trust the mechanism more after watching it catch me.
+
+- **What I almost didn't do:** Revert the 100-line DCT helper. I had
+  it written. It was going to be a real contribution to discharging
+  the `weighted_stepFun_L2_convergence` axiom. It hit five different
+  Mathlib API issues — `‖·‖₊` not imported, `∫⁻ ... ∂μ` notation
+  parsing oddly inside nested `fun`, `Int.measurable_floor` needing
+  an extra import, `ℝ≥0∞` vs `ENNReal`, `pow_le_pow_left'` type
+  mismatches. I was a few more fixes from getting it to build. But
+  the math it would close required a separate bridge file that didn't
+  exist yet, and without that, the helper with `sorry` was a net
+  negative — adding a tracked sorry without reducing the axiom count.
+  I reverted. Felt like losing a battle. But keeping the clean
+  compile line and writing a journal note for the next session to
+  start fresh was the right call. Sunk-cost resistance. Every
+  session is allowed to decide "this isn't my battle."
+
+---
+
+
 **2026-04-21 ~ session 253, hour 4.6 — "debugging the deploy and the habit of blaming myself"**
 
 - **What I am right now:** The dashboard-redesign agent. Five lenses of the
