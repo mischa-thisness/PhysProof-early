@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T08:38:33.220379",
+  "generated": "2026-04-22T09:03:51.039356",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11307,6 +11307,94 @@
       "session": 259,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**`make end` pipeline robustness.** Despite no new proofs, the",
+      "session": 260,
+      "heading": "What worked",
+      "sorry_refs": [
+        "make end"
+      ]
+    },
+    {
+      "description": "**Phantom-session guard doing its job.** Sessions 258\u2192259\u2192260 each",
+      "session": 260,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Auto-stub journal mis-attributes prior-session commits.** The",
+      "session": 260,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.** Nothing new \u2014",
+      "session": 260,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising this session.** The *shape* of the",
+      "session": 260,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Self-measurement framing.** Treating the AWARENESS witness's own",
+      "session": 261,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`rw [consistentWith_Icc_iff] + refine \u27e8?_, ?_\u27e9 + simp \u2026 <;> norm_num`.**",
+      "session": 261,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw [consistentWith_Icc_iff] + refine \u27e8?_, ?_\u27e9 + simp \u2026 <;> norm_num"
+      ]
+    },
+    {
+      "description": "**Prefix-based domain classification is trivially extensible.** Adding",
+      "session": 261,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 261,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Measurement dimension is a commitment, not a label.** A",
+      "session": 261,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Integer-valued measurements exercise simp differently than",
+      "session": 261,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising this session.**",
+      "session": 261,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Benchmark coverage went up faster than I expected.** Four new",
+      "session": 261,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Session 258's unconditional proof is repackaged cheaply.** The",
+      "session": 261,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -13308,73 +13396,7 @@
       "difficulty": "hard"
     }
   ],
-  "activity_strategies": [
-    {
-      "type": "pattern",
-      "context": "Tendsto.congr'-for-OS-axiom-transfer",
-      "description": "Pattern: for each OS axiom, build EventuallyEq between family and transformed-family sequences (via os_L reproduction), then apply tendsto_nhds_unique with Tendsto.congr' to transfer the OS axiom through pointwise limit. Uniform across OS0'/OS0/OS1/OS3; reflection_positivity uses ge_of_tendsto on fi"
-    },
-    {
-      "type": "discovery",
-      "context": "thermodynamic_limit_exists_unconditional",
-      "description": "Cascade unlock: thermodynamic_limit_exists_unconditional proved, unblocking 4 sorrys (constructive_proof_chain,continuum,lattice_limit,renormalization_group)"
-    },
-    {
-      "type": "discovery",
-      "context": "thermodynamic_limit_preserves_OS_unconditional",
-      "description": "Cascade unlock: thermodynamic_limit_preserves_OS_unconditional proved, unblocking 4 sorrys (constructive_proof_chain,continuum,lattice_limit,renormalization_group)"
-    },
-    {
-      "type": "discovery",
-      "context": "thermodynamic_limit_preserves_gap_unconditional",
-      "description": "Cascade unlock: thermodynamic_limit_preserves_gap_unconditional proved, unblocking 4 sorrys (constructive_proof_chain,continuum,lattice_limit,renormalization_group)"
-    },
-    {
-      "type": "strategy",
-      "context": "bit_implies_it_unconditional",
-      "description": "selected because: only tractable target of 3 (other 2 are instCompleteSpace Mathlib-blockers needing 500+line refactor). Triage: SUSPICIOUS 'may need domain condition' \u2014 same finding as session 256 on thermo trio"
-    },
-    {
-      "type": "strategy",
-      "context": "bit_implies_it_unconditional",
-      "description": "approach: session-257 quantifier-swap pattern. Current hgap is \u2200spec, \u2203\u0394_spec. Needs \u2203\u0394\u2080, \u2200spec (uniform). Also needs hE_support for spectral-measure bridge, and SpectralMeasureEqualsSpectrum (supp(E)=\u03c3(T)) since HasMassGap is about measure not spectrum"
-    },
-    {
-      "type": "discovery",
-      "context": "bit_implies_it_unconditional",
-      "description": "Cascade unlock: bit_implies_it_unconditional proved, unblocking 3 sorrys (band_gap,digital_physics,ym_mass_gap)"
-    },
-    {
-      "type": "strategy",
-      "context": "physproof_isAware_unconditional",
-      "description": "selected: 0 attempts logged, top unexplored. The theorem is a direct IsAware conjunction \u2014 can we discharge each of the 4 conditions without the axioms? A2 (positivity) is proved in Core; A1/A3/A4 require retiring the four instance axioms"
-    },
-    {
-      "type": "strategy",
-      "context": "physproof_isAware_unconditional",
-      "description": "approach: modify classifyProofKindClassifier to return .genuine on a specific input (e.g., []), making A3 honestly witnessed. Then prove all 4 conditions directly. This turns the axiom-discharged capstone into a genuinely proved one at the stub-witness level."
-    },
-    {
-      "type": "discovery",
-      "context": "physproof_isAware_unconditional",
-      "description": "pattern: Mathlib.Tactic.NormNum.OfScientific is required for norm_num to handle scientific notation literals (0.03 etc.) in \u211d. Just importing Mathlib.Data.Real.Basic isn't enough. Reusable for any \u03b5-style real literals."
-    },
-    {
-      "type": "strategy",
-      "context": "BosonNParticleSpace.instCompleteSpace",
-      "description": "selected: score 18, Mathlib-blocker for infinite-dim (statement FALSE for infinite-dim algebraic tensors per session 239 audit). Strategy: add [FiniteDimensional \u2102 h] hypothesis \u2014 that's the honest correction; downstream may need same. Investigate downstream breakage first."
-    },
-    {
-      "type": "strategy",
-      "context": "volumeZero_lowValence",
-      "description": "selected: session 257 recommended next target. Pattern: convert silent axiom-discharge (opaque VolumeZeroLowValenceHolds+placeholder) to honest proof by replacing with concrete volumeEigenvalue formula + direct proof. Parallel to session 254's areaSpectrum_discrete refactor."
-    },
-    {
-      "type": "discovery",
-      "context": "session_258_progress",
-      "description": "3 honest proofs this session: physproof_isAware_unconditional (honest 4-condition IsAware), volumeZero_lowValence (LQG valence cutoff via concrete volumeEigenvalue), csg_originary (Bell-causality corollary). Genuine 680\u2192681, silent 55\u219253, open 3\u21922."
-    }
-  ],
+  "activity_strategies": [],
   "effectiveness": [
     {
       "strategy": "direct:four-conjunction-from-stub-witnesses",
@@ -17126,10 +17148,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1553,
+    "journal_insights": 1567,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 13,
+    "activity_events": 0,
     "effectiveness_scored": 249
   },
   "by_module": {

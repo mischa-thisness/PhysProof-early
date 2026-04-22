@@ -482,7 +482,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T08:38:36-06:00 -->
+<!-- Last updated: 2026-04-22T09:03:54-06:00 -->
 
 ## Current Project State
 
@@ -512,17 +512,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       259 sessions
+       261 sessions
 
 ### Next Priority
-Session 260 (or next iteration) has two realistic paths:
+1. **Quantum-gravity domain is still at 2 experiments.** A symmetric
+   exercise on the `paper/awareness/` or `Foundations/Pregeometry/`
+   subtree — turn existing `*_unconditional` or placeholder theorems
+   into testable measurements of their numeric content — would close
+   that gap. Benincasa-Dowker action's 2-d chain example from session
+   254 is an obvious candidate.
 
-1. **Accept the stuck status.** The two remaining sorrys are genuine
-   Mathlib gaps; the project's open-sorry count of 2 is an honest
-   depth-gauge of what's left to prove from the algebraic definitions
-   currently in place.
-
-2. **Begin the UniformSpace.Completion refactor.** In an isolated
-   worktree, define `BosonNParticleSpaceC h n :=
-   UniformSpace.Completion (BosonNParticleSpace h n)` and migrate
-   downstream `BoseFockSpace.ins
+2. **Add `Dimension.temperature` and `Dimension.frequency` to
+   `PhysProof/Foundations/Units.lean`.** 20-line PR; removes
