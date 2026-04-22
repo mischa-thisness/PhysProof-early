@@ -3819,8 +3819,12 @@ function _renderGraphInner(graphEl) {
   }
   function gy(n) {
     var ln = layoutMap[n.id];
-    var m = phaseMeta[n.phase];
-    return phaseYStart[n.phase] + offY + pad + (ln.ly - m.minY) * rowH + nodeH / 2;
+    if (!ln) return 0;
+    // Use the layout band key (ln.phase), not the node's original phase.
+    // In non-phase lenses, these differ (e.g. layer lens uses 301/302/303).
+    var m = phaseMeta[ln.phase];
+    if (!m) return 0;
+    return phaseYStart[ln.phase] + offY + pad + (ln.ly - m.minY) * rowH + nodeH / 2;
   }
 
   var maxLX = 0;
