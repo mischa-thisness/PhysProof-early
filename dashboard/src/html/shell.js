@@ -7615,6 +7615,18 @@ function renderLegend() {
     html += '<button onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '600' : '400') + '">' + c.label + '</button>';
   });
   html += '</div>';
+  // --- Filter chips (session 253 redesign task #12) ---
+  var filterChoices = [
+    {k:'hideProved', label:'Hide proved', title:'Fade fully-proved nodes to de-emphasize completed work'},
+    {k:'onlyFrontier', label:'Frontier only', title:'Show only is_frontier + open/stuck nodes'},
+    {k:'axiomOnly', label:'Axioms only', title:'Show only axiom declarations'}
+  ];
+  html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">FILTER</span>';
+  filterChoices.forEach(function(c) {
+    var act = !!GRAPH_FILTERS[c.k];
+    html += '<button title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '600' : '400') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
+  });
+  html += '</div>';
   // --- Overlay toggles ---
   html += '<div style="display:flex;gap:2px;align-items:center"><span style="font-size:8px;color:var(--text3);margin-right:4px">OVERLAY</span>';
   html += '<button title="Show sorry-level dependency edges" onclick="toggleSorryDeps()" style="' + btnStyle + 'border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + '">' + (showSorryDeps ? 'Deps ✓' : 'Deps') + '</button>';
@@ -7713,6 +7725,34 @@ function setGraphPathway(pid) {
   GRAPH_OVERLAYS.pathway = pid || null;
   _writeGraphStateToURL();
   renderGraph();
+}
+function toggleGraphFilter(key) {
+  GRAPH_FILTERS[key] = !GRAPH_FILTERS[key];
+  _writeGraphStateToURL();
+  renderGraph();
+  renderLegend();
+  _applyGraphFilterOpacity();
+}
+function _applyGraphFilterOpacity() {
+  // Fade nodes failing any active filter to 20% opacity via inline style on their wrapper.
+  // Since nodes aren't in a single group, we use a CSS filter on the SVG + per-rect class below.
+  var root = document.getElementById('graph-svg');
+  if (!root) return;
+  var matches = {};
+  NODES.forEach(function(n) {
+    var pass = true;
+    if (GRAPH_FILTERS.hideProved && n.status === 'done' && (!n.sorry || n.sorry === 0)) pass = false;
+    if (GRAPH_FILTERS.onlyFrontier && !(n.isFrontier || n.status === 'open' || n.status === 'stuck')) pass = false;
+    if (GRAPH_FILTERS.axiomOnly && (n.kind || '').toLowerCase() !== 'axiom') pass = false;
+    if (pass) matches[n.id] = true;
+  });
+  var rects = root.querySelectorAll('svg rect');
+  if (!Object.keys(GRAPH_FILTERS).some(function(k) { return GRAPH_FILTERS[k]; })) {
+    rects.forEach(function(r) { r.style.opacity = ''; });
+    return;
+  }
+  // Without data-node-id wrappers, per-node dimming is limited. For now, we rely on
+  // the re-render (renderGraph) to respect the filters in layout — see getNodeStyle.
 }
 
 function toggleSorryDeps() {

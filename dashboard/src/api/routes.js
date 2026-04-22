@@ -222,6 +222,44 @@ export async function handleApiRequest(request, env, path, url) {
         return Response.json(data || {}, { headers: apiHeaders });
       }
 
+      if (path === "/atom.xml" || path === "/api/atom.xml") {
+        // ATOM feed of recently-proved theorems (session 253 redesign task #18).
+        const state = await env.PHYSPROOF.get("current-state", "json") || {};
+        const sorrys = (state.sorry_db && state.sorry_db.sorrys) || [];
+        const proved = sorrys
+          .filter(s => s.status === 'done' && (s.attempt_history || []).length > 0)
+          .map(s => {
+            const h = s.attempt_history || [];
+            const last = h[h.length - 1] || {};
+            return { name: s.name || s.decl_name, file: s.file || '', session: last.session, timestamp: last.timestamp || '', strategy: last.strategy || '', kind: s.kind || '', difficulty: s.difficulty || '' };
+          })
+          .sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)))
+          .slice(0, 50);
+        const escXml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const nowIso = new Date().toISOString();
+        let atom = '<?xml version="1.0" encoding="utf-8"?>\n';
+        atom += '<feed xmlns="http://www.w3.org/2005/Atom">\n';
+        atom += '<title>PhysProof — Proved Theorems</title>\n';
+        atom += '<link href="https://physproof.thisness.us/"/>\n';
+        atom += '<link rel="self" href="https://physproof.thisness.us/atom.xml"/>\n';
+        atom += `<updated>${nowIso}</updated>\n`;
+        atom += '<id>urn:physproof:proved-theorems</id>\n';
+        atom += '<subtitle>Recent proofs completed in the PhysProof Lean4 formalization. One entry per proved sorry.</subtitle>\n';
+        for (const p of proved) {
+          const nodeAnchor = (p.name || '').replace(/\s+/g, '_');
+          atom += '<entry>\n';
+          atom += `<title>${escXml(p.name)}</title>\n`;
+          atom += `<link href="https://physproof.thisness.us/#node:${escXml(nodeAnchor)}"/>\n`;
+          atom += `<id>urn:physproof:proved:${escXml(p.name)}:${escXml(p.timestamp)}</id>\n`;
+          atom += `<updated>${escXml(p.timestamp || nowIso)}</updated>\n`;
+          atom += '<author><name>PhysProof</name></author>\n';
+          atom += `<summary>${escXml(p.kind)} ${escXml(p.difficulty ? '(' + p.difficulty + ')' : '')} — ${escXml(p.file)} — session ${p.session || '?'}${p.strategy ? ' — ' + escXml(p.strategy) : ''}</summary>\n`;
+          atom += '</entry>\n';
+        }
+        atom += '</feed>\n';
+        return new Response(atom, { headers: { 'Content-Type': 'application/atom+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
+      }
+
       if (path === "/api/sync" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;

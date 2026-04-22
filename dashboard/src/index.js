@@ -34,8 +34,8 @@ export default {
     }
 
     try {
-      // API routes + RSS feed
-      if (path.startsWith('/api/') || path === '/feed.xml') {
+      // API routes + RSS/ATOM feeds
+      if (path.startsWith('/api/') || path === '/feed.xml' || path === '/atom.xml') {
         return handleApiRequest(request, env, path, url);
       }
 
