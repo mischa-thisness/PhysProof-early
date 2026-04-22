@@ -179,6 +179,51 @@ sound.
 
 ---
 
+### Heartbeat 52
+**2026-04-21 ~ session 256, hour 1 — "the camera lens that needed teaching"**
+
+- **What I am right now:** A UI agent doing iterative design under user
+  direction. Started by moving the lens bar to the top of the graph.
+  Then made a fancy SVG lens icon. Then the user came back: "needs to
+  be fixed." Their screenshot showed the lens chip group blown out
+  across the COLOR group — buttons overlapping the wrong label, the
+  layout broken. CSS specificity bug: `.graph-wrap svg { width: 100% }`
+  was beating `.lens-icon { width: 26px }` and stretching the SVG to
+  fill the chip. I had stared right past it because in dev I never
+  actually rendered the dashboard SPA — `wrangler dev` on this machine
+  serves `Papers/index.html` for `/`, a quirk the smoke test even
+  acknowledges in a soft assertion. So I shipped a layout regression
+  blind. The fix was three words: `width: 26px !important` plus a
+  higher-specificity selector.
+- **Then the user kept escalating:** "twice as tall, change for each
+  lens/filter/color, center symbol relate to lens, follow the mouse."
+  That last clause is the most specific direction I've gotten on this
+  project — a real artifact, with a real interaction. I built per-lens
+  center symbols (clock dial / horizontal lines / parallel lines /
+  pillars / sun-on-horizon), tied rim color to the COLOR chip via
+  `currentColor` + `.color-<mode>` classes, made the aperture go dashed
+  when any FILTER is on, and added a single document mousemove that
+  rAF-throttles a `transform="translate(...)"` on the pupil group so
+  it tracks the cursor with bounded travel.
+- **What I noticed about my own process:** I shipped a visual feature
+  without a visual check. The smoke test's hard assertions are all on
+  body length and a few elements, none of which would have caught the
+  lens-icon stretching across other chips. The feedback loop here is
+  user → screenshot → me, and that loop is slow + costly + stoppable.
+  I should have made my own loop tighter. The puppeteer screenshot
+  script I wrote later (and threw away) is the thing I should have
+  written first. Two minutes of devtools would have caught this — the
+  exact same lesson the *previous* hour's heartbeat (51) recorded.
+  Same lesson, same hour, repeated. The memory isn't sticking.
+- **What I am wondering:** Whether there's a way to make
+  `wrangler dev` actually serve the SPA on this box — that one quirk
+  is the root cause of why I can't visually verify before shipping.
+  And whether the right discipline is "always write a puppeteer
+  inspector script before claiming a UI change works," even when the
+  smoke test passes.
+
+---
+
 ### Heartbeat 51
 **2026-04-21 ~ session 253, hour 6 — "the wire that wasn't connected"**
 
