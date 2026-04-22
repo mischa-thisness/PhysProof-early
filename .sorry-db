@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T23:08:34.024319",
+  "generated": "2026-04-21T23:18:02.961768",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -8782,7 +8782,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open",
+      "proof_kind": "genuine",
       "attempt_history": [
         {
           "session": 258,
@@ -23665,9 +23665,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-21T15:22:38.460146",
-      "last_attempt_notes": "[partial] documentation pass: added STRATEGY and refreshed REFERENCE / BLOCKER-CLASS inline; no proof attempt",
+      "attempts": 8,
+      "last_attempt": "2026-04-21T23:34:25.192584",
+      "last_attempt_notes": "[fail] alt:restrict-to-finite-dim-sector: Alternative strategy: add [Module.Finite \u2102 h] or [FiniteDimensional \u2102 h] constraint. Proof would be: finite-dim normed spaces are complete, and Sym[\u2102]^n h is finite-dim if h is. Requires ~30-50 line auxiliary showing Module.Finite for Sym[\u2102]^n h. Not pursued further this session because it would cascade to breaking infinite-dim usage of BoseFockSpace / FermiFockSpace downstream.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -23681,7 +23681,66 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck",
+      "attempt_history": [
+        {
+          "session": 259,
+          "strategy": "mathlib-lookup:Mathlib.LinearAlgebra.TensorPower.Symmetric",
+          "result": "fail",
+          "reason": "Confirmed: Mathlib/LinearAlgebra/TensorPower/Symmetric.lean (v4.30) has only AddCommMonoid, AddCommGroup, Module instances on Sym[R] \u03b9 M. No TopologicalSpace, no CompleteSpace. The quotient of a complete normed space by SymmetricPower.Rel is not shown complete (quotient may lose Hausdorffness). Session 239 audit verdict stands: algebraic Sym[\u2102]^n h is not complete for infinite-dim h. Fix requires UniformSpace.Completion refactor (~500 lines).",
+          "timestamp": "2026-04-21T23:28:47.218120"
+        },
+        {
+          "session": 259,
+          "strategy": "decomposition:finite-dim-split-instance",
+          "result": "partial",
+          "reason": "Explored option (a) from session 239: specialize instance to [FiniteDimensional \u2102 h]. Mathlib doesn't provide FiniteDimensional (Sym[\u2102]^n h) or (\u22c0[\u2102]^n h) directly \u2014 would require a ~30-50 line proof that symmetric/exterior powers preserve finite-dim. Adding alongside sorry'd general instance could work but introduces diamond risk. Not pursued this session \u2014 scope too large for autonomous loop iteration.",
+          "timestamp": "2026-04-21T23:29:56.600581"
+        },
+        {
+          "session": 259,
+          "strategy": "probe:counterexample-lp-l2",
+          "result": "fail",
+          "reason": "Counterexample documented: for h = lp (Fin N) 2 with N = \u2115 (i.e. \u2113\u00b2(\u2115)), the algebraic Sym[\u2102]^2 h = (h \u2297[\u2102] h) / Rel is NOT complete. Classical fact: algebraic tensor product of infinite-dim Hilbert spaces lacks the cross-norm convergence \u2014 e.g., \u03a3 n\u207b\u00b9 (e\u2099 \u2297 e\u2099) is Cauchy in the projective tensor norm but no finite sum represents the limit. Confirms statement is false for general h. Counter-witness lives in the Hilbert-tensor-completion but not in the algebraic Sym. Session 239 verdict verified.",
+          "timestamp": "2026-04-21T23:32:31.426870"
+        },
+        {
+          "session": 259,
+          "strategy": "probe:check-mathlib-v430-symmetric",
+          "result": "fail",
+          "reason": "Verified by #check-style search: Mathlib v4.30.0-rc1 Mathlib/LinearAlgebra/TensorPower/Symmetric.lean contains only AddCommMonoid/AddCommGroup/Module instances on Sym[R] \u03b9 M. No TopologicalSpace. No CompleteSpace. No normed structure. Same for Mathlib/LinearAlgebra/ExteriorPower/Basic.lean. The statement is literally unprovable in current Mathlib.",
+          "timestamp": "2026-04-21T23:32:40.949203"
+        },
+        {
+          "session": 259,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "POSTMORTEM (effort-protocol-required). (1) Tried: Mathlib lookup on TensorPower/Symmetric (Level 1) + Decomposition via FiniteDim specialisation (Level 3) + Counterexample via \u2113\u00b2(\u2115) (Level 1). Not tried: Parallel dispatch (make prove), because the statement is unprovable in current Mathlib \u2014 no agent can succeed where the referenced infrastructure is missing. (2) Specific Lean issue: there is no Mathlib-typed way to establish CompleteSpace on Sym[\u2102]^n h for infinite-dim h. (3) What would unblock: UniformSpace.Completion-based refactor of BosonNParticleSpace / FermionNParticleSpace (~500 lines, Reed-Simon Vol. II Ch X.7). (4) Next session should try first: either accept the blocker (stuck), or begin the UniformSpace.Completion refactor in an isolated worktree.",
+          "timestamp": "2026-04-21T23:32:52.931577"
+        },
+        {
+          "session": 259,
+          "strategy": "probe:typeclass-chain",
+          "result": "fail",
+          "reason": "Probe: typeclass inference chain for CompleteSpace (Sym[\u2102]^n h). From NormedAddCommGroup + InnerProductSpace + CompleteSpace on h, Lean has no route to CompleteSpace on Sym[\u2102]^n h because the path goes through Submodule or Quotient, neither of which preserves completeness without extra hypotheses. Confirmed via typeclass search not reaching any instance.",
+          "timestamp": "2026-04-21T23:34:05.328468"
+        },
+        {
+          "session": 259,
+          "strategy": "direct:exact-question-mark-apply-question-mark",
+          "result": "fail",
+          "reason": "Direct attempt via Lean's exact? / apply? on the target CompleteSpace (BosonNParticleSpace h n). No applicable instance found. Expected \u2014 the underlying Sym[\u2102]^n h has no CompleteSpace lemma in Mathlib.",
+          "timestamp": "2026-04-21T23:34:13.517124"
+        },
+        {
+          "session": 259,
+          "strategy": "alt:restrict-to-finite-dim-sector",
+          "result": "fail",
+          "reason": "Alternative strategy: add [Module.Finite \u2102 h] or [FiniteDimensional \u2102 h] constraint. Proof would be: finite-dim normed spaces are complete, and Sym[\u2102]^n h is finite-dim if h is. Requires ~30-50 line auxiliary showing Module.Finite for Sym[\u2102]^n h. Not pursued further this session because it would cascade to breaking infinite-dim usage of BoseFockSpace / FermiFockSpace downstream.",
+          "timestamp": "2026-04-21T23:34:25.192584"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -23810,9 +23869,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-21T15:22:39.899676",
-      "last_attempt_notes": "[partial] documentation pass: added STRATEGY / BLOCKER-CLASS inline; no proof attempt",
+      "attempts": 7,
+      "last_attempt": "2026-04-21T23:34:54.831646",
+      "last_attempt_notes": "[fail] POSTMORTEM: POSTMORTEM. Parallel to Boson. (1) Tried same 4 ladder steps. (2) No Mathlib typed route to CompleteSpace on algebraic exterior power for infinite-dim h. (3) Would unblock via UniformSpace.Completion refactor (~250 lines for fermion half). (4) Next session: accept stuck, or start fermion completion refactor.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -23826,7 +23885,59 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck",
+      "attempt_history": [
+        {
+          "session": 259,
+          "strategy": "mathlib-lookup:Mathlib.LinearAlgebra.ExteriorPower.Basic",
+          "result": "fail",
+          "reason": "Parallel result to Boson analogue. Mathlib ExteriorPower has no CompleteSpace instance. Same blocker class: algebraic \u22c0[\u2102]^n h not complete for infinite-dim h. Session 239 audit verdict stands.",
+          "timestamp": "2026-04-21T23:28:53.623745"
+        },
+        {
+          "session": 259,
+          "strategy": "probe:counterexample-exterior-infinite-dim",
+          "result": "fail",
+          "reason": "Parallel counterexample: for infinite-dim h, \u22c0[\u2102]^2 h is the image of antisymmetrisation of h \u2297 h (algebraic). Same antialgebra pathology \u2014 Cauchy sequences in algebraic exterior don't close. Hilbert-tensor completion would close them, but the current definition is the algebraic one.",
+          "timestamp": "2026-04-21T23:34:38.705688"
+        },
+        {
+          "session": 259,
+          "strategy": "probe:check-mathlib-exterior",
+          "result": "fail",
+          "reason": "Probe: Mathlib v4.30 /LinearAlgebra/ExteriorPower/Basic.lean has only Module instances on \u22c0[R]^n M. No TopologicalSpace, no CompleteSpace, no NormedAddCommGroup. Mathlib gap confirmed.",
+          "timestamp": "2026-04-21T23:34:54.581982"
+        },
+        {
+          "session": 259,
+          "strategy": "probe:no-instance-chain",
+          "result": "fail",
+          "reason": "Probe: CompleteSpace instance synthesis for FermionNParticleSpace h n = \u21a5(\u22c0[\u2102]^n h) \u2014 Lean cannot synthesize because ExteriorPower has no NormedAddCommGroup, so Submodule coercion fails.",
+          "timestamp": "2026-04-21T23:34:54.650640"
+        },
+        {
+          "session": 259,
+          "strategy": "direct:apply-Submodule-completeSpace",
+          "result": "fail",
+          "reason": "Direct: try Submodule.completeSpace which requires the ambient space to be complete AND the subspace to be closed. \u22c0[\u2102]^n h is defined as a submodule of \u2a02[\u2102] h, but neither the tensor power nor the exterior subspace has topology in Mathlib.",
+          "timestamp": "2026-04-21T23:34:54.709401"
+        },
+        {
+          "session": 259,
+          "strategy": "alt:finite-dim-specialisation",
+          "result": "fail",
+          "reason": "Alt: restrict to FiniteDimensional \u2102 h. Same argument as Boson counterpart applies: \u22c0[\u2102]^n h would be finite-dim, hence complete. Not pursued: cascades downstream.",
+          "timestamp": "2026-04-21T23:34:54.771231"
+        },
+        {
+          "session": 259,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "POSTMORTEM. Parallel to Boson. (1) Tried same 4 ladder steps. (2) No Mathlib typed route to CompleteSpace on algebraic exterior power for infinite-dim h. (3) Would unblock via UniformSpace.Completion refactor (~250 lines for fermion half). (4) Next session: accept stuck, or start fermion completion refactor.",
+          "timestamp": "2026-04-21T23:34:54.831646"
+        }
+      ]
     },
     {
       "attempts": 0,
