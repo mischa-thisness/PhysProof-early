@@ -5281,11 +5281,15 @@ function _renderGraphInner(graphEl) {
         svg += '<path d="' + pwPath + '" fill="none" stroke="' + pwColor + '" stroke-width="7" opacity="0.15" stroke-linecap="round"/>';
         svg += '<path d="' + pwPath + '" fill="none" stroke="' + pwColor + '" stroke-width="2.5" opacity="0.85" stroke-linecap="round"/>';
       }
-      // Numbered step badges
+      // Numbered step badges — use paint-order stroke-fill so the digit has
+      // a dark outline around white glyph text, legible on any pathway color
+      // (bootstrap-loop's --phase-9 is white in dark theme, made this invisible before).
       pwPoints.forEach(function(pt, idx) {
         var bx = pt.x - 42, by = pt.y - 42;
-        svg += '<circle cx="' + bx + '" cy="' + by + '" r="10" fill="' + pwColor + '" stroke="var(--bg3)" stroke-width="2"/>';
-        svg += '<text x="' + bx + '" y="' + (by + 4) + '" text-anchor="middle" font-size="11" font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="700" fill="#fff">' + (idx + 1) + '</text>';
+        svg += '<circle cx="' + bx + '" cy="' + by + '" r="11" fill="' + pwColor + '" stroke="var(--bg3)" stroke-width="2"/>';
+        svg += '<text x="' + bx + '" y="' + (by + 4) + '" text-anchor="middle" font-size="12" font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="800" '
+            + 'fill="#fff" stroke="rgba(0,0,0,0.85)" stroke-width="2.5" paint-order="stroke fill" stroke-linejoin="round">'
+            + (idx + 1) + '</text>';
       });
     }
   }
