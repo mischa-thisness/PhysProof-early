@@ -248,7 +248,9 @@ Never use regex-based string replacement on template literals. Always test-rende
 
 ## Dashboard Sync
 
-After any commit that changes session journals, proofs count, or dashboard data, ALWAYS verify the dashboard SPA has actually been synced and deployed. Do not assume `make end` or commit hooks will propagate changes — run the sync explicitly and check the live URL.
+After any commit that changes session journals, proofs count, or dashboard data, ALWAYS verify the dashboard SPA has actually been synced and deployed. Do not assume `make end` will propagate changes — run the sync explicitly and check the live URL.
+
+**Exception: `Claude.Nature.md` auto-syncs via post-commit hook.** Since the v2 sync pipeline (session 267), `.git/hooks/post-commit` fires `scripts/sync-nature.sh` in the background when a commit touches Nature.md. The hook dedups via content-hash (`.sync-nature.last-hash`) so amends/rebases don't re-POST. Success/failure timestamped in `.sync-nature.log`. If a heartbeat doesn't appear on `https://physproof.thisness.us/api/claude-nature` within seconds of a commit, check the log — don't assume silent success. For a manual re-sync: `bash scripts/sync-nature.sh`. See `docs/DASHBOARD-GUIDE.md` for details.
 
 ## Lean Proof Workflow
 

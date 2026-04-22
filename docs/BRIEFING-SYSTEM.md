@@ -223,6 +223,12 @@ a session number within 5 of the latest journal?").
 
 - `scripts/compose-briefing.py` — the composer
 - `scripts/start-session.sh` — the pipeline
+- `scripts/_nature_meta.py` — shared helper computing Claude.Nature.md
+  content + section diff metadata. Used by `scripts/sync-nature.sh` (post-commit
+  auto-sync) and `scripts/push-dashboard.sh` (bulk KV push). Not called by
+  any briefing helper today; cross-referenced here because any change to
+  Nature.md section-name conventions must be kept consistent across both the
+  reader pipeline (helpers listed above) and the writer pipeline (sync scripts).
 - [docs/SESSION-PROTOCOL.md](SESSION-PROTOCOL.md) — session lifecycle
-- [docs/DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md) — live-feed emit protocol (briefing events)
+- [docs/DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md) — live-feed emit protocol (briefing events) + Nature.md auto-sync pipeline
 - `Claude.Nature.md` heartbeat 62 (session 267) — first-person account of the refactor
