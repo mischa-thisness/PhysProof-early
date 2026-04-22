@@ -644,6 +644,43 @@ def OSTheory.hasMassGap (os : OSTheory) (Δ : ℝ) : Prop :=
     ∀ (x y : EuclideanSpace4),
       |K (combinePoints x y)| ≤ C * Real.exp (-Δ * |x 0 - y 0|)
 
+/-- Mass gap with an *explicitly exposed* exponential-decay constant `C`.
+
+    This is the session-257 strengthening of `OSTheory.hasMassGap` that
+    makes the kernel bound constant `C` visible in the signature rather
+    than hiding it inside an existential. The two predicates are related by
+
+      `hasMassGapWithConstant Δ C  →  hasMassGap Δ`      (trivial direction)
+      `hasMassGap Δ  →  ∃ C, hasMassGapWithConstant Δ C` (trivial direction)
+
+    **Why the explicit-C form is needed.** When we pass to a thermodynamic
+    limit `L → ∞`, each finite-volume theory `os_L` has its own
+    `(C_L, K_L)`. If `C_L` is allowed to diverge as `L → ∞`, no limiting
+    kernel `K_∞` exists (counterexample: `C_L = 10^L`). The uniform-C
+    form lets us state "all finite volumes use the *same* `C_∞`", which
+    is the hypothesis weak-* compactness (Banach-Alaoglu) needs to
+    extract `K_∞` with the same bound.
+
+    Reference: Glimm & Jaffe, *Quantum Physics*, Thm 18.2.3
+    (uniform exponential-decay bounds in the thermodynamic limit);
+    Reed & Simon I, §III.3 (weak-* compactness of bounded families). -/
+def OSTheory.hasMassGapWithConstant (os : OSTheory) (Δ C : ℝ) : Prop :=
+  0 < Δ ∧ 0 < C ∧
+  ∃ (K : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ),
+    -- K represents S₂: the Schwinger functional agrees with integration against K
+    (∀ f : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ,
+      os.schwingerFn 2 f = ∫ p, K p * f p) ∧
+    -- K decays exponentially in the Euclidean time separation, with constant C
+    ∀ (x y : EuclideanSpace4),
+      |K (combinePoints x y)| ≤ C * Real.exp (-Δ * |x 0 - y 0|)
+
+/-- The explicit-C form of the mass gap implies the existential form. -/
+theorem OSTheory.hasMassGap_of_hasMassGapWithConstant
+    {os : OSTheory} {Δ C : ℝ} (h : os.hasMassGapWithConstant Δ C) :
+    os.hasMassGap Δ := by
+  obtain ⟨hΔ, _hC, K, hrep, hdec⟩ := h
+  exact ⟨hΔ, C, K, hrep, hdec⟩
+
 /-! ### Trivial OS theory (existence witness)
 
 The trivial OS theory has zero n-point Schwinger functions for n ≥ 1 and the
@@ -743,6 +780,20 @@ noncomputable def trivialOSTheory : OSTheory where
 theorem trivialOSTheory_hasMassGap {Δ : ℝ} (hΔ : 0 < Δ) :
     trivialOSTheory.hasMassGap Δ := by
   refine ⟨hΔ, 1, fun _ => 0, ?_, ?_⟩
+  · intro f
+    change trivialSchwingerFunction 2 f = ∫ p, 0 * f p
+    rw [trivialSchwingerFunction_pos (show (2 : ℕ) ≠ 0 by omega)]
+    simp
+  · intro x y
+    simp only [abs_zero, one_mul]
+    exact le_of_lt (Real.exp_pos _)
+
+/-- The trivial OS theory satisfies the uniform-C mass gap with witness
+    `(C, K) = (1, 0)`. Sanity check that the new `hasMassGapWithConstant`
+    predicate is inhabited. -/
+theorem trivialOSTheory_hasMassGapWithConstant {Δ : ℝ} (hΔ : 0 < Δ) :
+    trivialOSTheory.hasMassGapWithConstant Δ 1 := by
+  refine ⟨hΔ, one_pos, fun _ => 0, ?_, ?_⟩
   · intro f
     change trivialSchwingerFunction 2 f = ∫ p, 0 * f p
     rw [trivialSchwingerFunction_pos (show (2 : ℕ) ≠ 0 by omega)]

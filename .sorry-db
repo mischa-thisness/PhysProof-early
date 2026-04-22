@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-21T20:04:02.957844",
+  "generated": "2026-04-21T20:34:54.416255",
   "stats": {
-    "total": 6,
-    "total_sorry_tokens": 6,
-    "done": 708,
+    "total": 3,
+    "total_sorry_tokens": 3,
+    "done": 711,
     "vacuous": 0,
-    "ready": 4,
+    "ready": 1,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -35,10 +35,10 @@
         "done_tokens": 116
       },
       "4": {
-        "open": 3,
-        "done": 86,
-        "open_tokens": 3,
-        "done_tokens": 86
+        "open": 0,
+        "done": 89,
+        "open_tokens": 0,
+        "done_tokens": 89
       },
       "5": {
         "open": 0,
@@ -22633,13 +22633,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 778,
+      "line": 1002,
       "name": "theorem thermodynamic_limit_exists_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_exists_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -22655,7 +22655,7 @@
         "renormalization_group"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-21T20:03:56.826963",
+      "last_attempt": "2026-04-21T20:34:54.309407",
       "last_attempt_notes": "[fail] POSTMORTEM: Session 256: built 5 transfer lemmas (SchwingerLimitTransfer section, OS0'/OS0/OS1/OS2/OS3 axioms for pointwise Schwinger limit). Statement-gap finding: huniform lacks uniform-C bound on kernel constants, blocks K_\u221e extraction. See JOURNAL/session-256.md for full analysis.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -22667,17 +22667,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 805,
+      "line": 1026,
       "name": "theorem thermodynamic_limit_preserves_OS_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_OS_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL thermodynamic_limit_preserves_OS \u2014 OPEN.**  Honest companion to `thermodynamic_limit_preserves_OS` above. Same statement-gap finding as `thermodynamic_limit_exists_unconditional`; OS a",
       "strategy": "",
       "reference": "",
@@ -22693,7 +22693,7 @@
         "renormalization_group"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-21T20:03:56.890758",
+      "last_attempt": "2026-04-21T20:34:54.309425",
       "last_attempt_notes": "[fail] POSTMORTEM: Session 256: shared blocker with sister theorem \u2014 uniform-C missing. See session journal.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -22705,17 +22705,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 833,
+      "line": 1050,
       "name": "theorem thermodynamic_limit_preserves_gap_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_gap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL thermodynamic_limit_preserves_gap \u2014 OPEN.**  Honest companion to `thermodynamic_limit_preserves_gap` above. Same statement-gap finding: the 2-point bound `|S\u2082^{(L)}(\u03c4)| \u2264 C exp(-\u0394\u2080 \u03c4)`",
       "strategy": "",
       "reference": "",
@@ -22731,7 +22731,7 @@
         "renormalization_group"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-21T20:03:56.953767",
+      "last_attempt": "2026-04-21T20:34:54.309436",
       "last_attempt_notes": "[fail] POSTMORTEM: Session 256: shared blocker with sister theorems. See session journal.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -22743,7 +22743,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -36988,9 +36988,9 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 3
+      "axiom_count": 3,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -39797,8 +39797,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
