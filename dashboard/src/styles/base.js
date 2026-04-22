@@ -179,10 +179,14 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-wrap::-webkit-scrollbar-track { background: transparent; }
 .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 .graph-wrap svg { width: 100%; min-width: 320px; display: block; }
-.graph-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--bg2) 80%, transparent), var(--bg1)); position: sticky; top: 0; z-index: 5; }
+/* Two-row stack: row 1 (lens / color / filter) is sized to the lens icon
+   plus a thin margin; row 2 (overlay / story) sits below at natural height. */
+.graph-controls { display: flex; flex-direction: column; gap: 6px; padding: 6px 10px 8px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--bg2) 80%, transparent), var(--bg1)); position: sticky; top: 0; z-index: 5; }
+.graph-controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.graph-controls-row-1 { min-height: 56px; } /* lens (52px) + 4px slack */
 .graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
 .graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
-@media (max-width: 720px) { .graph-controls { padding: 6px 8px; gap: 6px; } }
+@media (max-width: 720px) { .graph-controls { padding: 5px 8px 6px; gap: 5px; } .graph-controls-row { gap: 6px; } }
 /* Lens icon — base color matches the sysmetrics widget (#a68ee7 violet).
    Per-COLOR-mode classes still override when the user picks a non-default
    palette, but the default + status mode read as the sysmetrics tint. */
