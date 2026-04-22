@@ -54,16 +54,37 @@ VALID_DOMAINS = {
 def classify_domain(filename, dashboard_override=None):
     """Classify a validation file into a physics domain.
 
-    If ``dashboard_override`` is a string in ``VALID_DOMAINS`` it takes
-    precedence over the filename-prefix heuristic. This lets new
+    If ``dashboard_override`` is a non-empty string in ``VALID_DOMAINS`` it
+    takes precedence over the filename-prefix heuristic. This lets new
     ``Validation/*Test.lean`` files opt into an explicit domain via the
     ``domain:`` field in their ``@dashboard`` YAML block without having
-    to edit ``DOMAIN_RULES``. Falls back to prefix match, then ``other``.
+    to edit ``DOMAIN_RULES``.
+
+    Fixture / grep pattern (inside a Lean file's docstring):
+
+        /- @dashboard
+        id: chsh_loophole_free
+        label: "CHSH (loophole-free)"
+        phase: 3
+        domain: quantum_info
+        -/
+
+    If ``dashboard_override`` is provided but not in ``VALID_DOMAINS``, a
+    warning is printed to stderr and classification falls back to the
+    filename-prefix heuristic (then to ``other``). This matches the
+    script's general "warn-and-continue" style (cf. ``parse_experiment_blocks``).
     """
     if isinstance(dashboard_override, str):
         d = dashboard_override.strip()
-        if d in VALID_DOMAINS:
-            return d
+        if d:
+            if d in VALID_DOMAINS:
+                return d
+            print(
+                f"WARNING: @dashboard domain override '{d}' not in valid domains "
+                f"{sorted(VALID_DOMAINS)} (file: {filename}). Falling back to "
+                f"filename-prefix classifier.",
+                file=sys.stderr,
+            )
     stem = filename.replace("Test.lean", "").replace(".lean", "")
     for prefixes, domain in DOMAIN_RULES:
         for prefix in prefixes:
