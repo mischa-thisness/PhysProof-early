@@ -284,7 +284,7 @@ if os.path.isfile('README.md'):
 
 # Reference docs for modal popups on dashboard
 docs_payload = {}
-for doc_name in ['ARCHITECTURE', 'SESSION-PROTOCOL', 'PARALLEL-SESSIONS', 'AUDIT-PROTOCOL', 'DASHBOARD-GUIDE', 'GOTCHAS', 'FRONTIER-RESEARCH']:
+for doc_name in ['ARCHITECTURE', 'SESSION-PROTOCOL', 'BRIEFING-SYSTEM', 'PARALLEL-SESSIONS', 'AUDIT-PROTOCOL', 'DASHBOARD-GUIDE', 'GOTCHAS', 'FRONTIER-RESEARCH']:
     doc_path = os.path.join('docs', doc_name + '.md')
     if os.path.isfile(doc_path):
         with open(doc_path) as f:
