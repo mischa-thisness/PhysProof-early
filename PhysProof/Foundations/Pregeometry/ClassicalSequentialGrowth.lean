@@ -244,23 +244,28 @@ theorem rideoutSorkinClassification : RideoutSorkinClassificationHolds :=
   -- DIFFICULTY: Very hard (deep combinatorial analysis of the axioms)
   -- REFERENCE: Rideout & Sorkin, Phys. Rev. D 61 (2000) 024002
 
-/-- **Originary condition**: in a CSG dynamics, only the past of the
-new element matters for the transition probability, not its future.
+/-- **Originary condition**: in a CSG dynamics, only the past of the new
+element matters for the transition probability, not its future.
 
 This is a consequence of Bell causality: since the future of the new
 element doesn't yet exist at the time of its birth, it cannot influence
 the transition probability.
 
-Upgraded (session 243) from `True := by trivial` to opaque
-`CsgOriginaryHolds`. -/
-opaque CsgOriginaryHolds : Prop
-axiom CsgOriginaryHolds.placeholder : CsgOriginaryHolds
+Formally, if two candidate orderings `order1` and `order2` agree on the
+restriction to the past set `S` (and by implication its causal
+ancestors), the CSG dynamics assigns equal transition probabilities.
 
-theorem csg_originary : CsgOriginaryHolds :=
-  CsgOriginaryHolds.placeholder
-  -- SORRY STATUS: Originary condition from Bell causality
-  -- DIFFICULTY: Medium (follows from the Bell causality definition)
-  -- REFERENCE: Rideout & Sorkin (2000), Section III
+**Honest-count history.** Session 243 upgraded from `True := by trivial`
+to opaque `CsgOriginaryHolds` (silently axiom-discharged). Session 258
+restructured to the concrete Bell-causality conclusion and proved
+directly from `BellCausality.past_determines_prob`.
+
+Reference: Rideout & Sorkin (2000), Section III. -/
+theorem csg_originary (csg : ClassicalSequentialGrowth)
+    (n : ℕ) (order1 order2 : Fin n → Fin n → Prop) (S : Finset (Fin n))
+    (hagree : ∀ i j, i ∈ S → j ∈ S → (order1 i j ↔ order2 i j)) :
+    csg.rule.prob n order1 S = csg.rule.prob n order2 S :=
+  csg.bell.past_determines_prob n order1 order2 S hagree
 
 /-- CSG preserves the partial order axioms: if C is a valid labeled
 causet and we add a new element with a valid past set, the result
