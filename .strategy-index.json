@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T23:45:12.680760",
+  "generated": "2026-04-22T08:38:33.220379",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -13310,61 +13310,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "areaSpectrum_discrete",
-      "description": "Direct proof via List.single_le_sum: factor 8\u03c0\u03b3 (positive), reduce to showing sqrt(3/4) \u2264 \u03a3 sqrt(j(j+2)/4); witness j\u22651 gives j(j+2)\u22653, so sqrt monotonicity + non-negativity of other terms finishes."
-    },
-    {
-      "type": "strategy",
-      "context": "bdAction_2d_chain_example",
-      "description": "Construct CausalSet (Fin 2) via anonymous-structure syntax (inherits from Fin's LinearOrder). On Fin 2 all open causal intervals are empty, so each of 3 ordered pairs contributes k=0 term bdCoefficient2d 0 = 2, total 6. Approach: provide witness, then decide/rfl/norm_num on the finite sum."
-    },
-    {
-      "type": "pattern",
-      "context": "fin_cases_decide",
-      "description": "Pattern: for statements universally quantified over Fin n, use 'fin_cases x <;> fin_cases y <;> ... <;> decide' to exhaustively reduce to decidable base cases. Combined with simp only for structural unfoldings, this dispatches finite-state claims in 1-2 lines."
-    },
-    {
-      "type": "strategy",
-      "context": "session_255",
-      "description": "ingested briefing: 2 open (both stuck Mathlib-blockers), 708 done, 55 silent axiom-discharged inflating count. Investigating FockSpace blockers first \u2014 session 239 flagged statements as FALSE for infinite-dim h. Need to see downstream impact of FiniteDimensional fix."
-    },
-    {
-      "type": "discovery",
-      "context": "FockSpace.instCompleteSpace",
-      "description": "confirmed: no Module.Finite instance for Sym[R] \u03b9 M or PiTensorProduct in Mathlib v4.30 yet. Even the FiniteDimensional path is blocked by missing upstream instances."
-    },
-    {
-      "type": "strategy",
-      "context": "weighted_stepFun_L2_convergence",
-      "description": "plan: convert project-level axiom to derived theorem using sharp stepFun_tendsto_ae_of_finite_borel_measure axiom. Eliminates 1 project axiom."
-    },
-    {
-      "type": "discovery",
-      "context": "bit_implies_it",
-      "description": "structural finding: even after fixing exfalso vacuity, the theorem may still be vacuous when \u03c3(T) \u2229 \u211a has no excited states. Real fix needs uniform \u0394\u2080 across all rational embeddings + \u211a-density argument."
-    },
-    {
-      "type": "pattern",
-      "context": "_unconditional companion",
-      "description": "session 247 pattern extended beyond conditional-form: also useful for exfalso-vacuous theorems. Add honest variant with corrected hypotheses + sorry; keep original as documented reduction. Net: +1 tracked open, 0 axiom delta."
-    },
-    {
-      "type": "strategy",
-      "context": "thermodynamic_limit_preserves_gap_unconditional",
-      "description": "new iteration: top-ranked target (score 43, LIKELY_TRUE). Attempt construction of InfiniteVolumeLimitData using existing geometric_cauchy_bound. Time-box to 30m or 50 lines."
-    },
-    {
-      "type": "strategy",
-      "context": "thermodynamic_limit_exists_unconditional",
-      "description": "Plan: build single helper constructInfiniteVolumeLimit (d family \u0394\u2080 h\u0394\u2080 hdecay huniform) \u2192 InfiniteVolumeLimitData. limitTheory.schwingerFn := schwinger_limit (already proved). Transfer OS0-OS4 through pointwise Tendsto. Use Cauchy bound + temperedness at L=1 for uniform temperedness bound. All 3 _u"
-    },
-    {
-      "type": "discovery",
-      "context": "thermodynamic_limit_exists_unconditional",
-      "description": "Statement gap: huniform gives mass gap at each L with private (C_L, K_L), but nothing uniform-bounds C_L. Counterexample: os_L = dilated versions where C_L grows (e.g. 10^L) while still satisfying hasMassGap \u0394\u2080. Limit Sinf 2 would be a distribution, not a function \u2014 no representing kernel. Theorem n"
-    },
-    {
       "type": "pattern",
       "context": "Tendsto.congr'-for-OS-axiom-transfer",
       "description": "Pattern: for each OS axiom, build EventuallyEq between family and transformed-family sequences (via os_L reproduction), then apply tendsto_nhds_unique with Tendsto.congr' to transfer the OS axiom through pointwise limit. Uniform across OS0'/OS0/OS1/OS3; reflection_positivity uses ge_of_tendsto on fi"
@@ -17184,7 +17129,7 @@
     "journal_insights": 1553,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 24,
+    "activity_events": 13,
     "effectiveness_scored": 249
   },
   "by_module": {
