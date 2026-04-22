@@ -440,8 +440,8 @@ const HTML_BODY = `
       <h2 style="color:var(--blue);margin:0 0 4px">Site Analytics</h2>
       <p style="color:var(--text3);font-size:9px;margin:0 0 12px">Powered by <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">Cloudflare Web Analytics</a> &mdash; privacy-first, no cookies, no tracking</p>
       <div class="analytics-periods">
-        <button class="active" onclick="loadAnalytics(7)">7 days</button>
-        <button onclick="loadAnalytics(30)">30 days</button>
+        <button onclick="loadAnalytics(7)">7 days</button>
+        <button class="active" onclick="loadAnalytics(30)">30 days</button>
         <button onclick="loadAnalytics(90)">90 days</button>
       </div>
       <div id="analytics-content"><div style="color:var(--text3);padding:20px 0;text-align:center">Loading analytics...</div></div>
@@ -3345,13 +3345,65 @@ function getNodeStyle(node, isSelected) {
       dash: '',
     };
   }
-  return {
+  var baseStyle = {
     sc: isSimulation ? 'var(--phase-9)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation, isGUT: isGUT, isValidation: false,
     stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : (isProven && isGUT) ? 'var(--phase-8)' : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
     fill: isSimulation ? 'var(--node-fill-simulation)' : isGUT ? gutFill : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isSelected ? 'var(--node-fill-selected)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
     dash: isAudit ? ' stroke-dasharray="5 2"' : isAxiom ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '',
   };
+  // Session 253 redesign: apply COLOR lens override.
+  // Status is the default (baseStyle above). Other modes replace stroke+fill.
+  var mode = (typeof GRAPH_COLOR_MODE === 'string') ? GRAPH_COLOR_MODE : 'status';
+  if (mode === 'status') return baseStyle;
+  var overrideStroke = null, overrideFill = null;
+  if (mode === 'kind') {
+    var kind = (node.kind || '').toLowerCase();
+    var kMap = {
+      theorem: 'var(--green)', lemma: 'var(--green)',
+      def: 'var(--cyan)', opaque: 'var(--cyan)', abbrev: 'var(--cyan)',
+      instance: 'var(--purple)',
+      axiom: 'var(--coral)',
+      structure: 'var(--amber)', class: 'var(--amber)'
+    };
+    overrideStroke = kMap[kind] || 'var(--text3)';
+    overrideFill = 'color-mix(in srgb, ' + overrideStroke + ' 14%, var(--bg3))';
+  } else if (mode === 'trust') {
+    // Higher trust_max = more dependent on physics axioms or open sorrys.
+    // 0 = pristine proof, 1 = mathlib-debt, 2 = physics-axiom, 3 = has open sorry.
+    var t = typeof node.trust_max === 'number' ? node.trust_max : (node.sorry > 0 ? 3 : 0);
+    var tMap = ['var(--green)', 'var(--cyan)', 'var(--amber)', 'var(--coral)'];
+    overrideStroke = tMap[t] || 'var(--text3)';
+    overrideFill = 'color-mix(in srgb, ' + overrideStroke + ' 15%, var(--bg3))';
+  } else if (mode === 'heat') {
+    // Blocks-count heat: red for hub nodes (high fan-out), blue for leaves.
+    var bc = typeof node.blocks_count === 'number' ? node.blocks_count : 0;
+    var heatPct = Math.min(100, bc * 12);
+    overrideStroke = bc >= 8 ? 'var(--coral)' : bc >= 4 ? 'var(--amber)' : bc >= 1 ? 'var(--cyan)' : 'var(--text3)';
+    overrideFill = 'color-mix(in srgb, ' + overrideStroke + ' ' + Math.max(8, Math.min(28, heatPct / 4)) + '%, var(--bg3))';
+  } else if (mode === 'recency') {
+    // Recently-proved bright green; old fades to gray.
+    var sess = node.last_proved_session || node.session_last;
+    if (!sess) { overrideStroke = 'var(--text3)'; overrideFill = 'var(--bg2)'; }
+    else {
+      // Assume current session ~ 253. More recent = brighter green.
+      var curr = (window && window.appData && window.appData.state && window.appData.state.session) || 253;
+      var age = Math.max(0, curr - sess);
+      if (age < 3) { overrideStroke = 'var(--green)'; overrideFill = 'color-mix(in srgb, var(--green) 25%, var(--bg3))'; }
+      else if (age < 10) { overrideStroke = 'var(--cyan)'; overrideFill = 'color-mix(in srgb, var(--cyan) 18%, var(--bg3))'; }
+      else if (age < 30) { overrideStroke = 'var(--amber)'; overrideFill = 'color-mix(in srgb, var(--amber) 12%, var(--bg3))'; }
+      else { overrideStroke = 'var(--text3)'; overrideFill = 'var(--bg2)'; }
+    }
+  }
+  if (overrideStroke) {
+    // Preserve structural signals (selected, simulation, audit, planned, axiom) — only
+    // override stroke + fill for "regular" nodes. Special-marker nodes keep their style.
+    if (!isSimulation && !isAudit && !isPlanned && !isGUT) {
+      baseStyle.stroke = isSelected ? sc : overrideStroke;
+      baseStyle.fill = isSelected ? 'var(--node-fill-selected)' : overrideFill;
+    }
+  }
+  return baseStyle;
 }
 
 function renderListView() {
@@ -12706,7 +12758,7 @@ var analyticsCache = {};
 
 function showAnalytics() {
   openModal('analytics-modal');
-  loadAnalytics(7);
+  loadAnalytics(30);
 }
 
 function loadAnalytics(days) {
@@ -12739,44 +12791,154 @@ function loadAnalytics(days) {
 function renderAnalytics(data, days) {
   var el = document.getElementById('analytics-content');
   if (!el) return;
-  var totalViews = 0, totalVisits = 0;
-  (data.series || []).forEach(function(s) { totalViews += s.count; totalVisits += (s.sum && s.sum.visits) || 0; });
-  var countries = (data.topCountries || []).length;
+  // Prefer server-side totals (densified). Fall back to client recompute for older payloads.
+  var totals = data.totals || {};
+  var totalViews = totals.views;
+  var totalVisits = totals.visits;
+  var avgDaily = totals.avg_per_day;
+  if (totalViews == null) {
+    totalViews = 0; totalVisits = 0;
+    (data.series || []).forEach(function(s) { totalViews += s.count || 0; totalVisits += (s.sum && s.sum.visits) || 0; });
+    avgDaily = data.series && data.series.length ? Math.round(totalViews / data.series.length) : 0;
+  }
+  var countries = totals.countries != null ? totals.countries : (data.topCountries || []).length;
+  var peakDay = totals.peak_day;
+  var lastDataDate = totals.last_data_date;
+  var staleDays = totals.days_since_last_data;
   var html = '';
-  // Summary stats
+  // Empty-window banner with auto-suggest
+  if (totalViews === 0) {
+    var nextWindow = days === 7 ? 30 : (days === 30 ? 90 : null);
+    html += '<div style="background:rgba(255,170,80,0.08);border:1px solid rgba(255,170,80,0.3);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:10px;color:var(--text2)">';
+    html += '<div style="font-weight:600;color:#ffaa50;margin-bottom:3px">No traffic in this window</div>';
+    if (lastDataDate) {
+      html += 'Most recent recorded view: <strong>' + esc(lastDataDate) + '</strong>';
+      if (staleDays != null) html += ' (' + staleDays + ' day' + (staleDays === 1 ? '' : 's') + ' ago)';
+      html += '. ';
+    } else {
+      html += 'Cloudflare Web Analytics has no non-bot pageviews recorded for this period. ';
+    }
+    if (nextWindow) {
+      html += '<a href="#" style="color:var(--blue);text-decoration:underline" onclick="event.preventDefault();loadAnalytics(' + nextWindow + ')">Try ' + nextWindow + ' days &rarr;</a>';
+    }
+    html += '</div>';
+  }
+  // Summary stats (5 cards now: views / visits / countries / avg / peak)
   html += '<div class="analytics-summary">';
   html += '<div class="analytics-stat"><div class="analytics-stat-val">' + totalViews.toLocaleString() + '</div><div class="analytics-stat-label">Page views</div></div>';
   html += '<div class="analytics-stat"><div class="analytics-stat-val">' + totalVisits.toLocaleString() + '</div><div class="analytics-stat-label">Visits</div></div>';
   html += '<div class="analytics-stat"><div class="analytics-stat-val">' + countries + '</div><div class="analytics-stat-label">Countries</div></div>';
-  var avgDaily = data.series && data.series.length ? Math.round(totalViews / data.series.length) : 0;
-  html += '<div class="analytics-stat"><div class="analytics-stat-val">' + avgDaily.toLocaleString() + '</div><div class="analytics-stat-label">Avg / day</div></div>';
+  html += '<div class="analytics-stat"><div class="analytics-stat-val">' + (avgDaily || 0).toLocaleString() + '</div><div class="analytics-stat-label">Avg / day</div></div>';
+  if (peakDay && peakDay.count) {
+    html += '<div class="analytics-stat"><div class="analytics-stat-val">' + peakDay.count.toLocaleString() + '</div><div class="analytics-stat-label">Peak (' + esc(peakDay.date.slice(5)) + ')</div></div>';
+  }
   html += '</div>';
-  // Sparkline chart
+  // Time-series chart — always render if we have any series rows (densified server-side)
   if (data.series && data.series.length > 1) {
-    html += '<div class="analytics-chart"><canvas id="analytics-canvas" height="120"></canvas></div>';
+    html += '<div class="analytics-chart"><canvas id="analytics-canvas" height="140"></canvas></div>';
   }
   // Tables grid
   html += '<div class="analytics-grid">';
   html += analyticsTable('Top pages', data.topPaths || [], function(r) { return r.dimensions.requestPath || '/'; }, true);
   html += analyticsTable('Top referrers', data.topReferrers || [], function(r) { var h = r.dimensions.refererHost || ''; return h || '(direct)'; }, true);
-  html += analyticsTable('Countries', data.topCountries || [], function(r) { return r.dimensions.countryName || 'Unknown'; }, false);
-  html += analyticsTable('Browsers', data.topBrowsers || [], function(r) { return r.dimensions.userAgentBrowser || 'Unknown'; }, false);
   html += '</div>';
-  // Device breakdown
-  if (data.topDevices && data.topDevices.length) {
+  // Geographic + device row: countries chart + device donut
+  var hasGeo = (data.topCountries && data.topCountries.length);
+  var hasDev = (data.topDevices && data.topDevices.length);
+  if (hasGeo || hasDev) {
+    html += '<div class="analytics-geo-row" style="display:grid;grid-template-columns:1fr 180px;gap:14px;margin-top:12px;align-items:start">';
+    if (hasGeo) {
+      html += '<div class="analytics-table"><div class="analytics-table-title">Countries</div>';
+      var geoTotal = data.topCountries.reduce(function(a, r) { return a + r.count; }, 0) || 1;
+      var maxGeo = data.topCountries[0].count || 1;
+      html += '<table>';
+      data.topCountries.forEach(function(r) {
+        var pct = Math.round(r.count / geoTotal * 100);
+        var barW = Math.max(2, Math.round(r.count / maxGeo * 80));
+        html += '<tr><td><span class="analytics-bar" style="width:' + barW + 'px;height:6px;opacity:0.85"></span>' + esc(r.dimensions.countryName || 'Unknown') + '</td>';
+        html += '<td>' + r.count.toLocaleString() + ' <span style="color:var(--text3);font-weight:400">(' + pct + '%)</span></td></tr>';
+      });
+      html += '</table></div>';
+    } else {
+      html += '<div></div>';
+    }
+    if (hasDev) {
+      html += '<div class="analytics-table" style="text-align:center"><div class="analytics-table-title" style="text-align:left">Devices</div>';
+      html += '<canvas id="analytics-device-canvas" width="160" height="160" style="max-width:160px"></canvas>';
+      html += '<div id="analytics-device-legend" style="text-align:left;margin-top:6px;font-size:9px"></div>';
+      html += '</div>';
+    } else {
+      html += '<div></div>';
+    }
+    html += '</div>';
+  }
+  // Browsers (full width)
+  if (data.topBrowsers && data.topBrowsers.length) {
     html += '<div style="margin-top:12px">';
-    html += '<div class="analytics-table"><div class="analytics-table-title">Devices</div><table>';
-    var devTotal = data.topDevices.reduce(function(a, r) { return a + r.count; }, 0) || 1;
-    data.topDevices.forEach(function(r) {
-      var pct = Math.round(r.count / devTotal * 100);
-      html += '<tr><td><span class="analytics-bar" style="width:' + pct + 'px"></span>' + esc(r.dimensions.deviceType || 'unknown') + '</td><td>' + r.count.toLocaleString() + ' (' + pct + '%)</td></tr>';
+    html += '<div class="analytics-table"><div class="analytics-table-title">Browsers</div><table>';
+    var brTotal = data.topBrowsers.reduce(function(a, r) { return a + r.count; }, 0) || 1;
+    var brMax = data.topBrowsers[0].count || 1;
+    data.topBrowsers.forEach(function(r) {
+      var pct = Math.round(r.count / brTotal * 100);
+      var barW = Math.max(2, Math.round(r.count / brMax * 80));
+      html += '<tr><td><span class="analytics-bar" style="width:' + barW + 'px"></span>' + esc(r.dimensions.userAgentBrowser || 'Unknown') + '</td>';
+      html += '<td>' + r.count.toLocaleString() + ' <span style="color:var(--text3);font-weight:400">(' + pct + '%)</span></td></tr>';
     });
     html += '</table></div></div>';
   }
   html += '<div style="color:var(--text3);font-size:8px;margin-top:14px;text-align:right">Fetched ' + relTime(data.fetched_at) + ' &middot; ' + days + '-day window &middot; Bot traffic excluded</div>';
   el.innerHTML = html;
-  // Draw chart
+  // Draw charts
   if (data.series && data.series.length > 1) drawAnalyticsChart(data.series);
+  if (hasDev) drawDeviceDonut(data.topDevices);
+}
+
+function drawDeviceDonut(devices) {
+  var cv = document.getElementById('analytics-device-canvas');
+  if (!cv) return;
+  var dpr = window.devicePixelRatio || 1;
+  var size = 160;
+  cv.width = size * dpr; cv.height = size * dpr;
+  cv.style.width = size + 'px'; cv.style.height = size + 'px';
+  var ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  var cx = size / 2, cy = size / 2, rOuter = size / 2 - 6, rInner = rOuter - 26;
+  var total = devices.reduce(function(a, r) { return a + r.count; }, 0) || 1;
+  var palette = ['#a28de8', '#22DD77', '#4588E8', '#ffaa50', '#e85a8a', '#7dd3fc'];
+  var start = -Math.PI / 2;
+  var legendHtml = '';
+  devices.forEach(function(r, i) {
+    var frac = r.count / total;
+    var end = start + frac * Math.PI * 2;
+    var color = palette[i % palette.length];
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, rOuter, start, end);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    start = end;
+    var pct = Math.round(frac * 100);
+    legendHtml += '<div style="display:flex;align-items:center;gap:6px;margin-bottom:2px"><span style="display:inline-block;width:8px;height:8px;background:' + color + ';border-radius:2px"></span>' + esc(r.dimensions.deviceType || 'unknown') + ' <span style="color:var(--text3);margin-left:auto">' + pct + '%</span></div>';
+  });
+  // Inner punch-out for donut effect
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.arc(cx, cy, rInner, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+  // Center label: total
+  var cs = getComputedStyle(document.documentElement);
+  ctx.fillStyle = cs.getPropertyValue('--heading-color').trim() || '#ddd';
+  ctx.font = '600 16px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(total.toLocaleString(), cx, cy - 4);
+  ctx.fillStyle = cs.getPropertyValue('--text3').trim() || '#888';
+  ctx.font = '8px monospace';
+  ctx.fillText('TOTAL', cx, cy + 12);
+  var legendEl = document.getElementById('analytics-device-legend');
+  if (legendEl) legendEl.innerHTML = legendHtml;
 }
 
 function analyticsTable(title, rows, labelFn, showVisits) {
