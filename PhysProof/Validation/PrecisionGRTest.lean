@@ -1,6 +1,7 @@
 /- @dashboard
 id: precision_gr_test
 label: Precision Tests of General Relativity
+domain: cosmology_gravity
 phase: 10
 difficulty: easy
 blocks:

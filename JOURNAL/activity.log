@@ -5065,3 +5065,105 @@
   "session_elapsed_min": 35,
   "ts": "2026-04-22T11:46:13"
 }
+[11:47:15] context |  | 147870/1000000
+[11:47:17] limits |  | 5h:50/100/4363,7d:28/100/277963
+[11:47:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1547,
+  "tokens_per_proof": 97069,
+  "proof_velocity_h": 1.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 36,
+  "ts": "2026-04-22T11:47:17"
+}
+[11:47:48] pipeline_step | loop | cycling: iteration 2 — 50% budget used, ~73min. Continuing validation-breadth arc. Target: next-smallest domain after cosmology_gravity extension.
+[11:48:09] strategy | extract-experiment-benchmark.domain-override | selected because: session 265 next-list item #2 (per-file domain: override). Eliminates classifier brittleness — future validation files won't need the prefix tuple updated.
+[11:48:09] strategy | extract-experiment-benchmark.domain-override | approach: in parse_dashboard_block, read optional 'domain' field; in classify_domain, prefer YAML value over prefix match; add regression test by running the extractor and checking domain counts unchanged
+[11:48:20] context |  | 155818/1000000
+[11:48:22] limits |  | 5h:51/100/4297,7d:28/100/277897
+[11:48:23] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1612,
+  "tokens_per_proof": 103861,
+  "proof_velocity_h": 1.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 37,
+  "ts": "2026-04-22T11:48:23"
+}
+[11:49:09] proved | domain-override-refactor | proved via regression: benchmark count unchanged (115 / cosmology_gravity 15) after moving PrecisionGRTest from prefix match to YAML domain: cosmology_gravity field. Classifier override is load-bearing.
+[11:49:10] pattern | classifier-domain-override | pattern: optional YAML override fields degrade gracefully — falls back to prefix match when absent, eliminates script-edit brittleness for new validation files
+[11:49:15] lakebuild | raw:Validation.PrecisionGRTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[11:49:15] lakebuild | Validation.PrecisionGRTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[11:49:25] context |  | 161788/1000000
+[11:49:27] limits |  | 5h:51/100/4232,7d:28/100/277832
+[11:49:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 1677,
+  "tokens_per_proof": 54797,
+  "proof_velocity_h": 3.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 38,
+  "ts": "2026-04-22T11:49:27"
+}

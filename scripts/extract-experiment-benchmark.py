@@ -38,15 +38,32 @@ DOMAIN_RULES = [
     (["Higgs", "WBoson", "TopQuark", "QuarkMass", "CPViolation",
       "MuonGMinus2", "ElectronGMinus2", "LambShift", "Neutrino",
       "GUT", "Spectral", "ParticleZoo", "FundamentalConstants"], "particle_physics"),
-    (["CMB", "GravitationalWave", "BlackHole", "PrecisionGR"], "cosmology_gravity"),
+    (["CMB", "GravitationalWave", "BlackHole"], "cosmology_gravity"),
     (["Casimir", "Superconductor"], "condensed_matter"),
     (["Landauer", "Digital", "Awareness"], "information_theory"),
     (["Bekenstein", "BenincasaDowker", "SpinNetwork"], "quantum_gravity"),
 ]
 
 
-def classify_domain(filename):
-    """Classify a validation file into a physics domain based on its name."""
+VALID_DOMAINS = {
+    "quantum_info", "particle_physics", "cosmology_gravity",
+    "condensed_matter", "information_theory", "quantum_gravity", "other",
+}
+
+
+def classify_domain(filename, dashboard_override=None):
+    """Classify a validation file into a physics domain.
+
+    If ``dashboard_override`` is a string in ``VALID_DOMAINS`` it takes
+    precedence over the filename-prefix heuristic. This lets new
+    ``Validation/*Test.lean`` files opt into an explicit domain via the
+    ``domain:`` field in their ``@dashboard`` YAML block without having
+    to edit ``DOMAIN_RULES``. Falls back to prefix match, then ``other``.
+    """
+    if isinstance(dashboard_override, str):
+        d = dashboard_override.strip()
+        if d in VALID_DOMAINS:
+            return d
     stem = filename.replace("Test.lean", "").replace(".lean", "")
     for prefixes, domain in DOMAIN_RULES:
         for prefix in prefixes:
@@ -229,9 +246,9 @@ def extract_benchmark():
 
         file_count += 1
         basename = os.path.basename(filepath)
-        domain = classify_domain(basename)
-        sorry_free = is_sorry_free(filepath, open_sorry_files)
         dashboard = parse_dashboard_block(filepath)
+        domain = classify_domain(basename, dashboard.get('domain'))
+        sorry_free = is_sorry_free(filepath, open_sorry_files)
 
         for exp in exps:
             normalized = normalize_experiment(exp, basename, domain, sorry_free)
