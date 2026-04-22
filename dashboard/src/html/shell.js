@@ -722,7 +722,8 @@ var TRACK_NAMES = {
   E: "Information",
   F: "Computable",
   G: "Pregeometry",
-  H: "Grand Unified"
+  H: "Grand Unified",
+  V: "Validation"
 };
 
 var TRACK_COLORS = {
@@ -733,7 +734,8 @@ var TRACK_COLORS = {
   E: "var(--phase-6)",
   F: "var(--phase-7)",
   G: "var(--phase-5)",
-  H: "var(--phase-8)"
+  H: "var(--phase-8)",
+  V: "var(--amber)"
 };
 
 var LAYER_NAMES = {
@@ -839,8 +841,25 @@ var SEMANTIC_PATH_RULES = [
   // Axioms, Bridge, Validation, Interactive
   { match: new RegExp("^(PhysProof/)?Axioms/"), sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "axiom-debt" },
   { match: new RegExp("^(PhysProof/)?Bridge/"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "bridge" },
-  { match: new RegExp("^(PhysProof/)?Validation/"), sub_phase: null, track: null, layer: 3, pillar: null, cluster: "validation" },
-  { match: new RegExp("^(PhysProof/)?Interactive/"), sub_phase: null, track: null, layer: null, pillar: null, cluster: "interactive" },
+  // --- Validation: route by subject to its topic track; framework-level stays in V. ---
+  // Yang-Mills / QCD validations -> track A
+  { match: new RegExp("^(PhysProof/)?Validation/(AsymptoticFreedom|ConstructiveQFT|Glueball|QCD|QuarkMass|Spectral)Test"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "validation-ym" },
+  // Standard Model / GUT / precision-QED validations -> track H
+  { match: new RegExp("^(PhysProof/)?Validation/(CPViolation|GUT|Higgs|Neutrino|ParticleZoo|TopQuark|WBoson|ElectronGMinus2|MuonGMinus2|LambShift)Test"), sub_phase: null, track: "H", layer: 3, pillar: "gut", cluster: "validation-sm" },
+  // Bootstrap / It-from-Bit validations -> track D
+  { match: new RegExp("^(PhysProof/)?Validation/(Digital|Landauer|Awareness)Test"), sub_phase: null, track: "D", layer: 2, pillar: "bootstrap", cluster: "validation-bootstrap" },
+  // Quantum-information / Bekenstein / Bell validations -> track E
+  { match: new RegExp("^(PhysProof/)?Validation/(Bekenstein|Bell|Teleportation)Test"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "validation-qinfo" },
+  // Pregeometry / GR / cosmology validations -> track G
+  { match: new RegExp("^(PhysProof/)?Validation/(BenincasaDowker|SpinNetwork|BlackHole|GravitationalWave|CMB|PrecisionGR)Test"), sub_phase: null, track: "G", layer: 2, pillar: "bootstrap", cluster: "validation-pregeom" },
+  // Condensed-matter validations -> track A (with Yang-Mills)
+  { match: new RegExp("^(PhysProof/)?Validation/(CasimirQHE|Superconductor)Test"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "validation-condensed" },
+  // Framework-level validations (consistency / falsifiability / mutation / cross / etc.) -> track V
+  { match: new RegExp("^(PhysProof/)?Validation/(Consistency|CrossValidation|Falsifiability|FundamentalConstants|Measurement|MutationTest|TestablePrediction)"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "validation-framework" },
+  // Any other validation file -> V fallback
+  { match: new RegExp("^(PhysProof/)?Validation/"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "validation" },
+  // Interactive REPL -> V (validation/exploration)
+  { match: new RegExp("^(PhysProof/)?Interactive/"), sub_phase: null, track: "V", layer: null, pillar: null, cluster: "interactive" },
   { match: new RegExp("^(PhysProof/)?Mathlib/"), sub_phase: null, track: "C", layer: 2, pillar: null, cluster: "mathlib-shim" }
 ];
 
