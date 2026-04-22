@@ -897,35 +897,35 @@ var NAMED_PATHWAYS = [
     label: "The Bootstrap Loop",
     description: "Wheeler's self-referential closure — physics verifies its own verifier.",
     color: "var(--phase-9)",
-    steps: ["bf_interpreter", "bf_it_from_bit", "hardware_in_loop", "spectral_measure", "ym_mass_gap", "digital_physics"]
+    steps: ["bf_interpreter", "bf_it_from_bit", "hardware_in_the_loop", "spectral_measure", "ym_mass_gap", "digital_physics"]
   },
   {
     id: "information-bridge",
     label: "The Information Bridge",
     description: "Layer 2 — information is physical, physics is information.",
     color: "var(--phase-6)",
-    steps: ["bekenstein", "kolmogorov", "algorithmic_probability", "envariance", "born_rule", "quantum_darwinism"]
+    steps: ["bekenstein_bound", "kolmogorov_complexity", "algorithmic_probability", "qd_envariance", "born_rule_from_bits", "qd_redundancy"]
   },
   {
     id: "gut-ladder",
     label: "The GUT Ladder",
     description: "Every fermion in one spinor.",
     color: "var(--phase-8)",
-    steps: ["sm_group", "georgi_glashow", "pati_salam", "spin10", "anomaly_cancellation", "symmetry_breaking", "coupling_unification", "gut_capstone"]
+    steps: ["sm_gauge_group", "gut_georgi_glashow", "gut_pati_salam", "gut_spin10", "gut_anomaly", "gut_symmetry_breaking", "gut_coupling", "grand_unification"]
   },
   {
     id: "it-from-bit",
     label: "Wheeler's It From Bit",
     description: "From cellular automata to pregeometry — the phase-spanning thesis.",
     color: "var(--phase-0)",
-    steps: ["cellular_automata", "reversible_computation", "bf_turing_complete", "kolmogorov", "bekenstein", "quantum_darwinism", "born_rule", "bf_it_from_bit", "pregeometry_target"]
+    steps: ["cellular_automata", "reversible_computation", "bf_turing_complete", "kolmogorov_complexity", "bekenstein_bound", "qd_redundancy", "born_rule_from_bits", "bf_it_from_bit", "pregeometry_target"]
   },
   {
     id: "constructive-qft",
     label: "The Constructive QFT Pipeline",
     description: "Lattice → continuum, the only known non-perturbative path.",
     color: "var(--phase-4)",
-    steps: ["lattice", "wilson", "transfer", "cluster_expansion", "thermodynamic_limit", "wick_rotation", "renormalization_group", "continuum", "lattice_limit"]
+    steps: ["lattice", "wilson", "transfer", "cluster_expansion", "thermo_limit", "wick_rotation", "renormalization_group", "continuum", "lattice_limit"]
   },
   {
     id: "riemann-bridge",
