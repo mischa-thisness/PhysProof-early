@@ -143,7 +143,7 @@ def parse_dashboard_block(filepath):
         pass
     # Fallback: extract key fields via regex
     result = {}
-    for key in ('id', 'label', 'phase'):
+    for key in ('id', 'label', 'phase', 'domain'):
         km = re.search(r'^' + key + r':\s*(.+)$', block, re.MULTILINE)
         if km:
             val = km.group(1).strip()
