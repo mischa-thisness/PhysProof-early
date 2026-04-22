@@ -37,7 +37,7 @@ DOMAIN_RULES = [
     (["Glueball", "QCD", "AsymptoticFreedom", "ConstructiveQFT"], "particle_physics"),
     (["Higgs", "WBoson", "TopQuark", "QuarkMass", "CPViolation",
       "MuonGMinus2", "ElectronGMinus2", "LambShift", "Neutrino",
-      "GUT", "Spectral"], "particle_physics"),
+      "GUT", "Spectral", "ParticleZoo", "FundamentalConstants"], "particle_physics"),
     (["CMB", "GravitationalWave", "BlackHole"], "cosmology_gravity"),
     (["Casimir", "Superconductor"], "condensed_matter"),
     (["Landauer", "Digital", "Awareness"], "information_theory"),

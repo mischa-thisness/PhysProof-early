@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+  <defs>
+    <radialGradient id="bgGlow265" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#1a1e2e"/>
+      <stop offset="100%" stop-color="#08101a"/>
+    </radialGradient>
+    <linearGradient id="beforeBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a5a3a"/>
+      <stop offset="100%" stop-color="#4a3520"/>
+    </linearGradient>
+    <linearGradient id="afterBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8be8c0"/>
+      <stop offset="100%" stop-color="#2a7a58"/>
+    </linearGradient>
+    <filter id="softGlow265" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      @keyframes grow { from { width: 0; opacity: 0; } to { opacity: 1; } }
+      @keyframes shrink { from { opacity: 1; } to { opacity: 0.3; } }
+      @keyframes slideLeft {
+        0% { transform: translateX(50px); opacity: 0.3; }
+        100% { transform: translateX(0); opacity: 1; }
+      }
+      .beforeBar { animation: shrink 3s ease-in-out infinite alternate; }
+      .afterBar { animation: grow 3.5s ease-in-out forwards; }
+      .movedEntry { animation: slideLeft 4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgGlow265)"/>
+
+  <g stroke="#2a3450" stroke-width="0.6" fill="none" opacity="0.5">
+    <path d="M 18 18 L 42 18 M 18 18 L 18 42"/>
+    <path d="M 882 18 L 858 18 M 882 18 L 882 42"/>
+    <path d="M 18 282 L 42 282 M 18 282 L 18 258"/>
+    <path d="M 882 282 L 858 282 M 882 282 L 882 258"/>
+  </g>
+
+  <text x="30" y="36" font-family="monospace" font-size="10" fill="#6e7aa3" letter-spacing="2">SESSION 265 · 2026-04-22</text>
+  <text x="870" y="36" font-family="monospace" font-size="10" fill="#6e7aa3" text-anchor="end" letter-spacing="2">CLASSIFIER TUNE-UP</text>
+
+  <g font-family="monospace" font-size="10" fill="#a8b4d4">
+    <text x="870" y="52" text-anchor="end">open: 2 · done: 713 · honest: 681</text>
+    <text x="870" y="66" text-anchor="end" fill="#8be8c0">other: 24 → 2 · particle_physics: 44 → 66</text>
+  </g>
+
+  <text x="30" y="70" font-family="Georgia, serif" font-size="22" fill="#e8ecf7" font-style="italic">the shelf was mislabelled, not empty</text>
+  <text x="30" y="90" font-family="Georgia, serif" font-size="13" fill="#8390b8">one-line fix moves 22 entries from "other" to "particle_physics"</text>
+
+  <!-- LEFT: Before domain distribution (bars) -->
+  <g transform="translate(50, 130)">
+    <text x="0" y="-10" font-family="monospace" font-size="10" fill="#6e7aa3" letter-spacing="1">BEFORE</text>
+    <g font-family="monospace" font-size="9" fill="#a8b4d4">
+      <text x="0" y="10">particle_physics</text>
+      <rect x="130" y="0" width="132" height="12" fill="url(#beforeBar)" class="beforeBar"/>
+      <text x="270" y="10" fill="#d4b96a">44</text>
+
+      <text x="0" y="28">other</text>
+      <rect x="130" y="18" width="72" height="12" fill="url(#beforeBar)" class="beforeBar" style="animation-delay: 0.3s"/>
+      <text x="270" y="28" fill="#a08a5a">24</text>
+
+      <text x="0" y="46">cosmology_gravity</text>
+      <rect x="130" y="36" width="33" height="12" fill="url(#beforeBar)" class="beforeBar" style="animation-delay: 0.6s"/>
+      <text x="270" y="46" fill="#8b8370">11</text>
+
+      <text x="0" y="64">quantum_gravity</text>
+      <rect x="130" y="54" width="27" height="12" fill="url(#beforeBar)" class="beforeBar" style="animation-delay: 0.9s"/>
+      <text x="270" y="64" fill="#8b8370">9</text>
+
+      <text x="0" y="82">condensed_matter</text>
+      <rect x="130" y="72" width="24" height="12" fill="url(#beforeBar)" class="beforeBar" style="animation-delay: 1.2s"/>
+      <text x="270" y="82" fill="#8b8370">8</text>
+
+      <text x="0" y="100">information_theory</text>
+      <rect x="130" y="90" width="24" height="12" fill="url(#beforeBar)" class="beforeBar" style="animation-delay: 1.5s"/>
+      <text x="270" y="100" fill="#8b8370">8</text>
+
+      <text x="0" y="118">quantum_info</text>
+      <rect x="130" y="108" width="21" height="12" fill="url(#beforeBar)" class="beforeBar" style="animation-delay: 1.8s"/>
+      <text x="270" y="118" fill="#8b8370">7</text>
+    </g>
+  </g>
+
+  <!-- CENTER: arrow + description -->
+  <g transform="translate(390, 195)">
+    <defs>
+      <marker id="arrowBig" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+        <polygon points="0,0 12,6 0,12" fill="#8be8c0"/>
+      </marker>
+    </defs>
+    <line x1="0" y1="0" x2="64" y2="0" stroke="#8be8c0" stroke-width="2.5" marker-end="url(#arrowBig)"/>
+    <text x="32" y="-12" font-family="monospace" font-size="9" fill="#8be8c0" text-anchor="middle">re-classify</text>
+    <text x="32" y="22" font-family="monospace" font-size="8" fill="#5a8a72" text-anchor="middle">22 entries</text>
+  </g>
+
+  <!-- RIGHT: After domain distribution (bars) -->
+  <g transform="translate(510, 130)">
+    <text x="0" y="-10" font-family="monospace" font-size="10" fill="#6e7aa3" letter-spacing="1">AFTER</text>
+    <g font-family="monospace" font-size="9" fill="#a8b4d4">
+      <text x="0" y="10">particle_physics</text>
+      <rect x="130" y="0" width="198" height="12" fill="url(#afterBar)" class="afterBar" filter="url(#softGlow265)"/>
+      <text x="335" y="10" fill="#c4e8ba">66</text>
+
+      <text x="0" y="28">cosmology_gravity</text>
+      <rect x="130" y="18" width="33" height="12" fill="url(#afterBar)" class="afterBar" style="animation-delay: 0.3s"/>
+      <text x="335" y="28" fill="#8be8c0">11</text>
+
+      <text x="0" y="46">quantum_gravity</text>
+      <rect x="130" y="36" width="27" height="12" fill="url(#afterBar)" class="afterBar" style="animation-delay: 0.6s"/>
+      <text x="335" y="46" fill="#8be8c0">9</text>
+
+      <text x="0" y="64">condensed_matter</text>
+      <rect x="130" y="54" width="24" height="12" fill="url(#afterBar)" class="afterBar" style="animation-delay: 0.9s"/>
+      <text x="335" y="64" fill="#8be8c0">8</text>
+
+      <text x="0" y="82">information_theory</text>
+      <rect x="130" y="72" width="24" height="12" fill="url(#afterBar)" class="afterBar" style="animation-delay: 1.2s"/>
+      <text x="335" y="82" fill="#8be8c0">8</text>
+
+      <text x="0" y="100">quantum_info</text>
+      <rect x="130" y="90" width="21" height="12" fill="url(#afterBar)" class="afterBar" style="animation-delay: 1.5s"/>
+      <text x="335" y="100" fill="#8be8c0">7</text>
+
+      <text x="0" y="118">other</text>
+      <rect x="130" y="108" width="6" height="12" fill="url(#afterBar)" class="afterBar" style="animation-delay: 1.8s"/>
+      <text x="335" y="118" fill="#5a8a72">2</text>
+    </g>
+  </g>
+
+  <!-- BUDDY: OWL in bottom-left -->
+  <g transform="translate(50, 260)">
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="10" ry="12" fill="#6b5d4a" stroke="#3a3020" stroke-width="0.5"/>
+    <!-- chest pattern -->
+    <ellipse cx="0" cy="2" rx="6" ry="8" fill="#a89072" opacity="0.6"/>
+    <!-- feather lines -->
+    <path d="M -4 -2 Q -3 1 -4 4" stroke="#5a4a38" stroke-width="0.4" fill="none"/>
+    <path d="M 0 -3 Q 1 0 0 4" stroke="#5a4a38" stroke-width="0.4" fill="none"/>
+    <path d="M 4 -2 Q 3 1 4 4" stroke="#5a4a38" stroke-width="0.4" fill="none"/>
+    <!-- head -->
+    <circle cx="0" cy="-10" r="6" fill="#6b5d4a"/>
+    <!-- ears / tufts -->
+    <path d="M -5 -15 L -3 -11 L -5 -11 Z" fill="#5a4a38"/>
+    <path d="M 5 -15 L 3 -11 L 5 -11 Z" fill="#5a4a38"/>
+    <!-- eye-discs -->
+    <circle cx="-3" cy="-10" r="2.2" fill="#f4e8c4"/>
+    <circle cx="3" cy="-10" r="2.2" fill="#f4e8c4"/>
+    <!-- pupils -->
+    <circle cx="-3" cy="-10" r="1.3" fill="#1a1e2e"/>
+    <circle cx="3" cy="-10" r="1.3" fill="#1a1e2e"/>
+    <!-- pupil glints -->
+    <circle cx="-2.6" cy="-10.3" r="0.4" fill="#f4e8c4"/>
+    <circle cx="3.4" cy="-10.3" r="0.4" fill="#f4e8c4"/>
+    <!-- beak -->
+    <path d="M 0 -7.5 L -1.2 -5.5 L 1.2 -5.5 Z" fill="#d4a058"/>
+  </g>
+
+  <g font-family="Georgia, serif" fill="#d4b96a">
+    <text x="78" y="257" font-size="11" font-style="italic">I saw the labels were wrong before the content was</text>
+    <text x="78" y="272" font-size="9" fill="#8390b8">— owl, Session 265</text>
+  </g>
+
+  <g font-family="monospace" font-size="8" fill="#4e5a7a">
+    <text x="870" y="286" text-anchor="end">111 experiments · 6 non-trivial domains · largest asymmetry now reflects real density</text>
+  </g>
+</svg>

@@ -3338,3 +3338,297 @@
 }
 [10:07:59] pipeline_step | honesty | counts: 681g / 19s / 12a / 1v (+53 silent-axd, 2 stuck)
 [10:07:59] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-713), 0 ready
+[10:08:04] pipeline_step | phase_d | end: pushed d64ddcc3 to Forgejo
+[10:08:04] session_end | 264 | Session 262 added `Dimension.temperature_` and `Dimension.frequency`. 0 open, 0 done
+[10:08:04] context |  | 302630/1000000
+[10:08:06] limits |  | 5h:34/100/10313,7d:26/100/283913
+[10:08:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 145,
+  "tokens_per_proof": 157529,
+  "proof_velocity_h": 2.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 60,
+  "ts": "2026-04-22T10:08:06"
+}
+[10:08:36] context |  | 392775/1000000
+[10:08:37] limits |  | 5h:34/100/10282,7d:26/100/283882
+[10:08:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 176,
+  "tokens_per_proof": 170633,
+  "proof_velocity_h": 0.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 891,
+  "ts": "2026-04-22T10:08:37"
+}
+[10:09:13] pipeline_step | complete | session 264 complete: +-713 proofs, 0 done, 79s
+[10:09:15] context |  | 392775/1000000
+[10:09:16] limits |  | 5h:34/100/10243,7d:26/100/283843
+[10:09:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 215,
+  "tokens_per_proof": 170633,
+  "proof_velocity_h": 0.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 892,
+  "ts": "2026-04-22T10:09:16"
+}
+[10:10:16] pipeline_step | build | session 265: build clean
+[10:10:17] pipeline_step | integrity | session 265: warm start — integrity skipped
+[10:10:19] pipeline_step | honesty | counts: 681g / 19s / 12a / 1v (+53 silent-axd, 2 stuck)
+[10:10:20] pipeline_step | integrity | session 265: all checks complete (0 failures)
+[10:10:20] pipeline_step | briefing | session 265: briefing written (100KB)
+[10:10:23] context |  | 0/1000000
+[10:10:23] context |  | 394203/1000000
+[10:10:25] limits |  | 5h:37/100/10174,7d:26/100/283774
+[10:10:26] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 284,
+  "tokens_per_proof": 170932,
+  "proof_velocity_h": 0.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 893,
+  "ts": "2026-04-22T10:10:26"
+}
+[10:10:26] build | 265 | session start: build clean (1 lines, 0
+0 sorry)
+[10:10:28] context |  | 302630/1000000
+[10:10:29] limits |  | 5h:37/100/10170,7d:26/100/283770
+[10:10:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 288,
+  "tokens_per_proof": 157529,
+  "proof_velocity_h": 1.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 62,
+  "ts": "2026-04-22T10:10:29"
+}
+[10:11:32] context |  | 305818/1000000
+[10:11:34] limits |  | 5h:37/100/10106,7d:26/100/283706
+[10:11:34] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 353,
+  "tokens_per_proof": 157968,
+  "proof_velocity_h": 1.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 63,
+  "ts": "2026-04-22T10:11:34"
+}
+[10:12:07] insight | heartbeat_58 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70"><defs><linearGradient id="hb58bg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0a0d18"/><stop offset="50%" stop-color="#16202a"/><stop offset="100%" stop-color="#0a0d18"/></linearGradient><radialGradient id="hb58p" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#8be8c0"/><stop offset="100%" stop-color="#2a5c48"/></radialGradient><style>@keyframes hbPulse{0%,100%{r:3;opacity:0.6}50%{r:5;opacity:1}}@keyframes hbFade{0%,100%{opacity:0.5}50%{opacity:1}}.hbDot{animation:hbPulse 2.4s ease-in-out infinite}.hbFade{animation:hbFade 3s ease-in-out infinite}</style></defs><rect width="900" height="70" fill="url(#hb58bg)"/><text x="20" y="22" font-family="monospace" font-size="9" fill="#6e7aa3" letter-spacing="2">HEARTBEAT 58 · SESSIONS 262-265 · VALIDATION-BREADTH WINDOW</text><text x="20" y="42" font-family="Georgia,serif" font-size="13" fill="#c4e8ba" font-style="italic">when the proof pool is dry, keep the dashboard honest</text><g transform="translate(20,54)" font-family="monospace" font-size="8" fill="#6e9080"><text x="0" y="0">+7 benchmarks · +17 decls · quantum-gravity 2→9 · 17 named dimensions · 6 physical identities</text></g><g transform="translate(650,35)"><circle cx="0" cy="0" r="4" fill="url(#hb58p)" class="hbDot"/><circle cx="20" cy="0" r="4" fill="url(#hb58p)" class="hbDot" style="animation-delay:0.3s"/><circle cx="40" cy="0" r="4" fill="url(#hb58p)" class="hbDot" style="animation-delay:0.6s"/><circle cx="60" cy="0" r="4" fill="url(#hb58p)" class="hbDot" style="animation-delay:0.9s"/><circle cx="80" cy="0" r="4" fill="url(#hb58p)" class="hbDot" style="animation-delay:1.2s"/><path d="M -10 0 Q 10 -10 30 0 T 70 0 T 110 0" stroke="#4f9b7c" stroke-width="1.2" fill="none" class="hbFade"/></g><text x="880" y="22" font-family="monospace" font-size="9" fill="#6e7aa3" text-anchor="end" letter-spacing="2">2026-04-22</text><g transform="translate(820,56)" font-family="monospace" font-size="7" fill="#4f9b7c" text-anchor="end"><text x="0" y="0">same template, twice bitten: copy the file next time</text></g></svg>
+[10:12:37] context |  | 313846/1000000
+[10:12:39] limits |  | 5h:40/100/10041,7d:27/100/283641
+[10:12:39] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 418,
+  "tokens_per_proof": 163796,
+  "proof_velocity_h": 1.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 64,
+  "ts": "2026-04-22T10:12:39"
+}
+[10:13:10] proved | domain_classifier_tune | one-line fix in scripts/extract-experiment-benchmark.py: added ParticleZoo + FundamentalConstants prefixes to particle_physics. 'other' domain: 24 -> 2 experiments. 22 particle masses (PDG 2024) + 8 CODATA 2022 constants now correctly routed.
+[10:13:42] context |  | 315838/1000000
+[10:13:43] limits |  | 5h:40/100/9976,7d:27/100/283576
+[10:13:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 482,
+  "tokens_per_proof": 111484,
+  "proof_velocity_h": 2.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 65,
+  "ts": "2026-04-22T10:13:44"
+}
+[10:14:46] context |  | 319988/1000000
+[10:14:48] limits |  | 5h:40/100/9911,7d:27/100/283511
+[10:14:49] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 2,
+  "sorrys_done": 713,
+  "build_status": "clean",
+  "build_age_s": 547,
+  "tokens_per_proof": 114923,
+  "proof_velocity_h": 2.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "session_elapsed_min": 66,
+  "ts": "2026-04-22T10:14:49"
+}
+[10:15:04] pipeline_step | honesty | counts: 681g / 19s / 12a / 1v (+53 silent-axd, 2 stuck)
+[10:15:05] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-713), 0 ready

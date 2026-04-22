@@ -482,7 +482,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T10:07:59-06:00 -->
+<!-- Last updated: 2026-04-22T10:15:05-06:00 -->
 
 ## Current Project State
 
@@ -512,15 +512,14 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       264 sessions
+       265 sessions
 
 ### Next Priority
-1. **Type-level physical formulas are now expressible more naturally.**
-   A future `Physics/Mechanics/*.lean` file can declare `force :
-   Quantity force` and `velocity : Quantity velocity` and compute
-   `force.mul velocity : Quantity (force + velocity) = Quantity
-   power` by definitional equality plus `force_add_velocity`. The
-   bookkeeping that would otherwise require manual unfolding is now
-   automatic.
-2. **Still-missing dimensions.** Magnetic flux (Tesla · m² = kg / (A
-   s²)), electri
+1. **`other` is now a genuine residual.** The only way to shrink it
+   further is to either (a) exclude mutation-test entries from the
+   benchmark (cleaner classification but hides a test-of-tests
+   artefact from the dashboard), or (b) add an `excluded_from_domain`
+   classifier flag that keeps them tracked but removes them from
+   domain counts. Not worth doing speculatively.
+2. **Per-file `domain:` override.** The prefix-based classifier is a
+   decent default, but a structured `domain:` fie
