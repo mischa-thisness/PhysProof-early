@@ -3280,12 +3280,21 @@ function mergeApiData(sorrys) {
   sorrys.forEach(function(s) {
     var f = (s.file || "").replace("PhysProof/", "");
     var sc = s.sorry_count || 1;
-    if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, tokens: 0, doneTokens: 0, statuses: [], difficulties: [] };
+    if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, tokens: 0, doneTokens: 0, statuses: [], difficulties: [], kinds: {}, lastProvedSession: 0 };
     fileMap[f].total++;
     fileMap[f].tokens += sc;
     if (s.status === "done") { fileMap[f].done++; fileMap[f].doneTokens += sc; }
     fileMap[f].statuses.push(s.status);
     if (s.difficulty) fileMap[f].difficulties.push(s.difficulty);
+    // Session 253 COLOR-lens wiring:
+    if (s.kind) fileMap[f].kinds[s.kind] = (fileMap[f].kinds[s.kind] || 0) + 1;
+    if (s.status === 'done' && s.attempt_history && s.attempt_history.length > 0) {
+      var lastSess = 0;
+      s.attempt_history.forEach(function(a) {
+        if (a.result === 'success' && typeof a.session === 'number' && a.session > lastSess) lastSess = a.session;
+      });
+      if (lastSess > fileMap[f].lastProvedSession) fileMap[f].lastProvedSession = lastSess;
+    }
   });
   var diffOrder = ["trivial","easy","medium","hard","very-hard","millennium"];
   NODES.forEach(function(n) {
@@ -3309,6 +3318,12 @@ function mergeApiData(sorrys) {
         if (idx > maxDiff) maxDiff = idx;
       });
       if (fm.difficulties.length > 0) n.difficulty = diffOrder[maxDiff];
+      // Session 253: majority kind + most-recent proved session for COLOR modes.
+      var kinds = fm.kinds || {};
+      var bestKind = '', bestCount = 0;
+      Object.keys(kinds).forEach(function(k) { if (kinds[k] > bestCount) { bestCount = kinds[k]; bestKind = k; } });
+      if (bestKind && !n.kind) n.kind = bestKind;
+      if (fm.lastProvedSession > 0) n.last_proved_session = fm.lastProvedSession;
     } else if (n.status !== "planned" && n.sorry > 0) {
       // File not in sorry-db means all sorrys were eliminated
       n.sorry = 0;
@@ -7668,7 +7683,39 @@ function renderGraphControls() {
     {k:'pillar', label:'Pillar', title:'Attack pillars: Yang-Mills / GUT / Bootstrap / Riemann'},
     {k:'frontier', label:'Frontier', title:'Only open/stuck + 1-hop context'}
   ];
-  html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Lens</span>';
+  // Camera-lens icon: rotating aperture, breathing pupil, glinting catch-light.
+  // Honors prefers-reduced-motion (animations disabled in CSS @media block).
+  var lensIcon = '<svg class="lens-icon" viewBox="0 0 32 32" aria-label="Lens" role="img">'
+    + '<defs>'
+    + '<radialGradient id="lensRim" cx="0.35" cy="0.35" r="0.85">'
+    + '<stop offset="0%" style="stop-color:color-mix(in srgb, var(--amber) 70%, white)"/>'
+    + '<stop offset="55%" style="stop-color:var(--amber)"/>'
+    + '<stop offset="100%" style="stop-color:color-mix(in srgb, var(--amber) 30%, black)"/>'
+    + '</radialGradient>'
+    + '<radialGradient id="lensIris" cx="0.5" cy="0.5" r="0.5">'
+    + '<stop offset="0%" style="stop-color:var(--amber);stop-opacity:0"/>'
+    + '<stop offset="65%" style="stop-color:var(--amber);stop-opacity:0.22"/>'
+    + '<stop offset="100%" style="stop-color:var(--amber);stop-opacity:0.55"/>'
+    + '</radialGradient>'
+    + '</defs>'
+    + '<circle cx="16" cy="16" r="14.5" fill="none" stroke="url(#lensRim)" stroke-width="2.2"/>'
+    + '<circle cx="16" cy="16" r="12.2" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.45"/>'
+    + '<circle cx="16" cy="16" r="10.5" fill="url(#lensIris)" class="lens-iris-fill"/>'
+    + '<g class="lens-aperture" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round" opacity="0.92">'
+    +   '<polygon points="16,5.5 25.09,10.75 25.09,21.25 16,26.5 6.91,21.25 6.91,10.75"/>'
+    +   '<polygon points="16,8.5 22.5,12.25 22.5,19.75 16,23.5 9.5,19.75 9.5,12.25" opacity="0.55"/>'
+    +   '<line x1="16" y1="5.5" x2="16" y2="8.5"/>'
+    +   '<line x1="25.09" y1="10.75" x2="22.5" y2="12.25"/>'
+    +   '<line x1="25.09" y1="21.25" x2="22.5" y2="19.75"/>'
+    +   '<line x1="16" y1="26.5" x2="16" y2="23.5"/>'
+    +   '<line x1="6.91" y1="21.25" x2="9.5" y2="19.75"/>'
+    +   '<line x1="6.91" y1="10.75" x2="9.5" y2="12.25"/>'
+    + '</g>'
+    + '<circle class="lens-pupil" cx="16" cy="16" r="2.6" style="fill:color-mix(in srgb, var(--amber) 70%, black)"/>'
+    + '<circle class="lens-glint" cx="13.5" cy="13.5" r="0.95" fill="white" opacity="0.85"/>'
+    + '<circle cx="19" cy="19.5" r="0.4" fill="white" opacity="0.55"/>'
+    + '</svg>';
+  html += '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped">' + lensIcon;
   lensChoices.forEach(function(c) {
     var act = GRAPH_LENS === c.k;
     html += '<button title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';

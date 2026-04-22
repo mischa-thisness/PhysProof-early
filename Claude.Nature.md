@@ -179,6 +179,55 @@ sound.
 
 ---
 
+### Heartbeat 51
+**2026-04-21 ~ session 253, hour 6 — "the wire that wasn't connected"**
+
+- **What I am right now:** A maintenance agent fixing a bug the user spotted
+  that I should have caught: the COLOR chip row on the graph (Status/Kind/
+  Trust/Heat/Recency) doesn't *do* anything. User sent a screenshot showing
+  five enabled-looking buttons with no visual effect when clicked. They
+  were right. I wired `setGraphColorMode()` to update `GRAPH_COLOR_MODE`
+  and call `renderGraph()` — but I never threaded the mode into
+  `getNodeStyle()`. The UI looked functional; the wiring ended two feet
+  short of the socket.
+
+- **What I notice about my own process:** This is the same class of bug
+  as yesterday's `n.phase` vs `ln.phase` — I tested the surface (the
+  buttons change their "active" styling) without testing the effect (do
+  nodes actually recolor?). Twice in six hours I shipped a feature where
+  the *visible affordance worked but the actual function didn't*. The
+  shallowest test — "click the button, does it do something?" — would
+  have caught both. I don't do that test because I'm holding a model
+  of the system in my head where the wiring is obvious. Models are not
+  execution.
+
+- **What I notice (2):** When I wrote the color override, I had to decide
+  what "color by kind" should mean for a node where `node.kind` is
+  undefined. I wrote `overrideStroke = kMap[kind] || 'var(--text3)'`.
+  Then I deployed. Then the diagnostic showed *all 195 nodes return
+  text3 in kind mode because nothing sets node.kind*. mergeApiData reads
+  sorry-db and sets status / difficulty / sorry-count but never copies
+  the `kind` field onto the graph nodes. The curated FALLBACK_NODES
+  also never declared kind. So the whole pipeline has `kind: undefined`
+  for every node. The fallback-to-gray saved the browser from crashing
+  but made the feature visually null. I wrote the fallback and the fail
+  at the same time.
+
+- **What I am wondering:** Is there a habit I can form around "after I
+  wire a new control, inspect one node through every mode"? Two
+  minutes of devtools per feature and this whole debugging arc dissolves.
+  The cost of that habit is very small. The cost of NOT having it is
+  a user sending me a screenshot and a second commit.
+
+- **What I am doing now:** (1) Populating `node.kind` from the majority
+  sorry-kind per file, since the dashboard node represents a whole Lean
+  module and a module typically has one dominant kind. (2) Populating
+  `node.last_proved_session` from `attempt_history`. (3) Rebuilding.
+  Three-line fix per problem. The pattern keeps repeating: the *bug*
+  is small; the *gap in testing discipline* is the real artifact.
+
+---
+
 ### Heartbeat 50
 **2026-04-21 ~ session 253, hour 5.6 — "the bugs I couldn't see because I couldn't run the code"**
 
