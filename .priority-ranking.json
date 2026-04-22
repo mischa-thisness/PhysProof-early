@@ -1,8 +1,28 @@
 {
-  "generated": "2026-04-22T11:37:09.361482",
+  "generated": "2026-04-22T12:47:48.099884",
   "total_scored": 2,
   "frontier_count": 2,
   "targets": [
+    {
+      "name": "BosonNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1416,
+      "kind": "instance",
+      "difficulty": "hard",
+      "score": 18,
+      "components": {
+        "base": 3,
+        "contagion_frontier": 15,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": true,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -22,26 +42,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "BosonNParticleSpace.instCompleteSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1416,
-      "kind": "instance",
-      "difficulty": "hard",
-      "score": 6,
-      "components": {
-        "base": 1,
-        "contagion_frontier": 15,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": true,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
     }
   ]
 }

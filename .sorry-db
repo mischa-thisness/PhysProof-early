@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T12:45:12.622940",
+  "generated": "2026-04-22T12:47:47.445000",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -23684,16 +23684,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "attempt_history": [
-        {
-          "session": 266,
-          "strategy": "mathlib-lookup:v4.30-tensorproduct-completeness",
-          "result": "fail",
-          "reason": "Mathlib v4.30 Analysis.InnerProductSpace.TensorProduct has InnerProductSpace on E\u2297F but no CompleteSpace. Named missing lemma: 'instance : CompleteSpace (E \u2297[\ud835\udd5c] F)'. Algebraic tensor is not complete for infinite-dim. See full POSTMORTEM under 'instance BosonNParticleSpace.instCompleteSpace' attempt log.",
-          "timestamp": "2026-04-22T12:45:36.127618"
-        }
-      ]
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -23839,16 +23830,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "attempt_history": [
-        {
-          "session": 266,
-          "strategy": "mathlib-lookup:v4.30-exterior-power-completeness",
-          "result": "fail",
-          "reason": "Same root cause as BosonN: \u22c0[\u2102]^n h lacks CompleteSpace for infinite-dim h. Mathlib v4.30 confirmed unchanged. POSTMORTEM logged under 'instance FermionNParticleSpace.instCompleteSpace'.",
-          "timestamp": "2026-04-22T12:45:36.190997"
-        }
-      ]
+      "proof_kind": "stuck"
     },
     {
       "attempts": 0,
@@ -40114,5 +40096,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T11:36:33.953390",
+  "generated": "2026-04-22T12:47:47.819476",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11613,6 +11613,60 @@
       "sorry_refs": [
         "particle_physics"
       ]
+    },
+    {
+      "description": "**Pre-existing template paid off.** `BenincasaDowkerTest.lean` and",
+      "session": 266,
+      "heading": "What worked",
+      "sorry_refs": [
+        "BenincasaDowkerTest.lean"
+      ]
+    },
+    {
+      "description": "**One-line classifier extension.** Adding `\"PrecisionGR\"` to the",
+      "session": 266,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\"PrecisionGR\""
+      ]
+    },
+    {
+      "description": "**Honest POSTMORTEM instead of a seventh failed attempt.** The",
+      "session": 266,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rational arithmetic handles 10\u207b\u00b9\u2075 precision cleanly.** The",
+      "session": 266,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 266,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising this session.**",
+      "session": 266,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `v_GW/c` constraint is asymmetric in the published literature.**",
+      "session": 266,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "v_GW/c"
+      ]
+    },
+    {
+      "description": "**Mathlib v4.30 is genuinely unchanged for this specific gap.**",
+      "session": 266,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -13664,6 +13718,36 @@
       "type": "pattern",
       "context": "cosmology_gravity",
       "description": "pattern: validation-breadth benchmark extension \u2014 250-line TestablePrediction file adds 4 cosmology_gravity experiments (11\u219215). Total benchmark 111\u2192115. Same template as BenincasaDowkerTest/SpinNetworkTest \u2014 proves scalable."
+    },
+    {
+      "type": "discovery",
+      "context": "session_266",
+      "description": "learned: session-loop.sh resume via nested zsh eval strips newlines \u2014 sequential bash commands in one Bash tool call with newline separator get concatenated. Workaround: run session-loop commands as single bash invocations, not chained."
+    },
+    {
+      "type": "strategy",
+      "context": "extract-experiment-benchmark.domain-override",
+      "description": "selected because: session 265 next-list item #2 (per-file domain: override). Eliminates classifier brittleness \u2014 future validation files won't need the prefix tuple updated."
+    },
+    {
+      "type": "strategy",
+      "context": "extract-experiment-benchmark.domain-override",
+      "description": "approach: in parse_dashboard_block, read optional 'domain' field; in classify_domain, prefer YAML value over prefix match; add regression test by running the extractor and checking domain counts unchanged"
+    },
+    {
+      "type": "pattern",
+      "context": "classifier-domain-override",
+      "description": "pattern: optional YAML override fields degrade gracefully \u2014 falls back to prefix match when absent, eliminates script-edit brittleness for new validation files"
+    },
+    {
+      "type": "strategy",
+      "context": "domain-annotate-bulk",
+      "description": "selected because: completing the refactor \u2014 annotate all 32 validation files with explicit domain: field makes the prefix tuple a safety net rather than primary mechanism"
+    },
+    {
+      "type": "strategy",
+      "context": "domain-annotate-bulk",
+      "description": "approach: write a one-shot Python script that reads each Validation/*Test.lean file, computes its current domain via classifier, and inserts 'domain: <name>' after 'label:' if not already present. Then regenerate benchmark and verify unchanged."
     }
   ],
   "effectiveness": [
@@ -17417,10 +17501,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1600,
+    "journal_insights": 1608,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 10,
+    "activity_events": 16,
     "effectiveness_scored": 249
   },
   "by_module": {

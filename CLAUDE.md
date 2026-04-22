@@ -482,7 +482,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T10:18:30-06:00 -->
+<!-- Last updated: 2026-04-22T12:47:52-06:00 -->
 
 ## Current Project State
 
@@ -512,14 +512,14 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       265 sessions
+       266 sessions
 
 ### Next Priority
-1. **`other` is now a genuine residual.** The only way to shrink it
-   further is to either (a) exclude mutation-test entries from the
-   benchmark (cleaner classification but hides a test-of-tests
-   artefact from the dashboard), or (b) add an `excluded_from_domain`
-   classifier flag that keeps them tracked but removes them from
-   domain counts. Not worth doing speculatively.
-2. **Per-file `domain:` override.** The prefix-based classifier is a
-   decent default, but a structured `domain:` fie
+1. **`quantum_info` is now the smallest domain (7 entries).** Natural
+   next target for the breadth arc. Candidates: CHSH values from
+   specific photonic experiments not in `BellTest.lean`, quantum key
+   distribution secure-key-rate bounds, or precision measurements of
+   entanglement fidelity from `TeleportationTest`-adjacent work.
+2. **`quantum_gravity` at 9 is next-smallest.** Session 263's
+   `SpinNetworkTest` covered LQG basics. Remaining gaps: Immirzi-
+   Barbero parameter constraints, 
