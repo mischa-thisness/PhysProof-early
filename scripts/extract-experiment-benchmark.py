@@ -41,7 +41,7 @@ DOMAIN_RULES = [
     (["CMB", "GravitationalWave", "BlackHole"], "cosmology_gravity"),
     (["Casimir", "Superconductor"], "condensed_matter"),
     (["Landauer", "Digital", "Awareness"], "information_theory"),
-    (["Bekenstein", "BenincasaDowker"], "quantum_gravity"),
+    (["Bekenstein", "BenincasaDowker", "SpinNetwork"], "quantum_gravity"),
 ]
 
 

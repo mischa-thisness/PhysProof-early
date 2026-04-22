@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T15:30:55.319292+00:00",
+  "generated": "2026-04-22T16:01:51.512568+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -127,6 +127,9 @@
         "landauer_erasure_berut",
         "landauer_erasure_jun",
         "ligo_bbh_count",
+        "lqg_barbero_immirzi_parameter",
+        "lqg_min_nonzero_spin_label",
+        "lqg_spin_half_casimir",
         "m87_bh_mass",
         "m87_mass",
         "m87_shadow_diameter",
@@ -256,6 +259,9 @@
         "hubble_planck",
         "hubble_shoes",
         "ligo_bbh_count",
+        "lqg_barbero_immirzi_parameter",
+        "lqg_min_nonzero_spin_label",
+        "lqg_spin_half_casimir",
         "m87_bh_mass",
         "m87_mass",
         "m87_shadow_diameter",
@@ -1212,6 +1218,9 @@
         "hubble_planck",
         "hubble_shoes",
         "ligo_bbh_count",
+        "lqg_barbero_immirzi_parameter",
+        "lqg_min_nonzero_spin_label",
+        "lqg_spin_half_casimir",
         "m87_bh_mass",
         "m87_mass",
         "m87_shadow_diameter",
@@ -1236,6 +1245,9 @@
         "hubble_planck",
         "hubble_shoes",
         "ligo_bbh_count",
+        "lqg_barbero_immirzi_parameter",
+        "lqg_min_nonzero_spin_label",
+        "lqg_spin_half_casimir",
         "m87_bh_mass",
         "m87_mass",
         "m87_shadow_diameter",
@@ -1260,6 +1272,9 @@
         "hubble_planck",
         "hubble_shoes",
         "ligo_bbh_count",
+        "lqg_barbero_immirzi_parameter",
+        "lqg_min_nonzero_spin_label",
+        "lqg_spin_half_casimir",
         "m87_bh_mass",
         "m87_mass",
         "m87_shadow_diameter",
@@ -7193,6 +7208,45 @@
       ]
     },
     {
+      "name": "lqg_min_nonzero_spin_label",
+      "display_name": "LQG minimum nonzero SpinLabel j (twice-spin encoding)",
+      "file": "PhysProof/Validation/SpinNetworkTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder",
+        "PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder",
+        "PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder",
+        "PhysProof.SU2Irreps.ClebschGordanDecompHolds.placeholder"
+      ]
+    },
+    {
+      "name": "lqg_spin_half_casimir",
+      "display_name": "LQG spin-1/2 Casimir eigenvalue under square root (area quantum)",
+      "file": "PhysProof/Validation/SpinNetworkTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder",
+        "PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder",
+        "PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder",
+        "PhysProof.SU2Irreps.ClebschGordanDecompHolds.placeholder"
+      ]
+    },
+    {
+      "name": "lqg_barbero_immirzi_parameter",
+      "display_name": "Barbero-Immirzi parameter \u03b3 (Meissner black-hole entropy)",
+      "file": "PhysProof/Validation/SpinNetworkTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder",
+        "PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder",
+        "PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder",
+        "PhysProof.SU2Irreps.ClebschGordanDecompHolds.placeholder"
+      ]
+    },
+    {
       "name": "bcs_gap_ratio",
       "display_name": "BCS gap ratio 2Delta/kT_c (conventional)",
       "file": "PhysProof/Validation/SuperconductorTest.lean",
@@ -7688,6 +7742,9 @@
       "landauer_erasure_berut",
       "landauer_erasure_jun",
       "ligo_bbh_count",
+      "lqg_barbero_immirzi_parameter",
+      "lqg_min_nonzero_spin_label",
+      "lqg_spin_half_casimir",
       "m87_bh_mass",
       "m87_mass",
       "m87_shadow_diameter",
@@ -7740,6 +7797,9 @@
       "hubble_planck",
       "hubble_shoes",
       "ligo_bbh_count",
+      "lqg_barbero_immirzi_parameter",
+      "lqg_min_nonzero_spin_label",
+      "lqg_spin_half_casimir",
       "m87_bh_mass",
       "m87_mass",
       "m87_shadow_diameter",
@@ -8402,6 +8462,9 @@
       "hubble_planck",
       "hubble_shoes",
       "ligo_bbh_count",
+      "lqg_barbero_immirzi_parameter",
+      "lqg_min_nonzero_spin_label",
+      "lqg_spin_half_casimir",
       "m87_bh_mass",
       "m87_mass",
       "m87_shadow_diameter",
@@ -8419,6 +8482,9 @@
       "hubble_planck",
       "hubble_shoes",
       "ligo_bbh_count",
+      "lqg_barbero_immirzi_parameter",
+      "lqg_min_nonzero_spin_label",
+      "lqg_spin_half_casimir",
       "m87_bh_mass",
       "m87_mass",
       "m87_shadow_diameter",
@@ -8436,6 +8502,9 @@
       "hubble_planck",
       "hubble_shoes",
       "ligo_bbh_count",
+      "lqg_barbero_immirzi_parameter",
+      "lqg_min_nonzero_spin_label",
+      "lqg_spin_half_casimir",
       "m87_bh_mass",
       "m87_mass",
       "m87_shadow_diameter",
@@ -10601,7 +10670,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 108,
+    "total_experiments": 111,
     "axioms_with_experiment_coverage": 91,
     "coverage_pct": 71.1,
     "by_level": {

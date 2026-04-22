@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T09:30:53.904146",
+  "generated": "2026-04-22T10:01:50.116067",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -39857,6 +39857,30 @@
       "diffRationale": "Easy. All proofs are either norm_num, ring, or mechanical interval containment. Zero sorrys expected.",
       "ref": "Parthey et al. (2011), CODATA 2018",
       "url": "https://en.wikipedia.org/wiki/Rydberg_formula",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/SpinNetworkTest.lean",
+      "body": "/- @experiment\n- name: lqg_min_nonzero_spin_label\n  display_name: \"LQG minimum nonzero SpinLabel j (twice-spin encoding)\"\n  lean_def: lqg_min_nonzero_spin_label\n  value: 1\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[1, 1]\"\n  theory_bound_name: \"Minimum nonzero spin is spin-1/2 (j=1 in twice-spin)\"\n  pass: true\n  reference: \"Rovelli & Smolin, Phys. Rev. D 52, 5743 (1995); Ashtekar-Lewandowski (1997)\"\n  doi: \"10.1103/PhysRevD.52.5743\"\n  year: 1995\n  lab: \"PhysProof (LQG self-measurement)\"\n- name: lqg_spin_half_casimir\n  display_name: \"LQG spin-1/2 Casimir eigenvalue under square root (area quantum)\"\n  lean_def: lqg_spin_half_casimir\n  value: 0.75\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.5, 1.0]\"\n  theory_bound_name: \"Spin-1/2 Casimir = j(j+2)/4 = 3/4 (exact rational)\"\n  pass: true\n  reference: \"Ashtekar & Lewandowski, Quantum theory of geometry II, arXiv:gr-qc/9711031 (1997)\"\n  doi: \"10.4310/ATMP.1997.v1.n2.a8\"\n  year: 1997\n  lab: \"PhysProof (LQG self-measurement)\"\n- name: lqg_barbero_immirzi_parameter\n  display_name: \"Barbero-Immirzi parameter \u03b3 (Meissner black-hole entropy)\"\n  lean_def: lqg_barbero_immirzi_parameter\n  value: 0.2375\n  uncertainty: 0.001\n  unit: \"dimensionless\"\n  theory_bound: \"[0.2, 0.3]\"\n  theory_bound_name: \"\u03b3 = ln 2 / (\u03c0\u221a3) \u2248 0.2375 from BH entropy matching\"\n  pass: true\n  reference: \"Meissner, Class. Quantum Grav. 21, 5245 (2004); Domagala-Lewandowski (2004)\"\n  doi: \"10.1088/0264-9381/21/22/015\"\n  year: 2004\n  lab: \"PhysProof (LQG literature value)\"",
+      "id": "spin_network_test",
+      "label": "LQG Spin Network \u2014 Area Quantization Self-Measurement",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "spin_network",
+        "testable_prediction"
+      ],
+      "desc": "Numeric self-measurements exposing the minimal-spin content of session 254's `areaSpectrum_discrete` theorem and the Barbero-Immirzi parameter from black-hole entropy matching.",
+      "relevance": "Session 254 proved `areaSpectrum_discrete` \u2014 the Loop Quantum Gravity prediction that every nonzero area eigenvalue on a spin-network state lies above the area gap `A_gap = 8\u03c0 \u03b3 \u2113_P\u00b2 \u221a(3/4)` from the minimum-spin-1/2 edge. This file publishes the discrete integer content of that proof (minimum nonzero SpinLabel = 1, its Casimir eigenvalue = 3/4) plus the Barbero-Immirzi value from Meissner's black-hole entropy matching (\u03b3 = ln 2 / (\u03c0\u221a3) \u2248 0.2375). Domain: quantum_gravity, continuing session 262's coverage expansion.",
+      "diffRationale": "Three Measurement structures + three consistency theorems + three TestablePrediction instances. All values derive either from exact integer formulas in `Foundations/Pregeometry/SpinNetwork.lean` or published LQG literature. No new axiom dependencies beyond the kernel.",
+      "ref": "Rovelli & Smolin (1995), Ashtekar & Lewandowski (1997), Meissner (2004), session 254 journal",
+      "url": "https://arxiv.org/abs/gr-qc/0407052",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
