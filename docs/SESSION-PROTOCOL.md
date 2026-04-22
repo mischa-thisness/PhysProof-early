@@ -104,26 +104,41 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 
 ### `make session`
 
-Prepares a session briefing (`.session-briefing.md`). Pipeline:
+Prepares a session briefing (`.session-briefing.md`) using the v2 composer
+(`scripts/compose-briefing.py`, shipped session 267). Pipeline:
 
 0. **Freshness check** — `freshness-watchdog.py --repair` auto-repairs stale strategy index, dead daemons, oversized activity log
 1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
-4. **22 integrity checks** — run in parallel waves:
+4. **22 integrity checks** run in parallel waves, all writing to `$TMPDIR_SESSION/*.out` / `*.md`:
    - Wave 1 (17 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint, nolint-audit
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, target knowledge bundles, reclassify unblocked, triage, sketches, priority, **axiom stratification**, **conditional-form detection**, **axiom-experiment matrix**, **experiment benchmark**, git context, hypothesis, history) run concurrently with Wave 1
-   - **Steps 5k-5n (session 247)** run concurrently too: `detect-unused-hypothesis.py`, `detect-axiom-discharge.py`, `detect-exfalso-vacuous.py`, `classify-proof-kind.py` (produces `.proof-kind-summary.json`). Their output is folded into the briefing as "Honest proof-kind breakdown".
-5. **Lean file index** — compact table of all `.lean` files with line counts and open sorry counts (Claude reads file contents on-demand via Read/Grep/Glob)
-6. **Integrity summary** — `integrity-summary.py` classifies each check as PASS/WARNING/CRITICAL, only expanding detail for findings
-7. **History synthesis** — last 5 sessions' context + activity log highlights (no full archive)
-8. **Intelligence summary** — emission compliance score, retrospective trend, journal quality, emission analytics (injected into briefing)
-9. **Briefing assembly** — compact `.session-briefing.md` (~200-400KB vs previous ~5.6MB)
+   - **Steps 5k-5n (session 247)**: `detect-unused-hypothesis.py`, `detect-axiom-discharge.py`, `detect-exfalso-vacuous.py`, `classify-proof-kind.py` (produces `.proof-kind-summary.json`)
+5. **Lean file index** — `session_helpers.py file-index`
+6. **Briefing composition (v2)** — `start-session.sh` exports scanner state as env vars (`SESSION_ID`, `ERRORS`, `TOTAL`, `DONE`, ...) + `TMPDIR_SESSION`, then invokes `scripts/compose-briefing.py`. The composer:
+   - Reads the scanner outputs from `$TMPDIR_SESSION`
+   - Runs 10 synthesis helpers: `extract-heartbeat-digest.py`, `extract-carryforward.py`, `strategy-card.py`, `mathlib-blocker-inventory.py`, `budget-capsule.py`, `cross-session-digest.py`, `axiom-target-deps.py`, `docs-excerpts.py`, `briefing-self-audit.py`, `plausible-plays.py`
+   - Preserves the previous briefing to `.session-briefing.prev.md` for next-run diffing
+   - Renders 44 sections in attention-economics order (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) with SHA1 fingerprints per section
+   - Emits a minimal-fallback briefing if the composer crashes
+
+See **[docs/BRIEFING-SYSTEM.md](BRIEFING-SYSTEM.md)** for the full section inventory, helper contracts, and extension protocol.
 
 **Post-briefing protocol:**
-- Read the full briefing — it's now compact enough to ingest entirely. Key sections: build status, sorry progress, integrity summary, top proof targets, changes since last session, Hypothesis annotations, recent session context (last 5).
+
+The v2 briefing's first 10KB (the BRIEF layer) contains the load-bearing signal — read it before anything else:
+
+1. Heartbeat digest (last 3 heartbeats' "To the next me")
+2. Strategic carry-forward (deduped directives from last 5 journals)
+3. Today's plausible plays (3-4 synthesized from budget + state + heartbeat)
+4. Per-target strategy cards (win/loss + blocker + verdict per open sorry)
+5. Top proof targets + effort audit
+
+Then skim build/sorry stats to confirm reality, then drop into whichever investigative section is relevant for the play you pick. You do not need to read all 90KB every session, but all of it is there if you need long-chain reasoning across the last 20 sessions.
+
 - Restate intent before non-trivial changes. Wait for confirmation.
 - Validate before marking tasks complete (show `lake build` output).
 - After parallel sessions, explicitly run sync pipeline and confirm dashboard is updated.
