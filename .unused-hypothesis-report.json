@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T03:51:55.546810+00:00",
+  "generated": "2026-04-22T04:28:55.193472+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -350,16 +350,6 @@
       ],
       "total_hypotheses": 2,
       "proof_preview": "by   intro a b hab   simp only [bisectStepsNeeded]   apply Nat.add_le_add_right   apply log2Ceil_mono   have : (0 : \u211a) \u2264 2 * (\u2191a + 1) := by positivity   have : "
-    },
-    {
-      "name": "bit_implies_it_unconditional",
-      "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 401,
-      "unused": [
-        "h_excited"
-      ],
-      "total_hypotheses": 4,
-      "proof_preview": "by   sorry"
     },
     {
       "name": "born_probability_consistent_with_QM",
@@ -853,7 +843,7 @@
     }
   ],
   "stats": {
-    "total_findings": 82,
+    "total_findings": 81,
     "findings_with_3plus": 7
   }
 }

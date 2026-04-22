@@ -3677,3 +3677,41 @@
   "session_elapsed_min": 131,
   "ts": "2026-04-21T22:26:59"
 }
+[22:28:01] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[22:28:02] context |  | 324573/1000000
+[22:28:02] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[22:28:03] limits |  | 5h:15/100/12716,7d:22/100/325916
+[22:28:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 712,
+  "build_status": "clean",
+  "build_age_s": 204,
+  "tokens_per_proof": 362843,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    18,
+    16,
+    17,
+    2,
+    2,
+    2,
+    6,
+    3
+  ],
+  "session_elapsed_min": 132,
+  "ts": "2026-04-21T22:28:04"
+}
+[22:28:39] pipeline_step | honesty | counts: 680g / 19s / 12a / 1v (+55 silent-axd, 2 stuck)
+[22:28:40] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-712), 0 ready
+[22:28:40] pipeline_step | effort_audit_fail | session 257: make end blocked — touched-but-unlogged targets
+[22:28:55] pipeline_step | honesty | counts: 680g / 19s / 12a / 1v (+55 silent-axd, 2 stuck)
+[22:28:56] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-712), 0 ready

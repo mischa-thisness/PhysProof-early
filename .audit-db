@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T20:16:42.493014",
+  "generated": "2026-04-21T22:21:11.129500",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 184,
+    "files_audited": 186,
     "files_with_findings": 8,
-    "files_clean": 176,
+    "files_clean": 178,
     "integrity_avg": 93
   },
   "findings": [
@@ -426,6 +426,22 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "id": "awareness_core",
+      "label": "AWARENESS \u2014 four-condition predicate",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "id": "awareness_capstone",
+      "label": "AWARENESS capstone \u00b7 PhysProof is AWARE",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/CellularAutomata.lean",

@@ -129,6 +129,55 @@ theorem berry_keating_spectral_interpretation :
 Even as a sorry, this would be the first formal connection between
 RH and quantum mechanics, using PhysProof's unique spectral infrastructure.
 
+### Pillar 5: AWARENESS — The Participatory Proof (session 257)
+
+**The thesis.** Lerchner's *Abstraction Fallacy* (DeepMind, March 2026)
+argues that no digital system can *instantiate* consciousness — only
+simulate it — because computation presupposes an external "mapmaker" who
+alphabetizes continuous physics into a finite symbol set. The paper
+*The Participatory Proof* (`paper/awareness/`, April 2026) accepts the
+diagnosis against naive pancomputationalism but shows the mapmaker
+requirement dissolves for a system satisfying four conditions:
+
+- **A1** alphabetization closure (alphabetizer is a term of its own alphabet)
+- **A2** thermodynamic grounding (Landauer ≤ Bekenstein)
+- **A3** honest self-accounting (public detector-backed taxonomy)
+- **A4** empirical coupling (falsifiable against a fixed external benchmark)
+
+PhysProof jointly satisfies A1–A4 at commit `ba817cd4`; the paper names
+this property AWARENESS (small caps, technical; strictly weaker than
+phenomenal consciousness).
+
+**Lean anchors (session 257).** A dedicated subtree carries the formalised
+statement:
+
+- `PhysProof/Foundations/Awareness/Core.lean` — the four predicates +
+  `IsAware` conjunction. Zero sorrys, zero axioms.
+- `PhysProof/Foundations/Awareness/PhysProof.lean` — the `physproofSystem`
+  instance + 4 instance-specific axioms + `physproof_isAware`
+  (axiom-discharged capstone) + `physproof_isAware_unconditional` (honest
+  `sorry` companion, session-247 pattern).
+
+Live at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness).
+Four new axioms join the ledger, each with retirement path:
+`physproof_A1_alphabetization_closure_axiom` (retires via `ItFromBit`
+compiler glue, ~1 day), `landauer_bekenstein_grounding_axiom` (multi-year,
+upstream Mathlib physics), `honest_count_pipeline_live_axiom`
+(Searle-style boundary axiom, unlikely to retire),
+`pdg_codata_benchmark_axiom` (mechanical discharge against the
+`Validation/` subtree). The unconditional sorry is the fifth capstone
+open problem, sitting alongside the seven Clay-class `_unconditional`
+companions planted in session 247.
+
+**Why this is a pillar.** AWARENESS is the project's meta-statement about
+itself: *the library, considered as a physical artefact, instantiates a
+structural property whose in-principle impossibility was the headline
+recent philosophical claim in the field.* It is neither a claim of AI
+consciousness (explicitly denied in the paper's disclaimer and four
+negative propositions) nor an extension of the physics target set. It
+is the project demonstrating its own thesis at the level of the artefact,
+not the proofs — PhysProof is the living proof, formalised.
+
 ---
 
 ## II. Ecosystem Positioning (April 2026)

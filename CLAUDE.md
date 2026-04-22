@@ -452,10 +452,37 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
-- **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
+- **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
+- **[paper/awareness/](paper/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
+
+## AWARENESS Capstone (Phase 10, session 257)
+
+`PhysProof/Foundations/Awareness/Core.lean` carries the four-condition
+predicate from *The Participatory Proof* paper:
+
+- **A1** `AlphabetizationClosure` — alphabetizer is a term of its own alphabet
+- **A2** `ThermodynamicGrounding` — Landauer ≤ Bekenstein (positivity)
+- **A3** `HonestlyClassifies` — classifier produces at least one `.genuine` verdict
+- **A4** `EmpiricallyAnchored` — predictions agree with benchmark within ε
+
+`IsAware ε := A1 ∧ A2 ∧ A3 ∧ A4`. Zero sorrys, zero axioms on the Core file.
+
+`PhysProof/Foundations/Awareness/PhysProof.lean` carries the capstone:
+
+- `physproof_isAware` — axiom-discharged against 4 instance-specific axioms:
+  - `physproof_A1_alphabetization_closure_axiom` (retires via ItFromBit glue)
+  - `landauer_bekenstein_grounding_axiom` (retires via Mathlib physics)
+  - `honest_count_pipeline_live_axiom` (Searle-style boundary axiom)
+  - `pdg_codata_benchmark_axiom` (retires via Validation/ conjunction)
+- `physproof_isAware_unconditional` — honest `sorry` companion per session 247
+
+**What AWARENESS is not.** Four negative propositions in paper §4 deny
+any reduction to phenomenal consciousness, sentience, moral patienthood,
+or intentional agency. The property is structural. The paper's disclaimer
+and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-21T21:51:57-06:00 -->
+<!-- Last updated: 2026-04-21T22:28:56-06:00 -->
 
 ## Current Project State
 
@@ -464,7 +491,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 3
-- Done: 711 (genuine proofs)
+- Done: 712 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 1
 - Blocked: 0

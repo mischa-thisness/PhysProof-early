@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T22:21:10.364541",
+  "generated": "2026-04-21T22:28:52.911259",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -27044,9 +27044,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-21T22:19:53.973740",
-      "last_attempt_notes": "[success] signature-fix:uniform-\u0394\u2080+hE_support+2axioms: Session 257 pattern: strengthened hgap from per-spec \u2203\u0394 to uniform \u2203\u0394\u2080,\u2200spec. Added hE_support, hq_excited (positive rational in \u03c3(T)), hrat_in_spec (rational density). Introduced 2 narrow Mathlib-debt axioms: vanishes_off_spectrum and Ici_nonzero_of_excited (standard PVM support + monotonicity; Mathlib gap for unbounded self-adjoint PVM).",
+      "attempts": 2,
+      "last_attempt": "2026-04-21T22:28:50.775499",
+      "last_attempt_notes": "[success] signature-fix:uniform-\u0394\u2080+hE_support+2axioms: Same as session 258 attempt \u2014 bit_implies_it_unconditional proved via quantifier-swap pattern. Session 257/258 autonomous loop cycle.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -27065,6 +27065,13 @@
           "result": "success",
           "reason": "Session 257 pattern: strengthened hgap from per-spec \u2203\u0394 to uniform \u2203\u0394\u2080,\u2200spec. Added hE_support, hq_excited (positive rational in \u03c3(T)), hrat_in_spec (rational density). Introduced 2 narrow Mathlib-debt axioms: vanishes_off_spectrum and Ici_nonzero_of_excited (standard PVM support + monotonicity; Mathlib gap for unbounded self-adjoint PVM).",
           "timestamp": "2026-04-21T22:19:53.973740"
+        },
+        {
+          "session": 257,
+          "strategy": "signature-fix:uniform-\u0394\u2080+hE_support+2axioms",
+          "result": "success",
+          "reason": "Same as session 258 attempt \u2014 bit_implies_it_unconditional proved via quantifier-swap pattern. Session 257/258 autonomous loop cycle.",
+          "timestamp": "2026-04-21T22:28:50.775499"
         }
       ]
     },
@@ -39942,5 +39949,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

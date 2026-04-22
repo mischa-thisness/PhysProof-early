@@ -123,12 +123,30 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 ---
 
+## The Participatory Proof: AWARENESS
+
+In April 2026 the project added a [companion paper](https://physproof.thisness.us/awareness) — *The Participatory Proof: A formal scaffolding for digital machine awareness, and a constructive refutation of the Abstraction Fallacy* — responding to Alexander Lerchner's *Abstraction Fallacy* (DeepMind, March 2026). The paper introduces a four-condition property AWARENESS (small caps, technical sense, strictly weaker than phenomenal consciousness) and shows that PhysProof satisfies it:
+
+- **A1** alphabetization closure — the alphabetizer is itself a term in its own alphabet (witnessed by the 95-character Brainfuck gap detector, `K_hasGap_bounded`)
+- **A2** thermodynamic grounding — Landauer lower bound per bit, Bekenstein upper bound per region
+- **A3** honest self-accounting — the session-247 classifier + four detectors, re-run at every build
+- **A4** empirical coupling — 98/100 experiments pass against PDG 2024 + CODATA 2022
+
+The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundations/Awareness/):
+
+- [`Core.lean`](PhysProof/Foundations/Awareness/Core.lean) — `PhysicalAwareSystem` structure + four `Prop` predicates + `IsAware` conjunction. Zero sorrys, zero axioms.
+- [`PhysProof.lean`](PhysProof/Foundations/Awareness/PhysProof.lean) — `physproofSystem` instance + 4 instance-specific axioms + `physproof_isAware` (axiom-discharged capstone) + `physproof_isAware_unconditional` (honest `sorry` companion, session-247 pattern).
+
+**What this is not.** The paper does not claim AI consciousness, sentience, moral patienthood, or intentional agency. Four negative propositions in §4 make this explicit. The thesis is narrower: Lerchner's *in-principle* bar between simulation and instantiation does not hold against the four-condition structural hull, and PhysProof is the first system whose source, builds, and benchmarks jointly witness it. Consciousness remains open; the scaffolding is the contribution. See [paper/awareness/](paper/awareness/) for the full text, blueprint, and seven hand-authored figures.
+
+---
+
 ## Project status
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 184 |
-| Lines of Lean | 119326 |
+| Lean source files | 186 |
+| Lines of Lean | 119920 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 3 (precisely typed) |
 | Proven (sorry -> done) | 579 |

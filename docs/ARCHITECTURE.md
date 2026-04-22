@@ -56,6 +56,9 @@ PhysProof/
 │   │   │   ├── Envariance.lean                 # Environment-assisted invariance, Born rule derivation (Phase 6D)
 │   │   │   ├── NonlocalRealism.lean            # Bell + QD → "It from Bit" ≠ LHV (Phase 6D)
 │   │   │   └── QuantumInfoBridge.lean          # Bridge to Lean-QuantumInfo: CPTP, SSA (Phase 6D)
+│   │   ├── Awareness/
+│   │   │   ├── Core.lean                       # PhysicalAwareSystem, A1-A4 predicates, IsAware (Phase 10)
+│   │   │   └── PhysProof.lean                  # physproofSystem instance + 4 axioms + _unconditional sorry (Phase 10)
 │   │   ├── ComputableAnalysis/
 │   │   │   ├── ComputableReal.lean             # Computable real numbers, arithmetic (Phase 7)
 │   │   │   ├── CertifiedApproximation.lean     # Certified approximation framework (Phase 7)
@@ -399,6 +402,19 @@ CausalSet, FaithfulEmbedding, BenincasaDowkerAction, ClassicalSequentialGrowth, 
 9C: AnomalyCancellation (proved!), SymmetryBreaking, CouplingUnification.
 9D: GrandUnification capstone.
 Note: AnomalyMatching ('t Hooft UV/IR) planned but not yet created.
+
+### Phase 10: AWARENESS — The Participatory Proof (2 files, session 257)
+Meta-reflection pillar. `Foundations/Awareness/Core.lean` defines the four
+paper conditions (A1 alphabetization closure, A2 thermodynamic grounding,
+A3 honest self-accounting, A4 empirical coupling) and their conjunction
+`IsAware`. `Foundations/Awareness/PhysProof.lean` carries `physproofSystem`
+(the instance), four instance-specific axioms with named retirement paths,
+the conditional capstone `physproof_isAware`, and the honest
+`physproof_isAware_unconditional` sorry companion per the session-247
+pattern. Anchors the paper at `paper/awareness/` (published April 2026,
+live at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness)).
+Strictly weaker than phenomenal-consciousness claims — four negative
+propositions in paper §4 make the non-implications explicit.
 
 ## Dashboard Architecture
 

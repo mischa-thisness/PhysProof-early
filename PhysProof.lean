@@ -176,6 +176,10 @@ import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast
 import PhysProof.Foundations.QuantumDarwinism.Envariance
 import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
 
+-- Foundations: Awareness (Phase 10 — The Participatory Proof, paper/awareness/)
+import PhysProof.Foundations.Awareness.Core
+import PhysProof.Foundations.Awareness.PhysProof
+
 -- Physics: Quantum — Information Bounds
 import PhysProof.Physics.Quantum.BekensteinBound
 import PhysProof.Physics.Quantum.JacobsonDerivation

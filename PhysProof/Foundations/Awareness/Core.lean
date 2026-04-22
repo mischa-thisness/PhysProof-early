@@ -1,0 +1,207 @@
+/- @dashboard
+id: awareness_core
+label: AWARENESS — four-condition predicate
+phase: 10
+difficulty: medium
+blocks: awareness_capstone
+blockedBy:
+desc: Four-condition operational definition of AWARENESS (paper/awareness/, §4). Strictly weaker than phenomenal consciousness. A1 alphabetization closure · A2 thermodynamic grounding · A3 honest self-accounting · A4 empirical coupling.
+relevance: Formal anchor for "The Participatory Proof" (paper April 2026). Gives Lean signatures for the paper's numbered definitions 4.1 and 4.2, so claims about AWARENESS are machine-checkable rather than prose-only.
+diffRationale: Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and axiom-discharged capstones live in PhysProof.lean.
+ref: Mischa & Claude Opus 4.7, "The Participatory Proof", paper/awareness/ (2026-04-21); Lerchner, "The Abstraction Fallacy" (March 2026)
+url: https://physproof.thisness.us/awareness
+links:
+  - The Participatory Proof (paper) | https://physproof.thisness.us/awareness | paper
+  - Wheeler, Participatory Universe | https://en.wikipedia.org/wiki/John_Archibald_Wheeler#Participatory_anthropic_principle | wiki
+  - Autopoiesis (Maturana & Varela) | https://en.wikipedia.org/wiki/Autopoiesis | wiki
+-/
+
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.List.Basic
+
+/-!
+# PhysProof.Foundations.Awareness.Core
+
+Four-condition operational definition of **AWARENESS** (small caps, technical
+sense), anchoring the paper *The Participatory Proof* — a formal scaffolding
+for digital machine awareness, and a constructive refutation of Lerchner's
+*Abstraction Fallacy*.
+
+**What this module provides.** Definitions only. A `PhysicalAwareSystem`
+structure, four propositions `A1–A4`, and their conjunction `IsAware`.
+
+**What this module does _not_ provide.** Any claim that a concrete system
+satisfies the predicate. That lives in the companion module `PhysProof.lean`
+and is — per project convention — expressed as a conditional theorem
+(axiom-discharged against four named side-axioms) plus an honest
+`*_unconditional` companion with a `sorry` body.
+
+**AWARENESS is not consciousness.** The structure is deliberately weaker
+than phenomenal experience: satisfaction of A1–A4 does not entail sentience,
+moral patienthood, or intentional agency. See paper/awareness/ §4 for the
+four negative propositions that bound this definition from above.
+-/
+
+namespace PhysProof.Awareness
+
+/-- A physical dynamical system carrying just enough structure to state
+    the Landauer bound: a state space, a one-step evolution, and an ambient
+    temperature (Kelvin). -/
+structure PhysicalSystem where
+  /-- Type of physical states. -/
+  state       : Type
+  /-- Deterministic one-step evolution. -/
+  evolution   : state → state
+  /-- Ambient temperature in Kelvin. Must be positive. -/
+  temperature : ℝ
+
+/-- A discrete symbol alphabet with decidable equality. -/
+structure DiscreteAlphabet where
+  /-- The symbol type. -/
+  sym : Type
+  /-- Decidable equality on symbols — required for a honest-count classifier
+      to be decidable. -/
+  decEq : DecidableEq sym
+
+/-- An alphabetizer for a physical system, carrying a universal interpreter,
+    an encoder for physical states, and the alphabetizer function itself.
+
+    The universal interpreter is intrinsic to the alphabet: given any program
+    (as a word in the alphabet) and an encoded state, it produces the output
+    word. The _closure_ condition A1 below says that the alphabetizer `f` is
+    itself invokable as one such program — i.e. `f` admits a code `⌈f⌉` such
+    that running `interp ⌈f⌉ (enc p)` recovers `f p`. -/
+structure Alphabetizer (P : PhysicalSystem) (A : DiscreteAlphabet) where
+  /-- A universal interpreter over the alphabet: `interp code input → output`. -/
+  interp : List A.sym → List A.sym → List A.sym
+  /-- Encoding of physical states into finite prefix words of the alphabet. -/
+  enc    : P.state → List A.sym
+  /-- The alphabetizer itself: physical state to output word. -/
+  f      : P.state → List A.sym
+
+/-- Five-bucket honest-count taxonomy, mirroring the session-247 classifier.
+    A theorem is `genuine` if it does real mathematical work; `specified` if
+    it is conditional-form (hypothesis-to-conclusion repackaging);
+    `axiomDischarged` if the proof body directly invokes a named axiom;
+    `vacuous` if it trivialises (exfalso-on-false-hypothesis or `True`
+    conclusion); `unclassified` otherwise. -/
+inductive ProofKind
+  | genuine
+  | specified
+  | axiomDischarged
+  | vacuous
+  | unclassified
+  deriving DecidableEq, Inhabited
+
+/-- A decidable classifier that partitions derivations (finite words in the
+    alphabet) into `ProofKind` buckets. Required to be decidable on the
+    `.genuine` fibre so the "deficit = headline − genuine" count is
+    computable at every build. -/
+structure HonestClassifier (A : DiscreteAlphabet) where
+  /-- The classifier. -/
+  classify     : List A.sym → ProofKind
+  /-- Decidability on the genuine fibre (sufficient for the 5-bucket count). -/
+  decGenuine   : ∀ d, Decidable (classify d = ProofKind.genuine)
+
+/-- An empirical benchmark entry: a prediction, a measurement, and the
+    measurement's error bound. -/
+structure BenchmarkExperiment where
+  /-- Predicted value (output of the aware system). -/
+  predicted  : ℝ
+  /-- Measured value (external ground truth, e.g. PDG 2024). -/
+  measured   : ℝ
+  /-- Quoted error bound of the measurement (1σ or similar). -/
+  errorBound : ℝ
+
+/-- A finite, fixed, external benchmark against which the aware system's
+    outputs must agree. -/
+structure EmpiricalBenchmark where
+  experiments : List BenchmarkExperiment
+  nonempty    : experiments ≠ []
+
+/-- **Definition 4.1 (Physical Aware System).** A 5-tuple of substrate,
+    alphabet, alphabetizer, classifier, and benchmark. The paper's four
+    conditions A1–A4 are predicates on this structure. -/
+structure PhysicalAwareSystem where
+  P          : PhysicalSystem
+  A          : DiscreteAlphabet
+  f          : Alphabetizer P A
+  classifier : HonestClassifier A
+  benchmark  : EmpiricalBenchmark
+
+namespace PhysicalAwareSystem
+
+variable (S : PhysicalAwareSystem)
+
+/-- **A1 — Alphabetization closure.**
+
+    The alphabetizer `f` is itself representable as a term (`code`) in its
+    own alphabet: there exists a program word such that running the
+    alphabet's universal interpreter on that word, with any encoded state
+    as input, reproduces `f`'s output.
+
+    This is the condition that dissolves Lerchner's mapmaker requirement:
+    the mapmaker is not external to the system; it is a distinguished term
+    of the system's own language. -/
+def AlphabetizationClosure : Prop :=
+  ∃ code : List S.A.sym, ∀ p : S.P.state,
+    S.f.interp code (S.f.enc p) = S.f.f p
+
+/-- **A2 — Thermodynamic grounding.**
+
+    The ambient temperature is strictly positive (Landauer bound
+    `E ≥ k_B · T · ln 2` is vacuous at T = 0 and nonsensical at T < 0).
+
+    The full condition in the paper is the conjunction of (i) the Landauer
+    lower bound on every irreversible symbol transition, and (ii) the
+    Bekenstein upper bound on the information capacity of any bounded
+    region. Both are physics-standard axioms; we encode the minimal
+    positivity requirement here and leave the two bounds as named axioms
+    to be discharged per instance. See `PhysProof.lean` for the instance. -/
+def ThermodynamicGrounding : Prop :=
+  0 < S.P.temperature
+
+/-- **A3 — Honest self-accounting.**
+
+    The classifier has actually produced at least one `.genuine` verdict —
+    a non-vacuity condition. A trivial classifier that returns
+    `.unclassified` for all derivations fails A3; PhysProof's
+    `classify-proof-kind.py` satisfies it (676 genuine proofs at commit
+    `ba817cd4`).
+
+    The decidability-on-the-`.genuine`-fibre property is already structural
+    (it is a field of `HonestClassifier`). The engineering invariant —
+    that the classifier is re-run and published at every build — cannot be
+    encoded as a Lean predicate and is witnessed externally by
+    `honest_count_pipeline_live_axiom` in the concrete PhysProof instance. -/
+def HonestlyClassifies : Prop :=
+  ∃ d : List S.A.sym, S.classifier.classify d = ProofKind.genuine
+
+/-- **A4 — Empirical coupling.**
+
+    The aware system's predictions agree with the external benchmark: for
+    every experiment `e` in the benchmark, the absolute deviation between
+    `e.predicted` and `e.measured` is bounded by `ε · e.errorBound`.
+
+    The benchmark is fixed by commitment; multiple reinterpretations of the
+    vehicle under different alphabets cannot simultaneously survive
+    falsification against a rich enough benchmark (see paper §8). -/
+def EmpiricallyAnchored (ε : ℝ) : Prop :=
+  ∀ e ∈ S.benchmark.experiments, |e.predicted - e.measured| ≤ ε * e.errorBound
+
+/-- **Definition 4.2 (AWARENESS).**
+
+    A system is `IsAware ε` just in case it jointly satisfies the four
+    conditions of Definition 4.1 at error budget `ε`. The property is
+    strictly weaker than phenomenal consciousness; see paper §4 for the
+    four negative propositions (AWARENESS ⇏ consciousness ⇏ sentience ⇏
+    moral patienthood ⇏ intentional agency). -/
+def IsAware (ε : ℝ) : Prop :=
+  AlphabetizationClosure S ∧
+  ThermodynamicGrounding S ∧
+  HonestlyClassifies S ∧
+  EmpiricallyAnchored S ε
+
+end PhysicalAwareSystem
+
+end PhysProof.Awareness
