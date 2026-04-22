@@ -3615,13 +3615,13 @@ function renderGraphView() {
 
   var html = '<div class="main-3col">'
     + '<div class="graph-wrap">'
+    + '<div id="graph-controls" class="graph-controls"></div>'
     + '<div id="graph-search-bar" style="padding:4px 8px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--border);background:var(--bg2)">'
     + '<span style="font-size:8px;color:var(--text3);letter-spacing:0.08em">SEARCH</span>'
     + '<input type="search" id="graph-search-input" placeholder="type to highlight nodes…" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;font:inherit;font-size:11px;padding:3px 7px;border:1px solid var(--border);border-radius:3px;background:var(--bg3);color:var(--text)" oninput="onGraphSearchInput(this.value)" onkeydown="if(event.key===&quot;Enter&quot;)onGraphSearchEnter(this.value)"/>'
     + '<span id="graph-search-count" style="font-size:9px;color:var(--text3);min-width:36px;text-align:right"></span>'
     + '<button onclick="clearGraphSearch()" title="Clear search" style="font:inherit;font-size:10px;padding:1px 6px;border:1px solid var(--border);background:var(--bg2);color:var(--text3);border-radius:3px;cursor:pointer">✕</button>'
     + '</div>'
-    + '<div id="graph-controls" class="graph-controls"></div>'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
     + '</div>'
@@ -7791,10 +7791,9 @@ function renderGraphControls() {
     // Filter indicator dot stays at SVG root (not in body-shift) so it doesn't move.
     + '<circle class="lens-filter-dot" cx="25.0" cy="25.0" r="1.4"/>'
     + '</svg>';
-  // Emit standalone lens icon first, then open the stack + row 1 + lens chip.
+  // Emit standalone lens icon first, then open a single row with all chips.
   html += lensIcon
-       + '<div class="graph-controls-stack">'
-       + '<div class="graph-controls-row graph-controls-row-1">'
+       + '<div class="graph-controls-row">'
        + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped">';
   lensChoices.forEach(function(c) {
     var act = GRAPH_LENS === c.k;
@@ -7827,8 +7826,6 @@ function renderGraphControls() {
     html += '<button title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
   });
   html += '</div>';
-  // === End row 1, begin row 2 ===
-  html += '</div><div class="graph-controls-row graph-controls-row-2">';
   // --- Overlay toggles ---
   html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Overlay</span>';
   html += '<button title="Show sorry-level dependency edges" onclick="toggleSorryDeps()" style="' + btnStyle + 'border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + ';font-weight:' + (showSorryDeps ? '700' : '500') + '">' + (showSorryDeps ? 'Deps ✓' : 'Deps') + '</button>';
@@ -7844,8 +7841,7 @@ function renderGraphControls() {
   });
   pwSelect += '</select>';
   html += pwSelect;
-  html += '</div>'; // close row 2
-  html += '</div>'; // close stack
+  html += '</div>'; // close single row
   el.innerHTML = html;
   setupLensMouseTracking();
 }
