@@ -183,11 +183,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
 .graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
 @media (max-width: 720px) { .graph-controls { padding: 6px 8px; gap: 6px; } }
-/* Lens icon — base color matches the sysmetrics widget (#a08be4 violet).
+/* Lens icon — base color matches the sysmetrics widget (#a68ee7 violet).
    Per-COLOR-mode classes still override when the user picks a non-default
    palette, but the default + status mode read as the sysmetrics tint. */
-.graph-wrap svg.lens-icon, svg.lens-icon { width: 52px !important; min-width: 0 !important; height: 52px !important; flex-shrink: 0; margin-right: 8px; color: #a08be4; display: block; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 38%, transparent)); cursor: pointer; }
-.lens-icon.color-status   { color: #a08be4; }
+.graph-wrap svg.lens-icon, svg.lens-icon { width: 52px !important; min-width: 0 !important; height: 52px !important; flex-shrink: 0; margin-right: 8px; color: #a68ee7; display: block; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 38%, transparent)); cursor: pointer; }
+.lens-icon.color-status   { color: #a68ee7; }
 .lens-icon.color-kind     { color: var(--cyan); }
 .lens-icon.color-trust    { color: var(--blue, #4588e8); }
 .lens-icon.color-heat     { color: var(--red); }
@@ -453,8 +453,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .sysmetrics-row > .sysm-group + .sysm-group { border-left: 1px solid var(--border); padding-left: 12px; }
 .sysmetrics-cell { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 0; }
 .sysmetrics-cell svg { flex: 1 1 0; min-width: 40px; }
-.sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #a08be4; min-width: 30px; flex-shrink: 0; }
-.sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; color: #a08be4; }
+.sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #a68ee7; min-width: 30px; flex-shrink: 0; }
+.sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; color: #a68ee7; }
 .sysmetrics-bar { flex: 1 1 0; min-width: 40px; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); display: flex; }
 .sysmetrics-core { flex: 0 0 auto; width: 3px; height: 10px; border-radius: 1px; }
 .sysmetrics-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
@@ -497,11 +497,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .opalite-moon {
   position: absolute; border-radius: 50%; pointer-events: none;
   width: 3.5px; height: 3.5px; top: -1.75px; left: -1.75px;
-  background: radial-gradient(circle at 40% 35%, #fff 0%, #c4b3f0 50%, #a08be4 100%);
+  background: radial-gradient(circle at 40% 35%, #fff 0%, #c4b3f0 50%, #a68ee7 100%);
   box-shadow: 0 0 5px 2px rgba(160,139,228,0.5), 0 0 10px 3px rgba(160,139,228,0.2);
 }
-.sysmetrics-dot-agents { background: #a08be4; box-shadow: 0 0 4px rgba(160,139,228,0.53); }
-.sysmetrics-dot-lean { background: #a08be4; box-shadow: 0 0 3px rgba(160,139,228,0.4); }
+.sysmetrics-dot-agents { background: #a68ee7; box-shadow: 0 0 4px rgba(160,139,228,0.53); }
+.sysmetrics-dot-lean { background: #a68ee7; box-shadow: 0 0 3px rgba(160,139,228,0.4); }
 .sysmetrics-dot-idle { background: var(--text3); opacity: 0.3; }
 @keyframes opalite-glow {
   0%,100% { transform: scale(0.7); opacity: 0.45; box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 10px 4px rgba(160,139,228,0.35), 0 0 20px 8px rgba(160,139,228,0.15), 0 0 30px 12px rgba(160,139,228,0.05), inset 0 -2px 3px rgba(160,139,228,0.2), inset 0 1px 2px rgba(255,255,255,0.3); }
@@ -512,7 +512,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .sysm-group { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; margin-right: 4px; }
 .sysm-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; color: var(--text3); font-size: 8px; border-left: 1px solid var(--border); padding-left: 12px; }
 .sysmetrics-tags { gap: 4px; flex-wrap: wrap; }
-.sysmetrics-module { font-size: 8px; padding: 1px 5px; background: rgba(160,139,228,0.08); border: 1px solid rgba(160,139,228,0.19); border-radius: 3px; color: #a08be4; white-space: nowrap; }
+.sysmetrics-module { font-size: 8px; padding: 1px 5px; background: rgba(160,139,228,0.08); border: 1px solid rgba(160,139,228,0.19); border-radius: 3px; color: #a68ee7; white-space: nowrap; }
 
 /* === Computational Universe Panel === */
 .universe-panel { flex: 1; min-height: 0; overflow-y: auto; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; padding: 0; display: flex; flex-direction: column; }
