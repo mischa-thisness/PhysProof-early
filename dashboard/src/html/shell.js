@@ -3416,6 +3416,10 @@ function getNodeStyle(node, isSelected) {
     if (!isSimulation && !isAudit && !isPlanned && !isGUT) {
       baseStyle.stroke = isSelected ? sc : overrideStroke;
       baseStyle.fill = isSelected ? 'var(--node-fill-selected)' : overrideFill;
+      // Mode-color signals for the renderer: drop-shadow glow, corner chip,
+      // and a slightly heavier stroke so the COLOR mode actually reads.
+      baseStyle.modeColor = overrideStroke;
+      baseStyle.strokeW = Math.max(baseStyle.strokeW, 1.8);
     }
   }
   return baseStyle;
@@ -4681,7 +4685,25 @@ function _renderGraphInner(graphEl) {
       nrx = 20;
     }
 
-    svg += '<g data-id="'+n.id+'" style="cursor:pointer" opacity="'+opacity+'" role="option" tabindex="-1" aria-selected="false" aria-label="'+esc(n.label)+'">';
+    // COLOR-mode drop-shadow glow: entire node group gets a halo in the
+    // mode color (e.g. cyan for kind, red for heat). Composes with any
+    // existing styles on children.
+    var groupStyleAttr = 'cursor:pointer';
+    if (ns.modeColor) {
+      groupStyleAttr += ';filter:drop-shadow(0 0 3px ' + ns.modeColor + ')';
+    }
+    svg += '<g data-id="'+n.id+'" style="'+groupStyleAttr+'" opacity="'+opacity+'" role="option" tabindex="-1" aria-selected="false" aria-label="'+esc(n.label)+'">';
+
+    // COLOR-mode corner chip — drawn BEFORE the card rect so the node body
+    // obscures the inner half. Only a ~6x6 wedge at the top-right protrudes,
+    // signaling the active mode without touching the label area.
+    if (ns.modeColor) {
+      var chipSize = 12;
+      var chipX = px + nw/2 - chipSize + 6; // 6px stick out to the right
+      var chipY = py - nh/2 - 6;             // 6px stick out up
+      svg += '<rect x="'+chipX+'" y="'+chipY+'" width="'+chipSize+'" height="'+chipSize+'" rx="2" '
+           + 'style="fill:'+ns.modeColor+';stroke:color-mix(in srgb, '+ns.modeColor+' 60%, black);stroke-width:0.5;opacity:0.88"/>';
+    }
 
     // Pulsing glow for the node currently being worked on
     if (isActive) {
