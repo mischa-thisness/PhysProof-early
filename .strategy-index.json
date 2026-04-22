@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T19:28:34.026701",
+  "generated": "2026-04-21T20:04:03.333405",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -10965,6 +10965,142 @@
       "session": 254,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Decoupling the helper section from \u0394\u2080 via",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reading Mathlib's own source for exact lemma names.**",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`tendsto_finset_sum` for transferring pointwise Tendsto through",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": [
+        "tendsto_finset_sum"
+      ]
+    },
+    {
+      "description": "**First attempt at `Filter.Tendsto.sum`.** Wrong name \u2014 Mathlib's",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Filter.Tendsto.sum"
+      ]
+    },
+    {
+      "description": "**First attempt at `le_of_tendsto htendsSum hSatL_nonneg` to get",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": [
+        "le_of_tendsto htendsSum hSatL_nonneg"
+      ]
+    },
+    {
+      "description": "**Approach considered and rejected.**",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Using `trivialOSTheory` as `limitTheory`.** Would discharge all OS",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": [
+        "trivialOSTheory",
+        "limitTheory"
+      ]
+    },
+    {
+      "description": "**Constructing `K_\u221e` without a uniform-C hypothesis via some",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": [
+        "K_\u221e"
+      ]
+    },
+    {
+      "description": "**Hiding the gap in a helper's `sorry` so the `_unconditional`",
+      "session": 256,
+      "heading": "What worked",
+      "sorry_refs": [
+        "sorry",
+        "_unconditional"
+      ]
+    },
+    {
+      "description": "**Pattern: \"Tendsto.congr' + reproduction\" for transferring properties",
+      "session": 256,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern: \"`tendsto_finset_sum` + `ge_of_tendsto`\" for inequality",
+      "session": 256,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "tendsto_finset_sum",
+        "ge_of_tendsto"
+      ]
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 256,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Mass gap is not a property of a functional alone \u2014 it's a property",
+      "session": 256,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*plus* a representing measure.** The textbook statement \"the limit",
+      "session": 256,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`le_of_tendsto` and `ge_of_tendsto` are not the same lemma with",
+      "session": 256,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "le_of_tendsto",
+        "ge_of_tendsto"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising or counterintuitive.**",
+      "session": 256,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An `_unconditional` companion can fail to be provable not because",
+      "session": 256,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "_unconditional"
+      ]
+    },
+    {
+      "description": "*under-hypothesized* relative to its conclusion. Defensive move",
+      "session": 256,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Infrastructure without closure is still progress.** The 5",
+      "session": 256,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -12969,6 +13105,21 @@
       "type": "strategy",
       "context": "thermodynamic_limit_preserves_gap_unconditional",
       "description": "new iteration: top-ranked target (score 43, LIKELY_TRUE). Attempt construction of InfiniteVolumeLimitData using existing geometric_cauchy_bound. Time-box to 30m or 50 lines."
+    },
+    {
+      "type": "strategy",
+      "context": "thermodynamic_limit_exists_unconditional",
+      "description": "Plan: build single helper constructInfiniteVolumeLimit (d family \u0394\u2080 h\u0394\u2080 hdecay huniform) \u2192 InfiniteVolumeLimitData. limitTheory.schwingerFn := schwinger_limit (already proved). Transfer OS0-OS4 through pointwise Tendsto. Use Cauchy bound + temperedness at L=1 for uniform temperedness bound. All 3 _u"
+    },
+    {
+      "type": "discovery",
+      "context": "thermodynamic_limit_exists_unconditional",
+      "description": "Statement gap: huniform gives mass gap at each L with private (C_L, K_L), but nothing uniform-bounds C_L. Counterexample: os_L = dilated versions where C_L grows (e.g. 10^L) while still satisfying hasMassGap \u0394\u2080. Limit Sinf 2 would be a distribution, not a function \u2014 no representing kernel. Theorem n"
+    },
+    {
+      "type": "pattern",
+      "context": "Tendsto.congr'-for-OS-axiom-transfer",
+      "description": "Pattern: for each OS axiom, build EventuallyEq between family and transformed-family sequences (via os_L reproduction), then apply tendsto_nhds_unique with Tendsto.congr' to transfer the OS axiom through pointwise limit. Uniform across OS0'/OS0/OS1/OS3; reflection_positivity uses ge_of_tendsto on fi"
     }
   ],
   "effectiveness": [
@@ -16676,10 +16827,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1505,
+    "journal_insights": 1524,
     "successful_attempts": 273,
     "failed_attempts": 6,
-    "activity_events": 9,
+    "activity_events": 12,
     "effectiveness_scored": 246
   },
   "by_module": {

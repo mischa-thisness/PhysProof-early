@@ -1,0 +1,144 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a3a"/>
+      <stop offset="1" stop-color="#243a6e"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="0.5" cy="0.5">
+      <stop offset="0" stop-color="#ffd08a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd08a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="axisLine" x1="0" x2="1">
+      <stop offset="0" stop-color="#7eb8ff" stop-opacity="0.2"/>
+      <stop offset="0.5" stop-color="#7eb8ff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#7eb8ff" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#sky)"/>
+
+  <!-- Title strip -->
+  <g transform="translate(30,28)">
+    <text x="0" y="0" fill="#ffd08a" font-family="monospace" font-size="20" font-weight="bold">Session 256 — The Limit That Escapes Its Kernel</text>
+    <text x="0" y="22" fill="#9aa8c8" font-family="monospace" font-size="11">thermodynamic_limit *_unconditional · 5 transfer lemmas proved · 3 companion sorrys remain (honest)</text>
+  </g>
+
+  <!-- The L-axis: finite volumes converging to infinity -->
+  <g transform="translate(80,180)">
+    <line x1="0" y1="0" x2="740" y2="0" stroke="url(#axisLine)" stroke-width="1.5"/>
+    <text x="-20" y="5" fill="#9aa8c8" font-family="monospace" font-size="10">L=1</text>
+    <text x="748" y="5" fill="#9aa8c8" font-family="monospace" font-size="10">∞</text>
+    <!-- Volume markers decreasing spacing -->
+    <g fill="#7eb8ff">
+      <circle cx="0" cy="0" r="4"/>
+      <circle cx="120" cy="0" r="4">
+        <animate attributeName="r" values="4;5;4" dur="4s" repeatCount="indefinite" begin="0s"/>
+      </circle>
+      <circle cx="220" cy="0" r="4">
+        <animate attributeName="r" values="4;5;4" dur="4s" repeatCount="indefinite" begin="0.5s"/>
+      </circle>
+      <circle cx="300" cy="0" r="4"/>
+      <circle cx="365" cy="0" r="4"/>
+      <circle cx="415" cy="0" r="4"/>
+      <circle cx="455" cy="0" r="4"/>
+      <circle cx="488" cy="0" r="4"/>
+      <circle cx="515" cy="0" r="3"/>
+      <circle cx="537" cy="0" r="3"/>
+      <circle cx="555" cy="0" r="2.5"/>
+      <circle cx="570" cy="0" r="2.5"/>
+      <circle cx="582" cy="0" r="2"/>
+      <circle cx="592" cy="0" r="2"/>
+      <circle cx="600" cy="0" r="2"/>
+      <circle cx="607" cy="0" r="1.5"/>
+    </g>
+    <!-- The horizon where kernel bleeds out -->
+    <g transform="translate(680,0)">
+      <circle cx="0" cy="0" r="20" fill="url(#coreGlow)"/>
+      <text x="-45" y="-28" fill="#ffb08a" font-family="monospace" font-size="10">C_L → ∞</text>
+      <text x="-35" y="38" fill="#ffb08a" font-family="monospace" font-size="9" font-style="italic">kernel undefined</text>
+    </g>
+  </g>
+
+  <!-- OS axioms as 5 petals, one for each proved transfer lemma -->
+  <g transform="translate(450,110)" filter="url(#glow)">
+    <g fill="#9eeaa0">
+      <ellipse cx="0" cy="-35" rx="8" ry="18" transform="rotate(0)">
+        <animate attributeName="ry" values="18;22;18" dur="5s" repeatCount="indefinite" begin="0s"/>
+      </ellipse>
+      <ellipse cx="33" cy="-11" rx="8" ry="18" transform="rotate(72 33 -11)">
+        <animate attributeName="ry" values="18;22;18" dur="5s" repeatCount="indefinite" begin="1s"/>
+      </ellipse>
+      <ellipse cx="20" cy="28" rx="8" ry="18" transform="rotate(144 20 28)">
+        <animate attributeName="ry" values="18;22;18" dur="5s" repeatCount="indefinite" begin="2s"/>
+      </ellipse>
+      <ellipse cx="-20" cy="28" rx="8" ry="18" transform="rotate(216 -20 28)">
+        <animate attributeName="ry" values="18;22;18" dur="5s" repeatCount="indefinite" begin="3s"/>
+      </ellipse>
+      <ellipse cx="-33" cy="-11" rx="8" ry="18" transform="rotate(288 -33 -11)">
+        <animate attributeName="ry" values="18;22;18" dur="5s" repeatCount="indefinite" begin="4s"/>
+      </ellipse>
+    </g>
+    <circle cx="0" cy="0" r="8" fill="#ffd08a"/>
+    <text x="-4" y="4" fill="#1a1a1a" font-family="monospace" font-size="10" font-weight="bold">5</text>
+    <text x="-20" y="-55" fill="#9eeaa0" font-family="monospace" font-size="9">OS0'</text>
+    <text x="38" y="-18" fill="#9eeaa0" font-family="monospace" font-size="9">OS0</text>
+    <text x="28" y="50" fill="#9eeaa0" font-family="monospace" font-size="9">OS2</text>
+    <text x="-36" y="50" fill="#9eeaa0" font-family="monospace" font-size="9">OS3</text>
+    <text x="-55" y="-18" fill="#9eeaa0" font-family="monospace" font-size="9">OS1</text>
+  </g>
+
+  <!-- The three sorrys as unresolved stars -->
+  <g transform="translate(140,90)">
+    <g stroke="#ff8888" stroke-width="1" fill="none">
+      <polygon points="0,-10 3,-3 10,-3 4,2 7,9 0,5 -7,9 -4,2 -10,-3 -3,-3"/>
+    </g>
+    <text x="15" y="4" fill="#ff8888" font-family="monospace" font-size="9">exists_unconditional</text>
+  </g>
+  <g transform="translate(140,110)">
+    <g stroke="#ff8888" stroke-width="1" fill="none">
+      <polygon points="0,-10 3,-3 10,-3 4,2 7,9 0,5 -7,9 -4,2 -10,-3 -3,-3"/>
+    </g>
+    <text x="15" y="4" fill="#ff8888" font-family="monospace" font-size="9">preserves_OS_unconditional</text>
+  </g>
+  <g transform="translate(140,130)">
+    <g stroke="#ff8888" stroke-width="1" fill="none">
+      <polygon points="0,-10 3,-3 10,-3 4,2 7,9 0,5 -7,9 -4,2 -10,-3 -3,-3"/>
+    </g>
+    <text x="15" y="4" fill="#ff8888" font-family="monospace" font-size="9">preserves_gap_unconditional</text>
+  </g>
+
+  <!-- Stats panel -->
+  <g transform="translate(30,230)" font-family="monospace" font-size="10" fill="#9aa8c8">
+    <text x="0" y="0">Open: 6 → 6 (held honest · no hiding in helper sorrys)</text>
+    <text x="0" y="14">Done: 708 + 5 proved transfer lemmas (schwinger_limit_normalized/linear/covariance/perm/refl-pos)</text>
+    <text x="0" y="28">Finding: huniform needs uniform-C clause for K_∞ extraction — statement-level, not Mathlib-level</text>
+    <text x="0" y="42">Effort Protocol: GREEN on all 3 targets (5+ attempts, 3+ families, 3+ probes, counterexample, POSTMORTEM)</text>
+  </g>
+
+  <!-- Buddy creature: Chameleon (for changing forms / translating properties through limits) -->
+  <g transform="translate(760,230)" filter="url(#glow)">
+    <!-- Body -->
+    <path d="M -30,0 Q -35,-5 -30,-10 Q -20,-15 -10,-12 Q 0,-10 5,-5 Q 10,-2 12,2 Q 10,5 5,8 Q -10,12 -25,8 Q -35,5 -30,0 Z"
+          fill="#6aaa6a" stroke="#3a7a3a" stroke-width="1">
+      <animate attributeName="fill" values="#6aaa6a;#aa8a6a;#6aaaaa;#aa6aaa;#6aaa6a" dur="12s" repeatCount="indefinite"/>
+    </path>
+    <!-- Eye -->
+    <circle cx="-20" cy="-7" r="3" fill="#ffd08a"/>
+    <circle cx="-20" cy="-7" r="1.5" fill="#1a1a1a"/>
+    <!-- Tail curl -->
+    <path d="M 12,2 Q 22,2 22,10 Q 22,18 15,18 Q 10,18 10,12"
+          stroke="#3a7a3a" stroke-width="2" fill="none">
+      <animate attributeName="d" values="M 12,2 Q 22,2 22,10 Q 22,18 15,18 Q 10,18 10,12;M 12,2 Q 25,2 25,12 Q 25,22 12,22 Q 4,22 4,12;M 12,2 Q 22,2 22,10 Q 22,18 15,18 Q 10,18 10,12" dur="8s" repeatCount="indefinite"/>
+    </path>
+    <!-- Little foot -->
+    <line x1="-20" y1="8" x2="-18" y2="16" stroke="#3a7a3a" stroke-width="2"/>
+    <line x1="-5" y1="10" x2="-3" y2="18" stroke="#3a7a3a" stroke-width="2"/>
+    <!-- Quote -->
+    <text x="-90" y="-30" fill="#9eeaa0" font-family="monospace" font-size="9" font-style="italic">"Axioms transfer like color;</text>
+    <text x="-90" y="-18" fill="#9eeaa0" font-family="monospace" font-size="9" font-style="italic"> kernels need their own skin."</text>
+  </g>
+</svg>

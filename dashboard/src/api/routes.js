@@ -612,15 +612,57 @@ export async function handleApiRequest(request, env, path, url) {
           return Response.json({ error: cfData.errors[0].message }, { status: 502, headers: apiHeaders });
         }
         const acct = cfData.data?.viewer?.accounts?.[0] || {};
+        // Densify series: CF only returns days with data, but the chart needs
+        // a continuous timeline including zero-traffic days.
+        const rawSeries = acct.series || [];
+        const byDate = {};
+        rawSeries.forEach(function(r) {
+          const d = r.dimensions && r.dimensions.date;
+          if (d) byDate[d] = r;
+        });
+        const denseSeries = [];
+        // Build inclusive UTC date range [from, now]. Use UTC to match CF dimension dates.
+        const startUTC = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate());
+        const endUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+        for (let t = startUTC; t <= endUTC; t += 86400000) {
+          const dt = new Date(t);
+          const iso = dt.toISOString().slice(0, 10);
+          const existing = byDate[iso];
+          if (existing) {
+            denseSeries.push(existing);
+          } else {
+            denseSeries.push({ count: 0, sum: { visits: 0 }, dimensions: { date: iso } });
+          }
+        }
+        // Aggregate metrics for the dashboard.
+        let totalViews = 0, totalVisits = 0, peakDay = null, lastDataDate = null;
+        denseSeries.forEach(function(s) {
+          totalViews += s.count || 0;
+          totalVisits += (s.sum && s.sum.visits) || 0;
+          if (!peakDay || (s.count || 0) > (peakDay.count || 0)) peakDay = s;
+          if ((s.count || 0) > 0) lastDataDate = s.dimensions.date;
+        });
         const result = {
           days,
           fetched_at: now.toISOString(),
-          series: acct.series || [],
+          series: denseSeries,
           topPaths: acct.topPaths || [],
           topReferrers: acct.topReferrers || [],
           topCountries: acct.topCountries || [],
           topBrowsers: acct.topBrowsers || [],
           topDevices: acct.topDevices || [],
+          totals: {
+            views: totalViews,
+            visits: totalVisits,
+            countries: (acct.topCountries || []).length,
+            avg_per_day: denseSeries.length ? Math.round(totalViews / denseSeries.length) : 0,
+            peak_day: peakDay ? { date: peakDay.dimensions.date, count: peakDay.count } : null,
+            last_data_date: lastDataDate,
+            days_since_last_data: lastDataDate
+              ? Math.round((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+                  - Date.UTC(parseInt(lastDataDate.slice(0,4)), parseInt(lastDataDate.slice(5,7))-1, parseInt(lastDataDate.slice(8,10)))) / 86400000)
+              : null,
+          },
         };
         await env.PHYSPROOF.put(cacheKey, JSON.stringify(result), { expirationTtl: 600 });
         return Response.json(result, { headers: apiHeaders });

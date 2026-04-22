@@ -183,6 +183,18 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
 .graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
 @media (max-width: 720px) { .graph-controls { padding: 6px 8px; gap: 6px; } }
+.graph-wrap svg.lens-icon, svg.lens-icon { width: 26px !important; min-width: 0 !important; height: 26px !important; flex-shrink: 0; margin-right: 6px; color: var(--amber); display: block; overflow: visible; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--amber) 35%, transparent)); }
+.lens-icon .lens-aperture { transform-origin: 16px 16px; animation: lens-rotate 18s linear infinite; }
+.lens-icon .lens-pupil { transform-origin: 16px 16px; transform-box: fill-box; animation: lens-breathe 3.4s ease-in-out infinite; }
+.lens-icon .lens-glint { animation: lens-glint 4.2s ease-in-out infinite; }
+.lens-icon .lens-iris-fill { animation: lens-iris-fill 3.4s ease-in-out infinite; }
+@keyframes lens-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes lens-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.62); } }
+@keyframes lens-iris-fill { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.42; } }
+@keyframes lens-glint { 0%, 80%, 100% { opacity: 0.85; } 40% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .lens-icon .lens-aperture, .lens-icon .lens-pupil, .lens-icon .lens-glint, .lens-icon .lens-iris-fill { animation: none; }
+}
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
 .sidebar-mascot { position: fixed; bottom: 32px; right: 0; width: 386px; pointer-events: none; z-index: 0; display: flex; justify-content: center; }
 .sidebar-mascot svg { width: 160%; max-width: none; display: block; height: auto; opacity: 0.85; }
@@ -321,7 +333,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 #wheeler-essay-modal .modal-body { white-space:normal; }
 #privacy-modal .modal-body { white-space:normal; }
 #analytics-modal .modal-body { white-space:normal; }
-#analytics-modal .modal-content { max-width:720px; }
+#analytics-modal .modal-content { max-width:820px; }
+.analytics-chart canvas { height:140px; }
 .analytics-periods { display:flex; gap:4px; margin-bottom:14px; }
 .analytics-periods button { font-size:9px; padding:3px 10px; border:1px solid var(--border); background:transparent; color:var(--text3); border-radius:3px; cursor:pointer; font-family:inherit; }
 .analytics-periods button.active { border-color:var(--blue); color:var(--blue); background:rgba(69,136,232,0.1); }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-21T19:28:34.079252",
+  "generated": "2026-04-21T20:04:03.383328",
   "total_triaged": 6,
   "verdicts": {
     "SUSPICIOUS": 1,
@@ -35,41 +35,39 @@
     {
       "name": "thermodynamic_limit_exists_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 273,
+      "line": 778,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 4
-    },
-    {
-      "name": "thermodynamic_limit_preserves_OS_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 308,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
+      "attempts": 1,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
       "blocks_count": 4
     },
     {
-      "name": "thermodynamic_limit_preserves_gap_unconditional",
+      "name": "thermodynamic_limit_preserves_OS_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 346,
+      "line": 805,
       "status": "open",
       "difficulty": "unknown",
       "attempts": 1,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [
-        "has completeness condition"
+        "has boundedness condition"
       ],
+      "blocks_count": 4
+    },
+    {
+      "name": "thermodynamic_limit_preserves_gap_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 833,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
       "blocks_count": 4
     },
     {

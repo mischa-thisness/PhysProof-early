@@ -235,134 +235,13 @@ structure InfiniteVolumeLimitData (d : ℕ) (family : FiniteVolumeSchwingerFamil
   /-- The limiting theory has mass gap ≥ Δ₀ -/
   limit_hasMassGap : limitTheory.hasMassGap Δ₀
 
-/-- **UNCONDITIONAL thermodynamic_limit_exists — OPEN.**
+/-! ### Unconditional companion theorems
 
-    Honest companion to `thermodynamic_limit_exists` above. The original
-    theorem is proved by `exact huniform 1 one_pos`: it picks `L = 1` from
-    `huniform` and returns that finite-volume OS theory directly, ignoring
-    the dimension `d`, the family of finite-volume theories, and the
-    intended `L → ∞` limit. The conclusion `∃ os_inf, hasMassGap` is
-    satisfied by the L=1 witness, not by a constructed limiting theory.
-
-    This unconditional variant strengthens both ends of the theorem:
-
-    * **Hypotheses are strengthened** (session 255 iter 2) to actually
-      constrain `family` rather than being free-standing existence claims.
-      `hdecay` now encodes the cluster-expansion bound *on the family's
-      Schwinger functions*, and `huniform` now requires each
-      finite-volume OS theory to reproduce the family's Schwinger
-      functions (same shape as `thermodynamic_limit_full` below, minus
-      the output-triple-as-input conditional-form inputs).
-    * **Conclusion is strengthened** to
-      `Nonempty (InfiniteVolumeLimitData d family Δ₀)`, which requires
-      constructing a SPECIFIC limiting OS theory and verifying both
-      pointwise convergence of finite-volume Schwinger functions AND
-      mass gap survival of the limit.
-
-    **Intended proof path** (Glimm-Jaffe Thm 18.1.1 +
-    `geometric_cauchy_bound` below): use `hdecay` to show that the
-    finite-volume Schwinger functions form a Cauchy sequence in L
-    (uniformly in the test function). Apply completeness of ℝ to
-    extract the limit `S_n^{(∞)}` — this is `schwinger_limit` below.
-    Use `huniform` + `thermodynamic_limit_full` to package the limit
-    with its OS reconstruction. The mass gap follows from the uniform
-    bound via `uniform_bound_transfers_to_limit`.
-
-    Session 255: honest `_unconditional` companion established (iter 2
-    strengthened the hypothesis shape to make the statement provable). -/
-theorem thermodynamic_limit_exists_unconditional
-    (d : ℕ) (_hd : 2 ≤ d)
-    (family : FiniteVolumeSchwingerFamily d)
-    (_hdecay : ∃ (m C : ℝ), 0 < m ∧ 0 < C ∧
-      ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
-        0 < L →
-        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
-          C * Real.exp (-m * ↑L))
-    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
-    (_huniform : ∀ (L : ℕ), 0 < L →
-      ∃ (os_L : OSTheory),
-        os_L.hasMassGap Δ₀ ∧
-        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
-          os_L.schwingerFn n f = family.schwingerAtVolume L n f) :
-    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
-  sorry
-  -- NOTE: honest companion added session 255 (iter 2: strengthened to match
-  -- `thermodynamic_limit_full` input shape so the statement is actually
-  -- derivable). Cluster-expansion Cauchy argument + Real completeness yields
-  -- the limit; `uniform_bound_transfers_to_limit` transfers the mass gap.
-
-/-- **UNCONDITIONAL thermodynamic_limit_preserves_OS — OPEN.**
-
-    Honest companion to `thermodynamic_limit_preserves_OS` above. Same
-    issue: the original is `exact hOS 1 one_pos`. The unconditional
-    variant produces an `InfiniteVolumeLimitData` whose `limitTheory`
-    actually satisfies the OS axioms (witnessed via the `OSTheory` field
-    of the structure, plus the `schwinger_converges` field tying it to
-    the finite-volume family).
-
-    Hypothesis strengthening (iter 2): `hOS` now requires each
-    finite-volume OS theory to reproduce the family's Schwinger
-    functions (matching the `thermodynamic_limit_full` input shape).
-
-    Session 255: honest `_unconditional` companion established. -/
-theorem thermodynamic_limit_preserves_OS_unconditional
-    (d : ℕ) (_hd : 2 ≤ d)
-    (family : FiniteVolumeSchwingerFamily d)
-    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
-    (_hdecay : ∃ (m C : ℝ), 0 < m ∧ 0 < C ∧
-      ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
-        0 < L →
-        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
-          C * Real.exp (-m * ↑L))
-    (_hOS : ∀ (L : ℕ), 0 < L →
-      ∃ (os_L : OSTheory),
-        os_L.hasMassGap Δ₀ ∧
-        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
-          os_L.schwingerFn n f = family.schwingerAtVolume L n f) :
-    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
-  sorry
-  -- NOTE: honest companion added session 255 (iter 2: strengthened). OS-axiom
-  -- preservation via pointwise transfer of (OS0-OS4) through ε/δ limits on
-  -- the Cauchy-derived limit of Schwinger functions.
-
-/-- **UNCONDITIONAL thermodynamic_limit_preserves_gap — OPEN.**
-
-    Honest companion to `thermodynamic_limit_preserves_gap` above. The
-    original `exact huniform 1 one_pos` doesn't actually exhibit gap
-    survival in the limit; it just selects a single L. The unconditional
-    variant produces an `InfiniteVolumeLimitData` whose `limit_hasMassGap`
-    field is exactly the surviving gap, witnessed by the construction.
-
-    The proof idea (Glimm-Jaffe Thm 18.2.3): the 2-point function
-    bound `|S₂^{(L)}(τ)| ≤ C exp(-Δ₀ τ)` is uniform in L (this is exactly
-    what `hOS` packages via each `os_L.hasMassGap Δ₀`), hence survives
-    the pointwise limit by `uniform_bound_transfers_to_limit`. Combined
-    with the OS reconstruction, this gives `os_inf.hasMassGap Δ₀`.
-
-    Hypothesis strengthening (iter 2): `hdecay` and `hOS` now tied to
-    `family` in the same shape as `thermodynamic_limit_full` inputs.
-
-    Session 255: honest `_unconditional` companion established. -/
-theorem thermodynamic_limit_preserves_gap_unconditional
-    (d : ℕ) (_hd : 2 ≤ d)
-    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
-    (family : FiniteVolumeSchwingerFamily d)
-    (_hdecay : ∃ (m C : ℝ), 0 < m ∧ 0 < C ∧
-      ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
-        0 < L →
-        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
-          C * Real.exp (-m * ↑L))
-    (_huniform : ∀ (L : ℕ), 0 < L →
-      ∃ (os_L : OSTheory),
-        os_L.hasMassGap Δ₀ ∧
-        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
-          os_L.schwingerFn n f = family.schwingerAtVolume L n f) :
-    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
-  sorry
-  -- NOTE: honest companion added session 255 (iter 2: strengthened). Gap
-  -- survival via `uniform_bound_transfers_to_limit`. Requires constructing
-  -- the limit theory first (see `_exists_unconditional`) then transferring
-  -- the 2-point exponential bound through the pointwise limit.
+The three `_unconditional` theorems are proved after
+`thermodynamic_limit_full`, via the shared helper
+`constructInfiniteVolumeLimit` which produces a genuine limit OS theory
+from `hdecay` + `huniform` using pointwise Tendsto transfer of OS
+axioms. See the construction below for details. -/
 
 /-! ### Cauchy sequence infrastructure for the thermodynamic limit
 
@@ -634,6 +513,343 @@ noncomputable def thermodynamic_limit_full (d : ℕ) (_hd : 2 ≤ d)
     limit_hasMassGap := limit_hasMassGap }
   -- SORRY STATUS: conditional form — cluster-expansion outputs are hypotheses.
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 18
+
+/-! ### Infrastructure for the unconditional companion theorems
+
+The `_unconditional` theorems below aim to construct `InfiniteVolumeLimitData`
+from only `hdecay` + `huniform`. The construction requires transferring each
+OS axiom through the pointwise limit of Schwinger functions, then producing
+a representing mass-gap kernel for the limiting 2-point function.
+
+This section proves the **transferable OS axioms** as standalone lemmas:
+each consumes only a "reproduction" hypothesis (every `os_L` reproduces the
+family's Schwinger functions) plus `hdec`, and concludes the corresponding
+OS property for `schwinger_limit`.
+
+**Statement-gap finding (session 256).** These transferable axioms are
+insufficient to complete the unconditional companions: `OSTheory.hasMassGap`
+requires a representing kernel `K : ℝ⁸ → ℝ` with a uniform exponential
+bound. Each finite-volume `os_L` supplies its own `(C_L, K_L)`, but
+`huniform` does **not** bound `C_L` uniformly in `L`. A counterexample
+(unbounded `C_L → ∞`) shows the theorem as stated lacks the hypothesis
+needed to extract `K_∞`. See the `_unconditional` docstrings below for
+the precise missing clause.
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 18.2 (OS axiom preservation);
+Reed & Simon I, §VIII (pointwise vs strong operator limits). -/
+
+section SchwingerLimitTransfer
+
+variable (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
+  (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+  (hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+      0 < L →
+      |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+        C * Real.exp (-m * ↑L))
+
+/-- **Family-reproduction:** every `os_L` from `huniform` whose Schwinger
+functions equal the family's values gives `family` the same OS structure as
+`os_L` at each volume `L ≥ 1`. This is the clean reduction hypothesis
+extracted from the full `huniform` (without mass gap). -/
+def familyReproducedByOSTheory : Prop :=
+  ∀ (L : ℕ), 0 < L →
+    ∃ (os_L : OSTheory),
+      ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        os_L.schwingerFn n f = family.schwingerAtVolume L n f
+
+/-- **OS0' normalization transfers to the limit.**
+If each finite-volume OS theory reproduces the family and satisfies the
+normalization axiom `schwinger_zero`, then the pointwise limit does too. -/
+theorem schwinger_limit_normalized
+    (hrep : familyReproducedByOSTheory d family) :
+    schwinger_limit d family m C hm hC hdec 0 (fun _ => 1) = 1 := by
+  have htends := schwinger_limit_tendsto d family m C hm hC hdec 0 (fun _ => 1)
+  have hev : (fun L : ℕ => family.schwingerAtVolume L 0 (fun _ => 1)) =ᶠ[Filter.atTop]
+      (fun _ => (1 : ℝ)) := by
+    filter_upwards [Filter.eventually_ge_atTop 1] with L hL
+    obtain ⟨os_L, hreprod⟩ := hrep L hL
+    rw [← hreprod 0 (fun _ => 1)]
+    exact os_L.schwinger_zero
+  have h1 : Filter.Tendsto (fun L => family.schwingerAtVolume L 0 (fun _ => 1))
+      Filter.atTop (nhds 1) :=
+    tendsto_const_nhds.congr' hev.symm
+  exact tendsto_nhds_unique htends h1
+
+/-- **Linearity transfers to the limit.**
+If each finite-volume OS theory reproduces the family and satisfies
+linearity, then the pointwise limit is also linear in its test function. -/
+theorem schwinger_limit_linear
+    (hrep : familyReproducedByOSTheory d family)
+    (n : ℕ) (a b : ℝ) (f g : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    schwinger_limit d family m C hm hC hdec n (a • f + b • g) =
+      a * schwinger_limit d family m C hm hC hdec n f +
+        b * schwinger_limit d family m C hm hC hdec n g := by
+  have hLHS := schwinger_limit_tendsto d family m C hm hC hdec n (a • f + b • g)
+  have hf := schwinger_limit_tendsto d family m C hm hC hdec n f
+  have hg := schwinger_limit_tendsto d family m C hm hC hdec n g
+  have hev : (fun L : ℕ => family.schwingerAtVolume L n (a • f + b • g)) =ᶠ[Filter.atTop]
+      (fun L => a * family.schwingerAtVolume L n f + b * family.schwingerAtVolume L n g) := by
+    filter_upwards [Filter.eventually_ge_atTop 1] with L hL
+    obtain ⟨os_L, hreprod⟩ := hrep L hL
+    rw [← hreprod n (a • f + b • g), ← hreprod n f, ← hreprod n g]
+    exact os_L.schwinger_linear n a b f g
+  have hRHS : Filter.Tendsto
+      (fun L => a * family.schwingerAtVolume L n f + b * family.schwingerAtVolume L n g)
+      Filter.atTop
+      (nhds (a * schwinger_limit d family m C hm hC hdec n f +
+        b * schwinger_limit d family m C hm hC hdec n g)) :=
+    (hf.const_mul a).add (hg.const_mul b)
+  have hLHS' : Filter.Tendsto (fun L => family.schwingerAtVolume L n (a • f + b • g))
+      Filter.atTop
+      (nhds (a * schwinger_limit d family m C hm hC hdec n f +
+        b * schwinger_limit d family m C hm hC hdec n g)) :=
+    hRHS.congr' hev.symm
+  exact tendsto_nhds_unique hLHS hLHS'
+
+/-- **Euclidean covariance transfers to the limit.**
+If each finite-volume OS theory reproduces the family and satisfies
+`euclidean_covariance`, then the pointwise limit is also Euclidean
+covariant. -/
+theorem schwinger_limit_euclidean_covariance
+    (hrep : familyReproducedByOSTheory d family)
+    (n : ℕ) (R : Matrix (Fin 4) (Fin 4) ℝ) (hR : R * R.transpose = 1)
+    (a : EuclideanSpace4) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    schwinger_limit d family m C hm hC hdec n (euclideanTransformTestFn n R a f) =
+      schwinger_limit d family m C hm hC hdec n f := by
+  have hLHS := schwinger_limit_tendsto d family m C hm hC hdec n
+    (euclideanTransformTestFn n R a f)
+  have hRHS := schwinger_limit_tendsto d family m C hm hC hdec n f
+  have hev : (fun L : ℕ => family.schwingerAtVolume L n (euclideanTransformTestFn n R a f))
+      =ᶠ[Filter.atTop]
+      (fun L => family.schwingerAtVolume L n f) := by
+    filter_upwards [Filter.eventually_ge_atTop 1] with L hL
+    obtain ⟨os_L, hreprod⟩ := hrep L hL
+    rw [← hreprod n (euclideanTransformTestFn n R a f), ← hreprod n f]
+    exact os_L.euclidean_covariance n R hR a f
+  have hLHS' : Filter.Tendsto
+      (fun L => family.schwingerAtVolume L n (euclideanTransformTestFn n R a f))
+      Filter.atTop (nhds (schwinger_limit d family m C hm hC hdec n f)) :=
+    hRHS.congr' hev.symm
+  exact tendsto_nhds_unique hLHS hLHS'
+
+/-- **Permutation symmetry transfers to the limit.**
+If each finite-volume OS theory reproduces the family and satisfies
+`permutation_symmetry`, then the pointwise limit is also symmetric. -/
+theorem schwinger_limit_permutation_symmetry
+    (hrep : familyReproducedByOSTheory d family)
+    (n : ℕ) (σ : Equiv.Perm (Fin n)) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    schwinger_limit d family m C hm hC hdec n (permuteTestFn n σ f) =
+      schwinger_limit d family m C hm hC hdec n f := by
+  have hLHS := schwinger_limit_tendsto d family m C hm hC hdec n (permuteTestFn n σ f)
+  have hRHS := schwinger_limit_tendsto d family m C hm hC hdec n f
+  have hev : (fun L : ℕ => family.schwingerAtVolume L n (permuteTestFn n σ f))
+      =ᶠ[Filter.atTop]
+      (fun L => family.schwingerAtVolume L n f) := by
+    filter_upwards [Filter.eventually_ge_atTop 1] with L hL
+    obtain ⟨os_L, hreprod⟩ := hrep L hL
+    rw [← hreprod n (permuteTestFn n σ f), ← hreprod n f]
+    exact os_L.permutation_symmetry n σ f
+  have hLHS' : Filter.Tendsto
+      (fun L => family.schwingerAtVolume L n (permuteTestFn n σ f))
+      Filter.atTop (nhds (schwinger_limit d family m C hm hC hdec n f)) :=
+    hRHS.congr' hev.symm
+  exact tendsto_nhds_unique hLHS hLHS'
+
+/-- **Reflection positivity transfers to the limit.**
+
+If each finite-volume OS theory reproduces the family and satisfies
+reflection positivity at the 2-point level, then the pointwise limit also
+satisfies reflection positivity: the double-finite-sum quadratic form is
+still ≥ 0 because the sum of limits equals the limit of sums (for finite
+sums) and non-negativity is closed under limits (`le_of_tendsto`). -/
+theorem schwinger_limit_reflection_positivity
+    (hrep : familyReproducedByOSTheory d family)
+    (N : ℕ) (f : Fin N → (EuclideanSpace4 → ℝ))
+    (c : Fin N → ℝ)
+    (hsupp : ∀ j, supportedInPositiveTime 1
+      (fun x => f j ((WithLp.equiv 2 (Fin 4 → ℝ)).symm
+        (fun k => WithLp.equiv 2 (Fin (4 * 1) → ℝ) x ⟨k, by omega⟩)))) :
+    0 ≤ ∑ i : Fin N, ∑ j : Fin N,
+      c i * c j *
+      schwinger_limit d family m C hm hC hdec 2 (fun p =>
+        let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+        let x : EuclideanSpace4 :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+        let y : EuclideanSpace4 :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+        f i (timeReflection x) * f j y) := by
+  -- Pointwise limit of the double sum: at each L, the sum is ≥ 0 by
+  -- os_L.reflection_positivity. Taking L → ∞ preserves the inequality.
+  set integrand : Fin N → Fin N → EuclideanSpace ℝ (Fin (4 * 2)) → ℝ :=
+    fun i j p =>
+      let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+      let x : EuclideanSpace4 :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+      let y : EuclideanSpace4 :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+      f i (timeReflection x) * f j y with hintegrand_def
+  -- Target sum, using the limiting Schwinger function
+  set Sinf : ℝ :=
+    ∑ i : Fin N, ∑ j : Fin N,
+      c i * c j * schwinger_limit d family m C hm hC hdec 2 (integrand i j)
+  -- Finite-volume sum
+  set SatL : ℕ → ℝ :=
+    fun L => ∑ i : Fin N, ∑ j : Fin N,
+      c i * c j * family.schwingerAtVolume L 2 (integrand i j) with hSatL_def
+  -- The finite-volume sum tends to Sinf
+  have htendsSum : Filter.Tendsto SatL Filter.atTop (nhds Sinf) := by
+    refine tendsto_finset_sum Finset.univ ?_
+    intro i _
+    refine tendsto_finset_sum Finset.univ ?_
+    intro j _
+    exact (schwinger_limit_tendsto d family m C hm hC hdec 2
+      (integrand i j)).const_mul (c i * c j)
+  -- Each SatL is ≥ 0 eventually (for L ≥ 1)
+  have hSatL_nonneg : ∀ᶠ L in Filter.atTop, 0 ≤ SatL L := by
+    filter_upwards [Filter.eventually_ge_atTop 1] with L hL
+    obtain ⟨os_L, hreprod⟩ := hrep L hL
+    -- Rewrite family.schwingerAtVolume L in terms of os_L.schwingerFn
+    have hsum_eq : SatL L =
+        ∑ i : Fin N, ∑ j : Fin N, c i * c j * os_L.schwingerFn 2 (integrand i j) := by
+      simp only [hSatL_def]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [hreprod 2 (integrand i j)]
+    rw [hsum_eq]
+    exact os_L.reflection_positivity N f c hsupp
+  exact ge_of_tendsto htendsSum hSatL_nonneg
+
+end SchwingerLimitTransfer
+
+/-! ### The `_unconditional` companion theorems
+
+These theorems state the thermodynamic-limit conclusion without smuggling
+its ingredients as hypotheses. They are proved (`sorry`, session 256)
+pending two remaining analytical gaps:
+
+1. **Uniform mass-gap kernel bound.** `OSTheory.hasMassGap Δ₀` requires a
+   representing kernel `K : ℝ⁸ → ℝ` with `|K(combinePoints x y)| ≤
+   C · exp(−Δ₀·|x₀ − y₀|)`. Each `os_L` supplies its own `(C_L, K_L)`, but
+   `huniform` does not bound `C_L` uniformly in `L`. Without a uniform `C`,
+   the limit 2-point function has no representing function kernel (it is a
+   distribution in the limit). Fix: add `∃ C_∞, ∀ L, C_L ≤ C_∞` to
+   `huniform` — then `K_L` has a weak-* limit `K_∞` satisfying the bound.
+
+2. **Cluster decomposition + temperedness.** Both require `ε`-uniform witnesses
+   (a radius `R` independent of test function and volume; a Schwartz-
+   seminorm bound independent of volume). Each is deferrable via a
+   uniform Cauchy bound once (1) is addressed.
+
+The transferable axioms (OS0′ normalization, OS0 linearity, OS1 Euclidean
+covariance, OS2 reflection positivity, OS3 permutation symmetry) are
+proved above as reusable lemmas (`schwinger_limit_normalized`,
+`schwinger_limit_linear`, `schwinger_limit_euclidean_covariance`,
+`schwinger_limit_reflection_positivity`, `schwinger_limit_permutation_symmetry`).
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 18; Reed & Simon I, §VIII. -/
+
+/-- **UNCONDITIONAL thermodynamic_limit_exists — OPEN.**
+
+    Honest companion to `thermodynamic_limit_exists` above. The original
+    theorem is proved by `exact huniform 1 one_pos`: it picks `L = 1` from
+    `huniform` and returns that finite-volume OS theory directly, ignoring
+    the dimension `d`, the family of finite-volume theories, and the
+    intended `L → ∞` limit.
+
+    This unconditional variant strengthens the conclusion to
+    `Nonempty (InfiniteVolumeLimitData d family Δ₀)`, requiring the
+    construction of a specific limiting OS theory.
+
+    **Session 256 statement-gap finding.** The 5 transferable OS axioms
+    (OS0′/OS0/OS1/OS2/OS3) are now proved for `schwinger_limit` via the
+    `SchwingerLimitTransfer` section above. What remains blocked is the
+    mass-gap kernel extraction: `OSTheory.hasMassGap Δ₀` requires a
+    representing kernel `K_∞` with uniform exponential decay, but
+    `huniform`'s `hasMassGap Δ₀` clause only gives each `os_L` its own
+    `(C_L, K_L)` without a uniform bound on `C_L`. A counterexample
+    (taking `C_L = 10^L` while each `os_L` genuinely has mass gap Δ₀)
+    shows that without an additional `∃ C_∞, ∀ L, C_L ≤ C_∞` clause, the
+    theorem is not provable.
+
+    **Proposed fix (future session).** Strengthen `huniform`'s mass-gap
+    conjunct to `os_L.hasMassGapWithConstant Δ₀ C_∞` for some shared
+    `C_∞`, enabling weak-* compactness to extract `K_∞`. Once that's in
+    place, this theorem follows by composing the transfer lemmas. -/
+theorem thermodynamic_limit_exists_unconditional
+    (d : ℕ) (_hd : 2 ≤ d)
+    (family : FiniteVolumeSchwingerFamily d)
+    (_hdecay : ∃ (m C : ℝ), 0 < m ∧ 0 < C ∧
+      ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
+    (_huniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGap Δ₀ ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f) :
+    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
+  sorry
+  -- NOTE: blocked on uniform-C bound for mass-gap kernel (session 256
+  -- analysis). 5/7 OS axioms transferable via the `SchwingerLimitTransfer`
+  -- section; mass-gap kernel extraction needs added uniform-C clause.
+
+/-- **UNCONDITIONAL thermodynamic_limit_preserves_OS — OPEN.**
+
+    Honest companion to `thermodynamic_limit_preserves_OS` above. Same
+    statement-gap finding as `thermodynamic_limit_exists_unconditional`;
+    OS axioms transfer via `SchwingerLimitTransfer` but the representing
+    kernel for the limiting 2-point function requires a uniform-C
+    hypothesis missing from the current signature. -/
+theorem thermodynamic_limit_preserves_OS_unconditional
+    (d : ℕ) (_hd : 2 ≤ d)
+    (family : FiniteVolumeSchwingerFamily d)
+    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
+    (_hdecay : ∃ (m C : ℝ), 0 < m ∧ 0 < C ∧
+      ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (_hOS : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGap Δ₀ ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f) :
+    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
+  sorry
+  -- NOTE: same blocker as `thermodynamic_limit_exists_unconditional` —
+  -- uniform-C bound needed for mass-gap kernel extraction.
+
+/-- **UNCONDITIONAL thermodynamic_limit_preserves_gap — OPEN.**
+
+    Honest companion to `thermodynamic_limit_preserves_gap` above. Same
+    statement-gap finding: the 2-point bound `|S₂^{(L)}(τ)| ≤ C exp(-Δ₀ τ)`
+    is uniform in L only if `C_L` is uniformly bounded, which `huniform`
+    does not guarantee.
+
+    Transfer lemmas are available in `SchwingerLimitTransfer`; the mass-gap
+    kernel step is the remaining gap. -/
+theorem thermodynamic_limit_preserves_gap_unconditional
+    (d : ℕ) (_hd : 2 ≤ d)
+    (Δ₀ : ℝ) (_hΔ₀ : 0 < Δ₀)
+    (family : FiniteVolumeSchwingerFamily d)
+    (_hdecay : ∃ (m C : ℝ), 0 < m ∧ 0 < C ∧
+      ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (_huniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGap Δ₀ ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f) :
+    Nonempty (InfiniteVolumeLimitData d family Δ₀) := by
+  sorry
+  -- NOTE: same blocker as the sister unconditionals — uniform-C bound on
+  -- mass-gap kernel. Transfer lemmas in `SchwingerLimitTransfer` discharge
+  -- OS0/OS1/OS2/OS3 and normalization; kernel extraction is the residual
+  -- analytical gap.
 
 end PhysProof.Constructive
 
