@@ -56,6 +56,7 @@ import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.ReggeCalculus
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Int.Basic
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # Causal Dynamical Triangulations (CDT)
@@ -269,3 +270,11 @@ theorem CDTAction_zero {d : ℕ} (F : FoliatedMesh d) :
   ring
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry cdtPhaseStructure
+assert_no_sorry cdtSpectralDimensionReduction
+end PhysProof.Pregeometry
+-- ============================================================

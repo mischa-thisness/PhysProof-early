@@ -44,6 +44,7 @@ import PhysProof.Linter
 import PhysProof.Algebra.LieGroup.Representations
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Real.Sqrt
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # SU(2) Spin-j Irreducible Representations
@@ -248,3 +249,10 @@ theorem trivalentIntertwinerDim_trivial (j : SpinLabel) :
   simp [triangleAdmissible_trivial]
 
 end PhysProof.SU2Irreps
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.SU2Irreps
+assert_no_sorry clebschGordanDecomp
+end PhysProof.SU2Irreps
+-- ============================================================

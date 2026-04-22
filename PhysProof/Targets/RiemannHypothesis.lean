@@ -456,5 +456,7 @@ namespace PhysProof.RiemannHypothesis
 -- Kernel depends on the axiom (principled Mathlib-debt, registered in MathLibDebt.lean).
 -- No sorry in the proof body; assert_no_sorry passes.
 assert_no_sorry berryKeatingConjecture_unconditional
+assert_no_sorry connesTraceFormula
+assert_no_sorry montgomeryPairCorrelation
 end PhysProof.RiemannHypothesis
 -- ============================================================

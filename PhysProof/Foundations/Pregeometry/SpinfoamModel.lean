@@ -54,6 +54,7 @@ PAPER: Perez, "The spinfoam approach to quantum gravity"
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.SpinNetwork
 import PhysProof.Foundations.Pregeometry.ReggeCalculus
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # Spinfoam Models: Path Integral for Loop Quantum Gravity
@@ -371,3 +372,16 @@ theorem spinfoamComposition : SpinfoamCompositionHolds :=
   -- REFERENCE: Perez (2013), Section 3.3
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry EPRLAmplitude
+assert_no_sorry barrettCraneAmplitude
+assert_no_sorry spinfoamBoundary
+assert_no_sorry spinfoamComposition
+assert_no_sorry spinfoamPartitionFunction_exists
+assert_no_sorry spinfoamReggeLimit
+assert_no_sorry spinfoam_cosmological_constant
+end PhysProof.Pregeometry
+-- ============================================================

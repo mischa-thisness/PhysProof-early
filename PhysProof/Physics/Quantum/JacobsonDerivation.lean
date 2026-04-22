@@ -711,5 +711,7 @@ end PhysProof.Jacobson
 namespace PhysProof.Jacobson
 assert_no_sorry null_determines_tensor
 assert_no_sorry jacobson_einstein_from_thermodynamics
+assert_no_sorry gravity_is_equation_of_state
+assert_no_sorry verlinde_entropic_gravity
 end PhysProof.Jacobson
 -- ============================================================

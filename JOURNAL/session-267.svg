@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="PhysProof session 267 — four parallel agents, one silent classifier bug, nine new benchmarks">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0b1a2b"/>
+      <stop offset="100%" stop-color="#02060c"/>
+    </radialGradient>
+    <linearGradient id="armGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7fd7c4" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#7fd7c4" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ffd27d" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="armGradRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7fd7c4" stop-opacity="0.1"/>
+      <stop offset="55%" stop-color="#7fd7c4" stop-opacity="0.8"/>
+      <stop offset="85%" stop-color="#f08080" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ff5a5a" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .t    { font-family: 'Iosevka','JetBrains Mono',monospace; fill: #d8e5ef; }
+      .sm   { font-size: 10px; fill: #8fb0c4; }
+      .xs   { font-size: 9px; fill: #6d8ea0; }
+      .lg   { font-size: 14px; fill: #f2f7fb; }
+      .accent { fill: #ffd27d; }
+      .ok   { fill: #7fd7c4; }
+      .warn { fill: #ffb866; }
+      .bad  { fill: #f08080; }
+      @keyframes tentacleA { 0%,100%{transform:rotate(-2deg);} 50%{transform:rotate(4deg);} }
+      @keyframes tentacleB { 0%,100%{transform:rotate(3deg);} 50%{transform:rotate(-3deg);} }
+      @keyframes tentacleC { 0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(2deg);} }
+      @keyframes tentacleD { 0%,100%{transform:rotate(5deg);} 50%{transform:rotate(-2deg);} }
+      @keyframes pulse     { 0%,100%{opacity:.75;} 50%{opacity:1;} }
+      @keyframes glint     { 0%,100%{opacity:.3;} 50%{opacity:.95;} }
+      @keyframes blink     { 0%,46%,54%,100%{transform:scaleY(1);} 50%{transform:scaleY(0.1);} }
+      .arm-a { transform-origin: 300px 160px; animation: tentacleA 5.3s ease-in-out infinite; }
+      .arm-b { transform-origin: 300px 160px; animation: tentacleB 6.1s ease-in-out infinite; }
+      .arm-c { transform-origin: 300px 160px; animation: tentacleC 5.7s ease-in-out infinite; }
+      .arm-d { transform-origin: 300px 160px; animation: tentacleD 6.5s ease-in-out infinite; }
+      .breath { animation: pulse 3.4s ease-in-out infinite; }
+      .eye    { transform-origin: center; animation: blink 6s ease-in-out infinite; }
+      .spark  { animation: glint 2.8s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <!-- faint grid of "benchmark positions" -->
+  <g stroke="#14304a" stroke-width="0.5" opacity="0.4">
+    <line x1="0" y1="60"  x2="900" y2="60"/>
+    <line x1="0" y1="120" x2="900" y2="120"/>
+    <line x1="0" y1="180" x2="900" y2="180"/>
+    <line x1="0" y1="240" x2="900" y2="240"/>
+  </g>
+
+  <!-- Title band -->
+  <text class="t lg" x="20" y="28">SESSION 267 · parallel agents, layered fallbacks, nine benchmarks</text>
+  <text class="t sm" x="20" y="46">2026-04-22 · 4-way agent dispatch · quantum_info 7→10 · quantum_gravity 9→15 · other 2→2</text>
+
+  <!-- THE OCTOPUS (buddy of the session: four arms = four parallel agents) -->
+  <g transform="translate(0,0)">
+    <!-- tentacle A: CHSH -->
+    <g class="arm-a">
+      <path d="M 300 160 Q 400 130 520 120 Q 640 110 740 110"
+            stroke="url(#armGrad)" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+      <circle cx="740" cy="110" r="5" fill="#ffd27d" class="spark"/>
+      <text class="t xs" x="750" y="106" fill="#ffd27d">CHSH · quantum_info +3</text>
+      <text class="t xs" x="750" y="118" fill="#8fb0c4">Hensen · Shalm · Giustina 2015</text>
+    </g>
+    <!-- tentacle B: Immirzi -->
+    <g class="arm-b">
+      <path d="M 300 160 Q 410 160 540 165 Q 670 170 770 175"
+            stroke="url(#armGrad)" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+      <circle cx="770" cy="175" r="5" fill="#ffd27d" class="spark"/>
+      <text class="t xs" x="780" y="172" fill="#ffd27d">Immirzi-Barbero · quantum_gravity +3</text>
+      <text class="t xs" x="780" y="184" fill="#8fb0c4">ABCK · Dreyer · Meissner · cross-method falsifier</text>
+    </g>
+    <!-- tentacle C: Myrheim-Meyer -->
+    <g class="arm-c">
+      <path d="M 300 160 Q 410 185 540 210 Q 670 228 770 235"
+            stroke="url(#armGrad)" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+      <circle cx="770" cy="235" r="5" fill="#ffd27d" class="spark"/>
+      <text class="t xs" x="780" y="232" fill="#ffd27d">Myrheim-Meyer · quantum_gravity +3</text>
+      <text class="t xs" x="780" y="244" fill="#8fb0c4">f(2)=1/4 · f(4)=1/60 · inversion + ceiling</text>
+    </g>
+    <!-- tentacle D: classifier — the one that held a broken lantern -->
+    <g class="arm-d">
+      <path d="M 300 160 Q 260 110 220 70 Q 180 30 160 20"
+            stroke="url(#armGradRed)" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+      <!-- the "broken lantern" — a small red cracked dot at the tip -->
+      <circle cx="160" cy="20" r="6" fill="#ff5a5a" class="spark" opacity="0.9"/>
+      <line x1="154" y1="14" x2="166" y2="26" stroke="#2a0000" stroke-width="1.2"/>
+      <line x1="166" y1="14" x2="154" y2="26" stroke="#2a0000" stroke-width="1.2"/>
+      <text class="t xs" x="60"  y="58" fill="#f08080">classifier override · hardened but silent</text>
+      <text class="t xs" x="60"  y="70" fill="#8fb0c4">YAML fallback lacked 'domain' → all 9 fell to 'other'</text>
+    </g>
+
+    <!-- Octopus body -->
+    <g class="breath" filter="url(#glow)">
+      <ellipse cx="300" cy="155" rx="60" ry="48" fill="#3b6a7f" stroke="#7fd7c4" stroke-width="1.2"/>
+      <!-- mantle highlight -->
+      <ellipse cx="290" cy="135" rx="30" ry="16" fill="#5ca5bb" opacity="0.55"/>
+      <!-- suckers dot row -->
+      <g fill="#1f4052">
+        <circle cx="280" cy="185" r="3"/>
+        <circle cx="295" cy="192" r="3"/>
+        <circle cx="310" cy="192" r="3"/>
+        <circle cx="325" cy="188" r="3"/>
+      </g>
+    </g>
+    <!-- eyes -->
+    <g class="eye" transform="translate(285,150)">
+      <ellipse cx="0" cy="0" rx="8" ry="9" fill="#f2f7fb"/>
+      <circle cx="0" cy="2" r="4.5" fill="#0b1a2b"/>
+      <circle cx="1.5" cy="0" r="1.2" fill="#ffd27d"/>
+    </g>
+    <g class="eye" transform="translate(315,150)">
+      <ellipse cx="0" cy="0" rx="8" ry="9" fill="#f2f7fb"/>
+      <circle cx="0" cy="2" r="4.5" fill="#0b1a2b"/>
+      <circle cx="1.5" cy="0" r="1.2" fill="#ffd27d"/>
+    </g>
+  </g>
+
+  <!-- Quote speech-scroll -->
+  <g transform="translate(30,210)">
+    <rect x="0" y="0" width="320" height="72" rx="6" fill="#0f2235" stroke="#7fd7c4" stroke-width="0.8" opacity="0.92"/>
+    <text class="t xs accent" x="12" y="16">— octopus, unquoted colon edition</text>
+    <text class="t sm" x="12" y="34">"Four arms in the dark. Three brought back</text>
+    <text class="t sm" x="12" y="48">fire. One held a lantern whose test passed</text>
+    <text class="t sm" x="12" y="62">in a world without real colons."</text>
+  </g>
+
+  <!-- Stats bar -->
+  <g transform="translate(20, 275)">
+    <text class="t xs" x="0"   y="0">Build: <tspan class="ok">clean (8498 jobs)</tspan></text>
+    <text class="t xs" x="165" y="0">Sorrys: <tspan class="ok">2 open · 766 done · 681 genuine</tspan></text>
+    <text class="t xs" x="395" y="0">Commits: <tspan class="ok">5 on main</tspan></text>
+    <text class="t xs" x="490" y="0">Benchmark: <tspan class="ok">115 → 124 experiments</tspan></text>
+    <text class="t xs" x="660" y="0">Bug caught: <tspan class="warn">yaml-fallback missed 'domain'</tspan></text>
+  </g>
+</svg>

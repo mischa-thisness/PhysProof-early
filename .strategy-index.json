@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T12:47:47.819476",
+  "generated": "2026-04-22T17:10:53.616204",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11667,6 +11667,90 @@
       "session": 266,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Parallel dispatch at 4-way was the sweet spot.** All four agents",
+      "session": 267,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worktree isolation eliminated build stampede.** Three concurrent",
+      "session": 267,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `bash scripts/lake-build.sh` wrapper held.** Every agent",
+      "session": 267,
+      "heading": "What worked",
+      "sorry_refs": [
+        "bash scripts/lake-build.sh"
+      ]
+    },
+    {
+      "description": "**Cherry-pick over merge was the right post-hoc choice.** Each",
+      "session": 267,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Each file has scientific content beyond bureaucratic benchmark",
+      "session": 267,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 267,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The `TestablePrediction` bound for CHSH had to commit to *which side*",
+      "session": 267,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "TestablePrediction"
+      ]
+    },
+    {
+      "description": "The `Disjoint` proofs for the Immirzi bands required explicit lower",
+      "session": 267,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Disjoint"
+      ]
+    },
+    {
+      "description": "Myrheim-Meyer's d=3 case was skipped because f(3) involves \u0393(9/2),",
+      "session": 267,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising this session.**",
+      "session": 267,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "YAML's \"colon terminates a scalar\" rule fires inside the value",
+      "session": 267,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The Immirzi-Barbero value I gave to Agent 2 (0.20743 for ABCK 1998)",
+      "session": 267,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*which* value is \"correct.\"",
+      "session": 267,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -13669,21 +13753,6 @@
     }
   ],
   "activity_strategies": [
-    {
-      "type": "strategy",
-      "context": "session_262",
-      "description": "selected: validation additions (not proofs). Reasoning: both open sorrys are FATIGUED Mathlib-gap completeness instances requiring architectural UniformSpace.Completion refactor (500 lines, 2-4 sessions, needs named phase). Proof attempts would be theater. Session 260's close-out explicitly named qu"
-    },
-    {
-      "type": "strategy",
-      "context": "Dimension.temperature_+frequency",
-      "description": "approach: add convenience abbreviations in Units.lean following existing trailing-underscore convention for field-name collisions (length_/mass_/time_). temperature_ = Theta^1, frequency = T^-1. Session 261 journal explicitly requested this as a 20-line PR that removes the 'dimensionless' caveat on "
-    },
-    {
-      "type": "discovery",
-      "context": "axiom-matrix",
-      "description": "session 261 item 3 auto-resolved: the 4 AWARENESS axioms (A1 alphabetization, Landauer-Bekenstein, honest-count, PDG-CODATA) each now show 4 experiments (A1/A2/A3/A4 witness self-measurements). No matrix-generator extension needed \u2014 the sorry-db graph (awareness_test blockedBy awareness_capstone) wa"
-    },
     {
       "type": "strategy",
       "context": "session_264",
@@ -17501,10 +17570,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1608,
+    "journal_insights": 1621,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 16,
+    "activity_events": 13,
     "effectiveness_scored": 249
   },
   "by_module": {

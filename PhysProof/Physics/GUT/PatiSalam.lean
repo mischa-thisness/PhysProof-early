@@ -665,5 +665,6 @@ namespace PhysProof
 assert_no_sorry inclSM_PS_kernel_isZ3
 assert_no_sorry inclSM_PS_SU2R_mem
 assert_no_sorry inclSM_PS_SU4_mem
+assert_no_sorry patiSalam_spin_isomorphism
 end PhysProof
 -- ============================================================

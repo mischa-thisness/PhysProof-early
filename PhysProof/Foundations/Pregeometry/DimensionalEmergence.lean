@@ -38,6 +38,7 @@ import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
 import Mathlib.Combinatorics.SimpleGraph.Metric
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Util.AssertNoSorry
 /-!
 # Dimensional Emergence: Dimension from Bits
 
@@ -240,3 +241,12 @@ theorem bit_count_determines_dimension : BitCountDeterminesDimensionHolds :=
   -- REFERENCE: Myrheim (1978), Bombelli et al. (1987)
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry bit_count_determines_dimension
+assert_no_sorry law_without_law
+assert_no_sorry spontaneous_dimensional_reduction
+end PhysProof.Pregeometry
+-- ============================================================

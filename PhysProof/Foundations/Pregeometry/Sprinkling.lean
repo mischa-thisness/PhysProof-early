@@ -44,6 +44,7 @@ import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
 import PhysProof.Foundations.Pregeometry.FaithfulEmbedding
 import Mathlib.Data.Finset.Basic
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # Sprinkling: Poisson Process on Lorentzian Manifolds
@@ -255,3 +256,12 @@ theorem myrheimMeyer_2d : MyrheimMeyer2dHolds :=
   -- REFERENCE: Myrheim (1978)
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry myrheimMeyerDimension
+assert_no_sorry myrheimMeyer_2d
+assert_no_sorry sprinklingExpectedCount
+end PhysProof.Pregeometry
+-- ============================================================

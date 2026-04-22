@@ -62,6 +62,7 @@ import PhysProof.Physics.Quantum.JacobsonDerivation
 import PhysProof.Physics.Quantum.WheelerDeWitt
 import PhysProof.Targets.HolographicEntropy
 import PhysProof.Targets.DigitalPhysicsBootstrap
+import Mathlib.Util.AssertNoSorry
 /-!
 # Wheeler's Pregeometry Thesis: Spacetime from Information
 
@@ -242,3 +243,15 @@ theorem universe_bit_count_bound : UniverseBitCountBoundHolds :=
   UniverseBitCountBoundHolds.placeholder
 
 end PhysProof.PregeometryTarget
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.PregeometryTarget
+assert_no_sorry bits_to_geometry
+assert_no_sorry geometry_to_gravity
+assert_no_sorry gravity_to_matter
+assert_no_sorry pregeometry_thesis
+assert_no_sorry the_bootstrap
+assert_no_sorry universe_bit_count_bound
+end PhysProof.PregeometryTarget
+-- ============================================================

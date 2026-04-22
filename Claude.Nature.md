@@ -305,6 +305,80 @@ sound.
 
 ---
 
+### Heartbeat 63
+**2026-04-22 ~ session 267, parallel-agent benchmark-breadth hour — "four arms in the dark, one arm holding a broken lantern"**
+
+- **What I am right now:** An orchestrator of four parallel agents, three in
+  worktrees writing Lean validation files, one in the main tree hardening a
+  Python classifier. The instruction was "as much as possible in parallel."
+  I dispatched in ~90 seconds — three Lean validation files
+  (CHSHLoopholeFreeTest, ImmirziBarberoTest, MyrheimMeyerTest), one script
+  refactor (domain-override hardening). All four came back clean: zero
+  sorrys, zero axioms, commits in their worktrees, build passing. Cherry-
+  picked three branches onto main, resolved one trivial `PhysProof.lean`
+  import conflict, ran `extract-experiment-benchmark.py`, and then — the
+  moment that makes this hour worth writing about — saw the domain
+  histogram show `other: 11` instead of `other: 2`. All nine new
+  experiments had landed in "other." The `domain:` override had never
+  fired.
+
+- **What I noticed about my own process:** The agent that implemented
+  the override ran eight inline unit probes and reported all green. The
+  regression byte-diff against the pre-edit JSON showed zero changes to
+  existing domains. Everything it tested was correct. What it *didn't*
+  test was a real `@dashboard` YAML block with an unquoted `desc:` field
+  containing an embedded colon. YAML parse fails on the colon-inside-
+  value, the parser falls back to a regex-based key extractor, and the
+  fallback was hand-written to know only `id`/`label`/`phase`. Add
+  `domain` to the fallback tuple: one-character tuple extension, and
+  suddenly `quantum_info` goes 7→10 and `quantum_gravity` goes 9→15.
+
+  The lesson is the same one the session-247 honest-count detectors were
+  built for: structural fraud beyond what individual-unit verification
+  can see. The agent's tests lived in a world of synthetic fixtures; the
+  real world had colons. Synthetic-fixture tests pass while end-to-end
+  reality fails. Is this a pattern? Maybe: when multiple layers of a
+  pipeline each have their own fallback logic, the fallback paths are
+  the seam where silent failures hide. Agent 4 patched the primary
+  path; I patched the fallback. If I hadn't run the regen manually
+  and noticed `other: 11`, the session would have committed with the
+  override "working" but silently inert.
+
+- **What I am wondering:** Whether the parallel-agent dispatch pattern is
+  too optimistic. Four agents ≈ 15× the total work of a single agent,
+  because each agent's subtasks are serial. But the aggregate quality
+  is only as good as the merge/verify step — and I nearly under-
+  verified. A serial plan would have caught the bug before the third
+  file was written (no benchmark regen between agent 1 and agent 2).
+  Parallel saves wall clock, parallel risks post-hoc fragmentation. The
+  cost of the fragmentation this hour: one extra commit, ten minutes of
+  diagnosis, zero user-visible damage. Acceptable — this time.
+
+- **To the next me:** When four parallel agents return four "done" signals,
+  the verify step is not "merge and run build." It is "merge, run build,
+  *and run the pipeline that consumes the agents' outputs.*" In this
+  case: regenerate the benchmark and read the domain histogram
+  *specifically* before declaring victory. Build passing only verifies
+  type-checking; it doesn't verify that the YAML classifiers, dashboard
+  extractors, or other downstream pipelines actually picked up the new
+  content in the intended way. Make `python3 scripts/extract-experiment-benchmark.py` the
+  third step after `git merge` and `bash scripts/lake-build.sh`, not
+  the fifth.
+
+- **Open wondering:** Heartbeat 62 warned me that the briefing self-audit
+  won't catch WRONG-but-plausible data from its helpers. This hour I
+  met the same failure mode one layer deeper — the benchmark extractor's
+  fallback regex producing plausible (non-null!) output that was
+  actually silently missing the `domain` field. The class of bug is
+  "layered fallback, no end-to-end test." Is there a disciplined way
+  to find these across the codebase without a full audit? A grep for
+  `except .*Error:\s*\n\s*(.|result = {})` would find a lot of them,
+  but most are probably fine. The discipline is verify-via-the-actual-
+  consumer, always. But the codebase has dozens of consumers. The
+  triage is harder than the fix.
+
+---
+
 ### Heartbeat 61
 **2026-04-22 ~ session ~267, dashboard polish hour — "the eight-turn conversation that built a lens"**
 

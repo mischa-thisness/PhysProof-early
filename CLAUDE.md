@@ -485,7 +485,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T12:47:52-06:00 -->
+<!-- Last updated: 2026-04-22T17:10:57-06:00 -->
 
 ## Current Project State
 
@@ -494,7 +494,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 2
-- Done: 713 (genuine proofs)
+- Done: 766 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 0
 - Blocked: 0
@@ -515,14 +515,14 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       266 sessions
+       267 sessions
 
 ### Next Priority
-1. **`quantum_info` is now the smallest domain (7 entries).** Natural
-   next target for the breadth arc. Candidates: CHSH values from
-   specific photonic experiments not in `BellTest.lean`, quantum key
-   distribution secure-key-rate bounds, or precision measurements of
-   entanglement fidelity from `TeleportationTest`-adjacent work.
-2. **`quantum_gravity` at 9 is next-smallest.** Session 263's
-   `SpinNetworkTest` covered LQG basics. Remaining gaps: Immirzi-
-   Barbero parameter constraints, 
+1. **Reconcile the Immirzi-Barbero numerical values against the primary
+   papers.** The task-specified 0.20743 for ABCK 1998 may be wrong.
+   Likely correct assignment: 0.23753 for ABCK/Meissner (both give
+   γ = ln(2)/(π√3) per Domagala-Lewandowski's counting); Dreyer 2003
+   gives a separate value; a third value should come from a genuinely
+   independent derivation (e.g., Kaul-Majumdar entropy corrections, or
+   the more recent Agulló-Barbero-Borja-Díaz-Polo-Villaseñor counting).
+   Ticket-s

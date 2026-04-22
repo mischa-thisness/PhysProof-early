@@ -56,6 +56,7 @@ import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Util.AssertNoSorry
 /-!
 # Tensor Networks and Holographic Geometry
 
@@ -278,3 +279,11 @@ theorem bondDim_of_not_adj {V : Type*} [Fintype V] [DecidableEq V]
   tn.bondDim_zero v w h
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry bond_dimension_is_bekenstein
+assert_no_sorry mera_entanglement_area_law
+end PhysProof.Pregeometry
+-- ============================================================

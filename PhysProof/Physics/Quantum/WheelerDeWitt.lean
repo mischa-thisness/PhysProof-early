@@ -274,5 +274,8 @@ end PhysProof.WheelerDeWitt
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.WheelerDeWitt
 assert_no_sorry deSitter_turning_point
+assert_no_sorry hartle_hawking_no_boundary
+assert_no_sorry page_wootters_mechanism
+assert_no_sorry wdw_vs_stone
 end PhysProof.WheelerDeWitt
 -- ============================================================

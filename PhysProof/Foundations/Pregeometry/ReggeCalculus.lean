@@ -52,6 +52,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Util.AssertNoSorry
 /-!
 # Regge Calculus: Discrete General Relativity
 
@@ -375,3 +376,11 @@ theorem edgeLengthSq_self {d : ℕ} (mesh : SimplicialMesh d)
   mesh.diagonal_zero v
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry cheeger_muller_schrader
+assert_no_sorry regge_parallels_wilson
+end PhysProof.Pregeometry
+-- ============================================================

@@ -46,6 +46,7 @@ PAPER: Varadarajan & Rideout, "A general solution for classical sequential growt
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
 import Mathlib.Data.Finset.Basic
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # Classical Sequential Growth Dynamics for Causal Sets
@@ -281,3 +282,10 @@ theorem csg_preserves_causet (C : LabeledCauset) (S : Finset (Fin C.size))
     fun _ _ _ h1 h2 => le_trans h1 h2⟩, rfl⟩
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry rideoutSorkinClassification
+end PhysProof.Pregeometry
+-- ============================================================

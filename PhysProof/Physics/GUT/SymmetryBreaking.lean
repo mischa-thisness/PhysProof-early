@@ -725,5 +725,7 @@ assert_no_sorry gutBreakingVEV_traceless
 -- assert_no_sorry stabilizer_is_standard_model -- disabled: 2 transitive sorrys remain
 assert_no_sorry inclSM_mem_stabilizer
 assert_no_sorry stabilizer_le_inclSM_range
+assert_no_sorry elitzur_theorem_statement
+assert_no_sorry fms_mechanism_statement
 end PhysProof
 -- ============================================================

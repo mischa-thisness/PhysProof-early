@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T18:47:49.795271+00:00",
+  "generated": "2026-04-22T23:10:55.585330+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -622,6 +622,26 @@
       "proof_preview": "Iff.rfl"
     },
     {
+      "name": "mm_ratio_brackets_dim4",
+      "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
+      "line": 335,
+      "unused": [
+        "hhigh"
+      ],
+      "total_hypotheses": 2,
+      "proof_preview": "by   refine \u27e8?_, ?_\u27e9   \u00b7 show (mm_ratio_dim4.value : \u211d) \u2264 f_obs     have h60 : (mm_ratio_dim4.value : \u211d) = 1 / 60 := by simp [mm_ratio_dim4]     linarith   \u00b7 sh"
+    },
+    {
+      "name": "mm_ratio_falsifier",
+      "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
+      "line": 321,
+      "unused": [
+        "h_below_ceiling"
+      ],
+      "total_hypotheses": 5,
+      "proof_preview": "by   rw [h_eq] at h_above   linarith"
+    },
+    {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 1183,
@@ -843,7 +863,7 @@
     }
   ],
   "stats": {
-    "total_findings": 81,
+    "total_findings": 83,
     "findings_with_3plus": 7
   }
 }

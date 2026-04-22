@@ -411,5 +411,8 @@ end PhysProof.Pregeometry
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Pregeometry
 assert_no_sorry areaSpectrum_discrete
+assert_no_sorry spinNetwork_from_triangulation
+assert_no_sorry spinNetwork_holonomy
+assert_no_sorry volumeOperator_selfAdjoint
 end PhysProof.Pregeometry
 -- ============================================================

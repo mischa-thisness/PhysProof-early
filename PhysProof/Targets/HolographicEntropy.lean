@@ -60,6 +60,7 @@ PAPER: Van Raamsdonk, "Building up spacetime with quantum entanglement", Gen. Re
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.TensorNetwork
 import PhysProof.Physics.Quantum.BekensteinBound
+import Mathlib.Util.AssertNoSorry
 /-!
 # Holographic Entropy: Information Scales with Area
 
@@ -261,3 +262,13 @@ theorem rt_subadditivity (setup : RTSetup) {areaA areaB areaAB : ℝ}
   linarith [setup.G_pos]
 
 end PhysProof.HolographicEntropy
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.HolographicEntropy
+assert_no_sorry bousso_covariant_entropy_bound
+assert_no_sorry casini_bekenstein_from_relative_entropy
+assert_no_sorry entanglement_is_geometry
+assert_no_sorry holographic_principle
+end PhysProof.HolographicEntropy
+-- ============================================================

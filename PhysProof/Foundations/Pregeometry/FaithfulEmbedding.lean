@@ -47,6 +47,7 @@ PAPER: Hawking, King, McCarthy, "A new topology for curved space-time which inco
 -/
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
+import Mathlib.Util.AssertNoSorry
 /-!
 # Faithful Embedding of Causal Sets
 
@@ -209,3 +210,12 @@ theorem faithful_order_reflecting {C : Type*} [CausalSet C]
   (e.order_preserving x y).mpr h
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry hauptvermutung
+assert_no_sorry kleitman_rothschild_statement
+assert_no_sorry malament_theorem
+end PhysProof.Pregeometry
+-- ============================================================

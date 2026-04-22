@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T14:20:31.068090",
+  "generated": "2026-04-22T17:10:53.224819",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -41318,6 +41318,33 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CHSHLoopholeFreeTest.lean",
+      "body": "/- @experiment\n- name: hensen_lhv_violation\n  display_name: \"Hensen 2015 CHSH S > 2 (NV centers, Delft)\"\n  lean_def: hensen_chsh\n  value: 2.42\n  uncertainty: 0.20\n  unit: \"dimensionless\"\n  theory_bound: \"(2, inf)\"\n  theory_bound_name: \"LHV falsification: S > 2\"\n  pass: true\n  reference: \"Hensen et al., Nature 526, 682 (2015)\"\n  doi: \"10.1038/nature15759\"\n  year: 2015\n  lab: \"TU Delft\"\n- name: shalm_lhv_violation\n  display_name: \"Shalm 2015 CHSH S > 2 (photons, NIST)\"\n  lean_def: shalm_chsh\n  value: 2.37\n  uncertainty: 0.09\n  unit: \"dimensionless\"\n  theory_bound: \"(2, inf)\"\n  theory_bound_name: \"LHV falsification: S > 2\"\n  pass: true\n  reference: \"Shalm et al., Phys. Rev. Lett. 115, 250402 (2015)\"\n  doi: \"10.1103/PhysRevLett.115.250402\"\n  year: 2015\n  lab: \"NIST\"\n- name: giustina_lhv_violation\n  display_name: \"Giustina 2015 CHSH S > 2 (photons, Vienna)\"\n  lean_def: giustina_chsh\n  value: 2.36\n  uncertainty: 0.10\n  unit: \"dimensionless\"\n  theory_bound: \"(2, inf)\"\n  theory_bound_name: \"LHV falsification: S > 2\"\n  pass: true\n  reference: \"Giustina et al., Phys. Rev. Lett. 115, 250401 (2015)\"\n  doi: \"10.1103/PhysRevLett.115.250401\"\n  year: 2015\n  lab: \"Vienna\"",
+      "id": "chsh_loophole_free_test",
+      "label": "Loophole-Free CHSH Benchmarks",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "bell_test"
+      ],
+      "desc": "Three 2015 loophole-free CHSH experiments encoded as TestablePredictions that S > 2 (LHV-falsification side of the Bell inequality), complementing BellTest.lean (which tests the Tsirelson side).",
+      "relevance": "BellTest.lean showed each 2015 Bell test sits inside the Tsirelson bound [0, 2*sqrt(2)]. This file adds the complementary empirical content: the published central-minus-one-sigma S-value exceeds the LHV bound 2 by a margin that no local hidden variable theory can reproduce. Hensen (NV centers, Delft), Shalm (photons, NIST), and Giustina (photons, Vienna) jointly falsified local realism in 2015 using three distinct physical platforms. Domain quantum_info grows from 7 to 10 benchmarks.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency proofs + three falsifier theorems, all closed by norm_num on rational arithmetic.",
+      "ref": "Hensen et al. (2015), Shalm et al. (2015), Giustina et al. (2015), CHSH (1969)",
+      "url": "https://en.wikipedia.org/wiki/Loophole-free_Bell_test",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CMBTest.lean",
       "body": "/- @experiment\n- name: cmb_temperature\n  display_name: \"CMB temperature (Planck 2018)\"\n  lean_def: cmb_temperature\n  value: 2.7255\n  uncertainty: 0.0006\n  unit: \"K\"\n  theory_bound: \"[2.0, 3.5]\"\n  theory_bound_name: \"Big Bang nucleosynthesis\"\n  pass: true\n  reference: \"Fixsen, ApJ 707, 916 (2009); Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1088/0004-637X/707/2/916\"\n  year: 2018\n  lab: \"Planck/COBE\"\n- name: hubble_planck\n  display_name: \"Hubble constant H0 (Planck 2018)\"\n  lean_def: hubble_planck\n  value: 67.36\n  uncertainty: 0.54\n  unit: \"km/s/Mpc\"\n  theory_bound: \"[60, 80]\"\n  theory_bound_name: \"Concordance cosmology\"\n  pass: true\n  reference: \"Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1051/0004-6361/201833910\"\n  year: 2018\n  lab: \"Planck\"\n- name: hubble_shoes\n  display_name: \"Hubble constant H0 (SH0ES 2022)\"\n  lean_def: hubble_shoes\n  value: 73.04\n  uncertainty: 1.04\n  unit: \"km/s/Mpc\"\n  theory_bound: \"[60, 80]\"\n  theory_bound_name: \"Concordance cosmology\"\n  pass: true\n  reference: \"Riess et al., ApJ 934, L7 (2022)\"\n  doi: \"10.3847/2041-8213/ac5c5b\"\n  year: 2022\n  lab: \"SH0ES\"\n- name: dark_energy_density\n  display_name: \"Dark energy density Omega_Lambda (Planck 2018)\"\n  lean_def: dark_energy_density\n  value: 0.6847\n  uncertainty: 0.0073\n  unit: \"dimensionless\"\n  theory_bound: \"[0.5, 0.8]\"\n  theory_bound_name: \"Lambda-CDM prediction\"\n  pass: true\n  reference: \"Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1051/0004-6361/201833910\"\n  year: 2018\n  lab: \"Planck\"",
       "id": "cmb_test",
@@ -41699,6 +41726,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/ImmirziBarberoTest.lean",
+      "id": "immirzi_barbero_test",
+      "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three published values for the Immirzi-Barbero parameter \u03b3 (ABCK 1998, Dreyer 2003, Meissner 2004) exposing the LQG derivation-method disagreement as a mutual-inconsistency theorem.",
+      "relevance": "The Immirzi-Barbero parameter \u03b3 is a free dimensionless constant of Loop Quantum Gravity, fixed externally by demanding that the LQG micro-counting reproduce the Bekenstein-Hawking entropy S = A / (4 \u2113_P\u00b2) for Schwarzschild horizons. Three canonical derivations \u2014 Ashtekar-Baez-Corichi-Krasnov (1998), Dreyer (2003, from asymptotic quasinormal modes, now superseded), and Meissner (2004, refined state-counting) \u2014 give three numerically distinct values. This file publishes those three values as TestablePrediction benchmark entries and proves the cross-consistency theorem that they are **mutually inconsistent at their stated precision**: no single \u03b3 lies in all three published uncertainty bands. Makes explicit the known open theoretical ambiguity in LQG parameter fixing.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + one `cross_method_inconsistent` falsifier theorem. All numeric facts are rational inequalities closed by `norm_num`. No new axiom dependencies beyond the kernel; domain: quantum_gravity.",
+      "ref": "Ashtekar-Baez-Corichi-Krasnov PRL 80 904 (1998); Dreyer PRL 90 081301 (2003); Meissner CQG 21 5245 (2004); Domagala-Lewandowski CQG 21 5233 (2004)",
+      "url": "https://arxiv.org/abs/gr-qc/9710007",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/LambShiftTest.lean",
       "body": "/- @experiment\n- name: lamb_shift_2s_2p\n  display_name: \"Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)\"\n  lean_def: lamb_shift_2s_2p\n  value: 1057.845\n  uncertainty: 0.009\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Lundeen & Pipkin, PRL 46, 232 (1981)\"\n  doi: \"10.1103/PhysRevLett.46.232\"\n  year: 1981\n  lab: \"Harvard\"\n- name: lamb_shift_qed_prediction\n  display_name: \"Lamb shift QED prediction (Eides et al. 2001)\"\n  lean_def: lamb_shift_qed_prediction\n  value: 1057.833\n  uncertainty: 0.004\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Eides et al., Phys. Rep. 342, 63 (2001)\"\n  doi: \"10.1016/S0370-1573(00)00077-6\"\n  year: 2001\n  lab: \"Theory\"",
       "id": "lamb_shift_test",
@@ -41842,6 +41892,30 @@
       "desc": "Specification strength validation -- deliberately mutate experimental values and verify",
       "relevance": "Interval containment proves that correct values are accepted. Mutation testing proves",
       "ref": "DeMillo, Lipton, Sayward, \"Hints on Test Data Selection\" (1978)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
+      "body": "/- @experiment\n- name: mm_ratio_dim2\n  display_name: \"Myrheim-Meyer chain ratio f(2) (2D Minkowski sprinkling)\"\n  lean_def: mm_ratio_dim2\n  value: 0.25\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.2, 0.3]\"\n  theory_bound_name: \"f(2) = 1/4 exact (rational closed form)\"\n  pass: true\n  reference: \"Meyer, PhD thesis, MIT (1988); Bombelli, Henson, Sorkin (2009)\"\n  doi: \"10.1142/S0219887809003965\"\n  year: 1988\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: mm_ratio_dim4\n  display_name: \"Myrheim-Meyer chain ratio f(4) (4D Minkowski sprinkling)\"\n  lean_def: mm_ratio_dim4\n  value: 0.01667\n  uncertainty: 0.0001\n  unit: \"dimensionless\"\n  theory_bound: \"[0.01, 0.025]\"\n  theory_bound_name: \"f(4) = 1/60 exact (rational closed form)\"\n  pass: true\n  reference: \"Myrheim, CERN-TH-2538 (1978); Meyer PhD thesis (1988)\"\n  doi: \"10.1142/S0219887809003965\"\n  year: 1978\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: mm_dim_inferred_from_ratio\n  display_name: \"Myrheim-Meyer inferred dimension from f in [1/70, 1/50]\"\n  lean_def: mm_dim_inferred_from_ratio\n  value: 4.0\n  uncertainty: 0.5\n  unit: \"dimensionless\"\n  theory_bound: \"[3.5, 4.5]\"\n  theory_bound_name: \"d_MM in [3.5, 4.5] when f in [1/70, 1/50]\"\n  pass: true\n  reference: \"Reid, Phys. Rev. D 67, 024034 (2003); Bombelli-Henson-Sorkin (2009)\"\n  doi: \"10.1103/PhysRevD.67.024034\"\n  year: 2003\n  lab: \"PhysProof (dimension inference self-measurement)\"",
+      "id": "myrheim_meyer_test",
+      "label": "Myrheim-Meyer Dimension Estimator \u2014 Chain Abundance Ratio",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Rational values of the Myrheim-Meyer chain-abundance ratio f(d) = C_2 / C_1^2 for a causal set sprinkled into d-dimensional Minkowski, exposed as benchmark entries for dimension inference.",
+      "relevance": "Myrheim (1978, CERN preprint) and Meyer (1988 PhD) showed that for a causal set sprinkled into d-dimensional Minkowski spacetime, the ratio of chain abundances f(d) = C_2 / C_1^2 depends ONLY on the ambient spacetime dimension. This is the foundational dimension estimator of causal-set phenomenology: given a sprinkling, measure f, and invert to recover d. This file publishes the rational benchmark values f(2) = 1/4 and f(4) = 1/60 together with an inversion-consistency bound for d in [3.5, 4.5]. Domain: quantum_gravity, taking the domain from 9 to 12 entries.",
+      "diffRationale": "Two rational Measurement structures plus an inversion-bound Measurement plus one falsifier theorem, each closed by `norm_num`. No sorrys, no new axiom dependencies beyond the kernel.",
+      "ref": "Myrheim (1978, CERN-TH-2538), Meyer (1988 PhD thesis), Bombelli-Henson-Sorkin (2009), Reid (2003), Surya (2019)",
+      "url": "https://arxiv.org/abs/gr-qc/0605006",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -42188,5 +42262,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

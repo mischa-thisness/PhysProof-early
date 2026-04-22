@@ -138,6 +138,7 @@ import PhysProof.Linter
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof.Constructive
 
@@ -441,3 +442,12 @@ theorem it_from_bit_handles_continuous_symmetries :
   --   (proved) and continuum_limit_implies_poincare (opaque placeholder).
 
 end PhysProof.Constructive
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Constructive
+assert_no_sorry continuum_limit_implies_poincare
+assert_no_sorry it_from_bit_handles_continuous_symmetries
+assert_no_sorry wilsonAction_classical_limit
+end PhysProof.Constructive
+-- ============================================================

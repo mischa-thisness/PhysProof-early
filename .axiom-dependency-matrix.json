@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T18:47:48.895945+00:00",
+  "generated": "2026-04-22T23:10:54.678523+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -4675,6 +4675,27 @@
       ]
     },
     {
+      "name": "hensen_lhv_violation",
+      "display_name": "Hensen 2015 CHSH S > 2 (NV centers, Delft)",
+      "file": "PhysProof/Validation/CHSHLoopholeFreeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "shalm_lhv_violation",
+      "display_name": "Shalm 2015 CHSH S > 2 (photons, NIST)",
+      "file": "PhysProof/Validation/CHSHLoopholeFreeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "giustina_lhv_violation",
+      "display_name": "Giustina 2015 CHSH S > 2 (photons, Vienna)",
+      "file": "PhysProof/Validation/CHSHLoopholeFreeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "cmb_temperature",
       "display_name": "CMB temperature (Planck 2018)",
       "file": "PhysProof/Validation/CMBTest.lean",
@@ -6169,6 +6190,27 @@
       ]
     },
     {
+      "name": "immirzi_abck_1998",
+      "display_name": "Immirzi-Barbero \u03b3 (Ashtekar-Baez-Corichi-Krasnov 1998)",
+      "file": "PhysProof/Validation/ImmirziBarberoTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "immirzi_dreyer_2003",
+      "display_name": "Immirzi-Barbero \u03b3 (Dreyer 2003, quasinormal modes, superseded)",
+      "file": "PhysProof/Validation/ImmirziBarberoTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "immirzi_meissner_2004",
+      "display_name": "Immirzi-Barbero \u03b3 (Meissner 2004, refined counting)",
+      "file": "PhysProof/Validation/ImmirziBarberoTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "lamb_shift_2s_2p",
       "display_name": "Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)",
       "file": "PhysProof/Validation/LambShiftTest.lean",
@@ -6326,6 +6368,27 @@
       "display_name": "alpha^-1 mutant (transposed digits) correctly rejected",
       "file": "PhysProof/Validation/MutationTest.lean",
       "pass": false,
+      "axioms_required": []
+    },
+    {
+      "name": "mm_ratio_dim2",
+      "display_name": "Myrheim-Meyer chain ratio f(2) (2D Minkowski sprinkling)",
+      "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mm_ratio_dim4",
+      "display_name": "Myrheim-Meyer chain ratio f(4) (4D Minkowski sprinkling)",
+      "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mm_dim_inferred_from_ratio",
+      "display_name": "Myrheim-Meyer inferred dimension from f in [1/70, 1/50]",
+      "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
+      "pass": true,
       "axioms_required": []
     },
     {
@@ -10698,7 +10761,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 115,
+    "total_experiments": 124,
     "axioms_with_experiment_coverage": 91,
     "coverage_pct": 71.1,
     "by_level": {

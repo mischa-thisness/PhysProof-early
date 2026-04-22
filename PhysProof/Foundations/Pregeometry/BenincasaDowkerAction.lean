@@ -389,5 +389,6 @@ namespace PhysProof.Pregeometry
 -- bdCoefficient is now sorry-free; bdAction_singleton depends only on sorry-free defs
 assert_no_sorry bdAction_singleton
 assert_no_sorry bdAction_2d_chain_example
+assert_no_sorry bdAction_continuum_limit
 end PhysProof.Pregeometry
 -- ============================================================
