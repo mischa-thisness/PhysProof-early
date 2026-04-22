@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T10:18:26.867737",
+  "generated": "2026-04-22T11:37:09.243371",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -23667,9 +23667,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 8,
-      "last_attempt": "2026-04-21T23:34:25.192584",
-      "last_attempt_notes": "[fail] alt:restrict-to-finite-dim-sector: Alternative strategy: add [Module.Finite \u2102 h] or [FiniteDimensional \u2102 h] constraint. Proof would be: finite-dim normed spaces are complete, and Sym[\u2102]^n h is finite-dim if h is. Requires ~30-50 line auxiliary showing Module.Finite for Sym[\u2102]^n h. Not pursued further this session because it would cascade to breaking infinite-dim usage of BoseFockSpace / FermiFockSpace downstream.",
+      "attempts": 2,
+      "last_attempt": "2026-04-22T11:15:22.837303",
+      "last_attempt_notes": "[fail] POSTMORTEM: (1) Tried (this session): mathlib-lookup for CompleteSpace/InnerProductSpace on TensorPower/SymmetricPower. No new Mathlib infrastructure since session 239. (2) Errored with: no compilation attempted \u2014 statement is provably false for infinite-dim h (algebraic Sym[\u2102]^n h is not complete), documented explicitly in source comment 1438-1442, and session 239's axiomatization was REVERTED for violating CLAUDE.md rule 5. (3) What would unblock: a Mathlib 'instance : CompleteSpace (Completion (E \u2297[\ud835\udd5c] F))' via UniformSpace.Completion on algebraic tensor product, PLUS a refactor of BosonNParticleSpace to use the completed tensor (not algebraic symmetric power). ETA unknown \u2014 this is a 500+ line refactor per Reed-Simon Vol. II Ch. X.7. Alternative: add [FiniteDimensional \u2102 h] constraint (~10 line local change, cascades through BoseFockSpace breaking infinite-dim generality). (4) Next session should try first: check Mathlib master branch (not just v4.30) for an in-progress PR adding Hilbert tensor product; if none, accept FATIGUED status as correctly classified and leave the sorry as the honest 2-count open debt.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -23813,9 +23813,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 7,
-      "last_attempt": "2026-04-21T23:34:54.831646",
-      "last_attempt_notes": "[fail] POSTMORTEM: POSTMORTEM. Parallel to Boson. (1) Tried same 4 ladder steps. (2) No Mathlib typed route to CompleteSpace on algebraic exterior power for infinite-dim h. (3) Would unblock via UniformSpace.Completion refactor (~250 lines for fermion half). (4) Next session: accept stuck, or start fermion completion refactor.",
+      "attempts": 1,
+      "last_attempt": "2026-04-22T11:15:22.900737",
+      "last_attempt_notes": "[fail] POSTMORTEM: Same root cause as BosonNParticleSpace: exterior power \u22c0[\u2102]^n h lacks CompleteSpace for infinite-dim h, same Mathlib debt. No new progress possible this session without UniformSpace.Completion refactor. Classified correctly as FATIGUED / mathlib-blocker. Session 266 mathlib-lookup confirms Mathlib v4.30 has not added CompleteSpace on algebraic tensor/exterior products.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -39791,6 +39791,31 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/PrecisionGRTest.lean",
+      "body": "/- @experiment\n- name: ppn_gamma\n  display_name: \"PPN parameter \u03b3 (Cassini Shapiro delay)\"\n  lean_def: ppn_gamma\n  value: 1.000021\n  uncertainty: 0.000023\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: \u03b3 = 1\"\n  pass: true\n  reference: \"Bertotti, Iess, Tortora, Nature 425, 374 (2003)\"\n  doi: \"10.1038/nature01997\"\n  year: 2003\n  lab: \"Cassini / ESA-NASA\"\n- name: ppn_beta\n  display_name: \"PPN parameter \u03b2 (Lunar Laser Ranging)\"\n  lean_def: ppn_beta\n  value: 1.000041\n  uncertainty: 0.000078\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: \u03b2 = 1\"\n  pass: true\n  reference: \"Williams, Turyshev, Boggs, Class. Quantum Grav. 29, 184004 (2012); Hofmann et al. (2010)\"\n  doi: \"10.1088/0264-9381/29/18/184004\"\n  year: 2012\n  lab: \"APOLLO / Lunar Laser Ranging\"\n- name: hulse_taylor_ratio\n  display_name: \"Hulse-Taylor orbital decay P_dot ratio\"\n  lean_def: hulse_taylor_ratio\n  value: 0.9983\n  uncertainty: 0.0016\n  unit: \"dimensionless\"\n  theory_bound: \"[0.99, 1.01]\"\n  theory_bound_name: \"GR-predicted P_b_dot\"\n  pass: true\n  reference: \"Weisberg & Huang, ApJ 829, 55 (2016)\"\n  doi: \"10.3847/0004-637X/829/1/55\"\n  year: 2016\n  lab: \"Arecibo / PSR B1913+16\"\n- name: gw_speed_ratio\n  display_name: \"Gravitational wave speed / c (GW170817)\"\n  lean_def: gw_speed_ratio\n  value: 1\n  uncertainty: 0.000000000000003\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: v_GW = c\"\n  pass: true\n  reference: \"Abbott et al., ApJ Lett. 848, L13 (2017)\"\n  doi: \"10.3847/2041-8213/aa920c\"\n  year: 2017\n  lab: \"LIGO-Virgo / Fermi / INTEGRAL\"",
+      "id": "precision_gr_test",
+      "label": "Precision Tests of General Relativity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "Solar-system PPN parameters, binary-pulsar orbital decay, and the speed of gravitational waves \u2014 four benchmark agreements of measured values with general relativity.",
+      "relevance": "General Relativity passes precision tests at the 10^-5 level in the solar system (PPN \u03b3 and \u03b2 from Cassini Shapiro delay and Lunar Laser Ranging), at the 10^-3 level in binary-pulsar orbital decay (Hulse-Taylor PSR B1913+16), and at the 10^-15 level in the speed of gravitational waves (GW170817 + GRB170817A). Each entry is a published measurement whose uncertainty interval contains the GR prediction. Domain cosmology_gravity expands from 11 to 15 benchmarks.",
+      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.",
+      "ref": "Will (2014), Bertotti et al. (2003), Williams et al. (2012), Weisberg-Huang (2016), Abbott et al. (2017)",
+      "url": "https://doi.org/10.12942/lrr-2014-4",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/QCDTest.lean",
       "body": "/- @experiment\n- name: strong_coupling_mz\n  display_name: \"Strong coupling alpha_s(M_Z) (PDG 2024)\"\n  lean_def: strong_coupling_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 0.5)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_mass_pdg\n  display_name: \"Proton mass m_p (PDG 2024)\"\n  lean_def: proton_mass_pdg\n  value: 938.272088\n  uncertainty: 0.000006\n  unit: \"MeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass gap\"\n  pass: true\n  reference: \"PDG 2024 world average\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "qcd_test",
@@ -40039,8 +40064,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

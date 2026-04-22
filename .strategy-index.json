@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T10:18:27.240425",
+  "generated": "2026-04-22T11:36:33.953390",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -13634,6 +13634,36 @@
       "type": "strategy",
       "context": "session_264",
       "description": "session 263 done. Session 264 pivot: extend Units.lean with more common dimensions (power, pressure, current_, frequency identities). Broader utility than another benchmark file, builds on session 262's Dimension.temperature_+frequency addition."
+    },
+    {
+      "type": "strategy",
+      "context": "BosonNParticleSpace.instCompleteSpace",
+      "description": "selected because: RED verdict says KEEP TRYING but 8 prior attempts documented as mathlib-blocker; the escape valve is fresh Mathlib v4.30 lookup \u2014 check if SymmetricPower or TensorPower has InnerProductSpace instance now"
+    },
+    {
+      "type": "strategy",
+      "context": "BosonNParticleSpace.instCompleteSpace",
+      "description": "approach: (1) grep Mathlib for InnerProductSpace instance on SymmetricPower/TensorPower; (2) if found, apply; (3) if not, log POSTMORTEM and pivot to empirical value work"
+    },
+    {
+      "type": "discovery",
+      "context": "BosonNParticleSpace.instCompleteSpace",
+      "description": "learned: Mathlib v4.30 still has no CompleteSpace on algebraic tensor product. Statement is genuinely false for infinite-dim h. Named blocker: CompleteSpace (E \u2297[\u2102] F) is missing because it would require Hilbert tensor product (completion of algebraic)."
+    },
+    {
+      "type": "strategy",
+      "context": "GRTestsTest",
+      "description": "selected because: cosmology_gravity at 11/111 is a sparse domain; a GR-precision-tests file (PPN, Hulse-Taylor, Shapiro, light bending) is a clean additive extension that strengthens the cosmology/gravity benchmark breadth with rock-solid experimental numbers"
+    },
+    {
+      "type": "strategy",
+      "context": "GRTestsTest",
+      "description": "approach: model after BenincasaDowkerTest.lean \u2014 header @dashboard YAML, @experiment entries, Lean TestablePrediction definitions, proofs that measured values lie in theoretical bounds"
+    },
+    {
+      "type": "pattern",
+      "context": "cosmology_gravity",
+      "description": "pattern: validation-breadth benchmark extension \u2014 250-line TestablePrediction file adds 4 cosmology_gravity experiments (11\u219215). Total benchmark 111\u2192115. Same template as BenincasaDowkerTest/SpinNetworkTest \u2014 proves scalable."
     }
   ],
   "effectiveness": [
@@ -17390,7 +17420,7 @@
     "journal_insights": 1600,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 4,
+    "activity_events": 10,
     "effectiveness_scored": 249
   },
   "by_module": {

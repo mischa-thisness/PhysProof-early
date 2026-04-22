@@ -1,8 +1,9 @@
 {
-  "generated": "2026-04-22T10:18:27.292390",
+  "generated": "2026-04-22T11:37:09.412501",
   "total_triaged": 2,
   "verdicts": {
-    "FATIGUED": 2
+    "FATIGUED": 1,
+    "UNKNOWN": 1
   },
   "results": [
     {
@@ -11,13 +12,13 @@
       "line": 1416,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 8,
+      "attempts": 2,
       "verdict": "FATIGUED",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "8 attempts, marked stuck"
+          "reason": "2 attempts, marked stuck"
         }
       ],
       "good_patterns": [
@@ -31,15 +32,9 @@
       "line": 2111,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 7,
-      "verdict": "FATIGUED",
-      "findings": [
-        {
-          "check": "fatigue",
-          "verdict": "FATIGUED",
-          "reason": "7 attempts, marked stuck"
-        }
-      ],
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
       "good_patterns": [
         "has completeness condition"
       ],

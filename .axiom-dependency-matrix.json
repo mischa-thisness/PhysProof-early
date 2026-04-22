@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T16:18:28.270966+00:00",
+  "generated": "2026-04-22T17:36:34.986304+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -6992,6 +6992,34 @@
       ]
     },
     {
+      "name": "ppn_gamma",
+      "display_name": "PPN parameter \u03b3 (Cassini Shapiro delay)",
+      "file": "PhysProof/Validation/PrecisionGRTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "ppn_beta",
+      "display_name": "PPN parameter \u03b2 (Lunar Laser Ranging)",
+      "file": "PhysProof/Validation/PrecisionGRTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "hulse_taylor_ratio",
+      "display_name": "Hulse-Taylor orbital decay P_dot ratio",
+      "file": "PhysProof/Validation/PrecisionGRTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gw_speed_ratio",
+      "display_name": "Gravitational wave speed / c (GW170817)",
+      "file": "PhysProof/Validation/PrecisionGRTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "strong_coupling_mz",
       "display_name": "Strong coupling alpha_s(M_Z) (PDG 2024)",
       "file": "PhysProof/Validation/QCDTest.lean",
@@ -10670,7 +10698,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 111,
+    "total_experiments": 115,
     "axioms_with_experiment_coverage": 91,
     "coverage_pct": 71.1,
     "by_level": {

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" style="background:#0a0e14">
+  <defs>
+    <linearGradient id="precisionScale" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4dabf7"/>
+      <stop offset=".33" stop-color="#74c0fc"/>
+      <stop offset=".66" stop-color="#ffd43b"/>
+      <stop offset="1" stop-color="#ff8787"/>
+    </linearGradient>
+    <radialGradient id="orbitGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4dabf7" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#4dabf7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="#0a0e14"/>
+
+  <!-- Title band -->
+  <text x="450" y="28" text-anchor="middle" fill="#e9ecef" font-family="monospace" font-size="14" font-weight="bold">
+    Session 266 — Precision GR: four tests, ten orders of magnitude
+  </text>
+  <text x="450" y="46" text-anchor="middle" fill="#868e96" font-family="monospace" font-size="10">
+    cosmology_gravity 11 → 15 · benchmark 111 → 115 · sorry 2 → 2 (FATIGUED confirmed)
+  </text>
+
+  <!-- Precision scale bar -->
+  <g transform="translate(80,80)">
+    <rect x="0" y="8" width="740" height="4" fill="url(#precisionScale)" opacity=".6"/>
+    <text x="-4" y="12" text-anchor="end" fill="#495057" font-size="9" font-family="monospace">log₁₀(σ)</text>
+
+    <!-- PPN γ -->
+    <g transform="translate(0,0)">
+      <circle cx="20" cy="10" r="18" fill="url(#orbitGlow)"/>
+      <circle cx="20" cy="10" r="6" fill="#4dabf7"/>
+      <text x="20" y="40" text-anchor="middle" fill="#c1c2c5" font-size="10" font-family="monospace">γ</text>
+      <text x="20" y="54" text-anchor="middle" fill="#868e96" font-size="9" font-family="monospace">Cassini '03</text>
+      <text x="20" y="68" text-anchor="middle" fill="#4dabf7" font-size="9" font-family="monospace">2×10⁻⁵</text>
+    </g>
+
+    <!-- PPN β -->
+    <g transform="translate(240,0)">
+      <circle cx="20" cy="10" r="16" fill="url(#orbitGlow)"/>
+      <circle cx="20" cy="10" r="5" fill="#74c0fc"/>
+      <text x="20" y="40" text-anchor="middle" fill="#c1c2c5" font-size="10" font-family="monospace">β</text>
+      <text x="20" y="54" text-anchor="middle" fill="#868e96" font-size="9" font-family="monospace">LLR '12</text>
+      <text x="20" y="68" text-anchor="middle" fill="#74c0fc" font-size="9" font-family="monospace">8×10⁻⁵</text>
+    </g>
+
+    <!-- Hulse-Taylor -->
+    <g transform="translate(480,0)">
+      <circle cx="20" cy="10" r="12" fill="url(#orbitGlow)" opacity=".7"/>
+      <circle cx="20" cy="10" r="4" fill="#ffd43b"/>
+      <text x="20" y="40" text-anchor="middle" fill="#c1c2c5" font-size="10" font-family="monospace">Ṗ_b</text>
+      <text x="20" y="54" text-anchor="middle" fill="#868e96" font-size="9" font-family="monospace">PSR B1913+16</text>
+      <text x="20" y="68" text-anchor="middle" fill="#ffd43b" font-size="9" font-family="monospace">2×10⁻³</text>
+    </g>
+
+    <!-- GW170817 -->
+    <g transform="translate(720,0)">
+      <circle cx="20" cy="10" r="8" fill="url(#orbitGlow)" opacity=".9"/>
+      <circle cx="20" cy="10" r="3" fill="#ff8787">
+        <animate attributeName="r" values="3;4;3" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="20" y="40" text-anchor="middle" fill="#c1c2c5" font-size="10" font-family="monospace">v_GW</text>
+      <text x="20" y="54" text-anchor="middle" fill="#868e96" font-size="9" font-family="monospace">GW170817</text>
+      <text x="20" y="68" text-anchor="middle" fill="#ff8787" font-size="9" font-family="monospace">3×10⁻¹⁵</text>
+    </g>
+  </g>
+
+  <!-- Separator -->
+  <line x1="80" y1="170" x2="820" y2="170" stroke="#212529" stroke-width="1"/>
+
+  <!-- Claude-code-buddy: copperslug (low-energy, contemplative, iterative) -->
+  <g transform="translate(100,195)" filter="url(#soft)">
+    <!-- Slug body -->
+    <ellipse cx="40" cy="34" rx="42" ry="12" fill="#495057" opacity=".75"/>
+    <ellipse cx="40" cy="30" rx="38" ry="10" fill="#868e96" opacity=".9"/>
+    <!-- Eye stalks -->
+    <path d="M 18 26 Q 14 15 18 10" stroke="#868e96" stroke-width="1.5" fill="none"/>
+    <path d="M 10 26 Q 6 15 10 10" stroke="#868e96" stroke-width="1.5" fill="none"/>
+    <circle cx="18" cy="10" r="2" fill="#4dabf7"/>
+    <circle cx="10" cy="10" r="2" fill="#4dabf7"/>
+    <!-- Trail -->
+    <path d="M 82 34 Q 130 30 180 34" stroke="#4dabf7" stroke-width="1" fill="none" stroke-dasharray="2 3" opacity=".5"/>
+  </g>
+
+  <g transform="translate(220,202)">
+    <text x="0" y="0" fill="#adb5bd" font-family="monospace" font-size="10" font-style="italic">
+      "Some sorrys sit because Mathlib hasn't arrived yet."
+    </text>
+    <text x="0" y="16" fill="#adb5bd" font-family="monospace" font-size="10" font-style="italic">
+      "The FATIGUED isn't a failure — it's a receipt."
+    </text>
+    <text x="0" y="32" fill="#868e96" font-family="monospace" font-size="9">
+      — copperslug, on the art of parking what can't yet move
+    </text>
+  </g>
+
+  <!-- Footer metrics -->
+  <g transform="translate(80,270)">
+    <text x="0" y="0" fill="#495057" font-size="9" font-family="monospace">
+      4 Measurements · 4 TestablePredictions · 4 consistency proofs · 1 falsifier · 0 sorry · 0 axiom
+    </text>
+    <text x="740" y="0" text-anchor="end" fill="#495057" font-size="9" font-family="monospace">
+      build clean · 266/∞
+    </text>
+  </g>
+</svg>

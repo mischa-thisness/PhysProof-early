@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T10:03:33.677719",
+  "generated": "2026-04-22T11:37:09.991706",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 189,
+    "files_audited": 190,
     "files_with_findings": 8,
-    "files_clean": 181,
+    "files_clean": 182,
     "integrity_avg": 93
   },
   "findings": [
@@ -1902,6 +1902,15 @@
       "id": "particle_zoo_test",
       "label": "Particle Zoo (PDG 2024)",
       "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/PrecisionGRTest.lean",
+      "id": "precision_gr_test",
+      "label": "Precision Tests of General Relativity",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

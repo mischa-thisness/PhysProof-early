@@ -38,7 +38,7 @@ DOMAIN_RULES = [
     (["Higgs", "WBoson", "TopQuark", "QuarkMass", "CPViolation",
       "MuonGMinus2", "ElectronGMinus2", "LambShift", "Neutrino",
       "GUT", "Spectral", "ParticleZoo", "FundamentalConstants"], "particle_physics"),
-    (["CMB", "GravitationalWave", "BlackHole"], "cosmology_gravity"),
+    (["CMB", "GravitationalWave", "BlackHole", "PrecisionGR"], "cosmology_gravity"),
     (["Casimir", "Superconductor"], "condensed_matter"),
     (["Landauer", "Digital", "Awareness"], "information_theory"),
     (["Bekenstein", "BenincasaDowker", "SpinNetwork"], "quantum_gravity"),
