@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-21T20:16:41.877917",
-  "total_triaged": 6,
+  "generated": "2026-04-21T21:51:53.699131",
+  "total_triaged": 3,
   "verdicts": {
     "SUSPICIOUS": 1,
-    "UNKNOWN": 5
+    "UNKNOWN": 2
   },
   "results": [
     {
@@ -31,44 +31,6 @@
         "has boundedness condition"
       ],
       "blocks_count": 3
-    },
-    {
-      "name": "thermodynamic_limit_exists_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 778,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 4
-    },
-    {
-      "name": "thermodynamic_limit_preserves_OS_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 805,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 4
-    },
-    {
-      "name": "thermodynamic_limit_preserves_gap_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 833,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 4
     },
     {
       "name": "BosonNParticleSpace.instCompleteSpace",

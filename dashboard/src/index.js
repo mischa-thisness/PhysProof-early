@@ -7,6 +7,7 @@ import { TEACHING_HTML, TEACHING_SVGS } from './html/teaching.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
+import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -175,6 +176,30 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
 });<\/script>
 </body></html>`;
         return new Response(paperHtml, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8" }) });
+      }
+
+      // Awareness paper — "The Participatory Proof" (paper/awareness/)
+      if (path === "/awareness" || path === "/awareness/") {
+        return new Response(AWARENESS_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/awareness/figures/") && path.endsWith(".svg")) {
+        var figName = path.slice("/awareness/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(figName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var figSvg = AWARENESS_FIGURES[figName];
+        if (!figSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(figSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
       }
 
       // SPA — serve for all dashboard routes
