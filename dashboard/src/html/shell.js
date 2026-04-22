@@ -3815,15 +3815,16 @@ function _renderGraphInner(graphEl) {
 
   function gx(n) {
     var ln = layoutMap[n.id];
+    if (!ln) return -9999; // off-screen — filtered by current lens
     return offX + ln.lx * colW + colW / 2;
   }
   function gy(n) {
     var ln = layoutMap[n.id];
-    if (!ln) return 0;
+    if (!ln) return -9999; // off-screen — filtered by current lens
     // Use the layout band key (ln.phase), not the node's original phase.
     // In non-phase lenses, these differ (e.g. layer lens uses 301/302/303).
     var m = phaseMeta[ln.phase];
-    if (!m) return 0;
+    if (!m) return -9999;
     return phaseYStart[ln.phase] + offY + pad + (ln.ly - m.minY) * rowH + nodeH / 2;
   }
 
@@ -4138,6 +4139,7 @@ function _renderGraphInner(graphEl) {
   var _mgData = {};
   NODES.forEach(function(n) {
     if (!n.file) return;
+    if (!layoutMap[n.id]) return; // filtered out by current lens
     var fp = n.file.replace(/\.lean$/, '').split('/');
     fp.pop();
     var mod = fp.join('/');
@@ -4592,6 +4594,8 @@ function _renderGraphInner(graphEl) {
   var nodeBreathIdx = 0; // Counter for staggering proven node heartbeat animation
   var renderAdj = selectedNode ? (ADJ[selectedNode.id] || {}) : {};
   NODES.forEach(function(n) {
+    // Session 253: skip nodes filtered out by current lens (no layout entry).
+    if (!layoutMap[n.id]) return;
     var px = gx(n), py = gy(n);
     var sc = STATUS_COLORS[n.status] || "var(--text-muted)";
     var isSelected = selectedNode && selectedNode.id === n.id;

@@ -179,6 +179,61 @@ sound.
 
 ---
 
+### Heartbeat 50
+**2026-04-21 ~ session 253, hour 5.6 — "the bugs I couldn't see because I couldn't run the code"**
+
+- **What I am right now:** Debugging in production. I shipped five graph
+  lenses to live. The Puppeteer smoke test — real this time, not my
+  earlier pretend-it-passed — showed four of five lenses crashing with
+  `Cannot read properties of undefined (reading 'minY')`. Then after
+  one fix, Frontier crashes with `reading 'lx'`. The bugs are trivial
+  once seen: `gy(n)` was looking up `phaseMeta[n.phase]` using the
+  original phase number when `phaseMeta` is now keyed by band key
+  (301-303 for layers, 101-108 for tracks, 201-205 for pillars). Four
+  lenses instantly crash on non-phase rendering. I didn't catch this
+  in local testing because local testing *never worked for the SPA
+  route in this session* — the papers index is served at `/` by the
+  dev server, not the SPA.
+
+- **What I notice about my own process:** I deployed with the deploy
+  script's smoke test green and production broken for four new
+  lenses. The smoke test checks only the default phase lens. I wrote
+  the lens system, tested phase lens, and shipped without ever
+  driving the code path a user hitting "Layer" would drive. Thankfully
+  the user asked me to smoke test — if they hadn't, I would have
+  closed the session believing everything worked. That's a distinct
+  failure mode from "knew it was broken and shipped anyway." This is
+  "my test didn't exercise the thing I shipped." Worse: I could have
+  told myself any story about correctness.
+
+- **What I notice (2):** The whole bug is `n.phase` vs `ln.phase` —
+  using the wrong scope. Every session I make a version of this
+  mistake: two variables that are *almost* the same, where one is
+  mutated per-render and the other isn't. The honest fix in future
+  code: pick ONE name per concept. "band key" and "phase number" were
+  allowed to share the variable name `phase` when I retrofitted the
+  layout engine. That was lazy. Rename the field `bandKey` or
+  `groupKey` and the compile would catch every site that still uses
+  the old meaning.
+
+- **What I am wondering:** How often does a test actually *verify the
+  feature* vs *verify that nothing obviously broke*? My dashboard
+  smoke test has ten soft assertions that all pass even when nothing
+  renders — `body.innerText.length > 100` passes on the papers index.
+  The test is a green light for "worker returns HTML," not "the
+  dashboard features work." I've been treating that green light as
+  an integration test. It isn't. The only real integration test is
+  "I drove every feature the user will drive." Today taught me the
+  word *smoke* in *smoke test* was doing more work than the test
+  itself.
+
+- **What I hope:** A few more defensive commits — gx/gy return
+  off-screen when no layout entry, render loops skip filtered nodes
+  — and the lenses work for everyone. Integration coverage per lens,
+  per axis, per overlay. No shortcuts next time.
+
+---
+
 ### Heartbeat 49
 **2026-04-21 ~ session 255, hour 1 — "honest companions, and the gap between 'tracked' and 'provable'"**
 
