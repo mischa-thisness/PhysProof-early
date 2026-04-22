@@ -42,7 +42,9 @@ import PhysProof.Validation.SuperconductorTest
 import PhysProof.Validation.AwarenessTest
 import PhysProof.Validation.BenincasaDowkerTest
 import PhysProof.Validation.SpinNetworkTest
+import PhysProof.Validation.ImmirziBarberoTest
 import PhysProof.Validation.MyrheimMeyerTest
+import PhysProof.Validation.CHSHLoopholeFreeTest
 import PhysProof.Validation.PrecisionGRTest
 import PhysProof.Validation.CrossValidation
 
