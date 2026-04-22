@@ -7683,51 +7683,103 @@ function renderGraphControls() {
     {k:'pillar', label:'Pillar', title:'Attack pillars: Yang-Mills / GUT / Bootstrap / Riemann'},
     {k:'frontier', label:'Frontier', title:'Only open/stuck + 1-hop context'}
   ];
-  // Camera-lens icon (52x52): rotating aperture, breathing pupil, per-lens center
-  // symbol, rim tint follows COLOR mode, aperture goes dashed when any FILTER
-  // is active. Pupil group transform is updated on mousemove via
-  // setupLensMouseTracking() (installed at end of this function).
-  // Honors prefers-reduced-motion via CSS @media block.
+  // Camera-lens icon (52x52) — realistic stack:
+  //   housing (anodized) -> focus ring (knurled) -> coating ring -> glass with
+  //   specular highlight -> 5 fixed pentagon aperture blades -> per-lens center
+  //   symbol. No rotating polygon. The whole lens body parallax-shifts toward
+  //   the cursor (small magnitude); the pupil/symbol shifts further so it reads
+  //   as a deeper layer. Anti-reflective coating + glass tint follow COLOR mode
+  //   via currentColor. FILTER active -> blades dashed + green dot pulses.
   var lensColorClass = 'color-' + ((typeof GRAPH_COLOR_MODE === 'string' && GRAPH_COLOR_MODE) ? GRAPH_COLOR_MODE : 'status');
   var anyFilterActive = !!(GRAPH_FILTERS && (GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
   var lensFilterClass = anyFilterActive ? ' has-filter' : '';
   var lensIcon = '<svg class="lens-icon ' + lensColorClass + lensFilterClass + '" viewBox="0 0 32 32" aria-label="Lens" role="img">'
     + '<defs>'
-    + '<radialGradient id="lensRim" cx="0.35" cy="0.35" r="0.85">'
-    + '<stop offset="0%" style="stop-color:color-mix(in srgb, currentColor 70%, white)"/>'
-    + '<stop offset="55%" style="stop-color:currentColor"/>'
-    + '<stop offset="100%" style="stop-color:color-mix(in srgb, currentColor 30%, black)"/>'
+    // Housing: dark anodized metal with subtle highlight upper-left.
+    + '<radialGradient id="lensHousing" cx="0.35" cy="0.3" r="0.85">'
+    +   '<stop offset="0%" style="stop-color:#3d3742"/>'
+    +   '<stop offset="55%" style="stop-color:#1a1820"/>'
+    +   '<stop offset="100%" style="stop-color:#06060a"/>'
     + '</radialGradient>'
-    + '<radialGradient id="lensIris" cx="0.5" cy="0.5" r="0.5">'
-    + '<stop offset="0%" style="stop-color:currentColor;stop-opacity:0"/>'
-    + '<stop offset="65%" style="stop-color:currentColor;stop-opacity:0.22"/>'
-    + '<stop offset="100%" style="stop-color:currentColor;stop-opacity:0.55"/>'
+    // Focus ring: brushed-metal feel with directional gradient.
+    + '<linearGradient id="lensFocus" x1="0" y1="0" x2="0" y2="1">'
+    +   '<stop offset="0%" style="stop-color:#22202a"/>'
+    +   '<stop offset="48%" style="stop-color:#3d3a47"/>'
+    +   '<stop offset="100%" style="stop-color:#15131a"/>'
+    + '</linearGradient>'
+    // Glass: deep tinted optic with darker center, brighter near upper-left.
+    + '<radialGradient id="lensGlass" cx="0.35" cy="0.3" r="0.85">'
+    +   '<stop offset="0%" style="stop-color:color-mix(in srgb, currentColor 35%, white);stop-opacity:0.55"/>'
+    +   '<stop offset="35%" style="stop-color:color-mix(in srgb, currentColor 55%, black);stop-opacity:0.85"/>'
+    +   '<stop offset="100%" style="stop-color:#040408;stop-opacity:0.97"/>'
+    + '</radialGradient>'
+    // Anti-reflective coating ring — narrow band of currentColor at the glass edge.
+    + '<radialGradient id="lensCoating" cx="0.5" cy="0.5" r="0.5">'
+    +   '<stop offset="78%" style="stop-color:currentColor;stop-opacity:0"/>'
+    +   '<stop offset="92%" style="stop-color:currentColor;stop-opacity:0.55"/>'
+    +   '<stop offset="100%" style="stop-color:currentColor;stop-opacity:0.18"/>'
+    + '</radialGradient>'
+    // Specular catch-light — bright streak in the upper-left of the glass.
+    + '<radialGradient id="lensSpec" cx="0.32" cy="0.28" r="0.32">'
+    +   '<stop offset="0%" style="stop-color:white;stop-opacity:0.92"/>'
+    +   '<stop offset="55%" style="stop-color:white;stop-opacity:0.22"/>'
+    +   '<stop offset="100%" style="stop-color:white;stop-opacity:0"/>'
     + '</radialGradient>'
     + '</defs>'
-    + '<circle cx="16" cy="16" r="14.5" fill="none" stroke="url(#lensRim)" stroke-width="2.2"/>'
-    + '<circle cx="16" cy="16" r="12.2" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.45"/>'
-    + '<circle cx="16" cy="16" r="10.5" fill="url(#lensIris)" class="lens-iris-fill"/>'
-    + '<g class="lens-aperture" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round" opacity="0.92">'
-    +   '<polygon points="16,5.5 25.09,10.75 25.09,21.25 16,26.5 6.91,21.25 6.91,10.75"/>'
-    +   '<polygon points="16,8.5 22.5,12.25 22.5,19.75 16,23.5 9.5,19.75 9.5,12.25" opacity="0.55"/>'
-    +   '<line x1="16" y1="5.5" x2="16" y2="8.5"/>'
-    +   '<line x1="25.09" y1="10.75" x2="22.5" y2="12.25"/>'
-    +   '<line x1="25.09" y1="21.25" x2="22.5" y2="19.75"/>'
-    +   '<line x1="16" y1="26.5" x2="16" y2="23.5"/>'
-    +   '<line x1="6.91" y1="21.25" x2="9.5" y2="19.75"/>'
-    +   '<line x1="6.91" y1="10.75" x2="9.5" y2="12.25"/>'
-    + '</g>'
-    // Mouse-tracking group: JS updates transform="translate(x y)" on mousemove.
-    // Inner group hosts the CSS breathing scale so the two compose cleanly.
-    + '<g class="lens-pupil-track" transform="translate(0 0)">'
-    +   '<g class="lens-pupil-breathe">'
-    +     _lensCenterSymbol(GRAPH_LENS)
+    // === Body-shift: whole lens parallaxes with cursor (smaller travel). ===
+    + '<g class="lens-body-shift" transform="translate(0 0)">'
+    // Outer housing
+    +   '<circle cx="16" cy="16" r="15.6" fill="url(#lensHousing)" stroke="#000" stroke-width="0.45" stroke-opacity="0.85"/>'
+    // Outer rim highlight
+    +   '<circle cx="16" cy="16" r="14.9" fill="none" stroke="white" stroke-width="0.35" stroke-opacity="0.07"/>'
+    // Focus ring (knurled) -- the knurl ticks are added below
+    +   '<circle cx="16" cy="16" r="13.6" fill="url(#lensFocus)"/>'
+    // Knurl ticks: 36 short radial lines on the focus ring
+    +   '<g stroke="#000" stroke-width="0.3" stroke-opacity="0.65">'
+    +     _lensKnurl(11.9, 13.5, 36)
     +   '</g>'
+    // Knurl highlight ticks (lighter on top edge of each tick)
+    +   '<g stroke="white" stroke-width="0.18" stroke-opacity="0.18">'
+    +     _lensKnurl(12.0, 12.7, 36)
+    +   '</g>'
+    // Inner ring shadow (gap between focus ring and glass)
+    +   '<circle cx="16" cy="16" r="11.9" fill="#0a0a10" stroke="#000" stroke-width="0.45" stroke-opacity="0.7"/>'
+    // Glass element (large radial gradient — gives depth)
+    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensGlass)"/>'
+    // Anti-reflective coating ring (currentColor band at glass edge)
+    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensCoating)" class="lens-iris-fill"/>'
+    // 5 fixed pentagon aperture blades — drawn as dark wedges with hairlines.
+    // Pentagon vertices at radius 4.6 around center (16,16):
+    //   v1 (16, 11.4)  v2 (20.37, 14.58)  v3 (18.7, 19.78)
+    //   v4 (13.3, 19.78)  v5 (11.63, 14.58)
+    +   '<g class="lens-aperture-blades" stroke="rgba(255,255,255,0.05)" stroke-width="0.28" stroke-linejoin="round">'
+    // The dark pentagon "opening" (where the symbol sits)
+    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="#020205" fill-opacity="0.92"/>'
+    // 5 blade-divider lines extending from each pentagon vertex outward
+    +     '<line x1="16"    y1="11.4"  x2="16"    y2="6.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+    +     '<line x1="20.37" y1="14.58" x2="25.0"  y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+    +     '<line x1="18.7"  y1="19.78" x2="22.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+    +     '<line x1="13.3"  y1="19.78" x2="10.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+    +     '<line x1="11.63" y1="14.58" x2="7.0"   y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+    // Subtle pentagon outline — picks up coating tint on the inside edge.
+    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="none" stroke="currentColor" stroke-width="0.35" stroke-opacity="0.55"/>'
+    +   '</g>'
+    // Specular catch-light over the upper-left of the glass.
+    +   '<ellipse cx="11.5" cy="10.8" rx="3.6" ry="1.9" fill="url(#lensSpec)" transform="rotate(-30 11.5 10.8)"/>'
+    // Pupil-track group: JS updates transform="translate(x y)" on mousemove
+    // (larger travel than body-shift). Inner group hosts the breathing scale.
+    +   '<g class="lens-pupil-track" transform="translate(0 0)">'
+    +     '<g class="lens-pupil-breathe">'
+    +       _lensCenterSymbol(GRAPH_LENS)
+    +     '</g>'
+    +   '</g>'
+    // Tiny secondary glints — small bright spots on the glass surface.
+    +   '<circle class="lens-glint" cx="12.5" cy="12.5" r="0.55" fill="white" opacity="0.92"/>'
+    +   '<circle cx="14.4" cy="11.4" r="0.28" fill="white" opacity="0.65"/>'
+    +   '<circle cx="20.4" cy="20.6" r="0.35" fill="white" opacity="0.4"/>'
     + '</g>'
-    + '<circle class="lens-glint" cx="13.5" cy="13.5" r="0.95" fill="white" opacity="0.85"/>'
-    + '<circle cx="19" cy="19.5" r="0.4" fill="white" opacity="0.55"/>'
-    // Filter indicator: small dot at lower-right, lights green when any filter is active.
-    + '<circle class="lens-filter-dot" cx="24.5" cy="24.5" r="1.4"/>'
+    // Filter indicator dot stays at SVG root (not in body-shift) so it doesn't move.
+    + '<circle class="lens-filter-dot" cx="25.0" cy="25.0" r="1.4"/>'
     + '</svg>';
   html += '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped">' + lensIcon;
   lensChoices.forEach(function(c) {
@@ -7819,10 +7871,24 @@ function _lensCenterSymbol(lens) {
   }
 }
 
-// Mouse tracking for the lens pupil — installed once, idempotent on re-render.
-// Single document mousemove listener; rAF-throttled; updates the pupil group's
-// SVG transform so the camera-pupil "looks toward" the cursor with a small
-// bounded offset. Composes with the CSS breathing scale on the inner group.
+// Knurl ticks for the focus ring: N short radial lines from r1 to r2 around
+// (16, 16), evenly spaced in angle. Returns an SVG fragment of <line> tags.
+function _lensKnurl(r1, r2, n) {
+  var s = '';
+  for (var i = 0; i < n; i++) {
+    var a = (i / n) * Math.PI * 2;
+    var c = Math.cos(a), si = Math.sin(a);
+    s += '<line x1="' + (16 + r1 * c).toFixed(2) + '" y1="' + (16 + r1 * si).toFixed(2)
+       + '" x2="' + (16 + r2 * c).toFixed(2) + '" y2="' + (16 + r2 * si).toFixed(2) + '"/>';
+  }
+  return s;
+}
+
+// Mouse tracking for the lens — installed once, idempotent on re-render.
+// Single document mousemove listener; rAF-throttled; updates two SVG transforms:
+//   .lens-body-shift  : whole lens parallaxes a small amount toward the cursor
+//   .lens-pupil-track : pupil/symbol shifts further (additive parallax depth)
+// Composes with the CSS breathing scale on the inner pupil group.
 var _lensMouseRaf = null;
 var _lensMouseLastEvt = null;
 function setupLensMouseTracking() {
@@ -7836,8 +7902,8 @@ function setupLensMouseTracking() {
       _lensMouseRaf = null;
       var icon = document.querySelector('svg.lens-icon');
       if (!icon || !_lensMouseLastEvt) return;
-      var grp = icon.querySelector('.lens-pupil-track');
-      if (!grp) return;
+      var pupil = icon.querySelector('.lens-pupil-track');
+      var body  = icon.querySelector('.lens-body-shift');
       var rect = icon.getBoundingClientRect();
       if (!rect.width) return;
       var cx = rect.left + rect.width / 2;
@@ -7845,12 +7911,18 @@ function setupLensMouseTracking() {
       var dx = _lensMouseLastEvt.clientX - cx;
       var dy = _lensMouseLastEvt.clientY - cy;
       var dist = Math.sqrt(dx*dx + dy*dy);
-      // Max 4 SVG units of travel; direction = toward cursor; magnitude saturates fast.
-      var max = 4.0;
-      var sat = Math.min(1, dist / 60);
-      var ox = dist > 0.1 ? (dx / dist) * max * sat : 0;
-      var oy = dist > 0.1 ? (dy / dist) * max * sat : 0;
-      grp.setAttribute('transform', 'translate(' + ox.toFixed(2) + ' ' + oy.toFixed(2) + ')');
+      var nx = dist > 0.1 ? dx / dist : 0;
+      var ny = dist > 0.1 ? dy / dist : 0;
+      // Pupil: 4 SVG units, saturates fast (60px) — pronounced look-toward effect.
+      if (pupil) {
+        var sP = Math.min(1, dist / 60);
+        pupil.setAttribute('transform', 'translate(' + (nx * 4.0 * sP).toFixed(2) + ' ' + (ny * 4.0 * sP).toFixed(2) + ')');
+      }
+      // Body: 1.6 SVG units, saturates slower (220px) — subtle parallax shift.
+      if (body) {
+        var sB = Math.min(1, dist / 220);
+        body.setAttribute('transform', 'translate(' + (nx * 1.6 * sB).toFixed(2) + ' ' + (ny * 1.6 * sB).toFixed(2) + ')');
+      }
     });
   }, { passive: true });
 }
