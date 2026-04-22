@@ -1,6 +1,7 @@
 /- @dashboard
 id: mutation_test
 label: Mutation Testing
+domain: other
 phase: 10
 difficulty: easy
 blocks:
