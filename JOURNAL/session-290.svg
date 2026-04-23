@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 290 — the second scanner. Structural integrity audits check if anchors exist; they can't check if labels match. A new linter catches the gap: slug-shaped link text whose slug differs from the href target. Session 289's drift codified as a regression test.">
+  <title>Session 290 — the second scanner</title>
+  <defs>
+    <radialGradient id="bg290" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+    <linearGradient id="sweep1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="#6dd58c" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#6dd58c" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6dd58c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sweep2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="#e26c7a" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e26c7a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e26c7a" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .scan1 { animation: s1 6s ease-in-out infinite; }
+      .scan2 { animation: s2 6s ease-in-out infinite; }
+      @keyframes s1 {
+        0%   { transform: translateX(0px);   opacity: 0; }
+        8%   { opacity: 0.8; }
+        45%  { transform: translateX(540px); opacity: 0.8; }
+        55%  { opacity: 0; }
+        100% { transform: translateX(540px); opacity: 0; }
+      }
+      @keyframes s2 {
+        0%   { transform: translateX(0px);   opacity: 0; }
+        55%  { opacity: 0; }
+        60%  { opacity: 0.8; }
+        95%  { transform: translateX(540px); opacity: 0.8; }
+        100% { opacity: 0; }
+      }
+      .flag-pulse { animation: flagp 2.8s ease-in-out infinite; }
+      @keyframes flagp {
+        0%, 100% { opacity: 0.7; }
+        50%      { opacity: 1.0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg290)"/>
+
+  <!-- title -->
+  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 290 — the second scanner
+  </text>
+  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    Referential-closure audits check whether anchors resolve. They can't check whether labels point to the *right* anchors.
+  </text>
+
+  <!-- =========== 5 LINK ROWS (center-stage) =========== -->
+  <g transform="translate(60,74)" font-family="ui-monospace, monospace" font-size="11">
+    <!-- column header -->
+    <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.08em" font-weight="600">
+      <text x="0"   y="0">LINK</text>
+      <text x="340" y="0" text-anchor="middle">STRUCTURAL · anchor resolves?</text>
+      <text x="560" y="0" text-anchor="middle">SEMANTIC · text slug = href?</text>
+    </g>
+
+    <!-- row 1: sorry-db -->
+    <g transform="translate(0,22)">
+      <text x="0" y="10" fill="#e6eaf2"><tspan fill="#8892b0">&lt;a href="#</tspan>sorry-db<tspan fill="#8892b0">"&gt;</tspan>sorry-db<tspan fill="#8892b0">&lt;/a&gt;</tspan></text>
+      <text x="340" y="10" text-anchor="middle" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">✓ pass</text>
+      <text x="560" y="10" text-anchor="middle" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">✓ pass</text>
+    </g>
+
+    <!-- row 2: triangle (no slug in text) -->
+    <g transform="translate(0,46)">
+      <text x="0" y="10" fill="#e6eaf2"><tspan fill="#8892b0">&lt;a href="#</tspan>triangle<tspan fill="#8892b0">"&gt;</tspan>Triangle pattern<tspan fill="#8892b0">&lt;/a&gt;</tspan></text>
+      <text x="340" y="10" text-anchor="middle" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">✓ pass</text>
+      <text x="560" y="10" text-anchor="middle" fill="#6a7590" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">— no slug</text>
+    </g>
+
+    <!-- row 3: THE DRIFT — pre-fix session 289 state -->
+    <g transform="translate(0,70)">
+      <rect x="-8" y="-4" width="716" height="20" rx="3" fill="#2a1515" opacity="0.48"/>
+      <text x="0" y="10" fill="#e6eaf2"><tspan fill="#8892b0">&lt;a href="#</tspan>proof-kind<tspan fill="#8892b0">"&gt;</tspan><tspan fill="#d99c3a">witness-depth</tspan><tspan fill="#8892b0">&lt;/a&gt;</tspan></text>
+      <text x="340" y="10" text-anchor="middle" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">✓ pass</text>
+      <g class="flag-pulse">
+        <text x="560" y="10" text-anchor="middle" fill="#e26c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">✗ DRIFT</text>
+      </g>
+    </g>
+
+    <!-- row 4: pvm -->
+    <g transform="translate(0,94)">
+      <text x="0" y="10" fill="#e6eaf2"><tspan fill="#8892b0">&lt;a href="#</tspan>pvm<tspan fill="#8892b0">"&gt;</tspan>PVM<tspan fill="#8892b0">&lt;/a&gt;</tspan></text>
+      <text x="340" y="10" text-anchor="middle" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">✓ pass</text>
+      <text x="560" y="10" text-anchor="middle" fill="#6a7590" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">— no slug</text>
+    </g>
+
+    <!-- row 5: it-from-bit -->
+    <g transform="translate(0,118)">
+      <text x="0" y="10" fill="#e6eaf2"><tspan fill="#8892b0">&lt;a href="#</tspan>it-from-bit<tspan fill="#8892b0">"&gt;</tspan>it-from-bit<tspan fill="#8892b0">&lt;/a&gt;</tspan></text>
+      <text x="340" y="10" text-anchor="middle" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">✓ pass</text>
+      <text x="560" y="10" text-anchor="middle" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">✓ pass</text>
+    </g>
+
+    <!-- scan beams: green (structural) then red (semantic) -->
+    <g transform="translate(240,16)">
+      <rect class="scan1" x="0" y="0" width="48" height="130" fill="url(#sweep1)"/>
+    </g>
+    <g transform="translate(460,16)">
+      <rect class="scan2" x="0" y="0" width="48" height="130" fill="url(#sweep2)"/>
+    </g>
+
+    <!-- frame -->
+    <rect x="-10" y="14" width="720" height="136" rx="4" fill="none" stroke="#242736" stroke-width="0.5"/>
+  </g>
+
+  <!-- =========== LINTER SNIPPET + VERDICT (right / below) =========== -->
+  <g transform="translate(24,226)" font-family="ui-monospace, monospace" font-size="10.5" fill="#a28de8">
+    <text x="0" y="0" fill="#6a7590">$ python3 scripts/check-glossary-semantic.py</text>
+    <text x="0" y="15"><tspan fill="#b6bfe0">dashboard/src/html/glossary.js:</tspan> <tspan fill="#6dd58c">clean</tspan></text>
+    <text x="0" y="30"><tspan fill="#b6bfe0">docs/DASHBOARD-GLOSSARY.md:</tspan>   <tspan fill="#6dd58c">clean</tspan></text>
+  </g>
+
+  <!-- verdict band -->
+  <g transform="translate(470,226)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#b6bfe0">
+    <text x="0" y="0" fill="#8892b0" font-style="italic">Self-test: 7 fixtures PASS (s289 drift codified as regression).</text>
+    <text x="0" y="15" fill="#8892b0" font-style="italic">Pre-fix simulation flags 1 finding as expected.</text>
+    <text x="0" y="30" fill="#e6eaf2" font-weight="700">The reader's discovery is now a scripted eye.</text>
+  </g>
+
+  <!-- footer -->
+  <text x="450" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#4a5472" font-style="italic">
+    Session 290 · one atomic commit (9fa7b2d6) · 191 insertions · a narrow linter at the right place
+  </text>
+</svg>
