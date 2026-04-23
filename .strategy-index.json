@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T15:57:31.446807",
+  "generated": "2026-04-23T16:13:38.321398",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14654,6 +14654,16 @@
       "type": "discovery",
       "context": "session-loop-audit",
       "description": "audit complete: only start-daemons.sh had the pipe-leak class bug. end-session.sh's 20 short-lived integrity-check subshells are ' &' but quick-exit. emit.sh --stats is one-shot. No other lifecycle leaks found."
+    },
+    {
+      "type": "pattern",
+      "context": "cross-surface-alignment",
+      "description": "session 283-286 arc pattern: when one project surface (paper, CLAUDE.md, Lean) describes a concept, audit whether the dashboard glossary has a matching entry. Missing entries are cross-surface drift. This session: AWARENESS had 3 surfaces but only 0 glossary entries; now 4. Pattern reusable for any "
+    },
+    {
+      "type": "discovery",
+      "context": "three-anchor-coverage",
+      "description": "CLAUDE.md lists three project anchors: Yang-Mills, It-from-Bit, AWARENESS. Pre-session-283 glossary had only Yang-Mills (#mass-gap). Session 286 closed the gap with #awareness + #it-from-bit entries. Anchor coverage now complete."
     }
   ],
   "effectiveness": [
@@ -18410,7 +18420,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 20,
+    "activity_events": 22,
     "effectiveness_scored": 249
   },
   "by_module": {

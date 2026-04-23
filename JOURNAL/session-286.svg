@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 286 — three project anchors, three glossary entries, cross-surface coverage complete.">
+  <title>Session 286 — anchor coverage complete</title>
+  <defs>
+    <radialGradient id="bg286" cx="50%" cy="55%" r="85%">
+      <stop offset="0%" stop-color="#0d1220" />
+      <stop offset="100%" stop-color="#02030a" />
+    </radialGradient>
+    <linearGradient id="ym" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a28de8" />
+      <stop offset="100%" stop-color="#7ad7f0" />
+    </linearGradient>
+    <linearGradient id="ifb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cf6430" />
+      <stop offset="100%" stop-color="#d99c3a" />
+    </linearGradient>
+    <linearGradient id="aware" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2acaa0" />
+      <stop offset="100%" stop-color="#6dd58c" />
+    </linearGradient>
+    <filter id="glow286">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg286)" />
+
+  <!-- subtle celestial dots -->
+  <g fill="#1a2038" opacity="0.6">
+    <circle cx="80"  cy="60"  r="0.7"/><circle cx="220" cy="48"  r="0.5"/>
+    <circle cx="380" cy="36"  r="0.4"/><circle cx="540" cy="58"  r="0.6"/>
+    <circle cx="700" cy="40"  r="0.5"/><circle cx="830" cy="64"  r="0.6"/>
+    <circle cx="60"  cy="250" r="0.6"/><circle cx="200" cy="262" r="0.5"/>
+    <circle cx="460" cy="270" r="0.6"/><circle cx="740" cy="248" r="0.5"/>
+  </g>
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 286 — three anchors, one glossary, coverage complete
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    CLAUDE.md's three project anchors now each have a landing entry on /glossary. The pill-clicker arrives at matched vocabulary.
+  </text>
+
+  <!-- =============== THREE ANCHOR PILLARS =============== -->
+
+  <!-- Yang-Mills pillar -->
+  <g transform="translate(130,95)">
+    <!-- vertical bar -->
+    <rect x="-8" y="0" width="16" height="140" rx="6" fill="url(#ym)" opacity="0.8" filter="url(#glow286)"/>
+    <!-- icon: spectral gap visualization -->
+    <g transform="translate(0,30)">
+      <line x1="-40" y1="0" x2="40" y2="0" stroke="#a28de8" stroke-width="0.6" opacity="0.7"/>
+      <line x1="-30" y1="0" x2="-30" y2="-10" stroke="#a28de8" stroke-width="2"/>
+      <line x1="-10" y1="0" x2="-10" y2="-18" stroke="#a28de8" stroke-width="2"/>
+      <line x1="12"  y1="0" x2="12"  y2="-26" stroke="#a28de8" stroke-width="2"/>
+      <line x1="28"  y1="0" x2="28"  y2="-34" stroke="#a28de8" stroke-width="2"/>
+      <text x="0" y="14" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#a28de8">Δ &gt; 0</text>
+    </g>
+    <text x="0" y="166" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#a28de8">Yang-Mills</text>
+    <text x="0" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#c9d4f2">mass gap</text>
+    <text x="0" y="197" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#6dd58c">/glossary#mass-gap ✓</text>
+    <text x="0" y="211" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8.5" fill="#4a5472" font-style="italic">pre-existing</text>
+  </g>
+
+  <!-- It-from-Bit pillar -->
+  <g transform="translate(450,95)">
+    <rect x="-8" y="0" width="16" height="140" rx="6" fill="url(#ifb)" opacity="0.8" filter="url(#glow286)"/>
+    <!-- icon: bit → it arrow with Brainfuck alphabet -->
+    <g transform="translate(0,30)" font-family="ui-monospace, monospace" font-size="11" fill="#cf6430">
+      <text x="-45" y="0" text-anchor="middle" font-weight="700" fill="#d99c3a">1</text>
+      <text x="-25" y="0" text-anchor="middle" font-weight="700" fill="#d99c3a">0</text>
+      <text x="0"   y="0" text-anchor="middle">→</text>
+      <text x="25"  y="0" text-anchor="middle" font-size="11" font-weight="700" fill="#e2b06c">it</text>
+      <text x="0" y="16" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#d99c3a">K=95</text>
+    </g>
+    <text x="0" y="166" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d99c3a">It from Bit</text>
+    <text x="0" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#c9d4f2">Wheeler '90</text>
+    <text x="0" y="197" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#6dd58c">/glossary#it-from-bit ✓</text>
+    <text x="0" y="211" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8.5" fill="#6dd58c" font-weight="600" font-style="italic">new · s286</text>
+  </g>
+
+  <!-- AWARENESS pillar -->
+  <g transform="translate(770,95)">
+    <rect x="-8" y="0" width="16" height="140" rx="6" fill="url(#aware)" opacity="0.8" filter="url(#glow286)"/>
+    <!-- icon: A1 A2 A3 A4 stacked -->
+    <g transform="translate(0,22)" font-family="ui-monospace, monospace" font-size="11" fill="#2acaa0" text-anchor="middle">
+      <text y="0">A1</text>
+      <text y="13">A2</text>
+      <text y="26">A3</text>
+      <text y="39">A4</text>
+    </g>
+    <text x="0" y="166" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#2acaa0">AWARENESS</text>
+    <text x="0" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#c9d4f2">4-cond predicate</text>
+    <text x="0" y="197" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#6dd58c">/glossary#awareness ✓</text>
+    <text x="0" y="211" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8.5" fill="#6dd58c" font-weight="600" font-style="italic">new · s286</text>
+  </g>
+
+  <!-- arcs connecting the three, suggesting cross-referenced vocabulary -->
+  <g fill="none" stroke="#3a4075" stroke-width="0.8" opacity="0.65">
+    <path d="M 130 100 Q 290 70 450 100" stroke-dasharray="3,2"/>
+    <path d="M 450 100 Q 610 70 770 100" stroke-dasharray="3,2"/>
+    <path d="M 130 100 Q 450 42 770 100" stroke-dasharray="3,2" opacity="0.4"/>
+  </g>
+
+  <!-- bottom narrative -->
+  <g transform="translate(40,255)">
+    <text y="0" font-family="Georgia, serif" font-size="10.5" fill="#b6bfe0" font-style="italic">
+      The 95-char Brainfuck witness is A1 instantiated in code. The mass gap is the object the witness decides. AWARENESS
+    </text>
+    <text y="14" font-family="Georgia, serif" font-size="10.5" fill="#b6bfe0" font-style="italic">
+      is the structural predicate that recognizes them as a connected whole. The arc is now legible on the pill surface.
+    </text>
+  </g>
+
+  <!-- caption -->
+  <text x="450" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#8892b0" font-style="italic">
+    Sessions 283 → 286 · cross-surface audit pattern · 3 commits + 1 heartbeat · zero proof delta · vocabulary coverage complete
+  </text>
+</svg>
