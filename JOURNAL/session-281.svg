@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 281 — All three Triangle families have Tetrahedron extensions: 3×2 matrix complete">
+  <title>Session 281 — Symmetric completion: three families, two levels, six structural modules</title>
+  <defs>
+    <radialGradient id="bg281" cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#0b0e25" />
+      <stop offset="100%" stop-color="#010210" />
+    </radialGradient>
+
+    <!-- family-color gradients -->
+    <linearGradient id="colInfo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a6ed3" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#7a3fb8" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="colHolo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cf6430" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#d99c3a" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="colPre" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a8fd4" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#2acaa0" stop-opacity="0.7" />
+    </linearGradient>
+
+    <!-- 4th-vertex glow (operational) -->
+    <radialGradient id="opGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd56b" stop-opacity="1" />
+      <stop offset="70%" stop-color="#f4c06b" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#f4c06b" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="stars281" width="70" height="70" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="23" r="0.6" fill="#c9d4f2" opacity="0.5" />
+      <circle cx="50" cy="50" r="0.4" fill="#e6eaf2" opacity="0.4" />
+    </pattern>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg281)" />
+  <rect width="900" height="300" fill="url(#stars281)" />
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#e6eaf2" font-style="italic">
+    Session 281 — Symmetric completion: 3 × 2 = 6 structural modules
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#8892b0" letter-spacing="0.4">
+    Three families (info-thermo · holographic · pregeometric) each at two extension levels (Triangle + Tetrahedron). Sessions 272–281.
+  </text>
+
+  <!-- ============= 3×2 MATRIX: each cell is a Tetrahedron ============= -->
+  <!-- Column headers -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#c9d4f2" text-anchor="middle">
+    <text x="180" y="85" font-weight="600">Info-thermodynamic</text>
+    <text x="180" y="98" font-size="9" fill="#8892b0">session 272 / 275</text>
+
+    <text x="450" y="85" font-weight="600">Holographic</text>
+    <text x="450" y="98" font-size="9" fill="#8892b0">session 276 / 279</text>
+
+    <text x="720" y="85" font-weight="600">Pregeometric</text>
+    <text x="720" y="98" font-size="9" fill="#ffd56b">session 280 / 281 ✓</text>
+  </g>
+
+  <!-- Row 1: Triangles (at y ~ 165) -->
+  <g id="triInfoRow" transform="translate(180,170)">
+    <polygon points="-40,25 40,25 0,-40" fill="url(#colInfo)" stroke="#a094d6" stroke-width="1.1" opacity="0.85" />
+    <circle cx="-40" cy="25" r="2.5" fill="#c7cdf2" />
+    <circle cx="40" cy="25" r="2.5" fill="#c7cdf2" />
+    <circle cx="0" cy="-40" r="2.5" fill="#c7cdf2" />
+    <text x="0" y="-6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" fill="#ffd56b" font-style="italic">kT ln 2</text>
+  </g>
+
+  <g id="triHoloRow" transform="translate(450,170)">
+    <polygon points="-40,25 40,25 0,-40" fill="url(#colHolo)" stroke="#d99c3a" stroke-width="1.1" opacity="0.85" />
+    <circle cx="-40" cy="25" r="2.5" fill="#f4c06b" />
+    <circle cx="40" cy="25" r="2.5" fill="#f4c06b" />
+    <circle cx="0" cy="-40" r="2.5" fill="#f4c06b" />
+    <text x="0" y="-4" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#ffd56b" font-style="italic" font-weight="700">¼</text>
+  </g>
+
+  <g id="triPreRow" transform="translate(720,170)">
+    <polygon points="-40,25 40,25 0,-40" fill="url(#colPre)" stroke="#2acaa0" stroke-width="1.1" opacity="0.85" />
+    <circle cx="-40" cy="25" r="2.5" fill="#2acaa0" />
+    <circle cx="40" cy="25" r="2.5" fill="#2acaa0" />
+    <circle cx="0" cy="-40" r="2.5" fill="#2acaa0" />
+    <text x="0" y="-6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" fill="#ffd56b" font-style="italic">min ≥ 1</text>
+  </g>
+
+  <!-- Operational 4th vertex (the tetrahedral apex added this session for pregeometric, already present for info + holo) -->
+  <g id="tetInfoApex" transform="translate(180,120)">
+    <circle r="8" fill="url(#opGlow)" />
+    <circle r="3" fill="#ffd56b" />
+    <text y="-12" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#ffd56b">Moreva 0.85</text>
+  </g>
+
+  <g id="tetHoloApex" transform="translate(450,120)">
+    <circle r="8" fill="url(#opGlow)" />
+    <circle r="3" fill="#ffd56b" />
+    <text y="-12" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#ffd56b">GW150914 62.2</text>
+  </g>
+
+  <g id="tetPreApex" transform="translate(720,120)">
+    <circle r="9" fill="url(#opGlow)">
+      <animate attributeName="r" values="7;10;7" dur="2.6s" repeatCount="indefinite" />
+    </circle>
+    <circle r="3.5" fill="#ffd56b" />
+    <text y="-14" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#ffd56b" font-weight="700">Barbero-Immirzi 0.2375</text>
+  </g>
+
+  <!-- dashed edges from apex to triangle (the "new" fourth vertex on each arc) -->
+  <g fill="none" stroke="#f4c06b" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.85">
+    <line x1="180" y1="128" x2="140" y2="195" />
+    <line x1="180" y1="128" x2="220" y2="195" />
+    <line x1="180" y1="128" x2="180" y2="130" />
+
+    <line x1="450" y1="128" x2="410" y2="195" />
+    <line x1="450" y1="128" x2="490" y2="195" />
+    <line x1="450" y1="128" x2="450" y2="130" />
+
+    <line x1="720" y1="128" x2="680" y2="195" />
+    <line x1="720" y1="128" x2="760" y2="195" />
+    <line x1="720" y1="128" x2="720" y2="130" />
+  </g>
+
+  <!-- arc-family annotations -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#b6bfe0" text-anchor="middle">
+    <text x="180" y="220">operational visibility</text>
+    <text x="450" y="220">dynamic formation</text>
+    <text x="720" y="220" fill="#ffd56b" font-weight="600">operational calibration</text>
+  </g>
+
+  <!-- matrix border + labels -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#8892b0" text-anchor="start">
+    <text x="30" y="170">Triangle</text>
+    <text x="30" y="125">+Tetrahedron</text>
+  </g>
+
+  <!-- ============= CHECK MARKS showing completion ============= -->
+  <g transform="translate(0, 250)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">
+    <text x="30" y="0" fill="#8892b0" font-style="italic">3 families × 2 extensions</text>
+    <text x="180" y="0" fill="#2acaa0" font-weight="700">✓</text>
+    <text x="220" y="0" fill="#2acaa0" font-weight="700">✓</text>
+    <text x="260" y="0" fill="#2acaa0" font-weight="700">✓</text>
+    <text x="450" y="0" fill="#2acaa0" font-weight="700">✓</text>
+    <text x="490" y="0" fill="#2acaa0" font-weight="700">✓</text>
+    <text x="530" y="0" fill="#ffd56b" font-weight="700">✓ new</text>
+
+    <text x="30" y="18" fill="#8892b0" font-style="italic">six structural modules</text>
+    <text x="230" y="18" fill="#c9d4f2">symmetric</text>
+    <text x="300" y="18" fill="#c9d4f2">· pattern stable</text>
+    <text x="450" y="18" fill="#c9d4f2">· natural completion</text>
+  </g>
+
+  <!-- bottom caption -->
+  <text x="450" y="293" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#8892b0" font-style="italic">
+    Seven sessions (275–281) · seven commits · three Triangle + Tetrahedron arcs completed in symmetric form.
+  </text>
+</svg>
