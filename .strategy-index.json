@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T17:38:23.971496",
+  "generated": "2026-04-23T17:45:46.005645",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14679,6 +14679,26 @@
       "type": "pattern",
       "context": "register-shift",
       "description": "three atomic commits across three iterations \u2014 s289 glossary fix, s290 linter, s291 blueprint. Register shifted from 'fix' to 'infrastructure' to 'planning'. Each commit serves a different future-me: s289 serves today's reader, s290 serves tomorrow's reader, s291 serves the 5h-block session whenever"
+    },
+    {
+      "type": "strategy",
+      "context": "session_292",
+      "description": "session 292: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "linter-integration",
+      "description": "approach: find where make end runs non-blocking dashboard/glossary checks. Options: (a) add to Makefile's end target directly, (b) add to scripts/end-session.sh in Phase A, (c) leave standalone as make glossary-semantic. Best fit is probably Phase A non-blocking warn \u2014 same slot as citation-lint + p"
+    },
+    {
+      "type": "discovery",
+      "context": "linter-integration",
+      "description": "integration point: Makefile INTEGRITY_CHECKS list. Adding glossary-semantic there makes it part of make integrity's 22-check suite. end-session.sh runs its own inline checks (not INTEGRITY_CHECKS), so this doesn't invade the session lifecycle \u2014 lower risk of breaking the loop."
+    },
+    {
+      "type": "pattern",
+      "context": "lint-integration-layers",
+      "description": "three places a linter can live: (a) standalone make target \u2014 exists as an option but not automatic, (b) INTEGRITY_CHECKS \u2014 runs on make integrity + make superend, runs alongside the other surface-level checks, (c) end-session.sh inline \u2014 runs on every make end. Cost vs benefit suggests (b) for non-c"
     }
   ],
   "effectiveness": [
@@ -18435,7 +18455,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 25,
+    "activity_events": 29,
     "effectiveness_scored": 249
   },
   "by_module": {

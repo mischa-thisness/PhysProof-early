@@ -1,11 +1,10 @@
 {
-  "updated": "2026-04-23T17:38:39.857258",
+  "updated": "2026-04-23T17:46:02.063981",
   "trends": {
-    "sessions_analyzed": 228,
-    "total_proved": 599,
-    "avg_proved_per_session": 2.63,
+    "sessions_analyzed": 229,
+    "total_proved": 600,
+    "avg_proved_per_session": 2.62,
     "proved_trend": [
-      0.9,
       0.8,
       0.7,
       0.7,
@@ -24,10 +23,10 @@
       0.9,
       0.9,
       0.9,
+      0.9,
       0.9
     ],
     "signal_trend": [
-      0.05,
       0.053,
       0.051,
       0.058,
@@ -46,7 +45,8 @@
       0.096,
       0.104,
       0.11,
-      0.111
+      0.11,
+      0.123
     ],
     "stuck_to_proved_rate": 0.106,
     "anomalies": [
@@ -74,7 +74,7 @@
       "CurvatureForm.equivariant": 1
     },
     "latest_proved_avg": 0.9,
-    "latest_signal_avg": 0.111,
+    "latest_signal_avg": 0.123,
     "orphan_events": 391
   },
   "compliance": {
@@ -94,23 +94,11 @@
     ]
   },
   "retrospective": {
-    "sessions_recorded": 91,
+    "sessions_recorded": 92,
     "min_session": 187,
-    "max_session": 290
+    "max_session": 291
   },
   "session_stats": [
-    {
-      "session_id": 242,
-      "total_events": 85,
-      "manual_events": 11,
-      "auto_events": 67,
-      "proved": 6,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.129,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
     {
       "session_id": 243,
       "total_events": 71,
@@ -689,13 +677,25 @@
     },
     {
       "session_id": 291,
-      "total_events": 49,
-      "manual_events": 4,
-      "auto_events": 34,
+      "total_events": 63,
+      "manual_events": 5,
+      "auto_events": 46,
       "proved": 1,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.082,
+      "signal_ratio": 0.079,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 292,
+      "total_events": 44,
+      "manual_events": 8,
+      "auto_events": 25,
+      "proved": 1,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.182,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }

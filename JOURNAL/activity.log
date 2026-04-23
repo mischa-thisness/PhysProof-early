@@ -4565,3 +4565,269 @@
 }
 [17:38:38] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [17:38:39] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[17:38:41] pipeline_step | phase_d | end: pushed 8d90251d to Forgejo
+[17:38:41] session_end | 291 | Session 290's briefing proposed four real options. Three I could do; one. 0 open, 0 done
+[17:38:41] context |  | 268654/1000000
+[17:38:42] limits |  | 5h:21/100/12077,7d:12/100/177677
+[17:38:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16687,
+  "tokens_per_proof": 251076,
+  "proof_velocity_h": 1.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 34,
+  "ts": "2026-04-23T17:38:43"
+}
+[17:39:14] context |  | 268654/1000000
+[17:39:16] limits |  | 5h:23/100/12044,7d:12/100/177644
+[17:39:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16720,
+  "tokens_per_proof": 251076,
+  "proof_velocity_h": 1.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 34,
+  "ts": "2026-04-23T17:39:16"
+}
+[17:40:19] context |  | 456671/5000000
+[17:40:20] limits |  | 5h:23/100/11980,7d:12/100/177580
+[17:40:20] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16785,
+  "tokens_per_proof": 72047,
+  "proof_velocity_h": 15.0,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-23T17:40:20"
+}
+[17:40:24] pipeline_step | complete | session 291 complete: +-765 proofs, 0 done, 122s
+[17:40:24] calibration | loop_iter_4 | [auto] iteration 3 closed: session 291: 1 atomic commit (91248c66) — docs/FOCKSPACE-BLUEPRINT.md, 187-line pre-plan for the 500-line completion refactor. CLAUDE.md pointer added. Three-register arc (289/290/291): fix → tooling → pre-planning. Proof pool still 2 FATIGUED mathlib-blocked sorrys. Budget 21%.
+[17:40:24] session_start | session_292 | session 292 starting
+[17:40:25] pipeline_step | build | session 292: build clean
+[17:40:26] context |  | 469232/5000000
+[17:40:27] pipeline_step | integrity | session 292: warm start — integrity skipped
+[17:40:27] limits |  | 5h:23/100/11972,7d:12/100/177572
+[17:40:28] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16792,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 10,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-23T17:40:28"
+}
+[17:40:34] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[17:40:34] pipeline_step | integrity | session 292: all checks complete (0 failures)
+[17:40:35] briefing | session_292 | compose start
+[17:40:35] briefing | session_292 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[17:41:40] briefing | session_292 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[17:41:40] briefing | session_292 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[17:41:40] briefing | session_292 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[17:41:41] briefing | session_292 | tier: SELF-AUDIT (blind spots · instructions)
+[17:41:41] briefing | session_292 | compose complete · 301KB · 48 sections
+[17:41:41] pipeline_step | briefing | session 292: briefing written (301KB)
+[17:41:44] context |  | 0/1000000
+[17:41:44] context |  | 536257/5000000
+[17:41:46] limits |  | 5h:23/100/11894,7d:12/100/177494
+[17:41:46] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16870,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 5,
+  "ts": "2026-04-23T17:41:46"
+}
+[17:41:47] build | 292 | session start: build clean (1 lines, 0
+0 sorry)
+[17:41:48] context |  | 268654/1000000
+[17:41:49] limits |  | 5h:23/100/11890,7d:12/100/177490
+[17:41:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16874,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 37,
+  "ts": "2026-04-23T17:41:50"
+}
+[17:42:04] strategy | session_292 | session 292: briefing ingested; specific strategy events to follow as work begins
+[17:42:05] session_start | session_292 | briefing ingested — session 292 active
+[17:42:05] session_start | session_292 | loop iter 4 · 23% budget · 199m · three-register arc landed (s289 fix / s290 tooling / s291 pre-plan). Plan: wire make glossary-semantic into lifecycle (session-end non-blocking warn). Completes s290 linter integration. Goal: emit 10+ creative events (s291 was 1).
+[17:42:08] strategy | linter-integration | approach: find where make end runs non-blocking dashboard/glossary checks. Options: (a) add to Makefile's end target directly, (b) add to scripts/end-session.sh in Phase A, (c) leave standalone as make glossary-semantic. Best fit is probably Phase A non-blocking warn — same slot as citation-lint + proof-chain-lint run today.
+[17:42:53] context |  | 542381/5000000
+[17:42:55] limits |  | 5h:24/100/11825,7d:12/100/177425
+[17:42:55] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16939,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 6,
+  "ts": "2026-04-23T17:42:55"
+}
+[17:43:15] discovery | linter-integration | integration point: Makefile INTEGRITY_CHECKS list. Adding glossary-semantic there makes it part of make integrity's 22-check suite. end-session.sh runs its own inline checks (not INTEGRITY_CHECKS), so this doesn't invade the session lifecycle — lower risk of breaking the loop.
+[17:43:19] pattern | lint-integration-layers | three places a linter can live: (a) standalone make target — exists as an option but not automatic, (b) INTEGRITY_CHECKS — runs on make integrity + make superend, runs alongside the other surface-level checks, (c) end-session.sh inline — runs on every make end. Cost vs benefit suggests (b) for non-critical surface checks that shouldn't block the loop. glossary-semantic ended up at (b).
+[17:43:35] proved | linter-integration | 245769e9: glossary-semantic wired into Makefile INTEGRITY_CHECKS. 22-check suite now includes the semantic-link drift catcher. make integrity and make superend both run it automatically.
+[17:43:39] connection | session_292 | 4th atomic commit of the autonomous-loop arc: s289 glossary fix → s290 standalone linter → s291 blueprint (register-shift) → s292 linter integration (closes s290's arc). Four registers: fix, tool, plan, wire. The loop has now spent its budget building durable infrastructure around the single discovery session 289 made (a broken link).
+[17:43:42] explain | integrity-suites | Makefile integrity targets are a 'run all my lints' convenience for humans. The session lifecycle runs its own inline checks (sorry-scan, vacuous regression, signature drift) that are time-critical and parallel-coordinated. Keeping the two paths separate lets less-critical surface linters live in the human-facing integrity target without risking a broken session loop if a linter is flaky.
+[17:43:58] context |  | 598484/5000000
+[17:43:59] limits |  | 5h:24/100/11760,7d:12/100/177360
+[17:44:00] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 17004,
+  "tokens_per_proof": 132625,
+  "proof_velocity_h": 7.5,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 8,
+  "ts": "2026-04-23T17:44:00"
+}
+[17:45:03] context |  | 603926/5000000
+[17:45:04] insight | session_292 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 292 — wiring the scanner. Session 290's standalone glossary linter is now soldered into the INTEGRITY_CHECKS list, joining 21 other surface-level audits. 22nd row, new wire, same socket.">  <title>Session 292 — wiring the scanner into the 22-check suite</title>  <defs>    <radialGradient id="bg292" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <marker id="wire-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6dd58c"/>    </marker>    <style>      .wire-pulse {        stroke-dasharray: 4 3;        animation: wire 4s linear infinite;      }      @keyframes wire {        from { stroke-dashoffset: 0; }        to   { stroke-dashoffset: -28; }      }      .new-row-glow { animation: glow22 3.4s ease-in-out infinite; }      @keyframes glow22 {        0%, 100% { opacity: 0.72; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg292)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 292 — wiring the scanner into the 22-check suite  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    Session 290 built the linter. Session 292 added one line to INTEGRITY_CHECKS. The drift catcher now runs every time the suite runs.  </text>  <!-- =========== LEFT: standalone linter box =========== -->  <g transform="translate(40,78)">    <rect x="0" y="0" width="210" height="130" rx="5" fill="#0c1320" stroke="#3a4a68" stroke-width="0.8"/>    <text x="12" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#7ad7f0" letter-spacing="0.07em" font-weight="600">SESSION 290 · standalone</text>    <text x="12" y="40" font-family="ui-monospace, monospace" font-size="10" fill="#a28de8">      scripts/check-    </text>    <text x="12" y="54" font-family="ui-monospace, monospace" font-size="10" fill="#a28de8">      glossary-semantic.py    </text>    <rect x="12" y="68" width="186" height="50" rx="2" fill="#0a0e1a" stroke="#242736" stroke-width="0.5"/>    <text x="22" y="82" font-family="ui-monospace, monospace" font-size="9" fill="#8892b0">7 self-test fixtures</text>    <text x="22" y="94" font-family="ui-monospace, monospace" font-size="9" fill="#8892b0">slug-mismatch detection</text>    <text x="22" y="106" font-family="ui-monospace, monospace" font-size="9" fill="#6dd58c">$ make glossary-semantic</text>  </g>  <!-- =========== WIRE: animated connection =========== -->  <g>    <path d="M 250 143 L 420 143" fill="none" stroke="#6dd58c" stroke-width="1.8" stroke-linecap="round" class="wire-pulse" marker-end="url(#wire-end)"/>    <text x="335" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6dd58c" font-style="italic">new wire</text>    <text x="335" y="160" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#6a7590">+1 line · INTEGRITY_CHECKS</text>  </g>  <!-- =========== RIGHT: INTEGRITY_CHECKS list =========== -->  <g transform="translate(430,78)">    <rect x="0" y="0" width="430" height="200" rx="5" fill="#0c1320" stroke="#5a4d85" stroke-width="0.8"/>    <text x="12" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#a28de8" letter-spacing="0.07em" font-weight="600">SESSION 292 · INTEGRITY_CHECKS (22 rows)</text>    <!-- two-column layout of check names -->    <g font-family="ui-monospace, monospace" font-size="9.5" fill="#8892b0">      <g transform="tran
+[17:45:04] limits |  | 5h:24/100/11696,7d:12/100/177296
+[17:45:04] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 17069,
+  "tokens_per_proof": 144656,
+  "proof_velocity_h": 6.7,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 9,
+  "ts": "2026-04-23T17:45:04"
+}
+[17:46:00] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[17:46:02] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
