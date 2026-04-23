@@ -40,6 +40,7 @@ import PhysProof.Validation.MuonGMinus2Test
 import PhysProof.Validation.TopQuarkTest
 import PhysProof.Validation.BlackHoleTest
 import PhysProof.Validation.SuperconductorTest
+import PhysProof.Validation.JosephsonTest
 import PhysProof.Validation.AwarenessTest
 import PhysProof.Validation.BenincasaDowkerTest
 import PhysProof.Validation.SpinNetworkTest
