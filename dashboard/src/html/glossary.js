@@ -58,6 +58,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#triangle">Triangle pattern</a>
   <a href="#awareness">AWARENESS</a>
   <a href="#it-from-bit">it from bit</a>
+  <a href="#kolmogorov">Kolmogorov K</a>
   <a href="#landauer">Landauer</a>
   <a href="#bekenstein">Bekenstein</a>
   <a href="#wightman">Wightman</a>
@@ -134,6 +135,11 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <li><strong>Undecidability side</strong> — Cubitt, Pérez-García, and Wolf (2015, <a href="https://arxiv.org/abs/1502.04573" target="_blank" rel="noopener">arXiv:1502.04573</a>) showed spectral-gap-hood is undecidable in general. The bit-level description of a Hamiltonian does not determine gap-hood; no algorithm exists. Both results live in PhysProof: the 95-char witness for a specific decidable case, the undecidability theorem for the broad case.</li>
 </ul>
 <p>These two anchor the project's relationship with <a href="#awareness">AWARENESS</a>: the 95-char witness is the concrete form of A1 (alphabetization closure — the gap-detector is a term of its own alphabet), while the undecidability result is the rebuttal to any naive "bit determines it" pancomputationalism. PhysProof's stance: physical reality does emerge from information, but the emergence is not decidable by a universal algorithm.</p>
+
+<h3 id="kolmogorov">Kolmogorov complexity $K$ <a class="anchor" href="#kolmogorov">¶</a></h3>
+<p>For a string $x$ and a universal interpreter $U$, the <em>Kolmogorov complexity</em> $K_U(x)$ is the length of the shortest program $p$ such that $U(p) = x$. The invariance theorem (Li & Vitányi 2019, §2.1) guarantees that changing $U$ only shifts $K$ by an additive constant, so one usually writes $K(x)$ unqualified.</p>
+<p>$K$ is not computable in general (there is no algorithm that, given $x$, returns $K(x)$ — Berry's paradox forces this). But individual <em>upper</em> bounds are provable by exhibition: if you can write a $p$ of length $\\ell$ such that $U(p) = x$, you have proved $K(x) \\le \\ell$.</p>
+<p>PhysProof uses this concretely. The theorem <code>K_hasGap_bounded</code> in <code>PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean</code> proves $K(\\mathtt{hasGap}) \\le 95$ by exhibition: the 95-character Brainfuck program that decides gap-hood IS the witness. The proof body is literally <code>native_decide</code> on the AST length. This is the sharpest quantitative form of Wheeler's <a href="#it-from-bit">it from bit</a> that PhysProof currently carries: a physics question with a concrete 95-bit description on its decidable slice.</p>
 
 <h2>Physics</h2>
 

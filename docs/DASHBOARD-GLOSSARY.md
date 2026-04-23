@@ -70,6 +70,14 @@ John Wheeler's 1990 thesis that physical reality — the "it" — is at root inf
 
 These two anchor the project's relationship with AWARENESS: the 95-char witness is the concrete form of A1 (alphabetization closure — the gap-detector is a term of its own alphabet), while the undecidability result is the rebuttal to any naive "bit determines it" pancomputationalism. PhysProof's stance: physical reality does emerge from information, but the emergence is not decidable by a universal algorithm.
 
+### Kolmogorov complexity $K$ {#kolmogorov}
+
+For a string $x$ and a universal interpreter $U$, the *Kolmogorov complexity* $K_U(x)$ is the length of the shortest program $p$ such that $U(p) = x$. The invariance theorem (Li & Vitányi 2019, §2.1) guarantees that changing $U$ only shifts $K$ by an additive constant, so one usually writes $K(x)$ unqualified.
+
+$K$ is not computable in general (there is no algorithm that, given $x$, returns $K(x)$ — Berry's paradox forces this). But individual *upper* bounds are provable by exhibition: if you can write a $p$ of length $\ell$ such that $U(p) = x$, you have proved $K(x) \le \ell$.
+
+PhysProof uses this concretely. The theorem `K_hasGap_bounded` in `PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean` proves $K(\mathtt{hasGap}) \le 95$ by exhibition: the 95-character Brainfuck program that decides gap-hood IS the witness. The proof body is literally `native_decide` on the AST length. This is the sharpest quantitative form of Wheeler's [it from bit](#it-from-bit) that PhysProof currently carries: a physics question with a concrete 95-bit description on its decidable slice.
+
 ---
 
 ## Physics
