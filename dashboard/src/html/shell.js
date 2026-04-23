@@ -1925,6 +1925,196 @@ function showStatTip(which) {
         { label: 'CLAUDE.md', fileHint: 'sect; Blocker Classification' }
       ]
     });
+  } else if (which === 'empirical') {
+    var ecData = paradigmData && paradigmData.empirical_coverage;
+    var ecUpd = (appData && appData.state && appData.state.synced_at && typeof relTime === 'function') ? relTime(appData.state.synced_at) : '';
+    if (!ecData) {
+      var emBody = document.getElementById('empirical-modal-body');
+      if (emBody) emBody.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Paradigm data not synced. Run <code>python3 scripts/extract-paradigm-data.py</code> then push.</div>';
+      openModal('empirical-modal');
+      return;
+    }
+    var ecPct = Math.round(ecData.coverage_percent || 0);
+    var ecDirect = ecData.directly_validated || ecData.direct_count || 0;
+    var ecTrans = ecData.transitively_grounded || ecData.transitive_count || 0;
+    var ecTotal = ecData.total_nodes || 0;
+    var ecUngrounded = Math.max(0, ecTotal - ecDirect - ecTrans);
+    renderMetricReport('empirical-modal', {
+      accentColor: 'var(--green)',
+      header: {
+        title: 'Empirical Coverage',
+        valueHtml: ecPct + '<span class="mreport-unit">%</span>',
+        subtitle: 'Fraction of theorems traceable to at least one PDG / CODATA / LHC measurement.',
+        updatedLabel: ecUpd
+      },
+      glance: [
+        { valueHtml: ecDirect, label: 'Direct', sub: 'validates a measurement', color: 'var(--green)' },
+        { valueHtml: ecTrans, label: 'Transitive', sub: 'depends on a direct node', color: 'var(--cyan)' },
+        { valueHtml: ecUngrounded, label: 'Ungrounded', sub: 'no measurement chain', color: 'var(--amber)' },
+        { valueHtml: ecTotal, label: 'Total theorems', color: 'var(--text2)' }
+      ],
+      definition: '<p><strong>Empirical coverage</strong> = (directly-validated &cup; transitively-grounded) / total-theorems, computed by <code>scripts/extract-paradigm-data.py</code>. A theorem is <em>directly validated</em> if it states a bound or equality about a value that appears in one of PhysProof&apos;s bundled experiment datasets (PDG 2024, CODATA 2022, LHC measurements, etc.). It is <em>transitively grounded</em> if it depends (through the sorry/import graph) on a directly-validated theorem.</p>',
+      formula: {
+        display: 'coverage = | { v &isin; V : hasDataBinding(v) } &cup; reachable(grounded) | / |V|',
+        code: '# scripts/extract-paradigm-data.py\\n\\ngrounded = set()\\nfor theorem in library:\\n    for dataset in DATASETS:\\n        if theorem.symbol in dataset.entries:\\n            grounded.add(theorem)\\n\\ntransitive = reachable_in_dep_graph(grounded)\\ncoverage = len(grounded | transitive) / len(library)'
+      },
+      significance: '<p>PhysProof&apos;s north-star is <em>empirically certified</em> physics &mdash; every theorem should ultimately be tethered to a measurement. This pill is the self-audit of that claim. Pair with the VALIDATED pill to see which formal bounds actually clear the data they constrain.</p><p>Ungrounded-but-correct theorems are fine as stepping stones (Mathlib lemmas, foundational category theory) &mdash; but the count should stay flat as the library grows, not climb. Watch the trend over sessions.</p>',
+      related: [
+        { key: 'validated', label: 'Validated bounds' },
+        { key: 'axioms', label: 'Axiom ledger' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: '.paradigm-data.json', fileHint: 'empirical_coverage key' },
+        { label: 'scripts/extract-paradigm-data.py', fileHint: 'coverage computation' },
+        { label: 'PhysProof/Validation/*Test.lean', fileHint: 'PDG + CODATA test suites' },
+        { label: 'docs/STRATEGY.md', fileHint: 'sect; Empirical alignment' }
+      ]
+    });
+  } else if (which === 'sessions-total') {
+    var sessList = (appData && appData.sessions) || [];
+    var stUpd = (appData && appData.state && appData.state.synced_at && typeof relTime === 'function') ? relTime(appData.state.synced_at) : '';
+    var maxId = 0, minId = Infinity;
+    sessList.forEach(function(s) { var id = parseInt(s.session_id || s.id || '0', 10); if (id > maxId) maxId = id; if (id && id < minId) minId = id; });
+    if (minId === Infinity) minId = 0;
+    // Find gaps in the session-id sequence
+    var seenIds = {};
+    sessList.forEach(function(s) { var id = parseInt(s.session_id || s.id || '0', 10); if (id) seenIds[id] = true; });
+    var gaps = [];
+    for (var i = Math.max(1, minId); i <= maxId; i++) if (!seenIds[i]) gaps.push(i);
+    var totalProofs = 0;
+    var apiStats2 = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.stats) || {};
+    totalProofs = apiStats2.done || 0;
+    var proofsPerSession = maxId > 0 ? (totalProofs / maxId).toFixed(2) : '?';
+    // Drilldown: recent sessions
+    var recentSessions = sessList.slice().sort(function(a, b) { return (parseInt(b.session_id || b.id || '0', 10) - parseInt(a.session_id || a.id || '0', 10)); }).slice(0, 20);
+    var sessRows = recentSessions.map(function(s) {
+      var sid = s.session_id || s.id || '?';
+      var dateStr = s.date || s.started_at || '';
+      var primary = '<code>session-' + (typeof sid === 'number' ? (sid < 10 ? '00' + sid : (sid < 100 ? '0' + sid : sid)) : sid) + '</code>';
+      var secondary = dateStr ? dateStr.slice(0, 10) : '';
+      if (s.proved_count) secondary = (secondary ? secondary + ' &middot; ' : '') + s.proved_count + ' proved';
+      var oc = 'closeModal(&apos;sessions-total-modal&apos;); showSessionModal &amp;&amp; showSessionModal(' + (sid || 0) + ')';
+      return { tag: '#' + sid, tagColor: 'var(--text2)', primary: primary, secondary: secondary, onclickExpr: oc };
+    });
+    renderMetricReport('sessions-total-modal', {
+      accentColor: 'var(--text2)',
+      header: {
+        title: 'Session Count',
+        valueHtml: maxId,
+        subtitle: 'Total numbered sessions in JOURNAL/ &mdash; max(session_id) across session-*.md files.',
+        updatedLabel: stUpd
+      },
+      glance: [
+        { valueHtml: maxId, label: 'Latest', sub: 'highest id', color: 'var(--text2)' },
+        { valueHtml: sessList.length, label: 'Journaled', sub: 'files present', color: 'var(--text2)' },
+        { valueHtml: gaps.length, label: 'Gaps', sub: gaps.length > 0 ? 'missing journals' : 'no gaps', color: gaps.length > 0 ? 'var(--amber)' : 'var(--green)' },
+        { valueHtml: proofsPerSession, label: 'Proofs / session', sub: 'cumulative mean', color: 'var(--cyan)' }
+      ],
+      definition: '<p>Sessions are the basic unit of PhysProof work. Each session is bracketed by <code>make session</code> (opens) and <code>make end</code> (closes + commits). A session writes <code>JOURNAL/session-NNN.md</code> in three acts (state snapshot, event log, retrospective) plus <code>session-NNN.svg</code>. The pill value is <code>max(session_id)</code>.</p><p>Gaps in the id sequence appear when a session is started but never journaled (usually due to a phantom-session-guard skip, see CLAUDE.md sect; Autonomous Proof Loop).</p>',
+      significance: '<p>Raw tempo metric. Divide <em>total proofs</em> by <em>sessions</em> for the library&apos;s average velocity. Gap count is a health indicator &mdash; zero gaps means every session got journaled end-to-end.</p>',
+      drilldown: sessRows.length > 0 ? { title: 'Recent sessions (click to open journal)', rows: sessRows } : null,
+      related: [
+        { key: 'emission-analytics', label: 'Analyzed sessions' },
+        { key: 'proof-kind', label: 'Honest proofs' },
+        { key: 'last-activity', label: 'Last activity' }
+      ],
+      refs: [
+        { label: 'JOURNAL/session-*.md', fileHint: 'per-session journals' },
+        { label: 'scripts/start-session.sh', fileHint: 'session id increment' },
+        { label: 'scripts/journal_utils.py', fileHint: 'parser' },
+        { label: 'docs/SESSION-PROTOCOL.md', fileHint: 'lifecycle' }
+      ]
+    });
+  } else if (which === 'last-activity') {
+    var latestRaw = (appData && appData.state && appData.state.synced_at) || (appData && appData.lastSync) || (appData && appData.lastActivity);
+    var laUpd = (latestRaw && typeof relTime === 'function') ? relTime(latestRaw) : '';
+    var syncT = (appData && appData.state && appData.state.synced_at) || '';
+    var actT = (appData && appData.lastActivity) || '';
+    var abs = (typeof absTime === 'function' && latestRaw) ? absTime(latestRaw) : (latestRaw || '');
+    var minutesStale = latestRaw ? Math.round((Date.now() - new Date(latestRaw).getTime()) / 60000) : 0;
+    var freshColor = minutesStale < 30 ? 'var(--green)' : (minutesStale < 360 ? 'var(--amber)' : 'var(--red)');
+    renderMetricReport('last-activity-modal', {
+      accentColor: 'var(--text2)',
+      header: {
+        title: 'Last Dashboard Activity',
+        valueHtml: laUpd || 'never',
+        subtitle: 'Most recent <code>push-dashboard.sh</code> sync or live-feed event timestamp.',
+        updatedLabel: laUpd
+      },
+      glance: [
+        { valueHtml: laUpd || '&mdash;', label: 'Latest', sub: 'sync or event', color: freshColor },
+        { valueHtml: (typeof relTime === 'function' && syncT) ? relTime(syncT) : '&mdash;', label: 'Last sync', sub: 'push-dashboard.sh', color: 'var(--text2)' },
+        { valueHtml: (typeof relTime === 'function' && actT) ? relTime(actT) : '&mdash;', label: 'Last event', sub: 'live feed', color: 'var(--text2)' },
+        { valueHtml: minutesStale + 'm', label: 'Staleness', sub: minutesStale < 30 ? 'fresh' : (minutesStale < 360 ? 'aging' : 'stale'), color: freshColor }
+      ],
+      definition: '<p><code>push-dashboard.sh</code> bundles the latest <code>.sorry-db</code>, intelligence JSON, universe-metrics, and session journals, then POSTs them to Cloudflare KV. The timestamp is stamped into <code>state.synced_at</code>. The live feed (<code>scripts/emit.sh</code> events) independently updates <code>state.lastActivity</code>. The pill shows the most recent of the two.</p>',
+      significance: '<p>Freshness check. &gt;6h stale means the live <code>physproof.thisness.us</code> lags local state &mdash; either a missed <code>make end</code> or a failed push. Paired with the BUILD pill (adjacent), a fresh sync + clean build is the minimum heartbeat for claiming the project is healthy.</p>',
+      formula: {
+        display: 'latest = max(state.synced_at, state.lastActivity)',
+        code: '# scripts/push-dashboard.sh\\n\\nSYNC_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)\\ncurl -X POST "$PHYSPROOF_DASH_URL/api/sync" -d @payload.json\\n# payload.json contains state.synced_at = $SYNC_AT'
+      },
+      related: [
+        { key: 'build', label: 'Build status' },
+        { key: 'sessions-total', label: 'Sessions' },
+        { key: 'emission-analytics', label: 'Analyzed' }
+      ],
+      refs: [
+        { label: 'scripts/push-dashboard.sh', fileHint: 'bundles + POSTs payload' },
+        { label: 'scripts/freshness-watchdog.py', fileHint: 'stale-data alerter' },
+        { label: 'dashboard worker /api/sync', fileHint: 'receives payload' },
+        { label: 'CLAUDE.md', fileHint: 'sect; Dashboard Sync' }
+      ]
+    });
+  } else if (which === 'build') {
+    var bs = (appData && appData.state && appData.state.build_status) || 'unknown';
+    var bsUpd = (appData && appData.state && appData.state.synced_at && typeof relTime === 'function') ? relTime(appData.state.synced_at) : '';
+    var bsAccent = bs === 'clean' ? 'var(--green)' : (bs === 'broken' ? 'var(--red)' : 'var(--amber)');
+    var events = (appData && appData.events) || [];
+    var recentBuildEvents = events.filter(function(e) { return e && (e.type === 'build' || e.type === 'lakebuild' || e.type === 'error'); }).slice(-20).reverse();
+    var eventRows = recentBuildEvents.map(function(e) {
+      var t = e.type || 'event';
+      var when = (typeof relTime === 'function' && e.timestamp) ? relTime(e.timestamp) : '';
+      var esc2 = (typeof esc === 'function') ? esc : function(s) { return String(s || ''); };
+      return {
+        tag: t.toUpperCase(),
+        tagColor: t === 'error' ? 'var(--red)' : 'var(--cyan)',
+        primary: '<code>' + esc2(e.target || '') + '</code>',
+        secondary: (e.message ? esc2(e.message).slice(0, 80) : '') + (when ? ' &middot; ' + when : '')
+      };
+    });
+    renderMetricReport('build-modal', {
+      accentColor: bsAccent,
+      header: {
+        title: 'Lake Build Status',
+        valueHtml: '<span style="color:' + bsAccent + ';text-transform:uppercase;letter-spacing:0.03em">' + bs + '</span>',
+        subtitle: 'Most recent <code>bash scripts/lake-build.sh</code> outcome recorded by <code>push-dashboard.sh</code>.',
+        updatedLabel: bsUpd
+      },
+      glance: [
+        { valueHtml: '<span style="text-transform:uppercase;letter-spacing:0.03em">' + bs + '</span>', label: 'Status', sub: 'last recorded', color: bsAccent },
+        { valueHtml: bsUpd || '&mdash;', label: 'Last update', sub: 'dashboard push', color: 'var(--text2)' },
+        { valueHtml: recentBuildEvents.length, label: 'Recent events', sub: 'build / error', color: 'var(--text2)' }
+      ],
+      definition: '<p><code>push-dashboard.sh</code> runs <code>bash scripts/lake-build.sh</code> (or respects <code>BUILD_STATUS</code> env var) and sets <code>state.build_status</code> to one of <code>clean</code> (every <code>.lean</code> typechecks), <code>broken</code> (at least one error line from <code>lake build</code>), or <code>unknown</code> (build skipped).</p><p>This is <em>not</em> a live status: the pill reflects the last dashboard push, not the current working tree. A fresh build requires <code>bash scripts/lake-build.sh &amp;&amp; bash scripts/push-dashboard.sh</code>.</p>',
+      significance: '<p>Clean build is prerequisite for every PROVED count claim. If build is <code>broken</code>, the typecheck-done numbers in the other modals are suspect &mdash; the library may not actually compile. Check <code>docs/ARCHITECTURE.md sect; Build Pipeline</code> for recovery steps.</p>',
+      formula: {
+        display: 'build_status = clean iff `lake build` exit code == 0 AND no error lines',
+        code: '# scripts/push-dashboard.sh\\n\\nif bash scripts/lake-build.sh 2>&1 | grep -qE "^error:|: error:"; then\\n  BUILD_STATUS="broken"\\nelse\\n  BUILD_STATUS="clean"\\nfi'
+      },
+      drilldown: eventRows.length > 0 ? { title: 'Recent build/error events', rows: eventRows } : { title: 'Recent build events', rows: [], emptyMsg: 'No build events in the recent activity log.' },
+      related: [
+        { key: 'last-activity', label: 'Last activity' },
+        { key: 'proof-kind', label: 'Honest proofs' },
+        { key: 'unblocked', label: 'Unblocked' }
+      ],
+      refs: [
+        { label: 'scripts/lake-build.sh', fileHint: 'flock-protected wrapper' },
+        { label: 'scripts/push-dashboard.sh', fileHint: 'sets BUILD_STATUS' },
+        { label: 'docs/ARCHITECTURE.md', fileHint: 'sect; Build Pipeline' },
+        { label: 'CLAUDE.md', fileHint: 'sect; Parallel Session Scaling' }
+      ]
+    });
   } else if (which === 'proof-kind') {
     var pkData = intelData && intelData.proof_kind;
     var pkBody = document.getElementById('proof-kind-modal-body');
@@ -3751,7 +3941,7 @@ function renderStats() {
     html += sep;
     var ecPct = Math.round(ecData.coverage_percent);
     var ecColor = ecPct >= 50 ? 'var(--green)' : ecPct >= 25 ? 'var(--amber)' : 'var(--red)';
-    html += '<div class="pp-stat"><div class="pp-stat-value" style="color:' + ecColor + '">' + ecPct + '%</div><div class="pp-stat-label">empirical</div></div>';
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;empirical&apos;)" title="Theorems grounded in PDG/CODATA data — click for coverage breakdown" style="cursor:pointer"><div class="pp-stat-value" style="color:' + ecColor + '">' + ecPct + '%</div><div class="pp-stat-label">empirical</div></div>';
   }
 
   // Axiom ledger (session 253 redesign) — count axioms from intelligence data if available
@@ -3770,7 +3960,7 @@ function renderStats() {
     var emComp = emAnalytics.compliance || {};
     var emTrend = emComp.trend || 'stable';
     var emColor = emTrend === 'declining' ? 'var(--red)' : (emTrend === 'improving' ? 'var(--green)' : 'var(--cyan)');
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;emission-analytics&quot;)" title="Cross-session emission analytics: proof velocity, signal quality, compliance trend. Click for full breakdown."><div class="pp-stat-value" style="color:' + emColor + '">' + emSess + '</div><div class="pp-stat-label">sessions</div></div>';
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;emission-analytics&quot;)" title="Cross-session emission analytics: proof velocity, signal quality, compliance trend. Click for full breakdown."><div class="pp-stat-value" style="color:' + emColor + '">' + emSess + '</div><div class="pp-stat-label">analyzed</div></div>';
   }
 
   // Stats toggle button (visible on phone only via CSS)
@@ -3797,7 +3987,7 @@ function renderStats() {
     var dw = um.darwinism;
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;darwinism&quot;)" title="Quantum Darwinism: classical vs quantum nodes"><div class="pp-stat-value" style="color:var(--green)">' + dw.classical_count + '/' + (dw.classical_count + dw.decoherent_count + dw.quantum_count) + '</div><div class="pp-stat-label">classical</div></div>';
   }
-  extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
+  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="Total sessions in JOURNAL/ — click for journal index" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
 
   // 4. Last activity + build status + birds
@@ -3815,7 +4005,9 @@ function renderStats() {
     // var birdInv = appData.inverter;
     // if (birdInv && birdInv.birds != null && birdInv.birds > 0) { ... }
     extraHtml += sep;
-    extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span><span id="bird-status">' + birdStr + '</span></div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">Last activity <span style="color:var(--text2)">' + relTime(latestTime) + '</span></div></div>';
+    extraHtml += sep;
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;build&apos;)" title="Most recent lake build status — click for details" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span><span id="bird-status">' + birdStr + '</span></div></div>';
   }
 
   extraHtml += '</div>';
