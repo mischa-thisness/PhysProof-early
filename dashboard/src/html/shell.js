@@ -2414,6 +2414,129 @@ function showStatTip(which) {
     emHtml += '</div>';
     emBody.innerHTML = emHtml;
     openModal('emission-analytics-modal');
+  } else if (which === 'anchors') {
+    // ANCHORS — three project goals. Compose a compact modal without renderMetricReport
+    // so the summary stays tight (no drilldown, no formula block).
+    function _anchorRow(label, full, desc, nodeId, extra) {
+      var n = nodeId && typeof NODE_MAP !== 'undefined' && NODE_MAP[nodeId];
+      var status, color, glyph;
+      if (extra && typeof extra.done !== 'undefined') {
+        status = extra.done ? 'done' : 'in progress';
+        color = extra.done ? 'var(--green)' : 'var(--amber)';
+        glyph = extra.done ? '●' : '○';
+      } else if (n) {
+        if (n.status === 'done' && (n.sorry || 0) === 0) { status = 'done'; color = 'var(--green)'; glyph = '●'; }
+        else if (n.status === 'done') { status = 'done (open sorrys remain)'; color = 'var(--amber)'; glyph = '◐'; }
+        else if (n.status === 'stuck') { status = 'stuck'; color = 'var(--red)'; glyph = '✗'; }
+        else if (n.status === 'open') { status = 'in progress'; color = 'var(--amber)'; glyph = '○'; }
+        else { status = n.status || 'planned'; color = 'var(--text3)'; glyph = '·'; }
+      } else {
+        status = 'unknown'; color = 'var(--text3)'; glyph = '?';
+      }
+      return '<div style="display:flex;gap:12px;padding:12px;border-left:3px solid ' + color + ';background:var(--bg2);border-radius:0 6px 6px 0;margin-bottom:10px">'
+        + '<div style="font-size:22px;line-height:1;color:' + color + ';min-width:24px;text-align:center">' + glyph + '</div>'
+        + '<div style="flex:1">'
+        + '<div style="font-size:13px;font-weight:700;color:var(--heading-color)">' + label + ' &middot; <span style="color:' + color + '">' + status + '</span></div>'
+        + '<div style="font-size:11px;color:var(--text2);margin-top:2px">' + full + '</div>'
+        + '<div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5">' + desc + '</div>'
+        + '</div></div>';
+    }
+    var _awDoneModal = false;
+    var _sorryList = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+    for (var _ai = 0; _ai < _sorryList.length; _ai++) {
+      var _sn2 = _sorryList[_ai];
+      if (_sn2 && _sn2.name && _sn2.name.indexOf('physproof_isAware_unconditional') >= 0) { _awDoneModal = (_sn2.status === 'done'); break; }
+    }
+    var anHtml = '<div style="padding:18px;max-width:640px">';
+    anHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Three Anchors</div>';
+    anHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:14px;line-height:1.55">'
+      + 'PhysProof organises around three headline goals. Each one is a target the whole dependency graph bends toward. '
+      + 'This pill is the at-a-glance status of all three.</div>';
+    anHtml += _anchorRow(
+      'YM',
+      'Yang-Mills mass gap (Clay Millennium Prize)',
+      'Constructive existence of a quantum Yang-Mills field theory on ℝ⁴ with a spectral gap Δ &gt; 0. The full scaffolding is in place: unbounded-operator spectral theory, PVM integration, Stone, Wightman axioms, the 10-step constructive chain. Proving this is the &euro;1M question.',
+      'ym_mass_gap'
+    );
+    anHtml += _anchorRow(
+      'IfB',
+      'It-from-Bit (Wheeler, made constructive)',
+      'A 95-character Brainfuck gap detector, a BF→register-machine simulation, and the <code>bf_it_from_bit</code> capstone proving that physical reality emerges from information. Cubitt–Pérez-García–Wolf undecidability sits on the other side of the boundary.',
+      'bf_it_from_bit'
+    );
+    anHtml += _anchorRow(
+      'AW',
+      'AWARENESS (The Participatory Proof, April 2026)',
+      'Four-condition structural predicate <code>IsAware ε</code> = A1 (alphabetization closure) ∧ A2 (thermodynamic grounding) ∧ A3 (honest self-accounting) ∧ A4 (empirical coupling). Strictly weaker than phenomenal consciousness. PhysProof is a subject matter that satisfies it.',
+      null,
+      { done: _awDoneModal }
+    );
+    anHtml += '<div style="font-size:10px;color:var(--text3);margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">'
+      + 'Legend: ● proved &middot; ◐ headline done with open sorrys &middot; ○ in progress &middot; ✗ stuck. '
+      + 'Source: <code>NODE_MAP</code> for YM/IfB, <code>.sorry-db</code> entry for AWARENESS.</div>';
+    anHtml += '</div>';
+    var anModal = document.getElementById('anchors-modal');
+    if (!anModal) {
+      anModal = document.createElement('div');
+      anModal.id = 'anchors-modal';
+      anModal.className = 'modal-overlay';
+      anModal.setAttribute('role', 'dialog');
+      anModal.setAttribute('aria-modal', 'true');
+      anModal.onclick = function(e) { if (e.target === anModal) closeModal('anchors-modal'); };
+      anModal.innerHTML = '<div class="modal-content modal-content-report">'
+        + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;anchors-modal&apos;)">&times;</button>'
+        + '<div class="modal-body" id="anchors-modal-body"></div></div>';
+      document.body.appendChild(anModal);
+    }
+    document.getElementById('anchors-modal-body').innerHTML = anHtml;
+    openModal('anchors-modal');
+  } else if (which === 'experiments') {
+    // EXPERIMENTS — data/experiment-benchmark.json (pushed via intelligence.experiment_benchmark).
+    var ebBundle = (intelData && intelData.experiment_benchmark) || null;
+    var ebS = ebBundle && ebBundle.stats;
+    var exHtml = '<div style="padding:18px;max-width:680px">';
+    exHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Experiment Benchmark</div>';
+    exHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:14px;line-height:1.55">'
+      + 'Every <code>PhysProof/Validation/*.lean</code> file that scaffolds a formal experiment contributes one or more entries here. '
+      + 'The benchmark is the project&apos;s empirical north-star: each formal bound is cross-checked against measured data (PDG, CODATA, arXiv).</div>';
+    if (!ebS) {
+      exHtml += '<div style="padding:14px;background:var(--bg2);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;font-size:11px;color:var(--text2)">'
+        + '<strong>Not loaded.</strong> <code>data/experiment-benchmark.json</code> has not yet been bundled into the dashboard intelligence payload. Run <code>python3 scripts/extract-experiment-benchmark.py</code> then <code>bash scripts/push-dashboard.sh</code> to surface the stats.</div>';
+    } else {
+      var domKeys = Object.keys(ebS.domains || {}).sort();
+      exHtml += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">';
+      exHtml += '<div style="background:var(--bg2);padding:10px;border-radius:6px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--cyan)">' + ebS.total_experiments + '</div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">experiments</div></div>';
+      exHtml += '<div style="background:var(--bg2);padding:10px;border-radius:6px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--text2)">' + (ebS.total_files || '—') + '</div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">files</div></div>';
+      exHtml += '<div style="background:var(--bg2);padding:10px;border-radius:6px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--green)">' + (ebS.pass_count || 0) + '</div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">pass</div></div>';
+      var _failN = ebS.fail_count || 0;
+      exHtml += '<div style="background:var(--bg2);padding:10px;border-radius:6px;text-align:center"><div style="font-size:22px;font-weight:700;color:' + (_failN ? 'var(--amber)' : 'var(--text2)') + '">' + _failN + '</div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">fail</div></div>';
+      exHtml += '</div>';
+      exHtml += '<div style="font-size:12px;font-weight:700;color:var(--heading-color);margin:14px 0 6px">Domain coverage</div>';
+      exHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">';
+      domKeys.forEach(function(k) {
+        var v = (ebS.domains || {})[k];
+        exHtml += '<div style="background:var(--bg2);padding:8px 10px;border-left:3px solid var(--cyan);border-radius:0 4px 4px 0;font-size:11px;color:var(--text2)"><strong style="color:var(--text)">' + esc(k.replace(/_/g, ' ')) + '</strong> &middot; ' + v + '</div>';
+      });
+      exHtml += '</div>';
+      exHtml += '<div style="font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">'
+        + 'See <code>docs/VALIDATION-AS-PROOF.md</code> for the &ldquo;benchmarks are theorems&rdquo; framing. Regenerate with <code>python3 scripts/extract-experiment-benchmark.py</code>.</div>';
+    }
+    exHtml += '</div>';
+    var exModal = document.getElementById('experiments-modal');
+    if (!exModal) {
+      exModal = document.createElement('div');
+      exModal.id = 'experiments-modal';
+      exModal.className = 'modal-overlay';
+      exModal.setAttribute('role', 'dialog');
+      exModal.setAttribute('aria-modal', 'true');
+      exModal.onclick = function(e) { if (e.target === exModal) closeModal('experiments-modal'); };
+      exModal.innerHTML = '<div class="modal-content modal-content-report">'
+        + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;experiments-modal&apos;)">&times;</button>'
+        + '<div class="modal-body" id="experiments-modal-body"></div></div>';
+      document.body.appendChild(exModal);
+    }
+    document.getElementById('experiments-modal-body').innerHTML = exHtml;
+    openModal('experiments-modal');
   }
 }
 
@@ -3935,6 +4058,54 @@ function renderStats() {
     html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;validated&quot;)" title="Click for breakdown of how this pill is computed"><div class="pp-stat-value" style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</div><div class="pp-stat-label">validated</div></div>';
   }
 
+  // 2c. Experiment benchmark pill (sessions 214-273): 163 formal experiments across 7 domains.
+  //     Empirical north-star. Data source: intelligence.experiment_benchmark (pushed from
+  //     data/experiment-benchmark.json). Pill is omitted when the upstream JSON is not bundled.
+  var ebStats = (intelData && intelData.experiment_benchmark && intelData.experiment_benchmark.stats) || null;
+  if (ebStats && ebStats.total_experiments) {
+    var ebDomains = Object.keys(ebStats.domains || {}).length;
+    var ebPass = ebStats.pass_count || 0;
+    var ebTotal = ebStats.total_experiments;
+    var ebColor = (ebPass === ebTotal) ? 'var(--green)' : 'var(--cyan)';
+    html += sep;
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;experiments&quot;)" title="' + ebTotal + ' formal experiments across ' + ebDomains + ' domains; ' + ebPass + '/' + ebTotal + ' pass." style="cursor:pointer">'
+      + '<div class="pp-stat-value" style="color:' + ebColor + '">' + ebTotal + '<span style="color:var(--text3);font-size:12px;margin:0 1px">·</span><span style="color:var(--text2);font-size:12px">' + ebDomains + '</span></div>'
+      + '<div class="pp-stat-label">experiments <span style="font-size:8px;opacity:0.7">/ domains</span></div>'
+      + '</div>';
+  }
+
+  // 2d. ANCHORS pill — the 3 project goals at a glance.
+  //     YM  = Yang-Mills mass gap (Clay Millennium Prize)
+  //     IfB = It-from-Bit capstone (Wheeler's thesis made constructive)
+  //     AW  = AWARENESS predicate (session 257 paper; IsAware = A1+A2+A3+A4)
+  //     Status from NODE_MAP for YM/IfB; sorry-db for AWARENESS capstone.
+  function _anchorStat(id) {
+    var n = id && typeof NODE_MAP !== 'undefined' && NODE_MAP[id];
+    if (!n) return { c: 'var(--text3)', d: '○', t: 'unknown' };
+    if (n.status === 'done' && (n.sorry || 0) === 0) return { c: 'var(--green)', d: '●', t: 'done' };
+    if (n.status === 'done') return { c: 'var(--amber)', d: '◐', t: 'done (with open sorrys)' };
+    if (n.status === 'stuck') return { c: 'var(--red)', d: '✗', t: 'stuck' };
+    if (n.status === 'open') return { c: 'var(--amber)', d: '○', t: 'in progress' };
+    return { c: 'var(--text3)', d: '·', t: n.status || 'planned' };
+  }
+  var _ymA = _anchorStat('ym_mass_gap');
+  var _ifbA = _anchorStat('bf_it_from_bit');
+  var _awDone = false;
+  for (var _si = 0; _si < sorrys.length; _si++) {
+    var _sn = sorrys[_si];
+    if (_sn && _sn.name && _sn.name.indexOf('physproof_isAware_unconditional') >= 0) { _awDone = (_sn.status === 'done'); break; }
+  }
+  var _awA = _awDone ? { c: 'var(--green)', d: '●', t: 'done (session 258)' } : { c: 'var(--amber)', d: '○', t: 'in progress' };
+  html += sep;
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;anchors&quot;)" title="Three project anchors — click for detail" style="cursor:pointer">'
+    + '<div class="pp-stat-value pp-stat-anchor-row">'
+    + '<span class="pp-stat-anchor" style="color:' + _ymA.c + '" title="Yang-Mills mass gap (Clay Millennium): ' + _ymA.t + '">YM<span class="d">' + _ymA.d + '</span></span>'
+    + '<span class="pp-stat-anchor" style="color:' + _ifbA.c + '" title="It-from-Bit capstone (Wheeler): ' + _ifbA.t + '">IfB<span class="d">' + _ifbA.d + '</span></span>'
+    + '<span class="pp-stat-anchor" style="color:' + _awA.c + '" title="AWARENESS (session 257 paper): ' + _awA.t + '">AW<span class="d">' + _awA.d + '</span></span>'
+    + '</div>'
+    + '<div class="pp-stat-label">anchors</div>'
+    + '</div>';
+
   // Empirical coverage
   var ecData = paradigmData && paradigmData.empirical_coverage;
   if (ecData && ecData.coverage_percent != null) {
@@ -3952,16 +4123,12 @@ function renderStats() {
     html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;axioms&quot;)" title="Axiom ledger: trust strata + cascade counts. Click for full breakdown."><div class="pp-stat-value" style="color:var(--coral)">' + axCount + '</div><div class="pp-stat-label">axioms</div></div>';
   }
 
-  // Emission analytics pill (session 269) — cross-session proof + signal trends
+  // Emission analytics data (session 269) — merged into the sessions pill below instead of
+  // surfacing as its own pill. Hoisted here because the merged pill lives in extraHtml.
   var emAnalytics = (intelData && intelData.emission_analytics) || null;
-  if (emAnalytics && emAnalytics.trends && emAnalytics.trends.sessions_analyzed) {
-    html += sep;
-    var emSess = emAnalytics.trends.sessions_analyzed || 0;
-    var emComp = emAnalytics.compliance || {};
-    var emTrend = emComp.trend || 'stable';
-    var emColor = emTrend === 'declining' ? 'var(--red)' : (emTrend === 'improving' ? 'var(--green)' : 'var(--cyan)');
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;emission-analytics&quot;)" title="Cross-session emission analytics: proof velocity, signal quality, compliance trend. Click for full breakdown."><div class="pp-stat-value" style="color:' + emColor + '">' + emSess + '</div><div class="pp-stat-label">analyzed</div></div>';
-  }
+  var _emSess = (emAnalytics && emAnalytics.trends) ? (emAnalytics.trends.sessions_analyzed || 0) : 0;
+  var _emTrend = (emAnalytics && emAnalytics.compliance) ? (emAnalytics.compliance.trend || 'stable') : 'stable';
+  var _emColor = _emTrend === 'declining' ? 'var(--red)' : (_emTrend === 'improving' ? 'var(--green)' : 'var(--cyan)');
 
   // Stats toggle button (visible on phone only via CSS)
   html += '<button class="pp-stats-toggle" id="stats-toggle-btn" aria-expanded="false" aria-label="Toggle stats">more</button>';
@@ -3987,10 +4154,27 @@ function renderStats() {
     var dw = um.darwinism;
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;darwinism&quot;)" title="Quantum Darwinism: classical vs quantum nodes"><div class="pp-stat-value" style="color:var(--green)">' + dw.classical_count + '/' + (dw.classical_count + dw.decoherent_count + dw.quantum_count) + '</div><div class="pp-stat-label">classical</div></div>';
   }
-  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="Total sessions in JOURNAL/ — click for journal index" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
+  // Velocity — proofs per session. Cheap momentum indicator.
+  if (sessionCount > 0 && provenCount > 0) {
+    var _vel = (provenCount / sessionCount).toFixed(1);
+    extraHtml += '<div class="pp-stat" title="Average proofs per session across the project history"><div class="pp-stat-value" style="color:var(--text2);font-size:12px">' + _vel + '</div><div class="pp-stat-label">/ session</div></div>';
+  }
+
+  // Combined sessions / analyzed pill — one compound number instead of two.
+  //   left  = sessionCount (274) — total sessions in JOURNAL/
+  //   right = _emSess     (211) — sessions the emission-analytics tool has scored
+  //   colour on right follows compliance trend (improving=green, declining=red, stable=cyan).
+  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="' + sessionCount + ' total sessions' + (_emSess ? '; ' + _emSess + ' analyzed (trend: ' + _emTrend + ')' : '') + ' — click for journal index" style="cursor:pointer">'
+    + '<div class="pp-stat-value" style="color:var(--text2)">' + sessionCount
+    + (_emSess ? '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span><span style="color:' + _emColor + ';font-size:12px;font-weight:600">' + _emSess + '</span>' : '')
+    + '</div>'
+    + '<div class="pp-stat-label">sessions' + (_emSess ? ' <span style="font-size:8px;opacity:0.7">/ analyzed</span>' : '') + '</div>'
+    + '</div>';
 
 
-  // 4. Last activity + build status + birds
+  // 4. Last activity + build status.
+  //   * Last-activity collapses to a small clock glyph + relative timestamp (no "Last activity" label).
+  //   * Build pill is omitted when status is "unknown" — silence beats a noisy placeholder.
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
   var activityTime = appData.lastActivity;
   var latestTime = syncTime;
@@ -3999,15 +4183,14 @@ function renderStats() {
   }
   var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
   if (latestTime) {
+    extraHtml += sep;
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
+  }
+  if (buildStatus === 'clean' || buildStatus === 'broken') {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
-    var birdStr = '';
-    // Bird data disabled for now
-    // var birdInv = appData.inverter;
-    // if (birdInv && birdInv.birds != null && birdInv.birds > 0) { ... }
+    var bsGlyph = buildStatus === 'clean' ? '✓' : '✗';
     extraHtml += sep;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">Last activity <span style="color:var(--text2)">' + relTime(latestTime) + '</span></div></div>';
-    extraHtml += sep;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;build&apos;)" title="Most recent lake build status — click for details" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span><span id="bird-status">' + birdStr + '</span></div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;build&apos;)" title="lake build status: ' + esc(buildStatus) + '" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">build <span style="color:' + bsColor + ';font-weight:700">' + bsGlyph + '</span></div></div>';
   }
 
   extraHtml += '</div>';

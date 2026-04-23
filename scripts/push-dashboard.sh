@@ -513,6 +513,22 @@ if os.path.isfile('.axiom-stratification.json'):
         'by_level': dict(_lvl),
     }
 
+# Experiment benchmark — 163 experiments across 7 physics domains. Surfaced on the
+# stats bar as the EXPERIMENTS pill and as a modal showing per-domain coverage.
+# Only ship the stats block (small) — the full experiment list lives on disk.
+if os.path.isfile('data/experiment-benchmark.json'):
+    try:
+        with open('data/experiment-benchmark.json') as _ebf:
+            _eb = json.load(_ebf)
+        _ebStats = _eb.get('stats') or {}
+        if _ebStats:
+            intelligence['experiment_benchmark'] = {
+                'stats': _ebStats,
+                'generated': _eb.get('generated'),
+            }
+    except Exception:
+        pass
+
 # Build lean file index: basename → full PhysProof/ path for ALL .lean files
 lean_file_index = {}
 for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
