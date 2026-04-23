@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 273 — Page-Wootters time emergence from entanglement">
+  <defs>
+    <radialGradient id="sky273" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#0f1628"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+    <radialGradient id="clockGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffcc66" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#ff9933" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ff7a22" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="restGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#66aaff" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#3388cc" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1166aa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="entGrad" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ffcc66"/>
+      <stop offset="50%" stop-color="#cc88ff"/>
+      <stop offset="100%" stop-color="#66aaff"/>
+    </linearGradient>
+    <filter id="blur273" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.8"/>
+    </filter>
+  </defs>
+
+  <!-- backdrop -->
+  <rect width="900" height="300" fill="url(#sky273)"/>
+
+  <!-- starfield -->
+  <g opacity="0.6">
+    <circle cx="66" cy="30" r="0.7" fill="#8ab7e0"/>
+    <circle cx="148" cy="62" r="0.8" fill="#b3cfed"/>
+    <circle cx="246" cy="40" r="0.6" fill="#6d9bc5"/>
+    <circle cx="378" cy="74" r="0.9" fill="#d1e0f3"/>
+    <circle cx="496" cy="28" r="0.7" fill="#7aa8cf"/>
+    <circle cx="610" cy="66" r="0.8" fill="#b3cfed"/>
+    <circle cx="728" cy="28" r="0.6" fill="#8ab7e0"/>
+    <circle cx="842" cy="50" r="0.9" fill="#d1e0f3"/>
+    <circle cx="88" cy="258" r="0.7" fill="#8ab7e0"/>
+    <circle cx="298" cy="272" r="0.8" fill="#b3cfed"/>
+    <circle cx="560" cy="262" r="0.6" fill="#6d9bc5"/>
+    <circle cx="812" cy="256" r="0.8" fill="#b3cfed"/>
+  </g>
+
+  <!-- header -->
+  <text x="26" y="36" fill="#cfe0f3" font-family="system-ui,Segoe UI,sans-serif" font-size="17" font-weight="700" letter-spacing="0.4">
+    Session 273 — Time From Entanglement
+  </text>
+  <text x="26" y="54" fill="#7f9cb8" font-family="system-ui,Segoe UI,sans-serif" font-size="11">
+    Moreva 2014 · one quantum state, two observer views · info_theory 17→20 (matches quantum_gravity)
+  </text>
+
+  <!-- Central visualization: two entangled photons sharing a state -->
+  <g transform="translate(450, 170)">
+    <!-- the "universe" encompassing both photons -->
+    <ellipse cx="0" cy="0" rx="260" ry="90" fill="none" stroke="#5588bb" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.55"/>
+    <text x="0" y="-100" text-anchor="middle" fill="#88aadd" font-family="system-ui,sans-serif" font-size="11" font-style="italic">
+      |Ψ⟩ = ∫ |t⟩_C ⊗ |ψ(t)⟩_R · dt    (total state: stationary)
+    </text>
+
+    <!-- clock photon (left) -->
+    <g transform="translate(-120, 0)">
+      <circle r="40" fill="url(#clockGlow)" filter="url(#blur273)"/>
+      <!-- clock face -->
+      <circle r="22" fill="none" stroke="#ffcc66" stroke-width="1.5"/>
+      <line x1="0" y1="0" x2="0" y2="-16" stroke="#ffcc66" stroke-width="2" transform-origin="0 0">
+        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/>
+      </line>
+      <line x1="0" y1="0" x2="13" y2="0" stroke="#ffcc66" stroke-width="1.2" transform-origin="0 0">
+        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="1.5s" repeatCount="indefinite"/>
+      </line>
+      <!-- polarization axis hint -->
+      <text x="0" y="45" text-anchor="middle" fill="#ffcc66" font-family="system-ui,sans-serif" font-size="11" font-weight="700">CLOCK</text>
+      <text x="0" y="58" text-anchor="middle" fill="#ddaa77" font-family="system-ui,sans-serif" font-size="9">photon C · θ_C</text>
+    </g>
+
+    <!-- rest photon (right) -->
+    <g transform="translate(120, 0)">
+      <circle r="40" fill="url(#restGlow)" filter="url(#blur273)"/>
+      <!-- Bloch-sphere / oscillating state -->
+      <circle r="22" fill="none" stroke="#66aaff" stroke-width="1.5"/>
+      <path d="M -18,0 Q -9,-14 0,0 Q 9,14 18,0" fill="none" stroke="#99ccff" stroke-width="1.6">
+        <animate attributeName="d" values="M -18,0 Q -9,-14 0,0 Q 9,14 18,0;M -18,0 Q -9,14 0,0 Q 9,-14 18,0;M -18,0 Q -9,-14 0,0 Q 9,14 18,0" dur="3s" repeatCount="indefinite"/>
+      </path>
+      <!-- Bloch vector -->
+      <line x1="0" y1="0" x2="14" y2="-10" stroke="#ccccff" stroke-width="1.4" transform-origin="0 0">
+        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="4s" repeatCount="indefinite"/>
+      </line>
+      <text x="0" y="45" text-anchor="middle" fill="#66aaff" font-family="system-ui,sans-serif" font-size="11" font-weight="700">REST</text>
+      <text x="0" y="58" text-anchor="middle" fill="#99bbdd" font-family="system-ui,sans-serif" font-size="9">photon R · |ψ(t)⟩</text>
+    </g>
+
+    <!-- entanglement tether -->
+    <path d="M -80,0 Q 0,-28 80,0" fill="none" stroke="url(#entGrad)" stroke-width="2.4" stroke-dasharray="3,3" opacity="0.8">
+      <animate attributeName="stroke-dashoffset" values="0;-12" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M -80,0 Q 0,28 80,0" fill="none" stroke="url(#entGrad)" stroke-width="2.4" stroke-dasharray="3,3" opacity="0.8">
+      <animate attributeName="stroke-dashoffset" values="0;12" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <text x="0" y="-38" text-anchor="middle" fill="#cc88ff" font-family="system-ui,sans-serif" font-size="10" font-style="italic">
+      entanglement
+    </text>
+    <text x="0" y="46" text-anchor="middle" fill="#cc88ff" font-family="system-ui,sans-serif" font-size="10" font-style="italic">
+      ≡ time
+    </text>
+  </g>
+
+  <!-- LEFT: External observer badge -->
+  <g transform="translate(75, 110)">
+    <rect x="-55" y="-26" width="110" height="52" rx="8" fill="#14283e" stroke="#ffcc66" stroke-width="0.8"/>
+    <text x="0" y="-12" text-anchor="middle" fill="#ffcc66" font-family="system-ui,sans-serif" font-size="10" font-weight="700">External</text>
+    <text x="0" y="2" text-anchor="middle" fill="#ffaa55" font-family="system-ui,sans-serif" font-size="9">observer</text>
+    <text x="0" y="15" text-anchor="middle" fill="#ffdd99" font-family="system-ui,sans-serif" font-size="11" font-weight="700">V = 0.85</text>
+  </g>
+  <!-- arrow pointing to "evolving" view -->
+  <path d="M 125,110 Q 200,115 260,150" fill="none" stroke="#ffcc66" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.7"/>
+  <text x="184" y="112" fill="#ffcc66" font-family="system-ui,sans-serif" font-size="9" font-style="italic">sees ψ(t) evolving</text>
+
+  <!-- RIGHT: Internal observer badge -->
+  <g transform="translate(820, 110)">
+    <rect x="-55" y="-26" width="110" height="52" rx="8" fill="#14283e" stroke="#66aaff" stroke-width="0.8"/>
+    <text x="0" y="-12" text-anchor="middle" fill="#66aaff" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Internal</text>
+    <text x="0" y="2" text-anchor="middle" fill="#88bbdd" font-family="system-ui,sans-serif" font-size="9">observer</text>
+    <text x="0" y="15" text-anchor="middle" fill="#aaddee" font-family="system-ui,sans-serif" font-size="11" font-weight="700">F = 0.95</text>
+  </g>
+  <!-- arrow to "stationary" view -->
+  <path d="M 769,110 Q 700,115 640,150" fill="none" stroke="#66aaff" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.7"/>
+  <text x="714" y="112" fill="#66aaff" font-family="system-ui,sans-serif" font-size="9" font-style="italic" text-anchor="end">sees ψ stationary</text>
+
+  <!-- bottom: Key equation -->
+  <g transform="translate(450, 258)">
+    <text x="0" y="0" text-anchor="middle" fill="#cc88ff" font-family="system-ui,sans-serif" font-size="12" font-style="italic">
+      Ĥ|Ψ⟩ = 0 (Wheeler-DeWitt)  ·  time emerges from ⟨t|R⟩_C post-selection
+    </text>
+  </g>
+
+  <!-- bottom strip: stats -->
+  <g transform="translate(30, 286)" font-family="system-ui,Segoe UI,sans-serif" font-size="9">
+    <text x="0" y="0" fill="#7f9cb8">
+      c18c0bb2 · info_theory 17→20 (tied with quantum_gravity) · +3 experiments · build clean · 34% budget used
+    </text>
+  </g>
+</svg>
