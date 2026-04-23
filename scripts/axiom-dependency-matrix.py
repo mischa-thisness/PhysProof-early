@@ -125,12 +125,71 @@ def _run_self_test():
     _assert(entries == [],
             f"case 4: {entries}")
 
+    # Session 270 cases: axiom-usage scanner (Agent H fix).
+
+    # Case 5: comment stripping — nested block, line, and doc comments.
+    sample = (
+        "axiom foo : Nat\n"
+        "-- this mentions foo but is a comment\n"
+        "/- foo inside block comment -/\n"
+        "/- outer /- foo nested -/ still foo -/\n"
+        "def bar : Nat := foo\n"
+    )
+    stripped = _strip_lean_comments(sample)
+    _assert('foo' in stripped, "case 5a: foo should survive in non-comment code")
+    _assert('comment' not in stripped, "case 5b: comment body should be stripped")
+    _assert('nested' not in stripped,
+            "case 5c: nested block comment body should be stripped")
+
+    # Case 6: axiom decl region ends at blank line before next decl.
+    sample = (
+        "axiom OSHamiltonian_axiom (rp : ReflectionPositive) :\n"
+        "    Nonempty (Hamiltonian rp)\n"
+        "\n"
+        "noncomputable def OSHamiltonian (rp : ReflectionPositive) :=\n"
+        "  OSHamiltonian_axiom rp\n"
+    )
+    regions = _find_axiom_decl_regions(sample)
+    _assert(len(regions) == 1, f"case 6a: one axiom region, got {len(regions)}")
+    if regions:
+        sl, el, name = regions[0]
+        _assert(name == "OSHamiltonian_axiom",
+                f"case 6b: name {name!r}")
+        _assert(sl == 1 and el == 2,
+                f"case 6c: region {sl}-{el} should be 1-2")
+
+    # Case 7: namespace tracker records opened paths (including nested).
+    sample = (
+        "namespace PhysProof\n"
+        "namespace ReflPos\n"
+        "axiom foo : Nat\n"
+        "end ReflPos\n"
+        "end PhysProof\n"
+    )
+    opened = _namespaces_opened_in_file(sample)
+    _assert("PhysProof" in opened and "PhysProof.ReflPos" in opened,
+            f"case 7a: opened {opened}")
+
+    # Case 8: shorthand `namespace A.B` is treated as nested.
+    sample = (
+        "namespace PhysProof.GUT.Spin10\n"
+        "axiom instGroup : Group Spin10\n"
+        "end PhysProof.GUT.Spin10\n"
+    )
+    opened = _namespaces_opened_in_file(sample)
+    _assert("PhysProof" in opened, f"case 8a: {opened}")
+    _assert("PhysProof.GUT" in opened, f"case 8b: {opened}")
+    _assert("PhysProof.GUT.Spin10" in opened, f"case 8c: {opened}")
+
+    # Case 9: find_axiom_usage isolates truly-dead axiom.
+    # Build a minimal fixture via monkeypatching is overkill here; skip.
+
     if failures:
         print("SELF-TEST FAILED:", file=sys.stderr)
         for f in failures:
             print(f"  - {f}", file=sys.stderr)
         return 1
-    print("SELF-TEST PASSED (4 cases)", file=sys.stderr)
+    print("SELF-TEST PASSED (8 cases)", file=sys.stderr)
     return 0
 
 
@@ -484,29 +543,271 @@ def load_contagion_chains(verbose=False):
     return chains
 
 
-def map_axioms_to_nodes(axioms, nodes, file_to_nodes):
-    """Map axiom declarations to sorry-db node ids.
+def _strip_lean_comments(text):
+    """Strip ``--`` line comments and ``/- ... -/`` block comments (nesting-aware).
 
-    Uses file path matching: axiom in file X -> all nodes whose file == X.
-    One file can contain multiple sorry-db nodes (e.g., WightmanAxioms.lean
-    has 7 nodes: ope, short_distance, wightman, mass_gap_def, etc.).
-    Returns dict: axiom_name -> set of node_ids containing that axiom.
+    Preserves newlines so downstream line-based logic still aligns. Session
+    270 helper for :func:`find_axiom_usage` — Agent H (session 269) flagged
+    file co-location as over-attributing axioms, and comment stripping is a
+    prerequisite for honest identifier matching.
     """
-    axiom_to_nodes = defaultdict(set)
+    out = []
+    i, n = 0, len(text)
+    depth = 0
+    line_comment = False
+    while i < n:
+        c = text[i]
+        if line_comment:
+            if c == '\n':
+                line_comment = False
+                out.append(c)
+            i += 1
+            continue
+        if depth > 0:
+            if c == '/' and i + 1 < n and text[i + 1] == '-':
+                depth += 1
+                i += 2
+                continue
+            if c == '-' and i + 1 < n and text[i + 1] == '/':
+                depth -= 1
+                i += 2
+                continue
+            if c == '\n':
+                out.append(c)
+            i += 1
+            continue
+        if c == '-' and i + 1 < n and text[i + 1] == '-':
+            line_comment = True
+            i += 2
+            continue
+        if c == '/' and i + 1 < n and text[i + 1] == '-':
+            depth = 1
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return ''.join(out)
 
-    for ax in axioms:
-        ax_file = ax["file"]
-        # Direct file match (one file -> multiple nodes)
-        if ax_file in file_to_nodes:
-            for nid in file_to_nodes[ax_file]:
-                axiom_to_nodes[ax["name"]].add(nid)
+
+def _find_axiom_decl_regions(content):
+    """Return [(start_line, end_line, short_name), ...] for all top-level ``axiom`` declarations.
+
+    Lines are 1-indexed and inclusive. The region runs from the ``axiom``
+    keyword line through the end of its type signature — approximated as
+    the next blank line OR the next top-level keyword (another ``axiom``,
+    ``theorem``, ``def``, etc.). Inside the region, any textual appearance
+    of the axiom's name is treated as part of its declaration, not as
+    external usage.
+
+    Skips matches inside block or line comments.
+    """
+    regions = []
+    axiom_re = re.compile(r'^axiom\s+(\S+)', re.MULTILINE)
+    terminator_re = re.compile(
+        r'\n\n|\n(?:axiom|theorem|def|lemma|instance|class|structure|'
+        r'namespace|section|end|opaque|abbrev)\s'
+    )
+    for m in axiom_re.finditer(content):
+        prefix = content[:m.start()]
+        if prefix.count('/-') > prefix.count('-/'):
+            continue
+        line_start = content.rfind('\n', 0, m.start()) + 1
+        if '--' in content[line_start:m.start()]:
+            continue
+        start_line = content[:m.start()].count('\n') + 1
+        rest = content[m.end():]
+        end_match = terminator_re.search(rest)
+        if end_match:
+            end_pos = m.end() + end_match.start()
+            end_line = content[:end_pos].count('\n') + 1
         else:
-            # Try partial match
-            for fpath, nids in file_to_nodes.items():
-                if ax_file.endswith(fpath) or fpath.endswith(ax_file):
-                    for nid in nids:
-                        axiom_to_nodes[ax["name"]].add(nid)
+            end_line = content.count('\n') + 1
+        regions.append((start_line, end_line, m.group(1)))
+    return regions
 
+
+def _namespaces_opened_in_file(content):
+    """Return the set of namespace paths ever opened in this file.
+
+    Lean's ``namespace`` / ``end`` blocks stack. This helper tracks the
+    stack and records every fully-qualified path that becomes the active
+    namespace at some point. Handles shorthand ``namespace A.B`` (which is
+    equivalent to ``namespace A; namespace B`` nested) by treating each dot
+    as a nesting level.
+
+    Used by :func:`find_axiom_usage` to scope bare short-name matches to
+    files that actually open the axiom's enclosing namespace. Without this
+    scope check, a bare short name like ``instGroup`` would be attributed
+    across every file that declares any instance named ``instGroup``.
+    """
+    opened = set()
+    stack = []
+    lines = content.split('\n')
+    in_block_comment = 0
+    for ln in lines:
+        stripped = ln.lstrip()
+        # Track block-comment state line-by-line (approximate — good enough).
+        # Count /- and -/ on this line, ignoring --.
+        #   Precise tracking isn't necessary for namespace extraction since
+        #   namespace keywords inside comments are rare and harmless.
+        opens = ln.count('/-')
+        closes = ln.count('-/')
+        line_starts_in_comment = in_block_comment > 0
+        in_block_comment = max(0, in_block_comment + opens - closes)
+        if line_starts_in_comment:
+            continue
+        if stripped.startswith('namespace '):
+            name = stripped[len('namespace '):].split()[0].rstrip()
+            parts = name.split('.')
+            for i in range(len(parts)):
+                prefix_path = '.'.join(parts[:i + 1])
+                parent = '.'.join(stack) if stack else ''
+                full_path = prefix_path if not parent else parent + '.' + prefix_path
+                opened.add(full_path)
+            stack.append(name)
+        elif stripped.startswith('end '):
+            name = stripped[len('end '):].split()[0].rstrip()
+            if stack and stack[-1] == name:
+                stack.pop()
+    return opened
+
+
+def find_axiom_usage(axioms, verbose=False):
+    """Compute file-level usage for each axiom (session 270, Agent H fix).
+
+    For each axiom, scans all PhysProof/**/*.lean files for textual
+    references to the axiom's identifier OUTSIDE comments and OUTSIDE the
+    axiom's own declaration region. An axiom is considered "used by file F"
+    iff some non-comment, non-declaration line in F references the axiom
+    via one of its qualified name forms:
+
+    - The fully-qualified name (e.g., ``PhysProof.ReflPos.OSHamiltonian_axiom``).
+    - The ``PhysProof``-stripped form (e.g., ``ReflPos.OSHamiltonian_axiom``).
+    - The bare short name (e.g., ``OSHamiltonian_axiom``) — but only in
+      files that actually open the axiom's enclosing namespace. This
+      catches in-namespace bare usage (``OSHamiltonian_axiom rp`` inside
+      ``namespace ReflPos``) without producing false positives from
+      unrelated declarations that happen to share the same short name
+      (e.g., the many ``instance instGroup`` declarations across Lie-group
+      files).
+
+    Replaces the prior file-co-location heuristic in :func:`map_axioms_to_nodes`.
+    Session 269 (Agent H) flagged that co-location over-attributes truly-dead
+    axioms (declared but never used) to every node in their declaring file,
+    leaking phantom dependency edges to downstream experiments.
+
+    Returns dict: ``axiom_full_name -> set(file_relpath)`` — files that
+    actually reference the axiom. Empty set means the axiom is unused (dead).
+    """
+    lean_dir = os.path.join(PROJECT_DIR, "PhysProof")
+    lean_files = sorted(
+        glob.glob(os.path.join(lean_dir, "**", "*.lean"), recursive=True)
+    )
+
+    # One pass: strip comments, mask axiom decl regions, record opened namespaces.
+    file_masked = {}
+    file_namespaces = {}
+    for fp in lean_files:
+        rel = os.path.relpath(fp, PROJECT_DIR)
+        try:
+            content = open(fp).read()
+        except OSError:
+            continue
+        stripped = _strip_lean_comments(content)
+        regions = _find_axiom_decl_regions(content)
+        if regions:
+            lines = stripped.split('\n')
+            for start_line, end_line, _ in regions:
+                # Mask inclusive range [start_line, end_line] (1-indexed).
+                lo = max(0, start_line - 1)
+                hi = min(len(lines), end_line)
+                for ln in range(lo, hi):
+                    lines[ln] = ''
+            stripped = '\n'.join(lines)
+        file_masked[rel] = stripped
+        file_namespaces[rel] = _namespaces_opened_in_file(content)
+
+    # Collect short names that are unique across all axioms. Ambiguous short
+    # names (e.g., 65 axioms share the short name "placeholder") would cause
+    # cross-axiom pollution if matched bare — so bare-short matching is
+    # restricted to unambiguous names.
+    short_counts = defaultdict(int)
+    for ax in axioms:
+        short_counts[ax["name"].rsplit(".", 1)[-1]] += 1
+    unique_shorts = {s for s, c in short_counts.items() if c == 1}
+
+    usage = defaultdict(set)
+    for ax in axioms:
+        full = ax["name"]
+        short = full.rsplit(".", 1)[-1]
+        # Enclosing namespace path for scope-checking bare matches.
+        enclosing_ns = full.rsplit(".", 1)[0] if "." in full else ""
+        # Qualified variants are always safe to match globally.
+        qualified_variants = {full}
+        if full.startswith("PhysProof."):
+            qualified_variants.add(full[len("PhysProof."):])
+        # Bare short-name match is scope-restricted to files whose opened
+        # namespaces include the axiom's enclosing namespace.
+        allow_bare = short in unique_shorts and short != full
+        qualified_pattern = re.compile(
+            r'(?<![A-Za-z0-9_\.])(?:'
+            + '|'.join(re.escape(v) for v in qualified_variants)
+            + r')(?![A-Za-z0-9_])'
+        )
+        bare_pattern = None
+        if allow_bare:
+            bare_pattern = re.compile(
+                r'(?<![A-Za-z0-9_\.])' + re.escape(short) + r'(?![A-Za-z0-9_])'
+            )
+        for rel, text in file_masked.items():
+            if qualified_pattern.search(text):
+                usage[full].add(rel)
+            elif bare_pattern is not None and enclosing_ns in file_namespaces.get(rel, set()):
+                if bare_pattern.search(text):
+                    usage[full].add(rel)
+
+    if verbose:
+        covered = sum(1 for v in usage.values() if v)
+        unused = len(axioms) - covered
+        print(
+            f"  Axiom usage: {covered}/{len(axioms)} axioms have ≥1 "
+            f"referencing file; {unused} are textually unused (dead)",
+            file=sys.stderr,
+        )
+
+    return usage
+
+
+def map_axioms_to_nodes(axioms, nodes, file_to_nodes, verbose=False):
+    """Map axiom declarations to sorry-db node ids via **actual textual usage**.
+
+    Session 270 (Agent H, session 269) replaces the prior declaration-file
+    co-location heuristic. The previous logic attributed every axiom in a
+    file to every sorry-db node in that file — including axioms declared
+    but never referenced, which leaked phantom dependency edges.
+
+    New logic:
+
+    1. Compute each axiom's usage set (files that textually reference the
+       axiom outside comments and outside declaration regions) via
+       :func:`find_axiom_usage`.
+    2. Attribute the axiom to sorry-db nodes whose file is in that usage
+       set.
+
+    Consequence: truly-dead axioms attribute to zero nodes → zero
+    experiments, as Agent H's finding intended.
+
+    Returns dict: ``axiom_name -> set(node_ids)``.
+    """
+    usage = find_axiom_usage(axioms, verbose=verbose)
+    axiom_to_nodes = defaultdict(set)
+    for ax in axioms:
+        full = ax["name"]
+        referencing_files = usage.get(full, set())
+        for fpath in referencing_files:
+            if fpath in file_to_nodes:
+                for nid in file_to_nodes[fpath]:
+                    axiom_to_nodes[full].add(nid)
     return axiom_to_nodes
 
 
@@ -546,7 +847,7 @@ def build_matrix(axioms, experiments, nodes, file_to_nodes, backward_edges,
     3. Check which ancestors are axiom-containing nodes.
     4. Also augment with contagion chain data.
     """
-    axiom_to_nodes = map_axioms_to_nodes(axioms, nodes, file_to_nodes)
+    axiom_to_nodes = map_axioms_to_nodes(axioms, nodes, file_to_nodes, verbose=verbose)
 
     # Build reverse: node_id -> set of axiom names in that node
     node_to_axioms = defaultdict(set)
