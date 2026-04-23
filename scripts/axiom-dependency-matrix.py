@@ -946,12 +946,39 @@ def reverse_matrix(matrix):
 # Step 5: Output
 # ============================================================
 
-def build_output(axioms, experiments, matrix, reverse_map):
-    """Build the output JSON structure."""
+def build_output(axioms, experiments, matrix, reverse_map, usage=None):
+    """Build the output JSON structure.
+
+    ``usage`` is an optional dict mapping each axiom's full name to a set of
+    files that reference it (outside comments and outside declaration
+    regions). When provided, the stats block gains a ``reachable_coverage``
+    section distinguishing *live* coverage (axioms referenced in a file that
+    contains at least one benchmark experiment — the existing
+    ``axioms_with_experiment_coverage`` metric) from *reachable* coverage
+    (axioms referenced in ANY Lean file — a broader denominator, added per
+    session-272 heartbeat-72 observation that RESERVED-but-unexercised
+    axioms should be distinguishable from genuinely-dead axioms).
+
+    Reachable coverage is always ≥ live coverage; their difference is the
+    set of axioms used somewhere in Lean proof source but not yet in any
+    benchmark test file.
+    """
     total_axioms = len(axioms)
     total_experiments = len(experiments)
     axioms_with_coverage = sum(1 for v in matrix.values() if v)
     coverage_pct = round(100 * axioms_with_coverage / total_axioms, 1) if total_axioms > 0 else 0
+
+    # Reachable-coverage: count axioms that have ANY textual usage in the
+    # Lean codebase, regardless of whether those usage sites happen to be
+    # benchmark test files.
+    if usage is not None:
+        axioms_with_any_usage = sum(1 for ax in axioms if usage.get(ax["name"]))
+    else:
+        axioms_with_any_usage = 0
+    reachable_coverage_pct = (
+        round(100 * axioms_with_any_usage / total_axioms, 1)
+        if total_axioms > 0 else 0
+    )
 
     level_labels = {0: "kernel", 1: "mathlib-debt", 2: "physics", 3: "placeholder"}
 
@@ -989,6 +1016,10 @@ def build_output(axioms, experiments, matrix, reverse_map):
             "total_experiments": total_experiments,
             "axioms_with_experiment_coverage": axioms_with_coverage,
             "coverage_pct": coverage_pct,
+            "axioms_with_any_usage": axioms_with_any_usage,
+            "reachable_coverage_pct": reachable_coverage_pct,
+            "dead_axioms": total_axioms - axioms_with_any_usage,
+            "reserved_axioms": max(0, axioms_with_any_usage - axioms_with_coverage),
             "by_level": {
                 level_labels[lvl]: {
                     "count": sum(1 for a in axioms if a["level"] == lvl),
@@ -1009,8 +1040,17 @@ def print_summary(output, file=sys.stderr):
     print("=" * 60, file=file)
     print(f"  Axioms:      {stats['total_axioms']}", file=file)
     print(f"  Experiments:  {stats['total_experiments']}", file=file)
-    print(f"  Coverage:     {stats['axioms_with_experiment_coverage']}/{stats['total_axioms']} axioms "
+    print(f"  Live cov:    {stats['axioms_with_experiment_coverage']}/{stats['total_axioms']} axioms "
           f"({stats['coverage_pct']}%) have experiment coverage", file=file)
+    # Session 274: reachable-coverage stats (live ≤ reachable).
+    reachable_n = stats.get('axioms_with_any_usage', 0)
+    reachable_pct = stats.get('reachable_coverage_pct', 0)
+    reserved_n = stats.get('reserved_axioms', 0)
+    dead_n = stats.get('dead_axioms', 0)
+    print(f"  Reachable:   {reachable_n}/{stats['total_axioms']} axioms "
+          f"({reachable_pct}%) referenced anywhere in Lean source", file=file)
+    print(f"  Reserved:    {reserved_n} axioms used in source but not tied to a benchmark experiment", file=file)
+    print(f"  Dead:        {dead_n} axioms not referenced anywhere (candidates for deletion)", file=file)
     print("", file=file)
 
     level_labels = {0: "kernel", 1: "mathlib-debt", 2: "physics", 3: "placeholder"}
@@ -1092,7 +1132,13 @@ def main():
                           backward_edges, contagion_chains, verbose)
 
     reverse_map = reverse_matrix(matrix)
-    output = build_output(axioms, experiments, matrix, reverse_map)
+
+    # Session 274: compute any-usage (reachable) coverage separately from
+    # experiment-coverage (live). See build_output docstring.
+    if verbose:
+        print("Computing reachable-coverage stats...", file=sys.stderr)
+    usage_map = find_axiom_usage(axioms, verbose=verbose)
+    output = build_output(axioms, experiments, matrix, reverse_map, usage=usage_map)
 
     if args.summary:
         stats = output["stats"]
