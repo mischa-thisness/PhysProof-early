@@ -559,7 +559,9 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
 - **[docs/AXIOM-DISCHARGE-PROTOCOL.md](docs/AXIOM-DISCHARGE-PROTOCOL.md)** — How to retire axioms honestly (vs. discharging against themselves)
-- **[docs/NEXT-LOOP-INSTRUCTIONS.md](docs/NEXT-LOOP-INSTRUCTIONS.md)** — Carry-forward instructions for autonomous-loop iterations
+- **[docs/WITNESS-DEPTH.md](docs/WITNESS-DEPTH.md)** — The fifth honest-count dimension the four detectors miss: a theorem can be proved at a declared (stub) witness level and unproved at the intended (rich) witness level. Governs the `_unconditional` companion convention for capstones like AWARENESS.
+- **[docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md)** — Why benchmarks in `Validation/` are theorems, not tests. The `TestablePrediction` scaffold (measurement + theoretical bound + consistency proof + falsifier + cross-reference), the coverage-as-proof-quality framing, and the sessions 269–273 triangle discovery as proof that breadth work surfaces structural mathematics.
+- **[docs/NEXT-LOOP-INSTRUCTIONS.md](docs/NEXT-LOOP-INSTRUCTIONS.md)** — Carry-forward mechanism for autonomous-loop iterations (how briefings surface durable items; not a static target list).
 
 **Reference-only (load when topical):**
 
