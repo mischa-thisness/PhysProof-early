@@ -491,6 +491,28 @@ if os.path.isfile('.retrospective.json'):
         'difficulty_accuracy': retro.get('difficulty_accuracy', []),
     }
 
+# Emission analytics — cross-session proved/signal trends (session 269 overhaul)
+if os.path.isfile('.emission-analytics.json'):
+    with open('.emission-analytics.json') as f:
+        emi_an = json.load(f)
+    intelligence['emission_analytics'] = {
+        'trends': emi_an.get('trends', {}),
+        'compliance': emi_an.get('compliance', {}),
+        'retrospective': emi_an.get('retrospective', {}),
+        'recent_sessions': emi_an.get('session_stats', [])[-30:],
+    }
+
+# Axiom debt — 128 axioms classified by trust level
+if os.path.isfile('.axiom-stratification.json'):
+    # Already loaded above into intelligence['axioms']. Compute a tiny
+    # summary card for the dashboard without re-reading the 90KB blob.
+    from collections import Counter as _Counter
+    _lvl = _Counter(a.get('level_name') for a in intelligence.get('axioms', []))
+    intelligence['axiom_debt_summary'] = {
+        'total': sum(_lvl.values()),
+        'by_level': dict(_lvl),
+    }
+
 # Build lean file index: basename → full PhysProof/ path for ALL .lean files
 lean_file_index = {}
 for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):

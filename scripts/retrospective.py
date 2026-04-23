@@ -78,24 +78,49 @@ def extract_briefing_targets(briefing_path):
     return targets[:10]  # Top 10
 
 
-def extract_proved_this_session():
-    """Find what was proved in the current session from activity.log."""
+def extract_proved_this_session(session_num: int | None = None):
+    """Find what was proved in the given session from the activity-log corpus.
+
+    Falls back to the most recent sane session when session_num is None.
+    Uses the shared `activity_log` reader so archive data is included.
+    The legacy implementation walked only the current activity.log and
+    used `session_start` as the boundary — which silently returned the
+    whole log whenever start-session.sh forgot to emit that event.
+    """
+    try:
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from activity_log import iter_events  # type: ignore
+    except ImportError:
+        return _legacy_extract_proved()
+
+    proved: list[str] = []
+    for e in iter_events(include_archive=True, event_types={"proved"}):
+        sid = e.get("session_id")
+        if sid is None or not isinstance(sid, int) or sid < 0 or sid >= 10000:
+            continue
+        if session_num is not None and sid != session_num:
+            continue
+        target = e.get("target", "")
+        if target:
+            proved.append(target)
+    return proved
+
+
+def _legacy_extract_proved():
+    """Fallback: parse JOURNAL/activity.log directly."""
     if not ACTIVITY_LOG.is_file():
         return []
-
     proved = []
     last_start = -1
     lines = ACTIVITY_LOG.read_text().splitlines()
-
     for i, line in enumerate(lines):
         if 'session_start' in line:
             last_start = i
-
     for line in lines[max(0, last_start):]:
         m = re.match(r'\[[\d:]+\]\s+proved\s+\|\s+(\S+)', line)
         if m:
             proved.append(m.group(1))
-
     return proved
 
 
@@ -212,7 +237,7 @@ def record_session(session_num):
 
     # Target accuracy
     predicted = extract_briefing_targets(BRIEFING)
-    proved = extract_proved_this_session()
+    proved = extract_proved_this_session(session_num)
     target_acc = compute_target_accuracy(predicted, proved)
 
     # Emission compliance

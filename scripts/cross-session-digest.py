@@ -141,20 +141,81 @@ def render_bucket(label: str, groups: List[dict], top: int) -> str:
     return "\n".join(out) + "\n"
 
 
+def _load_via_shared_reader(last_sessions: int) -> Dict[str, List[dict]]:
+    """Use scripts/activity_log.iter_events across current log + archives.
+
+    The legacy `parse()` function reads only the current activity.log,
+    which is capped at 10000 lines by `rotate-activity-log.sh` — so the
+    digest saw effectively zero history post-rotation. Since session 269
+    we delegate to the shared reader that stitches all logs together.
+    """
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    try:
+        from activity_log import iter_events  # type: ignore
+    except ImportError:
+        return {}
+
+    events_by_type: Dict[str, List[dict]] = defaultdict(list)
+    sid_seen: set = set()
+    # First pass: collect the most recent `last_sessions` session ids.
+    all_events = list(iter_events(include_archive=True))
+    session_order: List[int] = []
+    for e in all_events:
+        sid = e.get("session_id")
+        if sid is None or not isinstance(sid, int) or sid < 0 or sid >= 10000:
+            continue
+        if sid not in sid_seen:
+            sid_seen.add(sid)
+            session_order.append(sid)
+    session_cutoff = session_order[-last_sessions] if len(session_order) >= last_sessions else (session_order[0] if session_order else 0)
+
+    for e in all_events:
+        t = e.get("type")
+        if t not in INTERESTING:
+            continue
+        sid = e.get("session_id")
+        if sid is None or not isinstance(sid, int) or sid < session_cutoff or sid >= 10000:
+            continue
+        msg = e.get("message", "").strip()
+        if not msg or msg.startswith("<svg"):
+            continue
+        events_by_type[t].append({
+            "session": sid,
+            "target": e.get("target", "").strip(),
+            "msg": msg[:600],
+        })
+    return dict(events_by_type)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--activity-log", default="JOURNAL/activity.log")
+    ap.add_argument("--activity-log", default=None,
+                    help="(legacy) ignored when --shared is on; falls back to current log only")
     ap.add_argument("--last-sessions", type=int, default=20)
     ap.add_argument("--top", type=int, default=6)
+    ap.add_argument("--legacy", action="store_true",
+                    help="Use legacy single-file parser (pre-session-269)")
     args = ap.parse_args()
 
-    p = Path(args.activity_log)
-    if not p.exists():
-        print("_(activity.log unavailable)_")
-        return 0
-    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
-
-    events = parse(lines, args.last_sessions)
+    if args.legacy:
+        p = Path(args.activity_log or "JOURNAL/activity.log")
+        if not p.exists():
+            print("_(activity.log unavailable)_")
+            return 0
+        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+        events = parse(lines, args.last_sessions)
+    else:
+        events = _load_via_shared_reader(args.last_sessions)
+        if not events:
+            # Shared reader missing — fall back to legacy path.
+            p = Path(args.activity_log or "JOURNAL/activity.log")
+            if not p.exists():
+                print("_(activity.log unavailable)_")
+                return 0
+            lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+            events = parse(lines, args.last_sessions)
 
     # Classify difficulty_revision by direction
     rev = events.get("difficulty_revision", [])

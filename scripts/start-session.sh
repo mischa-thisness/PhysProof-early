@@ -68,6 +68,18 @@ SESSION_ID=$(printf '%03d' $SESSION_NUM)
 SESSION_FILE="JOURNAL/session-${SESSION_ID}.md"
 START_TIME=$(date +%s)
 
+# Persist session number so subprocesses (mark-briefing-ingested.sh,
+# auto-emit-thinking.py, emit-honesty-events.sh) resolve it without
+# re-grepping JOURNAL/. The old fallback `date +%y%m%d` produced ghost
+# ids like `session_260422` that polluted cross-session analytics.
+printf '%s\n' "$SESSION_NUM" > .session-number
+
+# Emit session_start so analytics can bound this session's events in the
+# activity log without having to infer from briefing targets. Firing this
+# before the heavy build step keeps the boundary timestamp close to the
+# actual session start.
+bash scripts/emit.sh session_start "session_${SESSION_NUM}" "session ${SESSION_ID} starting" 2>/dev/null || true
+
 echo "+==========================================+"
 echo "|   PhysProof Session $SESSION_ID                 |"
 echo "+==========================================+"

@@ -28,9 +28,23 @@ echo "Briefing ingestion confirmed at $(cat ${FLAGFILE})"
 # least one thinking-class emission. Claude should follow up with more
 # specific strategy / question / connection events as decisions are made.
 # Session 269: guarantees the creative-event stream opens on briefing ingest.
-SESSION_NUM="$(cat .session-number 2>/dev/null || date +%y%m%d)"
+# Resolve session number from .session-number, then the environment, then
+# the newest JOURNAL/session-NNN.md. The old `date +%y%m%d` fallback
+# produced ghost ids like 260422 that polluted analytics.
+if [ -n "${SESSION_ID:-}" ]; then
+    SESSION_NUM="$(printf '%s' "$SESSION_ID" | sed 's/^0*//')"
+    [ -z "$SESSION_NUM" ] && SESSION_NUM=0
+elif [ -s .session-number ]; then
+    SESSION_NUM="$(cat .session-number)"
+else
+    SESSION_NUM="$(ls -1 JOURNAL/session-*.md 2>/dev/null \
+        | sed -E 's|.*session-0*([0-9]+)\.md|\1|' \
+        | sort -n | tail -1)"
+    SESSION_NUM="${SESSION_NUM:-0}"
+fi
 PLAN_TEXT="session ${SESSION_NUM}: briefing ingested; specific strategy events to follow as work begins"
 bash scripts/emit.sh strategy "session_${SESSION_NUM}" "${PLAN_TEXT}" 2>/dev/null || true
+bash scripts/emit.sh session_start "session_${SESSION_NUM}" "briefing ingested — session ${SESSION_NUM} active" 2>/dev/null || true
 
 echo ""
 echo "CREATIVE EMISSION REMINDER (compliance target: 10 thinking + 15 activity / session):"

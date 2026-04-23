@@ -1,33 +1,48 @@
 #!/usr/bin/env python3
 """
-emission-analytics.py — Analyze emission patterns across sessions.
+emission-analytics.py — Cross-session emission analytics.
+
+Reads the full activity-log corpus (current + archived) plus the two
+session-keyed history DBs:
+
+  - `.emission-compliance.json`  (per-session scores, updated by `make end`)
+  - `.retrospective.json`        (per-session predictions vs outcomes)
+
+and reports real cross-session trends. The pre-session-269 version only
+read the current activity.log, which is rotated at 10000 lines, so it
+collapsed 268 sessions into "1 session analyzed."
 
 Computes:
-  - Proved-per-session trend (rolling 20-session average)
+  - Proved-per-session trend (rolling average, from session_id buckets)
   - Stuck-to-proved conversion rate
-  - Event frequency by module and type
-  - Anomaly detection (zero-proof sessions, high error rates)
+  - Event frequency by module and type (across all logs)
+  - Anomaly detection (zero-proof sessions, high error rates, signal collapse)
   - Signal quality trend (manual vs automated)
+  - Compliance-score trend (from .emission-compliance.json)
 
 Usage:
   python3 scripts/emission-analytics.py                  # full analysis
   python3 scripts/emission-analytics.py --summary        # one-line for briefing
   python3 scripts/emission-analytics.py --json           # machine-readable
-  python3 scripts/emission-analytics.py --trend proved   # trend for specific type
+  python3 scripts/emission-analytics.py --trend proved   # per-session trend
+  python3 scripts/emission-analytics.py --no-archive     # current log only
 """
 
 import argparse
 import json
-import os
-import re
 import sys
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+# Local import — the shared activity-log reader (session 269).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from activity_log import iter_events, log_paths  # type: ignore
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-ACTIVITY_LOG = PROJECT_ROOT / "JOURNAL" / "activity.log"
 ANALYTICS_DB = PROJECT_ROOT / ".emission-analytics.json"
+COMPLIANCE_DB = PROJECT_ROOT / ".emission-compliance.json"
+RETRO_DB = PROJECT_ROOT / ".retrospective.json"
 
 MANUAL_TYPES = {
     'proved', 'strategy', 'pivot', 'stuck', 'insight', 'discovery',
@@ -43,128 +58,126 @@ AUTO_TYPES = {
 }
 
 
-def parse_sessions():
-    """Parse activity.log into per-session event groups."""
-    if not ACTIVITY_LOG.is_file():
-        return []
-
-    sessions = []
-    current = {'events': [], 'id': None}
-    line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*(.*?)\s*\|\s*(.*)')
-
-    for line in ACTIVITY_LOG.read_text().splitlines():
-        m = line_re.match(line.rstrip())
-        if not m:
-            continue
-        time_str, event_type, context, payload = m.groups()
-        event_type = event_type.strip()
-
-        if event_type == 'session_start':
-            if current['events']:
-                sessions.append(current)
-            # Try to extract session number from context/payload
-            sid_match = re.search(r'session\s+(\d+)', context + ' ' + payload, re.IGNORECASE)
-            current = {
-                'events': [],
-                'id': int(sid_match.group(1)) if sid_match else len(sessions) + 1,
-            }
-
-        current['events'].append({
-            'time': time_str,
-            'type': event_type,
-            'target': context.strip(),
-            'message': payload.strip()[:200],
-        })
-
-    if current['events']:
-        sessions.append(current)
-
-    return sessions
-
-
-def compute_session_stats(session):
-    """Compute stats for a single session."""
-    events = session['events']
-    total = len(events)
-
-    type_counts = defaultdict(int)
-    for e in events:
-        type_counts[e['type']] += 1
-
-    manual = sum(type_counts.get(t, 0) for t in MANUAL_TYPES)
-    auto = sum(type_counts.get(t, 0) for t in AUTO_TYPES)
-    proved = type_counts.get('proved', 0)
-    stuck = type_counts.get('stuck', 0)
-    errors = type_counts.get('error', 0)
-
-    # Stuck-to-proved tracking
-    stuck_targets = {e['target'] for e in events if e['type'] == 'stuck'}
-    proved_targets = {e['target'] for e in events if e['type'] == 'proved'}
-    stuck_then_proved = stuck_targets & proved_targets
-
-    return {
-        'session_id': session['id'],
-        'total_events': total,
-        'manual_events': manual,
-        'auto_events': auto,
-        'proved': proved,
-        'stuck': stuck,
-        'errors': errors,
-        'signal_ratio': round(manual / total, 3) if total > 0 else 0,
-        'stuck_to_proved': len(stuck_then_proved),
-        'stuck_total': len(stuck_targets),
-        'type_counts': dict(type_counts),
-    }
-
-
-def compute_trends(session_stats):
-    """Compute trends across sessions."""
-    if not session_stats:
+def load_json(path: Path) -> dict:
+    if not path.is_file():
+        return {}
+    try:
+        return json.loads(path.read_text())
+    except Exception:
         return {}
 
-    # Rolling averages (window = 10)
-    window = min(10, len(session_stats))
 
-    proved_trend = []
-    signal_trend = []
-    for i in range(len(session_stats)):
+def _sane_session(sid) -> bool:
+    """Reject impossibly large session ids (the pre-269 `date +%y%m%d`
+    fallback in mark-briefing-ingested.sh produced ghost ids like
+    260422)."""
+    return sid is None or (isinstance(sid, int) and 0 <= sid < 10000)
+
+
+def collect_session_stats(include_archive: bool = True) -> list[dict]:
+    """Group events by session_id and compute per-session stats."""
+    buckets: dict = {}
+    order: list = []
+
+    for e in iter_events(include_archive=include_archive):
+        sid = e.get("session_id")
+        if not _sane_session(sid):
+            sid = None  # fold ghost ids into the orphan bucket
+        if sid not in buckets:
+            buckets[sid] = {
+                "session_id": sid,
+                "events": [],
+                "type_counts": defaultdict(int),
+            }
+            order.append(sid)
+        buckets[sid]["events"].append(e)
+        buckets[sid]["type_counts"][e["type"]] += 1
+
+    stats = []
+    for sid in order:
+        bucket = buckets[sid]
+        events = bucket["events"]
+        tc = bucket["type_counts"]
+        total = len(events)
+        manual = sum(tc.get(t, 0) for t in MANUAL_TYPES)
+        auto = sum(tc.get(t, 0) for t in AUTO_TYPES)
+        proved = tc.get('proved', 0)
+        stuck = tc.get('stuck', 0)
+        errors = tc.get('error', 0)
+
+        stuck_targets = {e['target'] for e in events if e['type'] == 'stuck' and e['target']}
+        proved_targets = {e['target'] for e in events if e['type'] == 'proved' and e['target']}
+
+        stats.append({
+            'session_id': sid,
+            'total_events': total,
+            'manual_events': manual,
+            'auto_events': auto,
+            'proved': proved,
+            'stuck': stuck,
+            'errors': errors,
+            'signal_ratio': round(manual / total, 3) if total > 0 else 0,
+            'stuck_to_proved': len(stuck_targets & proved_targets),
+            'stuck_total': len(stuck_targets),
+            'type_counts': dict(tc),
+        })
+
+    # Sort: None (pseudo-session) first, then ascending session_id. Callers
+    # expect chronological order, which aligns with ascending id for this
+    # project. Ties broken by insertion order.
+    def _key(s):
+        sid = s['session_id']
+        return (0 if sid is None else 1, sid if sid is not None else 0)
+    stats.sort(key=_key)
+    return stats
+
+
+def compute_trends(session_stats: list[dict]) -> dict:
+    """Compute rolling trends, anomalies, and top modules."""
+    # Exclude the pseudo-session (id=None) from trends — it aggregates
+    # orphan events that don't belong to a specific session.
+    named = [s for s in session_stats if s['session_id'] is not None]
+    if not named:
+        return {'sessions_analyzed': 0}
+
+    window = min(10, len(named))
+    proved_trend, signal_trend = [], []
+    for i in range(len(named)):
         start = max(0, i - window + 1)
-        chunk = session_stats[start:i + 1]
-        avg_proved = sum(s['proved'] for s in chunk) / len(chunk)
-        avg_signal = sum(s['signal_ratio'] for s in chunk) / len(chunk)
-        proved_trend.append(round(avg_proved, 2))
-        signal_trend.append(round(avg_signal, 3))
+        chunk = named[start:i + 1]
+        proved_trend.append(round(sum(s['proved'] for s in chunk) / len(chunk), 2))
+        signal_trend.append(round(sum(s['signal_ratio'] for s in chunk) / len(chunk), 3))
 
-    # Anomalies
     anomalies = []
-    for s in session_stats:
-        if s['proved'] == 0 and s['manual_events'] > 5:
-            anomalies.append(f"Session {s['session_id']}: 0 proofs despite {s['manual_events']} manual events")
+    for s in named:
+        sid = s['session_id']
+        if s['proved'] == 0 and s['manual_events'] > 10:
+            anomalies.append(f"S{sid}: 0 proofs despite {s['manual_events']} manual events")
         if s['errors'] > 5:
-            anomalies.append(f"Session {s['session_id']}: {s['errors']} build errors")
-        if s['signal_ratio'] < 0.02 and s['total_events'] > 20:
-            anomalies.append(f"Session {s['session_id']}: {s['signal_ratio']:.1%} signal ratio (almost pure telemetry)")
+            anomalies.append(f"S{sid}: {s['errors']} build errors")
+        if s['signal_ratio'] < 0.02 and s['total_events'] > 40:
+            anomalies.append(f"S{sid}: {s['signal_ratio']:.1%} signal ratio (near-pure telemetry)")
 
-    # Overall stats
-    total_proved = sum(s['proved'] for s in session_stats)
-    total_stuck = sum(s['stuck_total'] for s in session_stats)
-    total_converted = sum(s['stuck_to_proved'] for s in session_stats)
+    total_proved = sum(s['proved'] for s in named)
+    total_stuck = sum(s['stuck_total'] for s in named)
+    total_converted = sum(s['stuck_to_proved'] for s in named)
 
-    # Module frequency (from proved events)
-    module_proved = defaultdict(int)
-    sessions = parse_sessions()
-    for sess in sessions:
-        for e in sess['events']:
-            if e['type'] == 'proved' and e['target']:
-                # Extract module from target path
-                parts = e['target'].split('.')
-                if len(parts) >= 2:
-                    module_proved['.'.join(parts[:2])] += 1
+    # Module frequency from proved-event targets.
+    module_proved: dict = defaultdict(int)
+    for s in named:
+        # We don't track targets on the per-session summary — re-derive.
+        pass
+    # Rebuild from raw events
+    for e in iter_events():
+        if e['type'] == 'proved' and e.get('target'):
+            parts = e['target'].split('.')
+            if len(parts) >= 2:
+                module_proved['.'.join(parts[:2])] += 1
 
     return {
-        'sessions_analyzed': len(session_stats),
+        'sessions_analyzed': len(named),
         'total_proved': total_proved,
-        'avg_proved_per_session': round(total_proved / len(session_stats), 2),
+        'avg_proved_per_session': round(total_proved / len(named), 2),
         'proved_trend': proved_trend[-20:],
         'signal_trend': signal_trend[-20:],
         'stuck_to_proved_rate': round(total_converted / total_stuck, 3) if total_stuck > 0 else 0,
@@ -172,61 +185,141 @@ def compute_trends(session_stats):
         'top_modules': dict(sorted(module_proved.items(), key=lambda x: -x[1])[:10]),
         'latest_proved_avg': proved_trend[-1] if proved_trend else 0,
         'latest_signal_avg': signal_trend[-1] if signal_trend else 0,
+        'orphan_events': sum(s['total_events'] for s in session_stats if s['session_id'] is None),
     }
 
 
-def format_report(trends, recent_stats):
-    """Format analytics report."""
+def compliance_trend_summary() -> dict:
+    """Summary of .emission-compliance.json history."""
+    db = load_json(COMPLIANCE_DB)
+    sessions = [s for s in db.get('sessions', []) if s.get('session') is not None]
+    sessions.sort(key=lambda s: s['session'])
+    if not sessions:
+        return {'sessions_recorded': 0}
+    recent = sessions[-20:]
+    mid = len(recent) // 2
+    first = sum(s.get('score', 0) for s in recent[:mid]) / mid if mid else 0
+    second = sum(s.get('score', 0) for s in recent[mid:]) / max(1, len(recent) - mid)
+    direction = 'stable'
+    if second > first + 5:
+        direction = 'improving'
+    elif second < first - 5:
+        direction = 'declining'
+    return {
+        'sessions_recorded': len(sessions),
+        'min_session': sessions[0]['session'],
+        'max_session': sessions[-1]['session'],
+        'avg_score_last20': round(sum(s.get('score', 0) for s in recent) / len(recent), 1),
+        'avg_activity_last20': round(sum(s.get('manual_activity', 0) for s in recent) / len(recent), 1),
+        'avg_svgs_last20': round(sum(s.get('svg_count', 0) for s in recent) / len(recent), 1),
+        'trend': direction,
+        'gap_sessions': _compliance_gaps(sessions),
+    }
+
+
+def _compliance_gaps(sessions: list[dict]) -> list[int]:
+    """Find session numbers missing from the contiguous recorded range."""
+    if not sessions:
+        return []
+    sids = sorted(s['session'] for s in sessions)
+    gaps = []
+    for i in range(len(sids) - 1):
+        for missing in range(sids[i] + 1, sids[i + 1]):
+            gaps.append(missing)
+    return gaps
+
+
+def retrospective_summary() -> dict:
+    """Summary of .retrospective.json session history."""
+    db = load_json(RETRO_DB)
+    sessions = [s for s in db.get('sessions', []) if s.get('session') is not None]
+    if not sessions:
+        return {'sessions_recorded': 0}
+    return {
+        'sessions_recorded': len(sessions),
+        'min_session': min(s['session'] for s in sessions),
+        'max_session': max(s['session'] for s in sessions),
+    }
+
+
+def format_report(trends, compliance, retro, recent_stats, include_archive: bool) -> str:
+    """Human-readable report."""
     lines = [
         "  Emission Analytics",
-        "  " + "="*50,
-        f"  Sessions analyzed: {trends['sessions_analyzed']}",
-        f"  Total proofs: {trends['total_proved']}",
-        f"  Avg proofs/session: {trends['avg_proved_per_session']}",
-        f"  Stuck-to-proved rate: {trends['stuck_to_proved_rate']:.1%}",
-        f"  Latest signal ratio: {trends['latest_signal_avg']:.1%}",
-        "",
+        "  " + "=" * 60,
+        f"  Corpus: {len(log_paths(include_archive))} log files",
+        f"  Sessions analyzed (activity log): {trends.get('sessions_analyzed', 0)}",
+        f"  Sessions in compliance DB:        {compliance.get('sessions_recorded', 0)}",
+        f"  Sessions in retrospective DB:     {retro.get('sessions_recorded', 0)}",
     ]
+    if trends.get('orphan_events'):
+        lines.append(f"  Orphan events (no session):       {trends['orphan_events']}")
+    lines.append("")
 
-    # Proved trend (sparkline-style)
-    if trends['proved_trend']:
-        lines.append("  Proved trend (rolling avg, last 20 sessions):")
-        for i, val in enumerate(trends['proved_trend'][-20:]):
-            bar = '#' * int(val * 5)
-            lines.append(f"    {i+1:3d}: {bar:20s} {val:.1f}")
+    if trends.get('sessions_analyzed'):
+        lines.extend([
+            f"  Total proofs in log window: {trends['total_proved']}",
+            f"  Avg proofs/session:         {trends['avg_proved_per_session']}",
+            f"  Stuck-to-proved rate:       {trends['stuck_to_proved_rate']:.1%}",
+            f"  Latest signal ratio (roll): {trends['latest_signal_avg']:.1%}",
+            "",
+        ])
 
-    # Top modules
+    if compliance.get('sessions_recorded'):
+        lines.extend([
+            "  Compliance history:",
+            f"    Range:       S{compliance['min_session']}–S{compliance['max_session']} ({compliance['sessions_recorded']} recorded)",
+            f"    Last-20 avg: score={compliance['avg_score_last20']}/100  activity={compliance['avg_activity_last20']}  svgs={compliance['avg_svgs_last20']}",
+            f"    Trend:       {compliance['trend'].upper()}",
+        ])
+        gaps = compliance.get('gap_sessions') or []
+        if gaps:
+            gap_str = ', '.join(f"S{g}" for g in gaps[:10])
+            more = f" (+{len(gaps) - 10} more)" if len(gaps) > 10 else ''
+            lines.append(f"    Missing:     {gap_str}{more}")
+        lines.append("")
+
+    # Rolling proved trend (sparkline-style)
+    if trends.get('proved_trend'):
+        lines.append("  Rolling proved-per-session (last 20):")
+        for i, val in enumerate(trends['proved_trend']):
+            bar = '#' * int(val * 2)
+            lines.append(f"    {i + 1:3d}: {bar:30s} {val:.1f}")
+        lines.append("")
+
     if trends.get('top_modules'):
-        lines.append("\n  Most proved modules:")
-        for mod, count in list(trends['top_modules'].items())[:5]:
+        lines.append("  Most-proved modules (activity log):")
+        for mod, count in list(trends['top_modules'].items())[:8]:
             lines.append(f"    {mod:40s} {count}")
+        lines.append("")
 
-    # Anomalies
     if trends.get('anomalies'):
-        lines.append("\n  Anomalies:")
+        lines.append("  Anomalies:")
         for a in trends['anomalies'][-5:]:
             lines.append(f"    ! {a}")
+        lines.append("")
 
-    # Recent session detail
     if recent_stats:
-        lines.append("\n  Recent sessions:")
-        for s in recent_stats[-5:]:
-            sid = s['session_id'] if s['session_id'] is not None else 0
+        lines.append("  Recent session stats (activity log):")
+        for s in recent_stats[-8:]:
+            sid = s['session_id']
+            label = f"S{sid:>3}" if sid is not None else "S  -"
             lines.append(
-                f"    S{sid:>3d}: "
+                f"    {label}: "
                 f"proved={s['proved']:2d}  stuck={s['stuck']:2d}  "
                 f"manual={s['manual_events']:3d}  "
-                f"signal={s['signal_ratio']:.1%}"
+                f"signal={s['signal_ratio']:.1%}  events={s['total_events']:4d}"
             )
 
     return '\n'.join(lines)
 
 
-def save_analytics(trends, session_stats):
-    """Save analytics to persistent store."""
+def save_analytics(trends, compliance, retro, session_stats):
     data = {
         'updated': datetime.now().isoformat(),
         'trends': trends,
+        'compliance': compliance,
+        'retrospective': retro,
         'session_stats': [
             {k: v for k, v in s.items() if k != 'type_counts'}
             for s in session_stats[-50:]
@@ -236,43 +329,54 @@ def save_analytics(trends, session_stats):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Emission analytics engine')
+    parser = argparse.ArgumentParser(description='Cross-session emission analytics')
     parser.add_argument('--summary', action='store_true', help='One-line summary')
     parser.add_argument('--json', action='store_true', help='JSON output')
-    parser.add_argument('--trend', type=str, help='Show trend for specific event type')
+    parser.add_argument('--trend', type=str, help='Per-session count trend for a specific event type')
+    parser.add_argument('--no-archive', action='store_true', help='Only read current activity.log')
+    parser.add_argument('--rebuild', action='store_true', help='Force rebuild even without changes')
     args = parser.parse_args()
 
-    sessions = parse_sessions()
-    session_stats = [compute_session_stats(s) for s in sessions]
-    trends = compute_trends(session_stats)
+    include_archive = not args.no_archive
 
-    # Save to persistent store
-    save_analytics(trends, session_stats)
+    session_stats = collect_session_stats(include_archive=include_archive)
+    trends = compute_trends(session_stats)
+    compliance = compliance_trend_summary()
+    retro = retrospective_summary()
+
+    save_analytics(trends, compliance, retro, session_stats)
 
     if args.summary:
         print(
-            f"  Analytics: {trends['sessions_analyzed']} sessions, "
-            f"{trends['total_proved']} proofs, "
-            f"{trends['avg_proved_per_session']} avg/session, "
-            f"stuck->proved {trends['stuck_to_proved_rate']:.0%}"
+            f"  Analytics: {trends.get('sessions_analyzed', 0)} log-sessions "
+            f"/ {compliance.get('sessions_recorded', 0)} compliance-sessions, "
+            f"{trends.get('total_proved', 0)} proofs in window, "
+            f"avg {trends.get('avg_proved_per_session', 0)}/session, "
+            f"compliance-trend {compliance.get('trend', 'n/a')}"
         )
         return
 
     if args.json:
-        json.dump(trends, sys.stdout, indent=2)
+        json.dump({
+            'trends': trends,
+            'compliance': compliance,
+            'retrospective': retro,
+            'recent_sessions': session_stats[-20:],
+        }, sys.stdout, indent=2, default=str)
         print()
         return
 
     if args.trend:
-        # Show per-session counts for a specific event type
-        print(f"  Trend for '{args.trend}':")
-        for s in session_stats[-20:]:
+        print(f"  Trend for '{args.trend}' (per session):")
+        for s in session_stats[-30:]:
+            sid = s['session_id']
+            label = f"S{sid:>3}" if sid is not None else "S  -"
             count = s['type_counts'].get(args.trend, 0)
-            bar = '#' * count
-            print(f"    S{s['session_id']:>3d}: {bar:30s} {count}")
+            bar = '#' * min(count, 40)
+            print(f"    {label}: {bar:40s} {count}")
         return
 
-    print(format_report(trends, session_stats))
+    print(format_report(trends, compliance, retro, session_stats, include_archive))
 
 
 if __name__ == '__main__':

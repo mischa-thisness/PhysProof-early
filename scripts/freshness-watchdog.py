@@ -250,7 +250,62 @@ def run_repair(check_name, repair_action):
             print(f"    Failed: {e}")
             return False
 
+    elif repair_action == 'rebuild-analytics':
+        print(f"  Repairing: rebuilding analytics DB...")
+        try:
+            subprocess.run(
+                ['python3', 'scripts/emission-analytics.py', '--json'],
+                capture_output=True, timeout=120, cwd=str(PROJECT_ROOT)
+            )
+            return True
+        except Exception as e:
+            print(f"    Failed: {e}")
+            return False
+
     return False
+
+
+def check_analytics_db():
+    """Check .emission-analytics.json is fresh and has real data.
+
+    Flags the pre-session-269 "1 session analyzed" regression if it
+    resurfaces: if the stored session_stats has <5 entries despite the
+    activity-log corpus covering many sessions, analytics is broken.
+    """
+    path = PROJECT_ROOT / '.emission-analytics.json'
+    if not path.is_file():
+        return 'YELLOW', 'Analytics DB missing — run `make analytics`', 'rebuild-analytics'
+    try:
+        data = json.loads(path.read_text())
+    except Exception as exc:
+        return 'RED', f'Analytics DB parse failed: {exc}', 'rebuild-analytics'
+    stats = data.get('session_stats', [])
+    trends = data.get('trends', {})
+    sessions = trends.get('sessions_analyzed', 0)
+    if sessions <= 1:
+        return 'RED', f'Analytics reports only {sessions} session(s) — archive parser broken', 'rebuild-analytics'
+    if len(stats) < 5:
+        return 'YELLOW', f'Only {len(stats)} session_stats recorded (min 5 expected)', 'rebuild-analytics'
+    age_h = (time.time() - path.stat().st_mtime) / 3600
+    if age_h > 24:
+        return 'YELLOW', f'Analytics DB is {age_h:.1f}h old ({sessions} sessions)', 'rebuild-analytics'
+    return 'GREEN', f'Analytics DB current ({sessions} sessions, {len(stats)} recent-stats)', None
+
+
+def check_retrospective_db():
+    """Check .retrospective.json has accumulating session data."""
+    path = PROJECT_ROOT / '.retrospective.json'
+    if not path.is_file():
+        return 'YELLOW', 'Retrospective DB missing', None
+    try:
+        data = json.loads(path.read_text())
+    except Exception:
+        return 'RED', 'Retrospective DB parse failed', None
+    sessions = data.get('sessions', [])
+    if len(sessions) < 3:
+        return 'YELLOW', f'Only {len(sessions)} sessions in retrospective (insufficient for trends)', None
+    age_h = (time.time() - path.stat().st_mtime) / 3600
+    return 'GREEN', f'Retrospective DB has {len(sessions)} sessions (age {age_h:.1f}h)', None
 
 
 def run_all_checks():
@@ -264,6 +319,8 @@ def run_all_checks():
     results.append(('dashboard_sync', *check_dashboard_sync()))
     results.append(('sorry_db', *check_sorry_db()))
     results.append(('compliance_db', *check_compliance_db()))
+    results.append(('analytics_db', *check_analytics_db()))
+    results.append(('retrospective_db', *check_retrospective_db()))
     return results
 
 
