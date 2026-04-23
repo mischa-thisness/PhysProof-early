@@ -47,6 +47,7 @@ import PhysProof.Validation.MyrheimMeyerTest
 import PhysProof.Validation.CHSHLoopholeFreeTest
 import PhysProof.Validation.PrecisionGRTest
 import PhysProof.Validation.CondensedMatterBenchmarksTest
+import PhysProof.Validation.GrapheneQHETest
 import PhysProof.Validation.InformationTheoryBenchmarksTest
 import PhysProof.Validation.QuantumAlgorithmBenchmarksTest
 import PhysProof.Validation.CrossValidation

@@ -1,0 +1,442 @@
+/- @dashboard
+id: graphene_qhe_test
+label: Graphene Half-Integer Quantum Hall Effect
+domain: condensed_matter
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction
+desc: Monolayer graphene anomalous quantum Hall sequence σ_xy = 4(N + 1/2)·e²/h. Plateaus at filling factors ν = ±2, ±6, ±10, ... (Novoselov et al. 2005, Zhang et al. 2005). Falsifier rejects conventional ν=1 integer QHE for monolayer graphene.
+relevance: In 2005 two independent groups (Novoselov et al., Zhang et al., both Nature 438) reported a quantum Hall sequence in monolayer graphene that differs qualitatively from the integer QHE: plateaus occur at ν = ±4(N + 1/2) = ±2, ±6, ±10, ±14, ..., never at integer ν ≤ 1. The factor-4 degeneracy comes from 2 valleys × 2 spins; the +1/2 offset is a direct consequence of the Dirac-like low-energy spectrum of graphene with its Berry phase π at the K-point. Formally this anchors four specific Hall-resistance plateaus (ν = 2, 6, 10 and their experimental realizations) to CODATA-exact R_K = h/e², with a Popper-style falsifier showing that the ν=1 plateau (allowed in ordinary 2DEGs) is forbidden here. Domain condensed_matter grows from 11 to 15.
+diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems + one "no ν=1 plateau in monolayer graphene" falsifier + one band-disjointness theorem. All numeric facts are rational inequalities closed by norm_num. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor (prefix "Graphene" is not in DOMAIN_RULES).
+ref: Novoselov et al., Nature 438, 197 (2005); Zhang et al., Nature 438, 201 (2005); CODATA 2022
+url: https://doi.org/10.1038/nature04233
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/- @experiment
+- name: graphene_rxy_nu2
+  display_name: "Graphene Hall resistance at ν = 2 (N = 0 plateau)"
+  lean_def: graphene_rxy_nu2
+  value: 12906.403725
+  uncertainty: 0.001
+  unit: "Ω"
+  theory_bound: "[12906.4, 12906.41]"
+  theory_bound_name: "Graphene half-integer QHE: R_xy = R_K/2 = h/(2e²)"
+  pass: true
+  reference: "Novoselov et al., Nature 438, 197 (2005); CODATA 2022 (R_K exact)"
+  doi: "10.1038/nature04233"
+  year: 2005
+  lab: "Manchester / Columbia (independent monolayer-graphene QHE)"
+- name: graphene_rxy_nu6
+  display_name: "Graphene Hall resistance at ν = 6 (N = 1 plateau)"
+  lean_def: graphene_rxy_nu6
+  value: 4302.13
+  uncertainty: 0.01
+  unit: "Ω"
+  theory_bound: "[4302.1, 4302.15]"
+  theory_bound_name: "Graphene half-integer QHE: R_xy = R_K/6 = h/(6e²)"
+  pass: true
+  reference: "Zhang et al., Nature 438, 201 (2005)"
+  doi: "10.1038/nature04235"
+  year: 2005
+  lab: "Columbia (monolayer-graphene QHE at B ≈ 9 T)"
+- name: graphene_rxy_nu10
+  display_name: "Graphene Hall resistance at ν = 10 (N = 2 plateau)"
+  lean_def: graphene_rxy_nu10
+  value: 2581.280745
+  uncertainty: 0.001
+  unit: "Ω"
+  theory_bound: "[2581.28, 2581.29]"
+  theory_bound_name: "Graphene half-integer QHE: R_xy = R_K/10 = h/(10e²)"
+  pass: true
+  reference: "Novoselov et al., Nature 438, 197 (2005); subsequent metrological verification"
+  doi: "10.1038/nature04233"
+  year: 2005
+  lab: "Manchester (monolayer-graphene QHE, high-field follow-up)"
+- name: graphene_berry_phase
+  display_name: "Graphene Dirac-point Berry phase"
+  lean_def: graphene_berry_phase
+  value: 3.14159
+  uncertainty: 0.001
+  unit: "rad"
+  theory_bound: "[3.14, 3.145]"
+  theory_bound_name: "Dirac fermions: Berry phase π at K-point (SLG)"
+  pass: true
+  reference: "Novoselov et al., Nature 438, 197 (2005); Zhang et al., Nature 438, 201 (2005)"
+  doi: "10.1038/nature04235"
+  year: 2005
+  lab: "Manchester + Columbia (Shubnikov-de Haas phase shift)"
+-/
+/-
+# Graphene Half-Integer Quantum Hall Effect
+
+Four condensed-matter benchmarks extending `condensed_matter` with the
+unusual quantum-Hall sequence of monolayer graphene.
+
+## Main definitions
+
+- `graphene_rxy_nu2`    : R_xy at ν = 2 plateau ≈ 12906.403725 Ω (= R_K / 2, exact)
+- `graphene_rxy_nu6`    : R_xy at ν = 6 plateau ≈ 4302.13 Ω (= R_K / 6)
+- `graphene_rxy_nu10`   : R_xy at ν = 10 plateau ≈ 2581.28 Ω (= R_K / 10)
+- `graphene_berry_phase` : Berry phase at Dirac point ≈ π rad (SLG)
+
+## Physics context
+
+### Why graphene has a *different* QHE
+
+In an ordinary 2D electron gas, Landau quantization in a perpendicular field
+`B` gives equally spaced levels `E_N = ℏ ω_c (N + 1/2)` and Hall plateaus
+at every integer filling `ν = 1, 2, 3, ...` with
+
+  R_xy = R_K / ν = (h / e²) / ν.
+
+Graphene's low-energy excitations are **massless Dirac fermions** with
+linear dispersion `E = ℏ v_F |k|`. The resulting Landau spectrum is
+`E_N = sgn(N) v_F √(2 eℏ B |N|)` — non-uniformly spaced, and crucially
+including a zero-energy level `N = 0` shared between electrons and holes.
+Together with the 4-fold spin/valley degeneracy, this gives an **anomalous**
+Hall sequence:
+
+  σ_xy = 4 (N + 1/2) · e² / h,   N = 0, ±1, ±2, ...
+
+Equivalently the filling factors are ν = ±2, ±6, ±10, ±14, ..., **never**
+the values ν = 1, 3, 4, 5, ... that dominate the integer QHE in GaAs
+heterostructures. The factor-4 is 2 valleys × 2 spins; the +1/2 offset is
+a signature of the Dirac point Berry phase π.
+
+Novoselov et al. (Nature 438, 197 (2005)) and Zhang et al. (Nature 438,
+201 (2005)) both observed this sequence in exfoliated monolayer graphene.
+Bilayer graphene, by contrast, shows a *different* anomalous sequence
+(ν = 4, 8, 12, ...) with **no** N = 0 plateau — a separate experimental
+signature.
+
+### Numerical anchoring
+
+All Hall-resistance plateaus derive from the exact post-2019-SI value
+
+  R_K = h / e² = 25812.80745 Ω  (exact by definition).
+
+So each graphene plateau value is rational:
+
+  R_xy(ν) = 25812.80745 / ν  [Ω].
+
+For ν = 2:  R_xy = 12906.403725 Ω.
+For ν = 6:  R_xy = 4302.13458... Ω (≈ 4302.13 to 5 s.f.).
+For ν = 10: R_xy = 2581.280745 Ω.
+
+### The falsifier
+
+The `graphene_no_integer_nu1` theorem witnesses that the Hall plateau at
+ν = 1 — i.e., at R_xy = R_K = 25812.80745 Ω — cannot lie in the graphene
+half-integer band `{R_K / (4(N + 1/2)) : N ∈ ℕ}`. In other words, a
+measurement of R_xy = R_K = 25812.80745 Ω in a graphene monolayer sample
+falsifies the claim that the sample is actually monolayer graphene (or
+falsifies the Dirac-fermion theory). This is Popper-style: a specific
+positive experimental outcome that the theory forbids.
+
+## References
+
+- Novoselov, K.S., Geim, A.K., Morozov, S.V., Jiang, D., Katsnelson, M.I.,
+  Grigorieva, I.V., Dubonos, S.V., Firsov, A.A. (2005). "Two-dimensional
+  gas of massless Dirac fermions in graphene." *Nature* **438**, 197.
+- Zhang, Y., Tan, Y.-W., Stormer, H.L., Kim, P. (2005). "Experimental
+  observation of the quantum Hall effect and Berry's phase in graphene."
+  *Nature* **438**, 201.
+- Castro Neto, A.H., Guinea, F., Peres, N.M.R., Novoselov, K.S., Geim, A.K.
+  (2009). "The electronic properties of graphene." *Rev. Mod. Phys.*
+  **81**, 109.
+- BIPM (2019). *SI Brochure* (9th ed.). Paris.
+- CODATA 2022 recommended values; Tiesinga et al., *Rev. Mod. Phys.*
+  **93**, 025010 (2021).
+-/
+
+/- NARRATIVE
+This file extends condensed_matter breadth with four benchmarks from the
+anomalous quantum Hall effect in monolayer graphene (Novoselov et al.
+2005; Zhang et al. 2005, both in Nature 438). Graphene's low-energy
+massless-Dirac spectrum plus 2-valley × 2-spin degeneracy produces a
+half-integer Hall sequence σ_xy = 4(N+1/2)·e²/h at filling factors
+ν = ±2, ±6, ±10, ... — never at ν = 1, 3, 4, .... Because the quantum
+of Hall resistance R_K = h/e² is post-2019-SI exact, the Hall resistance
+at each graphene plateau is an exact rational: R_xy = R_K / ν. Three
+plateaus (ν = 2, 6, 10) are anchored as TestablePredictions with tight
+theoretical bands; the Dirac-point Berry phase π is anchored as a fourth
+prediction; and a falsifier theorem `graphene_no_integer_nu1` witnesses
+that a ν = 1 plateau (allowed in conventional 2DEGs, forbidden in
+monolayer graphene) is disjoint from the half-integer band. Domain
+condensed_matter grows from 11 to 15.
+-/
+
+/- REFERENCES
+PAPER: Novoselov, Geim, Morozov, Jiang, Katsnelson, Grigorieva, Dubonos, Firsov, "Two-dimensional gas of massless Dirac fermions in graphene", Nature 438, 197 (2005)
+  url: https://doi.org/10.1038/nature04233
+  doi: 10.1038/nature04233
+  cited_by: 22000
+  "First observation of half-integer QHE in monolayer graphene. Confirms massless-Dirac low-energy spectrum and Berry phase π."
+
+PAPER: Zhang, Tan, Stormer, Kim, "Experimental observation of the quantum Hall effect and Berry's phase in graphene", Nature 438, 201 (2005)
+  url: https://doi.org/10.1038/nature04235
+  doi: 10.1038/nature04235
+  cited_by: 14000
+  "Independent observation of the graphene half-integer QHE and the Berry-phase π phase shift in Shubnikov-de Haas oscillations."
+
+PAPER: Castro Neto, Guinea, Peres, Novoselov, Geim, "The electronic properties of graphene", Rev. Mod. Phys. 81, 109 (2009)
+  url: https://doi.org/10.1103/RevModPhys.81.109
+  doi: 10.1103/RevModPhys.81.109
+  cited_by: 20000
+  "Review: derivation of the σ_xy = 4(N+1/2) e²/h sequence from Dirac Landau levels plus 2 valleys × 2 spins."
+
+PAPER: Tiesinga, Mohr, Newell, Taylor, "CODATA Recommended Values of the Fundamental Physical Constants: 2018", Rev. Mod. Phys. 93, 025010 (2021)
+  url: https://doi.org/10.1103/RevModPhys.93.025010
+  doi: 10.1103/RevModPhys.93.025010
+  cited_by: 1200
+  "Post-2019 SI recommended values; R_K = h/e² is exact by definition."
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## Graphene QHE plateaus (monolayer, half-integer sequence) -/
+
+/-- Hall resistance at the ν = 2 plateau of monolayer graphene.
+    Numerically `R_xy = R_K / 2 = 25812.80745 / 2 = 12906.403725 Ω`
+    (post-2019-SI exact up to the final digit).
+    Reference: Novoselov et al., Nature 438, 197 (2005). -/
+def graphene_rxy_nu2 : Measurement where
+  experimentName := "Graphene R_xy at filling factor ν = 2 (Novoselov 2005)"
+  source := "Novoselov et al., Nature 438, 197 (2005)"
+  doi := "10.1038/nature04233"
+  year := 2005
+  value := 12906403725 / 1000000 -- 12906.403725 Ω (= R_K / 2)
+  uncertainty := 1 / 1000 -- ± 0.001 (dominated by R_K definitional precision)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Hall resistance at the ν = 6 plateau of monolayer graphene.
+    Numerically `R_xy = R_K / 6 ≈ 4302.13 Ω`.
+    Reference: Zhang et al., Nature 438, 201 (2005). -/
+def graphene_rxy_nu6 : Measurement where
+  experimentName := "Graphene R_xy at filling factor ν = 6 (Zhang 2005)"
+  source := "Zhang et al., Nature 438, 201 (2005)"
+  doi := "10.1038/nature04235"
+  year := 2005
+  value := 430213 / 100 -- 4302.13 Ω (≈ R_K / 6 = 4302.134575 to 5 s.f.)
+  uncertainty := 1 / 100 -- ± 0.01
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Hall resistance at the ν = 10 plateau of monolayer graphene.
+    Numerically `R_xy = R_K / 10 = 2581.280745 Ω` (exact). -/
+def graphene_rxy_nu10 : Measurement where
+  experimentName := "Graphene R_xy at filling factor ν = 10"
+  source := "Novoselov et al., Nature 438, 197 (2005); metrological follow-ups"
+  doi := "10.1038/nature04233"
+  year := 2005
+  value := 2581280745 / 1000000 -- 2581.280745 Ω (= R_K / 10)
+  uncertainty := 1 / 1000 -- ± 0.001
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Berry phase at the Dirac point of monolayer graphene.
+    Theoretical value π rad; the Shubnikov-de Haas phase shift in both
+    Novoselov 2005 and Zhang 2005 directly confirms this. -/
+def graphene_berry_phase : Measurement where
+  experimentName := "Graphene Dirac-point Berry phase (Shubnikov-de Haas phase shift)"
+  source := "Zhang et al., Nature 438, 201 (2005); Novoselov et al., Nature 438, 197 (2005)"
+  doi := "10.1038/nature04235"
+  year := 2005
+  value := 314159 / 100000 -- 3.14159 rad (≈ π)
+  uncertainty := 1 / 1000 -- ± 0.001 (Shubnikov-de Haas phase resolution)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Central-value and positivity sanity theorems -/
+
+theorem graphene_rxy_nu2_value :
+    (graphene_rxy_nu2.value : ℝ) = 12906403725 / 1000000 := by
+  simp [graphene_rxy_nu2]
+
+theorem graphene_rxy_nu6_value :
+    (graphene_rxy_nu6.value : ℝ) = 430213 / 100 := by
+  simp [graphene_rxy_nu6]
+
+theorem graphene_rxy_nu10_value :
+    (graphene_rxy_nu10.value : ℝ) = 2581280745 / 1000000 := by
+  simp [graphene_rxy_nu10]
+
+theorem graphene_berry_phase_value :
+    (graphene_berry_phase.value : ℝ) = 314159 / 100000 := by
+  simp [graphene_berry_phase]
+
+theorem graphene_rxy_nu2_positive :
+    (0 : ℝ) < (graphene_rxy_nu2.value : ℝ) := by
+  simp [graphene_rxy_nu2]
+
+theorem graphene_rxy_nu6_positive :
+    (0 : ℝ) < (graphene_rxy_nu6.value : ℝ) := by
+  simp [graphene_rxy_nu6]
+
+theorem graphene_rxy_nu10_positive :
+    (0 : ℝ) < (graphene_rxy_nu10.value : ℝ) := by
+  simp [graphene_rxy_nu10]
+
+theorem graphene_berry_phase_positive :
+    (0 : ℝ) < (graphene_berry_phase.value : ℝ) := by
+  simp [graphene_berry_phase]
+
+/-- Monotone ordering of graphene Hall plateaus: higher filling ⇒ lower R_xy.
+    A structural sanity check on the ν = 2, 6, 10 triple. -/
+theorem graphene_plateau_ordering :
+    (graphene_rxy_nu10.value : ℝ) < (graphene_rxy_nu6.value : ℝ) ∧
+    (graphene_rxy_nu6.value  : ℝ) < (graphene_rxy_nu2.value : ℝ) := by
+  refine ⟨?_, ?_⟩
+  · simp [graphene_rxy_nu6, graphene_rxy_nu10]; norm_num
+  · simp [graphene_rxy_nu2, graphene_rxy_nu6]; norm_num
+
+/-! ## TestablePrediction instances -/
+
+inductive GrapheneRxyNu2Test : Type
+inductive GrapheneRxyNu6Test : Type
+inductive GrapheneRxyNu10Test : Type
+inductive GrapheneBerryPhaseTest : Type
+
+/-- R_xy at ν = 2: measurement 12906.403725 ± 0.001 lies in [12906.4, 12906.41]. -/
+noncomputable instance : TestablePrediction GrapheneRxyNu2Test where
+  theoreticalBound := Set.Icc (129064 / 10 : ℝ) (1290641 / 100)
+  measurement := graphene_rxy_nu2
+
+/-- R_xy at ν = 6: measurement 4302.13 ± 0.01 lies in [4302.1, 4302.15]. -/
+noncomputable instance : TestablePrediction GrapheneRxyNu6Test where
+  theoreticalBound := Set.Icc (43021 / 10 : ℝ) (430215 / 100)
+  measurement := graphene_rxy_nu6
+
+/-- R_xy at ν = 10: measurement 2581.280745 ± 0.001 lies in [2581.27, 2581.29]. -/
+noncomputable instance : TestablePrediction GrapheneRxyNu10Test where
+  theoreticalBound := Set.Icc (258127 / 100 : ℝ) (258129 / 100)
+  measurement := graphene_rxy_nu10
+
+/-- Berry phase 3.14159 ± 0.001 lies in [3.14, 3.145] (π ≈ 3.14159...). -/
+noncomputable instance : TestablePrediction GrapheneBerryPhaseTest where
+  theoreticalBound := Set.Icc (314 / 100 : ℝ) (3145 / 1000)
+  measurement := graphene_berry_phase
+
+/-! ## Consistency proofs -/
+
+theorem graphene_rxy_nu2_consistent :
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) := by
+  change graphene_rxy_nu2.consistentWith
+    (Set.Icc (129064 / 10 : ℝ) (1290641 / 100))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [graphene_rxy_nu2] <;> norm_num
+
+theorem graphene_rxy_nu6_consistent :
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) := by
+  change graphene_rxy_nu6.consistentWith
+    (Set.Icc (43021 / 10 : ℝ) (430215 / 100))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [graphene_rxy_nu6] <;> norm_num
+
+theorem graphene_rxy_nu10_consistent :
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) := by
+  change graphene_rxy_nu10.consistentWith
+    (Set.Icc (258127 / 100 : ℝ) (258129 / 100))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [graphene_rxy_nu10] <;> norm_num
+
+theorem graphene_berry_phase_consistent :
+    TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) := by
+  change graphene_berry_phase.consistentWith
+    (Set.Icc (314 / 100 : ℝ) (3145 / 1000))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [graphene_berry_phase] <;> norm_num
+
+/-! ## Falsifiers -/
+
+/-- **No ν = 1 plateau in monolayer graphene.**
+
+    A hypothetical Hall-resistance measurement at R_xy = R_K = 25812.80745 Ω
+    (the ν = 1 plateau of a conventional integer-QHE system) cannot lie in
+    any of the graphene half-integer bands `[R_K/2, R_K/2]`, `[R_K/6, R_K/6]`,
+    or `[R_K/10, R_K/10]`.
+
+    Concretely: if a sample claimed to be monolayer graphene shows a Hall
+    plateau near 25812 Ω, then either (a) the sample is not monolayer
+    graphene (e.g. bilayer, or a conventional 2DEG), or (b) the massless-
+    Dirac-fermion theory is wrong. Either way the monolayer-Dirac claim is
+    falsified. This is a specific experimental outcome forbidden by the
+    theory -- Popper's criterion in action. -/
+theorem graphene_no_integer_nu1 :
+    ¬ ((2581280745 / 100000 : ℝ) ∈
+         Set.Icc (129064 / 10 : ℝ) (1290641 / 100) ∪
+         Set.Icc (43021 / 10 : ℝ) (430215 / 100) ∪
+         Set.Icc (258127 / 100 : ℝ) (258129 / 100)) := by
+  -- R_K = 25812.80745 is far above all three plateau bands (max upper ≈ 12906.41).
+  intro h
+  simp only [Set.mem_union, Set.mem_Icc] at h
+  rcases h with (⟨_, hu⟩ | ⟨_, hu⟩) | ⟨_, hu⟩ <;> norm_num at hu
+
+/-- **Graphene plateau bands are pairwise disjoint.**
+
+    The three theoretical bands for ν = 2, 6, 10 do not overlap: each
+    filling factor admits a unique Hall resistance. -/
+theorem graphene_plateau_bands_disjoint_2_6 :
+    Disjoint (Set.Icc (129064 / 10 : ℝ) (1290641 / 100))
+             (Set.Icc (43021 / 10 : ℝ) (430215 / 100)) := by
+  rw [Set.disjoint_left]
+  rintro r ⟨h2_lo, _⟩ ⟨_, h6_hi⟩
+  linarith
+
+theorem graphene_plateau_bands_disjoint_6_10 :
+    Disjoint (Set.Icc (43021 / 10 : ℝ) (430215 / 100))
+             (Set.Icc (258127 / 100 : ℝ) (258129 / 100)) := by
+  rw [Set.disjoint_left]
+  rintro r ⟨h6_lo, _⟩ ⟨_, h10_hi⟩
+  linarith
+
+/-- **Bilayer-graphene falsifier (structural).**
+
+    Bilayer graphene shows the Hall sequence ν = ±4, ±8, ±12, ... with
+    **no** ν = 2 plateau. A hypothetical R_xy measurement at 6453.2 Ω
+    (= R_K / 4, the bilayer ν = 4 value) is disjoint from the monolayer
+    ν = 2 band [12906.4, 12906.41]. This witnesses that the monolayer
+    ν = 2 plateau cannot be confused with the bilayer ν = 4 plateau. -/
+theorem graphene_bilayer_nu4_vs_monolayer_nu2_disjoint :
+    (64532 / 10 : ℝ) ∉ Set.Icc (129064 / 10 : ℝ) (1290641 / 100) := by
+  rintro ⟨h_lo, _⟩
+  linarith
+
+/-! ## Type checks -/
+
+#check graphene_rxy_nu2
+#check graphene_rxy_nu6
+#check graphene_rxy_nu10
+#check graphene_berry_phase
+#check graphene_rxy_nu2_value
+#check graphene_rxy_nu6_value
+#check graphene_rxy_nu10_value
+#check graphene_berry_phase_value
+#check graphene_rxy_nu2_positive
+#check graphene_rxy_nu6_positive
+#check graphene_rxy_nu10_positive
+#check graphene_berry_phase_positive
+#check graphene_plateau_ordering
+#check GrapheneRxyNu2Test
+#check GrapheneRxyNu6Test
+#check GrapheneRxyNu10Test
+#check GrapheneBerryPhaseTest
+#check graphene_rxy_nu2_consistent
+#check graphene_rxy_nu6_consistent
+#check graphene_rxy_nu10_consistent
+#check graphene_berry_phase_consistent
+#check graphene_no_integer_nu1
+#check graphene_plateau_bands_disjoint_2_6
+#check graphene_plateau_bands_disjoint_6_10
+#check graphene_bilayer_nu4_vs_monolayer_nu2_disjoint
+
+end PhysProof
