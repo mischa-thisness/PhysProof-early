@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T15:14:03.511484",
+  "generated": "2026-04-23T15:50:32.903834",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14557,36 +14557,6 @@
   "activity_strategies": [
     {
       "type": "discovery",
-      "context": "axiom-dependency-matrix",
-      "description": "dashboard refinement landed: reachable coverage 51.6% vs live coverage 33.6%. The 23 RESERVED axioms (used in source but not in experiments) are distinct from the 62 DEAD axioms (referenced nowhere). Heartbeat 72/74 denominator distinction now visible in the JSON."
-    },
-    {
-      "type": "strategy",
-      "context": "session_275",
-      "description": "Session 274 directive honored: 'loop close to natural completion, small marginal value per iteration.' Picking a modest structural extension rather than opening a new arc. Plan: promote Triangle \u2192 Tetrahedron in InformationThermodynamics with operational_time_side (Moreva 2014 PW visibility) as the "
-    },
-    {
-      "type": "strategy",
-      "context": "information_thermodynamic_tetrahedron",
-      "description": "approach: extend Triangle with a fourth operational vertex. 3 theoretical sides (energy/work/time-theoretical) + 1 operational side (time-observational) = a tetrahedron with 4 triangular faces. Each face is a sub-triangle we can name. Honors session-273's 'candidate fourth face' note without inventi"
-    },
-    {
-      "type": "discovery",
-      "context": "information_thermodynamic_tetrahedron",
-      "description": "four-vertex hierarchy: B\u00e9rut 0.71 < Moreva operational 0.85 < Jun 0.99 < MT \u03c0/2 \u2248 1.5708. Experimental visibility sits between the two Landauer saturation regimes. Physically meaningful \u2014 it means the PW operational bound is tighter than Landauer pre-saturation but looser than Landauer near-saturati"
-    },
-    {
-      "type": "strategy",
-      "context": "session_276",
-      "description": "session 276: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_276",
-      "description": "selected plan: open holographic-bounds arc. Bousso covariant entropy bound (1999) is the natural companion to Bekenstein's original entropy bound (1973). Both bound entropy by geometric surface area, but Bousso's is a *covariant* refinement applicable to any light-sheet. Precedent: the Triangle patt"
-    },
-    {
-      "type": "discovery",
       "context": "bekenstein_bousso_triangle",
       "description": "honest dimension discovery: m87_mass.dimension = Dimension.mass_, not dimensionless. Initial rfl failed; kept as-is (not forced), recorded as a mixed-dimensional triangle. Unlike the session-272 info-thermo triangle where all sides are dimensionless, the holographic triangle has one dimensional side"
     },
@@ -14654,6 +14624,11 @@
       "type": "discovery",
       "context": "dashboard-glossary",
       "description": "glossary.js Bekenstein entry attributes it to info-thermo triangle; actual placement is holographic triangle (vertex 1 with EHT BH masses). Proposed fix: correct attribution + add Triangle-pattern entry"
+    },
+    {
+      "type": "discovery",
+      "context": "session-loop-bug",
+      "description": "pipe-leak in session-loop.sh resume: tail -40 wrapper never EOFs because emit-sysmetrics.py + push-inverter.sh inherit the pipe's stdout. Fix: redirect daemon stdio to /dev/null or use setsid. Carry-forward."
     }
   ],
   "effectiveness": [
@@ -18410,7 +18385,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 20,
+    "activity_events": 15,
     "effectiveness_scored": 249
   },
   "by_module": {
