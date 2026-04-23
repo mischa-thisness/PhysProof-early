@@ -46,6 +46,7 @@ import PhysProof.Validation.ImmirziBarberoTest
 import PhysProof.Validation.MyrheimMeyerTest
 import PhysProof.Validation.CHSHLoopholeFreeTest
 import PhysProof.Validation.PrecisionGRTest
+import PhysProof.Validation.CondensedMatterBenchmarksTest
 import PhysProof.Validation.CrossValidation
 
 -- Algebra: Lie Groups & Representation Theory

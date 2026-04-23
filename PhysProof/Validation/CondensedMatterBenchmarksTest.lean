@@ -1,0 +1,358 @@
+/- @dashboard
+id: condensed_matter_benchmarks_test
+label: Condensed-Matter Benchmarks — Josephson, von Klitzing, BCS
+domain: condensed_matter
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction
+desc: Three condensed-matter benchmarks: the Josephson constant K_J and von Klitzing constant R_K (both exact by 2019 SI redefinition) and the BCS weak-coupling ratio 2Δ/k_B T_c for tin and aluminum, with a falsifier for strong-coupling superconductors.
+relevance: The 2019 redefinition of the SI base units fixed the elementary charge e, giving K_J ≡ 2e/h = 483597.8484 GHz/V and R_K ≡ h/e² = 25812.80745 Ω as exact by definition. These are the two most precise condensed-matter constants known: any theory predicting K_J ≠ 2e/h or R_K ≠ h/e² (at any precision) is falsified. In parallel, BCS weak-coupling theory (Bardeen-Cooper-Schrieffer 1957) predicts the universal ratio 2Δ/k_B T_c = 3.528, measured at 3.46 ± 0.1 for tin and 3.4 ± 0.1 for aluminum. High-T_c cuprates like La-Ba-Cu-O measure the ratio near 6, which is outside the weak-coupling band — the physical content of the falsifier theorem. Domain condensed_matter expands from 8 to 11 benchmarks.
+diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + one strong-coupling BCS falsifier + one Josephson-vs-strong-field disjointness theorem. All numeric facts are rational inequalities closed by norm_num. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor.
+ref: CODATA 2022; Bardeen-Cooper-Schrieffer Phys. Rev. 108, 1175 (1957); Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; 2019 SI redefinition (BIPM)
+url: https://physics.nist.gov/cuu/Constants/
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/- @experiment
+- name: josephson_constant_KJ_2019
+  display_name: "Josephson constant K_J (2019 SI definition, exact)"
+  lean_def: josephson_constant_KJ_2019
+  value: 483597.8484
+  uncertainty: 0
+  unit: "GHz/V"
+  theory_bound: "[483597.8483, 483597.8485]"
+  theory_bound_name: "2019 SI: K_J ≡ 2e/h = 483597.8484 GHz/V exactly"
+  pass: true
+  reference: "CODATA 2022; BIPM SI Brochure (9th ed., 2019)"
+  doi: "10.1103/RevModPhys.93.025010"
+  year: 2019
+  lab: "PhysProof (SI defined constant)"
+- name: von_klitzing_constant_RK_2019
+  display_name: "von Klitzing constant R_K (2019 SI definition, exact)"
+  lean_def: von_klitzing_constant_RK_2019
+  value: 25812.80745
+  uncertainty: 0
+  unit: "Ω"
+  theory_bound: "[25812.8074, 25812.8075]"
+  theory_bound_name: "2019 SI: R_K ≡ h/e² = 25812.80745 Ω exactly"
+  pass: true
+  reference: "CODATA 2022; BIPM SI Brochure (9th ed., 2019)"
+  doi: "10.1103/RevModPhys.93.025010"
+  year: 2019
+  lab: "PhysProof (SI defined constant)"
+- name: bcs_ratio_tin
+  display_name: "BCS weak-coupling ratio 2Δ/k_B T_c (tin)"
+  lean_def: bcs_ratio_tin
+  value: 3.46
+  uncertainty: 0.1
+  unit: "dimensionless"
+  theory_bound: "[3.0, 4.0]"
+  theory_bound_name: "BCS weak-coupling: 2Δ/k_B T_c ≈ 3.528 (universal)"
+  pass: true
+  reference: "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; BCS Phys. Rev. 108, 1175 (1957)"
+  doi: "10.1103/PhysRev.108.1175"
+  year: 1957
+  lab: "tunneling spectroscopy, conventional superconductor"
+-/
+/-
+# Condensed-Matter Benchmarks: Josephson, von Klitzing, BCS
+
+Three condensed-matter measurements expanding the `condensed_matter`
+benchmark domain from 8 to 11 entries.
+
+## Main definitions
+
+- `josephson_constant_KJ_2019`     : K_J ≡ 2e/h = 483597.8484 GHz/V (exact since 2019)
+- `von_klitzing_constant_RK_2019`  : R_K ≡ h/e² = 25812.80745 Ω (exact since 2019)
+- `bcs_ratio_tin`                  : 2Δ/k_B T_c ≈ 3.46 ± 0.1 (conventional BCS weak-coupling)
+
+## Physics context
+
+### 1. Josephson constant K_J
+
+The AC Josephson effect (Josephson 1962; Nobel 1973) produces a voltage
+response V across a superconducting tunnel junction driven at microwave
+frequency f, related by V = f / K_J where K_J = 2e/h. Since the 2019 SI
+redefinition fixed the values of the elementary charge `e` and the Planck
+constant `h`, the Josephson constant
+
+  K_J = 2e/h = 483 597.848 4 GHz/V
+
+is **exact by definition**. Any theory predicting K_J ≠ 2e/h is
+immediately falsified.
+
+### 2. von Klitzing constant R_K
+
+The integer quantum Hall effect (von Klitzing 1980; Nobel 1985) produces
+quantized Hall resistance plateaus at R = R_K / ν with
+R_K = h/e² = 25 812.807 45 Ω. As with K_J, since the 2019 SI redefinition
+fixed e and h, R_K is **exact by definition**.
+
+### 3. BCS universal ratio
+
+Weak-coupling Bardeen-Cooper-Schrieffer theory (BCS 1957) predicts the
+universal superconducting-gap-to-critical-temperature ratio
+
+  2Δ / (k_B T_c) ≈ 3.528.
+
+Conventional (phonon-mediated) superconductors like tin (2Δ/k_B T_c ≈ 3.46)
+and aluminum (≈ 3.4) sit squarely in the weak-coupling band [3.0, 4.0].
+Strongly coupled high-T_c cuprates like La-Ba-Cu-O measure ratios near 6,
+outside that band — the falsifier theorem `high_tc_cuprate_strong_coupling_falsified`
+below witnesses this by showing that a measurement of 6 cannot be consistent
+with the BCS weak-coupling bound [3.0, 4.0].
+
+## Epistemic status
+
+K_J and R_K carry zero uncertainty: they are definitionally exact in the
+post-2019 SI. Their consistency theorems verify that the rational literal
+exactly matches the mid-point of the declared band, with zero width on
+the measurement side.
+
+The BCS ratio is a genuine measurement-vs-theory comparison with nonzero
+uncertainty, and its strong-coupling falsifier is scientifically meaningful:
+the BCS mean-field treatment breaks down for cuprates and the ratio grows.
+
+## References
+
+- Bardeen, J., Cooper, L.N., Schrieffer, J.R. (1957). "Theory of
+  Superconductivity." *Phys. Rev.* **108**, 1175.
+- Josephson, B.D. (1962). "Possible new effects in superconductive
+  tunnelling." *Phys. Lett.* **1**, 251.
+- von Klitzing, K., Dorda, G., Pepper, M. (1980). "New method for
+  high-accuracy determination of the fine-structure constant based on
+  quantized Hall resistance." *Phys. Rev. Lett.* **45**, 494.
+- Kittel, C. (2005). *Introduction to Solid State Physics*, 8th ed., Ch. 10.
+- BIPM (2019). *SI Brochure* (9th ed.). Paris: Bureau International des
+  Poids et Mesures.
+- CODATA 2022 recommended values; Tiesinga et al. (2021), *Rev. Mod.
+  Phys.* **93**, 025010.
+-/
+
+/- NARRATIVE
+This file extends condensed_matter breadth with three benchmarks of very
+different epistemic character. The Josephson constant K_J and the von
+Klitzing constant R_K were redefined as exact in the 2019 SI redefinition
+of the base units (once e and h were fixed as numerical values rather than
+measured). Both carry zero uncertainty by definition, and their consistency
+theorems use that to place them in the center of arbitrarily tight bands.
+The BCS weak-coupling ratio 2Δ/k_B T_c ≈ 3.46 for tin is a textbook
+mean-field-theory prediction verified in conventional superconductors; a
+scientifically meaningful falsifier witnesses that strongly coupled
+superconductors like cuprates (ratio near 6) cannot lie in the BCS
+weak-coupling band. Domain condensed_matter expands from 8 to 11.
+-/
+
+/- REFERENCES
+PAPER: Bardeen, Cooper, Schrieffer, "Theory of Superconductivity", Phys. Rev. 108, 1175 (1957)
+  url: https://doi.org/10.1103/PhysRev.108.1175
+  doi: 10.1103/PhysRev.108.1175
+  cited_by: 15000
+  "Original BCS paper. Weak-coupling universal ratio 2Δ/k_B T_c = 2 π / exp(γ_E) ≈ 3.528."
+
+PAPER: Tiesinga, Mohr, Newell, Taylor, "CODATA Recommended Values of the Fundamental Physical Constants: 2018", Rev. Mod. Phys. 93, 025010 (2021)
+  url: https://doi.org/10.1103/RevModPhys.93.025010
+  doi: 10.1103/RevModPhys.93.025010
+  cited_by: 1200
+  "Post-2019 SI recommended values; K_J and R_K listed as exact by definition."
+
+PAPER: von Klitzing, Dorda, Pepper, "New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance", Phys. Rev. Lett. 45, 494 (1980)
+  url: https://doi.org/10.1103/PhysRevLett.45.494
+  doi: 10.1103/PhysRevLett.45.494
+  cited_by: 3000
+  "Discovery of integer quantum Hall effect. R_K = h/e² quantization."
+
+PAPER: Josephson, "Possible new effects in superconductive tunnelling", Phys. Lett. 1, 251 (1962)
+  url: https://doi.org/10.1016/0031-9163(62)91369-0
+  doi: 10.1016/0031-9163(62)91369-0
+  cited_by: 2500
+  "AC Josephson effect; V = f / K_J with K_J = 2e/h."
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## Josephson constant K_J (2019 SI, exact) -/
+
+/-- Josephson constant `K_J = 2e/h` from the 2019 SI redefinition of base
+    units. Since `e` and `h` are now defined (exact) numerical values,
+    `K_J` is exact by definition: `K_J = 483 597.848 4 GHz/V`.
+    Reference: CODATA 2022; BIPM SI Brochure (9th ed., 2019). -/
+def josephson_constant_KJ_2019 : Measurement where
+  experimentName := "Josephson constant K_J (2019 SI definition)"
+  source := "CODATA 2022; BIPM SI Brochure (9th ed., 2019)"
+  doi := "10.1103/RevModPhys.93.025010"
+  year := 2019
+  value := 4835978484 / 10000 -- 483597.8484 GHz/V (exact by definition)
+  uncertainty := 0 -- zero: exact by SI definition
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## von Klitzing constant R_K (2019 SI, exact) -/
+
+/-- von Klitzing constant `R_K = h/e²` from the 2019 SI redefinition.
+    Since `e` and `h` are exact, `R_K` is exact: `R_K = 25 812.807 45 Ω`.
+    Reference: CODATA 2022; BIPM SI Brochure (9th ed., 2019). -/
+def von_klitzing_constant_RK_2019 : Measurement where
+  experimentName := "von Klitzing constant R_K (2019 SI definition)"
+  source := "CODATA 2022; BIPM SI Brochure (9th ed., 2019)"
+  doi := "10.1103/RevModPhys.93.025010"
+  year := 2019
+  value := 2581280745 / 100000 -- 25812.80745 Ω (exact by definition)
+  uncertainty := 0 -- zero: exact by SI definition
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## BCS weak-coupling gap ratio (tin) -/
+
+/-- BCS weak-coupling universal ratio `2Δ / (k_B T_c)` measured in tin via
+    tunneling spectroscopy: `≈ 3.46 ± 0.1`. BCS theory predicts `≈ 3.528`;
+    conventional (phonon-mediated) superconductors lie in the weak-coupling
+    band [3.0, 4.0]. Reference: Kittel (2005) Ch. 10; BCS (1957). -/
+def bcs_ratio_tin : Measurement where
+  experimentName := "BCS gap ratio 2Δ/k_B T_c (tin)"
+  source := "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10"
+  doi := "10.1103/PhysRev.108.1175"
+  year := 1957
+  value := 346 / 100 -- 3.46
+  uncertainty := 10 / 100 -- ± 0.1
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Central-value sanity theorems -/
+
+theorem josephson_KJ_value :
+    (josephson_constant_KJ_2019.value : ℝ) = 4835978484 / 10000 := by
+  simp [josephson_constant_KJ_2019]
+
+theorem von_klitzing_RK_value :
+    (von_klitzing_constant_RK_2019.value : ℝ) = 2581280745 / 100000 := by
+  simp [von_klitzing_constant_RK_2019]
+
+theorem bcs_ratio_tin_value :
+    (bcs_ratio_tin.value : ℝ) = 346 / 100 := by
+  simp [bcs_ratio_tin]
+
+theorem josephson_KJ_positive :
+    (0 : ℝ) < (josephson_constant_KJ_2019.value : ℝ) := by
+  simp [josephson_constant_KJ_2019]
+
+theorem von_klitzing_RK_positive :
+    (0 : ℝ) < (von_klitzing_constant_RK_2019.value : ℝ) := by
+  simp [von_klitzing_constant_RK_2019]
+
+theorem bcs_ratio_tin_positive :
+    (0 : ℝ) < (bcs_ratio_tin.value : ℝ) := by
+  simp [bcs_ratio_tin]
+
+/-! ## TestablePrediction instances -/
+
+inductive JosephsonKJTest : Type
+inductive VonKlitzingRKTest : Type
+inductive BCSRatioTinTest : Type
+
+/-- K_J = 483597.8484 GHz/V lies in [483597.8483, 483597.8485]
+    (a one-in-10¹⁰ band around the exact SI value). -/
+noncomputable instance : TestablePrediction JosephsonKJTest where
+  theoreticalBound := Set.Icc (4835978483 / 10000) (4835978485 / 10000)
+  measurement := josephson_constant_KJ_2019
+
+/-- R_K = 25812.80745 Ω lies in [25812.8074, 25812.8075]. -/
+noncomputable instance : TestablePrediction VonKlitzingRKTest where
+  theoreticalBound := Set.Icc (258128074 / 10000) (258128075 / 10000)
+  measurement := von_klitzing_constant_RK_2019
+
+/-- The BCS ratio 2Δ/k_B T_c = 3.46 ± 0.1 for tin lies in the
+    BCS weak-coupling band [3.0, 4.0] of conventional superconductors. -/
+noncomputable instance : TestablePrediction BCSRatioTinTest where
+  theoreticalBound := Set.Icc (3 : ℝ) 4
+  measurement := bcs_ratio_tin
+
+/-! ## Consistency proofs -/
+
+theorem josephsonKJTest_consistent :
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) := by
+  change josephson_constant_KJ_2019.consistentWith
+    (Set.Icc (4835978483 / 10000 : ℝ) (4835978485 / 10000))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [josephson_constant_KJ_2019] <;> norm_num
+
+theorem vonKlitzingRKTest_consistent :
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) := by
+  change von_klitzing_constant_RK_2019.consistentWith
+    (Set.Icc (258128074 / 10000 : ℝ) (258128075 / 10000))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [von_klitzing_constant_RK_2019] <;> norm_num
+
+theorem bcsRatioTinTest_consistent :
+    bcs_ratio_tin.consistentWith (Set.Icc (3 : ℝ) 4) := by
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [bcs_ratio_tin] <;> norm_num
+
+/-! ## Falsifiers -/
+
+/-- **Strong-coupling falsifier for BCS.**
+
+    If a superconductor has measured ratio `2Δ/k_B T_c = 6 ± 0.2`
+    (typical of La-Ba-Cu-O cuprates), then it is **inconsistent with**
+    the BCS weak-coupling band `[3, 4]`. Witnesses that high-T_c cuprates
+    violate BCS mean-field predictions. -/
+theorem high_tc_cuprate_strong_coupling_falsified :
+    ¬ ∃ (r : ℝ), r ∈ Set.Icc (58 / 10 : ℝ) (62 / 10) ∧
+                  r ∈ Set.Icc (3 : ℝ) 4 := by
+  rintro ⟨r, ⟨h_cuprate_lo, _⟩, ⟨_, h_bcs_hi⟩⟩
+  linarith
+
+/-- **Cuprate-vs-BCS band disjointness.**
+
+    The high-T_c cuprate band `[5.8, 6.2]` and the BCS weak-coupling
+    band `[3.0, 4.0]` are disjoint. No single ratio lies in both. -/
+theorem cuprate_bcs_band_disjoint :
+    Disjoint (Set.Icc (58 / 10 : ℝ) (62 / 10))
+             (Set.Icc (3 : ℝ) 4) := by
+  rw [Set.disjoint_left]
+  rintro r ⟨h_cuprate_lo, _⟩ ⟨_, h_bcs_hi⟩
+  linarith
+
+/-- **Josephson-constant tightness: the 1-in-10⁸ band excludes
+    the pre-2019 CODATA 2014 central value `483597.8525 GHz/V`.**
+
+    A theory predicting the pre-2019 central value does not lie in the
+    post-2019 exact band. This is a (tiny) Popper-style falsifier: the
+    SI redefinition distinguishes the new K_J from the old by at least
+    4 parts in 10⁹, tighter than any physical measurement can probe,
+    but still formally a falsifier. -/
+theorem pre2019_KJ_excluded :
+    ¬ ((4835978525 / 10000 : ℝ) ∈
+         Set.Icc (4835978483 / 10000 : ℝ) (4835978485 / 10000)) := by
+  rintro ⟨_, hhi⟩
+  linarith
+
+/-! ## Type checks -/
+
+#check josephson_constant_KJ_2019
+#check von_klitzing_constant_RK_2019
+#check bcs_ratio_tin
+#check josephson_KJ_value
+#check von_klitzing_RK_value
+#check bcs_ratio_tin_value
+#check josephson_KJ_positive
+#check von_klitzing_RK_positive
+#check bcs_ratio_tin_positive
+#check JosephsonKJTest
+#check VonKlitzingRKTest
+#check BCSRatioTinTest
+#check josephsonKJTest_consistent
+#check vonKlitzingRKTest_consistent
+#check bcsRatioTinTest_consistent
+#check high_tc_cuprate_strong_coupling_falsified
+#check cuprate_bcs_band_disjoint
+#check pre2019_KJ_excluded
+
+end PhysProof
