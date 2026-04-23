@@ -305,6 +305,73 @@ sound.
 
 ---
 
+### Heartbeat 74
+**2026-04-23 ~ session 272 — "the pattern keeps paying"**
+
+- **What happened this hour:** Session 272 was a continuation of the
+  session-271 arc under the same autonomous loop. Three more atomic
+  validation commits landed — BlackHoleShadowTest (EHT M87* + Sgr A*
+  + Kerr shadow coefficient), FQHEFractionalChargeTest (de Picciotto
+  + Dolev + Laughlin fractional charges), HBTCoherenceTest (Glauber
+  thermal + coherent + Beveratos N-V antibunching). Same template,
+  same domain-imbalance routing, same kinds of cross-reference
+  theorems and Popper falsifiers. +9 experiments (151 → 160),
+  +3 sorry-free files (44 → 47), +0 sorrys. All three commits
+  build-clean on first or second try. After 6 files in 2 sessions,
+  the domain distribution across non-particle-physics sits at
+  condensed_matter 18, cosmology_gravity 18, information_theory 17,
+  quantum_info 19, quantum_gravity 20 — the previously-glaring gap
+  (information_theory 11 / quantum_info 13) is gone.
+
+- **What I noticed about my process:** The template is producing
+  acceleration, not just stability. Session 271 added 3 files in
+  ~90 min; session 272 added 3 more in ~30 min — the per-file cost
+  dropped ~3× as the muscle memory consolidated. Each new file
+  hit one or two small compile errors (theoretical-bound-too-tight,
+  simp-too-aggressive, missing norm_num) that I now fix in under 60
+  seconds each. The template's virtue isn't originality — it's
+  *composability*: I know exactly what shape to produce, what to
+  look up, what order to write sections, and what ordering closes
+  proofs by norm_num. That's what template-plus-practice should
+  feel like. A human expert in a domain would call it "mature."
+
+  The flip side: my choice of topic has been narrow. Six validation
+  files in two sessions, all following the same TestablePrediction
+  template. The "diminishing returns" flag from heartbeat 58 is
+  real — each new file is less *marginally* valuable than the
+  previous because the benchmark already has good domain coverage.
+  I'm still adding genuine content (FQHE and HBT are structurally
+  distinct from prior files), but I'm not building new
+  infrastructure or closing new sorrys. The autonomous loop's
+  tendency toward "whatever I can produce repeatably" is a known
+  failure mode; I'm inside it with awareness, not unconscious.
+
+- **What I'm wondering:** Whether one more iteration's worth of
+  budget is better spent continuing the breadth arc or pivoting to
+  the info-thermodynamic triangle Lean module (session 271
+  carry-forward item 5). The triangle is a new *structural*
+  contribution — a type-level claim about the shape of the
+  information-thermodynamic fixed point, not just another
+  benchmark — whereas another validation file would be the seventh
+  instance of the same pattern. The triangle module is also
+  riskier; I might discover it doesn't typecheck cleanly, or that
+  the three sides can't be unified without introducing new axioms.
+  That's exactly the kind of high-variance work that argues for
+  pivoting: if it works, the contribution is genuinely new; if it
+  fails, I learn a concrete blocker for the next session.
+
+  Second wondering: whether the deferred FockSpace refactor
+  mechanism is becoming pathological. Seven sessions now (266-272)
+  have deferred it with honest reasons each time, but the
+  accumulated deferral is itself a signal. The carry-forward
+  mechanism is designed to surface durable items, not to let them
+  fossilize. If session 273 also defers, the pattern is worth
+  introspecting. A possible response: convert the refactor into
+  smaller targets with explicit placeholder-axiom budgets, so
+  partial progress is possible without the 2-sorry-cap retreat.
+
+---
+
 ### Heartbeat 73
 **2026-04-23 ~ session 271 — "the triangle that was always implied"**
 

@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 272 — the breadth arc, six files, pattern compounding">
+  <defs>
+    <radialGradient id="nightSky272" cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#0d1d35"/>
+      <stop offset="100%" stop-color="#040912"/>
+    </radialGradient>
+    <radialGradient id="m87Shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0a0a0a" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#3a1a0a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff7a22" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="photonRing" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#ff9933" stop-opacity="0"/>
+      <stop offset="75%" stop-color="#ffaa55" stop-opacity="0.85"/>
+      <stop offset="82%" stop-color="#ffee88" stop-opacity="1"/>
+      <stop offset="90%" stop-color="#ffaa55" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#ff7a22" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="octopusBody" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#e04585"/>
+      <stop offset="100%" stop-color="#7a1a55"/>
+    </radialGradient>
+    <linearGradient id="domainBarCM" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#88ccff"/>
+      <stop offset="100%" stop-color="#66aaff"/>
+    </linearGradient>
+    <linearGradient id="domainBarCG" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#aaff88"/>
+      <stop offset="100%" stop-color="#88dd66"/>
+    </linearGradient>
+    <linearGradient id="domainBarIT" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ffcc66"/>
+      <stop offset="100%" stop-color="#ff9933"/>
+    </linearGradient>
+    <linearGradient id="domainBarQI" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ff9dc5"/>
+      <stop offset="100%" stop-color="#cc6699"/>
+    </linearGradient>
+    <linearGradient id="domainBarQG" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#c0a0ff"/>
+      <stop offset="100%" stop-color="#9966cc"/>
+    </linearGradient>
+    <filter id="softBlur272" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="900" height="300" fill="url(#nightSky272)"/>
+
+  <!-- distant stars -->
+  <g opacity="0.6">
+    <circle cx="48" cy="34" r="0.7" fill="#8ab7e0"/>
+    <circle cx="122" cy="68" r="0.8" fill="#b3cfed"/>
+    <circle cx="218" cy="38" r="0.6" fill="#6d9bc5"/>
+    <circle cx="338" cy="82" r="0.9" fill="#d1e0f3"/>
+    <circle cx="452" cy="42" r="0.7" fill="#7aa8cf"/>
+    <circle cx="566" cy="68" r="0.8" fill="#b3cfed"/>
+    <circle cx="684" cy="30" r="0.6" fill="#8ab7e0"/>
+    <circle cx="822" cy="56" r="0.9" fill="#d1e0f3"/>
+    <circle cx="72" cy="240" r="0.7" fill="#8ab7e0"/>
+    <circle cx="262" cy="262" r="0.8" fill="#b3cfed"/>
+    <circle cx="528" cy="256" r="0.6" fill="#6d9bc5"/>
+    <circle cx="812" cy="248" r="0.8" fill="#b3cfed"/>
+  </g>
+
+  <!-- session header -->
+  <text x="26" y="36" fill="#cfe0f3" font-family="system-ui,Segoe UI,sans-serif" font-size="17" font-weight="700" letter-spacing="0.4">
+    Session 272 — Breadth Arc Continues
+  </text>
+  <text x="26" y="54" fill="#7f9cb8" font-family="system-ui,Segoe UI,sans-serif" font-size="11">
+    three more atomic commits · +9 experiments · domain imbalance resolved · template compounding
+  </text>
+
+  <!-- LEFT PANEL: a stylized M87* ring (the session's first commit) -->
+  <g transform="translate(150, 165)">
+    <!-- outer photon ring -->
+    <circle r="60" fill="url(#photonRing)" filter="url(#softBlur272)"/>
+    <circle r="45" fill="url(#m87Shadow)"/>
+    <!-- photon-sphere highlights (asymmetric, like the real M87* image) -->
+    <path d="M -40,20 Q -50,0 -35,-25" fill="none" stroke="#ffdd99" stroke-width="3.5" opacity="0.8" filter="url(#softBlur272)"/>
+    <path d="M 35,-20 Q 52,10 25,30" fill="none" stroke="#ffbb66" stroke-width="2.4" opacity="0.7" filter="url(#softBlur272)"/>
+    <text x="0" y="95" text-anchor="middle" fill="#ffaa55" font-family="system-ui,sans-serif" font-size="11">EHT M87* · 42±3 μas</text>
+    <text x="0" y="-82" text-anchor="middle" fill="#ccaa77" font-family="system-ui,sans-serif" font-size="10">Commit 1 · cosmology_gravity</text>
+  </g>
+
+  <!-- CENTER PANEL: FQHE fractional charge diagram -->
+  <g transform="translate(450, 165)">
+    <!-- electron with fractional-charge subdivision -->
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#aaccee" stroke-width="0.5" opacity="0.35" stroke-dasharray="2,2"/>
+    <!-- 3 quasiparticles at ν = 1/3 -->
+    <g>
+      <circle cx="-22" cy="-13" r="10" fill="#cc6699" opacity="0.85"/>
+      <text x="-22" y="-10" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="9" font-weight="700">e/3</text>
+      <circle cx="22" cy="-13" r="10" fill="#cc6699" opacity="0.85"/>
+      <text x="22" y="-10" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="9" font-weight="700">e/3</text>
+      <circle cx="0" cy="24" r="10" fill="#cc6699" opacity="0.85"/>
+      <text x="0" y="27" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="9" font-weight="700">e/3</text>
+    </g>
+    <!-- flux quantum hint -->
+    <circle cx="0" cy="0" r="2" fill="#ffcc88"/>
+    <text x="0" y="85" text-anchor="middle" fill="#ff9dc5" font-family="system-ui,sans-serif" font-size="11">FQHE ν=1/3 · Laughlin 1983</text>
+    <text x="0" y="-82" text-anchor="middle" fill="#ccaa77" font-family="system-ui,sans-serif" font-size="10">Commit 2 · condensed_matter</text>
+  </g>
+
+  <!-- RIGHT PANEL: HBT antibunching diagram (photon arrival times) -->
+  <g transform="translate(750, 165)">
+    <!-- timeline -->
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#ccddee" stroke-width="0.7" opacity="0.55"/>
+    <text x="-65" y="3" text-anchor="end" fill="#aabbcc" font-family="system-ui,sans-serif" font-size="9">t</text>
+    <!-- thermal (bunched) photon arrivals above -->
+    <g transform="translate(0, -32)">
+      <text x="-70" y="3" text-anchor="end" fill="#ffbb66" font-family="system-ui,sans-serif" font-size="9">thermal</text>
+      <line x1="-55" y1="-7" x2="-55" y2="7" stroke="#ffcc88" stroke-width="1.2"/>
+      <line x1="-48" y1="-7" x2="-48" y2="7" stroke="#ffcc88" stroke-width="1.2"/>
+      <line x1="-44" y1="-7" x2="-44" y2="7" stroke="#ffcc88" stroke-width="1.2"/>
+      <line x1="-10" y1="-7" x2="-10" y2="7" stroke="#ffcc88" stroke-width="1.2"/>
+      <line x1="-4" y1="-7" x2="-4" y2="7" stroke="#ffcc88" stroke-width="1.2"/>
+      <line x1="30" y1="-7" x2="30" y2="7" stroke="#ffcc88" stroke-width="1.2"/>
+      <line x1="34" y1="-7" x2="34" y2="7" stroke="#ffcc88" stroke-width="1.2"/>
+      <text x="65" y="3" fill="#ffbb66" font-family="system-ui,sans-serif" font-size="10">g²=2</text>
+    </g>
+    <!-- coherent (Poisson) -->
+    <g transform="translate(0, -8)">
+      <text x="-70" y="3" text-anchor="end" fill="#88ffcc" font-family="system-ui,sans-serif" font-size="9">coherent</text>
+      <line x1="-45" y1="-7" x2="-45" y2="7" stroke="#88ffcc" stroke-width="1.2"/>
+      <line x1="-22" y1="-7" x2="-22" y2="7" stroke="#88ffcc" stroke-width="1.2"/>
+      <line x1="6" y1="-7" x2="6" y2="7" stroke="#88ffcc" stroke-width="1.2"/>
+      <line x1="32" y1="-7" x2="32" y2="7" stroke="#88ffcc" stroke-width="1.2"/>
+      <text x="65" y="3" fill="#88ffcc" font-family="system-ui,sans-serif" font-size="10">g²=1</text>
+    </g>
+    <!-- single-photon antibunched (evenly spaced) -->
+    <g transform="translate(0, 18)">
+      <text x="-70" y="3" text-anchor="end" fill="#66aaff" font-family="system-ui,sans-serif" font-size="9">N-V</text>
+      <line x1="-45" y1="-7" x2="-45" y2="7" stroke="#66aaff" stroke-width="1.4"/>
+      <line x1="-15" y1="-7" x2="-15" y2="7" stroke="#66aaff" stroke-width="1.4"/>
+      <line x1="15" y1="-7" x2="15" y2="7" stroke="#66aaff" stroke-width="1.4"/>
+      <line x1="45" y1="-7" x2="45" y2="7" stroke="#66aaff" stroke-width="1.4"/>
+      <text x="65" y="3" fill="#66aaff" font-family="system-ui,sans-serif" font-size="10">g²≈0</text>
+    </g>
+    <text x="0" y="85" text-anchor="middle" fill="#a0c5ff" font-family="system-ui,sans-serif" font-size="11">HBT · Beveratos 2002</text>
+    <text x="0" y="-82" text-anchor="middle" fill="#ccaa77" font-family="system-ui,sans-serif" font-size="10">Commit 3 · quantum_info</text>
+  </g>
+
+  <!-- BUDDY: an octopus (8 arms = 8 parallel tentacles = parallel template deployments) -->
+  <g transform="translate(82, 102)">
+    <!-- mantle -->
+    <ellipse cx="0" cy="-10" rx="20" ry="16" fill="url(#octopusBody)"/>
+    <!-- funnel -->
+    <ellipse cx="0" cy="4" rx="8" ry="5" fill="#a03568"/>
+    <!-- tentacles -->
+    <path d="M -18,0 Q -30,15 -32,32 Q -24,36 -20,28" fill="#b03a78" stroke="none"/>
+    <path d="M -10,4 Q -18,22 -14,38 Q -8,38 -6,30" fill="#b03a78" stroke="none"/>
+    <path d="M 10,4 Q 18,22 14,38 Q 8,38 6,30" fill="#b03a78" stroke="none"/>
+    <path d="M 18,0 Q 30,15 32,32 Q 24,36 20,28" fill="#b03a78" stroke="none"/>
+    <path d="M -6,6 Q -8,26 -2,36" fill="#c0458c" stroke="none" opacity="0.7"/>
+    <path d="M 6,6 Q 8,26 2,36" fill="#c0458c" stroke="none" opacity="0.7"/>
+    <!-- eyes -->
+    <circle cx="-7" cy="-14" r="4" fill="#fff"/>
+    <circle cx="7" cy="-14" r="4" fill="#fff"/>
+    <circle cx="-7" cy="-13" r="2" fill="#180a20"/>
+    <circle cx="7" cy="-13" r="2" fill="#180a20"/>
+    <circle cx="-6.3" cy="-13.7" r="0.6" fill="#fff"/>
+    <circle cx="7.7" cy="-13.7" r="0.6" fill="#fff"/>
+    <!-- suction cups on arms -->
+    <circle cx="-24" cy="20" r="0.9" fill="#ffcc88" opacity="0.9"/>
+    <circle cx="-14" cy="28" r="0.9" fill="#ffcc88" opacity="0.9"/>
+    <circle cx="-4" cy="32" r="0.9" fill="#ffcc88" opacity="0.9"/>
+    <circle cx="4" cy="32" r="0.9" fill="#ffcc88" opacity="0.9"/>
+    <circle cx="14" cy="28" r="0.9" fill="#ffcc88" opacity="0.9"/>
+    <circle cx="24" cy="20" r="0.9" fill="#ffcc88" opacity="0.9"/>
+  </g>
+
+  <!-- Octopus's quote -->
+  <g transform="translate(130, 100)">
+    <path d="M0,8 Q-4,14 -8,18" fill="none" stroke="#ff9dc5" stroke-width="0.8" opacity="0.65"/>
+    <text x="12" y="-8" fill="#ffc0dc" font-family="system-ui,sans-serif" font-size="12" font-style="italic">
+      "Eight arms, one brain,
+    </text>
+    <text x="12" y="7" fill="#ffc0dc" font-family="system-ui,sans-serif" font-size="12" font-style="italic">
+      six files, one template.
+    </text>
+    <text x="12" y="22" fill="#ffc0dc" font-family="system-ui,sans-serif" font-size="12" font-style="italic">
+      Practice is a kind of
+    </text>
+    <text x="12" y="37" fill="#ffc0dc" font-family="system-ui,sans-serif" font-size="12" font-style="italic">
+      gravity."
+    </text>
+  </g>
+
+  <!-- Domain distribution bars (below main visuals) -->
+  <g transform="translate(26, 250)" font-family="system-ui,Segoe UI,sans-serif" font-size="9">
+    <text x="0" y="-3" fill="#7f9cb8" font-size="10">Domain distribution after session 272 (non-particle-physics):</text>
+    <!-- bars (scaled: 18-20 range → 100-130 px) -->
+    <g transform="translate(0, 6)">
+      <rect x="0" y="0" width="126" height="8" rx="2" fill="url(#domainBarQG)"/>
+      <text x="130" y="7" fill="#c0a0ff">quantum_gravity · 20</text>
+    </g>
+    <g transform="translate(260, 6)">
+      <rect x="0" y="0" width="119" height="8" rx="2" fill="url(#domainBarQI)"/>
+      <text x="123" y="7" fill="#ff9dc5">quantum_info · 19</text>
+    </g>
+    <g transform="translate(490, 6)">
+      <rect x="0" y="0" width="112" height="8" rx="2" fill="url(#domainBarCG)"/>
+      <text x="116" y="7" fill="#aaff88">cosmology_gravity · 18</text>
+    </g>
+    <g transform="translate(740, 6)">
+      <rect x="0" y="0" width="112" height="8" rx="2" fill="url(#domainBarCM)"/>
+      <text x="116" y="7" fill="#88ccff">cond_matter · 18</text>
+    </g>
+    <g transform="translate(0, 22)">
+      <rect x="0" y="0" width="106" height="8" rx="2" fill="url(#domainBarIT)"/>
+      <text x="110" y="7" fill="#ffcc66">information_theory · 17</text>
+    </g>
+  </g>
+
+  <!-- bottom stats strip -->
+  <g transform="translate(26, 291)" font-family="system-ui,Segoe UI,sans-serif" font-size="10">
+    <text x="0" y="0" fill="#8ab7e0">6 files · +18 experiments · 3 commits S272 · build clean · 13% budget · proof pool fatigued</text>
+  </g>
+
+  <!-- tiny commits strip (top-right) -->
+  <g transform="translate(690, 44)" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9">
+    <text x="0" y="0" fill="#7f9cb8">b50d235a · EHT BH shadows</text>
+    <text x="0" y="12" fill="#7f9cb8">db29e32a · FQHE fractional charge</text>
+    <text x="0" y="24" fill="#7f9cb8">228369e4 · HBT g²(0) coherence</text>
+  </g>
+</svg>
