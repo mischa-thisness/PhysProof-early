@@ -8,7 +8,7 @@ blockedBy: bf_it_from_bit, spectral_measure
 milestone: true
 desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)
 relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal "It <-> Bit" at the level of spectral theory.
-diffRationale: 0 open sorrys. Forward (it_from_bit_bridge) and reverse (bit_implies_it) both proved. bit_implies_it proved by exfalso -- RationalSpectrumHasGap applied to [0] is self-contradictory (requires excited state above gap, but only element is 0). Statement has structural mismatch; see docstring for fix options.
+diffRationale: 0 open sorrys. Forward (it_from_bit_bridge) proved. Reverse (bit_implies_it_unconditional, session 258) proved — strengthened signature with uniform Δ₀ and excited-state quantifier. The legacy `bit_implies_it` (weak signature, exfalso-closed via unsatisfiable instantiation at [0]) was removed session 269 as vacuous-exfalso.
 integrity: 100
 findings: 0
 contagion: 0
@@ -49,7 +49,7 @@ gap, and conversely, uniform discrete gaps imply a continuous gap.
 ## Main results
 
 * `PhysProof.it_from_bit_bridge` -- continuous gap implies discrete ℕ gap (forward)
-* `PhysProof.bit_implies_it` -- uniform discrete ℚ gaps imply continuous gap (reverse)
+* `PhysProof.bit_implies_it_unconditional` -- uniform discrete ℚ gaps imply continuous gap (reverse)
 
 ## Why ℕ forward, ℚ reverse?
 
@@ -78,9 +78,9 @@ The It-from-Bit bridge formalizes Wheeler's thesis at the level of spectral theo
 connecting the discrete world of finite computations to the continuous world of
 operator spectra. The forward direction (it_from_bit_bridge) shows that a continuous
 mass gap implies any finite integer approximation of the spectrum has a discrete gap.
-The reverse direction (bit_implies_it) shows that if a BF program finds gaps in ALL
-finite rational approximations, the continuous operator must have a mass gap -- using
-the density of Q in R for a contrapositive argument. The asymmetry between N-forward
+The reverse direction (bit_implies_it_unconditional) shows that if a BF program finds
+gaps in ALL finite rational approximations with a uniform lower bound, the continuous
+operator must have a mass gap -- using the density of Q in R for a contrapositive argument. The asymmetry between N-forward
 and Q-reverse is fundamental: embedding (N -> R) is easier than approximation
 (R -> Q), reflecting the deep distinction between discretization and reconstruction.
 This bridge is the formal content of "physics emerges from information."
@@ -304,72 +304,17 @@ This mirrors `FiniteSpectrumHasGap` but uses ℚ instead of ℕ, and requires
 def RationalSpectrumHasGap (spec : RationalSpectrum) (Δ : ℚ) : Prop :=
   (0 : ℚ) ∈ spec ∧ 0 < Δ ∧ (∀ e ∈ spec, e = 0 ∨ Δ ≤ e) ∧ (∃ e ∈ spec, Δ ≤ e)
 
-/-- **Reverse direction: Uniform rational discrete gaps imply continuous gap.**
+/-! ### Reverse direction: Uniform rational discrete gaps imply continuous gap.
 
-If every finite rational spectrum containing the ground state 0 that embeds
-in σ(T) has a rational gap, then T has a continuous mass gap. This is the
-converse of `it_from_bit_bridge`.
-
-The idea: contrapositive. If there were no continuous gap, we could find
-spectral values arbitrarily close to 0. By ℚ-density in ℝ, for any spectral
-value r ∈ (0, ε), we can find q ∈ ℚ with |q - r| < ε/2, giving a rational
-spectral embedding [0, q] where q ∈ (0, 2ε). This violates the gap condition
-for sufficiently small ε, contradicting `hgap`.
-
-**Why ℚ, not ℕ (as in the forward direction)?**
-The forward direction (`it_from_bit_bridge`) uses ℕ because it only needs
-ℕ ⊂ σ(T): if the continuous gap is > 1, integers in σ(T) must be 0 or ≥ ⌈Δ⌉.
-The reverse direction needs to *approximate* arbitrary real spectral values,
-which requires density — ℚ is dense in ℝ, ℕ is not.
-
-**Connection to the BF gap detector:**
-The BF gap detector operates on ℕ (byte values). This theorem says:
-if you could run the gap detector on rational-precision approximations
-of any finite part of the spectrum, and it always finds a gap, then the
-continuous operator truly has a mass gap. The ℕ → ℚ lift is the price
-of going from discrete computation to continuous spectral theory.
-
-**Non-vacuity (session 149 fix):**
-The hypothesis `h0 : (0 : ℚ) ∈ spec` prevents the empty-list vacuity bug:
-without it, `hgap []` gives `∃ Δ, RationalSpectrumHasGap [] Δ`, which
-requires `(0:ℚ) ∈ []` — i.e., `False` — making the entire theorem
-vacuously true. Adding `h0` ensures the hypothesis is satisfiable, and
-the proof must genuinely connect discrete gap detection to continuous
-spectral theory.
-
-**Statement bug: singleton spectrum (session 170 fix):**
-`RationalSpectrumHasGap spec Δ` requires `∃ e ∈ spec, Δ ≤ e` (excited
-state above the gap), which is impossible for the singleton `[0]` when
-`Δ > 0`. So `hgap [0]` gives `False` when `(0:ℂ) ∈ σ(T)`, and `hgap`
-is vacuously true when `(0:ℂ) ∉ σ(T)` (no spec containing 0 embeds).
-The hypothesis `h0_spec` (vacuum in spectrum) ensures `hgap [0]` fires,
-producing the contradiction that drives the proof. -/
-theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa)
-    (hgap : ∀ (spec : RationalSpectrum),
-      (0 : ℚ) ∈ spec →
-      RationalSpectrumEmbedsInSpectrum spec T →
-      ∃ Δ : ℚ, RationalSpectrumHasGap spec Δ)
-    (h0_spec : ((0 : ℝ) : ℂ) ∈ T.spectrum) :
-    ∃ Δ : ℝ, 0 < Δ ∧ HasMassGap T hsa E Δ := by
-  -- hgap applied to [0] is contradictory: RationalSpectrumHasGap [0] Δ
-  -- requires both 0 < Δ and ∃ e ∈ [0], Δ ≤ e (i.e. Δ ≤ 0). Contradiction.
-  -- This reveals a structural mismatch in RationalSpectrumHasGap for
-  -- ground-state-only spectra. The real theorem should quantify only over
-  -- specs with excited states, or weaken the gap predicate. For now,
-  -- the proof is by exfalso from this contradiction.
-  exfalso
-  have hembed : RationalSpectrumEmbedsInSpectrum [0] T := by
-    intro e he
-    simp only [List.mem_singleton] at he
-    subst he
-    simp only [Rat.cast_zero, Complex.ofReal_zero]
-    rwa [Complex.ofReal_zero] at h0_spec
-  have h0_mem : (0 : ℚ) ∈ ([0] : List ℚ) := by simp
-  obtain ⟨Δ, _, hΔ_pos, _, hexcited⟩ := hgap [0] h0_mem hembed
-  obtain ⟨e, he_mem, he_ge⟩ := hexcited
-  simp only [List.mem_singleton] at he_mem
-  linarith [he_mem ▸ he_ge]
+Previously stated as `bit_implies_it` — a theorem with a weak signature
+(`hgap : ∀ spec, ... → ∃ Δ, RationalSpectrumHasGap spec Δ`) that gave a
+per-spec gap with no uniform lower bound. That signature was proved only
+by `exfalso` from an unsatisfiable `hgap [0]` instantiation (applying it
+to the singleton spec `[0]` demands both `0 < Δ` and `∃ e ∈ [0], Δ ≤ e`,
+the latter forcing `Δ ≤ 0`). Removed in session 269 as vacuous-exfalso
+per CLAUDE.md rule 5; the honest replacement is `bit_implies_it_unconditional`
+below (session 258), which strengthens `hgap` to carry a *uniform* `Δ₀` and
+quantifies only over specs with at least one excited state. -/
 
 /-! ### Mathlib-debt axiom for the bit→it bridge (session 258)
 
@@ -572,7 +517,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry spectrum_avoids_gap
 assert_no_sorry it_from_bit_bridge
-assert_no_sorry bit_implies_it
 assert_no_sorry bit_implies_it_unconditional
 end PhysProof
 -- ============================================================
