@@ -317,90 +317,50 @@ const HTML_BODY = `
 </div>
 
 <div id="energy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:620px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('energy-modal')">&times;</button>
-    <div class="modal-body" style="white-space:normal">
-      <h2 style="color:var(--purple);margin:0 0 2px">ENERGY PER PROOF</h2>
-      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">Landauer&rsquo;s principle applied to formal verification &mdash; formalized in ReversibleComputation.lean</div>
-      <p style="margin:0 0 10px">Erasing 1 bit of information costs at minimum <strong>kT ln(2) = 2.87&times;10&#x207B;&sup2;&sup1; J</strong> at 300K. Every <code>sorry</code> eliminated is an irreversible bit erasure &mdash; the proof term is written to the Lean kernel, destroying the &ldquo;unknown&rdquo; state. This has a thermodynamic floor.</p>
-      <h3 style="color:var(--text2);margin:12px 0 6px">Calculation</h3>
-      <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="energy-modal-calc"></pre>
-      <h3 style="color:var(--text2);margin:12px 0 6px">Per-node temperature</h3>
-      <p style="margin:0 0 10px">Each module has a <strong>proof temperature</strong> T = &Delta;(proofs) / &Delta;(sessions) over the last 20 sessions. Hot modules (high T) are actively undergoing irreversible computation. Cold modules (T=0) have either reached ground state (all proved) or are frozen (no recent work). The &ldquo;phase transition&rdquo; is when T drops to 0 because the last sorry was eliminated.</p>
-      <h3 style="color:var(--text2);margin:12px 0 6px">The bootstrap</h3>
-      <p style="margin:0">The Lean kernel checking physics <em>IS</em> a physical computation &mdash; subject to the very energy bounds it formalizes. We burn 10&sup2;&#x2070;&times; the thermodynamic minimum to verify each theorem. The gap between our efficiency and the Landauer floor is itself a measure of how far computation has to go. As proofs are completed, the total Landauer cost of the library grows &mdash; each sorry elimination is an irreversible step toward the ground state of &ldquo;fully verified physics.&rdquo;</p>
-    </div>
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('energy-modal')">&times;</button>
+    <div class="modal-body" id="energy-modal-body"></div>
   </div>
 </div>
 
 <div id="entropy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:620px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('entropy-modal')">&times;</button>
-    <div class="modal-body" style="white-space:normal">
-      <h2 style="color:var(--purple);margin:0 0 2px">VON NEUMANN ENTROPY</h2>
-      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">S = &minus;tr(&rho; log &rho;) of the proof dependency graph &mdash; formalized in DensityOperator.lean</div>
-      <p style="margin:0 0 10px">The 172-node proof dependency graph has a Laplacian <em>L = D &minus; A</em> (degree matrix minus adjacency). Normalizing to a density matrix &rho; = L / tr(L) and computing S<sub>vN</sub> = &minus;&sum; (&mu;<sub>i</sub>/tr(L)) log&sub;2;(&mu;<sub>i</sub>/tr(L)) gives the von Neumann entropy of the graph structure.</p>
-      <h3 style="color:var(--text2);margin:12px 0 6px">Calculation</h3>
-      <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="entropy-modal-calc"></pre>
-      <h3 style="color:var(--text2);margin:12px 0 6px">What it measures</h3>
-      <p style="margin:0 0 10px">High S<sub>vN</sub> (near log&sub;2;(N)) means the graph has rich, non-trivial structure with no single dominant eigenmode &mdash; every module contributes meaningfully. Low S<sub>vN</sub> would mean a few hub nodes dominate the topology. At 90.3% saturation, the proof graph is structurally complex but not maximally random.</p>
-      <h3 style="color:var(--text2);margin:12px 0 6px">The self-reference</h3>
-      <p style="margin:0">Von Neumann entropy S = &minus;tr(&rho; log &rho;) quantifies the entanglement of a quantum state. <code>DensityOperator.lean</code> formalizes this formula. We apply the <strong>identical operation</strong> &mdash; eigendecomposition of a Hermitian operator, trace of &rho; log &rho; &mdash; to the proof graph itself. The formula the dashboard computes is the same formula the proofs it displays have formalized in Lean.</p>
-    </div>
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('entropy-modal')">&times;</button>
+    <div class="modal-body" id="entropy-modal-body"></div>
   </div>
 </div>
 
 <div id="spectral-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:620px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('spectral-modal')">&times;</button>
-    <div class="modal-body" style="white-space:normal">
-      <h2 style="color:var(--cyan);margin:0 0 2px">SPECTRAL GAP &lambda;&#x2082;</h2>
-      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">The proof graph&rsquo;s own mass gap &mdash; formalized in SpectralTheorem.lean &amp; YangMillsMassGap.lean</div>
-      <p style="margin:0 0 10px">The Yang&ndash;Mills mass gap problem &mdash; the $1M Millennium Prize target of this project &mdash; asks whether the smallest nonzero eigenvalue of a quantum Hamiltonian is positive: &Delta; &gt; 0. We compute the <strong>identical quantity</strong> for our own proof graph: build the 172&times;172 adjacency matrix from <code>.sorry-db</code> node edges, form the graph Laplacian L = D &minus; A, and find its eigenvalues via Jacobi iteration.</p>
-      <h3 style="color:var(--text2);margin:12px 0 6px">Calculation</h3>
-      <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="spectral-modal-calc"></pre>
-      <h3 style="color:var(--text2);margin:12px 0 6px">What it means</h3>
-      <p style="margin:0 0 10px">A large &lambda;&#x2082; means proofs propagate freely between modules &mdash; good architecture with no bottlenecks. A small &lambda;&#x2082; means near-disconnected clusters. The Cheeger inequality h/2 &le; &lambda;&#x2082; &le; 2h connects this to the minimum edge cut, so &lambda;&#x2082; also quantifies the worst architectural bottleneck.</p>
-      <h3 style="color:var(--text2);margin:12px 0 6px">Graph energy</h3>
-      <p style="margin:0">The graph energy E(G) = &sum;|&lambda;<sub>i</sub>| (sum of absolute eigenvalues of the adjacency matrix) measures the total structural complexity. Per-node <strong>spectral centrality</strong> &epsilon; = degree/mean_degree identifies load-bearing modules whose removal would most change &lambda;&#x2082;. The project that formalizes the mass gap <em>has</em> a spectral gap &mdash; and you can watch it evolve as proofs are completed.</p>
-    </div>
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('spectral-modal')">&times;</button>
+    <div class="modal-body" id="spectral-modal-body"></div>
   </div>
 </div>
 
 <div id="darwinism-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:620px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('darwinism-modal')">&times;</button>
-    <div class="modal-body" style="white-space:normal">
-      <h2 style="color:var(--green);margin:0 0 2px">QUANTUM DARWINISM</h2>
-      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">Redundant encoding of proof interfaces &mdash; formalized in QuantumDarwinism/*.lean</div>
-      <p style="margin:0 0 10px">In quantum Darwinism (Zurek), classical objectivity emerges when many independent environment fragments each carry a copy of the system&rsquo;s information. We measure the <strong>same quantity</strong> on the proof graph: for each node, count how many independent downstream modules depend on its interface (redundancy R).</p>
-      <h3 style="color:var(--text2);margin:12px 0 6px">Classification</h3>
-      <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="darwinism-modal-calc"></pre>
-      <h3 style="color:var(--text2);margin:12px 0 6px">What it means</h3>
-      <p style="margin:0 0 10px"><strong>Classical (R&ge;5):</strong> These nodes have achieved classical objectivity &mdash; 5+ independent modules witness their interface, making their definitions well-tested by usage. Like a quantum state that has been redundantly copied into the environment, their &ldquo;information&rdquo; is stable.<br><strong>Decoherent (R=2&ndash;4):</strong> Partially witnessed &mdash; some downstream usage but not yet multiply confirmed.<br><strong>Quantum (R&lt;2):</strong> Unobserved or minimally observed by the rest of the codebase. Their interface is untested &mdash; they remain in a &ldquo;superposition&rdquo; of potentially correct states.</p>
-      <h3 style="color:var(--text2);margin:12px 0 6px">Bekenstein ratio</h3>
-      <p style="margin:0">Each node also has a <strong>Bekenstein ratio</strong> B = information / boundary&sup2;, where information is file size in bits and boundary is the edge count. The B&sup2; scaling reflects the holographic principle (formalized in <code>BekensteinBound.lean</code>, proved sorry-free): information should scale with boundary area, not volume. Nodes with low B are &ldquo;holographic&rdquo; &mdash; most of their information is accessible through their interface. Nodes with high B are &ldquo;bulk-heavy&rdquo; &mdash; lots of internal content but few connections.</p>
-    </div>
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('darwinism-modal')">&times;</button>
+    <div class="modal-body" id="darwinism-modal-body"></div>
   </div>
 </div>
 
 <div id="proof-kind-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:640px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('proof-kind-modal')">&times;</button>
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('proof-kind-modal')">&times;</button>
     <div class="modal-body" id="proof-kind-modal-body" style="white-space:normal"></div>
   </div>
 </div>
 
 <div id="effort-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:780px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('effort-modal')">&times;</button>
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('effort-modal')">&times;</button>
     <div class="modal-body" id="effort-modal-body" style="white-space:normal"></div>
   </div>
 </div>
 
 <div id="emission-analytics-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:820px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('emission-analytics-modal')">&times;</button>
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('emission-analytics-modal')">&times;</button>
     <div class="modal-body" id="emission-analytics-modal-body" style="white-space:normal"></div>
   </div>
 </div>
@@ -1425,7 +1385,7 @@ function showStatTip(which) {
         axModal.setAttribute('role', 'dialog');
         axModal.setAttribute('aria-modal', 'true');
         axModal.onclick = function(e) { if (e.target === axModal) closeModal('axiom-ledger-modal'); };
-        axModal.innerHTML = '<div class="modal-content" style="max-width:1100px;width:95%">'
+        axModal.innerHTML = '<div class="modal-content modal-content-report">'
           + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;axiom-ledger-modal&apos;)">&times;</button>'
           + '<div class="modal-body" id="axiom-ledger-modal-body"></div></div>';
         document.body.appendChild(axModal);
@@ -1559,7 +1519,7 @@ function showStatTip(which) {
       vModal.setAttribute('role', 'dialog');
       vModal.setAttribute('aria-modal', 'true');
       vModal.onclick = function(ev) { if (ev.target === vModal) closeModal('validated-modal'); };
-      vModal.innerHTML = '<div class="modal-content" style="max-width:640px">'
+      vModal.innerHTML = '<div class="modal-content modal-content-report">'
         + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;validated-modal&apos;)">&times;</button>'
         + '<div class="modal-body" id="validated-modal-body"></div></div>';
       document.body.appendChild(vModal);
