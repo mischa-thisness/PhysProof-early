@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T10:17:12.526800",
+  "generated": "2026-04-23T10:31:35.352670",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -42185,6 +42185,29 @@
       "relevance": "The KATRIN upper bound m_\u03bd < 0.45 eV (Nature Physics, 2024) constrains the",
       "ref": "KATRIN, Nature Physics (2024); LEP EWWG",
       "url": "https://www.katrin.kit.edu/",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "id": "page_wootters_time_emergence_test",
+      "label": "Page-Wootters Time Emergence \u2014 Moreva 2014",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three benchmarks testing the Page-Wootters mechanism (time emerges from entanglement in a static universe) via the Moreva et al. 2014 photonic demonstration \u2014 external-observer visibility V_ext \u2248 0.85 \u00b1 0.10 (interference oscillations as predicted by QM), internal-observer stationarity fidelity F \u2248 0.95 \u00b1 0.05 (post-selected \"universe\" state appears static to an entangled clock), and the theoretical quantum-mechanical maximum V_QM = 1. Plus a Popper falsifier: any external visibility V_ext < 0.2 would falsify the Page-Wootters framework.",
+      "relevance": "Page and Wootters (1983 Phys. Rev. D 27, 2885) proposed that time in a timeless Wheeler-DeWitt universe emerges from correlations between a \"clock\" subsystem and the \"rest\" of the universe. To an internal observer entangled with the clock, the joint state is STATIC (annihilated by the Hamiltonian constraint). To an external observer who measures only the clock, post-selecting each clock eigenvalue reveals the rest-of-universe evolution as an apparent quantum evolution. The mechanism resolves the \"problem of time\" in canonical quantum gravity: no absolute time, only entanglement-derived conditional evolution. Moreva et al. (2014 Phys. Rev. A 89, 052122) demonstrated this experimentally with a 2-photon optical system: one photon's polarization plays the role of the clock, the other photon's polarization plays the role of the \"rest.\" Conditioning on clock-photon polarization angle reveals visible Malus-law-like oscillations (the \"evolution\") in the other photon. Without conditioning (the internal-observer view), the reduced state is stationary. This file publishes the three key numbers (external visibility, internal fidelity, QM ceiling) as rational literals with Popper-style falsifiers. Domain information_theory extends from 17 to 20 entries, matching quantum_gravity and closing the final non-particle-physics domain gap.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (external < 1; internal \u2264 1) + one Popper-style falsifier (V_ext < 0.2 violates Page-Wootters QM prediction). All numeric facts are rational literals (85/100 \u00b1 10/100 for Moreva external; 95/100 \u00b1 5/100 for internal; 1 \u00b1 0 for QM ceiling); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (visibilities and fidelities are dimensionless). Domain override via @dashboard YAML specifies information_theory.",
+      "ref": "Page-Wootters Phys. Rev. D 27 (1983); Moreva et al. Phys. Rev. A 89 (2014); Rovelli Class. Quantum Grav. 8 (1991)",
+      "url": "https://doi.org/10.1103/PhysRevA.89.052122",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

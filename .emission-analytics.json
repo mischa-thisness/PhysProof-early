@@ -1,11 +1,10 @@
 {
-  "updated": "2026-04-23T10:17:27.126270",
+  "updated": "2026-04-23T10:31:49.531224",
   "trends": {
-    "sessions_analyzed": 209,
+    "sessions_analyzed": 210,
     "total_proved": 582,
-    "avg_proved_per_session": 2.78,
+    "avg_proved_per_session": 2.77,
     "proved_trend": [
-      0.8,
       1.0,
       1.6,
       1.6,
@@ -24,10 +23,10 @@
       1.2,
       1.2,
       1.2,
-      0.9
+      0.9,
+      0.8
     ],
     "signal_trend": [
-      0.057,
       0.073,
       0.085,
       0.088,
@@ -46,7 +45,8 @@
       0.036,
       0.036,
       0.048,
-      0.049
+      0.05,
+      0.052
     ],
     "stuck_to_proved_rate": 0.106,
     "anomalies": [
@@ -73,38 +73,26 @@
       "CurvatureForm.is_horizontal": 1,
       "CurvatureForm.equivariant": 1
     },
-    "latest_proved_avg": 0.9,
-    "latest_signal_avg": 0.049,
+    "latest_proved_avg": 0.8,
+    "latest_signal_avg": 0.052,
     "orphan_events": 391
   },
   "compliance": {
     "sessions_recorded": 50,
-    "min_session": 222,
-    "max_session": 271,
-    "avg_score_last20": 59.5,
-    "avg_activity_last20": 16.0,
-    "avg_svgs_last20": 2.5,
+    "min_session": 223,
+    "max_session": 272,
+    "avg_score_last20": 56.1,
+    "avg_activity_last20": 14.4,
+    "avg_svgs_last20": 2.0,
     "trend": "stable",
     "gap_sessions": []
   },
   "retrospective": {
-    "sessions_recorded": 72,
+    "sessions_recorded": 73,
     "min_session": 187,
-    "max_session": 271
+    "max_session": 272
   },
   "session_stats": [
-    {
-      "session_id": 223,
-      "total_events": 92,
-      "manual_events": 14,
-      "auto_events": 75,
-      "proved": 8,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.152,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
     {
       "session_id": 224,
       "total_events": 39,
@@ -683,13 +671,25 @@
     },
     {
       "session_id": 272,
-      "total_events": 50,
-      "manual_events": 4,
-      "auto_events": 36,
+      "total_events": 58,
+      "manual_events": 5,
+      "auto_events": 42,
       "proved": 0,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.08,
+      "signal_ratio": 0.086,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 273,
+      "total_events": 59,
+      "manual_events": 2,
+      "auto_events": 48,
+      "proved": 0,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.034,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }

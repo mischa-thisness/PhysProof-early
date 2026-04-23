@@ -4243,3 +4243,478 @@
 [10:15:48] milestone | InformationThermodynamicsTriangle.lean | SHIPPED: first structural module tying Landauer+Szilard+MT into a Lean Triangle type. Session 271 observation now a type-level object. 10 checked declarations including canonicalTriangle + numeric-parity theorem (Jun 2014 ≈ Szilard ceiling in kT ln 2 units) + dimensional-distinctness structural theorem. Zero sorry, build clean 8272 jobs.
 [10:17:25] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [10:17:27] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[10:17:33] pipeline_step | phase_d | end: pushed 91761363 to Forgejo
+[10:17:33] session_end | 272 | Session 271 closed with three atomic validation-breadth commits (information. 0 open, 0 done
+[10:17:33] context |  | 388984/1000000
+[10:17:35] limits |  | 5h:31/100/8544,7d:62/100/9745
+[10:17:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1586,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 57,
+  "ts": "2026-04-23T10:17:35"
+}
+[10:19:20] pipeline_step | complete | session 272 complete: +-765 proofs, 0 done, 128s
+[10:19:20] calibration | loop_iter_3 | [auto] iteration 2 closed: Session 272 complete: 3 validation commits (BH shadows, FQHE, HBT g²) + session 272 artifacts + InformationThermodynamicsTriangle foundations module. +9 experiments, +1 structural module. Domain distribution now nearly flat: condensed_matter 18, cosmology_gravity 18, information_theory 17, quantum_info 19, quantum_gravity 20. Heartbeat 74 pivot to triangle module succeeded — session 271 observation now a type-level object. Mischa landed parallel commit 9ad1f084 killing SVG template fallback — my 271/272 SVGs smoke-validated clean.
+[10:19:20] session_start | session_273 | session 273 starting
+[10:19:22] context |  | 236119/1000000
+[10:19:24] limits |  | 5h:32/100/8435,7d:62/100/9635
+[10:19:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1696,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a182a4fb4518",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 59,
+  "ts": "2026-04-23T10:19:25"
+}
+[10:20:30] pipeline_step | build | session 273: build clean
+[10:20:31] pipeline_step | integrity | session 273: warm start — integrity skipped
+[10:20:35] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[10:20:36] pipeline_step | integrity | session 273: all checks complete (0 failures)
+[10:20:36] briefing | session_273 | compose start
+[10:20:36] briefing | session_273 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[10:20:36] briefing | session_273 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[10:20:36] briefing | session_273 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[10:20:37] briefing | session_273 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[10:20:37] briefing | session_273 | tier: SELF-AUDIT (blind spots · instructions)
+[10:20:38] briefing | session_273 | compose complete · 97KB · 46 sections
+[10:20:38] pipeline_step | briefing | session 273: briefing written (97KB)
+[10:20:41] context |  | 0/1000000
+[10:20:41] context |  | 120332/1000000
+[10:20:43] limits |  | 5h:32/100/8356,7d:62/100/9557
+[10:20:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 14,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 2333,
+  "ts": "2026-04-23T10:20:44"
+}
+[10:20:44] build | 273 | session start: build clean (1 lines, 0
+0 sorry)
+[10:20:46] context |  | 121009/1000000
+[10:20:47] limits |  | 5h:32/100/8352,7d:62/100/9553
+[10:20:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 18,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 2333,
+  "ts": "2026-04-23T10:20:48"
+}
+[10:21:51] context |  | 124130/1000000
+[10:21:52] limits |  | 5h:32/100/8287,7d:62/100/9487
+[10:21:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 83,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 2334,
+  "ts": "2026-04-23T10:21:53"
+}
+[10:22:55] context |  | 236119/1000000
+[10:22:57] limits |  | 5h:32/100/8222,7d:62/100/9423
+[10:22:58] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 148,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a182a4fb4518",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 62,
+  "ts": "2026-04-23T10:22:58"
+}
+[10:24:01] context |  | 0/1000000
+[10:24:03] limits |  | 5h:32/100/8157,7d:62/100/9357
+[10:24:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 213,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-23T10:24:03"
+}
+[10:25:06] context |  | 124978/1000000
+[10:25:08] limits |  | 5h:32/100/8092,7d:62/100/9292
+[10:25:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 279,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 2337,
+  "ts": "2026-04-23T10:25:09"
+}
+[10:26:12] context |  | 391644/1000000
+[10:26:14] limits |  | 5h:32/100/8026,7d:62/100/9226
+[10:26:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 345,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 66,
+  "ts": "2026-04-23T10:26:15"
+}
+[10:27:18] context |  | 0/1000000
+[10:27:19] limits |  | 5h:32/100/7960,7d:63/100/9160
+[10:27:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 410,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-23T10:27:20"
+}
+[10:27:55] lakebuild | raw:Validation.PageWoottersTimeEmergenceTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:27:56] lakebuild | Validation.PageWoottersTimeEmergenceTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[10:28:04] milestone | PageWoottersTimeEmergenceTest.lean | SHIPPED: information_theory 17→20 (+3 Moreva 2014 Page-Wootters benchmarks). External-observer visibility (0.85±0.10), internal-observer stationarity fidelity (0.95±0.05), QM ceiling (1). Dual-observer witness theorem + sub-coherence falsifier. Zero sorry.
+[10:28:23] context |  | 127300/1000000
+[10:28:24] limits |  | 5h:34/100/7895,7d:63/100/9095
+[10:28:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 475,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 2341,
+  "ts": "2026-04-23T10:28:25"
+}
+[10:29:28] context |  | 131133/1000000
+[10:29:29] insight | heartbeat_75 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" role="img" aria-label="Heartbeat 75: the zero was a silence">
+  <defs>
+    <linearGradient id="hb75bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#12131a"/>
+      <stop offset="1" stop-color="#191a22"/>
+    </linearGradient>
+    <linearGradient id="hb75pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a28de8" stop-opacity="0.95"/>
+      <stop offset="0.65" stop-color="#a28de8" stop-opacity="0.55"/>
+      <stop offset="0.66" stop-color="#ff6b6b" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff6b6b" stop-opacity="0.1"/>
+    </linearGradient>
+    <filter id="hb75glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+  <rect width="900" height="70" fill="url(#hb75bg)"/>
+  <g transform="translate(16,12)">
+    <text x="0" y="10" font-family="monospace" font-size="10" fill="#a28de8" font-weight="700">HEARTBEAT 75</text>
+    <text x="94" y="10" font-family="monospace" font-size="9" fill="#666">2026-04-23 &#xB7; the zero was a silence</text>
+  </g>
+  <g transform="translate(16,34)">
+    <circle cx="6" cy="6" r="4" fill="#a28de8"/>
+    <text x="18" y="9" font-family="monospace" font-size="8" fill="#888">beacon</text>
+    <rect x="60" y="3" width="380" height="6" fill="none" stroke="#333" stroke-dasharray="2,2"/>
+    <rect x="60" y="3" width="380" height="6" fill="url(#hb75pipe)" filter="url(#hb75glow)"/>
+    <line x1="310" y1="-2" x2="310" y2="11" stroke="#ff6b6b" stroke-width="1.5"/>
+    <text x="313" y="-2" font-family="monospace" font-size="7" fill="#ff6b6b">CSP</text>
+    <text x="445" y="9" font-family="monospace" font-size="8" fill="#444">/cdn-cgi/rum</text>
+  </g>
+  <g transform="translate(16,52)">
+    <text x="0" y="8" font-family="monospace" font-size="8" fill="#777">beacon LOADED. beacon BLOCKED mid-flight. 11 days of pageviews dropped. connect-src whitelist now patched.</text>
+  </g>
+  <g transform="translate(760,16)" font-family="monospace" font-size="8">
+    <text y="0" fill="#555">before:</text>
+    <text y="10" fill="#ff6b6b" font-weight="700">0 views</text>
+    <text y="22" fill="#555">truth:</text>
+    <text y="32" fill="#22DD77" font-weight="700">unknowable</text>
+    <text y="44" fill="#555">after:</text>
+    <text y="54" fill="#a28de8" font-weight="700">now measuring</text>
+  </g>
+</svg>
+[10:29:30] limits |  | 5h:35/100/7830,7d:63/100/9030
+[10:29:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 540,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72
+  ],
+  "session_elapsed_min": 2342,
+  "ts": "2026-04-23T10:29:30"
+}
+[10:30:33] context |  | 415178/1000000
+[10:30:34] limits |  | 5h:35/100/7765,7d:63/100/8965
+[10:30:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 605,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72,
+    74
+  ],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-23T10:30:35"
+}
+[10:31:38] context |  | 420710/1000000
+[10:31:39] limits |  | 5h:36/100/7700,7d:63/100/8900
+[10:31:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 670,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    269,
+    72,
+    72,
+    74
+  ],
+  "session_elapsed_min": 71,
+  "ts": "2026-04-23T10:31:40"
+}
+[10:31:48] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[10:31:49] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready

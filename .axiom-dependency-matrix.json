@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T16:17:23.874323+00:00",
+  "generated": "2026-04-23T16:31:46.585811+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -5392,6 +5392,27 @@
       ]
     },
     {
+      "name": "moreva_2014_external_visibility",
+      "display_name": "Moreva 2014 Page-Wootters external-observer visibility",
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "moreva_2014_internal_stationarity_fidelity",
+      "display_name": "Moreva 2014 Page-Wootters internal-observer stationarity fidelity",
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "page_wootters_qm_ceiling",
+      "display_name": "Page-Wootters QM theoretical visibility ceiling = 1",
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "z_boson_mass",
       "display_name": "Z boson mass (PDG 2024)",
       "file": "PhysProof/Validation/ParticleZooTest.lean",
@@ -9095,7 +9116,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 160,
+    "total_experiments": 163,
     "axioms_with_experiment_coverage": 43,
     "coverage_pct": 33.6,
     "by_level": {

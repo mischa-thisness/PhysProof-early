@@ -535,7 +535,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T10:17:27-06:00 -->
+<!-- Last updated: 2026-04-23T10:31:49-06:00 -->
 
 ## Current Project State
 
@@ -565,16 +565,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       272 sessions
+       273 sessions
 
 ### Next Priority
-1. **FockSpace refactor — now 7 sessions deferred.** Sessions
-   266-272 have all postponed it. The carry-forward mechanism is
-   working (every briefing shows it as the dominant item), but
-   the deferral is accruing. Mischa's next available focused
-   session is the right context — 5h single-threaded with user
-   oversight.
-
-2. **Info-thermodynamic triangle Lean module** (session 271
-   carry-forward item 5). The three sides are formalized in
-   three separate files plus the existing LandauerT
+1. **FockSpace refactor** — now 8 sessions deferred (266-273).
+   The pattern from 271-273 is that breadth work is proceeding
+   well and structural foundation work is also proceeding well,
+   but the FockSpace refactor requires exactly the one thing
+   autonomous loops are bad at: long-horizon user-authorized
+   decisions (2-sorry cap exceptions, placeholder-axiom
+   budgets). The right next step is a dedicated session with
+   Mischa; the wrong step is another autonomous attempt that
+   retreat
