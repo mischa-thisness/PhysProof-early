@@ -1416,30 +1416,44 @@ private lemma BosonNParticleSpace.inner_eq
 noncomputable instance BosonNParticleSpace.instCompleteSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) :
     CompleteSpace (BosonNParticleSpace h n) := sorry
-  -- SORRY STATUS: Completeness of symmetric tensor power with induced norm
-  -- DIFFICULTY: hard
-  -- STRATEGY: either (a) add `[FiniteDimensional ℂ h]` and use that
-  --   finite-dimensional normed spaces are complete (cascades through
-  --   downstream `BoseFockSpace.instCompleteSpace`, breaking
-  --   infinite-dim generality) — ~10 line local change, unclear global
-  --   impact; or (b) refactor to `UniformSpace.Completion`-based
-  --   n-particle space (500+ line refactor; the real fix per Reed-Simon
-  --   Vol. II). The underlying obstruction is that Mathlib's binary
-  --   tensor product `E ⊗[ℂ] F` itself lacks `CompleteSpace` (TODO in
-  --   Mathlib source), because the algebraic tensor product is not
-  --   complete for infinite-dimensional spaces — one needs the Hilbert
-  --   space tensor product (the completion of the algebraic one).
+  -- SORRY STATUS: Completeness of algebraic symmetric tensor power with
+  --   the induced inner-product norm. STATEMENT IS FALSE for
+  --   infinite-dimensional `h` (session 239 verified).
+  -- DIFFICULTY: hard — statement is structurally unprovable as stated.
+  -- CORRECT ARCHITECTURE: `PhysProof/Mathlib/HilbertTensorProduct.lean`
+  --   (session 268) introduces `HilbertSymmetricPower` as
+  --   `UniformSpace.Completion (Sym[ℂ]^n h)`. Its `CompleteSpace`
+  --   instance is a real proof via `UniformSpace.Completion.completeSpace`
+  --   (not a sorry, not an axiom). Closing the present sorry requires
+  --   refactoring `BosonNParticleSpace h n := Sym[ℂ]^n h` to
+  --   `BosonNParticleSpace h n := HilbertSymmetricPower (Sym[ℂ]^n h)`
+  --   throughout this file (~500 lines of cascading type-level changes
+  --   touching inner-product definitions, creation/annihilation
+  --   operators, CCR lemmas).
+  -- STRATEGIES ATTEMPTED (session 268):
+  --   (1) Direct proof via Mathlib `CompleteSpace (Sym[ℂ]^n h)` —
+  --       Mathlib has no such instance; grep returns empty.
+  --   (2) FiniteDimensional specialization — cascades through
+  --       ScalarField.lean:668 which uses `OneParticleSpace = L² (...)`
+  --       (infinite-dim). Breaks downstream.
+  --   (3) `Sym[ℂ]^n h ≃ᵤ Completion (Sym[ℂ]^n h)` via `CompleteSpace +
+  --       T0 → IsUniformEmbedding coe is surjective` — circular
+  --       (requires the target `CompleteSpace` as precondition).
   -- REFERENCE: Reed & Simon, Methods of Modern Mathematical Physics,
-  --   Vol. II, Ch. X.7 (Fock spaces over a Hilbert space).
-  -- BLOCKER-CLASS: Mathlib-blocked (no `CompleteSpace` on algebraic
-  --   tensor products for infinite-dim inner product spaces; awaiting
-  --   Hilbert-tensor-product infrastructure in Mathlib).
+  --   Vol. II, Ch. X.7 (Fock spaces as Hilbert completions of algebraic
+  --   symmetric tensor algebra).
+  -- BLOCKER-CLASS: Architectural — PhysProof-side refactor required
+  --   (not a Mathlib upstream blocker).
   -- SESSION 239 NOTE: Axiomatization attempted (via
   --   `instCompleteSpace_axiom`) and REVERTED on audit. The statement
-  --   is FALSE for infinite-dim h — the algebraic `Sym[ℂ]^n h` is not
-  --   complete. Axiomatizing a false claim violates CLAUDE.md rule 5.
-  --   Until one of (a)/(b) lands, this sorry is a genuine mathlib-blocker
-  --   and must NOT be axiomatized away.
+  --   is FALSE for infinite-dim h. Axiomatizing a false claim violates
+  --   CLAUDE.md rule 5. Until the refactor to HilbertSymmetricPower
+  --   lands, this sorry is a genuine architectural gap and must NOT
+  --   be axiomatized away.
+  -- SESSION 268: Infrastructure module `PhysProof.Mathlib.HilbertTensorProduct`
+  --   created with real `CompleteSpace` proofs for
+  --   `HilbertSymmetricPower` / `HilbertExteriorPower`. Sorry not closed;
+  --   waiting on downstream refactor.
 
 /-- The n-particle fermionic Hilbert space: the n-fold exterior
     (antisymmetric tensor) power of h.
@@ -2111,18 +2125,28 @@ noncomputable instance FermionNParticleSpace.instInnerProductSpace
 noncomputable instance FermionNParticleSpace.instCompleteSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) :
     CompleteSpace (FermionNParticleSpace h n) := sorry
-  -- SORRY STATUS: Completeness of exterior power with induced norm
-  -- DIFFICULTY: hard
-  -- STRATEGY: parallels `BosonNParticleSpace.instCompleteSpace`. Either
-  --   (a) specialize to `[FiniteDimensional ℂ h]`, in which case
-  --   `⋀[ℂ]^n h` is a finite-dimensional normed space and hence
-  --   complete; or (b) switch to a completion-based definition using
-  --   `UniformSpace.Completion` on the algebraic exterior power. The
-  --   algebraic `⋀[ℂ]^n h` is a closed subspace of the algebraic tensor
-  --   power, so completeness would follow from `CompleteSpace` on the
-  --   tensor product — which is itself the unresolved Mathlib gap.
+  -- SORRY STATUS: Completeness of algebraic exterior power with induced norm.
+  --   STATEMENT IS FALSE for infinite-dim h (same obstruction as
+  --   `BosonNParticleSpace.instCompleteSpace`).
+  -- DIFFICULTY: hard — statement is structurally unprovable as stated.
+  -- CORRECT ARCHITECTURE: `PhysProof/Mathlib/HilbertTensorProduct.lean`
+  --   (session 268) introduces `HilbertExteriorPower` as
+  --   `UniformSpace.Completion ↥(⋀[ℂ]^n h)`. Its `CompleteSpace`
+  --   instance is a real proof via `UniformSpace.Completion.completeSpace`.
+  --   Closing the present sorry requires refactoring
+  --   `FermionNParticleSpace h n := ↥(⋀[ℂ]^n h)` to use
+  --   `HilbertExteriorPower ↥(⋀[ℂ]^n h)` throughout.
+  -- STRATEGIES ATTEMPTED (session 268):
+  --   Same as `BosonNParticleSpace.instCompleteSpace`:
+  --   (1) Direct Mathlib `CompleteSpace (⋀[ℂ]^n h)` — does not exist.
+  --   (2) FiniteDim specialization — breaks infinite-dim downstream.
+  --   (3) Completion round-trip — circular.
   -- REFERENCE: Reed & Simon, Methods of Modern Mathematical Physics,
   --   Vol. II, Ch. X.7 (fermionic Fock space construction).
+  -- BLOCKER-CLASS: Architectural — PhysProof-side refactor required.
+  -- SESSION 268: Infrastructure module `PhysProof.Mathlib.HilbertTensorProduct`
+  --   created with real `CompleteSpace` proofs for `HilbertExteriorPower`.
+  --   Sorry not closed; waiting on downstream refactor.
   -- BLOCKER-CLASS: Mathlib-blocked (same obstruction as
   --   `BosonNParticleSpace.instCompleteSpace`: binary tensor product
   --   `E ⊗[ℂ] F` lacks `CompleteSpace` for infinite-dim inner product
