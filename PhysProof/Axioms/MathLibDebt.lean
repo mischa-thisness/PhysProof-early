@@ -63,6 +63,22 @@ immediately provable.
   n-particle spaces (Reed-Simon Vol. II Ch. X.7, "Fock space as Hilbert completion of
   algebraic symmetric tensor algebra"). Estimated 500+ lines. Not a Mathlib-upstream
   blocker; tracked separately.
+
+  ## Session 268: Infrastructure for the refactor
+
+  `PhysProof/Mathlib/HilbertTensorProduct.lean` (session 268) provides the
+  architectural entry point for the above refactor:
+
+  * `HilbertSymmetricPower (S : Type u) [UniformSpace S] := UniformSpace.Completion S`
+  * `HilbertExteriorPower (E : Type u) [UniformSpace E] := UniformSpace.Completion E`
+
+  Both have real `CompleteSpace` + `NormedAddCommGroup` + `InnerProductSpace ℂ`
+  instances (zero sorrys, zero axioms) via Mathlib's `UniformSpace.Completion`
+  machinery. The two FockSpace sorrys remain open because they depend
+  structurally on the algebraic `Sym[ℂ]^n h` / `↥(⋀[ℂ]^n h)` used by the
+  current `BosonNParticleSpace` / `FermionNParticleSpace` definitions;
+  closing them requires the downstream refactor to start consuming the
+  Hilbert-completion types.
 -/
 
 /- NARRATIVE
