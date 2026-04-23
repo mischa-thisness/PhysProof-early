@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T17:45:45.616249",
+  "generated": "2026-04-23T17:58:13.530203",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -42031,6 +42031,34 @@
       "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + one falsifier (rate > 1 violates Holevo). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all three observables are ratios or dimensionless bits-per-use.",
       "ref": "Shannon Bell Syst. Tech. J. 27 (1948); Holevo Probl. Inf. Transm. 9 (1973); Shor & Preskill PRL 85 (2000); Liao et al. Nature 549 (2017)",
       "url": "https://doi.org/10.1038/nature23655",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/JosephsonTest.lean",
+      "body": "/- @experiment\n- name: josephson_cgpm_1988\n  display_name: \"Josephson constant K_J (CGPM 1988 recommendation)\"\n  lean_def: josephson_cgpm_1988\n  value: 483597.9\n  uncertainty: 0.2\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.7, 483598.1]\"\n  theory_bound_name: \"CGPM 1988 \u00b1 0.2 GHz/V window\"\n  pass: true\n  reference: \"Taylor & Witt, Metrologia 26, 47 (1989)\"\n  doi: \"10.1088/0026-1394/26/1/004\"\n  year: 1988\n  lab: \"CGPM / BIPM\"\n- name: josephson_si_2019\n  display_name: \"Josephson constant K_J (SI 2019 exact)\"\n  lean_def: josephson_si_2019\n  value: 483597.848\n  uncertainty: 0.001\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.847, 483597.849]\"\n  theory_bound_name: \"SI 2019 exact value\"\n  pass: true\n  reference: \"26th CGPM, SI redefinition (2019)\"\n  doi: \"\"\n  year: 2019\n  lab: \"BIPM\"\n- name: flux_quantum_deaver_fairbank\n  display_name: \"Flux quantum Phi_0 (Deaver-Fairbank 1961)\"\n  lean_def: flux_quantum_deaver_fairbank\n  value: 2.07\n  uncertainty: 0.03\n  unit: \"fWb (10^-15 Wb)\"\n  theory_bound: \"[2.04, 2.10]\"\n  theory_bound_name: \"h/(2e) = 2.0678 fWb\"\n  pass: true\n  reference: \"Deaver & Fairbank, PRL 7, 43 (1961)\"\n  doi: \"10.1103/PhysRevLett.7.43\"\n  year: 1961\n  lab: \"Stanford\"\n- name: shapiro_step_10ghz\n  display_name: \"Shapiro step voltage at 10 GHz microwave\"\n  lean_def: shapiro_step_10ghz\n  value: 20.7\n  uncertainty: 0.5\n  unit: \"microV\"\n  theory_bound: \"[20.2, 21.2]\"\n  theory_bound_name: \"h\u00b7(10 GHz)/(2e) = 20.68 microV\"\n  pass: true\n  reference: \"Shapiro, PRL 11, 80 (1963)\"\n  doi: \"10.1103/PhysRevLett.11.80\"\n  year: 1963\n  lab: \"Arthur D. Little\"",
+      "id": "josephson_test",
+      "label": "Josephson Effect Validation",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "Josephson constant K_J = 2e/h and the AC Josephson effect \u2014 the condensed-matter input to the SI 2019 redefinition of the volt",
+      "relevance": "The Josephson relation V = h f / (2e) links a macroscopic voltage to a microwave frequency via two fundamental constants, with no unknown material parameter. Since the SI 2019 redefinition K_J = 2e/h is an exact number, so every Josephson voltage standard IS a derivation of the volt. The 1988 CGPM recommendation K_J-90 = 483597.9 +- 0.2 GHz/V is consistent with the modern exact value 483597.848 GHz/V, demonstrating a half-century convergence of metrological precision. Deaver-Fairbank (1961) first observed flux quantization Phi_0 = h/(2e) directly.",
+      "ref": "Josephson (1962), Shapiro (1963), Deaver-Fairbank (1961)",
+      "url": "https://en.wikipedia.org/wiki/Josephson_effect",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

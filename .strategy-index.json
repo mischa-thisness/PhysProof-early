@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T17:45:46.005645",
+  "generated": "2026-04-23T17:58:13.931913",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14699,6 +14699,16 @@
       "type": "pattern",
       "context": "lint-integration-layers",
       "description": "three places a linter can live: (a) standalone make target \u2014 exists as an option but not automatic, (b) INTEGRITY_CHECKS \u2014 runs on make integrity + make superend, runs alongside the other surface-level checks, (c) end-session.sh inline \u2014 runs on every make end. Cost vs benefit suggests (b) for non-c"
+    },
+    {
+      "type": "strategy",
+      "context": "session_293",
+      "description": "session 293: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "josephson-validation",
+      "description": "target: PhysProof/Validation/JosephsonTest.lean. Josephson AC effect \u2014 V=hf/(2e), the basis of the SI 2019 voltage standard. Three measurements: Josephson constant K_J=2e/h (exact since 2019), Shapiro step voltage at microwave, BCS-Ambegaokar-Baratoff critical current. Template: SuperconductorTest.l"
     }
   ],
   "effectiveness": [
@@ -18455,7 +18465,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 29,
+    "activity_events": 31,
     "effectiveness_scored": 249
   },
   "by_module": {
