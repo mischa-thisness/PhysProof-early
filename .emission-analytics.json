@@ -1,11 +1,10 @@
 {
-  "updated": "2026-04-23T16:19:49.076155",
+  "updated": "2026-04-23T16:30:40.511628",
   "trends": {
-    "sessions_analyzed": 224,
-    "total_proved": 595,
-    "avg_proved_per_session": 2.66,
+    "sessions_analyzed": 225,
+    "total_proved": 596,
+    "avg_proved_per_session": 2.65,
     "proved_trend": [
-      1.2,
       1.2,
       1.2,
       1.2,
@@ -24,10 +23,10 @@
       1.1,
       1.0,
       1.0,
+      0.9,
       0.9
     ],
     "signal_trend": [
-      0.037,
       0.036,
       0.036,
       0.048,
@@ -46,7 +45,8 @@
       0.097,
       0.098,
       0.104,
-      0.102
+      0.102,
+      0.098
     ],
     "stuck_to_proved_rate": 0.106,
     "anomalies": [
@@ -74,7 +74,7 @@
       "CurvatureForm.equivariant": 1
     },
     "latest_proved_avg": 0.9,
-    "latest_signal_avg": 0.102,
+    "latest_signal_avg": 0.098,
     "orphan_events": 391
   },
   "compliance": {
@@ -93,23 +93,11 @@
     ]
   },
   "retrospective": {
-    "sessions_recorded": 87,
+    "sessions_recorded": 88,
     "min_session": 187,
-    "max_session": 286
+    "max_session": 287
   },
   "session_stats": [
-    {
-      "session_id": 238,
-      "total_events": 85,
-      "manual_events": 2,
-      "auto_events": 80,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.024,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
     {
       "session_id": 239,
       "total_events": 611,
@@ -688,13 +676,25 @@
     },
     {
       "session_id": 287,
-      "total_events": 37,
-      "manual_events": 3,
-      "auto_events": 23,
+      "total_events": 51,
+      "manual_events": 4,
+      "auto_events": 35,
       "proved": 0,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.081,
+      "signal_ratio": 0.078,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 288,
+      "total_events": 54,
+      "manual_events": 4,
+      "auto_events": 40,
+      "proved": 1,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.074,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }
