@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 274 — Triangle extended with Page-Wootters side-3 witnesses">
+  <defs>
+    <radialGradient id="sky274" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#0d1d32"/>
+      <stop offset="100%" stop-color="#050a14"/>
+    </radialGradient>
+    <linearGradient id="triLand" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ff6a88"/>
+      <stop offset="100%" stop-color="#ffcc66"/>
+    </linearGradient>
+    <linearGradient id="triSzi" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffcc66"/>
+      <stop offset="100%" stop-color="#88ffcc"/>
+    </linearGradient>
+    <linearGradient id="triMT" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#66aaff"/>
+      <stop offset="100%" stop-color="#ff6a88"/>
+    </linearGradient>
+    <filter id="blur274" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6"/>
+    </filter>
+  </defs>
+
+  <!-- backdrop -->
+  <rect width="900" height="300" fill="url(#sky274)"/>
+
+  <!-- starfield -->
+  <g opacity="0.55">
+    <circle cx="62" cy="28" r="0.7" fill="#8ab7e0"/>
+    <circle cx="138" cy="58" r="0.8" fill="#b3cfed"/>
+    <circle cx="228" cy="42" r="0.6" fill="#6d9bc5"/>
+    <circle cx="348" cy="70" r="0.9" fill="#d1e0f3"/>
+    <circle cx="448" cy="32" r="0.7" fill="#7aa8cf"/>
+    <circle cx="580" cy="66" r="0.8" fill="#b3cfed"/>
+    <circle cx="700" cy="30" r="0.6" fill="#8ab7e0"/>
+    <circle cx="826" cy="54" r="0.9" fill="#d1e0f3"/>
+    <circle cx="82" cy="266" r="0.7" fill="#8ab7e0"/>
+    <circle cx="288" cy="274" r="0.8" fill="#b3cfed"/>
+    <circle cx="554" cy="268" r="0.6" fill="#6d9bc5"/>
+    <circle cx="810" cy="260" r="0.8" fill="#b3cfed"/>
+  </g>
+
+  <!-- header -->
+  <text x="26" y="36" fill="#cfe0f3" font-family="system-ui,Segoe UI,sans-serif" font-size="17" font-weight="700" letter-spacing="0.4">
+    Session 274 — Triangle Side-3 Witnesses
+  </text>
+  <text x="26" y="54" fill="#7f9cb8" font-family="system-ui,Segoe UI,sans-serif" font-size="11">
+    small structural extension · Page-Wootters ties into the MT vertex · 12 theorems total
+  </text>
+
+  <!-- The triangle, now annotated with Page-Wootters under MT vertex -->
+  <g transform="translate(450, 165)">
+    <!-- sides -->
+    <line x1="-160" y1="-80" x2="160" y2="-80" stroke="url(#triLand)" stroke-width="3" opacity="0.85"/>
+    <line x1="160" y1="-80" x2="0" y2="100" stroke="url(#triSzi)" stroke-width="3" opacity="0.85"/>
+    <line x1="0" y1="100" x2="-160" y2="-80" stroke="url(#triMT)" stroke-width="3" opacity="0.85"/>
+    <!-- triangle fill -->
+    <polygon points="-160,-80 160,-80 0,100" fill="#14283e" opacity="0.55"/>
+
+    <!-- side labels -->
+    <text x="0" y="-90" text-anchor="middle" fill="#ffd0a0" font-family="system-ui,sans-serif" font-size="10" font-style="italic">
+      energy per bit
+    </text>
+    <text x="100" y="14" fill="#a0ffd5" font-family="system-ui,sans-serif" font-size="10" font-style="italic">
+      work per bit
+    </text>
+    <text x="-132" y="14" text-anchor="end" fill="#a0c5ff" font-family="system-ui,sans-serif" font-size="10" font-style="italic">
+      time per bit
+    </text>
+
+    <!-- Landauer vertex -->
+    <g transform="translate(-160, -80)">
+      <circle r="10" fill="#ff6a88" opacity="0.25"/>
+      <circle r="6" fill="#ff6a88"/>
+      <text x="0" y="-17" text-anchor="middle" fill="#ffb0c0" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Landauer</text>
+    </g>
+
+    <!-- Szilard vertex -->
+    <g transform="translate(160, -80)">
+      <circle r="10" fill="#88ffcc" opacity="0.25"/>
+      <circle r="6" fill="#88ffcc"/>
+      <text x="0" y="-17" text-anchor="middle" fill="#b0ffdc" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Szilard</text>
+    </g>
+
+    <!-- MT vertex + Page-Wootters annotation NEW THIS SESSION -->
+    <g transform="translate(0, 100)">
+      <circle r="10" fill="#66aaff" opacity="0.25"/>
+      <circle r="6" fill="#66aaff"/>
+      <text x="0" y="26" text-anchor="middle" fill="#a0c5ff" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Mandelstam-Tamm</text>
+      <text x="0" y="40" text-anchor="middle" fill="#80b0e6" font-family="system-ui,sans-serif" font-size="9">π/2 ≈ 1.5708</text>
+
+      <!-- Page-Wootters operational realization badge (NEW) -->
+      <g transform="translate(0, 72)">
+        <rect x="-82" y="-12" width="164" height="32" rx="6" fill="#2a1438" stroke="#cc88ff" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="0" y="2" text-anchor="middle" fill="#cc88ff" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Page-Wootters (session 273)</text>
+        <text x="0" y="15" text-anchor="middle" fill="#a060cc" font-family="system-ui,sans-serif" font-size="9" font-style="italic">operational realization of side-3</text>
+      </g>
+
+      <!-- arrow from MT to PW badge -->
+      <path d="M 0,50 L 0,60" fill="none" stroke="#cc88ff" stroke-width="1" stroke-dasharray="2,2"/>
+    </g>
+
+    <!-- center unifier -->
+    <g>
+      <circle r="26" fill="#14283e" stroke="#3e5776" stroke-width="0.6"/>
+      <text x="0" y="-2" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="14" font-weight="700">
+        kT ln 2
+      </text>
+      <text x="0" y="14" text-anchor="middle" fill="#9ec6e6" font-family="system-ui,sans-serif" font-size="8">
+        ≡ πℏ / 2ΔE
+      </text>
+    </g>
+  </g>
+
+  <!-- New-theorems callout -->
+  <g transform="translate(74, 138)">
+    <rect x="-60" y="-30" width="148" height="84" rx="6" fill="#14283e" stroke="#cc88ff" stroke-width="0.8"/>
+    <text x="12" y="-14" text-anchor="middle" fill="#cc88ff" font-family="system-ui,sans-serif" font-size="10" font-weight="700">
+      2 NEW THEOREMS
+    </text>
+    <text x="-52" y="2" fill="#d8bbee" font-family="system-ui,sans-serif" font-size="9">
+      • PW ceiling (1)
+    </text>
+    <text x="-42" y="14" fill="#d8bbee" font-family="system-ui,sans-serif" font-size="9">
+      &lt; MT coefficient (π/2)
+    </text>
+    <text x="-52" y="30" fill="#d8bbee" font-family="system-ui,sans-serif" font-size="9">
+      • Moreva 0.85
+    </text>
+    <text x="-42" y="42" fill="#d8bbee" font-family="system-ui,sans-serif" font-size="9">
+      &lt; both PW &amp; MT
+    </text>
+  </g>
+
+  <!-- Arc summary callout -->
+  <g transform="translate(815, 138)">
+    <rect x="-75" y="-30" width="150" height="84" rx="6" fill="#14283e" stroke="#66aaff" stroke-width="0.8"/>
+    <text x="0" y="-14" text-anchor="middle" fill="#66aaff" font-family="system-ui,sans-serif" font-size="10" font-weight="700">
+      ARC 271-274
+    </text>
+    <text x="-66" y="2" fill="#bbdbfa" font-family="system-ui,sans-serif" font-size="9">
+      7 files · 7 commits
+    </text>
+    <text x="-66" y="14" fill="#bbdbfa" font-family="system-ui,sans-serif" font-size="9">
+      +21 experiments
+    </text>
+    <text x="-66" y="26" fill="#bbdbfa" font-family="system-ui,sans-serif" font-size="9">
+      1 foundations module
+    </text>
+    <text x="-66" y="38" fill="#bbdbfa" font-family="system-ui,sans-serif" font-size="9">
+      0 sorrys · 0 axioms
+    </text>
+  </g>
+
+  <!-- bottom stats -->
+  <g transform="translate(26, 286)" font-family="system-ui,Segoe UI,sans-serif" font-size="9">
+    <text x="0" y="0" fill="#7f9cb8">
+      c9688c47 · Triangle 10→12 theorems · build clean 8273 jobs · 38% budget · arc approaching natural completion
+    </text>
+  </g>
+</svg>
