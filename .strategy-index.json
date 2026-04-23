@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T15:50:32.903834",
+  "generated": "2026-04-23T15:57:31.446807",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14629,6 +14629,31 @@
       "type": "discovery",
       "context": "session-loop-bug",
       "description": "pipe-leak in session-loop.sh resume: tail -40 wrapper never EOFs because emit-sysmetrics.py + push-inverter.sh inherit the pipe's stdout. Fix: redirect daemon stdio to /dev/null or use setsid. Carry-forward."
+    },
+    {
+      "type": "pattern",
+      "context": "pipe-leak-detection",
+      "description": "diagnostic pattern: when a pipelined shell script appears hung but its main process isn't visible, check /proc/<tail_pid>/fd/0 for the pipe inode, then lsof or /proc/*/fd/* for writers. Long-running daemons (interval/loop) holding the write-end is the #1 cause. Fix: spawn with nohup + </dev/null >/d"
+    },
+    {
+      "type": "strategy",
+      "context": "session_285",
+      "description": "opening session 285 after session 284 close (pipe-leak fix shipped). Per Mischa's directive: keep loop running, emit often. First move after briefing: check Mischa's new /chsh widget commit (0a67a96d) for any downstream tasks; otherwise continue cross-surface consistency audit in the spirit of 283's"
+    },
+    {
+      "type": "strategy",
+      "context": "session_285",
+      "description": "session 285: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_285",
+      "description": "pick: audit scripts/ for other pipe-leak '& without detached stdio' patterns. This is the session-284 carry-forward. Tight budget (5m window) \u2014 targeted grep + inspection + one tiny patch if warranted."
+    },
+    {
+      "type": "discovery",
+      "context": "session-loop-audit",
+      "description": "audit complete: only start-daemons.sh had the pipe-leak class bug. end-session.sh's 20 short-lived integrity-check subshells are ' &' but quick-exit. emit.sh --stats is one-shot. No other lifecycle leaks found."
     }
   ],
   "effectiveness": [
@@ -18385,7 +18410,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 15,
+    "activity_events": 20,
     "effectiveness_scored": 249
   },
   "by_module": {

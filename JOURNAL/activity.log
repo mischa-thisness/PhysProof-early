@@ -4020,3 +4020,326 @@
 [15:50:41] pipeline_step | loop | session 284 closing: 2 commits shipped (glossary + daemons fix), running make loop-end. Pipe-leak fix prevents future hangs.
 [15:50:47] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [15:50:49] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[15:50:50] pipeline_step | phase_d | end: pushed 1ab7a751 to Forgejo
+[15:50:50] session_end | 284 | Session 284 opened as the natural cycle from 283's `session-loop.sh. 0 open, 0 done
+[15:50:50] context |  | 265231/1000000
+[15:50:51] pattern | pipe-leak-detection | diagnostic pattern: when a pipelined shell script appears hung but its main process isn't visible, check /proc/<tail_pid>/fd/0 for the pipe inode, then lsof or /proc/*/fd/* for writers. Long-running daemons (interval/loop) holding the write-end is the #1 cause. Fix: spawn with nohup + </dev/null >/dev/null 2>&1 &.
+[15:50:51] limits |  | 5h:74/100/548,7d:9/100/184148
+[15:50:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 10216,
+  "tokens_per_proof": 219873,
+  "proof_velocity_h": 1.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    275,
+    276,
+    276,
+    279,
+    283,
+    284
+  ],
+  "session_elapsed_min": 40,
+  "ts": "2026-04-23T15:50:52"
+}
+[15:50:54] explain | pipe-leak | When a Unix command ends with '| tail' and the script spawns background daemons, those daemons inherit the script's stdout — the pipe to tail. Because the daemons run forever, the pipe never closes, and tail waits forever for an EOF that will never come. The fix: detach the daemons' stdio explicitly (>/dev/null 2>&1).
+[15:51:10] struggle | session-loop-pipe-leak | The hard part wasn't the fix — it was distinguishing a live hang from a ghost hang. Symptoms were identical: output file 0 bytes, process listed, 23 minutes elapsed. Only lsof on the pipe inode showed the daemons were the writers, not the script.
+[15:51:12] connection | session-lifecycle | this fix protects against a whole class of future lifecycle bugs — any script that spawns long-running children while its stdout is piped will wedge the outer pipe. The session-loop / push-dashboard / end-session trio should be audited for similar ' &$' patterns.
+[15:51:25] context |  | 214315/1000000
+[15:51:27] limits |  | 5h:74/100/512,7d:9/100/184112
+[15:51:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 10251,
+  "tokens_per_proof": 146610,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    275,
+    276,
+    276,
+    279,
+    283,
+    284
+  ],
+  "session_elapsed_min": 53,
+  "ts": "2026-04-23T15:51:27"
+}
+[15:51:43] calibration | session-284 | session 284 delivered one commit (pipe-leak fix) in low tokens. Calibration: this class of lifecycle/tooling bug is cheap to diagnose once /proc/fd inspection is the default tool. Future sessions should reach for lsof before assuming 'stuck'.
+[15:52:27] pipeline_step | complete | session 284 complete: +-765 proofs, 0 done, 116s
+[15:53:04] pipeline_step | loop | session 284 closed (commit 1ab7a751 pushed). Restarting loop per user directive: keep running + emit often.
+[15:53:06] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[15:53:06] session_start | session_285 | session 285 starting
+[15:53:07] pipeline_step | build | session 285: build clean
+[15:53:08] context |  | 218231/1000000
+[15:53:09] limits |  | 5h:74/100/410,7d:9/100/184010
+[15:53:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 10354,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    275,
+    276,
+    276,
+    279,
+    283,
+    284
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-23T15:53:10"
+}
+[15:53:16] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[15:53:22] strategy | session_285 | opening session 285 after session 284 close (pipe-leak fix shipped). Per Mischa's directive: keep loop running, emit often. First move after briefing: check Mischa's new /chsh widget commit (0a67a96d) for any downstream tasks; otherwise continue cross-surface consistency audit in the spirit of 283's glossary fix.
+[15:53:25] pipeline_step | integrity | session 285: all checks complete (0 failures)
+[15:53:25] briefing | session_285 | compose start
+[15:53:25] briefing | session_285 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[15:54:23] briefing | session_285 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[15:54:23] briefing | session_285 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[15:54:24] briefing | session_285 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[15:54:24] briefing | session_285 | tier: SELF-AUDIT (blind spots · instructions)
+[15:54:24] briefing | session_285 | compose complete · 330KB · 48 sections
+[15:54:24] pipeline_step | briefing | session 285: briefing written (330KB)
+[15:54:28] context |  | 0/1000000
+[15:54:29] context |  | 265342/1000000
+[15:54:30] limits |  | 5h:74/100/329,7d:9/100/183929
+[15:54:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 10435,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    275,
+    276,
+    276,
+    279,
+    283,
+    284
+  ],
+  "session_elapsed_min": 43,
+  "ts": "2026-04-23T15:54:30"
+}
+[15:54:31] build | 285 | session start: build clean (1 lines, 0
+0 sorry)
+[15:54:33] context |  | 221436/1000000
+[15:54:34] limits |  | 5h:74/100/325,7d:9/100/183925
+[15:54:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 10439,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    275,
+    276,
+    276,
+    279,
+    283,
+    284
+  ],
+  "session_elapsed_min": 56,
+  "ts": "2026-04-23T15:54:35"
+}
+[15:54:45] strategy | session_285 | session 285: briefing ingested; specific strategy events to follow as work begins
+[15:54:45] session_start | session_285 | briefing ingested — session 285 active
+[15:54:59] session_start | session_285 | session 285 open. Daemons verified detached (/dev/null stdio) — pipe-leak fix holding. Budget tight (74% / 5m window).
+[15:55:24] strategy | session_285 | pick: audit scripts/ for other pipe-leak '& without detached stdio' patterns. This is the session-284 carry-forward. Tight budget (5m window) — targeted grep + inspection + one tiny patch if warranted.
+[15:55:37] context |  | 228986/1000000
+[15:55:39] limits |  | 5h:74/100/260,7d:9/100/183860
+[15:55:39] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 10503,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    275,
+    276,
+    276,
+    279,
+    283,
+    284
+  ],
+  "session_elapsed_min": 57,
+  "ts": "2026-04-23T15:55:39"
+}
+[15:55:58] discovery | session-loop-audit | audit complete: only start-daemons.sh had the pipe-leak class bug. end-session.sh's 20 short-lived integrity-check subshells are ' &' but quick-exit. emit.sh --stats is one-shot. No other lifecycle leaks found.
+[15:56:42] context |  | 233069/1000000
+[15:56:43] limits |  | 5h:74/100/196,7d:9/100/183796
+[15:56:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 10568,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    276,
+    276,
+    279,
+    283,
+    284
+  ],
+  "session_elapsed_min": 58,
+  "ts": "2026-04-23T15:56:44"
+}
+[15:57:07] insight | session_285 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 285 — pipe-leak class audit closed. Short session; no commit; one bug class verified locally-extinct.">
+  <title>Session 285 — audit closure</title>
+  <defs>
+    <radialGradient id="bg285" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0a1020" />
+      <stop offset="100%" stop-color="#02030a" />
+    </radialGradient>
+    <linearGradient id="clearGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2acaa0" />
+      <stop offset="100%" stop-color="#6dd58c" />
+    </linearGradient>
+    <filter id="softglow285">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg285)" />
+
+  <!-- subtle dotted grid -->
+  <g fill="#1a2038" opacity="0.55">
+    <circle cx="120" cy="120" r="0.7"/><circle cx="240" cy="60" r="0.5"/><circle cx="360" cy="180" r="0.6"/>
+    <circle cx="480" cy="100" r="0.5"/><circle cx="600" cy="220" r="0.7"/><circle cx="720" cy="140" r="0.6"/>
+    <circle cx="780" cy="60" r="0.5"/><circle cx="40"  cy="240" r="0.6"/>
+  </g>
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 285 — one bug class, audited empty
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    Session 284's carry-forward: "other scripts may have the same pipe-leak." Session 285: they don't. Closed.
+  </text>
+
+  <!-- =============== TABLE =============== -->
+  <g transform="translate(40,80)" font-family="ui-monospace, 'Menlo', monospace" font-size="10.5">
+    <!-- header -->
+    <text x="0" y="0" fill="#8892b0" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" letter-spacing="0.05em">SCRIPT</text>
+    <text x="340" y="0" fill="#8892b0" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" letter-spacing="0.05em">SPAWNS</text>
+    <text x="450" y="0" fill="#8892b0" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" letter-spacing="0.05em">VERDICT</text>
+    <line x1="0" y1="8" x2="820" y2="8" stroke="#3a4075" stroke-width="0.4"/>
+
+    <!-- rows -->
+    <g transform="translate(0,22)" fill="#c9d4f2">
+      <text y="0">scripts/start-daemons.sh</text>
+      <text x="340" y="0" fill="#b6bfe0">2</text>
+      <text x="450" y="0" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600">✓ fixed (s284, 46039db5)</text>
+    </g>
+
+    <g transform="translate(0,42)" fill="#c9d4f2">
+      <text y="0">scripts/end-session.sh</text>
+      <text x="340" y="0" fill="#b6bfe0">20</text>
+      <text x="450" y="0" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif">safe · quick-exit subshells</text>
+    </g>
+
+    <g transform="translate(0,62)" fill="#c9d4f2">
+      <text y="0">scripts/start-session.sh</text>
+      <text x="340" y="0" fill="#b6bfe0">20</text>
+      <text x="450" y="0" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif">safe · quick-exit subshells</text>
+    </g>
+
+    <g transform="translate(0,82)" fill="#c9d4f2">
+      <text y="0">scripts/superend-session.sh</text>
+      <text x="340" y="0" fill="#b6bfe0">1</text>
+      <text x="450" y="0" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif">safe · emit.sh one-shot</text>
+    </g>
+
+    <g transform="translate(0,102)" fill="#c9d4f2">
+      <text y="0">Makefile metrics / monitor</text>
+      <text x="340" y="0" fill="#b6bfe0">2</text>
+      <text x="450" y="0" fill="#6dd58c" font-family="ui-sans-serif, system-ui, sans-serif">foreground · user-invoked</text>
+    </g>
+  </g>
+
+  <!-- big checkmark / empty state -->
+  <g transform="translate(760,180)">
+    <circle cx="0" cy="0" r="38" fill="none" stroke="url(#clearGrad)" stroke-width="2" filter="url(#softglow285)">
+      <animate attributeName="r" values="36;40;36" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M -14 2 L -3 14 L 18 -12" fill="none" stroke="#6dd58c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#softglow285)"/>
+    <text x="0" y="60" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#6dd58c" font-weight="600">class closed</text>
+  </g>
+
+  <!-- narrative strip -->
+  <g transform="translate(40,240)">
+    <text x="0" y="0" font-family="Georgia, serif" font-size="10.5" fill="#b6bfe0" font-style="italic">
+      A session can ship value without shipping a commit. Confirming a bug class is locally extinct —
+    </text>
+    <text x="0" y="14" font-family="Georgia, serif" font-size="10.5" fill="#b6bfe0" font-style="italic">
+      every candidate enumerated, each dismissed with reason — retires the "maybe there are more" worry.
+    </text>
+  </g>
+
+  <!-- bottom caption -->
+  <text x="450" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#8892b0" font-style="italic">
+    "A ' &amp;' is only dangerous if it spawns a pipe-holder." · session 283–285 arc: content / infra / verification
+  </text>
+</svg>
+[15:57:09] explain | pipe-leak-audit | A script that spawns a process with bare & inherits the shell's stdio. If the parent is later redirected to a pipe (say, | tail), the child now holds that pipe's write end. As long as the child runs, the pipe can't close — even after the parent exits. Session 285 verified this failure mode only lives in one script across the PhysProof codebase.
+[15:57:41] pipeline_step | loop | session 285 closing. Pipe-leak class fully audited. Resume cycling to session 286 (or auto-stop if window expires).
+[15:57:46] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[15:57:47] context |  | 239455/1000000
+[15:57:47] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[15:57:48] limits |  | 5h:74/100/131,7d:9/100/183731
