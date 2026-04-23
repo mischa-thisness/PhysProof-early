@@ -63,6 +63,7 @@ import PhysProof.Validation.PageWoottersTimeEmergenceTest
 import PhysProof.Validation.CrossValidation
 import PhysProof.Foundations.InformationThermodynamics.Triangle
 import PhysProof.Foundations.Holography.BekensteinBousso
+import PhysProof.Foundations.Holography.AreaTheorem
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
