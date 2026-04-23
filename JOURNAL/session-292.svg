@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 292 — wiring the scanner. Session 290's standalone glossary linter is now soldered into the INTEGRITY_CHECKS list, joining 21 other surface-level audits. 22nd row, new wire, same socket.">
+  <title>Session 292 — wiring the scanner into the 22-check suite</title>
+  <defs>
+    <radialGradient id="bg292" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+    <marker id="wire-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6dd58c"/>
+    </marker>
+    <style>
+      .wire-pulse {
+        stroke-dasharray: 4 3;
+        animation: wire 4s linear infinite;
+      }
+      @keyframes wire {
+        from { stroke-dashoffset: 0; }
+        to   { stroke-dashoffset: -28; }
+      }
+      .new-row-glow { animation: glow22 3.4s ease-in-out infinite; }
+      @keyframes glow22 {
+        0%, 100% { opacity: 0.72; }
+        50%      { opacity: 1.0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg292)"/>
+
+  <!-- title -->
+  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 292 — wiring the scanner into the 22-check suite
+  </text>
+  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    Session 290 built the linter. Session 292 added one line to INTEGRITY_CHECKS. The drift catcher now runs every time the suite runs.
+  </text>
+
+  <!-- =========== LEFT: standalone linter box =========== -->
+  <g transform="translate(40,78)">
+    <rect x="0" y="0" width="210" height="130" rx="5" fill="#0c1320" stroke="#3a4a68" stroke-width="0.8"/>
+    <text x="12" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#7ad7f0" letter-spacing="0.07em" font-weight="600">SESSION 290 · standalone</text>
+
+    <text x="12" y="40" font-family="ui-monospace, monospace" font-size="10" fill="#a28de8">
+      scripts/check-
+    </text>
+    <text x="12" y="54" font-family="ui-monospace, monospace" font-size="10" fill="#a28de8">
+      glossary-semantic.py
+    </text>
+
+    <rect x="12" y="68" width="186" height="50" rx="2" fill="#0a0e1a" stroke="#242736" stroke-width="0.5"/>
+    <text x="22" y="82" font-family="ui-monospace, monospace" font-size="9" fill="#8892b0">7 self-test fixtures</text>
+    <text x="22" y="94" font-family="ui-monospace, monospace" font-size="9" fill="#8892b0">slug-mismatch detection</text>
+    <text x="22" y="106" font-family="ui-monospace, monospace" font-size="9" fill="#6dd58c">$ make glossary-semantic</text>
+  </g>
+
+  <!-- =========== WIRE: animated connection =========== -->
+  <g>
+    <path d="M 250 143 L 420 143" fill="none" stroke="#6dd58c" stroke-width="1.8" stroke-linecap="round" class="wire-pulse" marker-end="url(#wire-end)"/>
+    <text x="335" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6dd58c" font-style="italic">new wire</text>
+    <text x="335" y="160" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#6a7590">+1 line · INTEGRITY_CHECKS</text>
+  </g>
+
+  <!-- =========== RIGHT: INTEGRITY_CHECKS list =========== -->
+  <g transform="translate(430,78)">
+    <rect x="0" y="0" width="430" height="200" rx="5" fill="#0c1320" stroke="#5a4d85" stroke-width="0.8"/>
+    <text x="12" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#a28de8" letter-spacing="0.07em" font-weight="600">SESSION 292 · INTEGRITY_CHECKS (22 rows)</text>
+
+    <!-- two-column layout of check names -->
+    <g font-family="ui-monospace, monospace" font-size="9.5" fill="#8892b0">
+      <g transform="translate(12,34)">
+        <text x="0" y="0">· audit</text>
+        <text x="0" y="14">· vacuous-update</text>
+        <text x="0" y="28">· contagion</text>
+        <text x="0" y="42">· deps</text>
+        <text x="0" y="56">· sig-drift</text>
+        <text x="0" y="70">· sorry-docs</text>
+        <text x="0" y="84">· csimp</text>
+        <text x="0" y="98">· lint</text>
+        <text x="0" y="112">· imports</text>
+        <text x="0" y="126">· axioms</text>
+        <text x="0" y="140">· envcheck</text>
+      </g>
+      <g transform="translate(160,34)">
+        <text x="0" y="0">· proof-metrics</text>
+        <text x="0" y="14">· noncomputable</text>
+        <text x="0" y="28">· struct-fields</text>
+        <text x="0" y="42">· tautologies</text>
+        <text x="0" y="56">· instance-sorrys</text>
+        <text x="0" y="70">· vacuous-axioms</text>
+        <text x="0" y="84">· citation-lint</text>
+        <text x="0" y="98">· dashboard-yaml-lint</text>
+        <text x="0" y="112">· proof-chain-lint</text>
+        <g class="new-row-glow">
+          <text x="0" y="126" fill="#6dd58c" font-weight="700">· glossary-semantic ★</text>
+        </g>
+        <text x="0" y="140">· nolint-audit</text>
+      </g>
+    </g>
+
+    <!-- bottom strip -->
+    <g transform="translate(12,180)">
+      <text x="0" y="0" font-family="ui-monospace, monospace" font-size="9" fill="#6dd58c">$ make integrity</text>
+      <text x="120" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#8892b0" font-style="italic">→ runs all 22 in parallel (j=8)</text>
+    </g>
+  </g>
+
+  <!-- =========== FOUR-REGISTER ARC (bottom strip) =========== -->
+  <g transform="translate(40,238)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9">
+    <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">FOUR-REGISTER ARC · 289 → 290 → 291 → 292</text>
+    <g transform="translate(0,12)">
+      <g transform="translate(0,0)">
+        <rect x="0" y="0" width="150" height="26" rx="3" fill="#0c1320" stroke="#242736" stroke-width="0.4"/>
+        <text x="8" y="11" fill="#a28de8" font-weight="700" font-size="9">FIX · 289</text>
+        <text x="8" y="22" fill="#8892b0" font-size="8" font-style="italic">glossary correction</text>
+      </g>
+      <g transform="translate(156,0)">
+        <rect x="0" y="0" width="150" height="26" rx="3" fill="#0c1320" stroke="#242736" stroke-width="0.4"/>
+        <text x="8" y="11" fill="#a28de8" font-weight="700" font-size="9">TOOL · 290</text>
+        <text x="8" y="22" fill="#8892b0" font-size="8" font-style="italic">standalone linter</text>
+      </g>
+      <g transform="translate(312,0)">
+        <rect x="0" y="0" width="150" height="26" rx="3" fill="#0c1320" stroke="#242736" stroke-width="0.4"/>
+        <text x="8" y="11" fill="#a28de8" font-weight="700" font-size="9">PLAN · 291</text>
+        <text x="8" y="22" fill="#8892b0" font-size="8" font-style="italic">FockSpace blueprint</text>
+      </g>
+      <g transform="translate(468,0)">
+        <rect x="0" y="0" width="150" height="26" rx="3" fill="#0c1320" stroke="#6dd58c" stroke-width="0.6"/>
+        <text x="8" y="11" fill="#6dd58c" font-weight="700" font-size="9">WIRE · 292 ←</text>
+        <text x="8" y="22" fill="#8892b0" font-size="8" font-style="italic">linter into suite</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <text x="450" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#4a5472" font-style="italic">
+    Session 292 · commit 245769e9 · 4 insertions / 3 deletions · closing the arc, not extending it
+  </text>
+</svg>
