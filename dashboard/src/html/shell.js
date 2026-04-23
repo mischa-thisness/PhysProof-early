@@ -1403,6 +1403,11 @@ function toggleJournal(sid) {
 }
 
 function showStatTip(which) {
+  if (which === 'chsh') {
+    // CHSH is a standalone interactive page, not a modal. Open in a new tab.
+    window.open('/chsh', '_blank', 'noopener');
+    return;
+  }
   if (which === 'axioms') {
     // Axiom ledger (session 253 redesign)
     loadIntelData().then(function() {
@@ -1502,6 +1507,10 @@ function showStatTip(which) {
       }
     });
     bHtml += '<div style="padding-left:7px;color:var(--purple);font-size:10px;margin-top:2px">\\u21ba back to 1</div>';
+    // Related surfaces — currently one: the CHSH widget, which defends the
+    // It-from-Bit reading of the bootstrap by ruling out hidden-variable bits.
+    bHtml += '<div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:10px;color:var(--text3)">Related</div>';
+    bHtml += '<div style="margin-top:6px"><a href="/chsh" target="_blank" rel="noopener" style="display:inline-block;font-size:11px;padding:4px 10px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);text-decoration:none">Try Bell&apos;s inequality &rarr;</a></div>';
     bHtml += '</div>';
     var bModal = document.getElementById('bootstrap-modal');
     if (!bModal) {
@@ -2585,7 +2594,9 @@ function showStatTip(which) {
         + 'proving that physical reality emerges from information. '
         + 'Cubitt&ndash;P&eacute;rez-Garc&iacute;a&ndash;Wolf (Nature 2015, <a href="/glossary#arxiv" target="_blank">arXiv</a>:1502.04573) '
         + 'showed no algorithm can decide the spectral gap for <em>all</em> Hamiltonians &mdash; this capstone shows you can still decide it '
-        + 'for specific ones like Yang&ndash;Mills. The information side of the bet Wheeler made.',
+        + 'for specific ones like Yang&ndash;Mills. The information side of the bet Wheeler made. '
+        + 'Try the <a href="/chsh" target="_blank">CHSH widget</a> to feel the classical bound break &mdash; '
+        + 'the formal kill-shot against reading Wheeler&apos;s &ldquo;bit&rdquo; as a hidden variable.',
       'bf_it_from_bit'
     );
     anHtml += _anchorRow(

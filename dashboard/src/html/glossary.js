@@ -144,6 +144,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 
 <h3 id="chsh">CHSH inequality <a class="anchor" href="#chsh">¶</a></h3>
 <p>Clauser–Horne–Shimony–Holt: a classical bound on correlations between measurements on two particles, $|S| \\le 2$. Quantum mechanics can reach $2\\sqrt{2}$ (Tsirelson's bound). Experiments violating the classical bound rule out local hidden-variable theories. PhysProof's <code>BellTheorem.lean</code> formalizes both bounds sorry-free.</p>
+<p><strong>Try it</strong>: the interactive widget at <a href="/chsh">/chsh</a> lets you drag the four measurement angles and watch $S$ move between the classical ceiling at 2 and the Tsirelson ceiling at $2\\sqrt{2}$.</p>
 
 <h2>Graph and information theory</h2>
 

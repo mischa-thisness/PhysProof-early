@@ -5,6 +5,7 @@ import { buildSpaHtml } from './html/shell.js';
 import { PRIVACY_HTML } from './html/privacy.js';
 import { TEACHING_HTML, TEACHING_SVGS } from './html/teaching.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
+import { CHSH_HTML } from './html/chsh.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
@@ -110,6 +111,12 @@ export default {
       // Deep-linkable (e.g. /glossary#pvm). Mirrors docs/DASHBOARD-GLOSSARY.md.
       if (path === "/glossary") {
         return new Response(GLOSSARY_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+      }
+
+      // Interactive Bell/CHSH demo — the first hands-on physics surface on the dashboard.
+      // See docs/DASHBOARD-GLOSSARY.md#chsh and PhysProof/Physics/Quantum/BellTheorem.lean.
+      if (path === "/chsh") {
+        return new Response(CHSH_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // Teaching-graphics explainer (six-variant educational popup)

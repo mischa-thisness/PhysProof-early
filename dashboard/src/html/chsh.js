@@ -1,0 +1,541 @@
+// /chsh standalone page — playable Bell-test widget.
+//
+// The first hands-on physics surface on the dashboard. Renders the object that
+// `PhysProof/Physics/Quantum/BellTheorem.lean` proves about: four measurement
+// angles, the CHSH statistic S, classical bound |S| ≤ 2, Tsirelson bound
+// |S| ≤ 2√2, and the quantum violation at optimal angles.
+//
+// Math anchors (never invent a formula beyond these):
+//   - Quantum correlation E(a,b) = -cos(a - b)  (BellTheorem.lean:291)
+//   - Saturating LHV E_LHV(a,b) = -1 + (2/π) * |(a - b) wrapped to (-π, π]|
+//   - Optimal angles a0=0, a1=π/2, b0=π/4, b1=-π/4  (BellTheorem.lean:299)
+//
+// The page is pure client-side; no new deps; KaTeX from the same jsDelivr pins
+// used by /glossary. No gamification, no simulation of photons/loopholes, no
+// arbitrary pure states. Only the singlet.
+export const CHSH_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHSH — a Bell inequality you can break — PhysProof</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<style>
+  :root {
+    --bg: #0c0d12; --bg2: #15161d; --bg3: #1b1d27;
+    --fg: #e6e6e6; --fg-dim: #aaa; --fg-mute: #777;
+    --accent: #a28de8; --accent2: #7ad7f0;
+    --rule: #2a2b35;
+    --ok: #6dd58c; --warn: #e2b06c; --bad: #e26c7a;
+  }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    max-width: 760px; margin: 0 auto; padding: 2.4rem 1.2rem 6rem;
+    line-height: 1.68; font-size: 14px;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  a:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
+  .back { display: inline-block; margin-bottom: 1.4rem; font-size: 12px; color: var(--fg-dim); border-bottom: 1px dotted var(--fg-dim); }
+  .back:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: #fff; }
+  .hook { color: var(--fg-dim); font-size: 13px; max-width: 680px; margin: 0 0 2rem; line-height: 1.65; }
+  .hook strong { color: var(--fg); font-weight: 600; }
+  h2 {
+    font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em;
+    text-transform: uppercase; margin: 2rem 0 0.6rem; padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  code { font-family: inherit; background: var(--bg3); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
+  .katex { font-size: 1em !important; }
+
+  /* model toggle */
+  .model-row { display: flex; gap: 1.4rem; flex-wrap: wrap; padding: 0.4rem 0; font-size: 13px; }
+  .model-row label { cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--fg-dim); }
+  .model-row label:hover { color: var(--fg); }
+  .model-row input[type="radio"] {
+    appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    border: 1.5px solid var(--fg-mute); background: transparent; margin: 0; cursor: pointer;
+    flex-shrink: 0; position: relative; transition: border-color 0.15s;
+  }
+  .model-row input[type="radio"]:checked { border-color: var(--accent); }
+  .model-row input[type="radio"]:checked::after {
+    content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent);
+  }
+  .model-row input[type="radio"]:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+  .model-row label:has(input:checked) { color: var(--fg); }
+
+  /* angle sliders */
+  .slider-row {
+    display: grid;
+    grid-template-columns: 32px 1fr 90px 64px 68px;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 12px;
+  }
+  .slider-row .lbl { font-weight: 700; color: var(--accent2); font-size: 13px; }
+  .slider-row .rad { color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+  .slider-row .deg { color: var(--fg-mute); font-variant-numeric: tabular-nums; text-align: right; }
+  .slider-row .chip {
+    font-size: 10px; padding: 2px 6px; border-radius: 3px;
+    background: rgba(109, 213, 140, 0.14); color: var(--ok); text-align: center;
+    letter-spacing: 0.04em; text-transform: lowercase;
+    opacity: 0; transition: opacity 0.12s;
+  }
+  .slider-row .chip.on { opacity: 1; }
+  input[type="range"] {
+    appearance: none; -webkit-appearance: none;
+    width: 100%; height: 4px; background: var(--bg3); border-radius: 2px;
+    outline: none; cursor: ew-resize;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none; -webkit-appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+    cursor: ew-resize; box-shadow: 0 0 0 1px var(--accent);
+    transition: transform 0.1s;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+    cursor: ew-resize; box-shadow: 0 0 0 1px var(--accent);
+  }
+  input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--warn); }
+  input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--warn); }
+  input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
+
+  .btn-row { margin-top: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  button.action {
+    font-family: inherit; font-size: 11px; letter-spacing: 0.04em;
+    background: var(--bg2); color: var(--fg-dim);
+    border: 1px solid var(--rule); border-radius: 3px;
+    padding: 6px 12px; cursor: pointer; transition: all 0.12s;
+  }
+  button.action:hover { color: var(--fg); border-color: var(--accent); }
+  button.action:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+  button.action.primary { border-color: var(--accent); color: var(--accent); }
+  button.action.primary:hover { background: rgba(162, 141, 232, 0.08); color: var(--fg); }
+
+  /* S readout */
+  .s-card {
+    background: var(--bg2); border-radius: 4px;
+    padding: 1.1rem 1.2rem; margin-top: 0.4rem;
+  }
+  .s-big {
+    font-size: 34px; font-weight: 700; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; color: var(--ok);
+    transition: color 0.15s;
+    line-height: 1.1;
+  }
+  .s-label { font-size: 12px; color: var(--fg-dim); margin-top: 2px; min-height: 1.2em; }
+  .gauge-wrap { margin: 1rem 0 0.3rem; position: relative; }
+  .gauge-track { position: relative; height: 10px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+  .gauge-fill {
+    position: absolute; top: 0; left: 0; height: 100%;
+    background: var(--ok); border-radius: 2px;
+    transition: width 0.18s, background 0.15s;
+  }
+  .gauge-ticks { position: relative; height: 16px; margin-top: 4px; font-size: 10px; color: var(--fg-mute); }
+  .gauge-tick { position: absolute; transform: translateX(-50%); text-align: center; }
+  .gauge-tick .tick-mark {
+    display: block; width: 1px; height: 6px; background: var(--fg-mute);
+    margin: -13px auto 2px; opacity: 0.7;
+  }
+  .gauge-tick.classical .tick-mark { background: var(--ok); opacity: 0.9; }
+  .gauge-tick.tsirelson .tick-mark { background: var(--warn); opacity: 0.9; }
+  .bounds { margin-top: 0.9rem; display: flex; justify-content: space-between; font-size: 11px; color: var(--fg-mute); gap: 1rem; flex-wrap: wrap; }
+  .bounds span { white-space: nowrap; }
+  .bounds .bound-cl { color: var(--ok); }
+  .bounds .bound-ts { color: var(--warn); }
+
+  /* correlation table */
+  table.corr {
+    border-collapse: collapse; margin: 0.4rem 0 0.8rem;
+    font-size: 13px; font-variant-numeric: tabular-nums;
+  }
+  table.corr th, table.corr td {
+    padding: 0.45rem 0.9rem; border: 1px solid var(--rule); text-align: center; min-width: 78px;
+  }
+  table.corr th { color: var(--accent2); font-weight: 700; background: var(--bg2); }
+  table.corr td { background: var(--bg3); color: var(--fg); }
+  .s-formula {
+    font-size: 13px; color: var(--fg-dim); margin-top: 0.6rem;
+    padding: 0.5rem 0.8rem; background: var(--bg3); border-radius: 3px;
+    overflow-x: auto; white-space: nowrap;
+  }
+  .s-formula strong { color: var(--fg); font-weight: 600; }
+  .s-calc {
+    font-size: 12px; color: var(--fg-mute); margin-top: 0.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* what-is-this card */
+  .what-card {
+    background: var(--bg2); border-left: 3px solid var(--accent);
+    padding: 1rem 1.2rem; margin-top: 1rem; border-radius: 0 4px 4px 0;
+  }
+  .what-card p { margin: 0.4rem 0 0.7rem; color: var(--fg); font-size: 12.5px; line-height: 1.65; }
+  .what-card ul { padding-left: 1.1rem; margin: 0.5rem 0 0; font-size: 12px; }
+  .what-card li { margin: 0.28rem 0; color: var(--fg-dim); }
+  .what-card li a { color: var(--accent2); border-bottom-color: var(--accent2); }
+  .what-card code { font-size: 0.88em; }
+
+  .footer-note { margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--fg-mute); font-size: 11px; font-style: italic; }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .gauge-fill, .s-big, input[type="range"]::-webkit-slider-thumb { transition: none; }
+  }
+
+  /* mobile tightening */
+  @media (max-width: 520px) {
+    body { padding: 1.6rem 0.9rem 4rem; }
+    .slider-row {
+      grid-template-columns: 28px 1fr 70px;
+      grid-template-areas:
+        "lbl slider rad"
+        "lbl slider deg"
+        "chip chip chip";
+      row-gap: 2px;
+    }
+    .slider-row .lbl { grid-area: lbl; }
+    .slider-row input { grid-area: slider; }
+    .slider-row .rad { grid-area: rad; }
+    .slider-row .deg { grid-area: deg; }
+    .slider-row .chip { grid-area: chip; margin-top: 4px; width: fit-content; }
+    .s-big { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<a class="back" href="/">← Back to dashboard</a>
+<h1>CHSH: the inequality a quantum state can break</h1>
+<p class="hook">
+  Alice and Bob each pick one of two measurement angles on a shared entangled pair.
+  Every pair of choices gives a correlation. Add three, subtract the fourth —
+  that number is <strong>S</strong>. No <a href="/glossary#chsh" target="_blank">local hidden-variable</a>
+  theory can push <strong>|S| past 2</strong>. Quantum mechanics, measured on
+  the <a href="https://en.wikipedia.org/wiki/Singlet_state" target="_blank" rel="noopener">singlet state</a>,
+  reaches <strong>2√2 ≈ 2.828</strong> — <a href="https://en.wikipedia.org/wiki/Tsirelson%27s_bound" target="_blank" rel="noopener">Tsirelson’s ceiling</a>.
+  Drag the sliders below to feel it.
+</p>
+
+<h2>Model</h2>
+<div class="model-row" role="radiogroup" aria-label="Correlation model">
+  <label><input type="radio" name="model" value="quantum" checked> quantum (singlet state)</label>
+  <label><input type="radio" name="model" value="classical"> classical (local hidden variable)</label>
+</div>
+
+<h2>Angles</h2>
+<div class="slider-row">
+  <span class="lbl" aria-hidden="true">a₀</span>
+  <input type="range" id="a0" min="-3.14159265" max="3.14159265" step="0.01" value="0"
+         aria-label="Alice angle 0" aria-valuemin="-3.14" aria-valuemax="3.14">
+  <span class="rad" id="a0-rad"></span>
+  <span class="deg" id="a0-deg"></span>
+  <span class="chip" id="a0-chip">optimal</span>
+</div>
+<div class="slider-row">
+  <span class="lbl" aria-hidden="true">a₁</span>
+  <input type="range" id="a1" min="-3.14159265" max="3.14159265" step="0.01" value="1.57079633"
+         aria-label="Alice angle 1" aria-valuemin="-3.14" aria-valuemax="3.14">
+  <span class="rad" id="a1-rad"></span>
+  <span class="deg" id="a1-deg"></span>
+  <span class="chip" id="a1-chip">optimal</span>
+</div>
+<div class="slider-row">
+  <span class="lbl" aria-hidden="true">b₀</span>
+  <input type="range" id="b0" min="-3.14159265" max="3.14159265" step="0.01" value="0.78539816"
+         aria-label="Bob angle 0" aria-valuemin="-3.14" aria-valuemax="3.14">
+  <span class="rad" id="b0-rad"></span>
+  <span class="deg" id="b0-deg"></span>
+  <span class="chip" id="b0-chip">optimal</span>
+</div>
+<div class="slider-row">
+  <span class="lbl" aria-hidden="true">b₁</span>
+  <input type="range" id="b1" min="-3.14159265" max="3.14159265" step="0.01" value="-0.78539816"
+         aria-label="Bob angle 1" aria-valuemin="-3.14" aria-valuemax="3.14">
+  <span class="rad" id="b1-rad"></span>
+  <span class="deg" id="b1-deg"></span>
+  <span class="chip" id="b1-chip">optimal</span>
+</div>
+<div class="btn-row">
+  <button class="action primary" id="btn-optimal" type="button">snap to CHSH optimum</button>
+  <button class="action" id="btn-align" type="button">align all (all angles = 0)</button>
+  <button class="action" id="btn-randomize" type="button">randomize</button>
+</div>
+
+<h2>S</h2>
+<div class="s-card">
+  <div class="s-big" id="chsh-S">2.828</div>
+  <div class="s-label" id="s-label">quantum, at Tsirelson bound</div>
+  <div class="gauge-wrap" aria-hidden="true">
+    <div class="gauge-track">
+      <div class="gauge-fill" id="gauge-fill"></div>
+    </div>
+    <div class="gauge-ticks">
+      <span class="gauge-tick classical" style="left: 66.67%"><span class="tick-mark"></span>S = 2</span>
+      <span class="gauge-tick tsirelson" style="left: 94.28%"><span class="tick-mark"></span>2√2</span>
+      <span class="gauge-tick" style="left: 100%"><span class="tick-mark"></span>3</span>
+    </div>
+  </div>
+  <div class="bounds">
+    <span class="bound-cl">classical: |S| ≤ 2</span>
+    <span class="bound-ts">Tsirelson: |S| ≤ 2√2</span>
+  </div>
+</div>
+
+<h2>Correlation table</h2>
+<table class="corr" aria-label="Pairwise correlations E(ai, bj)">
+  <thead>
+    <tr><th></th><th>b₀</th><th>b₁</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>a₀</th><td id="E00"></td><td id="E01"></td></tr>
+    <tr><th>a₁</th><td id="E10"></td><td id="E11"></td></tr>
+  </tbody>
+</table>
+<div class="s-formula">
+  <strong>S</strong> = |⟨a₀ b₀⟩ + ⟨a₀ b₁⟩ + ⟨a₁ b₀⟩ − ⟨a₁ b₁⟩|
+</div>
+<div class="s-calc" id="s-calc"></div>
+
+<h2>What is this?</h2>
+<div class="what-card">
+  <p>
+    In PhysProof, all three bounds live in
+    <code>PhysProof/Physics/Quantum/BellTheorem.lean</code> — <strong>sorry-free</strong>,
+    typechecked by the Lean kernel. The classical ceiling is
+    <code>chsh_inequality</code>; the quantum violation at the angles above is
+    <code>quantum_violates_chsh</code>; Tsirelson’s ceiling is
+    <code>tsirelson_bound</code>. Every <a href="https://en.wikipedia.org/wiki/Bell_test_experiments" target="_blank" rel="noopener">loophole-free
+    experiment</a> since Hensen 2015 measures <strong>S &gt; 2</strong>. That rules out
+    any local hidden-variable account of <a href="/glossary#chsh" target="_blank">quantum correlations</a>
+    — including, crucially, any reading of Wheeler’s “It from Bit”
+    in which the “bit” is a pre-existing classical label. The bit is a
+    measurement outcome, not a hidden tag.
+  </p>
+  <ul>
+    <li>Lean source ·
+      <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Physics/Quantum/BellTheorem.lean" target="_blank" rel="noopener"><code>BellTheorem.lean</code></a>
+      — <code>chsh_inequality</code> (L224), <code>quantumCorrelation_singlet</code> (L291),
+      <code>quantum_violates_chsh</code> (L299), <code>tsirelson_bound</code> (L328)
+    </li>
+    <li>Glossary ·
+      <a href="/glossary#chsh" target="_blank">CHSH</a> ·
+      <a href="/glossary#density-matrix" target="_blank">density matrix</a> ·
+      <a href="/glossary#quantum-darwinism" target="_blank">quantum Darwinism</a>
+    </li>
+    <li>Original papers ·
+      <a href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195" target="_blank" rel="noopener">Bell 1964</a> ·
+      <a href="https://doi.org/10.1103/PhysRevLett.23.880" target="_blank" rel="noopener">CHSH 1969</a> ·
+      <a href="https://doi.org/10.1007/BF00417500" target="_blank" rel="noopener">Tsirelson 1980</a> ·
+      <a href="https://doi.org/10.1038/nature15759" target="_blank" rel="noopener">Hensen 2015 (loophole-free)</a>
+    </li>
+  </ul>
+</div>
+
+<p class="footer-note">Pure client-side computation from closed-form expressions — no simulation, no RNG except when you press <em>randomize</em>. The quantum correlation $-\\cos(\\theta_a - \\theta_b)$ and the triangle-wave LHV $-1 + (2/\\pi)\\,|\\theta_a - \\theta_b|$ are the only formulas used.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"><\/script>
+<script>
+(function() {
+  "use strict";
+
+  var PI = Math.PI;
+  var TWO_PI = 2 * PI;
+  var SQRT2 = Math.sqrt(2);
+  var TSIRELSON = 2 * SQRT2;
+
+  // Quantum correlation for singlet state.
+  // Matches PhysProof/Physics/Quantum/BellTheorem.lean:291
+  //   quantumCorrelation_singlet (theta_a theta_b : R) : R := -(cos (theta_a - theta_b))
+  function qmCorr(a, b) {
+    return -Math.cos(a - b);
+  }
+
+  // Saturating local-hidden-variable model.
+  // A(theta, lambda) = sign(cos(theta - lambda))
+  // B(theta, lambda) = -A(theta, lambda)    // shared lambda uniform on [0, 2pi]
+  // Closed form: E_LHV(a, b) = -1 + (2/pi) * |wrap(a - b)|, wrap to (-pi, pi]
+  // This triangle-wave saturates the classical bound |S| = 2 at the
+  // CHSH-optimal angles (matching chsh_inequality at BellTheorem.lean:224).
+  function lhvCorr(a, b) {
+    var d = a - b;
+    d = d - TWO_PI * Math.floor((d + PI) / TWO_PI);
+    return -1 + (2 / PI) * Math.abs(d);
+  }
+
+  function computeS(angles, corrFn) {
+    var E00 = corrFn(angles.a0, angles.b0);
+    var E01 = corrFn(angles.a0, angles.b1);
+    var E10 = corrFn(angles.a1, angles.b0);
+    var E11 = corrFn(angles.a1, angles.b1);
+    return {
+      E00: E00, E01: E01, E10: E10, E11: E11,
+      S: Math.abs(E00 + E01 + E10 - E11),
+      signed: E00 + E01 + E10 - E11
+    };
+  }
+
+  function getAngles() {
+    return {
+      a0: parseFloat(document.getElementById("a0").value),
+      a1: parseFloat(document.getElementById("a1").value),
+      b0: parseFloat(document.getElementById("b0").value),
+      b1: parseFloat(document.getElementById("b1").value)
+    };
+  }
+
+  function getModel() {
+    var r = document.getElementsByName("model");
+    for (var i = 0; i < r.length; i++) {
+      if (r[i].checked) return r[i].value;
+    }
+    return "quantum";
+  }
+
+  // CHSH-optimal angles. BellTheorem.lean:299 picks these for the singlet.
+  var OPTIMAL = { a0: 0, a1: PI / 2, b0: PI / 4, b1: -PI / 4 };
+
+  function isNearOptimal(key, val) {
+    // within 0.05 rad (~2.9 degrees)
+    return Math.abs(val - OPTIMAL[key]) < 0.05;
+  }
+
+  function radToDeg(r) { return r * 180 / PI; }
+
+  // sign-prefix with a minus symbol (not hyphen) for consistent width
+  function sgn(x, digits) {
+    var v = (+x).toFixed(digits);
+    if (v.charAt(0) === "-") return "−" + v.slice(1);
+    return "+" + v;
+  }
+
+  function render() {
+    var ang = getAngles();
+    var model = getModel();
+    var corr = (model === "quantum") ? qmCorr : lhvCorr;
+    var r = computeS(ang, corr);
+
+    ["a0", "a1", "b0", "b1"].forEach(function(k) {
+      var v = ang[k];
+      var radEl = document.getElementById(k + "-rad");
+      var degEl = document.getElementById(k + "-deg");
+      var chipEl = document.getElementById(k + "-chip");
+      var input = document.getElementById(k);
+      var radStr = v.toFixed(3) + " rad";
+      var degStr = radToDeg(v).toFixed(1) + "°";
+      radEl.textContent = radStr;
+      degEl.textContent = degStr;
+      input.setAttribute("aria-valuetext", radStr + " (" + degStr + ")");
+      if (isNearOptimal(k, v)) chipEl.classList.add("on");
+      else chipEl.classList.remove("on");
+    });
+
+    // S readout colour/label
+    var sEl = document.getElementById("chsh-S");
+    var lbEl = document.getElementById("s-label");
+    sEl.textContent = r.S.toFixed(3);
+
+    var color, label;
+    if (r.S > TSIRELSON + 1e-6) {
+      color = "var(--bad)";
+      label = "anomaly: above Tsirelson bound (check your math)";
+    } else if (r.S > 2 + 1e-6) {
+      color = "var(--warn)";
+      if (Math.abs(r.S - TSIRELSON) < 5e-3) {
+        label = (model === "quantum") ? "quantum, at the Tsirelson bound" : "at the Tsirelson bound";
+      } else {
+        label = "in the quantum window (above classical, below Tsirelson)";
+      }
+    } else if (r.S > 2 - 1e-6) {
+      color = "var(--ok)";
+      label = (model === "classical") ? "saturating the classical bound |S| = 2" : "exactly at the classical bound";
+    } else {
+      color = "var(--ok)";
+      label = "within the classical bound |S| ≤ 2";
+    }
+    sEl.style.color = color;
+    lbEl.textContent = label;
+
+    // gauge: 0..3 range, pct = S/3 * 100 (clamped)
+    var pct = Math.max(0, Math.min(100, (r.S / 3) * 100));
+    var fill = document.getElementById("gauge-fill");
+    fill.style.width = pct.toFixed(2) + "%";
+    fill.style.background = color;
+
+    // correlation table
+    document.getElementById("E00").textContent = sgn(r.E00, 3);
+    document.getElementById("E01").textContent = sgn(r.E01, 3);
+    document.getElementById("E10").textContent = sgn(r.E10, 3);
+    document.getElementById("E11").textContent = sgn(r.E11, 3);
+
+    // calc line: show the signed sum
+    var calc =
+      "= | " + sgn(r.E00, 3) +
+      " " + sgn(r.E01, 3) +
+      " " + sgn(r.E10, 3) +
+      " − (" + sgn(r.E11, 3) + ") | " +
+      "= " + r.S.toFixed(3);
+    document.getElementById("s-calc").textContent = calc;
+  }
+
+  function setAngle(k, v) {
+    document.getElementById(k).value = v;
+  }
+
+  function setAngles(obj) {
+    setAngle("a0", obj.a0);
+    setAngle("a1", obj.a1);
+    setAngle("b0", obj.b0);
+    setAngle("b1", obj.b1);
+  }
+
+  // listeners
+  ["a0", "a1", "b0", "b1"].forEach(function(k) {
+    document.getElementById(k).addEventListener("input", render);
+  });
+  Array.prototype.forEach.call(document.getElementsByName("model"), function(el) {
+    el.addEventListener("change", render);
+  });
+
+  document.getElementById("btn-optimal").addEventListener("click", function() {
+    setAngles(OPTIMAL);
+    render();
+  });
+  document.getElementById("btn-align").addEventListener("click", function() {
+    setAngles({ a0: 0, a1: 0, b0: 0, b1: 0 });
+    render();
+  });
+  document.getElementById("btn-randomize").addEventListener("click", function() {
+    setAngles({
+      a0: (Math.random() * 2 - 1) * PI,
+      a1: (Math.random() * 2 - 1) * PI,
+      b0: (Math.random() * 2 - 1) * PI,
+      b1: (Math.random() * 2 - 1) * PI
+    });
+    render();
+  });
+
+  // initial render (sliders already carry the optimal defaults from markup)
+  render();
+
+  // KaTeX render for inline math in the footer/hook
+  document.addEventListener("DOMContentLoaded", function() {
+    if (typeof renderMathInElement === "function") {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$",  right: "$",  display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  });
+})();
+<\/script>
+</body>
+</html>`;

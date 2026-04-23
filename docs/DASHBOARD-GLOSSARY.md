@@ -88,6 +88,8 @@ For a self-adjoint bounded operator $T$ on a Hilbert space, CFC lets you define 
 
 Clauser–Horne–Shimony–Holt: a classical bound on correlations between measurements on two particles, $|S| \le 2$. Quantum mechanics can reach $2\sqrt{2}$ (Tsirelson's bound). Experiments violating the classical bound rule out local hidden-variable theories. PhysProof's `BellTheorem.lean` formalizes both bounds sorry-free.
 
+**Try it**: the interactive widget at [/chsh](/chsh) lets you drag the four measurement angles and watch $S$ move between the classical ceiling at 2 and the Tsirelson ceiling at $2\sqrt{2}$.
+
 ---
 
 ## Graph and information theory
