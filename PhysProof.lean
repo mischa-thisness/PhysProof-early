@@ -59,6 +59,7 @@ import PhysProof.Validation.BlackHoleShadowTest
 import PhysProof.Validation.FQHEFractionalChargeTest
 import PhysProof.Validation.HBTCoherenceTest
 import PhysProof.Validation.CrossValidation
+import PhysProof.Foundations.InformationThermodynamics.Triangle
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
