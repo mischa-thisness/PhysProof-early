@@ -398,6 +398,13 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="emission-analytics-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:820px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('emission-analytics-modal')">&times;</button>
+    <div class="modal-body" id="emission-analytics-modal-body" style="white-space:normal"></div>
+  </div>
+</div>
+
 <div id="journal-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('journal-modal')">&times;</button>
@@ -844,28 +851,34 @@ var SEMANTIC_PATH_RULES = [
   // --- Validation: route by subject to its topic track; framework-level stays in V. ---
   // Yang-Mills / QCD validations -> track A
   { match: new RegExp("^(PhysProof/)?Validation/(AsymptoticFreedom|ConstructiveQFT|Glueball|QCD|QuarkMass|Spectral)Test"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "validation-ym" },
-  // Standard Model / GUT / precision-QED validations -> track H
-  { match: new RegExp("^(PhysProof/)?Validation/(CPViolation|GUT|Higgs|Neutrino|ParticleZoo|TopQuark|WBoson|ElectronGMinus2|MuonGMinus2|LambShift)Test"), sub_phase: null, track: "H", layer: 3, pillar: "gut", cluster: "validation-sm" },
+  // Standard Model / GUT / precision-QED / fundamental-constants validations -> track H
+  // FundamentalConstants + CondensedMatterBenchmarks ride here: CODATA & Josephson/von-Klitzing
+  // metrology are what pin alpha, h/e^2, etc. — headline unification-constants validation.
+  { match: new RegExp("^(PhysProof/)?Validation/(CPViolation|GUT|Higgs|Neutrino|ParticleZoo|TopQuark|WBoson|ElectronGMinus2|MuonGMinus2|LambShift|FundamentalConstants|CondensedMatterBenchmarks)Test"), sub_phase: null, track: "H", layer: 3, pillar: "gut", cluster: "validation-sm" },
   // Bootstrap / It-from-Bit validations -> track D
   { match: new RegExp("^(PhysProof/)?Validation/(Digital|Landauer|Awareness)Test"), sub_phase: null, track: "D", layer: 2, pillar: "bootstrap", cluster: "validation-bootstrap" },
-  // Quantum-information / Bekenstein / Bell validations -> track E
-  { match: new RegExp("^(PhysProof/)?Validation/(Bekenstein|Bell|Teleportation)Test"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "validation-qinfo" },
-  // Pregeometry / GR / cosmology validations -> track G
-  { match: new RegExp("^(PhysProof/)?Validation/(BenincasaDowker|SpinNetwork|BlackHole|GravitationalWave|CMB|PrecisionGR)Test"), sub_phase: null, track: "G", layer: 2, pillar: "bootstrap", cluster: "validation-pregeom" },
+  // Quantum-information / Bekenstein / Bell-family validations -> track E
+  // CHSHLoopholeFree is a Bell test; InformationTheoryBenchmarks is Shannon/Holevo — both bootstrap.
+  { match: new RegExp("^(PhysProof/)?Validation/(Bekenstein|Bell|CHSHLoopholeFree|InformationTheoryBenchmarks|Teleportation)Test"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "validation-qinfo" },
+  // Pregeometry / quantum-gravity / GR / cosmology validations -> track G
+  // ImmirziBarbero + MyrheimMeyer are LQG/causal-set — same cluster as BenincasaDowker/SpinNetwork.
+  { match: new RegExp("^(PhysProof/)?Validation/(BenincasaDowker|SpinNetwork|BlackHole|GravitationalWave|CMB|PrecisionGR|ImmirziBarbero|MyrheimMeyer)Test"), sub_phase: null, track: "G", layer: 2, pillar: "bootstrap", cluster: "validation-pregeom" },
   // Condensed-matter validations -> track A (with Yang-Mills)
   { match: new RegExp("^(PhysProof/)?Validation/(CasimirQHE|Superconductor)Test"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "validation-condensed" },
-  // Framework-level validations (consistency / falsifiability / mutation / cross / etc.) -> track V
-  { match: new RegExp("^(PhysProof/)?Validation/(Consistency|CrossValidation|Falsifiability|FundamentalConstants|Measurement|MutationTest|TestablePrediction)"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "validation-framework" },
-  // Any other validation file -> V fallback
-  { match: new RegExp("^(PhysProof/)?Validation/"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "validation" },
-  // Interactive REPL -> V (validation/exploration)
-  { match: new RegExp("^(PhysProof/)?Interactive/"), sub_phase: null, track: "V", layer: null, pillar: null, cluster: "interactive" },
-  { match: new RegExp("^(PhysProof/)?Mathlib/"), sub_phase: null, track: "C", layer: 2, pillar: null, cluster: "mathlib-shim" },
-  // Compile-time linters (build-gated quality gates) -> track V
-  { match: new RegExp("^(PhysProof/)?Linter"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "linters" },
-  // External audits (LeanDojo comparison etc.) -> track V
-  { match: new RegExp("^(PhysProof/)?Audit/"), sub_phase: null, track: "V", layer: 3, pillar: null, cluster: "audit" },
-  // Final safety net: anything still unmatched lands in V rather than UNASSIGNED.
+  // Framework-level validations (consistency / falsifiability / mutation / cross / etc.) -> bootstrap
+  // These implement the "formal -> experiment" glue that the bootstrap pillar owns.
+  { match: new RegExp("^(PhysProof/)?Validation/(Consistency|CrossValidation|Falsifiability|Measurement|MutationTest|TestablePrediction)"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "validation-framework" },
+  // Any other validation file -> bootstrap fallback (formal<->experiment bridge lives there)
+  { match: new RegExp("^(PhysProof/)?Validation/"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "validation" },
+  // Interactive REPL -> bootstrap (guided exploration of computable physics)
+  { match: new RegExp("^(PhysProof/)?Interactive/"), sub_phase: null, track: "V", layer: null, pillar: "bootstrap", cluster: "interactive" },
+  // Mathlib-debt shim: verbatim backports that unblock Hilbert/Fock -> yang_mills
+  { match: new RegExp("^(PhysProof/)?Mathlib/"), sub_phase: null, track: "A", layer: 2, pillar: "yang_mills", cluster: "mathlib-debt" },
+  // Compile-time linters (build-gated honesty gates) -> bootstrap (meta-tooling)
+  { match: new RegExp("^(PhysProof/)?Linter"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "linters" },
+  // External audits (LeanDojo comparison etc.) -> bootstrap (meta-tooling)
+  { match: new RegExp("^(PhysProof/)?Audit/"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "audit" },
+  // Final safety net: anything still unmatched lands in V as truly unassigned.
   { match: /.*/, sub_phase: null, track: "V", layer: null, pillar: null, cluster: "other" }
 ];
 
@@ -1691,6 +1704,119 @@ function showStatTip(which) {
     efHtml += '</div>';
     efBody.innerHTML = efHtml;
     openModal('effort-modal');
+  } else if (which === 'emission-analytics') {
+    var emData = intelData && intelData.emission_analytics;
+    var emBody = document.getElementById('emission-analytics-modal-body');
+    if (!emBody) return;
+    if (!emData) {
+      emBody.innerHTML = '<div style="padding:24px;text-align:center"><div style="font-size:11px;color:var(--text3)">Loading emission analytics…</div></div>';
+      openModal('emission-analytics-modal');
+      loadIntelData().then(function(data) {
+        if (data && data.emission_analytics) {
+          showStatTip('emission-analytics');
+        } else {
+          emBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Emission analytics unavailable</h2>'
+            + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/emission-analytics.py</code> and push-dashboard.sh to populate.</div></div>';
+        }
+      });
+      return;
+    }
+    var emTrends = emData.trends || {};
+    var emComp = emData.compliance || {};
+    var emRecent = emData.recent_sessions || [];
+    var emHtml = '<div style="padding:16px;max-height:80vh;overflow:auto">';
+    emHtml += '<h2 style="color:var(--cyan);margin:0 0 4px">EMISSION ANALYTICS</h2>';
+    emHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">Cross-session proof + signal trends across the activity-log corpus. Source: <code>.emission-analytics.json</code> refreshed by <code>scripts/emission-analytics.py</code>.</div>';
+    // Top-row summary cards
+    emHtml += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">';
+    var emCards = [
+      { label: 'Sessions', val: emTrends.sessions_analyzed || 0, color: 'var(--cyan)', sub: 'in log corpus' },
+      { label: 'Proofs', val: emTrends.total_proved || 0, color: 'var(--green)', sub: 'avg ' + (emTrends.avg_proved_per_session || 0) + '/session' },
+      { label: 'Stuck→Proved', val: Math.round(100 * (emTrends.stuck_to_proved_rate || 0)) + '%', color: 'var(--amber)', sub: 'conversion rate' },
+      { label: 'Signal', val: Math.round(100 * (emTrends.latest_signal_avg || 0)) + '%', color: 'var(--purple)', sub: 'manual / total' }
+    ];
+    emCards.forEach(function(c) {
+      emHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + c.color + ';border-radius:4px;padding:10px 12px;background:var(--bg2)">';
+      emHtml += '<div style="font-size:20px;font-weight:700;color:' + c.color + '">' + esc(String(c.val)) + '</div>';
+      emHtml += '<div style="font-size:11px;font-weight:600;color:var(--text);margin-top:2px">' + esc(c.label) + '</div>';
+      emHtml += '<div style="font-size:10px;color:var(--text3);margin-top:2px">' + esc(c.sub) + '</div>';
+      emHtml += '</div>';
+    });
+    emHtml += '</div>';
+    // Rolling proved trend sparkline
+    var emTrend = emTrends.proved_trend || [];
+    if (emTrend.length > 1) {
+      emHtml += '<h3 style="color:var(--text);margin:14px 0 6px;font-size:12px">Rolling proved/session (last ' + emTrend.length + ')</h3>';
+      var emMax = emTrend.reduce(function(m, v) { return v > m ? v : m; }, 0) || 1;
+      emHtml += '<div style="display:flex;align-items:flex-end;gap:2px;height:60px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:6px">';
+      emTrend.forEach(function(v) {
+        var h = Math.max(2, Math.round(50 * v / emMax));
+        emHtml += '<div title="' + esc(String(v)) + '" style="flex:1;min-width:4px;height:' + h + 'px;background:var(--cyan);border-radius:2px 2px 0 0;opacity:0.85"></div>';
+      });
+      emHtml += '</div>';
+    }
+    // Compliance history
+    if (emComp.sessions_recorded) {
+      emHtml += '<h3 style="color:var(--text);margin:14px 0 6px;font-size:12px">Compliance history</h3>';
+      emHtml += '<div style="font-size:11px;color:var(--text2);line-height:1.7">';
+      emHtml += 'Range <strong>S' + emComp.min_session + '–S' + emComp.max_session + '</strong> · ' + emComp.sessions_recorded + ' recorded<br>';
+      emHtml += 'Last-20 avg: <strong style="color:var(--text)">score ' + emComp.avg_score_last20 + '/100</strong> · activity ' + emComp.avg_activity_last20 + ' · svgs ' + emComp.avg_svgs_last20 + '<br>';
+      var trendColor = emComp.trend === 'improving' ? 'var(--green)' : (emComp.trend === 'declining' ? 'var(--red)' : 'var(--text3)');
+      emHtml += 'Trend: <strong style="color:' + trendColor + ';text-transform:uppercase">' + esc(emComp.trend || 'stable') + '</strong>';
+      if (emComp.gap_sessions && emComp.gap_sessions.length) {
+        emHtml += '<br><span style="color:var(--amber)">Gaps (' + emComp.gap_sessions.length + '): ' + emComp.gap_sessions.slice(0, 10).map(function(g) { return 'S' + g; }).join(', ') + '</span>';
+      }
+      emHtml += '</div>';
+    }
+    // Top modules
+    if (emTrends.top_modules && Object.keys(emTrends.top_modules).length) {
+      emHtml += '<h3 style="color:var(--text);margin:14px 0 6px;font-size:12px">Most-proved modules</h3>';
+      emHtml += '<table style="width:100%;font-size:11px;border-collapse:collapse">';
+      Object.keys(emTrends.top_modules).slice(0, 8).forEach(function(mod) {
+        emHtml += '<tr><td style="padding:3px 8px;color:var(--text2);font-family:var(--mono)">' + esc(mod) + '</td>'
+          + '<td style="padding:3px 8px;text-align:right;color:var(--green);font-weight:600">' + emTrends.top_modules[mod] + '</td></tr>';
+      });
+      emHtml += '</table>';
+    }
+    // Recent sessions table
+    if (emRecent.length) {
+      emHtml += '<h3 style="color:var(--text);margin:14px 0 6px;font-size:12px">Recent sessions</h3>';
+      emHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse">';
+      emHtml += '<tr style="color:var(--text3)"><th style="text-align:left;padding:3px 6px;border-bottom:1px solid var(--border)">Session</th><th style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border)">Proved</th><th style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border)">Stuck</th><th style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border)">Manual</th><th style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border)">Signal</th><th style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border)">Events</th></tr>';
+      emRecent.slice(-10).reverse().forEach(function(s) {
+        var sid = s.session_id == null ? '—' : ('S' + s.session_id);
+        var signal = Math.round(100 * (s.signal_ratio || 0)) + '%';
+        var signalColor = (s.signal_ratio || 0) < 0.05 ? 'var(--amber)' : ((s.signal_ratio || 0) > 0.15 ? 'var(--green)' : 'var(--text2)');
+        emHtml += '<tr><td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text)">' + esc(sid) + '</td>'
+          + '<td style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--green)">' + (s.proved || 0) + '</td>'
+          + '<td style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--amber)">' + (s.stuck || 0) + '</td>'
+          + '<td style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text2)">' + (s.manual_events || 0) + '</td>'
+          + '<td style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border3);color:' + signalColor + '">' + signal + '</td>'
+          + '<td style="text-align:right;padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text3)">' + (s.total_events || 0) + '</td></tr>';
+      });
+      emHtml += '</table>';
+    }
+    // Anomalies
+    if (emTrends.anomalies && emTrends.anomalies.length) {
+      emHtml += '<h3 style="color:var(--amber);margin:14px 0 6px;font-size:12px">Anomalies</h3>';
+      emHtml += '<ul style="font-size:11px;color:var(--text2);margin:0;padding-left:20px;line-height:1.6">';
+      emTrends.anomalies.slice(-6).forEach(function(a) {
+        emHtml += '<li>' + esc(a) + '</li>';
+      });
+      emHtml += '</ul>';
+    }
+    // Axiom debt summary
+    var axDebt = intelData && intelData.axiom_debt_summary;
+    if (axDebt && axDebt.total) {
+      emHtml += '<h3 style="color:var(--text);margin:14px 0 6px;font-size:12px">Axiom debt (from .axiom-stratification.json)</h3>';
+      emHtml += '<div style="font-size:11px;color:var(--text2)">Total: <strong>' + axDebt.total + '</strong> &middot; ';
+      emHtml += Object.keys(axDebt.by_level).map(function(k) { return esc(k) + ' ' + axDebt.by_level[k]; }).join(' &middot; ');
+      emHtml += '</div>';
+    }
+    emHtml += '<div style="font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">Refreshed every session via <code>make analytics</code> and bundled into <code>/api/intelligence</code>.</div>';
+    emHtml += '</div>';
+    emBody.innerHTML = emHtml;
+    openModal('emission-analytics-modal');
   }
 }
 
@@ -3227,6 +3353,17 @@ function renderStats() {
   if (axCount !== null) {
     html += sep;
     html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;axioms&quot;)" title="Axiom ledger: trust strata + cascade counts. Click for full breakdown."><div class="pp-stat-value" style="color:var(--coral)">' + axCount + '</div><div class="pp-stat-label">axioms</div></div>';
+  }
+
+  // Emission analytics pill (session 269) — cross-session proof + signal trends
+  var emAnalytics = (intelData && intelData.emission_analytics) || null;
+  if (emAnalytics && emAnalytics.trends && emAnalytics.trends.sessions_analyzed) {
+    html += sep;
+    var emSess = emAnalytics.trends.sessions_analyzed || 0;
+    var emComp = emAnalytics.compliance || {};
+    var emTrend = emComp.trend || 'stable';
+    var emColor = emTrend === 'declining' ? 'var(--red)' : (emTrend === 'improving' ? 'var(--green)' : 'var(--cyan)');
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;emission-analytics&quot;)" title="Cross-session emission analytics: proof velocity, signal quality, compliance trend. Click for full breakdown."><div class="pp-stat-value" style="color:' + emColor + '">' + emSess + '</div><div class="pp-stat-label">sessions</div></div>';
   }
 
   // Stats toggle button (visible on phone only via CSS)

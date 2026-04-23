@@ -427,6 +427,58 @@ def s_benchmark() -> str:
     return strip_ascii_banners(read_section("benchmark"))
 
 
+def s_calibration_delta() -> str:
+    """Summary of difficulty / status / set changes since the previous briefing.
+
+    Consumes .calibration-delta.json (produced by calibration-delta.py, which
+    diffs .sorry-db against .sorry-db.prev-briefing). The snapshot is taken
+    at the end of compose() so each run has a valid prev for the NEXT run.
+    """
+    path = PROJECT_DIR / ".calibration-delta.json"
+    if not path.exists():
+        return "_(calibration-delta not yet built — expected `.calibration-delta.json`)_"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return "_(calibration-delta parse failed)_"
+    if data.get("first_run"):
+        return "_(first run — snapshot taken, diff available from next session)_"
+    summary = data.get("summary", {})
+    deltas = data.get("deltas", [])
+    added = data.get("added", [])
+    dropped = data.get("dropped", [])
+    if not any([summary.get("easier"), summary.get("harder"),
+                summary.get("clarified"), summary.get("status"),
+                summary.get("added"), summary.get("dropped")]):
+        return "_(no sorry-db changes since last briefing)_"
+    lines = [
+        f"**Summary:** easier={summary.get('easier',0)} · "
+        f"harder={summary.get('harder',0)} · clarified={summary.get('clarified',0)} · "
+        f"status changes={summary.get('status',0)} · added={summary.get('added',0)} · "
+        f"dropped={summary.get('dropped',0)}",
+        "",
+    ]
+    if deltas:
+        lines.append("**Notable changes:**")
+        for d in deltas[:8]:
+            name = d.get("name", "?")
+            what = d.get("kind") or d.get("change") or "changed"
+            frm = d.get("from", "")
+            to = d.get("to", "")
+            arrow = f"{frm} → {to}" if frm and to else what
+            lines.append(f"- `{name}` — {arrow}")
+        if len(deltas) > 8:
+            lines.append(f"- … {len(deltas) - 8} more")
+        lines.append("")
+    if added:
+        lines.append(f"**New sorrys ({len(added)}):** " + ", ".join(f"`{n}`" for n in added[:6])
+                     + ("" if len(added) <= 6 else f" (+{len(added) - 6} more)"))
+    if dropped:
+        lines.append(f"**Resolved sorrys ({len(dropped)}):** " + ", ".join(f"`{n}`" for n in dropped[:6])
+                     + ("" if len(dropped) <= 6 else f" (+{len(dropped) - 6} more)"))
+    return "\n".join(lines)
+
+
 def s_cross_session_digest() -> str:
     return run_helper("cross-session-digest.py", "--last-sessions", "20", "--top", "6", timeout=45)
 
@@ -945,6 +997,7 @@ def compose() -> str:
     blocks.append(("Axiom dependency per target (trust + experiments)", s_axiom_deps()))
     blocks.append(("Axiom stratification (trust levels)", s_stratification()))
     blocks.append(("Conditional-form tautologies (done-count inflation check)", s_conditional()))
+    blocks.append(("Calibration delta (sorry-db changes since last briefing)", s_calibration_delta()))
     blocks.append(("Axiom-experiment dependency matrix", s_axiom_matrix()))
     blocks.append(("Experiment benchmark (empirical grounding)", s_benchmark()))
     blocks.append(("Cross-session digest (last 20 sessions)", s_cross_session_digest()))
@@ -1008,11 +1061,39 @@ def main() -> int:
         except Exception:
             pass
 
+    # Build calibration delta from .sorry-db vs .sorry-db.prev-briefing
+    # BEFORE composing the briefing (s_calibration_delta reads the output).
+    sorry_db = PROJECT_DIR / ".sorry-db"
+    prev_sorry = PROJECT_DIR / ".sorry-db.prev-briefing"
+    delta_json = PROJECT_DIR / ".calibration-delta.json"
+    if sorry_db.exists():
+        try:
+            subprocess.run(
+                ["python3", str(PROJECT_DIR / "scripts" / "calibration-delta.py"),
+                 "--current", ".sorry-db",
+                 "--previous", ".sorry-db.prev-briefing",
+                 "--output", ".calibration-delta.json"],
+                cwd=str(PROJECT_DIR),
+                capture_output=True, timeout=30, check=False,
+            )
+        except Exception:
+            pass
+
     text = compose()
     current.write_text(text, encoding="utf-8")
     size = current.stat().st_size
     section_count = sum(1 for ln in text.splitlines() if ln.startswith("## "))
     print(f"Briefing composed: {size} bytes ({size // 1024}KB)", file=sys.stderr)
+
+    # Snapshot .sorry-db → .sorry-db.prev-briefing so the NEXT briefing has a
+    # prior state to diff against. Must happen AFTER compose() so the current
+    # s_calibration_delta() uses the OLD snapshot, not this one.
+    if sorry_db.exists():
+        try:
+            shutil.copy2(sorry_db, prev_sorry)
+        except Exception:
+            pass
+
     emit(
         "briefing",
         f"session_{SESSION_ID}",
