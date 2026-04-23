@@ -26,14 +26,34 @@ relationship between physics, computation, and information.
   `PhysProof/Foundations/Awareness/PhysProof.lean` (axiom-discharged
   capstone + honest `_unconditional` sorry companion).
 
-**Emerging shape — the information-thermodynamic triangle.** Sessions
-269–273 closed three validation files — `InformationEngineTest` (energy,
-Landauer `kT ln 2`), `QuantumSpeedLimitTest` (time, Margolus–Levitin /
-Mandelstam–Tamm / Lloyd), `SuperDenseCodingTest` (work, Holevo) — whose
-collective structure revealed a fixed-point shape: energy, work, and time
-all bound the same cost-per-bit. Session 272 promoted this observation to
-a type-level object in `PhysProof/Foundations/InformationThermodynamics/Triangle`.
-Session 273's `PageWoottersTimeEmergenceTest` is a candidate fourth face.
+**Emerging shape — three Triangle families across the Foundations
+subdirectory.** Sessions 272–281 ran the Triangle pattern to completion
+across three distinct physics families, each witnessing three existing
+`Validation/` Measurements as a type-level Triangle structure with a
+shared through-line:
+
+| Family | File | Shared role |
+|--------|------|-------------|
+| Info-thermodynamic | `InformationThermodynamics/Triangle.lean` (s272, Tet at s275) | `kT ln 2` fixed point across energy/work/time |
+| Holographic | `Holography/BekensteinBousso.lean` (s276, Tet at s279) | geometric constant `1/4` across weak-gravity / horizon / covariant |
+| Pregeometric | `Pregeometry/Triangle.lean` (s280, Tet at s281) | minimum discrete quantum ≥ 1 across causal-set / spin-network / LQC-bounce |
+
+Each family has a Triangle (3 vertices) and a Tetrahedron (Triangle + 1
+operational vertex): session 275 added Moreva 2014 visibility as the
+info-thermo 4th vertex; session 279 added GW150914 dynamic formation as
+the holographic 4th vertex; session 281 added the Barbero-Immirzi
+parameter as the pregeometric 4th vertex. Each operational vertex plays
+a distinct role from its three theoretical siblings (visibility vs
+action bound, dynamic vs static regime, calibration vs minimum quantum).
+
+Sessions 276–278 also added `Holography/AreaTheorem.lean` — the Hawking
+1971 area theorem witnessed via GW150914 (62.2² > 36² + 29²). Together
+these six structural modules form a stable, symmetric 3 × 2 matrix of
+Foundations content across three subdirectories.
+
+The Triangle pattern is now a proper template rather than a coincidence
+of the first extraction. Future candidates should have a genuinely novel
+shared structural role, not merely three Measurements that coexist.
 
 Between the three anchors and around the emerging shape sit Kolmogorov
 complexity, the Solomonoff prior, constructor theory, the Bekenstein
