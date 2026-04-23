@@ -38,6 +38,16 @@ Theorems a detector flags as conditional-form, axiom-discharged, or vacuous but 
 
 One work slot bracketed by `make session` (opens) and `make end` (closes + commits). Each session writes `JOURNAL/session-NNN.md` in three acts (state snapshot, event log, retrospective) plus a hand-composed `session-NNN.svg`. Gaps in session numbering indicate an aborted session; the phantom-session guard prevents auto-stubs from taking numbers.
 
+### Triangle pattern {#triangle}
+
+A structural template in `PhysProof/Foundations/`: three existing benchmark Measurements, independently authored for different physical regimes, share a single mathematical fixed point. The Triangle module witnesses the unity at the Lean type level — a `structure` whose three fields reference the Measurements plus accessor lemmas that the shared constant is the same. Three families have been formalized:
+
+- **Information-thermodynamic** (`InformationThermodynamics/Triangle.lean`) — Landauer / Szilard / Mandelstam-Tamm, through-line $kT \ln 2$
+- **Holographic** (`Holography/BekensteinBousso.lean`) — Bekenstein weak-gravity / Bekenstein-Hawking horizon / Bousso covariant, through-line $1/4$
+- **Pregeometric** (`Pregeometry/Triangle.lean`) — causal-set / spin-network / LQC-bounce, through-line minimum discrete quantum $\ge 1$
+
+Each Triangle has a Tetrahedron extension — a fourth operational vertex that plays a distinct role from the three theoretical siblings (Moreva 2014 visibility, GW150914 dynamic formation, Barbero-Immirzi calibration). The Triangle is a structural template, not a proof: it asserts the three regimes share a constant, but the underlying physical theorems remain distinct.
+
 ---
 
 ## Physics
@@ -48,7 +58,7 @@ Every irreversible bit erasure dissipates at least $k_B T \ln 2$ joules of heat.
 
 ### Bekenstein bound {#bekenstein}
 
-Upper bound on the information $I$ that can be contained in a region of space with radius $R$ and energy $E$: $I \le 2\pi R E / (\hbar c \ln 2)$. Ties information capacity to geometry. PhysProof's `bekenstein_bound` theorem is proved sorry-free and anchors the project's information-thermodynamics triangle.
+Upper bound on the information $I$ that can be contained in a region of space with radius $R$ and energy $E$: $I \le 2\pi R E / (\hbar c \ln 2)$. Ties information capacity to geometry. PhysProof's `bekenstein_bound` theorem is proved sorry-free and anchors vertex 1 (weak-gravity bound) of the [holographic Triangle](#triangle) alongside Bekenstein-Hawking horizon saturation and the Bousso covariant bound.
 
 ### Wightman axioms {#wightman}
 
@@ -124,4 +134,4 @@ The preprint server at arxiv.org. Many PhysProof validation files cite an arXiv 
 
 ---
 
-*This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue. Last updated: session 275.*
+*This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue. Last updated: session 283 (Triangle pattern entry + Bekenstein triangle attribution fix).*

@@ -55,6 +55,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#honest-count">honest count</a>
   <a href="#proof-kind">proof kind</a>
   <a href="#effort-protocol">effort protocol</a>
+  <a href="#triangle">Triangle pattern</a>
   <a href="#landauer">Landauer</a>
   <a href="#bekenstein">Bekenstein</a>
   <a href="#wightman">Wightman</a>
@@ -104,6 +105,15 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 <h3 id="session">session <a class="anchor" href="#session">¶</a></h3>
 <p>One work slot bracketed by <code>make session</code> (opens) and <code>make end</code> (closes + commits). Each session writes <code>JOURNAL/session-NNN.md</code> in three acts (state snapshot, event log, retrospective) plus a hand-composed <code>session-NNN.svg</code>. Gaps in session numbering indicate an aborted session; the phantom-session guard prevents auto-stubs from taking numbers.</p>
 
+<h3 id="triangle">Triangle pattern <a class="anchor" href="#triangle">¶</a></h3>
+<p>A structural template in <code>PhysProof/Foundations/</code>: three existing <a href="#pdg">benchmark</a> Measurements, independently authored for different physical regimes, share a single mathematical fixed point. The Triangle module witnesses the unity at the Lean type level — a <code>structure</code> whose three fields reference the Measurements plus accessor lemmas that the shared constant is the same. Three families have been formalized:</p>
+<ul>
+  <li><strong>Information-thermodynamic</strong> (<code>InformationThermodynamics/Triangle.lean</code>) — <a href="#landauer">Landauer</a> / Szilard / Mandelstam-Tamm, through-line $kT \\ln 2$</li>
+  <li><strong>Holographic</strong> (<code>Holography/BekensteinBousso.lean</code>) — <a href="#bekenstein">Bekenstein</a> weak-gravity / Bekenstein-Hawking horizon / Bousso covariant, through-line $1/4$</li>
+  <li><strong>Pregeometric</strong> (<code>Pregeometry/Triangle.lean</code>) — causal-set / spin-network / LQC-bounce, through-line minimum discrete quantum $\\ge 1$</li>
+</ul>
+<p>Each Triangle has a Tetrahedron extension — a fourth operational vertex that plays a distinct role from the three theoretical siblings (Moreva 2014 visibility, GW150914 dynamic formation, Barbero-Immirzi calibration). The Triangle is a structural template, not a proof: it asserts the three regimes share a constant, but the underlying physical theorems remain distinct.</p>
+
 <h2>Physics</h2>
 
 <h3 id="landauer">Landauer's principle <a class="anchor" href="#landauer">¶</a></h3>
@@ -112,7 +122,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 <h3 id="bekenstein">Bekenstein bound <a class="anchor" href="#bekenstein">¶</a></h3>
 <p>Upper bound on the information $I$ that can be contained in a region of space with radius $R$ and energy $E$:</p>
 <p>$$ I \\le \\frac{2\\pi R E}{\\hbar c \\ln 2} $$</p>
-<p>Ties information capacity to geometry. PhysProof's <code>bekenstein_bound</code> theorem is proved sorry-free and anchors the project's information-thermodynamics triangle.</p>
+<p>Ties information capacity to geometry. PhysProof's <code>bekenstein_bound</code> theorem is proved sorry-free and anchors vertex 1 (weak-gravity bound) of the <a href="#triangle">holographic Triangle</a> alongside Bekenstein-Hawking horizon saturation and the Bousso covariant bound.</p>
 
 <h3 id="wightman">Wightman axioms <a class="anchor" href="#wightman">¶</a></h3>
 <p>A rigorous axiomatization of quantum field theory in terms of operator-valued distributions. Four axioms: Poincaré covariance (W2), spectral condition (W3), local commutativity (W4), and a cyclic vacuum. Proving a Yang-Mills field theory exists and has a <a href="#mass-gap">mass gap</a> means constructing a Wightman theory on $\\mathbb{R}^4$ that satisfies all four.</p>
