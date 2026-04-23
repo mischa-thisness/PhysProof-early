@@ -365,6 +365,62 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="unblocked-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('unblocked-modal')">&times;</button>
+    <div class="modal-body" id="unblocked-modal-body"></div>
+  </div>
+</div>
+
+<div id="blocked-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('blocked-modal')">&times;</button>
+    <div class="modal-body" id="blocked-modal-body"></div>
+  </div>
+</div>
+
+<div id="stuck-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('stuck-modal')">&times;</button>
+    <div class="modal-body" id="stuck-modal-body"></div>
+  </div>
+</div>
+
+<div id="in-progress-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('in-progress-modal')">&times;</button>
+    <div class="modal-body" id="in-progress-modal-body"></div>
+  </div>
+</div>
+
+<div id="empirical-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('empirical-modal')">&times;</button>
+    <div class="modal-body" id="empirical-modal-body"></div>
+  </div>
+</div>
+
+<div id="sessions-total-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('sessions-total-modal')">&times;</button>
+    <div class="modal-body" id="sessions-total-modal-body"></div>
+  </div>
+</div>
+
+<div id="last-activity-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('last-activity-modal')">&times;</button>
+    <div class="modal-body" id="last-activity-modal-body"></div>
+  </div>
+</div>
+
+<div id="build-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('build-modal')">&times;</button>
+    <div class="modal-body" id="build-modal-body"></div>
+  </div>
+</div>
+
 <div id="journal-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('journal-modal')">&times;</button>
@@ -1740,6 +1796,133 @@ function showStatTip(which) {
         { label: 'PhysProof/Foundations/QuantumDarwinism/*.lean', fileHint: 'formalized redundancy framework' },
         { label: 'PhysProof/Foundations/BekensteinBound/*.lean', fileHint: 'holographic ratio B = I/A²' },
         { label: 'Zurek, Nature Physics 5 (2009) — Quantum Darwinism', fileHint: 'original framework' }
+      ]
+    });
+  } else if (which === 'unblocked' || which === 'blocked' || which === 'stuck' || which === 'in-progress') {
+    var sdb = appData && appData.state && appData.state.sorry_db;
+    var allSorrys = (sdb && sdb.sorrys) || [];
+    var targetStatus = which === 'unblocked' ? 'ready' : (which === 'in-progress' ? 'in_progress' : which);
+    var matching = allSorrys.filter(function(s) { return s.status === targetStatus; });
+    var stUpd = (appData && appData.state && appData.state.synced_at && typeof relTime === 'function') ? relTime(appData.state.synced_at) : '';
+    var mid = which + '-modal';
+    var accent = which === 'unblocked' ? 'var(--amber)' : (which === 'blocked' ? 'var(--gray)' : (which === 'stuck' ? 'var(--red)' : 'var(--blue)'));
+    // Glance: difficulty distribution for unblocked; depth for blocked; attempt stats for stuck; session activity for in-progress
+    var lcGlance;
+    if (which === 'unblocked') {
+      var diffBuckets = { trivial: 0, easy: 0, medium: 0, hard: 0, research: 0 };
+      matching.forEach(function(s) { var d = (s.difficulty || '').toLowerCase(); if (diffBuckets[d] != null) diffBuckets[d]++; });
+      lcGlance = [
+        { valueHtml: diffBuckets.trivial, label: 'Trivial', sub: 'grab first', color: 'var(--green)' },
+        { valueHtml: diffBuckets.easy, label: 'Easy', color: 'var(--green)' },
+        { valueHtml: diffBuckets.medium, label: 'Medium', color: 'var(--amber)' },
+        { valueHtml: diffBuckets.hard, label: 'Hard', color: 'var(--red)' },
+        { valueHtml: diffBuckets.research, label: 'Research', sub: 'open problems', color: 'var(--purple)' }
+      ];
+    } else if (which === 'blocked') {
+      var by1 = 0, by2 = 0, by3p = 0;
+      matching.forEach(function(s) {
+        var n = (s.blocked_by || s.blockedBy || []).length;
+        if (n <= 1) by1++; else if (n === 2) by2++; else by3p++;
+      });
+      lcGlance = [
+        { valueHtml: by1, label: '1 blocker', sub: 'near-frontier', color: 'var(--amber)' },
+        { valueHtml: by2, label: '2 blockers', color: 'var(--gray)' },
+        { valueHtml: by3p, label: '3+ blockers', sub: 'deep in chain', color: 'var(--red)' },
+        { valueHtml: matching.length, label: 'Total blocked', color: 'var(--gray)' }
+      ];
+    } else if (which === 'stuck') {
+      var withPm = 0, avgAttempts = 0;
+      matching.forEach(function(s) {
+        if ((s.attempt_history || []).some(function(a) { return /postmortem/i.test(a.strategy || ''); })) withPm++;
+        avgAttempts += (s.attempts || 0);
+      });
+      avgAttempts = matching.length > 0 ? (avgAttempts / matching.length).toFixed(1) : 0;
+      lcGlance = [
+        { valueHtml: matching.length, label: 'Total stuck', color: 'var(--red)' },
+        { valueHtml: withPm, label: 'With postmortem', sub: 'honest failure', color: 'var(--green)' },
+        { valueHtml: matching.length - withPm, label: 'No postmortem', sub: 'needs writeup', color: 'var(--amber)' },
+        { valueHtml: avgAttempts, label: 'Avg attempts', sub: 'per target', color: 'var(--text2)' }
+      ];
+    } else { // in-progress
+      lcGlance = [
+        { valueHtml: matching.length, label: 'In-progress', color: 'var(--blue)' },
+        { valueHtml: (appData && appData.sysmetrics && appData.sysmetrics.length) || 0, label: 'Sysmetric samples', sub: 'last 10 min', color: 'var(--text2)' }
+      ];
+    }
+    var definitions = {
+      'unblocked': '<p><code>status: ready</code> in <code>.sorry-db</code>: no unproved dependencies, not done, not manually marked stuck. These are the proof frontier &mdash; targets any agent can productively attack without waiting for another sorry to fall first.</p><p>Empty unblocked queue = graph architecturally bottlenecked; every remaining sorry is transitively blocked. Non-empty queue = parallel agents can pick independent targets.</p>',
+      'blocked': '<p>Has at least one unproved upstream sorry in <code>blocked_by</code>. Unblocking is mechanical (not judgment): when the upstream is proved, <code>scripts/reclassify-unblocked.py</code> flips this sorry&apos;s status to <code>ready</code>.</p><p>High blocked / low unblocked means the proof graph is dam-bottlenecked. Proving high-cascade blockers has the largest unlock ROI.</p>',
+      'stuck': '<p><code>status: stuck</code> &mdash; session(s) ran the full Effort Protocol ladder (&ge;5 attempts, &ge;3 strategy families, post-mortem written) without success. Each stuck target is a candidate for a Mathlib contribution, a literature search, or an architectural decomposition.</p><p>Zero stuck after protocol adoption would be suspicious &mdash; a healthy long-term project has a small stuck queue acknowledging hard problems honestly.</p>',
+      'in-progress': '<p><code>status: in_progress</code> &mdash; an attempt is currently logged or an agent session claimed the target. These are actively being worked on; expect their status to transition to <code>done</code>, <code>blocked</code>, or <code>stuck</code> soon.</p>'
+    };
+    var significances = {
+      'unblocked': '<p>The unblocked count is the dashboard&apos;s single most actionable number. Every one of these is a ready-to-go proof target. The Effort Protocol (<code>docs/EFFORT-PROTOCOL.md</code>) requires &ge;5 attempts before falling back; the unblocked list is the input to that protocol.</p>',
+      'blocked': '<p>Blocked &ne; stuck. Blocked is mechanical graph state; stuck is a documented human/agent judgment. Blocked-by-1 sorrys become ready the moment their single blocker is proved &mdash; those are the highest leverage targets after unblocked.</p>',
+      'stuck': '<p>The stuck queue is the project&apos;s &ldquo;here is what we currently cannot prove, honestly&rdquo; ledger. It is the raw material for Mathlib contributions, paper submissions, and architectural pivots. CLAUDE.md &sect; Blocker Classification defines the taxonomy.</p>',
+      'in-progress': '<p>Cross-reference with live sysmetrics agents count (bottom of dashboard): in-progress count should roughly track active agent sessions. Divergence either way is a state-cleanup flag.</p>'
+    };
+    var titles = { unblocked: 'Unblocked &mdash; Ready to Attempt', blocked: 'Blocked &mdash; Waiting on Upstream', stuck: 'Stuck &mdash; Effort Exhausted', 'in-progress': 'In Progress &mdash; Live Attempts' };
+    var subtitles = {
+      'unblocked': 'Open sorrys with all upstream dependencies proved &mdash; the actionable proof frontier.',
+      'blocked': 'Open sorrys waiting on at least one upstream sorry. Proving a 1-blocker cascades the most.',
+      'stuck': 'Open sorrys that exhausted the Effort Protocol without success. Candidates for external work.',
+      'in-progress': 'Open sorrys actively being attacked this session (or claimed by a live agent).'
+    };
+    // Drilldown: sort by priority-ish heuristic
+    var sortedRows = matching.slice().sort(function(a, b) {
+      var da = { trivial: 1, easy: 2, medium: 3, hard: 4, research: 5 }[(a.difficulty || '').toLowerCase()] || 6;
+      var db = { trivial: 1, easy: 2, medium: 3, hard: 4, research: 5 }[(b.difficulty || '').toLowerCase()] || 6;
+      if (da !== db) return da - db;
+      return (b.attempts || 0) - (a.attempts || 0);
+    }).slice(0, 30);
+    var esc2 = (typeof esc === 'function') ? esc : function(s) { return String(s || ''); };
+    var drilldownRows = sortedRows.map(function(s) {
+      var diffTag = (s.difficulty || 'unknown').toUpperCase();
+      var tagColors = { TRIVIAL: 'var(--green)', EASY: 'var(--green)', MEDIUM: 'var(--amber)', HARD: 'var(--red)', RESEARCH: 'var(--purple)' };
+      var secondaryParts = [];
+      if (s.attempts > 0) secondaryParts.push(s.attempts + 'x tried');
+      if (s.file) {
+        var shortFile = s.file.replace(/^PhysProof\//, '').replace(/\.lean$/, '');
+        secondaryParts.push(shortFile + ':' + (s.line || '?'));
+      }
+      var nm = s.name || s.decl_name || '?';
+      var clickExpr = s.file ? ('closeModal(&apos;' + mid + '&apos;); openLeanFile &amp;&amp; openLeanFile(&apos;' + esc2(s.file).replace(/'/g, '\\u0027') + '&apos;)') : '';
+      return {
+        tag: diffTag,
+        tagColor: tagColors[diffTag] || 'var(--gray)',
+        primary: '<code>' + esc2(nm) + '</code>',
+        secondary: secondaryParts.join(' &middot; '),
+        onclickExpr: clickExpr
+      };
+    });
+    renderMetricReport(mid, {
+      accentColor: accent,
+      header: {
+        title: titles[which] || which,
+        valueHtml: String(matching.length),
+        subtitle: subtitles[which] || '',
+        updatedLabel: stUpd
+      },
+      glance: lcGlance,
+      definition: definitions[which] || '',
+      significance: significances[which] || '',
+      drilldown: {
+        title: which === 'unblocked' ? 'Ready targets (by difficulty, top 30)' : (which === 'blocked' ? 'Blocked targets (by difficulty, top 30)' : (which === 'stuck' ? 'Stuck targets' : 'In-progress targets')),
+        rows: drilldownRows,
+        emptyMsg: which === 'unblocked' ? 'No ready targets &mdash; every remaining sorry is transitively blocked.' : ('No ' + which + ' sorrys right now.')
+      },
+      related: [
+        { key: 'effort', label: 'Effort verdict' },
+        { key: 'proof-kind', label: 'Honest proofs' },
+        which === 'unblocked' ? { key: 'blocked', label: 'Blocked' } : { key: 'unblocked', label: 'Unblocked' },
+        which === 'stuck' ? { key: 'in-progress', label: 'In-progress' } : { key: 'stuck', label: 'Stuck' }
+      ],
+      refs: [
+        { label: '.sorry-db', fileHint: 'sorrys[].status field' },
+        { label: 'scripts/reclassify-unblocked.py', fileHint: 'blocked -> ready cascade' },
+        { label: 'scripts/sorry-scan.sh', fileHint: 'populator' },
+        { label: 'docs/EFFORT-PROTOCOL.md', fileHint: 'sect; Attempt ladder' },
+        { label: 'CLAUDE.md', fileHint: 'sect; Blocker Classification' }
       ]
     });
   } else if (which === 'proof-kind') {
@@ -3534,10 +3717,10 @@ function renderStats() {
   }
 
   // 2. Unblocked count (replaces "ready to attempt")
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--amber)">' + readyCount + '</div><div class="pp-stat-label">unblocked</div></div>';
-  if (blockedCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
-  if (stuckCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">' + stuckCount + '</div><div class="pp-stat-label">stuck</div></div>'; }
-  if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;unblocked&apos;)" title="Ready-to-attempt sorrys — click for frontier list" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--amber)">' + readyCount + '</div><div class="pp-stat-label">unblocked</div></div>';
+  if (blockedCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;blocked&apos;)" title="Sorrys waiting on upstream — click for cascade ROI" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
+  if (stuckCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;stuck&apos;)" title="Effort-exhausted sorrys — click for post-mortems" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--red)">' + stuckCount + '</div><div class="pp-stat-label">stuck</div></div>'; }
+  if (inProgressCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;in-progress&apos;)" title="Active proof attempts — click for targets" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
 
   // 2b. Live validation pass count
   var valPassCount = 0, valTotalCount = 0;
