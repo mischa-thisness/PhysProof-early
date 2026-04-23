@@ -596,7 +596,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T12:27:51-06:00 -->
+<!-- Last updated: 2026-04-23T12:37:21-06:00 -->
 
 ## Current Project State
 
@@ -626,18 +626,18 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       278 sessions
+       279 sessions
 
 ### Next Priority
-1. **Third Holography module.** Candidates from session 277:
-   PageCurve.lean, CasiniHuerta.lean, RyuTakayanagi.lean. Each
-   would add another face of the holographic-bounds arc. Smallest
-   scope: PageCurve (Page 1993 entropy curve prediction).
+1. **Third Triangle family.** Candidates:
+   - Causal-set Triangle: Myrheim-Meyer dimension estimator +
+     Benincasa-Dowker action + LQC bounce (existing validation
+     files already cover these — a structural module could bind
+     them).
+   - Spin-network Triangle: Barbero-Immirzi + area-gap +
+     bounce density.
+   - Particle-zoo cross-validation: SMBH entropy + neutron mass +
+     electron g-2 as a "measurement triangle" showing PhysProof's
+     benchmark density.
 
-2. **FockSpace refactor** — now 13 sessions deferred (266-278).
-   Dominant carry-forward. Waits for Mischa-time.
-
-3. **Dashboard denominator refinement** — still unresolved.
-
-4. **Architecture review of Foundations/ more broadly.** This
-   session ex
+2. **FockSpace refacto

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T12:27:34.981097",
+  "generated": "2026-04-23T12:37:05.432991",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12375,6 +12375,36 @@
       "sorry_refs": [
         "validation_vs_foundations_separation"
       ]
+    },
+    {
+      "description": "**Template reuse.** Session 275 had already done all the",
+      "session": 279,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Verifying imports at build time, not commit time.** First",
+      "session": 279,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Existing Measurements all the way down.** No new Measurements",
+      "session": 279,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The arc pattern is now reproducible.** We have two Triangle",
+      "session": 279,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The arc takes ~3 sessions.** Session 272 alone opened info-",
+      "session": 279,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14431,6 +14461,16 @@
       "type": "pattern",
       "context": "validation_vs_foundations_separation",
       "description": "architectural invariant: Validation/ is the sole home of experimental Measurements; Foundations/ for structural theorems only. Extract-experiment-benchmark.py scans Validation/ only by design \u2014 keeps 'benchmark count' semantically meaningful. When a Foundations/ module needs a new Measurement, add i"
+    },
+    {
+      "type": "strategy",
+      "context": "session_279",
+      "description": "session 279: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "triangle_tetrahedron_arc_pattern",
+      "description": "Arc pattern for structural foundations: session N creates Triangle (info-thermo triangle, session 272; or holography triangle, session 276) with 3 Measurement witnesses. Session N+2 (after intervening breadth) extends to Tetrahedron with 4th Measurement vertex (session 275 extended info-thermo; sess"
     }
   ],
   "effectiveness": [
@@ -18184,10 +18224,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1716,
+    "journal_insights": 1721,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 11,
+    "activity_events": 13,
     "effectiveness_scored": 249
   },
   "by_module": {

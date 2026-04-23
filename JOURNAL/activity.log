@@ -3258,3 +3258,334 @@
 [12:27:30] pipeline_step | loop | cycling session 278: 1 commit (d7311186 architectural cleanup), refactor only, 0 theorems changed, benchmark 167→169. Journal + SVG clean. Budget 48% used.
 [12:27:49] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [12:27:50] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[12:27:55] pipeline_step | phase_d | end: pushed 9ec7dd26 to Forgejo
+[12:27:55] session_end | 278 | Session 277 closed with a self-flagged follow-up: the two. 0 open, 0 done
+[12:27:55] context |  | 322796/1000000
+[12:27:57] limits |  | 5h:50/100/12722,7d:6/100/196322
+[12:27:58] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 145,
+  "tokens_per_proof": 305912,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    269,
+    72,
+    72,
+    74,
+    275,
+    276,
+    276
+  ],
+  "session_elapsed_min": 72,
+  "ts": "2026-04-23T12:27:58"
+}
+[12:29:31] pipeline_step | complete | session 278 complete: +-765 proofs, 0 done, 118s
+[12:29:31] calibration | loop_iter_5 | [auto] iteration 4 closed: Architectural cleanup: moved GW150914 initial-mass Measurements from Foundations/Holography/AreaTheorem.lean to Validation/GravitationalWaveTest.lean. Keeps the Validation-is-sole-Measurement-home invariant. Benchmark 167→169. Commit d7311186. No theorems changed.
+[12:29:32] session_start | session_279 | session 279 starting
+[12:29:34] context |  | 322796/1000000
+[12:29:36] limits |  | 5h:50/100/12623,7d:6/100/196223
+[12:29:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 244,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    269,
+    72,
+    72,
+    74,
+    275,
+    276,
+    276
+  ],
+  "session_elapsed_min": 73,
+  "ts": "2026-04-23T12:29:37"
+}
+[12:30:35] pipeline_step | build | session 279: build clean
+[12:30:37] pipeline_step | integrity | session 279: warm start — integrity skipped
+[12:30:43] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[12:30:44] pipeline_step | integrity | session 279: all checks complete (0 failures)
+[12:30:44] briefing | session_279 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[12:30:44] briefing | session_279 | compose start
+[12:31:50] briefing | session_279 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:31:50] briefing | session_279 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:31:50] briefing | session_279 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:31:51] briefing | session_279 | tier: SELF-AUDIT (blind spots · instructions)
+[12:31:51] briefing | session_279 | compose complete · 332KB · 48 sections
+[12:31:51] pipeline_step | briefing | session 279: briefing written (332KB)
+[12:31:54] context |  | 0/1000000
+[12:31:54] context |  | 492728/2000000
+[12:31:56] limits |  | 5h:52/100/12483,7d:6/100/196083
+[12:31:56] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 384,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 9,
+  "max_agent_name": "aa6f33d57df8",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    269,
+    72,
+    72,
+    74,
+    275,
+    276,
+    276
+  ],
+  "session_elapsed_min": 75,
+  "ts": "2026-04-23T12:31:56"
+}
+[12:31:57] build | 279 | session start: build clean (1 lines, 0
+0 sorry)
+[12:31:59] context |  | 492728/2000000
+[12:32:00] limits |  | 5h:52/100/12479,7d:6/100/196079
+[12:32:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 388,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    269,
+    72,
+    72,
+    74,
+    275,
+    276,
+    276
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-04-23T12:32:00"
+}
+[12:32:14] strategy | session_279 | session 279: briefing ingested; specific strategy events to follow as work begins
+[12:32:15] session_start | session_279 | briefing ingested — session 279 active
+[12:32:46] session_start | session_279 | autonomous loop 279: session-278 architecture audit complete (grep: no misplaced Measurements in Foundations/). Plan: extend BekensteinBousso Triangle → Tetrahedron with gw150914_final_mass as dynamic-formation fourth vertex. Mirrors session 275's Tetrahedron extension pattern applied to holographic arc. Budget 52%.
+[12:33:04] context |  | 327074/1000000
+[12:33:06] limits |  | 5h:52/100/12414,7d:6/100/196014
+[12:33:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 453,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    269,
+    72,
+    72,
+    74,
+    275,
+    276,
+    276
+  ],
+  "session_elapsed_min": 77,
+  "ts": "2026-04-23T12:33:06"
+}
+[12:33:51] lakebuild | raw:Foundations.Holography.BekensteinBousso | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:33:51] lakebuild | Foundations.Holography.BekensteinBousso | FAIL 0
+0 errors: 
+[12:34:00] lakebuild | raw:Foundations.Holography.BekensteinBousso | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:34:00] lakebuild | Foundations.Holography.BekensteinBousso | FAIL 0
+0 errors: 
+[12:34:09] context |  | 333447/1000000
+[12:34:11] limits |  | 5h:52/100/12348,7d:6/100/195948
+[12:34:11] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 519,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    269,
+    72,
+    72,
+    74,
+    275,
+    276,
+    276
+  ],
+  "session_elapsed_min": 78,
+  "ts": "2026-04-23T12:34:11"
+}
+[12:34:26] lakebuild | raw:Foundations.Holography.BekensteinBousso | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:34:27] lakebuild | Foundations.Holography.BekensteinBousso | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[12:34:37] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:34:38] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[12:35:06] proved | bekenstein_bousso_tetrahedron | commit 26376754: BekensteinBousso Tetrahedron extension = 173 lines, 13 decls, 0 sorrys. 4th vertex = gw150914_final_mass (dynamic-formation regime). Both Triangle families (info-thermo + holography) now have Tetrahedron extensions. Pattern fully stabilized.
+[12:35:11] pattern | triangle_tetrahedron_arc_pattern | Arc pattern for structural foundations: session N creates Triangle (info-thermo triangle, session 272; or holography triangle, session 276) with 3 Measurement witnesses. Session N+2 (after intervening breadth) extends to Tetrahedron with 4th Measurement vertex (session 275 extended info-thermo; session 279 extended holography). Now both arcs follow the same Triangle → extensions → Tetrahedron cadence. Reusable template for next family (candidates: Page curve, Casini-Huerta, Ryu-Takayanagi).
+[12:35:15] context |  | 337504/1000000
+[12:35:16] limits |  | 5h:52/100/12283,7d:6/100/195883
+[12:35:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 39,
+  "tokens_per_proof": 332954,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    269,
+    72,
+    72,
+    74,
+    275,
+    276,
+    276
+  ],
+  "session_elapsed_min": 79,
+  "ts": "2026-04-23T12:35:17"
+}
+[12:36:20] context |  | 338255/1000000
+[12:36:21] limits |  | 5h:53/100/12218,7d:6/100/195818
+[12:36:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 104,
+  "tokens_per_proof": 338818,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 80,
+  "ts": "2026-04-23T12:36:22"
+}
+[12:36:53] insight | session_279 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 279 — Holographic Tetrahedron: three static regimes plus dynamic formation">
+  <title>Session 279 — Bekenstein-Bousso Triangle → Tetrahedron (holographic, dynamic fourth vertex)</title>
+  <defs>
+    <radialGradient id="bg279" cx="50%" cy="40%" r="85%">
+      <stop offset="0%" stop-color="#0d1025" />
+      <stop offset="70%" stop-color="#040312" />
+      <stop offset="100%" stop-color="#010207" />
+    </radialGradient>
+
+    <!-- static-face color: cool purple/blue (3 static regimes) -->
+    <linearGradient id="staticFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a6ed3" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#7a3fb8" stop-opacity="0.55" />
+    </linearGradient>
+
+    <!-- dynamic-face color: warm orange/red (merger product) -->
+    <linearGradient id="dynamicFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d99c3a" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#cf3f7a" stop-opacity="0.45" />
+    </linearGradient>
+
+    <!-- vertex glow (cool static) -->
+    <radialGradient id="staticDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c7cdf2" stop-opacity="1" />
+      <stop offset="70%" stop-color="#a094d6" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#a094d6" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- vertex glow (warm dynamic) -->
+    <radialGradient id="dynamicDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd56b" stop-opacity="1" />
+      <stop offset="60%" stop-color="#f4a63b" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#f4a63b" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="stars279" width="75" height="75" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="23" r="0.7" fill="#c9d4f2" opacity="0.5" />
+      <circle cx="55" cy="50" r="0.5" fill="#e6eaf2" opacity="0.4" />
+      <circle cx="35" cy="10" r="0.4" fill="#f0f0f0" opacity="0.4" />
+    </pattern>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg279)" />
+  <rect width="900" height="300" fill="url(#stars279)" />
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#e6eaf2" font-style="italic">
+    Session 279 — Static triangle + dynamic apex
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#8892b0" letter-spacing="0.5">
+    BekensteinBousso Triangle → Tetrahedron · three static regimes plus GW150914 dynamic formation · pattern mirrors session 275
+  </text>
+
+  <!-- ===================== TETRAHEDRON (2D projection) ===================== -->
+  <g transform="translate(220,180)" id="tetra279">
+    <!-- back face: saturation-bousso-dynamic -->
+    <polygon points="105,30 145,-5 -5,-90" fill="url(#dynamicFace)" stroke="#c0649a" stroke-width="1" opacity="0.55" />
+    <!-- left face: bekenstein-saturation-dynamic -->
+    <polygon points="-110,35 105,30 -5,-90" fill="url(#dynamicFace)" stroke="#c0649a" stroke-width="1" opacity="0.7" />
+    <!-- right face: bekenstein-bousso-dynamic -->
+    <polygon points="-110,35 145,-5 -5,-90" fill="url(#dynamicFace)" stroke="#c0649a" stroke-width="1" opacity="0.5" />
+    <!-- base: the static triangle -->
+    <polygon points="-110,35 105,30 145,-5" fill="url(#staticFace)" stroke="#8a94d6" stroke-width="1.4" opacity="0.88" />
+
+    <!-- edges from dynamic ap
+[12:37:00] pipeline_step | loop | cycling session 279: 1 commit (26376754 Tetrahedron extension), 13 decls, 0 sorrys. Both arcs (info-thermo + holographic) now have Tetrahedrons. Pattern fully stabilized. Budget 52% used.
+[12:37:20] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[12:37:21] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
