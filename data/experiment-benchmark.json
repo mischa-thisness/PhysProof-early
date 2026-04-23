@@ -2,10 +2,10 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-04-23T16:03:48.884194+00:00",
+  "generated": "2026-04-23T16:07:40.117457+00:00",
   "stats": {
-    "total_experiments": 157,
-    "total_files": 46,
+    "total_experiments": 160,
+    "total_files": 47,
     "domains": {
       "condensed_matter": 18,
       "cosmology_gravity": 18,
@@ -13,11 +13,11 @@
       "other": 2,
       "particle_physics": 66,
       "quantum_gravity": 20,
-      "quantum_info": 16
+      "quantum_info": 19
     },
-    "pass_count": 155,
+    "pass_count": 158,
     "fail_count": 2,
-    "sorry_free_files": 46
+    "sorry_free_files": 47
   },
   "experiments": [
     {
@@ -1539,6 +1539,66 @@
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
       "phase": 3
+    },
+    {
+      "name": "hbt_thermal_g2_zero",
+      "display_name": "HBT thermal-light g\u00b2(0) = 2 (Glauber 1963)",
+      "lean_def": "hbt_thermal_g2_zero",
+      "value": 2.0,
+      "uncertainty": 0.0,
+      "unit": "dimensionless (normalized correlation at zero delay)",
+      "theory_bound": "[2, 2]",
+      "theory_bound_name": "Glauber 1963: chaotic / thermal light g\u00b2(0) = 2 (photon bunching \u2014 definitional for incoherent sources)",
+      "pass": true,
+      "reference": "Glauber, Phys. Rev. 130, 2529 (1963); Hanbury Brown & Twiss, Nature 177, 27 (1956)",
+      "doi": "10.1103/PhysRev.130.2529",
+      "year": 1963,
+      "lab": "Theoretical (chaotic-light coherence definition)",
+      "source_file": "HBTCoherenceTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "hbt_coherence_test",
+      "phase": 10
+    },
+    {
+      "name": "hbt_coherent_g2_zero",
+      "display_name": "HBT coherent-state g\u00b2(0) = 1 (Poisson statistics)",
+      "lean_def": "hbt_coherent_g2_zero",
+      "value": 1.0,
+      "uncertainty": 0.0,
+      "unit": "dimensionless (normalized correlation at zero delay)",
+      "theory_bound": "[1, 1]",
+      "theory_bound_name": "Glauber 1963: laser / coherent state g\u00b2(0) = 1 (Poisson photon statistics)",
+      "pass": true,
+      "reference": "Glauber, Phys. Rev. 130, 2529 (1963); Arecchi PRL 15, 912 (1965)",
+      "doi": "10.1103/PhysRevLett.15.912",
+      "year": 1965,
+      "lab": "Theoretical + Arecchi laser-photon-statistics verification",
+      "source_file": "HBTCoherenceTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "hbt_coherence_test",
+      "phase": 10
+    },
+    {
+      "name": "beveratos_2002_nv_g2_zero",
+      "display_name": "Beveratos 2002 N-V single-photon g\u00b2(0) \u2248 0.07",
+      "lean_def": "beveratos_2002_nv_g2_zero",
+      "value": 0.07,
+      "uncertainty": 0.02,
+      "unit": "dimensionless (normalized correlation at zero delay)",
+      "theory_bound": "[0, 0.3]",
+      "theory_bound_name": "Single-photon antibunching g\u00b2(0) < 0.5; ideal = 0; typical solid-state emitter 0.05-0.15",
+      "pass": true,
+      "reference": "Beveratos et al., PRL 89, 187901 (2002); Kimble et al. PRL 39, 691 (1977)",
+      "doi": "10.1103/PhysRevLett.89.187901",
+      "year": 2002,
+      "lab": "CNRS / Institut d'Optique \u2014 N-V diamond single-photon emitter",
+      "source_file": "HBTCoherenceTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "hbt_coherence_test",
+      "phase": 10
     },
     {
       "name": "higgs_mass_combined",
