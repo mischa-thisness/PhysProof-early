@@ -596,7 +596,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T12:37:21-06:00 -->
+<!-- Last updated: 2026-04-23T12:50:59-06:00 -->
 
 ## Current Project State
 
@@ -626,18 +626,17 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       279 sessions
+       280 sessions
 
 ### Next Priority
-1. **Third Triangle family.** Candidates:
-   - Causal-set Triangle: Myrheim-Meyer dimension estimator +
-     Benincasa-Dowker action + LQC bounce (existing validation
-     files already cover these — a structural module could bind
-     them).
-   - Spin-network Triangle: Barbero-Immirzi + area-gap +
-     bounce density.
-   - Particle-zoo cross-validation: SMBH entropy + neutron mass +
-     electron g-2 as a "measurement triangle" showing PhysProof's
-     benchmark density.
+1. **Fourth Triangle family?** There are candidates — particle-
+   zoo cross-validation (electron g-2 + neutron mass + muon g-2
+   as an observation-at-many-scales Triangle), or an AWARENESS
+   Triangle (A1 + A2 + A3 as three conditions). But four feels
+   like diminishing returns — the pattern is now demonstrated.
+   Further Triangles should have a genuinely novel shared role,
+   not just "three Measurements."
 
-2. **FockSpace refacto
+2. **FockSpace refactor** — still the 15-session deferral.
+
+3. **Dashboard denominat

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T12:37:05.037706",
+  "generated": "2026-04-23T12:50:42.370930",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -35801,6 +35801,31 @@
         }
       ],
       "axiom_count": 3,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+      "id": "pregeometry_discrete_minimum_triangle",
+      "label": "Pregeometry Triangle \u2014 Discrete-Minimum Discretizations",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "benincasa_dowker_test",
+        "spin_network_test",
+        "loop_quantum_cosmology_bounce_test"
+      ],
+      "desc": "Third Triangle family in PhysProof's structural-foundations catalogue. Three approaches to discretized spacetime \u2014 causal sets (Benincasa-Dowker 2010), spin networks (Rovelli-Smolin 1995 / Meissner 2004), and loop quantum cosmology (Ashtekar-Lewandowski 2004 / Bojowald 2001) \u2014 each characterized by a minimum quantum. The causal-set side uses the BD 2-chain action (= 6); the spin-network side uses the minimum non-zero spin label (= 1, i.e. spin \u00bd); the LQC-bounce side uses the area gap in Planck units (\u2248 5.17). Parallels session-272's InformationThermodynamics/Triangle and session-276's Holography/BekensteinBousso. Pattern: three existing Validation/ Measurements + structure + canonical instance + accessor rfls + positivity + dimensional types + structural unity commentary.",
+      "relevance": "A consistent pattern has emerged across three distinct physics families \u2014 information-thermodynamic (Landauer / Szilard / Mandelstam-Tamm, session 272), holographic (Bekenstein / Bekenstein-Hawking / Bousso, session 276), and now pregeometric (causal-set / spin-network / LQC-bounce). Each family has three canonical vertices that witness the same physical principle from different angles. For info-thermo: the kT ln 2 fixed point. For holography: the geometric constant 1/4. For pregeometry: the existence of a minimum discrete quantum of spacetime. This third Triangle establishes the pattern as a genuine template rather than a coincidence of the first two families. Future Foundations-of-physics work can ask: is there a Triangle here? If three existing Measurements witness the same structural unity, the Triangle is the type-level way to make it visible.",
+      "diffRationale": "Three existing-Measurement accessors via a new Triangle structure, a canonical instance, three accessor rfls, one dimensional-types witness, one all-positive sanity theorem, one discreteness-unity commentary theorem tying the three minima together (all three are \u2265 1 in their natural units \u2014 discrete minima are always at least 1 quantum). All proofs close by rfl or simp + norm_num. Zero sorrys, zero axioms. Imports the three existing Validation/ files. Domain override in @dashboard specifies quantum_gravity.",
+      "ref": "Benincasa & Dowker PRL 104 (2010); Rovelli & Smolin PRD 52 (1995); Ashtekar & Lewandowski CQG 21 (2004)",
+      "url": "https://doi.org/10.1103/PhysRevLett.104.181301",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

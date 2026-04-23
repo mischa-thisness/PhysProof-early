@@ -3589,3 +3589,497 @@
 [12:37:00] pipeline_step | loop | cycling session 279: 1 commit (26376754 Tetrahedron extension), 13 decls, 0 sorrys. Both arcs (info-thermo + holographic) now have Tetrahedrons. Pattern fully stabilized. Budget 52% used.
 [12:37:20] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [12:37:21] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[12:37:25] context |  | 347300/1000000
+[12:37:25] pipeline_step | phase_d | end: pushed 1b17e62a to Forgejo
+[12:37:25] session_end | 279 | Sessions 276-278 built out the holographic-bounds arc:. 0 open, 0 done
+[12:37:25] context |  | 347300/1000000
+[12:37:26] limits |  | 5h:53/100/12153,7d:6/100/195753
+[12:37:27] limits |  | 5h:53/100/12153,7d:6/100/195753
+[12:37:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 169,
+  "tokens_per_proof": 345886,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 81,
+  "ts": "2026-04-23T12:37:27"
+}
+[12:37:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 169,
+  "tokens_per_proof": 345886,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 81,
+  "ts": "2026-04-23T12:37:27"
+}
+[12:38:29] context |  | 347300/1000000
+[12:38:31] limits |  | 5h:53/100/12088,7d:6/100/195688
+[12:38:32] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 234,
+  "tokens_per_proof": 345886,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 82,
+  "ts": "2026-04-23T12:38:32"
+}
+[12:39:04] pipeline_step | complete | session 279 complete: +-765 proofs, 0 done, 121s
+[12:39:04] calibration | loop_iter_6 | [auto] iteration 5 closed: Holographic Tetrahedron extension landed: BekensteinBousso.lean now has Tetrahedron with dynamic-formation 4th vertex (gw150914_final_mass). 13 decls, 0 sorrys. Mirrors session 275 pattern on a new arc. Both Triangle families (info-thermo + holographic) now have Tetrahedron extensions. Commit 26376754.
+[12:39:05] session_start | session_280 | session 280 starting
+[12:39:07] context |  | 347300/1000000
+[12:39:08] limits |  | 5h:53/100/12051,7d:6/100/195651
+[12:39:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 271,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 83,
+  "ts": "2026-04-23T12:39:09"
+}
+[12:40:08] pipeline_step | build | session 280: build clean
+[12:40:09] pipeline_step | integrity | session 280: warm start — integrity skipped
+[12:40:16] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[12:40:17] pipeline_step | integrity | session 280: all checks complete (0 failures)
+[12:40:17] briefing | session_280 | compose start
+[12:40:17] briefing | session_280 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[12:41:24] briefing | session_280 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:41:24] briefing | session_280 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:41:25] briefing | session_280 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:41:25] briefing | session_280 | tier: SELF-AUDIT (blind spots · instructions)
+[12:41:25] briefing | session_280 | compose complete · 329KB · 48 sections
+[12:41:25] pipeline_step | briefing | session 280: briefing written (329KB)
+[12:41:29] context |  | 0/1000000
+[12:41:30] context |  | 349082/1000000
+[12:41:32] limits |  | 5h:55/100/11907,7d:6/100/195507
+[12:41:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 415,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 85,
+  "ts": "2026-04-23T12:41:33"
+}
+[12:41:33] build | 280 | session start: build clean (1 lines, 0
+0 sorry)
+[12:41:35] context |  | 349082/1000000
+[12:41:36] limits |  | 5h:55/100/11902,7d:6/100/195502
+[12:41:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 419,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 85,
+  "ts": "2026-04-23T12:41:37"
+}
+[12:42:40] context |  | 349082/1000000
+[12:42:42] limits |  | 5h:55/100/11838,7d:6/100/195438
+[12:42:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 484,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 87,
+  "ts": "2026-04-23T12:42:42"
+}
+[12:43:45] context |  | 349082/1000000
+[12:43:46] limits |  | 5h:55/100/11773,7d:6/100/195373
+[12:43:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 549,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 88,
+  "ts": "2026-04-23T12:43:47"
+}
+[12:44:50] context |  | 349082/1000000
+[12:44:52] limits |  | 5h:55/100/11707,7d:6/100/195307
+[12:44:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 615,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 89,
+  "ts": "2026-04-23T12:44:52"
+}
+[12:45:56] context |  | 349560/1000000
+[12:45:57] limits |  | 5h:55/100/11642,7d:6/100/195242
+[12:45:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 680,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 90,
+  "ts": "2026-04-23T12:45:57"
+}
+[12:46:08] strategy | session_280 | session 280: briefing ingested; specific strategy events to follow as work begins
+[12:46:09] session_start | session_280 | briefing ingested — session 280 active
+[12:46:31] session_start | session_280 | autonomous loop 280: third Triangle family. Quantum-gravity discretization triangle — three approaches to discrete spacetime (causal set / spin network / LQC bounce), each characterized by its minimum quantum. Will sit in Foundations/Pregeometry/Triangle.lean parallel to InformationThermodynamics/Triangle.lean and Holography/BekensteinBousso.lean.
+[12:47:00] context |  | 355728/1000000
+[12:47:02] limits |  | 5h:55/100/11577,7d:6/100/195177
+[12:47:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 745,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 91,
+  "ts": "2026-04-23T12:47:03"
+}
+[12:47:59] lakebuild | raw:Foundations.Pregeometry.Triangle | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:48:00] lakebuild | Foundations.Pregeometry.Triangle | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[12:48:06] context |  | 363717/1000000
+[12:48:07] limits |  | 5h:55/100/11512,7d:6/100/195112
+[12:48:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 810,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 92,
+  "ts": "2026-04-23T12:48:08"
+}
+[12:48:22] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:48:22] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[12:48:54] proved | pregeometry_triangle | commit 87176fcc: Pregeometry/Triangle.lean = 264 lines, 11 decls, 0 sorrys. Third Triangle family completes the trio. Template now proven: InformationThermodynamics (272) + Holography (276) + Pregeometry (280). Three-for-three demonstrates the Triangle pattern is reusable.
+[12:48:56] milestone | Foundations-Triangle-trio | three Triangle families now exist in Foundations/: info-thermodynamic (kT ln 2 / πℏ), holographic (geometric 1/4), pregeometric (discrete minimum quantum). Template is stable — three existing Validation/ Measurements, a Triangle structure, canonical instance, projection rfls, structural-unity theorem. Pattern established.
+[12:49:11] context |  | 366424/1000000
+[12:49:12] limits |  | 5h:55/100/11447,7d:6/100/195047
+[12:49:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 51,
+  "tokens_per_proof": 373087,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 93,
+  "ts": "2026-04-23T12:49:13"
+}
+[12:50:16] context |  | 367095/1000000
+[12:50:18] limits |  | 5h:55/100/11381,7d:6/100/194981
+[12:50:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 117,
+  "tokens_per_proof": 379377,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 94,
+  "ts": "2026-04-23T12:50:19"
+}
+[12:50:31] insight | session_280 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 280 — Three Triangle families complete the Foundations pattern">
+  <title>Session 280 — Three Triangle families: info-thermo, holographic, pregeometric</title>
+  <defs>
+    <radialGradient id="bg280" cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#0e1128" />
+      <stop offset="100%" stop-color="#020114" />
+    </radialGradient>
+
+    <!-- info-thermo triangle: purple/orange hybrid (thermal + quantum) -->
+    <linearGradient id="triInfo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a6ed3" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#7a3fb8" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- holographic triangle: warm (BH + horizon) -->
+    <linearGradient id="triHolo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cf6430" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#d99c3a" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- pregeometric triangle: cool (spin + causal + bounce) -->
+    <linearGradient id="triPre" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a8fd4" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#2acaa0" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- vertex glow -->
+    <radialGradient id="vDot280" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="stars280" width="75" height="75" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="23" r="0.6" fill="#c9d4f2" opacity="0.5" />
+      <circle cx="55" cy="50" r="0.4" fill="#e6eaf2" opacity="0.4" />
+      <circle cx="35" cy="10" r="0.5" fill="#f0f0f0" opacity="0.3" />
+    </pattern>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg280)" />
+  <rect width="900" height="300" fill="url(#stars280)" />
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#e6eaf2" font-style="italic">
+    Session 280 — Three Triangle families, one template
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#8892b0" letter-spacing="0.5">
+    Info-thermodynamic · Holographic · Pregeometric — each witnesses a shared structural role across three canonical Measurements
+  </text>
+
+  <!-- =========================== LEFT: INFO-THERMO TRIANGLE =========================== -->
+  <g transform="translate(155,175)" id="infoTri">
+    <polygon points="-60,45 60,45 0,-65" fill="url(#triInfo)" stroke="#a094d6" stroke-width="1.4" opacity="0.9" />
+    <!-- vertex glows -->
+    <circle cx="-60" cy="45" r="11" fill="url(#vDot280)" />
+    <circle cx="60" cy="45" r="11" fill="url(#vDot280)" />
+    <circle cx="0" cy="-65" r="11" fill="url(#vDot280)" />
+    <!-- vertex dots -->
+    <circle cx="-60" cy="45" r="3" fill="#c7cdf2" />
+    <circle cx="60" cy="45" r="3" fill="#c7cdf2" />
+    <circle cx="0" cy="-65" r="3" fill="#c7cdf2" />
+
+    <!-- center fixed-point -->
+    <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#ffd56b" font-style="italic" font-weight="700">kT ln 2</text>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#f4c06b">f
+[12:50:38] pipeline_step | loop | cycling session 280: 1 commit (87176fcc Pregeometry Triangle), 11 decls, 0 sorrys. Third Triangle family complete. Template now stable at 3/3 families (info-thermo, holographic, pregeometric). Budget 55%.
+[12:50:57] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[12:50:58] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready

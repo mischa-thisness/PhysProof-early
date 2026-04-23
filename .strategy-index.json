@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T12:37:05.432991",
+  "generated": "2026-04-23T12:50:42.763899",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12405,6 +12405,62 @@
       "session": 279,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Reuse of existing Measurements.** Zero new Measurements this",
+      "session": 280,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Naming parallelism.** `PhysProof.Pregeometry.Triangle` sits",
+      "session": 280,
+      "heading": "What worked",
+      "sorry_refs": [
+        "PhysProof.Pregeometry.Triangle"
+      ]
+    },
+    {
+      "description": "**Template discipline.** Session 276 was ~3 hours to establish",
+      "session": 280,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Template is now a proper type: \"Triangle = three existing",
+      "session": 280,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**kT ln 2** \u2014 a specific numerical constant with three",
+      "session": 280,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A/4** \u2014 a geometric constant that appears in three",
+      "session": 280,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**minimum quantum \u2265 1** \u2014 a structural fact (there is a",
+      "session": 280,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Namespace conflicts managed by context.** Two files now",
+      "session": 280,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Mixed-dimension Triangle family is the exception.** Holographic",
+      "session": 280,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14471,6 +14527,11 @@
       "type": "pattern",
       "context": "triangle_tetrahedron_arc_pattern",
       "description": "Arc pattern for structural foundations: session N creates Triangle (info-thermo triangle, session 272; or holography triangle, session 276) with 3 Measurement witnesses. Session N+2 (after intervening breadth) extends to Tetrahedron with 4th Measurement vertex (session 275 extended info-thermo; sess"
+    },
+    {
+      "type": "strategy",
+      "context": "session_280",
+      "description": "session 280: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -18224,10 +18285,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1721,
+    "journal_insights": 1730,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 13,
+    "activity_events": 14,
     "effectiveness_scored": 249
   },
   "by_module": {

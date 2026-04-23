@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 280 — Three Triangle families complete the Foundations pattern">
+  <title>Session 280 — Three Triangle families: info-thermo, holographic, pregeometric</title>
+  <defs>
+    <radialGradient id="bg280" cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#0e1128" />
+      <stop offset="100%" stop-color="#020114" />
+    </radialGradient>
+
+    <!-- info-thermo triangle: purple/orange hybrid (thermal + quantum) -->
+    <linearGradient id="triInfo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a6ed3" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#7a3fb8" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- holographic triangle: warm (BH + horizon) -->
+    <linearGradient id="triHolo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cf6430" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#d99c3a" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- pregeometric triangle: cool (spin + causal + bounce) -->
+    <linearGradient id="triPre" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a8fd4" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#2acaa0" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- vertex glow -->
+    <radialGradient id="vDot280" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="stars280" width="75" height="75" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="23" r="0.6" fill="#c9d4f2" opacity="0.5" />
+      <circle cx="55" cy="50" r="0.4" fill="#e6eaf2" opacity="0.4" />
+      <circle cx="35" cy="10" r="0.5" fill="#f0f0f0" opacity="0.3" />
+    </pattern>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg280)" />
+  <rect width="900" height="300" fill="url(#stars280)" />
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#e6eaf2" font-style="italic">
+    Session 280 — Three Triangle families, one template
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#8892b0" letter-spacing="0.5">
+    Info-thermodynamic · Holographic · Pregeometric — each witnesses a shared structural role across three canonical Measurements
+  </text>
+
+  <!-- =========================== LEFT: INFO-THERMO TRIANGLE =========================== -->
+  <g transform="translate(155,175)" id="infoTri">
+    <polygon points="-60,45 60,45 0,-65" fill="url(#triInfo)" stroke="#a094d6" stroke-width="1.4" opacity="0.9" />
+    <!-- vertex glows -->
+    <circle cx="-60" cy="45" r="11" fill="url(#vDot280)" />
+    <circle cx="60" cy="45" r="11" fill="url(#vDot280)" />
+    <circle cx="0" cy="-65" r="11" fill="url(#vDot280)" />
+    <!-- vertex dots -->
+    <circle cx="-60" cy="45" r="3" fill="#c7cdf2" />
+    <circle cx="60" cy="45" r="3" fill="#c7cdf2" />
+    <circle cx="0" cy="-65" r="3" fill="#c7cdf2" />
+
+    <!-- center fixed-point -->
+    <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#ffd56b" font-style="italic" font-weight="700">kT ln 2</text>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#f4c06b">fixed point</text>
+
+    <!-- labels -->
+    <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#c9d4f2">
+      <text x="-60" y="68" text-anchor="middle">Landauer</text>
+      <text x="60" y="68" text-anchor="middle">Szilard</text>
+      <text x="0" y="-75" text-anchor="middle">Mandelstam-Tamm</text>
+    </g>
+
+    <!-- header -->
+    <text x="0" y="-100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#e6eaf2" font-weight="600">Info-thermodynamic</text>
+    <text x="0" y="-88" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#8892b0" font-style="italic">session 272</text>
+
+    <!-- verdict -->
+    <text x="0" y="95" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#b6bfe0">energy · work · time · all at kT ln 2</text>
+  </g>
+
+  <!-- =========================== CENTER: HOLOGRAPHIC TRIANGLE =========================== -->
+  <g transform="translate(450,175)" id="holoTri">
+    <polygon points="-60,45 60,45 0,-65" fill="url(#triHolo)" stroke="#d99c3a" stroke-width="1.4" opacity="0.9" />
+    <circle cx="-60" cy="45" r="11" fill="url(#vDot280)" />
+    <circle cx="60" cy="45" r="11" fill="url(#vDot280)" />
+    <circle cx="0" cy="-65" r="11" fill="url(#vDot280)" />
+    <circle cx="-60" cy="45" r="3" fill="#f4c06b" />
+    <circle cx="60" cy="45" r="3" fill="#f4c06b" />
+    <circle cx="0" cy="-65" r="3" fill="#f4c06b" />
+
+    <!-- center constant -->
+    <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#ffd56b" font-style="italic" font-weight="700">¼</text>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#f4c06b">A · ¼ = S_BH</text>
+
+    <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#c9d4f2">
+      <text x="-60" y="68" text-anchor="middle">Bekenstein</text>
+      <text x="60" y="68" text-anchor="middle">saturation</text>
+      <text x="0" y="-75" text-anchor="middle">Bousso</text>
+    </g>
+
+    <text x="0" y="-100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#e6eaf2" font-weight="600">Holographic</text>
+    <text x="0" y="-88" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#8892b0" font-style="italic">session 276</text>
+
+    <text x="0" y="95" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#b6bfe0">weak · horizon · covariant · all at A/4</text>
+  </g>
+
+  <!-- =========================== RIGHT: PREGEOMETRIC TRIANGLE =========================== -->
+  <g transform="translate(745,175)" id="preTri">
+    <polygon points="-60,45 60,45 0,-65" fill="url(#triPre)" stroke="#2acaa0" stroke-width="1.4" opacity="0.9" />
+    <circle cx="-60" cy="45" r="11" fill="url(#vDot280)" />
+    <circle cx="60" cy="45" r="11" fill="url(#vDot280)" />
+    <circle cx="0" cy="-65" r="11" fill="url(#vDot280)" />
+    <circle cx="-60" cy="45" r="3" fill="#2acaa0" />
+    <circle cx="60" cy="45" r="3" fill="#2acaa0" />
+    <circle cx="0" cy="-65" r="3" fill="#2acaa0" />
+
+    <text x="0" y="-2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#ffd56b" font-style="italic" font-weight="700">min ≥ 1</text>
+    <text x="0" y="13" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#f4c06b">discrete quantum</text>
+
+    <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#c9d4f2">
+      <text x="-60" y="68" text-anchor="middle">causal-set</text>
+      <text x="60" y="68" text-anchor="middle">spin-network</text>
+      <text x="0" y="-75" text-anchor="middle">LQC bounce</text>
+    </g>
+
+    <text x="0" y="-100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#e6eaf2" font-weight="600">Pregeometric</text>
+    <text x="0" y="-88" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#ffd56b" font-weight="600">session 280 ✓ new</text>
+
+    <text x="0" y="95" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#b6bfe0">causal · spin · bounce · all quantized</text>
+  </g>
+
+  <!-- =========================== CONNECTING ARCS ("same template") =========================== -->
+  <g fill="none" stroke="#6b7497" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.5">
+    <path d="M 215 125 Q 300 75 405 125" />
+    <path d="M 495 125 Q 585 75 705 125" />
+  </g>
+  <text x="305" y="90" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#8892b0" font-style="italic">same template</text>
+  <text x="600" y="90" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#8892b0" font-style="italic">same template</text>
+
+  <!-- bottom caption -->
+  <text x="450" y="285" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#e6eaf2" font-style="italic">
+    "Three existing Measurements + one shared structural role" — the Triangle pattern is now reproducible.
+  </text>
+</svg>
