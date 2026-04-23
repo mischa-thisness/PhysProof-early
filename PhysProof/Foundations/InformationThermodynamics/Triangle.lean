@@ -325,6 +325,191 @@ theorem moreva_below_both_side_3_coefficients :
                mandelstam_tamm_saturation_coefficient]
     norm_num
 
+/-! ## The tetrahedron — triangle + an operational fourth vertex -/
+
+/-- **Information-thermodynamic tetrahedron.** The Triangle's three
+    sides are all *theoretical* bounds — Landauer, Szilard, and
+    Mandelstam-Tamm each state an inequality derived from a
+    principle, not a measurement. The Page-Wootters framework
+    (Moreva 2014) introduces an independent fourth vertex: an
+    *operational* characterization of time as the visibility of
+    conditional Malus-law oscillations between a clock photon and a
+    rest photon. This vertex is distinct from the theoretical side-3
+    bound because:
+
+    - MT (side 3) bounds the time-action product `τ · ΔE / ℏ` from
+      below by `π/2 ≈ 1.5708`.
+    - PW operational visibility bounds the same quantity from above
+      by `1` (the QM ceiling), and witnesses it at `0.85 ± 0.10`
+      experimentally.
+
+    Side 3 says "time costs at least this much action"; the fourth
+    vertex says "time is at most this coherent per clock reading."
+    They are distinct operators on the same time-quantum-information
+    nexus — which is exactly what "tetrahedron" captures at the
+    type level: a shape with four vertices and four triangular
+    faces, where each face pairs three of the bounds.
+
+    Session 273 noted `PageWoottersTimeEmergenceTest.lean` as a
+    "candidate fourth face"; this structure promotes it from a
+    candidate to an explicit fourth vertex. -/
+structure Tetrahedron extends Triangle where
+  /-- Operational time-visibility per clock reading (Moreva 2014
+      two-photon Page-Wootters realization; fringe visibility
+      `V_ext ≈ 0.85 ± 0.10`). Bounded above by 1 (the QM ceiling),
+      and operationally distinct from the theoretical MT lower
+      bound on `τ · ΔE / ℏ`. -/
+  operational_time_side : Measurement
+
+/-- **Canonical tetrahedron.** Extends `canonicalTriangle` with the
+    Moreva 2014 external-visibility measurement as the operational
+    fourth vertex. -/
+def canonicalTetrahedron : Tetrahedron where
+  landauer_side := landauer_erasure_jun
+  szilard_side := szilard_theoretical_ceiling
+  speed_limit_side := mandelstam_tamm_saturation_coefficient
+  operational_time_side := moreva_2014_external_visibility
+
+/-! ## Tetrahedron projection -/
+
+/-- **Projection theorem.** The tetrahedron's `toTriangle`
+    projection recovers the canonical triangle exactly. This is the
+    structural witness that "tetrahedron contains triangle" at the
+    type level: any fact proved about `canonicalTriangle` lifts
+    automatically to the triangle sub-structure of the tetrahedron. -/
+theorem canonicalTetrahedron_toTriangle :
+    canonicalTetrahedron.toTriangle = canonicalTriangle := rfl
+
+/-- The tetrahedron's operational fourth vertex is the Moreva 2014
+    external-visibility measurement. -/
+theorem canonicalTetrahedron_operational :
+    canonicalTetrahedron.operational_time_side =
+      moreva_2014_external_visibility := rfl
+
+/-! ## Fourth-face inequalities -/
+
+/-- **Operational vs. theoretical time-bound.** The operational
+    vertex (0.85 ± 0.10) lies strictly below the theoretical MT
+    coefficient (π/2 ≈ 1.5708). They bound different observables
+    (visibility upper bound vs. action lower bound), so the numeric
+    ordering is *not* a saturation comparison — it is the witness
+    that operational visibility and theoretical action-per-
+    orthogonalization are distinct sides of the time vertex. -/
+theorem operational_below_mt_theoretical :
+    (canonicalTetrahedron.operational_time_side.value : ℝ) <
+      (canonicalTetrahedron.speed_limit_side.value : ℝ) := by
+  simp only [canonicalTetrahedron,
+             moreva_2014_external_visibility,
+             mandelstam_tamm_saturation_coefficient]
+  norm_num
+
+/-- **Operational below PW QM ceiling.** The Moreva 2014 operational
+    visibility lies strictly below the Page-Wootters QM ceiling
+    (`V_ext = 1`). This is the experimental-imperfection witness:
+    no physical realization saturates the ideal theoretical ceiling
+    exactly. -/
+theorem operational_below_pw_ceiling :
+    (canonicalTetrahedron.operational_time_side.value : ℝ) <
+      (page_wootters_qm_ceiling.value : ℝ) := by
+  simp only [canonicalTetrahedron,
+             moreva_2014_external_visibility,
+             page_wootters_qm_ceiling]
+  norm_num
+
+/-! ## Four-vertex numeric hierarchy -/
+
+/-- **Full four-vertex ordering.** All four vertices of the
+    tetrahedron admit a strict numeric ordering:
+
+        Bérut (0.71) < operational (0.85) < Jun (0.99) < MT (π/2 ≈ 1.5708)
+
+    This is the "closed tetrahedron" witness: every pair of vertices
+    has a well-defined numerical relationship, and the ordering
+    reveals a structural regularity — experimental visibility
+    (Moreva 0.85) sits between Landauer pre-saturation (Bérut 0.71)
+    and Landauer near-saturation (Jun 0.99), with the theoretical MT
+    coefficient strictly above all three experimental values. -/
+theorem tetrahedron_four_vertex_hierarchy :
+    (landauer_erasure_berut.value : ℝ) <
+      (canonicalTetrahedron.operational_time_side.value : ℝ) ∧
+    (canonicalTetrahedron.operational_time_side.value : ℝ) <
+      (canonicalTetrahedron.landauer_side.value : ℝ) ∧
+    (canonicalTetrahedron.landauer_side.value : ℝ) <
+      (canonicalTetrahedron.speed_limit_side.value : ℝ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [canonicalTetrahedron,
+               landauer_erasure_berut,
+               moreva_2014_external_visibility]
+    norm_num
+  · simp only [canonicalTetrahedron,
+               moreva_2014_external_visibility,
+               landauer_erasure_jun]
+    norm_num
+  · simp only [canonicalTetrahedron,
+               landauer_erasure_jun,
+               mandelstam_tamm_saturation_coefficient]
+    norm_num
+
+/-! ## The four faces -/
+
+/-- **Face 1 — Landauer-Szilard-MT (the original triangle).** The
+    three theoretical bounds sharing the kT ln 2 / πℏ fixed point.
+    This is just `canonicalTriangle`, recovered as a face of the
+    tetrahedron by `toTriangle` projection. -/
+def face_theoretical_triangle : Triangle := canonicalTetrahedron.toTriangle
+
+/-- **Face 2 — Landauer-Szilard-Operational.** The two kT ln 2
+    bounds plus the operational time-visibility. Energy + work +
+    operational-time: a cross-domain face mixing thermodynamic and
+    quantum-information observables. -/
+def face_landauer_szilard_operational : Triangle where
+  landauer_side := canonicalTetrahedron.landauer_side
+  szilard_side := canonicalTetrahedron.szilard_side
+  speed_limit_side := canonicalTetrahedron.operational_time_side
+
+/-- **Face 3 — Landauer-MT-Operational.** Energy bound + both time
+    characterizations. The face where the two independent "time
+    sides" meet the energy side — useful for eventually pinning down
+    how energy cost constrains time visibility. -/
+def face_landauer_mt_operational : Triangle where
+  landauer_side := canonicalTetrahedron.landauer_side
+  szilard_side := canonicalTetrahedron.speed_limit_side
+  speed_limit_side := canonicalTetrahedron.operational_time_side
+
+/-- **Face 4 — Szilard-MT-Operational.** Work bound + both time
+    characterizations. The dual of Face 3: same two time sides but
+    paired with extractable work instead of erasure cost. -/
+def face_szilard_mt_operational : Triangle where
+  landauer_side := canonicalTetrahedron.szilard_side
+  szilard_side := canonicalTetrahedron.speed_limit_side
+  speed_limit_side := canonicalTetrahedron.operational_time_side
+
+/-- **Face 1 recovers the canonical triangle.** The theoretical face
+    of the tetrahedron is exactly the original three-vertex triangle
+    studied by the preceding theorems. -/
+theorem face_theoretical_triangle_eq :
+    face_theoretical_triangle = canonicalTriangle := rfl
+
+/-! ## Tetrahedron positivity -/
+
+/-- **All four vertices carry positive values.** The four
+    measurement values — Landauer (0.99), Szilard (0.693), MT
+    (1.5708), operational (0.85) — are each strictly positive.
+    This is the basic sanity check that the tetrahedron is
+    non-degenerate: no vertex collapses to 0. -/
+theorem tetrahedron_all_vertices_positive :
+    (0 : ℝ) < (canonicalTetrahedron.landauer_side.value : ℝ) ∧
+    (0 : ℝ) < (canonicalTetrahedron.szilard_side.value : ℝ) ∧
+    (0 : ℝ) < (canonicalTetrahedron.speed_limit_side.value : ℝ) ∧
+    (0 : ℝ) < (canonicalTetrahedron.operational_time_side.value : ℝ) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [canonicalTetrahedron, landauer_erasure_jun]; norm_num
+  · simp only [canonicalTetrahedron, szilard_theoretical_ceiling]; norm_num
+  · simp only [canonicalTetrahedron,
+               mandelstam_tamm_saturation_coefficient]; norm_num
+  · simp only [canonicalTetrahedron,
+               moreva_2014_external_visibility]; norm_num
+
 #check Triangle
 #check canonicalTriangle
 #check canonicalTriangle_landauer
@@ -337,6 +522,19 @@ theorem moreva_below_both_side_3_coefficients :
 #check triangle_numeric_hierarchy
 #check page_wootters_ceiling_below_mt_coefficient
 #check moreva_below_both_side_3_coefficients
+#check Tetrahedron
+#check canonicalTetrahedron
+#check canonicalTetrahedron_toTriangle
+#check canonicalTetrahedron_operational
+#check operational_below_mt_theoretical
+#check operational_below_pw_ceiling
+#check tetrahedron_four_vertex_hierarchy
+#check face_theoretical_triangle
+#check face_landauer_szilard_operational
+#check face_landauer_mt_operational
+#check face_szilard_mt_operational
+#check face_theoretical_triangle_eq
+#check tetrahedron_all_vertices_positive
 
 end InformationThermodynamics
 end PhysProof
