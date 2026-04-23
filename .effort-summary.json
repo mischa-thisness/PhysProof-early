@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-23T01:08:42Z",
+  "generated_at": "2026-04-23T03:22:42Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -35,7 +35,7 @@
     {
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1441,
+      "line": 1442,
       "status": "stuck",
       "difficulty": "hard",
       "tags": [
@@ -48,7 +48,7 @@
       "distinct_families": 0,
       "probes": 0,
       "mathlib_searches": 0,
-      "counterexample_attempts": 1,
+      "counterexample_attempts": 0,
       "postmortem_written": false,
       "ladder_max_step": 0,
       "family_counts": {
@@ -59,13 +59,14 @@
         "attempts 1/5",
         "strategy families 0/3",
         "probes 0/3",
-        "mathlib searches 0/1"
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
       ]
     },
     {
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2178,
+      "line": 2210,
       "status": "stuck",
       "difficulty": "hard",
       "tags": [

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T01:08:43.602775+00:00",
+  "generated": "2026-04-23T03:22:46.420646+00:00",
   "findings": [
     {
       "name": "bfMultiStep_bfSplitR",
@@ -622,6 +622,16 @@
       "proof_preview": "Iff.rfl"
     },
     {
+      "name": "mm_hi_ratio_falsifier",
+      "file": "PhysProof/Validation/MyrheimMeyerHighDimTest.lean",
+      "line": 391,
+      "unused": [
+        "h_below_ceiling"
+      ],
+      "total_hypotheses": 5,
+      "proof_preview": "by   rw [h_eq] at h_above   linarith"
+    },
+    {
       "name": "mm_ratio_brackets_dim4",
       "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
       "line": 335,
@@ -863,7 +873,7 @@
     }
   ],
   "stats": {
-    "total_findings": 83,
+    "total_findings": 84,
     "findings_with_3plus": 7
   }
 }

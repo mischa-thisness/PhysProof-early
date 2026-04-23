@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T01:08:42.677269+00:00",
+  "generated": "2026-04-23T03:22:44.753915+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -962,7 +962,7 @@
     {
       "name": "PhysProof.Pregeometry.dilworth_statement",
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
-      "line": 334,
+      "line": 341,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2427,7 +2427,7 @@
     {
       "name": "PhysProof.inclSU5_Spin10_injective",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 204,
+      "line": 213,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2466,7 +2466,7 @@
     {
       "name": "PhysProof.inclPS_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 216,
+      "line": 225,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -3360,7 +3360,7 @@
     {
       "name": "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 414,
+      "line": 359,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -3459,7 +3459,7 @@
     {
       "name": "PhysProof.mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 441,
+      "line": 386,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -5809,6 +5809,34 @@
       ]
     },
     {
+      "name": "graphene_rxy_nu2",
+      "display_name": "Graphene Hall resistance at \u03bd = 2 (N = 0 plateau)",
+      "file": "PhysProof/Validation/GrapheneQHETest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "graphene_rxy_nu6",
+      "display_name": "Graphene Hall resistance at \u03bd = 6 (N = 1 plateau)",
+      "file": "PhysProof/Validation/GrapheneQHETest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "graphene_rxy_nu10",
+      "display_name": "Graphene Hall resistance at \u03bd = 10 (N = 2 plateau)",
+      "file": "PhysProof/Validation/GrapheneQHETest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "graphene_berry_phase",
+      "display_name": "Graphene Dirac-point Berry phase",
+      "file": "PhysProof/Validation/GrapheneQHETest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "gw150914_final_mass",
       "display_name": "GW150914 final BH mass (LIGO 2016)",
       "file": "PhysProof/Validation/GravitationalWaveTest.lean",
@@ -6211,13 +6239,6 @@
       ]
     },
     {
-      "name": "immirzi_abck_1998",
-      "display_name": "Immirzi-Barbero \u03b3 (Ashtekar-Baez-Corichi-Krasnov 1998)",
-      "file": "PhysProof/Validation/ImmirziBarberoTest.lean",
-      "pass": true,
-      "axioms_required": []
-    },
-    {
       "name": "immirzi_dreyer_2003",
       "display_name": "Immirzi-Barbero \u03b3 (Dreyer 2003, quasinormal modes, superseded)",
       "file": "PhysProof/Validation/ImmirziBarberoTest.lean",
@@ -6410,6 +6431,27 @@
       "display_name": "alpha^-1 mutant (transposed digits) correctly rejected",
       "file": "PhysProof/Validation/MutationTest.lean",
       "pass": false,
+      "axioms_required": []
+    },
+    {
+      "name": "mm_ratio_dim5",
+      "display_name": "Myrheim-Meyer chain ratio f(5) (5D Minkowski sprinkling)",
+      "file": "PhysProof/Validation/MyrheimMeyerHighDimTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mm_ratio_dim6",
+      "display_name": "Myrheim-Meyer chain ratio f(6) (6D Minkowski sprinkling)",
+      "file": "PhysProof/Validation/MyrheimMeyerHighDimTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mm_ratio_dim7",
+      "display_name": "Myrheim-Meyer chain ratio f(7) (7D Minkowski sprinkling)",
+      "file": "PhysProof/Validation/MyrheimMeyerHighDimTest.lean",
+      "pass": true,
       "axioms_required": []
     },
     {
@@ -7171,6 +7213,27 @@
         "PhysProof.pathVelocity_const_coords",
         "PhysProof.pathVelocity_coords"
       ]
+    },
+    {
+      "name": "grover_3qubit_iterations",
+      "display_name": "Grover 3-qubit optimal iteration count (IonQ 2017)",
+      "file": "PhysProof/Validation/QuantumAlgorithmBenchmarksTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "heisenberg_phase_scaling",
+      "display_name": "Heisenberg-limited phase-estimation scaling exponent (Higgins 2007)",
+      "file": "PhysProof/Validation/QuantumAlgorithmBenchmarksTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "magic_state_input_fidelity",
+      "display_name": "Magic-state input fidelity vs 15-to-1 distillation threshold (Ye 2023)",
+      "file": "PhysProof/Validation/QuantumAlgorithmBenchmarksTest.lean",
+      "pass": true,
+      "axioms_required": []
     },
     {
       "name": "up_quark_mass",
@@ -10803,7 +10866,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 130,
+    "total_experiments": 139,
     "axioms_with_experiment_coverage": 91,
     "coverage_pct": 71.1,
     "by_level": {

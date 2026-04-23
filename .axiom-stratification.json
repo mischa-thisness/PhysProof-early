@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T01:08:42.091899+00:00",
+  "generated": "2026-04-23T03:22:43.140480+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -156,7 +156,7 @@
     {
       "name": "inclPS_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 216,
+      "line": 225,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
@@ -172,7 +172,7 @@
     {
       "name": "inclSU5_Spin10_injective",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 204,
+      "line": 213,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
@@ -268,7 +268,7 @@
     {
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 441,
+      "line": 386,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "Physics standard (references: reed, simon)"
@@ -276,7 +276,7 @@
     {
       "name": "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 414,
+      "line": 359,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "Physics standard (references: reed, simon)"
@@ -364,7 +364,7 @@
     {
       "name": "dilworth_statement",
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
-      "line": 334,
+      "line": 341,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -2518,6 +2518,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "graphene_qhe_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "gravitational_wave_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -2698,6 +2704,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "myrheim_meyer_high_dim_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "myrheim_meyer_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -2783,6 +2795,12 @@
     },
     {
       "node_id": "qd_quantum_info_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "quantum_algorithm_benchmarks_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -2946,9 +2964,9 @@
       "4": 22,
       "5": 69
     },
-    "avg_trust_level": 2.6,
-    "nodes_total": 206,
-    "nodes_at_level_0_1": 112,
+    "avg_trust_level": 2.58,
+    "nodes_total": 209,
+    "nodes_at_level_0_1": 115,
     "nodes_at_level_3_plus": 91
   }
 }

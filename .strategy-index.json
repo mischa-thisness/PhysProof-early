@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T19:08:41.620868",
+  "generated": "2026-04-22T21:22:31.229324",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11813,6 +11813,118 @@
       "session": 268,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Parallel-5 dispatch at session start** was the right tempo. Two small tasks (C, E) returned in minutes, freeing me to do orthogonal audit work without stealing focus from the deep agent. The validat",
+      "session": 269,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Agent A's honest retreat on a 2-sorry cap** was exactly the behavior the cap was designed to produce. When Plan U's cascade exceeded budget, the agent wrote a PATH FORWARD block rather than a weak t",
+      "session": 269,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worktree isolation held for 4/5 agents.** No build stampede. Agent D's `.lake/packages/mathlib` was a broken stub and required a symlink to main's packages \u2014 worth noting for the next parallel dispa",
+      "session": 269,
+      "heading": "What worked",
+      "sorry_refs": [
+        ".lake/packages/mathlib"
+      ]
+    },
+    {
+      "description": "**bit_implies_it removal** was the session's one pure honesty win. A flagged vacuous theorem, with its companion already proved, and zero downstream callers: pure deletion was the correct move. Build ",
+      "session": 269,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "The Reed-Simon X.7 distinction between algebraic `Sym[\u2102]^n h` and its Hilbert completion is *type-level* in Lean. Physics notation conflates them; Lean requires a named coercion. The session-268 `Hilb",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Sym[\u2102]^n h",
+        "HilbertTensorProduct.lean",
+        "UniformSpace.Completion.coe"
+      ]
+    },
+    {
+      "description": "An `exfalso` proof from an unsatisfiable hypothesis is classically valid but morally vacuous. The honest-count detector treats these as fraud-adjacent. CLAUDE.md rule 5 makes the policy explicit; the ",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "exfalso"
+      ]
+    },
+    {
+      "description": "The disjointness of two uncertainty bands (Dreyer [0.12, 0.13] vs Meissner [0.235, 0.24]) is a type-level theorem closed by `linarith`. Saying \"the published values differ\" is weaker than \"the bands a",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "linarith"
+      ]
+    },
+    {
+      "description": "The Myrheim-Meyer ratio normalization matters. The task prompt suggested values `1/840, 1/13860, 1/240240` (one convention); Agent G observed these were inconsistent with the existing `MyrheimMeyerTes",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "1/840, 1/13860, 1/240240",
+        "MyrheimMeyerTest.lean",
+        "d!\u00b7(d-2)! / (4\u00b7(2d-2)!)",
+        "f(4)=1/60",
+        "1/224, 1/840, 1/3168"
+      ]
+    },
+    {
+      "description": "Agent A's Plan iteration (A\u2192C\u2192L\u2192U in 12 min before committing to U) was visible in the live feed as a sequence of pivot events. Rare to watch strategy iteration in real time from an orchestrator seat.",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The `exfalso-vacuous` scanner finding on `bit_implies_it` was *self-indicted* \u2014 the docstring itself said \"the real theorem should quantify only over specs with excited states, or weaken the gap predi",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "exfalso-vacuous",
+        "bit_implies_it"
+      ]
+    },
+    {
+      "description": "The `axiom-dependency-matrix.py` scanner attributes axioms to experiments by file-level co-location, not by actual axiom-dependency graph. So a truly-dead axiom appears to be a \"dependency\" of dozens ",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "axiom-dependency-matrix.py",
+        ".lean",
+        "collectAxioms"
+      ]
+    },
+    {
+      "description": "Parallel commits from Mischa (`4e3050fc` analytics, `4c1cf6af` dashboard modal, `6d445354` graph-controls, `d9010fc6` orchestration) interleaved cleanly with the agent work. Ten commits landed on main",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "4e3050fc",
+        "4c1cf6af",
+        "6d445354",
+        "d9010fc6"
+      ]
+    },
+    {
+      "description": "Keeping the 2-sorry cap on Agent A. A looser cap would have let the refactor \"complete\" with weak cascade sorrys and leave a trail of half-proved downstream lemmas. The tight cap forced the honest ret",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Agent F going silent for 17 min after two strategy emits, with no commits and a clean worktree. No way to tell from outside whether it was compiling, iterating on errors, or genuinely hung. The notifi",
+      "session": 269,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -13814,7 +13926,128 @@
       "difficulty": "hard"
     }
   ],
-  "activity_strategies": [],
+  "activity_strategies": [
+    {
+      "type": "strategy",
+      "context": "session_260422",
+      "description": "session 260422: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_269",
+      "description": "5-way parallel dispatch: A=FockSpace HilbertSymmetric/Exterior refactor (deep ~500 lines, worktree); B=Immirzi-Barbero Path-1 reduce-to-two-bands fix (worktree); C=axiom-matrix regex fallback (main tree, Python); D=condensed_matter validation +3 (worktree); E=quantum_info validation +3 (worktree). G"
+    },
+    {
+      "type": "strategy",
+      "context": "immirzi_barbero_fix",
+      "description": "path-1 reduce-to-two-bands: drop ABCK numerical, fix Dreyer decimal, keep Meissner"
+    },
+    {
+      "type": "strategy",
+      "context": "axiom_matrix_patch",
+      "description": "regex fallback per session-268 audit"
+    },
+    {
+      "type": "strategy",
+      "context": "cm_validation",
+      "description": "Quantum Hall plateaus (von Klitzing): 4 TestablePredictions + 1 classical-Drude falsifier"
+    },
+    {
+      "type": "discovery",
+      "context": "bit_implies_it",
+      "description": "exfalso-vacuous high-severity finding: the hypothesis hgap is inherently contradictory when instantiated at spec=[0] \u2014 requires both 0 < \u0394 and \u2203 e \u2208 [0], \u0394 \u2264 e (i.e. \u0394 \u2264 0). Any caller who supplies hgap witnesses a contradictory premise; the theorem is vacuously true. Docstring already admits 'struc"
+    },
+    {
+      "type": "strategy",
+      "context": "fockspace_refactor",
+      "description": "Agent A session 269: plan = redefine BosonNParticleSpace/FermionNParticleSpace as HilbertSymmetricPower/HilbertExteriorPower completions of existing algebraic Sym/Ext types. Keep BosonNParticleSpaceAlg/FermionNParticleSpaceAlg as aliases carrying existing InnerProductSpace machinery. New instances d"
+    },
+    {
+      "type": "discovery",
+      "context": "conditional_form_audit",
+      "description": "All 19 conditional-form capstones have _unconditional companions (session-247 policy: intact). Dashboard 'proved' vs 'honest' delta stays at 765\u2192680 = 85 non-genuine, 19 of which are conditional-form."
+    },
+    {
+      "type": "strategy",
+      "context": "qi_validation",
+      "description": "Quantum-algorithm bounds (Grover + magic-state + Heisenberg scaling): 3 TestablePredictions + 1 falsifier"
+    },
+    {
+      "type": "strategy",
+      "context": "fockspace_refactor",
+      "description": "Committing to Plan C: rename BosonNParticleSpace->BosonNParticleSpaceAlg in algebraic machinery (lines 315-1440), then redefine public BosonNParticleSpace as HilbertSymmetricPower wrapper. Same for Fermion. Fix downstream with coercion. Accept <=2 cascade sorrys."
+    },
+    {
+      "type": "pattern",
+      "context": "axiom_discharge_pattern",
+      "description": "Mathlib-debt axiom pattern (sessions 236-258): private axiom foo_axiom : P; theorem foo : P := foo_axiom args. Flagged by axiom-discharge detector as 'not genuine' but tracked as principled per CLAUDE.md. 65 in sorry-db + 60 silent = 125 such axioms. The silent 60 inflate total-theorem count without"
+    },
+    {
+      "type": "pattern",
+      "context": "no_deadend_sorrys",
+      "description": "Deadend query: 0 open sorrys with 2+ failures. The two FATIGUED FockSpace instCompleteSpace sorrys are stuck with 5 attempts each but classified as 'POSTMORTEM' rather than 'dead end' because of the session-268 counterexample finding \u2014 they have a named concrete blocker, not a failed-strategy record"
+    },
+    {
+      "type": "pattern",
+      "context": "axiom_stratification_snapshot",
+      "description": "Axiom stratification: 128 axioms across 4 trust levels (L2=10 mathlib-debt, L3=27 physics-standard, L4=22 speculative, L5=69 placeholder). 112/206 nodes fully kernel-trusted. Half the graph is 'provable if Mathlib lands missing lemmas'; the other half needs real physics axioms. Placeholder tier (L5)"
+    },
+    {
+      "type": "pattern",
+      "context": "agent_A_plan_iteration",
+      "description": "Agent A has pivoted 3 times (Plan A\u2192C\u2192L\u2192U) in 12 min. Each pivot narrows the cascade surface. Plan U = minimal: keep BosonNParticleSpace as algebraic Sym, introduce BosonNParticleSector as HilbertSymmetricPower wrapper, redefine BoseFockSpace to use sectors. Pattern: when a refactor scope is unclear"
+    },
+    {
+      "type": "discovery",
+      "context": "analytics_repair",
+      "description": "Mischa's parallel audit commit 4e3050fc fixed emission-analytics.py and 4 other scripts that were reading only JOURNAL/activity.log (capped at 10000 lines) and ignoring 11MB of archive \u2014 the 'S1 analyzed / 3 proofs' bug. Post-fix: 206 sessions, 582 proofs, 2.83 avg/session. Compliance trend now DECL"
+    },
+    {
+      "type": "discovery",
+      "context": "dead_axioms",
+      "description": "axiom-debt.py (post-Mischa-repair) flags 2 unused axioms: inclSU5_Spin10_injective (Spin10Model) and dilworth_statement (CausalSet.lean). Candidates for cleanup \u2014 either remove them (if truly dead) or promote to use-sites. Saving as next-session triage item rather than touching while agents work."
+    },
+    {
+      "type": "discovery",
+      "context": "fockspace_refactor",
+      "description": "Boson refactor demonstrable: rename+HilbertSymmetricPower wrapper typechecks for instCompleteSpace/instNormedAddCommGroup/instInnerProductSpace/instUniformSpace via session-268 HilbertTensorProduct. The architectural path is proven; only the continuous-extension harness remains to bridge the algebra"
+    },
+    {
+      "type": "strategy",
+      "context": "session_269_wave_2",
+      "description": "3-agent wave + 1 inline: F=FockSpace Boson-only attempt (allow 4 sorrys), G=quantum_gravity +3, H=dead axiom cleanup. Me inline: bit_implies_it honest _unconditional companion. Budget 68%, 130m runway. Then make end."
+    },
+    {
+      "type": "strategy",
+      "context": "session_269",
+      "description": "Agent H: audit 2 unused axioms (inclSU5_Spin10_injective, dilworth_statement) \u2014 verify genuinely dead vs scanner miss"
+    },
+    {
+      "type": "strategy",
+      "context": "fockspace_refactor_v2",
+      "description": "Session 269 wave 2: close BosonNParticleSpace.instCompleteSpace by redefining via HilbertSymmetricPower wrapper + coerce algebraic creation/annihilation into completion at FockSpace boundary"
+    },
+    {
+      "type": "strategy",
+      "context": "fockspace_refactor_v2",
+      "description": "Session 269 wave 2: close BosonNParticleSpace.instCompleteSpace via minimal coercion at FockSpace/creation boundary, budget 4 sorrys"
+    },
+    {
+      "type": "strategy",
+      "context": "session_269_agent_g",
+      "description": "Adding MyrheimMeyerHighDimTest.lean (d=5,6,7) to grow quantum_gravity domain from 14 to 17+ \u2014 extends existing MyrheimMeyerTest with rational closed-forms 1/224, 1/840, 1/3168 under the Meyer 1988 convention"
+    },
+    {
+      "type": "discovery",
+      "context": "axiom-debt_unused",
+      "description": "scanner 'UNUSED' = no textual reference; .axiom-dependency-matrix.json co-location is coarse (file-level, not #print axioms). Both flagged axioms are principled Mathlib-debt w/ no actual usage sites \u2014 will mark RESERVED."
+    },
+    {
+      "type": "discovery",
+      "context": "MyrheimMeyerHighDimTest.lean",
+      "description": "Added 3 high-d Myrheim-Meyer rational benchmarks (d=5: 1/224, d=6: 1/840, d=7: 1/3168) with pairwise-disjoint bands. quantum_gravity domain 14 to 17 (+3). Physical falsifier: no f_obs can sit in two bands simultaneously"
+    }
+  ],
   "effectiveness": [
     {
       "strategy": "direct:four-conjunction-from-stub-witnesses",
@@ -17566,10 +17799,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1631,
+    "journal_insights": 1645,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 0,
+    "activity_events": 24,
     "effectiveness_scored": 249
   },
   "by_module": {

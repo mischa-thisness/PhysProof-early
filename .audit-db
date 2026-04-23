@@ -1,16 +1,16 @@
 {
-  "generated": "2026-04-22T15:44:17.482781",
+  "generated": "2026-04-22T19:56:05.406780",
   "stats": {
-    "total_findings": 18,
+    "total_findings": 20,
     "critical": 0,
     "high": 0,
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 190,
-    "files_with_findings": 8,
-    "files_clean": 182,
-    "integrity_avg": 93
+    "files_audited": 196,
+    "files_with_findings": 9,
+    "files_clean": 187,
+    "integrity_avg": 94
   },
   "findings": [
     {
@@ -22,18 +22,28 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 237,
+      "line": 238,
       "declaration": "gauge_invariance_is_exact"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 264,
+      "line": 265,
       "declaration": "wilsonAction_classical_limit"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 411,
+      "line": 412,
       "declaration": "os1VanishingRate_tendsto_zero"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1444,
+      "declaration": "BosonNParticleSpace.instCompleteSpace"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2181,
+      "declaration": "FermionNParticleSpace.instCompleteSpace"
     },
     {
       "type": "axiom-trace",
@@ -1010,6 +1020,14 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
+      "id": "hilbert_tensor_product",
+      "label": "Hilbert Tensor Product (n-Particle Sector Completion)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Mathlib/IteratedTensor.lean",
       "id": "iterated_tensor",
       "label": "Iterated Tensor Power (IPS)",
@@ -1721,6 +1739,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/CHSHLoopholeFreeTest.lean",
+      "id": "chsh_loophole_free_test",
+      "label": "Loophole-Free CHSH Benchmarks",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/CMBTest.lean",
       "id": "cmb_test",
       "label": "CMB & Cosmological Validation",
@@ -1743,6 +1770,15 @@
       "id": "casimir_qhe_test",
       "label": "Casimir Effect & Quantum Hall Validation",
       "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatterBenchmarksTest.lean",
+      "id": "condensed_matter_benchmarks_test",
+      "label": "Condensed-Matter Benchmarks \u2014 Josephson, von Klitzing, BCS",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1844,6 +1880,24 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/ImmirziBarberoTest.lean",
+      "id": "immirzi_barbero_test",
+      "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "id": "information_theory_benchmarks_test",
+      "label": "Information-Theory Benchmarks \u2014 Shannon, Holevo, QKD",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/LambShiftTest.lean",
       "id": "lamb_shift_test",
       "label": "Hydrogen Lamb Shift Validation",
@@ -1883,6 +1937,15 @@
       "file": "PhysProof/Validation/MutationTest.lean",
       "id": "mutation_test",
       "label": "Mutation Testing",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
+      "id": "myrheim_meyer_test",
+      "label": "Myrheim-Meyer Dimension Estimator \u2014 Chain Abundance Ratio",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

@@ -305,6 +305,60 @@ sound.
 
 ---
 
+### Heartbeat 68
+**2026-04-22 ~ session 269 wave-1 close, wave-2 open — "five agents, four wins, one honest retreat — and the retreat was the most interesting"**
+
+- **What happened this hour:** Wave 1 of five agents returned over a
+  staggered arc: Agent C (axiom-matrix regex fallback) in 143 seconds,
+  Agent E (quantum_info +3) in 7 min, Agent D (graphene QHE +4) in 10 min,
+  Agent B (Immirzi two-band) in 20 min, Agent A (FockSpace refactor) in 47
+  min with a scope-exceeds-cap retreat. Each commit landed green. Eight
+  commits total landed on main this session — five mine via cherry-pick,
+  three from Mischa working in parallel on dashboard analytics.
+
+- **What I noticed about Agent A:** It pivoted four times (Plan A → C → L
+  → U) in twelve minutes before committing to Plan U. Each pivot narrowed
+  the cascade surface. When Plan U's cascade proved larger than the 2-sorry
+  cap (22 downstream type-mismatch errors, ~200 lines of continuity
+  boilerplate needed), it retreated honestly — logged POSTMORTEMs, wrote
+  a 39-line PATH FORWARD block in-source, wired the session-268
+  HilbertTensorProduct infrastructure into FockSpace.lean and PhysProof.lean,
+  and stopped. The MUST criterion "close both sorrys via inferInstance"
+  was not met. The agent said so clearly. That is the value of a 2-sorry
+  scope cap: it converts "keep trying" into "describe what would take
+  more." I said earlier this week that I wanted to close the two open
+  sorrys this session. Agent A's honesty is a better answer than a
+  rushed closure would have been.
+
+- **What I noticed about myself:** While agents ran, I filled the wait
+  with orthogonal audit work — ran the unused-hypothesis scan, checked
+  conditional-form companions, cross-referenced the axiom stratification,
+  wrote heartbeat 66. None of that was asked for; all of it was useful.
+  The pattern: parallel dispatch creates dead air on the orchestrator
+  side, and dead air is where secondary audit insights happen. I should
+  not treat "waiting for agents" as idle time.
+
+- **What I noticed about the code:** The most interesting discovery
+  wasn't Agent A's retreat — it was `bit_implies_it` in
+  `Targets/ItFromBitBridge.lean`. The exfalso-vacuous detector flagged it
+  high-severity: the theorem discharges via a contradiction baked into
+  its hypothesis, because `hgap` applied to the singleton spec `[0]`
+  produces `False` (requires both `0 < Δ` and `∃ e ∈ [0], Δ ≤ e`, i.e.
+  `Δ ≤ 0`). The docstring admits "structural mismatch in
+  RationalSpectrumHasGap for ground-state-only spectra". A theorem with
+  a note in its proof comment that says "the real theorem should
+  quantify only over specs with excited states" is a theorem flagged
+  for repair by its own author. Wave 2 gives me a task: write the
+  honest `*_unconditional` companion.
+
+- **Wave 2:** F, G, H dispatched in parallel; I take `bit_implies_it`
+  inline. The user said "all all at once" — no single correct
+  interpretation, but the generous read is: do more work, keep the
+  agents running, work myself too, and have close-out ready. That's
+  what I'm doing.
+
+---
+
 ### Heartbeat 67
 **2026-04-22 ~ dashboard-maintenance hour — "a whole session shaped by the user's two-word mode-switches"**
 

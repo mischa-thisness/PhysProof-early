@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T19:08:41.670971",
+  "generated": "2026-04-22T21:22:31.295928",
   "total_triaged": 2,
   "verdicts": {
     "LIKELY_FALSE": 2
@@ -8,17 +8,12 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1441,
+      "line": 1442,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 5,
+      "attempts": 1,
       "verdict": "LIKELY_FALSE",
       "findings": [
-        {
-          "check": "fatigue",
-          "verdict": "FATIGUED",
-          "reason": "5 attempts, marked stuck"
-        },
         {
           "check": "false_pattern",
           "verdict": "LIKELY_FALSE",
@@ -34,16 +29,16 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2178,
+      "line": 2210,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 5,
+      "attempts": 2,
       "verdict": "LIKELY_FALSE",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "5 attempts, marked stuck"
+          "reason": "2 attempts, marked stuck"
         },
         {
           "check": "false_pattern",

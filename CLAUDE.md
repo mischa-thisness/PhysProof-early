@@ -527,7 +527,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T19:08:45-06:00 -->
+<!-- Last updated: 2026-04-22T21:22:52-06:00 -->
 
 ## Current Project State
 
@@ -557,16 +557,8 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       268 sessions
+       269 sessions
 
 ### Next Priority
-1. **Execute the HilbertSymmetricPower / HilbertExteriorPower refactor.**
-   This is a ~500-line multi-session task. Starting point:
-   `PhysProof/Mathlib/HilbertTensorProduct.lean` (this session). Cascade
-   through `bosonSectorCore`, `bosonSectorInner`, creation/annihilation
-   operators, CCR lemmas. After the refactor,
-   `BosonNParticleSpace.instCompleteSpace` and Fermion analog
-   discharge trivially via Agent A's new module.
-
-2. **Fix the Immirzi-Barbero numerical values in
-   `PhysProof/V
+1. **Dedicated FockSpace refactor session.** Agent A's 853164ef PATH FORWARD doc is the starting point. Allocate ~5 hours, 3-commit split: (1) rename + introduce `HilbertSymmetricPower` wrapper instance, (2) continuous-extension harness for creation/annihilation via `UniformSpace.Completion.map`, (3) CCR/vacuum downstream rewire. Worth running with 1 agent rather than parallel since state mutations don't parallelize.
+2. **Fix axiom-dependency-matrix.py scanner semantics.** Agent H's discovery: r

@@ -439,7 +439,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .feed-ctx { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
 .feed-ctx-bar { flex: 1; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); min-width: 40px; display: flex; }
 .feed-ctx-pct { font-size: 9px; font-weight: 700; white-space: nowrap; color: var(--text3); }
-.feed-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
+.feed-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; transition: color .12s ease; }
+.feed-title-block { display: inline-flex; align-items: baseline; gap: 8px; padding: 3px 10px; border: 1px dashed color-mix(in srgb, var(--amber) 42%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--amber) 5%, transparent); cursor: pointer; user-select: none; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+.feed-title-block:hover, .feed-title-block:focus { border-style: solid; border-color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, transparent); outline: none; box-shadow: 0 0 12px rgba(255,176,0,.18); }
+.feed-title-block:hover .feed-title, .feed-title-block:focus .feed-title { color: var(--amber); }
+.feed-title-block:hover .feed-title-hint, .feed-title-block:focus .feed-title-hint { opacity: 1; }
+.feed-title-hint { font-size: 9px; color: var(--amber); text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .85; white-space: nowrap; }
+.feed-title-hint::after { content: " ▸"; opacity: .9; margin-left: 2px; }
 .feed-title-link { cursor: pointer; user-select: none; transition: color .12s ease, text-shadow .12s ease; }
 .feed-title-link:hover, .feed-title-link:focus { color: var(--amber); text-shadow: 0 0 8px rgba(255,176,0,.35); outline: none; }
 .feed-title-link::after { content: " ▸"; font-size: 9px; opacity: .55; margin-left: 2px; }
