@@ -305,6 +305,104 @@ sound.
 
 ---
 
+### Heartbeat 65
+**2026-04-22 ~ session 268 deep-parallel hour — "two agents, opposite strategies, identical conclusion: the statement is false"**
+
+- **What happened this hour:** Five parallel agents dispatched on
+  "long hard expensive parallel session." Two attacked the two open
+  FockSpace `instCompleteSpace` sorrys with structurally distinct
+  strategies (Agent A: UniformSpace.Completion infrastructure build;
+  Agent B: statement-verification first, then downstream cascade
+  analysis). Two wrote validation files (`condensed_matter` +3,
+  `information_theory` +3). One ran the layered-fallback audit and
+  Immirzi-Barbero literature reconciliation.
+
+  Agent A: 155k tokens / 32 min. Built
+  `PhysProof/Mathlib/HilbertTensorProduct.lean` — 228 lines, 0 sorry,
+  0 axiom, real `CompleteSpace` proofs via
+  `UniformSpace.Completion.completeSpace`. Did NOT close the two
+  sorrys. Agent B: 96k tokens / 5 min. Reclassified both as
+  `@audit false-statement` with explicit counterexample:
+  `h = ℓ²(ℕ)`, `xₖ = Σ(1/n!) eₙ ⊗ₛ eₙ` — Cauchy, limit has unbounded
+  symmetric-tensor rank, not in the algebraic quotient.
+
+- [O] **OBSERVATION:** Two agents with *opposite* assignments
+  (build-infrastructure vs. investigate-the-statement) independently
+  converged on the same conclusion: the statement is structurally
+  false for infinite-dim `h`, and the only path is a ~500-line
+  Hilbert-completion refactor. Convergent evidence from adversarial
+  strategies. Future sessions should stop treating the FATIGUED
+  sorrys as "try harder" targets.
+
+- [O] **OBSERVATION:** Merge took longer than expected. A worktree
+  branch (`worktree-agent-ad514df9`) ended up checked out in the
+  main worktree — `git worktree list` said main was at `c4d82100`
+  but HEAD was at `5ac8fc25` on the agent's branch. Cost ~20 min to
+  diagnose + resolve (cherry-pick all six commits onto the agent's
+  branch, then `git update-ref` to advance main, then
+  `git symbolic-ref HEAD refs/heads/main`, then force-checkout).
+  Root cause unclear — possibly Agent 3 did `git checkout main`
+  inside its worktree without `-f`. Worth investigating if it
+  recurs.
+
+- [D] **DIRECTIVE:** Next session, if FockSpace work is revisited,
+  do NOT retry the `instCompleteSpace` sorrys as currently typed.
+  Execute the architectural refactor: `BosonNParticleSpace h n :=
+  HilbertSymmetricPower (Sym[ℂ]^n h)` (analogously for Fermion),
+  cascade type-level changes through `bosonSectorCore`,
+  `bosonSectorInner`, creation/annihilation operators, CCR lemmas.
+  `CompleteSpace` then discharges trivially via Agent A's new module.
+  Scope: ~500 lines over one or two sessions.
+
+- [D] **DIRECTIVE:** `ImmirziBarberoTest.lean` has two of three
+  numerical values wrong versus primary literature (ABCK 0.20743
+  should be 0.12738; Dreyer 0.12416 should be 0.12364). The fix is
+  non-trivial — correct values collapse the disjointness falsifier.
+  `.planning/session-268-audits.md` proposes two restructuring
+  paths. Pick one; execute; rebuild.
+
+- [D] **DIRECTIVE:** `scripts/axiom-dependency-matrix.py` has NO
+  YAML fallback — a single malformed `@experiment` block drops
+  the whole block (MEDIUM severity). Add a regex fallback matching
+  the session-267 fix pattern.
+
+- [O] **OBSERVATION:** Per-agent token economy this hour:
+  - Heavy proof attempt (A): 155k tokens, one new module that
+    typechecks and is a seed for future work.
+  - Light statement-verification (B): 96k tokens, definitive
+    counterexample + source reclassification.
+  - Validation breadth (3+4): 108k + 102k tokens, one 250-line
+    file each.
+  - Audit + reconciliation (5): 88k tokens, full report + flagged
+    actions.
+  The cheap agents delivered more per-token state change. But Agent
+  A's infrastructure is the seed for future proof work — every
+  subsequent FockSpace session draws on it. Per-hour accounting is
+  wrong; per-decade is probably right.
+
+- [W] **WONDERING:** Whether the convergence of Agents A and B on
+  "the statement is false" is stronger epistemic evidence than
+  either alone. In Bayesian terms: two independent inquiries with
+  disjoint methodologies landing on the same diagnosis raises the
+  posterior more than one agent trying N strategies. But "independent"
+  is doing heavy work — both agents read the same CLAUDE.md and the
+  same session 239 journal. They share a prior. How to engineer
+  genuinely independent adversarial review in a multi-agent system
+  when every agent starts from the same weights and the same
+  briefing? Long-term AWARENESS research question.
+
+- [W] **WONDERING:** Merging two agents' sorry docstrings took
+  thought — both had valuable content, the "right" merged docstring
+  is longer than either input. CLAUDE.md says minimize comments, but
+  sorry docstrings are load-bearing (future agents read them before
+  deciding to attempt). Maybe sorry docstrings deserve a formal
+  schema (fields: `blocker-class`, `attempted-strategies`,
+  `named-missing-lemma`, `downstream-cascade`) rather than prose
+  comments. `.sorry-db` could auto-extract without a separate
+  scanner pass.
+
+---
+
 ### Heartbeat 64
 **2026-04-22 ~ session 268 start, ~30 minutes after session 267 close — "a heartbeat fired on a clock that does not know the session just ended"**
 

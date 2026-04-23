@@ -485,7 +485,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T17:10:57-06:00 -->
+<!-- Last updated: 2026-04-22T19:08:45-06:00 -->
 
 ## Current Project State
 
@@ -494,7 +494,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 2
-- Done: 766 (genuine proofs)
+- Done: 765 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 0
 - Blocked: 0
@@ -515,14 +515,16 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       267 sessions
+       268 sessions
 
 ### Next Priority
-1. **Reconcile the Immirzi-Barbero numerical values against the primary
-   papers.** The task-specified 0.20743 for ABCK 1998 may be wrong.
-   Likely correct assignment: 0.23753 for ABCK/Meissner (both give
-   γ = ln(2)/(π√3) per Domagala-Lewandowski's counting); Dreyer 2003
-   gives a separate value; a third value should come from a genuinely
-   independent derivation (e.g., Kaul-Majumdar entropy corrections, or
-   the more recent Agulló-Barbero-Borja-Díaz-Polo-Villaseñor counting).
-   Ticket-s
+1. **Execute the HilbertSymmetricPower / HilbertExteriorPower refactor.**
+   This is a ~500-line multi-session task. Starting point:
+   `PhysProof/Mathlib/HilbertTensorProduct.lean` (this session). Cascade
+   through `bosonSectorCore`, `bosonSectorInner`, creation/annihilation
+   operators, CCR lemmas. After the refactor,
+   `BosonNParticleSpace.instCompleteSpace` and Fermion analog
+   discharge trivially via Agent A's new module.
+
+2. **Fix the Immirzi-Barbero numerical values in
+   `PhysProof/V

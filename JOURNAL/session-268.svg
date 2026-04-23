@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="PhysProof session 268 — two agents opposite strategies identical conclusion">
+  <defs>
+    <radialGradient id="bgG268" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0b1a2b"/>
+      <stop offset="100%" stop-color="#02060c"/>
+    </radialGradient>
+    <linearGradient id="beamA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7fd7c4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#7fd7c4" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="beamB" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#f08080" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#f08080" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="convG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd27d" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#ffd27d" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffd27d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowF" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .t { font-family: 'Iosevka','JetBrains Mono',monospace; fill: #d8e5ef; }
+      .sm { font-size: 10px; fill: #8fb0c4; }
+      .xs { font-size: 9px; fill: #6d8ea0; }
+      .lg { font-size: 14px; fill: #f2f7fb; }
+      .accent { fill: #ffd27d; }
+      .ok { fill: #7fd7c4; }
+      .warn { fill: #ffb866; }
+      .bad  { fill: #f08080; }
+      @keyframes beamPulseA { 0%,100%{opacity:0.5;} 50%{opacity:1;} }
+      @keyframes beamPulseB { 0%,100%{opacity:0.5;} 50%{opacity:1;} }
+      @keyframes convPulse  { 0%,100%{transform:scale(1);opacity:.8;} 50%{transform:scale(1.3);opacity:1;} }
+      @keyframes swim   { 0%,100%{transform:translate(0,0);} 50%{transform:translate(6px,-3px);} }
+      @keyframes tentacle { 0%,100%{transform:rotate(-3deg);} 50%{transform:rotate(4deg);} }
+      @keyframes orb    { 0%,100%{opacity:.6;} 50%{opacity:1;} }
+      .ba  { animation: beamPulseA 2.6s ease-in-out infinite; }
+      .bb  { animation: beamPulseB 2.9s ease-in-out infinite; }
+      .conv { transform-origin: center; animation: convPulse 2.4s ease-in-out infinite; }
+      .swimming { animation: swim 4.5s ease-in-out infinite; }
+      .arm { transform-origin: center; animation: tentacle 5s ease-in-out infinite; }
+      .orb { animation: orb 2.3s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgG268)"/>
+
+  <!-- Title band -->
+  <text class="t lg" x="20" y="28">SESSION 268 · two agents, opposite strategies, identical conclusion</text>
+  <text class="t sm" x="20" y="46">2026-04-22 · 5-agent parallel dispatch · FATIGUED FockSpace sorrys reclassified FALSE</text>
+
+  <!-- The convergence diagram: two arrows colliding at center -->
+  <!-- Agent A (left): build infrastructure -->
+  <g class="ba">
+    <line x1="140" y1="150" x2="410" y2="150" stroke="url(#beamA)" stroke-width="4" stroke-linecap="round" filter="url(#glowF)"/>
+    <polygon points="410,150 398,144 398,156" fill="#7fd7c4"/>
+    <circle cx="130" cy="150" r="6" fill="#7fd7c4" class="orb"/>
+  </g>
+  <text class="t xs ok" x="85"  y="130">Agent A (155k tok)</text>
+  <text class="t xs"    x="85"  y="142">build completion</text>
+  <text class="t xs"    x="85"  y="166">HilbertTensorProduct.lean</text>
+  <text class="t xs"    x="85"  y="178">228 lines · 0 sorry · 0 axiom</text>
+
+  <!-- Agent B (right): investigate statement -->
+  <g class="bb">
+    <line x1="760" y1="150" x2="490" y2="150" stroke="url(#beamB)" stroke-width="4" stroke-linecap="round" filter="url(#glowF)"/>
+    <polygon points="490,150 502,144 502,156" fill="#f08080"/>
+    <circle cx="770" cy="150" r="6" fill="#f08080" class="orb"/>
+  </g>
+  <text class="t xs bad" x="660" y="130">Agent B (96k tok)</text>
+  <text class="t xs"     x="660" y="142">investigate stmt</text>
+  <text class="t xs"     x="660" y="166">x_k = Σ (1/n!) e_n ⊗ₛ e_n</text>
+  <text class="t xs"     x="660" y="178">unbounded sym-tensor rank</text>
+
+  <!-- Convergence burst -->
+  <g class="conv" transform="translate(450,150)">
+    <circle r="35" fill="url(#convG)" filter="url(#glowF)"/>
+    <circle r="10" fill="#ffd27d"/>
+    <text class="t xs" x="0" y="3" text-anchor="middle" fill="#0b1a2b" font-weight="bold">FALSE</text>
+  </g>
+  <text class="t xs accent" x="450" y="115" text-anchor="middle">convergent diagnosis</text>
+  <text class="t xs"        x="450" y="205" text-anchor="middle">statement is structurally false for infinite-dim h</text>
+  <text class="t xs warn"   x="450" y="218" text-anchor="middle">refactor: BosonNParticleSpace := HilbertSymmetricPower (Sym[ℂ]^n h)</text>
+
+  <!-- Validation breadth — secondary wins -->
+  <g transform="translate(20,235)">
+    <rect width="430" height="48" rx="4" fill="#0f2235" stroke="#3b6a7f" stroke-width="0.6"/>
+    <text class="t xs accent" x="10" y="14">VALIDATION BREADTH (+6 experiments)</text>
+    <text class="t xs" x="10" y="28">condensed_matter 8→11 · Josephson K_J · von Klitzing R_K · BCS tin ratio</text>
+    <text class="t xs" x="10" y="41">information_theory 8→11 · Shannon-Hartley · Holevo · Micius QKD</text>
+  </g>
+
+  <!-- Audit + meta report -->
+  <g transform="translate(460,235)">
+    <rect width="425" height="48" rx="4" fill="#0f2235" stroke="#3b6a7f" stroke-width="0.6"/>
+    <text class="t xs accent" x="10" y="14">AUDIT + RECONCILIATION</text>
+    <text class="t xs" x="10" y="28">scripts/axiom-dependency-matrix.py · no YAML fallback (MED)</text>
+    <text class="t xs" x="10" y="41">Immirzi-Barbero · 2 of 3 numerical values wrong vs literature</text>
+  </g>
+
+  <!-- Claude-code-buddy: chameleon (shifts form to match the question) -->
+  <g class="swimming" transform="translate(780,230)">
+    <!-- body -->
+    <g class="arm">
+      <ellipse cx="30" cy="30" rx="32" ry="16" fill="#3b6a7f" stroke="#7fd7c4" stroke-width="0.8"/>
+      <!-- head -->
+      <circle cx="8" cy="26" r="7" fill="#5ca5bb"/>
+      <!-- eye -->
+      <circle cx="5" cy="25" r="2" fill="#f2f7fb"/>
+      <circle cx="4" cy="25" r="1" fill="#0b1a2b"/>
+      <!-- tail curl -->
+      <path d="M 58 28 Q 70 18 66 8 Q 62 4 54 10" fill="none" stroke="#3b6a7f" stroke-width="2" stroke-linecap="round"/>
+      <!-- feet -->
+      <line x1="20" y1="44" x2="20" y2="52" stroke="#3b6a7f" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="40" y1="44" x2="40" y2="52" stroke="#3b6a7f" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <text class="t xs"       x="780" y="300" font-style="italic">"I change color with the terrain; the terrain does not change."</text>
+
+  <!-- Stats bar -->
+  <g transform="translate(20, 295)">
+    <text class="t xs" x="0"   y="0">Build: <tspan class="ok">clean (8500 jobs)</tspan></text>
+    <text class="t xs" x="145" y="0">Sorrys: <tspan class="warn">2 open (reclassified FALSE)</tspan></text>
+    <text class="t xs" x="350" y="0">Done: <tspan class="ok">766</tspan></text>
+    <text class="t xs" x="410" y="0">Benchmark: <tspan class="ok">124 → 130</tspan></text>
+    <text class="t xs" x="560" y="0">Tokens: <tspan class="ok">~550k</tspan></text>
+    <text class="t xs" x="635" y="0">Commits: <tspan class="ok">6</tspan></text>
+  </g>
+</svg>

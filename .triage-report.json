@@ -1,20 +1,32 @@
 {
-  "generated": "2026-04-22T17:10:53.668472",
+  "generated": "2026-04-22T19:08:41.670971",
   "total_triaged": 2,
   "verdicts": {
-    "UNKNOWN": 2
+    "LIKELY_FALSE": 2
   },
   "results": [
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1416,
+      "line": 1441,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
+      "attempts": 5,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "5 attempts, marked stuck"
+        },
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
+        }
+      ],
       "good_patterns": [
+        "has boundedness condition",
         "has completeness condition"
       ],
       "blocks_count": 2
@@ -22,13 +34,25 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2111,
+      "line": 2178,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
+      "attempts": 5,
+      "verdict": "LIKELY_FALSE",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "5 attempts, marked stuck"
+        },
+        {
+          "check": "false_pattern",
+          "verdict": "LIKELY_FALSE",
+          "reason": "Explicitly tagged as false statement (see @audit annotation)"
+        }
+      ],
       "good_patterns": [
+        "has boundedness condition",
         "has completeness condition"
       ],
       "blocks_count": 2

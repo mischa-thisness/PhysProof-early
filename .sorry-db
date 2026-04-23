@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-22T17:10:53.224819",
+  "generated": "2026-04-22T19:08:41.222329",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
-    "done": 766,
+    "done": 765,
     "vacuous": 0,
     "ready": 0,
     "blocked": 0,
@@ -30,9 +30,9 @@
       },
       "3": {
         "open": 2,
-        "done": 116,
+        "done": 115,
         "open_tokens": 2,
-        "done_tokens": 116
+        "done_tokens": 115
       },
       "4": {
         "open": 0,
@@ -2899,7 +2899,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 208,
+      "line": 209,
       "name": "theorem clebschGordanDecomp",
       "kind": "theorem",
       "decl_name": "clebschGordanDecomp",
@@ -13040,7 +13040,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 236,
+      "line": 237,
       "name": "theorem cdtPhaseStructure",
       "kind": "theorem",
       "decl_name": "cdtPhaseStructure",
@@ -13077,7 +13077,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 259,
+      "line": 260,
       "name": "theorem cdtSpectralDimensionReduction",
       "kind": "theorem",
       "decl_name": "cdtSpectralDimensionReduction",
@@ -13114,7 +13114,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
-      "line": 241,
+      "line": 242,
       "name": "theorem rideoutSorkinClassification",
       "kind": "theorem",
       "decl_name": "rideoutSorkinClassification",
@@ -13180,7 +13180,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 99] [success] definition filled (CDT finite-difference formula)",
-      "line": 126,
+      "line": 127,
       "missing_typeclasses": [],
       "name": "def spectralDimension",
       "reference": "Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301",
@@ -13195,7 +13195,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
-      "line": 163,
+      "line": 164,
       "name": "theorem spontaneous_dimensional_reduction",
       "kind": "theorem",
       "decl_name": "spontaneous_dimensional_reduction",
@@ -13232,7 +13232,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
-      "line": 215,
+      "line": 216,
       "name": "theorem law_without_law",
       "kind": "theorem",
       "decl_name": "law_without_law",
@@ -13269,7 +13269,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
-      "line": 236,
+      "line": 237,
       "name": "theorem bit_count_determines_dimension",
       "kind": "theorem",
       "decl_name": "bit_count_determines_dimension",
@@ -13306,7 +13306,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 140,
+      "line": 141,
       "name": "theorem hauptvermutung",
       "kind": "theorem",
       "decl_name": "hauptvermutung",
@@ -13344,7 +13344,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 166,
+      "line": 167,
       "name": "theorem malament_theorem",
       "kind": "theorem",
       "decl_name": "malament_theorem",
@@ -13382,7 +13382,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 192,
+      "line": 193,
       "name": "theorem kleitman_rothschild_statement",
       "kind": "theorem",
       "decl_name": "kleitman_rothschild_statement",
@@ -13449,7 +13449,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 100] [success] Defined as 2\u03c0 - \u03a3(dihedral angles). Enriched Hinge structure with dihedralAngles field.",
-      "line": 148,
+      "line": 149,
       "missing_typeclasses": [],
       "name": "def deficitAngle",
       "reference": "Regge, Nuovo Cimento 19 (1961) 558-571",
@@ -13492,7 +13492,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] Cayley-Menger determinant for general k-simplices. Built `cayleyMengerMatrix` + `cayleyMengerVolume`. **ReggeCalculus.lean is now SORRY-FREE.**",
-      "line": 198,
+      "line": 199,
       "missing_typeclasses": [],
       "name": "def simplexVolume",
       "reference": "Blumenthal, \"Theory and Applications of Distance Geometry\" (1953)",
@@ -13535,7 +13535,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 100] [success] Via simplexVolume helper (Heron's formula for d\u22644, sorry for d\u22655 Cayley-Menger).",
-      "line": 239,
+      "line": 240,
       "missing_typeclasses": [],
       "name": "def hingeArea",
       "reference": "Standard computational geometry",
@@ -13550,7 +13550,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 321,
+      "line": 322,
       "name": "theorem cheeger_muller_schrader",
       "kind": "theorem",
       "decl_name": "cheeger_muller_schrader",
@@ -13587,7 +13587,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 346,
+      "line": 347,
       "name": "theorem regge_parallels_wilson",
       "kind": "theorem",
       "decl_name": "regge_parallels_wilson",
@@ -13785,7 +13785,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 204,
+      "line": 205,
       "name": "theorem spinfoamBoundary",
       "kind": "theorem",
       "decl_name": "spinfoamBoundary",
@@ -13823,7 +13823,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 234,
+      "line": 235,
       "name": "theorem barrettCraneAmplitude",
       "kind": "theorem",
       "decl_name": "barrettCraneAmplitude",
@@ -13861,7 +13861,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 261,
+      "line": 262,
       "name": "theorem EPRLAmplitude",
       "kind": "theorem",
       "decl_name": "EPRLAmplitude",
@@ -13899,7 +13899,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 292,
+      "line": 293,
       "name": "theorem spinfoamReggeLimit",
       "kind": "theorem",
       "decl_name": "spinfoamReggeLimit",
@@ -13937,7 +13937,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 322,
+      "line": 323,
       "name": "theorem spinfoamPartitionFunction_exists",
       "kind": "theorem",
       "decl_name": "spinfoamPartitionFunction_exists",
@@ -13975,7 +13975,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 343,
+      "line": 344,
       "name": "theorem spinfoam_cosmological_constant",
       "kind": "theorem",
       "decl_name": "spinfoam_cosmological_constant",
@@ -14013,7 +14013,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 367,
+      "line": 368,
       "name": "theorem spinfoamComposition",
       "kind": "theorem",
       "decl_name": "spinfoamComposition",
@@ -14051,7 +14051,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 186,
+      "line": 187,
       "name": "theorem sprinklingExpectedCount",
       "kind": "theorem",
       "decl_name": "sprinklingExpectedCount",
@@ -14089,7 +14089,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 233,
+      "line": 234,
       "name": "theorem myrheimMeyerDimension",
       "kind": "theorem",
       "decl_name": "myrheimMeyerDimension",
@@ -14127,7 +14127,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 251,
+      "line": 252,
       "name": "theorem myrheimMeyer_2d",
       "kind": "theorem",
       "decl_name": "myrheimMeyer_2d",
@@ -14195,7 +14195,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 98] [success] definition filled. `edgeFinset.prod` of `Sym2.lift`'d bondDim. Key: `Classical.decRel` for DecidableRel instance needed by edgeFinset.",
-      "line": 113,
+      "line": 114,
       "missing_typeclasses": [],
       "name": "def TensorNetwork.totalBondDim",
       "reference": "",
@@ -14210,7 +14210,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 219,
+      "line": 220,
       "name": "theorem mera_entanglement_area_law",
       "kind": "theorem",
       "decl_name": "mera_entanglement_area_law",
@@ -14248,7 +14248,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 259,
+      "line": 260,
       "name": "theorem bond_dimension_is_bekenstein",
       "kind": "theorem",
       "decl_name": "bond_dimension_is_bekenstein",
@@ -23620,7 +23620,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 258,
+      "line": 259,
       "name": "theorem wilsonAction_classical_limit",
       "kind": "theorem",
       "decl_name": "wilsonAction_classical_limit",
@@ -23658,7 +23658,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 287,
+      "line": 288,
       "name": "theorem continuum_limit_implies_poincare",
       "kind": "theorem",
       "decl_name": "continuum_limit_implies_poincare",
@@ -23696,7 +23696,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 437,
+      "line": 438,
       "name": "theorem it_from_bit_handles_continuous_symmetries",
       "kind": "theorem",
       "decl_name": "it_from_bit_handles_continuous_symmetries",
@@ -25020,14 +25020,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1416,
+      "line": 1441,
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instCompleteSpace",
       "status": "stuck",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "The n-particle bosonic space is complete (a Hilbert space).  Completeness follows because S^n(h) with the induced inner product is a closed subspace of the completed n-fold tensor product of h.",
+      "description": "",
       "strategy": "S^n(h) is the image of the symmetrization projector on the completed",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
@@ -25053,48 +25053,11 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "attempt_history": [
-        {
-          "session": 268,
-          "strategy": "stmt-verification-B4",
-          "result": "fail",
-          "reason": "Downstream consumer ScalarField.lean uses BoseFockSpace (OneParticleSpace m hm) where OneParticleSpace = Lp \u2102 2 (massShellMeasure), genuinely infinite-dim. Strategy B1 (add [FiniteDimensional \u2102 h]) would cascade-break the flagship QFT module. Finding: CompleteSpace IS load-bearing downstream (lp.completeSpace requires [\u2200 i, CompleteSpace (E i)]); cannot be weakened to T2 or SecondCountable.",
-          "timestamp": "2026-04-22T18:05:43.751426"
-        },
-        {
-          "session": 268,
-          "strategy": "direct-cauchy-B2-counterexample",
-          "result": "fail",
-          "reason": "COUNTEREXAMPLE CONSTRUCTED. Take h = \u2113\u00b2(\u2115) with orthonormal basis (e\u2099). Define x\u2096 = \u2211_{n=0}^{k} (1/n!) e\u2099 \u2297\u209b e\u2099 \u2208 Sym[\u2102]^2 h. This is Cauchy in the induced norm (geometric tail bound). However its pointwise limit \u2211_{n=0}^{\u221e} (1/n!) e\u2099 \u2297\u209b e\u2099 has UNBOUNDED tensor rank and is NOT in the algebraic quotient Sym[\u2102]^2 h (which consists of images of finitely-supported symmetric tensors). Therefore CompleteSpace (BosonNParticleSpace h 2) is FALSE for h = \u2113\u00b2(\u2115). The statement is PROVABLY FALSE without FiniteDimensional hypothesis. Session 239 was correct to revert the axiomatization.",
-          "timestamp": "2026-04-22T18:05:53.278858"
-        },
-        {
-          "session": 268,
-          "strategy": "mathlib-lookup-symmetric-finite",
-          "result": "fail",
-          "reason": "Checked Mathlib/LinearAlgebra/TensorPower/Symmetric.lean: no Module.Finite or FiniteDimensional instance for SymmetricPower. Only AddCommMonoid, module, and span lemmas exist. Contrast: ExteriorPower/Basis.lean:29 provides 'instance instFinite [Module.Finite R M] : Module.Finite R (\u22c0[R]^n M)'. So strategy B1 is additionally blocked at the Mathlib layer for Boson even before the downstream cascade concern.",
-          "timestamp": "2026-04-22T18:08:15.289396"
-        },
-        {
-          "session": 268,
-          "strategy": "downstream-weakening-check-B4",
-          "result": "fail",
-          "reason": "Verified lp.completeSpace in Mathlib/Analysis/Normed/Lp/lpSpace.lean:1347 is gated on '[\u2200 a, CompleteSpace (E a)]' (line 1345). Cannot be replaced by T2Space, SecondCountableTopology, or any weaker topological property \u2014 Cauchy-sequence completeness is load-bearing. Conclusion: the CompleteSpace hypothesis is irreducibly required.",
-          "timestamp": "2026-04-22T18:08:15.355970"
-        },
-        {
-          "session": 268,
-          "strategy": "POSTMORTEM",
-          "result": "fail",
-          "reason": "(1) Tried: stmt-verification-B4 (downstream trace), mathlib-lookup (Module.Finite on SymmetricPower), direct-cauchy-B2 (constructed counterexample). (2) No Lean errors \u2014 the build passes with the sorry; the issue is semantic not syntactic. (3) Would unblock: either a Mathlib 'instance CompleteSpace (E \u2297[\ud835\udd5c] F)' lemma on algebraic tensor products, OR a definitional refactor to UniformSpace.Completion-based n-particle spaces. (4) Next session: consider prototyping the (b) refactor in a separate module, or filing the Mathlib PR for symmetric-power completion.",
-          "timestamp": "2026-04-22T18:08:15.416505"
-        }
-      ]
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2037,
+      "line": 2082,
       "name": "def fermionSectorCore",
       "kind": "def",
       "decl_name": "fermionSectorCore",
@@ -25155,7 +25118,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062722",
       "last_attempt_notes": "",
-      "line": 2083,
+      "line": 2128,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25188,7 +25151,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062732",
       "last_attempt_notes": "",
-      "line": 2100,
+      "line": 2145,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25203,14 +25166,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2111,
+      "line": 2178,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
       "status": "stuck",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "The n-particle fermionic space is complete.",
+      "description": "",
       "strategy": "\u039b^n(h) is a closed subspace of the completed tensor product.",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
@@ -25236,44 +25199,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "attempt_history": [
-        {
-          "session": 268,
-          "strategy": "direct-cauchy-B2-counterexample",
-          "result": "fail",
-          "reason": "COUNTEREXAMPLE (parallel). h = \u2113\u00b2(\u2115), basis (e\u2099). Consider x\u2096 = \u2211_{n<m\u2264k} (1/(n+m)!) e\u2099 \u2227 e\u2098 \u2208 \u22c0[\u2102]^2 h. Cauchy by absolute summability; limit has infinite wedge rank, not in the algebraic exterior power. The algebraic \u22c0[\u2102]^n h is NOT complete for h infinite-dim \u2014 same obstruction as Boson case. Statement is FALSE without FiniteDimensional hypothesis.",
-          "timestamp": "2026-04-22T18:05:56.501216"
-        },
-        {
-          "session": 268,
-          "strategy": "mathlib-lookup-exterior-finite",
-          "result": "fail",
-          "reason": "Found ExteriorPower.instFinite in Mathlib/LinearAlgebra/ExteriorPower/Basis.lean:29 \u2014 would enable a [FiniteDimensional \u2102 h] strengthening for Fermion (unlike Boson). Locally the proof would be ~3 lines: letI := FiniteDimensional.finiteDimensional_of_finite (from instFinite); exact FiniteDimensional.complete \u2102 _. BUT the downstream ScalarField consumer uses infinite-dim OneParticleSpace, so this strengthening cannot be applied where needed. Strategy B1 is locally feasible but globally blocked.",
-          "timestamp": "2026-04-22T18:08:23.395081"
-        },
-        {
-          "session": 268,
-          "strategy": "downstream-weakening-check-B4",
-          "result": "fail",
-          "reason": "Same lp.completeSpace requirement applies to FermiFockSpace (grep'd in FockSpace.lean:3488-3489). Cannot be weakened.",
-          "timestamp": "2026-04-22T18:08:23.460309"
-        },
-        {
-          "session": 268,
-          "strategy": "POSTMORTEM",
-          "result": "fail",
-          "reason": "(1) Tried: stmt-verification-B4, mathlib-lookup (found Module.Finite for exterior power \u2014 unlike symmetric), direct-cauchy-B2 (counterexample). (2) No Lean errors. (3) Would unblock: same as Boson \u2014 Hilbert-completion refactor OR Mathlib CompleteSpace on algebraic tensor product. (4) Next session: the exterior case is marginally easier than Boson (Mathlib's ExteriorPower.instFinite exists) \u2014 could prototype a FiniteDimensional version as a companion lemma to buy partial progress.",
-          "timestamp": "2026-04-22T18:08:23.523694"
-        },
-        {
-          "session": 268,
-          "strategy": "stmt-verification-B4",
-          "result": "fail",
-          "reason": "Same analysis as Boson: FermiFockSpace.instCompleteSpace (FockSpace.lean:3488-3489) uses  \u2014 requires [\u2200 n, CompleteSpace (FermionNParticleSpace h n)]. Downstream consumers: HarmonicOscillator.lean reference, and indirect use through the Fock-space hierarchy. The CompleteSpace hypothesis is structurally load-bearing and cannot be weakened.",
-          "timestamp": "2026-04-22T18:08:29.513626"
-        }
-      ]
+      "proof_kind": "stuck"
     },
     {
       "attempts": 0,
@@ -25295,7 +25221,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681734",
       "last_attempt_notes": "",
-      "line": 2153,
+      "line": 2235,
       "missing_typeclasses": [],
       "name": "opaque BoseFockSpace",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25328,7 +25254,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177008",
       "last_attempt_notes": "",
-      "line": 2169,
+      "line": 2251,
       "missing_typeclasses": [],
       "name": "instance instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25337,39 +25263,6 @@
       "statement_typechecks": true,
       "status": "done",
       "strategy": "Inherit from the Hilbert direct sum structure",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine"
-    },
-    {
-      "attempts": 0,
-      "blocked_by": [],
-      "blocks": [
-        "digital_physics",
-        "free_field"
-      ],
-      "decl_name": "instInnerProductSpace",
-      "description": "The inner product space structure on the bosonic Fock space.  The inner product is the direct sum of inner products on each n-particle sector: <Psi, Phi> = sum_n <Psi_n, Phi_n>_{h^{tensor_s n}} where ",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "is_axiom_candidate": false,
-      "kind": "instance",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-20T18:37:19.177021",
-      "last_attempt_notes": "",
-      "line": 2178,
-      "missing_typeclasses": [],
-      "name": "instance instInnerProductSpace",
-      "reference": "Reed & Simon Vol. II, Ch. X.7",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Inner product from Hilbert direct sum",
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
@@ -25394,7 +25287,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177035",
       "last_attempt_notes": "",
-      "line": 2186,
+      "line": 2268,
       "missing_typeclasses": [],
       "name": "instance instCompleteSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25427,7 +25320,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342145",
       "last_attempt_notes": "",
-      "line": 2197,
+      "line": 2279,
       "missing_typeclasses": [],
       "name": "def vacuum",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25470,7 +25363,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] Nat.rec sector infrastructure",
-      "line": 2210,
+      "line": 2292,
       "missing_typeclasses": [],
       "name": "theorem vacuum_norm",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25503,7 +25396,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177065",
       "last_attempt_notes": "",
-      "line": 2335,
+      "line": 2417,
       "missing_typeclasses": [],
       "name": "def creationComponent",
       "reference": "",
@@ -25546,7 +25439,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] (from journal)",
-      "line": 2451,
+      "line": 2533,
       "missing_typeclasses": [],
       "name": "lemma annihilationOnPiTensor_respects",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25579,7 +25472,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T13:04:13.497068",
       "last_attempt_notes": "",
-      "line": 2528,
+      "line": 2610,
       "missing_typeclasses": [],
       "name": "def annihilationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25594,7 +25487,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2762,
+      "line": 2844,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -25649,7 +25542,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423922",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs creationComponent (sorry-d) to be defined first",
-      "line": 3009,
+      "line": 3091,
       "missing_typeclasses": [],
       "name": "def creation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25682,7 +25575,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423934",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs annihilationComponent (sorry-d) to be defined first",
-      "line": 3033,
+      "line": 3115,
       "missing_typeclasses": [],
       "name": "def annihilation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25697,7 +25590,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3232,
+      "line": 3314,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -25734,7 +25627,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3438,
+      "line": 3520,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -25797,7 +25690,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 3502,
+      "line": 3584,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -25840,7 +25733,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 3524,
+      "line": 3606,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25883,7 +25776,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 3548,
+      "line": 3630,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -25898,7 +25791,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4022,
+      "line": 4104,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -25961,7 +25854,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 4043,
+      "line": 4125,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -28539,7 +28432,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 163,
+      "line": 164,
       "name": "theorem bousso_covariant_entropy_bound",
       "kind": "theorem",
       "decl_name": "bousso_covariant_entropy_bound",
@@ -28578,7 +28471,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 194,
+      "line": 195,
       "name": "theorem casini_bekenstein_from_relative_entropy",
       "kind": "theorem",
       "decl_name": "casini_bekenstein_from_relative_entropy",
@@ -28617,7 +28510,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 221,
+      "line": 222,
       "name": "theorem holographic_principle",
       "kind": "theorem",
       "decl_name": "holographic_principle",
@@ -28656,7 +28549,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 240,
+      "line": 241,
       "name": "theorem entanglement_is_geometry",
       "kind": "theorem",
       "decl_name": "entanglement_is_geometry",
@@ -30531,7 +30424,7 @@
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 165,
+      "line": 166,
       "name": "theorem pregeometry_thesis",
       "kind": "theorem",
       "decl_name": "pregeometry_thesis",
@@ -30582,7 +30475,7 @@
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 182,
+      "line": 183,
       "name": "theorem bits_to_geometry",
       "kind": "theorem",
       "decl_name": "bits_to_geometry",
@@ -30633,7 +30526,7 @@
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 193,
+      "line": 194,
       "name": "theorem geometry_to_gravity",
       "kind": "theorem",
       "decl_name": "geometry_to_gravity",
@@ -30684,7 +30577,7 @@
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 204,
+      "line": 205,
       "name": "theorem gravity_to_matter",
       "kind": "theorem",
       "decl_name": "gravity_to_matter",
@@ -30735,7 +30628,7 @@
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 221,
+      "line": 222,
       "name": "theorem the_bootstrap",
       "kind": "theorem",
       "decl_name": "the_bootstrap",
@@ -30786,7 +30679,7 @@
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 241,
+      "line": 242,
       "name": "theorem universe_bit_count_bound",
       "kind": "theorem",
       "decl_name": "universe_bit_count_bound",
@@ -36979,6 +36872,43 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
+      "body": "# Hilbert Tensor Product Module\n\n## Purpose\n\nThe n-particle sectors of a Bose/Fermi Fock space are traditionally defined\n(Reed & Simon Vol. II, Ch. X.7) as the **Hilbert completion** of the algebraic\nsymmetric (resp. exterior) tensor power, equipped with the natural\nGram-permanent (resp. Gram-determinant) inner product.\n\nThe algebraic `Sym[\u2102]^n h` and `\u22c0[\u2102]^n h` currently used in\n`PhysProof/Physics/QFT/FreeField/FockSpace.lean` are NOT complete metric\nspaces when `h` is infinite-dimensional (the canonical application:\n`h = L\u00b2(\u211d\u00b3, d\u03a9_m)` in `ScalarField.lean`). Completeness only holds in\nthe Hilbert-completion sense.\n\nThis module introduces `HilbertSymmetricPower` / `HilbertExteriorPower`,\nthe Hilbert-completion wrappers. Their `CompleteSpace` instance follows\nfrom `UniformSpace.Completion.completeSpace` \u2014 a real Mathlib lemma, no\naxioms. They are parameterised over a `UniformSpace` argument because the\nalgebraic symmetric/exterior power only carries a uniform structure via\nthe `InnerProductSpace.Core` constructed in `FockSpace.lean`; that\n`UniformSpace` is synthesised at the use-site.\n\n## Status\n\nThis module provides INFRASTRUCTURE for a future refactor. The two open\nsorrys at\n\n- `FockSpace.lean:1418` (`BosonNParticleSpace.instCompleteSpace`)\n- `FockSpace.lean:2113` (`FermionNParticleSpace.instCompleteSpace`)\n\nare NOT closed by this module alone, because the existing FockSpace\nconsumers (`BoseFockSpace`, `ScalarFockSpace`, etc.) depend structurally\non the algebraic `Sym[\u2102]^n h` definition. Closing the two sorrys requires\na 500+-line refactor replacing `BosonNParticleSpace h n := Sym[\u2102]^n h`\nwith `BosonNParticleSpace h n := HilbertSymmetricPower (Sym[\u2102]^n h)` and\nre-establishing downstream lemmas.\n\nThis module is the **honest entry point** for that refactor: its\n`CompleteSpace` instances are real proofs (not sorries, not axiom-\ndischarges), and the type-level wrappers declared here make the\narchitectural story explicit.",
+      "id": "hilbert_tensor_product",
+      "label": "Hilbert Tensor Product (n-Particle Sector Completion)",
+      "phase": 0,
+      "difficulty": "medium",
+      "blocks": [
+        "fock"
+      ],
+      "blockedBy": [],
+      "desc": "Hilbert tensor product via UniformSpace.Completion \u2014 the correct Hilbert-space structure for n-particle FockSpace sectors (Reed-Simon Vol. II, Ch. X.7). Supersedes the algebraic Sym[\u2102]^n h / \u22c0[\u2102]^n h used by the current BosonNParticleSpace / FermionNParticleSpace.",
+      "relevance": "Provides infrastructure for the two open sorrys at FockSpace.lean:1418 and :2113. Generic: given any type with a UniformSpace instance (provided downstream by FockSpace via its InnerProductSpace.Core structure), UniformSpace.Completion yields CompleteSpace via inferInstance \u2014 no axioms required.",
+      "diffRationale": "Infrastructure module. Zero sorrys. Zero axioms. Pure re-export of UniformSpace.Completion under domain-specific names.",
+      "ref": "Reed & Simon Vol. II, Ch. X.7",
+      "url": "https://en.wikipedia.org/wiki/Tensor_product_of_Hilbert_spaces",
+      "links": [
+        {
+          "title": "Tensor product of Hilbert spaces (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tensor_product_of_Hilbert_spaces",
+          "type": "wiki"
+        },
+        {
+          "title": "Reed Simon Vol II",
+          "url": "https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics",
+          "type": "book"
+        },
+        {
+          "title": "UniformSpace.Completion (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Completion.html",
+          "type": "doc"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Mathlib/IteratedTensor.lean",
       "body": "# Iterated Tensor Power with Inner Product\n\nRecursive n-fold tensor product h^(\u2297n) built from `TensorProduct` with IPS\nstructure propagated by `Nat.rec` over a bundled carrier. The workaround\nfor Mathlib's missing `InnerProductSpace (\u2297[\ud835\udd5c]^n h)` instance.",
       "id": "iterated_tensor",
@@ -41502,6 +41432,31 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CondensedMatterBenchmarksTest.lean",
+      "id": "condensed_matter_benchmarks_test",
+      "label": "Condensed-Matter Benchmarks \u2014 Josephson, von Klitzing, BCS",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "Three condensed-matter benchmarks: the Josephson constant K_J and von Klitzing constant R_K (both exact by 2019 SI redefinition) and the BCS weak-coupling ratio 2\u0394/k_B T_c for tin and aluminum, with a falsifier for strong-coupling superconductors.",
+      "relevance": "The 2019 redefinition of the SI base units fixed the elementary charge e, giving K_J \u2261 2e/h = 483597.8484 GHz/V and R_K \u2261 h/e\u00b2 = 25812.80745 \u03a9 as exact by definition. These are the two most precise condensed-matter constants known: any theory predicting K_J \u2260 2e/h or R_K \u2260 h/e\u00b2 (at any precision) is falsified. In parallel, BCS weak-coupling theory (Bardeen-Cooper-Schrieffer 1957) predicts the universal ratio 2\u0394/k_B T_c = 3.528, measured at 3.46 \u00b1 0.1 for tin and 3.4 \u00b1 0.1 for aluminum. High-T_c cuprates like La-Ba-Cu-O measure the ratio near 6, which is outside the weak-coupling band \u2014 the physical content of the falsifier theorem. Domain condensed_matter expands from 8 to 11 benchmarks.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + one strong-coupling BCS falsifier + one Josephson-vs-strong-field disjointness theorem. All numeric facts are rational inequalities closed by norm_num. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor.",
+      "ref": "CODATA 2022; Bardeen-Cooper-Schrieffer Phys. Rev. 108, 1175 (1957); Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; 2019 SI redefinition (BIPM)",
+      "url": "https://physics.nist.gov/cuu/Constants/",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/Consistency.lean",
       "body": "Consistency Predicate for Measurement Validation\n\nThis file defines the `consistentWith` predicate for stating that a measurement's\nuncertainty interval is entirely contained within a theoretical bound.\n\nMain definitions\n\n- `Measurement.consistentWith`       : predicate stating m.interval \u2286 bound\n- `Measurement.consistentWith_Icc_iff` : decomposes Icc-bound consistency into two scalar inequalities\n- `Measurement.consistentWith_Icc`   : direct construction from two scalar inequalities\n\nPhysics context\n\nIf theory T predicts that observable X lies in bound B, and we measure\nX = v +- u, then the measurement is consistent with T iff [v-u, v+u] \u2286 B.\nThis is the formal statement of \"experiment agrees with theory.\"\n\nThe key workhorse is `consistentWith_Icc_iff`: for interval bounds [lo, hi],\nconsistency reduces to just proving `lo <= v-u` and `v+u <= hi` -- two scalar\ncomparisons typically closed by `push_cast; norm_num` or `linarith`.\n\nDesign decisions\n\n- D-06: consistentWith is `m.interval \u2286 bound` (not an alternative formulation)\n- Uses `Set.Icc_subset_Icc_iff` from Mathlib (not hand-rolled)",
       "id": "consistency",
@@ -41815,6 +41770,29 @@
       "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + one `cross_method_inconsistent` falsifier theorem. All numeric facts are rational inequalities closed by `norm_num`. No new axiom dependencies beyond the kernel; domain: quantum_gravity.",
       "ref": "Ashtekar-Baez-Corichi-Krasnov PRL 80 904 (1998); Dreyer PRL 90 081301 (2003); Meissner CQG 21 5245 (2004); Domagala-Lewandowski CQG 21 5233 (2004)",
       "url": "https://arxiv.org/abs/gr-qc/9710007",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "id": "information_theory_benchmarks_test",
+      "label": "Information-Theory Benchmarks \u2014 Shannon, Holevo, QKD",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three benchmark information-theoretic bounds confronted with experimental data \u2014 Shannon-Hartley capacity vs V.92 modem throughput, Holevo classical-capacity bound saturated by a qubit, and the Lo-Chau / Shor-Preskill QKD secure-key-rate bound confronted with the Micius satellite (Liao et al. 2017).",
+      "relevance": "Information theory is the middle layer of PhysProof's architecture \u2014 it bridges Yang-Mills (top) and computation (bottom) via the Wheeler \"It from Bit\" thesis. This file publishes three canonical bounds that separate sharp information-theoretic predictions from observed experimental performance. Shannon-Hartley (1948) says Gaussian-channel capacity is C = B log2(1 + S/N); the V.92 modem standard (1999) extracts about 53 kbps out of a 3 kHz telephone channel at ~50 dB SNR, for which Shannon gives a ~50 kbps ceiling \u2014 the experiment essentially saturates the theoretical limit. Holevo's 1973 bound caps classical information retrievable from any d-dimensional quantum system at log2 d; a qubit therefore cannot transmit more than 1 classical bit per preparation, a bound directly tested in superdense-coding-adjacent experiments. The Lo-Chau / Shor-Preskill secure-key-rate bound R <= 1 - 2 H2(QBER) applies to BB84-class QKD protocols; the Micius satellite (Liao et al., Nature 549 (2017)) achieved QBER ~1.1% with measured secure-key rate well below the theoretical ceiling, giving a sanity check on the bound. Domain information_theory expands from 8 to 11 benchmarks.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + one falsifier (rate > 1 violates Holevo). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all three observables are ratios or dimensionless bits-per-use.",
+      "ref": "Shannon Bell Syst. Tech. J. 27 (1948); Holevo Probl. Inf. Transm. 9 (1973); Shor & Preskill PRL 85 (2000); Liao et al. Nature 549 (2017)",
+      "url": "https://doi.org/10.1038/nature23655",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

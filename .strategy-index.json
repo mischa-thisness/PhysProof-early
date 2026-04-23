@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T17:10:53.616204",
+  "generated": "2026-04-22T19:08:41.620868",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11751,6 +11751,68 @@
       "session": 267,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Parallel 5-way dispatch with opus-only agents** ran cleanly. No",
+      "session": 268,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Structurally divergent strategies produced convergent evidence.**",
+      "session": 268,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worktree isolation held for 4/5 agents.** Build stampede: none.",
+      "session": 268,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Manual sorry-docstring merge preserved both agents' content.** The",
+      "session": 268,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 268,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`HilbertTensorProduct.lean` forces the explicit separation between",
+      "session": 268,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "HilbertTensorProduct.lean"
+      ]
+    },
+    {
+      "description": "The Boson/Fermion asymmetry is type-level. Mathlib has",
+      "session": 268,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising this session.**",
+      "session": 268,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The two FATIGUED sorrys, which had been blocked across 10+ sessions",
+      "session": 268,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The literature reconciliation turned up 2/3 numerical errors in a",
+      "session": 268,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -13752,73 +13814,7 @@
       "difficulty": "hard"
     }
   ],
-  "activity_strategies": [
-    {
-      "type": "strategy",
-      "context": "session_264",
-      "description": "session 263 done. Session 264 pivot: extend Units.lean with more common dimensions (power, pressure, current_, frequency identities). Broader utility than another benchmark file, builds on session 262's Dimension.temperature_+frequency addition."
-    },
-    {
-      "type": "strategy",
-      "context": "BosonNParticleSpace.instCompleteSpace",
-      "description": "selected because: RED verdict says KEEP TRYING but 8 prior attempts documented as mathlib-blocker; the escape valve is fresh Mathlib v4.30 lookup \u2014 check if SymmetricPower or TensorPower has InnerProductSpace instance now"
-    },
-    {
-      "type": "strategy",
-      "context": "BosonNParticleSpace.instCompleteSpace",
-      "description": "approach: (1) grep Mathlib for InnerProductSpace instance on SymmetricPower/TensorPower; (2) if found, apply; (3) if not, log POSTMORTEM and pivot to empirical value work"
-    },
-    {
-      "type": "discovery",
-      "context": "BosonNParticleSpace.instCompleteSpace",
-      "description": "learned: Mathlib v4.30 still has no CompleteSpace on algebraic tensor product. Statement is genuinely false for infinite-dim h. Named blocker: CompleteSpace (E \u2297[\u2102] F) is missing because it would require Hilbert tensor product (completion of algebraic)."
-    },
-    {
-      "type": "strategy",
-      "context": "GRTestsTest",
-      "description": "selected because: cosmology_gravity at 11/111 is a sparse domain; a GR-precision-tests file (PPN, Hulse-Taylor, Shapiro, light bending) is a clean additive extension that strengthens the cosmology/gravity benchmark breadth with rock-solid experimental numbers"
-    },
-    {
-      "type": "strategy",
-      "context": "GRTestsTest",
-      "description": "approach: model after BenincasaDowkerTest.lean \u2014 header @dashboard YAML, @experiment entries, Lean TestablePrediction definitions, proofs that measured values lie in theoretical bounds"
-    },
-    {
-      "type": "pattern",
-      "context": "cosmology_gravity",
-      "description": "pattern: validation-breadth benchmark extension \u2014 250-line TestablePrediction file adds 4 cosmology_gravity experiments (11\u219215). Total benchmark 111\u2192115. Same template as BenincasaDowkerTest/SpinNetworkTest \u2014 proves scalable."
-    },
-    {
-      "type": "discovery",
-      "context": "session_266",
-      "description": "learned: session-loop.sh resume via nested zsh eval strips newlines \u2014 sequential bash commands in one Bash tool call with newline separator get concatenated. Workaround: run session-loop commands as single bash invocations, not chained."
-    },
-    {
-      "type": "strategy",
-      "context": "extract-experiment-benchmark.domain-override",
-      "description": "selected because: session 265 next-list item #2 (per-file domain: override). Eliminates classifier brittleness \u2014 future validation files won't need the prefix tuple updated."
-    },
-    {
-      "type": "strategy",
-      "context": "extract-experiment-benchmark.domain-override",
-      "description": "approach: in parse_dashboard_block, read optional 'domain' field; in classify_domain, prefer YAML value over prefix match; add regression test by running the extractor and checking domain counts unchanged"
-    },
-    {
-      "type": "pattern",
-      "context": "classifier-domain-override",
-      "description": "pattern: optional YAML override fields degrade gracefully \u2014 falls back to prefix match when absent, eliminates script-edit brittleness for new validation files"
-    },
-    {
-      "type": "strategy",
-      "context": "domain-annotate-bulk",
-      "description": "selected because: completing the refactor \u2014 annotate all 32 validation files with explicit domain: field makes the prefix tuple a safety net rather than primary mechanism"
-    },
-    {
-      "type": "strategy",
-      "context": "domain-annotate-bulk",
-      "description": "approach: write a one-shot Python script that reads each Validation/*Test.lean file, computes its current domain via classifier, and inserts 'domain: <name>' after 'label:' if not already present. Then regenerate benchmark and verify unchanged."
-    }
-  ],
+  "activity_strategies": [],
   "effectiveness": [
     {
       "strategy": "direct:four-conjunction-from-stub-witnesses",
@@ -17570,10 +17566,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1621,
+    "journal_insights": 1631,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 13,
+    "activity_events": 0,
     "effectiveness_scored": 249
   },
   "by_module": {
