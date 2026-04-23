@@ -2,10 +2,10 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-04-23T15:36:49.831376+00:00",
+  "generated": "2026-04-23T15:40:40.442814+00:00",
   "stats": {
-    "total_experiments": 148,
-    "total_files": 43,
+    "total_experiments": 151,
+    "total_files": 44,
     "domains": {
       "condensed_matter": 15,
       "cosmology_gravity": 15,
@@ -13,11 +13,11 @@
       "other": 2,
       "particle_physics": 66,
       "quantum_gravity": 20,
-      "quantum_info": 13
+      "quantum_info": 16
     },
-    "pass_count": 146,
+    "pass_count": 149,
     "fail_count": 2,
-    "sorry_free_files": 43
+    "sorry_free_files": 44
   },
   "experiments": [
     {
@@ -2738,6 +2738,66 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "spin_network_test",
+      "phase": 10
+    },
+    {
+      "name": "barreiro_2008_sdc_capacity",
+      "display_name": "Barreiro 2008 superdense coding capacity via hyperentanglement",
+      "lean_def": "barreiro_2008_sdc_capacity",
+      "value": 1.63,
+      "uncertainty": 0.02,
+      "unit": "bits per transmitted qubit",
+      "theory_bound": "[1.5, 2]",
+      "theory_bound_name": "Beats linear-optics bound log2(3) \u2248 1.585; stays under quantum max 2",
+      "pass": true,
+      "reference": "Barreiro, Wei & Kwiat, Nature Physics 4, 282 (2008); Bennett & Wiesner PRL 69, 2881 (1992)",
+      "doi": "10.1038/nphys919",
+      "year": 2008,
+      "lab": "University of Illinois at Urbana-Champaign",
+      "source_file": "SuperDenseCodingTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "super_dense_coding_test",
+      "phase": 10
+    },
+    {
+      "name": "sdc_linear_optics_classical_bound",
+      "display_name": "Superdense coding linear-optics bound log2(3) \u2248 1.585",
+      "lean_def": "sdc_linear_optics_classical_bound",
+      "value": 1.585,
+      "uncertainty": 0.001,
+      "unit": "bits per transmitted qubit",
+      "theory_bound": "[1.584, 1.586]",
+      "theory_bound_name": "L\u00fctkenhaus-Calsamiglia-Suominen 1999: linear-optics BSM distinguishes at most 3 of 4 Bell states",
+      "pass": true,
+      "reference": "L\u00fctkenhaus, Calsamiglia & Suominen, PRA 59, 3295 (1999); Vaidman & Yoran PRA 59, 116 (1999)",
+      "doi": "10.1103/PhysRevA.59.3295",
+      "year": 1999,
+      "lab": "Theoretical (linear-optics no-go theorem)",
+      "source_file": "SuperDenseCodingTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "super_dense_coding_test",
+      "phase": 10
+    },
+    {
+      "name": "sdc_quantum_theoretical_maximum",
+      "display_name": "Superdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)",
+      "lean_def": "sdc_quantum_theoretical_maximum",
+      "value": 2.0,
+      "uncertainty": 0.0,
+      "unit": "bits per transmitted qubit",
+      "theory_bound": "[2, 2]",
+      "theory_bound_name": "Bennett-Wiesner: perfect 4-outcome Bell-state measurement saturates 2 bits/qubit",
+      "pass": true,
+      "reference": "Bennett & Wiesner, PRL 69, 2881 (1992)",
+      "doi": "10.1103/PhysRevLett.69.2881",
+      "year": 1992,
+      "lab": "Theoretical (protocol definitional maximum)",
+      "source_file": "SuperDenseCodingTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "super_dense_coding_test",
       "phase": 10
     },
     {

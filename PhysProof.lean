@@ -54,6 +54,7 @@ import PhysProof.Validation.QuantumAlgorithmBenchmarksTest
 import PhysProof.Validation.LoopQuantumCosmologyBounceTest
 import PhysProof.Validation.InformationEngineTest
 import PhysProof.Validation.QuantumSpeedLimitTest
+import PhysProof.Validation.SuperDenseCodingTest
 import PhysProof.Validation.CrossValidation
 
 -- Algebra: Lie Groups & Representation Theory
