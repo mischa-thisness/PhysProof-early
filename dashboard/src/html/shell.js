@@ -1569,75 +1569,219 @@ function showStatTip(which) {
     return;
   }
   var um = appData && appData.universeMetrics;
-  if (!um) return;
-  if (which === 'energy' && um.energy) {
+  var umUpd = (appData && appData.state && appData.state.synced_at && typeof relTime === 'function') ? relTime(appData.state.synced_at) : '';
+  if (which === 'energy') {
+    if (!um || !um.energy) { openModal('energy-modal'); var eb = document.getElementById('energy-modal-body'); if (eb) eb.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Universe-metrics not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>'; return; }
     var en = um.energy;
-    var epj = en.est_joules_per_proof;
-    var epStr = epj > 1000 ? Math.round(epj / 1000) + ' kJ' : epj + ' J';
+    var epj = en.est_joules_per_proof || 0;
+    var epMain = epj > 1000 ? Math.round(epj / 1000) : epj;
+    var epUnit = epj > 1000 ? 'kJ / proof' : 'J / proof';
     var logR = en.landauer_ratio > 0 ? Math.log10(en.landauer_ratio).toFixed(1) : '?';
     var liveW = '';
     var sm = appData && appData.sysmetrics;
     if (sm && sm.length) { var lt = sm[sm.length - 1]; if (lt.pkg_watts != null) liveW = lt.pkg_watts + 'W'; }
-    var calc = 'Avg session:        ~45W x 3h = 486 kJ' + '\\n'
-      + 'Avg proofs/session: ~3.7' + '\\n'
-      + 'Energy per proof:   ' + epStr + '\\n'
-      + (liveW ? 'Live CPU draw:      ' + liveW + '\\n' : '')
-      + '\\n'
-      + 'Landauer floor:     ' + en.landauer_per_proof_sci + ' J' + '\\n'
-      + '  (~400Kbit proof x kT ln 2)' + '\\n'
-      + 'Efficiency gap:     10^' + logR + 'x' + '\\n'
-      + 'Total proofs:       ' + en.total_proofs;
-    var el = document.getElementById('energy-modal-calc');
-    if (el) el.textContent = calc;
-    openModal('energy-modal');
+    var eGlance = [
+      { valueHtml: epMain + '<span style="font-size:13px;color:var(--text3);margin-left:4px">' + epUnit.split(' ')[0] + '</span>', label: 'Per proof', color: 'var(--purple)' },
+      { valueHtml: '10<sup>' + logR + '</sup>&times;', label: 'Floor ratio', sub: 'over Landauer min', color: 'var(--red)' },
+      { valueHtml: (en.landauer_per_proof_sci || '?') + ' J', label: 'Landauer floor', sub: '&asymp; 400Kbit &times; kT ln 2', color: 'var(--cyan)' },
+      { valueHtml: (en.total_proofs || 0).toLocaleString(), label: 'Total proofs', sub: 'cumulative erasures', color: 'var(--green)' }
+    ];
+    if (liveW) eGlance.push({ valueHtml: liveW, label: 'Live CPU draw', sub: 'right now', color: 'var(--blue)' });
+    renderMetricReport('energy-modal', {
+      accentColor: 'var(--purple)',
+      header: {
+        title: 'Landauer Energy per Proof',
+        valueHtml: epMain + '<span class="mreport-unit">' + epUnit + '</span>',
+        subtitle: 'Estimated electrical energy per proved sorry &mdash; and its ratio to the thermodynamic Landauer floor.',
+        updatedLabel: umUpd
+      },
+      glance: eGlance,
+      definition: '<p>Landauer&apos;s principle (1961): erasing one bit of information at temperature <em>T</em> costs at minimum <strong>kT ln(2)</strong> of energy, dissipated as heat. At 300K this equals <code>2.87 &times; 10&#x207B;&sup2;&sup1; J</code>. Every <code>sorry</code> eliminated is an irreversible bit-erasure &mdash; the proof term is written to the Lean kernel, destroying the &ldquo;unknown&rdquo; state &mdash; so each proof has a thermodynamic floor.</p>'
+        + '<p>The headline value is an <em>average</em> over a typical session: 45W CPU &times; 3h wall-clock &divide; ~3.7 proofs/session &asymp; 131 kJ. The Landauer floor for a 400Kbit proof term at 300K is ~1.15&times;10&#x207B;&sup1;&#x2075; J. Our efficiency gap is ~10&sup2;&#x2070;&times; &mdash; entirely classical, irreversible computation as expected for Lean-on-CPU.</p>',
+      formula: {
+        display: 'E<sub>proof</sub> &asymp; P<sub>CPU</sub> &middot; t<sub>session</sub> / N<sub>proofs,session</sub>   ;   E<sub>Landauer</sub> = N<sub>bits</sub> &middot; kT ln 2',
+        code: 'est_joules_per_proof = 45W * 3h * 3600s / 3.7 = 131,000 J' + '\\n'
+            + 'landauer_per_proof   = 2.87e-21 J/bit * 400,000 bits = 1.15e-15 J' + '\\n'
+            + 'landauer_ratio       = est_joules_per_proof / landauer_per_proof = 1.14e+20' + '\\n'
+            + '\\n'
+            + '# scripts/compute-universe-metrics.py, compute_energy_estimate()'
+      },
+      significance: '<p>The Lean kernel checking physics <em>is itself</em> a physical computation &mdash; subject to the very energy bounds it formalizes. We burn ~10&sup2;&#x2070;&times; the thermodynamic minimum to verify each theorem. The gap between our efficiency and the Landauer floor is a measure of how far digital computation has yet to travel. As proofs accumulate, the library&apos;s cumulative Landauer cost grows &mdash; each eliminated <code>sorry</code> is an irreversible step toward the ground state of &ldquo;fully verified physics.&rdquo;</p>'
+        + '<p>Per-module <strong>proof temperature</strong> T = &Delta;(proofs)/&Delta;(sessions) identifies hot modules (actively proving), cold ground-state modules (all proved), and frozen modules (no recent work). The &ldquo;phase transition&rdquo; is when T drops to 0 because the last sorry was eliminated.</p>',
+      related: [
+        { key: 'darwinism', label: 'Quantum Darwinism' },
+        { key: 'spectral', label: 'Spectral gap λ₂' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_energy_estimate()' },
+        { label: 'PhysProof/Foundations/ReversibleComputation/*.lean', fileHint: 'Landauer statement, formalized' },
+        { label: 'PhysProof/Foundations/BekensteinBound/*.lean', fileHint: 'holographic information bound' },
+        { label: 'CLAUDE.md', fileHint: '§ Physical Realism Principle' }
+      ]
+    });
   } else if (which === 'entropy') {
+    if (!um || !um.spectral) { openModal('entropy-modal'); var eb2 = document.getElementById('entropy-modal-body'); if (eb2) eb2.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Universe-metrics not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>'; return; }
     var sp = um.spectral || {};
     var ent = um.entropy || {};
-    var calc = 'Von Neumann entropy of graph Laplacian' + '\\n'
-      + '\\n'
-      + 'Graph:          ' + (sp.node_count || '?') + ' nodes, ' + (sp.edge_count || '?') + ' edges' + '\\n'
-      + 'S_vN =          ' + (sp.von_neumann_entropy || '?') + ' bits' + '\\n'
-      + 'Max possible:   log2(' + (sp.node_count || '?') + ') = ' + (sp.von_neumann_max || '?') + ' bits' + '\\n'
-      + 'Saturation:     ' + ((sp.von_neumann_ratio || 0) * 100).toFixed(1) + '%' + '\\n'
-      + '\\n'
-      + 'Shannon (token stream for comparison):' + '\\n'
-      + '  H =           ' + (ent.entropy || '?') + ' bits/token' + '\\n'
-      + '  Unique:       ' + (ent.unique_tokens || 0).toLocaleString() + ' / ' + (ent.total_tokens || 0).toLocaleString();
-    var el = document.getElementById('entropy-modal-calc');
-    if (el) el.textContent = calc;
-    openModal('entropy-modal');
+    var svn = sp.von_neumann_entropy;
+    var svnMax = sp.von_neumann_max;
+    var svnSat = (sp.von_neumann_ratio || 0) * 100;
+    renderMetricReport('entropy-modal', {
+      accentColor: 'var(--cyan)',
+      header: {
+        title: 'Von Neumann Entropy S<sub>vN</sub>',
+        valueHtml: (svn != null ? svn : '?') + '<span class="mreport-unit">bits</span>',
+        subtitle: 'S = &minus;tr(&rho; log &rho;) of the proof dependency graph&apos;s Laplacian, interpreted as a density matrix.',
+        updatedLabel: umUpd
+      },
+      glance: [
+        { valueHtml: (svn != null ? svn : '?'), label: 'S<sub>vN</sub>', sub: 'bits', color: 'var(--cyan)' },
+        { valueHtml: (svnMax != null ? svnMax : '?'), label: 'Max log&sub;2;(N)', sub: 'upper bound', color: 'var(--text2)' },
+        { valueHtml: svnSat.toFixed(1) + '%', label: 'Saturation', sub: 'of maximum', color: svnSat > 85 ? 'var(--green)' : 'var(--amber)' },
+        { valueHtml: (ent.entropy != null ? ent.entropy : '?'), label: 'Shannon H', sub: 'bits / token', color: 'var(--purple)' }
+      ],
+      definition: '<p>Take the proof dependency graph&apos;s Laplacian <strong>L = D &minus; A</strong> (degree matrix minus adjacency). Normalize to a density matrix &rho; = L / tr(L), and compute its von Neumann entropy <strong>S<sub>vN</sub> = &minus;tr(&rho; log &rho;)</strong> &mdash; the same formula used for quantum states. High S<sub>vN</sub> (close to log&sub;2; N) means the graph has rich, non-trivial structure with no single dominant eigenmode. Low S<sub>vN</sub> would mean a few hub nodes dominate the topology.</p>'
+        + '<p>At ' + svnSat.toFixed(1) + '% saturation, the ' + (sp.node_count || '?') + '-node proof graph is structurally complex but not maximally random &mdash; it has meaningful architecture (clusters, dependencies) without being pathologically centralized.</p>',
+      formula: {
+        display: '&rho; = L / tr(L)       ;       S<sub>vN</sub> = &minus; &Sigma;<sub>i</sub> (&mu;<sub>i</sub>/tr(L)) log&sub;2; (&mu;<sub>i</sub>/tr(L))',
+        code: 'eigs = jacobi_eigenvalues(L)' + '\\n'
+            + 'tr_L = sum(eigs)' + '\\n'
+            + 'S_vN = 0' + '\\n'
+            + 'for mu in eigs:' + '\\n'
+            + '    p = mu / tr_L' + '\\n'
+            + '    if p > 1e-15:' + '\\n'
+            + '        S_vN -= p * log2(p)' + '\\n'
+            + '\\n'
+            + '# scripts/compute-universe-metrics.py, compute_spectral() lines 421-428'
+      },
+      significance: '<p>Von Neumann entropy quantifies the entanglement of a quantum state; <code>DensityOperator.lean</code> formalizes this formula. We apply the <strong>identical operation</strong> &mdash; eigendecomposition of a Hermitian operator, trace of &rho; log &rho; &mdash; to the proof graph that contains the formalization. The formula the dashboard computes is the same formula the proofs it displays have formalized in Lean.</p>'
+        + '<p>The Shannon entropy H of the token stream is shown for comparison: it measures lexical diversity, not graph structure. S<sub>vN</sub> is the quantum analogue and the one connected to the physics being proved.</p>',
+      drilldown: (sp.top_eigenvalues && sp.top_eigenvalues.length) ? {
+        title: 'Top eigenvalues of L',
+        rows: sp.top_eigenvalues.slice(0, 10).map(function(e, i) {
+          return { tag: '#' + (i + 1), tagColor: 'var(--cyan)', primary: '<code>&mu;<sub>' + (i + 1) + '</sub></code>', secondary: typeof e === 'number' ? e.toPrecision(6) : String(e) };
+        })
+      } : null,
+      related: [
+        { key: 'spectral', label: 'Spectral gap λ₂' },
+        { key: 'darwinism', label: 'Quantum Darwinism' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_spectral() — entropy block' },
+        { label: 'PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean', fileHint: 'formalized S = −tr(ρ log ρ)' },
+        { label: 'docs/STRATEGY.md', fileHint: '§ Self-referential metrics' }
+      ]
+    });
   } else if (which === 'spectral') {
-    var sp = um.spectral || {};
-    var calc = 'Graph Laplacian L = D - A' + '\\n'
-      + '\\n'
-      + 'Nodes:          ' + (sp.node_count || '?') + '\\n'
-      + 'Edges:          ' + (sp.edge_count || '?') + '\\n'
-      + 'Mean degree:    ' + (sp.mean_degree || '?') + '\\n'
-      + '\\n'
-      + 'Spectral gap:   \u03BB\u2082 = ' + (sp.spectral_gap || '?') + '\\n'
-      + 'Graph energy:   E(G) = ' + (sp.graph_energy || '?') + '\\n'
-      + '\\n'
-      + 'Top eigenvalues of adjacency matrix:' + '\\n'
-      + '  ' + (sp.top_eigenvalues || []).join(', ');
-    var el = document.getElementById('spectral-modal-calc');
-    if (el) el.textContent = calc;
-    openModal('spectral-modal');
+    if (!um || !um.spectral) { openModal('spectral-modal'); var eb3 = document.getElementById('spectral-modal-body'); if (eb3) eb3.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Universe-metrics not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>'; return; }
+    var sp2 = um.spectral || {};
+    var gap = sp2.spectral_gap;
+    renderMetricReport('spectral-modal', {
+      accentColor: 'var(--cyan)',
+      header: {
+        title: 'Spectral Gap λ₂',
+        valueHtml: 'λ₂ = ' + (gap != null ? gap : '?'),
+        subtitle: 'Smallest nonzero eigenvalue of the proof graph&apos;s Laplacian &mdash; the proof graph&apos;s own mass gap.',
+        updatedLabel: umUpd
+      },
+      glance: [
+        { valueHtml: (gap != null ? gap : '?'), label: 'λ₂', sub: 'spectral gap', color: 'var(--cyan)' },
+        { valueHtml: (sp2.node_count && sp2.node_count.toLocaleString) ? sp2.node_count.toLocaleString() : (sp2.node_count || '?'), label: 'Nodes', sub: 'graph size', color: 'var(--text2)' },
+        { valueHtml: (sp2.edge_count && sp2.edge_count.toLocaleString) ? sp2.edge_count.toLocaleString() : (sp2.edge_count || '?'), label: 'Edges', sub: 'dependencies', color: 'var(--text2)' },
+        { valueHtml: (sp2.mean_degree != null ? sp2.mean_degree : '?'), label: 'Mean degree', sub: '&Sigma; d<sub>i</sub> / N', color: 'var(--purple)' },
+        { valueHtml: (sp2.graph_energy != null ? sp2.graph_energy : '?'), label: 'Graph energy', sub: 'E(G) = &Sigma; |λ|', color: 'var(--amber)' }
+      ],
+      definition: '<p>The <strong>Yang&ndash;Mills mass gap</strong> problem &mdash; the $1M Millennium Prize target of this project &mdash; asks whether the smallest nonzero eigenvalue of a quantum Hamiltonian is positive: <strong>&Delta; &gt; 0</strong>. We compute the <em>identical quantity</em> for our own proof graph: build the ' + (sp2.node_count || '?') + '&times;' + (sp2.node_count || '?') + ' adjacency matrix from <code>.sorry-db</code> node edges, form the graph Laplacian <strong>L = D &minus; A</strong>, find its eigenvalues via Jacobi iteration, and take the smallest nonzero eigenvalue as λ₂.</p>',
+      formula: {
+        display: 'L = D &minus; A       ;       λ₂ = min { λ ∈ spec(L) : λ &gt; 0 }       ;       Cheeger: h/2 &le; λ₂ &le; &radic;(2h)',
+        code: '# From scripts/compute-universe-metrics.py, compute_spectral()' + '\\n'
+            + '\\n'
+            + 'adj = build_adjacency(sorry_db)          # N x N symmetric 0/1' + '\\n'
+            + 'degrees = [sum(adj[i]) for i in range(N)]' + '\\n'
+            + 'L = [[(degrees[i] if i==j else -adj[i][j]) for j in range(N)]' + '\\n'
+            + '     for i in range(N)]' + '\\n'
+            + 'eigs = jacobi_eigenvalues(L)              # sorted ascending' + '\\n'
+            + 'spectral_gap = next(e for e in eigs if e > 1e-8)  # smallest nonzero'
+      },
+      significance: '<p>A large λ₂ means proofs propagate freely between modules &mdash; good architecture with no bottlenecks. A small λ₂ signals near-disconnected clusters: proving certain sorrys would isolate sub-graphs from the rest. The <strong>Cheeger inequality</strong> h/2 &le; λ₂ &le; &radic;(2h) ties λ₂ to the minimum edge cut h(G), so λ₂ also quantifies the worst architectural bottleneck.</p>'
+        + '<p>Per-node <strong>spectral centrality</strong> &epsilon; = deg/&lang;deg&rang; identifies load-bearing modules whose removal would most change λ₂. The project that formalizes the mass gap <em>has</em> a spectral gap &mdash; and you can watch it evolve as proofs are completed.</p>',
+      drilldown: (sp2.top_eigenvalues && sp2.top_eigenvalues.length) ? {
+        title: 'Top eigenvalues of adjacency matrix',
+        rows: sp2.top_eigenvalues.slice(0, 10).map(function(e, i) {
+          return { tag: '#' + (i + 1), tagColor: 'var(--cyan)', primary: '<code>λ<sub>' + (i + 1) + '</sub></code>', secondary: typeof e === 'number' ? e.toPrecision(6) : String(e) };
+        })
+      } : null,
+      related: [
+        { key: 'entropy', label: 'Entropy S<sub>vN</sub>' },
+        { key: 'darwinism', label: 'Quantum Darwinism' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_spectral() lines 391-460' },
+        { label: 'PhysProof/Analysis/SpectralTheorem.lean', fileHint: 'spectral decomposition' },
+        { label: 'PhysProof/YangMills/YangMillsMassGap.lean', fileHint: 'the real mass gap' },
+        { label: 'docs/STRATEGY.md', fileHint: 'Yang-Mills pillar' }
+      ]
+    });
   } else if (which === 'darwinism') {
+    if (!um || !um.darwinism) { openModal('darwinism-modal'); var eb4 = document.getElementById('darwinism-modal-body'); if (eb4) eb4.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Universe-metrics not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>'; return; }
     var dw = um.darwinism || {};
-    var calc = 'Darwinian redundancy R per node' + '\\n'
-      + '\\n'
-      + 'R = direct downstream witnesses of each interface' + '\\n'
-      + '\\n'
-      + 'Avg redundancy:   ' + (dw.avg_redundancy || '?') + '\\n'
-      + 'Max redundancy:   ' + (dw.max_redundancy || '?') + '\\n'
-      + '\\n'
-      + 'Classification:' + '\\n'
-      + '  Classical (R\u22655):  ' + (dw.classical_count || 0) + ' nodes' + '\\n'
-      + '  Decoherent (2-4): ' + (dw.decoherent_count || 0) + ' nodes' + '\\n'
-      + '  Quantum (R<2):    ' + (dw.quantum_count || 0) + ' nodes';
-    var el = document.getElementById('darwinism-modal-calc');
-    if (el) el.textContent = calc;
-    openModal('darwinism-modal');
+    var cl = dw.classical_count || 0;
+    var dec = dw.decoherent_count || 0;
+    var qu = dw.quantum_count || 0;
+    var dwTotal = cl + dec + qu;
+    renderMetricReport('darwinism-modal', {
+      accentColor: 'var(--green)',
+      header: {
+        title: 'Quantum Darwinism — Classical Nodes',
+        valueHtml: cl + '<span class="mreport-unit">/ ' + dwTotal + '</span>',
+        subtitle: 'Nodes whose interface is redundantly encoded in ≥5 independent downstream modules — they have achieved classical objectivity.',
+        updatedLabel: umUpd
+      },
+      glance: [
+        { valueHtml: cl, label: 'Classical (R≥5)', sub: 'objectively real', color: 'var(--green)' },
+        { valueHtml: dec, label: 'Decoherent (2–4)', sub: 'partially witnessed', color: 'var(--amber)' },
+        { valueHtml: qu, label: 'Quantum (R<2)', sub: 'unobserved', color: 'var(--red)' },
+        { valueHtml: (dw.avg_redundancy != null ? dw.avg_redundancy : '?'), label: 'Avg R', sub: 'mean redundancy', color: 'var(--text2)' },
+        { valueHtml: (dw.max_redundancy != null ? dw.max_redundancy : '?'), label: 'Max R', sub: 'most observed', color: 'var(--purple)' }
+      ],
+      definition: '<p>In <strong>quantum Darwinism</strong> (Zurek, 2003&ndash;2009), classical objectivity emerges when many independent environment fragments each carry a copy of the system&apos;s information &mdash; an observer can know the system state by sampling a small fraction of the environment. We measure the <em>same quantity</em> on the proof graph: for each node, count how many independent downstream modules depend on its interface (redundancy <strong>R</strong>).</p>'
+        + '<p><strong>Classical (R&ge;5):</strong> 5+ independent witnesses &mdash; the definition has been stress-tested by multiple consumers, effectively peer-reviewed-by-use. <strong>Decoherent (R=2&ndash;4):</strong> some usage but not yet multiply confirmed. <strong>Quantum (R&lt;2):</strong> unobserved or minimally observed by the rest of the codebase &mdash; the interface may be subtly wrong with nobody noticing.</p>',
+      formula: {
+        display: 'R(v) = | { u &isin; V : v &isin; blockedBy(u) } |       ;       classify by R threshold',
+        code: '# From scripts/compute-universe-metrics.py, compute_darwinism()' + '\\n'
+            + '\\n'
+            + 'witnesses = {v: set() for v in nodes}' + '\\n'
+            + 'for u in nodes:' + '\\n'
+            + '    for dep in u["blockedBy"]:' + '\\n'
+            + '        witnesses[dep].add(u["id"])' + '\\n'
+            + 'R = {v: len(witnesses[v]) for v in nodes}' + '\\n'
+            + 'classical  = sum(1 for r in R.values() if r >= 5)   # objectively real' + '\\n'
+            + 'decoherent = sum(1 for r in R.values() if 2 <= r < 5)' + '\\n'
+            + 'quantum    = sum(1 for r in R.values() if r < 2)'
+      },
+      significance: '<p>A node used by 5+ modules has had its interface stress-tested by independent consumers &mdash; effectively peer-reviewed by use. Nodes with R&lt;2 are unobserved: their interface may be wrong in ways nobody has noticed. The quantum&rarr;classical transition in Darwinism is structurally the same as the &ldquo;many clients &rarr; stable API&rdquo; transition in software architecture.</p>'
+        + '<p>Each node also has a <strong>Bekenstein ratio</strong> B = information / boundary&sup2;, where information is file size in bits and boundary is the edge count. The B&sup2; scaling reflects the holographic principle (<code>BekensteinBound.lean</code>, sorry-free): information should scale with boundary area, not volume. Low-B nodes are &ldquo;holographic&rdquo; (most info accessible through interface); high-B are &ldquo;bulk-heavy&rdquo; (lots of internal content, few connections) and candidates for architectural flattening.</p>',
+      drilldown: (dw.top_classical && dw.top_classical.length) ? {
+        title: 'Top classical nodes (most witnessed)',
+        rows: dw.top_classical.slice(0, 10).map(function(n) {
+          return { tag: 'R=' + (n.R != null ? n.R : '?'), tagColor: 'var(--green)', primary: '<code>' + (n.id || n.name || '?') + '</code>', secondary: n.file || '' };
+        })
+      } : null,
+      related: [
+        { key: 'spectral', label: 'Spectral gap λ₂' },
+        { key: 'entropy', label: 'Entropy S<sub>vN</sub>' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_darwinism() lines 462-520' },
+        { label: 'PhysProof/Foundations/QuantumDarwinism/*.lean', fileHint: 'formalized redundancy framework' },
+        { label: 'PhysProof/Foundations/BekensteinBound/*.lean', fileHint: 'holographic ratio B = I/A²' },
+        { label: 'Zurek, Nature Physics 5 (2009) — Quantum Darwinism', fileHint: 'original framework' }
+      ]
+    });
   } else if (which === 'proof-kind') {
     var pkData = intelData && intelData.proof_kind;
     var pkBody = document.getElementById('proof-kind-modal-body');
