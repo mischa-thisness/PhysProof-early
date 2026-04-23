@@ -27,6 +27,8 @@ Read when stuck on errors or starting work in an unfamiliar module.
 
 11. **`native_decide` build cost is per-file, not per-call (session 187).** Even ONE `native_decide` in a file triggers Lean's native code pipeline: generate C for every declaration, compile to .so, dlopen, run. Removing ALL `native_decide` from a file eliminates this pipeline entirely — not proportional reduction, but total elimination. GapCorrectnessStructure went from 25min to 5sec by splitting native_decide proofs into separate stable files. Pattern: put `native_decide` proofs in files that rarely change; keep active proof work in a file with zero `native_decide`.
 
+12. **`Measurement.consistentWith` is a `Set.Subset`, not a tuple (session 270).** `consistentWith m bound` unfolds to `m.interval ⊆ bound`, which is a `∀ x ∈ ...` proposition — not a product of lower/upper witnesses. Attempting `h.1` / `h.2` fails with "projections cannot be used on functions". Use `Measurement.consistentWith_Icc_iff` + `norm_num` / `linarith` for closed-interval bounds, or `Set.mem_Ioi.mpr` for half-open. Same trap applies to any `def _ : Set.Subset _ _ := _` proposition.
+
 ## PhysProof-Specific
 
 1. **Sorry'd typeclass instances are the most dangerous sorrys.** Lean resolves `[InnerProductSpace ℂ X]` implicitly, silently bringing in sorry'd fields. Tracked by `instance-sorry-audit.py`.

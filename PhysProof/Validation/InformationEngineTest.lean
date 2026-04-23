@@ -1,0 +1,379 @@
+/- @dashboard
+id: information_engine_test
+label: Information Engines — Maxwell's Demon & Szilard's Bound
+domain: information_theory
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: testable_prediction
+desc: Three Maxwell-demon / information-to-energy benchmarks confronting the Szilard 1929 / Sagawa-Ueda 2010 theoretical bound W_ext ≤ kT ln 2 per bit of mutual information with experimental data — Toyabe 2010 colloidal Brownian info engine (W ≈ 0.28 kT), Koski 2014 single-electron Maxwell demon (W ≈ 0.30 kT), plus the theoretical Szilard saturation value ln 2 ≈ 0.693 kT. Complements LandauerTest (bit erasure cost; opposite direction).
+relevance: Information and thermodynamics are linked by the Landauer-Bennett principle — erasing one bit costs at least kT ln 2 of energy. The *reverse direction* — extracting energy from information — is bounded above by the same quantity: a Szilard engine (1929) extracting heat from a single bit of knowledge cannot produce more than W = kT ln 2 of useful work per bit. Sagawa & Ueda (2010) generalized this to W_ext ≤ kT × I_mutual for any feedback-controlled system where I_mutual is the mutual information between the demon's memory and the system. Experimental tests: Toyabe et al. (Nature Physics 6, 988, 2010) demonstrated information-to-energy conversion in a colloidal Brownian particle reaching W ≈ 0.28 kT per bit (~40% of the Szilard maximum kT ln 2 ≈ 0.693 kT). Koski et al. (Phys. Rev. Lett. 113, 030601, 2014) realized a single-electron Maxwell demon in an SET Coulomb-blockade device, directly verifying the Sagawa-Ueda integral fluctuation theorem. This file publishes three benchmarks: the two experimental central values plus the theoretical Szilard ceiling, all as dimensionless W/kT ratios. Domain information_theory expands from 11 to 14 entries, and the file pairs with `LandauerTest.lean` to cover both directions of information-thermodynamic conversion.
+diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (efficiency ordering and second-law check) + one Popper-style falsifier (W/kT > ln 2 violates Szilard). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all observables are dimensionless ratios (work per thermal energy kT). Domain override via @dashboard YAML uses `information_theory` — file prefix "InformationEngine" does not match the prefix-based classifier so the override is mandatory.
+ref: Szilard Z. Phys. 53 (1929); Toyabe et al. Nature Phys. 6 (2010); Koski et al. PRL 113 (2014); Sagawa-Ueda PRL 104 (2010)
+url: https://doi.org/10.1038/nphys1821
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/- @experiment
+- name: toyabe_info_engine_work_ratio
+  display_name: "Toyabe info-to-energy (colloidal Brownian particle, W/kT)"
+  lean_def: toyabe_info_engine_work_ratio
+  value: 0.28
+  uncertainty: 0.04
+  unit: "dimensionless ratio (W_ext / kT)"
+  theory_bound: "[0, 0.7]"
+  theory_bound_name: "Szilard / Sagawa-Ueda: W_ext / kT <= ln 2 ≈ 0.693 per bit of mutual information"
+  pass: true
+  reference: "Toyabe et al., Nature Physics 6, 988 (2010); Sagawa & Ueda PRL 104, 090602 (2010)"
+  doi: "10.1038/nphys1821"
+  year: 2010
+  lab: "U. Tokyo / Chuo U. — colloidal Brownian info engine"
+- name: koski_set_demon_work_ratio
+  display_name: "Koski single-electron Maxwell demon (W/kT)"
+  lean_def: koski_set_demon_work_ratio
+  value: 0.30
+  uncertainty: 0.15
+  unit: "dimensionless ratio (W_ext / kT)"
+  theory_bound: "[0, 0.7]"
+  theory_bound_name: "Szilard / Sagawa-Ueda: W_ext / kT <= ln 2 (generalized second law)"
+  pass: true
+  reference: "Koski, Maisi, Pekola, Averin, PRL 113, 030601 (2014)"
+  doi: "10.1103/PhysRevLett.113.030601"
+  year: 2014
+  lab: "Aalto U. / Stony Brook — SET Coulomb-blockade Maxwell demon"
+- name: szilard_theoretical_ceiling
+  display_name: "Szilard saturation bound ln 2 ≈ 0.693 (theoretical max W/kT per bit)"
+  lean_def: szilard_theoretical_ceiling
+  value: 0.693
+  uncertainty: 0.001
+  unit: "dimensionless ratio (ln 2)"
+  theory_bound: "[0.692, 0.694]"
+  theory_bound_name: "Szilard 1929: per bit of perfectly-correlated demon memory, W_ext = kT ln 2 exactly"
+  pass: true
+  reference: "Szilard, Z. Phys. 53, 840 (1929); Bennett, IBM J. Res. Dev. 17, 525 (1973); Sagawa-Ueda, PRL 104, 090602 (2010)"
+  doi: "10.1007/BF01341281"
+  year: 1929
+  lab: "Theoretical (Szilard engine definitional value)"
+-/
+/-
+# Information Engines — Maxwell's Demon vs Szilard's Bound
+
+Three information-to-energy conversion benchmarks confronting the classical
+Szilard 1929 ceiling with modern experimental realizations.
+
+## Main definitions
+
+- `toyabe_info_engine_work_ratio`   : W_ext / kT ≈ 0.28 (Toyabe 2010, colloidal)
+- `koski_set_demon_work_ratio`      : W_ext / kT ≈ 0.30 (Koski 2014, single-electron)
+- `szilard_theoretical_ceiling`     : W_ext / kT = ln 2 ≈ 0.693 (Szilard 1929 max)
+
+## Physics context
+
+A Maxwell demon that knows the state of a gas molecule can route it in a
+way that converts heat from a reservoir into useful work — the operation
+appears to violate the second law. Szilard (1929) showed the paradox
+resolves quantitatively: per bit of information the demon possesses, the
+maximum extractable work is exactly `kT ln 2 ≈ 0.693 kT`. Landauer-Bennett
+(1961-1973) closed the loop by showing the demon must eventually erase
+its memory at the same cost, so no net second-law violation occurs.
+Sagawa & Ueda (2010) generalized the bound to imperfect memories:
+`W_ext ≤ kT × I_mutual`, where `I_mutual` is the mutual information
+between the demon's memory and the system.
+
+The experimental demonstrations confronted here realize Szilard-style
+engines at two very different scales:
+
+1. **Toyabe et al. (2010)** — a colloidal particle in a spiral staircase
+   potential. Feedback-controlled 180°-rotation cycles extract `W ≈ 0.28 kT`
+   per cycle, roughly 40% of the Szilard ceiling.
+2. **Koski et al. (2014)** — a single-electron Coulomb-blockade device.
+   Tunneling events are monitored and feedback is applied to the gate;
+   work extraction is measured via the integral fluctuation relation.
+   Central value `W ≈ 0.30 kT` with wide uncertainty reflecting the
+   bandwidth-dependence of the efficiency reported in the paper.
+
+Both experimental values lie well under `kT ln 2`; the file's falsifier
+states that a measurement exceeding the Szilard ceiling would falsify
+the Sagawa-Ueda generalized second law.
+
+## Relation to `LandauerTest.lean`
+
+`LandauerTest.lean` (Bérut 2012, Jun 2014) covers the reverse direction:
+the minimum *energy cost* of erasing a bit. Both files use `kT ln 2` as
+the key thermodynamic-information constant, but approach it from
+opposite sides: Landauer bounds `Q_erase ≥ kT ln 2`, Szilard bounds
+`W_extract ≤ kT ln 2`. Together they define the symmetric information-
+thermodynamic limit cycle.
+
+## References
+
+- Szilard, L. (1929). "Über die Entropieverminderung in einem
+  thermodynamischen System bei Eingriffen intelligenter Wesen."
+  *Z. Phys.* **53**, 840-856.
+- Bennett, C. H. (1973). "Logical Reversibility of Computation."
+  *IBM J. Res. Dev.* **17**, 525-532.
+- Sagawa, T. & Ueda, M. (2010). "Generalized Jarzynski Equality under
+  Nonequilibrium Feedback Control." *Phys. Rev. Lett.* **104**, 090602.
+- Toyabe, S., Sagawa, T., Ueda, M., Muneyuki, E. & Sano, M. (2010).
+  "Experimental demonstration of information-to-energy conversion and
+  validation of the generalized Jarzynski equality." *Nature Physics*
+  **6**, 988-992.
+- Koski, J. V., Maisi, V. F., Pekola, J. P. & Averin, D. V. (2014).
+  "Experimental observation of the role of mutual information in the
+  nonequilibrium dynamics of a Maxwell demon." *Phys. Rev. Lett.*
+  **113**, 030601.
+- Parrondo, J. M. R., Horowitz, J. M. & Sagawa, T. (2015).
+  "Thermodynamics of information." *Nat. Phys.* **11**, 131-139.
+  (Review article.)
+- PhysProof `LandauerTest.lean` (Bérut 2012, Jun 2014).
+-/
+
+/- NARRATIVE
+This file adds three Maxwell-demon / information-to-work benchmarks that
+complement the existing LandauerTest.lean (bit erasure cost, the opposite
+direction). Szilard's 1929 theoretical ceiling W ≤ kT ln 2 per bit of
+information is paired with two experimental saturations: Toyabe et al.'s
+2010 colloidal Brownian info engine (W ≈ 0.28 kT, about 40% of the
+ceiling) and Koski et al.'s 2014 single-electron Maxwell demon in an
+SET device. A falsifier states that any claim of W/kT > ln 2 would
+violate the Sagawa-Ueda (2010) generalized second law. The file exposes
+the numeric content in Lean's rational arithmetic with dimensional
+tagging via Dimension.dimensionless; all containment checks close by
+norm_num. Domain: information_theory, extending the domain from 11 to
+14 entries and closing what had been the smallest non-`other` benchmark
+gap at session 270 close.
+-/
+
+/- REFERENCES
+PAPER: Szilard, "Über die Entropieverminderung in einem thermodynamischen System", Z. Phys. 53, 840 (1929)
+  url: https://doi.org/10.1007/BF01341281
+  doi: 10.1007/BF01341281
+  cited_by: 5500
+  "Szilard engine: one bit of information about a gas molecule permits extraction of exactly kT ln 2 of work from the thermal reservoir. Foundation of information thermodynamics."
+
+PAPER: Sagawa & Ueda, "Generalized Jarzynski Equality under Nonequilibrium Feedback Control", Phys. Rev. Lett. 104, 090602 (2010)
+  url: https://arxiv.org/abs/0907.4914
+  doi: 10.1103/PhysRevLett.104.090602
+  cited_by: 970
+  "Generalized second law for feedback-controlled systems: <exp(-β(W-ΔF)-I)> = 1 implies W_ext <= kT * <I> in expectation. Converts Szilard's per-bit bound to a general information-thermodynamic inequality."
+
+PAPER: Toyabe, Sagawa, Ueda, Muneyuki, Sano, "Experimental demonstration of information-to-energy conversion", Nature Physics 6, 988 (2010)
+  url: https://doi.org/10.1038/nphys1821
+  doi: 10.1038/nphys1821
+  cited_by: 1300
+  "Colloidal Brownian particle in a spiral-staircase feedback potential. First experimental demonstration of information-to-energy conversion. Reports W_ext ≈ 0.28 kT per feedback cycle, about 40% of the Szilard ceiling kT ln 2."
+
+PAPER: Koski, Maisi, Pekola, Averin, "Experimental observation of the role of mutual information in the nonequilibrium dynamics of a Maxwell demon", Phys. Rev. Lett. 113, 030601 (2014)
+  url: https://arxiv.org/abs/1405.1272
+  doi: 10.1103/PhysRevLett.113.030601
+  cited_by: 430
+  "Single-electron Maxwell demon in an SET Coulomb-blockade device. Direct measurement of mutual information I and extracted work W, verifying the Sagawa-Ueda integral relation <exp(-βW+I)> = 1. Central work-extraction value ≈ 0.3 kT with bandwidth-dependent efficiency."
+
+PAPER: Parrondo, Horowitz, Sagawa, "Thermodynamics of information", Nature Physics 11, 131 (2015)
+  url: https://doi.org/10.1038/nphys3230
+  doi: 10.1038/nphys3230
+  cited_by: 1400
+  "Review article synthesizing the Landauer-Szilard-Sagawa-Ueda framework. Key reference for the equivalence of bit-erasure cost and Szilard-engine work extraction at the kT ln 2 fixed point."
+
+PAPER: Bennett, "Logical Reversibility of Computation", IBM J. Res. Dev. 17, 525 (1973)
+  url: https://doi.org/10.1147/rd.176.0525
+  doi: 10.1147/rd.176.0525
+  cited_by: 3200
+  "Demon-memory-erasure symmetry: a Maxwell demon that gains a bit must eventually erase it at Landauer cost kT ln 2. Closes the second-law paradox."
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+-- Validation files embed long `@dashboard` / `@experiment` YAML blocks
+-- (prose descriptions, DOIs) that intentionally exceed the 100-char
+-- column limit. Per session-269 carry-forward: disable longLine rather
+-- than shortening prose.
+set_option linter.style.longLine false
+
+namespace PhysProof
+
+/-! ## Information-engine self-measurements -/
+
+/-- **Toyabe 2010** colloidal Brownian info engine: extracted work per
+    feedback cycle normalised to the thermal energy kT, central value
+    `W / kT ≈ 0.28` with ±0.04 experimental uncertainty. Published in
+    *Nature Physics* **6**, 988 (2010). -/
+def toyabe_info_engine_work_ratio : Measurement where
+  experimentName := "Toyabe 2010 info-to-energy conversion (W/kT)"
+  source := "Toyabe et al., Nature Physics 6, 988 (2010)"
+  doi := "10.1038/nphys1821"
+  year := 2010
+  value := 28 / 100
+  uncertainty := 4 / 100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Koski 2014** single-electron Maxwell demon: measured work extraction
+    per feedback cycle normalised to kT, central value `W / kT ≈ 0.30` with
+    a wide ±0.15 uncertainty band reflecting the bandwidth-dependence of
+    the SET-demon efficiency reported in *Phys. Rev. Lett.* **113**, 030601
+    (2014). -/
+def koski_set_demon_work_ratio : Measurement where
+  experimentName := "Koski 2014 SET Maxwell demon (W/kT)"
+  source := "Koski, Maisi, Pekola, Averin, PRL 113, 030601 (2014)"
+  doi := "10.1103/PhysRevLett.113.030601"
+  year := 2014
+  value := 30 / 100
+  uncertainty := 15 / 100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Szilard 1929** theoretical ceiling: per bit of perfectly-correlated
+    demon memory, the maximum extractable work is exactly `kT ln 2` per
+    bit. Numeric value `ln 2 ≈ 0.693` rendered to three digits with
+    ±0.001 truncation uncertainty. -/
+def szilard_theoretical_ceiling : Measurement where
+  experimentName := "Szilard 1929 engine ceiling ln 2 ≈ 0.693 (W/kT max per bit)"
+  source := "Szilard, Z. Phys. 53, 840 (1929); Sagawa-Ueda PRL 104, 090602 (2010)"
+  doi := "10.1007/BF01341281"
+  year := 1929
+  value := 693 / 1000
+  uncertainty := 1 / 1000
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Key value theorems -/
+
+/-- Toyabe info-engine central value equals 0.28 (= 28/100). -/
+theorem toyabe_info_engine_work_ratio_value :
+    (toyabe_info_engine_work_ratio.value : ℝ) = 28 / 100 := by
+  simp [toyabe_info_engine_work_ratio]
+
+/-- Koski SET-demon central value equals 0.30 (= 30/100). -/
+theorem koski_set_demon_work_ratio_value :
+    (koski_set_demon_work_ratio.value : ℝ) = 30 / 100 := by
+  simp [koski_set_demon_work_ratio]
+
+/-- Szilard theoretical ceiling central value equals 0.693 (= 693/1000). -/
+theorem szilard_theoretical_ceiling_value :
+    (szilard_theoretical_ceiling.value : ℝ) = 693 / 1000 := by
+  simp [szilard_theoretical_ceiling]
+
+/-- Toyabe central value is strictly positive. -/
+theorem toyabe_info_engine_work_ratio_positive :
+    (0 : ℝ) < (toyabe_info_engine_work_ratio.value : ℝ) := by
+  simp [toyabe_info_engine_work_ratio]
+
+/-- Szilard ceiling is strictly positive. -/
+theorem szilard_theoretical_ceiling_positive :
+    (0 : ℝ) < (szilard_theoretical_ceiling.value : ℝ) := by
+  simp [szilard_theoretical_ceiling]
+
+/-- Both experimental engines lie strictly below the Szilard ceiling
+    (second-law check; the central values are 0.28 and 0.30, both
+    under 0.693). -/
+theorem experimental_engines_under_szilard_ceiling :
+    (toyabe_info_engine_work_ratio.value : ℝ) <
+      (szilard_theoretical_ceiling.value : ℝ) ∧
+    (koski_set_demon_work_ratio.value : ℝ) <
+      (szilard_theoretical_ceiling.value : ℝ) := by
+  refine ⟨?_, ?_⟩
+  · simp [toyabe_info_engine_work_ratio, szilard_theoretical_ceiling]; norm_num
+  · simp [koski_set_demon_work_ratio, szilard_theoretical_ceiling]; norm_num
+
+/-! ## TestablePrediction instances -/
+
+inductive ToyabeInfoEngineTest : Type
+inductive KoskiSETDemonTest : Type
+inductive SzilardCeilingTest : Type
+
+/-- Toyabe efficiency 0.28 ± 0.04 ∈ [0, 0.7] (Szilard-obeying band). -/
+noncomputable instance : TestablePrediction ToyabeInfoEngineTest where
+  theoreticalBound := Set.Icc 0 (7/10)
+  measurement := toyabe_info_engine_work_ratio
+
+/-- Koski SET demon 0.30 ± 0.15 ∈ [0, 0.7] (Szilard-obeying band). -/
+noncomputable instance : TestablePrediction KoskiSETDemonTest where
+  theoreticalBound := Set.Icc 0 (7/10)
+  measurement := koski_set_demon_work_ratio
+
+/-- Szilard ceiling 0.693 ± 0.001 ∈ [0.692, 0.694] (definitional ln 2 band). -/
+noncomputable instance : TestablePrediction SzilardCeilingTest where
+  theoreticalBound := Set.Icc (692/1000) (694/1000)
+  measurement := szilard_theoretical_ceiling
+
+/-! ## Consistency proofs -/
+
+theorem toyabeInfoEngineTest_consistent :
+    TestablePrediction.isConsistent (alpha := ToyabeInfoEngineTest) := by
+  change toyabe_info_engine_work_ratio.consistentWith (Set.Icc 0 (7/10))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [toyabe_info_engine_work_ratio] <;> norm_num
+
+theorem koskiSETDemonTest_consistent :
+    TestablePrediction.isConsistent (alpha := KoskiSETDemonTest) := by
+  change koski_set_demon_work_ratio.consistentWith (Set.Icc 0 (7/10))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [koski_set_demon_work_ratio] <;> norm_num
+
+theorem szilardCeilingTest_consistent :
+    TestablePrediction.isConsistent (alpha := SzilardCeilingTest) := by
+  change szilard_theoretical_ceiling.consistentWith (Set.Icc (692/1000) (694/1000))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [szilard_theoretical_ceiling] <;> norm_num
+
+/-! ## Popper-style falsifier -/
+
+/-- **Falsifier.** A Maxwell demon that extracts more work per bit than
+    the Szilard ceiling `kT ln 2` would falsify the Sagawa-Ueda
+    generalized second law. The Toyabe experimental central value
+    (0.28 kT) sits strictly below the Szilard ceiling (0.693 kT), so
+    a trans-Szilard measurement (`W/kT ∈ [0.8, ∞)`, chosen safely
+    above both `ln 2 ≈ 0.693` and the ±0.04 Toyabe uncertainty band)
+    would invalidate either the experimental report or the Szilard
+    framework — a clean Popper test. -/
+theorem toyabe_trans_szilard_extraction_falsified :
+    ¬ (toyabe_info_engine_work_ratio.consistentWith (Set.Ici (8/10 : ℝ))) := by
+  intro h
+  have hval : (toyabe_info_engine_work_ratio.value : ℝ) ∈
+      toyabe_info_engine_work_ratio.interval :=
+    toyabe_info_engine_work_ratio.value_mem_interval
+  have hin : (toyabe_info_engine_work_ratio.value : ℝ) ∈ Set.Ici (8/10 : ℝ) :=
+    h hval
+  simp [Set.mem_Ici, toyabe_info_engine_work_ratio] at hin
+  norm_num at hin
+
+/-! ## Cross-reference: efficiency ordering -/
+
+/-- **Efficiency hierarchy** (central values). The Toyabe 2010 and Koski
+    2014 experimental demons extract work at comparable fractions of the
+    Szilard ceiling — Toyabe reports 0.28 kT, Koski reports 0.30 kT, and
+    both are well under the theoretical maximum ln 2 ≈ 0.693. This
+    theorem states the central-value ordering as a rational containment
+    check (both experimental values sit inside the band [0.2, 0.5]). -/
+theorem toyabe_koski_in_experimental_demon_band :
+    toyabe_info_engine_work_ratio.value ∈ Set.Icc ((2 : ℚ)/10) (5/10) ∧
+    koski_set_demon_work_ratio.value ∈ Set.Icc ((2 : ℚ)/10) (5/10) := by
+  refine ⟨?_, ?_⟩
+  · simp only [Set.mem_Icc, toyabe_info_engine_work_ratio]
+    refine ⟨?_, ?_⟩ <;> norm_num
+  · simp only [Set.mem_Icc, koski_set_demon_work_ratio]
+    refine ⟨?_, ?_⟩ <;> norm_num
+
+#check toyabe_info_engine_work_ratio
+#check koski_set_demon_work_ratio
+#check szilard_theoretical_ceiling
+#check toyabe_info_engine_work_ratio_value
+#check koski_set_demon_work_ratio_value
+#check szilard_theoretical_ceiling_value
+#check toyabe_info_engine_work_ratio_positive
+#check szilard_theoretical_ceiling_positive
+#check experimental_engines_under_szilard_ceiling
+#check ToyabeInfoEngineTest
+#check KoskiSETDemonTest
+#check SzilardCeilingTest
+#check toyabeInfoEngineTest_consistent
+#check koskiSETDemonTest_consistent
+#check szilardCeilingTest_consistent
+#check toyabe_trans_szilard_extraction_falsified
+#check toyabe_koski_in_experimental_demon_band
+
+end PhysProof
