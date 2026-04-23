@@ -153,6 +153,7 @@ import Mathlib
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Mathlib.PermanentPosSemidef
 import PhysProof.Mathlib.IteratedTensor
+import PhysProof.Mathlib.HilbertTensorProduct
 import PhysProof.Axioms.MathLibDebt
 
 open TensorProduct
@@ -1485,6 +1486,37 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
   -- SESSION 268: Infrastructure module `PhysProof.Mathlib.HilbertTensorProduct`
   --   landed with real `CompleteSpace` proofs for `HilbertSymmetricPower` /
   --   `HilbertExteriorPower`. Sorry not closed; waiting on downstream refactor.
+  -- SESSION 269 (Agent A): Refactor attempted and retreated due to cascade.
+  --   (1) Ran mechanical rename `BosonNParticleSpace → BosonNParticleSpaceAlg`
+  --       across lines 315–3400 (82 sites) and redefined the public name as
+  --       `BosonNParticleSpace h n := _root_.PhysProof.Mathlib.HilbertSymmetricPower
+  --       (BosonNParticleSpaceAlg h n)` with `inferInstance`-backed
+  --       `instUniformSpace`, `instNormedAddCommGroup`, `instInnerProductSpace`,
+  --       `instCompleteSpace`. Boson-sector block typechecked: the 4 instances
+  --       close genuinely via `HilbertSymmetricPower.inst*` (real Mathlib proofs,
+  --       no sorry, no axiom).
+  --   (2) Cascade: after the rename, the downstream creation/annihilation
+  --       operators (`creationComponent`/`annihilationComponent` and their
+  --       Fock-level uses `creation`/`annihilation`) and the CCR helper lemmas
+  --       broke with type mismatches because `Ψ.1 n : BosonNParticleSpace h n`
+  --       (completion) cannot be fed to algebraic ops without continuous
+  --       extension via `UniformSpace.Completion.map`.
+  --   (3) Error count at peak fix: 22 remaining type-mismatch/split/rewrite
+  --       errors. 2-sorry cap insufficient to bridge without placeholder
+  --       definitions that would change creation/annihilation semantics.
+  --   (4) Reverted to preserve downstream correctness. Infrastructure import
+  --       `PhysProof.Mathlib.HilbertTensorProduct` is now in the file (session 269).
+  -- SESSION 269 PATH FORWARD:
+  --   (a) Build `creationComponent.continuous` + `annihilationComponent.continuous`
+  --       (bounded linearity via Gram-permanent norm bound — ~30 lines each).
+  --   (b) Define `creationComponentHilbert := UniformSpace.Completion.map (creationComponent h f n)`
+  --       (and likewise for annihilation) — lifts to
+  --       `BosonNParticleSpace h n →L[ℂ] BosonNParticleSpace h (n+1)`.
+  --   (c) Rewire `creation` / `annihilation` at the Fock level to use the
+  --       Hilbert lifts; existing theorems generalize via density of
+  --       `algebraicToHilbert`.
+  --   (d) Split into 3 commits: rename+instances / continuous harness /
+  --       operator rewiring. Budget ~5 hours / full session.
 
 /-- The n-particle fermionic Hilbert space: the n-fold exterior
     (antisymmetric tensor) power of h.
@@ -2210,6 +2242,13 @@ noncomputable instance FermionNParticleSpace.instCompleteSpace
   -- SESSION 239 NOTE: Axiomatization reverted — CLAUDE.md rule 5.
   -- SESSION 268: HilbertExteriorPower built with real proofs. Sorry not
   --   closed; waiting on downstream refactor.
+  -- SESSION 269 (Agent A): Same cascade diagnosis as BosonNParticleSpace.
+  --   Refactor for Fermion parallels Boson case line-by-line and will
+  --   require the same ~5-hour dedicated session. See full post-mortem
+  --   notes on `BosonNParticleSpace.instCompleteSpace` above (line ~1488).
+  --   Infrastructure module `PhysProof.Mathlib.HilbertExteriorPower` has
+  --   real `CompleteSpace` proofs ready to be wired once the Boson
+  --   rewiring pattern is proven out.
 
 /-! ### Bosonic Fock space -/
 

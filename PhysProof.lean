@@ -241,6 +241,7 @@ import PhysProof.Targets.ConstructiveProofChain
 import PhysProof.Mathlib.SchurHadamard
 import PhysProof.Mathlib.PermanentPosSemidef
 import PhysProof.Mathlib.IteratedTensor
+import PhysProof.Mathlib.HilbertTensorProduct
 
 -- Axiom Layer (Mathlib debt tracking)
 import PhysProof.Axioms.MathLibDebt
