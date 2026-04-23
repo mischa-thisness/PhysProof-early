@@ -4914,3 +4914,86 @@
 [13:13:02] milestone | loop_complete | autonomous loop sessions 275-282 closing cleanly at 60% budget. 9 commits, 3 complete Triangle+Tetrahedron arcs (info-thermo + holographic + pregeometric), Foundations/ has 6 structural modules, benchmark 163→169. Natural completion. Ending loop.
 [13:13:21] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [13:13:22] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[13:13:23] pipeline_step | phase_d | end: pushed 72ee09ca to Forgejo
+[13:13:23] session_end | 282 | Session 281 closed the Triangle-Tetrahedron arc symmetrically. 0 open, 0 done
+[13:13:23] context |  | 410710/1000000
+[13:13:24] limits |  | 5h:60/100/9995,7d:7/100/193595
+[13:13:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 769,
+  "tokens_per_proof": 447665,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 117,
+  "ts": "2026-04-23T13:13:25"
+}
+[13:13:54] context |  | 410710/1000000
+[13:13:55] limits |  | 5h:60/100/9964,7d:7/100/193564
+[13:13:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 800,
+  "tokens_per_proof": 447665,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 118,
+  "ts": "2026-04-23T13:13:55"
+}
+[13:14:59] context |  | 410710/1000000
+[13:15:00] limits |  | 5h:60/100/9899,7d:7/100/193499
+[13:15:01] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 865,
+  "tokens_per_proof": 447665,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 119,
+  "ts": "2026-04-23T13:15:01"
+}
+[13:15:02] pipeline_step | complete | session 282 complete: +-765 proofs, 0 done, 118s
+[14:56:07] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[14:56:08] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
