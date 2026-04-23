@@ -61,6 +61,15 @@ Lean anchor: `PhysProof/Foundations/Awareness/Core.lean` (zero sorrys, zero axio
 
 **What AWARENESS is not.** The paper (§4) states four negative propositions: satisfaction of A1–A4 does not entail phenomenal experience, sentience, moral patienthood, or intentional agency. AWARENESS is a structural property of text-and-build-system scaffolding, not a claim about consciousness.
 
+### it from bit {#it-from-bit}
+
+John Wheeler's 1990 thesis that physical reality — the "it" — is at root informational: every particle, every field, every spacetime point derives its meaning from discrete binary choices. PhysProof formalizes this along two opposing boundaries:
+
+- **Constructive side** — `PhysProof/Foundations/ItFromBit/` (~12,000 lines). A 95-character Brainfuck gap-detector + BF→register-machine simulation + the `it_from_bit` capstone theorem (zero sorrys, zero axioms): the function deciding whether a Hamiltonian has a mass gap is itself a finite word in an 8-symbol alphabet. The theorem `K_hasGap_bounded` proves $K(\texttt{hasGap}) \le 95$ by explicit construction.
+- **Undecidability side** — Cubitt, Pérez-García, and Wolf (2015, arXiv:1502.04573) showed spectral-gap-hood is undecidable in general. The bit-level description of a Hamiltonian does not determine gap-hood; no algorithm exists. Both results live in PhysProof: the 95-char witness for a specific decidable case, the undecidability theorem for the broad case.
+
+These two anchor the project's relationship with AWARENESS: the 95-char witness is the concrete form of A1 (alphabetization closure — the gap-detector is a term of its own alphabet), while the undecidability result is the rebuttal to any naive "bit determines it" pancomputationalism. PhysProof's stance: physical reality does emerge from information, but the emergence is not decidable by a universal algorithm.
+
 ---
 
 ## Physics

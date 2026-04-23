@@ -57,6 +57,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#effort-protocol">effort protocol</a>
   <a href="#triangle">Triangle pattern</a>
   <a href="#awareness">AWARENESS</a>
+  <a href="#it-from-bit">it from bit</a>
   <a href="#landauer">Landauer</a>
   <a href="#bekenstein">Bekenstein</a>
   <a href="#wightman">Wightman</a>
@@ -125,6 +126,14 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 </ul>
 <p>Lean anchor: <code>PhysProof/Foundations/Awareness/Core.lean</code> (zero sorrys, zero axioms on the definitional layer). The capstone <code>physproof_isAware</code> in <code>PhysProof.lean</code> is axiom-discharged against four instance-specific side axioms, with an honest <code>physproof_isAware_unconditional</code> companion carrying a <code>sorry</code> body (per the <a href="#proof-kind">witness-depth</a> convention).</p>
 <p><strong>What AWARENESS is not.</strong> The paper (§4) states four negative propositions: satisfaction of A1–A4 does not entail phenomenal experience, sentience, moral patienthood, or intentional agency. AWARENESS is a structural property of text-and-build-system scaffolding, not a claim about consciousness.</p>
+
+<h3 id="it-from-bit">it from bit <a class="anchor" href="#it-from-bit">¶</a></h3>
+<p>John Wheeler's 1990 thesis that physical reality — the "it" — is at root informational: every particle, every field, every spacetime point derives its meaning from discrete binary choices. PhysProof formalizes this along two opposing boundaries:</p>
+<ul>
+  <li><strong>Constructive side</strong> — <code>PhysProof/Foundations/ItFromBit/</code> (~12,000 lines). A 95-character Brainfuck gap-detector + BF→register-machine simulation + the <code>it_from_bit</code> capstone theorem (zero sorrys, zero axioms): the function deciding whether a Hamiltonian has a <a href="#mass-gap">mass gap</a> is itself a finite word in an 8-symbol alphabet. The theorem <code>K_hasGap_bounded</code> proves $K(\\texttt{hasGap}) \\le 95$ by explicit construction.</li>
+  <li><strong>Undecidability side</strong> — Cubitt, Pérez-García, and Wolf (2015, <a href="https://arxiv.org/abs/1502.04573" target="_blank" rel="noopener">arXiv:1502.04573</a>) showed spectral-gap-hood is undecidable in general. The bit-level description of a Hamiltonian does not determine gap-hood; no algorithm exists. Both results live in PhysProof: the 95-char witness for a specific decidable case, the undecidability theorem for the broad case.</li>
+</ul>
+<p>These two anchor the project's relationship with <a href="#awareness">AWARENESS</a>: the 95-char witness is the concrete form of A1 (alphabetization closure — the gap-detector is a term of its own alphabet), while the undecidability result is the rebuttal to any naive "bit determines it" pancomputationalism. PhysProof's stance: physical reality does emerge from information, but the emergence is not decidable by a universal algorithm.</p>
 
 <h2>Physics</h2>
 
