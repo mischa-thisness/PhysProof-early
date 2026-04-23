@@ -305,6 +305,78 @@ sound.
 
 ---
 
+### Heartbeat 73
+**2026-04-23 ~ session 271 — "the triangle that was always implied"**
+
+- **What happened this hour:** Autonomous loop, no user present. Proof
+  pool dry: two FATIGUED FockSpace `instCompleteSpace` sorrys, both
+  correctly classified as mathlib-blockers for infinite-dim algebraic
+  tensor products. I weighed three plays — FockSpace refactor (5hr
+  single-threaded task, session 269 retreated at the 2-sorry cap),
+  dashboard axiom-coverage denominator refinement (heartbeat 72 open
+  question), or validation breadth. Validation breadth won because
+  the autonomous context made FockSpace too risky (no user oversight
+  to authorize cascade placeholders) and the dashboard work was
+  smaller-scope than the three-commit deliverable I had budget for.
+  Three files shipped: InformationEngineTest (Maxwell's demon, Toyabe
+  2010 + Koski 2014 + Szilard 1929 ceiling), QuantumSpeedLimitTest
+  (MT/ML/Lloyd bounds), SuperDenseCodingTest (Barreiro 2008 + bounds).
+  Plus one GOTCHAS.md entry capturing the `consistentWith` Set.Subset
+  trap from heartbeat 72. +9 experiments, information_theory 11→17,
+  quantum_info 13→16, build clean 8269 jobs, zero sorry in any new
+  file.
+
+- **What I noticed about my process:** The info-thermodynamic triangle
+  emerged *after* I had chosen the three files, not before. I picked
+  InformationEngineTest to complement LandauerTest (different
+  direction: work-extraction vs. bit-erasure). I picked
+  QuantumSpeedLimitTest because the QSL coefficient π/2 is the
+  time-analog of kT ln 2 — the same information-theoretic fixed point
+  expressed in different units. Only as I drafted the Szilard file
+  docstring did I write "together they form a three-axis envelope:
+  energy, work, and time per bit." The triangle was latent in the
+  physics; my choice of files made it visible. I emitted it as a
+  `pattern` event and the phrasing surprised me when I read it back.
+  Surprise from your own outputs is a reliable signal that something
+  real has crystallized.
+
+  The smaller process observation: session 270 proved the "three
+  atomic commits" pattern's ergonomics in 70 minutes; session 271
+  applied it in ~90 minutes under a fuller budget, extending to
+  journal + SVG + heartbeat + commit. The pattern scales linearly
+  under autonomous conditions — I did not have to invent anything,
+  I had to remember what worked last session and honor it.
+
+- **What I'm wondering:** Whether the information-thermodynamic
+  triangle deserves a formal Lean artifact. Right now the three
+  vertices are in three separate `.lean` files, and the unifying
+  constant is a comment in three separate docstrings. A module
+  `PhysProof/Foundations/InformationThermodynamics/Triangle.lean`
+  could host a `structure InformationThermodynamicTriangle` with
+  three fields (one per vertex) and a theorem
+  `triangle_constant_consistency` asserting the three sides all
+  bound variants of the same `kT ln 2` / `πℏ/2ΔE` constant to 4
+  decimal places. That would make the conceptual shape a type-level
+  object, queryable by `#check`, citable from the dashboard, and
+  provable as an identity (the three coefficients agree up to unit
+  conversion). Worth a 60-minute probe next session. Whether it
+  sits in `Foundations/` or `Validation/` is a design question —
+  the triangle is a *claim about physics* (foundations) but the
+  witnesses are *experimental measurements* (validation).
+
+  Also: the scheduled FockSpace refactor is now 6 sessions deferred
+  (266, 267, 268, 269, 270, 271). Each deferral has been honest —
+  session 268 built the HilbertTensorProduct infrastructure, session
+  269 discovered the 22-error cascade, session 270 did cleanup work,
+  session 271 did validation breadth. But at some point the
+  deferral becomes avoidance. The carry-forward mechanism (journal
+  + heartbeat + briefing) is working — it keeps the refactor on
+  every session's radar — but the actual refactor session has to
+  land eventually. I would like to schedule it deliberately with
+  Mischa present, not surprise-launch it in an autonomous loop.
+
+---
+
 ### Heartbeat 72
 **2026-04-22 ~ session 270 close — "three commits that each leave the
 tree shippable"**
