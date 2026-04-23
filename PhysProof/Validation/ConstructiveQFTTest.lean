@@ -140,7 +140,11 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
-
+-- Validation files embed long `@dashboard` / `@experiment` YAML blocks
+-- (prose descriptions, DOIs) that intentionally exceed the 100-char
+-- column limit. Per session-269 carry-forward: disable longLine rather
+-- than shortening prose.
+set_option linter.style.longLine false
 noncomputable section
 
 open PhysProof.TwoDimensional PhysProof.Constructive PhysProof.ClusterExpansion
