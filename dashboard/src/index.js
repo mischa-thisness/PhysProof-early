@@ -18,7 +18,7 @@ const securityHeaders = {
   "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com; img-src 'self' data: https:; frame-src https://www.youtube.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com; img-src 'self' data: https:; frame-src https://www.youtube.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is https://cloudflareinsights.com https://static.cloudflareinsights.com",
 };
 
 function withSecurityHeaders(headers) {
