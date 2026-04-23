@@ -288,16 +288,49 @@ def s_diff(main_sections: Dict[str, str]) -> str:
 
 
 def s_heartbeat_digest() -> str:
-    out = run_helper("extract-heartbeat-digest.py", "--last", "3")
+    # Expanded 3 -> 6 (session 274) -> 20 (session 274, 1M-context audit):
+    # Nature.md carries ~76 heartbeats, each 50-200 lines. At 1M context the
+    # whole corpus fits easily; we surface the last 20 for chained reasoning
+    # across multi-session arcs. Full file is at Claude.Nature.md if agents
+    # want more.
+    out = run_helper("extract-heartbeat-digest.py", "--last", "20")
     return out
 
 
 def s_carryforward() -> str:
-    return run_helper("extract-carryforward.py", "--last", "5", "--top", "8")
+    # Expanded 5/8 -> 10/16 (session 274) -> 20/24 (1M-context audit):
+    # wider directive window so durable carry-forward items don't decay out.
+    return run_helper("extract-carryforward.py", "--last", "20", "--top", "24")
+
+
+def s_llm_narrative() -> str:
+    """LLM-synthesized narrative across last 10 journals + 20 heartbeats +
+    cross-session event digest. Spends a bounded amount of claude tokens on
+    a one-shot synthesis that the scanner-based helpers can't produce
+    (thematic threads, accelerating vs decelerating, unresolved tensions).
+    Cached by input-content hash. Degrades gracefully if `claude` CLI is
+    unavailable. Budget: 5min wall, $0.50 spend cap (see script)."""
+    return run_helper(
+        "llm-narrative-synthesis.py",
+        "--journals", "10",
+        "--heartbeats", "20",
+        timeout=360,  # 5min claude call + 60s buffer for digest assembly
+    )
 
 
 def s_plausible_plays() -> str:
     return run_helper("plausible-plays.py")
+
+
+def s_papers_index() -> str:
+    """Index of `Papers/*.html` (184 formal scholarship papers, one per module).
+
+    Added session 274 (1M-context audit): Papers/ was previously unread by
+    any briefing helper. Agents working on module X had no link to module
+    X's paper. This index surfaces the filename + title + opening line for
+    each paper so agents can Read the relevant paper directly when they
+    start work on a module."""
+    return run_helper("papers-index.py", timeout=60)
 
 
 def s_strategy_cards() -> str:
@@ -480,7 +513,9 @@ def s_calibration_delta() -> str:
 
 
 def s_cross_session_digest() -> str:
-    return run_helper("cross-session-digest.py", "--last-sessions", "20", "--top", "6", timeout=45)
+    # Expanded 20/6 -> 40/12 (session 274) -> 80/20 (1M-context audit):
+    # activity.log spans 273 sessions; 80 covers recent arcs without bloat.
+    return run_helper("cross-session-digest.py", "--last-sessions", "80", "--top", "20", timeout=120)
 
 
 def s_cheat_detectors() -> str:
@@ -525,19 +560,23 @@ def s_open_questions() -> str:
             if koans:
                 out.append("### Core project koans (`Claude.Nature.md`)")
                 out.append("")
-                out.append(koans[:2500])
-                if len(koans) > 2500:
-                    out.append(f"\n_(+{len(koans) - 2500} more chars — see `Claude.Nature.md`)_")
+                # Expanded 2500 -> 5000 (session 274) -> full (1M-context audit):
+                # koans are the project-level philosophical anchors cited in the
+                # AWARENESS paper. At 1M context there's no reason to truncate;
+                # they're a few KB total. Full Nature.md is available for any
+                # agent wanting the surrounding heartbeats.
+                out.append(koans)
                 out.append("")
 
     # Source 2: per-session open questions from history synthesis
+    # Doubled: 24 -> 48 session window, top 8 -> top 16 per-session bodies, 800 -> 1600 chars.
     hist = read_section("history")
     if not hist or len(hist) < 5000:
         try:
             r = subprocess.run(
                 ["python3", str(PROJECT_DIR / "scripts" / "synthesize-history.py"),
-                 "--recent", "24", "--no-archive"],
-                cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=60, check=False
+                 "--recent", "48", "--no-archive"],
+                cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=120, check=False
             )
             hist = r.stdout
         except Exception:
@@ -558,12 +597,12 @@ def s_open_questions() -> str:
         unresolved.sort(key=lambda x: -x[0])
 
         if unresolved:
-            out.append(f"### Per-session unresolved carry-overs (top {min(8, len(unresolved))} by recency)")
+            out.append(f"### Per-session unresolved carry-overs (top {min(16, len(unresolved))} by recency)")
             out.append("")
-            for sess, body in unresolved[:8]:
+            for sess, body in unresolved[:16]:
                 body = re.sub(r"\s+", " ", body).strip()
-                if len(body) > 800:
-                    body = body[:800].rsplit(" ", 1)[0] + "…"
+                if len(body) > 1600:
+                    body = body[:1600].rsplit(" ", 1)[0] + "…"
                 out.append(f"**Session {sess}:** {body}")
                 out.append("")
 
@@ -593,6 +632,11 @@ def s_mandatory_docs() -> str:
         "EFFORT-PROTOCOL.md", "PARALLEL-SESSIONS.md", "AUDIT-PROTOCOL.md",
         "DASHBOARD-GUIDE.md", "GOTCHAS.md", "STRATEGY.md",
         "AXIOM-DISCHARGE-PROTOCOL.md", "NEXT-LOOP-INSTRUCTIONS.md",
+        # Added session 274 (documentation-narrative audit): these capture
+        # conceptual categories the four honest-count detectors don't see
+        # (witness depth) and the "validation as proof" framing that recent
+        # sessions run on. Both are CLAUDE.md Always-load entries.
+        "WITNESS-DEPTH.md", "VALIDATION-AS-PROOF.md",
     }
 
     out = [
@@ -719,7 +763,7 @@ def s_session_context() -> str:
         if m:
             files.append((int(m.group(1)), f))
     files.sort(key=lambda x: x[0])
-    files = files[-8:]  # last 8 sessions
+    files = files[-16:]  # Doubled 8 -> 16 (session 274) for wider cross-session table.
     if not files:
         return "_(no recent journals)_"
 
@@ -778,12 +822,17 @@ def s_history_synthesis() -> str:
     of subprocess time and guarantees a complete, fresh synthesis. We strip
     subsections that our own helpers already render (Activity log highlights,
     Difficulty calibrations, Open questions)."""
+    # Expanded 5 -> 10 (session 274) -> 30 (1M-context audit): 30 sessions of
+    # full-body journal synthesis fit comfortably in the briefing budget and
+    # give Claude enough history to spot multi-session arcs (e.g. the
+    # sessions 269-273 validation breadth arc surfacing the info-thermo
+    # triangle).
     raw = ""
     try:
         r = subprocess.run(
             ["python3", str(PROJECT_DIR / "scripts" / "synthesize-history.py"),
-             "--recent", "5", "--no-archive"],
-            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=90, check=False
+             "--recent", "30", "--no-archive"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=240, check=False
         )
         raw = r.stdout.strip()
     except Exception as exc:
@@ -831,10 +880,11 @@ def s_difficulty_calibrations() -> str:
         return "_(no difficulty_revision events recorded — run `make calibrate`)_"
 
     # Bucket by direction
+    # Doubled 80 -> 160 (session 274): wider calibration-error window for long-chain reasoning.
     over = []  # rated hard, actually easy
     under = []  # rated easy, actually hard
     correct = []
-    for target, msg in events[-80:]:
+    for target, msg in events[-160:]:
         ml = msg.lower()
         if re.search(r"rated[^a-z]+(hard|very-hard|millennium|critical)", ml) and re.search(
             r"actually[^a-z]+(easy|trivial|medium)", ml
@@ -847,7 +897,7 @@ def s_difficulty_calibrations() -> str:
         else:
             correct.append((target.strip(), msg.strip()))
 
-    def fmt_items(items, limit=6):
+    def fmt_items(items, limit=12):  # Doubled 6 -> 12 (session 274).
         if not items:
             return "_(none)_"
         out = []
@@ -1041,6 +1091,10 @@ def compose() -> str:
     blocks.append(("Δ since last briefing", diff_block))
 
     blocks.append(("Heartbeat digest (your own most-recent voice)", s_heartbeat_digest()))
+    blocks.append(
+        ("LLM-synthesized narrative (cross-session threads · texture · tensions)",
+         s_llm_narrative())
+    )
     blocks.append(("Strategic carry-forward (what you told yourself to do)", s_carryforward()))
     blocks.append(("Today's plausible plays", s_plausible_plays()))
     blocks.append(("Per-target strategy cards", s_strategy_cards()))
@@ -1066,8 +1120,8 @@ def compose() -> str:
     blocks.append(("Calibration delta (sorry-db changes since last briefing)", s_calibration_delta()))
     blocks.append(("Axiom-experiment dependency matrix", s_axiom_matrix()))
     blocks.append(("Experiment benchmark (empirical grounding)", s_benchmark()))
-    blocks.append(("Cross-session digest (last 20 sessions)", s_cross_session_digest()))
-    blocks.append(("Difficulty calibration errors (last 80 events)", s_difficulty_calibrations()))
+    blocks.append(("Cross-session digest (last 80 sessions)", s_cross_session_digest()))
+    blocks.append(("Difficulty calibration errors (last 160 events)", s_difficulty_calibrations()))
     blocks.append(("Cheat detectors", s_cheat_detectors()))
     blocks.append(("Target knowledge (accumulated, per target)", s_target_knowledge()))
     blocks.append(("Batch targets (easy/trivial grouped by file)", s_batch_targets()))
@@ -1077,10 +1131,11 @@ def compose() -> str:
     emit("briefing", target_id, "tier: REFERENCE (koans · docs · intelligence · history · git · index)")
     blocks.append(("Open questions carried forward (unresolved koans)", s_open_questions()))
     blocks.append(("Docs excerpts (pitfalls · pillars · effort ladder)", s_docs_excerpts()))
+    blocks.append(("Papers index (184 formal scholarship papers in `Papers/`)", s_papers_index()))
     blocks.append(("Intelligence summary (compliance · retro · journal · analytics)", s_intelligence()))
     blocks.append(("Emission health (daemons · queue · last activity)", s_emission_health()))
-    blocks.append(("Recent session context (last 8, compact)", s_session_context()))
-    blocks.append(("Session history synthesis (last 5, full bodies)", s_history_synthesis()))
+    blocks.append(("Recent session context (last 16, compact)", s_session_context()))
+    blocks.append(("Session history synthesis (last 30, full bodies)", s_history_synthesis()))
     blocks.append(("Changes since last session (git)", s_git_context()))
     blocks.append(("Hypothesis annotations", s_hypothesis()))
     blocks.append(("Lean file index (filtered: open-sorrys + recent)", s_lean_index()))

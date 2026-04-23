@@ -193,7 +193,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--activity-log", default=None,
                     help="(legacy) ignored when --shared is on; falls back to current log only")
-    ap.add_argument("--last-sessions", type=int, default=20)
+    ap.add_argument("--last-sessions", type=int, default=60,
+                    help="Session window (default: 60 — bumped from 20 for 1M context)")
     ap.add_argument("--top", type=int, default=6)
     ap.add_argument("--legacy", action="store_true",
                     help="Use legacy single-file parser (pre-session-269)")

@@ -32,7 +32,12 @@ REFERENCES_DB = ".references-db"
 SORRY_DB = ".sorry-db"
 NARRATIVES_DB = ".narratives-db"
 MODEL = "opus"
-MAX_TOKENS = 1024
+# 1M-context audit (session 274): raised 1024 → 4096. Narrative target is
+# 150-250 words (~60-100 output tokens) but the 1024 ceiling left almost
+# no room for extended thinking before committing to the final wording.
+# 4096 gives the model ~3500 tokens of scratch space, which is in line
+# with what recent Opus 4.x reasoning styles want.
+MAX_TOKENS = 4096
 TIMEOUT_SECONDS = 60
 MAX_RETRIES = 2
 RETRY_DELAYS = [5, 15]

@@ -138,7 +138,7 @@ def render_heartbeat(hb: Dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--path", default="Claude.Nature.md")
-    ap.add_argument("--last", type=int, default=3, help="How many most-recent heartbeats")
+    ap.add_argument("--last", type=int, default=10, help="How many most-recent heartbeats (default bumped from 3 → 10 for 1M context)")
     ap.add_argument("--markdown", action="store_true", default=True)
     args = ap.parse_args()
 

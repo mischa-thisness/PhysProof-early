@@ -36,7 +36,7 @@ scripts/start-session.sh
 
 ## Section ordering (attention economics)
 
-The briefing renders 44 `##` sections in five layers:
+The briefing renders 45 `##` sections in five layers:
 
 ### Layer 1 — BRIEF (first 10KB, load-bearing)
 
@@ -46,12 +46,13 @@ Read this before anything else.
 2. **Briefing meta** — generation timestamp, warm/cold, cache state
 3. **Budget capsule** — one line: 5h/7d usage, last proof age, velocity, contagion
 4. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
-5. **Heartbeat digest** — last 3 heartbeats' "To the next me" + "Open wondering" + "Orientation" (verbatim)
-6. **Strategic carry-forward** — deduped "What should happen next" from last 5 journals, ranked by recurrence
-7. **Today's plausible plays** — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
-8. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
-9. **Top proof targets (ranked by impact)** — from `next-target.py`
-10. **Effort audit** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`)
+5. **Heartbeat digest** — last 20 heartbeats' "To the next me" + "Open wondering" + "Orientation" (verbatim). *Expanded from 3 → 6 → 20 across sessions 267–274 as briefing became 1M-context-aware; session 274 also doubles it and introduces the LLM synthesis below.*
+6. **LLM-synthesized narrative** *(session 274, new)* — `claude -p` synthesis across the last 10 journals + 20 heartbeats + 40-session event digest. Produces a thematic read (where-we-are · threads · accelerating-vs-decelerating · tensions · what-to-build-on · single koan). Bounded 5-min wall / $0.50 spend / content-hash cached. See `scripts/llm-narrative-synthesis.py`.
+7. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence. *Doubled from 5/8 → 10/16 → 20/24.*
+8. **Today's plausible plays** — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
+9. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
+10. **Top proof targets (ranked by impact)** — from `next-target.py`
+11. **Effort audit** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`)
 
 ### Layer 2 — AWARENESS (numeric state)
 
@@ -63,37 +64,37 @@ Read this before anything else.
 
 ### Layer 3 — INVESTIGATIVE (deep-dive)
 
-16. **Contagion-aware priority ranking** — from `.priority-ranking.json`
-17. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
-18. **Near-complete proof sketches** (>70% done)
-19. **Axiom dependency per target** — per-target axioms + validating experiments + trust levels
-20. **Axiom stratification** — trust-level distribution
-21. **Conditional-form tautologies** — done-count inflation check
-22. **Axiom-experiment dependency matrix** — coverage headline
-23. **Experiment benchmark** — empirical grounding stats
-24. **Cross-session digest** (last 20 sessions) — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
-25. **Difficulty calibration errors** — over-rated / under-rated split from activity.log
-26. **Cheat detectors** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
-27. **Target knowledge** — accumulated per-target learning
-28. **Batch targets** — easy/trivial sorrys grouped by file
-29. **Codebase audit** (dynamic, by difficulty + file)
+17. **Contagion-aware priority ranking** — from `.priority-ranking.json`
+18. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
+19. **Near-complete proof sketches** (>70% done)
+20. **Axiom dependency per target** — per-target axioms + validating experiments + trust levels
+21. **Axiom stratification** — trust-level distribution
+22. **Conditional-form tautologies** — done-count inflation check
+23. **Axiom-experiment dependency matrix** — coverage headline
+24. **Experiment benchmark** — empirical grounding stats
+25. **Cross-session digest** (last 40 sessions, top 12 per category) — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations. *Doubled from 20/6 → 40/12 in session 274.*
+26. **Difficulty calibration errors** — over-rated / under-rated split from activity.log, last 160 events (doubled from 80 in session 274)
+27. **Cheat detectors** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
+28. **Target knowledge** — accumulated per-target learning
+29. **Batch targets** — easy/trivial sorrys grouped by file
+30. **Codebase audit** (dynamic, by difficulty + file)
 
 ### Layer 4 — REFERENCE (on-demand context)
 
-30. **Open questions carried forward** — Claude.Nature.md core koans + per-session unresolved
-31. **Docs excerpts** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
-32. **Intelligence summary** — emission compliance, retrospective, journal quality, analytics
-33. **Emission health** — daemon status, queue depth, last emission timestamp
-34. **Recent session context** — compact 8-session table with proved count + goal
-35. **Session history synthesis** — full bodies of last 5 sessions (for long-chain context)
-36. **Changes since last session** — git log + diff stat
-37. **Hypothesis annotations** — tagged `phys-docs` annotations
-38. **Lean file index** — filtered to files with open sorrys + modified-this-week
+31. **Open questions carried forward** — Claude.Nature.md core koans + per-session unresolved (window doubled: 24 → 48 sessions scanned; top 8 → top 16 carry-overs; per-entry cap 800 → 1600 chars in session 274)
+32. **Docs excerpts** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
+33. **Intelligence summary** — emission compliance, retrospective, journal quality, analytics
+34. **Emission health** — daemon status, queue depth, last emission timestamp
+35. **Recent session context** — compact 16-session table with proved count + goal (doubled from 8 in session 274)
+36. **Session history synthesis** — full bodies of last 10 sessions (doubled from 5 in session 274) for long-chain context
+37. **Changes since last session** — git log + diff stat
+38. **Hypothesis annotations** — tagged `phys-docs` annotations
+39. **Lean file index** — filtered to files with open sorrys + modified-this-week
 
 ### Layer 5 — SELF-AUDIT
 
-39. **Known blind spots** — stale/missing/invalid input sources flagged by `briefing-self-audit.py`
-40. **Your instructions for session N** — task-relevant 10-step checklist
+40. **Known blind spots** — stale/missing/invalid input sources flagged by `briefing-self-audit.py`
+41. **Your instructions for session N** — task-relevant 10-step checklist
 
 ## Helpers
 
@@ -111,10 +112,52 @@ All live in `scripts/`. Each reads from static project state, never mutates.
 | `docs-excerpts.py` | Top-3 from GOTCHAS/STRATEGY/EFFORT/FRONTIER | `docs/*.md` |
 | `briefing-self-audit.py` | Input freshness + blind-spot ribbon | all scanner JSONs |
 | `plausible-plays.py` | 3-4 synthesized plays from budget + state + heartbeat | `.sorry-db`, `.priority-ranking.json`, `Claude.Nature.md`, `data/experiment-benchmark.json` |
+| `llm-narrative-synthesis.py` *(session 274)* | `claude -p` one-shot narrative synthesis (texture · threads · tensions · directional reads) for the BRIEF tier. Content-hash cached under `.llm-narrative-cache/`. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 40 --top 12`, `Claude.Nature.md` koans, `.sorry-db` snapshot |
 
 Each helper handles missing inputs gracefully (returns `_(source unavailable)_`).
 None raise; the composer never crashes from a helper failure — it renders
 whatever the helper produced, even if it's just a fallback line.
+
+## LLM-synthesized narrative (session 274)
+
+`llm-narrative-synthesis.py` is the first helper that *spends Claude tokens*
+rather than just reading static state. It's the answer to a class of signal the
+scanner helpers can't produce: thematic drift, tone shifts, compounding
+threads, decelerating ones, tensions the project is holding in suspension.
+
+**Contract:**
+
+- **Inputs.** Last 10 journals (trimmed to load-bearing sections only: Goal /
+  What-we-proved / What-we-advanced / What-worked / Lessons / Next-notes /
+  Open-questions / Surprises — code fences dropped), `extract-heartbeat-digest.py
+  --last 20`, `cross-session-digest.py --last-sessions 40 --top 12`, the
+  `Claude.Nature.md` koans block (up to 3000 chars), and a one-line sorry-db
+  snapshot. Hard cap 200KB combined.
+- **Prompt.** Asks for **700–1400 words** structured in six fixed sections:
+  *Where we are · Threads · Accelerating-vs-decelerating · Unresolved tensions
+  · What this session should build on · One question worth holding*.
+- **Budget.** `claude -p --model opus --max-budget-usd 0.50 --no-session-persistence`
+  with 5-minute wall timeout.
+- **Cache.** SHA1 of the digest → `.llm-narrative-cache/<key>.md`. Re-runs
+  inside the same input-state are free. Cache GCs to most-recent 20 entries.
+- **Graceful degradation.** If `claude` is missing, unauthenticated, times
+  out, or returns empty, the composer's `s_llm_narrative()` renders the
+  fallback stub without failing the rest of the briefing.
+
+**Why this lives in BRIEF and not REFERENCE.** The BRIEF tier carries
+*load-bearing strategic signal.* Heartbeats are verbatim prior voice;
+carry-forward is deduped prior directives; the LLM narrative is the *read*
+of the prior voice — the gestalt that emerges only when you hold 10 sessions
+and 20 heartbeats in mind at once. It's meant to be read before the awareness
+layer so concrete numeric state (build status, sorry counts, priority
+ranking) can be interpreted through the narrative, not reduced to it.
+
+**When to tune.** If the narrative starts sounding formulaic (same six
+headings producing similar prose), rotate the prompt template in
+`PROMPT_TEMPLATE`. If it drifts into preamble or trails off, tighten the
+"No preamble · cite evidence · plain markdown" constraint block. If the
+input is too large for the call to finish in 5 min, reduce `--journals`
+first, then `--heartbeats`.
 
 ## Composer contract
 
@@ -183,23 +226,27 @@ SESSION_ID=test TMPDIR_SESSION=/tmp/test-tmp PROJECT_DIR=$(pwd) \
   python3 scripts/compose-briefing.py
 ```
 
-## Comparison: v1 vs v2
+## Comparison: v1 vs v2 vs v2.2 (session 274)
 
-| | v1 (heredoc) | v2 (composer) |
-|---|---|---|
-| Implementation | bash heredoc in start-session.sh | Python composer + 10 helpers |
-| Sections | 23 | 44 |
-| Ordering | Execution order of scanners | Attention economics (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) |
-| Heartbeat integration | None | Last 3 heartbeats' "To-the-next-me" verbatim at top |
-| Carry-forward | None | Top 8 deduped directives from last 5 journals |
-| Plausible plays | None | 3-4 synthesized from budget + state + heartbeat |
-| Per-target strategy | None | Win/loss + blocker + verdict per open sorry |
-| Cross-session digest | None (just last session) | Patterns/pivots/discoveries across last 20 |
-| Self-audit | None | Input freshness + blind-spot ribbon at end |
-| Section fingerprints | None | SHA1 per section for drift detection |
-| Prev-briefing diff | None | `.session-briefing.prev.md` + Δ-block at top |
-| Size typical | ~103KB | ~90KB (higher signal density) |
-| Empty sections | Several (raw dumps + "(unavailable)") | 0 |
+| | v1 (heredoc) | v2 (267, composer) | v2.2 (274, 1M-context · LLM synthesis) |
+|---|---|---|---|
+| Implementation | bash heredoc in start-session.sh | Python composer + 10 helpers | + 11th helper `llm-narrative-synthesis.py` (spends Claude tokens) |
+| Sections | 23 | 44 | 45 |
+| Ordering | Execution order of scanners | Attention economics | unchanged (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) |
+| Heartbeat digest | None | Last 3 | Last 20 |
+| Carry-forward window | None | Last 5 journals · top 8 | Last 20 journals · top 24 |
+| Plausible plays | None | 3-4 | unchanged |
+| Cross-session digest | None | Last 20 sessions · top 6 | Last 40 sessions · top 12 |
+| Full-body history | None | Last 5 sessions | Last 10 sessions |
+| Session context table | None | Last 8 | Last 16 |
+| Difficulty calibration window | None | Last 80 events · top 6 | Last 160 events · top 12 |
+| Open-questions scan | None | Last 24 sessions · top 8 | Last 48 sessions · top 16 |
+| LLM-synthesized narrative | None | None | **NEW** — 700-1400-word thematic synthesis in BRIEF tier, content-hash cached |
+| Self-audit | None | Input freshness | unchanged |
+| Section fingerprints | None | SHA1 | unchanged |
+| Prev-briefing diff | None | `.session-briefing.prev.md` + Δ | unchanged |
+| Size typical | ~103KB | ~90KB | ~180-260KB (wider windows + LLM section) |
+| Empty sections | Several | 0 | 0 |
 
 ## Session-specific wisdom
 

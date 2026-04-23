@@ -434,8 +434,8 @@ def main():
         description='Synthesize PhysProof journal history for session briefing')
     parser.add_argument('--no-archive', action='store_true',
                         help='Skip full journal archive (saves ~70K tokens)')
-    parser.add_argument('--recent', type=int, default=5,
-                        help='Number of recent sessions for context (default: 5)')
+    parser.add_argument('--recent', type=int, default=20,
+                        help='Number of recent sessions for context (default: 20 — bumped from 5 for 1M context)')
     parser.add_argument('--journal-dir', default='JOURNAL',
                         help='Journal directory (default: JOURNAL)')
     parser.add_argument('--activity-log', default='JOURNAL/activity.log',

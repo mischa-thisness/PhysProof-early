@@ -424,9 +424,12 @@ PID_GIT=$!
 ) > "$TMPDIR_SESSION/hypothesis.md" &
 PID_HYPOTHESIS=$!
 
-# 8. History synthesis (last 24 sessions, full content, no compaction)
+# 8. History synthesis (last 10 sessions full bodies — doubled from 5 in session 274
+# for comprehensive chained reasoning). The composer's s_history_synthesis()
+# regenerates in-process to dodge the parallel-write race; this TMPDIR write
+# is a fallback used by s_open_questions when the cached hist is large enough.
 (
-    python3 scripts/synthesize-history.py --recent 5 --no-archive 2>/dev/null || echo "(history synthesis failed)"
+    python3 scripts/synthesize-history.py --recent 10 --no-archive 2>/dev/null || echo "(history synthesis failed)"
 ) > "$TMPDIR_SESSION/history.md" &
 PID_HISTORY=$!
 

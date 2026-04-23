@@ -137,9 +137,11 @@ def load_lean_source(file_path):
         try:
             with open(file_path, encoding="utf-8") as f:
                 content = f.read()
-            # Truncate very long files to avoid token explosion
-            if len(content) > 15000:
-                content = content[:15000] + "\n\n[... truncated at 15000 chars ...]"
+            # 1M-context audit (session 274): raised 15000 → 80000. The earlier
+            # cap was tuned for small-context models; at 1M tokens an 80KB file
+            # is trivial. Most PhysProof modules are < 40KB anyway.
+            if len(content) > 80000:
+                content = content[:80000] + "\n\n[... truncated at 80000 chars ...]"
             return content
         except (IOError, UnicodeDecodeError):
             pass
@@ -241,7 +243,7 @@ REFERENCES:
 
 LEAN SOURCE (read for mathematical content, type signatures, proof structure):
 ```lean
-{lean_source[:8000]}
+{lean_source[:60000]}
 ```
 
 Write the complete HTML paper now. Start with <h2> title."""
