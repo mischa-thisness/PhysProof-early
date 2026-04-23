@@ -245,6 +245,103 @@ theorem triangle_sides_dimensional_types :
   · rfl
   · rfl
 
+/-! ## Operational fourth vertex: Triangle → Tetrahedron
+
+    The three Triangle sides (causal-set action, minimum spin label,
+    area gap) are all *theoretical* minimum quanta — each is the
+    smallest quantum that a particular discretization scheme admits.
+    A structurally distinct fourth vertex is the *operational*
+    parameter that makes the discretization agree with experiment:
+    the Barbero-Immirzi parameter `γ ≈ 0.2375` (Meissner 2004;
+    Domagala-Lewandowski 2004).
+
+    The Barbero-Immirzi parameter is fixed by demanding that LQG's
+    predicted Bekenstein-Hawking entropy `S_BH = A/(4 G ℏ)` match
+    the classical value on a Schwarzschild horizon. It is not a
+    minimum quantum (it is dimensionless and has value
+    `≈ 0.2375`, which is `< 1`); rather, it is an operational
+    calibration that ties the spin-network area gap to the
+    Schwarzschild entropy of classical gravity. This distinct
+    role warrants a fourth vertex.
+
+    Mirrors session-275's info-thermo Tetrahedron (Moreva 2014
+    operational visibility as 4th vertex) and session-279's
+    holographic Tetrahedron (GW150914 dynamic formation as 4th
+    vertex). Completes the Triangle → Tetrahedron extension
+    pattern across all three families. -/
+
+/-- **Pregeometric Tetrahedron.** Extends the `Triangle` structure
+    with a fourth vertex representing the operational calibration
+    that makes LQG-style discretization match observed BH entropy.
+    Canonical witness: the Barbero-Immirzi parameter `γ ≈ 0.2375`
+    (Meissner 2004). -/
+structure Tetrahedron extends Triangle where
+  /-- Operational calibration witness. The Barbero-Immirzi parameter
+      is fixed by requiring LQG's predicted BH entropy to match the
+      classical `A/4` formula; it is not a minimum quantum but an
+      operational parameter tying discrete spin-networks to classical
+      gravity. Canonical value: `≈ 0.2375` (Meissner 2004). -/
+  operational_calibration_side : Measurement
+
+/-- **Canonical pregeometric Tetrahedron.** Extends the canonical
+    Triangle with `lqg_barbero_immirzi_parameter` as the operational
+    fourth vertex. -/
+def canonicalTetrahedron : Tetrahedron where
+  causal_set_side := bd_2d_chain_action
+  spin_network_side := lqg_min_nonzero_spin_label
+  lqc_bounce_side := lqc_area_gap_over_planck_squared
+  operational_calibration_side := lqg_barbero_immirzi_parameter
+
+/-! ## Tetrahedron projection -/
+
+/-- **Projection theorem.** The Tetrahedron's `toTriangle` accessor
+    recovers the canonical Triangle from the canonical Tetrahedron
+    by dropping the operational vertex. -/
+theorem canonicalTetrahedron_toTriangle :
+    canonicalTetrahedron.toTriangle = canonicalTriangle := rfl
+
+/-- The operational-calibration side of the canonical Tetrahedron
+    is the Barbero-Immirzi parameter measurement. -/
+theorem canonicalTetrahedron_operational :
+    canonicalTetrahedron.operational_calibration_side =
+      lqg_barbero_immirzi_parameter := rfl
+
+/-! ## Operational-vertex properties -/
+
+/-- **Operational calibration value is positive.** `γ ≈ 0.2375 > 0`. -/
+theorem canonicalTetrahedron_operational_positive :
+    (0 : ℝ) <
+      (canonicalTetrahedron.operational_calibration_side.value : ℝ) := by
+  simp only [canonicalTetrahedron, lqg_barbero_immirzi_parameter]
+  norm_num
+
+/-- **Operational calibration is strictly less than 1.** Unlike
+    the three minimum-quantum sides (all ≥ 1), the operational
+    vertex is `< 1`. This is the structural witness that the
+    fourth vertex plays a *distinct* role from the three Triangle
+    vertices: it is a calibration parameter, not a minimum
+    quantum, so its value need not respect the `≥ 1` unity. -/
+theorem operational_below_minimum_quantum_threshold :
+    (canonicalTetrahedron.operational_calibration_side.value : ℝ) < 1 := by
+  simp only [canonicalTetrahedron, lqg_barbero_immirzi_parameter]
+  norm_num
+
+/-- **All four Tetrahedron vertices are strictly positive.**
+    Non-degeneracy across the four regimes. -/
+theorem tetrahedron_all_positive :
+    (0 : ℝ) < (canonicalTetrahedron.causal_set_side.value : ℝ) ∧
+    (0 : ℝ) < (canonicalTetrahedron.spin_network_side.value : ℝ) ∧
+    (0 : ℝ) < (canonicalTetrahedron.lqc_bounce_side.value : ℝ) ∧
+    (0 : ℝ) <
+      (canonicalTetrahedron.operational_calibration_side.value : ℝ) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [canonicalTetrahedron, bd_2d_chain_action]; norm_num
+  · simp only [canonicalTetrahedron, lqg_min_nonzero_spin_label]; norm_num
+  · simp only [canonicalTetrahedron, lqc_area_gap_over_planck_squared]
+    norm_num
+  · simp only [canonicalTetrahedron, lqg_barbero_immirzi_parameter]
+    norm_num
+
 /-! ## Type checks -/
 
 #check Triangle
@@ -258,6 +355,13 @@ theorem triangle_sides_dimensional_types :
 #check triangle_minimum_quantum
 #check triangle_all_positive
 #check triangle_sides_dimensional_types
+#check Tetrahedron
+#check canonicalTetrahedron
+#check canonicalTetrahedron_toTriangle
+#check canonicalTetrahedron_operational
+#check canonicalTetrahedron_operational_positive
+#check operational_below_minimum_quantum_threshold
+#check tetrahedron_all_positive
 
 end Pregeometry
 end PhysProof
