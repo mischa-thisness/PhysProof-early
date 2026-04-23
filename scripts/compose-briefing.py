@@ -572,6 +572,69 @@ def s_open_questions() -> str:
     return "\n".join(out).rstrip()
 
 
+def s_mandatory_docs() -> str:
+    """Hard directive: the orchestrator must Read every `docs/*.md` file
+    before taking any action this session. Summaries elsewhere in the
+    briefing (s_docs_excerpts, priority blocks, etc.) are *not* a
+    substitute — they are lossy. The source files are the contract.
+
+    This section is placed in the BRIEF tier so it is the first thing the
+    orchestrator sees after the meta/budget header. CLAUDE.md also carries
+    this directive under 'Reference Documents'."""
+    docs_dir = PROJECT_DIR / "docs"
+    if not docs_dir.is_dir():
+        return "_(docs/ directory missing — briefing contract cannot be established)_"
+    files = sorted(docs_dir.glob("*.md"))
+    if not files:
+        return "_(no docs/*.md files found)_"
+
+    always_load = {
+        "ARCHITECTURE.md", "SESSION-PROTOCOL.md", "BRIEFING-SYSTEM.md",
+        "EFFORT-PROTOCOL.md", "PARALLEL-SESSIONS.md", "AUDIT-PROTOCOL.md",
+        "DASHBOARD-GUIDE.md", "GOTCHAS.md", "STRATEGY.md",
+        "AXIOM-DISCHARGE-PROTOCOL.md", "NEXT-LOOP-INSTRUCTIONS.md",
+    }
+
+    out = [
+        "**This is a hard instruction, not a suggestion.** Before taking any action",
+        "this session, use the Read tool on each file listed under *Always-load* below.",
+        "Summaries elsewhere in this briefing are lossy — reading the full file at",
+        "session start is the contract. The closing self-audit asks you to confirm.",
+        "",
+        "**Always-load (read every session):**",
+        "",
+    ]
+    listed_always: List[str] = []
+    listed_ref: List[str] = []
+    for p in files:
+        rel = p.relative_to(PROJECT_DIR)
+        try:
+            size = p.stat().st_size
+        except OSError:
+            size = 0
+        line = f"- `{rel}` ({size:,} bytes)"
+        if p.name in always_load:
+            listed_always.append(line)
+        else:
+            listed_ref.append(line)
+
+    out.extend(listed_always if listed_always else ["_(no always-load docs found)_"])
+
+    if listed_ref:
+        out.append("")
+        out.append("**Reference-only (read when topical):**")
+        out.append("")
+        out.extend(listed_ref)
+
+    out.append("")
+    out.append(
+        "See `CLAUDE.md` § Reference Documents for per-file purpose. "
+        "Parallel proof agents receive the same directive via "
+        "`scripts/meta-orchestrator.py` prompt generation."
+    )
+    return "\n".join(out)
+
+
 def s_docs_excerpts() -> str:
     return run_helper("docs-excerpts.py", timeout=10)
 
@@ -964,8 +1027,11 @@ def compose() -> str:
     emit("briefing", target_id, "compose start", depth=2)
 
     # ── BRIEF layer ────────────────────────────────────────────────────────
-    emit("briefing", target_id, "tier: BRIEF (meta · budget · diff · heartbeat · plays · effort)")
+    emit("briefing", target_id, "tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)")
     blocks: List[Tuple[str, str]] = []
+    # Hard directive: the orchestrator must Read every docs/*.md before acting.
+    # Placed first so it is impossible to miss. See s_mandatory_docs() docstring.
+    blocks.append(("MANDATORY DOCS — read before any action", s_mandatory_docs()))
     blocks.append(("Briefing meta", s_meta()))
     blocks.append(("Budget capsule", s_budget()))
 

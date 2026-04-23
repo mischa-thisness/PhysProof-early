@@ -478,18 +478,26 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 
 ## Reference Documents
 
-Detailed reference material in `docs/`. Read on demand:
+**MANDATORY — load at session start, before any action.** Files under `docs/` are part of the session contract, not "on demand." The briefing composer injects a hard "Read all `docs/*.md`" directive into every briefing, and `meta-orchestrator.py` injects the same directive into every generated proof-agent prompt. Summaries elsewhere in the briefing are *not* a substitute — read the real files.
+
+**Always-load (every session, every orchestrator, every sub-agent working in this repo):**
 
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Directory tree, conceptual architecture (3 layers + bootstrap), build order (8 parallel tracks), phase descriptions (0-9)
 - **[docs/SESSION-PROTOCOL.md](docs/SESSION-PROTOCOL.md)** — Session lifecycle (`make session`/`end`/`superend`/`loop-start`/`loop-end`), close-out protocol, journal requirements (3 acts + reference), workflow commands, hooks, autonomous loop protocol
 - **[docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md)** — Briefing composer v2 (session 267): 10 synthesis helpers, 44-section attention-economics ordering (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT), section fingerprints, prev-briefing diff. Read this before modifying `scripts/compose-briefing.py` or `scripts/start-session.sh` step 10.
-- **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Read when feeling stuck. Enforced via `make effort TARGET=X`.
+- **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
-- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 21-dimension integrity system, audit script details, build-gated linters, known findings, resolved issues
+- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 22-dimension integrity system, audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
-- **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
+- **[docs/AXIOM-DISCHARGE-PROTOCOL.md](docs/AXIOM-DISCHARGE-PROTOCOL.md)** — How to retire axioms honestly (vs. discharging against themselves)
+- **[docs/NEXT-LOOP-INSTRUCTIONS.md](docs/NEXT-LOOP-INSTRUCTIONS.md)** — Carry-forward instructions for autonomous-loop iterations
+
+**Reference-only (load when topical):**
+
+- **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
+- **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Per-sorry Mathlib blocker snapshot (consult on stuck sorrys; 624-line reference dump)
 - **[paper/awareness/](paper/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
 
 ## AWARENESS Capstone (Phase 10, session 257)

@@ -185,7 +185,20 @@ def generate_agent_prompt(agent_id, assignment):
 
     return f"""You are proof agent `{agent_id}` in PhysProof's parallel meta-orchestrator.
 
-## SETUP (mandatory first step)
+## MANDATORY DOCS (read before anything else)
+Use the Read tool on each of these files BEFORE running SETUP. Summaries in this
+prompt are lossy — the source files are the contract. Skipping this step is the
+most common source of agent drift (wrong vocabulary, wrong protocol, faked proofs).
+
+  - `CLAUDE.md` — project conventions (NEVER fake a proof, effort protocol, sorry rules)
+  - `docs/EFFORT-PROTOCOL.md` — per-target effort minimums, attempt ladder, post-mortem
+  - `docs/PARALLEL-SESSIONS.md` — sub-agent template, worktree isolation, post-parallel checklist
+  - `docs/GOTCHAS.md` — Lean4/Mathlib pitfalls, PhysProof-specific traps
+  - `docs/AUDIT-PROTOCOL.md` — honest-count rules, build-gated linters, known findings
+  - `docs/AXIOM-DISCHARGE-PROTOCOL.md` — how to retire axioms honestly (vs. self-discharge)
+  - `docs/SESSION-PROTOCOL.md` — close-out protocol, journal requirements
+
+## SETUP (mandatory after docs read)
 1. Run: `bash scripts/setup-worktree.sh`
 2. Verify build: `{build_cmd}`
    If build fails, try: `rm -rf .lake && bash scripts/setup-worktree.sh`
