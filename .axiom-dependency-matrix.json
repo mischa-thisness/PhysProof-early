@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T04:38:36.971886+00:00",
+  "generated": "2026-04-23T13:47:05.585877+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -5045,6 +5045,27 @@
       ]
     },
     {
+      "name": "lqc_critical_density_ratio",
+      "display_name": "LQC bounce critical density \u03c1_c / \u03c1_Planck (APS 2006)",
+      "file": "PhysProof/Validation/LoopQuantumCosmologyBounceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lqc_area_gap_over_planck_squared",
+      "display_name": "LQC minimum-area gap \u0394 / \u2113_P\u00b2 (Ashtekar-Lewandowski 2004)",
+      "file": "PhysProof/Validation/LoopQuantumCosmologyBounceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lqc_bounce_identity",
+      "display_name": "LQC bounce-identity \u03c1 / \u03c1_c = 1 (Ashtekar-Singh 2011)",
+      "file": "PhysProof/Validation/LoopQuantumCosmologyBounceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "muon_amu_fnal",
       "display_name": "Muon anomalous magnetic moment (Fermilab 2023)",
       "file": "PhysProof/Validation/MuonGMinus2Test.lean",
@@ -8948,7 +8969,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 139,
+    "total_experiments": 142,
     "axioms_with_experiment_coverage": 43,
     "coverage_pct": 33.6,
     "by_level": {

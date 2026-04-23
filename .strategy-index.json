@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T21:22:31.229324",
+  "generated": "2026-04-23T07:46:56.096635",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -11925,6 +11925,82 @@
       "session": 269,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**What worked \u2014 scanner fix.** The path-dependence was interesting. I",
+      "session": 270,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What worked \u2014 atomic commit discipline.** Each commit left the tree",
+      "session": 270,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't \u2014 the first falsifier proof.** I wrote",
+      "session": 270,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern worth keeping**: for `\u00ac (m.consistentWith bound)` proofs, use",
+      "session": 270,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u00ac (m.consistentWith bound)"
+      ]
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 270,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`consistentWith` is set-inclusion, not structural.** When I tried",
+      "session": 270,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "consistentWith"
+      ]
+    },
+    {
+      "description": "**Bare-short-name usage in Lean source cannot be scoped textually",
+      "session": 270,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**File-level sorry-db nodes make axiom attribution coarse-grained",
+      "session": 270,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising this session.**",
+      "session": 270,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Dead axioms outnumber live ones.** Of 128 project axioms, only 43",
+      "session": 270,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Agent H was right and under-credited.** Session 269's Agent H",
+      "session": 270,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The YAML-prose longLine linter was a red herring for the first",
+      "session": 270,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14046,6 +14122,31 @@
       "type": "discovery",
       "context": "MyrheimMeyerHighDimTest.lean",
       "description": "Added 3 high-d Myrheim-Meyer rational benchmarks (d=5: 1/224, d=6: 1/840, d=7: 1/3168) with pairwise-disjoint bands. quantum_gravity domain 14 to 17 (+3). Physical falsifier: no f_obs can sit in two bands simultaneously"
+    },
+    {
+      "type": "discovery",
+      "context": "fockspace_refactor_v2_deferred",
+      "description": "Agent F delivered after 64 min / 339k tokens: BosonNParticleSpace.instCompleteSpace now closes via inferInstance over UniformSpace.Completion.completeSpace (MUST met). Approach: algebraic abbrev BosonNParticleAlg with IPS instances, then def BosonNParticleSpace := HilbertSymmetricPower wrapper, Fock"
+    },
+    {
+      "type": "strategy",
+      "context": "session_270",
+      "description": "session 270: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_270",
+      "description": "Python scanner fix: replace axiom-dependency-matrix.py file-level co-location heuristic with #print axioms / collectAxioms cross-check. Secondary: sweep long-line linter warnings in @dashboard YAML + TestablePrediction docstrings."
+    },
+    {
+      "type": "discovery",
+      "context": "axiom-dependency-matrix.py",
+      "description": "5 truly-dead axioms leak 128 phantom experiment attributions via file-co-location: OSHamiltonian_axiom is fine (used in its file), but Spin10.instTopologicalSpace, Spin10.instCompactSimpleLieGroup, inclSU5_Spin10_injective, Pregeometry.dilworth_statement, Pregeometry.order_plus_number_eq_geometry ar"
+    },
+    {
+      "type": "pattern",
+      "context": "axiom-dependency-matrix.py",
+      "description": "Session 270 scanner fix: strip-comments + mask-axiom-regions + namespace-scoped bare-short-name matching. 3 qualification tiers (full / PhysProof-stripped / bare-short-in-namespace). Dead-axiom attribution dropped from 128 ghost edges to 0 verified; coverage went from inflated 71.1% to honest 33.6%."
     }
   ],
   "effectiveness": [
@@ -17799,10 +17900,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1645,
+    "journal_insights": 1657,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 24,
+    "activity_events": 29,
     "effectiveness_scored": 249
   },
   "by_module": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T21:22:31.295928",
+  "generated": "2026-04-23T07:46:56.146174",
   "total_triaged": 2,
   "verdicts": {
     "LIKELY_FALSE": 2
@@ -11,9 +11,14 @@
       "line": 1442,
       "status": "stuck",
       "difficulty": "hard",
-      "attempts": 1,
+      "attempts": 2,
       "verdict": "LIKELY_FALSE",
       "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "2 attempts, marked stuck"
+        },
         {
           "check": "false_pattern",
           "verdict": "LIKELY_FALSE",

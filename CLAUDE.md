@@ -527,7 +527,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-22T21:22:52-06:00 -->
+<!-- Last updated: 2026-04-23T07:47:08-06:00 -->
 
 ## Current Project State
 
@@ -557,8 +557,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       269 sessions
+       270 sessions
 
 ### Next Priority
-1. **Dedicated FockSpace refactor session.** Agent A's 853164ef PATH FORWARD doc is the starting point. Allocate ~5 hours, 3-commit split: (1) rename + introduce `HilbertSymmetricPower` wrapper instance, (2) continuous-extension harness for creation/annihilation via `UniformSpace.Completion.map`, (3) CCR/vacuum downstream rewire. Worth running with 1 agent rather than parallel since state mutations don't parallelize.
-2. **Fix axiom-dependency-matrix.py scanner semantics.** Agent H's discovery: r
+1. **FockSpace refactor session.** Still the dominant carry-forward.
+   Agent A's `853164ef` PATH FORWARD doc (in-source, lines 1509-1519)
+   is the 3-commit split. 5-hour budget, single-threaded. This was
+   the item I recommended at session open; Mischa deferred it.
+
+2. **Continue quantum_gravity breadth if proof pool stays dry.** The
+   domain is now at 20 entries. The `other` domain is at 2 and
+   `information_theory` at 11 — both smaller. A Jaynes-Cummings QED
+   benchmark or a Page-Wootter

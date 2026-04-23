@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T21:22:30.368889",
+  "generated": "2026-04-23T07:46:55.705397",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -25036,9 +25036,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-22T21:21:51.008687",
-      "last_attempt_notes": "[partial] refactor:HilbertSymmetricPower wave-1+2: Agent A infra wired + 4 boson-sector instances typecheck via inferInstance; 22 downstream cascade errors exceed 2-sorry cap; retreated with PATH FORWARD doc. Agent F wave-2 retry silent/abandoned. Next session: 5hr 3-commit split per 853164ef.",
+      "attempts": 2,
+      "last_attempt": "2026-04-22T22:01:59.761966",
+      "last_attempt_notes": "[success] wave-2-boson-only: redefine BosonNParticleSpace as HilbertSymmetricPower; reorder instances; lift creation/annihilation via Completion.map: closes via inferInstance, full build green, 7 new sorrys over 4-cap",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -32017,7 +32017,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 136,
+      "line": 140,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -32063,7 +32063,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] QCD validation",
-      "line": 147,
+      "line": 151,
       "missing_typeclasses": [],
       "name": "theorem proton_mass_supports_gap",
       "reference": "",
@@ -41873,6 +41873,30 @@
       "relevance": "B\u00e9rut et al. (Nature 483, 2012) directly measured the kT ln 2 energy cost",
       "ref": "B\u00e9rut et al., Nature 483, 187-189 (2012); Jun et al. (2014)",
       "url": "https://doi.org/10.1038/nature10872",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/LoopQuantumCosmologyBounceTest.lean",
+      "body": "# LQC Bounce \u2014 Critical Density, Area Gap, Bounce Identity\n\nThis file exposes three numeric predictions of Loop Quantum Cosmology (LQC) as\n`TestablePrediction` benchmark entries against their published central values.\n\n## Main definitions\n\n- `lqc_critical_density_ratio`  : \u03c1_c / \u03c1_Planck \u2248 0.41 (APS 2006)\n- `lqc_area_gap_over_planck\u00b2`   : \u0394 / \u2113_P\u00b2 \u2248 5.17 (LQG area operator)\n- `lqc_bounce_identity`         : \u03c1 / \u03c1_c = 1 exactly at the bounce\n\n## Physics context\n\nThe LQC modified Friedmann equation `H\u00b2 = (8\u03c0G/3) \u03c1 (1 \u2212 \u03c1/\u03c1_c)` smoothly\nreplaces the big-bang singularity with a symmetric quantum bounce. The\ncritical density \u03c1_c is set by the LQG area gap \u0394 via\n`\u03c1_c = \u221a3 / (32\u03c0\u00b2 \u03b3\u00b3) \u00b7 \u03c1_Planck`, with \u03b3 the Barbero-Immirzi parameter\n(measured at \u03b3 \u2248 0.2375 in session 269's `ImmirziBarberoTest.lean`). Plugging\n\u03b3 in gives \u03c1_c / \u03c1_Planck \u2248 0.41 \u2014 the universe bounces at about 40 % of the\nPlanck density, never crossing it. This is the central numeric prediction.\n\n## References\n\n- Ashtekar, A., Pawlowski, T. & Singh, P. (2006). \"Quantum Nature of the Big\n  Bang.\" *Phys. Rev. Lett.* **96**, 141301. arXiv:gr-qc/0602086.\n- Ashtekar, A. & Singh, P. (2011). \"Loop Quantum Cosmology: A Status\n  Report.\" *Class. Quantum Grav.* **28**, 213001. arXiv:1108.0893.\n- Ashtekar, A. & Lewandowski, J. (2004). \"Background independent quantum\n  gravity: a status report.\" *Class. Quantum Grav.* **21**, R53.\n- Meissner, K.A. (2004). \"Black-hole entropy in loop quantum gravity.\"\n  *Class. Quantum Grav.* **21**, 5245. (Barbero-Immirzi \u03b3 \u2248 0.2375.)\n- PhysProof session 269: `ImmirziBarberoTest.lean` (\u03b3 benchmark).\n- PhysProof session 254 journal: `areaSpectrum_discrete` proved.",
+      "id": "loop_quantum_cosmology_bounce_test",
+      "label": "Loop Quantum Cosmology \u2014 Bounce Critical Density & Area Gap",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three LQC benchmarks: the critical-density ratio \u03c1_c / \u03c1_Planck \u2248 0.41 at the quantum bounce (Ashtekar-Pawlowski-Singh 2006), the minimum-area gap \u0394 / \u2113_P\u00b2 \u2248 5.17 derived from the Barbero-Immirzi parameter (\u03b3 \u00b7 4\u221a3 \u03c0 with \u03b3 = 0.2375), and the exact bounce-identity \u03c1 / \u03c1_c = 1 at the moment of recollapse. Plus a Popper-style falsifier: LQC fails if the critical density can reach the Planck density (\u03c1_c / \u03c1_Planck \u2265 1).",
+      "relevance": "Loop Quantum Cosmology replaces the classical Big Bang singularity with a quantum bounce. The modified Friedmann equation H\u00b2 = (8\u03c0G/3) \u03c1 (1 - \u03c1/\u03c1_c) drives the universe through a finite-volume minimum at \u03c1 = \u03c1_c before re-expanding. Ashtekar-Pawlowski-Singh (PRL 96, 141301, 2006) derived the critical density \u03c1_c \u2248 0.41 \u03c1_Planck from the area-gap eigenvalue \u0394 of the LQG area operator, closing the loop between LQC and LQG. The Barbero-Immirzi parameter \u03b3 (measured via black-hole entropy matching at \u03b3 \u2248 0.2375) enters \u03c1_c via \u03c1_c = \u221a3/(32\u03c0\u00b2\u03b3\u00b3) \u03c1_Planck. This file publishes the three numeric content items as benchmarks with DOI citations, plus a falsifier that excludes bounces at trans-Planckian density. Domain quantum_gravity expands from 17 to 20 entries.",
+      "diffRationale": "Three Measurement definitions + three TestablePrediction instances + three consistency theorems + one falsifier. All values are rational literal measurements of published central values; consistency proofs close under norm_num. Uses Dimension.dimensionless for all three entries (density ratio, area-gap/\u2113_P\u00b2 ratio, bounce identity). Zero sorrys, zero new axioms.",
+      "ref": "Ashtekar-Pawlowski-Singh PRL 96 (2006); Ashtekar-Singh CQG 28 (2011); Ashtekar-Lewandowski CQG 21 (2004)",
+      "url": "https://doi.org/10.1103/PhysRevLett.96.141301",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

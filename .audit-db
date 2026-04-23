@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-22T19:56:05.406780",
+  "generated": "2026-04-22T22:17:12.383445",
   "stats": {
     "total_findings": 20,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 196,
+    "files_audited": 199,
     "files_with_findings": 9,
-    "files_clean": 187,
+    "files_clean": 190,
     "integrity_avg": 94
   },
   "findings": [
@@ -37,12 +37,12 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1444,
+      "line": 1445,
       "declaration": "BosonNParticleSpace.instCompleteSpace"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2181,
+      "line": 2213,
       "declaration": "FermionNParticleSpace.instCompleteSpace"
     },
     {
@@ -1862,6 +1862,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/GrapheneQHETest.lean",
+      "id": "graphene_qhe_test",
+      "label": "Graphene Half-Integer Quantum Hall Effect",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/GravitationalWaveTest.lean",
       "id": "gravitational_wave_test",
       "label": "Gravitational Wave Validation",
@@ -1943,6 +1952,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/MyrheimMeyerHighDimTest.lean",
+      "id": "myrheim_meyer_high_dim_test",
+      "label": "Myrheim-Meyer Chain Ratio \u2014 High-Dimensional Extension (d=5,6,7)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/MyrheimMeyerTest.lean",
       "id": "myrheim_meyer_test",
       "label": "Myrheim-Meyer Dimension Estimator \u2014 Chain Abundance Ratio",
@@ -1985,6 +2003,15 @@
       "phase": 10,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumAlgorithmBenchmarksTest.lean",
+      "id": "quantum_algorithm_benchmarks_test",
+      "label": "Quantum-Algorithm Benchmarks \u2014 Grover, Heisenberg, Magic-State",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Validation/QuarkMassTest.lean",
