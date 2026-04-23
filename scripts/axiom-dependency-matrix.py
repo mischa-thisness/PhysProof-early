@@ -56,7 +56,82 @@ def parse_args():
                         help="Print JSON to stdout instead of writing file")
     parser.add_argument("--verbose", action="store_true",
                         help="Verbose progress to stderr")
+    parser.add_argument("--self-test", action="store_true",
+                        help="Run inline smoke tests for the regex fallback "
+                             "and exit.")
     return parser.parse_args()
+
+
+# ============================================================
+# Inline smoke test (session-268 Part-A regression guard)
+# ============================================================
+
+def _run_self_test():
+    """Smoke tests for `_regex_extract_experiment_entries`.
+
+    Added in session 269 per session-268 Part-A audit. Verifies that a
+    malformed `@experiment` YAML block still produces at least a
+    name/lean_def pair via the regex fallback.
+    """
+    failures = []
+
+    def _assert(cond, msg):
+        if not cond:
+            failures.append(msg)
+
+    # Case 1: malformed YAML (unbalanced quote) -- fallback should still
+    # extract name + lean_def.
+    malformed = (
+        '- name: bell_chsh_test\n'
+        '  display_name: "CHSH (loophole-free\n'   # unbalanced quote
+        '  lean_def: bell_chsh_proven\n'
+        '  pass: true\n'
+    )
+    entries = _regex_extract_experiment_entries(malformed)
+    _assert(len(entries) == 1,
+            f"case 1 expected 1 entry, got {len(entries)}")
+    if entries:
+        e = entries[0]
+        _assert(e.get("name") == "bell_chsh_test",
+                f"case 1 name: {e.get('name')!r}")
+        _assert(e.get("lean_def") == "bell_chsh_proven",
+                f"case 1 lean_def: {e.get('lean_def')!r}")
+        _assert(e.get("pass") is True,
+                f"case 1 pass: {e.get('pass')!r}")
+
+    # Case 2: two entries, second is malformed -- both should be recovered
+    # from the block-level regex (we can't rely on YAML here).
+    two = (
+        '- name: exp_a\n'
+        '  lean_def: def_a\n'
+        '  pass: true\n'
+        '- name: exp_b\n'
+        '  lean_def: def_b\n'
+        '  value: "oops\n'   # unterminated string
+    )
+    entries = _regex_extract_experiment_entries(two)
+    names = {e.get("name") for e in entries}
+    _assert(names == {"exp_a", "exp_b"},
+            f"case 2 names: {names}")
+
+    # Case 3: single-dict style (no leading "-"): should still extract.
+    single = 'name: solo\nlean_def: solo_def\n'
+    entries = _regex_extract_experiment_entries(single)
+    _assert(len(entries) == 1 and entries[0].get("name") == "solo",
+            f"case 3: {entries}")
+
+    # Case 4: empty block -> no entries.
+    entries = _regex_extract_experiment_entries("")
+    _assert(entries == [],
+            f"case 4: {entries}")
+
+    if failures:
+        print("SELF-TEST FAILED:", file=sys.stderr)
+        for f in failures:
+            print(f"  - {f}", file=sys.stderr)
+        return 1
+    print("SELF-TEST PASSED (4 cases)", file=sys.stderr)
+    return 0
 
 
 # ============================================================
@@ -186,6 +261,64 @@ def extract_full_name(short_name, content, pos):
 # Step 2: Parse @experiment YAML blocks from Validation files
 # ============================================================
 
+def _regex_extract_experiment_entries(block):
+    """Regex fallback for a malformed @experiment YAML block.
+
+    Session-268 Part-A audit: a single malformed block previously dropped
+    the whole file's experiment list via the `except yaml.YAMLError` path.
+    This helper slices the block at each top-level `- name:` marker and
+    pulls the minimum fields (`name`, `lean_def`) plus `display_name`,
+    `pass`, `value`, `unit` when they can be matched by a simple
+    one-line regex. Missing keys are tolerated by downstream consumers
+    (all reads use `.get(...)` with defaults).
+
+    Only intended to preserve graph nodes — not a full YAML replacement.
+
+    Mirrors the fallback pattern in
+    `scripts/extract-experiment-benchmark.py:parse_dashboard_block`.
+    """
+    entries = []
+
+    # Split on lines that start with "- name:" (YAML list-of-dicts entry)
+    # to approximate per-experiment sub-blocks. Allow leading whitespace
+    # since some blocks are indented in the Lean docstring.
+    starts = [mm.start() for mm in re.finditer(
+        r'^\s*-\s+name:\s*', block, re.MULTILINE)]
+    if not starts:
+        # Single-dict style (no leading "-"): treat whole block as one entry.
+        chunks = [block]
+    else:
+        chunks = []
+        for i, s in enumerate(starts):
+            end = starts[i + 1] if i + 1 < len(starts) else len(block)
+            chunks.append(block[s:end])
+
+    simple_fields = ('name', 'display_name', 'lean_def', 'value', 'unit')
+    for chunk in chunks:
+        entry = {}
+        for key in simple_fields:
+            # allow optional leading whitespace + optional "- " for the
+            # first key of a list entry
+            km = re.search(
+                r'^\s*(?:-\s+)?' + re.escape(key) + r':\s*(.+)$',
+                chunk, re.MULTILINE,
+            )
+            if km:
+                val = km.group(1).strip()
+                # strip surrounding quotes
+                if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+                    val = val[1:-1]
+                entry[key] = val
+        # pass is a bool — handle specially
+        pm = re.search(r'^\s*(?:-\s+)?pass:\s*(true|false|True|False)\b',
+                       chunk, re.MULTILINE)
+        if pm:
+            entry['pass'] = pm.group(1).lower() == 'true'
+        if entry.get('name'):
+            entries.append(entry)
+    return entries
+
+
 def find_experiments(verbose=False):
     """Parse @experiment YAML blocks from PhysProof/Validation/*.lean.
 
@@ -214,8 +347,9 @@ def find_experiments(verbose=False):
 
         # Parse @experiment blocks
         for m in re.finditer(r'/- @experiment\s*\n(.*?)-/', content, re.DOTALL):
+            block = m.group(1)
             try:
-                parsed = yaml.safe_load(m.group(1))
+                parsed = yaml.safe_load(block)
                 if isinstance(parsed, list):
                     for exp in parsed:
                         if isinstance(exp, dict) and 'name' in exp:
@@ -230,7 +364,33 @@ def find_experiments(verbose=False):
                                 "unit": exp.get("unit", ""),
                             })
             except yaml.YAMLError as e:
-                print(f"WARNING: YAML parse error in {relpath}: {e}", file=sys.stderr)
+                excerpt = block[:200].replace("\n", " | ")
+                print(
+                    f"WARNING: YAML parse error in {relpath}: {e}; "
+                    f"attempting regex fallback. Block excerpt: {excerpt!r}",
+                    file=sys.stderr,
+                )
+                # Regex fallback: per session-268 Part-A audit, a single
+                # malformed YAML block should not drop the whole file's
+                # experiment list. Extract each per-entry block (a block
+                # usually starts with "- name: ..." for a list) and pull
+                # the minimum fields (name, lean_def) plus a few more if
+                # easily available. Missing keys are tolerated by
+                # downstream consumers (all reads use .get with defaults).
+                for entry in _regex_extract_experiment_entries(block):
+                    if entry.get("name"):
+                        experiments.append({
+                            "name": entry.get("name", ""),
+                            "display_name": entry.get(
+                                "display_name", entry.get("name", "")
+                            ),
+                            "lean_def": entry.get("lean_def", ""),
+                            "pass": entry.get("pass", False),
+                            "file": relpath,
+                            "dashboard_id": dashboard_id,
+                            "value": entry.get("value"),
+                            "unit": entry.get("unit", ""),
+                        })
 
     if verbose:
         print(f"  Found {len(experiments)} experiments across "
@@ -605,6 +765,9 @@ def print_summary(output, file=sys.stderr):
 def main():
     args = parse_args()
     verbose = args.verbose
+
+    if args.self_test:
+        sys.exit(_run_self_test())
 
     if verbose:
         print("Scanning axiom declarations...", file=sys.stderr)
