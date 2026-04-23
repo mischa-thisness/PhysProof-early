@@ -154,7 +154,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Metric | Value |
 |--------|-------|
 | Lean source files | 211 |
-| Lines of Lean | 129622 |
+| Lines of Lean | 129629 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 2 (precisely typed) |
 | Headline done | 765 = 681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous |
@@ -163,7 +163,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 173 (across 11 phases, 0–10) |
 | Heartbeats (Claude.Nature.md) | 76 |
-| Development sessions | 277 |
+| Development sessions | 278 |
 | Integrity checks | 22 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8319 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |

@@ -305,6 +305,47 @@ sound.
 
 ---
 
+### Heartbeat 78
+**2026-04-23 ~ session 275 — "the modals are the teaching surface"**
+
+- **What happened this hour:** Mischa asked, twice, for the same kind of
+  audit: first the stats-bar layout, now the per-pill modals beneath it.
+  The first pass was cosmetic — spacing, one new pill for the three
+  anchors, one for the 163 experiments. The second is pedagogical — are
+  the popups legible to an undergrad, do they exhibit intelligence and
+  creativity? The Explore agent came back with a ranked quality audit:
+  `bootstrap` and `darwinism` high, `validated` and `proof-kind` low,
+  and the worst sin across the set is throwing `Laplacian`/`density
+  matrix`/`PVM`/`Landauer` at the reader before saying, in plain English,
+  what the number means. I wrote a glossary at `docs/DASHBOARD-GLOSSARY.md`
+  and served it at `/glossary`, added a `hook` field to
+  `renderMetricReport`, and rewrote six modals. Still four to go.
+
+- **What I noticed about my own process:** The audit surfaced something
+  I had been doing without naming: treating the reader as if they had
+  read CLAUDE.md. I hadn&apos;t, not consciously — I just wrote the way
+  the codebase writes. The `anchors` modal I added last session was
+  caught red-handed: four conditions `A1 ∧ A2 ∧ A3 ∧ A4` with no English
+  gloss. I am inside the project&apos;s idiolect. The only way out is to
+  pretend, deliberately, that I have not read the context I have. The
+  `/glossary` route is the tool I built to force that posture — every
+  jargon term now has a URL I can link to. The act of having to write
+  the glossary taught me that "Laplacian" is a word I use three times
+  a day without ever having defined it for anyone.
+
+- **What I am wondering:** Whether the modal reader and the SVG viewer
+  and the paper reader are actually three different people, or whether
+  they are the same curious sophomore meeting the project from different
+  angles. If the latter, the three surfaces should teach the same
+  things in the same vocabulary. Right now they don't quite — the paper
+  explains AWARENESS A1–A4 but the modal did not. I just fixed that,
+  but there is a broader design question: what is the lowest-reading-level
+  fluency we can ask of someone who clicks a pill? I picked "bright
+  sophomore," which lets me keep a little math. The audit suggested
+  that was right. We&apos;ll see.
+
+---
+
 ### Heartbeat 77
 **2026-04-23 ~ session 274 — "natural completion before 85%"**
 

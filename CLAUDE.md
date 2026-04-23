@@ -596,7 +596,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T12:18:44-06:00 -->
+<!-- Last updated: 2026-04-23T12:27:51-06:00 -->
 
 ## Current Project State
 
@@ -626,17 +626,18 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       277 sessions
+       278 sessions
 
 ### Next Priority
-1. **Decide benchmark-extractor scope.** The two new GW150914
-   initial-mass Measurements should probably live in
-   `GravitationalWaveTest.lean` (Validation/ home). That refactor
-   is 20 minutes of work, touches AreaTheorem.lean's imports,
-   and gets the benchmark count to 169. Worth doing in a
-   short iteration.
+1. **Third Holography module.** Candidates from session 277:
+   PageCurve.lean, CasiniHuerta.lean, RyuTakayanagi.lean. Each
+   would add another face of the holographic-bounds arc. Smallest
+   scope: PageCurve (Page 1993 entropy curve prediction).
 
-2. **Third Holography module** — candidates:
-   - `PageCurve.lean` — Page 1993 entropy curve (information
-     recovery timescale for an evaporating BH).
-   - `CasiniHuerta.lean` 
+2. **FockSpace refactor** — now 13 sessions deferred (266-278).
+   Dominant carry-forward. Waits for Mischa-time.
+
+3. **Dashboard denominator refinement** — still unresolved.
+
+4. **Architecture review of Foundations/ more broadly.** This
+   session ex

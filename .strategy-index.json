@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T12:18:28.410118",
+  "generated": "2026-04-23T12:27:34.981097",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12343,6 +12343,38 @@
       "session": 277,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Recognizing the architectural cost of session 277.** The",
+      "session": 278,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Thin refactor discipline.** Three files touched, one commit,",
+      "session": 278,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Benchmark-extractor scope as design signal.** The fact that",
+      "session": 278,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Docstrings can point downstream.** The moved",
+      "session": 278,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern emitted.** Emitted `validation_vs_foundations_separation`",
+      "session": 278,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "validation_vs_foundations_separation"
+      ]
     }
   ],
   "successful_strategies": [
@@ -14346,31 +14378,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_271",
-      "description": "read full briefing: 2 open sorrys both LIKELY_FALSE mathlib-blockers (Boson/Fermion NParticleSpace CompleteSpace on algebraic tensor \u2014 infinite-dim genuinely incomplete). Proof pool effectively dry. Considering: (a) FockSpace refactor (big 5-hr carry-forward) (b) information_theory validation breadt"
-    },
-    {
-      "type": "strategy",
-      "context": "session_271",
-      "description": "three-deliverable play (heartbeat 72 pattern): (1) GOTCHAS.md consistentWith entry (trivial), (2) information_theory validation breadth via Page-Wootters or Jaynes-Cummings file, (3) FockSpace refactor commit 1 if budget allows"
-    },
-    {
-      "type": "strategy",
-      "context": "InformationEngineTest",
-      "description": "writing Maxwell demon / info-to-work file for information_theory domain. 3 measurements: Toyabe 2010 (W\u22480.28kT colloidal), Koski 2014 (W\u22480.30kT SET), Szilard 1929 theoretical ceiling (W\u2264kT ln 2). Complements LandauerTest (erasure cost, opposite direction)."
-    },
-    {
-      "type": "strategy",
-      "context": "SuperDenseCodingTest",
-      "description": "pivoting: quantum_info is now smallest at 13 after QSL push information_theory to 17. Writing SuperDenseCodingTest with Barreiro 2008 (1.63 bits/qubit, linear-optics), classical bound log2(3)\u22481.585, QM max 2. Same template."
-    },
-    {
-      "type": "pattern",
-      "context": "validation-breadth-triangle",
-      "description": "three info-theoretic sibling files shipped this session complete a triangle: (LandauerTest: energy cost of bit erasure kT ln 2), (InformationEngineTest: work extractable per bit, kT ln 2), (QuantumSpeedLimitTest: time per orthogonalization \u03c0\u210f/2\u0394E). Same constant appears 3 ways \u2014 energy, work, time \u2014"
-    },
-    {
       "type": "discovery",
       "context": "axiom-dependency-matrix",
       "description": "dashboard refinement landed: reachable coverage 51.6% vs live coverage 33.6%. The 23 RESERVED axioms (used in source but not in experiments) are distinct from the 62 DEAD axioms (referenced nowhere). Heartbeat 72/74 denominator distinction now visible in the JSON."
@@ -14414,6 +14421,16 @@
       "type": "strategy",
       "context": "area_theorem",
       "description": "approach: Hawking area theorem A_final \u2265 A_initial for any classical BH spacetime with NEC. LIGO GW150914 is the first observational validation (Isi-Farr-Giesler-Chatziioannou 2020 PRL 124 071102). Use existing gw150914_final_mass (62.2 M_sun) + two new Measurements (36 + 29 M_sun initial). Area \u221d M"
+    },
+    {
+      "type": "strategy",
+      "context": "session_278",
+      "description": "session 278: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "validation_vs_foundations_separation",
+      "description": "architectural invariant: Validation/ is the sole home of experimental Measurements; Foundations/ for structural theorems only. Extract-experiment-benchmark.py scans Validation/ only by design \u2014 keeps 'benchmark count' semantically meaningful. When a Foundations/ module needs a new Measurement, add i"
     }
   ],
   "effectiveness": [
@@ -18167,10 +18184,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1711,
+    "journal_insights": 1716,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 14,
+    "activity_events": 11,
     "effectiveness_scored": 249
   },
   "by_module": {

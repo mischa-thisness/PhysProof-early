@@ -1,11 +1,10 @@
 {
-  "updated": "2026-04-23T12:18:44.220038",
+  "updated": "2026-04-23T12:27:50.803994",
   "trends": {
-    "sessions_analyzed": 214,
-    "total_proved": 586,
-    "avg_proved_per_session": 2.74,
+    "sessions_analyzed": 215,
+    "total_proved": 587,
+    "avg_proved_per_session": 2.73,
     "proved_trend": [
-      2.2,
       1.6,
       1.5,
       1.5,
@@ -24,10 +23,10 @@
       0.7,
       0.7,
       0.7,
-      0.4
+      0.4,
+      0.5
     ],
     "signal_trend": [
-      0.113,
       0.102,
       0.078,
       0.073,
@@ -46,7 +45,8 @@
       0.051,
       0.058,
       0.053,
-      0.06
+      0.062,
+      0.067
     ],
     "stuck_to_proved_rate": 0.106,
     "anomalies": [
@@ -73,8 +73,8 @@
       "CurvatureForm.is_horizontal": 1,
       "CurvatureForm.equivariant": 1
     },
-    "latest_proved_avg": 0.4,
-    "latest_signal_avg": 0.06,
+    "latest_proved_avg": 0.5,
+    "latest_signal_avg": 0.067,
     "orphan_events": 391
   },
   "compliance": {
@@ -90,23 +90,11 @@
     ]
   },
   "retrospective": {
-    "sessions_recorded": 77,
+    "sessions_recorded": 78,
     "min_session": 187,
-    "max_session": 276
+    "max_session": 277
   },
   "session_stats": [
-    {
-      "session_id": 228,
-      "total_events": 35,
-      "manual_events": 5,
-      "auto_events": 27,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.143,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
     {
       "session_id": 229,
       "total_events": 31,
@@ -685,13 +673,25 @@
     },
     {
       "session_id": 277,
-      "total_events": 58,
-      "manual_events": 5,
-      "auto_events": 42,
+      "total_events": 70,
+      "manual_events": 7,
+      "auto_events": 51,
       "proved": 1,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.086,
+      "signal_ratio": 0.1,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 278,
+      "total_events": 37,
+      "manual_events": 4,
+      "auto_events": 22,
+      "proved": 1,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.108,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }
