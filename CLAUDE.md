@@ -616,7 +616,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T13:03:14-06:00 -->
+<!-- Last updated: 2026-04-23T13:13:22-06:00 -->
 
 ## Current Project State
 
@@ -646,17 +646,17 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       281 sessions
+       282 sessions
 
 ### Next Priority
-1. **FockSpace refactor** — still the 16-session deferral.
-   Dominant carry-forward.
+1. **FockSpace refactor** — still deferred (17 sessions now).
+   Still the dominant carry-forward; still needs Mischa-time.
 
-2. **Dashboard denominator refinement** — unresolved for 5+ sessions.
+2. **Dashboard denominator refinement** — still unresolved.
 
-3. **If another autonomous iteration is dispatched:** consider
-   small architectural / cleanup work, not another structural
-   module. Candidates: refine `.priority-ranking.json` scoring
-   to weight-down FATIGUED items, update `CLAUDE.md` with the
-   new Triangle-family pattern in the "Emerging shape" section,
-   or revisit the open-quest
+3. **Next autonomous loop** — whenever next dispatched, starts
+   with a clean slate: 169 benchmark experiments, 3 complete
+   Triangle+Tetrahedron arcs, 2 FATIGUED FockSpace sorrys, no
+   ready proof targets. First move should be:
+   - Check whether the FATIGUED items are still genuinely
+     blocked (grep Mathl

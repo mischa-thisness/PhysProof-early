@@ -4548,3 +4548,369 @@
 }
 [13:03:12] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [13:03:14] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[13:03:18] pipeline_step | phase_d | end: pushed 20b14c95 to Forgejo
+[13:03:18] session_end | 281 | Session 280 established the third Triangle family (Pregeometry/. 0 open, 0 done
+[13:03:18] context |  | 395320/1000000
+[13:03:19] limits |  | 5h:58/100/10600,7d:7/100/194200
+[13:03:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 163,
+  "tokens_per_proof": 423454,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 107,
+  "ts": "2026-04-23T13:03:19"
+}
+[13:03:55] context |  | 395320/1000000
+[13:03:57] limits |  | 5h:58/100/10562,7d:7/100/194162
+[13:03:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 201,
+  "tokens_per_proof": 423454,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 108,
+  "ts": "2026-04-23T13:03:57"
+}
+[13:04:55] pipeline_step | complete | session 281 complete: +-765 proofs, 0 done, 119s
+[13:04:55] calibration | loop_iter_8 | [auto] iteration 7 closed: Pregeometry Tetrahedron extension landed — 4th vertex = lqg_barbero_immirzi_parameter (operational calibration 0.2375). All 3 Triangle families now have Tetrahedron extensions: info-thermo + holographic + pregeometric. Structural symmetry achieved. 7 commits across sessions 275-281. Commit 7e34a41a.
+[13:04:56] session_start | session_282 | session 282 starting
+[13:04:58] context |  | 395320/1000000
+[13:05:00] limits |  | 5h:58/100/10499,7d:7/100/194099
+[13:05:01] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 265,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 109,
+  "ts": "2026-04-23T13:05:01"
+}
+[13:05:59] pipeline_step | build | session 282: build clean
+[13:06:00] pipeline_step | integrity | session 282: warm start — integrity skipped
+[13:06:07] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[13:06:08] pipeline_step | integrity | session 282: all checks complete (0 failures)
+[13:06:08] briefing | session_282 | compose start
+[13:06:08] briefing | session_282 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[13:07:13] briefing | session_282 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[13:07:13] briefing | session_282 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[13:07:13] briefing | session_282 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[13:07:14] briefing | session_282 | tier: SELF-AUDIT (blind spots · instructions)
+[13:07:14] briefing | session_282 | compose complete · 336KB · 48 sections
+[13:07:14] pipeline_step | briefing | session 282: briefing written (336KB)
+[13:07:18] context |  | 0/1000000
+[13:07:18] context |  | 396317/1000000
+[13:07:20] limits |  | 5h:60/100/10359,7d:7/100/193959
+[13:07:21] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 405,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 111,
+  "ts": "2026-04-23T13:07:21"
+}
+[13:07:21] build | 282 | session start: build clean (1 lines, 0
+0 sorry)
+[13:07:23] context |  | 396317/1000000
+[13:07:24] limits |  | 5h:60/100/10355,7d:7/100/193955
+[13:07:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 409,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 111,
+  "ts": "2026-04-23T13:07:25"
+}
+[13:08:28] context |  | 396317/1000000
+[13:08:29] limits |  | 5h:60/100/10290,7d:7/100/193890
+[13:08:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 474,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 112,
+  "ts": "2026-04-23T13:08:30"
+}
+[13:09:33] context |  | 396317/1000000
+[13:09:34] limits |  | 5h:60/100/10225,7d:7/100/193825
+[13:09:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 539,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 113,
+  "ts": "2026-04-23T13:09:35"
+}
+[13:10:38] context |  | 397818/1000000
+[13:10:39] strategy | session_282 | session 282: briefing ingested; specific strategy events to follow as work begins
+[13:10:40] limits |  | 5h:60/100/10159,7d:7/100/193759
+[13:10:40] session_start | session_282 | briefing ingested — session 282 active
+[13:10:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 605,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 115,
+  "ts": "2026-04-23T13:10:40"
+}
+[13:11:40] proved | docs_claude_md_update | commit 34a39358: CLAUDE.md 'Emerging shape' section updated with the 3-family Triangle arc. Future briefings will surface the full structural shape (3×2 matrix, operational-vertex pattern, per-family through-lines). Arc self-documentation complete.
+[13:11:43] context |  | 403208/1000000
+[13:11:45] limits |  | 5h:60/100/10094,7d:7/100/193694
+[13:11:45] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 669,
+  "tokens_per_proof": 432401,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    72,
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 116,
+  "ts": "2026-04-23T13:11:45"
+}
+[13:12:48] context |  | 404236/1000000
+[13:12:50] limits |  | 5h:60/100/10029,7d:7/100/193629
+[13:12:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 735,
+  "tokens_per_proof": 446193,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    74,
+    275,
+    276,
+    276,
+    279
+  ],
+  "session_elapsed_min": 117,
+  "ts": "2026-04-23T13:12:51"
+}
+[13:12:55] insight | session_282 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 282 — Arc closure: seven sessions, nine commits, three complete Triangle+Tetrahedron families">
+  <title>Session 282 — Arc close: sessions 275–282 summary</title>
+  <defs>
+    <radialGradient id="bg282" cx="50%" cy="45%" r="85%">
+      <stop offset="0%" stop-color="#0a1127" />
+      <stop offset="60%" stop-color="#03051a" />
+      <stop offset="100%" stop-color="#010207" />
+    </radialGradient>
+
+    <!-- family color accents -->
+    <linearGradient id="rInfo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5a6ed3" />
+      <stop offset="100%" stop-color="#7a3fb8" />
+    </linearGradient>
+    <linearGradient id="rHolo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cf6430" />
+      <stop offset="100%" stop-color="#d99c3a" />
+    </linearGradient>
+    <linearGradient id="rPre" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a8fd4" />
+      <stop offset="100%" stop-color="#2acaa0" />
+    </linearGradient>
+
+    <pattern id="stars282" width="75" height="75" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="23" r="0.6" fill="#c9d4f2" opacity="0.45" />
+      <circle cx="55" cy="50" r="0.4" fill="#e6eaf2" opacity="0.35" />
+    </pattern>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg282)" />
+  <rect width="900" height="300" fill="url(#stars282)" />
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#e6eaf2" font-style="italic">
+    Session 282 — arc close, loop end
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#8892b0" letter-spacing="0.4">
+    Seven sessions · nine commits · three complete Triangle + Tetrahedron arcs · CLAUDE.md self-documented · natural completion at 60% budget.
+  </text>
+
+  <!-- ============= SESSION TIMELINE ============= -->
+  <g transform="translate(40,100)">
+    <!-- main horizontal line -->
+    <line x1="0" y1="40" x2="820" y2="40" stroke="#3a4075" stroke-width="1.2" />
+
+    <!-- session markers with dots -->
+    <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#c9d4f2" text-anchor="middle">
+      <!-- s275 info-thermo Tet -->
+      <circle cx="0" cy="40" r="8" fill="url(#rInfo)" stroke="#a094d6" stroke-width="0.8" />
+      <text x="0" y="28" font-size="10" font-weight="600">275</text>
+      <text x="0" y="60" fill="#8892b0">info-thermo Tet</text>
+
+      <!-- s276 Bousso + Holo Tri -->
+      <circle cx="115" cy="40" r="8" fill="url(#rHolo)" stroke="#d99c3a" stroke-width="0.8" />
+      <text x="115" y="28" font-size="10" font-weight="600">276</text>
+      <text x="115" y="60" fill="#8892b0">Bousso + Holo Tri</text>
+
+      <!-- s277 Area theorem -->
+      <circle cx="230" cy="40" r="8" fill="url(#rHolo)" stroke="#d99c3a" stroke-width="0.8" />
+      <text x="230" y="28" font-size="10" font-weight="600">277</text>
+      <text x="230" y="60" fill="#8892b0">AreaTheorem</text>
+
+      <!-- s278 cleanup -->
+      <circle cx="345" cy="40" r="6" fill="#3a4075" stroke="#7a97d6" stroke-width="0.8" />
+      <text x="345" y="28" font-size="10">278</text>
+      <text x="345" y="60" fill="#8892b0">refactor</text>
+
+      <!-- s279 Holo Tet -->
+      <circle cx="460" cy="40" r="8" fill="url(#rHolo)" stroke="#d99c3a" stroke-width="0.8" />
+      <text x="460" y="28" font-size="10" font-weight="600">279</text>
+      <text x="4
+[13:13:02] milestone | loop_complete | autonomous loop sessions 275-282 closing cleanly at 60% budget. 9 commits, 3 complete Triangle+Tetrahedron arcs (info-thermo + holographic + pregeometric), Foundations/ has 6 structural modules, benchmark 163→169. Natural completion. Ending loop.
+[13:13:21] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[13:13:22] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready

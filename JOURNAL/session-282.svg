@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 282 — Arc closure: seven sessions, nine commits, three complete Triangle+Tetrahedron families">
+  <title>Session 282 — Arc close: sessions 275–282 summary</title>
+  <defs>
+    <radialGradient id="bg282" cx="50%" cy="45%" r="85%">
+      <stop offset="0%" stop-color="#0a1127" />
+      <stop offset="60%" stop-color="#03051a" />
+      <stop offset="100%" stop-color="#010207" />
+    </radialGradient>
+
+    <!-- family color accents -->
+    <linearGradient id="rInfo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5a6ed3" />
+      <stop offset="100%" stop-color="#7a3fb8" />
+    </linearGradient>
+    <linearGradient id="rHolo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cf6430" />
+      <stop offset="100%" stop-color="#d99c3a" />
+    </linearGradient>
+    <linearGradient id="rPre" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a8fd4" />
+      <stop offset="100%" stop-color="#2acaa0" />
+    </linearGradient>
+
+    <pattern id="stars282" width="75" height="75" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="23" r="0.6" fill="#c9d4f2" opacity="0.45" />
+      <circle cx="55" cy="50" r="0.4" fill="#e6eaf2" opacity="0.35" />
+    </pattern>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg282)" />
+  <rect width="900" height="300" fill="url(#stars282)" />
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#e6eaf2" font-style="italic">
+    Session 282 — arc close, loop end
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#8892b0" letter-spacing="0.4">
+    Seven sessions · nine commits · three complete Triangle + Tetrahedron arcs · CLAUDE.md self-documented · natural completion at 60% budget.
+  </text>
+
+  <!-- ============= SESSION TIMELINE ============= -->
+  <g transform="translate(40,100)">
+    <!-- main horizontal line -->
+    <line x1="0" y1="40" x2="820" y2="40" stroke="#3a4075" stroke-width="1.2" />
+
+    <!-- session markers with dots -->
+    <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#c9d4f2" text-anchor="middle">
+      <!-- s275 info-thermo Tet -->
+      <circle cx="0" cy="40" r="8" fill="url(#rInfo)" stroke="#a094d6" stroke-width="0.8" />
+      <text x="0" y="28" font-size="10" font-weight="600">275</text>
+      <text x="0" y="60" fill="#8892b0">info-thermo Tet</text>
+
+      <!-- s276 Bousso + Holo Tri -->
+      <circle cx="115" cy="40" r="8" fill="url(#rHolo)" stroke="#d99c3a" stroke-width="0.8" />
+      <text x="115" y="28" font-size="10" font-weight="600">276</text>
+      <text x="115" y="60" fill="#8892b0">Bousso + Holo Tri</text>
+
+      <!-- s277 Area theorem -->
+      <circle cx="230" cy="40" r="8" fill="url(#rHolo)" stroke="#d99c3a" stroke-width="0.8" />
+      <text x="230" y="28" font-size="10" font-weight="600">277</text>
+      <text x="230" y="60" fill="#8892b0">AreaTheorem</text>
+
+      <!-- s278 cleanup -->
+      <circle cx="345" cy="40" r="6" fill="#3a4075" stroke="#7a97d6" stroke-width="0.8" />
+      <text x="345" y="28" font-size="10">278</text>
+      <text x="345" y="60" fill="#8892b0">refactor</text>
+
+      <!-- s279 Holo Tet -->
+      <circle cx="460" cy="40" r="8" fill="url(#rHolo)" stroke="#d99c3a" stroke-width="0.8" />
+      <text x="460" y="28" font-size="10" font-weight="600">279</text>
+      <text x="460" y="60" fill="#8892b0">Holo Tet</text>
+
+      <!-- s280 Pregeo Tri -->
+      <circle cx="575" cy="40" r="8" fill="url(#rPre)" stroke="#2acaa0" stroke-width="0.8" />
+      <text x="575" y="28" font-size="10" font-weight="600">280</text>
+      <text x="575" y="60" fill="#8892b0">Pregeo Tri</text>
+
+      <!-- s281 Pregeo Tet -->
+      <circle cx="690" cy="40" r="8" fill="url(#rPre)" stroke="#2acaa0" stroke-width="0.8" />
+      <text x="690" y="28" font-size="10" font-weight="600">281</text>
+      <text x="690" y="60" fill="#8892b0">Pregeo Tet</text>
+
+      <!-- s282 close -->
+      <circle cx="820" cy="40" r="9" fill="#ffd56b" stroke="#f4c06b" stroke-width="1">
+        <animate attributeName="r" values="7;10;7" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <text x="820" y="28" font-size="10" font-weight="700" fill="#ffd56b">282</text>
+      <text x="820" y="60" fill="#ffd56b" font-weight="600">CLAUDE.md · close</text>
+    </g>
+  </g>
+
+  <!-- ============= SUMMARY TABLE ============= -->
+  <g transform="translate(40,195)">
+    <!-- three family rows -->
+    <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#c9d4f2">
+      <rect x="0" y="0" width="820" height="22" fill="url(#rInfo)" opacity="0.25" rx="4" />
+      <text x="12" y="15">Info-thermo · kT ln 2</text>
+      <text x="220" y="15" fill="#b6bfe0">Triangle s272</text>
+      <text x="340" y="15" fill="#b6bfe0">+ Tetrahedron s275 (Moreva 0.85)</text>
+      <text x="640" y="15" fill="#8892b0" font-size="9">Landauer · Szilard · MT · Moreva</text>
+
+      <rect x="0" y="28" width="820" height="22" fill="url(#rHolo)" opacity="0.25" rx="4" />
+      <text x="12" y="43">Holographic · ¼</text>
+      <text x="220" y="43" fill="#b6bfe0">Triangle s276</text>
+      <text x="340" y="43" fill="#b6bfe0">+ Tetrahedron s279 (GW150914 62.2)</text>
+      <text x="640" y="43" fill="#8892b0" font-size="9">Bekenstein · saturation · Bousso · dynamic</text>
+
+      <rect x="0" y="56" width="820" height="22" fill="url(#rPre)" opacity="0.25" rx="4" />
+      <text x="12" y="71">Pregeometric · min ≥ 1</text>
+      <text x="220" y="71" fill="#b6bfe0">Triangle s280</text>
+      <text x="340" y="71" fill="#b6bfe0">+ Tetrahedron s281 (Barbero-Immirzi 0.2375)</text>
+      <text x="640" y="71" fill="#8892b0" font-size="9">causal · spin · bounce · BI calibration</text>
+    </g>
+  </g>
+
+  <!-- bottom caption -->
+  <text x="450" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#b6bfe0" font-style="italic">
+    "Natural completion beats protocol completion."  The loop extracts value, not budget. Closing at 60% · 163 → 169 benchmark experiments · 9 atomic commits.
+  </text>
+</svg>
