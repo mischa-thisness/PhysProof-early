@@ -626,10 +626,23 @@ if [ "${CREATIVE_COUNT:-0}" -lt 5 ]; then
     echo "  ╰─────────────────────────────────────────────────────────────╯"
 fi
 
-# 10c. Generate session SVG visualization
+# 10c. Check session SVG exists (Claude hand-authors — no template fallback)
 LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
 if [ -n "$LATEST_J" ]; then
-    python3 scripts/generate-session-svg.py "$LATEST_J" 2>/dev/null | sed 's/^/  /' || true
+    LATEST_SVG="${LATEST_J%.md}.svg"
+    if [ -f "$LATEST_SVG" ]; then
+        SIZE=$(wc -c < "$LATEST_SVG")
+        echo "  SVG: $(basename "$LATEST_SVG") ($SIZE bytes, hand-authored)"
+        # Smoke-check the latest SVG for template-smell / overflow (non-blocking).
+        python3 scripts/smoke-session-svg.py "$LATEST_SVG" 2>/dev/null | sed 's/^/  /' || true
+    else
+        echo ""
+        echo "  ⚠ MISSING: $(basename "$LATEST_SVG")"
+        echo "    Compose a fresh session SVG (viewBox 0 0 900 300) from the journal."
+        echo "    Embed physics/computation/information concepts into the art."
+        echo "    No template. Each SVG unique. See CLAUDE.md > Three SVG moments."
+        echo ""
+    fi
 fi
 
 # Report Phase B

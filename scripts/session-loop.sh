@@ -192,8 +192,38 @@ Run: `bash scripts/session-loop.sh budget`
 - If >= 85% used: proceed to step 6 (the script stops the loop at 85%)
 - There is NO time-based cutoff — the 5h window resets automatically
 
+### 5.5. Compose session SVG — MANDATORY before cycling
+
+Before invoking resume, hand-author `JOURNAL/session-NNN.svg` with the Write
+tool. **No template. No `scripts/generate-session-svg.py` — that path is
+deprecated and will exit nonzero.** Compose fresh from this iteration's
+journal content. Required properties:
+
+- `viewBox 0 0 900 300`
+- Structurally unique (not a gauge-ring-waveform motif repeat)
+- Embed physics/computation/information concepts INTO the art:
+  * what the session's theorem or finding MEANS (mechanism, not name)
+  * the conceptual link (gauge invariance, PVM spectrum, Landauer floor,
+    symmetric-tensor contraction, bit-from-it translation, …)
+  * a visible connection to bits / computation / information
+- Buddy creature optional; if included, it must carry session-specific
+  meaning rather than decoration
+- All placed content must fit inside the 900×300 viewport
+  (the deprecated template overflowed 58px off-left in the pangolin bug)
+
+Example motifs (pick one that fits the session's actual work):
+- Yang-Mills: non-abelian commutator as intersecting field-line curvature
+- FockSpace: symmetric tensor contracting to a rank bound
+- ItFromBit: a bit pattern dissolving into a geometric observable
+- Landauer: kT ln(2) as a thermodynamic floor below an erasure event
+- PVM: projection lattice resolving a continuous spectrum
+
+After the SVG is written, the smoke validator runs automatically during
+`end-session.sh` (non-blocking, will warn on overflow / template smell).
+
 ### 6. Cycle
 Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
+- **Step 5.5 must be done first — resume does NOT auto-generate SVGs.**
 - This auto-generates your journal, warm-ends, budget-checks, warm-starts
 - If budget exhausted: it auto-stops cleanly. You're done.
 - If budget OK: new briefing is ready. Go back to step 1.

@@ -1,30 +1,33 @@
 #!/usr/bin/env python3
-"""Generate a unique animated SVG visualization for each session journal.
+"""DEPRECATED — do not invoke.
 
-Usage: python3 scripts/generate-session-svg.py JOURNAL/session-NNN.md [--force]
+This 2,209-line template produced overflowing, narratively-hollow session SVGs
+for 7 sessions (243, 244, 245, 252, 255, 259, 270). The fingerprint was a
+hardcoded ``buddy_scale = 26`` that pushed the cartoon creature 58px off the
+left edge and clipped its label below the 300-tall viewBox, and a hardcoded
+speech bubble at ``(260, -30)`` that consistently collided with the phase
+topology ring.
 
-Every visual element is a METAPHOR for something real:
-  - Energy Thermometer (left) = Landauer energy cost (pulsing, with exponent)
-  - Proof Constellation (center) = stars colored by domain (each proved theorem)
-  - Agent Swarm (center, parallel only) = electrons orbiting the orchestrator
-  - Token Stream (right) = the stream of consciousness (Lean symbols falling)
-  - Context Gauge (left) = working memory capacity
-  - Completion Ring (center, inner) = done/(done+open) progress arc
-  - Proof Orbit Ring (center) = expanding frontier of knowledge
-  - Session Heartbeat (background) = the computational organism's pulse
-  - File Tree (left, scaffolding only) = code growing like a tree
-  - Dependency Fracture Lines (center) = knowledge propagating outward
-  - Phase Topology Ring (center, outer) = which project domains were touched
-  - Contagion Tendrils (edges) = axiom poison chains in menacing red
-  - Strategy Fossils (bottom) = failed approaches as geological strata
-  - Moment of Surprise (right) = unique glyph spun by the token stream
-  - Session Arc (left) = EKG of the session's emotional arc
-  - Activity Wave (bottom) = domain-weighted work intensity
-  - Progress Horizon (bottom) = completion percentage line
-  - Session Delta (center) = +proved / -stuck badge
+As of session 271, Claude hand-composes every session SVG fresh from the
+journal content. See CLAUDE.md > SVG Art Generation > Three SVG moments.
+
+This file is retained only as a reference artifact for the deprecated
+approach. Invoking it prints this message and exits nonzero.
 """
 
 import sys
+
+print(
+    "generate-session-svg.py is DEPRECATED.\n"
+    "Hand-author the session SVG in Claude (viewBox 0 0 900 300).\n"
+    "See CLAUDE.md > SVG Art Generation > Three SVG moments.",
+    file=sys.stderr,
+)
+sys.exit(1)
+
+
+# ── Historical body kept below for reference. Unreachable. ──────────────────
+
 import re
 import math
 import random

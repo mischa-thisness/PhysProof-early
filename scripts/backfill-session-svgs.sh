@@ -1,36 +1,29 @@
 #!/bin/bash
-# backfill-session-svgs.sh — Generate missing companion SVGs for all session journals.
-# One-time operation. Safe to re-run (skips journals that already have SVGs).
+# backfill-session-svgs.sh — Report session journals missing companion SVGs.
 #
-# Usage: bash scripts/backfill-session-svgs.sh [--dry-run]
+# As of session 271, session SVGs are hand-composed by Claude from the journal
+# content (no template fallback). This script no longer auto-generates —
+# it lists the journals that need SVGs so Claude can compose them one at a time.
+#
+# Usage: bash scripts/backfill-session-svgs.sh
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-DRY_RUN=false
-[[ "${1:-}" == "--dry-run" ]] && DRY_RUN=true
-
-generated=0
-skipped=0
-failed=0
-
+missing=()
 for journal in JOURNAL/session-*.md; do
     svg="${journal%.md}.svg"
-    if [ -f "$svg" ]; then
-        skipped=$((skipped + 1))
-        continue
-    fi
-    if $DRY_RUN; then
-        echo "[dry-run] would generate: $svg"
-        generated=$((generated + 1))
-        continue
-    fi
-    if python3 scripts/generate-session-svg.py "$journal" 2>/dev/null; then
-        generated=$((generated + 1))
-    else
-        echo "  FAILED: $journal" >&2
-        failed=$((failed + 1))
-    fi
+    [ -f "$svg" ] || missing+=("$journal")
 done
 
-echo "Backfill complete: $generated generated, $skipped already existed, $failed failed"
+if [ ${#missing[@]} -eq 0 ]; then
+    echo "All ${journal:+$(ls JOURNAL/session-*.md 2>/dev/null | wc -l) }session journals have companion SVGs."
+    exit 0
+fi
+
+echo "Missing SVGs (${#missing[@]} journals):"
+printf '  %s\n' "${missing[@]}"
+echo ""
+echo "Compose each fresh in Claude. No template — read the journal, embed"
+echo "physics/computation/information concepts, viewBox 0 0 900 300."
+echo "See CLAUDE.md > SVG Art Generation > Three SVG moments."

@@ -272,16 +272,24 @@ When editing dashboard HTML that contains JS template literals, always escape ba
 
 2. **Celebration SVG (each proved theorem):** When you prove a sorry, compose an original SVG (viewBox `0 0 900 70`) celebrating the specific theorem — what it means, what it unblocks, the difficulty you overcame. Emit via: `bash scripts/emit.sh insight "TARGET_NAME" "<svg ...>"`
 
-3. **Session SVG (session end):** Before running `make end`, compose a full session artwork (viewBox `0 0 900 300`) capturing the session narrative. Write to `JOURNAL/session-NNN.svg`. Include a random **claude-code-buddy** creature (copperslug, mothling, axolotl, tardigrade, mantis_shrimp, jellyfish, chameleon, owl, octopus, pangolin, firefly, or fox) with a personality-specific quote. The `end-session.sh` script will skip auto-generation if the SVG already exists.
+3. **Session SVG (session end) — MANDATORY, hand-composed, no template.** Before running `make end` or `bash scripts/session-loop.sh resume`, compose a full session artwork (viewBox `0 0 900 300`) and write it to `JOURNAL/session-NNN.svg` via the Write tool.
+
+   Each session SVG must:
+   - Be composed **fresh from this session's journal content**. Read `JOURNAL/session-NNN.md` first; let its actual narrative (what was proved, what failed, what was learned) drive the composition.
+   - Be **structurally unique** — no recycled gauge-ring-waveform scaffolding from prior sessions. The motif serves the session, not the reverse.
+   - **Embed physics/computation/information explanations INTO the art.** Session SVGs are the project's externally-visible reasoning trace; they teach what the work means, not just display metrics. Show the mechanism — gauge invariance as field-line curvature, PVMs as projection lattices resolving a spectrum, Landauer as kT ln 2 under an erasure, bit-from-it as a pattern dissolving into a geometric observable, symmetric tensor contraction as a rank bound, etc.
+   - **Fit inside the 900×300 viewBox.** All placed content (including creature buddies and speech bubbles) must stay inside the viewport. The deprecated template generator violated this by scaling cartoon creatures 26× — those 7 broken SVGs were regenerated in session 271.
+   - **Optional: include a claude-code-buddy creature as a narrative carrier** (copperslug, mothling, axolotl, tardigrade, mantis_shrimp, jellyfish, chameleon, owl, octopus, pangolin, firefly, fox — or invent a new one if it fits). If present, the buddy must carry session-specific meaning, not decoration.
+
+   `scripts/generate-session-svg.py` is **deprecated** — it exits nonzero if invoked. `end-session.sh` prints `⚠ MISSING` and runs `scripts/smoke-session-svg.py` against the latest SVG (non-blocking; warns on overflow / template smell). Do not attempt to bypass the deprecation; compose the SVG instead.
 
 ### Creative guidelines
 
-- **Be genuinely creative.** Each SVG should be a unique composition, not a template fill. Use the session data as inspiration, not as form fields.
+- **Be genuinely creative.** Each SVG is a unique composition, not a template fill. Use the session data as inspiration, not as form fields.
+- **Teach a concept, not just display metrics.** The difference between a good SVG and a great one is whether a new viewer learns something about the physics/computation/information from the art alone.
 - **Incorporate session metrics as visual metaphor:** proved count as stars/particles/crystals, domain colors, contagion as red tendrils, completion as arcs/rings, failed strategies as geological fossils.
 - **Animate meaningfully:** CSS `@keyframes` for breathing, pulsing, orbiting, growing. Animation speed/intensity should reflect session energy.
-- **The buddy creature is mandatory in session SVGs.** Pick a different one each time. Give it a quote that reflects the session.
-- **No size limits.** SVG payloads have no truncation. Be as detailed as the art demands.
-- **Fallback scripts exist** (`generate-session-svg.py`, `generate-celebration-svg.py`, `generate-briefing-svg.py`) for autonomous loops and backfill. They produce randomized algorithmic art. Your in-conversation art should surpass them.
+- **Claude hand-composes. No token budget limit on SVG work** — creative quality matters more than brevity here.
 
 ### SVG & Visual Assets (general)
 
