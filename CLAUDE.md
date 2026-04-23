@@ -616,7 +616,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T16:52:16-06:00 -->
+<!-- Last updated: 2026-04-23T17:18:42-06:00 -->
 
 ## Current Project State
 
@@ -646,7 +646,7 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       288 sessions
+       289 sessions
 
 ### Next Priority
 (check latest journal)

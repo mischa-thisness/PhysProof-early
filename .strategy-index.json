@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T16:51:59.919570",
+  "generated": "2026-04-23T17:18:26.410716",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14629,6 +14629,31 @@
       "type": "discovery",
       "context": "glossary-integrity",
       "description": "glossary audit: 28 ids, 28 hrefs, 0 broken references, 0 unused ids. The session 283-286 arc work (Triangle + AWARENESS + it-from-bit entries) landed cleanly with all anchor links resolving."
+    },
+    {
+      "type": "strategy",
+      "context": "session_289",
+      "description": "session 289: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_289",
+      "description": "proof pool dry (2 FATIGUED FockSpace sorrys, mathlib-blocker confirmed s283). Skipping refactor (needs dedicated 5h block per HB60/66). Target: extend cross-surface-alignment arc (s283-287) with #honest-count glossary entry \u2014 4 proof-kinds (genuine/specified/axiom-discharged/vacuous) are PhysProof-n"
+    },
+    {
+      "type": "discovery",
+      "context": "glossary-witness-depth",
+      "description": "cross-surface drift found: glossary has NO #witness-depth entry, but AWARENESS entry has broken link labeled 'witness-depth' pointing to #proof-kind. docs/WITNESS-DEPTH.md exists as mandatory-load ref doc. Same drift pattern as sessions 283-287 Triangle/AWARENESS/it-from-bit fixes."
+    },
+    {
+      "type": "strategy",
+      "context": "glossary-witness-depth",
+      "description": "approach: add #witness-depth h3 entry between silent-findings and session sections, add nav link, fix broken AWARENESS entry link (currently 'witness-depth' label points to #proof-kind). Mirror edits in docs/DASHBOARD-GLOSSARY.md for sourcehut sync."
+    },
+    {
+      "type": "pattern",
+      "context": "cross-surface-alignment",
+      "description": "Drift shows up in labels, not IDs. Session 287's integrity audit found 28 ids / 28 hrefs / 0 broken \u2014 but the AWARENESS entry had a link whose *text* said 'witness-depth' and whose *target* said '#proof-kind'. The structural audit couldn't see the semantic gap because #proof-kind was a valid id. Ref"
     }
   ],
   "effectiveness": [
@@ -18385,7 +18410,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 15,
+    "activity_events": 20,
     "effectiveness_scored": 249
   },
   "by_module": {

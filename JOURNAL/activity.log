@@ -3483,3 +3483,428 @@
 [16:32:23] pipeline_step | complete | session 288 complete: +-765 proofs, 0 done, 121s
 [16:52:14] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [16:52:16] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[16:52:17] pipeline_step | phase_d | end: pushed a3ae68a3 to Forgejo
+[16:52:17] session_end | 288 | Session 287 closed the anchor-coverage arc (all three CLAUDE.md. 0 open, 0 done
+[16:52:17] context |  | 328773/1000000
+[16:52:19] limits |  | 5h:13/100/14861,7d:11/100/180460
+[16:52:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 13903,
+  "tokens_per_proof": 290428,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 114,
+  "ts": "2026-04-23T16:52:19"
+}
+[16:53:59] pipeline_step | complete | session 288 complete: +-765 proofs, 0 done, 121s
+[17:04:35] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[17:04:35] session_start | session_289 | session 289 starting
+[17:04:36] pipeline_step | build | session 289: build clean
+[17:04:37] context |  | 0/1000000
+[17:04:39] limits |  | 5h:16/100/14121,7d:11/100/179720
+[17:04:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 14644,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-23T17:04:39"
+}
+[17:04:45] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[17:04:55] pipeline_step | integrity | session 289: all checks complete (0 failures)
+[17:04:55] briefing | session_289 | compose start
+[17:04:55] briefing | session_289 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[17:05:59] briefing | session_289 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[17:05:59] briefing | session_289 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[17:05:59] briefing | session_289 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[17:06:00] briefing | session_289 | tier: SELF-AUDIT (blind spots · instructions)
+[17:06:00] briefing | session_289 | compose complete · 313KB · 48 sections
+[17:06:00] pipeline_step | briefing | session 289: briefing written (313KB)
+[17:06:05] context |  | 0/1000000
+[17:06:05] context |  | 0/1000000
+[17:06:07] limits |  | 5h:17/100/14032,7d:11/100/179632
+[17:06:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 14732,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-23T17:06:08"
+}
+[17:06:09] build | 289 | session start: build clean (1 lines, 0
+0 sorry)
+[17:06:11] context |  | 56664/1000000
+[17:06:11] limits |  | 5h:17/100/14028,7d:11/100/179628
+[17:06:12] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 14736,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-23T17:06:12"
+}
+[17:06:22] strategy | session_289 | session 289: briefing ingested; specific strategy events to follow as work begins
+[17:06:23] session_start | session_289 | briefing ingested — session 289 active
+[17:06:24] session_start | session_289 | autonomous loop start: Opus 4.7 1M, cold start, build clean, 2 open sorrys, 765 done genuine
+[17:06:59] strategy | session_289 | proof pool dry (2 FATIGUED FockSpace sorrys, mathlib-blocker confirmed s283). Skipping refactor (needs dedicated 5h block per HB60/66). Target: extend cross-surface-alignment arc (s283-287) with #honest-count glossary entry — 4 proof-kinds (genuine/specified/axiom-discharged/vacuous) are PhysProof-native vocabulary missing from teaching surface.
+[17:07:15] context |  | 113097/1000000
+[17:07:17] limits |  | 5h:17/100/13963,7d:11/100/179563
+[17:07:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 14801,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-04-23T17:07:17"
+}
+[17:08:20] context |  | 138765/1000000
+[17:08:21] limits |  | 5h:18/100/13898,7d:11/100/179498
+[17:08:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 14866,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 3,
+  "ts": "2026-04-23T17:08:22"
+}
+[17:08:36] discovery | glossary-witness-depth | cross-surface drift found: glossary has NO #witness-depth entry, but AWARENESS entry has broken link labeled 'witness-depth' pointing to #proof-kind. docs/WITNESS-DEPTH.md exists as mandatory-load ref doc. Same drift pattern as sessions 283-287 Triangle/AWARENESS/it-from-bit fixes.
+[17:08:58] strategy | glossary-witness-depth | approach: add #witness-depth h3 entry between silent-findings and session sections, add nav link, fix broken AWARENESS entry link (currently 'witness-depth' label points to #proof-kind). Mirror edits in docs/DASHBOARD-GLOSSARY.md for sourcehut sync.
+[17:09:25] context |  | 150096/1000000
+[17:09:26] limits |  | 5h:18/100/13833,7d:11/100/179433
+[17:09:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 14931,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 5,
+  "ts": "2026-04-23T17:09:27"
+}
+[17:10:26] milestone | glossary-witness-depth | glossary integrity: 30 ids / 30 hrefs / 0 broken / 0 orphans. cross-surface drift closed: #witness-depth entry + AWARENESS link fix land the 4th surface alignment of the 283-289 arc (after #triangle, #awareness, #it-from-bit, #kolmogorov-K, Bekenstein-attribution).
+[17:10:30] context |  | 160381/1000000
+[17:10:31] limits |  | 5h:18/100/13768,7d:11/100/179368
+[17:10:32] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 14996,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 6,
+  "ts": "2026-04-23T17:10:32"
+}
+[17:11:35] context |  | 162281/1000000
+[17:11:37] limits |  | 5h:18/100/13703,7d:11/100/179302
+[17:11:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 15062,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 7,
+  "ts": "2026-04-23T17:11:38"
+}
+[17:12:41] context |  | 162281/1000000
+[17:12:43] limits |  | 5h:18/100/13637,7d:11/100/179236
+[17:12:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 15127,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 8,
+  "ts": "2026-04-23T17:12:43"
+}
+[17:13:46] context |  | 59871/1000000
+[17:13:47] limits |  | 5h:18/100/13572,7d:12/100/179172
+[17:13:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 15192,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 9,
+  "ts": "2026-04-23T17:13:48"
+}
+[17:14:43] proved | glossary-witness-depth | witness-depth glossary entry live on production. Cross-surface drift closed: 4th landing of 283-289 alignment arc. One atomic commit (90027bd5), 17 insertions, 3 deletions, smoke-tested + deployed + Puppeteer-verified.
+[17:14:51] context |  | 163825/1000000
+[17:14:52] limits |  | 5h:18/100/13507,7d:12/100/179107
+[17:14:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 15257,
+  "tokens_per_proof": 69444,
+  "proof_velocity_h": 6.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    279,
+    283,
+    284,
+    287,
+    288
+  ],
+  "session_elapsed_min": 10,
+  "ts": "2026-04-23T17:14:53"
+}
+[17:15:56] context |  | 167948/1000000
+[17:15:57] limits |  | 5h:18/100/13442,7d:12/100/179041
+[17:15:58] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 15322,
+  "tokens_per_proof": 77628,
+  "proof_velocity_h": 5.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-23T17:15:58"
+}
+[17:17:01] context |  | 170872/1000000
+[17:17:03] limits |  | 5h:19/100/13377,7d:12/100/178976
+[17:17:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 15387,
+  "tokens_per_proof": 79574,
+  "proof_velocity_h": 5.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 12,
+  "ts": "2026-04-23T17:17:03"
+}
+[17:17:29] insight | session_289 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 289 — witness depth as the fifth honest-count dimension. Two proofs of the same theorem, same type signature; both typecheck, neither fires a syntactic detector. Only the pair is honest.">  <title>Session 289 — witness depth: both typecheck, only the pair is honest</title>  <defs>    <radialGradient id="bg289" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">      <stop offset="0%" stop-color="#7ad7f0" stop-opacity="0"/>      <stop offset="50%" stop-color="#7ad7f0" stop-opacity="0.6"/>      <stop offset="100%" stop-color="#7ad7f0" stop-opacity="0"/>    </linearGradient>    <filter id="soft289">      <feGaussianBlur stdDeviation="0.6"/>    </filter>    <style>      .scan-bar {        animation: scanMove 5.5s ease-in-out infinite;      }      @keyframes scanMove {        0%   { transform: translateX(0px); }        45%  { transform: translateX(720px); }        55%  { transform: translateX(720px); }        100% { transform: translateX(0px); }      }      .pulse-sorry {        animation: sorryPulse 3.2s ease-in-out infinite;      }      @keyframes sorryPulse {        0%, 100% { opacity: 0.72; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg289)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 289 — witness depth: the fifth honest-count dimension  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    The same type. Two witnesses. One cheap, one load-bearing. Four syntactic detectors see no difference. Honesty is the pair.  </text>  <!-- detector-scan bar (decorative; sweeps horizontally across both cards to show syntactic checks pass over both) -->  <g class="scan-bar" transform="translate(0,0)">    <rect x="60" y="76" width="60" height="146" fill="url(#scanGrad)" opacity="0.28"/>  </g>  <!-- =============== SHARED TYPE SIGNATURE (top, connective) =============== -->  <g transform="translate(60,60)">    <text x="380" y="0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6a7590" letter-spacing="0.03em">      <tspan fill="#8892b0">theorem</tspan> <tspan fill="#a28de8">physproof_isAware</tspan> : <tspan fill="#e6eaf2">∃ s : PhysicalAwareSystem, IsAware ε s</tspan>    </text>    <line x1="0" y1="8" x2="760" y2="8" stroke="#242736" stroke-width="0.6" stroke-dasharray="2,3"/>  </g>  <!-- =============== LEFT CARD: DECLARED WITNESS (stubs) =============== -->  <g transform="translate(60,80)">    <rect x="0" y="0" width="340" height="158" rx="5"          fill="#0c1320" stroke="#3a4075" stroke-width="0.8"/>    <text x="12" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.07em" font-weight="600">      DECLARED WITNESS · stubs    </text>    <text x="328" y="18" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#4a5472">      physproof_isAware    </text>    <!-- fields -->    <g font-family="ui-monospace, monospace" font-size="11" fill="#8892b0" transform="translate(16,40)">      <text x="0" y="0"><tspan fill="#556179">P :=</tspan> <tspan fill="#8892b0">[]</tspan></text>      <text x="0" y="18"><tspan fill="#556179">A :=</tspan> <tspan fill="#8892b0">[]</tspan></text>      <text x="0" y="36"><tspan fill="#556179">f :=</tspan> <tspan fill="#8892b0">fun _ =&gt; []</tspan></text>      <text x="0" y="54"><tspan fill="#556179">T :=</tspan> <tspan fill="#8892b0">0</ts
+[17:17:42] explain | session_289 | Witness depth: in a typed language, two programs can have the same type and pass the same automated checks but carry different amounts of scientific load. The classic Lean example — a stub 'the empty list' and a real 'the full corpus of Lean files' both satisfy ': List Name', but only one is what the theorem is about. 'Proved' measured by typechecking is not the same as 'proved' measured by meaning.
+[17:17:46] pattern | cross-surface-alignment | Drift shows up in labels, not IDs. Session 287's integrity audit found 28 ids / 28 hrefs / 0 broken — but the AWARENESS entry had a link whose *text* said 'witness-depth' and whose *target* said '#proof-kind'. The structural audit couldn't see the semantic gap because #proof-kind was a valid id. Referential-closure checks catch broken links; they don't catch *wrong* links. Only a reader does.
+[17:17:50] connection | session_289 | This closes the 7-session cross-surface-alignment arc (283-289): Triangle + Bekenstein-attribution fix (283), AWARENESS entry (286), it-from-bit entry (286), Kolmogorov K entry (288), glossary integrity audits (287), now witness-depth + AWARENESS link fix (289). The arc started when session 283 noticed the Triangle module didn't have a glossary entry. Each fix became the lens for the next gap.
+[17:17:58] struggle | glossary-witness-depth | The subtle part wasn't writing the entry — it was realizing the audit scripts had given the glossary a clean bill of health two sessions in a row while this gap was present. Session 287's integrity audit said 28/28/0. Session 288 closed the arc. Session 289 re-opened it because a reader traced the 'witness-depth' label and landed on the wrong anchor. Scripts audit referential closure. Readers audit semantic fit.
+[17:18:00] question | cross-surface-alignment | When should an arc be declared complete? Session 288 declared 'arc complete' with integrity 28/28/0 passing. Session 289 found a trailing gap. The signal was a label/target mismatch invisible to audits. The honest answer might be: an arc is complete when a reader reads it and nothing breaks. Completion is a use-condition, not an audit-condition.
+[17:18:06] context |  | 184002/1000000
+[17:18:08] limits |  | 5h:19/100/13312,7d:12/100/178911
+[17:18:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 15453,
+  "tokens_per_proof": 98115,
+  "proof_velocity_h": 4.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 13,
+  "ts": "2026-04-23T17:18:09"
+}
+[17:18:41] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[17:18:42] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
