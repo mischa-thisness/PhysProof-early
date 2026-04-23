@@ -44,6 +44,7 @@ import PhysProof.Validation.BenincasaDowkerTest
 import PhysProof.Validation.SpinNetworkTest
 import PhysProof.Validation.ImmirziBarberoTest
 import PhysProof.Validation.MyrheimMeyerTest
+import PhysProof.Validation.MyrheimMeyerHighDimTest
 import PhysProof.Validation.CHSHLoopholeFreeTest
 import PhysProof.Validation.PrecisionGRTest
 import PhysProof.Validation.CondensedMatterBenchmarksTest
