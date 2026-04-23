@@ -64,6 +64,7 @@ import PhysProof.Validation.CrossValidation
 import PhysProof.Foundations.InformationThermodynamics.Triangle
 import PhysProof.Foundations.Holography.BekensteinBousso
 import PhysProof.Foundations.Holography.AreaTheorem
+import PhysProof.Foundations.Pregeometry.Triangle
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
