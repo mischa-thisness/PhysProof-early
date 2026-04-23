@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T07:46:55.705397",
+  "generated": "2026-04-23T09:48:20.757429",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -41803,6 +41803,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "id": "information_engine_test",
+      "label": "Information Engines \u2014 Maxwell's Demon & Szilard's Bound",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three Maxwell-demon / information-to-energy benchmarks confronting the Szilard 1929 / Sagawa-Ueda 2010 theoretical bound W_ext \u2264 kT ln 2 per bit of mutual information with experimental data \u2014 Toyabe 2010 colloidal Brownian info engine (W \u2248 0.28 kT), Koski 2014 single-electron Maxwell demon (W \u2248 0.30 kT), plus the theoretical Szilard saturation value ln 2 \u2248 0.693 kT. Complements LandauerTest (bit erasure cost; opposite direction).",
+      "relevance": "Information and thermodynamics are linked by the Landauer-Bennett principle \u2014 erasing one bit costs at least kT ln 2 of energy. The *reverse direction* \u2014 extracting energy from information \u2014 is bounded above by the same quantity: a Szilard engine (1929) extracting heat from a single bit of knowledge cannot produce more than W = kT ln 2 of useful work per bit. Sagawa & Ueda (2010) generalized this to W_ext \u2264 kT \u00d7 I_mutual for any feedback-controlled system where I_mutual is the mutual information between the demon's memory and the system. Experimental tests: Toyabe et al. (Nature Physics 6, 988, 2010) demonstrated information-to-energy conversion in a colloidal Brownian particle reaching W \u2248 0.28 kT per bit (~40% of the Szilard maximum kT ln 2 \u2248 0.693 kT). Koski et al. (Phys. Rev. Lett. 113, 030601, 2014) realized a single-electron Maxwell demon in an SET Coulomb-blockade device, directly verifying the Sagawa-Ueda integral fluctuation theorem. This file publishes three benchmarks: the two experimental central values plus the theoretical Szilard ceiling, all as dimensionless W/kT ratios. Domain information_theory expands from 11 to 14 entries, and the file pairs with `LandauerTest.lean` to cover both directions of information-thermodynamic conversion.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (efficiency ordering and second-law check) + one Popper-style falsifier (W/kT > ln 2 violates Szilard). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all observables are dimensionless ratios (work per thermal energy kT). Domain override via @dashboard YAML uses `information_theory` \u2014 file prefix \"InformationEngine\" does not match the prefix-based classifier so the override is mandatory.",
+      "ref": "Szilard Z. Phys. 53 (1929); Toyabe et al. Nature Phys. 6 (2010); Koski et al. PRL 113 (2014); Sagawa-Ueda PRL 104 (2010)",
+      "url": "https://doi.org/10.1038/nphys1821",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
       "id": "information_theory_benchmarks_test",
       "label": "Information-Theory Benchmarks \u2014 Shannon, Holevo, QKD",
@@ -42175,6 +42198,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "id": "quantum_speed_limit_test",
+      "label": "Quantum Speed Limits \u2014 Mandelstam-Tamm, Margolus-Levitin, Lloyd",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three fundamental information-theoretic quantum-speed-limit bounds as dimensionless rational coefficients \u2014 Mandelstam-Tamm (1945) lower bound \u03c4 \u00d7 \u0394E \u2265 \u03c0\u210f/2, Margolus-Levitin (1998) lower bound \u03c4 \u00d7 <E> \u2265 \u03c0\u210f/2, and Lloyd (2000) ultimate computational ceiling ops/(E\u00b7\u03c4) \u2264 2/(\u03c0\u210f) for the maximum number of orthogonal state transitions per unit energy-time. All three bounds are saturated by specific physical systems; the falsifier states that \u03c4 \u00d7 \u0394E < \u03c0\u210f/2 would violate MT.",
+      "relevance": "Quantum mechanics places hard lower bounds on how fast any physical system can evolve. The Mandelstam-Tamm inequality \u03c4 \u2265 \u03c0\u210f/(2\u0394E) was the first: no quantum state can orthogonalize in time less than \u03c0/(2\u0394E) where \u0394E is the energy variance. Margolus-Levitin later proved a complementary bound \u03c4 \u2265 \u03c0\u210f/(2<E>) based on the mean energy above ground state. Seth Lloyd's 2000 *Nature* paper unified both into an \"ultimate physical limits to computation\" framework: the maximum number of quantum operations per second scales as 2<E>/(\u03c0\u210f), and for a 1-kg ultimate laptop dissipating at c\u00b2 that yields \u2248 10\u2075\u2070 ops/sec. The three coefficients \u2014 \u03c0/2 (MT), \u03c0/2 (ML), 2/\u03c0 (Lloyd-ops) \u2014 are universal dimensionless constants that bound every physical computation, including this one. This file publishes them as rational literals to 5-digit precision with explicit truncation uncertainty. Domain information_theory extends from 14 to 17 entries, matching cosmology_gravity and quantum_gravity.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + two identity theorems (MT = ML coefficient; MT \u00d7 Lloyd = 1) + one Popper-style falsifier (\u03c4\u00b7\u0394E < \u03c0\u210f/2 violates MT). All numeric facts are rational approximations to \u03c0/2 = 15708/10000 and 2/\u03c0 = 6366/10000 to 5-digit accuracy; containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all three observables are dimensionless coefficients in natural (\u210f = 1) units. Domain override via @dashboard YAML specifies information_theory (filename prefix would fall back to \"other\").",
+      "ref": "Mandelstam-Tamm Izv. Akad. Nauk SSSR Ser. Fiz. 9 (1945); Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000)",
+      "url": "https://doi.org/10.1038/35023282",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/QuarkMassTest.lean",
       "body": "/- @experiment\n- name: up_quark_mass\n  display_name: \"Up quark mass m_u (PDG 2024)\"\n  lean_def: up_quark_mass\n  value: 2.16\n  uncertainty: 0.07\n  unit: \"MeV\"\n  theory_bound: \"[1, 5]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: down_quark_mass\n  display_name: \"Down quark mass m_d (PDG 2024)\"\n  lean_def: down_quark_mass\n  value: 4.70\n  uncertainty: 0.07\n  unit: \"MeV\"\n  theory_bound: \"[3, 7]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: strange_quark_mass\n  display_name: \"Strange quark mass m_s (PDG 2024)\"\n  lean_def: strange_quark_mass\n  value: 93.5\n  uncertainty: 0.8\n  unit: \"MeV\"\n  theory_bound: \"[80, 120]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: charm_quark_mass\n  display_name: \"Charm quark mass m_c (PDG 2024)\"\n  lean_def: charm_quark_mass\n  value: 1.273\n  uncertainty: 0.004\n  unit: \"GeV\"\n  theory_bound: \"[1, 2]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: bottom_quark_mass\n  display_name: \"Bottom quark mass m_b (PDG 2024)\"\n  lean_def: bottom_quark_mass\n  value: 4.183\n  uncertainty: 0.007\n  unit: \"GeV\"\n  theory_bound: \"[4, 5]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "quark_mass_test",
@@ -42247,6 +42293,29 @@
       "diffRationale": "Three Measurement structures + three consistency theorems + three TestablePrediction instances. All values derive either from exact integer formulas in `Foundations/Pregeometry/SpinNetwork.lean` or published LQG literature. No new axiom dependencies beyond the kernel.",
       "ref": "Rovelli & Smolin (1995), Ashtekar & Lewandowski (1997), Meissner (2004), session 254 journal",
       "url": "https://arxiv.org/abs/gr-qc/0407052",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/SuperDenseCodingTest.lean",
+      "id": "super_dense_coding_test",
+      "label": "Superdense Coding \u2014 Channel Capacity Beyond the Classical Limit",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three superdense-coding benchmark values testing whether a single qubit + prior entanglement can carry more than 1 classical bit \u2014 Barreiro 2008 (Nature Physics 4, 282) experimental 1.63 \u00b1 0.02 bits/qubit via hyperentanglement-assisted Bell-state measurement, classical linear-optics bound log2(3) \u2248 1.585 bits/qubit (three distinguishable Bell states via beamsplitters), and the quantum theoretical maximum 2 bits/qubit (perfect 4-state Bell-state measurement). Plus a Popper falsifier: any rate > 2 bits/qubit would violate quantum mechanics.",
+      "relevance": "Superdense coding (Bennett-Wiesner 1992) is one of the simplest quantum-information protocols: two shared qubits of entanglement let Alice send 2 classical bits to Bob while physically transmitting only 1 qubit. The trick is that Alice applies one of 4 Pauli operators to her half of a Bell pair, which rotates the joint state to one of 4 orthogonal Bell states; Bob then performs a Bell-state measurement to recover 2 bits. The classical capacity of a 1-qubit channel is 1 bit (Holevo bound for a qubit alone), so superdense coding doubles it via entanglement. Experimentally the catch is Bell-state measurement: in linear optics, a Bell-state analyzer using only beamsplitters and detectors can distinguish only 3 of 4 Bell states (L\u00fctkenhaus-Calsamiglia-Suominen 1999), capping the capacity at log2(3) \u2248 1.585 bits/qubit. Barreiro, Wei, and Kwiat (2008) circumvented this by encoding in two degrees of freedom (polarization + orbital angular momentum, a.k.a. hyperentanglement) to achieve a 1.630 \u00b1 0.006 bits/qubit capacity, beating the linear-optics bound and approaching the full quantum max of 2 bits/qubit. This file publishes the three key numbers as rational literals with appropriate theoretical bounds. Domain quantum_info extends from 13 to 16 entries; together with InformationEngineTest and QuantumSpeedLimitTest (session 271), it closes the domain-imbalance gap between quantum_info (13) and information_theory (17).",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (Barreiro beats classical bound; quantum max > classical bound) + one Popper-style falsifier (rate > 2 bits/qubit violates QM). All numeric facts are rational literals (Barreiro 163/100 \u00b1 2/100; classical log2(3) \u2248 1585/1000 \u00b1 1/1000 truncation; quantum 2 \u00b1 0); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (all three observables are bits-per-qubit rates). Domain override via @dashboard YAML specifies quantum_info (filename prefix \"SuperDense\" doesn't match the [\"Bell\", \"Teleportation\"] prefix rule).",
+      "ref": "Bennett & Wiesner PRL 69 (1992); L\u00fctkenhaus et al. PRA 59 (1999); Barreiro et al. Nature Physics 4 (2008)",
+      "url": "https://doi.org/10.1038/nphys919",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

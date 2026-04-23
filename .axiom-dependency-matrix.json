@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T13:47:05.585877+00:00",
+  "generated": "2026-04-23T15:48:30.989052+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -4932,6 +4932,27 @@
       "axioms_required": []
     },
     {
+      "name": "toyabe_info_engine_work_ratio",
+      "display_name": "Toyabe info-to-energy (colloidal Brownian particle, W/kT)",
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "koski_set_demon_work_ratio",
+      "display_name": "Koski single-electron Maxwell demon (W/kT)",
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "szilard_theoretical_ceiling",
+      "display_name": "Szilard saturation bound ln 2 \u2248 0.693 (theoretical max W/kT per bit)",
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "shannon_hartley_v92",
       "display_name": "V.92 modem throughput / Shannon-Hartley limit (3 kHz, ~50 dB SNR)",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
@@ -5969,6 +5990,27 @@
       "axioms_required": []
     },
     {
+      "name": "mandelstam_tamm_saturation_coefficient",
+      "display_name": "Mandelstam-Tamm speed-limit coefficient (\u03c4\u00b7\u0394E / \u210f min = \u03c0/2)",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "margolus_levitin_saturation_coefficient",
+      "display_name": "Margolus-Levitin speed-limit coefficient (\u03c4\u00b7<E> / \u210f min = \u03c0/2)",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lloyd_computation_ceiling_coefficient",
+      "display_name": "Lloyd ultimate-laptop ops/(E\u00b7\u03c4) coefficient (2/\u03c0)",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "up_quark_mass",
       "display_name": "Up quark mass m_u (PDG 2024)",
       "file": "PhysProof/Validation/QuarkMassTest.lean",
@@ -6176,6 +6218,27 @@
       "axioms_required": [
         "PhysProof.LieGroupRepIsSmooth.placeholder"
       ]
+    },
+    {
+      "name": "barreiro_2008_sdc_capacity",
+      "display_name": "Barreiro 2008 superdense coding capacity via hyperentanglement",
+      "file": "PhysProof/Validation/SuperDenseCodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "sdc_linear_optics_classical_bound",
+      "display_name": "Superdense coding linear-optics bound log2(3) \u2248 1.585",
+      "file": "PhysProof/Validation/SuperDenseCodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "sdc_quantum_theoretical_maximum",
+      "display_name": "Superdense coding quantum maximum 2 bits/qubit (Bennett-Wiesner 1992)",
+      "file": "PhysProof/Validation/SuperDenseCodingTest.lean",
+      "pass": true,
+      "axioms_required": []
     },
     {
       "name": "bcs_gap_ratio",
@@ -8969,7 +9032,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 142,
+    "total_experiments": 151,
     "axioms_with_experiment_coverage": 43,
     "coverage_pct": 33.6,
     "by_level": {

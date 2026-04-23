@@ -527,7 +527,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T07:47:08-06:00 -->
+<!-- Last updated: 2026-04-23T09:48:34-06:00 -->
 
 ## Current Project State
 
@@ -557,15 +557,14 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       270 sessions
+       271 sessions
 
 ### Next Priority
-1. **FockSpace refactor session.** Still the dominant carry-forward.
-   Agent A's `853164ef` PATH FORWARD doc (in-source, lines 1509-1519)
-   is the 3-commit split. 5-hour budget, single-threaded. This was
-   the item I recommended at session open; Mischa deferred it.
-
-2. **Continue quantum_gravity breadth if proof pool stays dry.** The
-   domain is now at 20 entries. The `other` domain is at 2 and
-   `information_theory` at 11 — both smaller. A Jaynes-Cummings QED
-   benchmark or a Page-Wootter
+1. **FockSpace refactor — still the dominant carry-forward.** Five
+   sessions (266-271) have now deferred it. The PATH FORWARD doc
+   (853164ef, FockSpace.lean lines 1509-1519) has the 3-commit split.
+   The next dedicated session needs ~5 hours, single-threaded, with
+   user oversight to accept the 2-sorry cap or authorize placeholder
+   cascades. Session 271 added 0 new sorrys; the refactor would add
+   ~5-7 intermediate sorrys on the continuous-extension harness
+   (commit 2) that close as c
