@@ -158,7 +158,12 @@ kill_daemon inverter
 # ── Start sysmetrics ──────────────────────────────────────────────
 if ! check_daemon_alive sysmetrics; then
     if command -v python3 &>/dev/null && python3 -c "import psutil" 2>/dev/null; then
-        python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 &
+        # Detach stdio so the daemon does not hold a pipe open when the
+        # parent shell's stdout is connected to `| tail` (session 283 bug:
+        # tail -40 in `session-loop.sh resume` never EOFed because these
+        # daemons inherited the pipe).
+        nohup python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 \
+            </dev/null >/dev/null 2>&1 &
         SYSPID=$!
         echo $SYSPID > "$PROJECT_DIR/.sysmetrics.pid"
         update_registry sysmetrics "$SYSPID" 30
@@ -171,7 +176,9 @@ fi
 # ── Start inverter ──────────────────────────────────────────────
 if ! check_daemon_alive inverter; then
     if [ -f "$PROJECT_DIR/.env" ] && grep -q "HA_URL" "$PROJECT_DIR/.env" 2>/dev/null; then
-        bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 &
+        # Same detach rationale as sysmetrics above.
+        nohup bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 \
+            </dev/null >/dev/null 2>&1 &
         INVPID=$!
         echo $INVPID > "$PROJECT_DIR/.inverter.pid"
         update_registry inverter "$INVPID" 60
