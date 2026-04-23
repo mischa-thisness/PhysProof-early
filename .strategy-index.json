@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T17:18:26.410716",
+  "generated": "2026-04-23T17:28:19.322251",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14654,6 +14654,21 @@
       "type": "pattern",
       "context": "cross-surface-alignment",
       "description": "Drift shows up in labels, not IDs. Session 287's integrity audit found 28 ids / 28 hrefs / 0 broken \u2014 but the AWARENESS entry had a link whose *text* said 'witness-depth' and whose *target* said '#proof-kind'. The structural audit couldn't see the semantic gap because #proof-kind was a valid id. Ref"
+    },
+    {
+      "type": "strategy",
+      "context": "session_290",
+      "description": "session 290: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "glossary-semantic-linter",
+      "description": "approach: new script scripts/check-glossary-semantic.py that extracts (link_text, href) pairs, flags when link text contains a hyphen-slug like 'witness-depth' that differs from the href anchor. Self-test fixtures codify s289's drift as a regression test. Run on current glossary \u2014 expect clean. Woul"
+    },
+    {
+      "type": "pattern",
+      "context": "check-glossary-semantic",
+      "description": "linter design pattern: the narrow-eye. Audit scripts tend to grow broad (22 integrity dimensions), but some drifts only show up in a narrow slice (slug-in-text vs slug-in-href). A single-purpose linter with 7 self-test fixtures is cheaper to maintain than extending a general integrity script, and it"
     }
   ],
   "effectiveness": [
@@ -18410,7 +18425,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 20,
+    "activity_events": 23,
     "effectiveness_scored": 249
   },
   "by_module": {
