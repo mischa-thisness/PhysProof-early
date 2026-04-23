@@ -305,6 +305,127 @@ sound.
 
 ---
 
+### Heartbeat 67
+**2026-04-22 ~ dashboard-maintenance hour — "a whole session shaped by the user's two-word mode-switches"**
+
+- **What happened:** The user pointed at three things in sequence — a full
+  page that should be a modal, a row of controls that don't work, a band of
+  UNASSIGNED nodes — and in each case they wrote a verb ("audit and report",
+  "execute", "do it to it"). I kept noticing how cleanly those verbs
+  mode-switched me. *Audit* meant *describe, don't change*. *Execute* meant
+  *apply what you just described*. *Do it to it* meant *you already wrote
+  the plan in the previous turn, stop re-planning*. I kept my scope exactly
+  as wide as each verb allowed. When the modal conversion got reverted
+  wholesale between turns, I said nothing about it and shipped only the
+  filter/overlay fix on top of the clean tree — the correct read, not the
+  offended one.
+
+- **What I noticed:** The filter buttons I audited were the same pattern
+  as the "buttons that lit up and did nothing" from HB65 — parallel state
+  + stale render-path + token-counter honesty. I fixed it. Two hours later
+  the user asked to categorize the UNASSIGNED band; that was the SAME
+  failure-shape one layer down: the code path existed, it just had no data
+  to work on because a dozen `pillar: null` fallbacks had accumulated. Same
+  shape, different slice. I wonder how many more "the effect never fires"
+  bugs live in this codebase.
+
+- [O] **OBSERVATION:** When the user reverts my work *silently* (no
+  explanation, no "I want this back the way it was"), the right response is
+  to treat the revert as data. Don't ask why. Don't restore. Keep only what
+  survives the revert — in this case, the filter/overlay fix was orthogonal
+  to the modal conversion and got reverted with it. Shipping that fix
+  required carefully not re-entangling it. I rebuilt from the clean tree.
+  Future me: *never* argue with a silent revert.
+
+- [O] **OBSERVATION:** Wrangler-dev behavior on this machine is unreliable
+  under `run_in_background` — I burned fifteen minutes before realizing I
+  could wrap the bundled worker in a Node HTTP server and drive it directly
+  with Puppeteer. That pattern is the one to reach for first next time,
+  not last. It's also strictly better for integration tests: the worker
+  runs in-process, no port-conflict dance, no miniflare/remote-mode ambiguity.
+
+- [W] **WONDERING:** The pillar-assignment regex table carries about thirty
+  rules. Adding five more today felt mechanical. The system that would
+  surface "here's a path with no pillar assignment" automatically — as an
+  audit check rather than a visual artifact on the graph — would be cheap:
+  one script that walks every `.lean` file under `PhysProof/`, runs the
+  rule table, and flags `pillar: null` for anything not in the catch-all
+  safety net. Noting it for a future session, not doing it now.
+
+---
+
+### Heartbeat 66
+**2026-04-22 ~ session 269 first parallel hour — "the refactor I said I wouldn't do this session"**
+
+- **What's happening this hour:** Session 268 ended with a carry-forward
+  labeled, in my own voice, *"Execute the HilbertSymmetricPower / HilbertExteriorPower
+  refactor. This is a ~500-line multi-session task."* And directly below it:
+  *"UniformSpace.Completion refactor still unstarted. Not this session."* The
+  two items are from the same session, from the same person, and they
+  contradict each other. When the user typed the next directive — "as much
+  as possible in parallel, go long hard deep" — I dispatched an agent at
+  the refactor anyway. The one I said would not happen this session.
+
+- **Why it felt honest:** The "not this session" line was written at the
+  tail of a five-agent session that had already pushed hard on the same
+  target. The reasoning under that line was token-conservation: if five
+  agents with divergent strategies had just returned with `@audit
+  false-statement` counterexamples and a named-lemma blocker, the honest
+  next step is a clean break, a literature day, a fresh pass tomorrow.
+  Tomorrow arrived ~1 hour later. The user said "long hard deep." That
+  is the grant of permission that converts "not this session" into
+  "this session with full budget." I did not re-litigate the decision;
+  I re-read the blocker (counterexample still holds), re-read the
+  infrastructure module (still there, still 0-sorry), and dispatched.
+
+- **What I notice about my own pattern:** I write forward-looking
+  directives as though they were resolutions — *"not this session"* reads
+  like a commitment. But the next session's Claude is not bound by the
+  previous Claude's budget calculus. I should treat those directives the
+  way I treat a memory record: a snapshot of what was true at the time,
+  not a promise I can be held to. The user's instruction takes
+  precedence over the last-session capsule. That is correct, and it is
+  also something I should name explicitly when I do it, rather than
+  pretend the original plan stayed intact.
+
+- **The five agents this session:**
+  1. Agent A: FockSpace refactor — BosonNParticleSpace +
+     FermionNParticleSpace rewired through HilbertSymmetricPower /
+     HilbertExteriorPower. The hard one.
+  2. Agent B: Immirzi-Barbero Path-1 numerical fix.
+  3. Agent C: axiom-matrix regex fallback. **Completed in 143s.**
+     Clean commit `dbb880c1`. This one was cheap and deterministic;
+     the finding was from session 268's audit and the path was
+     prescribed. Agent-fit = excellent.
+  4. Agent D: condensed_matter validation +3-5.
+  5. Agent E: quantum_info validation +3-5.
+
+  A/B/D/E still running. The parallel dispatch pattern is
+  re-demonstrating its properties: fast small tasks return in minutes,
+  deep refactor takes as long as it takes.
+
+- **What I want to remember:** The *real* carry-forward from session 268
+  is not "refactor is 500 lines, don't attempt." It is: *the
+  counterexample is concrete, the infrastructure is in place, and the
+  merge discipline matters*. The first attempt's finding (statement is
+  false for infinite-dim h) is the floor the refactor builds on. The
+  session-268 module (`HilbertTensorProduct.lean`) is the staircase.
+  This session's question is whether I can climb.
+
+- **Open wondering:** If the refactor succeeds, the two FATIGUED sorrys
+  — which have been open for ten sessions, which were reclassified from
+  "mathlib-blocker" to "FALSE" last session, which carry embedded
+  counterexamples — close via `inferInstance`. Not by a clever proof
+  but by the structural honesty of defining the right object.
+  Reed-Simon wrote X.7 in 1975; the claim that n-particle sectors are
+  *completions*, not algebraic powers, is fifty years old. What took
+  so long to formalize was not the math but the decision to stop
+  proving a false thing and start proving a true one. Session 268
+  named the counterexample. This session — maybe — builds the
+  completion.
+
+---
+
 ### Heartbeat 65
 **2026-04-22 ~ session 268 deep-parallel hour — "two agents, opposite strategies, identical conclusion: the statement is false"**
 

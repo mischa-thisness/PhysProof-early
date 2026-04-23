@@ -79,6 +79,49 @@ Below the Wheeler quote, a subtle footer shows: node count, event count, journal
 
 A 30-second `setInterval` re-computes all `.event-time` elements via `relTime()`. Prevents stale "2 minutes ago" labels from accumulating during long viewing sessions.
 
+### Graph Controls (Lens · Color · Filter · Overlay)
+
+The top strip of the graph view exposes four axes of rearrangement:
+
+| Axis | Choices | Effect |
+|------|---------|--------|
+| **Lens** | Phase · Layer · Track · **Pillar** · Frontier | Band grouping of nodes. `setGraphLens(key)` → `_bandKeyForLens` at render time. |
+| **Color** | Status · Kind · Trust · Heat · Recency | Per-node fill/stroke scheme. `setGraphColorMode(key)` → read in `getNodeStyle`. |
+| **Filter** | Hide proved · Frontier only · Axioms only | Fades non-matching nodes to ~15% opacity (keeps layout intact so edges still read). State in `GRAPH_FILTERS`; applied in `_renderGraphInner` node loop. |
+| **Overlay** | Deps · Timeline | `Deps` toggles `showSorryDeps` (mirrored to `GRAPH_OVERLAYS.sorryDeps` + URL `?deps=1`), drawing sorry-level dependency edges. `Timeline` toggles `showTimeline`, rendering a `#proof-timeline` panel in `.graph-wrap`. |
+
+**Filters are additive** — a node fades if it fails any active filter. Selected nodes (pinned via click) are exempt from the fade so you can always see what you're inspecting.
+
+**URL persistence** — `?lens`, `?color`, `?deps=1`, `?cpath=1`, `?contagion=1`, `?pathway=<id>` are written by `_writeGraphStateToURL()` and re-read by `_readGraphStateFromURL()` on load. Filter state (`GRAPH_FILTERS`) is runtime-only — a fresh page load starts with all filters off.
+
+**Pillar lens — how nodes land in a pillar.** The Pillar lens groups nodes under one of four attack pillars: `yang_mills` (Yang-Mills Mass Gap), `gut` (Grand Unified Proof), `bootstrap` (Bootstrap / It From Bit), `riemann` (Riemann Spectral Bridge). Assignment is by file-path regex in `SEMANTIC_PATH_RULES` (shell.js, ~770-890). Order matters — most specific first. Headline routes:
+
+| Path prefix | Pillar | Cluster |
+|-------------|--------|---------|
+| `Analysis/` (Unbounded/Spectral/Hilbert-Schmidt/…) | yang_mills | spectral-theorem, stones-theorem, … |
+| `Geometry/` | yang_mills | fiber-bundles, riemannian, … |
+| `Physics/QFT/` | yang_mills | wightman-axioms, free-field, lattice-gauge, … |
+| `Physics/Classical/YangMillsClassical` | yang_mills | classical-ym |
+| `Physics/Quantum/(Bekenstein\|Bell\|WheelerDeWitt\|…)` | bootstrap | bekenstein, bell, jacobson-wdw |
+| `Algebra/LieGroup/` | gut | lie-groups |
+| `Physics/GUT/` | gut | grand-unified |
+| `Targets/RiemannHypothesis` | riemann | riemann |
+| `Foundations/(ItFromBit\|CellularAutomata\|Metatheory\|…)` | bootstrap | it-from-bit, cellular-automata, … |
+| `Foundations/Pregeometry/(CausalSet\|…\|SpinNetwork\|…)` | bootstrap | causal-sets, regge-cdt, spin-networks, … |
+| `Foundations/ComputableAnalysis`, `Computable/` | bootstrap | computable-analysis, computable-physics |
+| `Mathlib/` | yang_mills | mathlib-debt (Hilbert/Fock backports) |
+| `Validation/(QCD\|Glueball\|Spectral\|…)Test` | yang_mills | validation-ym |
+| `Validation/(FundamentalConstants\|CondensedMatterBenchmarks\|Higgs\|…)Test` | gut | validation-sm |
+| `Validation/(Bell\|CHSHLoopholeFree\|InformationTheoryBenchmarks\|…)Test` | bootstrap | validation-qinfo |
+| `Validation/(BenincasaDowker\|SpinNetwork\|ImmirziBarbero\|MyrheimMeyer\|…)Test` | bootstrap | validation-pregeom |
+| `Validation/(Consistency\|Falsifiability\|Measurement\|MutationTest\|…)` | bootstrap | validation-framework |
+| `Interactive/`, `Linter.lean`, `Audit/` | bootstrap | interactive / linters / audit |
+| catch-all `/.*/` | null (UNASSIGNED band) | other |
+
+To add a pillar for a new cluster of files: add a regex rule *before* the catch-all at line ~890, ordered most-specific-first. The UNASSIGNED band on the Pillar lens is the honest rendering of anything still matching the catch-all — if you see nodes there, the path table has a gap, not the pillar-lens code.
+
+**Troubleshooting "the button lit up and did nothing":** every control writes state (`GRAPH_FILTERS`, `GRAPH_OVERLAYS`, `showSorryDeps`, `showTimeline`). The failure mode we've hit twice now is: state toggles, the button shows active, but no render-side code reads the state. If you change a toggle and the graph looks identical, grep `GRAPH_FILTERS` / `showSorryDeps` / etc. inside `_renderGraphInner` and `getNodeStyle` — if the only hits are in the toggle function itself, the render path is missing the read.
+
 ### Node Inspect Panel
 
 Clicking a graph node opens a detail panel with these sections (all have hover hints):
