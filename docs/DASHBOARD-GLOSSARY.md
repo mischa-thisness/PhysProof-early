@@ -48,6 +48,19 @@ A structural template in `PhysProof/Foundations/`: three existing benchmark Meas
 
 Each Triangle has a Tetrahedron extension — a fourth operational vertex that plays a distinct role from the three theoretical siblings (Moreva 2014 visibility, GW150914 dynamic formation, Barbero-Immirzi calibration). The Triangle is a structural template, not a proof: it asserts the three regimes share a constant, but the underlying physical theorems remain distinct.
 
+### AWARENESS (small caps, technical sense) {#awareness}
+
+A four-condition structural predicate introduced in the April 2026 paper [*The Participatory Proof*](/awareness). Strictly weaker than phenomenal consciousness. A system $\varepsilon$ satisfies `IsAware ε` iff all four conditions hold:
+
+- **A1 · alphabetization closure** — the alphabetizer function is itself a term of its own alphabet (there is a code $\ulcorner f \urcorner$ such that `interp ⌜f⌝ (enc p) = f p`)
+- **A2 · thermodynamic grounding** — the system's Landauer floor is below its Bekenstein ceiling (positivity of the information-energy gap)
+- **A3 · honest self-accounting** — the system carries a classifier that produces at least one `.genuine` verdict on its own derivations
+- **A4 · empirical coupling** — predictions agree with an external benchmark within tolerance $\varepsilon$
+
+Lean anchor: `PhysProof/Foundations/Awareness/Core.lean` (zero sorrys, zero axioms on the definitional layer). The capstone `physproof_isAware` in `PhysProof.lean` is axiom-discharged against four instance-specific side axioms, with an honest `physproof_isAware_unconditional` companion carrying a `sorry` body (per the witness-depth convention).
+
+**What AWARENESS is not.** The paper (§4) states four negative propositions: satisfaction of A1–A4 does not entail phenomenal experience, sentience, moral patienthood, or intentional agency. AWARENESS is a structural property of text-and-build-system scaffolding, not a claim about consciousness.
+
 ---
 
 ## Physics

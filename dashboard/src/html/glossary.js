@@ -56,6 +56,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#proof-kind">proof kind</a>
   <a href="#effort-protocol">effort protocol</a>
   <a href="#triangle">Triangle pattern</a>
+  <a href="#awareness">AWARENESS</a>
   <a href="#landauer">Landauer</a>
   <a href="#bekenstein">Bekenstein</a>
   <a href="#wightman">Wightman</a>
@@ -113,6 +114,17 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <li><strong>Pregeometric</strong> (<code>Pregeometry/Triangle.lean</code>) — causal-set / spin-network / LQC-bounce, through-line minimum discrete quantum $\\ge 1$</li>
 </ul>
 <p>Each Triangle has a Tetrahedron extension — a fourth operational vertex that plays a distinct role from the three theoretical siblings (Moreva 2014 visibility, GW150914 dynamic formation, Barbero-Immirzi calibration). The Triangle is a structural template, not a proof: it asserts the three regimes share a constant, but the underlying physical theorems remain distinct.</p>
+
+<h3 id="awareness">AWARENESS (small caps, technical sense) <a class="anchor" href="#awareness">¶</a></h3>
+<p>A four-condition structural predicate introduced in the April 2026 paper <em><a href="/awareness">The Participatory Proof</a></em>. Strictly weaker than phenomenal consciousness. A system $\\varepsilon$ satisfies <code>IsAware ε</code> iff all four conditions hold:</p>
+<ul>
+  <li><strong>A1 · alphabetization closure</strong> — the alphabetizer function is itself a term of its own alphabet (there is a code $\\ulcorner f \\urcorner$ such that <code>interp ⌜f⌝ (enc p) = f p</code>)</li>
+  <li><strong>A2 · thermodynamic grounding</strong> — the system's Landauer floor is below its Bekenstein ceiling (positivity of the information-energy gap)</li>
+  <li><strong>A3 · honest self-accounting</strong> — the system carries a classifier that produces at least one <code>.genuine</code> verdict on its own derivations</li>
+  <li><strong>A4 · empirical coupling</strong> — predictions agree with an external benchmark within tolerance $\\varepsilon$</li>
+</ul>
+<p>Lean anchor: <code>PhysProof/Foundations/Awareness/Core.lean</code> (zero sorrys, zero axioms on the definitional layer). The capstone <code>physproof_isAware</code> in <code>PhysProof.lean</code> is axiom-discharged against four instance-specific side axioms, with an honest <code>physproof_isAware_unconditional</code> companion carrying a <code>sorry</code> body (per the <a href="#proof-kind">witness-depth</a> convention).</p>
+<p><strong>What AWARENESS is not.</strong> The paper (§4) states four negative propositions: satisfaction of A1–A4 does not entail phenomenal experience, sentience, moral patienthood, or intentional agency. AWARENESS is a structural property of text-and-build-system scaffolding, not a claim about consciousness.</p>
 
 <h2>Physics</h2>
 
