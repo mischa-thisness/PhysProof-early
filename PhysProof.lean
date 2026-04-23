@@ -58,6 +58,7 @@ import PhysProof.Validation.SuperDenseCodingTest
 import PhysProof.Validation.BlackHoleShadowTest
 import PhysProof.Validation.FQHEFractionalChargeTest
 import PhysProof.Validation.HBTCoherenceTest
+import PhysProof.Validation.PageWoottersTimeEmergenceTest
 import PhysProof.Validation.CrossValidation
 import PhysProof.Foundations.InformationThermodynamics.Triangle
 
