@@ -110,6 +110,28 @@ def fingerprint(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8", errors="replace")).hexdigest()[:8]
 
 
+def emit(kind: str, target: str, message: str, depth: int = 1) -> None:
+    """Fire a background `bash scripts/emit.sh` event so the live dashboard
+    sees briefing-build progress in real time. Non-blocking; failures silent.
+
+    Called at tier boundaries during compose() so the live feed doesn't
+    go dark for the 30-60s that a full briefing build takes.
+    """
+    emit_script = PROJECT_DIR / "scripts" / "emit.sh"
+    if not emit_script.exists():
+        return
+    try:
+        subprocess.Popen(
+            ["bash", str(emit_script), kind, target, message, str(depth)],
+            cwd=str(PROJECT_DIR),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    except Exception:
+        pass  # never let a failed emission block the briefing
+
+
 def now_iso() -> str:
     return dt.datetime.now().strftime("%Y-%m-%d %H:%M")
 
@@ -884,7 +906,13 @@ def compose() -> str:
     # Collect main sections for diff
     main_sections_for_diff: Dict[str, str] = {}
 
+    # Emit tier-boundary events so the live dashboard sees compose progress
+    # rather than going dark for the 30-60s that a full briefing build takes.
+    target_id = f"session_{SESSION_ID}"
+    emit("briefing", target_id, "compose start", depth=2)
+
     # ── BRIEF layer ────────────────────────────────────────────────────────
+    emit("briefing", target_id, "tier: BRIEF (meta · budget · diff · heartbeat · plays · effort)")
     blocks: List[Tuple[str, str]] = []
     blocks.append(("Briefing meta", s_meta()))
     blocks.append(("Budget capsule", s_budget()))
@@ -902,6 +930,7 @@ def compose() -> str:
     blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
 
     # ── AWARENESS layer ────────────────────────────────────────────────────
+    emit("briefing", target_id, "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)")
     blocks.append(("Build status", s_build_status()))
     blocks.append(("Sorry progress", s_sorry_table()))
     blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
@@ -909,6 +938,7 @@ def compose() -> str:
     blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
 
     # ── INVESTIGATIVE layer ────────────────────────────────────────────────
+    emit("briefing", target_id, "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)")
     blocks.append(("Contagion-aware priority ranking", s_priority()))
     blocks.append(("Statement triage", s_triage()))
     blocks.append(("Near-complete proof sketches (>70% done)", s_sketches()))
@@ -925,6 +955,7 @@ def compose() -> str:
     blocks.append(("Codebase audit (dynamic, by difficulty + file)", s_codebase_audit()))
 
     # ── REFERENCE layer ────────────────────────────────────────────────────
+    emit("briefing", target_id, "tier: REFERENCE (koans · docs · intelligence · history · git · index)")
     blocks.append(("Open questions carried forward (unresolved koans)", s_open_questions()))
     blocks.append(("Docs excerpts (pitfalls · pillars · effort ladder)", s_docs_excerpts()))
     blocks.append(("Intelligence summary (compliance · retro · journal · analytics)", s_intelligence()))
@@ -936,6 +967,7 @@ def compose() -> str:
     blocks.append(("Lean file index (filtered: open-sorrys + recent)", s_lean_index()))
 
     # ── SELF-AUDIT + instructions ──────────────────────────────────────────
+    emit("briefing", target_id, "tier: SELF-AUDIT (blind spots · instructions)")
     blocks.append(("Known blind spots (what this briefing didn't tell you)", s_self_audit()))
     blocks.append((f"Your instructions for session {SESSION_ID}", s_instructions(session_file)))
 
@@ -979,7 +1011,14 @@ def main() -> int:
     text = compose()
     current.write_text(text, encoding="utf-8")
     size = current.stat().st_size
+    section_count = sum(1 for ln in text.splitlines() if ln.startswith("## "))
     print(f"Briefing composed: {size} bytes ({size // 1024}KB)", file=sys.stderr)
+    emit(
+        "briefing",
+        f"session_{SESSION_ID}",
+        f"compose complete · {size // 1024}KB · {section_count} sections",
+        depth=2,
+    )
     return 0
 
 
