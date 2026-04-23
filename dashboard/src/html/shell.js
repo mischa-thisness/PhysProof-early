@@ -1882,7 +1882,7 @@ function showStatTip(which) {
       var secondaryParts = [];
       if (s.attempts > 0) secondaryParts.push(s.attempts + 'x tried');
       if (s.file) {
-        var shortFile = s.file.replace(/^PhysProof\//, '').replace(/\.lean$/, '');
+        var shortFile = s.file.replace(/^PhysProof\\//, '').replace(/\\.lean$/, '');
         secondaryParts.push(shortFile + ':' + (s.line || '?'));
       }
       var nm = s.name || s.decl_name || '?';
