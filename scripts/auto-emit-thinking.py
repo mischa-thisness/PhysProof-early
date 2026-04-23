@@ -280,6 +280,134 @@ def detect_discoveries(events, state):
     return new_events
 
 
+def detect_counterexamples(events, state):
+    """Detect `@audit false-statement` tags added since last session (session 269).
+
+    Scans `git diff HEAD~10..HEAD` for newly added `@audit false-statement`
+    markers in .lean files — a strong signal that a sorry was reclassified
+    from 'blocked' to 'false' with a concrete counterexample embedded.
+    """
+    emitted = set(state.get('emitted', []))
+    new_events = []
+
+    try:
+        diff = subprocess.run(
+            ['git', 'log', '-p', '--since=4.hours.ago', '--', '*.lean'],
+            capture_output=True, text=True, timeout=15,
+            cwd=str(PROJECT_ROOT),
+        ).stdout
+    except Exception:
+        return []
+
+    # Match lines like "+  -- @audit false-statement ..."
+    for m in re.finditer(r'^\+\s*--\s*@audit\s+false-statement[^\n]*', diff, re.MULTILINE):
+        snippet = m.group(0)[:180].lstrip('+ -')
+        # Extract nearest surrounding identifier for the target
+        ctx_match = re.search(r'^\+.*?(instance|theorem|lemma|def)\s+(\S+)',
+                              diff[:m.start()][-2000:], re.MULTILINE)
+        target = ctx_match.group(2)[:80] if ctx_match else 'counterexample'
+        key = f"counterexample:{target}:{hash(snippet) & 0xffff}"
+        if key not in emitted:
+            new_events.append({
+                'type': 'counterexample',
+                'target': target,
+                'message': f"[auto] {snippet}",
+                'key': key,
+            })
+
+    return new_events
+
+
+def detect_struggle(events, state):
+    """Emit `struggle` if 60+ min of attempts/builds without proved events.
+
+    Session 268 had a 40-min parallel-agent phase with no `proved` emits —
+    the struggle class captures "we're working hard and it's hard work."
+    """
+    emitted = set(state.get('emitted', []))
+    if not events:
+        return []
+
+    proved = [e for e in events if e['type'] == 'proved']
+    work_events = [e for e in events
+                   if e['type'] in ('attempt', 'strategy', 'lakebuild', 'build')]
+
+    if len(work_events) < 5 or proved:
+        return []
+
+    # Parse HH:MM:SS into minutes since session start
+    def t(e):
+        try:
+            h, m, s = e['time'].split(':')
+            return int(h) * 60 + int(m) + int(s) / 60
+        except Exception:
+            return 0
+
+    span = max(t(e) for e in work_events) - min(t(e) for e in work_events)
+    if span < 60:
+        return []
+
+    key = f"struggle:session:{len(work_events)}"
+    if key in emitted:
+        return []
+
+    return [{
+        'type': 'struggle',
+        'target': 'session',
+        'message': f"[auto] {len(work_events)} work events over {span:.0f} min with no proved — this is hard",
+        'key': key,
+    }]
+
+
+def detect_milestones(events, state):
+    """Emit `milestone` if .sorry-db shows a module transitioning to 0 open sorrys.
+
+    Compares current sorry-db against prev snapshot (if present). Any
+    module (file path) that went from N>0 open sorrys to 0 is a milestone.
+    """
+    emitted = set(state.get('emitted', []))
+    new_events = []
+
+    db = load_sorry_db()
+    prev_path = PROJECT_ROOT / '.proof-kind-summary.prev.json'
+    sorry_prev_path = PROJECT_ROOT / '.sorry-db.prev.json'
+
+    # Build per-file open-sorry counts for current db
+    by_file_now = {}
+    for s in db.get('sorrys', []):
+        if s.get('status') == 'open':
+            f = s.get('file', 'unknown')
+            by_file_now[f] = by_file_now.get(f, 0) + 1
+
+    # Previous snapshot — fall back to JOURNAL archives if needed
+    if not sorry_prev_path.is_file():
+        return []
+    try:
+        prev = json.loads(sorry_prev_path.read_text())
+    except Exception:
+        return []
+
+    by_file_prev = {}
+    for s in prev.get('sorrys', []):
+        if s.get('status') == 'open':
+            f = s.get('file', 'unknown')
+            by_file_prev[f] = by_file_prev.get(f, 0) + 1
+
+    for f, n_prev in by_file_prev.items():
+        n_now = by_file_now.get(f, 0)
+        if n_prev > 0 and n_now == 0:
+            key = f"milestone:sorryfree:{f}"
+            if key not in emitted:
+                new_events.append({
+                    'type': 'milestone',
+                    'target': f,
+                    'message': f"[auto] {f} is now sorry-free ({n_prev} closed this session)",
+                    'key': key,
+                })
+
+    return new_events
+
+
 def main():
     parser = argparse.ArgumentParser(description='Auto-emit thinking events')
     parser.add_argument('--dry-run', action='store_true', help='Show what would emit')
@@ -301,6 +429,10 @@ def main():
     all_new.extend(detect_auto_stuck(events, state))
     all_new.extend(detect_difficulty_revisions(events, state))
     all_new.extend(detect_discoveries(events, state))
+    # Session 269 additions: counterexample / struggle / milestone detectors
+    all_new.extend(detect_counterexamples(events, state))
+    all_new.extend(detect_struggle(events, state))
+    all_new.extend(detect_milestones(events, state))
 
     # Session-end only
     if args.session_end:

@@ -287,6 +287,40 @@ When editing dashboard HTML that contains JS template literals, always escape ba
 
 Never overwrite hand-crafted SVG files. Check if manually created before writing.
 
+## Emission Protocol (session 269)
+
+The live feed is the project's externally-visible reasoning trace. Silence reads as linear execution; a session with `proved` events but no `strategy`/`discovery`/`pivot` reads as a checkmark factory, not a scientific investigation. **Compliance target: 15 manual activity + 10 thinking + 3 SVG per session.** `make end` now warns if creative-event count < 5.
+
+**Creative event types** — fire these as real cognitive moments happen, not retroactively at session end:
+
+| Type | Fire when | Example target / message |
+|------|-----------|--------------------------|
+| `strategy` | Before acting on a plan | `"session_NNN" "5-agent parallel: 2 FockSpace divergent + 2 breadth + 1 audit"` |
+| `discovery` | Found a key lemma / structural insight | `"target_name" "found Mathlib lemma X that makes Y fall out"` |
+| `pivot` | Strategy failed, switching | `"target" "Bernstein approx fails at boundary; switching to Cayley"` |
+| `stuck` | Hit a hard blocker with named referent | `"target" "blocked: lp.completeSpace needs per-component CompleteSpace"` |
+| `counterexample` | Statement is false with concrete witness | `"target" "x_k = Σ(1/n!) eₙ ⊗ₛ eₙ: Cauchy but limit has unbounded rank"` |
+| `wrong` | Was wrong, corrected | `"target" "assumed foo was standard; found counterexample"` |
+| `question` | Right question surfaced | `"target" "why does Mathlib define spectrum as Set but resolvent as function?"` |
+| `connection` | Cross-domain link | `"target" "PVM integral convergence ≡ bounded martingale convergence"` |
+| `pattern` | Reusable approach | `"target" "orthogonal-complement trick: show X closed by rewriting as Y⊥"` |
+| `translation` | Physics → Lean formalization | `"target" "gauge invariance → ∀ g, ymAction (gaugeT g A) = ymAction A"` |
+| `struggle` | Audience-facing friction | `"target" "20 min on type unification — Lean wants ↥(span ℝ S), Mathlib gives ↥S"` |
+| `calibration` | Prediction vs. reality mismatch | `"target" "predicted TRIVIAL; was HARD — fuel bookkeeping is the real blocker"` |
+| `difficulty_revision` | Recalibrate rating | `"target" "rated easy but 3 failed — suggests medium"` |
+| `axiom_alarm` | Cascade risk | `"target" "sl2c_to_lorentz := sorry used by 8 dependents"` |
+| `milestone` | Module sorry-free | `"Lagrangian.lean" "SORRY-FREE! Full E-L chain proved"` |
+| `explain` (depth=1) | Audience education | `"born_rule" "P = |ψ|²; Gleason: the ONLY consistent assignment"` |
+| `insight` + SVG | Unexpected finding, visualized | `"target" "<svg ...>"` (4KB SVG budget) |
+
+**Lifecycle anchors:**
+- **Session start:** `mark-briefing-ingested.sh` auto-emits one seed `strategy` event. After ingesting the briefing, emit at least one more `strategy` specific to the session's plan.
+- **During work:** budget one creative event per 3–5 minutes of active work. Each agent-completion notification, merge-conflict resolution, build-status transition, and key finding is an emission candidate.
+- **Session end:** `auto-emit-thinking.py --session-end` fills gaps from observable signals (counterexamples from diff, struggle from work-event density, milestones from `.sorry-db` transitions). Your manual emissions should still dominate.
+- **Autonomous loop:** `session-loop.sh resume` auto-emits a `calibration` event between iterations summarizing the iteration just closed.
+
+**cwd discipline:** always `cd /home/mischa/projects/PhysProof` before calling `emit.sh`. Session 268 lost 3 manual insights because emit.sh ran from an agent worktree (`.claude/worktrees/*/`) whose files were swept in Phase C cleanup. Session 269 added a worktree-guard to emit.sh that redirects to the canonical root, but the guard triggers late — running from repo root is still the safe path.
+
 ## Continuous Learning
 
 Each session builds on prior sessions. The learning loop runs automatically in `make end`:

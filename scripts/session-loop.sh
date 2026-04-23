@@ -240,6 +240,15 @@ PROTOCOL
         # End current session (warm = skip redundant integrity checks)
         bash scripts/end-session.sh --warm "$MSG"
 
+        # Session 269: inter-iteration calibration emit. Every resume emits
+        # a `calibration` event comparing plan vs. outcome for the iteration
+        # that just closed. Gives the live feed visible "thinking out loud"
+        # between iterations, rather than a silent jump from session_end to
+        # next session_start. The MSG argument already carries the
+        # iteration summary Claude wrote in the resume invocation.
+        bash scripts/emit.sh calibration "loop_iter_${ITER}" \
+            "[auto] iteration $LOOP_ITERATION closed: $MSG" 1 2>/dev/null || true
+
         # Check budget before starting another iteration
         if ! check_budget 85; then
             emit_pipeline "loop" "loop stopping: budget exhausted after $ITER iterations"

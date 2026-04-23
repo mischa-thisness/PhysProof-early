@@ -20,6 +20,22 @@ set -uo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$DIR/.." && pwd)"
+
+# Worktree guard (session 269): if emit.sh is invoked from inside a
+# `.claude/worktrees/*/` worktree, writes would land in that worktree's
+# ephemeral JOURNAL/activity.log and .emit-queue, then get destroyed by
+# Phase C's worktree cleanup at session end. Session 268 lost 3 manual
+# insights to this path. Redirect PROJECT_DIR to the canonical main repo
+# root so all emissions persist.
+case "$PROJECT_DIR" in
+    */.claude/worktrees/*)
+        CANONICAL_ROOT="${PROJECT_DIR%/.claude/worktrees/*}"
+        if [ -f "$CANONICAL_ROOT/lakefile.lean" ] || [ -f "$CANONICAL_ROOT/lakefile.toml" ]; then
+            PROJECT_DIR="$CANONICAL_ROOT"
+        fi
+        ;;
+esac
+
 QUEUE_FILE="$PROJECT_DIR/.emit-queue"
 
 # ── Load env ─────────────────────────────────────────────────────────
