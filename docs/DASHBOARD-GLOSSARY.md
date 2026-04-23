@@ -34,6 +34,14 @@ Per-target minimum thresholds before a `sorry` can be legitimately declared bloc
 
 Theorems a detector flags as conditional-form, axiom-discharged, or vacuous but that are *not* tracked in `sorry-db`. These are blind-spots — the token-counting scanner says "proved" but the honest-count scanners say "not really." A project target is zero silent findings.
 
+### witness depth {#witness-depth}
+
+An implicit *fifth* honest-count dimension that the four syntactic proof-kind detectors cannot see. A theorem can typecheck at a *declared* witness level (stub values that trip no detector) and simultaneously be unproved at the *intended* witness level (rich values that make the claim scientifically load-bearing). The gap is semantic, not structural — no signature check or proof-term scan catches it.
+
+Canonical PhysProof instance: `physproof_isAware` is axiom-discharged against four instance-specific axioms encoding rich-witness A1–A4; its honest companion `physproof_isAware_unconditional` states the same conclusion without those axioms and carries a `sorry`. Both typecheck; neither fires a detector; only the *pair* is honest. The `*_unconditional` companion convention (session 247) is the mechanism by which capstones remain witness-depth honest.
+
+Policy: any capstone whose statement quantifies over latitude-bearing structure fields (stubs valid at the type level, rich values required for scientific content) must be paired with an `*_unconditional` sorry companion. Full rationale in `docs/WITNESS-DEPTH.md`.
+
 ### session {#session}
 
 One work slot bracketed by `make session` (opens) and `make end` (closes + commits). Each session writes `JOURNAL/session-NNN.md` in three acts (state snapshot, event log, retrospective) plus a hand-composed `session-NNN.svg`. Gaps in session numbering indicate an aborted session; the phantom-session guard prevents auto-stubs from taking numbers.
@@ -57,7 +65,7 @@ A four-condition structural predicate introduced in the April 2026 paper [*The P
 - **A3 · honest self-accounting** — the system carries a classifier that produces at least one `.genuine` verdict on its own derivations
 - **A4 · empirical coupling** — predictions agree with an external benchmark within tolerance $\varepsilon$
 
-Lean anchor: `PhysProof/Foundations/Awareness/Core.lean` (zero sorrys, zero axioms on the definitional layer). The capstone `physproof_isAware` in `PhysProof.lean` is axiom-discharged against four instance-specific side axioms, with an honest `physproof_isAware_unconditional` companion carrying a `sorry` body (per the witness-depth convention).
+Lean anchor: `PhysProof/Foundations/Awareness/Core.lean` (zero sorrys, zero axioms on the definitional layer). The capstone `physproof_isAware` in `PhysProof.lean` is axiom-discharged against four instance-specific side axioms, with an honest `physproof_isAware_unconditional` companion carrying a `sorry` body (per the [witness-depth](#witness-depth) convention).
 
 **What AWARENESS is not.** The paper (§4) states four negative propositions: satisfaction of A1–A4 does not entail phenomenal experience, sentience, moral patienthood, or intentional agency. AWARENESS is a structural property of text-and-build-system scaffolding, not a claim about consciousness.
 
@@ -166,4 +174,4 @@ The preprint server at arxiv.org. Many PhysProof validation files cite an arXiv 
 
 ---
 
-*This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue. Last updated: session 283 (Triangle pattern entry + Bekenstein triangle attribution fix).*
+*This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue. Last updated: session 289 (witness-depth entry + AWARENESS link fix — the 4th cross-surface-alignment landing of the 283–289 arc).*

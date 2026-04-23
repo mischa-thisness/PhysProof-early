@@ -54,6 +54,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#sorry-db">sorry-db</a>
   <a href="#honest-count">honest count</a>
   <a href="#proof-kind">proof kind</a>
+  <a href="#witness-depth">witness depth</a>
   <a href="#effort-protocol">effort protocol</a>
   <a href="#triangle">Triangle pattern</a>
   <a href="#awareness">AWARENESS</a>
@@ -105,6 +106,11 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 <h3 id="silent-findings">silent findings <a class="anchor" href="#silent-findings">¶</a></h3>
 <p>Theorems a detector flags as conditional-form, axiom-discharged, or vacuous but that are <em>not</em> tracked in <a href="#sorry-db">sorry-db</a>. These are blind-spots — the token-counting scanner says "proved" but the honest-count scanners say "not really." A project target is zero silent findings.</p>
 
+<h3 id="witness-depth">witness depth <a class="anchor" href="#witness-depth">¶</a></h3>
+<p>An implicit <em>fifth</em> honest-count dimension that the four syntactic <a href="#proof-kind">proof-kind</a> detectors cannot see. A theorem can typecheck at a <em>declared</em> witness level (stub values that trip no detector) and simultaneously be unproved at the <em>intended</em> witness level (rich values that make the claim scientifically load-bearing). The gap is semantic, not structural — no signature check or proof-term scan catches it.</p>
+<p>Canonical PhysProof instance: <code>physproof_isAware</code> is axiom-discharged against four instance-specific axioms encoding rich-witness A1–A4; its honest companion <code>physproof_isAware_unconditional</code> states the same conclusion without those axioms and carries a <code>sorry</code>. Both typecheck; neither fires a detector; only the <em>pair</em> is honest. The <code>*_unconditional</code> companion convention (session 247) is the mechanism by which capstones remain witness-depth honest.</p>
+<p>Policy: any capstone whose statement quantifies over latitude-bearing structure fields (stubs valid at the type level, rich values required for scientific content) must be paired with an <code>*_unconditional</code> sorry companion. Full rationale in <code>docs/WITNESS-DEPTH.md</code>.</p>
+
 <h3 id="session">session <a class="anchor" href="#session">¶</a></h3>
 <p>One work slot bracketed by <code>make session</code> (opens) and <code>make end</code> (closes + commits). Each session writes <code>JOURNAL/session-NNN.md</code> in three acts (state snapshot, event log, retrospective) plus a hand-composed <code>session-NNN.svg</code>. Gaps in session numbering indicate an aborted session; the phantom-session guard prevents auto-stubs from taking numbers.</p>
 
@@ -125,7 +131,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <li><strong>A3 · honest self-accounting</strong> — the system carries a classifier that produces at least one <code>.genuine</code> verdict on its own derivations</li>
   <li><strong>A4 · empirical coupling</strong> — predictions agree with an external benchmark within tolerance $\\varepsilon$</li>
 </ul>
-<p>Lean anchor: <code>PhysProof/Foundations/Awareness/Core.lean</code> (zero sorrys, zero axioms on the definitional layer). The capstone <code>physproof_isAware</code> in <code>PhysProof.lean</code> is axiom-discharged against four instance-specific side axioms, with an honest <code>physproof_isAware_unconditional</code> companion carrying a <code>sorry</code> body (per the <a href="#proof-kind">witness-depth</a> convention).</p>
+<p>Lean anchor: <code>PhysProof/Foundations/Awareness/Core.lean</code> (zero sorrys, zero axioms on the definitional layer). The capstone <code>physproof_isAware</code> in <code>PhysProof.lean</code> is axiom-discharged against four instance-specific side axioms, with an honest <code>physproof_isAware_unconditional</code> companion carrying a <code>sorry</code> body (per the <a href="#witness-depth">witness-depth</a> convention).</p>
 <p><strong>What AWARENESS is not.</strong> The paper (§4) states four negative propositions: satisfaction of A1–A4 does not entail phenomenal experience, sentience, moral patienthood, or intentional agency. AWARENESS is a structural property of text-and-build-system scaffolding, not a claim about consciousness.</p>
 
 <h3 id="it-from-bit">it from bit <a class="anchor" href="#it-from-bit">¶</a></h3>
