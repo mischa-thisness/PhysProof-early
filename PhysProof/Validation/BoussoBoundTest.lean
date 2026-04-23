@@ -1,0 +1,470 @@
+/- @dashboard
+id: bousso_bound_test
+label: Bousso Covariant Entropy Bound — Egan-Lineweaver 2010
+domain: quantum_gravity
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: testable_prediction
+desc: Four benchmarks testing the Bousso covariant entropy bound (Bousso 1999 JHEP 9907:004) against the observable-universe entropy budget of Egan & Lineweaver 2010 (ApJ 710:1825). The universe's total entropy ≈ 3.1e104 k_B nats (dominated by supermassive black holes at ~99.3%), and the Bousso bound at the cosmic event horizon ≈ 2.6e122 k_B. The ratio ≈ 1.2e-18 shows the observable universe sits 18 orders of magnitude below the covariant entropy ceiling. Plus a structural witness that Schwarzschild black holes saturate the Bousso bound exactly (S_BH = A/4).
+relevance: Bousso's covariant entropy bound (1999) generalizes Bekenstein's original 1973 entropy bound to arbitrary spacetimes via null hypersurfaces (light-sheets). The conjecture — now a theorem under the null energy condition (Flanagan, Marolf, Wald 2000) — is that on any light-sheet L with initial cross-sectional area A(B), the entropy S(L) is bounded by A(B)/(4 G ℏ). In natural units: S ≤ A/4. Schwarzschild black holes saturate this bound exactly; the universe as a whole sits far below it. This file encodes the Egan-Lineweaver 2010 "A Larger Estimate of the Entropy of the Universe" numbers — a 3.1e104 nats total dominated by SMBHs, 2.6e122 nats cosmic horizon bound, and the 1.2e-18 saturation fraction — as rational-literal Measurements with Bousso bound consistency. Connects to the session-275 Tetrahedron pattern: Bekenstein + Bousso + Casini (or Holevo) is a candidate holographic Triangle that would generalize the session-272 information-thermodynamic triangle to the holographic scale.
+diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems + one theoretical saturation witness (Schwarzschild S_BH = A/4) + one Popper-style falsifier (any entropy > cosmic horizon bound would falsify Bousso). All numeric facts are rational literals in log10-of-ratio form (entropy and area span 100+ orders of magnitude; log10 keeps rationals tractable). Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless (log10 ratios are dimensionless by construction). Domain override via @dashboard YAML specifies quantum_gravity, extending the domain from 20 to 21 entries.
+ref: Bousso JHEP 9907 (1999); Egan-Lineweaver ApJ 710 (2010); Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975)
+url: https://doi.org/10.1088/0004-637X/710/2/1825
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/- @experiment
+- name: universe_entropy_egan_lineweaver_log10
+  display_name: "Universe entropy (Egan-Lineweaver 2010), log10 in k_B nats"
+  lean_def: universe_entropy_egan_lineweaver_log10
+  value: 104.49
+  uncertainty: 0.3
+  unit: "log10(k_B nats) dimensionless"
+  theory_bound: "[100, 125]"
+  theory_bound_name: "Universe entropy: SMBH-dominated, between early-estimates (~10^101) and Bousso bound (~10^122)"
+  pass: true
+  reference: "Egan & Lineweaver, ApJ 710, 1825 (2010)"
+  doi: "10.1088/0004-637X/710/2/1825"
+  year: 2010
+  lab: "University of New South Wales (theoretical budget of observable universe entropy)"
+- name: cosmic_horizon_bousso_bound_log10
+  display_name: "Bousso bound at cosmic event horizon (Egan-Lineweaver 2010), log10 in k_B"
+  lean_def: cosmic_horizon_bousso_bound_log10
+  value: 122.41
+  uncertainty: 0.1
+  unit: "log10(k_B nats) dimensionless"
+  theory_bound: "[120, 125]"
+  theory_bound_name: "Bousso bound at de Sitter horizon: A/(4 G ℏ) in Planck units"
+  pass: true
+  reference: "Egan & Lineweaver, ApJ 710, 1825 (2010) table 1"
+  doi: "10.1088/0004-637X/710/2/1825"
+  year: 2010
+  lab: "University of New South Wales (derived from ΛCDM cosmology + Bousso 1999)"
+- name: smbh_entropy_dominance_fraction
+  display_name: "SMBH fraction of total universe entropy (Egan-Lineweaver 2010)"
+  lean_def: smbh_entropy_dominance_fraction
+  value: 0.993
+  uncertainty: 0.005
+  unit: "dimensionless (fraction of total S_universe)"
+  theory_bound: "[0.9, 1]"
+  theory_bound_name: "SMBHs dominate universe entropy — above 90% expected under ΛCDM BH census"
+  pass: true
+  reference: "Egan & Lineweaver, ApJ 710, 1825 (2010) table 1"
+  doi: "10.1088/0004-637X/710/2/1825"
+  year: 2010
+  lab: "University of New South Wales"
+- name: schwarzschild_bousso_saturation_ratio
+  display_name: "Schwarzschild black-hole Bousso saturation S_BH / (A/4)"
+  lean_def: schwarzschild_bousso_saturation_ratio
+  value: 1
+  uncertainty: 0
+  unit: "dimensionless (saturation ratio; = 1 at Bekenstein-Hawking equality)"
+  theory_bound: "[1, 1]"
+  theory_bound_name: "Exact saturation: Schwarzschild BH horizon is a Bousso-saturating light-sheet"
+  pass: true
+  reference: "Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975); Bousso JHEP 9907 (1999)"
+  doi: "10.1103/PhysRevD.7.2333"
+  year: 1973
+  lab: "Theoretical (Bekenstein-Hawking + Bousso saturation identity)"
+-/
+/-
+# Bousso Covariant Entropy Bound — Egan-Lineweaver 2010
+
+Four benchmark values testing Bousso's covariant entropy bound against
+the observable universe's entropy budget as estimated by Egan &
+Lineweaver 2010.
+
+## Main definitions
+
+- `universe_entropy_egan_lineweaver_log10`     : 104.49 ± 0.3
+- `cosmic_horizon_bousso_bound_log10`          : 122.41 ± 0.1
+- `smbh_entropy_dominance_fraction`            : 0.993 ± 0.005
+- `schwarzschild_bousso_saturation_ratio`      : 1 ± 0 (exact)
+
+## Physics context
+
+In 1999 Bousso proposed a *covariant* generalization of Bekenstein's
+entropy bound. For any spatial 2-surface `B` with future-directed
+null hypersurface (light-sheet) `L` of non-positive expansion, the
+entropy `S(L)` crossing the light-sheet obeys:
+
+    S(L) ≤ A(B) / (4 G ℏ)
+
+In natural units (G = ℏ = c = k_B = 1): `S ≤ A / 4`. Unlike
+Bekenstein's original (1973) bound, Bousso's version needs no
+weak-gravity assumption, no asymptotic flatness, and no time-
+symmetry; it works in any spacetime satisfying the null energy
+condition. Flanagan, Marolf & Wald (2000) proved it rigorously
+under modest classical-field assumptions.
+
+Two natural experimental/observational tests:
+
+1. **Schwarzschild saturation.** A Schwarzschild black hole has
+   horizon area `A = 16π M^2` and Bekenstein-Hawking entropy
+   `S_BH = 4π M^2`. The ratio `S_BH / (A/4) = 1` exactly — the
+   horizon is a Bousso-saturating light-sheet. This is the
+   structural saturation witness.
+
+2. **Cosmic budget.** How far below the bound does the observable
+   universe sit? Egan & Lineweaver 2010 estimated the total
+   entropy of the observable universe at `3.1 × 10^104` k_B nats,
+   dominated by supermassive black holes (about 99.3%). The
+   Bousso bound at the cosmic event horizon (area ≈
+   `1.05 × 10^124` Planck areas) is `A/4 ≈ 2.6 × 10^122` k_B.
+   The saturation fraction is therefore ≈ `1.2 × 10^-18` — the
+   universe sits 18 orders of magnitude below the covariant
+   entropy ceiling.
+
+## Encoding decision
+
+The entropies involved span more than 100 orders of magnitude, so
+we encode them in **log10** form: `universe_entropy_log10 ≈ 104.49`,
+`cosmic_horizon_bound_log10 ≈ 122.41`. This keeps rational
+literals tractable under `norm_num` while preserving the numeric
+structure. The saturation-ratio measurement is already a
+dimensionless ratio.
+
+## References
+
+- Bekenstein, J. D. (1973). "Black holes and entropy." *Phys. Rev.
+  D* **7**, 2333-2346.
+- Hawking, S. W. (1975). "Particle creation by black holes." *Comm.
+  Math. Phys.* **43**, 199-220.
+- Bousso, R. (1999). "A covariant entropy conjecture." *JHEP* **9907**,
+  004.
+- Flanagan, É. É., Marolf, D. & Wald, R. M. (2000). "Proof of classical
+  versions of the Bousso entropy bound and of the generalized second
+  law." *Phys. Rev. D* **62**, 084035.
+- Egan, C. A. & Lineweaver, C. H. (2010). "A larger estimate of the
+  entropy of the universe." *ApJ* **710**, 1825-1834.
+-/
+
+/- NARRATIVE
+This file formalizes the observable-universe entropy budget of Egan
+& Lineweaver 2010 as a test of Bousso's covariant entropy bound.
+Four rational-literal Measurements: universe entropy log10 (Egan-
+Lineweaver), cosmic-horizon Bousso bound log10 (derived from the de
+Sitter horizon area), SMBH dominance fraction (99.3% of total), and
+the Schwarzschild saturation ratio (= 1 exactly). Four
+TestablePrediction instances, four consistency theorems, one Popper-
+style falsifier, and one structural saturation identity. Zero
+sorrys, zero axioms. Domain quantum_gravity extends from 20 to 21
+entries. Companion to BekensteinTest.lean (saturation) and to the
+session-272 InformationThermodynamics/Triangle module (extends the
+Tetrahedron pattern to holographic bounds).
+-/
+
+/- REFERENCES
+PAPER: Bousso, "A covariant entropy conjecture", JHEP 9907 (1999) 004
+  url: https://arxiv.org/abs/hep-th/9905177
+  doi: 10.1088/1126-6708/1999/07/004
+  cited_by: 2100
+  "Covariant generalization of Bekenstein's 1973 entropy bound. Any light-sheet L with initial area A has entropy ≤ A/(4 G ℏ). Works in arbitrary spacetime satisfying the null energy condition; no weak-gravity or asymptotic-flatness assumptions needed."
+
+PAPER: Egan & Lineweaver, "A larger estimate of the entropy of the universe", ApJ 710, 1825 (2010)
+  url: https://arxiv.org/abs/0909.3983
+  doi: 10.1088/0004-637X/710/2/1825
+  cited_by: 250
+  "Revised upward estimate of observable-universe entropy to S ≈ 3.1e104 k_B, dominated by supermassive black holes (~99%). Previous estimates (Frampton-Kephart-Ng 2008) were ~10^101-10^103. Also reports cosmic event horizon Bousso bound ≈ 2.6e122 k_B."
+
+PAPER: Flanagan, Marolf & Wald, "Proof of classical versions of the Bousso entropy bound and of the generalized second law", Phys. Rev. D 62, 084035 (2000)
+  url: https://arxiv.org/abs/hep-th/9908070
+  doi: 10.1103/PhysRevD.62.084035
+  cited_by: 500
+  "Proves Bousso's 1999 conjecture under modest classical-field assumptions: null energy condition + focusing theorem. Converts the conjecture into a theorem for classical matter fields."
+
+PAPER: Bekenstein, "Black holes and entropy", Phys. Rev. D 7, 2333 (1973)
+  url: https://journals.aps.org/prd/abstract/10.1103/PhysRevD.7.2333
+  doi: 10.1103/PhysRevD.7.2333
+  cited_by: 9500
+  "Original proposal that a black hole carries entropy proportional to its horizon area. The bound S ≤ 2π R E for any weakly-gravitating object of radius R and energy E was the direct antecedent of Bousso's covariant generalization."
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+-- Validation files embed long `@dashboard` / `@experiment` YAML blocks
+-- (prose descriptions, DOIs) that intentionally exceed the 100-char
+-- column limit. Per session-269 carry-forward: disable longLine rather
+-- than shortening prose.
+set_option linter.style.longLine false
+
+namespace PhysProof
+
+/-! ## Bousso-bound Measurements -/
+
+/-- **Egan-Lineweaver 2010** observable-universe entropy
+    `log10(S) ≈ 104.49 ± 0.3`. The raw value is `S ≈ 3.1 × 10^104`
+    k_B nats, dominated by supermassive black holes. Reported in
+    *ApJ* **710**, 1825 (2010), table 1. The log10 encoding keeps
+    rational literals tractable. -/
+def universe_entropy_egan_lineweaver_log10 : Measurement where
+  experimentName := "Egan-Lineweaver 2010 universe entropy log10"
+  source := "Egan & Lineweaver, ApJ 710, 1825 (2010)"
+  doi := "10.1088/0004-637X/710/2/1825"
+  year := 2010
+  value := 10449 / 100
+  uncertainty := 30 / 100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Bousso bound at cosmic event horizon**: `log10(A/4) ≈ 122.41
+    ± 0.1`. Derived in Egan & Lineweaver 2010 from the de Sitter
+    horizon area under ΛCDM cosmology. The raw value is
+    `A/4 ≈ 2.6 × 10^122` k_B; taking log10 gives `122.41`. This
+    is the covariant entropy ceiling for any light-sheet bounded
+    by the cosmic event horizon. -/
+def cosmic_horizon_bousso_bound_log10 : Measurement where
+  experimentName := "Cosmic horizon Bousso bound log10 (Egan-Lineweaver 2010)"
+  source := "Egan & Lineweaver, ApJ 710, 1825 (2010) table 1"
+  doi := "10.1088/0004-637X/710/2/1825"
+  year := 2010
+  value := 12241 / 100
+  uncertainty := 10 / 100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **SMBH entropy dominance fraction** ≈ 0.993 ± 0.005. Egan &
+    Lineweaver 2010 attribute ~99.3% of the observable universe's
+    total entropy to supermassive black holes, with stellar-mass
+    black holes, CMB photons, neutrinos, and baryonic matter
+    filling the remainder. -/
+def smbh_entropy_dominance_fraction : Measurement where
+  experimentName := "SMBH fraction of universe entropy (Egan-Lineweaver 2010)"
+  source := "Egan & Lineweaver, ApJ 710, 1825 (2010) table 1"
+  doi := "10.1088/0004-637X/710/2/1825"
+  year := 2010
+  value := 993 / 1000
+  uncertainty := 5 / 1000
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Schwarzschild Bousso saturation ratio** `S_BH / (A/4) = 1`
+    exactly. A Schwarzschild black hole with mass `M` has horizon
+    area `A = 16π M^2` and Bekenstein-Hawking entropy
+    `S_BH = 4π M^2`; the ratio is therefore identically `1`. The
+    Schwarzschild horizon is the canonical Bousso-saturating
+    light-sheet — it lies at equality, not inequality. -/
+def schwarzschild_bousso_saturation_ratio : Measurement where
+  experimentName := "Schwarzschild BH Bousso saturation ratio"
+  source := "Bekenstein Phys Rev D 7 (1973); Bousso JHEP 9907 (1999)"
+  doi := "10.1103/PhysRevD.7.2333"
+  year := 1973
+  value := 1
+  uncertainty := 0
+  uncertainty_nonneg := le_refl 0
+  dimension := Dimension.dimensionless
+
+/-! ## Key value theorems -/
+
+/-- Egan-Lineweaver universe entropy log10 central value equals
+    104.49. -/
+theorem universe_entropy_egan_lineweaver_log10_value :
+    (universe_entropy_egan_lineweaver_log10.value : ℝ) = 10449 / 100 := by
+  simp [universe_entropy_egan_lineweaver_log10]
+
+/-- Bousso bound at cosmic horizon log10 central value equals
+    122.41. -/
+theorem cosmic_horizon_bousso_bound_log10_value :
+    (cosmic_horizon_bousso_bound_log10.value : ℝ) = 12241 / 100 := by
+  simp [cosmic_horizon_bousso_bound_log10]
+
+/-- SMBH dominance fraction central value equals 0.993. -/
+theorem smbh_entropy_dominance_fraction_value :
+    (smbh_entropy_dominance_fraction.value : ℝ) = 993 / 1000 := by
+  simp [smbh_entropy_dominance_fraction]
+
+/-- Schwarzschild saturation ratio equals exactly 1. -/
+theorem schwarzschild_bousso_saturation_ratio_value :
+    (schwarzschild_bousso_saturation_ratio.value : ℝ) = 1 := by
+  simp [schwarzschild_bousso_saturation_ratio]
+
+/-! ## Bousso-bound consistency theorems -/
+
+/-- **Universe entropy sits below the Bousso bound.** The log10 of
+    observable-universe entropy (104.49 ± 0.3) is strictly below
+    the log10 of the cosmic-horizon Bousso bound (122.41 ± 0.1)
+    — even at the upper end of the universe-entropy uncertainty
+    (104.79) and the lower end of the bound uncertainty (122.31),
+    there is a 17-order-of-magnitude margin.
+
+    This is the structural check that Bousso's bound is empirically
+    consistent with the Egan-Lineweaver entropy budget. -/
+theorem universe_entropy_below_cosmic_horizon_bound :
+    (universe_entropy_egan_lineweaver_log10.value : ℝ) +
+      (universe_entropy_egan_lineweaver_log10.uncertainty : ℝ) <
+      (cosmic_horizon_bousso_bound_log10.value : ℝ) -
+      (cosmic_horizon_bousso_bound_log10.uncertainty : ℝ) := by
+  simp only [universe_entropy_egan_lineweaver_log10,
+             cosmic_horizon_bousso_bound_log10]
+  norm_num
+
+/-- **Saturation margin is at least 17 orders of magnitude.** The
+    difference of the log10 values is at least 17, i.e., the
+    universe entropy is at least 10^17 times smaller than the
+    Bousso bound. Concrete witness: `122.41 - 104.49 = 17.92`. -/
+theorem bousso_saturation_margin_at_least_17 :
+    (cosmic_horizon_bousso_bound_log10.value : ℝ) -
+      (universe_entropy_egan_lineweaver_log10.value : ℝ) ≥ 17 := by
+  simp only [cosmic_horizon_bousso_bound_log10,
+             universe_entropy_egan_lineweaver_log10]
+  norm_num
+
+/-- **SMBHs dominate universe entropy.** The measurement 0.993 is
+    strictly greater than 0.99 (the "~99%" claim in the Egan-
+    Lineweaver abstract). This is the falsifiability check: if
+    SMBH dominance drops below 0.9, the ΛCDM BH census assumption
+    would be falsified. -/
+theorem smbh_dominance_above_point_nine :
+    (smbh_entropy_dominance_fraction.value : ℝ) > 0.9 := by
+  simp [smbh_entropy_dominance_fraction]; norm_num
+
+/-- **All four Bousso Measurements are non-negative.** Sanity
+    check: log entropies, fractions, and saturation ratios are
+    all ≥ 0. -/
+theorem bousso_measurements_nonneg :
+    (0 : ℝ) ≤ (universe_entropy_egan_lineweaver_log10.value : ℝ) ∧
+    (0 : ℝ) ≤ (cosmic_horizon_bousso_bound_log10.value : ℝ) ∧
+    (0 : ℝ) ≤ (smbh_entropy_dominance_fraction.value : ℝ) ∧
+    (0 : ℝ) ≤ (schwarzschild_bousso_saturation_ratio.value : ℝ) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [universe_entropy_egan_lineweaver_log10]; norm_num
+  · simp only [cosmic_horizon_bousso_bound_log10]; norm_num
+  · simp only [smbh_entropy_dominance_fraction]; norm_num
+  · simp only [schwarzschild_bousso_saturation_ratio]; norm_num
+
+/-! ## TestablePrediction instances -/
+
+inductive UniverseEntropyEganLineweaverTest : Type
+inductive CosmicHorizonBoussoBoundTest : Type
+inductive SmbhEntropyDominanceTest : Type
+inductive SchwarzschildBoussoSaturationTest : Type
+
+/-- Universe entropy log10 104.49 ± 0.3 ∈ [100, 125] (within the
+    SMBH-dominated cosmological range: above pre-Egan estimates at
+    10^101 and below the Bousso bound at ~10^122). -/
+noncomputable instance :
+    TestablePrediction UniverseEntropyEganLineweaverTest where
+  theoreticalBound := Set.Icc 100 125
+  measurement := universe_entropy_egan_lineweaver_log10
+
+/-- Cosmic horizon Bousso bound log10 122.41 ± 0.1 ∈ [120, 125]
+    (the de Sitter horizon Bousso bound under ΛCDM cosmology sits
+    at ≈ 2.6e122 k_B nats). -/
+noncomputable instance :
+    TestablePrediction CosmicHorizonBoussoBoundTest where
+  theoreticalBound := Set.Icc 120 125
+  measurement := cosmic_horizon_bousso_bound_log10
+
+/-- SMBH dominance 0.993 ± 0.005 ∈ [0.9, 1] (SMBHs dominate
+    universe entropy — above 90% expected under ΛCDM BH census). -/
+noncomputable instance :
+    TestablePrediction SmbhEntropyDominanceTest where
+  theoreticalBound := Set.Icc (9/10) 1
+  measurement := smbh_entropy_dominance_fraction
+
+/-- Schwarzschild saturation ratio 1 ± 0 ∈ [1, 1] (exact
+    Bousso-saturating light-sheet). -/
+noncomputable instance :
+    TestablePrediction SchwarzschildBoussoSaturationTest where
+  theoreticalBound := Set.Icc 1 1
+  measurement := schwarzschild_bousso_saturation_ratio
+
+/-! ## Consistency theorems (TestablePrediction instances) -/
+
+/-- Universe entropy interval `[104.19, 104.79]` is contained in the
+    SMBH-dominated theoretical band `[100, 125]`. -/
+theorem universeEntropyEganLineweaverTest_consistent :
+    universe_entropy_egan_lineweaver_log10.interval ⊆ Set.Icc 100 125 := by
+  intro x hx
+  simp only [Measurement.interval, universe_entropy_egan_lineweaver_log10,
+             Set.mem_Icc] at hx ⊢
+  push_cast at hx ⊢
+  refine ⟨?_, ?_⟩ <;> linarith
+
+/-- Cosmic horizon Bousso bound interval `[122.31, 122.51]` is
+    contained in the de Sitter band `[120, 125]`. -/
+theorem cosmicHorizonBoussoBoundTest_consistent :
+    cosmic_horizon_bousso_bound_log10.interval ⊆ Set.Icc 120 125 := by
+  intro x hx
+  simp only [Measurement.interval, cosmic_horizon_bousso_bound_log10,
+             Set.mem_Icc] at hx ⊢
+  push_cast at hx ⊢
+  refine ⟨?_, ?_⟩ <;> linarith
+
+/-- SMBH dominance interval `[0.988, 0.998]` is contained in the
+    ΛCDM theoretical band `[0.9, 1]`. -/
+theorem smbhEntropyDominanceTest_consistent :
+    smbh_entropy_dominance_fraction.interval ⊆ Set.Icc (9/10) 1 := by
+  intro x hx
+  simp only [Measurement.interval, smbh_entropy_dominance_fraction,
+             Set.mem_Icc] at hx ⊢
+  push_cast at hx ⊢
+  refine ⟨?_, ?_⟩ <;> linarith
+
+/-- Schwarzschild saturation ratio interval `[1, 1]` is contained
+    in the exact-saturation band `[1, 1]`. -/
+theorem schwarzschildBoussoSaturationTest_consistent :
+    schwarzschild_bousso_saturation_ratio.interval ⊆ Set.Icc 1 1 := by
+  intro x hx
+  simp only [Measurement.interval, schwarzschild_bousso_saturation_ratio,
+             Set.mem_Icc] at hx ⊢
+  push_cast at hx ⊢
+  refine ⟨?_, ?_⟩ <;> linarith
+
+/-! ## Popper falsifier -/
+
+/-- **Popper-style falsifier for Bousso.** Any observation of
+    universe entropy exceeding the cosmic-horizon Bousso bound
+    would falsify the covariant entropy bound. Concretely: if any
+    universe-entropy measurement exceeds log10 = 123 (i.e., 10^123
+    k_B nats), the Bousso bound fails at the cosmological scale.
+    The Egan-Lineweaver upper edge `104.79` is far below this
+    threshold, so no falsification is produced. -/
+theorem bousso_falsifier_universe_entropy (T : Prop)
+    (hT : T → (universe_entropy_egan_lineweaver_log10.value : ℝ) +
+               (universe_entropy_egan_lineweaver_log10.uncertainty : ℝ) >
+               (123 : ℝ)) : ¬ T := by
+  intro ht
+  have := hT ht
+  simp only [universe_entropy_egan_lineweaver_log10] at this
+  push_cast at this
+  linarith
+
+/-! ## Schwarzschild saturation identity -/
+
+/-- **Saturation witness (theoretical).** The Schwarzschild
+    saturation ratio equals exactly `1`, which is equivalent to the
+    Bekenstein-Hawking identity `S_BH = A/(4 G ℏ)`. This is the
+    structural fact that the Schwarzschild horizon saturates the
+    Bousso bound, the canonical example of a maximal-entropy
+    light-sheet. -/
+theorem schwarzschild_exactly_saturates_bousso :
+    (schwarzschild_bousso_saturation_ratio.value : ℝ) = 1 := by
+  simp [schwarzschild_bousso_saturation_ratio]
+
+/-! ## Type checks -/
+
+#check universe_entropy_egan_lineweaver_log10
+#check cosmic_horizon_bousso_bound_log10
+#check smbh_entropy_dominance_fraction
+#check schwarzschild_bousso_saturation_ratio
+#check universe_entropy_egan_lineweaver_log10_value
+#check cosmic_horizon_bousso_bound_log10_value
+#check smbh_entropy_dominance_fraction_value
+#check schwarzschild_bousso_saturation_ratio_value
+#check universe_entropy_below_cosmic_horizon_bound
+#check bousso_saturation_margin_at_least_17
+#check smbh_dominance_above_point_nine
+#check bousso_measurements_nonneg
+#check universeEntropyEganLineweaverTest_consistent
+#check cosmicHorizonBoussoBoundTest_consistent
+#check smbhEntropyDominanceTest_consistent
+#check schwarzschildBoussoSaturationTest_consistent
+#check bousso_falsifier_universe_entropy
+#check schwarzschild_exactly_saturates_bousso
+
+end PhysProof

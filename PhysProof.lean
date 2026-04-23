@@ -16,6 +16,7 @@ import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.BellTest
 import PhysProof.Validation.BekensteinTest
+import PhysProof.Validation.BoussoBoundTest
 import PhysProof.Validation.SpectralTest
 import PhysProof.Validation.QCDTest
 import PhysProof.Validation.GUTTest
