@@ -200,7 +200,16 @@ theorem spinor_ps_decomposition : 4 * 2 + 4 * 2 = 16 := by norm_num
     Reference: Baez & Huerta, §5.1 -/
 axiom inclSU5_Spin10 : SU5 →* Spin10
 
-/-- The SU(5) → Spin(10) embedding is injective. -/
+/-- The SU(5) → Spin(10) embedding is injective.
+
+    **RESERVED (session 269):** no current usage site. Kept as a principled
+    Mathlib-debt axiom for future proofs involving the SU(5) ↪ Spin(10) lift
+    where injectivity is needed (e.g. proton-decay bound derivations, kernel
+    analysis of the unified gauge map). The parent axiom `inclSU5_Spin10`
+    above IS used in the Baez-Huerta commutative-diagram block below.
+
+    Reference: Baez & Huerta §5.1 (SU(5) is simply connected, so the lift
+    through the double cover Spin(10) → SO(10) is unique and injective). -/
 axiom inclSU5_Spin10_injective : Function.Injective inclSU5_Spin10
 
 /-- The embedding PS → Spin(10).
