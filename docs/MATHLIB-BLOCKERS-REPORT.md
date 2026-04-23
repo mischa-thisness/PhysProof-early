@@ -1,8 +1,25 @@
 # Mathlib Blockers — Comprehensive Audit Report
 
-**Generated:** 2026-04-19 (session 234 end-state)
-**Scope:** All 26 open sorrys in PhysProof, cross-referenced against
-Mathlib v4.30.0-rc1 (active `lean-toolchain`).
+> **Session 273 update banner (2026-04-23).** The "26 open sorrys" figure
+> below was a session-234 snapshot. As of session 273 the `.sorry-db`
+> status is **0 open, 2 stuck, 0 ready, 0 blocked** (both stuck are in
+> FockSpace — the architectural refactor, not a conventional Mathlib
+> blocker — see `docs/STRATEGY.md` Pillar 1). The per-sorry detail below
+> remains valuable as a *historical reference* for how the library's
+> sorrys converged: most of the 24 that were open in session 234 were
+> either proved outright, absorbed into the Triangle / AWARENESS
+> scaffolding, or consolidated into `PhysProof/Axioms/MathLibDebt.lean`
+> with retirement paths documented per `docs/AXIOM-DISCHARGE-PROTOCOL.md`.
+>
+> The 10-upstream-gaps classification in §3 is still directionally correct
+> (SymmetricPower IPS, spectral theory gaps, Gaussian measures, no
+> Lorentzian geometry, no principal bundles, no residue theorem) — these
+> are Mathlib-scale problems that don't move on our timescale.
+
+**Generated:** 2026-04-19 (session 234 end-state) — kept for historical
+reference with session-273 banner above.
+**Scope:** All 26 open sorrys in PhysProof at session 234, cross-referenced
+against Mathlib v4.30.0-rc1 (active `lean-toolchain`).
 **Purpose:** Identify which sorrys are *genuinely* blocked by missing
 Mathlib infrastructure, classify by upstream gap, and propose the
 cheapest viable path for each.

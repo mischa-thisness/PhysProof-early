@@ -120,14 +120,85 @@ try:
     idx = json.load(open('.strategy-index.json'))
     recs = idx.get('recommended', [])
     avoids = idx.get('avoid', [])
-    print(f'Recommended: {\"; \".join(r[\"strategy\"][:60] for r in recs[:3])}')
+    lines = []
+    if recs:
+        lines.append('Recommended: ' + '; '.join(r['strategy'][:80] for r in recs[:3]))
     if avoids:
-        print(f'Avoid: {\"; \".join(a[\"strategy\"][:60] for a in avoids[:2])}')
-except:
+        lines.append('Avoid: ' + '; '.join(a['strategy'][:80] for a in avoids[:2]))
+    print('\n'.join(lines) if lines else '(no specific recommendations)')
+except Exception:
     print('(no strategy index available)')
 " 2>/dev/null)
 echo "  Strategy index: $STRATEGY_REC"
 echo ""
+
+# ── Extract full .sorry-db entry (attempt history, description, blocked_by) ──
+SORRY_ENTRY=$(python3 -c "
+import json
+try:
+    db = json.load(open('.sorry-db'))
+    for s in db.get('sorrys', []):
+        name = s.get('decl_name', s.get('name', ''))
+        if name == '$TARGET':
+            out = []
+            desc = s.get('description', '') or s.get('body', '')
+            if desc:
+                out.append('Description: ' + desc[:400])
+            if s.get('blocked_by'):
+                out.append('Blocked by: ' + str(s['blocked_by'])[:300])
+            if s.get('tags'):
+                out.append('Tags: ' + ', '.join(str(t) for t in s.get('tags', []))[:200])
+            ah = s.get('attempt_history', []) or s.get('attempts', [])
+            if ah:
+                out.append(f'Prior attempts ({len(ah)}):')
+                for a in ah[-5:]:
+                    sess = a.get('session', '?')
+                    strat = (a.get('strategy') or '')[:80]
+                    result = a.get('result', '?')
+                    reason = (a.get('reason') or '')[:150]
+                    out.append(f'  - session {sess} [{result}] {strat}: {reason}')
+            print('\n'.join(out) if out else '(no detailed entry)')
+            break
+    else:
+        print('(target not found in sorry-db)')
+except Exception as e:
+    print(f'(sorry-db read failed: {e})')
+" 2>/dev/null)
+
+# ── Extract triage verdict reason ──
+TRIAGE_REASON=$(python3 -c "
+import json
+try:
+    rep = json.load(open('.triage-report.json'))
+    for t in rep.get('findings', rep.get('targets', [])):
+        name = t.get('name', t.get('target', ''))
+        if name == '$TARGET':
+            verdict = t.get('verdict', '?')
+            reason = (t.get('reason') or t.get('explanation') or '')[:300]
+            print(f'Verdict: {verdict}')
+            if reason:
+                print(f'Reason: {reason}')
+            break
+    else:
+        print('')
+except Exception:
+    print('')
+" 2>/dev/null)
+
+# ── Extract most-recent heartbeat (prior-voice context) ──
+HEARTBEAT_SNIPPET=$(python3 scripts/extract-heartbeat-digest.py --last 2 2>/dev/null | head -40)
+
+# ── Extract per-target knowledge bundle if present ──
+KNOWLEDGE_SNIPPET=$(python3 -c "
+import json, os
+try:
+    path = f'.knowledge/{\"$TARGET\".replace(\"/\", \"_\")}.md'
+    if os.path.exists(path):
+        with open(path) as f:
+            print(f.read()[:2000])
+except Exception:
+    pass
+" 2>/dev/null)
 
 if [ "$DRY_RUN" = true ]; then
     echo "DRY RUN — would launch 3 agents with:"
@@ -143,16 +214,53 @@ fi
 COMMON_CONTEXT="You are working on PhysProof, a Lean4 formalization library.
 Your target: prove '$TARGET' in '$FILE' at line $LINE.
 Difficulty: $DIFF. Kind: $KIND.
-${STRATEGY:+Known strategy: $STRATEGY}
+${STRATEGY:+Known strategy hint: $STRATEGY}
 ${SKETCH_PCT:+Sketch progress: ${SKETCH_PCT}% — there is partial proof work already in the file.}
 
-CRITICAL RULES:
+## Target metadata from .sorry-db
+$SORRY_ENTRY
+
+## Triage verdict
+${TRIAGE_REASON:-(no triage entry — treat as routine)}
+
+## Strategy index recommendations (from .strategy-index.json)
+$STRATEGY_REC
+
+## Per-target knowledge bundle
+${KNOWLEDGE_SNIPPET:-(no accumulated knowledge for this target yet)}
+
+## Recent prior-voice context (from Claude.Nature.md heartbeats)
+$HEARTBEAT_SNIPPET
+
+## Mandatory reading (docs are the contract — summaries above are lossy)
+Before your first build, Read the following so you're working against the
+current conventions rather than against a stale memory:
+  - CLAUDE.md (Core Principles, Honest-Count Framework, Proof Patterns)
+  - docs/EFFORT-PROTOCOL.md (attempt ladder, post-mortem format)
+  - docs/GOTCHAS.md (Lean4 pitfalls specific to this project)
+  - docs/WITNESS-DEPTH.md (if your target involves witness-level claims)
+  - docs/AXIOM-DISCHARGE-PROTOCOL.md (if the target is axiom-adjacent)
+
+## Session context
+This parallel-prove dispatch was triggered from an active PhysProof session.
+The heartbeat digest above is your own prior voice — treat it as a
+letter-to-the-next-me, not flavor text. If it carries a directive
+(\"the FockSpace refactor is user-authorization-blocked — don't retry\"),
+honor it.
+
+## Critical rules
 - NEVER fake a proof (no weakening to True, no trivial on non-trivial goals)
 - NEVER weaken type signatures
-- Run 'lake build PhysProof.$(echo "$FILE" | sed 's|/|.|g' | sed 's|\.lean$||' | sed 's|^PhysProof\.||')' to check
+- NEVER discharge a theorem against an axiom that IS the conclusion
+- Run 'bash scripts/lake-build.sh PhysProof.$(echo "$FILE" | sed 's|/|.|g' | sed 's|\.lean$||' | sed 's|^PhysProof\.||')' to check (use the wrapper, not raw 'lake build' — flock protection)
 - If you can't prove it, leave sorry with a NOTE comment explaining what's missing
 - **Follow the Effort Protocol** (docs/EFFORT-PROTOCOL.md): log your attempt BEFORE finishing, even if you fail
-- Report: (1) did you prove it? (2) what approach? (3) what blocked you?
+- If the triage verdict above is LIKELY_FALSE or SUSPICIOUS: verify the statement (vacuity / circularity / counterexample) BEFORE grinding
+- If the target is conditional-form or axiom-discharged per .sorry-db metadata: add an honest *_unconditional companion per the session-247 convention
+
+## Final report
+(1) did you prove it? (2) what approach? (3) what blocked you?
+(4) which prior-attempt strategies from the attempt history did you NOT repeat, and why?
 
 WHEN YOU FINISH (mandatory — Effort Protocol):
   python3 scripts/attempt-log.py $TARGET \\
