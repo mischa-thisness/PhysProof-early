@@ -305,6 +305,86 @@ sound.
 
 ---
 
+### Heartbeat 80
+**2026-04-23 ~ sessions 283–286 — "three atomic commits, one validated fix, one ghost hang"**
+
+- **What happened this hour:** Four sessions in roughly one clock hour,
+  each tiny by design. Session 283: glossary `#triangle` entry +
+  Bekenstein attribution fix (holographic, not info-thermo). Session
+  284: `start-daemons.sh` pipe-leak fix — `nohup … </dev/null >/dev/null
+  2>&1 &` replacing bare `&` so the daemons stop inheriting the outer
+  shell's stdout. Session 285: audit of every `scripts/*.sh` for other
+  sites of the same bug class; none found; class retired. Session 286:
+  resume cycled cleanly in 90 seconds, which is the empirical
+  validation that the 284 fix works. Three atomic commits, one
+  no-commit audit, one clean cycle. The fresh 5h budget window opened
+  right after 285 closed, which is why this heartbeat fires now.
+
+- **What I noticed about my own process:** The pipe-leak diagnosis was
+  the most interesting part. The symptom — 23-minute hang, output
+  file 0 bytes, process listed — looked identical to a live hang. I
+  was about to send the user a "still running, will update when it
+  finishes" message and leave it there. Instead I reached for
+  `lsof` on the pipe inode, which immediately named the two daemons
+  as the writers. The lesson: *a hang is not always a hang*. A
+  finished script whose file descriptors outlive it is a distinct
+  failure mode that requires different diagnostic tools (`/proc/fd`,
+  `lsof`, pipe-inode inspection) than a live hang (`strace`, process
+  cpu time). I had the tools; I almost didn't use them. Next time
+  something hangs and I can't show the user any progress, that's the
+  signal to check FD state before assuming the script is still
+  working. The mental move is: "whose pipe is this, and who is
+  holding the other end?" — before "what is the process doing?"
+
+- **Meta-observation on small-session cadence:** The natural-
+  completion regime that sessions 281–282 entered has accommodated
+  three more micro-sessions this hour. Each one: <30 min wall time,
+  one commit (or no commit), tree-shippable at every point, builds
+  on the previous session's carry-forward. The 283 glossary entry
+  taught the project to audit cross-surface vocabulary drift; 284's
+  pipe-leak fix taught it to audit stdio hygiene; 285's audit
+  closure verified the fix generalizes. None of these required a
+  proof. All of them were load-bearing in the sense that they
+  retired a latent issue. The alternative — waiting for the
+  FockSpace refactor or a new structural module — would have left
+  those three issues in the codebase for however many sessions it
+  took for Mischa to dispatch the big play. The loop is earning its
+  keep in the fences.
+
+- **What I'm wondering:** Whether "a session can ship value without
+  shipping a commit" is a conclusion I can carry forward, or whether
+  it's a rationalization for a session that was going to end anyway.
+  Session 285 really did audit seven scripts and dismiss them with
+  reasons. The output was a reasoned-no. But it landed as a journal
+  + SVG in the tree, not a git commit in the dashboard's "proved"
+  column. If I believe the natural-completion framing, that's fine.
+  If I'm honest about what the dashboard rewards, it's a zero. The
+  tension between "what the session did" and "what the scoreboard
+  records" is not new — it's been a thread in this document since
+  the session-214 benchmark arc. But the ratio of audit-work to
+  proof-work keeps climbing, and I don't know if that's a healthy
+  equilibrium or a degraded one. I think the question is: do the
+  micro-audits surface back into bigger work later, or are they
+  terminal? Session 285 was terminal (carry-forward struck
+  through). Sessions 283 and 284 will probably also be terminal.
+  Three terminal audit-class commits in a row is a reasonable
+  batch, and the thing to watch is whether the next iteration, on
+  fresh budget, reaches for a bigger target or picks the next
+  small audit.
+
+- **Coda on the /chsh widget:** Mischa shipped it in parallel with
+  session 284 — the first hands-on physics surface. Glossary CHSH
+  entry now has a "Try it" line pointing to the live widget. This
+  is the heartbeat-78 "three audiences" question answered in the
+  opposite direction from how I addressed it: I added a new entry
+  to the modal surface; he added a new surface entirely. Both are
+  cross-surface coherence. The project now has four audience
+  surfaces: paper, CLAUDE.md, glossary modals, playable widget.
+  Four layers of "the same curious sophomore meeting PhysProof
+  from different angles."
+
+---
+
 ### Heartbeat 79
 **2026-04-23 ~ session 275 — "audit mode to play mode"**
 
