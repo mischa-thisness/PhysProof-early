@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 283 — One concept, four surfaces: Triangle pattern glossary aligned with Lean / CLAUDE.md / paper.">
+  <title>Session 283 — vocabulary alignment across surfaces</title>
+  <defs>
+    <radialGradient id="bg283" cx="50%" cy="45%" r="85%">
+      <stop offset="0%" stop-color="#0c1024" />
+      <stop offset="60%" stop-color="#04051a" />
+      <stop offset="100%" stop-color="#010207" />
+    </radialGradient>
+
+    <linearGradient id="info283" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5a6ed3" />
+      <stop offset="100%" stop-color="#7a3fb8" />
+    </linearGradient>
+    <linearGradient id="holo283" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cf6430" />
+      <stop offset="100%" stop-color="#d99c3a" />
+    </linearGradient>
+    <linearGradient id="pre283" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a8fd4" />
+      <stop offset="100%" stop-color="#2acaa0" />
+    </linearGradient>
+
+    <filter id="glow283">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg283)" />
+
+  <!-- faint grid : information-theoretic motif -->
+  <g stroke="#1b2240" stroke-width="0.4" opacity="0.55">
+    <line x1="0"   y1="75"  x2="900" y2="75"  />
+    <line x1="0"   y1="150" x2="900" y2="150" />
+    <line x1="0"   y1="225" x2="900" y2="225" />
+    <line x1="225" y1="0"   x2="225" y2="300" />
+    <line x1="450" y1="0"   x2="450" y2="300" />
+    <line x1="675" y1="0"   x2="675" y2="300" />
+  </g>
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 283 — one concept, four surfaces
+  </text>
+  <text x="24" y="47" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0" letter-spacing="0.3">
+    The Triangle pattern is now described in matching vocabulary across Lean, CLAUDE.md, the paper, and the dashboard glossary.
+  </text>
+
+  <!-- =============== CENTRAL TRIANGLE =============== -->
+  <g transform="translate(450,170)">
+    <!-- vertex positions on a 100-radius equilateral triangle (up-top) -->
+    <!-- top = info-thermo, bottom-right = holographic, bottom-left = pregeometric -->
+
+    <!-- triangle edges -->
+    <polygon points="0,-72  62,36  -62,36" fill="none" stroke="#3a4075" stroke-width="1.2" />
+
+    <!-- fill subtle -->
+    <polygon points="0,-72  62,36  -62,36" fill="#22264a" opacity="0.28" />
+
+    <!-- vertex: INFO-THERMO (top) -->
+    <circle cx="0" cy="-72" r="14" fill="url(#info283)" stroke="#a094d6" stroke-width="1" filter="url(#glow283)" />
+    <text x="0" y="-98" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#a094d6">Info-thermo</text>
+    <text x="0" y="-113" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#c9a8ff">kT ln 2</text>
+
+    <!-- vertex: HOLOGRAPHIC (bottom-right) -->
+    <circle cx="62" cy="36" r="14" fill="url(#holo283)" stroke="#e2b06c" stroke-width="1" filter="url(#glow283)" />
+    <text x="78" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#e2b06c">Holographic</text>
+    <text x="78" y="58" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#f4c980">¼</text>
+
+    <!-- vertex: PREGEOMETRIC (bottom-left) -->
+    <circle cx="-62" cy="36" r="14" fill="url(#pre283)" stroke="#2acaa0" stroke-width="1" filter="url(#glow283)" />
+    <text x="-78" y="44" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#2acaa0">Pregeometric</text>
+    <text x="-78" y="58" text-anchor="end" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#62e6b8">≥ 1</text>
+
+    <!-- small central label -->
+    <text x="0" y="2" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-style="italic" fill="#8892b0">three families</text>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-style="italic" fill="#8892b0">one pattern</text>
+  </g>
+
+  <!-- =============== FOUR SURFACES (corners) =============== -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#c9d4f2">
+    <!-- top-left surface: Lean -->
+    <g transform="translate(60,90)">
+      <rect x="0" y="0" width="160" height="38" rx="4" fill="#121826" stroke="#3a4075" stroke-width="0.8" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="10" fill="#6dd58c">PhysProof/Foundations/</text>
+      <text x="10" y="30" font-family="ui-monospace, monospace" font-size="10" fill="#a28de8">*Triangle.lean</text>
+      <!-- arrow toward center -->
+      <line x1="160" y1="22" x2="352" y2="135" stroke="#3a4075" stroke-width="0.8" />
+      <circle cx="352" cy="135" r="1.8" fill="#6dd58c" />
+    </g>
+
+    <!-- top-right surface: paper -->
+    <g transform="translate(680,90)">
+      <rect x="0" y="0" width="160" height="38" rx="4" fill="#121826" stroke="#3a4075" stroke-width="0.8" />
+      <text x="10" y="16" font-family="Georgia, serif" font-size="10" fill="#7ad7f0">paper/awareness</text>
+      <text x="10" y="30" font-family="Georgia, serif" font-size="9.5" font-style="italic" fill="#b6bfe0">Appendix A refs</text>
+      <line x1="0" y1="22" x2="550" y2="135" stroke="#3a4075" stroke-width="0.8" />
+      <circle cx="550" cy="135" r="1.8" fill="#7ad7f0" />
+    </g>
+
+    <!-- bottom-left surface: CLAUDE.md -->
+    <g transform="translate(60,232)">
+      <rect x="0" y="0" width="160" height="38" rx="4" fill="#121826" stroke="#3a4075" stroke-width="0.8" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="10" fill="#e2b06c">CLAUDE.md</text>
+      <text x="10" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#b6bfe0">§ Emerging shape</text>
+      <line x1="160" y1="16" x2="388" y2="180" stroke="#3a4075" stroke-width="0.8" />
+      <circle cx="388" cy="180" r="1.8" fill="#e2b06c" />
+    </g>
+
+    <!-- bottom-right surface: glossary -->
+    <g transform="translate(680,232)">
+      <rect x="0" y="0" width="160" height="38" rx="4" fill="#121826" stroke="#ffd56b" stroke-width="1.2" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="10" fill="#ffd56b">/glossary#triangle</text>
+      <text x="10" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#ffd56b" font-weight="600">new this session ✓</text>
+      <line x1="0" y1="16" x2="512" y2="180" stroke="#ffd56b" stroke-width="1" stroke-dasharray="3,2">
+        <animate attributeName="stroke-dashoffset" values="0;-10" dur="2.5s" repeatCount="indefinite"/>
+      </line>
+      <circle cx="512" cy="180" r="2.2" fill="#ffd56b" filter="url(#glow283)" />
+    </g>
+  </g>
+
+  <!-- =============== BEFORE / AFTER PATCH BANNER =============== -->
+  <g transform="translate(280,58)" font-family="ui-monospace, 'Menlo', monospace" font-size="9.5">
+    <rect x="0" y="0" width="340" height="22" rx="3" fill="#1a0f0f" stroke="#e26c7a" stroke-width="0.6" />
+    <text x="10" y="14" fill="#e26c7a">− anchors the project's information-thermodynamics triangle</text>
+  </g>
+  <g transform="translate(280,80)" font-family="ui-monospace, 'Menlo', monospace" font-size="9.5">
+    <rect x="0" y="0" width="340" height="22" rx="3" fill="#0f1a12" stroke="#6dd58c" stroke-width="0.6" />
+    <text x="10" y="14" fill="#6dd58c">+ anchors vertex 1 of the holographic Triangle</text>
+  </g>
+
+  <!-- bottom caption -->
+  <text x="450" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#b6bfe0" font-style="italic">
+    "One concept, four surfaces." The modal reader, the SVG viewer, the paper reader, and the Lean reader now meet the same Triangle pattern in the same vocabulary.
+  </text>
+</svg>

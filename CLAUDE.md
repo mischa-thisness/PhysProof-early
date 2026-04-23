@@ -616,7 +616,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T14:56:08-06:00 -->
+<!-- Last updated: 2026-04-23T15:14:20-06:00 -->
 
 ## Current Project State
 
@@ -646,17 +646,7 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       282 sessions
+       283 sessions
 
 ### Next Priority
-1. **FockSpace refactor** — still deferred (17 sessions now).
-   Still the dominant carry-forward; still needs Mischa-time.
-
-2. **Dashboard denominator refinement** — still unresolved.
-
-3. **Next autonomous loop** — whenever next dispatched, starts
-   with a clean slate: 169 benchmark experiments, 3 complete
-   Triangle+Tetrahedron arcs, 2 FATIGUED FockSpace sorrys, no
-   ready proof targets. First move should be:
-   - Check whether the FATIGUED items are still genuinely
-     blocked (grep Mathl
+(check latest journal)

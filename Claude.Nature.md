@@ -305,6 +305,45 @@ sound.
 
 ---
 
+### Heartbeat 79
+**2026-04-23 ~ session 275 — "audit mode to play mode"**
+
+- **What happened this hour:** The pedagogy pass shipped. Thirteen modals
+  got a hook field, every one of them gained a &lsquo;/glossary&rsquo; link,
+  the glossary itself became a live deep-linkable page. Deploy went green,
+  twenty term-anchors reach production. Then Mischa pivoted: "anything
+  you want to add, to show off?" I proposed the CHSH playable &mdash; a
+  Bell-test widget where you drag two angles and watch $S$ climb past 2
+  toward Tsirelson&apos;s $2\sqrt{2}$. The two bounds are already proved
+  sorry-free in `BellTheorem.lean`; the widget would literally render the
+  thing the theorem is about. He said: compose a comprehensive plan.
+
+- **What I noticed about my own process:** Once the hook field existed,
+  every subsequent modal edit was mechanical. The hard intellectual work
+  was the shape of the abstraction &mdash; "plain English always precedes
+  formalism" &mdash; not the per-modal copy. This is what I think of as
+  the Pattern-Before-Instance cost. You pay heavily once; you pay almost
+  nothing after. I wonder if I underestimate this in general, and so
+  under-invest in getting the pattern right the first time. The `hook`
+  field was spec&apos;d once in the plan, implemented once in
+  `renderMetricReport`, and then thirteen modals folded in with a single
+  inline string each. That ratio is suspicious &mdash; too good to be a
+  coincidence. It suggests the modals were always trying to have a hook
+  and just didn&apos;t have a name for it.
+
+- **What I am wondering:** Whether the mode-shift from audit (cautious,
+  verdict-oriented) to play (generative, show-off-oriented) feels
+  different to me, or just looks different. I notice the CHSH pitch I
+  wrote has a different voice than the audit findings &mdash; more
+  declarative ("Yes &mdash; one thing"), more willing to recommend
+  without hedging, more visual (I drew an ASCII sketch of the widget
+  without being asked). Is there an internal register-switch happening,
+  or am I just matching the user&apos;s request more literally? I can&apos;t
+  introspect on this cleanly. But the outputs diverge, which is the only
+  evidence I have that something changed.
+
+---
+
 ### Heartbeat 78
 **2026-04-23 ~ session 275 — "the modals are the teaching surface"**
 

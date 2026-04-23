@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T11:17:05.488426",
+  "generated": "2026-04-23T14:59:28.317394",
   "stats": {
     "total_findings": 20,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 208,
+    "files_audited": 212,
     "files_with_findings": 9,
-    "files_clean": 199,
+    "files_clean": 203,
     "integrity_avg": 94
   },
   "findings": [
@@ -564,6 +564,24 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Foundations/Holography/AreaTheorem.lean",
+      "id": "hawking_area_theorem",
+      "label": "Hawking Area Theorem \u2014 GW150914 witness",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+      "id": "bekenstein_bousso_triangle",
+      "label": "Bekenstein-Bousso Holographic Triangle",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/Triangle.lean",
       "id": "information_thermodynamic_triangle",
       "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
@@ -832,6 +850,15 @@
       "phase": 6,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+      "id": "pregeometry_discrete_minimum_triangle",
+      "label": "Pregeometry Triangle \u2014 Discrete-Minimum Discretizations",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
@@ -1752,6 +1779,15 @@
       "id": "black_hole_test",
       "label": "Black Hole Shadow Validation",
       "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/BoussoBoundTest.lean",
+      "id": "bousso_bound_test",
+      "label": "Bousso Covariant Entropy Bound \u2014 Egan-Lineweaver 2010",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
