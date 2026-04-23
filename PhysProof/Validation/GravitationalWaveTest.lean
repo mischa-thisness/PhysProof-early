@@ -32,6 +32,32 @@ contagion: 0
   doi: "10.1103/PhysRevLett.116.061102"
   year: 2016
   lab: "LIGO"
+- name: gw150914_primary_initial_mass
+  display_name: "GW150914 primary BH initial mass (LIGO 2016)"
+  lean_def: gw150914_primary_initial_mass
+  value: 36
+  uncertainty: 5
+  unit: "M_sun"
+  theory_bound: "[20, 80]"
+  theory_bound_name: "Stellar-mass BH range for LIGO detection band"
+  pass: true
+  reference: "LIGO & Virgo Collaborations, PRL 116, 061102 (2016)"
+  doi: "10.1103/PhysRevLett.116.061102"
+  year: 2016
+  lab: "LIGO"
+- name: gw150914_secondary_initial_mass
+  display_name: "GW150914 secondary BH initial mass (LIGO 2016)"
+  lean_def: gw150914_secondary_initial_mass
+  value: 29
+  uncertainty: 4
+  unit: "M_sun"
+  theory_bound: "[20, 80]"
+  theory_bound_name: "Stellar-mass BH range for LIGO detection band"
+  pass: true
+  reference: "LIGO & Virgo Collaborations, PRL 116, 061102 (2016)"
+  doi: "10.1103/PhysRevLett.116.061102"
+  year: 2016
+  lab: "LIGO"
 - name: gw150914_energy_radiated
   display_name: "GW150914 energy radiated (LIGO 2016)"
   lean_def: gw150914_energy_radiated
@@ -140,6 +166,36 @@ def gw150914_final_mass : Measurement where
   year := 2016
   value := 622 / 10 -- 62.2 M_sun
   uncertainty := 37 / 10 -- ± 3.7 M_sun
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.mass_
+
+/-- GW150914 primary BH initial mass.
+    The more massive of the two initial black holes:
+    36 ± 5 M_sun. Used by Foundations/Holography/AreaTheorem.lean
+    for the Hawking 1971 area-theorem witness.
+    Reference: LIGO & Virgo, PRL 116, 061102 (2016). -/
+def gw150914_primary_initial_mass : Measurement where
+  experimentName := "GW150914 primary initial BH mass"
+  source := "LIGO & Virgo Collaborations, PRL 116, 061102 (2016)"
+  doi := "10.1103/PhysRevLett.116.061102"
+  year := 2016
+  value := 36
+  uncertainty := 5
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.mass_
+
+/-- GW150914 secondary BH initial mass.
+    The less massive of the two initial black holes:
+    29 ± 4 M_sun. Used by Foundations/Holography/AreaTheorem.lean
+    for the Hawking 1971 area-theorem witness.
+    Reference: LIGO & Virgo, PRL 116, 061102 (2016). -/
+def gw150914_secondary_initial_mass : Measurement where
+  experimentName := "GW150914 secondary initial BH mass"
+  source := "LIGO & Virgo Collaborations, PRL 116, 061102 (2016)"
+  doi := "10.1103/PhysRevLett.116.061102"
+  year := 2016
+  value := 29
+  uncertainty := 4
   uncertainty_nonneg := by norm_num
   dimension := Dimension.mass_
 

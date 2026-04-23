@@ -15,34 +15,6 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
-/- @experiment
-- name: gw150914_primary_initial_mass
-  display_name: "GW150914 primary BH initial mass (LIGO 2016)"
-  lean_def: gw150914_primary_initial_mass
-  value: 36
-  uncertainty: 5
-  unit: "M_sun"
-  theory_bound: "[20, 80]"
-  theory_bound_name: "Stellar-mass BH range for LIGO detection band"
-  pass: true
-  reference: "Abbott et al., PRL 116, 061102 (2016)"
-  doi: "10.1103/PhysRevLett.116.061102"
-  year: 2016
-  lab: "LIGO-Virgo Collaborations"
-- name: gw150914_secondary_initial_mass
-  display_name: "GW150914 secondary BH initial mass (LIGO 2016)"
-  lean_def: gw150914_secondary_initial_mass
-  value: 29
-  uncertainty: 4
-  unit: "M_sun"
-  theory_bound: "[20, 80]"
-  theory_bound_name: "Stellar-mass BH range for LIGO detection band"
-  pass: true
-  reference: "Abbott et al., PRL 116, 061102 (2016)"
-  doi: "10.1103/PhysRevLett.116.061102"
-  year: 2016
-  lab: "LIGO-Virgo Collaborations"
--/
 /-
 # Hawking Area Theorem — GW150914 witness
 
@@ -145,36 +117,15 @@ set_option linter.style.longLine false
 namespace PhysProof
 namespace Holography
 
-/-! ## GW150914 initial-mass Measurements -/
+/-! ## Key value theorems
 
-/-- **GW150914 primary BH initial mass** `M_1 = 36 ± 5` M_sun
-    (LIGO-Virgo 2016 PRL 116:061102). The more massive of the two
-    initial black holes in the first direct gravitational-wave
-    detection. -/
-def gw150914_primary_initial_mass : Measurement where
-  experimentName := "GW150914 primary initial BH mass"
-  source := "LIGO & Virgo Collaborations, PRL 116, 061102 (2016)"
-  doi := "10.1103/PhysRevLett.116.061102"
-  year := 2016
-  value := 36
-  uncertainty := 5
-  uncertainty_nonneg := by norm_num
-  dimension := Dimension.mass_
-
-/-- **GW150914 secondary BH initial mass** `M_2 = 29 ± 4` M_sun
-    (LIGO-Virgo 2016 PRL 116:061102). The less massive of the two
-    initial black holes. -/
-def gw150914_secondary_initial_mass : Measurement where
-  experimentName := "GW150914 secondary initial BH mass"
-  source := "LIGO & Virgo Collaborations, PRL 116, 061102 (2016)"
-  doi := "10.1103/PhysRevLett.116.061102"
-  year := 2016
-  value := 29
-  uncertainty := 4
-  uncertainty_nonneg := by norm_num
-  dimension := Dimension.mass_
-
-/-! ## Key value theorems -/
+    The three GW150914 Measurements referenced below
+    (`gw150914_final_mass`, `gw150914_primary_initial_mass`,
+    `gw150914_secondary_initial_mass`, `gw150914_energy_radiated`)
+    all live in `PhysProof/Validation/GravitationalWaveTest.lean`
+    — the canonical home of LIGO-Virgo experimental data. This
+    module imports them and builds the Hawking-area-theorem
+    structural content on top. -/
 
 /-- Primary initial mass central value is 36 M_sun. -/
 theorem gw150914_primary_initial_mass_value :
