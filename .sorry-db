@@ -25036,9 +25036,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 6,
-      "last_attempt": "2026-04-22T18:13:03.201258",
-      "last_attempt_notes": "[partial] POSTMORTEM: (1) Tried ladder: Mathlib lookup (no CompleteSpace instance on Sym/exterior powers); Direct (impossible \u2014 statement false); Decomposition via HilbertSymmetricPower (created real infrastructure in PhysProof/Mathlib/HilbertTensorProduct.lean); FD specialization (breaks downstream). (2) Lean errors: 'failed to synthesize UniformSpace Sym[\u2102]^n h' \u2014 SymmetricPower is pure algebraic with no metric. (3) What would unblock: ~500 line refactor of BosonNParticleSpace definition to use HilbertSymmetricPower throughout, with cascading updates to inner product, CCR, creation/annihilation lemmas. (4) Next session: start the refactor from bosonSectorCore upward, keeping inner product definitionally aligned via Completion.extension. Alternative: leave the two sorrys as documented architectural debt and focus on physics-proof expansion.",
+      "attempts": 5,
+      "last_attempt": "2026-04-22T18:08:15.416505",
+      "last_attempt_notes": "[fail] POSTMORTEM: (1) Tried: stmt-verification-B4 (downstream trace), mathlib-lookup (Module.Finite on SymmetricPower), direct-cauchy-B2 (constructed counterexample). (2) No Lean errors \u2014 the build passes with the sorry; the issue is semantic not syntactic. (3) Would unblock: either a Mathlib 'instance CompleteSpace (E \u2297[\ud835\udd5c] F)' lemma on algebraic tensor products, OR a definitional refactor to UniformSpace.Completion-based n-particle spaces. (4) Next session: consider prototyping the (b) refactor in a separate module, or filing the Mathlib PR for symmetric-power completion.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -25057,45 +25057,38 @@
       "attempt_history": [
         {
           "session": 268,
-          "strategy": "statement-verification-session-268",
+          "strategy": "stmt-verification-B4",
           "result": "fail",
-          "reason": "Verified: statement is FALSE in general for infinite-dim h. Sym[\u2102]^n h as AddCon quotient of PiTensor is algebraic, NOT complete. n=0 (\u2243\u2102) and n=1 (\u2243h) cases are complete; n\u22652 fails for infinite-dim. Session 239 confirmed. Cannot be proved as stated.",
-          "timestamp": "2026-04-22T18:05:55.403526"
+          "reason": "Downstream consumer ScalarField.lean uses BoseFockSpace (OneParticleSpace m hm) where OneParticleSpace = Lp \u2102 2 (massShellMeasure), genuinely infinite-dim. Strategy B1 (add [FiniteDimensional \u2102 h]) would cascade-break the flagship QFT module. Finding: CompleteSpace IS load-bearing downstream (lp.completeSpace requires [\u2200 i, CompleteSpace (E i)]); cannot be weakened to T2 or SecondCountable.",
+          "timestamp": "2026-04-22T18:05:43.751426"
         },
         {
           "session": 268,
-          "strategy": "mathlib-search-completion-tensor-product",
+          "strategy": "direct-cauchy-B2-counterexample",
           "result": "fail",
-          "reason": "Mathlib search exhaustive: grep for 'CompleteSpace.*SymmetricPower', 'Completion.*SymmetricPower', 'CompleteSpace.*exteriorPower' returns NOTHING. Mathlib has UniformSpace.Completion.completeSpace (Topology/UniformSpace/Completion.lean:304) but no specialization to tensor/symmetric/exterior powers. Gap is deep.",
-          "timestamp": "2026-04-22T18:06:10.023240"
+          "reason": "COUNTEREXAMPLE CONSTRUCTED. Take h = \u2113\u00b2(\u2115) with orthonormal basis (e\u2099). Define x\u2096 = \u2211_{n=0}^{k} (1/n!) e\u2099 \u2297\u209b e\u2099 \u2208 Sym[\u2102]^2 h. This is Cauchy in the induced norm (geometric tail bound). However its pointwise limit \u2211_{n=0}^{\u221e} (1/n!) e\u2099 \u2297\u209b e\u2099 has UNBOUNDED tensor rank and is NOT in the algebraic quotient Sym[\u2102]^2 h (which consists of images of finitely-supported symmetric tensors). Therefore CompleteSpace (BosonNParticleSpace h 2) is FALSE for h = \u2113\u00b2(\u2115). The statement is PROVABLY FALSE without FiniteDimensional hypothesis. Session 239 was correct to revert the axiomatization.",
+          "timestamp": "2026-04-22T18:05:53.278858"
         },
         {
           "session": 268,
-          "strategy": "uniform-completion-A1-infrastructure-module",
-          "result": "partial",
-          "reason": "Created PhysProof/Mathlib/HilbertTensorProduct.lean with HilbertSymmetricPower + HilbertExteriorPower as UniformSpace.Completion wrappers. Real CompleteSpace + InnerProductSpace + NormedAddCommGroup proofs (no sorrys, no axioms). Builds clean. Does NOT close the original FockSpace sorrys \u2014 those consumers still use algebraic Sym[\u2102]^n h. Architectural entry point for future refactor.",
-          "timestamp": "2026-04-22T18:10:07.883008"
+          "strategy": "mathlib-lookup-symmetric-finite",
+          "result": "fail",
+          "reason": "Checked Mathlib/LinearAlgebra/TensorPower/Symmetric.lean: no Module.Finite or FiniteDimensional instance for SymmetricPower. Only AddCommMonoid, module, and span lemmas exist. Contrast: ExteriorPower/Basis.lean:29 provides 'instance instFinite [Module.Finite R M] : Module.Finite R (\u22c0[R]^n M)'. So strategy B1 is additionally blocked at the Mathlib layer for Boson even before the downstream cascade concern.",
+          "timestamp": "2026-04-22T18:08:15.289396"
         },
         {
           "session": 268,
-          "strategy": "finite-dim-specialization",
+          "strategy": "downstream-weakening-check-B4",
           "result": "fail",
-          "reason": "Adding [FiniteDimensional \u2102 h] would break ScalarField.lean:668 which uses OneParticleSpace = Lp \u2102 2 (measure), infinite-dimensional. The downstream ScalarFockSpace construction genuinely needs CompleteSpace on infinite-dim n-particle sectors. FD specialization is not viable.",
-          "timestamp": "2026-04-22T18:10:41.937908"
-        },
-        {
-          "session": 268,
-          "strategy": "completion-round-trip-via-CompleteSpace-T0",
-          "result": "fail",
-          "reason": "Examined UniformSpace.Completion machinery: isUniformEmbedding_coe for T0 spaces + dense range would give X \u2243\u1d64 Completion X if X is complete + T0 \u2014 BUT this requires CompleteSpace X as precondition, which is exactly the goal. Circular approach.",
-          "timestamp": "2026-04-22T18:10:41.999981"
+          "reason": "Verified lp.completeSpace in Mathlib/Analysis/Normed/Lp/lpSpace.lean:1347 is gated on '[\u2200 a, CompleteSpace (E a)]' (line 1345). Cannot be replaced by T2Space, SecondCountableTopology, or any weaker topological property \u2014 Cauchy-sequence completeness is load-bearing. Conclusion: the CompleteSpace hypothesis is irreducibly required.",
+          "timestamp": "2026-04-22T18:08:15.355970"
         },
         {
           "session": 268,
           "strategy": "POSTMORTEM",
-          "result": "partial",
-          "reason": "(1) Tried ladder: Mathlib lookup (no CompleteSpace instance on Sym/exterior powers); Direct (impossible \u2014 statement false); Decomposition via HilbertSymmetricPower (created real infrastructure in PhysProof/Mathlib/HilbertTensorProduct.lean); FD specialization (breaks downstream). (2) Lean errors: 'failed to synthesize UniformSpace Sym[\u2102]^n h' \u2014 SymmetricPower is pure algebraic with no metric. (3) What would unblock: ~500 line refactor of BosonNParticleSpace definition to use HilbertSymmetricPower throughout, with cascading updates to inner product, CCR, creation/annihilation lemmas. (4) Next session: start the refactor from bosonSectorCore upward, keeping inner product definitionally aligned via Completion.extension. Alternative: leave the two sorrys as documented architectural debt and focus on physics-proof expansion.",
-          "timestamp": "2026-04-22T18:13:03.201258"
+          "result": "fail",
+          "reason": "(1) Tried: stmt-verification-B4 (downstream trace), mathlib-lookup (Module.Finite on SymmetricPower), direct-cauchy-B2 (constructed counterexample). (2) No Lean errors \u2014 the build passes with the sorry; the issue is semantic not syntactic. (3) Would unblock: either a Mathlib 'instance CompleteSpace (E \u2297[\ud835\udd5c] F)' lemma on algebraic tensor products, OR a definitional refactor to UniformSpace.Completion-based n-particle spaces. (4) Next session: consider prototyping the (b) refactor in a separate module, or filing the Mathlib PR for symmetric-power completion.",
+          "timestamp": "2026-04-22T18:08:15.416505"
         }
       ]
     },
@@ -25226,9 +25219,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 6,
-      "last_attempt": "2026-04-22T18:13:03.830845",
-      "last_attempt_notes": "[fail] completion-round-trip-via-CompleteSpace-T0: Examined UniformSpace.Completion machinery: isUniformEmbedding_coe for T0 spaces + dense range would give X \u2243\u1d64 Completion X if X is complete + T0 \u2014 BUT this requires CompleteSpace X as precondition, which is exactly the goal. Circular approach.",
+      "attempts": 5,
+      "last_attempt": "2026-04-22T18:08:29.513626",
+      "last_attempt_notes": "[fail] stmt-verification-B4: Same analysis as Boson: FermiFockSpace.instCompleteSpace (FockSpace.lean:3488-3489) uses  \u2014 requires [\u2200 n, CompleteSpace (FermionNParticleSpace h n)]. Downstream consumers: HarmonicOscillator.lean reference, and indirect use through the Fock-space hierarchy. The CompleteSpace hypothesis is structurally load-bearing and cannot be weakened.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -25247,45 +25240,38 @@
       "attempt_history": [
         {
           "session": 268,
-          "strategy": "uniform-completion-A1-infrastructure-module",
-          "result": "partial",
-          "reason": "Same as BosonNParticleSpace.instCompleteSpace: HilbertExteriorPower architecture in PhysProof/Mathlib/HilbertTensorProduct.lean provides real CompleteSpace instance but does not close FermionNParticleSpace sorry (consumer uses algebraic \u22c0[\u2102]^n h).",
-          "timestamp": "2026-04-22T18:10:07.948537"
+          "strategy": "direct-cauchy-B2-counterexample",
+          "result": "fail",
+          "reason": "COUNTEREXAMPLE (parallel). h = \u2113\u00b2(\u2115), basis (e\u2099). Consider x\u2096 = \u2211_{n<m\u2264k} (1/(n+m)!) e\u2099 \u2227 e\u2098 \u2208 \u22c0[\u2102]^2 h. Cauchy by absolute summability; limit has infinite wedge rank, not in the algebraic exterior power. The algebraic \u22c0[\u2102]^n h is NOT complete for h infinite-dim \u2014 same obstruction as Boson case. Statement is FALSE without FiniteDimensional hypothesis.",
+          "timestamp": "2026-04-22T18:05:56.501216"
+        },
+        {
+          "session": 268,
+          "strategy": "mathlib-lookup-exterior-finite",
+          "result": "fail",
+          "reason": "Found ExteriorPower.instFinite in Mathlib/LinearAlgebra/ExteriorPower/Basis.lean:29 \u2014 would enable a [FiniteDimensional \u2102 h] strengthening for Fermion (unlike Boson). Locally the proof would be ~3 lines: letI := FiniteDimensional.finiteDimensional_of_finite (from instFinite); exact FiniteDimensional.complete \u2102 _. BUT the downstream ScalarField consumer uses infinite-dim OneParticleSpace, so this strengthening cannot be applied where needed. Strategy B1 is locally feasible but globally blocked.",
+          "timestamp": "2026-04-22T18:08:23.395081"
+        },
+        {
+          "session": 268,
+          "strategy": "downstream-weakening-check-B4",
+          "result": "fail",
+          "reason": "Same lp.completeSpace requirement applies to FermiFockSpace (grep'd in FockSpace.lean:3488-3489). Cannot be weakened.",
+          "timestamp": "2026-04-22T18:08:23.460309"
         },
         {
           "session": 268,
           "strategy": "POSTMORTEM",
-          "result": "partial",
-          "reason": "Same as BosonNParticleSpace.instCompleteSpace: statement false for infinite-dim h, HilbertExteriorPower architecture provides real CompleteSpace proof, closing requires ~500 line refactor. Next session: follow Boson refactor as template.",
-          "timestamp": "2026-04-22T18:13:03.292188"
+          "result": "fail",
+          "reason": "(1) Tried: stmt-verification-B4, mathlib-lookup (found Module.Finite for exterior power \u2014 unlike symmetric), direct-cauchy-B2 (counterexample). (2) No Lean errors. (3) Would unblock: same as Boson \u2014 Hilbert-completion refactor OR Mathlib CompleteSpace on algebraic tensor product. (4) Next session: the exterior case is marginally easier than Boson (Mathlib's ExteriorPower.instFinite exists) \u2014 could prototype a FiniteDimensional version as a companion lemma to buy partial progress.",
+          "timestamp": "2026-04-22T18:08:23.523694"
         },
         {
           "session": 268,
-          "strategy": "statement-verification-session-268",
+          "strategy": "stmt-verification-B4",
           "result": "fail",
-          "reason": "Statement FALSE for infinite-dim h: algebraic \u22c0[\u2102]^n h with Gram-det inner product is not a closed subspace of a complete space. Same issue as BosonNParticleSpace. Session 239 audit confirmed; session 268 re-verified.",
-          "timestamp": "2026-04-22T18:13:03.476291"
-        },
-        {
-          "session": 268,
-          "strategy": "mathlib-search-completion-exterior",
-          "result": "fail",
-          "reason": "grep Mathlib for CompleteSpace exteriorPower / Completion exteriorPower / FiniteDimensional exteriorPower \u2014 all empty. Mathlib has UniformSpace.Completion.completeSpace (Topology/UniformSpace/Completion.lean:304) but no specialization to exterior powers.",
-          "timestamp": "2026-04-22T18:13:03.621940"
-        },
-        {
-          "session": 268,
-          "strategy": "finite-dim-specialization",
-          "result": "fail",
-          "reason": "FiniteDimensional \u2102 h specialization would cascade through downstream FermiFockSpace usage in HarmonicOscillator.lean and parallels the Boson case breakage with ScalarField.lean. Not viable without the full refactor.",
-          "timestamp": "2026-04-22T18:13:03.721173"
-        },
-        {
-          "session": 268,
-          "strategy": "completion-round-trip-via-CompleteSpace-T0",
-          "result": "fail",
-          "reason": "Examined UniformSpace.Completion machinery: isUniformEmbedding_coe for T0 spaces + dense range would give X \u2243\u1d64 Completion X if X is complete + T0 \u2014 BUT this requires CompleteSpace X as precondition, which is exactly the goal. Circular approach.",
-          "timestamp": "2026-04-22T18:13:03.830845"
+          "reason": "Same analysis as Boson: FermiFockSpace.instCompleteSpace (FockSpace.lean:3488-3489) uses  \u2014 requires [\u2200 n, CompleteSpace (FermionNParticleSpace h n)]. Downstream consumers: HarmonicOscillator.lean reference, and indirect use through the Fock-space hierarchy. The CompleteSpace hypothesis is structurally load-bearing and cannot be weakened.",
+          "timestamp": "2026-04-22T18:08:29.513626"
         }
       ]
     },
