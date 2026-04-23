@@ -2099,7 +2099,7 @@ function showStatTip(which) {
       definition: '<p><code>push-dashboard.sh</code> runs <code>bash scripts/lake-build.sh</code> (or respects <code>BUILD_STATUS</code> env var) and sets <code>state.build_status</code> to one of <code>clean</code> (every <code>.lean</code> typechecks), <code>broken</code> (at least one error line from <code>lake build</code>), or <code>unknown</code> (build skipped).</p><p>This is <em>not</em> a live status: the pill reflects the last dashboard push, not the current working tree. A fresh build requires <code>bash scripts/lake-build.sh &amp;&amp; bash scripts/push-dashboard.sh</code>.</p>',
       significance: '<p>Clean build is prerequisite for every PROVED count claim. If build is <code>broken</code>, the typecheck-done numbers in the other modals are suspect &mdash; the library may not actually compile. Check <code>docs/ARCHITECTURE.md sect; Build Pipeline</code> for recovery steps.</p>',
       formula: {
-        display: 'build_status = clean iff `lake build` exit code == 0 AND no error lines',
+        display: 'build_status = clean iff "lake build" exit code == 0 AND no error lines',
         code: '# scripts/push-dashboard.sh\\n\\nif bash scripts/lake-build.sh 2>&1 | grep -qE "^error:|: error:"; then\\n  BUILD_STATUS="broken"\\nelse\\n  BUILD_STATUS="clean"\\nfi'
       },
       drilldown: eventRows.length > 0 ? { title: 'Recent build/error events', rows: eventRows } : { title: 'Recent build events', rows: [], emptyMsg: 'No build events in the recent activity log.' },

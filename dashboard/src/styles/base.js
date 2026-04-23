@@ -57,8 +57,9 @@ body {
 .claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
 .pp-stats { display: flex; gap: 12px 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 18px; }
 .pp-stat { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; flex-shrink: 0; }
-.pp-stat-clickable { cursor: pointer; border-bottom: 1px dotted var(--border); padding-bottom: 1px; }
-.pp-stat-clickable:hover .pp-stat-value { filter: brightness(1.3); }
+.pp-stat-clickable { cursor: pointer; border-bottom: 1px dotted color-mix(in srgb, var(--text3) 55%, transparent); padding-bottom: 1px; transition: border-color .12s ease, background .12s ease; border-radius: 2px; padding: 0 3px 1px; margin: 0 -3px; }
+.pp-stat-clickable:hover, .pp-stat-clickable:focus-visible { border-bottom-color: var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); outline: none; }
+.pp-stat-clickable:hover .pp-stat-value, .pp-stat-clickable:focus-visible .pp-stat-value { color: var(--amber); filter: none; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
 .pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
