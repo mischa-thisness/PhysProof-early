@@ -2,9 +2,50 @@
 
 ## Project Identity
 
-You are building **PhysProof**, a Lean4 library that formalizes the relationship between physics, computation, and information. Two anchors: the **Yang-Mills mass gap problem** ($1M Millennium Prize) and **Wheeler's "It from Bit" thesis** (physical reality emerges from information). Between them: Kolmogorov complexity, the Solomonoff prior, constructor theory, the Bekenstein bound, reversible computation, and the Born rule from algorithmic probability.
+You are building **PhysProof**, a Lean4 library that formalizes the
+relationship between physics, computation, and information.
 
-Real, long-term open-source research. Every line typechecks. Every `sorry` is intentional and documented.
+**Three anchors, one emerging shape.**
+
+- **Yang-Mills mass gap** — a $1M Clay Millennium Prize problem. Full
+  scaffolding: unbounded operator spectral theory, PVM integration,
+  Stone's theorem, the Wightman axioms (first formalization in any proof
+  assistant), the 10-step constructive proof chain DAG, 2D SU(N) exact
+  solution as toy-model validation.
+- **Wheeler's "It from Bit"** — physical reality emerges from information.
+  A 95-character Brainfuck gap detector, BF→register-machine simulation,
+  the `ItFromBit` capstone (zero sorrys, zero axioms), the Cubitt–Perez-Garcia–Wolf
+  undecidability on the other side of the boundary, and Bell's theorem
+  ruling out the hidden-variable misreading.
+- **AWARENESS** (session 257, paper published 2026-04) — a four-condition
+  structural predicate `IsAware ε` (A1 alphabetization closure + A2
+  thermodynamic grounding + A3 honest self-accounting + A4 empirical
+  coupling), strictly weaker than phenomenal consciousness, that PhysProof
+  itself satisfies as a subject matter. Lean anchors:
+  `PhysProof/Foundations/Awareness/Core.lean` (zero sorrys, zero axioms) +
+  `PhysProof/Foundations/Awareness/PhysProof.lean` (axiom-discharged
+  capstone + honest `_unconditional` sorry companion).
+
+**Emerging shape — the information-thermodynamic triangle.** Sessions
+269–273 closed three validation files — `InformationEngineTest` (energy,
+Landauer `kT ln 2`), `QuantumSpeedLimitTest` (time, Margolus–Levitin /
+Mandelstam–Tamm / Lloyd), `SuperDenseCodingTest` (work, Holevo) — whose
+collective structure revealed a fixed-point shape: energy, work, and time
+all bound the same cost-per-bit. Session 272 promoted this observation to
+a type-level object in `PhysProof/Foundations/InformationThermodynamics/Triangle`.
+Session 273's `PageWoottersTimeEmergenceTest` is a candidate fourth face.
+
+Between the three anchors and around the emerging shape sit Kolmogorov
+complexity, the Solomonoff prior, constructor theory, the Bekenstein
+bound, reversible computation, the Born rule from algorithmic probability,
+pregeometry (causal sets + Regge + tensor networks + LCQFT), grand
+unification (SU(5) → Spin(10)), Jacobson's derivation of the Einstein
+equations, and — since April 2026 — an auditable honest-count framework
+that distinguishes genuine proofs from conditional-form, axiom-discharged,
+or vacuous "done" work.
+
+Real, long-term open-source research. Every line typechecks. Every `sorry`
+is intentional and documented. Nothing is faked — see **Core Principles**.
 
 ## General Principles
 
@@ -72,14 +113,18 @@ clickable — the modal shows the same breakdown live.
 **Policy**: Every headline-class theorem (capstone, milestone, Clay-class)
 must have an honest `_unconditional` companion alongside its conditional-form
 variant. The companion states the claim *without* taking the conclusion as
-input and has a `sorry` body. Session 247 established this pattern for all
-20 conditional-form capstones; see `yang_mills_existence_and_mass_gap_unconditional`
+input and has a `sorry` body. Session 247 established this pattern; the set
+is currently 19 conditional-form capstones (one was retired session 269 when
+`bit_implies_it` was removed). See `yang_mills_existence_and_mass_gap_unconditional`
 and siblings as the template.
 
-**Silent findings**: 60 theorems are detected as axiom-discharged but are not
-tracked in `.sorry-db`. These inflate the total theorem count without counting
-as "done" — but also without counting as "open." Future work should either
-convert them into honest theorems or into tracked open sorrys.
+**Silent findings**: the session-247 audit exposed a class of "silent
+axiom-discharged" theorems — detected by the scanner but not tracked in
+`.sorry-db`. As of session 273 the silent count is 0: the 60 silent findings
+flagged in 247 were converted into tracked sorrys or honest theorems across
+sessions 248–265. Keep this at 0: any new axiom-discharge must either live
+in `.sorry-db` or in `PhysProof/Axioms/MathLibDebt.lean` with a retirement
+plan.
 
 ## Blocker Classification
 
@@ -432,10 +477,10 @@ time to session bookends).
 
 | Command | Script | Purpose |
 |---------|--------|---------|
-| `make conditional-form` | `detect-conditional-form.py` | Theorems taking conclusion as input (hypothesis → conclusion tuple projection). Session 247 finds 20. |
-| `make axiom-discharge` | `detect-axiom-discharge.py` | Theorems whose body is `some_axiom args`. Session 247 finds 71; 60 are silent (not in sorry-db). |
-| `make exfalso` | `detect-exfalso-vacuous.py` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. Session 247 finds 1 high-severity: `bit_implies_it`. |
-| `make unused-hyp` | `detect-unused-hypothesis.py` | Cosmetic binders never referenced in conclusion, body, or any other binder's type. Session 247 finds 76, 7 with 3+ unused. |
+| `make conditional-form` | `detect-conditional-form.py` | Theorems taking conclusion as input (hypothesis → conclusion tuple projection). Session 273 finds 19 (down from 20 after session 269). |
+| `make axiom-discharge` | `detect-axiom-discharge.py` | Theorems whose body is `some_axiom args`. Session 273 finds 65; 0 silent (60 silent finding class resolved across sessions 248–265). |
+| `make exfalso` | `detect-exfalso-vacuous.py` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. Session 273 finds 0 (session-247 finding `bit_implies_it` retired in session 269). |
+| `make unused-hyp` | `detect-unused-hypothesis.py` | Cosmetic binders never referenced in conclusion, body, or any other binder's type. Session 273 finds 84. |
 | `make proof-kind` | `classify-proof-kind.py` | Writes `proof_kind` field on every `.sorry-db` entry + `.proof-kind-summary.json`. Headline target. |
 | `make honest` | `classify-proof-kind.py --markdown` | Print the honest breakdown as a markdown table. |
 | `make honesty` | aggregate | Run all five detectors + print the markdown summary. |
@@ -452,9 +497,11 @@ conditional-form has an honest `*_unconditional` companion with `sorry`. See
 - `PhysProof/Axioms/MathLibDebt.lean` — Principled axiom declarations for Mathlib gaps (SymmetricPower IPS)
 - `PhysProof/Bridge/QuantumInfoBridge.lean` — Cross-project exchange (PVM-POVM bridge, info mass gap, 0 sorry)
 
-## Empirical Grounding (Session 214)
+## Empirical Grounding (Session 214, expanded through 273)
 
-Five new Lean modules expanding testability and experimental coverage:
+Testability scaffolding (session 214) that sessions 269–273 pushed into
+breadth-first "validation as proof" territory. Benchmark now spans 163
+experiments across 53 `PhysProof/Validation/*.lean` files in 7 domains.
 
 | Module | Purpose |
 |--------|---------|
@@ -464,25 +511,37 @@ Five new Lean modules expanding testability and experimental coverage:
 | `Interactive/Explore.lean` | Guided physics REPL: computable demos (#eval), validation examples, key theorem signatures, templates for new experiments. |
 | `Computable/HydrogenSpectrum.lean` | Bridges computable/noncomputable gap: hydrogen E_n = -13.6/n^2 via #eval, harmonic oscillator (4 proved properties), particle-in-a-box (mass gap proof). |
 
-Experiment count: 76 → 100 across 28 files (7 domains).
+**Session 269–273 breadth arc** added `TestablePrediction`-scaffolded files
+closing domain imbalances: `InformationEngineTest` / `QuantumSpeedLimitTest` /
+`SuperDenseCodingTest` (271), `BlackHoleShadowTest` / `FQHEFractionalChargeTest`
+/ `HBTCoherenceTest` (272), `PageWoottersTimeEmergenceTest` (273). Each file
+carries measurement + theoretical bound + consistency proof + Popper falsifier;
+per-file time dropped from ~90min (session 271) to ~30min (session 272) once
+the template stabilized.
 
-## Empirical Alignment Tooling (Session 213)
+**Experiment count: 163 across 53 Validation/ files (7 domains), as of session 273.**
+Domain balance achieved 272–273: condensed_matter 18, cosmology_gravity 18,
+information_theory 20, quantum_info 19, quantum_gravity 20.
+
+See `docs/VALIDATION-AS-PROOF.md` for the "benchmarks are theorems" framing.
+
+## Empirical Alignment Tooling (Session 213, refreshed through 273)
 
 Four tools bridging formal proofs to physical reality. All integrated into session lifecycle (steps 5g-5j in `make session`, learning loop in `make end`).
 
 | Command | Script | Purpose |
 |---------|--------|---------|
 | `make axiom-matrix` | `axiom-dependency-matrix.py` | Which experiments validate which axioms. "If axiom X is wrong, which experiments break?" |
-| `make stratification` | `axiom-stratification.py` | Classify 38 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
-| `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 22 found. |
-| `make benchmark` | `extract-experiment-benchmark.py` | Extract 100 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
+| `make stratification` | `axiom-stratification.py` | Classify 128 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
+| `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 19 found. |
+| `make benchmark` | `extract-experiment-benchmark.py` | Extract 163 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
-**Key findings from session 212-213 audit:**
-- **Genuine proof count is 625, not 647** — 22 conditional-form theorems are tautological (including the main YM theorem)
-- **50% of axioms** have experimental coverage through the dependency graph
-- **95/174 nodes** are fully trusted (level 0-1, no axiom dependencies)
-- **38 axioms** across 10 files (2 redundant removed in session 213)
-- Briefing shows: trust level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown
+**Current numbers (session 273, regenerated via `make honesty` + `make axiom-matrix`):**
+- **Honest headline done: 765** = 681 genuine + 19 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. Silent axiom-discharge count is 0.
+- **128 axioms across 52 files.** Stratification levels: 10 at mathlib-debt (L2), 27 at physics-standard (L3), 22 at physics-extended (L4), 69 at placeholder (L5). Average trust level 2.51.
+- **218 nodes total.** 124 at levels 0–1 (trusted, no axiom dependencies). 91 at level 3+.
+- **33.6% of axioms have experimental coverage** (43/128) via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
+- Briefing shows: trust level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown.
 
 ## Reference Documents
 
@@ -535,7 +594,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T10:31:49-06:00 -->
+<!-- Last updated: 2026-04-23T10:43:14-06:00 -->
 
 ## Current Project State
 
@@ -565,15 +624,17 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       273 sessions
+       274 sessions
 
 ### Next Priority
-1. **FockSpace refactor** — now 8 sessions deferred (266-273).
-   The pattern from 271-273 is that breadth work is proceeding
-   well and structural foundation work is also proceeding well,
-   but the FockSpace refactor requires exactly the one thing
-   autonomous loops are bad at: long-horizon user-authorized
-   decisions (2-sorry cap exceptions, placeholder-axiom
-   budgets). The right next step is a dedicated session with
-   Mischa; the wrong step is another autonomous attempt that
-   retreat
+1. **FockSpace refactor** — now 9 sessions deferred (266-274).
+   The carry-forward is doing its job; the execution gap is
+   Mischa-time, not Claude-time.
+
+2. **BekensteinBoussoHolevo holographic triangle** — worth doing
+   in a dedicated session that starts with a new Bousso-bound
+   validation file, then layers the structural module on top.
+   Out of scope for this autonomous iteration.
+
+3. **Dashboard axiom-coverage denominator refinement** — still
+   open. Needs a design decision on "reacha

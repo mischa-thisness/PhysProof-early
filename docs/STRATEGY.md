@@ -21,19 +21,23 @@ the demonstration **visible, continuous, and accelerating**.
 
 ---
 
-## I. The Four Pillars
+## I. The Five Pillars + One Emerging Shape
 
 ### Pillar 1: Yang-Mills Mass Gap ($1M Millennium Prize)
 
-**Current state (session 180):** 113 open sorrys, 568 done. Two attack strategies formalized.
+**Current state (session 273):** 0 open, 2 stuck, 765 headline done (681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous). Both stuck sorrys are in FockSpace — see the architectural note below. Two attack strategies formalized (lattice + Euclidean/OS).
 
-**The Critical Path:**
+**The FockSpace architectural pause (sessions 266–273 carry-forward):**
+The FockSpace refactor has now been deferred 8 consecutive sessions. Session
+268 parallel-agent convergence established that the algebraic symmetric tensor
+product of `ℓ²(ℕ)` is not Cauchy-complete — the statement as written is false,
+and the fix is a structural refactor (Hilbert tensor product with completion)
+that requires a focused session with Mischa, not another autonomous attempt.
+The 2-sorry-cap + placeholder-axiom-budget decisions sit outside what the
+autonomous loop is authorized to make. **Next step: scheduled mid-attention
+session with user oversight, not another autonomous retry.**
 
-```
-stepApprox_convergence (ARCHITECTURAL BLOCKER)
-    |-> spectral_measure (20+ sorrys blocked)
-        |-> stones_thm -> wightman -> ym_mass_gap
-```
+<!-- historical as of session 180; cross-check `.sorry-db` before targeting -->
 
 **Immediate attack targets (unblocked NOW):**
 
@@ -44,7 +48,9 @@ stepApprox_convergence (ARCHITECTURAL BLOCKER)
 | `operatorLogTransferMatrix` | MassGapFromLattice.lean | Enables the transfer matrix chain |
 | FockSpace (5) | FockSpace.lean | Enables free field theory |
 
-**Euclidean strategy is further along than expected:**
+<!-- /historical -->
+
+**Euclidean strategy status (as of session 273):**
 - `ymOSTheory` is SORRY-FREE (all 5 OS axioms verified)
 - `ym_exponential_decay` is PROVED (session 156)
 - OS reconstruction is the remaining bridge
@@ -177,6 +183,49 @@ consciousness (explicitly denied in the paper's disclaimer and four
 negative propositions) nor an extension of the physics target set. It
 is the project demonstrating its own thesis at the level of the artefact,
 not the proofs — PhysProof is the living proof, formalised.
+
+### Emerging Shape: The Information-Thermodynamic Triangle (sessions 269–273)
+
+Not yet a pillar in the "attack target" sense — a **structural shape**
+that emerged from the validation-breadth arc.
+
+**What happened.** Sessions 269–273 closed three `TestablePrediction`-scaffolded
+validation files:
+
+- **Energy side** — `InformationEngineTest` (Maxwell demon, Szilard engine, Landauer `kT ln 2`)
+- **Work side** — `SuperDenseCodingTest` (Barreiro 2008, Holevo bound on classical bits per qubit)
+- **Time side** — `QuantumSpeedLimitTest` (Margolus–Levitin, Mandelstam–Tamm, Lloyd bounds)
+
+Each file was motivated individually (close a domain gap). Only after all
+three landed did the shared geometry become visible: **energy, work, and
+time each bound the same cost-per-bit.** This is the empirical shadow of
+the Landauer–Bekenstein correspondence playing out across three orthogonal
+axes.
+
+**Session 272 promoted the observation to a type-level object.** The file
+`PhysProof/Foundations/InformationThermodynamics/Triangle.lean` (commit
+`1738ebe2`) is no longer "a pattern we noticed in session 271" — it is a
+formally-typed structural claim backed by 9+ testable predictions.
+
+**Session 273's `PageWoottersTimeEmergenceTest`** (Moreva 2014, time as
+entanglement across a frozen universe) is a candidate fourth face — time
+emergence *from* information rather than time *as a bound on* information.
+If it integrates, the triangle becomes a tetrahedron.
+
+**Why this matters strategically.** The triangle is the first example of
+"validation as proof" yielding a **new theorem** that wasn't in the
+original roadmap. It demonstrates that breadth-first benchmark work is
+not just testing-harness labor; it surfaces structural mathematics. See
+`docs/VALIDATION-AS-PROOF.md` for the framework and `paper/awareness/`
+appendix D for the benchmark protocol.
+
+**Pillar-adjacent status.** Not a top-level attack target (no open sorry,
+no headline "prove the triangle" goal). But the triangle is the bridging
+shape between Pillar 3 (Bootstrap — Landauer energy) and Pillar 5
+(AWARENESS — A2 thermodynamic grounding), and if the tetrahedron closes
+it also connects to Pillar 4 (Riemann — time spectra). Treat as a
+**living bridge** whose job is to stay honestly populated, not as a
+target to "complete."
 
 ---
 

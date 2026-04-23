@@ -2,9 +2,9 @@
 
 **Physics is computation. Computation is physics. Proving it in Lean 4.**
 
-PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It is anchored by two targets: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem) and [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (the claim that physical reality emerges from information). Between them, it builds the information-theoretic foundations that connect the two: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and the [Born rule](https://en.wikipedia.org/wiki/Born_rule) derived from algorithmic probability.
+PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It has **three anchors**: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem), [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (physical reality emerges from information), and — since April 2026 — **AWARENESS**, a four-condition structural predicate introduced in *The Participatory Proof* paper that PhysProof satisfies as a subject matter (strictly weaker than phenomenal consciousness; see [the AWARENESS section](#the-participatory-proof-awareness) below). Between these it builds the information-theoretic bridge: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and the [Born rule](https://en.wikipedia.org/wiki/Born_rule) derived from algorithmic probability. Sessions 269–273 surfaced a fourth emerging shape: the **information-thermodynamic triangle** (energy · work · time all bounding the same `kT ln 2` cost-per-bit), now a concrete Lean module — see [the Triangle section](#the-information-thermodynamic-triangle).
 
-Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven.
+Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven. Since session 247, "done" is decomposed into four honest-count kinds — genuine / specified / axiom-discharged / vacuous — so that headline numbers can't inflate by repackaging hypotheses.
 
 **Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Reference Docs](docs/)** | **[Strategy](docs/STRATEGY.md)** | **[Architecture](docs/ARCHITECTURE.md)**
 
@@ -123,6 +123,14 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 ---
 
+## The Information-Thermodynamic Triangle
+
+Sessions 269–273 closed three `TestablePrediction`-scaffolded validation files — [`InformationEngineTest`](PhysProof/Validation/InformationEngineTest.lean) (Maxwell-demon energy bound, Landauer `kT ln 2`), [`QuantumSpeedLimitTest`](PhysProof/Validation/QuantumSpeedLimitTest.lean) (Margolus–Levitin / Mandelstam–Tamm / Lloyd time bounds), and [`SuperDenseCodingTest`](PhysProof/Validation/SuperDenseCodingTest.lean) (Holevo work bound on classical information through quantum channels). Separately each file is just another domain benchmark; together they form a fixed-point structure: **energy, work, and time all bound the same cost-per-bit**.
+
+Session 272 promoted this observation from a session-journal remark to a type-level object: [`PhysProof/Foundations/InformationThermodynamics/Triangle`](PhysProof/Foundations/InformationThermodynamics/Triangle.lean). The triangle is no longer "a pattern we noticed" — it is a formally-typed structural claim with three concrete sides anchored in 9+ testable predictions. Session 273's [`PageWoottersTimeEmergenceTest`](PhysProof/Validation/PageWoottersTimeEmergenceTest.lean) (Moreva 2014, time as entanglement across a frozen universe) is a candidate fourth face. This is what "validation as proof" looks like in practice — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md).
+
+---
+
 ## The Participatory Proof: AWARENESS
 
 In April 2026 the project added a [companion paper](https://physproof.thisness.us/awareness) — *The Participatory Proof: A formal scaffolding for digital machine awareness, and a constructive refutation of the Abstraction Fallacy* — responding to Alexander Lerchner's *Abstraction Fallacy* (DeepMind, March 2026). The paper introduces a four-condition property AWARENESS (small caps, technical sense, strictly weaker than phenomenal consciousness) and shows that PhysProof satisfies it:
@@ -146,14 +154,17 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Metric | Value |
 |--------|-------|
 | Lean source files | 208 |
-| Lines of Lean | 128273 |
+| Lines of Lean | 128329 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 2 (precisely typed) |
-| Proven (sorry -> done) | 579 |
+| Headline done | 765 = 681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous |
+| Axioms | 128 across 52 files; 33.6% with experimental coverage |
+| Experiments | 163 across 53 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
-| Dashboard nodes | 173 (across 10 phases) |
-| Development sessions | 273 |
-| Integrity checks | 21 dimensions (automated) |
+| Dashboard nodes | 173 (across 11 phases, 0–10) |
+| Heartbeats (Claude.Nature.md) | 76 |
+| Development sessions | 274 |
+| Integrity checks | 22 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8319 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |
 
@@ -285,7 +296,7 @@ PhysProof/
     FunctionalIntegral/                 Gaussian measures, reflection positivity
     SpectralGap/CorrelationDecay.lean   Spectral gap ↔ exponential decay
 
-  Validation/                           Experimental physics verification (100 experiments, 28 files)
+  Validation/                           Experimental physics verification (163 experiments, 53 files)
     Measurement.lean                    Measurement structure (value ± uncertainty)
     Consistency.lean                    consistentWith predicate (interval ⊆ bound)
     TestablePrediction.lean             Generic theory-vs-experiment typeclass
@@ -363,7 +374,7 @@ PhysProof/
 
 ## Selected proven results
 
-648 of 682 declarations have been proved (100 experiments across 28 validation files). Highlights:
+As of session 273: 765 headline theorems done (681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous) against 0 open sorrys, 2 stuck. 163 experiments across 53 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
@@ -417,7 +428,7 @@ No proof assistant has ever formalized:
 
 PhysProof is developed through [Claude Code](https://claude.com/claude-code) sessions, often with parallel sub-agents working on independent proof targets in isolated git worktrees.
 
-**`make session`** prepares a comprehensive briefing (`.session-briefing.md`) via the v2 composer (`scripts/compose-briefing.py`, shipped session 267): builds the project, runs 22 integrity checks in parallel waves, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, and then runs 10 synthesis helpers (heartbeat digest, strategic carry-forward, per-target strategy cards, Mathlib blocker inventory, cross-session digest, plausible plays, …). The briefing renders ~44 sections in attention-economics order (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) with SHA1 fingerprints per section and preserves the previous briefing to `.session-briefing.prev.md` for next-run diffing. See [docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md) for the full section inventory and extension protocol.
+**`make session`** prepares a comprehensive briefing (`.session-briefing.md`) via the v2 composer (`scripts/compose-briefing.py`, shipped session 267): builds the project, runs 22 integrity checks in parallel waves, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, then runs 10 synthesis helpers (heartbeat digest, strategic carry-forward, per-target strategy cards, Mathlib blocker inventory, cross-session digest, plausible plays, …) and the four honest-count detectors (conditional-form, axiom-discharge, exfalso, unused-hypothesis) + proof-kind classifier. The briefing renders ~44 sections in attention-economics order (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) with SHA1 fingerprints per section and preserves the previous briefing to `.session-briefing.prev.md` for next-run diffing. See [docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md) for the full section inventory and extension protocol.
 
 **`make end MSG="..."`** wraps up: scans sorrys (with backup + post-write validation), checks for vacuous/signature/contagion regressions (catching problems BEFORE commit), tracks core integrity step failures (exits 1 if any fail), generates `assert_no_sorry` regression guards, updates CLAUDE.md and README.md, validates journal completeness (required sections + placeholder detection), commits and pushes to Forgejo, syncs the dashboard and SourceHut mirror, and emits a rich session recap to the [live feed](https://physproof.thisness.us/live) naming each theorem proved.
 
@@ -425,11 +436,11 @@ PhysProof is developed through [Claude Code](https://claude.com/claude-code) ses
 
 The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default. Write endpoints enforce rate limiting (30 req/min); all template variables are HTML-escaped; blueprint/paper paths are validated against traversal attacks.
 
-153+ sessions have been completed, producing detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap. Development conventions are in [CLAUDE.md](CLAUDE.md) (core principles) with detailed reference material in [docs/](docs/) (architecture, session protocol, audit protocol, dashboard guide, gotchas).
+273 sessions have been completed, producing detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap. Sessions 270–273 ran as a continuous autonomous loop executing the "validation as proof" breadth arc — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md). Development conventions are in [CLAUDE.md](CLAUDE.md) (core principles) with detailed reference material in [docs/](docs/) (architecture, session protocol, audit protocol, dashboard guide, gotchas, witness-depth, validation-as-proof).
 
 **Additional workflow commands:**
 
-- **`make superend MSG="..."`** — comprehensive close-out: full 21-dimension integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
+- **`make superend MSG="..."`** — comprehensive close-out: full 22-dimension integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
 - **`make supersession`** — comprehensive session start: full session + difficulty calibration + guard generation + dashboard regeneration (narratives, diagrams, metrics) + blueprint rebuild.
 - **`make status`** — 2-second project overview: branch, build freshness, sorry counts, journal age, worktree count, dashboard sync age.
 - **`make quick MSG="..."`** — minimal cycle for small fixes: build + scan + commit + push (~30s).
@@ -439,7 +450,7 @@ The [live dashboard](https://physproof.thisness.us/live) shows real-time activit
 
 ## Proof integrity
 
-PhysProof uses a 21-dimension automated integrity system (`make integrity`). All 21 checks run at session start (`make session`) in parallel waves, and key checks run again at session end (`make end`) to catch regressions before commit.
+PhysProof uses a 22-dimension automated integrity system (`make integrity`). All 22 checks run at session start (`make session`) in parallel waves, and key checks run again at session end (`make end`) to catch regressions before commit. Session 247 added a second layer: the four honest-count detectors (`make conditional-form`, `make axiom-discharge`, `make exfalso`, `make unused-hyp`) plus the proof-kind classifier that distinguishes genuine / specified / axiom-discharged / vacuous proofs.
 
 | Check | What it catches |
 |-------|-----------------|
@@ -473,7 +484,7 @@ git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
 git clone https://github.com/Timeroot/Lean-QuantumInfo ../Lean-QuantumInfo
 lake exe cache get   # download pre-built Mathlib (~5 GB)
 lake build           # build everything (~8300 jobs)
-make integrity       # run all 20 standalone proof integrity checks
+make integrity       # run all 22 standalone proof integrity checks
 
 # For dashboard/live feed development (optional):
 cp .env.example .env  # then fill in your API keys
