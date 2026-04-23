@@ -1412,14 +1412,21 @@ function showStatTip(which) {
       var buckets = {0:[], 1:[], 2:[], 3:[]};
       axList.forEach(function(a) { var lv = (typeof a.level === 'number') ? a.level : 2; if (!buckets[lv]) buckets[lv] = []; buckets[lv].push(a); });
       var bucketMeta = [
-        {level:0, name:'Kernel', color:'var(--green)', desc:'Lean kernel axioms (propext, Classical.choice, Quot.*)'},
-        {level:1, name:'Mathlib Debt', color:'var(--cyan)', desc:'Well-established mathematics not yet in Mathlib'},
-        {level:2, name:'Physics Standards', color:'var(--amber)', desc:'Wightman, OS reconstruction, Killing-Cartan'},
-        {level:3, name:'Placeholders', color:'var(--coral)', desc:'Type shells awaiting replacement'}
+        {level:0, name:'Kernel', color:'var(--green)', desc:'Lean&apos;s own core logic &mdash; propositional extensionality, Classical.choice, quotient construction. Required for any formal proof; trusted by the entire Lean ecosystem.'},
+        {level:1, name:'Mathlib Debt', color:'var(--cyan)', desc:'Well-established mathematics that is standard textbook material but not yet in Mathlib. Should evaporate as Mathlib grows.'},
+        {level:2, name:'Physics Standards', color:'var(--amber)', desc:'Physics-specific postulates that the community treats as foundational &mdash; the <a href="/glossary#wightman" target="_blank">Wightman axioms</a> of QFT, <a href="/glossary#os-reconstruction" target="_blank">OS reconstruction</a>, Killing-Cartan.'},
+        {level:3, name:'Placeholders', color:'var(--coral)', desc:'Temporary scaffolding &mdash; type shells with the right signature, awaiting a real implementation. The thing this number should shrink.'}
       ];
       var axHtml = '<div style="padding:16px;max-height:72vh;overflow-y:auto">';
       axHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Axiom Ledger</div>';
-      axHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:14px">The honest inventory of every load-bearing assumption in PhysProof. ' + axList.length + ' total.</div>';
+      axHtml += '<div class="mreport-hook" style="margin:4px 0 14px">'
+        + '<strong>Every formal proof rests on axioms &mdash; statements assumed, not proved.</strong> '
+        + 'PhysProof is honest about which axioms it uses. The ' + axList.length + ' entries below are bucketed by trust level: '
+        + 'Lean&apos;s own kernel logic (most trusted), standard math that just hasn&apos;t made it to Mathlib yet, '
+        + 'published physics postulates like the <a href="/glossary#wightman" target="_blank">Wightman axioms</a>, and '
+        + 'placeholder type-shells waiting to be filled in. '
+        + 'A good project shrinks the last bucket over time.'
+        + '</div>';
       axHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">';
       bucketMeta.forEach(function(m) {
         var items = buckets[m.level] || [];
@@ -1468,10 +1475,15 @@ function showStatTip(which) {
     ];
     var bHtml = '<div style="padding:12px">';
     bHtml += '<div style="font-size:14px;font-weight:700;color:var(--heading-color);margin-bottom:8px">Bootstrap depth: 6</div>';
-    bHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:12px;line-height:1.5">'
-      + 'The Lean kernel checking Layer 3 IS a Layer 1 computation '
-      + 'whose energy cost (Layer 2, Landauer) IS bounded by the physics being proved (Layer 3). '
-      + 'The proof validates itself.</div>';
+    bHtml += '<div class="mreport-hook" style="margin:2px 0 14px">'
+      + 'A <strong>six-step loop in which the proof validates itself</strong>. '
+      + 'Layer 1 = computation (Lean kernel, Brainfuck interpreter, silicon). '
+      + 'Layer 2 = information and energy (every irreversible bit dissipates at least $k_B T \\ln 2$ joules &mdash; '
+      + '<a href="/glossary#landauer" target="_blank">Landauer</a>&apos;s principle). '
+      + 'Layer 3 = physics (Yang&ndash;Mills mass gap, QCD binding, atoms held together by the strong force). '
+      + 'The Lean kernel doing the proof is a Layer 1 process, whose heat cost is bounded by the Layer 3 physics the proof establishes. '
+      + 'Made of the stuff it proves.'
+      + '</div>';
     bChain.forEach(function(b, i) {
       var proved = false;
       if (b.node && NODE_MAP[b.node]) {
@@ -1937,6 +1949,12 @@ function showStatTip(which) {
         onclickExpr: clickExpr
       };
     });
+    var _stateHooks = {
+      'unblocked': 'Every open proof target in the project is in one of four states. <strong>Unblocked</strong> = dependencies already proved; someone (or an agent) can attempt this one right now. The frontier of the project &mdash; if this number is zero, every remaining open target is waiting on something upstream.',
+      'blocked': 'Every open proof target is in one of four states. <strong>Blocked</strong> = one or more dependencies are themselves unproved, so this target cannot be attempted until the upstream chain clears. Proving a blocker cascades &mdash; it can move many downstream targets from <em>blocked</em> to <em>unblocked</em> in one step.',
+      'stuck': 'Every open proof target is in one of four states. <strong>Stuck</strong> = tried and failed, with a written post-mortem. Waiting on external work (a new Mathlib lemma, a different strategy, a design decision). Not abandoned &mdash; see <a href="/glossary#effort-protocol" target="_blank">effort protocol</a>.',
+      'in-progress': 'Every open proof target is in one of four states. <strong>In progress</strong> = an agent is actively attempting this one right now. Usually a small number &mdash; parallel proof search hits rate limits above ~6 agents.'
+    };
     renderMetricReport(mid, {
       accentColor: accent,
       header: {
@@ -1945,6 +1963,7 @@ function showStatTip(which) {
         subtitle: subtitles[which] || '',
         updatedLabel: stUpd
       },
+      hook: _stateHooks[which] || '',
       glance: lcGlance,
       definition: definitions[which] || '',
       significance: significances[which] || '',
@@ -1963,6 +1982,7 @@ function showStatTip(which) {
         { label: '.sorry-db', fileHint: 'sorrys[].status field' },
         { label: 'scripts/reclassify-unblocked.py', fileHint: 'blocked -> ready cascade' },
         { label: 'scripts/sorry-scan.sh', fileHint: 'populator' },
+        { label: 'Dashboard Glossary', href: '/glossary#sorry-db' },
         { label: 'docs/EFFORT-PROTOCOL.md', fileHint: 'sect; Attempt ladder' },
         { label: 'CLAUDE.md', fileHint: 'sect; Blocker Classification' }
       ]
@@ -1989,6 +2009,10 @@ function showStatTip(which) {
         subtitle: 'Fraction of theorems traceable to at least one PDG / CODATA / LHC measurement.',
         updatedLabel: ecUpd
       },
+      hook: 'What fraction of the library ultimately traces back to a <strong>real measurement</strong>? '
+        + 'A proof of the electron&apos;s mass uses a <a href="/glossary#pdg" target="_blank">PDG</a> number directly &mdash; that&apos;s <em>directly validated</em>. '
+        + 'A proof that uses the electron-mass theorem inherits the tether &mdash; <em>transitively grounded</em>. '
+        + 'Everything else is <em>ungrounded</em> (fine as scaffolding, but the count should stay flat as the library grows, not climb).',
       glance: [
         { valueHtml: ecDirect, label: 'Direct', sub: 'validates a measurement', color: 'var(--green)' },
         { valueHtml: ecTrans, label: 'Transitive', sub: 'depends on a direct node', color: 'var(--cyan)' },
@@ -2047,6 +2071,11 @@ function showStatTip(which) {
         subtitle: 'Total numbered sessions in JOURNAL/ &mdash; max(session_id) across session-*.md files.',
         updatedLabel: stUpd
       },
+      hook: 'A <a href="/glossary#session" target="_blank">session</a> is one work slot bracketed by <code>make session</code> and <code>make end</code>. '
+        + 'Each one writes a journal (state snapshot, event log, retrospective) plus a hand-composed SVG. '
+        + 'A <em>gap</em> in the numbering (e.g. no session-123) means a session was started but never journaled &mdash; '
+        + 'usually an auto-stub that the phantom-session guard refused to commit. '
+        + 'Zero gaps is the target.',
       glance: [
         { valueHtml: maxId, label: 'Latest', sub: 'highest id', color: 'var(--text2)' },
         { valueHtml: sessList.length, label: 'Journaled', sub: 'files present', color: 'var(--text2)' },
@@ -2084,6 +2113,8 @@ function showStatTip(which) {
         subtitle: 'Most recent <code>push-dashboard.sh</code> sync or live-feed event timestamp.',
         updatedLabel: laUpd
       },
+      hook: 'Freshness indicator. If this pill turns red (&gt; 6h stale), the live site at <code>physproof.thisness.us</code> is lagging the local working tree &mdash; either a missed <code>make end</code> or a failed push. '
+        + 'Paired with the BUILD pill, a fresh sync + clean build is the minimum heartbeat for claiming the project is healthy.',
       glance: [
         { valueHtml: laUpd || '&mdash;', label: 'Latest', sub: 'sync or event', color: freshColor },
         { valueHtml: (typeof relTime === 'function' && syncT) ? relTime(syncT) : '&mdash;', label: 'Last sync', sub: 'push-dashboard.sh', color: 'var(--text2)' },
@@ -2133,6 +2164,10 @@ function showStatTip(which) {
         subtitle: 'Most recent <code>bash scripts/lake-build.sh</code> outcome recorded by <code>push-dashboard.sh</code>.',
         updatedLabel: bsUpd
       },
+      hook: 'Did the Lean library typecheck last time anyone checked? '
+        + '<span style="color:var(--green)">CLEAN</span> = every <code>.lean</code> file compiles end-to-end. '
+        + '<span style="color:var(--red)">BROKEN</span> = at least one file has a compile error &mdash; in which case every other <em>proved</em> count on this dashboard is suspect, because the compiler is the ultimate judge of whether a proof is actually a proof. '
+        + 'Not a live status; reflects the last dashboard push.',
       glance: [
         { valueHtml: '<span style="text-transform:uppercase;letter-spacing:0.03em">' + bs + '</span>', label: 'Status', sub: 'last recorded', color: bsAccent },
         { valueHtml: bsUpd || '&mdash;', label: 'Last update', sub: 'dashboard push', color: 'var(--text2)' },
@@ -2390,6 +2425,14 @@ function showStatTip(which) {
     var emHtml = '<div style="padding:16px;max-height:80vh;overflow:auto">';
     emHtml += '<h2 style="color:var(--cyan);margin:0 0 4px">EMISSION ANALYTICS</h2>';
     emHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">Cross-session proof + signal trends across the activity-log corpus. Source: <code>.emission-analytics.json</code> refreshed by <code>scripts/emission-analytics.py</code>.</div>';
+    emHtml += '<div class="mreport-hook" style="margin:2px 0 14px">'
+      + 'A <strong>health dashboard for the work itself</strong>, not the library. '
+      + 'The activity log records every event an agent emits during a session (proofs, strategies, discoveries, stucks, pivots). This modal mines that log for trends. '
+      + '<strong>Proofs / session</strong> &uarr; = we&apos;re getting faster. '
+      + '<strong>Stuck &rarr; proved</strong> &uarr; = we&apos;re getting through hard targets. '
+      + '<strong>Signal</strong> (manual events / total) &uarr; = humans and agents are narrating their thinking, not just rubber-stamping. '
+      + 'A <strong>declining</strong> compliance trend is an early warning that the project is drifting into checkmark-factory mode.'
+      + '</div>';
     // Top-row summary cards
     emHtml += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">';
     var emCards = [
