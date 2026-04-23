@@ -535,7 +535,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T09:48:34-06:00 -->
+<!-- Last updated: 2026-04-23T10:17:27-06:00 -->
 
 ## Current Project State
 
@@ -565,14 +565,16 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       271 sessions
+       272 sessions
 
 ### Next Priority
-1. **FockSpace refactor — still the dominant carry-forward.** Five
-   sessions (266-271) have now deferred it. The PATH FORWARD doc
-   (853164ef, FockSpace.lean lines 1509-1519) has the 3-commit split.
-   The next dedicated session needs ~5 hours, single-threaded, with
-   user oversight to accept the 2-sorry cap or authorize placeholder
-   cascades. Session 271 added 0 new sorrys; the refactor would add
-   ~5-7 intermediate sorrys on the continuous-extension harness
-   (commit 2) that close as c
+1. **FockSpace refactor — now 7 sessions deferred.** Sessions
+   266-272 have all postponed it. The carry-forward mechanism is
+   working (every briefing shows it as the dominant item), but
+   the deferral is accruing. Mischa's next available focused
+   session is the right context — 5h single-threaded with user
+   oversight.
+
+2. **Info-thermodynamic triangle Lean module** (session 271
+   carry-forward item 5). The three sides are formalized in
+   three separate files plus the existing LandauerT

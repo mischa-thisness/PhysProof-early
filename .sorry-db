@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T09:48:20.757429",
+  "generated": "2026-04-23T10:17:12.526800",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -34437,6 +34437,31 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationThermodynamics/Triangle.lean",
+      "id": "information_thermodynamic_triangle",
+      "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "landauer_test",
+        "information_engine_test",
+        "quantum_speed_limit_test"
+      ],
+      "desc": "Structural module formalising the session-271 observation that three information-theoretic bounds in PhysProof \u2014 Landauer (energy per bit erasure), Szilard/Maxwell-demon (work per bit extraction), and Mandelstam-Tamm (time per bit orthogonalization) \u2014 share a common mathematical fixed point. Sides 1 and 2 use the same constant `kT ln 2`; side 3 uses the \u210f-action analog `\u03c0\u210f/(2\u0394E)`. This file imports the three validation modules and proves numeric parity between the Jun 2014 Landauer saturation and the Szilard theoretical ceiling via rational normalization.",
+      "relevance": "PhysProof's validation arc across sessions 262-272 produced a large collection of DOI-backed benchmark files. Three of them \u2014 LandauerTest.lean (session 226), InformationEngineTest.lean (session 271), QuantumSpeedLimitTest.lean (session 271) \u2014 together witness a structural unity: the kT ln 2 / \u03c0\u210f/(2\u0394E) constant that appears in all three bounds is the same information-theoretic fixed point seen from three angles. Landauer says erasing a bit costs at least kT ln 2 of energy. Szilard says extracting work from a bit yields at most kT ln 2. Mandelstam-Tamm says evolving between orthogonal quantum states takes at least \u03c0\u210f/(2\u0394E) of time. In natural units (\u210f = k_B = 1), all three reduce to the same numerical structure. This file makes that unity visible at the Lean type level: a doc module + one numeric parity theorem showing that Jun 2014's Landauer saturation (0.99 \u00b1 0.04 in kT ln 2 units) and the Szilard theoretical ceiling (exactly 1 in kT ln 2 units by normalization) agree within experimental uncertainty. The file does not claim that Landauer-Szilard-MT are a single theorem \u2014 they are distinct physical statements with distinct domains \u2014 but it witnesses the shared constant and the resulting consistency relations.",
+      "diffRationale": "One Lean structure `InformationThermodynamicTriangle` collecting the three side measurements by reference + three accessor lemmas + one numeric parity theorem between Jun 2014 and the Szilard ceiling (normalized to kT ln 2 units) + one structural theorem asserting the three sides carry distinct physical dimensions. All numeric facts close by norm_num after simp unfolding. Zero sorrys, zero new axioms. Imports the three existing validation files. Domain override specifies information_theory.",
+      "ref": "Landauer IBM J. Res. Dev. 5 (1961); Szilard Z. Phys. 53 (1929); Mandelstam-Tamm 1945",
+      "url": "https://doi.org/10.1147/rd.53.0183",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
       "body": "# Brainfuck: Syntax, Semantics, and Parser\n\nThis file defines the [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck)\nprogramming language in Lean 4:\n- The instruction set as an inductive type\n- Machine state (infinite tape, pointer, I/O buffers)\n- Small-step [operational semantics](https://en.wikipedia.org/wiki/Operational_semantics) (`BFStep` relation)\n- Reflexive-transitive closure (`BFMultiStep`)\n- Determinism of the step relation (`bfStep_deterministic`)\n- A total recursive-descent parser (`bfParse`)\n- Pretty-printer (`instrListToString`)\n- Roundtrip theorem (`parse_instrListToString`)\n\n## Main definitions\n\n* `PhysProof.BFInstruction` -- the 8 BF commands as an inductive type\n* `PhysProof.BFState` -- machine state (infinite tape, pointer, I/O)\n* `PhysProof.BFStep` -- small-step operational semantics relation\n* `PhysProof.BFMultiStep` -- reflexive-transitive closure of `BFStep`\n* `PhysProof.bfParse` -- total recursive-descent parser with well-founded recursion\n\n## \"It from Bit\" context\n\n[Wheeler (1990)](https://philpapers.org/rec/WHEIFB) proposed that every\nphysical quantity derives its meaning from binary yes/no observations --\n\"[it from bit](https://en.wikipedia.org/wiki/It_from_bit).\" Brainfuck, a\n[Turing-complete](https://en.wikipedia.org/wiki/Turing_completeness)\nlanguage operating on a tape of bytes, is the minimal computational substrate\nwe use to ground the connection between computation, information, and physics.\n\n## Connection to Yang-Mills\n\nThe [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproblem asks whether a spectral gap exists. This file provides the\ncomputational substrate: if such a gap exists, a BF program can detect it\n(see `ItFromBit.lean`). The chain runs: BF syntax -> interpreter ->\ngap detector -> correctness -> It from Bit -> bridge to `HasMassGap`.",
       "id": "bf_syntax",
@@ -41294,6 +41319,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/BlackHoleShadowTest.lean",
+      "id": "black_hole_shadow_test",
+      "label": "Black Hole Shadows \u2014 EHT M87* & Sgr A* vs Kerr Geometry",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three black-hole-shadow benchmarks confronting Kerr general relativity with millimeter-VLBI measurements \u2014 Event Horizon Telescope 2019 M87* ring diameter 42 \u00b1 3 \u03bcas, EHT 2022 Sgr A* ring diameter 51.8 \u00b1 2.3 \u03bcas, and the Kerr theoretical shadow coefficient \u221a27 \u2248 5.196 in units of GM/c\u00b2 (Bardeen 1973 for Schwarzschild; slightly spin-dependent for Kerr). Plus a Popper falsifier: any measured diameter > 100 \u03bcas for M87* would invalidate the Kerr-mass-distance triple.",
+      "relevance": "The Event Horizon Telescope (EHT) is a global mm-VLBI network that images the apparent event horizon of supermassive black holes at angular resolutions of ~20 \u03bcas. General relativity predicts a dark \"shadow\" surrounded by a bright photon ring whose angular diameter, for a Kerr black hole of mass M at distance D, is approximately \u03b8 \u2248 \u221a27 \u00b7 GM / (c\u00b2 D) \u2248 5.196 GM/(c\u00b2D) \u2014 nearly spin-independent to within ~5%. The 2019 EHT imaging of M87* (First M87 EHT Results paper series, ApJL 875, L1-L6) reported a ring diameter of 42 \u00b1 3 \u03bcas, consistent with a 6.5 \u00d7 10\u2079 M_sun Kerr black hole at 16.8 Mpc. The 2022 EHT imaging of Sgr A* (First Sgr A* EHT Results paper series, ApJL 930, L12-L17) reported a ring diameter of 51.8 \u00b1 2.3 \u03bcas, consistent with a 4.1 \u00d7 10\u2076 M_sun Kerr black hole at 8 kpc. Both measurements agree with independent mass determinations (stellar dynamics for Sgr A*, gas dynamics for M87*) to within observational uncertainty \u2014 a stringent test of strong-field general relativity at the photon sphere. This file publishes the two ring-diameter measurements and the Kerr coefficient as rational literals with appropriate bounds. Domain cosmology_gravity extends from 15 to 18 entries.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (M87 < Sgr A ring diameter in \u03bcas despite ~1600\u00d7 mass ratio; Kerr coefficient inside canonical [5, 6] band) + one Popper-style falsifier (M87* ring diameter > 100 \u03bcas invalidates Kerr). All numeric facts are rational literals (42/1 \u00b1 3/1 for M87; 518/10 \u00b1 23/10 for Sgr A; 5196/1000 \u00b1 5/1000 for Kerr); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless for the \u03bcas measurements (angular diameter is technically dimensionless as a ratio, via Dimension.dimensionless) and for the Kerr coefficient (GM/c\u00b2 ratio). Domain override via @dashboard YAML specifies cosmology_gravity (filename prefix \"BlackHole\" doesn't match prefix rules; closest match is [\"BlackHole\"] which is not in DOMAIN_RULES).",
+      "ref": "EHT Collaboration ApJL 875 (2019); EHT Collaboration ApJL 930 (2022); Bardeen 1973 in Black Holes (Les Houches)",
+      "url": "https://doi.org/10.3847/2041-8213/ab0ec7",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/BlackHoleTest.lean",
       "body": "/- @experiment\n- name: m87_shadow_diameter\n  display_name: \"M87* shadow diameter (EHT 2019)\"\n  lean_def: m87_shadow_diameter\n  value: 42\n  uncertainty: 3\n  unit: \"\u03bcas\"\n  theory_bound: \"[38, 46]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: m87_bh_mass\n  display_name: \"M87* black hole mass (EHT 2019)\"\n  lean_def: m87_bh_mass\n  value: 6.5\n  uncertainty: 0.7\n  unit: \"10^9 M_sun\"\n  theory_bound: \"[4, 10]\"\n  theory_bound_name: \"Stellar dynamics + gas dynamics\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: sgra_shadow_diameter\n  display_name: \"Sgr A* shadow diameter (EHT 2022)\"\n  lean_def: sgra_shadow_diameter\n  value: 51.8\n  uncertainty: 2.3\n  unit: \"\u03bcas\"\n  theory_bound: \"[47, 56]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 930, L12 (2022)\"\n  doi: \"10.3847/2041-8213/ac6674\"\n  year: 2022\n  lab: \"EHT\"",
       "id": "black_hole_test",
@@ -41592,6 +41640,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/FQHEFractionalChargeTest.lean",
+      "id": "fqhe_fractional_charge_test",
+      "label": "Fractional Quantum Hall \u2014 Quasiparticle Fractional Charge",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three fractional-quantum-Hall-effect quasiparticle-charge benchmarks confronting Laughlin's 1983 prediction that elementary excitations at filling factor \u03bd = 1/(2k+1) carry charge e* = e/(2k+1) \u2014 de Picciotto et al. 1997 Nature 389, 162 shot-noise measurement at \u03bd = 1/3 giving e*/e \u2248 1/3, Dolev et al. 2008 Nature 452, 829 measurement at \u03bd = 5/2 giving e*/e \u2248 1/4 (non-Abelian anyon candidate), and the Laughlin 1983 theoretical fraction 1/3 exactly. Plus a Popper-style falsifier for \u03bd = 1/3: a measured charge ratio outside [0.25, 0.40] would falsify Laughlin's prediction.",
+      "relevance": "The fractional quantum Hall effect (FQHE) was discovered by Tsui-St\u00f6rmer-Gossard in 1982 (Nobel Prize 1998). At strong magnetic fields and low temperatures, a two-dimensional electron gas develops Hall-conductance plateaus at fractional filling factors \u03bd = p/q with q odd (primary series) or q even (non-Abelian). Laughlin (1983, Nobel 1998) proposed a many-body wavefunction whose elementary excitations \u2014 \"Laughlin quasiparticles\" \u2014 carry FRACTIONAL electric charge e* = e/q at filling factor \u03bd = 1/q. The 1997 shot-noise experiments by de Picciotto et al. (Nature 389, 162) and Saminadayar et al. (PRL 79, 2526) independently measured the quasiparticle charge at \u03bd = 1/3 via the Fano factor of current fluctuations, obtaining e*/e = 0.33 \u00b1 0.02 \u2014 direct confirmation of fractionalization. Later, Dolev et al. (2008, Nature 452, 829) measured e*/e \u2248 1/4 at the even-denominator \u03bd = 5/2 plateau, providing evidence for the non-Abelian Moore-Read Pfaffian state (a potential substrate for topological quantum computation). This file publishes the two experimental charge ratios and the Laughlin theoretical prediction as rational literals. Domain condensed_matter extends from 15 to 18 entries.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (Dolev < de Picciotto, both < 1) + one Popper-style falsifier (outside [0.25, 0.40] for \u03bd=1/3 violates Laughlin). All numeric facts are rational literals (33/100 \u00b1 2/100 for de Picciotto; 25/100 \u00b1 2/100 for Dolev; 333/1000 \u00b1 1/1000 for Laughlin's 1/3); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (charge ratios e*/e are dimensionless). Domain override via @dashboard YAML specifies condensed_matter (filename prefix \"FQHE\" doesn't match the [\"Casimir\", \"Superconductor\"] prefix rule).",
+      "ref": "Laughlin PRL 50 (1983); de Picciotto et al. Nature 389 (1997); Dolev et al. Nature 452 (2008); Tsui-St\u00f6rmer-Gossard PRL 48 (1982)",
+      "url": "https://doi.org/10.1038/38241",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/Falsifiability.lean",
       "body": "Falsifiability Pattern for Measurement Validation\n\nThis file defines the `falsifies` theorem, a named wrapper around modus tollens\n(`mt`) that gives a physics-meaningful name to the contrapositive: if a theory\npredicts consistency with a bound, and the measurement violates the bound,\nthen the theory is false.\n\nMain definitions\n\n- `Measurement.falsifies`   : named modus tollens for physics falsification\n- `Measurement.falsifies'`  : convenience variant using interval directly\n\nPhysics context\n\nPopper's falsifiability criterion: a theory is scientific iff it makes\npredictions that could be shown wrong by experiment. This theorem IS\nthat criterion, formalized in Lean. Given a theory T that predicts\nm.consistentWith bound, if we observe not (m.consistentWith bound),\nwe conclude not T.\n\nDesign decisions\n\n- D-07: falsifies is a named wrapper around mt (not a manual proof)\n- D-09: Phase 1 stays independent from BellTheorem.lean",
       "id": "falsifiability",
@@ -41745,6 +41816,29 @@
       "relevance": "GW150914 (LIGO, PRL 116, 2016) confirmed gravitational waves travel at",
       "ref": "LIGO & Virgo, PRL 116, 061102 (2016); Abbott et al., PRL 119, 161101 (2017)",
       "url": "https://doi.org/10.1103/PhysRevLett.116.061102",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/HBTCoherenceTest.lean",
+      "id": "hbt_coherence_test",
+      "label": "Hanbury Brown-Twiss \u2014 g\u00b2(0) Photon Statistics Benchmarks",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Three Hanbury Brown-Twiss g\u00b2(0) coherence-function benchmarks distinguishing thermal, coherent, and non-classical light \u2014 thermal bunching g\u00b2(0) = 2 (Glauber 1963 chaotic-light definition), coherent Poisson g\u00b2(0) = 1 (coherent-state / laser), and Beveratos et al. 2002 N-V center antibunching g\u00b2(0) \u2248 0.07 \u00b1 0.02 (single-photon emitter benchmark). Plus a Popper-style falsifier: any measurement with g\u00b2(0) < 0 violates quantum mechanics.",
+      "relevance": "The second-order coherence function g\u207d\u00b2\u207e(\u03c4) is the fundamental diagnostic for distinguishing classical from non-classical light sources. Evaluated at zero delay, g\u00b2(0) = \u27e8:n\u0302(t) n\u0302(t):\u27e9 / \u27e8n\u0302(t)\u27e9\u00b2 takes three canonical values: (i) g\u00b2(0) = 2 for thermal/chaotic light (photon bunching \u2014 arrival times correlated because thermal photons are correlated across modes); (ii) g\u00b2(0) = 1 for coherent states / laser light (photon arrivals are Poisson-independent); (iii) g\u00b2(0) < 1 for non-classical light (antibunching \u2014 sub-Poissonian, requires quantum description). A perfect single-photon source has g\u00b2(0) = 0 (a photon emitted at t cannot trigger a coincidence with another at t + \u03b5). Kimble, Dagenais, and Mandel (1977, PRL 39, 691) first observed antibunching from a resonance-fluorescing single atom. Beveratos et al. (2002, PRL 89, 187901) demonstrated g\u00b2(0) \u2248 0.07 from a single nitrogen-vacancy color center in diamond at room temperature \u2014 now the canonical benchmark for solid-state single-photon emitters. This file publishes the three theoretical values plus the N-V benchmark as rational literals. Domain quantum_info extends from 16 to 19 entries, closing the imbalance with information_theory (17).",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (single-photon < coherent < thermal; all three >= 0) + one Popper-style falsifier (g\u00b2(0) < 0 impossible). All numeric facts are rational literals (2, 1, 7/100 with 2/100 uncertainty); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (g\u00b2 is a normalized correlation, dimensionless by construction). Domain override via @dashboard YAML specifies quantum_info (filename prefix \"HBT\" doesn't match prefix rules).",
+      "ref": "Glauber Phys. Rev. 130 (1963); Hanbury Brown & Twiss Nature 177 (1956); Kimble et al. PRL 39 (1977); Beveratos et al. PRL 89 (2002)",
+      "url": "https://doi.org/10.1103/PhysRevLett.89.187901",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

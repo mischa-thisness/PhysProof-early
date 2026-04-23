@@ -546,7 +546,8 @@ export async function handleApiRequest(request, env, path, url) {
 
       if (path === "/api/analytics") {
         const days = Math.min(parseInt(url.searchParams.get("days") || "7"), 90);
-        const cacheKey = `analytics-cache-${days}d`;
+        const includeBots = url.searchParams.get("bots") === "1";
+        const cacheKey = `analytics-cache-${days}d${includeBots ? "-bots" : ""}`;
         const cached = await env.PHYSPROOF.get(cacheKey, "json");
         if (cached && (Date.now() - new Date(cached.fetched_at).getTime()) < 300000) {
           return Response.json(cached, { headers: apiHeaders });
@@ -594,14 +595,12 @@ export async function handleApiRequest(request, env, path, url) {
     }
   }
 }`;
-        const variables = {
-          accountTag,
-          filter: { AND: [
-            { datetime_geq: from.toISOString(), datetime_leq: now.toISOString() },
-            { siteTag: siteTag },
-            { bot: 0 }
-          ]}
-        };
+        const filterAnd = [
+          { datetime_geq: from.toISOString(), datetime_leq: now.toISOString() },
+          { siteTag: siteTag },
+        ];
+        if (!includeBots) filterAnd.push({ bot: 0 });
+        const variables = { accountTag, filter: { AND: filterAnd } };
         const cfResp = await fetch("https://api.cloudflare.com/client/v4/graphql", {
           method: "POST",
           headers: { "Authorization": `Bearer ${env.CF_ANALYTICS_TOKEN}`, "Content-Type": "application/json" },

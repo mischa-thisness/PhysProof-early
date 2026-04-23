@@ -4035,3 +4035,211 @@
 [09:48:32] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [09:48:33] stuck | SuperDenseCodingTest | [auto] 4 attempts since last proof, current target: SuperDenseCodingTest
 [09:48:34] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[09:48:39] pipeline_step | phase_d | end: pushed a9f692a9 to Forgejo
+[09:48:39] session_end | 271 | Session 270 closed with the FockSpace refactor still deferred (the dominant. 0 open, 0 done
+[09:48:39] context |  | 262328/3000000
+[09:48:39] limits |  | 5h:13/100/10280,7d:61/100/11480
+[09:48:40] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 35925,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a182a4fb4518",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72
+  ],
+  "session_elapsed_min": 28,
+  "ts": "2026-04-23T09:48:40"
+}
+[09:49:34] context |  | 262328/3000000
+[09:49:39] limits |  | 5h:13/100/10221,7d:61/100/11421
+[09:49:39] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 35984,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a182a4fb4518",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72
+  ],
+  "session_elapsed_min": 29,
+  "ts": "2026-04-23T09:49:39"
+}
+[09:50:00] pipeline_step | complete | session 271 complete: +-765 proofs, 0 done, 101s
+[09:50:00] calibration | loop_iter_2 | [auto] iteration 1 closed: 3 atomic validation commits landed: InformationEngineTest (Maxwell demon), QuantumSpeedLimitTest (MT/ML/Lloyd), SuperDenseCodingTest (Barreiro 2008). +9 experiments, info_theory 11→17, quantum_info 13→16. All sorry-free, build clean. Zero new sorrys/axioms. Identified info-thermodynamic triangle pattern (Landauer/Szilard/MT — energy/work/time per bit, same kT ln 2 fixed point). FockSpace refactor deferred again (6th session) — too risky in autonomous loop.
+[09:50:01] session_start | session_272 | session 272 starting
+[09:50:03] context |  | 273201/3000000
+[09:50:04] limits |  | 5h:13/100/10196,7d:61/100/11396
+[09:50:05] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 36010,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a182a4fb4518",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72
+  ],
+  "session_elapsed_min": 30,
+  "ts": "2026-04-23T09:50:05"
+}
+[09:50:33] context |  | 273201/3000000
+[09:50:34] limits |  | 5h:13/100/10166,7d:61/100/11366
+[09:50:35] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 36040,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a182a4fb4518",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72
+  ],
+  "session_elapsed_min": 30,
+  "ts": "2026-04-23T09:50:35"
+}
+[09:51:09] pipeline_step | build | session 272: build clean
+[09:51:10] pipeline_step | integrity | session 272: warm start — integrity skipped
+[09:51:14] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[09:51:15] pipeline_step | integrity | session 272: all checks complete (0 failures)
+[09:51:15] briefing | session_272 | compose start
+[09:51:15] briefing | session_272 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[09:51:15] briefing | session_272 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[09:51:15] briefing | session_272 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[09:51:15] briefing | session_272 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[09:51:16] briefing | session_272 | tier: SELF-AUDIT (blind spots · instructions)
+[09:51:16] briefing | session_272 | compose complete · 96KB · 46 sections
+[09:51:16] pipeline_step | briefing | session 272: briefing written (96KB)
+[09:51:19] context |  | 0/1000000
+[09:51:20] context |  | 273201/3000000
+[09:51:21] limits |  | 5h:13/100/10118,7d:61/100/11318
+[09:51:22] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 13,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a182a4fb4518",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    269,
+    72
+  ],
+  "session_elapsed_min": 31,
+  "ts": "2026-04-23T09:51:22"
+}
+[09:51:22] build | 272 | session start: build clean (1 lines, 0
+0 sorry)
+[09:57:35] session_start | session_272 | continuing validation breadth — cosmology_gravity at 15, writing BlackHoleShadowTest with EHT M87* 2019 + Sgr A* 2022 measurements + Kerr shadow theoretical coefficient
+[09:59:47] lakebuild | raw:Validation.BlackHoleShadowTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:59:47] lakebuild | Validation.BlackHoleShadowTest | FAIL 0
+0 errors: 
+[09:59:59] lakebuild | raw:Validation.BlackHoleShadowTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[09:59:59] lakebuild | Validation.BlackHoleShadowTest | FAIL 0
+0 errors: 
+[10:00:31] lakebuild | raw:Validation.BlackHoleShadowTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:00:31] lakebuild | Validation.BlackHoleShadowTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[10:00:38] lakebuild | raw:Validation.BlackHoleShadowTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:00:39] lakebuild | Validation.BlackHoleShadowTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[10:00:45] lakebuild | raw:Validation.BlackHoleShadowTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:00:45] lakebuild | Validation.BlackHoleShadowTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[10:00:53] milestone | BlackHoleShadowTest.lean | SHIPPED: cosmology_gravity 15→18 (+3 EHT benchmarks). M87* 2019 (42±3 μas), Sgr A* 2022 (51.8±2.3 μas), Kerr √27 coefficient. Plus mass-distance coincidence theorem + trans-100μas falsifier. Zero sorry, build clean 8269 jobs.
+[10:03:42] lakebuild | raw:Validation.FQHEFractionalChargeTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:03:43] lakebuild | Validation.FQHEFractionalChargeTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[10:03:51] milestone | FQHEFractionalChargeTest.lean | SHIPPED: condensed_matter 15→18 (+3 FQHE fractional-charge benchmarks). de Picciotto 1997 (e/3 at ν=1/3), Dolev 2008 (e/4 at ν=5/2), Laughlin 1983 theoretical 1/3. Plus hierarchy theorem + theory-experiment agreement + half-charge falsifier. Zero sorry, build clean.
+[10:07:08] lakebuild | raw:Validation.HBTCoherenceTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:07:08] lakebuild | Validation.HBTCoherenceTest | FAIL 0
+0 errors: 
+[10:07:35] lakebuild | raw:Validation.HBTCoherenceTest | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:07:36] lakebuild | Validation.HBTCoherenceTest | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[10:07:43] milestone | HBTCoherenceTest.lean | SHIPPED: quantum_info 16→19 (+3 g²(0) coherence benchmarks). Glauber 1963 thermal (g²=2) + coherent (g²=1), Beveratos 2002 N-V single-photon (g²≈0.07). Plus strict hierarchy + non-classical witness + negative-g² falsifier. Zero sorry, build clean 8269 jobs.
+[10:15:06] lakebuild | raw:Foundations.InformationThermodynamics.Triangle | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:15:07] lakebuild | Foundations.InformationThermodynamics.Triangle | FAIL 0
+0 errors: 
+[10:15:38] lakebuild | raw:Foundations.InformationThermodynamics.Triangle | scripts/lean-oracle.sh: line 24: lake: command not found
+[10:15:39] lakebuild | Foundations.InformationThermodynamics.Triangle | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[10:15:48] milestone | InformationThermodynamicsTriangle.lean | SHIPPED: first structural module tying Landauer+Szilard+MT into a Lean Triangle type. Session 271 observation now a type-level object. 10 checked declarations including canonicalTriangle + numeric-parity theorem (Jun 2014 ≈ Szilard ceiling in kT ln 2 units) + dimensional-distinctness structural theorem. Zero sorry, build clean 8272 jobs.
+[10:17:25] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[10:17:27] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
