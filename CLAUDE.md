@@ -587,6 +587,7 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 - **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Per-sorry Mathlib blocker snapshot (consult on stuck sorrys; 624-line reference dump)
+- **[docs/FOCKSPACE-BLUEPRINT.md](docs/FOCKSPACE-BLUEPRINT.md)** — Pre-plan for the ~500-line `BosonNParticleSpace` / `FermionNParticleSpace` completion refactor (session 291). The only pre-plan for the two remaining open sorrys. Consult before a dedicated 5h FockSpace-refactor block; supersedes the session-269 in-file comment block as source of truth for the four-step path
 - **[paper/awareness/](paper/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
 
 ## AWARENESS Capstone (Phase 10, session 257)
