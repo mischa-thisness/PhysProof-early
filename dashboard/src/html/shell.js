@@ -513,6 +513,126 @@ function closeModal(modalId) {
   releaseFocusTrap(modal);
 }
 
+// Shared scaffold for viewport-filling metric-report modals.
+// spec = { accentColor, header:{title,valueHtml,subtitle,updatedLabel},
+//          glance:[{valueHtml,label,sub,color}], definition:htmlString,
+//          formula:{display,code}, significance:htmlString,
+//          trend:{render:fn(w,h)->svgString},
+//          drilldown:{title,rows:[{tag,tagColor,primary,secondary,onclickExpr}],emptyMsg},
+//          related:[{key,label}], refs:[{label,href,fileHint}] }
+function renderMetricReport(modalId, spec) {
+  var body = document.getElementById(modalId + '-body');
+  if (!body) return;
+  var accent = (spec && spec.accentColor) || 'var(--amber)';
+  var html = '<div class="mreport"><div class="mreport-main">';
+  if (spec.header) {
+    var h = spec.header;
+    html += '<div class="mreport-header">';
+    if (h.title) html += '<div class="mreport-title" style="color:' + accent + '">' + h.title + '</div>';
+    if (h.valueHtml) html += '<div class="mreport-value" style="color:' + accent + '">' + h.valueHtml + '</div>';
+    if (h.subtitle) html += '<div class="mreport-subtitle">' + h.subtitle + '</div>';
+    if (h.updatedLabel) html += '<div class="mreport-updated">Updated ' + h.updatedLabel + '</div>';
+    html += '</div>';
+  }
+  if (spec.definition) {
+    html += '<div class="mreport-section">';
+    html += '<div class="mreport-section-title" style="color:' + accent + '">What this measures</div>';
+    html += '<div class="mreport-prose">' + spec.definition + '</div>';
+    html += '</div>';
+  }
+  if (spec.formula) {
+    var f = spec.formula;
+    html += '<div class="mreport-section">';
+    html += '<div class="mreport-section-title" style="color:' + accent + '">Formula / computation</div>';
+    html += '<div class="mreport-formula" style="border-left-color:' + accent + '">';
+    if (f.display) html += '<div class="mreport-formula-display">' + f.display + '</div>';
+    if (f.code) html += '<div class="mreport-formula-code">' + f.code + '</div>';
+    html += '</div></div>';
+  }
+  if (spec.significance) {
+    html += '<div class="mreport-section">';
+    html += '<div class="mreport-section-title" style="color:' + accent + '">Why it matters for PhysProof</div>';
+    html += '<div class="mreport-prose">' + spec.significance + '</div>';
+    html += '</div>';
+  }
+  html += '</div><div class="mreport-aside">';
+  if (spec.glance && spec.glance.length > 0) {
+    html += '<div class="mreport-glance">';
+    spec.glance.forEach(function(g) {
+      var ca = g.color || accent;
+      html += '<div class="mreport-glance-card" style="border-left-color:' + ca + '">';
+      html += '<div class="mreport-glance-val" style="color:' + ca + '">' + (g.valueHtml || '') + '</div>';
+      if (g.label) html += '<div class="mreport-glance-label">' + g.label + '</div>';
+      if (g.sub) html += '<div class="mreport-glance-sub">' + g.sub + '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+  if (spec.trend && typeof spec.trend.render === 'function') {
+    var trendSvg = '';
+    try { trendSvg = spec.trend.render(420, 110) || ''; } catch (e) { trendSvg = ''; }
+    if (trendSvg) {
+      html += '<div class="mreport-section">';
+      html += '<div class="mreport-section-title">Trend</div>';
+      html += '<div class="mreport-trend">' + trendSvg + '</div>';
+      html += '</div>';
+    }
+  }
+  if (spec.drilldown) {
+    var d = spec.drilldown;
+    html += '<div class="mreport-section">';
+    html += '<div class="mreport-section-title">' + (d.title || 'Details') + '</div>';
+    html += '<div class="mreport-drill">';
+    if (d.rows && d.rows.length > 0) {
+      d.rows.forEach(function(r) {
+        var oc = r.onclickExpr ? ' onclick="' + r.onclickExpr + '"' : '';
+        html += '<div class="mreport-drill-row"' + oc + '>';
+        if (r.tag) {
+          var tc = r.tagColor || accent;
+          html += '<div class="mreport-drill-tag" style="background:' + tc + '">' + r.tag + '</div>';
+        } else {
+          html += '<div></div>';
+        }
+        html += '<div class="mreport-drill-primary">' + (r.primary || '') + '</div>';
+        html += '<div class="mreport-drill-secondary">' + (r.secondary || '') + '</div>';
+        html += '</div>';
+      });
+    } else {
+      html += '<div class="mreport-drill-empty">' + (d.emptyMsg || 'No entries to show.') + '</div>';
+    }
+    html += '</div></div>';
+  }
+  if (spec.related && spec.related.length > 0) {
+    html += '<div class="mreport-section">';
+    html += '<div class="mreport-section-title">Related metrics</div>';
+    html += '<div class="mreport-related">';
+    spec.related.forEach(function(rel) {
+      var hopExpr = 'closeModal(&apos;' + modalId + '&apos;); showStatTip(&apos;' + rel.key + '&apos;)';
+      html += '<button class="mreport-related-chip" onclick="' + hopExpr + '">' + rel.label + '</button>';
+    });
+    html += '</div></div>';
+  }
+  if (spec.refs && spec.refs.length > 0) {
+    html += '<div class="mreport-section">';
+    html += '<div class="mreport-section-title">References</div>';
+    html += '<div class="mreport-refs">';
+    spec.refs.forEach(function(ref) {
+      html += '<div>';
+      if (ref.href) {
+        html += '<a href="' + ref.href + '" target="_blank" rel="noopener">' + ref.label + '</a>';
+      } else {
+        html += '<code>' + ref.label + '</code>';
+      }
+      if (ref.fileHint) html += ' <span style="color:var(--text3)">· ' + ref.fileHint + '</span>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  }
+  html += '</div></div>';
+  body.innerHTML = html;
+  openModal(modalId);
+}
+
 // =====================================================// Theme toggle: 3-state cycle (dark -> light -> auto)
 
 function cycleTheme() {
