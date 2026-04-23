@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inner Product on ULift — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Inner Product on <code>ULift</code>: A Universe-Polymorphic Shim for Hilbert Space Constructions</h2>
+
+<p>This module resolves a minor but structurally essential gap in Lean's <em>Mathlib</em> library: it equips the universe-lift type <code>ULift E</code> with an <code>InnerProductSpace</code> instance whenever the underlying space <code>E</code> carries one. Although the content is entirely formal — no analysis, no physics, no open problems — the shim is load-bearing for the PhysProof programme, because the library's Fock space construction iterates tensor products across universe levels, and without a canonical inner product on the lifted type the entire chain of definitions fails to typecheck. We document the construction, explain why the gap exists in Mathlib v4.30, and situate the lifted inner product in the standard Hilbert-space framework of Reed & Simon.</p>
+
+<h2>1. Physical and Formal Motivation</h2>
+
+<p>A Hilbert space, in the sense of Reed & Simon [3], is a complex vector space $\mathcal{H}$ equipped with an inner product $\langle \cdot, \cdot \rangle : \mathcal{H} \times \mathcal{H} \to \mathbb{C}$ that is conjugate-symmetric, linear in the second argument, positive-definite, and complete in the induced norm. The bosonic Fock space over a one-particle Hilbert space $\mathcal{H}_1$ is the Hilbert direct sum
+$$\mathcal{F}_s(\mathcal{H}_1) \;=\; \bigoplus_{n=0}^\infty \operatorname{Sym}^n(\mathcal{H}_1^{\otimes n}),$$
+and its fermionic cousin replaces symmetric powers by antisymmetric ones. In a paper-and-pencil treatment the tensor power $\mathcal{H}_1^{\otimes n}$ is a Hilbert space in the same set-theoretic universe as $\mathcal{H}_1$, and the direct sum raises no foundational eyebrows.</p>
+
+<p>In Lean 4, however, every type inhabits a <em>universe</em> <code>Type u</code>, and the tensor product of a <code>Type u</code>-space with a <code>Type v</code>-space lives in <code>Type (max u v)</code>. Iterating this construction — as PhysProof does in <code>IteratedTensor.lean</code> — produces a tower of spaces whose universe levels keep climbing. To align the levels so that direct sums and inductive constructions typecheck, one repeatedly wraps spaces in Lean's built-in universe-lift:</p>
+
+<div class="thm-env thm-definition">
+Given a type <code>E : Type u</code> and any larger universe level <code>v</code>, the <strong>universe lift</strong> <code>ULift.{v} E : Type (max u v)</code> is the one-field structure whose unique field <code>down : E</code> exposes the underlying element. It is definitionally isomorphic to <code>E</code> via the constructor <code>ULift.up</code> and the projection <code>ULift.down</code>.
+</div>
+
+<p>Mathlib v4.30 provides all of the algebraic and topological structure one could want on <code>ULift E</code> — it is an additive group, a module over the same scalars as <code>E</code>, a seminormed additive group, and a normed space — see <code>Mathlib.Data.ULift</code> [2] and <code>Mathlib.Analysis.Normed.Module.Basic</code>. What it curiously does <em>not</em> provide is the <code>InnerProductSpace</code> instance, even though the definition is forced on pain of contradiction: the only sensible inner product on <code>ULift E</code> is the one that ignores the wrapper. This file supplies precisely that instance, entirely by structural reduction to <code>E</code>.</p>
+
+<h2>2. The Missing Instance</h2>
+
+<p>Let $\mathbb{K}$ denote a field satisfying Mathlib's <code>RCLike</code> typeclass (so $\mathbb{K}$ is either $\mathbb{R}$ or $\mathbb{C}$), and let $E$ be a $\mathbb{K}$-Hilbert space in the sense that $E$ carries an <code>InnerProductSpace 𝕜 E</code> instance on top of its <code>SeminormedAddCommGroup</code> structure. Write $\langle \cdot, \cdot \rangle_E$ for the inner product on $E$ and $\|\cdot\|_E$ for its norm. The content of this module is the following.</p>
+
+<div class="thm-env thm-theorem">
+The type <code>ULift E</code> carries a canonical <code>InnerProductSpace 𝕜</code> structure defined by
+$$\langle x, y \rangle_{\mathrm{ULift}\, E} \;:=\; \langle x.\mathrm{down},\, y.\mathrm{down} \rangle_E, \qquad x, y \in \mathrm{ULift}\, E.$$
+This inner product is conjugate-symmetric, additive in the first argument, $\mathbb{K}$-linear under scalar multiplication in the first argument, and compatible with the norm via $\|x\|^2 = \operatorname{Re}\langle x, x\rangle$. In particular, if $E$ is a Hilbert space, so is <code>ULift E</code>, and the bijection $\mathrm{up} : E \to \mathrm{ULift}\, E$ is an isometric $\mathbb{K}$-linear isomorphism of Hilbert spaces.
+</div>
+
+<div class="thm-proof">
+The construction is the evident transport of structure. The <code>Inner</code> instance is given by the formula above; the two <code>simp</code> lemmas <code>ULift.inner_def</code> and <code>ULift.inner_up</code> record this on the nose, with <code>rfl</code>-proofs because Lean's definitional unfolding reduces both sides to $\langle x.\mathrm{down}, y.\mathrm{down}\rangle_E$.
+<br><br>
+There are four <code>InnerProductSpace</code> field obligations, and each reduces to the corresponding fact about <code>.down</code>:
+<ol>
+<li><em>Norm–inner compatibility.</em> We must show $\|x\|^2 = \operatorname{Re}\langle x, x\rangle$ for all $x \in \mathrm{ULift}\, E$. Since the <code>SeminormedAddCommGroup</code> instance on <code>ULift E</code> is itself defined by $\|x\| = \|x.\mathrm{down}\|_E$, the claim reduces definitionally to $\|x.\mathrm{down}\|_E^2 = \operatorname{Re}\langle x.\mathrm{down}, x.\mathrm{down}\rangle_E$, which is the corresponding axiom on $E$.</li>
+<li><em>Conjugate symmetry.</em> $\overline{\langle x, y\rangle} = \langle y, x \rangle$ unfolds to $\overline{\langle x.\mathrm{down}, y.\mathrm{down}\rangle_E} = \langle y.\mathrm{down}, x.\mathrm{down}\rangle_E$.</li>
+<li><em>Additivity in the first argument.</em> $\langle x+y, z\rangle = \langle x, z\rangle + \langle y, z\rangle$ reduces to the same identity on <code>.down</code>-components, since addition on <code>ULift E</code> is componentwise.</li>
+<li><em>Scalar-linearity in the first argument.</em> $\langle r \cdot x, y\rangle = r \cdot \langle x, y\rangle$ reduces similarly, since scalar multiplication on <code>ULift E</code> is componentwise by construction of <code>ULift.module</code>.</li>
+</ol>
+All four reductions are delegated to the corresponding fields of <code>InnerProductSpace.add_left</code>, <code>conj_inner_symm</code>, <code>smul_left</code>, and <code>norm_sq_eq_re_inner</code> applied to the <code>.down</code>-projections. No non-trivial analytic input is required.
+</div>
+
+<h2>3. Why Mathlib Omits This Instance</h2>
+
+<p>The omission in Mathlib v4.30 is not a deep design choice but a mundane oversight: the library's <code>ULift</code> file provides instances in the order that its dependency graph has historically required, and universe-polymorphic Hilbert-space constructions are rare in mainline Mathlib because most analysis is performed at a fixed universe level. Mathlib's treatment of inner product spaces in <code>Mathlib.Analysis.InnerProductSpace.Basic</code> [1] is monomorphic in the universe of the ambient space: a theorem about a Hilbert space $E : \operatorname{Type} u$ typically produces objects in the same universe $u$, so universe-crossing wrappers never appear. PhysProof is unusual in this regard — the iterated tensor power $E \otimes E \otimes \cdots \otimes E$, when constructed recursively rather than all-at-once, genuinely does migrate across universe levels, and the canonical way to pull results back into a common universe is to wrap the outputs in <code>ULift</code>.</p>
+
+<p>The resulting instance is <em>noncomputable</em> for the same reason the underlying Mathlib inner product is noncomputable: the <code>RCLike</code> field $\mathbb{K}$ carries classical choice principles in its definition. This is inherited, not introduced here.</p>
+
+<h2>4. Namespacing and Forward Compatibility</h2>
+
+<p>We place both <code>ULift.instInner</code> and <code>ULift.instInnerProductSpace</code> inside the <code>PhysProof</code> namespace rather than registering them as global instances. The reason is defensive: if a future Mathlib release supplies its own inner-product lift — as seems likely, given that the surrounding algebraic and topological lifts are already present — a globally-scoped duplicate would either shadow Mathlib's version or create an instance-diamond ambiguity that typeclass inference cannot resolve. By scoping to <code>PhysProof</code>, we make the instance visible exactly where it is needed (the Fock-space bridge and its callers) and invisible elsewhere. Downstream users who want the instance at a site outside <code>PhysProof</code> can <code>open PhysProof</code> or <code>open scoped PhysProof</code> locally.</p>
+
+<p>The two <code>example</code>-blocks at the end of the file are sanity checks, not theorems: they exercise typeclass inference in the most common universe-crossing shapes. Specifically, they verify:</p>
+
+<ol>
+<li>Given any <code>RCLike</code> field $\mathbb{K} : \operatorname{Type}\,u_{\mathbb{K}}$, the lifted scalar field <code>ULift.{u_E} 𝕜 : Type (max u_𝕜 u_E)</code> is itself a $\mathbb{K}$-inner-product-space — this is the precise shape that appears when one tensors the scalar field into a higher-universe construction.</li>
+<li>The same conclusion holds in the presence of an unrelated $\mathbb{K}$-Hilbert space $E$ in the ambient context, confirming that the instance resolution is robust to extra assumptions that would normally clutter the unifier.</li>
+</ol>
+
+<p>Both examples typecheck via <code>inferInstance</code>, with no hints required. If a downstream change were to break typeclass inference for <code>ULift</code>-wrapped inner-product spaces, these checks would fail at compile time and flag the regression before it propagates into the tensor-power and Fock-space modules.</p>
+
+<h2>5. Relation to the Textbook Construction</h2>
+
+<p>From a mathematical standpoint the lifted inner product is trivially the same object as $\langle \cdot, \cdot \rangle_E$ itself: the map $\mathrm{up} : E \to \mathrm{ULift}\, E$ is a bijective $\mathbb{K}$-linear isometry, and every Hilbert-space-theoretic statement about one is literally a statement about the other under this isomorphism. In Reed & Simon's Chapter II framework [3], where a Hilbert space is an abstract object specified up to isometric isomorphism, <code>ULift E</code> and $E$ are indistinguishable. The entire contribution of this file is therefore bureaucratic in the type-theoretic sense: it teaches Lean's elaborator that the isomorphism exists and respects the inner-product structure, so that subsequent universe-polymorphic constructions can proceed by <code>inferInstance</code> rather than by explicit transport.</p>
+
+<p>This is, in miniature, a recurring theme in mechanised mathematics: the formalisation burden is rarely concentrated at the theorems one expects to be hard, but is instead distributed across a long tail of structural glue, of which universe management is a particularly thankless strand. The present file dispatches one such obligation and is therefore content-free from a physicist's perspective while being strictly necessary from a Lean engineer's.</p>
+
+<h2>6. Summary</h2>
+
+<p>We have supplied the inner product space instance on <code>ULift E</code> that is missing from Mathlib v4.30, providing the universe-polymorphic scaffolding needed by PhysProof's Fock-space construction. The instance is defined by the evident formula $\langle x, y\rangle := \langle x.\mathrm{down}, y.\mathrm{down}\rangle_E$, all four <code>InnerProductSpace</code> field obligations reduce directly to the corresponding facts on $E$, and two universe-mixed sanity checks confirm that typeclass inference succeeds at the intended usage sites. The module contains zero <code>sorry</code>s and zero open obligations; it is a completed patch whose only ongoing maintenance burden is to remain compatible with, and eventually to be superseded by, an upstream Mathlib instance.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Lean <em>Mathlib</em>, <code>Mathlib.Analysis.InnerProductSpace.Basic</code>. The base <code>InnerProductSpace</code> typeclass instantiated here on <code>ULift</code>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html">Documentation</a>.</li>
+<li>Lean <em>Mathlib</em>, <code>Mathlib.Data.ULift</code>. Source of <code>ULift.module</code>, <code>ULift.normedSpace</code>, and the partial-lift instances this file completes. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ULift.html">Documentation</a>.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics I: Functional Analysis</em>, Chapter II (Hilbert Spaces), Academic Press, 1980. Reference for the inner-product structure being lifted.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

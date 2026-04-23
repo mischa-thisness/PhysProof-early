@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Gap Detection Bridge — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Neural Gap Detection Bridge: From Universal Approximation to Spectral Gaps of Hermitian Matrices</h2>
+
+<p>This module sits at a load-bearing junction of the PhysProof library. Its purpose is to establish, unconditionally, that the spectral gap of a Hermitian matrix &mdash; a quantity of central physical significance in quantum mechanics, statistical field theory, and ultimately in the Yang&ndash;Mills mass gap problem &mdash; can be approximated to arbitrary precision by a feed-forward neural network with ReLU activations. The theorem we close, <code>neural_extends_bf_gap_detection_unconditional</code>, asserts: for every dimension $n \geq 2$, every tolerance $\varepsilon > 0$, and every radius $R > 0$, there exists a ReLU multilayer perceptron (MLP) whose output is within $\varepsilon$ of the spectral gap on the compact set of Hermitian matrices whose entries are bounded in absolute value by $R$.</p>
+
+<p>Why does this matter for physics? The spectral gap of a self-adjoint operator encodes the energy difference between the ground state and the first excited state, and its positivity is the defining feature of a massive quantum theory. While the Yang&ndash;Mills existence problem concerns operators on infinite-dimensional Hilbert spaces, its lattice regularizations produce finite-dimensional Hermitian matrices whose gaps must be controlled uniformly in the lattice size. A computable, uniformly certified approximation scheme &mdash; one whose error is a <em>theorem</em> rather than an empirical observation &mdash; is a prerequisite for any rigorous analytical/numerical bridge. The present module provides exactly such a scheme at the matrix level.</p>
+
+<p>Mathematically, the proof composes two independently deep facts. The first is the multivariate Universal Approximation Theorem (UAT), originally due to Cybenko (1989), which guarantees that ReLU networks are dense in $C(K, \mathbb{R}^m)$ for any compact $K \subset \mathbb{R}^d$. The second is Weyl&rsquo;s perturbation theorem (Weyl 1912; Bhatia 1997, Theorem VI.2.1), which states that individual eigenvalues of a Hermitian matrix are Lipschitz-continuous in the operator norm. Both are universally accepted, but neither is currently available in Mathlib in a directly usable form; in PhysProof both enter as principled Mathlib-debt axioms, with explicit retirement paths. The engineering contribution of this module is a clean composition of these two facts through a <em>symmetrization map</em> that extends the spectral-gap function from the Hermitian submanifold to the ambient cube $[-R, R]^{n \times n}$.</p>
+
+<h2>Setup and Notation</h2>
+
+<p>Throughout, we fix $n \in \mathbb{N}$ and work in the real vector space $M_n(\mathbb{R}) = \mathbb{R}^{n \times n}$ of real square matrices, which we identify with $\mathbb{R}^{n^2}$ via a fixed flattening bijection <code>flattenMatrix</code> with inverse <code>unflattenMatrix</code>. A real matrix $H \in M_n(\mathbb{R})$ is <em>Hermitian</em> (equivalently, <em>symmetric</em> over $\mathbb{R}$) iff $H^\top = H$, i.e. $H_{ji} = H_{ij}$ for all $i,j$. For such $H$, Mathlib provides an eigenvalue function</p>
+$$\operatorname{eigenvalues}_0 \colon \{H \in M_n(\mathbb{R}) : H \text{ Hermitian}\} \to (\operatorname{Fin}\ n \to \mathbb{R}),$$
+<p>returning the eigenvalues in ordered form. The <em>spectral gap</em> of a Hermitian $H$ with $n \geq 2$ is the difference</p>
+$$\operatorname{gap}(H) := \lambda_1(H) - \lambda_0(H),$$
+<p>where $\lambda_0(H) \leq \lambda_1(H) \leq \cdots \leq \lambda_{n-1}(H)$ are the ordered eigenvalues. In the Lean source this is <code>spectralGapMatrix</code>.</p>
+
+<p>The compact domain we work on is the closed cube</p>
+$$K_R := [-R, R]^{n^2} = \prod_{k \in \operatorname{Fin}(n^2)} [-R, R] \subset \mathbb{R}^{n^2},$$
+<p>compact by Tychonoff&rsquo;s theorem (for finite products, a triviality). We denote by $B_R \subset M_n(\mathbb{R})$ the set of real matrices with entries bounded by $R$; under flattening, $B_R$ corresponds bijectively to $K_R$.</p>
+
+<h2>The Symmetrization Bridge</h2>
+
+<p>The heart of the construction is a continuous extension of the gap function from the Hermitian submanifold $\operatorname{Herm}_n \subset M_n(\mathbb{R})$ to all of $M_n(\mathbb{R})$.</p>
+
+<div class="thm-env thm-definition">
+Let $n \in \mathbb{N}$. The <em>entrywise symmetrization</em> is the map
+$$\operatorname{sym} \colon M_n(\mathbb{R}) \to M_n(\mathbb{R}), \qquad (\operatorname{sym} M)_{ij} := \tfrac{1}{2}(M_{ij} + M_{ji}).$$
+In the Lean source this is <code>symmetrizeMatrix</code>.
+</div>
+
+<p>The following three lemmas &mdash; all fully formalized in this module &mdash; capture the algebraic and topological properties of $\operatorname{sym}$ that we need.</p>
+
+<div class="thm-env thm-lemma">
+For every $M \in M_n(\mathbb{R})$, the matrix $\operatorname{sym}(M)$ is Hermitian.
+</div>
+
+<div class="thm-proof">
+Over $\mathbb{R}$, the conjugate-linear involution reduces to the identity on scalars, so $H^* = H$ unfolds to $H_{ji} = H_{ij}$. Compute
+$$(\operatorname{sym} M)_{ji} = \tfrac{1}{2}(M_{ji} + M_{ij}) = \tfrac{1}{2}(M_{ij} + M_{ji}) = (\operatorname{sym} M)_{ij}.$$
+This is <code>symmetrizeMatrix_isHermitian</code>.
+</div>
+
+<div class="thm-env thm-lemma">
+If $H \in M_n(\mathbb{R})$ is Hermitian, then $\operatorname{sym}(H) = H$.
+</div>
+
+<div class="thm-proof">
+If $H$ is Hermitian then $H_{ji} = H_{ij}$, whence
+$$(\operatorname{sym} H)_{ij} = \tfrac{1}{2}(H_{ij} + H_{ji}) = \tfrac{1}{2}(H_{ij} + H_{ij}) = H_{ij}.$$
+This is <code>symmetrizeMatrix_of_isHermitian</code>.
+</div>
+
+<div class="thm-env thm-lemma">
+The symmetrization map $\operatorname{sym} \colon M_n(\mathbb{R}) \to M_n(\mathbb{R})$ is continuous.
+</div>
+
+<div class="thm-proof">
+$M_n(\mathbb{R}) \cong \mathbb{R}^{n^2}$ carries the product topology, and continuity into a matrix space reduces to continuity of each entry. The $(i,j)$-th entry of $\operatorname{sym}(M)$ is a real-linear combination of the coordinate projections $M \mapsto M_{ij}$ and $M \mapsto M_{ji}$, hence continuous by additivity and scalar division. This is <code>continuous_symmetrizeMatrix</code>.
+</div>
+
+<p>Symmetrization is thus a continuous retraction of $M_n(\mathbb{R})$ onto $\operatorname{Herm}_n$, fixing the submanifold pointwise &mdash; exactly the structure needed to lift a function defined only on $\operatorname{Herm}_n$ to a continuous function on the ambient space.</p>
+
+<h2>Continuity of the Spectral Gap: A Mathlib-Debt Axiom</h2>
+
+<p>The second ingredient is the continuity of individual eigenvalues of a Hermitian matrix under perturbations of the entries. This is classical but absent from Mathlib v4.30, which provides <code>IsHermitian.eigenvalues&#8320;</code> as a function but no continuity lemma. We therefore introduce the following principled axiom.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Weyl&rsquo;s eigenvalue continuity, Mathlib-debt axiom).</strong> For all $n \in \mathbb{N}$ and $k \in \operatorname{Fin}\ n$, the map
+$$\{H \in M_n(\mathbb{R}) : H \text{ Hermitian}\} \to \mathbb{R}, \qquad H \mapsto \lambda_k(H)$$
+is continuous (in the subspace topology induced from $M_n(\mathbb{R}) \cong \mathbb{R}^{n^2}$).
+</div>
+
+<p>This is <code>hermitian_eigenvalues&#8320;_continuous</code> in the Lean source. The mathematical content is Weyl&rsquo;s perturbation inequality: for Hermitian $A, B \in M_n(\mathbb{R})$,</p>
+$$|\lambda_k(A) - \lambda_k(B)| \leq \|A - B\|_{\mathrm{op}}, \qquad k = 0, \ldots, n-1$$
+<p>(Bhatia 1997, Theorem VI.2.1). Each $\lambda_k$ is therefore $1$-Lipschitz with respect to the operator norm, and since all norms on the finite-dimensional space $M_n(\mathbb{R})$ are equivalent, $\lambda_k$ is Lipschitz &mdash; and hence continuous &mdash; in the entrywise topology.</p>
+
+<p>A full Lean proof would require (i) Mathlib&rsquo;s spectral theorem (available), (ii) the Courant&ndash;Fischer min-max characterization</p>
+$$\lambda_k(H) = \min_{\substack{V \leq \mathbb{R}^n \\ \dim V = n-k}} \max_{\substack{v \in V \\ \|v\| = 1}} \langle v, Hv \rangle,$$
+<p>and (iii) stability of the sorting permutation <code>Tuple.sort</code> under small perturbations. Steps (ii) and (iii) are substantial; we estimate 500&ndash;1000 lines of Mathlib-adjacent development. When that work lands, this axiom retires in favor of a direct proof.</p>
+
+<h2>The Target Function and its Continuity</h2>
+
+<p>Let $n \geq 2$ be fixed. We now define the function to which we will apply the multivariate UAT.</p>
+
+<div class="thm-env thm-definition">
+Define $f \colon \mathbb{R}^{n^2} \to \mathbb{R}^1$ by
+$$f(v)_0 := \operatorname{gap}\bigl(\operatorname{sym}(\operatorname{unflatten}(v))\bigr),$$
+where the gap is computed using the Hermitian structure guaranteed by Lemma 2.
+</div>
+
+<p>This is well-typed because $\operatorname{sym}$ always outputs a Hermitian matrix, regardless of the input. The function $f$ extends the gap function from the image of $\operatorname{Herm}_n$ under flattening to all of $\mathbb{R}^{n^2}$.</p>
+
+<div class="thm-env thm-theorem">
+The map $f \colon \mathbb{R}^{n^2} \to \mathbb{R}^1$ is continuous.
+</div>
+
+<div class="thm-proof">
+We factor $f$ through the Hermitian subtype:
+$$v \xrightarrow{\operatorname{unflatten}} M \xrightarrow{\operatorname{sym}} \operatorname{sym}(M) \xrightarrow{\iota} \bigl(\operatorname{sym}(M), h\bigr) \xrightarrow{\lambda_1 - \lambda_0} \operatorname{gap}.$$
+The flattening inverse $\operatorname{unflatten}$ is linear, hence continuous. By Lemma 4, $\operatorname{sym}$ is continuous into $M_n(\mathbb{R})$. Lemma 2 shows the image lies in the Hermitian submanifold, and the canonical map into the subtype is continuous by definition of the subspace topology, since the inclusion $\operatorname{Herm}_n \hookrightarrow M_n(\mathbb{R})$ is an embedding. Finally, by Theorem 5 (the Mathlib-debt axiom), the maps $H \mapsto \lambda_0(H)$ and $H \mapsto \lambda_1(H)$ are each continuous on the Hermitian subtype, hence so is their difference. The composition is therefore continuous.
+</div>
+
+<h2>The Main Theorem</h2>
+
+<p>With $f$ continuous on the compact cube $K_R$, we are in position to invoke the session-250 multivariate UAT (the Mathlib-debt axiom <code>universal_approximation_certified_unconditional</code> in <code>NeuralApproximation.lean</code>, whose mathematical content is Cybenko&rsquo;s 1989 theorem adapted to ReLU activations). The UAT yields, for any $\varepsilon > 0$, a <code>CertifiedNeuralApprox</code>: a ReLU MLP $N \colon \mathbb{R}^{n^2} \to \mathbb{R}^1$ together with a certificate that</p>
+$$\sup_{v \in K_R} \|N(v) - f(v)\| < \varepsilon.$$
+
+<div class="thm-env thm-theorem">
+<strong>(Neural extension of BF gap detection, unconditional).</strong> Let $n \geq 2$, $\varepsilon > 0$, and $R > 0$. There exists a ReLU multilayer perceptron $N \colon \mathbb{R}^{n^2} \to \mathbb{R}$ such that for every Hermitian matrix $H \in M_n(\mathbb{R})$ with $|H_{ij}| \leq R$ for all $i,j$,
+$$\bigl|N(\operatorname{flatten}(H)) - \operatorname{gap}(H)\bigr| < \varepsilon.$$
+</div>
+
+<div class="thm-proof">
+Let $K_R = [-R, R]^{n^2} \subset \mathbb{R}^{n^2}$, compact by Tychonoff&rsquo;s theorem (here a finite product of closed bounded intervals in $\mathbb{R}$). By Theorem 6, the function $f$ defined above is continuous on $\mathbb{R}^{n^2}$ and in particular on $K_R$. Apply the multivariate UAT to $(f, K_R, \varepsilon)$ to obtain a ReLU MLP $N$ satisfying
+$$\sup_{v \in K_R} |N(v)_0 - f(v)_0| < \varepsilon. \qquad (*)$$
+
+Now let $H$ be a Hermitian matrix with $|H_{ij}| \leq R$ for all $i,j$. Set $v := \operatorname{flatten}(H) \in \mathbb{R}^{n^2}$. Since each coordinate of $v$ equals some entry $H_{ij}$, we have $|v_k| \leq R$ for all $k$, so $v \in K_R$.
+
+We compute $f(v)_0$. By definition,
+$$f(v)_0 = \operatorname{gap}\bigl(\operatorname{sym}(\operatorname{unflatten}(v))\bigr) = \operatorname{gap}\bigl(\operatorname{sym}(\operatorname{unflatten}(\operatorname{flatten}(H)))\bigr).$$
+The pair $(\operatorname{flatten}, \operatorname{unflatten})$ are mutual inverses (Lemma <code>unflattenMatrix_flattenMatrix</code>), so $\operatorname{unflatten}(\operatorname{flatten}(H)) = H$. By Lemma 3, because $H$ is Hermitian, $\operatorname{sym}(H) = H$. Hence
+$$f(\operatorname{flatten}(H))_0 = \operatorname{gap}(H).$$
+
+Substituting into $(*)$ with the abbreviated scalar output $N(v) := N(v)_0$ gives
+$$\bigl|N(\operatorname{flatten}(H)) - \operatorname{gap}(H)\bigr| < \varepsilon,$$
+as desired.
+</div>
+
+<p>Three features of this argument deserve emphasis.</p>
+
+<p><strong>Uniformity.</strong> The error bound $\varepsilon$ holds uniformly over the entire Hermitian $R$-ball, not pointwise. This is a genuine feature of the UAT applied on a compact set: the supremum in $(*)$ is over $K_R$, not a dense subsequence.</p>
+
+<p><strong>Structure preservation by symmetrization.</strong> The argument would fail if symmetrization did not fix Hermitian matrices. The fact that $\operatorname{sym}$ is a <em>retraction</em> onto $\operatorname{Herm}_n$ &mdash; continuous, surjective, and equal to the identity on $\operatorname{Herm}_n$ &mdash; is what lets the approximation on the ambient cube transfer without loss to the submanifold. Any other continuous extension of the gap function would work equally well; symmetrization is chosen because its Hermitian-preservation is elementary (Lemma 3, one line of real algebra) rather than requiring the full machinery of tubular neighborhoods.</p>
+
+<p><strong>Computable certification.</strong> The output of UAT is a <code>CertifiedNeuralApprox</code>, i.e. the weights and biases of the MLP together with a verified error bound. This is not a pure existence statement: once Weyl&rsquo;s axiom is discharged, the composition yields a computable procedure that, given $(n, R, \varepsilon)$, produces a concrete network.</p>
+
+<h2>Relation to the Yang&ndash;Mills Programme</h2>
+
+<p>In the PhysProof dependency graph, this module is a prerequisite for the lattice gap detection layer, which is itself the finite-dimensional staging ground for the infinite-dimensional mass gap. The lattice transfer matrix in a Wilson formulation is a Hermitian matrix on a finite-dimensional Hilbert space; its spectral gap, once controlled uniformly in lattice size, yields the mass gap in the continuum limit via standard reflection-positivity arguments. The present theorem guarantees that the gap is neurally computable to any desired precision on any bounded region of the configuration space &mdash; a computational, but theorem-grade, handle on the quantity Yang&ndash;Mills asks us to bound below.</p>
+
+<p>The module contains no <code>sorry</code> declarations: all five lemmas and the main theorem have complete Lean proofs, modulo the two Mathlib-debt axioms (UAT and Weyl continuity) that are inherited from upstream modules. The debt is explicit, bounded, and tied to a published retirement path.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>H. Weyl, <em>Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller Differentialgleichungen</em>, Mathematische Annalen <strong>71</strong> (1912), 441&ndash;479. DOI: <a href="https://doi.org/10.1007/BF01456804">10.1007/BF01456804</a>. Original proof of Weyl&rsquo;s inequality for Hermitian matrix eigenvalues.</li>
+<li>R. Bhatia, <em>Matrix Analysis</em>, Graduate Texts in Mathematics <strong>169</strong>, Springer, 1997. DOI: <a href="https://doi.org/10.1007/978-1-4612-0653-8">10.1007/978-1-4612-0653-8</a>. Theorem VI.2.1: $|\lambda_i(A) - \lambda_i(B)| \leq \|A - B\|$ for Hermitian $A, B$.</li>
+<li>G. Cybenko, <em>Approximation by superpositions of a sigmoidal function</em>, Mathematics of Control, Signals and Systems <strong>2</strong> (1989), 303&ndash;314. DOI: <a href="https://doi.org/10.1007/BF02551274">10.1007/BF02551274</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

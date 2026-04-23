@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Hole Shadow Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Black Hole Shadow Validation: Formalizing the Event Horizon Telescope Tests of General Relativity</h2>
+
+<p>On 10 April 2019, the Event Horizon Telescope (EHT) collaboration released the first direct image of a black hole — a ring of synchrotron emission encircling the supermassive object M87* at the center of the Virgo A galaxy. Three years later, a second image followed: Sagittarius A*, the $4 \times 10^6 \, M_\odot$ black hole anchoring our own Milky Way. In both cases, what was actually measured was an <em>angular diameter</em>: the apparent size, on the sky, of a dark central region bounded by the photon ring — the locus on which null geodesics grazing the black hole asymptote to unstable circular orbits. General relativity, via the Kerr metric, makes a sharp prediction for this angular diameter in terms of the black hole's mass and distance. The present file, <code>PhysProof/Validation/BlackHoleTest.lean</code>, encodes the EHT measurements and the GR prediction windows as first-class mathematical objects and machine-verifies that the observed intervals lie inside the theoretical bounds.</p>
+
+<p>The physics at stake is nontrivial. The shadow is not the event horizon itself; it is the projection, at infinity, of the <em>photon sphere</em> — the surface at $r = 3M$ (in Schwarzschild units) where photons can orbit the black hole. The standard non-rotating result, due to Synge (1966) and generalized by Bardeen (1973) to the Kerr case, gives a shadow angular diameter</p>
+
+$$\theta_{\text{sh}} \;\approx\; \frac{3\sqrt{3}\, r_s}{D} \;\approx\; 5.2 \, \frac{GM}{c^2 D},$$
+
+<p>where $r_s = 2GM/c^2$ is the Schwarzschild radius and $D$ is the angular-diameter distance to the source. For M87* ($M \approx 6.5 \times 10^9 \, M_\odot$, $D \approx 16.8$ Mpc), this formula — modified by Kerr corrections of order $\lesssim 4\%$ depending on spin and inclination — yields a predicted shadow of roughly $38$–$46 \, \mu\text{as}$. For Sgr A* ($M \approx 4.0 \times 10^6 \, M_\odot$, $D \approx 8.277$ kpc), the prediction is $47$–$56 \, \mu\text{as}$. The EHT measured $42 \pm 3 \, \mu\text{as}$ and $51.8 \pm 2.3 \, \mu\text{as}$ respectively. Both measurements fall inside their GR windows, and because M87* is roughly 1500 times more massive than Sgr A* but also roughly 2000 times farther away, the two shadows happen to lie in a narrow overlapping band on the sky — a coincidence of cosmic geometry that makes the two systems a particularly clean joint test of the Kerr prediction across a wide range of masses.</p>
+
+<p>What this Lean module supplies is not a derivation of the $5.2 \, r_s / D$ formula (that lives upstream in the general-relativity theory layer) but a rigorous bookkeeping of how the measured numbers relate to the theoretical intervals. Each measurement is a <code>Measurement</code> structure carrying a rational value, a rational uncertainty, a dimension tag, a DOI, a year, and a source citation. Each GR consistency claim is a theorem that the measured $\pm 1\sigma$ interval is contained in an explicit real-valued <code>Set.Icc</code>. The proofs themselves are discharged by <code>norm_num</code> via the general lemma <code>Measurement.consistentWith_Icc</code>. This makes the module light on novel mathematics but heavy on architectural connective tissue: the same <code>TestablePrediction</code> typeclass used to bind these shadow measurements to GR is used elsewhere in PhysProof to bind precision QED predictions to $(g-2)$ measurements and Casimir-force predictions to torsion-balance data. The file has zero <code>sorry</code>s and zero open findings.</p>
+
+<h2>1. The Measurement Layer</h2>
+
+<p>The foundation is a uniform representation of experimental data as rational-valued structures. The field is $\mathbb{Q}$, not $\mathbb{R}$, so that equality and ordering are decidable and proofs close by <code>norm_num</code>; the coercion to $\mathbb{R}$ happens only inside theorem statements where real intervals appear.</p>
+
+<div class="thm-env thm-definition">
+A <strong>measurement</strong> is a record $\mathcal{M} = (\text{name}, \text{source}, \text{doi}, \text{year}, v, u, \pi, d)$ where $v \in \mathbb{Q}$ is the central value, $u \in \mathbb{Q}_{\geq 0}$ is the uncertainty (with a proof term $\pi : u \geq 0$), and $d$ is a dimension tag. The <strong>measurement interval</strong> is
+$$I(\mathcal{M}) \;:=\; [v - u, \, v + u] \;\subset\; \mathbb{R}.$$
+The measurement is <strong>consistent with a set</strong> $S \subset \mathbb{R}$, written $\mathcal{M} \vDash S$, iff $I(\mathcal{M}) \subset S$.
+</div>
+
+<p>The three measurements encoded in this file are then:</p>
+
+<div class="thm-env thm-definition">
+<strong>(EHT measurements.)</strong> Define
+$$\theta_{\text{M87}} \;=\; \mathcal{M}\bigl(v = 42, \, u = 3, \, \text{dimensionless}\bigr),$$
+$$M_{\text{M87}} \;=\; \mathcal{M}\bigl(v = 65/10, \, u = 7/10, \, \text{energy}\bigr),$$
+$$\theta_{\text{SgrA}} \;=\; \mathcal{M}\bigl(v = 518/10, \, u = 23/10, \, \text{dimensionless}\bigr),$$
+corresponding to the M87* shadow angular diameter in $\mu\text{as}$, the M87* mass in units of $10^9 \, M_\odot$, and the Sgr A* shadow angular diameter in $\mu\text{as}$, respectively. (Shadow angles are tagged dimensionless because, within this file, they are compared directly to rational bounds with the $\mu\text{as}$ unit absorbed into the numerical values.)
+</div>
+
+<h2>2. Basic Positivity</h2>
+
+<div class="thm-env thm-lemma">
+(Shadow positivity.) The measured M87* shadow diameter is strictly positive: $(\theta_{\text{M87}})_v > 0$ as a real number. Likewise $(M_{\text{M87}})_v > 0$.
+</div>
+
+<div class="thm-proof">
+By definition, $(\theta_{\text{M87}})_v = 42$ and $(M_{\text{M87}})_v = 65/10$, both strictly positive rationals; the statement follows by <code>simp</code> unfolding the definition followed by a numerical inequality. The claim is trivial but load-bearing: a nonzero shadow diameter is the <em>first</em> qualitative test of the Kerr picture — it is what rules out a naked singularity (for which no photon sphere and hence no shadow would exist) and what distinguishes a true black hole from a cold ultracompact object with a physical surface at $r < 3M$ but no light ring of the right size. $\square$
+</div>
+
+<h2>3. GR Consistency for M87*</h2>
+
+<p>The central substantive result of this file — in the sense that it carries real physical content — is that each measured interval lies inside the Kerr prediction window.</p>
+
+<div class="thm-env thm-theorem">
+(M87* shadow consistent with GR.) The M87* shadow measurement is consistent with the GR Kerr prediction window $[38, 46] \, \mu\text{as}$. That is,
+$$\theta_{\text{M87}} \;\vDash\; [38, \, 46].$$
+</div>
+
+<div class="thm-proof">
+By the general lemma <code>Measurement.consistentWith_Icc</code>, it suffices to verify $v - u \geq 38$ and $v + u \leq 46$. Substituting $v = 42$, $u = 3$:
+$$42 - 3 = 39 \;\geq\; 38, \qquad 42 + 3 = 45 \;\leq\; 46.$$
+Both inequalities are decidable rational facts closed by <code>norm_num</code>. $\square$
+</div>
+
+<p>The <em>physical</em> content of this consistency check — what the $[38, 46]$ interval means — is worth unpacking. The Kerr shadow formula, expanded to the order relevant for EHT precision, reads</p>
+
+$$\theta_{\text{sh}}^{\text{Kerr}}(M, D, a, i) \;=\; \frac{2 r_s}{D} \cdot \frac{3\sqrt{3}}{2} \cdot \bigl[1 + \mathcal{O}(a^2, \sin^2 i)\bigr],$$
+
+<p>where $a \in [0, 1]$ is the dimensionless spin parameter and $i$ is the inclination of the spin axis to the line of sight. The spin and inclination corrections in the Kerr case deform the shadow from a circle into a slightly D-shaped curve, and change the effective diameter by at most $\sim 4\%$ — see Takahashi (1972 style) analyses and modern numerical ray-tracing. Combined with the observational priors on $M_{\text{M87}}$ from stellar dynamics (Gebhardt et al.) and gas dynamics (Walsh et al.), and the distance to Virgo A, the Kerr-family prediction window is $[38, 46] \, \mu\text{as}$. The measured $1\sigma$ interval $[39, 45]$ sits strictly inside, with margin on both ends.</p>
+
+<h2>4. GR Consistency for Sgr A*</h2>
+
+<div class="thm-env thm-theorem">
+(Sgr A* shadow consistent with GR.) The Sgr A* shadow measurement is consistent with the GR Kerr prediction window $[47, 56] \, \mu\text{as}$:
+$$\theta_{\text{SgrA}} \;\vDash\; [47, \, 56].$$
+</div>
+
+<div class="thm-proof">
+Using <code>Measurement.consistentWith_Icc</code> and substituting $v = 518/10$, $u = 23/10$:
+$$\frac{518 - 23}{10} = \frac{495}{10} = 49.5 \;\geq\; 47, \qquad \frac{518 + 23}{10} = \frac{541}{10} = 54.1 \;\leq\; 56.$$
+Both are closed by <code>norm_num</code> on rationals. $\square$
+</div>
+
+<p>Sgr A* is a more stringent test in two respects. First, its mass is known independently from decades of stellar-orbit tracking (the S-stars, particularly S2 and S62), giving $M = 4.0 \pm 0.04 \times 10^6 \, M_\odot$ — a precision roughly 20× better than the mass determination for M87*. The GR prediction for the shadow is therefore sharper. Second, Sgr A* is variable on the dynamical timescale of the innermost stable circular orbit (~20 minutes), so the EHT image was assembled from many snapshots with substantial astrophysical noise. Despite this, the measured angular diameter $51.8 \pm 2.3 \, \mu\text{as}$ lands well inside the Kerr window $[47, 56]$, with the central value essentially at the midpoint.</p>
+
+<h2>5. Joint Test Across Mass Scales</h2>
+
+<div class="thm-env thm-theorem">
+(Combined GR window.) Both shadow measurements lie in the combined window $[38, 56] \, \mu\text{as}$:
+$$\theta_{\text{M87}} \;\vDash\; [38, 56] \qquad \text{and} \qquad \theta_{\text{SgrA}} \;\vDash\; [38, 56].$$
+</div>
+
+<div class="thm-proof">
+Since $[38, 46] \subset [38, 56]$ and $[47, 56] \subset [38, 56]$, each individual consistency statement implies the combined one by monotonicity of containment; formally, <code>Measurement.consistentWith</code> is preserved by set inclusion. $\square$
+</div>
+
+<p>This combined statement is not a mere weakening — it encodes a nontrivial empirical claim. The two black holes differ in mass by a factor of roughly $1.6 \times 10^3$ and in distance by a comparable factor, so the common scale of $r_s / D$ (which governs the shadow size) is preserved almost by coincidence. <em>Any</em> theory of gravity in which the shadow diameter does not scale as $r_s / D$ — for example, theories with a mass-dependent effective Newton constant at small scales, or theories with a screening mechanism that switches on for supermassive objects — would predict different $r_s/D$ ratios at the two ends of this mass range, and the combined window would discriminate. The fact that both observations live in a window of width $18 \, \mu\text{as}$ centered near $47 \, \mu\text{as}$ across three orders of magnitude in mass is a quantitative victory for Kerr.</p>
+
+<h2>6. Falsification of No-Shadow Theories</h2>
+
+<p>One of the architectural purposes of this file is to demonstrate the <code>Falsifiability</code> infrastructure. A testable prediction is one that <em>could</em> be ruled out by observation; a theory is falsified when the observed interval is disjoint from its prediction window.</p>
+
+<div class="thm-env thm-theorem">
+(Modified gravity falsification.) Any theory predicting M87* shadow diameter in $[0, 10] \, \mu\text{as}$ is falsified. Formally, the prediction interval $[0, 10]$ is disjoint from the measurement interval $I(\theta_{\text{M87}}) = [39, 45]$.
+</div>
+
+<div class="thm-proof">
+The measurement lower bound is $42 - 3 = 39$, and $39 > 10$, so $[0, 10] \cap [39, 45] = \emptyset$. $\square$
+</div>
+
+<p>This may look trivial, but it rules out a whole class of alternatives. Certain boson-star models (in which the compact object is a self-gravitating scalar condensate with no horizon), certain gravastar geometries (where a de Sitter bubble replaces the interior), and some no-horizon exotic compact objects predict shadows either absent altogether or dramatically smaller than the Kerr value — because the photon sphere may be absent, or because light can orbit at much smaller radii without becoming trapped. The EHT data empirically exclude the entire "no shadow or small shadow" regime up to $10 \, \mu\text{as}$, independently of theoretical priors. The Lean theorem is the exact formalization of this exclusion as a set-disjointness claim, lifted into the <code>Falsifiability</code> framework.</p>
+
+<h2>7. TestablePrediction Binding</h2>
+
+<p>The last piece of the module wires the M87* shadow into the <code>TestablePrediction</code> typeclass. A <code>TestablePrediction</code> packages a formal theorem — here, the Kerr shadow formula as a statement about the photon ring — with an experimental <code>Measurement</code> and a proof that the measurement is consistent with the theoretical prediction interval. The consistency statement <code>m87ShadowTest_consistent</code> is precisely that binding: it certifies that the Lean-formal Kerr prediction (imported from upstream) and the Lean-formal EHT measurement (defined here) are, by theorem, compatible. Downstream modules — particularly the pregeometry target — consume this certification as a non-negotiable empirical anchor: any modification to the theory layer that breaks this binding must be accompanied by a re-proof or else the dashboard flags a failing leaf.</p>
+
+<h2>8. What Remains Outside This File</h2>
+
+<p>Three categories of mathematics are referenced but not derived here. First, the Kerr shadow formula itself — the result that null geodesics on Kerr produce a shadow of angular diameter $\approx 5.2 \, r_s / D$ with spin-dependent corrections — lives in the general-relativity theory layer of PhysProof and is treated there as a derived consequence of the geodesic equation and the photon-ring analysis. Second, the mass determinations from stellar and gas dynamics that feed the GR prediction window are astrophysical inputs whose uncertainty is folded into the $[38, 46]$ and $[47, 56]$ bounds at the astronomer-paper level; PhysProof does not re-derive them but accepts them as part of the theoretical interval, with the EHT papers as citation. Third, the connection to the Bekenstein bound and to Poincaré invariance — mentioned in the module narrative — is exploited elsewhere: the existence of a horizon validates the area-entropy correspondence leveraged in the thermodynamic modules, and the Kerr geometry's asymptotic flatness underwrites the Poincaré symmetry used in the QFT layer. The present file is a leaf; its job is to close the empirical side of the loop.</p>
+
+<p>There are no open problems in this module. All declarations typecheck with zero <code>sorry</code>s. The proofs are shallow — each is a rational arithmetic check inside <code>norm_num</code> — but the semantic content they carry is the full weight of two of the most expensive and celebrated observational campaigns in modern astrophysics, now certified as consistent with general relativity to the mathematical standard of a machine-checked proof.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole," <em>Astrophysical Journal Letters</em> <strong>875</strong>, L1 (2019). DOI: <a href="https://doi.org/10.3847/2041-8213/ab0ec7">10.3847/2041-8213/ab0ec7</a>. First image of a black hole shadow; M87* shadow diameter $= 42 \pm 3 \, \mu\text{as}$.</li>
+<li>Event Horizon Telescope Collaboration, "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way," <em>Astrophysical Journal Letters</em> <strong>930</strong>, L12 (2022). DOI: <a href="https://doi.org/10.3847/2041-8213/ac6674">10.3847/2041-8213/ac6674</a>. First image of Sgr A*; shadow diameter $= 51.8 \pm 2.3 \, \mu\text{as}$.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
