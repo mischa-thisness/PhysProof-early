@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T09:20:55.776866",
+  "generated": "2026-04-23T11:17:05.488426",
   "stats": {
     "total_findings": 20,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 200,
+    "files_audited": 208,
     "files_with_findings": 9,
-    "files_clean": 191,
+    "files_clean": 199,
     "integrity_avg": 94
   },
   "findings": [
@@ -562,6 +562,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/Triangle.lean",
+      "id": "information_thermodynamic_triangle",
+      "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
@@ -1730,6 +1739,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/BlackHoleShadowTest.lean",
+      "id": "black_hole_shadow_test",
+      "label": "Black Hole Shadows \u2014 EHT M87* & Sgr A* vs Kerr Geometry",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/BlackHoleTest.lean",
       "id": "black_hole_test",
       "label": "Black Hole Shadow Validation",
@@ -1827,6 +1845,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/FQHEFractionalChargeTest.lean",
+      "id": "fqhe_fractional_charge_test",
+      "label": "Fractional Quantum Hall \u2014 Quasiparticle Fractional Charge",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/Falsifiability.lean",
       "id": "falsifiability",
       "label": "Falsifiability Pattern",
@@ -1880,6 +1907,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/HBTCoherenceTest.lean",
+      "id": "hbt_coherence_test",
+      "label": "Hanbury Brown-Twiss \u2014 g\u00b2(0) Photon Statistics Benchmarks",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/HiggsTest.lean",
       "id": "higgs_test",
       "label": "Higgs Boson Mass Validation",
@@ -1892,6 +1928,15 @@
       "file": "PhysProof/Validation/ImmirziBarberoTest.lean",
       "id": "immirzi_barbero_test",
       "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "id": "information_engine_test",
+      "label": "Information Engines \u2014 Maxwell's Demon & Szilard's Bound",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -1988,6 +2033,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "id": "page_wootters_time_emergence_test",
+      "label": "Page-Wootters Time Emergence \u2014 Moreva 2014",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
       "id": "particle_zoo_test",
       "label": "Particle Zoo (PDG 2024)",
@@ -2023,6 +2077,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "id": "quantum_speed_limit_test",
+      "label": "Quantum Speed Limits \u2014 Mandelstam-Tamm, Margolus-Levitin, Lloyd",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/QuarkMassTest.lean",
       "id": "quark_mass_test",
       "label": "Quark Mass Spectrum",
@@ -2044,6 +2107,15 @@
       "file": "PhysProof/Validation/SpinNetworkTest.lean",
       "id": "spin_network_test",
       "label": "LQG Spin Network \u2014 Area Quantization Self-Measurement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/SuperDenseCodingTest.lean",
+      "id": "super_dense_coding_test",
+      "label": "Superdense Coding \u2014 Channel Capacity Beyond the Classical Limit",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

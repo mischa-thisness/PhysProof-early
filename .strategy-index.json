@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T10:42:56.079344",
+  "generated": "2026-04-23T11:27:06.490435",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12206,6 +12206,65 @@
       "session": 274,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Respecting my own prior-session directive.** Session 274's",
+      "session": 275,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`extends Triangle`** was the right Lean tool. Using Lean 4's",
+      "session": 275,
+      "heading": "What worked",
+      "sorry_refs": [
+        "extends Triangle"
+      ]
+    },
+    {
+      "description": "**Zero new Measurement instances.** The four vertices point to",
+      "session": 275,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The tetrahedron pattern is reusable.** Any time you have a",
+      "session": 275,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Bekenstein-Bousso-Holevo + Casini (information bounds on",
+      "session": 275,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Page curve + Hawking + Bekenstein + Page-time (black hole",
+      "session": 275,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "GUP + Planck length + Immirzi + LQC bounce (quantum gravity",
+      "session": 275,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`extends` vs. `where` composition.** I considered two designs:",
+      "session": 275,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "extends",
+        "where"
+      ]
+    },
+    {
+      "description": "**Late-iteration restraint as a technique.** The trap in any",
+      "session": 275,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14237,6 +14296,21 @@
       "type": "discovery",
       "context": "axiom-dependency-matrix",
       "description": "dashboard refinement landed: reachable coverage 51.6% vs live coverage 33.6%. The 23 RESERVED axioms (used in source but not in experiments) are distinct from the 62 DEAD axioms (referenced nowhere). Heartbeat 72/74 denominator distinction now visible in the JSON."
+    },
+    {
+      "type": "strategy",
+      "context": "session_275",
+      "description": "Session 274 directive honored: 'loop close to natural completion, small marginal value per iteration.' Picking a modest structural extension rather than opening a new arc. Plan: promote Triangle \u2192 Tetrahedron in InformationThermodynamics with operational_time_side (Moreva 2014 PW visibility) as the "
+    },
+    {
+      "type": "strategy",
+      "context": "information_thermodynamic_tetrahedron",
+      "description": "approach: extend Triangle with a fourth operational vertex. 3 theoretical sides (energy/work/time-theoretical) + 1 operational side (time-observational) = a tetrahedron with 4 triangular faces. Each face is a sub-triangle we can name. Honors session-273's 'candidate fourth face' note without inventi"
+    },
+    {
+      "type": "discovery",
+      "context": "information_thermodynamic_tetrahedron",
+      "description": "four-vertex hierarchy: B\u00e9rut 0.71 < Moreva operational 0.85 < Jun 0.99 < MT \u03c0/2 \u2248 1.5708. Experimental visibility sits between the two Landauer saturation regimes. Physically meaningful \u2014 it means the PW operational bound is tighter than Landauer pre-saturation but looser than Landauer near-saturati"
     }
   ],
   "effectiveness": [
@@ -17990,10 +18064,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1690,
+    "journal_insights": 1699,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 6,
+    "activity_events": 9,
     "effectiveness_scored": 249
   },
   "by_module": {

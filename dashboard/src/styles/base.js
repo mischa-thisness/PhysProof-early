@@ -55,15 +55,18 @@ body {
 .srht-link { color: var(--text4); text-decoration: none; transition: color 0.2s; }
 .srht-link:hover { color: var(--amber); }
 .claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
-.pp-stats { display: flex; gap: 12px 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 18px; }
-.pp-stat { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; flex-shrink: 0; }
+.pp-stats { display: flex; gap: 4px 8px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 18px; }
+.pp-stat { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; flex-shrink: 0; }
 .pp-stat-clickable { cursor: pointer; border-bottom: 1px dotted color-mix(in srgb, var(--text3) 55%, transparent); padding-bottom: 1px; transition: border-color .12s ease, background .12s ease; border-radius: 2px; padding: 0 3px 1px; margin: 0 -3px; }
 .pp-stat-clickable:hover, .pp-stat-clickable:focus-visible { border-bottom-color: var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); outline: none; }
 .pp-stat-clickable:hover .pp-stat-value, .pp-stat-clickable:focus-visible .pp-stat-value { color: var(--amber); filter: none; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
 .pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
-.pp-stat-sep { color: var(--border); font-size: 12px; user-select: none; opacity: 0.5; }
+.pp-stat-sep { color: var(--border); font-size: 9px; user-select: none; opacity: 0.28; margin: 0 -2px; }
+.pp-stat-anchor-row { display: inline-flex; gap: 6px; align-items: baseline; }
+.pp-stat-anchor { display: inline-flex; gap: 2px; align-items: baseline; font-size: 12px; font-weight: 700; }
+.pp-stat-anchor .d { font-size: 10px; transform: translateY(-1px); display: inline-block; }
 .pp-progress { display: flex; align-items: center; gap: 8px; }
 .pp-progress-bar { width: 80px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .pp-progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }

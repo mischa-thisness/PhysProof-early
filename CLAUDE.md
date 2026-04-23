@@ -596,7 +596,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T10:43:14-06:00 -->
+<!-- Last updated: 2026-04-23T11:27:22-06:00 -->
 
 ## Current Project State
 
@@ -626,17 +626,17 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       274 sessions
+       275 sessions
 
 ### Next Priority
-1. **FockSpace refactor** — now 9 sessions deferred (266-274).
-   The carry-forward is doing its job; the execution gap is
-   Mischa-time, not Claude-time.
+1. **FockSpace refactor** — now 10 sessions deferred (266-275).
+   Still the dominant carry-forward. The Mischa-time constraint
+   remains; autonomous loops cannot safely land it.
 
-2. **BekensteinBoussoHolevo holographic triangle** — worth doing
-   in a dedicated session that starts with a new Bousso-bound
-   validation file, then layers the structural module on top.
-   Out of scope for this autonomous iteration.
+2. **BekensteinBoussoHolevo holographic triangle** — now has a
+   template to follow (the Tetrahedron pattern). First step is
+   still a Bousso-bound validation file; then a Triangle + maybe
+   Tetrahedron (with Casini-Huerta entropy as a potential fourth
+   vertex). A dedicated session's worth of work.
 
-3. **Dashboard axiom-coverage denominator refinement** — still
-   open. Needs a design decision on "reacha
+3. **Dashboar

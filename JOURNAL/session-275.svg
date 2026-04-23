@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 275 — Triangle becomes Tetrahedron with an operational fourth vertex">
+  <title>Session 275 — Information-Thermodynamic Tetrahedron</title>
+  <defs>
+    <!-- soft cosmic background -->
+    <radialGradient id="bg" cx="30%" cy="40%" r="90%">
+      <stop offset="0%" stop-color="#0e1326" />
+      <stop offset="60%" stop-color="#070912" />
+      <stop offset="100%" stop-color="#02030a" />
+    </radialGradient>
+
+    <!-- theoretical face (3 vertices: Landauer/Szilard/MT) -->
+    <linearGradient id="faceTheo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a6ed3" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#7a3fb8" stop-opacity="0.55" />
+    </linearGradient>
+
+    <!-- operational face (involves Moreva) -->
+    <linearGradient id="faceOp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d99c3a" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#cf3f7a" stop-opacity="0.40" />
+    </linearGradient>
+
+    <!-- vertex glow -->
+    <radialGradient id="vglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- operational vertex (warmer) -->
+    <radialGradient id="opglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd56b" stop-opacity="1" />
+      <stop offset="55%" stop-color="#ffb04b" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ffb04b" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- field marks showing kT ln 2 fixed point -->
+    <pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.8" fill="#3a4075" opacity="0.35" />
+    </pattern>
+  </defs>
+
+  <!-- cosmic background with a faint field -->
+  <rect width="900" height="300" fill="url(#bg)" />
+  <rect width="900" height="300" fill="url(#field)" opacity="0.4" />
+
+  <!-- title line and meta -->
+  <text x="24" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#e6eaf2" font-style="italic">
+    Session 275 — Triangle becomes Tetrahedron
+  </text>
+  <text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#8892b0" letter-spacing="0.6">
+    three theoretical bounds + one operational vertex · 13 new declarations · zero sorrys · zero axioms
+  </text>
+
+  <!-- ===================== TETRAHEDRON (2D projection) ===================== -->
+  <!-- base triangle: Landauer (L), Szilard (S), MT (T)  -->
+  <!-- apex (operational fourth vertex): Moreva (M)      -->
+  <!-- positions chosen for clarity, not isometry        -->
+  <g transform="translate(240,170)" id="tetra">
+    <!-- back face (Szilard-MT-Moreva) — dimmer, drawn first -->
+    <polygon points="100,35 160,-10 0,-80" fill="url(#faceOp)" stroke="#c0649a" stroke-width="1" opacity="0.55" />
+    <!-- left face (Landauer-Szilard-Moreva) — operational blend -->
+    <polygon points="-110,30 100,35 0,-80" fill="url(#faceOp)" stroke="#c0649a" stroke-width="1" opacity="0.7" />
+    <!-- right face (Landauer-MT-Moreva) — operational blend -->
+    <polygon points="-110,30 160,-10 0,-80" fill="url(#faceOp)" stroke="#c0649a" stroke-width="1" opacity="0.5" />
+    <!-- base (theoretical triangle) — on top so edges are crisp -->
+    <polygon points="-110,30 100,35 160,-10" fill="url(#faceTheo)" stroke="#8a94d6" stroke-width="1.4" opacity="0.85" />
+
+    <!-- edges from apex (dashed to signal "new" vertex) -->
+    <line x1="0" y1="-80" x2="-110" y2="30" stroke="#f4c06b" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.9" />
+    <line x1="0" y1="-80" x2="100" y2="35" stroke="#f4c06b" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.9" />
+    <line x1="0" y1="-80" x2="160" y2="-10" stroke="#f4c06b" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.9" />
+
+    <!-- vertex glows -->
+    <circle cx="-110" cy="30" r="18" fill="url(#vglow)" />
+    <circle cx="100" cy="35" r="18" fill="url(#vglow)" />
+    <circle cx="160" cy="-10" r="18" fill="url(#vglow)" />
+    <circle cx="0" cy="-80" r="22" fill="url(#opglow)">
+      <animate attributeName="r" values="18;24;18" dur="4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- vertex dots -->
+    <circle cx="-110" cy="30" r="4" fill="#c7cdf2" />
+    <circle cx="100" cy="35" r="4" fill="#c7cdf2" />
+    <circle cx="160" cy="-10" r="4" fill="#c7cdf2" />
+    <circle cx="0" cy="-80" r="5" fill="#ffd56b" />
+
+    <!-- vertex labels: theoretical base -->
+    <g font-family="ui-sans-serif, system-ui, sans-serif" fill="#e6eaf2">
+      <text x="-148" y="52" font-size="11" font-weight="600">Landauer</text>
+      <text x="-148" y="66" font-size="10" fill="#b6bfe0">Jun 2014 · 0.99</text>
+      <text x="-148" y="78" font-size="9" fill="#8892b0" letter-spacing="0.4">kT ln 2 energy/bit</text>
+
+      <text x="86" y="57" font-size="11" font-weight="600">Szilard</text>
+      <text x="86" y="71" font-size="10" fill="#b6bfe0">1929 · 0.693</text>
+      <text x="86" y="83" font-size="9" fill="#8892b0" letter-spacing="0.4">kT ln 2 work/bit</text>
+
+      <text x="146" y="-22" font-size="11" font-weight="600">Mandelstam-Tamm</text>
+      <text x="146" y="-8" font-size="10" fill="#b6bfe0">1945 · π/2 ≈ 1.571</text>
+      <text x="146" y="4" font-size="9" fill="#8892b0" letter-spacing="0.4">πℏ/(2ΔE) action/bit</text>
+    </g>
+
+    <!-- operational apex label -->
+    <g font-family="ui-sans-serif, system-ui, sans-serif">
+      <text x="-50" y="-96" font-size="12" font-weight="700" fill="#ffd56b">Moreva 2014</text>
+      <text x="-50" y="-108" font-size="10" fill="#f4c06b">operational · 0.85 ± 0.10</text>
+      <text x="-50" y="-120" font-size="9" fill="#c9a56b" letter-spacing="0.4">Page-Wootters visibility</text>
+    </g>
+  </g>
+
+  <!-- ===================== FOUR-VERTEX HIERARCHY ===================== -->
+  <g transform="translate(500,80)" font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="0" y="0" font-size="12" fill="#e6eaf2" font-weight="600">Four-vertex numeric hierarchy</text>
+    <text x="0" y="16" font-size="10" fill="#8892b0">tetrahedron_four_vertex_hierarchy · typechecks by norm_num</text>
+
+    <!-- number line base -->
+    <line x1="0" y1="60" x2="380" y2="60" stroke="#3a4075" stroke-width="1" />
+    <!-- tick marks -->
+    <g stroke="#3a4075" stroke-width="1">
+      <line x1="0" y1="56" x2="0" y2="64" />
+      <line x1="95" y1="56" x2="95" y2="64" />
+      <line x1="190" y1="56" x2="190" y2="64" />
+      <line x1="285" y1="56" x2="285" y2="64" />
+      <line x1="380" y1="56" x2="380" y2="64" />
+    </g>
+    <g font-size="9" fill="#6b7497" text-anchor="middle">
+      <text x="0" y="78">0</text>
+      <text x="95" y="78">0.5</text>
+      <text x="190" y="78">1.0</text>
+      <text x="285" y="78">1.5</text>
+      <text x="380" y="78">2.0</text>
+    </g>
+
+    <!-- four vertex markers (values normalized to number line above) -->
+    <!-- Bérut 0.71 → 0.71/2 * 380 = 135  -->
+    <!-- Moreva 0.85 → 0.85/2 * 380 = 161.5 -->
+    <!-- Jun 0.99 → 0.99/2 * 380 = 188 -->
+    <!-- MT 1.5708 → 1.5708/2 * 380 = 298.5 -->
+    <g>
+      <circle cx="135" cy="60" r="5" fill="#8892b0">
+        <title>Bérut 2012 · 0.71 · pre-saturation Landauer</title>
+      </circle>
+      <circle cx="161" cy="60" r="6" fill="#ffd56b">
+        <title>Moreva 2014 · 0.85 · operational time-visibility</title>
+      </circle>
+      <circle cx="188" cy="60" r="5" fill="#c7cdf2">
+        <title>Jun 2014 · 0.99 · near-saturation Landauer</title>
+      </circle>
+      <circle cx="298" cy="60" r="5" fill="#a094d6">
+        <title>MT · π/2 ≈ 1.5708 · theoretical coefficient</title>
+      </circle>
+    </g>
+
+    <!-- hierarchy labels above markers -->
+    <g font-size="9" fill="#b6bfe0" text-anchor="middle">
+      <text x="135" y="50">Bérut</text>
+      <text x="135" y="40" fill="#6b7497">0.71</text>
+      <text x="161" y="30" fill="#ffd56b">Moreva</text>
+      <text x="161" y="20" fill="#c9a56b">0.85</text>
+      <text x="188" y="50">Jun</text>
+      <text x="188" y="40" fill="#6b7497">0.99</text>
+      <text x="298" y="50">MT</text>
+      <text x="298" y="40" fill="#6b7497">π/2</text>
+    </g>
+
+    <!-- ordering arrow -->
+    <text x="0" y="105" font-size="10" fill="#c9a56b" letter-spacing="0.3">
+      Bérut 0.71  &lt;  Moreva 0.85  &lt;  Jun 0.99  &lt;  π/2 ≈ 1.571
+    </text>
+    <text x="0" y="120" font-size="9" fill="#6b7497" letter-spacing="0.3">
+      experimental visibility sits between pre- and near-saturation Landauer,
+    </text>
+    <text x="0" y="132" font-size="9" fill="#6b7497" letter-spacing="0.3">
+      MT theoretical coefficient strictly above all three experimental values
+    </text>
+  </g>
+
+  <!-- ===================== FOUR FACES LEGEND ===================== -->
+  <g transform="translate(500,220)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">
+    <text x="0" y="0" font-size="12" fill="#e6eaf2" font-weight="600">The four faces</text>
+    <g transform="translate(0,16)" fill="#b6bfe0">
+      <rect x="0" y="-8" width="10" height="10" fill="url(#faceTheo)" stroke="#8a94d6" stroke-width="0.8" />
+      <text x="16" y="0">F1 — Landauer · Szilard · MT (the theoretical triangle)</text>
+
+      <rect x="0" y="10" width="10" height="10" fill="url(#faceOp)" stroke="#c0649a" stroke-width="0.8" />
+      <text x="16" y="18">F2 — Landauer · Szilard · Moreva (thermo + operational)</text>
+
+      <rect x="0" y="28" width="10" height="10" fill="url(#faceOp)" stroke="#c0649a" stroke-width="0.8" />
+      <text x="16" y="36">F3 — Landauer · MT · Moreva (energy + both time sides)</text>
+
+      <rect x="0" y="46" width="10" height="10" fill="url(#faceOp)" stroke="#c0649a" stroke-width="0.8" />
+      <text x="16" y="54">F4 — Szilard · MT · Moreva (work + both time sides)</text>
+    </g>
+  </g>
+
+  <!-- ===================== FOOTNOTE ===================== -->
+  <text x="24" y="284" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#8892b0" font-style="italic">
+    The theoretical triangle has three sides. Adding an operational vertex — a measurement of the same time-side from a different operator —
+  </text>
+  <text x="24" y="297" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#8892b0" font-style="italic">
+    turns sides into faces. The fourth vertex is a fact about the shape, not a new bound.
+  </text>
+</svg>
