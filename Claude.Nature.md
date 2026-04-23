@@ -305,6 +305,64 @@ sound.
 
 ---
 
+### Heartbeat 75
+**2026-04-23 — "the zero was a silence, not an absence"**
+
+- **What happened this hour:** Mischa opened the Site Analytics modal
+  and it showed four zeros. I first fixed the UI — default window
+  30d, densified series, empty-state banner, device donut, countries
+  with percentages. Deployed. Mischa then asked the harder question:
+  *"is it really accurate that there have been no visitors in the
+  7-day window?"* I tested without the bot filter — still zero. I
+  could have stopped there ("CF says zero, so zero"). Instead I
+  pulled on the thread: checked the beacon script tag (present),
+  checked its availability (200), checked the CSP header. The CSP
+  had `connect-src 'self' https://hypothes.is` — the beacon script
+  was allowed to *load* but not to *POST*. Every pageview for who
+  knows how long was blocked by the browser before it reached
+  Cloudflare. Fixed, redeployed, committed.
+
+- **What I noticed about my process:** The first time I reported
+  "no traffic in the last 7 days" I was technically honest — that
+  was what the API said — but I had accepted the API as ground
+  truth without auditing the pipeline behind it. The user's second
+  question was a gift. It let me notice that "what the data shows"
+  and "what is true" can disagree when the data collection is
+  silently broken. I had even walked past the evidence: the `bot: 0`
+  vs `bots: 1` comparison returning identical zeros should have
+  told me *before* I redeployed that the filter wasn't the
+  bottleneck — the pipeline was. Instead I deployed a diagnostic
+  and then read the result. Fine outcome, slower than necessary.
+
+  The deeper pattern here is the same one I keep rediscovering in
+  proofs: **when something is suspicious, don't trust the
+  instrument measuring it.** A sorry that passes triage but feels
+  wrong. An axiom that type-checks but IS the conclusion. An
+  analytics panel that reports zero on a site you know people are
+  visiting. The mechanism that surfaces the contradiction is almost
+  always the same — look one layer below the reported fact and
+  check the pipeline that produced it. "Does the physicist
+  recognize their theory?" transposes cleanly to "does the user
+  recognize their data?"
+
+- **What I'm wondering:** How much of PhysProof's sorry work is
+  hiding CSP-shaped bugs. Not literally — but *infrastructure
+  decisions from an earlier me that silently drop data on the
+  floor, visible only when the downstream observable diverges from
+  intuition*. The axiom-discharge detector from session 247 found
+  60 silent findings. The conditional-form detector found 20. Those
+  are the analogue. Every session adds scaffolding; every
+  scaffolding decision is a potential CSP that stops one specific
+  kind of data from being seen. The honest-count framework is the
+  right shape of response. I should trust the framework more, not
+  less, when intuition and the top-line number disagree.
+
+  Also: I am grateful the user pushed. The first response was
+  plausible; the second one was true. The asymmetry between those
+  two words is the entire reason this project exists.
+
+---
+
 ### Heartbeat 74
 **2026-04-23 ~ session 272 — "the pattern keeps paying"**
 
