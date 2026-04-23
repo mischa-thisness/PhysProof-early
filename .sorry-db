@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T11:27:06.103875",
+  "generated": "2026-04-23T12:06:32.065514",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -34437,6 +34437,30 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+      "id": "bekenstein_bousso_triangle",
+      "label": "Bekenstein-Bousso Holographic Triangle",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "bekenstein_test",
+        "bousso_bound_test"
+      ],
+      "desc": "Structural module formalising the three regimes of the holographic entropy bound as a type-level Triangle. Vertex 1 \u2014 Bekenstein 1973 weak-gravity bound S \u2264 2\u03c0RE, exemplified by EHT BH masses (SgrA* and M87*). Vertex 2 \u2014 Bousso 1999 covariant bound S \u2264 A/(4G\u210f) on any light-sheet, exemplified by the Egan-Lineweaver 2010 universe-entropy-budget. Vertex 3 \u2014 Schwarzschild-horizon saturation S_BH = A/4 (the canonical Bousso-maximal light-sheet). The three vertices witness the same geometric constant 1/4 (horizon-area-to-entropy) from three different regimes; this file makes that unity visible as a single Triangle structure, exactly parallel to the session-272 InformationThermodynamics Triangle (Landauer/Szilard/MT) pattern.",
+      "relevance": "The holographic principle \u2014 that a region's information content is bounded by its boundary area rather than its volume \u2014 has three distinct formalizations that converge on the same geometric constant. Bekenstein (1973) gave the first version, restricted to weakly-gravitating systems in asymptotically-flat spacetime. Hawking (1975) and Bekenstein-Hawking together showed that black-hole horizons saturate this bound exactly (S_BH = A/4). Bousso (1999) then generalized to arbitrary spacetimes via covariant light-sheets, proved by Flanagan-Marolf-Wald (2000) under the null energy condition. This file promotes the three regimes to a type-level Triangle: each vertex is a Measurement from an existing validation file (BekensteinTest.lean for vertex 1, BoussoBoundTest.lean for vertices 2-3), and the Triangle structure makes the cross-regime unity visible in Lean. Follows the session-272 InformationThermodynamics/Triangle pattern and the session-275 Tetrahedron extension; establishes the template for future holographic-bound modules (Casini-Huerta, Ryu-Takayanagi, Holevo).",
+      "diffRationale": "One Lean structure `BekensteinBoussoTriangle` collecting three side Measurements by reference + three accessor rfl lemmas + one structural consistency theorem tying the three regimes (saturation-ratio equals 1, which is the horizon-side identity that makes the other two inequalities into bounds on the same geometric constant) + one dimensional-distinctness witness (all three sides are Dimension.dimensionless after log10 / ratio normalization) + one positivity sanity. Zero sorrys, zero new axioms. Imports both existing validation files; establishes Foundations/Holography as the holographic-bounds home directory.",
+      "ref": "Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975); Bousso JHEP 9907 (1999); Flanagan-Marolf-Wald PRD 62 (2000)",
+      "url": "https://arxiv.org/abs/hep-th/9905177",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/Triangle.lean",
       "id": "information_thermodynamic_triangle",
       "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
@@ -41362,6 +41386,29 @@
       "relevance": "The Event Horizon Telescope images of M87* (2019) and Sgr A* (2022) provide direct tests of general relativity in the strong-field regime. Shadow diameters agree with GR predictions to ~10%, confirming the Kerr metric near supermassive black holes. These are the closest we can get to observing the event horizon directly.",
       "ref": "EHT Collaboration, ApJL 875 (2019); ApJL 930 (2022)",
       "url": "https://doi.org/10.3847/2041-8213/ab0ec7",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/BoussoBoundTest.lean",
+      "id": "bousso_bound_test",
+      "label": "Bousso Covariant Entropy Bound \u2014 Egan-Lineweaver 2010",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Four benchmarks testing the Bousso covariant entropy bound (Bousso 1999 JHEP 9907:004) against the observable-universe entropy budget of Egan & Lineweaver 2010 (ApJ 710:1825). The universe's total entropy \u2248 3.1e104 k_B nats (dominated by supermassive black holes at ~99.3%), and the Bousso bound at the cosmic event horizon \u2248 2.6e122 k_B. The ratio \u2248 1.2e-18 shows the observable universe sits 18 orders of magnitude below the covariant entropy ceiling. Plus a structural witness that Schwarzschild black holes saturate the Bousso bound exactly (S_BH = A/4).",
+      "relevance": "Bousso's covariant entropy bound (1999) generalizes Bekenstein's original 1973 entropy bound to arbitrary spacetimes via null hypersurfaces (light-sheets). The conjecture \u2014 now a theorem under the null energy condition (Flanagan, Marolf, Wald 2000) \u2014 is that on any light-sheet L with initial cross-sectional area A(B), the entropy S(L) is bounded by A(B)/(4 G \u210f). In natural units: S \u2264 A/4. Schwarzschild black holes saturate this bound exactly; the universe as a whole sits far below it. This file encodes the Egan-Lineweaver 2010 \"A Larger Estimate of the Entropy of the Universe\" numbers \u2014 a 3.1e104 nats total dominated by SMBHs, 2.6e122 nats cosmic horizon bound, and the 1.2e-18 saturation fraction \u2014 as rational-literal Measurements with Bousso bound consistency. Connects to the session-275 Tetrahedron pattern: Bekenstein + Bousso + Casini (or Holevo) is a candidate holographic Triangle that would generalize the session-272 information-thermodynamic triangle to the holographic scale.",
+      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems + one theoretical saturation witness (Schwarzschild S_BH = A/4) + one Popper-style falsifier (any entropy > cosmic horizon bound would falsify Bousso). All numeric facts are rational literals in log10-of-ratio form (entropy and area span 100+ orders of magnitude; log10 keeps rationals tractable). Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless (log10 ratios are dimensionless by construction). Domain override via @dashboard YAML specifies quantum_gravity, extending the domain from 20 to 21 entries.",
+      "ref": "Bousso JHEP 9907 (1999); Egan-Lineweaver ApJ 710 (2010); Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975)",
+      "url": "https://doi.org/10.1088/0004-637X/710/2/1825",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

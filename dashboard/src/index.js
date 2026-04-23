@@ -8,6 +8,7 @@ import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
 import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
+import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -195,6 +196,30 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         var figSvg = AWARENESS_FIGURES[figName];
         if (!figSvg) return new Response("Figure not found", { status: 404 });
         return new Response(figSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // In-Verse paper — "The In-Verse Elephant, Compiled" (paper/in-verse-elephant/)
+      if (path === "/in-verse" || path === "/in-verse/") {
+        return new Response(IN_VERSE_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/in-verse/figures/") && path.endsWith(".svg")) {
+        var ivFigName = path.slice("/in-verse/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(ivFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var ivFigSvg = IN_VERSE_FIGURES[ivFigName];
+        if (!ivFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(ivFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

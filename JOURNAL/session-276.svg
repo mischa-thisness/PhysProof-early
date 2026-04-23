@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 276 — Bekenstein-Bousso holographic triangle: three regimes of the entropy bound">
+  <title>Session 276 — Holographic Entropy Triangle (Bekenstein / Bousso / Saturation)</title>
+  <defs>
+    <radialGradient id="space" cx="30%" cy="30%" r="110%">
+      <stop offset="0%" stop-color="#0a0f24" />
+      <stop offset="50%" stop-color="#050818" />
+      <stop offset="100%" stop-color="#010206" />
+    </radialGradient>
+
+    <!-- horizon gradient -->
+    <radialGradient id="horizonGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7a13b" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#d95b2c" stop-opacity="0.8" />
+      <stop offset="75%" stop-color="#6c1a18" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#120507" stop-opacity="0.1" />
+    </radialGradient>
+
+    <!-- event horizon ring -->
+    <radialGradient id="eventRing" cx="50%" cy="50%" r="50%">
+      <stop offset="65%" stop-color="#f0f0f0" stop-opacity="0" />
+      <stop offset="80%" stop-color="#f5d48e" stop-opacity="0.8" />
+      <stop offset="92%" stop-color="#d98a2c" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#d98a2c" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- cosmic light-sheet gradient -->
+    <linearGradient id="lightSheet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4b74d4" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#6c3fb8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#0b0f2a" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- weak-gravity body -->
+    <radialGradient id="weakBody" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c9d4f2" stop-opacity="0.9" />
+      <stop offset="90%" stop-color="#6b7497" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#3a4075" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- starfield pattern -->
+    <pattern id="stars" width="70" height="70" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="23" r="0.8" fill="#c9d4f2" opacity="0.6" />
+      <circle cx="48" cy="55" r="0.5" fill="#e6eaf2" opacity="0.4" />
+      <circle cx="35" cy="10" r="0.6" fill="#f0f0f0" opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- deep space background -->
+  <rect width="900" height="300" fill="url(#space)" />
+  <rect width="900" height="300" fill="url(#stars)" />
+
+  <!-- title -->
+  <text x="24" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#e6eaf2" font-style="italic">
+    Session 276 — Three regimes, one geometric constant
+  </text>
+  <text x="24" y="46" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#8892b0" letter-spacing="0.5">
+    Bekenstein 1973 · Bekenstein-Hawking 1975 · Bousso 1999 — S(area) / (A · ¼) along three geometries
+  </text>
+
+  <!-- ============= VERTEX 1: weak-gravity body (Bekenstein) ============= -->
+  <g transform="translate(140,170)" id="weakGravity">
+    <circle cx="0" cy="0" r="34" fill="url(#weakBody)" stroke="#8a94d6" stroke-width="0.8" opacity="0.9" />
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#8a94d6" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.4" />
+    <text x="0" y="-58" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#c9d4f2" font-weight="600">Bekenstein 1973</text>
+    <text x="0" y="-42" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#8892b0">weak-gravity body</text>
+    <text x="0" y="60" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#c9d4f2">S ≤ 2π R E</text>
+    <text x="0" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#6b7497">witness: M87* = 6.5 × 10⁹ M☉ (EHT 2019)</text>
+  </g>
+
+  <!-- ============= VERTEX 2: horizon (Saturation) ============= -->
+  <g transform="translate(450,170)" id="horizon">
+    <!-- bright event-horizon ring -->
+    <circle cx="0" cy="0" r="50" fill="url(#eventRing)" />
+    <!-- the horizon itself -->
+    <circle cx="0" cy="0" r="38" fill="url(#horizonGrad)" stroke="#f5d48e" stroke-width="0.8" opacity="0.95" />
+    <!-- photon-ring hint -->
+    <ellipse cx="0" cy="0" rx="50" ry="12" fill="none" stroke="#f5d48e" stroke-width="0.4" opacity="0.6" />
+    <!-- inner shadow -->
+    <circle cx="0" cy="0" r="22" fill="#070912" opacity="0.85" />
+
+    <text x="0" y="-78" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffd56b" font-weight="600">Bekenstein-Hawking 1975</text>
+    <text x="0" y="-62" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#f4c06b">horizon — exact saturation</text>
+    <text x="0" y="82" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#ffd56b">S_BH = A / 4</text>
+    <text x="0" y="97" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#c9a56b">witness: S_BH / (A/4) = 1 (exact)</text>
+  </g>
+
+  <!-- ============= VERTEX 3: light-sheet (Bousso) ============= -->
+  <g transform="translate(770,170)" id="lightSheetGroup">
+    <!-- curved light-sheet surface: three-arc spiral -->
+    <path d="M -45,40 Q -10,-30 30,-40 Q 55,-15 45,30 Q 15,60 -45,40 Z"
+          fill="url(#lightSheet)" stroke="#7a97d6" stroke-width="0.8" opacity="0.85" />
+    <!-- stippled expansion pattern -->
+    <g fill="#6b7497" opacity="0.5">
+      <circle cx="-22" cy="15" r="0.8" />
+      <circle cx="-5" cy="-10" r="0.8" />
+      <circle cx="18" cy="5" r="0.8" />
+      <circle cx="25" cy="-20" r="0.8" />
+      <circle cx="-10" cy="30" r="0.8" />
+      <circle cx="10" cy="25" r="0.8" />
+    </g>
+    <!-- direction arrow -->
+    <path d="M 55,-15 L 72,-22 M 68,-22 L 72,-22 L 72,-18" stroke="#7a97d6" stroke-width="1.4" fill="none" stroke-linecap="round" />
+
+    <text x="0" y="-65" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#c9d4f2" font-weight="600">Bousso 1999</text>
+    <text x="0" y="-49" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#8892b0">covariant light-sheet</text>
+    <text x="0" y="78" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#c9d4f2">S(L) ≤ A / (4 G ℏ)</text>
+    <text x="0" y="93" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#6b7497">witness: S_universe = 10¹⁰⁴·⁴⁹ (E-L 2010)</text>
+  </g>
+
+  <!-- ============= CONNECTING TRIANGLE EDGES ============= -->
+  <g fill="none" stroke="#5a6ed3" stroke-width="1.1" opacity="0.45">
+    <!-- Bekenstein - Saturation -->
+    <line x1="180" y1="170" x2="410" y2="170" stroke-dasharray="6 3" />
+    <!-- Saturation - Bousso -->
+    <line x1="490" y1="170" x2="725" y2="170" stroke-dasharray="6 3" />
+    <!-- Bekenstein - Bousso (outer arc) -->
+    <path d="M 145 128 Q 450 60 770 128" stroke-dasharray="4 4" opacity="0.3" />
+  </g>
+
+  <!-- ============= SHARED CONSTANT 1/4 IN THE CENTER ============= -->
+  <g transform="translate(450,93)">
+    <rect x="-65" y="-22" width="130" height="38" rx="6" fill="#2a3150" stroke="#7a97d6" stroke-width="1" opacity="0.85" />
+    <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#e6eaf2" font-style="italic">shared constant</text>
+    <text x="0" y="14" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#ffd56b" font-weight="700">¼ · A_horizon</text>
+  </g>
+
+  <!-- ============= 17-OOM MARGIN VISUALIZATION ============= -->
+  <g transform="translate(80,268)">
+    <!-- log scale bar showing 17-OOM margin -->
+    <rect x="0" y="0" width="740" height="6" fill="#1a2240" stroke="#3a4075" stroke-width="0.6" />
+    <!-- universe entropy marker at left -->
+    <circle cx="40" cy="3" r="4" fill="#c9d4f2">
+      <title>Universe entropy log10 ≈ 104.49 (Egan-Lineweaver 2010)</title>
+    </circle>
+    <!-- Bousso bound marker at right -->
+    <circle cx="735" cy="3" r="4" fill="#ffd56b">
+      <title>Cosmic horizon Bousso bound log10 ≈ 122.41</title>
+    </circle>
+    <!-- 17 OOM annotation -->
+    <text x="40" y="-2" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#c9d4f2">S_universe 10¹⁰⁴·⁵</text>
+    <text x="735" y="-2" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#ffd56b">Bousso 10¹²²·⁴</text>
+    <text x="385" y="-2" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#f4c06b" font-style="italic">17 orders of magnitude of headroom</text>
+    <text x="385" y="20" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#8892b0">the observable universe sits far below the covariant entropy ceiling</text>
+  </g>
+</svg>

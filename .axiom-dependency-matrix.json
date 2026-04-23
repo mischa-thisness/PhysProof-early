@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T17:27:19.867424+00:00",
+  "generated": "2026-04-23T18:06:45.547423+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -3811,6 +3811,34 @@
         "PhysProof.pathVelocity_const_coords",
         "PhysProof.pathVelocity_coords"
       ]
+    },
+    {
+      "name": "universe_entropy_egan_lineweaver_log10",
+      "display_name": "Universe entropy (Egan-Lineweaver 2010), log10 in k_B nats",
+      "file": "PhysProof/Validation/BoussoBoundTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "cosmic_horizon_bousso_bound_log10",
+      "display_name": "Bousso bound at cosmic event horizon (Egan-Lineweaver 2010), log10 in k_B",
+      "file": "PhysProof/Validation/BoussoBoundTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "smbh_entropy_dominance_fraction",
+      "display_name": "SMBH fraction of total universe entropy (Egan-Lineweaver 2010)",
+      "file": "PhysProof/Validation/BoussoBoundTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "schwarzschild_bousso_saturation_ratio",
+      "display_name": "Schwarzschild black-hole Bousso saturation S_BH / (A/4)",
+      "file": "PhysProof/Validation/BoussoBoundTest.lean",
+      "pass": true,
+      "axioms_required": []
     },
     {
       "name": "hensen_lhv_violation",
@@ -9116,7 +9144,7 @@
   },
   "stats": {
     "total_axioms": 128,
-    "total_experiments": 163,
+    "total_experiments": 167,
     "axioms_with_experiment_coverage": 43,
     "coverage_pct": 33.6,
     "axioms_with_any_usage": 66,

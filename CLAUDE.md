@@ -596,7 +596,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T11:27:22-06:00 -->
+<!-- Last updated: 2026-04-23T12:06:48-06:00 -->
 
 ## Current Project State
 
@@ -626,17 +626,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       275 sessions
+       276 sessions
 
 ### Next Priority
-1. **FockSpace refactor** — now 10 sessions deferred (266-275).
-   Still the dominant carry-forward. The Mischa-time constraint
-   remains; autonomous loops cannot safely land it.
-
-2. **BekensteinBoussoHolevo holographic triangle** — now has a
-   template to follow (the Tetrahedron pattern). First step is
-   still a Bousso-bound validation file; then a Triangle + maybe
-   Tetrahedron (with Casini-Huerta entropy as a potential fourth
-   vertex). A dedicated session's worth of work.
-
-3. **Dashboar
+1. **Extend to a holographic Tetrahedron.** Following the session-
+   275 pattern: add a fourth vertex for a distinct characterization
+   of the holographic bound. Candidates:
+   - **Ryu-Takayanagi** — `S(A) = Area(γ_A)/(4G)` in AdS/CFT. This
+     is the *entanglement-entropy* face of the bound.
+   - **Casini-Huerta** — proof of Bekenstein from relative-entropy
+     positivity. This is the *information-geometric* face.
+   - **Holevo** — classical capacity of a quantum channel. This is
+     the *

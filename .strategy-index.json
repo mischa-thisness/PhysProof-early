@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T11:27:06.490435",
+  "generated": "2026-04-23T12:06:32.461539",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12265,6 +12265,44 @@
       "session": 275,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Validation-file-first, structural-module-second cadence.**",
+      "session": 276,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Log10 encoding for cosmological-scale quantities.** \u211a rational",
+      "session": 276,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Honest dimension recording.** When the initial",
+      "session": 276,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Two Triangle families now.** `InformationThermodynamics.Triangle`",
+      "session": 276,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "InformationThermodynamics.Triangle"
+      ]
+    },
+    {
+      "description": "**Dimension heterogeneity is structural content, not noise.** The",
+      "session": 276,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Arc-opening cost.** Session 272 created the info-thermo",
+      "session": 276,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14311,6 +14349,21 @@
       "type": "discovery",
       "context": "information_thermodynamic_tetrahedron",
       "description": "four-vertex hierarchy: B\u00e9rut 0.71 < Moreva operational 0.85 < Jun 0.99 < MT \u03c0/2 \u2248 1.5708. Experimental visibility sits between the two Landauer saturation regimes. Physically meaningful \u2014 it means the PW operational bound is tighter than Landauer pre-saturation but looser than Landauer near-saturati"
+    },
+    {
+      "type": "strategy",
+      "context": "session_276",
+      "description": "session 276: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_276",
+      "description": "selected plan: open holographic-bounds arc. Bousso covariant entropy bound (1999) is the natural companion to Bekenstein's original entropy bound (1973). Both bound entropy by geometric surface area, but Bousso's is a *covariant* refinement applicable to any light-sheet. Precedent: the Triangle patt"
+    },
+    {
+      "type": "discovery",
+      "context": "bekenstein_bousso_triangle",
+      "description": "honest dimension discovery: m87_mass.dimension = Dimension.mass_, not dimensionless. Initial rfl failed; kept as-is (not forced), recorded as a mixed-dimensional triangle. Unlike the session-272 info-thermo triangle where all sides are dimensionless, the holographic triangle has one dimensional side"
     }
   ],
   "effectiveness": [
@@ -18064,10 +18117,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1699,
+    "journal_insights": 1705,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 9,
+    "activity_events": 12,
     "effectiveness_scored": 249
   },
   "by_module": {
