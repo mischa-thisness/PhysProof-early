@@ -4251,3 +4251,317 @@
 }
 [17:28:34] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [17:28:35] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[17:28:37] pipeline_step | phase_d | end: pushed c08af453 to Forgejo
+[17:28:37] session_end | 290 | Session 289 discovered a class of cross-surface drift the structural. 0 open, 0 done
+[17:28:37] context |  | 226774/1000000
+[17:28:38] limits |  | 5h:20/100/12681,7d:12/100/178281
+[17:28:39] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16083,
+  "tokens_per_proof": 190001,
+  "proof_velocity_h": 2.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 24,
+  "ts": "2026-04-23T17:28:39"
+}
+[17:29:18] context |  | 226774/1000000
+[17:29:18] limits |  | 5h:20/100/12641,7d:12/100/178241
+[17:29:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16123,
+  "tokens_per_proof": 190001,
+  "proof_velocity_h": 2.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 24,
+  "ts": "2026-04-23T17:29:19"
+}
+[17:30:13] pipeline_step | complete | session 290 complete: +-765 proofs, 0 done, 116s
+[17:30:13] calibration | loop_iter_3 | [auto] iteration 2 closed: session 290: 1 atomic commit (9fa7b2d6) — scripts/check-glossary-semantic.py + make glossary-semantic. Turned s289 reader-discovery into durable tooling: 7-fixture self-test codifies the witness-depth/proof-kind slug-mismatch drift as regression test. Linter flags slug-shaped link text whose slug differs from href anchor. Current glossary clean. Session 290 journal + SVG also committed (bb583ef5).
+[17:30:14] session_start | session_291 | session 291 starting
+[17:30:15] pipeline_step | build | session 291: build clean
+[17:30:16] context |  | 226774/1000000
+[17:30:16] pipeline_step | integrity | session 291: warm start — integrity skipped
+[17:30:17] limits |  | 5h:20/100/12582,7d:12/100/178182
+[17:30:18] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16182,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 25,
+  "ts": "2026-04-23T17:30:18"
+}
+[17:30:23] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[17:30:24] pipeline_step | integrity | session 291: all checks complete (0 failures)
+[17:30:24] briefing | session_291 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[17:30:24] briefing | session_291 | compose start
+[17:31:29] briefing | session_291 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[17:31:29] briefing | session_291 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[17:31:29] briefing | session_291 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[17:31:30] briefing | session_291 | tier: SELF-AUDIT (blind spots · instructions)
+[17:31:30] briefing | session_291 | compose complete · 306KB · 48 sections
+[17:31:30] pipeline_step | briefing | session 291: briefing written (306KB)
+[17:31:33] context |  | 0/1000000
+[17:31:34] context |  | 226774/1000000
+[17:31:35] limits |  | 5h:20/100/12504,7d:12/100/178104
+[17:31:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16260,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 27,
+  "ts": "2026-04-23T17:31:35"
+}
+[17:31:36] build | 291 | session start: build clean (1 lines, 0
+0 sorry)
+[17:31:38] context |  | 226774/1000000
+[17:31:40] limits |  | 5h:20/100/12499,7d:12/100/178099
+[17:31:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16265,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 27,
+  "ts": "2026-04-23T17:31:41"
+}
+[17:32:18] strategy | session_291 | session 291: briefing ingested; specific strategy events to follow as work begins
+[17:32:18] session_start | session_291 | briefing ingested — session 291 active
+[17:32:19] session_start | session_291 | loop iter 3 · 20% budget · 210m left · last 2 commits were glossary-arc work. Shifting register per briefing item (2): 'deliberately NOT extending the glossary arc would be informative.' Candidate: briefing item (3) — surface the 5-session natural-completion pattern into docs/SESSION-PROTOCOL.md as policy, not override.
+[17:32:44] context |  | 234146/1000000
+[17:32:46] limits |  | 5h:21/100/12433,7d:12/100/178033
+[17:32:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16331,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 28,
+  "ts": "2026-04-23T17:32:47"
+}
+[17:33:50] context |  | 246386/1000000
+[17:33:51] limits |  | 5h:21/100/12368,7d:12/100/177968
+[17:33:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16396,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 29,
+  "ts": "2026-04-23T17:33:52"
+}
+[17:34:54] context |  | 248195/1000000
+[17:34:56] limits |  | 5h:21/100/12304,7d:12/100/177904
+[17:34:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16460,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 30,
+  "ts": "2026-04-23T17:34:56"
+}
+[17:35:43] proved | fockspace-blueprint | docs/FOCKSPACE-BLUEPRINT.md landed (commit 91248c66, 248 insertions). Consolidates the scattered session-268/269 planning into a single discoverable pre-plan for the 500-line refactor. Covers: gap, architecture, 4-step path, 3-commit split, integration points, risks, testing. CLAUDE.md pointer added under reference-only docs. The two open FockSpace sorrys now have a written blueprint the next 5h-block session can consume directly.
+[17:35:46] pattern | register-shift | three atomic commits across three iterations — s289 glossary fix, s290 linter, s291 blueprint. Register shifted from 'fix' to 'infrastructure' to 'planning'. Each commit serves a different future-me: s289 serves today's reader, s290 serves tomorrow's reader, s291 serves the 5h-block session whenever it arrives. The loop discovered 'what shape of work compounds' by trying several.
+[17:35:59] context |  | 0/1000000
+[17:36:01] limits |  | 5h:21/100/12238,7d:12/100/177838
+[17:36:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16526,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-23T17:36:02"
+}
+[17:37:05] context |  | 0/1000000
+[17:37:06] limits |  | 5h:21/100/12173,7d:12/100/177773
+[17:37:07] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16591,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 60.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-23T17:37:07"
+}
+[17:37:46] insight | session_291 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 291 — the pre-plan. Blueprint for the 500-line FockSpace completion refactor: algebraic Sym^n(h) replaced by Hilbert completion, instCompleteSpace closes via inferInstance. Four atomic steps, three atomic commits, ~5 hours.">  <title>Session 291 — the pre-plan (FockSpace blueprint)</title>  <defs>    <radialGradient id="bg291" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <!-- blueprint-grid pattern -->    <pattern id="blueprint-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1a2540" stroke-width="0.3" opacity="0.4"/>    </pattern>    <marker id="arrow291" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a28de8"/>    </marker>    <style>      .step-pulse { animation: stp 4s ease-in-out infinite; }      @keyframes stp {        0%, 100% { opacity: 0.72; }        25%      { opacity: 1.0; }        50%      { opacity: 0.72; }      }      .sorry-dim { animation: sdim 3.5s ease-in-out infinite; }      @keyframes sdim {        0%, 100% { opacity: 0.7; }        50%      { opacity: 1.0; }      }      .checkmark-rise {        animation: crise 4s ease-in-out infinite;        transform-origin: center;      }      @keyframes crise {        0%   { opacity: 0.55; transform: scale(0.94); }        50%  { opacity: 1.0;  transform: scale(1.0); }        100% { opacity: 0.55; transform: scale(0.94); }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg291)"/>  <rect width="900" height="300" fill="url(#blueprint-grid)" opacity="0.6"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 291 — the pre-plan (FockSpace blueprint)  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    Not a proof. Not a fix. A written architecture for the only two remaining open sorrys, waiting for a 5h block.  </text>  <!-- =========== THREE STATES DIAGRAM =========== -->  <!-- state 1: current (left) -->  <g transform="translate(40,72)">    <rect x="0" y="0" width="220" height="110" rx="5" fill="#0c1320" stroke="#5a2e2e" stroke-width="0.9" stroke-dasharray="3,2"/>    <text x="12" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#8a5a5a" letter-spacing="0.07em" font-weight="600">      CURRENT · algebraic (sorry)    </text>    <text x="12" y="38" font-family="ui-monospace, monospace" font-size="10" fill="#8892b0">      <tspan fill="#a28de8">def</tspan> BosonNParticleSpace    </text>    <text x="12" y="52" font-family="ui-monospace, monospace" font-size="10" fill="#8892b0">      <tspan fill="#8892b0">    </tspan>(h : Type) (n : ℕ) :=    </text>    <text x="12" y="66" font-family="ui-monospace, monospace" font-size="10" fill="#e6eaf2">      <tspan fill="#8892b0">    </tspan><tspan fill="#d99c3a">Sym[ℂ]^n h</tspan>    </text>    <g class="sorry-dim">      <rect x="12" y="78" width="196" height="22" rx="3" fill="#2a1515" stroke="#8a2a2a" stroke-width="0.6"/>      <text x="110" y="94" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#e26c7a" font-weight="700">instCompleteSpace = sorry</text>    </g>  </g>  <!-- state 2: wrapper (middle) -->  <g transform="translate(340,72)">    <rect x="0" y="0" width="220" height="110" rx="5" fill="#0c1320" stroke="#3a4a68" stroke-width="0.9"/>    <text x="12" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#7ad7f0" letter
+[17:38:09] context |  | 268318/1000000
+[17:38:11] limits |  | 5h:21/100/12109,7d:12/100/177709
+[17:38:11] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 16655,
+  "tokens_per_proof": 248256,
+  "proof_velocity_h": 1.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    283,
+    284,
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 33,
+  "ts": "2026-04-23T17:38:11"
+}
+[17:38:38] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[17:38:39] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready

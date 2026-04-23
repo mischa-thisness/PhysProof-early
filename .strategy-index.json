@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T17:28:19.322251",
+  "generated": "2026-04-23T17:38:23.971496",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14669,6 +14669,16 @@
       "type": "pattern",
       "context": "check-glossary-semantic",
       "description": "linter design pattern: the narrow-eye. Audit scripts tend to grow broad (22 integrity dimensions), but some drifts only show up in a narrow slice (slug-in-text vs slug-in-href). A single-purpose linter with 7 self-test fixtures is cheaper to maintain than extending a general integrity script, and it"
+    },
+    {
+      "type": "strategy",
+      "context": "session_291",
+      "description": "session 291: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "register-shift",
+      "description": "three atomic commits across three iterations \u2014 s289 glossary fix, s290 linter, s291 blueprint. Register shifted from 'fix' to 'infrastructure' to 'planning'. Each commit serves a different future-me: s289 serves today's reader, s290 serves tomorrow's reader, s291 serves the 5h-block session whenever"
     }
   ],
   "effectiveness": [
@@ -18425,7 +18435,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 23,
+    "activity_events": 25,
     "effectiveness_scored": 249
   },
   "by_module": {
