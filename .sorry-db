@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T12:06:32.065514",
+  "generated": "2026-04-23T12:18:28.018281",
   "stats": {
     "total": 2,
     "total_sorry_tokens": 2,
@@ -34432,6 +34432,30 @@
           "type": "book"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Holography/AreaTheorem.lean",
+      "id": "hawking_area_theorem",
+      "label": "Hawking Area Theorem \u2014 GW150914 witness",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "gravitational_wave_test",
+        "measurement"
+      ],
+      "desc": "Formalisation of Hawking's 1971 area theorem (total event-horizon area of a classical BH spacetime is non-decreasing under the null energy condition) and its observational validation via the GW150914 binary-black-hole merger (LIGO-Virgo 2016; Isi-Farr-Giesler-Chatziioannou 2020). Adds two new Measurements for the initial BH masses (36 and 29 M_sun) alongside the existing final-mass Measurement (62.2 M_sun), then proves by rational arithmetic that 62.2\u00b2 > 36\u00b2 + 29\u00b2 \u2014 the area-theorem inequality in mass-squared form. A second structural module in Foundations/Holography alongside the session-276 BekensteinBoussoTriangle.",
+      "relevance": "Hawking (1971 Phys Rev Lett 26:1344) proved that the total surface area of black-hole event horizons never decreases in any classical general-relativistic spacetime satisfying the weak/null energy condition. This is the \"zeroth law analog\" of BH thermodynamics and the structural foundation of Bekenstein-Hawking entropy S_BH = A/4 \u2014 entropy can only increase, just as area can only increase. The first direct observational test is GW150914 (Abbott et al., PRL 116 061102, 2016): two black holes of 36 and 29 solar masses merged into a single 62.2 solar mass black hole, radiating 3.0 M_sun c\u00b2 as gravitational waves. Since horizon area is proportional to M\u00b2 (for Schwarzschild; approximately for Kerr at low spin), the area-theorem check reduces to M_f\u00b2 > M_1\u00b2 + M_2\u00b2, i.e. 62.2\u00b2 > 36\u00b2 + 29\u00b2, i.e. 3868.84 > 2137. Isi-Farr-Giesler-Chatziioannou 2020 (PRL 124 071102) established the area increase at 97% confidence from the GW150914 data. This module exposes the mass-squared arithmetic as a Lean theorem, adds the two initial-mass Measurements to complete the BBH merger triple, and witnesses the Hawking area theorem as an observational + mathematical + thermodynamic fact. Zero sorrys, zero new axioms; companion to BekensteinBousso.lean (the covariant entropy bound at the holographic ceiling) \u2014 together they form the \"static + dynamic\" pair of holographic structural modules.",
+      "diffRationale": "Two new Measurement defs (initial primary + initial secondary, both LIGO-Virgo 2016) + three existing-Measurement accessors + one mass-squared area-theorem inequality (62.2\u00b2 > 36\u00b2 + 29\u00b2 closes by norm_num on rational literals) + one structural witness theorem tying final mass + initial sum + energy radiated into a single consistency statement (via norm_num). All proofs close by push_cast + norm_num. Zero sorrys, zero axioms. Imports GravitationalWaveTest (for gw150914_final_mass, gw150914_energy_radiated). Uses Dimension.mass_ consistently.",
+      "ref": "Hawking Phys Rev Lett 26 (1971); LIGO-Virgo PRL 116 (2016); Isi-Farr-Giesler-Chatziioannou PRL 124 (2020)",
+      "url": "https://doi.org/10.1103/PhysRevLett.26.1344",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

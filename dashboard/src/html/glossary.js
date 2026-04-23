@@ -1,0 +1,192 @@
+// Dashboard glossary standalone page — mirrors docs/DASHBOARD-GLOSSARY.md.
+// Deep-linkable: /glossary#pvm, /glossary#bekenstein, etc.
+// Keep in sync with the markdown source; this HTML is the authoritative
+// render shipped to the browser.
+export const GLOSSARY_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Glossary — PhysProof</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<style>
+  :root {
+    --bg: #0c0d12; --bg2: #15161d; --fg: #e6e6e6; --fg-dim: #aaa; --fg-mute: #777;
+    --accent: #a28de8; --accent2: #7ad7f0; --rule: #2a2b35; --code-bg: #1b1d27;
+    --ok: #6dd58c; --warn: #e2b06c; --bad: #e26c7a;
+  }
+  html { background: var(--bg); color: var(--fg); }
+  body { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; max-width: 820px; margin: 0 auto; padding: 2.4rem 1.2rem 6rem; line-height: 1.68; font-size: 14px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  a:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
+  .back { display: inline-block; margin-bottom: 1.4rem; font-size: 12px; color: var(--fg-dim); border-bottom: 1px dotted var(--fg-dim); }
+  .back:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: #fff; }
+  .subtitle { color: var(--fg-dim); font-size: 12.5px; max-width: 700px; margin: 0 0 2rem; line-height: 1.6; }
+  h2 { font-size: 1.05rem; font-weight: 600; color: var(--accent); margin: 2.4rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); letter-spacing: 0.01em; text-transform: uppercase; font-size: 11px; }
+  h3 { font-size: 1rem; font-weight: 700; color: #fff; margin: 1.3rem 0 0.25rem; scroll-margin-top: 1rem; }
+  h3 .anchor { color: var(--fg-mute); font-size: 11px; margin-left: 8px; font-weight: 400; opacity: 0; transition: opacity 0.15s; border-bottom: none; }
+  h3:hover .anchor { opacity: 1; }
+  h3:target { color: var(--accent); }
+  h3:target::before { content: '▸ '; color: var(--accent); }
+  p { margin: 0.4rem 0 0.8rem; color: var(--fg); }
+  ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+  li { margin: 0.25rem 0; }
+  code { font-family: inherit; background: var(--code-bg); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
+  .katex { font-size: 1em !important; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .footer-note { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--fg-mute); font-size: 11.5px; font-style: italic; }
+  .pill-legend { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; margin-right: 4px; letter-spacing: 0.04em; }
+  .pill-legend.good { background: rgba(109, 213, 140, 0.14); color: var(--ok); }
+  .pill-legend.warn { background: rgba(226, 176, 108, 0.14); color: var(--warn); }
+  .pill-legend.bad  { background: rgba(226, 108, 122, 0.14); color: var(--bad);  }
+  .nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-size: 11px; padding: 0.8rem 1rem; background: var(--bg2); border-radius: 4px; margin: 0 0 1.8rem; }
+  .nav a { color: var(--fg-dim); border-bottom: none; }
+  .nav a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<a class="back" href="/">← Back to dashboard</a>
+<h1>Dashboard Glossary</h1>
+<p class="subtitle">Terms the PhysProof stats bar assumes you know. Written for a physics or CS sophomore who has seen linear algebra and intro quantum mechanics. Every pill modal links here; click a jargon term in a modal to jump to the definition.</p>
+
+<div class="nav">
+  <a href="#sorry-db">sorry-db</a>
+  <a href="#honest-count">honest count</a>
+  <a href="#proof-kind">proof kind</a>
+  <a href="#effort-protocol">effort protocol</a>
+  <a href="#landauer">Landauer</a>
+  <a href="#bekenstein">Bekenstein</a>
+  <a href="#wightman">Wightman</a>
+  <a href="#pvm">PVM</a>
+  <a href="#mass-gap">mass gap</a>
+  <a href="#spectral-gap">spectral gap</a>
+  <a href="#laplacian">Laplacian</a>
+  <a href="#density-matrix">density matrix</a>
+  <a href="#vn-entropy">von Neumann entropy</a>
+  <a href="#quantum-darwinism">quantum Darwinism</a>
+  <a href="#redundancy">redundancy R</a>
+  <a href="#cheeger">Cheeger</a>
+  <a href="#chsh">CHSH</a>
+  <a href="#cfc">CFC</a>
+  <a href="#os-reconstruction">OS reconstruction</a>
+  <a href="#pdg">PDG</a>
+  <a href="#codata">CODATA</a>
+  <a href="#arxiv">arXiv</a>
+</div>
+
+<h2>Project vocabulary</h2>
+
+<h3 id="sorry-db">sorry-db <a class="anchor" href="#sorry-db">¶</a></h3>
+<p>A JSON database at the project root tracking every proof obligation. Each entry is one theorem with a placeholder (Lean's <code>sorry</code> keyword) where the proof should go. Fields include <code>status</code> (open / ready / blocked / stuck / done), <code>difficulty</code>, and attempt history. The dashboard's "proved" and "unblocked" counts come from this file.</p>
+
+<h3 id="honest-count">honest-count framework <a class="anchor" href="#honest-count">¶</a></h3>
+<p>Not every <code>sorry</code>-free theorem counts as a genuine proof. The honest-count framework classifies each completed theorem into one of four <a href="#proof-kind">proof kinds</a>. The point: prevent the headline "proved" count from drifting from the real mathematical content through definitional shortcuts or circular reasoning.</p>
+
+<h3 id="proof-kind">proof kind <a class="anchor" href="#proof-kind">¶</a></h3>
+<p>The four honest classifications of a completed theorem:</p>
+<ul>
+  <li><span class="pill-legend good">genuine</span> real proof, real work</li>
+  <li><span class="pill-legend warn">specified</span> <a href="#conditional-form">conditional-form</a>; the theorem <em>takes its own conclusion as a hypothesis</em> and re-packages it (valid reduction lemma, not a proof of the conclusion itself)</li>
+  <li><span class="pill-legend warn">axiom-discharged</span> proof body is one invocation of a project axiom</li>
+  <li><span class="pill-legend bad">vacuous</span> proved by contradiction from a false hypothesis (<code>exfalso</code>), or the conclusion is literally <code>True</code></li>
+</ul>
+
+<h3 id="conditional-form">conditional form <a class="anchor" href="#conditional-form">¶</a></h3>
+<p>A theorem of shape <code>theorem foo (h : G) : ∃ x, G := ⟨x, h⟩</code> — the hypothesis and the existential conclusion are the same proposition. Detected automatically by <code>detect-conditional-form.py</code>. Such theorems are useful as reduction lemmas but are <em>not proofs of their conclusions</em>, so they're classified as "specified" rather than "genuine".</p>
+
+<h3 id="effort-protocol">effort protocol <a class="anchor" href="#effort-protocol">¶</a></h3>
+<p>Per-target minimum thresholds before a <code>sorry</code> can legitimately be declared blocked: ≥ 5 attempts logged, ≥ 3 structurally distinct strategies tried, ≥ 3 <code>example</code>/<code>#check</code> probes run, ≥ 1 Mathlib search, ≥ 1 counterexample attempt, ≥ 200k tokens spent. A "RED" verdict means the target hasn't earned the right to a <code>sorry</code> yet.</p>
+
+<h3 id="silent-findings">silent findings <a class="anchor" href="#silent-findings">¶</a></h3>
+<p>Theorems a detector flags as conditional-form, axiom-discharged, or vacuous but that are <em>not</em> tracked in <a href="#sorry-db">sorry-db</a>. These are blind-spots — the token-counting scanner says "proved" but the honest-count scanners say "not really." A project target is zero silent findings.</p>
+
+<h3 id="session">session <a class="anchor" href="#session">¶</a></h3>
+<p>One work slot bracketed by <code>make session</code> (opens) and <code>make end</code> (closes + commits). Each session writes <code>JOURNAL/session-NNN.md</code> in three acts (state snapshot, event log, retrospective) plus a hand-composed <code>session-NNN.svg</code>. Gaps in session numbering indicate an aborted session; the phantom-session guard prevents auto-stubs from taking numbers.</p>
+
+<h2>Physics</h2>
+
+<h3 id="landauer">Landauer's principle <a class="anchor" href="#landauer">¶</a></h3>
+<p>Every irreversible bit erasure dissipates at least $k_B T \\ln 2$ joules of heat. At room temperature, this is about $3 \\times 10^{-21}$ J per bit. The principle links information theory to thermodynamics: every <code>lake build</code> of PhysProof dissipates real heat, with a lower bound set by the number of bits erased.</p>
+
+<h3 id="bekenstein">Bekenstein bound <a class="anchor" href="#bekenstein">¶</a></h3>
+<p>Upper bound on the information $I$ that can be contained in a region of space with radius $R$ and energy $E$:</p>
+<p>$$ I \\le \\frac{2\\pi R E}{\\hbar c \\ln 2} $$</p>
+<p>Ties information capacity to geometry. PhysProof's <code>bekenstein_bound</code> theorem is proved sorry-free and anchors the project's information-thermodynamics triangle.</p>
+
+<h3 id="wightman">Wightman axioms <a class="anchor" href="#wightman">¶</a></h3>
+<p>A rigorous axiomatization of quantum field theory in terms of operator-valued distributions. Four axioms: Poincaré covariance (W2), spectral condition (W3), local commutativity (W4), and a cyclic vacuum. Proving a Yang-Mills field theory exists and has a <a href="#mass-gap">mass gap</a> means constructing a Wightman theory on $\\mathbb{R}^4$ that satisfies all four.</p>
+
+<h3 id="pvm">PVM (projection-valued measure) <a class="anchor" href="#pvm">¶</a></h3>
+<p>A map from Borel sets to orthogonal projections on a Hilbert space, satisfying $E(A \\cup B) = E(A) + E(B)$ for disjoint sets. The mathematical machinery behind the spectral theorem — any self-adjoint operator $T$ decomposes as $T = \\int \\lambda \\, dE(\\lambda)$ against its own PVM. Mathlib has the <a href="#cfc">continuous functional calculus</a> but not PVMs directly.</p>
+
+<h3 id="mass-gap">mass gap <a class="anchor" href="#mass-gap">¶</a></h3>
+<p>The smallest positive eigenvalue $\\Delta > 0$ of a Hamiltonian. In Yang-Mills theory, a mass gap means the lightest particle has strictly positive mass — explaining why the nuclear force is short-range. Proving $\\Delta > 0$ for quantum Yang-Mills on $\\mathbb{R}^4$ is one of the seven <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" target="_blank" rel="noopener">Clay Millennium Prize problems</a>.</p>
+
+<h3 id="spectral-gap">spectral gap <a class="anchor" href="#spectral-gap">¶</a></h3>
+<p>Generally: the distance between the smallest eigenvalue of an operator and the next-smallest. For a graph <a href="#laplacian">Laplacian</a> it's $\\lambda_2$, the smallest <em>nonzero</em> eigenvalue, and measures how well-connected the graph is (<a href="#cheeger">Cheeger's inequality</a>). The PhysProof dependency graph has its own spectral gap, separate from the Yang-Mills one it formalizes.</p>
+
+<h3 id="os-reconstruction">OS reconstruction <a class="anchor" href="#os-reconstruction">¶</a></h3>
+<p>Osterwalder–Schrader (1973): a set of axioms on Euclidean Schwinger functions (reflection positivity + symmetry + regularity) from which one can reconstruct a <a href="#wightman">Wightman</a> quantum field theory by Wick-rotating time. The standard rigorous route from Euclidean path integrals back to Minkowski-signature physics.</p>
+
+<h3 id="cfc">CFC (continuous functional calculus) <a class="anchor" href="#cfc">¶</a></h3>
+<p>For a self-adjoint bounded operator $T$ on a Hilbert space, CFC lets you define $f(T)$ for any continuous function $f : \\sigma(T) \\to \\mathbb{C}$ by $f(T) = \\int f(\\lambda) \\, dE(\\lambda)$ — turning the spectrum into a substrate for real analysis. Mathlib has CFC; PhysProof extends it to <a href="#pvm">PVMs</a> for unbounded operators.</p>
+
+<h3 id="chsh">CHSH inequality <a class="anchor" href="#chsh">¶</a></h3>
+<p>Clauser–Horne–Shimony–Holt: a classical bound on correlations between measurements on two particles, $|S| \\le 2$. Quantum mechanics can reach $2\\sqrt{2}$ (Tsirelson's bound). Experiments violating the classical bound rule out local hidden-variable theories. PhysProof's <code>BellTheorem.lean</code> formalizes both bounds sorry-free.</p>
+
+<h2>Graph and information theory</h2>
+
+<h3 id="laplacian">Laplacian <a class="anchor" href="#laplacian">¶</a></h3>
+<p>For a graph with adjacency matrix $A$ and degree matrix $D$ (diagonal, with $D_{ii}$ = degree of node $i$), the Laplacian is</p>
+<p>$$ L = D - A $$</p>
+<p>Its eigenvalues encode graph structure: number of zero eigenvalues = number of connected components; smallest nonzero eigenvalue ($\\lambda_2$) = <a href="#spectral-gap">spectral gap</a>.</p>
+
+<h3 id="density-matrix">density matrix <a class="anchor" href="#density-matrix">¶</a></h3>
+<p>A positive semidefinite matrix $\\rho$ with $\\text{tr}(\\rho) = 1$, representing a quantum state (pure or mixed). Density matrices generalize state vectors to statistical mixtures. Turning a graph <a href="#laplacian">Laplacian</a> into a density matrix via $\\rho = L / \\text{tr}(L)$ lets you apply quantum-information tools (like <a href="#vn-entropy">von Neumann entropy</a>) to classical graphs.</p>
+
+<h3 id="vn-entropy">von Neumann entropy <a class="anchor" href="#vn-entropy">¶</a></h3>
+<p>$$ S(\\rho) = -\\text{tr}(\\rho \\log \\rho) $$</p>
+<p>The quantum analogue of Shannon entropy, measured in bits (using $\\log_2$). For a normalized graph Laplacian, high entropy means the graph's connectivity is spread across many independent modes; low entropy means a few modes dominate (clumpy, brittle structure).</p>
+
+<h3 id="quantum-darwinism">quantum Darwinism <a class="anchor" href="#quantum-darwinism">¶</a></h3>
+<p>Zurek's account of the quantum-to-classical transition: a fact becomes classical (objective, agreed-upon by many observers) when the environment contains many redundant copies of it. On the PhysProof proof graph, a definition becomes "classical" when many other modules depend on it — the more witnesses, the more load-bearing it is.</p>
+
+<h3 id="redundancy">redundancy R <a class="anchor" href="#redundancy">¶</a></h3>
+<p>For a node $v$ in the dependency graph,</p>
+<p>$$ R(v) = \\left| \\{ u : v \\in \\text{blockedBy}(u) \\} \\right| $$</p>
+<p>— the count of modules that depend on $v$. High $R$ means the node is structurally load-bearing; low $R$ means it's a leaf. Nodes with $R \\ge 5$ are called <strong>classical</strong> (in the <a href="#quantum-darwinism">quantum-Darwinism</a> sense).</p>
+
+<h3 id="cheeger">Cheeger inequality <a class="anchor" href="#cheeger">¶</a></h3>
+<p>Connects the <a href="#spectral-gap">spectral gap</a> of a graph Laplacian to its worst-case bottleneck:</p>
+<p>$$ \\tfrac{1}{2}\\lambda_2 \\le h(G) \\le \\sqrt{2 \\lambda_2} $$</p>
+<p>where $h(G)$ is the minimum edge-cut ratio. A large spectral gap means no single dependency can cripple the graph. Useful for reasoning about proof-graph resilience.</p>
+
+<h2>Data sources</h2>
+
+<h3 id="pdg">PDG <a class="anchor" href="#pdg">¶</a></h3>
+<p>The Particle Data Group (<a href="https://pdg.lbl.gov/" target="_blank" rel="noopener">pdg.lbl.gov</a>) publishes the <em>Review of Particle Physics</em>, the canonical reference for particle masses, widths, branching ratios, and fundamental constants. <code>ParticleZooTest.lean</code> encodes PDG 2024 values as formal theorems; the dashboard's "validated" pill checks whether PhysProof's formal bounds clear the real measurements.</p>
+
+<h3 id="codata">CODATA <a class="anchor" href="#codata">¶</a></h3>
+<p>Committee on Data for Science and Technology — publishes evaluated values of fundamental constants ($c$, $\\hbar$, $G$, $k_B$, fine structure constant, etc.) approximately every four years. <code>FundamentalConstantsTest.lean</code> encodes CODATA 2022 values and proves, for example, the $3.1\\sigma$ shift in the fine structure constant between the 2018 and 2022 tables.</p>
+
+<h3 id="arxiv">arXiv <a class="anchor" href="#arxiv">¶</a></h3>
+<p>The preprint server at <a href="https://arxiv.org/" target="_blank" rel="noopener">arxiv.org</a>. Many PhysProof validation files cite an arXiv ID directly — e.g., the Cubitt–Pérez-García–Wolf spectral-gap undecidability result at arXiv:1502.04573 — tying the Lean theorem to the original paper's measurement or bound.</p>
+
+<p class="footer-note">This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue on <a href="https://git.sr.ht/~thisness/PhysProof" target="_blank" rel="noopener">sourcehut</a>.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"><\/script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$",  right: "$",  display: false }
+    ],
+    throwOnError: false
+  });
+});
+<\/script>
+</body>
+</html>`;

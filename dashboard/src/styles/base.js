@@ -309,6 +309,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .mreport-updated { font-size: 9px; color: var(--text3); margin-top: 6px; letter-spacing: 0.04em; }
 .mreport-section { margin-bottom: 18px; }
 .mreport-section-title { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 8px; border-bottom: 1px dashed var(--border); padding-bottom: 3px; }
+.mreport-hook { font-size: 12.5px; line-height: 1.6; color: var(--text); background: color-mix(in srgb, var(--amber) 6%, transparent); border-left: 3px solid var(--amber); padding: 10px 14px; margin: 0 0 18px; border-radius: 0 4px 4px 0; max-width: 72ch; }
+.mreport-hook strong { color: var(--text); font-weight: 700; }
+.mreport-hook code { color: var(--green); background: var(--bg2); padding: 1px 5px; border-radius: 3px; font-size: 11px; font-family: inherit; }
+.mreport-hook a { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+.mreport-hook a:hover { color: var(--text); border-bottom-color: var(--text); }
 .mreport-prose { font-size: 11.5px; line-height: 1.7; color: var(--text); }
 .mreport-prose p { margin: 0; }
 .mreport-prose p + p { margin-top: 8px; }

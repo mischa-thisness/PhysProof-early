@@ -4,6 +4,7 @@ import { handleApiRequest } from './api/routes.js';
 import { buildSpaHtml } from './html/shell.js';
 import { PRIVACY_HTML } from './html/privacy.js';
 import { TEACHING_HTML, TEACHING_SVGS } from './html/teaching.js';
+import { GLOSSARY_HTML } from './html/glossary.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
@@ -103,6 +104,12 @@ export default {
       // Privacy policy (standalone page)
       if (path === "/privacy") {
         return new Response(PRIVACY_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" }) });
+      }
+
+      // Dashboard glossary — explains every stat-pill term the header assumes you know.
+      // Deep-linkable (e.g. /glossary#pvm). Mirrors docs/DASHBOARD-GLOSSARY.md.
+      if (path === "/glossary") {
+        return new Response(GLOSSARY_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // Teaching-graphics explainer (six-variant educational popup)

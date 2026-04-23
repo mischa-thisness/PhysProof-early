@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T12:06:32.461539",
+  "generated": "2026-04-23T12:18:28.410118",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -12303,6 +12303,46 @@
       "session": 276,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Second-module cascade cadence.** Session 276 opened the",
+      "session": 277,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reusing existing Measurements.** `gw150914_final_mass` was",
+      "session": 277,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gw150914_final_mass"
+      ]
+    },
+    {
+      "description": "**Structural witness pattern stabilizing.** The",
+      "session": 277,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Benchmark extractor scope is `Validation/`-only.** The file",
+      "session": 277,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Validation/"
+      ]
+    },
+    {
+      "description": "**Area theorem proof is trivial arithmetic.** The Hawking",
+      "session": 277,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Two modules per arc.** The pattern is now: session N opens",
+      "session": 277,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14364,6 +14404,16 @@
       "type": "discovery",
       "context": "bekenstein_bousso_triangle",
       "description": "honest dimension discovery: m87_mass.dimension = Dimension.mass_, not dimensionless. Initial rfl failed; kept as-is (not forced), recorded as a mixed-dimensional triangle. Unlike the session-272 info-thermo triangle where all sides are dimensionless, the holographic triangle has one dimensional side"
+    },
+    {
+      "type": "strategy",
+      "context": "session_277",
+      "description": "session 277: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "area_theorem",
+      "description": "approach: Hawking area theorem A_final \u2265 A_initial for any classical BH spacetime with NEC. LIGO GW150914 is the first observational validation (Isi-Farr-Giesler-Chatziioannou 2020 PRL 124 071102). Use existing gw150914_final_mass (62.2 M_sun) + two new Measurements (36 + 29 M_sun initial). Area \u221d M"
     }
   ],
   "effectiveness": [
@@ -18117,10 +18167,10 @@
   ],
   "stats": {
     "curated": 5,
-    "journal_insights": 1705,
+    "journal_insights": 1711,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 12,
+    "activity_events": 14,
     "effectiveness_scored": 249
   },
   "by_module": {

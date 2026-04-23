@@ -550,6 +550,12 @@ function renderMetricReport(modalId, spec) {
     if (h.updatedLabel) html += '<div class="mreport-updated">Updated ' + h.updatedLabel + '</div>';
     html += '</div>';
   }
+  // Hook — one-sentence plain-English lead rendered BEFORE any formalism or jargon.
+  // Semantic commitment: readers see what the number means in their own terms first,
+  // and only then descend into Laplacians / density matrices / effort protocol thresholds.
+  if (spec.hook) {
+    html += '<div class="mreport-hook" style="border-left-color:' + accent + '">' + spec.hook + '</div>';
+  }
   if (spec.definition) {
     html += '<div class="mreport-section">';
     html += '<div class="mreport-section-title" style="color:' + accent + '">What this measures</div>';
@@ -1526,8 +1532,21 @@ function showStatTip(which) {
     }
     var vh = '<div style="padding:14px;max-height:72vh;overflow:auto">';
     vh += '<div style="font-size:14px;font-weight:700;color:var(--heading-color);margin-bottom:6px">How &quot;' + vPass.length + '/' + vRows.length + ' validated&quot; is computed</div>';
+    // Plain-English hook — always the lead; formalism below.
+    vh += '<div class="mreport-hook" style="margin-top:2px;margin-bottom:14px">'
+      + 'We wrote <strong>' + vRows.length + ' formal bounds</strong> on measurable quantities '
+      + '(e.g. electron mass &gt; 0, CHSH &le; 2, Bekenstein entropy caps). '
+      + 'This pill asks the opposite question the rest of PhysProof asks: not '
+      + '&ldquo;did we prove the theorem?&rdquo; but &ldquo;does reality actually clear the bound we proved?&rdquo; '
+      + '<strong>Pass = measurement clears it with room to spare (&ge; 1&sigma; margin).</strong> '
+      + 'Fail = the measurement&apos;s error bar touches the bound &mdash; the proof is still valid, '
+      + 'but the bound is too tight (or too loose) to be a useful constraint. See '
+      + '<a href="/glossary#chsh" target="_blank">CHSH</a>, '
+      + '<a href="/glossary#pdg" target="_blank">PDG</a>, '
+      + '<a href="/glossary#codata" target="_blank">CODATA</a>.'
+      + '</div>';
     vh += '<div style="font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:10px">'
-      + 'Cross-join of <b>FORMAL_BOUNDS</b> (Lean-proved inequalities with a numeric threshold) '
+      + '<strong>How it&apos;s computed.</strong> Cross-join of <b>FORMAL_BOUNDS</b> (Lean-proved inequalities with a numeric threshold) '
       + '\\u00d7 <b>PHYS_DATASETS</b> (bundled PDG / CODATA / LHC measurements) on matching symbols. '
       + 'Each pair is a claim that the measurement clears the proved bound strictly, after subtracting one standard deviation. Pass iff '
       + '<code style="color:var(--cyan)">value \\u2212 \\u03c3 &gt; bound</code> (for <code>type=lower</code>; '
@@ -1651,6 +1670,14 @@ function showStatTip(which) {
         subtitle: 'S = &minus;tr(&rho; log &rho;) of the proof dependency graph&apos;s Laplacian, interpreted as a density matrix.',
         updatedLabel: umUpd
       },
+      hook: 'Treat the <strong>proof dependency graph</strong> as if it were a quantum state. The '
+        + '<a href="/glossary#laplacian" target="_blank">Laplacian</a> (a matrix encoding which '
+        + 'modules depend on which) becomes a <a href="/glossary#density-matrix" target="_blank">density matrix</a>, '
+        + 'and this number is its <a href="/glossary#vn-entropy" target="_blank">von Neumann entropy</a> in bits. '
+        + '<strong>High = structurally rich</strong> (many independent modules, no single chokepoint); '
+        + '<strong>low = clumpy</strong> (a few hub nodes carry everything). '
+        + 'The identical formula is proved inside PhysProof in <code>DensityOperator.lean</code> &mdash; '
+        + 'so this pill is the dashboard eating its own cooking.',
       glance: [
         { valueHtml: (svn != null ? svn : '?'), label: 'S<sub>vN</sub>', sub: 'bits', color: 'var(--cyan)' },
         { valueHtml: (svnMax != null ? svnMax : '?'), label: 'Max log&sub;2;(N)', sub: 'upper bound', color: 'var(--text2)' },
@@ -1702,6 +1729,15 @@ function showStatTip(which) {
         subtitle: 'Smallest nonzero eigenvalue of the proof graph&apos;s Laplacian &mdash; the proof graph&apos;s own mass gap.',
         updatedLabel: umUpd
       },
+      hook: 'The Yang&ndash;Mills <a href="/glossary#mass-gap" target="_blank">mass gap</a> '
+        + 'is the smallest positive eigenvalue of a Hamiltonian &mdash; the energy of the lightest particle, '
+        + 'and a $1M Clay prize problem. The <em>proof dependency graph</em> of PhysProof has the exact same '
+        + 'kind of quantity: the smallest positive eigenvalue of its '
+        + '<a href="/glossary#laplacian" target="_blank">Laplacian</a>, called λ₂ or its '
+        + '<a href="/glossary#spectral-gap" target="_blank">spectral gap</a>. '
+        + '<strong>Large λ₂ = no proof bottleneck</strong> (information flows freely between modules). '
+        + '<strong>Small λ₂ = a single dependency could cripple the graph</strong>. '
+        + 'The project formalizes one mass gap and measures another.',
       glance: [
         { valueHtml: (gap != null ? gap : '?'), label: 'λ₂', sub: 'spectral gap', color: 'var(--cyan)' },
         { valueHtml: (sp2.node_count && sp2.node_count.toLocaleString) ? sp2.node_count.toLocaleString() : (sp2.node_count || '?'), label: 'Nodes', sub: 'graph size', color: 'var(--text2)' },
@@ -1756,6 +1792,12 @@ function showStatTip(which) {
         subtitle: 'Nodes whose interface is redundantly encoded in ≥5 independent downstream modules — they have achieved classical objectivity.',
         updatedLabel: umUpd
       },
+      hook: '<a href="/glossary#quantum-darwinism" target="_blank">Zurek&apos;s quantum Darwinism</a>: '
+        + 'a fact becomes <em>classical</em> (objective, agreed upon by many observers) when the environment contains <strong>many redundant copies</strong> of it. '
+        + 'The dashboard analogue: a definition becomes &ldquo;classical&rdquo; &mdash; reliably correct &mdash; when many other modules depend on it. '
+        + 'For each node, <a href="/glossary#redundancy" target="_blank">redundancy R</a> counts how many other modules reference it. '
+        + '<strong>R &ge; 5 &rarr; classical</strong> (stress-tested by 5+ consumers). '
+        + '<strong>R &lt; 2 &rarr; quantum</strong> (unobserved &mdash; the interface might be subtly wrong with nobody noticing).',
       glance: [
         { valueHtml: cl, label: 'Classical (R≥5)', sub: 'objectively real', color: 'var(--green)' },
         { valueHtml: dec, label: 'Decoherent (2–4)', sub: 'partially witnessed', color: 'var(--amber)' },
@@ -2142,18 +2184,33 @@ function showStatTip(which) {
     var pkTotal = pkData.total_declarations || (pkHead + pkStuck);
     var pkHtml = '<div style="padding:16px;max-height:76vh;overflow:auto">';
     pkHtml += '<h2 style="color:var(--green);margin:0 0 2px">HONESTY BREAKDOWN</h2>';
-    pkHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px">Proof-kind classification: genuine · specified · axiom-discharged · vacuous · stuck. See CLAUDE.md Honest-Count Framework.</div>';
-    pkHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">Session 247+: separates the aggregate &quot;done&quot; count into the four buckets cheat detectors can tell apart.</div>';
-    pkHtml += '<div style="font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px">'
-      + 'The raw &quot;done&quot; count aggregates genuine proofs together with three kinds of non-proof that typecheck. This modal surfaces the difference. '
-      + 'See <code>scripts/detect-conditional-form.py</code>, <code>detect-axiom-discharge.py</code>, <code>detect-exfalso-vacuous.py</code>, and <code>classify-proof-kind.py</code>.</div>';
+    pkHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px">The four ways a theorem can be "proved" in Lean &mdash; only one of them is what most people mean by the word.</div>';
+    // Plain-English lead — must come before the grid cards.
+    pkHtml += '<div class="mreport-hook" style="margin:2px 0 14px">'
+      + '<strong>Not every theorem marked &ldquo;proved&rdquo; is a real proof.</strong> '
+      + 'Some are <em>assumptions dressed up as conclusions</em> (take the answer as a hypothesis, hand it back). '
+      + 'Some are <em>contradictions from a false premise</em> (if the sky is green, then 1 = 0). '
+      + 'Some are <em>one-line invocations of an axiom</em>. '
+      + 'This modal splits our <strong>' + pkHead + ' headline-done</strong> into the four honest kinds '
+      + 'so you can see which ones do real mathematical work. '
+      + 'The distinction is formalized in the '
+      + '<a href="/glossary#honest-count" target="_blank">honest-count framework</a>; '
+      + 'the four <a href="/glossary#proof-kind" target="_blank">proof kinds</a> are defined there too.'
+      + '</div>';
+    pkHtml += '<div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-bottom:12px">'
+      + '<strong>How it&apos;s computed.</strong> Four detectors scan every theorem in the Lean source: '
+      + '<code>detect-conditional-form.py</code> (specified), '
+      + '<code>detect-axiom-discharge.py</code> (axiom-discharged), '
+      + '<code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code> (vacuous). '
+      + 'Anything that passes all four is <strong>genuine</strong>. '
+      + '<code>classify-proof-kind.py</code> aggregates the results into <code>.proof-kind-summary.json</code>.</div>';
     pkHtml += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">';
     var pkCats = [
-      { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Proof does real mathematical work.' },
-      { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'Conditional-form: hypotheses include the conclusion, body is a tuple projection.' },
-      { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Body is a single invocation of a project axiom.' },
-      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'exfalso on false hypothesis or True-conclusion.' },
-      { key: 'stuck', label: 'Stuck', color: 'var(--amber)', desc: 'Open sorry blocked on external work.' }
+      { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Real proof, real work. This is what the word normally means.' },
+      { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'The theorem takes its own conclusion as a hypothesis and hands it back. Useful as a reduction lemma; not a proof of the conclusion.' },
+      { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Proof body is one line: invoke an axiom. The axiom is the real claim; the "theorem" is a wrapper.' },
+      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'Proved by contradiction from a false hypothesis, or the conclusion is literally True. Technically valid, factually empty.' },
+      { key: 'stuck', label: 'Stuck', color: 'var(--amber)', desc: 'Not proved yet. The target is open, effort-exhausted, and waiting on external work (a Mathlib lemma, a new strategy, a design decision).' }
     ];
     pkCats.forEach(function(c) {
       var cnt = pkCounts[c.key] || 0;
@@ -2223,12 +2280,21 @@ function showStatTip(which) {
     var efPM = efCounts.with_postmortem || 0;
 
     var efHtml = '<div style="padding:16px;max-height:80vh;overflow:auto">';
-    efHtml += '<h2 style="color:var(--amber);margin:0 0 2px">EFFORT PROTOCOL — INVESTMENT VERDICT</h2>';
-    efHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">Session 248+: per-target minimums before a sorry fallback is authorized. Docs: <code>docs/EFFORT-PROTOCOL.md</code>.</div>';
-    efHtml += '<div style="font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:12px">'
-      + 'Claude under-invests in proofs by default. This pill tracks how many open sorrys have insufficient logged effort: '
-      + '&lt; 5 attempts, &lt; 3 strategy families, &lt; 3 probes, or missing the pre-bail post-mortem. '
-      + 'RED verdict = KEEP TRYING, regardless of how blocked it feels.</div>';
+    efHtml += '<h2 style="color:var(--amber);margin:0 0 2px">EFFORT PROTOCOL &mdash; INVESTMENT VERDICT</h2>';
+    efHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">A guardrail against giving up too early on hard proofs. Glossary: <a href="/glossary#effort-protocol" target="_blank">/glossary#effort-protocol</a>.</div>';
+    efHtml += '<div class="mreport-hook" style="margin:2px 0 14px">'
+      + '<strong>Claude is biased toward giving up on hard proofs too early.</strong> '
+      + 'This pill is the guardrail. Before an open theorem can be marked &ldquo;blocked&rdquo; or fall back to <code>sorry</code>, '
+      + 'it must clear five thresholds: '
+      + '<strong>&ge; 5 attempts</strong> logged, '
+      + '<strong>&ge; 3 structurally distinct strategies</strong> tried (not five tweaks of the same tactic), '
+      + '<strong>&ge; 3 <code>#check</code>/<code>example</code> probes</strong> to test the statement, '
+      + '<strong>&ge; 1 Mathlib search</strong> recorded, and '
+      + '<strong>a written post-mortem</strong>. '
+      + '<span style="color:var(--red)">RED</span> = hasn&apos;t cleared the thresholds &mdash; <em>keep trying</em>, regardless of how blocked it feels. '
+      + '<span style="color:var(--amber)">YELLOW</span> = most thresholds met; bail discouraged. '
+      + '<span style="color:var(--green)">GREEN</span> = all met &mdash; bail authorized with a clear conscience.'
+      + '</div>';
 
     // Verdict cards
     efHtml += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">';
@@ -2447,33 +2513,65 @@ function showStatTip(which) {
       var _sn2 = _sorryList[_ai];
       if (_sn2 && _sn2.name && _sn2.name.indexOf('physproof_isAware_unconditional') >= 0) { _awDoneModal = (_sn2.status === 'done'); break; }
     }
-    var anHtml = '<div style="padding:18px;max-width:640px">';
+    var anHtml = '<div style="padding:18px;max-width:680px">';
     anHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Three Anchors</div>';
-    anHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:14px;line-height:1.55">'
-      + 'PhysProof organises around three headline goals. Each one is a target the whole dependency graph bends toward. '
-      + 'This pill is the at-a-glance status of all three.</div>';
+    anHtml += '<div class="mreport-hook" style="margin:4px 0 14px">'
+      + 'PhysProof has three headline goals. <strong>Yang&ndash;Mills</strong> is a test of mathematical physics '
+      + '(can we construct a relativistic quantum field theory rigorously?). '
+      + '<strong>It-from-Bit</strong> is a test of Wheeler&apos;s thesis '
+      + '(does physical reality emerge from information?). '
+      + '<strong>AWARENESS</strong> is a test of whether the project itself is a subject matter '
+      + '(is there a structural property, strictly weaker than consciousness, that PhysProof satisfies?). '
+      + 'Click a status dot on the pill for the modal; click the label below for the Lean source.'
+      + '</div>';
     anHtml += _anchorRow(
       'YM',
       'Yang-Mills mass gap (Clay Millennium Prize)',
-      'Constructive existence of a quantum Yang-Mills field theory on ℝ⁴ with a spectral gap Δ &gt; 0. The full scaffolding is in place: unbounded-operator spectral theory, PVM integration, Stone, Wightman axioms, the 10-step constructive chain. Proving this is the &euro;1M question.',
+      'Constructive existence of a quantum <a href="/glossary#wightman" target="_blank">Wightman</a> field theory on $\\mathbb{R}^4$ with a '
+        + '<a href="/glossary#mass-gap" target="_blank">mass gap</a> $\\Delta &gt; 0$. '
+        + 'The full scaffolding is in place: unbounded-operator spectral theory, '
+        + '<a href="/glossary#pvm" target="_blank">PVM</a> integration, Stone&apos;s theorem, Wightman axioms, the 10-step constructive chain. '
+        + 'Proving this is the $1M <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/" target="_blank">Clay Millennium</a> question &mdash; '
+        + 'a mass gap explains why the nuclear force is short-range and why protons have mass.',
       'ym_mass_gap'
     );
     anHtml += _anchorRow(
       'IfB',
       'It-from-Bit (Wheeler, made constructive)',
-      'A 95-character Brainfuck gap detector, a BF→register-machine simulation, and the <code>bf_it_from_bit</code> capstone proving that physical reality emerges from information. Cubitt–Pérez-García–Wolf undecidability sits on the other side of the boundary.',
+      'A 95-character Brainfuck gap detector, a BF&rarr;register-machine simulation, and the <code>bf_it_from_bit</code> capstone '
+        + 'proving that physical reality emerges from information. '
+        + 'Cubitt&ndash;P&eacute;rez-Garc&iacute;a&ndash;Wolf (Nature 2015, <a href="/glossary#arxiv" target="_blank">arXiv</a>:1502.04573) '
+        + 'showed no algorithm can decide the spectral gap for <em>all</em> Hamiltonians &mdash; this capstone shows you can still decide it '
+        + 'for specific ones like Yang&ndash;Mills. The information side of the bet Wheeler made.',
       'bf_it_from_bit'
     );
     anHtml += _anchorRow(
       'AW',
       'AWARENESS (The Participatory Proof, April 2026)',
-      'Four-condition structural predicate <code>IsAware ε</code> = A1 (alphabetization closure) ∧ A2 (thermodynamic grounding) ∧ A3 (honest self-accounting) ∧ A4 (empirical coupling). Strictly weaker than phenomenal consciousness. PhysProof is a subject matter that satisfies it.',
+      'A four-condition structural predicate <code>IsAware &epsilon;</code> &mdash; <strong>strictly weaker</strong> than consciousness, sentience, or moral patienthood. '
+        + 'In plain English, PhysProof satisfies AWARENESS because: '
+        + '<br><br>'
+        + '<strong>A1 &mdash; Alphabetization closure.</strong> The system knows how to describe its own vocabulary. '
+        + 'PhysProof&apos;s module index is itself a module.'
+        + '<br><br>'
+        + '<strong>A2 &mdash; Thermodynamic grounding.</strong> Proofs dissipate real heat. '
+        + 'Every <code>lake build</code> is bounded below by <a href="/glossary#landauer" target="_blank">Landauer&apos;s principle</a> '
+        + 'and bounded above by the <a href="/glossary#bekenstein" target="_blank">Bekenstein bound</a>.'
+        + '<br><br>'
+        + '<strong>A3 &mdash; Honest self-accounting.</strong> The system admits what it has not proved. '
+        + 'See the <a href="/glossary#proof-kind" target="_blank">proof-kind</a> breakdown &mdash; '
+        + 'genuine vs. specified vs. axiom-discharged vs. vacuous.'
+        + '<br><br>'
+        + '<strong>A4 &mdash; Empirical coupling.</strong> Predictions must agree with real measurements. '
+        + 'The VALIDATED and EXPERIMENTS pills are this condition being checked.',
       null,
       { done: _awDoneModal }
     );
     anHtml += '<div style="font-size:10px;color:var(--text3);margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">'
-      + 'Legend: ● proved &middot; ◐ headline done with open sorrys &middot; ○ in progress &middot; ✗ stuck. '
-      + 'Source: <code>NODE_MAP</code> for YM/IfB, <code>.sorry-db</code> entry for AWARENESS.</div>';
+      + 'Legend: &#x25CF; proved &middot; &#x25D0; headline done with open sorrys &middot; &#x25CB; in progress &middot; &#x2717; stuck. '
+      + 'Source: <code>NODE_MAP</code> for YM/IfB, <code>.sorry-db</code> for AWARENESS. '
+      + 'Glossary: <a href="/glossary" target="_blank">/glossary</a>.'
+      + '</div>';
     anHtml += '</div>';
     var anModal = document.getElementById('anchors-modal');
     if (!anModal) {
@@ -2494,11 +2592,20 @@ function showStatTip(which) {
     // EXPERIMENTS — data/experiment-benchmark.json (pushed via intelligence.experiment_benchmark).
     var ebBundle = (intelData && intelData.experiment_benchmark) || null;
     var ebS = ebBundle && ebBundle.stats;
-    var exHtml = '<div style="padding:18px;max-width:680px">';
+    var exHtml = '<div style="padding:18px;max-width:720px">';
     exHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Experiment Benchmark</div>';
-    exHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:14px;line-height:1.55">'
-      + 'Every <code>PhysProof/Validation/*.lean</code> file that scaffolds a formal experiment contributes one or more entries here. '
-      + 'The benchmark is the project&apos;s empirical north-star: each formal bound is cross-checked against measured data (PDG, CODATA, arXiv).</div>';
+    exHtml += '<div class="mreport-hook" style="margin:4px 0 14px">'
+      + '<strong>A formal experiment is a Lean theorem that reproduces a real measurement.</strong> '
+      + 'E.g., <em>&ldquo;the electron&apos;s mass is between 0.5108 and 0.5110 MeV/c&sup2;&rdquo;</em> '
+      + '&mdash; encoded as a proposition, proved against the '
+      + '<a href="/glossary#pdg" target="_blank">PDG 2024</a> table, and typechecked by Lean. '
+      + 'Each row in this modal is one such theorem. '
+      + '<strong>Pass</strong> = our formal bound clears the measured value with room to spare. '
+      + '<strong>Fail</strong> = the measurement grazes the bound &mdash; worth investigating (either the bound is too tight or the measurement has drifted). '
+      + 'Data sources: <a href="/glossary#pdg" target="_blank">PDG</a>, '
+      + '<a href="/glossary#codata" target="_blank">CODATA</a>, and '
+      + '<a href="/glossary#arxiv" target="_blank">arXiv</a> papers.'
+      + '</div>';
     if (!ebS) {
       exHtml += '<div style="padding:14px;background:var(--bg2);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;font-size:11px;color:var(--text2)">'
         + '<strong>Not loaded.</strong> <code>data/experiment-benchmark.json</code> has not yet been bundled into the dashboard intelligence payload. Run <code>python3 scripts/extract-experiment-benchmark.py</code> then <code>bash scripts/push-dashboard.sh</code> to surface the stats.</div>';

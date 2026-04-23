@@ -596,7 +596,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T12:06:48-06:00 -->
+<!-- Last updated: 2026-04-23T12:18:44-06:00 -->
 
 ## Current Project State
 
@@ -626,15 +626,17 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       276 sessions
+       277 sessions
 
 ### Next Priority
-1. **Extend to a holographic Tetrahedron.** Following the session-
-   275 pattern: add a fourth vertex for a distinct characterization
-   of the holographic bound. Candidates:
-   - **Ryu-Takayanagi** — `S(A) = Area(γ_A)/(4G)` in AdS/CFT. This
-     is the *entanglement-entropy* face of the bound.
-   - **Casini-Huerta** — proof of Bekenstein from relative-entropy
-     positivity. This is the *information-geometric* face.
-   - **Holevo** — classical capacity of a quantum channel. This is
-     the *
+1. **Decide benchmark-extractor scope.** The two new GW150914
+   initial-mass Measurements should probably live in
+   `GravitationalWaveTest.lean` (Validation/ home). That refactor
+   is 20 minutes of work, touches AreaTheorem.lean's imports,
+   and gets the benchmark count to 169. Worth doing in a
+   short iteration.
+
+2. **Third Holography module** — candidates:
+   - `PageCurve.lean` — Page 1993 entropy curve (information
+     recovery timescale for an evaporating BH).
+   - `CasiniHuerta.lean` 
