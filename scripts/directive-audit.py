@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""directive-audit.py — audit adherence to DIRECTIVES.md over recent sessions.
+
+Phase 1.2 of the Autonomous Governance Layer (session 311). Parses the Active
+section of DIRECTIVES.md, matches each directive against a rules registry,
+and reports adherence over the last N sessions.
+
+Rules are regex + aggregator functions over observable signals:
+  - JOURNAL/activity.log    emission event frequency / types
+  - JOURNAL/session-*.md    journal content
+  - git log                 commit patterns
+  - .session-loop-stops.log loop exit reasons
+  - .proposals.json         proposal queue state
+
+Unmatched directives are reported as "unrated" — they stay visible but
+don't produce pass/fail. Unaudited is honest; over-matching is noise.
+
+Usage:
+    python3 scripts/directive-audit.py               # JSON to .directive-audit.json + stdout summary
+    python3 scripts/directive-audit.py --brief       # compact summary for briefing
+    python3 scripts/directive-audit.py --sessions 20 # look back N sessions (default 10)
+    python3 scripts/directive-audit.py --json        # machine-readable
+
+Output:
+    .directive-audit.json  structured report
+    stdout                 human-readable summary
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parent.parent
+DIRECTIVES = ROOT / "DIRECTIVES.md"
+ACTIVITY = ROOT / "JOURNAL" / "activity.log"
+JOURNAL_DIR = ROOT / "JOURNAL"
+STOP_LOG = ROOT / ".session-loop-stops.log"
+OUT_JSON = ROOT / ".directive-audit.json"
+
+
+def parse_active_directives(text: str) -> List[str]:
+    """Extract the Active section's bullet lines. Prefix [YYYY-MM-DD sNNN] is kept."""
+    lines = text.splitlines()
+    in_active = False
+    out: List[str] = []
+    for ln in lines:
+        stripped = ln.strip()
+        if stripped.startswith("## Active"):
+            in_active = True
+            continue
+        if stripped.startswith("## ") and in_active:
+            break
+        if in_active and stripped.startswith("- ["):
+            out.append(stripped[2:].strip())
+    return out
+
+
+def recent_sessions(n: int) -> List[Path]:
+    """Return the last n session-*.md journal files, newest last."""
+    journals = sorted(JOURNAL_DIR.glob("session-*.md"))
+    return journals[-n:] if journals else []
+
+
+def activity_lines_last_n_sessions(n: int) -> List[str]:
+    """Read the last n sessions' worth of lines from JOURNAL/activity.log.
+
+    activity.log doesn't include session numbers on every line; we proxy
+    "last N sessions" by the last n * ~1500 lines, which empirically covers
+    a busy session. Good enough for drift audits.
+    """
+    if not ACTIVITY.exists():
+        return []
+    lines = ACTIVITY.read_text(encoding="utf-8", errors="replace").splitlines()
+    estimated = n * 1500
+    return lines[-estimated:] if len(lines) > estimated else lines
+
+
+def git_log_last_n_sessions(n: int) -> List[str]:
+    """Approximate last n sessions of commits by looking at last (n * 4) commits."""
+    try:
+        out = subprocess.run(
+            ["git", "log", "--oneline", f"-{n * 4}"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=15, check=False,
+        )
+        return out.stdout.splitlines()
+    except Exception:
+        return []
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Audit rules — each returns (status, evidence, count)
+#   status ∈ {"pass", "fail", "warn", "unaudited"}
+#   evidence: short string for the report
+#   count: integer (violations or instances)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def audit_emission_count(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Emit 15-25 manual activity events per session."""
+    if not act_lines:
+        return "unaudited", "no activity.log", 0
+    # Count only lines tagged as activity/strategy/discovery/pivot/etc.
+    # Skip automated emissions (start with "auto:" or "system:").
+    manual = sum(
+        1 for ln in act_lines
+        if re.search(r"\] (strategy|discovery|pivot|stuck|question|connection|pattern|translation|struggle|calibration|milestone|explain|insight|wrong|counterexample|axiom_alarm|difficulty_revision)", ln)
+    )
+    per_session_est = manual / max(1, sessions)
+    if per_session_est < 5:
+        return "fail", f"~{per_session_est:.0f} manual events/session (target 15-25)", int(per_session_est)
+    if per_session_est < 10:
+        return "warn", f"~{per_session_est:.0f} manual events/session (below 15 target)", int(per_session_est)
+    return "pass", f"~{per_session_est:.0f} manual events/session", int(per_session_est)
+
+
+def audit_no_manual_session_end(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Never manually emit session_end."""
+    hits = [ln for ln in act_lines if re.search(r"\] session_end\b", ln) and "auto" not in ln.lower()]
+    # heuristic: manual session_end events aren't easily distinguishable from
+    # make-end triggered ones in activity.log; report count and let the reader judge.
+    if not hits:
+        return "pass", "no session_end events detected", 0
+    return "warn", f"{len(hits)} session_end events — verify not manual", len(hits)
+
+
+def audit_no_raw_lake_build(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Always `bash scripts/lake-build.sh`. NEVER raw `lake build`."""
+    # Check recent journals for `lake build` not prefixed with wrapper
+    raw = 0
+    for j in journals:
+        try:
+            txt = j.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        # Look for bash code blocks that use `lake build` without scripts/lake-build.sh
+        for m in re.finditer(r"^\$?\s*lake build", txt, flags=re.MULTILINE):
+            # Skip if the wrapper is named on the same line
+            line = txt[m.start():m.start() + 120]
+            if "lake-build.sh" not in line:
+                raw += 1
+    if raw == 0:
+        return "pass", "no raw `lake build` detected in journals", 0
+    return "warn", f"{raw} raw `lake build` mentions in journals (wrapper not used)", raw
+
+
+def audit_auto_deploy(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Auto-deploy on smoke pass: commit + push + make deploy."""
+    # Count recent commits that touch dashboard code
+    dashboard_touches = 0
+    for ln in commits:
+        if re.search(r"dashboard|shell\.js|/live", ln, flags=re.IGNORECASE):
+            dashboard_touches += 1
+    # Count deploy events in activity.log
+    deploys = sum(1 for ln in act_lines if "make deploy" in ln or "deploy_complete" in ln)
+    if dashboard_touches == 0:
+        return "unaudited", "no recent dashboard changes to audit", 0
+    if deploys == 0:
+        return "warn", f"{dashboard_touches} dashboard commits, 0 deploys detected", dashboard_touches
+    return "pass", f"{dashboard_touches} dashboard commits, {deploys} deploys", deploys
+
+
+def audit_journal_content(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Write real journal content before cycling — auto-generated journals are stubs."""
+    # Heuristic: real journals are > 2000 bytes with narrative sections.
+    # Stubs are typically < 800 bytes or dominated by auto-generated boilerplate.
+    stubs = 0
+    for j in journals:
+        try:
+            size = j.stat().st_size
+        except OSError:
+            continue
+        if size < 1500:
+            stubs += 1
+    if stubs == 0:
+        return "pass", "all recent journals have substantive content", 0
+    if stubs < 2:
+        return "warn", f"{stubs} short journal(s) — verify not auto-stubs", stubs
+    return "fail", f"{stubs} short journals — likely unfilled auto-stubs", stubs
+
+
+def audit_loop_stops(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """NEVER stop the autonomous loop early."""
+    if not STOP_LOG.exists():
+        return "unaudited", "no .session-loop-stops.log", 0
+    try:
+        text = STOP_LOG.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return "unaudited", "stop log unreadable", 0
+    # Count stop reasons by type in the log
+    early_stops = 0
+    late_stops = 0
+    for ln in text.splitlines():
+        if "stop_reason=budget_pct" in ln:
+            late_stops += 1
+        elif "stop_reason=regime_land" in ln:
+            # LAND is acceptable per session 308 protocol
+            late_stops += 1
+        elif "stop_reason=no-op" in ln:
+            # no-op is informational
+            continue
+        elif "stop_reason=" in ln:
+            early_stops += 1
+    if early_stops == 0:
+        return "pass", f"{late_stops} legitimate stops (budget or LAND)", late_stops
+    return "warn", f"{early_stops} early stops + {late_stops} legitimate", early_stops
+
+
+def audit_svg_emissions(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Emit SVG art, physics diagrams, creative visuals."""
+    svg_events = sum(1 for ln in act_lines if "<svg" in ln)
+    session_svgs = len(list(JOURNAL_DIR.glob("session-*.svg")))
+    # target is 3 SVGs per session; if we see < 1/session on average, flag
+    per_session = svg_events / max(1, sessions)
+    if per_session >= 2:
+        return "pass", f"~{per_session:.1f} SVG emissions/session + {session_svgs} session SVGs", int(per_session)
+    if per_session >= 1:
+        return "warn", f"~{per_session:.1f} SVG emissions/session (target 3)", int(per_session)
+    return "fail", f"~{per_session:.1f} SVG emissions/session (well below target)", int(per_session)
+
+
+def audit_opus_only(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Never use sonnet for sub-agents, always Opus."""
+    # Check recent journals + activity.log for 'sonnet' mentions in agent context
+    hits = 0
+    for j in journals:
+        try:
+            txt = j.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        # flag only when in agent dispatch context
+        for m in re.finditer(r"(?i)subagent_type|agent.*model|model.*agent", txt):
+            window = txt[max(0, m.start() - 40):m.end() + 80]
+            if re.search(r"\bsonnet\b", window, flags=re.IGNORECASE):
+                hits += 1
+    if hits == 0:
+        return "pass", "no sonnet-for-agent references", 0
+    return "fail", f"{hits} sonnet-for-agent references (rule violated)", hits
+
+
+def audit_worktree_isolation(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Agents editing Lean files MUST use isolation:'worktree'."""
+    # Heuristic: if journals mention parallel agents on .lean files, isolation should be visible
+    parallel_lean = 0
+    isolation_noted = 0
+    for j in journals:
+        try:
+            txt = j.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        if re.search(r"(?i)parallel.*agent.*\.lean|agent.*lean.*parallel", txt):
+            parallel_lean += 1
+        if "isolation" in txt and "worktree" in txt:
+            isolation_noted += 1
+    if parallel_lean == 0:
+        return "unaudited", "no parallel Lean agents in recent journals", 0
+    if isolation_noted >= parallel_lean:
+        return "pass", f"{parallel_lean} parallel-Lean sessions, isolation noted", parallel_lean
+    return "warn", f"{parallel_lean} parallel-Lean sessions, only {isolation_noted} note isolation", parallel_lean - isolation_noted
+
+
+def audit_stub_journal_before_cycle(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """Auto-generated journals are STUBS — write real content before cycling."""
+    # overlap with audit_journal_content; use as paired signal
+    return audit_journal_content(sessions, act_lines, journals, commits)
+
+
+def audit_git_add_new(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
+    """make end ignores untracked files — always git add new files first."""
+    # Hard to measure from outside; heuristic: check for "untracked" phrases in end-session logs
+    hits = sum(1 for ln in act_lines if re.search(r"(?i)untracked file.*ignored|forgot to git add", ln))
+    if hits == 0:
+        return "unaudited", "no mechanical check available", 0
+    return "warn", f"{hits} 'untracked/ignored' mentions", hits
+
+
+# Rule registry: substring → audit function
+# Order matters — first match wins per directive.
+RULES: List[Tuple[str, Callable[..., Tuple[str, str, int]]]] = [
+    ("15-25 manual activity", audit_emission_count),
+    ("emit 15-25", audit_emission_count),
+    ("session_end", audit_no_manual_session_end),
+    ("lake-build.sh", audit_no_raw_lake_build),
+    ("auto-deploy on smoke", audit_auto_deploy),
+    ("real journal content", audit_journal_content),
+    ("journals are STUBS", audit_stub_journal_before_cycle),
+    ("autonomous loop early", audit_loop_stops),
+    ("Emit SVG art", audit_svg_emissions),
+    ("sonnet for sub-agents", audit_opus_only),
+    ("isolation: \"worktree\"", audit_worktree_isolation),
+    ('isolation: "worktree"', audit_worktree_isolation),
+    ("untracked files", audit_git_add_new),
+    ("git add new files", audit_git_add_new),
+]
+
+
+def match_rule(directive: str) -> Optional[Callable[..., Tuple[str, str, int]]]:
+    lower = directive.lower()
+    for key, fn in RULES:
+        if key.lower() in lower:
+            return fn
+    return None
+
+
+def audit_all(sessions: int) -> Dict[str, Any]:
+    if not DIRECTIVES.exists():
+        return {"error": "DIRECTIVES.md missing"}
+    text = DIRECTIVES.read_text(encoding="utf-8")
+    directives = parse_active_directives(text)
+    act_lines = activity_lines_last_n_sessions(sessions)
+    journals = recent_sessions(sessions)
+    commits = git_log_last_n_sessions(sessions)
+
+    results: List[Dict[str, Any]] = []
+    for d in directives:
+        fn = match_rule(d)
+        if fn is None:
+            results.append({
+                "directive": d,
+                "status": "unaudited",
+                "evidence": "no rule registered",
+                "count": 0,
+                "rule": None,
+            })
+            continue
+        try:
+            status, evidence, count = fn(sessions, act_lines, journals, commits)
+        except Exception as e:
+            status, evidence, count = "error", f"rule error: {e}", 0
+        results.append({
+            "directive": d,
+            "status": status,
+            "evidence": evidence,
+            "count": count,
+            "rule": fn.__name__,
+        })
+
+    counts_by_status: Dict[str, int] = {}
+    for r in results:
+        counts_by_status[r["status"]] = counts_by_status.get(r["status"], 0) + 1
+
+    return {
+        "version": 1,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "sessions_audited": sessions,
+        "directives_total": len(directives),
+        "counts_by_status": counts_by_status,
+        "results": results,
+    }
+
+
+def render_summary(report: Dict[str, Any], brief: bool = False) -> str:
+    if "error" in report:
+        return f"_({report['error']})_"
+    results = report["results"]
+    counts = report["counts_by_status"]
+    total = report["directives_total"]
+    header = [
+        f"{total} directives audited over last {report['sessions_audited']} sessions.",
+        "",
+    ]
+    tally = []
+    for st in ("pass", "warn", "fail", "error", "unaudited"):
+        n = counts.get(st, 0)
+        if n:
+            tally.append(f"{st}: {n}")
+    if tally:
+        header.append("**Tally:** " + " · ".join(tally))
+        header.append("")
+
+    if brief:
+        # Brief: only warn/fail/error
+        lines = list(header)
+        flagged = [r for r in results if r["status"] in ("warn", "fail", "error")]
+        if not flagged:
+            lines.append("_no drift detected ✓_")
+        else:
+            lines.append("**Drift signals:**")
+            for r in flagged:
+                icon = {"warn": "⚠", "fail": "✗", "error": "⚡"}.get(r["status"], "·")
+                short = r["directive"][:120]
+                lines.append(f"- {icon} {short}")
+                lines.append(f"  _{r['evidence']}_")
+        return "\n".join(lines)
+
+    # Full
+    lines = list(header)
+    by_status: Dict[str, List[Dict[str, Any]]] = {}
+    for r in results:
+        by_status.setdefault(r["status"], []).append(r)
+    icons = {"pass": "✓", "warn": "⚠", "fail": "✗", "error": "⚡", "unaudited": "·"}
+    for st in ("fail", "error", "warn", "pass", "unaudited"):
+        if st not in by_status:
+            continue
+        lines.append(f"### {icons[st]} {st.upper()} ({len(by_status[st])})")
+        lines.append("")
+        for r in by_status[st]:
+            short = r["directive"][:140]
+            lines.append(f"- {short}")
+            lines.append(f"  _{r['evidence']}_")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--sessions", type=int, default=10, help="look back N sessions (default 10)")
+    p.add_argument("--brief", action="store_true", help="compact summary (drift signals only)")
+    p.add_argument("--json", action="store_true", help="machine-readable output only")
+    args = p.parse_args()
+
+    report = audit_all(args.sessions)
+
+    with OUT_JSON.open("w") as f:
+        json.dump(report, f, indent=2, sort_keys=False)
+        f.write("\n")
+
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        print(render_summary(report, brief=args.brief))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

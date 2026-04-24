@@ -383,6 +383,21 @@ def s_governance() -> str:
     return run_helper("governance-state.py")
 
 
+def s_directive_audit() -> str:
+    """Directive-drift audit for the last 10 sessions.
+
+    Phase 1.2 of the Autonomous Governance Layer (session 311). Parses
+    DIRECTIVES.md Active section, matches each directive against a rules
+    registry (regex + aggregator over activity.log / commits / journals),
+    and reports adherence. Unmatched directives are listed as 'unaudited'
+    — visible but not producing pass/fail.
+
+    In AWARENESS tier so drift signals appear near build + sorry health.
+    Full report in .directive-audit.json; brief surfaces drift signals only.
+    """
+    return run_helper("directive-audit.py", "--brief", "--sessions", "10")
+
+
 def s_diff(main_sections: Dict[str, str]) -> str:
     return diff_prev(main_sections)
 
@@ -1303,6 +1318,10 @@ def compose() -> str:
     awareness_blocks.append(("Integrity check (23 dimensions)", s_integrity()))
     awareness_blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
     awareness_blocks.append(("Permanent admissions (DO NOT DISCHARGE)", s_permanent_admissions()))
+    # Phase 1.2 (session 311): directive-drift audit. Reports adherence
+    # to DIRECTIVES.md Active section over last 10 sessions. Drift signals
+    # only in brief mode — full report in .directive-audit.json.
+    awareness_blocks.append(("Directive-drift audit (last 10 sessions)", s_directive_audit()))
 
     # ── INVESTIGATIVE layer ────────────────────────────────────────────────
     emit("briefing", target_id, "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)")
