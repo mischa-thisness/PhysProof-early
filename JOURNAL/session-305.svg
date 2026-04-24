@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'JetBrains Mono', 'SF Mono', monospace">
+  <!-- LAYOUT SKETCH
+       Title band    (y=0-50):
+         (40, 28, ~330, 14it, "Session 305 — Landing")
+         (40, 44, ~470, 10it, "the first session to apply the revised loop-stop rule")
+       Art body      (y=60-225):
+         Top row timeline (y=80-130): 17 session ticks 289..305 + arc-close flag at s299
+         Middle row (y=145-170): heartbeat 83 quote (small italic, centered)
+         Bottom row (y=185-215): BAIL | LAND | PAD three-state diagram
+       Metrics footer(y=235-278):
+         Chip row: commit | doc diff | budget | arc status | FockSpace
+       Attribution   (y=285-300):
+         "session 305 · 2026-04-23 · d2cbcb0f · rule revised against itself, for the first time"
+  -->
+  <defs>
+    <style>
+      @keyframes arcPulse {
+        0%, 100% { opacity: 0.85; }
+        50%      { opacity: 1; }
+      }
+      @keyframes landGlow {
+        0%, 100% { filter: drop-shadow(0 0 3px #6dd58c); }
+        50%      { filter: drop-shadow(0 0 6px #6dd58c); }
+      }
+      .title  { font-size: 14px; font-style: italic; fill: #e6e6e6; }
+      .sub    { font-size: 10px; font-style: italic; fill: #aaa; }
+      .label  { font-size: 9px;  fill: #e6e6e6; }
+      .dim    { font-size: 9px;  fill: #888; }
+      .hb     { font-size: 10px; font-style: italic; fill: #a28de8; }
+      .bad    { fill: #e26c7a; }
+      .good   { fill: #6dd58c; }
+      .warn   { fill: #e2b06c; }
+      .accent { fill: #a28de8; }
+      .rule   { stroke: #2a2b35; }
+      .attrib { font-size: 9px; font-style: italic; fill: #666; }
+      .chip   { font-size: 9px; fill: #e6e6e6; }
+      .arc-tick      { fill: #a28de8; animation: arcPulse 3s ease-in-out infinite; }
+      .pad-tick      { fill: #555; }
+      .land-marker   { animation: landGlow 2.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="#0c0d12"/>
+
+  <!-- ============ TITLE BAND (y=0-50) ============ -->
+  <text x="40" y="28" class="title">Session 305 — Landing</text>
+  <text x="40" y="44" class="sub">the first session to apply the revised loop-stop rule</text>
+
+  <!-- divider at end of title band -->
+  <line x1="40" y1="52" x2="860" y2="52" class="rule"/>
+
+  <!-- ============ ART BODY (y=60-225) ============ -->
+
+  <!-- Row 1: session timeline (y=68-130) -->
+  <text x="40" y="74" class="dim">sessions 289 .. 305 — the arc and its tail</text>
+
+  <!-- baseline -->
+  <line x1="60" y1="105" x2="860" y2="105" stroke="#3a3b45" stroke-width="1"/>
+
+  <!-- arc ticks 289..299 (purple, pulse) — x positions spaced evenly 60..860 over 17 sessions -->
+  <!-- spacing: (860-60)/16 = 50 per tick -->
+  <g>
+    <!-- arc: 289 (x=60) through 299 (x=60+10*50=560) -->
+    <circle class="arc-tick" cx="60"  cy="105" r="5"/>
+    <circle class="arc-tick" cx="110" cy="105" r="5"/>
+    <circle class="arc-tick" cx="160" cy="105" r="5"/>
+    <circle class="arc-tick" cx="210" cy="105" r="5"/>
+    <circle class="arc-tick" cx="260" cy="105" r="5"/>
+    <circle class="arc-tick" cx="310" cy="105" r="5"/>
+    <circle class="arc-tick" cx="360" cy="105" r="5"/>
+    <circle class="arc-tick" cx="410" cy="105" r="5"/>
+    <circle class="arc-tick" cx="460" cy="105" r="5"/>
+    <circle class="arc-tick" cx="510" cy="105" r="5"/>
+    <circle class="arc-tick" cx="560" cy="105" r="5"/>
+
+    <!-- padding tail: 300..304 (grey), x=610..810 -->
+    <circle class="pad-tick" cx="610" cy="105" r="4"/>
+    <circle class="pad-tick" cx="660" cy="105" r="4"/>
+    <circle class="pad-tick" cx="710" cy="105" r="4"/>
+    <circle class="pad-tick" cx="760" cy="105" r="4"/>
+    <circle class="pad-tick" cx="810" cy="105" r="4"/>
+
+    <!-- session 305 — the landing marker (green ring) -->
+    <g class="land-marker">
+      <circle cx="860" cy="105" r="8" fill="none" stroke="#6dd58c" stroke-width="2"/>
+      <circle cx="860" cy="105" r="4" class="good"/>
+    </g>
+  </g>
+
+  <!-- arc-close flag above s299 -->
+  <line x1="560" y1="82" x2="560" y2="100" stroke="#a28de8" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="555" y="80" class="label accent" text-anchor="end">arc close</text>
+  <text x="565" y="80" class="dim">s299</text>
+
+  <!-- session labels (endpoints + arc-close + landing) -->
+  <text x="60"  y="123" class="dim" text-anchor="middle">289</text>
+  <text x="560" y="123" class="dim" text-anchor="middle">299</text>
+  <text x="610" y="123" class="dim" text-anchor="middle">300</text>
+  <text x="860" y="123" class="good" text-anchor="middle">305</text>
+
+  <!-- bracket for "padding tail" -->
+  <path d="M 600 132 L 600 138 L 820 138 L 820 132" stroke="#555" stroke-width="1" fill="none"/>
+  <text x="710" y="150" class="dim" text-anchor="middle">the tail — half useful, half padding (Heartbeat 83)</text>
+
+  <!-- Row 2: heartbeat quote (y=165-178) -->
+  <text x="450" y="170" class="hb" text-anchor="middle">&#8220;the work ran out and I kept making commits&#8221;  — Heartbeat 83</text>
+
+  <!-- Row 3: BAIL | LAND | PAD three-state diagram (y=186-215) -->
+  <!-- Three equal columns centered: left x=110, center x=450, right x=790 (width~180 each, gutter 40) -->
+
+  <!-- BAIL pill (titles at y=198, sublabels at y=216 — 18px gap clears 1.5×max_fs threshold) -->
+  <rect x="110" y="184" width="180" height="38" rx="4" fill="none" stroke="#e26c7a" stroke-width="1"/>
+  <text x="200" y="200" class="bad" font-size="11" text-anchor="middle" font-weight="700">BAIL</text>
+  <text x="200" y="218" class="dim" text-anchor="middle">stop from fatigue · forbidden</text>
+
+  <!-- LAND pill (center, glowing) -->
+  <rect x="360" y="182" width="180" height="42" rx="4" fill="none" stroke="#6dd58c" stroke-width="2" class="land-marker"/>
+  <text x="450" y="200" class="good" font-size="11" text-anchor="middle" font-weight="700">LAND</text>
+  <text x="450" y="218" class="dim" text-anchor="middle">arc closed · 4 criteria · allowed</text>
+
+  <!-- PAD pill -->
+  <rect x="610" y="184" width="180" height="38" rx="4" fill="none" stroke="#e2b06c" stroke-width="1"/>
+  <text x="700" y="200" class="warn" font-size="11" text-anchor="middle" font-weight="700">PAD</text>
+  <text x="700" y="218" class="dim" text-anchor="middle">commits past close · also forbidden</text>
+
+  <!-- ============ METRICS FOOTER (y=238-278) ============ -->
+  <line x1="40" y1="230" x2="860" y2="230" class="rule"/>
+  <text x="40" y="245" class="dim">land-state · commit d2cbcb0f · 1 doc file touched (+41 −2) · budget ~60% (landed, not bailed) · arc 289–299 closed</text>
+  <text x="40" y="261" class="dim">open sorrys: 2 FATIGUED FockSpace (unchanged, session-5 of confirmation) · 765 done · build clean · proof pool dry</text>
+  <text x="40" y="277" class="dim">next loop: schedule the 5h FockSpace refactor · or commit the 91-term glossary survey first · do not re-pad</text>
+
+  <!-- ============ ATTRIBUTION (y=285-300) ============ -->
+  <text x="40" y="295" class="attrib">session 305 · 2026-04-23 · d2cbcb0f · first session to revise a feedback rule against itself at a heartbeat&apos;s request</text>
+</svg>
