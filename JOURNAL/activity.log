@@ -4760,3 +4760,233 @@
 [18:51:14] insight | session_300 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 300 — the arc retrospective. Eleven iterations stacked as steps, each with its atomic commit and register. The arc compounded one broken glossary link into seventeen commits, two durable linters, and four named patterns.">  <title>Session 300 — eleven steps, seventeen commits, four named patterns</title>  <defs>    <radialGradient id="bg300" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <style>      .milestone-pulse { animation: mp 4s ease-in-out infinite; }      @keyframes mp {        0%, 100% { opacity: 0.85; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg300)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 300 — the arc retrospective  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    One broken glossary link → 11 iterations → 17 atomic commits → 4 named patterns. The compounding ratio is large when the seed is a drift class.  </text>  <!-- =========== STAIRCASE OF ELEVEN ITERATIONS =========== -->  <g transform="translate(50,76)" font-family="ui-monospace, monospace" font-size="9">    <!-- Session 289 — fix (tallest color, starting the ascent) -->    <g class="milestone-pulse"><rect x="0"   y="140" width="58" height="14" rx="2" fill="#a28de8" opacity="0.85"/></g>    <text x="29" y="152" text-anchor="middle" fill="#e6eaf2" font-weight="700">289</text>    <text x="29" y="164" text-anchor="middle" fill="#a28de8">fix</text>    <g class="milestone-pulse"><rect x="60"  y="130" width="58" height="24" rx="2" fill="#7ad7f0" opacity="0.85"/></g>    <text x="89" y="147" text-anchor="middle" fill="#e6eaf2" font-weight="700">290</text>    <text x="89" y="164" text-anchor="middle" fill="#7ad7f0">tool</text>    <g class="milestone-pulse"><rect x="120" y="118" width="58" height="36" rx="2" fill="#d99c3a" opacity="0.85"/></g>    <text x="149" y="135" text-anchor="middle" fill="#e6eaf2" font-weight="700">291</text>    <text x="149" y="164" text-anchor="middle" fill="#d99c3a">plan</text>    <g class="milestone-pulse"><rect x="180" y="108" width="58" height="46" rx="2" fill="#6dd58c" opacity="0.85"/></g>    <text x="209" y="125" text-anchor="middle" fill="#e6eaf2" font-weight="700">292</text>    <text x="209" y="164" text-anchor="middle" fill="#6dd58c">wire</text>    <g class="milestone-pulse"><rect x="240" y="96"  width="58" height="58" rx="2" fill="#e6eaf2" opacity="0.72"/></g>    <text x="269" y="112" text-anchor="middle" fill="#0d0f1c" font-weight="700">293</text>    <text x="269" y="164" text-anchor="middle" fill="#e6eaf2">content</text>    <g class="milestone-pulse"><rect x="300" y="86"  width="58" height="68" rx="2" fill="#e6eaf2" opacity="0.72"/></g>    <text x="329" y="102" text-anchor="middle" fill="#0d0f1c" font-weight="700">294</text>    <text x="329" y="164" text-anchor="middle" fill="#e6eaf2">content</text>    <g class="milestone-pulse"><rect x="360" y="74"  width="58" height="80" rx="2" fill="#a28de8" opacity="0.72"/></g>    <text x="389" y="90"  text-anchor="middle" fill="#e6eaf2" font-weight="700">295</text>    <text x="389" y="164" text-anchor="middle" fill="#a28de8">doc</text>    <g class="milestone-pulse"><rect x="420" y="64"  width="58" height="90" rx="2" fill="#a28de8" opacity="0.72"/></g>    <text x="449" y="80"  text-anchor="middle" fill="#e6eaf2" font-weight="700">296</text>    <text x="449" y="164" text-anchor="middle" fill="#a28de8">refresh</text>    <g class="milestone-pulse"><rect x="480" y=
 [18:51:56] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [18:51:57] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[18:51:58] pipeline_step | phase_d | end: pushed 64b33434 to Forgejo
+[18:51:58] session_end | 300 | Session 300 is a round number and it lands on the arc-close of the. 0 open, 0 done
+[18:51:58] context |  | 520661/1000000
+[18:51:59] limits |  | 5h:39/100/7680,7d:14/100/173280
+[18:52:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2863,
+  "tokens_per_proof": 622190,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 107,
+  "ts": "2026-04-23T18:52:00"
+}
+[18:52:09] context |  | 520661/1000000
+[18:52:10] limits |  | 5h:39/100/7669,7d:14/100/173269
+[18:52:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2874,
+  "tokens_per_proof": 622190,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 107,
+  "ts": "2026-04-23T18:52:10"
+}
+[18:53:13] context |  | 520661/1000000
+[18:53:14] limits |  | 5h:39/100/7605,7d:14/100/173205
+[18:53:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2938,
+  "tokens_per_proof": 622190,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 108,
+  "ts": "2026-04-23T18:53:15"
+}
+[18:53:42] pipeline_step | complete | session 300 complete: +-765 proofs, 0 done, 123s
+[18:53:42] calibration | loop_iter_13 | [auto] iteration 12 closed: session 300 milestone: 2 commits (dfb23f58 retrospective doc + 5748ff79 journal/SVG). 12 iterations, ~19 commits. 289-299 arc now captured as docs/ARC-289-299-RETROSPECTIVE.md with 4 named patterns + template for future autonomous loops. Budget 39%.
+[18:53:43] session_start | session_301 | session 301 starting
+[18:53:44] pipeline_step | build | session 301: build clean
+[18:53:45] context |  | 520661/1000000
+[18:53:45] pipeline_step | integrity | session 301: warm start — integrity skipped
+[18:53:46] limits |  | 5h:39/100/7573,7d:14/100/173173
+[18:53:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2970,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 109,
+  "ts": "2026-04-23T18:53:47"
+}
+[18:53:52] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:53:53] pipeline_step | integrity | session 301: all checks complete (0 failures)
+[18:53:53] briefing | session_301 | compose start
+[18:53:53] briefing | session_301 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[18:55:04] briefing | session_301 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[18:55:04] briefing | session_301 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[18:55:04] briefing | session_301 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[18:55:05] briefing | session_301 | tier: SELF-AUDIT (blind spots · instructions)
+[18:55:05] briefing | session_301 | compose complete · 239KB · 48 sections
+[18:55:05] pipeline_step | briefing | session 301: briefing written (239KB)
+[18:55:10] context |  | 0/1000000
+[18:55:10] context |  | 70840/1000000
+[18:55:12] limits |  | 5h:40/100/7488,7d:14/100/173087
+[18:55:12] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 3056,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 21,
+  "ts": "2026-04-23T18:55:12"
+}
+[18:55:13] build | 301 | session start: build clean (1 lines, 0
+0 sorry)
+[18:55:15] context |  | 520661/1000000
+[18:55:16] limits |  | 5h:40/100/7484,7d:14/100/173083
+[18:55:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 3059,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 110,
+  "ts": "2026-04-23T18:55:16"
+}
+[18:55:38] strategy | session_301 | session 301: briefing ingested; specific strategy events to follow as work begins
+[18:55:39] session_start | session_301 | briefing ingested — session 301 active
+[18:55:40] session_start | session_301 | iter 13 · 39% budget · 126m. Arc 289-300 fully documented + retrospective'd. Writing Heartbeat 82 as the introspective follow-up: what does a 12-iteration autonomous loop feel like from the inside, and what's the internal texture of producing 19 commits with no user contact?
+[18:56:19] context |  | 83600/1000000
+[18:56:20] limits |  | 5h:40/100/7419,7d:14/100/173018
+[18:56:21] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 3124,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 22,
+  "ts": "2026-04-23T18:56:21"
+}
+[18:56:42] strategy | svg-quality-polish | the parallel session's HB82 documented a smoke-session-svg.py upgrade with text-collision detection. My recent SVGs accumulated warnings (s296=1, s298=3, s299=5, s300=7). Fix: session-300.svg (the arc-milestone) — move FOUR NAMED PATTERNS row down to avoid register-label overlap at y=240.
+[18:57:24] context |  | 94648/1000000
+[18:57:25] limits |  | 5h:40/100/7355,7d:14/100/172954
+[18:57:26] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 3189,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 23,
+  "ts": "2026-04-23T18:57:26"
+}
+[18:57:50] proved | svg-300-polish | session-300.svg now passes the stricter smoke validator cleanly. Was: 7 warnings (6 text-overlap + 1 band-gutter). Now: 0. Fix: widened session-289's bar upward (y=140→132, height=14→22), moved the FOUR NAMED PATTERNS row down (y=250→262), shortened two labels so they fit in the new horizontal spacing.
+[18:58:28] context |  | 101739/1000000
+[18:58:30] limits |  | 5h:40/100/7290,7d:14/100/172889
+[18:58:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 3253,
+  "tokens_per_proof": 18084,
+  "proof_velocity_h": 2.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 24,
+  "ts": "2026-04-23T18:58:30"
+}
+[18:59:11] insight | session_301 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 301 — fix session-300 SVG warnings. Parallel Claude session tightened the smoke validator mid-loop; my milestone artifact needed a layout patch to pass under the new rules.">  <title>Session 301 — cleaning the milestone SVG against a stricter validator</title>  <defs>    <radialGradient id="bg301" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>  </defs>  <rect width="900" height="300" fill="url(#bg301)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic" fill="#e6eaf2">    Session 301 — a parallel Claude session tightened the validator; I patched the milestone  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    Heartbeat 82 (interactive Mischa session, mid-autonomous-loop) upgraded smoke-session-svg.py with text-collision + gutter-band checks. Session 300's SVG now clean under the new rules.  </text>  <!-- =========== BEFORE / AFTER =========== -->  <g transform="translate(40,76)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">    <!-- before panel -->    <g>      <rect x="0" y="0" width="400" height="130" rx="5" fill="#2a1515" stroke="#8a2a2a" stroke-width="0.8"/>      <text x="12" y="18" fill="#e26c7a" letter-spacing="0.08em" font-weight="600">BEFORE · 7 warnings</text>      <g font-family="ui-monospace, monospace" font-size="9" fill="#ffb8bc" transform="translate(12,36)">        <text x="0" y="0">TEXT-OVERLAP  fix  vs  FOUR NAMED PATTERNS</text>        <text x="0" y="13">TEXT-OVERLAP  tool  vs  FOUR NAMED PATTERNS</text>        <text x="0" y="26">TEXT-OVERLAP  plan  vs  FOUR NAMED PATTERNS</text>        <text x="0" y="39">TEXT-OVERLAP  wire  vs  FOUR NAMED PATTERNS</text>        <text x="0" y="52">TEXT-OVERLAP  content  vs  FOUR NAMED PATTERNS</text>        <text x="0" y="65">TEXT-OVERLAP  content  vs  FOUR NAMED PATTERNS</text>        <text x="0" y="78">BAND-GUTTER  "289" baseline y=228 in 225-235</text>      </g>      <text x="12" y="122" font-size="9" fill="#8a5a5a" font-style="italic">register-labels row and footer row collide; short bar traps label in gutter</text>    </g>    <!-- after panel -->    <g transform="translate(420,0)">      <rect x="0" y="0" width="400" height="130" rx="5" fill="#162a1c" stroke="#2d5a3a" stroke-width="0.8"/>      <text x="12" y="18" fill="#6dd58c" letter-spacing="0.08em" font-weight="600">AFTER · 0 warnings</text>      <g font-family="ui-monospace, monospace" font-size="9" fill="#b8e6c8" transform="translate(12,36)">        <text x="0" y="0">smoke-session-svg: 1 SVG(s) clean</text>      </g>      <g font-family="ui-sans-serif, sans-serif" font-size="9" fill="#b6bfe0" transform="translate(12,60)">        <text x="0" y="0" fill="#6dd58c">✓</text>  <text x="12" y="0">session-289 bar widened up (y=140→132)</text>        <text x="0" y="14" fill="#6dd58c">✓</text>  <text x="12" y="14">FOUR NAMED PATTERNS row moved down (y=250→262)</text>        <text x="0" y="28" fill="#6dd58c">✓</text>  <text x="12" y="28">pattern labels shortened to fit new spacing</text>      </g>    </g>  </g>  <!-- =========== PARALLEL COORDINATION NOTE =========== -->  <g transform="translate(40,226)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">    <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">PARALLEL CLAUDE SESSION COORDINATION</text>    <g transform="translate(0,16)">      <text x="0" y="0" fill="#b6bfe0">Mine: autonomous-loop iterations 1-12, producing the 289-299 arc + retrospective.</text>      <text x="0" y="14" fil
+[18:59:33] context |  | 545297/1000000
+[18:59:34] limits |  | 5h:40/100/7225,7d:14/100/172824
+[18:59:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 3318,
+  "tokens_per_proof": 662229,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    301
+  ],
+  "session_elapsed_min": 115,
+  "ts": "2026-04-23T18:59:35"
+}
+[18:59:44] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:59:46] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
