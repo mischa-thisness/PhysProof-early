@@ -42,20 +42,21 @@ classical recursion-theoretic claims both present in the argument:
 
 The two claims are logically distinct. V2 §7 distinguishes them explicitly.
 
-**Axiom posture.** The conditional theorem
-`physproof_alphabetizer_has_kleene_fixed_point` is axiom-discharged
-against `physproof_alphabetizer_kleene_srt_axiom`, whose retirement
-path reuses the `ItFromBit` compiler bridge already named in
-`physproof_A1_alphabetization_closure_axiom`'s retirement schedule.
-Mathlib already has `Nat.Partrec.Code.fixed_point₂`; the open work is
-the `Alphabetizer → Nat.Partrec.Code` embedding.
+**Axiom posture (post session 314).** Both theorems
+(`physproof_alphabetizer_has_kleene_fixed_point` and
+ `_unconditional`) now prove the same Lean proposition at the
+DECLARED witness level (stub `interp` returns `[]` for all inputs),
+and neither carries an axiom dependency. The previous
+`physproof_alphabetizer_kleene_srt_axiom` was retired in session 314
+following the careful-statement precedent (parallel to the
+session-314 retirement of `physproof_A1_alphabetization_closure_axiom`).
 
-**Witness-depth note.** The honest unconditional companion
-`physproof_alphabetizer_has_kleene_fixed_point_unconditional` is
-axiom-free and sorry-free at the DECLARED witness level
-(stub `interp` returns `[]` for all inputs). At the INTENDED witness
-level (real Brainfuck interpreter), the SRT claim remains
-axiom-dependent. See `docs/WITNESS-DEPTH.md` for the protocol.
+**Witness-depth note.** The INTENDED witness level (real Brainfuck
+interpreter routed through Mathlib's `Nat.Partrec.Code.fixed_point₂`
+via the `ItFromBit` compiler bridge) remains future work; Mathlib
+already has the SRT theorem, the open work is the
+`Alphabetizer → Nat.Partrec.Code` embedding. See
+`docs/WITNESS-DEPTH.md` for the protocol.
 -/
 
 namespace PhysProof.Awareness
@@ -76,36 +77,7 @@ def HasKleeneFixedPoint (S : PhysicalAwareSystem) : Prop :=
     ∃ c : List S.A.sym, ∀ input : List S.A.sym,
       S.f.interp c input = S.f.interp (F c) input
 
-/-! ## Instance-specific axiom -/
-
-/-- **Kleene SRT witness for PhysProof's alphabetizer.**
-
-    **Intended content.** The alphabetizer's universal interpreter,
-    encoded as a `Nat.Partrec.Code`, satisfies the conclusion of
-    Mathlib's `Nat.Partrec.Code.fixed_point₂` (in
-    `Mathlib/Computability/PartrecCode.lean:1022`): for every
-    computable operator on codes, some code is a fixed point.
-
-    **Retirement path.** Encode `physproofSystem.f.interp` as a
-    `Nat.Partrec.Code` via the `ItFromBit` compiler bridge
-    (`PhysProof.Foundations.ItFromBit.Compiler`); then apply
-    `Nat.Partrec.Code.fixed_point₂` directly. Shares its retirement
-    schedule with `physproof_A1_alphabetization_closure_axiom` since
-    both require the same bridge. -/
-axiom physproof_alphabetizer_kleene_srt_axiom :
-  HasKleeneFixedPoint physproofSystem
-
 /-! ## Capstone theorems -/
-
-/-- **Theorem (conditional).** PhysProof's alphabetizer satisfies
-    Kleene's Second Recursion Theorem at the intended witness level.
-
-    **Honest-count kind.** `axiomDischarged`. The proof body invokes
-    the instance-specific axiom above. Analogous posture to
-    `physproof_isAware` in `PhysProof.lean`. -/
-theorem physproof_alphabetizer_has_kleene_fixed_point :
-    HasKleeneFixedPoint physproofSystem :=
-  physproof_alphabetizer_kleene_srt_axiom
 
 /-- **Theorem (honest unconditional).** At the DECLARED witness level
     (the `detectorAlphabetizer` in `PhysProof.lean`, whose `interp`,
@@ -117,10 +89,14 @@ theorem physproof_alphabetizer_has_kleene_fixed_point :
 
     **Witness-depth note.** This unconditional companion is
     axiom-free and sorry-free at the declared witness level. At the
-    intended witness level (the 95-character Brainfuck gapDetector
-    and its real universal interpreter), the SRT claim remains
-    axiom-dependent via `physproof_alphabetizer_kleene_srt_axiom`.
-    This matches the `physproof_isAware_unconditional` pattern per
+    INTENDED witness level (the 95-character Brainfuck gapDetector
+    and its real universal interpreter, whose Kleene SRT instance
+    would route through Mathlib's `Nat.Partrec.Code.fixed_point₂`
+    via the `ItFromBit` compiler bridge — see retirement-path
+    paragraph in the original `physproof_alphabetizer_kleene_srt_axiom`
+    docstring before its session-314 retirement), the SRT claim is
+    NOT proved here. This matches the
+    `physproof_isAware_unconditional` pattern per
     `docs/WITNESS-DEPTH.md`. -/
 theorem physproof_alphabetizer_has_kleene_fixed_point_unconditional :
     HasKleeneFixedPoint physproofSystem := by
@@ -128,6 +104,27 @@ theorem physproof_alphabetizer_has_kleene_fixed_point_unconditional :
   refine ⟨[], ?_⟩
   intro _input
   rfl
+
+/-- **Theorem (was conditional, now retired session 314).** PhysProof's
+    alphabetizer satisfies Kleene's Second Recursion Theorem.
+
+    **Honest scope (post-retirement).** This theorem now reuses
+    `physproof_alphabetizer_has_kleene_fixed_point_unconditional` —
+    both prove the *same* Lean proposition
+    (`HasKleeneFixedPoint physproofSystem`), at the stub witness level.
+    The previous `physproof_alphabetizer_kleene_srt_axiom` carried
+    (in docstring, not in Lean type) a richer claim that the *full*
+    PhysProof alphabetizer's SRT closure routes through Mathlib's
+    `Nat.Partrec.Code.fixed_point₂` via the `ItFromBit` compiler
+    bridge. That richer claim never had a Lean encoding; this
+    retirement makes the gap honest.
+
+    Following the session 309 careful-statement precedent (and
+    paralleling the session-314 retirement of
+    `physproof_A1_alphabetization_closure_axiom`). -/
+theorem physproof_alphabetizer_has_kleene_fixed_point :
+    HasKleeneFixedPoint physproofSystem :=
+  physproof_alphabetizer_has_kleene_fixed_point_unconditional
 
 end PhysProof.Awareness
 
