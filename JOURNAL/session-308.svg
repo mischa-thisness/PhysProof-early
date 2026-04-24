@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  session-308.svg — 900x300 hand-composed session artwork.
+
+  Motif: "the data side of the paper's promise."
+  Session 308 (HOUSEKEEPING regime, 0 attackable sorrys, 3 atomic commits):
+    d17642ad  CLAUDE.md doc-freshness refresh (765→766, 19→20)
+    5646aa52  scripts/export-module-import-graph.py — 218 modules, 428 edges
+              emitted as .module-import-graph.json. Closes paper §6's
+              "available as a JSON file served at /api/intelligence"
+              promise. SheafOfSorries.lean's abstract ModuleDAG now has
+              a concrete data companion.
+    d8e2eb49  detect-unused-hypothesis.py confidence field: 84 findings
+              → 19 high + 65 low (implicit-tactic false positives).
+
+  Concept embedded: the paper §6 prose quote converts into concrete
+  numeric data (the module-import graph), which the Lean ModuleDAG
+  abstract record consumes. Three bands telling one story.
+
+  Layout plan (abs_x, abs_y, est_width, font_size):
+    TITLE BAND (0-45):
+      title     (450, 22, 540, 15it): session title
+      subtitle  (450, 41, 500, 10)  : HOUSEKEEPING · 3 commits · 0 attackable sorrys
+    ART BODY (55-220):
+      left-col    (x=40-300)  paper §6 prose block (y=65-160)
+      mid-col     (x=320-580) schematic DAG + metrics (y=65-220)
+      right-col   (x=600-860) Lean ModuleDAG record (y=65-160)
+      detector    (x=40-860)  confidence-bar band (y=175-215)
+    METRICS FOOTER (225-270):
+      five chips, 40..860 single row at y=235-260
+    ATTRIBUTION (280-300):
+      commits + caption at y=294
+  All text ≥ 8pt. Columns gutter ≥ 20px. No two text boxes within
+  1.5 × max font-size vertically overlap horizontally.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1018"/>
+      <stop offset="1" stop-color="#1a1f2e"/>
+    </linearGradient>
+    <radialGradient id="nodeA" cx="0.4" cy="0.4" r="0.9">
+      <stop offset="0" stop-color="#8eb9ff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#2e5ba3" stop-opacity="0.35"/>
+    </radialGradient>
+    <radialGradient id="nodeHub" cx="0.4" cy="0.4" r="0.9">
+      <stop offset="0" stop-color="#ffd580" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#c97f00" stop-opacity="0.35"/>
+    </radialGradient>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffd580" opacity="0.75"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8eb9ff" opacity="0.75"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <!-- band dividers -->
+  <g stroke="#2a3044" stroke-width="0.5" opacity="0.35">
+    <line x1="0" y1="55" x2="900" y2="55"/>
+    <line x1="0" y1="225" x2="900" y2="225"/>
+    <line x1="0" y1="275" x2="900" y2="275"/>
+  </g>
+
+  <!-- ============ TITLE BAND (0-45) ============ -->
+  <g font-family="Georgia, serif" fill="#e8eaf2">
+    <text x="450" y="22" font-size="15" font-style="italic" text-anchor="middle">
+      Session 308 — the paper's promise, made concrete
+    </text>
+    <text x="450" y="41" font-size="10" fill="#a6adc0" text-anchor="middle">
+      HOUSEKEEPING regime · prose → JSON → Lean ModuleDAG · 3 atomic commits
+    </text>
+  </g>
+
+  <!-- ============ ART BODY (55-220) ============ -->
+
+  <!-- LEFT: paper §6 quote (x=40-300) -->
+  <g font-family="Georgia, serif">
+    <text x="40" y="70" font-size="9" font-weight="bold" fill="#ffd580">paper §6 (April 2026)</text>
+    <text x="40" y="88" font-size="9" fill="#c8cee0" font-style="italic">
+      "... the dependency graph is
+    </text>
+    <text x="40" y="102" font-size="9" fill="#c8cee0" font-style="italic">
+      available as a JSON file served
+    </text>
+    <text x="40" y="116" font-size="9" fill="#c8cee0" font-style="italic">
+      at /api/intelligence."
+    </text>
+    <text x="40" y="135" font-size="8" fill="#8a92a8">
+      (prose only until session 308)
+    </text>
+    <text x="40" y="153" font-size="8" fill="#82e5a3" font-family="monospace">
+      → export-module-import-graph.py
+    </text>
+  </g>
+
+  <!-- Dissolve arrow left→mid at y=95 -->
+  <path d="M 280 100 Q 295 108, 315 116"
+        stroke="#ffd580" stroke-width="1.4" fill="none"
+        stroke-dasharray="2,3" opacity="0.7"
+        marker-end="url(#arrR)"/>
+
+  <!-- MID: schematic module DAG (x=320-580) -->
+  <g transform="translate(0, 0)">
+
+    <!-- Foundations (63) r=18 -->
+    <g transform="translate(385, 110)">
+      <circle r="18" fill="url(#nodeA)" opacity="0.85"/>
+      <text y="-1" font-size="8" fill="#f0f2f8" text-anchor="middle" font-family="Helvetica, sans-serif">Found.</text>
+      <text y="11" font-size="8" fill="#a6adc0" text-anchor="middle" font-family="monospace">63</text>
+    </g>
+
+    <!-- Validation (56) r=17 -->
+    <g transform="translate(460, 95)">
+      <circle r="17" fill="url(#nodeA)" opacity="0.83"/>
+      <text y="-1" font-size="8" fill="#f0f2f8" text-anchor="middle" font-family="Helvetica, sans-serif">Valid.</text>
+      <text y="11" font-size="8" fill="#a6adc0" text-anchor="middle" font-family="monospace">56</text>
+    </g>
+
+    <!-- Physics (43) r=15 -->
+    <g transform="translate(525, 128)">
+      <circle r="15" fill="url(#nodeA)" opacity="0.80"/>
+      <text y="-1" font-size="8" fill="#f0f2f8" text-anchor="middle" font-family="Helvetica, sans-serif">Phys.</text>
+      <text y="10" font-size="8" fill="#a6adc0" text-anchor="middle" font-family="monospace">43</text>
+    </g>
+
+    <!-- Analysis (19) r=11 -->
+    <g transform="translate(400, 160)">
+      <circle r="11" fill="url(#nodeA)" opacity="0.75"/>
+      <text y="1" font-size="8" fill="#f0f2f8" text-anchor="middle" font-family="Helvetica, sans-serif">Anal.</text>
+    </g>
+
+    <!-- Targets (14) r=9 -->
+    <g transform="translate(470, 160)">
+      <circle r="9" fill="url(#nodeA)" opacity="0.72"/>
+      <text y="1" font-size="8" fill="#f0f2f8" text-anchor="middle" font-family="Helvetica, sans-serif">Tgt</text>
+    </g>
+
+    <!-- Hub 1: Linter (fan-in 53) — gold -->
+    <g transform="translate(355, 78)">
+      <circle r="10" fill="url(#nodeHub)" opacity="0.9"/>
+      <text y="2" font-size="8" fill="#1a1f2e" text-anchor="middle" font-family="monospace" font-weight="bold">53</text>
+    </g>
+    <text x="328" y="68" font-size="8" fill="#ffd580" font-family="monospace">Linter</text>
+
+    <!-- Hub 2: TestablePrediction (fan-in 49) — gold -->
+    <g transform="translate(510, 78)">
+      <circle r="10" fill="url(#nodeHub)" opacity="0.9"/>
+      <text y="2" font-size="8" fill="#1a1f2e" text-anchor="middle" font-family="monospace" font-weight="bold">49</text>
+    </g>
+    <text x="495" y="68" font-size="8" fill="#ffd580" font-family="monospace">TestablePred.</text>
+
+    <!-- Edges (representative) -->
+    <g stroke="#5a6480" stroke-width="0.7" fill="none" opacity="0.55">
+      <path d="M 355 88 Q 370 100, 385 110"/>
+      <path d="M 355 88 Q 380 100, 460 95"/>
+      <path d="M 510 78 Q 495 90, 460 95"/>
+      <path d="M 510 78 Q 520 100, 525 128"/>
+      <path d="M 385 110 Q 420 105, 460 95"/>
+      <path d="M 460 95 Q 495 115, 525 128"/>
+      <path d="M 385 110 Q 395 140, 400 160"/>
+      <path d="M 525 128 Q 500 145, 470 160"/>
+    </g>
+    <g stroke="#3a4560" stroke-width="0.4" fill="none" opacity="0.4">
+      <path d="M 355 88 L 400 160"/>
+      <path d="M 355 88 L 470 160"/>
+      <path d="M 510 78 L 385 110"/>
+      <path d="M 510 78 L 400 160"/>
+      <path d="M 385 110 L 470 160"/>
+      <path d="M 525 128 L 400 160"/>
+    </g>
+  </g>
+
+  <!-- Consume arrow mid→right at y=95 -->
+  <path d="M 553 105 Q 580 100, 595 95"
+        stroke="#8eb9ff" stroke-width="1.4" fill="none"
+        stroke-dasharray="2,3" opacity="0.7"
+        marker-end="url(#arrL)"/>
+
+  <!-- RIGHT: ModuleDAG record (x=600-860) -->
+  <g font-family="Helvetica, sans-serif">
+    <text x="600" y="70" font-size="9" font-weight="bold" fill="#8eb9ff">SheafOfSorries.lean</text>
+    <text x="600" y="85" font-size="9" fill="#c8cee0">abstract ModuleDAG (s306)</text>
+    <text x="600" y="102" font-size="8" fill="#a6adc0" font-family="monospace">structure ModuleDAG where</text>
+    <text x="600" y="115" font-size="8" fill="#a6adc0" font-family="monospace">  modules : List Module</text>
+    <text x="600" y="128" font-size="8" fill="#a6adc0" font-family="monospace">  imports : Module → ...</text>
+    <text x="600" y="141" font-size="8" fill="#a6adc0" font-family="monospace">  acyclic : ∀ m, ¬imports m m</text>
+    <text x="600" y="159" font-size="8" fill="#82e5a3" font-style="italic">
+      concrete instance: live JSON
+    </text>
+  </g>
+
+  <!-- Detector confidence band (y=180-215) -->
+  <g>
+    <text x="40" y="188" font-size="9" font-weight="bold" fill="#ff9a7a" font-family="Helvetica, sans-serif">
+      detect-unused-hypothesis.py — 84 findings
+    </text>
+    <!-- Stacked bar: 19 high (green) + 65 low (grey). Total 360px at x=260..620.
+         19/84 ≈ 22.6% → 81px; 65/84 → 279px. -->
+    <rect x="260" y="180" width="81"  height="16" fill="#82e5a3" opacity="0.85"/>
+    <rect x="341" y="180" width="279" height="16" fill="#5a6480" opacity="0.55"/>
+    <text x="300" y="192" font-size="8" fill="#0e1018" font-weight="bold" text-anchor="middle" font-family="Helvetica, sans-serif">19 high</text>
+    <text x="480" y="192" font-size="8" fill="#e8eaf2" text-anchor="middle" font-family="Helvetica, sans-serif">65 low-conf (implicit-tactic)</text>
+
+    <text x="640" y="192" font-size="8" fill="#a6adc0" font-family="monospace">linarith · omega · simp</text>
+
+    <text x="40" y="210" font-size="8" fill="#82e5a3" font-family="monospace">★ 3 survived at high + 3+ unused:</text>
+    <text x="220" y="210" font-size="8" fill="#a6adc0" font-family="Helvetica, sans-serif">
+      ThermodynamicLimit.lean weak-forms, awaiting InfiniteVolumeLimitData
+    </text>
+  </g>
+
+  <!-- ============ METRICS FOOTER (225-275) ============ -->
+  <g font-family="Helvetica, sans-serif">
+    <g transform="translate(40, 238)">
+      <rect x="0" y="0" width="128" height="22" rx="3" fill="#1e2536" stroke="#3a4560" stroke-width="0.6"/>
+      <text x="64" y="14" font-size="9" fill="#e8eaf2" text-anchor="middle">218 modules · 428 edges</text>
+    </g>
+    <g transform="translate(180, 238)">
+      <rect x="0" y="0" width="108" height="22" rx="3" fill="#1e2536" stroke="#3a4560" stroke-width="0.6"/>
+      <text x="54" y="14" font-size="9" fill="#e8eaf2" text-anchor="middle">157 externals</text>
+    </g>
+    <g transform="translate(300, 238)">
+      <rect x="0" y="0" width="148" height="22" rx="3" fill="#1e2536" stroke="#3a4560" stroke-width="0.6"/>
+      <text x="74" y="14" font-size="9" fill="#e8eaf2" text-anchor="middle">fan-in ≤ 53 · fan-out ≤ 17</text>
+    </g>
+    <g transform="translate(460, 238)">
+      <rect x="0" y="0" width="150" height="22" rx="3" fill="#1e2536" stroke="#82e5a3" stroke-width="0.8"/>
+      <text x="75" y="14" font-size="9" fill="#82e5a3" text-anchor="middle" font-weight="bold">honest done: 766</text>
+    </g>
+    <g transform="translate(622, 238)">
+      <rect x="0" y="0" width="110" height="22" rx="3" fill="#1e2536" stroke="#3a4560" stroke-width="0.6"/>
+      <text x="55" y="14" font-size="9" fill="#e8eaf2" text-anchor="middle">3 atomic commits</text>
+    </g>
+    <g transform="translate(744, 238)">
+      <rect x="0" y="0" width="116" height="22" rx="3" fill="#1e2536" stroke="#3a4560" stroke-width="0.6"/>
+      <text x="58" y="14" font-size="9" fill="#ffd580" text-anchor="middle">HOUSEKEEPING</text>
+    </g>
+  </g>
+
+  <!-- ============ ATTRIBUTION (280-300) ============ -->
+  <text x="450" y="294" font-size="9" font-family="Georgia, serif" font-style="italic"
+        fill="#8a92a8" text-anchor="middle">
+    Session 308 · d17642ad → 5646aa52 → d8e2eb49 · the scanner learns its own blind spot; the paper's §6 promise grows a JSON body.
+  </text>
+</svg>
