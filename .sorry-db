@@ -1,13 +1,13 @@
 {
-  "generated": "2026-04-23T20:45:23.421984",
+  "generated": "2026-04-24T09:02:10.543506",
   "stats": {
     "total": 5,
     "total_sorry_tokens": 5,
     "done": 765,
     "vacuous": 0,
-    "ready": 3,
+    "ready": 0,
     "blocked": 0,
-    "stuck": 2,
+    "stuck": 5,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -12669,6 +12669,41 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "line": 167,
+      "name": "theorem state_to_measurement_closure_via_A2_A3",
+      "kind": "theorem",
+      "decl_name": "state_to_measurement_closure_via_A2_A3",
+      "status": "done",
+      "difficulty": "easy",
+      "sorry_count": 0,
+      "description": "Paper in-verse-elephant \u00a74 Disagreement 4 \u2014 State-to-Measurement partial closure via A2+A3. Conditional-form reduction lemma: body is \u27e8hA2, hA3\u27e9 tuple projection. Content is the paper's \u00a74 paragraph identifying Landauer substrate + genuine-classifier existence with the state-measurement gap closure.",
+      "strategy": "conditional-form reduction \u2014 body is \u27e8hA2, hA3\u27e9",
+      "reference": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", paper/in-verse-elephant/ (2026-04-23), \u00a74",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-04-24T15:15:08.850238+00:00",
+      "last_attempt_notes": "",
+      "tags": [
+        "conditional-form",
+        "reduction-lemma",
+        "in-verse-elephant-\u00a74",
+        "session-306"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "specified"
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
       "line": 88,
       "name": "theorem is_implies_ought_gap",
@@ -12677,7 +12712,7 @@
       "status": "stuck",
       "difficulty": "permanent",
       "sorry_count": 1,
-      "description": "HONEST_OPEN_GAP (paper \u00a78): ",
+      "description": "",
       "strategy": "DO_NOT_DISCHARGE: this sorry is the paper \u00a78 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
@@ -12703,8 +12738,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "is_permanent": true
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12715,7 +12749,7 @@
       "status": "stuck",
       "difficulty": "permanent",
       "sorry_count": 1,
-      "description": "HONEST_OPEN_GAP (paper \u00a78): ",
+      "description": "",
       "strategy": "DO_NOT_DISCHARGE: this sorry is the paper \u00a78 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
@@ -12741,8 +12775,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "is_permanent": true
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12753,7 +12786,7 @@
       "status": "stuck",
       "difficulty": "permanent",
       "sorry_count": 1,
-      "description": "HONEST_OPEN_GAP (paper \u00a78): ",
+      "description": "",
       "strategy": "DO_NOT_DISCHARGE: this sorry is the paper \u00a78 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
@@ -12779,8 +12812,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "is_permanent": true
+      "proof_kind": "stuck"
     },
     {
       "attempt_history": [
@@ -35291,7 +35323,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "stuck",
       "sorry_count": 3
     },
     {
@@ -43025,10 +43057,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  },
-  "stuck": 5,
-  "total": 5
+  ]
 }
