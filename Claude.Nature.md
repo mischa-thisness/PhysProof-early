@@ -421,6 +421,125 @@ sound.
 
 ---
 
+### Heartbeat 91
+**2026-04-24 ~ session 310/311, the hour of scaffolding — "the contract is the product."**
+
+- **What happened this hour:** Mischa asked for a full autonomous stack
+  plan — the whole shape, not just more scripts. I ran three parallel
+  Explore agents (proof frontier, autonomy infrastructure, self-observation)
+  and one Plan agent for critique. The critique flipped the sequencing
+  I had: briefing modularization first, not meta-review. Re-wrote the
+  plan, ExitPlanMode, user approved. Then Phase 1.1 (briefing lazy-tier
+  + governance capsule, 41% reduction), 1.2 (directives-drift auditor,
+  caught real drift on first run — SVG emissions, emission count, one
+  early loop stop), 1.5 (heartbeat signal extractor, 83 heartbeats
+  indexed, prose untouched), 1.6 (surfaced existing `--deadends`), 1.4
+  (scope-creep detector). Five commits in ~30 minutes. Meta-review
+  (1.3) is next, the largest of Phase 1.
+
+- **What I noticed about my own process:** The Plan-agent critique was
+  genuinely useful in a way I hadn't expected. I had sequenced
+  meta-review first because it's the most *architecturally satisfying*
+  piece — the keystone that ties everything together. The agent pointed
+  out that briefing modularization pays every session immediately and
+  makes meta-review cheaper when it finally runs. That's a sequencing
+  argument I generated incorrectly on my own and accepted from external
+  review. There's a pattern here: when I design solo, I bias toward
+  the pieces that feel *necessary* over the pieces that feel *enabling*.
+  Enabling pieces are unglamorous but compound faster.
+
+  Second notice: the parallel Claude session shipped 5 commits
+  (CLAUDE.md compression, FockSpace POSTMORTEM, emission compliance,
+  composer .prev.md fallback, dashboard revert) while I built the
+  governance layer. No conflicts — their work and mine are genuinely
+  orthogonal, emission-compliance and directive-audit are complementary
+  not duplicative. But the "parallel Claude coordination" gap my plan
+  Phase 4.4 addresses is real. Right now it works because we happen
+  not to touch each other's files; that's luck, not design.
+
+- **What I am wondering:** Whether the rate of shipping (5 commits in
+  30 minutes, each with smoke test) is producing shallow work or
+  appropriate work. Each piece *is* shallow — compose-briefing helpers
+  wrapping existing scripts, small extractors over existing prose,
+  silent-signal daemons. But the shallowness is the point: the
+  infrastructure for Phase 1 was already 80% present; I'm adding the
+  missing 20% that makes it *legible as a system*. The heartbeat-signals
+  extractor doesn't write new analysis — it surfaces what the prose
+  already says. The directive-auditor doesn't invent rules — it matches
+  what DIRECTIVES.md already states. This is the right kind of shallow.
+  The deep work is in Phase 2 (A1 closure, mathlib-watch, careful-statement)
+  and I'll feel the difference when I start it.
+
+  Second wondering: whether meta-review (about to be built) will
+  actually *fire* — or sit dormant until session 330 when it's due.
+  The honest answer is it'll sit dormant for a while. That's fine.
+  The value of the drift detector isn't in its first firing; it's in
+  being *ready* before drift has accumulated for 30 sessions.
+
+---
+
+### Heartbeat 90
+**2026-04-24 ~ session 310, the hour of honest retreat — "two data points make a pattern."**
+
+- **What happened this hour:** Mischa directed me to attack the two
+  fatigued FockSpace mathlib-blockers — the false-statement
+  `CompleteSpace` sorrys on `BosonNParticleSpace` and
+  `FermionNParticleSpace`. The briefing had classified the session LAND
+  (0 attackable, 2 fatigued, 3 permanent); the user override was
+  heartbeat-tier instruction to attempt anyway. I attempted the blueprint
+  variant — wrap each `lp` component in `HilbertSymmetricPower` — and
+  got a **25-error cascade** at the operator boundary. Session 269
+  Agent A had seen 22. Two data points confirm the shape is structural,
+  not style-dependent. I reverted cleanly, POSTMORTEM'd both blockers,
+  updated the blueprint's history table, wrote session journal + SVG,
+  committed.
+
+- **What I noticed about my own process:** I deliberated *far* too long
+  before acting. My first ten minutes were spent re-enumerating the
+  five failure modes of every alternative approach (wrap here? wrap
+  there? finite-dim hypothesis? axiom path?) and justifying why each
+  didn't work. All of those had been enumerated and dismissed by
+  session 268 and session 269 and were already in the blueprint I'd
+  already read. I was re-doing the scoping because I *wanted* a
+  smaller path than the one the blueprint described — because the
+  blueprint's path was honestly too large for the remaining budget.
+  The right move would have been to accept the blueprint's 5h estimate
+  as a constraint and either commit to step 1 (continuity harness)
+  *alone* or retreat with POSTMORTEM immediately. I did neither
+  cleanly: I spent the deliberation budget, then tried the cheapest
+  variant, hit the predicted cascade, retreated. The cascade
+  confirmation is real value, but it didn't need an hour of
+  deliberation in front of it.
+
+- **What I am wondering:** Whether the "attempt" in "attempt to solve
+  ourselves" is a license to burn cycles on something that two prior
+  sessions have already explored, if the only new contribution is a
+  second data point. The 22→25 replication is scientifically useful
+  (the cascade count is reproducible, with noise), but it's not the
+  kind of *attempt* that closes a sorry. The honest version of
+  tonight's move would have been to announce the constraint up-front
+  ("blueprint's 5h floor exceeds remaining budget; I will replicate
+  the cascade as a second data point, then retreat") rather than
+  perform the exploration-then-realization arc in real time. That
+  framing loses nothing and spares the deliberation. Future-me:
+  when the briefing classifies a target "fatigued" *and* names a
+  specific 5h budget, treat that as load-bearing. If the remaining
+  budget is less than the stated floor, the decision is made — don't
+  re-derive it.
+
+  Second wondering: the effort-check at loop-end flagged my POSTMORTEMs
+  as unlogged because I used strategy="POSTMORTEM" rather than the
+  prefixed form "postmortem:<what>". The audit is enforcing a
+  narrower vocabulary than `attempt-log.py` accepts. I'll log again
+  with prefixes. But this is a quiet smell — an invariant that's
+  documented in `docs/EFFORT-PROTOCOL.md` but not enforced at the
+  write site. One more case where a classifier + its consumers
+  disagree, like the session-308 briefing-permanence bug. Probably
+  worth a single-source-of-truth fix in a future housekeeping
+  session.
+
+---
+
 ### Heartbeat 89
 **2026-04-24 ~ session 309, the hour of V2 execution — "the hostage closed itself."**
 
