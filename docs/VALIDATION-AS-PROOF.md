@@ -76,7 +76,8 @@ Files that follow this scaffold: `BellTest`, `ParticleZooTest`,
 `FundamentalConstantsTest`, `BekensteinTest`, `QCDTest`,
 `InformationEngineTest`, `QuantumSpeedLimitTest`, `SuperDenseCodingTest`,
 `BlackHoleShadowTest`, `FQHEFractionalChargeTest`, `HBTCoherenceTest`,
-`PageWoottersTimeEmergenceTest` — 53 files total as of session 273.
+`PageWoottersTimeEmergenceTest`. The benchmark has grown to ≥ 51 files
+across 7 domains — current count in `data/experiment-benchmark.json`.
 
 ## Why the `_bound` matters
 
@@ -124,13 +125,14 @@ files.
 
 ## Domain balance as a strategy output
 
-As of session 273 the benchmark distribution is:
+The benchmark domain distribution (snapshot — the live count is in
+`data/experiment-benchmark.json`):
 
-- information_theory: 20
-- quantum_gravity: 20
-- quantum_info: 19
-- condensed_matter: 18
-- cosmology_gravity: 18
+- information_theory
+- quantum_gravity
+- quantum_info
+- condensed_matter
+- cosmology_gravity
 - particle_physics: covered through ParticleZooTest + FundamentalConstantsTest
 - computable_physics: covered through HydrogenSpectrum + FiniteDimSpectral
 

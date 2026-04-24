@@ -174,4 +174,10 @@ The preprint server at arxiv.org. Many PhysProof validation files cite an arXiv 
 
 ---
 
-*This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue. Last updated: session 289 (witness-depth entry + AWARENESS link fix — the 4th cross-surface-alignment landing of the 283–289 arc).*
+*This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue.*
+
+*Last updated:
+<!-- AUTO-STATE:session -->
+310
+<!-- /AUTO-STATE:session -->
+(refilled by `scripts/update-doc-state.py` on every `make end`).*

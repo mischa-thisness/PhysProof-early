@@ -50,10 +50,10 @@ session with user oversight, not another autonomous retry.**
 
 <!-- /historical -->
 
-**Euclidean strategy status (as of session 273):**
-- `ymOSTheory` is SORRY-FREE (all 5 OS axioms verified)
+**Euclidean strategy status** (snapshot from session 273 — structure still holds):
+- `ymOSTheory` was SORRY-FREE as of session 273 (all 5 OS axioms verified)
 - `ym_exponential_decay` is PROVED (session 156)
-- OS reconstruction is the remaining bridge
+- OS reconstruction remains the bridge
 
 **The architectural decision:** `stepApprox_convergence` needs a design
 choice (1/m-width intervals vs bounded transform restructure) before

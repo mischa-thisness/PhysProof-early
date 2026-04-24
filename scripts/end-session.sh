@@ -534,6 +534,18 @@ PID_GUARDS=$!
 ) > "$TMPDIR_END/claude-update" &
 PID_CLAUDE=$!
 
+# 8a. Refill AUTO-STATE markers in docs/, then flag any remaining drift.
+# Added session 310 (Tier 4 of audit). Pair of scripts:
+#   update-doc-state.py — self-healing fill of <!-- AUTO-STATE:KEY --> regions
+#   check-doc-staleness.py — complain about hardcoded values outside AUTO-STATE
+# Neither blocks the session end; both are informational.
+(
+    python3 scripts/update-doc-state.py 2>&1 || echo "(doc-state update failed)"
+    echo ""
+    python3 scripts/check-doc-staleness.py --summary 2>&1 || true
+) > "$TMPDIR_END/doc-state" &
+PID_DOC_STATE=$!
+
 # 9. Journal completeness validation
 (
     LATEST=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
@@ -579,11 +591,19 @@ PID_PARADIGM=$!
 # Wait for Phase B
 wait $PID_GUARDS    || echo "  (guard generation failed)"
 wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"
+wait $PID_DOC_STATE || echo "  (doc-state refill failed)"
 wait $PID_JOURNAL   || echo "  (journal check failed)"
 wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
 wait $PID_PARADIGM  || echo "  (paradigm data extraction failed)"
 wait $PID_JOURNAL_QUALITY || echo "  (journal quality scoring failed)"
 wait $PID_COMPLIANCE || echo "  (compliance recording failed)"
+
+# Surface any doc-staleness drift (informational, non-blocking)
+DOC_STATE_OUT=$(cat "$TMPDIR_END/doc-state" 2>/dev/null || echo "")
+if echo "$DOC_STATE_OUT" | grep -q "drift finding"; then
+    DRIFT_LINE=$(echo "$DOC_STATE_OUT" | grep "drift finding" | head -1)
+    echo "  ⚠ $DRIFT_LINE — run 'make doc-stale' for detail"
+fi
 
 # Report intelligence results
 JOURNAL_QUALITY_OUT=$(cat "$TMPDIR_END/journal-quality" 2>/dev/null || echo "")

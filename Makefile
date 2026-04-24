@@ -549,6 +549,13 @@ clean:
 # after the audit exposed naive grep as 8-of-13 unreliable.
 orphans: ; @python3 scripts/check-orphans.py $(if $(VERBOSE),--verbose,)
 
+# Doc state — pair of scripts for auto-fill and drift-detection.
+# Added session 310 after audit caught 3 docs drifted 15-37 sessions.
+#   doc-state   — refill <!-- AUTO-STATE:KEY --> markers in docs/
+#   doc-stale   — complain about hardcoded values outside AUTO-STATE
+doc-state: ; @python3 scripts/update-doc-state.py $(if $(DRY),--dry-run,)
+doc-stale: ; @python3 scripts/check-doc-staleness.py
+
 # Append a heartbeat entry to Claude.Nature.md and trigger sync.
 # Label is free-form (numbering is intentionally non-monotonic).
 # Usage: make heartbeat LABEL=90 TEXT="body"
