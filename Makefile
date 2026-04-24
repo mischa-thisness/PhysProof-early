@@ -10,7 +10,7 @@
 # Session 248 effort protocol
 .PHONY: effort effort-report effort-briefing effort-audit
 # Session 308 structural-audit tooling
-.PHONY: audit-scripts
+.PHONY: audit-scripts audit-state-paths
 
 help:
 	@echo "PhysProof Commands"
@@ -294,6 +294,14 @@ audit-scripts:
 	@python3 scripts/audit-scripts.py --out .state/audits/current/script-inventory.md
 	@echo ""
 	@python3 scripts/audit-scripts.py --json-only
+
+# State-paths dry-run: enumerate hardcoded root-dotfile references so a
+# future migration into .state/{memory,audits,cache}/ can be planned.
+# Regenerates .state/MIGRATION-SURFACE.md with current counts.
+audit-state-paths:
+	@python3 scripts/audit-state-paths.py --out .state/MIGRATION-SURFACE.md
+	@echo ""
+	@echo "  See .state/MIGRATION-SURFACE.md for the full rewrite surface."
 
 contagion:
 	@python3 scripts/axiom-contagion.py
