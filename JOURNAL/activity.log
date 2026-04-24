@@ -3542,3 +3542,178 @@
 [19:24:30] session_start | session_305 | iter 17 · 47% budget · 97m · 17 iterations · 29+ commits · arc closed · SVGs clean. Minimum-scope iteration: no new commits, just cycle. Let budget roll naturally.
 [19:24:52] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [19:24:53] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[19:25:11] context |  | 613037/1000000
+[19:25:12] limits |  | 5h:47/100/5688,7d:15/100/171287
+[19:25:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 4856,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    301
+  ],
+  "session_elapsed_min": 140,
+  "ts": "2026-04-23T19:25:13"
+}
+[19:25:55] session_end | 304 | session complete. 0 open, 0 done
+[19:25:55] context |  | 613037/1000000
+[19:25:56] limits |  | 5h:47/100/5644,7d:15/100/171243
+[19:25:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 4900,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    301
+  ],
+  "session_elapsed_min": 141,
+  "ts": "2026-04-23T19:25:57"
+}
+[19:26:16] context |  | 613037/1000000
+[19:26:17] limits |  | 5h:47/100/5622,7d:15/100/171222
+[19:26:18] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 4921,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    301
+  ],
+  "session_elapsed_min": 141,
+  "ts": "2026-04-23T19:26:18"
+}
+[19:27:21] context |  | 613037/1000000
+[19:27:22] limits |  | 5h:47/100/5557,7d:15/100/171157
+[19:27:23] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 4986,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    301
+  ],
+  "session_elapsed_min": 142,
+  "ts": "2026-04-23T19:27:23"
+}
+[19:27:34] pipeline_step | complete | session 304 complete: +-765 proofs, 0 done, 178s
+[19:27:34] calibration | loop_iter_18 | [auto] iteration 17 closed: session 305: no new commits. 17 iterations, 29+ commits, arc fully landed at session 303 housekeeping close. Continuing per feedback rule at minimum-scope. Budget 47%.
+[19:27:34] session_start | session_305 | session 305 starting
+[19:27:35] pipeline_step | build | session 305: build clean
+[19:27:36] context |  | 613037/1000000
+[19:27:36] pipeline_step | integrity | session 305: warm start — integrity skipped
+[19:27:37] limits |  | 5h:47/100/5542,7d:15/100/171142
+[19:27:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 5001,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    301
+  ],
+  "session_elapsed_min": 143,
+  "ts": "2026-04-23T19:27:38"
+}
+[19:27:43] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[19:27:44] pipeline_step | integrity | session 305: all checks complete (0 failures)
+[19:27:44] briefing | session_305 | compose start
+[19:27:44] briefing | session_305 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[19:27:45] briefing | session_305 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[19:27:45] briefing | session_305 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[19:27:45] briefing | session_305 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[19:27:46] briefing | session_305 | tier: SELF-AUDIT (blind spots · instructions)
+[19:27:46] briefing | session_305 | compose complete · 215KB · 48 sections
+[19:27:46] pipeline_step | briefing | session 305: briefing written (215KB)
+[19:27:49] context |  | 0/1000000
+[19:27:49] context |  | 613037/1000000
+[19:27:51] limits |  | 5h:47/100/5529,7d:15/100/171129
+[19:27:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 5014,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    301
+  ],
+  "session_elapsed_min": 143,
+  "ts": "2026-04-23T19:27:51"
+}
+[19:27:52] build | 305 | session start: build clean (1 lines, 0
+0 sorry)
+[19:27:54] context |  | 613037/1000000
+[19:27:55] limits |  | 5h:47/100/5525,7d:15/100/171125
+[19:27:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 5019,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    301
+  ],
+  "session_elapsed_min": 143,
+  "ts": "2026-04-23T19:27:55"
+}
+[19:28:26] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[19:28:27] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready

@@ -655,7 +655,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T19:24:54-06:00 -->
+<!-- Last updated: 2026-04-23T19:28:27-06:00 -->
 
 ## Current Project State
 
