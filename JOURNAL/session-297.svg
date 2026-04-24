@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 297 — linter-twins. Two hand-caught drifts, two automated linters. Session 290 codified semantic drift; session 297 codifies numeric drift. Same shape, different surface.">
+  <title>Session 297 — linter-twins: two drift classes, two regression-pinned detectors</title>
+  <defs>
+    <radialGradient id="bg297" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+    <style>
+      .loop-pulse { animation: lp 4s ease-in-out infinite; }
+      @keyframes lp {
+        0%, 100% { opacity: 0.65; }
+        50%      { opacity: 1.0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg297)"/>
+
+  <!-- title -->
+  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 297 — linter-twins: a pattern, not a coincidence
+  </text>
+  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    Hand-catch drift → automate with fixtures that pin both pre-fix and post-fix as regression tests. Session 290 did it for labels. Session 297 does it for numbers.
+  </text>
+
+  <!-- =========== TWO LINTER CARDS =========== -->
+  <g transform="translate(40,76)" font-family="ui-monospace, monospace" font-size="10">
+
+    <!-- Linter 1: glossary-semantic (session 290) -->
+    <g>
+      <rect x="0" y="0" width="400" height="130" rx="5" fill="#0c1320" stroke="#3a4075" stroke-width="0.8"/>
+      <text x="12" y="18" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#a28de8" letter-spacing="0.08em" font-weight="600">LINTER TWIN I · session 290</text>
+      <text x="12" y="38" fill="#7ad7f0">check-glossary-semantic.py</text>
+      <g font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#b6bfe0">
+        <text x="12" y="56">drift class: <tspan fill="#e6eaf2">semantic (label/target)</tspan></text>
+        <text x="12" y="70">surfaces: <tspan fill="#e6eaf2">glossary.js + DASHBOARD-GLOSSARY.md</tspan></text>
+        <text x="12" y="84">fixtures: <tspan fill="#e6eaf2">7</tspan> (pre/post s289 drift + controls)</text>
+        <text x="12" y="98">integration: <tspan fill="#6dd58c">INTEGRITY_CHECKS (s292)</tspan></text>
+      </g>
+      <text x="12" y="120" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#6a7590" font-style="italic">found: "witness-depth" labeled but pointed to #proof-kind</text>
+    </g>
+
+    <!-- Linter 2: doc-freshness (session 297) -->
+    <g transform="translate(420,0)">
+      <rect x="0" y="0" width="400" height="130" rx="5" fill="#162a1c" stroke="#6dd58c" stroke-width="1.0"/>
+      <text x="12" y="18" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#6dd58c" letter-spacing="0.08em" font-weight="600">LINTER TWIN II · session 297 (new)</text>
+      <text x="12" y="38" fill="#7ad7f0">check-doc-freshness.py</text>
+      <g font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#b6bfe0">
+        <text x="12" y="56">drift class: <tspan fill="#e6eaf2">numeric (literal vs live data)</tspan></text>
+        <text x="12" y="70">surfaces: <tspan fill="#e6eaf2">CLAUDE.md + other always-loaded docs</tspan></text>
+        <text x="12" y="84">fixtures: <tspan fill="#e6eaf2">5</tspan> (pre/post s296 drift + controls)</text>
+        <text x="12" y="98">integration: <tspan fill="#d99c3a">standalone make doc-freshness (wait 1-2 sessions)</tspan></text>
+      </g>
+      <text x="12" y="120" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#6a7590" font-style="italic">found: "163 experiments" in CLAUDE.md, 176 in benchmark.json</text>
+    </g>
+  </g>
+
+  <!-- =========== SHARED PATTERN FLOW =========== -->
+  <g transform="translate(60,226)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">
+    <text x="400" y="-6" text-anchor="middle" fill="#6a7590" letter-spacing="0.08em" font-weight="600">THE SHARED SHAPE · find by hand → automate → pin as regression</text>
+
+    <g class="loop-pulse">
+      <rect x="0" y="6" width="160" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="80" y="19" text-anchor="middle" font-size="10" fill="#e6eaf2" font-weight="700">hand-find drift</text>
+      <text x="80" y="31" text-anchor="middle" font-size="8" fill="#6a7590" font-style="italic">reader notices (s289 / s296)</text>
+    </g>
+
+    <g stroke="#a28de8" stroke-width="1.2" fill="none">
+      <line x1="164" y1="21" x2="200" y2="21"/>
+      <path d="M 196 17 L 200 21 L 196 25" stroke-width="1.0"/>
+    </g>
+
+    <g class="loop-pulse">
+      <rect x="204" y="6" width="160" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="284" y="19" text-anchor="middle" font-size="10" fill="#e6eaf2" font-weight="700">write linter</text>
+      <text x="284" y="31" text-anchor="middle" font-size="8" fill="#6a7590" font-style="italic">narrow patterns, live lookups</text>
+    </g>
+
+    <g stroke="#a28de8" stroke-width="1.2" fill="none">
+      <line x1="368" y1="21" x2="404" y2="21"/>
+      <path d="M 400 17 L 404 21 L 400 25" stroke-width="1.0"/>
+    </g>
+
+    <g class="loop-pulse">
+      <rect x="408" y="6" width="160" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="488" y="19" text-anchor="middle" font-size="10" fill="#e6eaf2" font-weight="700">self-test fixtures</text>
+      <text x="488" y="31" text-anchor="middle" font-size="8" fill="#6a7590" font-style="italic">pre-fix flagged, post-fix clean</text>
+    </g>
+
+    <g stroke="#a28de8" stroke-width="1.2" fill="none">
+      <line x1="572" y1="21" x2="608" y2="21"/>
+      <path d="M 604 17 L 608 21 L 604 25" stroke-width="1.0"/>
+    </g>
+
+    <g class="loop-pulse">
+      <rect x="612" y="6" width="160" height="30" rx="3" fill="#162a1c" stroke="#6dd58c" stroke-width="0.9"/>
+      <text x="692" y="19" text-anchor="middle" font-size="10" fill="#6dd58c" font-weight="700">regression-pinned</text>
+      <text x="692" y="31" text-anchor="middle" font-size="8" fill="#6a7590" font-style="italic">class is now institutional memory</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <text x="450" y="296" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#4a5472" font-style="italic">
+    Session 297 · commit 4989f104 · two drift classes, two linters · the pattern is now repeatable
+  </text>
+</svg>
