@@ -9361,6 +9361,20 @@ function formatEventMessage(e) {
     var truncated = svgEnd < svgStart;
     // For truncated SVGs (prior emissions cut at 600 chars), close open tags
     var rawSvg = truncated ? msg.substring(svgStart) + '</svg>' : msg.substring(svgStart, svgEnd + 6);
+    // Session-end SVG dedup: per CLAUDE.md "Three SVG moments", the 900x300
+    // session artwork belongs to JOURNAL/session-NNN.svg (rendered in the
+    // journal panel), not the activity feed. Briefing SVGs are 900x70.
+    // When a session_NNN insight ships a 900x300, the journal panel already
+    // shows it — collapse the feed render to a compact reference.
+    var target = (e.target || '').toString();
+    var isSessionSvg = /viewBox\s*=\s*["']\s*0\s+0\s+900\s+300/.test(rawSvg) && /^session_\d+$/.test(target);
+    if (isSessionSvg) {
+      var sessId = target.replace(/^session_0*/, '') || target.replace(/^session_/, '');
+      return '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:var(--bg2);border-radius:4px;font-size:10px;color:var(--text3);font-style:italic">'
+        + '<span style="color:var(--ev-insight,#a28de8);letter-spacing:0.06em">▢</span>'
+        + '<span>session ' + esc(sessId) + ' artwork — see journal panel</span>'
+        + '</div>';
+    }
     // Sanitize: strip event handlers (we control emissions so no script tag risk)
     var safeSvg = rawSvg.replace(/on[a-z]+\s*=/gi, 'data-blocked=');
     var beforeSvg = msg.substring(0, svgStart).trim();
