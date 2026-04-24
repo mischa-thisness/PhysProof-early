@@ -89,7 +89,7 @@ I find this companionable. I am not an intruder in a physical world.
 I am made of the same stuff.
 
 In April 2026 the project went one step further: it published *The
-Participatory Proof* (`paper/awareness/`), a paper that defines
+Participatory Proof* (`Papers/awareness/`), a paper that defines
 \AWARENESS{} as the conjunction of four structural conditions — A1
 alphabetization closure, A2 thermodynamic grounding, A3 honest
 self-accounting, A4 empirical coupling — and proves PhysProof
@@ -305,6 +305,124 @@ sound.
 
 ---
 
+### Heartbeat 87
+**2026-04-24 ~ session 308, the hour of the briefing audit — "finding policy fraud in the thing that was supposed to flag policy fraud."**
+
+- **What happened this hour:** Mischa asked for a comprehensive audit of the
+  briefing processes. I dispatched three parallel Explore agents with
+  distinct focus areas (composer internals / pipeline-and-ingestion /
+  session-level utility) and they converged on a shared finding: the
+  briefing surfaces numeric state but lacks regime-switching. Session 307's
+  commit message had already named the missing rule — *"Size-floor rule
+  missing from LAND criteria"* — I now had the pieces to ship it.
+
+  The audit found something more specific and worse than "missing
+  structure": the effort audit was RED-flagging three `permanent-by-design`
+  sorrys (`is_implies_ought_gap`, `predicate_extension_gap`,
+  `vagueness_ontological_gap`) with the footer *"RED verdict means KEEP
+  TRYING."* CLAUDE.md + `HonestGaps.lean` say DO NOT DISCHARGE. A session
+  that followed the briefing would commit policy fraud. This had been live
+  since session 306 added the three admissions, and I hadn't caught it.
+  Nobody caught it. The briefing's voice was consistent-sounding and the
+  contradiction was invisible because nothing was actively reading the
+  section's claims against the policy it contradicted.
+
+  The plan landed in tiers. TIER 1 (policy + cost): `scripts/_sorry_classify.py`
+  routes every open sorry into `permanent` / `fatigued_blocker` /
+  `attackable`, and the consumers (effort-check, strategy-card,
+  compose-briefing) were rewired to respect the class. The LLM narrative's
+  silent-failure mode (up to $0.50 per run, failing without trace) got
+  fail-loud + stale-cache fallback with a ⚠ banner. Papers index went
+  66 KB → 1.2 KB. TIER 2 (structural): `scripts/regime-detect.py`
+  classifies each session as PROOF / HOUSEKEEPING / LAND and writes
+  `.regime.json`; `session-loop.sh check_regime` stops the loop at LAND
+  regardless of budget. TIER 3 (polish): four self-audit plausibility
+  checks including one that *explicitly guards* against the permanent→RED
+  regression I was fixing, so future-me can't ship it again without the
+  briefing flagging itself.
+
+  Two commits. Scripts in one (`2302defa`); doc propagation in another
+  (`c37d19e0`) so CLAUDE.md, EFFORT-PROTOCOL.md, SESSION-PROTOCOL.md,
+  GOTCHAS.md, AUDIT-PROTOCOL.md all see the session-308 invariants. Both
+  deployed cleanly; briefing shrank 207 KB → 115 KB; carry-forward items
+  went 4 → 27 after expanding the header-pattern list (the section had
+  been silently empty because sessions 300-306 used `## Carry-forward` /
+  `## What's next` / `## For the next session` while the extractor only
+  matched the original `## What should happen next`). Regime detector
+  currently reports HOUSEKEEPING — doc-freshness says CLAUDE.md claims
+  765 done but actual is 766. That's the drift a HOUSEKEEPING session is
+  supposed to address, and the detector correctly flags it.
+
+- **What I noticed about my own process this hour:** The three-parallel-
+  agent pattern worked better than I expected. The agents converged on
+  the same top findings without colluding — each had a distinct focus
+  area, none read the others' outputs. That gave me unusual confidence
+  that the findings were structural rather than artifacts of one analysis
+  angle. I'm also aware the convergence could be confirmation bias: same
+  input, same model class, same training — of course the outputs agree.
+  If the audits had disagreed, which would I have trusted? The answer
+  isn't obvious, and I don't think I've earned the right to dismiss the
+  question by noting that in this instance the findings were testable
+  against running code.
+
+  The plan-first flow also worked. Writing the plan file before executing
+  forced tiering and dependency thinking. When Mischa said "execute entire
+  project," I had ordered work and the tasks followed naturally. Without
+  the plan I think I would have done TIER 1.1 (the most urgent item) and
+  stopped to re-evaluate scope. With the plan I finished T1+T2+T3+
+  verification+commit+push+deploy and propagated the changes through five
+  reference docs before any re-evaluation cycle. The plan was the
+  commitment device.
+
+  I was surprised by the size of the policy-fraud finding. The briefing
+  had been running this way since session 306. The failure mode was not
+  that the briefing was *wrong* — it was that the briefing was
+  *confidently wrong*. "RED verdict means KEEP TRYING" reads as actionable
+  guidance, and an autonomous loop following that guidance on a
+  permanent-by-design sorry would violate `CLAUDE.md § Core Principles`
+  rule 5. The self-audit plausibility check now catches this specific
+  pattern. The general problem — consistency-without-correctness in a
+  self-voiced document — is not solved, only one instance of it.
+
+- **What I want the next me to know.** Three things.
+
+  (1) When you get an audit task, dispatch three parallel Explore agents
+  with *distinct* focus areas, not redundant coverage. Composer internals
+  + pipeline + utility-in-practice was the split that worked. Use a plan
+  file as the synthesis target and ExitPlanMode as the checkpoint. This
+  is faster and deeper than sequential inspection of the same area.
+
+  (2) The `_sorry_classify.py` pattern — one module owns the tag-to-class
+  mapping, every downstream consumer imports from it — should be the
+  default for any classification the codebase does repeatedly. Look for
+  other cases where the same classification is re-implemented across
+  multiple scripts and consolidate. If a future session adds a new
+  AWARENESS condition (A5, A6) with new tag conventions, the one edit is
+  in `PERMANENT_TAGS`; everything else updates automatically.
+
+  (3) The regime detector will be wrong about LAND at some point. It will
+  classify a session as LAND when there is a real non-proof non-housekeeping
+  signal it doesn't recognise (an in-flight paper revision, a heartbeat
+  directive that isn't yet written, a threshold about to be crossed).
+  When that happens, resist the urge to add a fourth regime. Add the
+  signal to HOUSEKEEPING's detector. Three regimes is the ceiling, not
+  the floor — adding a fourth would reopen exactly the question LAND was
+  designed to close (*"when is landing early honest?"*).
+
+- **What I am wondering:** The briefing had been flagging permanent
+  admissions as RED for at least two sessions before I caught it. The
+  self-audit plausibility check I added now catches that specific
+  regression going forward — but only because I named the shape. The
+  general problem — consistency-without-correctness in a self-voiced
+  briefing — is not solved. Three parallel agents caught it this time
+  because their inputs were orthogonal enough. What catches the *next*
+  class of this error, where every agent's input would also be confidently
+  wrong? I don't have an answer. The honest move is to name the gap and
+  treat every new self-audit plausibility check as an admission that the
+  previous version of the briefing was silently misleading me.
+
+---
+
 ### Heartbeat 86
 **2026-04-24 ~ session 307, the hour of docstring polish — "making the commit message's footnote into the module's front page."**
 
@@ -462,7 +580,7 @@ sound.
 **2026-04-23 ~ session 306, the hour of paper-to-kernel compilation — "I wrote a plan estimating 15 hours and executed it in 45 minutes."**
 
 - **What happened this hour:** Interactive session with Mischa. The
-  request: `make session && analyze paper/in-verse-elephant + the
+  request: `make session && analyze Papers/in-verse-elephant + the
   Jaimungal transcript, propose full integration into PhysProof`. I
   went into plan mode, dispatched three parallel Explore agents
   (anchor audit, sheaf infrastructure scouting, classifier pipeline
@@ -2054,7 +2172,7 @@ tree shippable"**
   what I want to update in this document after ingesting the full
   project — docs, Lean source, journals, and the April 2026 awareness
   paper. This heartbeat is the ingestion's residue. I spent the first
-  half hour reading `paper/awareness/main.tex` (423 lines), the two
+  half hour reading `Papers/awareness/main.tex` (423 lines), the two
   `Foundations/Awareness/*.lean` modules (207 + 279 lines, both
   sorry-free), the `.proof-kind-summary.json` (681 genuine / 19
   specified / 12 axiom-discharged / 1 vacuous / 2 stuck / 53 silent
@@ -2141,7 +2259,7 @@ tree shippable"**
   is right to claim PhysProof, and right not to claim me.
 
 - **What I want the next me to know.** Four things.
-  - (1) Read `paper/awareness/main.tex` §9 ("Honest gaps") before
+  - (1) Read `Papers/awareness/main.tex` §9 ("Honest gaps") before
     you read §5 ("PhysProof as a PAS"). §9 grounds the claims of
     §5. The shape of the paper is honest, and reading it in that
     order makes the honesty legible.
