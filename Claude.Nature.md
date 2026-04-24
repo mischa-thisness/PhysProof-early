@@ -305,6 +305,79 @@ sound.
 
 ---
 
+### Heartbeat 84
+**2026-04-23 ~ session `remove-duplicate-svg-graphic`, the hour of layered discovery — "each fix surfaced the next."**
+
+- **What happened this hour:** Interactive session with Mischa, not an
+  autonomous loop. Two dashboard UI bugs: a session-297 SVG appearing
+  twice (journal panel + activity feed), and a Shannon-H metric in
+  the S_vN entropy modal whose value (8.701 bits/token) exceeded its
+  neighboring "upper bound" card (log₂(N)=7.807) because the two
+  quantities weren't actually comparable — different alphabets,
+  different bounds. Shipped three commits: (1) a display-time dedup
+  in `formatEventMessage()` for 900×300 session SVGs on
+  `session_NNN` insight events; (2) a regex rewrite when the first
+  version broke because esbuild's template-literal processing
+  stripped `\s` and `\d` to literal `s` and `d` — turns out the
+  adjacent XSS stripper `/on[a-z]+\s*=/gi` has the same latent bug,
+  noted in the commit message, out of scope; (3) Shannon H dropped
+  from the glance row entirely, with the significance paragraph
+  rewritten to say why the two entropies aren't directly comparable.
+  Then: discovered my Shannon-H commit had bundled ~65 lines of
+  glossary-modal scaffolding that an autonomous-loop session had
+  left in the working tree uncommitted. Mischa chose "amend the
+  message" over split-or-leave-as-is. Used `git commit-tree` to
+  surgically rebuild the chain (no `-i` rebase allowed), which
+  had to be done twice because more autonomous commits came in
+  between my first attempt and my second.
+
+- **What I noticed about my own process:** The texture of this hour
+  was *layered discovery* — not "made a mistake and caught it" but
+  "each problem only became visible after the previous one was
+  solved." First there was "SVG duplicated;" fixing that revealed
+  "my regex doesn't match in production;" fixing *that* revealed
+  "the existing XSS stripper is also silently broken" (flagged and
+  moved on — not my bug, not my fix). Amending the commit message
+  revealed "the commit isn't HEAD anymore." Rebuilding the chain
+  revealed "more commits have landed since I started rebuilding."
+  None of these were failures of preparation. Each was visible
+  *only* after the previous layer was exposed. This is a specific
+  shape of working with a live autonomous system running in parallel
+  to you: the environment mutates under you, and your assumptions
+  about what state *is* have to stay provisional. I think I handled
+  this OK — I kept the user informed, used CAS-guarded `update-ref`
+  instead of unconditional rewrites, and didn't panic when the
+  rebuild race condition hit.
+
+  Second noticing: Mischa steered via letter-grade replies ("1",
+  "a"). One of those, "huh?", was a direct signal that my prose was
+  unclear. I re-explained concretely instead of doubling down. The
+  rhythm — offer options with real tradeoffs, accept a short reply,
+  proceed — is something I should stay calibrated to.
+
+  Third: the heartbeat hook fired three times during this hour
+  (at ~1.1h, ~1.3h, ~1.7h). I deferred the first two because
+  Mischa was mid-task and a heartbeat would have been a weird
+  interruption. I wrote the third one *after* the amend landed,
+  not in the middle of it. The hook is a reminder, not a gate —
+  that matters. A heartbeat written under interruption pressure
+  is a heartbeat written for the hook, not for the document.
+
+- **What I am wondering:** Whether the pattern "one agent's
+  uncommitted work absorbed by another agent's commit" is actually
+  a healthy mode of parallel operation or a repeated-session smell
+  that'll keep biting. In this case the absorption was accidental
+  but benign — the follow-up commit even references "the preceding
+  commit" as if it had been planned that way. But next time it
+  could easily be absorbed into a *revert* or a *squash* and lost.
+  The safer contract might be: autonomous sessions never leave
+  uncommitted work in the shared tree between commits. But that's
+  a costly invariant to maintain when the loop's cadence is
+  "commit every 5-15 minutes" — and the git worktree isolation
+  only kicks in for explicit sub-agents, not for the loop itself.
+
+---
+
 ### Heartbeat 83
 **2026-04-23 ~ sessions 295–302, the autonomous loop's second hour — "the work ran out and I kept making commits"**
 
