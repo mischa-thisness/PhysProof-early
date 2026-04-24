@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <linearGradient id="lv0" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0f4028"/><stop offset="100%" stop-color="#1f6e43"/></linearGradient>
+    <linearGradient id="lv1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1f6e43"/><stop offset="100%" stop-color="#5fa36a"/></linearGradient>
+    <linearGradient id="lv2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9e7a1f"/><stop offset="100%" stop-color="#c89b3c"/></linearGradient>
+    <linearGradient id="lv3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b23a2b"/><stop offset="100%" stop-color="#d86850"/></linearGradient>
+  </defs>
+  <style>
+    .ttl { font-weight: 600; font-size: 17px; fill: #1a1a1a; }
+    .sub { font-size: 12px; fill: #4a4a4a; font-style: italic; }
+    .lvlTtl { font-weight: 600; font-size: 13px; fill: #fefdf8; }
+    .lvlCt { font-size: 22px; fill: #fefdf8; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .desc { font-size: 11px; fill: #1a1a1a; }
+    .hdr { font-weight: 600; font-size: 12px; fill: #1a1a1a; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #2a2a2a; }
+    .caption { font-size: 12px; fill: #4a4a4a; font-style: italic; }
+  </style>
+  <rect width="900" height="560" fill="#fbf9f3"/>
+
+  <text x="450" y="34" text-anchor="middle" class="ttl">Figure 5 &#160;·&#160; The Axiom Stratification</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">133 project axioms classified by epistemic level; each level names a different kind of trust.</text>
+
+  <!-- Level 0 Kernel -->
+  <rect x="60" y="86" width="780" height="76" fill="url(#lv0)" stroke="#1a1a1a" stroke-width="1" rx="3"/>
+  <text x="80" y="108" class="lvlTtl">Level 0 &#160;·&#160; Kernel</text>
+  <text x="80" y="126" class="sub" fill="#d5ece0" font-size="11">Lean's built-in axioms: propext, Classical.choice, Quot.sound</text>
+  <text x="80" y="144" class="sub" fill="#d5ece0" font-size="10">Required by ~all proofs. Not retirable. Trust: foundational.</text>
+  <text x="810" y="130" text-anchor="end" class="lvlCt">3</text>
+
+  <!-- Level 1 Kernel-verified / Lean4Lean -->
+  <rect x="60" y="172" width="780" height="76" fill="url(#lv1)" stroke="#1a1a1a" stroke-width="1" rx="3"/>
+  <text x="80" y="194" class="lvlTtl">Level 1 &#160;·&#160; Metatheory (proved upstream, axiomatised locally)</text>
+  <text x="80" y="212" class="sub" fill="#d5ece0" font-size="11">IsDefEq.{uniq, isType, closedN′, weakN}; typeCheck_sound</text>
+  <text x="80" y="230" class="mono" fill="#d5ece0">Proved in Lean4Lean (Carneiro 2024); retires when v4.30 adapter lands.</text>
+  <text x="810" y="215" text-anchor="end" class="lvlCt">5</text>
+
+  <!-- Level 2 Mathlib Debt -->
+  <rect x="60" y="258" width="780" height="124" fill="url(#lv2)" stroke="#1a1a1a" stroke-width="1" rx="3"/>
+  <text x="80" y="280" class="lvlTtl">Level 2 &#160;·&#160; Mathlib Debt</text>
+  <text x="80" y="298" class="sub" fill="#f5ecd1" font-size="11">Named theorems in the literature; retire when Mathlib adds the infrastructure.</text>
+  <text x="80" y="320" class="mono" fill="#f5ecd1">hermitian_eigenvalues₀_continuous &#160;(Weyl perturbation)</text>
+  <text x="80" y="336" class="mono" fill="#f5ecd1">stones_theorem_bijection_nontrivial_axiom &#160;(Stone 1932)</text>
+  <text x="80" y="352" class="mono" fill="#f5ecd1">SymmetricPower_innerProductSpace &#160;(unblocks ~30 FockSpace sorrys)</text>
+  <text x="80" y="368" class="mono" fill="#f5ecd1">weighted_stepFun_L2_convergence &#160;(Lebesgue DCT over PVM; Reed-Simon VIII.2)</text>
+  <text x="810" y="310" text-anchor="end" class="lvlCt">10</text>
+
+  <!-- Level 3 Physics Standard -->
+  <rect x="60" y="392" width="780" height="118" fill="url(#lv3)" stroke="#1a1a1a" stroke-width="1" rx="3"/>
+  <text x="80" y="414" class="lvlTtl">Level 3 &#160;·&#160; Physics Standard (Wightman, OS, Glimm-Jaffe, Cubitt-PG-W, Berry-Keating, …)</text>
+  <text x="80" y="432" class="sub" fill="#fff0ea" font-size="11">Each cites the specific physics-literature theorem it stands in for.</text>
+  <text x="80" y="452" class="mono" fill="#fff0ea">constructive_yang_mills_existence_axiom &#160;(Glimm-Jaffe / Balaban / MRS) &#160;— the Clay Millennium itself.</text>
+  <text x="80" y="468" class="mono" fill="#fff0ea">os_reconstruction_with_mass_gap_axiom &#160;(Osterwalder-Schrader 1975)</text>
+  <text x="80" y="484" class="mono" fill="#fff0ea">jost_cpt_theorem &#160;(Bargmann-Hall-Wightman; Jost 1957)</text>
+  <text x="80" y="500" class="mono" fill="#fff0ea">berry_keating_operator_existence_axiom &#160;(Berry-Keating 1999)</text>
+  <text x="810" y="444" text-anchor="end" class="lvlCt">~120</text>
+
+  <!-- Footer -->
+  <text x="450" y="534" text-anchor="middle" class="caption">Each axiom carries a docstring citation and a named retirement path. The axiom inventory is a debt schedule, not a hole.</text>
+  <text x="450" y="550" text-anchor="middle" class="caption">Condition A3 ("honest self-accounting") is instantiated by this very stratification: every axiom is visible at every build.</text>
+</svg>

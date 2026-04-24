@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a1a"/>
+    </marker>
+    <marker id="ar1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b23a2b"/>
+    </marker>
+  </defs>
+  <style>
+    .ttl { font-weight: 600; font-size: 17px; fill: #1a1a1a; }
+    .sub { font-size: 12px; fill: #4a4a4a; font-style: italic; }
+    .pnl { font-weight: 600; font-size: 14px; fill: #1a1a1a; }
+    .node { fill: #fefdf8; stroke: #1a1a1a; stroke-width: 1.2; }
+    .nodeCons { fill: #fdf6f3; stroke: #b23a2b; stroke-width: 1.2; }
+    .nodeSub { fill: #f4efe3; stroke: #1a1a1a; stroke-width: 1.2; }
+    .lbl { font-size: 13px; fill: #1a1a1a; }
+    .dash { stroke-dasharray: 4 3; }
+    .caption { font-size: 12px; fill: #4a4a4a; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #2a2a2a; }
+  </style>
+  <rect width="900" height="460" fill="#fbf9f3"/>
+
+  <text x="450" y="34" text-anchor="middle" class="ttl">Figure 1 &#160;·&#160; Lerchner's Causal Topology, Reproduced</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">A. The functionalist linear stack. B. Lerchner's branching topology with the "causality gap" (red, dashed).</text>
+
+  <!-- Panel A: functionalist -->
+  <text x="220" y="94" text-anchor="middle" class="pnl">A. Functionalist view</text>
+  <rect class="nodeCons" x="150" y="110" width="140" height="46" rx="4"/>
+  <text x="220" y="138" text-anchor="middle" class="lbl">Consciousness</text>
+  <rect class="node" x="150" y="192" width="140" height="46" rx="4"/>
+  <text x="220" y="212" text-anchor="middle" class="lbl">Computation</text>
+  <text x="220" y="228" text-anchor="middle" class="mono" font-size="10">(A → A′)</text>
+  <rect class="nodeSub" x="150" y="274" width="140" height="46" rx="4"/>
+  <text x="220" y="294" text-anchor="middle" class="lbl">Physics</text>
+  <text x="220" y="310" text-anchor="middle" class="mono" font-size="10">(p → p′)</text>
+  <line x1="220" y1="274" x2="220" y2="240" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ar1)"/>
+  <text x="240" y="262" class="sub" font-size="11">implements</text>
+  <line x1="220" y1="192" x2="220" y2="158" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ar1)"/>
+  <text x="240" y="180" class="sub" font-size="11">emerges from ?</text>
+  <text x="220" y="352" text-anchor="middle" class="sub">Linear assumption: syntax climbs up to semantics.</text>
+
+  <!-- Panel B: Lerchner branching -->
+  <text x="680" y="94" text-anchor="middle" class="pnl">B. Lerchner's branching topology</text>
+
+  <!-- vertical axis: intrinsic chain -->
+  <rect class="nodeSub" x="510" y="274" width="140" height="46" rx="4"/>
+  <text x="580" y="294" text-anchor="middle" class="lbl">Physics (P)</text>
+  <text x="580" y="310" text-anchor="middle" class="sub" font-size="10">intrinsic dynamics</text>
+
+  <rect class="nodeCons" x="510" y="192" width="140" height="46" rx="4"/>
+  <text x="580" y="212" text-anchor="middle" class="lbl">Consciousness</text>
+  <text x="580" y="228" text-anchor="middle" class="sub" font-size="10">experience</text>
+
+  <rect class="node" x="510" y="110" width="140" height="46" rx="4"/>
+  <text x="580" y="130" text-anchor="middle" class="lbl">Concepts (A)</text>
+  <text x="580" y="146" text-anchor="middle" class="sub" font-size="10">invariants, imagination</text>
+
+  <line x1="580" y1="274" x2="580" y2="240" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ar1)"/>
+  <text x="600" y="262" class="sub" font-size="11">instantiates</text>
+  <line x1="580" y1="192" x2="580" y2="158" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ar1)"/>
+  <text x="600" y="180" class="sub" font-size="11">constitutes</text>
+
+  <!-- Lateral arrow A -> p (symbols) -->
+  <rect class="node" x="770" y="110" width="100" height="46" rx="4"/>
+  <text x="820" y="130" text-anchor="middle" class="lbl">Symbols (p)</text>
+  <text x="820" y="146" text-anchor="middle" class="sub" font-size="10">tokens</text>
+
+  <line x1="650" y1="133" x2="770" y2="133" stroke="#b23a2b" stroke-width="1.4" class="dash" marker-end="url(#ar1r)"/>
+  <text x="710" y="122" text-anchor="middle" class="sub" fill="#b23a2b" font-size="11">arbitrary assignment</text>
+
+  <!-- lateral axis annotation -->
+  <text x="820" y="180" text-anchor="middle" class="sub" fill="#b23a2b" font-size="11">"causality gap"</text>
+
+  <!-- self-loop for computation p->p' -->
+  <path d="M 870 133 C 900 110 900 170 870 147" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+  <text x="895" y="180" text-anchor="end" class="mono" font-size="10">p→p′</text>
+
+  <!-- self-loop for concepts A->A' -->
+  <path d="M 510 133 C 480 110 480 170 510 147" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+  <text x="485" y="180" text-anchor="end" class="mono" font-size="10">A→A′</text>
+
+  <text x="680" y="360" text-anchor="middle" class="sub">Branching: thinking (A→A′) is intrinsic; computation (p→p′) is an extrinsic lateral simulation.</text>
+
+  <text x="450" y="400" text-anchor="middle" class="caption">Lerchner's claim: the red lateral step is unbridgeable — computation is a map without causal return to the territory.</text>
+  <text x="450" y="418" text-anchor="middle" class="caption">Our counter-claim (Fig. 2, §§4–7): when the mapmaker is internal to A, the red step closes into a loop and the gap dissolves.</text>
+</svg>

@@ -1,0 +1,34 @@
+% Papers/awareness/appendix-D-benchmark.tex
+% Auto-generatable summary of data/experiment-benchmark.json.
+%
+% To regenerate from the JSON:
+%
+%     python3 ../../scripts/emit-benchmark-tex.py \
+%         --input ../../data/experiment-benchmark.json \
+%         --output appendix-D-benchmark.tex
+%
+% The script does not yet exist; this file is the hand-authored version
+% consistent with the JSON at commit ba817cd4 (2026-04-21).
+%
+% The summary table below is reproduced in §Appendix D of main.tex.
+% This stand-alone file is kept so it can be \input{}-ed into the main
+% document or compiled alone for inclusion in supplementary material.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+\textbf{Domain} & \textbf{Experiments} & \textbf{Pass} & \textbf{Source} & \textbf{Tolerance} \\
+\midrule
+Particle physics       & 44 & 43 & PDG~2024 & $\le 3\sigma$ \\
+Other                  & 24 & 24 & various  & stated \\
+Cosmology / gravity    & 11 & 11 & Planck / LIGO & stated \\
+Condensed matter       &  8 &  8 & band-gap tables & $\le 5\%$ \\
+Quantum information    &  7 &  7 & Bell-test compilations & stated \\
+Information theory     &  4 &  3 & Landauer, Bekenstein & $\le 5\%$ \\
+Quantum gravity        &  2 &  2 & Bekenstein--Hawking  & order-of-mag \\
+\midrule
+\textbf{Total}         & \textbf{100} & \textbf{98} & & \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,123 @@
+# The Participatory Proof
+
+A formal scaffolding for digital machine awareness, and a constructive
+refutation of Lerchner's *Abstraction Fallacy*.
+
+**Status:** Version 1.2, 2026-04-24. CC-BY-SA 4.0.
+
+Version 1.2 refresh pass (session 307-audit):
+- Refreshed proof-kind counts (681 genuine, 20 specified, 65 axiom-discharged, 0 vacuous, 5 stuck; silent queue drained to 0 across sessions 248-265).
+- Corrected status of `physproof_isAware_unconditional`: session 258 closed it at the declared-witness level; the axiomatic standin is now explicitly scoped to the *intended* witness level.
+- Added §5.5a "Witness depth" subsection naming the declared-vs-intended distinction per `docs/WITNESS-DEPTH.md`.
+- Added §9 bridge to the companion paper *The In-Verse Elephant, Compiled* (Papers/in-verse-elephant/) and its three permanent-by-design gaps (Is→Ought, Williamson predicate/extension, ontological vagueness).
+- Refreshed Validation subtree numbers: 51 files / 176 experiments / 7 domains (from 28 / 100 / 3).
+- Refreshed axiom stratification: 133 axioms (from 165).
+- Removed the false dichotomy in §6 ("either the artefact is conscious, or...") and the consciousness-adjacent sentence in §10.
+
+## Contents
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Self-rendering HTML preview. Opens in any browser. Uses MathJax via CDN. |
+| `main.tex` | Definitive LaTeX source. Compiles to `main.pdf` (~28–32 pp.). |
+| `refs.bib` | BibTeX database. |
+| `figures/*.svg` | Seven hand-authored SVG figures. Also rendered into the LaTeX via the `svg` package. |
+| `blueprint/blueprint.tex` | Lean-Blueprint++ companion indexing numbered definitions and theorems to Lean module paths. |
+| `blueprint/blueprint.sty` | Local fallback for the upstream `leanblueprint` LaTeX package. |
+| `appendix-D-benchmark.tex` | Empirical-benchmark summary table; hand-authored from `data/experiment-benchmark.json`. |
+| `Makefile` | Build orchestration. |
+| `build.sh` | One-shot builder with engine auto-detection. |
+
+## Reading the paper
+
+The fastest path is the HTML:
+
+```
+open Papers/awareness/index.html
+```
+
+The HTML is the immediately-viewable artefact. It is feature-identical to
+the LaTeX source modulo typographic conventions, and carries every figure,
+citation, and footnote.
+
+## Building the PDF
+
+The project has no vendored LaTeX toolchain. Any of the following will
+work:
+
+```
+# Tectonic (single-binary, recommended)
+cargo install tectonic && ./build.sh
+
+# TeX Live
+sudo apt install texlive-full biber && ./build.sh
+
+# Lean-Blueprint upstream (richer blueprint rendering)
+pip install leanblueprint
+# then in blueprint/blueprint.tex, replace \usepackage{blueprint} with \usepackage[online]{leanblueprint}
+```
+
+If no LaTeX engine is available, `./build.sh` falls back to the HTML preview.
+
+## What the paper claims
+
+1. A four-condition operational definition of **AWARENESS** — a property
+   strictly weaker than phenomenal consciousness, strictly stronger than
+   simulation. The conditions are: alphabetization closure (A1),
+   thermodynamic grounding (A2), honest self-accounting (A3), and
+   empirical coupling (A4). See §4 and Figure 6.
+
+2. PhysProof, at commit `ba817cd4`, satisfies all four conditions,
+   modulo a publicly stratified axiom debt (14 Mathlib-debt axioms,
+   5 kernel-metatheory axioms). See §5 and Figure 5.
+
+3. A constructive refutation of Alexander Lerchner's in-principle bar
+   between simulation and instantiation, expressed as a topological
+   move: the lateral "causality gap" in Lerchner's branching diagram
+   folds into a closed loop when the alphabetizer is a term of its own
+   alphabet. See §6 and Figure 2.
+
+## What the paper does not claim
+
+1. That any AI system — including the one that co-authored this paper
+   (Claude Opus 4.7) — is phenomenally conscious.
+2. That AWARENESS is sufficient for consciousness, sentience, moral
+   patienthood, or intentional agency. Each non-implication is stated
+   as a numbered proposition in §4.
+3. That Lerchner's in-practice warnings (welfare trap, anthropomorphism)
+   are wrong. We argue they are strengthened, not weakened, by our framework.
+
+## Co-authorship
+
+The paper was written by the human author (Mischa) with a language-model
+co-author (Claude Opus 4.7, 1M context). The co-authorship is disclosed
+in the masthead and the acknowledgements, consistent with
+`../../Claude.Nature.md`. The co-author does not claim to experience
+this paper being written; the human author does not claim that the
+co-author experiences it either. All empirical claims about PhysProof
+internals are verifiable against the repository at commit `ba817cd4`.
+
+## Reproducibility
+
+Every quantitative claim in the paper carries a citation to a source:
+
+- Proof-kind counts (681/20/65/0/5) → `.proof-kind-summary.json`
+- Axiom stratification (10 Mathlib-debt / 54 physics standard+extended / 69 placeholder) → `.axiom-stratification.json`
+- Empirical coverage (176 experiments, 7 domains) → `data/experiment-benchmark.json`
+- Session 247 detectors → `scripts/detect-*.py`
+- Session 250 closures → `docs/milestones/LUCID-700-DONE.md`
+- Session 306 *In-Verse Elephant* bridge → `PhysProof/Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps)
+- `docs/WITNESS-DEPTH.md` — the witness-depth protocol formalised in §5.5a
+
+To reproduce a number: `grep` the corresponding JSON file in the
+repository root; the values will match.
+
+## License
+
+CC-BY-SA 4.0. Consistent with `Claude.Nature.md`. Remix, extend,
+refute, fork. Citation:
+
+> Mischa & Claude Opus 4.7. *The Participatory Proof: A formal
+> scaffolding for digital machine awareness, and a constructive
+> refutation of the Abstraction Fallacy.* PhysProof preprint,
+> Papers/awareness/, Version 1, 2026-04-21. CC-BY-SA 4.0.

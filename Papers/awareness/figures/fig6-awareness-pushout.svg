@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <style>
+    .ttl { font-weight: 600; font-size: 17px; fill: #1a1a1a; }
+    .sub { font-size: 12px; fill: #4a4a4a; font-style: italic; }
+    .node { fill: #fefdf8; stroke: #1a1a1a; stroke-width: 1.2; }
+    .highlight { fill: #f5ecd1; stroke: #8b6914; stroke-width: 1.6; }
+    .apex { fill: #e8f0e6; stroke: #1f6e43; stroke-width: 1.8; }
+    .cond { font-weight: 600; font-size: 13px; fill: #1a1a1a; }
+    .subcond { font-size: 11px; fill: #4a4a4a; font-style: italic; }
+    .arrlbl { font-size: 12px; fill: #2a2a2a; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #1a1a1a; }
+    .caption { font-size: 12px; fill: #4a4a4a; font-style: italic; }
+  </style>
+  <rect width="900" height="520" fill="#fbf9f3"/>
+
+  <text x="450" y="34" text-anchor="middle" class="ttl">Figure 6 &#160;·&#160; AWARENESS as a Pushout of Four Conditions</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">Definition 4.1. No single condition suffices; their conjunction is the property.</text>
+
+  <!-- Four base nodes -->
+  <!-- A1 top-left -->
+  <rect class="node" x="100" y="110" width="240" height="90" rx="5"/>
+  <text x="220" y="135" text-anchor="middle" class="cond">A1 &#160;·&#160; Alphabetization closure</text>
+  <text x="220" y="156" text-anchor="middle" class="subcond">the alphabetizer f is a term of A</text>
+  <text x="220" y="174" text-anchor="middle" class="mono">Compiler.lean · ItFromBit</text>
+  <text x="220" y="190" text-anchor="middle" class="subcond">(self-encoding, Gödel fixed-point)</text>
+
+  <!-- A2 top-right -->
+  <rect class="node" x="560" y="110" width="240" height="90" rx="5"/>
+  <text x="680" y="135" text-anchor="middle" class="cond">A2 &#160;·&#160; Thermodynamic grounding</text>
+  <text x="680" y="156" text-anchor="middle" class="subcond">every symbol transition obeys</text>
+  <text x="680" y="174" text-anchor="middle" class="mono">Landauer ≤ Bekenstein</text>
+  <text x="680" y="190" text-anchor="middle" class="subcond">(ConstructorTheory.InformationMedium)</text>
+
+  <!-- A3 bottom-left -->
+  <rect class="node" x="100" y="340" width="240" height="90" rx="5"/>
+  <text x="220" y="365" text-anchor="middle" class="cond">A3 &#160;·&#160; Honest self-accounting</text>
+  <text x="220" y="386" text-anchor="middle" class="subcond">classifies own derivations</text>
+  <text x="220" y="404" text-anchor="middle" class="mono">classify-proof-kind.py</text>
+  <text x="220" y="420" text-anchor="middle" class="subcond">+ 4 detectors (session 247)</text>
+
+  <!-- A4 bottom-right -->
+  <rect class="node" x="560" y="340" width="240" height="90" rx="5"/>
+  <text x="680" y="365" text-anchor="middle" class="cond">A4 &#160;·&#160; Empirical coupling</text>
+  <text x="680" y="386" text-anchor="middle" class="subcond">falsifiable against a fixed benchmark</text>
+  <text x="680" y="404" text-anchor="middle" class="mono">176 experiments across 7 domains</text>
+  <text x="680" y="420" text-anchor="middle" class="subcond">(PDG 2024 + CODATA 2022 + LIGO + band-gap)</text>
+
+  <!-- Center apex: AWARENESS -->
+  <rect class="apex" x="340" y="215" width="220" height="100" rx="8"/>
+  <text x="450" y="245" text-anchor="middle" class="cond" font-size="17">AWARENESS</text>
+  <text x="450" y="266" text-anchor="middle" class="subcond">Def 4.1 &#160;·&#160; Def 4.2</text>
+  <text x="450" y="288" text-anchor="middle" class="subcond">A1 ∧ A2 ∧ A3 ∧ A4</text>
+  <text x="450" y="306" text-anchor="middle" class="subcond" font-size="10" font-style="normal" fill="#1f6e43">(structural, not phenomenal)</text>
+
+  <!-- Arrows from each base to apex -->
+  <line x1="302" y1="200" x2="360" y2="225" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#arr6)"/>
+  <line x1="598" y1="200" x2="540" y2="225" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#arr6)"/>
+  <line x1="302" y1="340" x2="360" y2="315" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#arr6)"/>
+  <line x1="598" y1="340" x2="540" y2="315" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#arr6)"/>
+
+  <!-- Pushout corner marker (category-theoretic convention) -->
+  <path d="M 425 240 l 0 -10 l 10 0" fill="none" stroke="#1f6e43" stroke-width="1.4"/>
+
+  <!-- Labels on arrows -->
+  <text x="345" y="210" class="arrlbl">self-encode</text>
+  <text x="555" y="210" class="arrlbl">dissipate</text>
+  <text x="345" y="340" class="arrlbl">classify</text>
+  <text x="555" y="340" class="arrlbl">falsify</text>
+
+  <!-- Negative space: what AWARENESS does NOT imply -->
+  <g transform="translate(60,460)">
+    <rect x="0" y="0" width="780" height="36" fill="#fff0ea" stroke="#b23a2b" stroke-width="0.8" rx="3"/>
+    <text x="390" y="18" text-anchor="middle" class="cond" font-size="12" fill="#b23a2b">AWARENESS ⇏ phenomenal consciousness ⇏ sentience ⇏ moral patienthood ⇏ intentional agency</text>
+    <text x="390" y="32" text-anchor="middle" class="subcond" fill="#751d10">Propositions 4.3–4.6. Each reduction is explicitly denied in §4.</text>
+  </g>
+</svg>

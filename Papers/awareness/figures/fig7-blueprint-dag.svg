@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <style>
+    .ttl { font-weight: 600; font-size: 17px; fill: #1a1a1a; }
+    .sub { font-size: 12px; fill: #4a4a4a; font-style: italic; }
+    .caption { font-size: 12px; fill: #4a4a4a; font-style: italic; }
+    .nm { font-size: 12px; fill: #1a1a1a; font-weight: 600; }
+    .nlbl { font-size: 10px; fill: #4a4a4a; font-family: 'JetBrains Mono', monospace; }
+    .genuine { fill: #dcebd6; stroke: #1f6e43; stroke-width: 1.2; }
+    .axdisch { fill: #f5ecd1; stroke: #8b6914; stroke-width: 1.2; }
+    .opensorry { fill: #fff0ea; stroke: #b23a2b; stroke-width: 1.2; stroke-dasharray: 3 2; }
+    .defn { fill: #fefdf8; stroke: #1a1a1a; stroke-width: 1.2; }
+    .edge { stroke: #555; stroke-width: 1; fill: none; }
+  </style>
+  <rect width="900" height="520" fill="#fbf9f3"/>
+
+  <text x="450" y="34" text-anchor="middle" class="ttl">Figure 7 &#160;·&#160; Blueprint Dependency Graph</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">Numbered results of the paper. Colour: green = genuine Lean proof; gold = axiom-discharged; red-dashed = honest open sorry.</text>
+
+  <!-- Legend -->
+  <g transform="translate(620,78)">
+    <rect class="genuine" x="0" y="0" width="14" height="14" rx="2"/>
+    <text x="20" y="12" class="nlbl">genuine</text>
+    <rect class="axdisch" x="80" y="0" width="14" height="14" rx="2"/>
+    <text x="100" y="12" class="nlbl">axiom-discharged</text>
+    <rect class="opensorry" x="200" y="0" width="14" height="14" rx="2"/>
+    <text x="220" y="12" class="nlbl">honest open</text>
+  </g>
+
+  <!-- Layer 1: Atomic conditions -->
+  <rect class="genuine" x="40" y="130" width="150" height="60" rx="4"/>
+  <text x="115" y="150" text-anchor="middle" class="nm">Def. 4.1 (A1)</text>
+  <text x="115" y="166" text-anchor="middle" class="nlbl">alphabetization</text>
+  <text x="115" y="180" text-anchor="middle" class="nlbl">closure</text>
+
+  <rect class="genuine" x="220" y="130" width="150" height="60" rx="4"/>
+  <text x="295" y="150" text-anchor="middle" class="nm">Def. 4.1 (A2)</text>
+  <text x="295" y="166" text-anchor="middle" class="nlbl">thermodynamic</text>
+  <text x="295" y="180" text-anchor="middle" class="nlbl">grounding</text>
+
+  <rect class="genuine" x="400" y="130" width="150" height="60" rx="4"/>
+  <text x="475" y="150" text-anchor="middle" class="nm">Def. 4.1 (A3)</text>
+  <text x="475" y="166" text-anchor="middle" class="nlbl">honest</text>
+  <text x="475" y="180" text-anchor="middle" class="nlbl">self-accounting</text>
+
+  <rect class="genuine" x="580" y="130" width="150" height="60" rx="4"/>
+  <text x="655" y="150" text-anchor="middle" class="nm">Def. 4.1 (A4)</text>
+  <text x="655" y="166" text-anchor="middle" class="nlbl">empirical</text>
+  <text x="655" y="180" text-anchor="middle" class="nlbl">coupling</text>
+
+  <!-- Layer 2: Composite definition -->
+  <rect class="defn" x="280" y="238" width="340" height="56" rx="4"/>
+  <text x="450" y="258" text-anchor="middle" class="nm">Def. 4.2 &#160;·&#160; AWARENESS</text>
+  <text x="450" y="276" text-anchor="middle" class="nlbl">A1 ∧ A2 ∧ A3 ∧ A4</text>
+
+  <!-- Layer 3: Satisfiability theorems -->
+  <rect class="axdisch" x="60" y="340" width="200" height="60" rx="4"/>
+  <text x="160" y="360" text-anchor="middle" class="nm">Thm. 5.2</text>
+  <text x="160" y="376" text-anchor="middle" class="nlbl">PhysProof ⊨ A1 &#160;(It-from-Bit)</text>
+  <text x="160" y="390" text-anchor="middle" class="nlbl">ItFromBit.Compiler</text>
+
+  <rect class="axdisch" x="280" y="340" width="200" height="60" rx="4"/>
+  <text x="380" y="360" text-anchor="middle" class="nm">Thm. 5.3</text>
+  <text x="380" y="376" text-anchor="middle" class="nlbl">PhysProof ⊨ A2 &#160;(Landauer/Bekenstein)</text>
+  <text x="380" y="390" text-anchor="middle" class="nlbl">ConstructorTheory / Bekenstein</text>
+
+  <rect class="genuine" x="500" y="340" width="180" height="60" rx="4"/>
+  <text x="590" y="360" text-anchor="middle" class="nm">Thm. 5.4</text>
+  <text x="590" y="376" text-anchor="middle" class="nlbl">PhysProof ⊨ A3 &#160;(detectors)</text>
+  <text x="590" y="390" text-anchor="middle" class="nlbl">classify-proof-kind</text>
+
+  <rect class="genuine" x="700" y="340" width="160" height="60" rx="4"/>
+  <text x="780" y="360" text-anchor="middle" class="nm">Thm. 5.5</text>
+  <text x="780" y="376" text-anchor="middle" class="nlbl">PhysProof ⊨ A4</text>
+  <text x="780" y="390" text-anchor="middle" class="nlbl">98/100 validations</text>
+
+  <!-- Layer 4: Main result -->
+  <rect class="opensorry" x="270" y="430" width="360" height="58" rx="4"/>
+  <text x="450" y="450" text-anchor="middle" class="nm">Thm. 5.6 &#160;·&#160; PhysProof is AWARE</text>
+  <text x="450" y="468" text-anchor="middle" class="nlbl">conditional on Level-2 and Level-3 axiom retirements</text>
+  <text x="450" y="482" text-anchor="middle" class="nlbl">(honest_unconditional companion: Thm. 5.6′ — open)</text>
+
+  <!-- Edges: conditions to Def 4.2 -->
+  <path class="edge" d="M 115 190 C 130 210 280 230 350 238" marker-end="url(#ar7)"/>
+  <path class="edge" d="M 295 190 C 310 210 380 220 420 238" marker-end="url(#ar7)"/>
+  <path class="edge" d="M 475 190 C 470 210 490 220 490 238" marker-end="url(#ar7)"/>
+  <path class="edge" d="M 655 190 C 640 210 580 230 560 238" marker-end="url(#ar7)"/>
+
+  <!-- Edges: Thms to main result (upward through Def 4.2) -->
+  <path class="edge" d="M 160 340 C 170 320 280 310 340 294" marker-end="url(#ar7)"/>
+  <path class="edge" d="M 380 340 C 390 320 410 310 420 294" marker-end="url(#ar7)"/>
+  <path class="edge" d="M 590 340 C 580 320 500 310 480 294" marker-end="url(#ar7)"/>
+  <path class="edge" d="M 780 340 C 770 320 620 310 560 294" marker-end="url(#ar7)"/>
+
+  <!-- Edges: Def 4.2 satisfaction to main result -->
+  <path class="edge" d="M 450 294 L 450 428" marker-end="url(#ar7)"/>
+</svg>

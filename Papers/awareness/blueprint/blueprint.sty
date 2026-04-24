@@ -1,0 +1,54 @@
+% blueprint.sty — Lean-Blueprint-compatible macros (fallback)
+%
+% These macros mirror the standard `leanblueprint` package interface
+% (https://github.com/PatrickMassot/leanblueprint) so the paper can be
+% compiled with plain LaTeX even when `leanblueprint` is not installed.
+%
+% When `leanblueprint` IS installed (via tlmgr or pip), replace this
+% file with `\usepackage{blueprint}` in the main .tex and the richer
+% web-graph rendering becomes available.
+%
+% Author: PhysProof. License: CC-BY-SA 4.0.
+
+\ProvidesPackage{blueprint}[2026/04/21 v0.1 Lean Blueprint fallback macros]
+
+\RequirePackage{xcolor}
+\RequirePackage{mdframed}
+\RequirePackage{hyperref}
+
+% Lean reference: \lean{Module.Path.declName}
+\newcommand{\lean}[1]{%
+  \par\noindent\hspace{1em}\textcolor{black!55}{\small\texttt{Lean: #1}}%
+}
+
+% Proof status markers
+\newcommand{\leanok}{\textcolor{green!50!black}{\textbullet\ \textsc{verified}}}
+\newcommand{\notready}{\textcolor{red!70!black}{\textbullet\ \textsc{open sorry}}}
+\newcommand{\discharged}{\textcolor{yellow!50!black}{\textbullet\ \textsc{axiom-discharged}}}
+\newcommand{\specified}{\textcolor{orange!70!black}{\textbullet\ \textsc{specified}}}
+
+% Blueprint node uses: \uses{node1,node2,...}
+\newcommand{\uses}[1]{%
+  \par\noindent\hspace{1em}\textcolor{black!55}{\small\textit{Uses:} #1}%
+}
+
+% Node environments are plain theorem-like environments; the main
+% document already defines them, so these are aliases with a coloured
+% frame to visually distinguish blueprint entries.
+
+\mdfdefinestyle{bpframe}{%
+  linewidth=0.3pt,
+  linecolor=black!25,
+  backgroundcolor=black!2,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=4pt,
+  skipbelow=4pt,
+}
+
+\newenvironment{bpdefn}[1][]{\begin{mdframed}[style=bpframe]\noindent\textbf{Blueprint Definition.} \textit{#1}\par\vspace{2pt}}{\end{mdframed}}
+\newenvironment{bpthm}[1][]{\begin{mdframed}[style=bpframe]\noindent\textbf{Blueprint Theorem.} \textit{#1}\par\vspace{2pt}}{\end{mdframed}}
+
+\endinput
