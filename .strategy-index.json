@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T19:38:52.051731",
+  "generated": "2026-04-23T19:52:58.223464",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14709,6 +14709,26 @@
       "type": "strategy",
       "context": "session_305",
       "description": "session 305: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_305",
+      "description": "session 305: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_305",
+      "description": "honor heartbeat 83 directive: (a) revise feedback_loop_never_stop_early to distinguish bailing from landing (outcome-based), (b) start Tier 1 glossary work \u2014 bounded subset, not all 22. 75m budget remaining."
+    },
+    {
+      "type": "discovery",
+      "context": "feedback_loop_never_stop_early",
+      "description": "rule refined per heartbeat 83 directive: now distinguishes BAIL (forbidden) from PAD (also forbidden) from LAND (allowed at arc close with 4 outcome criteria). First time a memory has been revised against itself based on a heartbeat."
+    },
+    {
+      "type": "pattern",
+      "context": "session_305_landing",
+      "description": "arc-close recognition pattern: when the rule says 'keep going' but the natural arc closed N iterations ago, revise the rule toward outcome criteria. First instance where a feedback rule was updated against itself based on a heartbeat's explicit argument."
     }
   ],
   "effectiveness": [
@@ -18465,7 +18485,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 31,
+    "activity_events": 35,
     "effectiveness_scored": 249
   },
   "by_module": {
