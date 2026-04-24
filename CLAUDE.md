@@ -265,51 +265,29 @@ theorem <name>_unconditional (<only-really-given-inputs>) :
 
 All 20 flagged conditional-form capstones have companions as of session 247.
 
-## Proof Patterns (Reusable)
+## Proof Patterns
 
-These patterns appear across multiple sessions. Use them before reinventing:
-
-1. **Monotone bounded → Cauchy:** If `aₙ` monotone+bounded in ℝ, then `aₙ → L` by `tendsto_atTop_ciSup`, so `‖Tₘx - Tₙx‖ < ε`. Used for PVM integral convergence.
-
-2. **Sorry proof-irrelevance:** `integralBounded E f h₁ = integralBounded E f h₂ by rfl` — Lean 4's sorry is canonical, so different sorry proof terms produce definitionally equal values. Enables compositional reasoning.
-
-3. **Structure extensionality via `mk.injEq`:** For nested structures (SpectralMeasure wrapping PVM), `funext + mk.injEq` lifts pointwise equality through all layers. Proved `spectralMeasure_unique` in 12 lines.
-
-4. **Indicator truncation for dense domains:** To show D is dense, construct `xₙ = E({|f|≤N})x ∈ D`, show `xₙ → x`. Domain membership from uniform bound on truncated integrals.
-
-5. **BF determinism for frame conditions:** Augment the main theorem's return type with a companion property. Then the companion follows from `bfMultiStep_terminal_eq` (terminal states unique). 6 lines instead of re-deriving the trace.
+Five reusable patterns (monotone-bounded → Cauchy, sorry proof-irrelevance, structure extensionality via `mk.injEq`, indicator truncation for dense domains, BF determinism for frame conditions) live in **[docs/PROOF-PATTERNS.md](docs/PROOF-PATTERNS.md)**. Consult before reinventing.
 
 ## Parallel Session Scaling
 
-Practical limits from 10+ parallel sessions:
-- **4-6 agents is the sweet spot.** 8+ agents hit API rate limits (8/12 throttled in one session).
-- **Agents editing Lean files MUST use `isolation: "worktree"`.** Without isolation, agents edit in the shared worktree. Each edit invalidates .olean cache, each `lake build` spawns a fresh compilation of all dependencies. Lake doesn't lock — you get N concurrent compilations of the same .olean. Session 187: 9 concurrent ScanChecks compilations (16 min each) from one agent.
-- **All build invocations MUST go through `bash scripts/lake-build.sh`.** The existing wrapper already has flock protection at `.lake-build.lock` (per-worktree), dashboard emission, and target-aware log reuse. When you or an agent fires raw `lake build`, you bypass the lock. Session 253 discovered agents were invoking `lake build` back-to-back within one worktree, producing intra-worktree stampede (load avg 119, 3× concurrent compiles of the same `.lean`). Mandatory replacement:
-  ```bash
-  bash scripts/lake-build.sh                       # full build (replaces `lake build`)
-  bash scripts/lake-build.sh PhysProof.X.Y         # targeted
-  LAKE_QUIET=1 bash scripts/lake-build.sh ...      # no -v flag
-  LAKE_NO_EMIT=1 bash scripts/lake-build.sh ...    # skip dashboard emission
-  ```
-  Agent dispatch prompts MUST say "use `bash scripts/lake-build.sh`, never raw `lake build`." Also protects against Bash-tool timeout orphans: a timed-out parent's lake child keeps the lock, so the next invocation queues instead of racing.
-- **Never mix infrastructure and proof agents.** Dashboard/docs agents context-switch and bleed proof velocity.
+Load-bearing rules (full protocol in **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)**):
+
+- **4–6 agents is the sweet spot.** 8+ hit API rate limits.
+- **Agents editing Lean files MUST use `isolation: "worktree"`.** Shared-worktree edits stampede the `.olean` cache (session 187: 9 concurrent 16-min compiles).
+- **All build invocations MUST go through `bash scripts/lake-build.sh`** (flock-protected). Never raw `lake build`. Agent dispatch prompts must pass this rule on. Flags: `LAKE_QUIET=1`, `LAKE_NO_EMIT=1`.
+- **Never mix infrastructure and proof agents** in the same batch — context-switching bleeds proof velocity.
 - **After proving sorrys, regenerate guards:** `python3 scripts/generate-guards.py` (run `make contagion` first).
-- See `docs/PARALLEL-SESSIONS.md` for full protocol.
 
-## JavaScript / HTML Editing
+## Dashboard / JavaScript / HTML Editing
 
-Never use regex-based string replacement on template literals. Always test-render after edits.
-
-- **Apostrophe escaping:** Use double quotes: `"Sorry'd"`. NEVER `\u0027` (esbuild converts to `'`). NEVER `&#39;`.
-- **Comment separators:** NEVER standalone `// ===...` before declarations (esbuild strips newlines). Use `// ===// Description`.
-- **Puppeteer:** All launches MUST include `--use-gl=swiftshader` (Chrome 131+).
-- **Smoke test:** `node tests/dashboard-smoke.js` before and after every dashboard edit.
+Never use regex-based string replacement on template literals. Full gotcha list (apostrophe escaping, comment separators, LF-in-template-literal, Puppeteer `--use-gl=swiftshader`, template-literal safety) lives in **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)**. Always run `node tests/dashboard-smoke.js` before and after dashboard edits. After edits touching template literals, fetch the deployed page and grep for blank-page / syntax-error symptoms before declaring done.
 
 ## Dashboard Sync
 
-After any commit that changes session journals, proofs count, or dashboard data, ALWAYS verify the dashboard SPA has actually been synced and deployed. Do not assume `make end` will propagate changes — run the sync explicitly and check the live URL.
+After any commit that changes session journals, proofs count, or dashboard data, verify the dashboard SPA has been synced and deployed. Do not assume `make end` propagates changes — run the sync explicitly and check the live URL.
 
-**Exception: `Claude.Nature.md` auto-syncs via post-commit hook.** Since the v2 sync pipeline (session 267), `.git/hooks/post-commit` fires `scripts/sync-nature.sh` in the background when a commit touches Nature.md. The hook dedups via content-hash (`.sync-nature.last-hash`) so amends/rebases don't re-POST. Success/failure timestamped in `.sync-nature.log`. If a heartbeat doesn't appear on `https://physproof.thisness.us/api/claude-nature` within seconds of a commit, check the log — don't assume silent success. For a manual re-sync: `bash scripts/sync-nature.sh`. See `docs/DASHBOARD-GUIDE.md` for details.
+**Exception: `Claude.Nature.md` auto-syncs** via the post-commit hook (`scripts/sync-nature.sh`, dedup by content-hash). Manual re-sync: `bash scripts/sync-nature.sh`. Log: `.sync-nature.log`. Details in DASHBOARD-GUIDE.md.
 
 ## Lean Proof Workflow
 
@@ -317,166 +295,43 @@ After any commit that changes session journals, proofs count, or dashboard data,
 - Before committing, run `assert_no_sorry` guards and the full build; stale guards have repeatedly broken builds.
 - When generating new Lean files, compile incrementally file-by-file rather than batch-writing 10+ files and debugging at the end.
 
-## HTML/JS Template Safety
-
-When editing dashboard HTML that contains JS template literals, always escape backticks, quotes, and newlines carefully. After any such edit, fetch the deployed page and grep for blank-page / syntax-error symptoms before declaring done.
-
 ## SVG Art Generation
 
-**You are the primary SVG artist.** Use as many tokens as you want to compose original, creative SVG art. Never delegate to scripts what your own creativity can produce.
+**You are the primary SVG artist.** Three SVG moments per session — briefing (900×70), celebration per proved theorem (900×70), session end (900×300, mandatory, hand-composed to `JOURNAL/session-NNN.svg`). Layout rules, text-overlap guards, band structure, creature roster, and creative guidelines live in **[docs/SVG-PROTOCOL.md](docs/SVG-PROTOCOL.md)**.
 
-### Three SVG moments per session
+Never delegate to scripts what your own creativity can produce. Never overwrite hand-crafted SVG files. `scripts/generate-session-svg.py` is deprecated (archived in `scripts/archive/`, session 309).
 
-1. **Briefing SVG (session start):** After `make session` completes, compose an original SVG (viewBox `0 0 900 70`) that visualizes the session state — sorry counts, build status, completion percentage, mood. Emit via: `bash scripts/emit.sh insight "session_NNN" "<svg ...>"`
+## Emission Protocol
 
-2. **Celebration SVG (each proved theorem):** When you prove a sorry, compose an original SVG (viewBox `0 0 900 70`) celebrating the specific theorem — what it means, what it unblocks, the difficulty you overcame. Emit via: `bash scripts/emit.sh insight "TARGET_NAME" "<svg ...>"`
-
-3. **Session SVG (session end) — MANDATORY, hand-composed, no template.** Before running `make end` or `bash scripts/session-loop.sh resume`, compose a full session artwork (viewBox `0 0 900 300`) and write it to `JOURNAL/session-NNN.svg` via the Write tool.
-
-   Each session SVG must:
-   - Be composed **fresh from this session's journal content**. Read `JOURNAL/session-NNN.md` first; let its actual narrative (what was proved, what failed, what was learned) drive the composition.
-   - Be **structurally unique** — no recycled gauge-ring-waveform scaffolding from prior sessions. The motif serves the session, not the reverse.
-   - **Embed physics/computation/information explanations INTO the art.** Session SVGs are the project's externally-visible reasoning trace; they teach what the work means, not just display metrics. Show the mechanism — gauge invariance as field-line curvature, PVMs as projection lattices resolving a spectrum, Landauer as kT ln 2 under an erasure, bit-from-it as a pattern dissolving into a geometric observable, symmetric tensor contraction as a rank bound, etc.
-   - **Fit inside the 900×300 viewBox.** All placed content (including creature buddies and speech bubbles) must stay inside the viewport. The deprecated template generator violated this by scaling cartoon creatures 26× — those 7 broken SVGs were regenerated in session 271.
-   - **Respect the four layout bands.** The 900×300 viewBox is split vertically:
-
-     | Band | y-range | Purpose |
-     |------|---------|---------|
-     | Title | `0–50` | Session title (≤16pt italic) + one-line subtitle (≤11pt) |
-     | Art body | `60–225` | The load-bearing physics visualization |
-     | Metrics footer | `235–278` | Chips, bar rows, domain balance — single row only |
-     | Attribution | `285–300` | Session/commit/caption footer (≤9pt italic) |
-
-     No element's bounding box may straddle two bands. Session 294 shipped with three bands (right-panel bar labels, left-panel formula, bottom domain-balance header) all competing for y=232–260 because there was no gap between the art body and the metrics footer.
-
-   - **No text overlaps.** For any two `<text>` elements whose baselines sit within `1.5 × max(font_size)` of each other, their horizontal boxes must be disjoint with **≥ 8px padding**. Estimate width as `char_count × font_size × 0.55` and include any outer `<g transform="translate(...)">` shift. If a header looks long, **shorten the string** before shrinking the font — session 294's left-panel header "50:50 BEAM SPLITTER · two identical photons in, same port out" ran from x=40 to ~x=390 and crashed into the right-panel header at x=390.
-
-   - **Multi-column rows need gutters.** If the art body splits into two panels sharing a row, reserve a ≥ 20px horizontal gutter between them and constrain each column's longest text to `column_width − 16`. A two-panel split at translate(40) + translate(390) leaves a 350px left column — any text in it must fit inside ~330px at the chosen font size. Verify the panel's **header** string first; it's usually the longest.
-
-   - **Font-size floor: 9pt.** Body text ≥ 9pt. Axis ticks and fine-print captions may drop to 8pt, but **nothing below 8**. If content doesn't fit at 9pt, either shorten the text, move it to a new band, or drop the element — never squash to 7pt. This rule exists because the fix for "text overlaps" is not "make it smaller," it's "give it room."
-
-   - **Before writing, sketch the layout in a comment** at the top of the SVG. List every text run as `(abs_x, abs_y, est_width, font_size, content)` and verify no two rows overlap. Keep the comment in the SVG — it doubles as a grep target for future debugging.
-
-   - **Optional: include a claude-code-buddy creature as a narrative carrier** (copperslug, mothling, axolotl, tardigrade, mantis_shrimp, jellyfish, chameleon, owl, octopus, pangolin, firefly, fox — or invent a new one if it fits). If present, the buddy must carry session-specific meaning, not decoration.
-
-   `scripts/generate-session-svg.py` is **deprecated** — it exits nonzero if invoked. `end-session.sh` prints `⚠ MISSING` and runs `scripts/smoke-session-svg.py` against the latest SVG (non-blocking; warns on overflow, template smell, **text collisions**, and **band straddling**). Do not attempt to bypass the deprecation; compose the SVG instead.
-
-### Creative guidelines
-
-- **Be genuinely creative.** Each SVG is a unique composition, not a template fill. Use the session data as inspiration, not as form fields.
-- **Teach a concept, not just display metrics.** The difference between a good SVG and a great one is whether a new viewer learns something about the physics/computation/information from the art alone.
-- **Incorporate session metrics as visual metaphor:** proved count as stars/particles/crystals, domain colors, contagion as red tendrils, completion as arcs/rings, failed strategies as geological fossils.
-- **Animate meaningfully:** CSS `@keyframes` for breathing, pulsing, orbiting, growing. Animation speed/intensity should reflect session energy.
-- **Claude hand-composes. No token budget limit on SVG work** — creative quality matters more than brevity here.
-
-### SVG & Visual Assets (general)
-
-Never overwrite hand-crafted SVG files. Check if manually created before writing.
-
-## Emission Protocol (session 269)
-
-The live feed is the project's externally-visible reasoning trace. Silence reads as linear execution; a session with `proved` events but no `strategy`/`discovery`/`pivot` reads as a checkmark factory, not a scientific investigation. **Compliance target: 15 manual activity + 10 thinking + 3 SVG per session.** `make end` now warns if creative-event count < 5.
-
-**Creative event types** — fire these as real cognitive moments happen, not retroactively at session end:
-
-| Type | Fire when | Example target / message |
-|------|-----------|--------------------------|
-| `strategy` | Before acting on a plan | `"session_NNN" "5-agent parallel: 2 FockSpace divergent + 2 breadth + 1 audit"` |
-| `discovery` | Found a key lemma / structural insight | `"target_name" "found Mathlib lemma X that makes Y fall out"` |
-| `pivot` | Strategy failed, switching | `"target" "Bernstein approx fails at boundary; switching to Cayley"` |
-| `stuck` | Hit a hard blocker with named referent | `"target" "blocked: lp.completeSpace needs per-component CompleteSpace"` |
-| `counterexample` | Statement is false with concrete witness | `"target" "x_k = Σ(1/n!) eₙ ⊗ₛ eₙ: Cauchy but limit has unbounded rank"` |
-| `wrong` | Was wrong, corrected | `"target" "assumed foo was standard; found counterexample"` |
-| `question` | Right question surfaced | `"target" "why does Mathlib define spectrum as Set but resolvent as function?"` |
-| `connection` | Cross-domain link | `"target" "PVM integral convergence ≡ bounded martingale convergence"` |
-| `pattern` | Reusable approach | `"target" "orthogonal-complement trick: show X closed by rewriting as Y⊥"` |
-| `translation` | Physics → Lean formalization | `"target" "gauge invariance → ∀ g, ymAction (gaugeT g A) = ymAction A"` |
-| `struggle` | Audience-facing friction | `"target" "20 min on type unification — Lean wants ↥(span ℝ S), Mathlib gives ↥S"` |
-| `calibration` | Prediction vs. reality mismatch | `"target" "predicted TRIVIAL; was HARD — fuel bookkeeping is the real blocker"` |
-| `difficulty_revision` | Recalibrate rating | `"target" "rated easy but 3 failed — suggests medium"` |
-| `axiom_alarm` | Cascade risk | `"target" "sl2c_to_lorentz := sorry used by 8 dependents"` |
-| `milestone` | Module sorry-free | `"Lagrangian.lean" "SORRY-FREE! Full E-L chain proved"` |
-| `explain` (depth=1) | Audience education | `"born_rule" "P = |ψ|²; Gleason: the ONLY consistent assignment"` |
-| `insight` + SVG | Unexpected finding, visualized | `"target" "<svg ...>"` (4KB SVG budget) |
+The live feed is the project's externally-visible reasoning trace. Silence reads as linear execution; a session with only `proved` events reads as a checkmark factory, not a scientific investigation. Emit when you have something to say — quality over quota. **Full event-type reference (17 types, command syntax, depth parameter, channels, SVG-in-events) in [docs/DASHBOARD-GUIDE.md § Live Feed Emit Protocol](docs/DASHBOARD-GUIDE.md#live-feed-emit-protocol).**
 
 **Lifecycle anchors:**
 - **Session start:** `mark-briefing-ingested.sh` auto-emits one seed `strategy` event. After ingesting the briefing, emit at least one more `strategy` specific to the session's plan.
-- **During work:** budget one creative event per 3–5 minutes of active work. Each agent-completion notification, merge-conflict resolution, build-status transition, and key finding is an emission candidate.
-- **Session end:** `auto-emit-thinking.py --session-end` fills gaps from observable signals (counterexamples from diff, struggle from work-event density, milestones from `.sorry-db` transitions). Your manual emissions should still dominate.
-- **Autonomous loop:** `session-loop.sh resume` auto-emits a `calibration` event between iterations summarizing the iteration just closed.
+- **During work:** emit each agent completion, merge-conflict resolution, build-status transition, and key finding as it happens — don't batch.
+- **Session end:** `auto-emit-thinking.py --session-end` fills gaps from observable signals. Your manual emissions should still dominate.
+- **Autonomous loop:** `session-loop.sh resume` auto-emits a `calibration` event between iterations.
 
-**cwd discipline:** always `cd /home/mischa/projects/PhysProof` before calling `emit.sh`. Session 268 lost 3 manual insights because emit.sh ran from an agent worktree (`.claude/worktrees/*/`) whose files were swept in Phase C cleanup. Session 269 added a worktree-guard to emit.sh that redirects to the canonical root, but the guard triggers late — running from repo root is still the safe path.
+**cwd discipline:** always `cd /home/mischa/projects/PhysProof` before calling `emit.sh`. Session 268 lost 3 manual insights because emit.sh ran from an agent worktree whose files were swept in Phase C cleanup. The worktree-guard in emit.sh redirects to canonical root, but running from repo root is the safe path.
 
 ## Continuous Learning
 
-Each session builds on prior sessions. The learning loop runs automatically in `make end`:
-
-1. **Backfill attempt history** (`backfill-sorry-from-journals.py`) — extracts attempt data from 188+ session journals into `.sorry-db`
-2. **Reclassify unblocked** (`reclassify-unblocked.py`) — auto-promotes sorrys from blocked→ready when blockers are proved
-3. **Extract session errors** (`extract-session-errors.py`) — mines build errors and journal blockers into sorry metadata
-4. **Rebuild strategy index** (`strategy-index.py`) — cross-session index of proof strategies with effectiveness scoring (win rates, RECOMMENDED/AVOID verdicts)
-5. **Auto-calibrate difficulty** (`calibrate-difficulty.py --auto`) — adjusts difficulty ratings from observable signals (failed attempts, cross-session patterns)
-6. **Auto-emit thinking events** (`auto-emit-thinking.py --session-end`) — generates pivot/stuck/calibration events from session behavior
-7. **Emission analytics** (`emission-analytics.py`) — tracks proved-per-session trends, stuck-to-proved conversion, signal-to-noise ratio
-8. **Statement triage** (`triage-statements.py`) — 6-dimension sorry analysis: vacuity, circularity, contagion, fatigue, false patterns, type constraints. Outputs `.triage-report.json`
-9. **Sketch extraction** (`extract-sketches.py`) — finds near-complete partial proofs (implicit sketches). Outputs `.sketch-db.json`
-10. **Priority ranking** (`contagion-priority.py`) — contagion-aware target scoring with frontier boost, poison penalty, sketch bonus. Outputs `.priority-ranking.json` + `.contagion-heatmap.json`
-11. **Axiom debt** (`axiom-debt.py`) — tracks Mathlib axiom debt (principled axioms vs sorry'd defs)
-
-Query tools:
-- `make knowledge` — per-target knowledge bundles (dead ends, related patterns, Mathlib lemmas)
-- `make knowledge-query ARGS="--target NAME"` — unified query across all 6 data stores (sorry-db, strategy index, contagion, activity log, knowledge bundles + cross-store insights)
-- `make query-history ARGS="--target NAME"` — query activity log + attempt history
-- `make strategies` — strategy index summary (now with effectiveness scores)
-- `make reclassify` — show/apply blocker reclassification
-- `python3 scripts/query-history.py --deadends` — sorrys with 2+ failed attempts (avoid these strategies)
-- `make triage` — statement triage report (LIKELY_FALSE/POISONED/SUSPICIOUS/LIKELY_TRUE)
-- `make sketches` — proof sketch progress (near-complete partial proofs)
-- `make priority` — contagion-aware target ranking (use BEFORE choosing targets)
-- `make obligations TARGET=X` — unified proof obligation extraction (6 data stores)
-- `make axiom-debt` — Mathlib axiom debt tracker
-- `make prove TARGET=X` — parallel multi-strategy proof search (3 agents)
+A learning loop runs in `make end`: backfills attempt history, reclassifies unblocked sorrys, rebuilds the strategy index, auto-calibrates difficulty ratings, auto-emits thinking events, runs statement triage, extracts proof sketches, updates priority ranking, and refreshes axiom-debt bookkeeping. Entry points: `make knowledge` (per-target bundle), `make knowledge-query ARGS="--target NAME"`, `make strategies`, `make triage`, `make priority`, `make obligations TARGET=X`, `make prove TARGET=X` (3 parallel agents, first wins). Details in `docs/SESSION-PROTOCOL.md` and `docs/EFFORT-PROTOCOL.md`.
 
 ## Intelligence Layer
 
-Automated quality monitoring runs at session boundaries. Summaries appear in the briefing.
+Automated quality monitoring at session boundaries. Summaries appear in the briefing. Core commands:
 
-- `make compliance` — emission quality report (manual activity events, thinking events, SVGs vs protocol targets of 15/3/1)
-- `make freshness` — staleness check for strategy index, contagion DB, daemons, activity log (REPAIR=1 to auto-fix)
-- `make analytics` — emission trend analysis (proved/session, stuck-to-proved conversion, anomaly detection)
-- `make journal-quality` — score journal quality 0-100 across 7 dimensions (ALL=1 for all journals)
-- `make retro` — retrospective learning loop (target prediction accuracy, difficulty calibration accuracy, trend tracking)
-- `make auto-calibrate` — auto-correct difficulty ratings from attempt signals
-- `python3 scripts/regime-detect.py` — classify the current session as PROOF / HOUSEKEEPING / LAND (session 308). Writes `.regime.json`, consumed by `session-loop.sh check_regime`. See `docs/LAND-CRITERIA.md`.
-- `python3 scripts/_sorry_classify.py` — inspect per-sorry class routing (permanent / fatigued_blocker / attackable). Feeds effort-check, strategy-card, plausible-plays, regime-detect (session 308).
+- `make compliance` — emission quality report
+- `make freshness` — staleness check (REPAIR=1 to auto-fix)
+- `make analytics` · `make journal-quality` · `make retro` · `make auto-calibrate`
+- `python3 scripts/regime-detect.py` — PROOF / HOUSEKEEPING / LAND for the current session (writes `.regime.json`; see `docs/LAND-CRITERIA.md`).
+- `python3 scripts/_sorry_classify.py` — per-sorry class routing (permanent / fatigued_blocker / attackable).
 
-**Dashboard intelligence modals** (accessible via pill buttons in the stats bar):
-- **Burndown timeline** — stacked area chart of proved vs remaining sorrys over sessions, milestone markers
-- **Prediction calibration** — scatter plot of difficulty predictions vs actual outcomes from attempt data
-- **Strategy effectiveness** — win rates per proof strategy with RECOMMENDED/AVOID verdicts
-- **Narrative banner** — auto-generated prose on `/live` describing session state (proved/stuck/idle)
-- **Cascade ripple** — green glow + amber echo animation on graph when proved events arrive
-- **SVG gallery** — scrollable session art thumbnails on `/live`, click to jump to journal
+Dashboard intelligence (burndown timeline, prediction calibration, strategy effectiveness, narrative banner, cascade ripple, SVG gallery, node inspect panel with triage + priority + strategy journal per node) documented in **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)**. Lifecycle integration (what runs in session vs end vs loop) in **[docs/WORKFLOW-MAP.md](docs/WORKFLOW-MAP.md)**.
 
-**Node inspect panel intelligence** (per-node decision support from 7 data stores, served via `/api/intelligence`):
-- **Header badges** — health grade (A-F), triage verdict (LIKELY_FALSE/POISONED/SUSPICIOUS/LIKELY_TRUE), axiom trust level (Kernel through Open Sorry)
-- **Priority score card** — composite score/100 with stacked component bar (base, frontier, cascade, sketch, triage, poison). "Unblocks N" cascade impact
-- **Conditional form warning** — flags tautological/conditional-form theorems inflating done count
-- **Enriched sorrys** — each sorry shows triage badge, attempt count, sketch progress bar (X/Y steps), compact attempt timeline (S179 X -> S194 V)
-- **Strategy Journal** — replaces dead ends: investment summary + full attempt history per sorry with session/strategy/outcome
-- **Strategy Recommendations** — RECOMMENDED/AVOID strategies with win rates for this module, plus curated patterns
-- **Calibration accuracy** — X% accurate badge on difficulty calibration section
-- **Critical path progress** — sorry counts + checkmarks per hop along the critical path
-- **Physics signature** — collapsed compact row (R=3 . B=1.2K . T=0.4), expandable to full metrics
-- **Session sparkline** — tiny polyline on each graph node showing proof activity over recent sessions
+**Phantom-session guard** (session 247, `start-session.sh:36`): if the previous journal is a fresh auto-stub (< 600 s) with no new `proved` events, reuse the session number. Prevents the 237/245 recurring bug.
 
-**Lifecycle integration:**
-- `make session`: Step 0 runs freshness watchdog with auto-repair; steps 5g-5j run empirical alignment tools in parallel (stratification, conditional-form, axiom matrix, benchmark); steps 5k-5n (session 247) run the honest-count detectors in parallel (unused-hyp, axiom-discharge, exfalso, proof-kind classifier); briefing includes intelligence + empirical alignment + proof-kind summaries
-- `make end`: Phase A learning loop includes auto-calibration + auto-emit thinking + analytics + empirical alignment regeneration (stratification, conditional-form, axiom matrix, benchmark); Phase B scores journal quality + records emission compliance; Phase D has **phantom-session guard** (session 247) refusing to commit auto-stubs with zero proof events; Phase E runs retrospective
-- `push-dashboard.sh`: Bundles all intelligence JSON files (including the 4 session-247 reports: proof-kind-summary, axiom-discharge, exfalso-vacuous, unused-hypothesis) into the sync payload (~180KB). Served from Cloudflare KV via `/api/intelligence`, lazy-fetched by the dashboard on first graph render
-- `make loop-start`/`loop-end`: inherits all above via start-session.sh and end-session.sh
-- **Phantom-session guard** (session 247, `start-session.sh:36`): before incrementing SESSION_NUM, check whether the previous journal is a fresh auto-stub (<600s) with no new `proved` events. If so, reuse the session number — prevents the 237/245 recurring bug
-- **Stop-reason logging** (session 247, `session-loop.sh:75`): every non-trivial exit path calls `log_stop_reason <kind> <detail>`. Writes to `.session-loop-stops.log` + emits pipeline events. Answers "why did the loop stop?" without wading through logs
+**Stop-reason logging** (`session-loop.sh:75`): every non-trivial exit path calls `log_stop_reason`. Writes to `.session-loop-stops.log` + emits a pipeline event.
 
 ## Session Regimes (session 308)
 
@@ -527,79 +382,33 @@ Seven new analysis tools, two new Lean modules, seven new Makefile targets:
 
 ## Cross-Surface Linting (Session 290)
 
-Catches a class of documentation drift that structural integrity audits miss:
-a link's visible text is a slug like `witness-depth` but the href points to a
-different but still-valid anchor like `#proof-kind`. The integrity scripts
-pass because the target anchor exists; only a reader notices the mismatch.
-Session 289 found one such drift in the AWARENESS glossary entry; session
-290 turned the finding into audit infrastructure.
-
-| Command | Script | Purpose |
-|---------|--------|---------|
-| `make glossary-semantic` | `check-glossary-semantic.py` | Flag slug-shaped link text whose slug differs from the href anchor. 7-fixture self-test codifies the session-289 drift as a regression test. Wired into `INTEGRITY_CHECKS` (session 292) so `make integrity` / `make superend` run it as part of the 22-check suite. |
-
-Runs on `dashboard/src/html/glossary.js` + `docs/DASHBOARD-GLOSSARY.md` by
-default. Self-test: `python3 scripts/check-glossary-semantic.py --self-test`.
+`make glossary-semantic` (`scripts/check-glossary-semantic.py`) flags slug-shaped link text whose slug differs from the href anchor — the class of drift that structural integrity audits miss. Wired into `INTEGRITY_CHECKS` since session 292. Self-test: `python3 scripts/check-glossary-semantic.py --self-test`.
 
 ## Honest-Count Tooling (Session 247)
 
-Five new analysis tools exposing structural fraud the token-counter cannot see.
-All four detectors run automatically during `make session`, `make end`,
-`make loop-start`, and `make loop-end` (parallel fan-out; adds <10s wall
-time to session bookends).
+Five analysis tools exposing structural fraud the token-counter cannot see. All run automatically at session boundaries.
 
-| Command | Script | Purpose |
-|---------|--------|---------|
-| `make conditional-form` | `detect-conditional-form.py` | Theorems taking conclusion as input (hypothesis → conclusion tuple projection). Session 308 finds 20 (session 306 added `state_to_measurement_closure_via_A2_A3`). |
-| `make axiom-discharge` | `detect-axiom-discharge.py` | Theorems whose body is `some_axiom args`. Session 308 finds 65; 0 silent (60 silent finding class resolved across sessions 248–265). |
-| `make exfalso` | `detect-exfalso-vacuous.py` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. Session 308 finds 0 (session-247 finding `bit_implies_it` retired in session 269). |
-| `make unused-hyp` | `detect-unused-hypothesis.py` | Cosmetic binders never referenced in conclusion, body, or any other binder's type. Session 308 finds 84 (19 high-confidence, 65 low-confidence — the latter use implicit-context tactics like `linarith`/`omega`/`simp` that can consume hypotheses without naming them). |
-| `make proof-kind` | `classify-proof-kind.py` | Writes `proof_kind` field on every `.sorry-db` entry + `.proof-kind-summary.json`. Headline target. |
-| `make honest` | `classify-proof-kind.py --markdown` | Print the honest breakdown as a markdown table. |
-| `make honesty` | aggregate | Run all five detectors + print the markdown summary. |
+| Command | What it catches |
+|---------|-----------------|
+| `make conditional-form` | Theorems taking conclusion as input (hypothesis → tuple projection). |
+| `make axiom-discharge` | Theorems whose body is `some_axiom args`. |
+| `make exfalso` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. |
+| `make unused-hyp` | Cosmetic binders never referenced in conclusion or body. |
+| `make proof-kind` · `make honest` · `make honesty` | Classifier + markdown breakdown + aggregate of all five detectors. |
 
-**Dashboard integration:** Click the "proved" pill in the status bar → opens
-the proof-kind modal. Shows five bucket cards (genuine/specified/axiom-discharged/
-vacuous/stuck), the headline→honest delta, and any silent findings.
+**Dashboard integration:** Click the "proved" pill → opens proof-kind modal with five bucket cards (genuine / specified / axiom-discharged / vacuous / stuck), headline→honest delta, and silent findings.
 
-**`_unconditional` companion pattern:** Every capstone theorem flagged as
-conditional-form has an honest `*_unconditional` companion with `sorry`. See
-"Honest `_unconditional` Companion Convention" under Coding Standards.
+**`_unconditional` companion pattern:** Every capstone theorem flagged as conditional-form has an honest `*_unconditional` companion with `sorry` — see § Coding Standards.
 
-**Lean modules:**
-- `PhysProof/Axioms/MathLibDebt.lean` — Principled axiom declarations for Mathlib gaps (SymmetricPower IPS)
-- `PhysProof/Bridge/QuantumInfoBridge.lean` — Cross-project exchange (PVM-POVM bridge, info mass gap, 0 sorry)
+**Lean modules:** `PhysProof/Axioms/MathLibDebt.lean` (principled axioms for Mathlib gaps), `PhysProof/Bridge/QuantumInfoBridge.lean` (cross-project exchange).
 
 ## Empirical Grounding (Session 214, expanded through 294)
 
-Testability scaffolding (session 214) that sessions 269–273 pushed into
-breadth-first "validation as proof" territory; sessions 293–294 crossed
-the domain-balance threshold (all physics domains ≥ 20 experiments).
-Benchmark now spans 176 experiments across 51 `PhysProof/Validation/*.lean`
-files in 7 domains.
+Benchmark: **176 experiments across 51 `PhysProof/Validation/*.lean` files in 7 domains** (as of session 294). All five physics domains ≥ 20 experiments (condensed_matter 22 · cosmology_gravity 20 · information_theory 20 · quantum_info 22 · quantum_gravity 24 · particle_physics 66).
 
-| Module | Purpose |
-|--------|---------|
-| `Validation/ParticleZooTest.lean` | 13 PDG 2024 particle masses + Z width + neutron/muon lifetimes. Cross-validation: neutron>proton, pion splitting, lepton hierarchy. |
-| `Validation/FundamentalConstantsTest.lean` | 8 CODATA 2022 constants. Formally proves 3.1σ shift in fine structure constant between 2018 and 2022. |
-| `Validation/MutationTest.lean` | Mutation testing: 5 deliberate errors (value shift, digit transpose, unit confusion, sign flip, stale data). Finding: alpha_s bound too wide. |
-| `Interactive/Explore.lean` | Guided physics REPL: computable demos (#eval), validation examples, key theorem signatures, templates for new experiments. |
-| `Computable/HydrogenSpectrum.lean` | Bridges computable/noncomputable gap: hydrogen E_n = -13.6/n^2 via #eval, harmonic oscillator (4 proved properties), particle-in-a-box (mass gap proof). |
+Anchor modules: `Validation/ParticleZooTest.lean` (13 PDG 2024 masses + Z width + lifetimes), `Validation/FundamentalConstantsTest.lean` (8 CODATA 2022 constants, proves 3.1σ shift in α between 2018 and 2022), `Validation/MutationTest.lean` (deliberate-error testing), `Interactive/Explore.lean` (guided REPL), `Computable/HydrogenSpectrum.lean` (bridges computable/noncomputable gap).
 
-**Session 269–273 breadth arc** added `TestablePrediction`-scaffolded files
-closing domain imbalances: `InformationEngineTest` / `QuantumSpeedLimitTest` /
-`SuperDenseCodingTest` (271), `BlackHoleShadowTest` / `FQHEFractionalChargeTest`
-/ `HBTCoherenceTest` (272), `PageWoottersTimeEmergenceTest` (273). Each file
-carries measurement + theoretical bound + consistency proof + Popper falsifier;
-per-file time dropped from ~90min (session 271) to ~30min (session 272) once
-the template stabilized.
-
-**Experiment count: 176 across 51 Validation/ files (7 domains), as of session 294.**
-Domain balance crossed ≥ 20 threshold across all five physics domains in session
-294: condensed_matter 22, cosmology_gravity 20, information_theory 20,
-quantum_info 22, quantum_gravity 24, particle_physics 66, other 2.
-
-See `docs/VALIDATION-AS-PROOF.md` for the "benchmarks are theorems" framing.
+Each new Validation file follows the `TestablePrediction` scaffold: measurement + theoretical bound + consistency proof + Popper falsifier. Session 269–273 breadth arc dropped per-file cost from ~90 min to ~30 min once the template stabilized. See **[docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md)** for the "benchmarks are theorems" framing.
 
 ## Empirical Alignment Tooling (Session 213, refreshed through 273)
 
@@ -621,25 +430,15 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 
 ## Briefing Audit Tooling (Session 308)
 
-Three parallel agent audits of the briefing system at session 308 found five
-structural problems in the session-267 v2 pipeline. All are fixed; details in
-`docs/BRIEFING-SYSTEM.md` § "Session 308 audit". The tooling that landed:
+Session 308 audited the briefing system and landed five tools — full detail in **[docs/BRIEFING-SYSTEM.md § Session 308 audit](docs/BRIEFING-SYSTEM.md)**:
 
-| Command / module | Purpose |
-|------------------|---------|
-| `python3 scripts/_sorry_classify.py` | Shared classifier: `permanent` / `fatigued_blocker` / `attackable`. One source of truth for tag→class routing consumed by every downstream helper. |
-| `python3 scripts/regime-detect.py` | PROOF / HOUSEKEEPING / LAND classifier + loop gate. Exit 0 → continue; exit 1 → LAND. Writes `.regime.json`. |
-| `python3 scripts/regime-detect.py --loop-gate` | Used by `session-loop.sh check_regime` to stop autonomous loops when arc is closed. |
-| `python3 scripts/papers-index.py --summary` | Compact per-domain Papers summary (~1.2 KB) replacing the 66 KB full dump in the briefing. |
-| `python3 scripts/llm-narrative-synthesis.py --dry-run` | Assemble the narrative digest without spending `claude -p` tokens — for debugging input quality. |
-| `bash scripts/mark-briefing-ingested.sh --verify` | Closed-loop handshake check — confirms a `strategy`/`insight` event fired post-briefing. |
+- `scripts/_sorry_classify.py` — shared `permanent` / `fatigued_blocker` / `attackable` router.
+- `scripts/regime-detect.py [--loop-gate]` — PROOF / HOUSEKEEPING / LAND classifier; writes `.regime.json`; consumed by `session-loop.sh check_regime`.
+- `scripts/papers-index.py --summary` — compact per-domain Papers summary (~1.2 KB vs 66 KB full dump).
+- `scripts/llm-narrative-synthesis.py --dry-run` — assemble narrative digest without spending `claude -p` tokens.
+- `scripts/mark-briefing-ingested.sh --verify` — closed-loop handshake check.
 
-Artefacts written at session start:
-
-- `.regime.json` — regime classification + reason + sorry class counts.
-- `.llm-narrative.stats.json` — rolling success/failure rate of `claude -p` narrative calls.
-- `.llm-narrative.error.log` — timestamped stderr from any failed narrative call (fallback renders stale cache with ⚠ banner).
-- `.composer-crash.log` — if `compose-briefing.py` ever fails, its stderr lands here + a loud fallback briefing points at it.
+Artefacts at session start: `.regime.json`, `.llm-narrative.stats.json`, `.llm-narrative.error.log`, `.composer-crash.log` (all documented in the briefing-system doc).
 
 **Policy implication.** Permanent-by-design sorrys (paper-§8 admissions) were
 being flagged `RED / KEEP TRYING` by the effort audit before session 308 — a
