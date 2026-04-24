@@ -39,6 +39,8 @@ Read when stuck on errors or starting work in an unfamiliar module.
 
 4. **FockSpace is the critical path blocker.** Boson/Fermion n-particle spaces need `SymmetricPower`/`ExteriorPower` having `InnerProductSpace` instances, which Mathlib (as of v4.30.0-rc1) still doesn't provide. 9 open sorrys blocked.
 
+5. **Permanent-by-design sorrys are NOT targets.** Three sorrys in `PhysProof/Foundations/Metatheory/HonestGaps.lean` (paper-§8 admissions: `is_implies_ought_gap`, `predicate_extension_gap`, `vagueness_ontological_gap`) are intentional open gaps. Project policy FORBIDS discharging them — the sorry IS the content of the admission. Closing one without corresponding paper revision falsifies the framework. Since session 308, `scripts/_sorry_classify.py` routes them to the briefing's `Permanent admissions` section and `effort-check.py` excludes them from RED/KEEP-TRYING lists. If you see a permanent-by-design sorry in the briefing's ATTACKABLE list, that's a regression — check the classifier.
+
 ## Dashboard / JavaScript
 
 1. **Deploy method:** NEVER use `wrangler deploy` from `dashboard/`. It auto-discovers `Papers/` as static assets, overriding the SPA. Always use `make deploy` (Cloudflare API via `deploy-dashboard.sh`).

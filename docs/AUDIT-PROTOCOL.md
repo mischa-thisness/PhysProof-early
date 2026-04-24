@@ -62,6 +62,25 @@ Wall-clock cost: ~1-2 seconds.
 Every capstone theorem flagged as conditional-form has an honest `*_unconditional`
 companion (session 247 established this pattern for all 20 flagged theorems).
 
+## Briefing Self-Audit Plausibility Checks (Session 308)
+
+`scripts/briefing-self-audit.py` historically caught **absence** (missing
+files, stale timestamps, invalid JSON). Session 308 added four plausibility
+checks that catch **wrongness** — data present but semantically off. Output
+lands in the briefing's closing `Known blind spots` section.
+
+| Check | Trigger | What it protects |
+|-------|---------|------------------|
+| **POLICY VIOLATION** | `.effort-summary.json` has a target with `class: "permanent"` AND `verdict: "RED"` | Guards against regressions in `_sorry_classify.py` or `effort-check.py` that would re-flag paper-§8 admissions as "keep trying" (directly contradicting project policy). |
+| **LLM NARRATIVE DEGRADED** | `.llm-narrative.stats.json` shows ≥ 3 consecutive failures AND `.llm-narrative-cache/` has entries | Ensures stale-cache fallback is actually running (via the ⚠ banner path) rather than the briefing going silently blank. |
+| **CARRYFORWARD RACE** | Most recent journal file mtime is newer than `.session-briefing.md` | Flags the classic parallel-job race where `extract-carryforward.py` ran before the latest journal finished writing. Carry-forward items added after compose time will not appear until the next briefing. |
+| **REGIME MISSING** | `.sorry-db` present but `.regime.json` absent | Confirms `regime-detect.py` ran during compose. The autonomous loop's LAND gate depends on this file; its absence is a pre-flight fail. |
+
+These checks run at the tail of the briefing render pipeline, so they see
+final state (not intermediate). Add new plausibility checks by extending
+the Python list in `briefing-self-audit.py`; the output is free-form
+markdown so new findings just need to surface as `- **LABEL:** body`.
+
 ## Scan Deduplication
 
 `make end` skips redundant read-only checks when no `.lean` files changed since `make session`:

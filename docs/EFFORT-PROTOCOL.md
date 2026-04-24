@@ -12,6 +12,31 @@ This protocol exists because Claude's default behavior under-invests. Self-repor
 >
 > When in doubt: keep trying.
 
+## Scope — which sorrys this protocol applies to (session 308)
+
+This protocol applies only to sorrys classified as **`attackable`** by
+`scripts/_sorry_classify.py`. Two classes are explicitly out of scope:
+
+- **`permanent` class** (tags: `permanent-by-design`, `honest-open-gap`,
+  `paper-admission`, `in-verse-elephant-§8`). Project policy (CLAUDE.md
+  § Honest-Count Framework, `HonestGaps.lean`) FORBIDS discharging these.
+  `effort-check.py` does NOT report RED/YELLOW/GREEN verdicts on them —
+  they carry an `N/A` verdict in the JSON output and a dedicated
+  "DO NOT DISCHARGE" section in the briefing. Attempting one is not
+  "keep trying" — it is policy fraud.
+- **`fatigued_blocker` class** (tags include `mathlib-blocker` AND status
+  is `stuck`). The named referent is stable across sessions; retry
+  without upstream Mathlib infrastructure is not the answer. Surfaced
+  tersely in the briefing's effort section ("informational, not
+  under-invested"), *not* on the RED ladder. When Mathlib ships the
+  missing lemma, the tag should be removed and the target will
+  re-enter the `attackable` class.
+
+If a target you're considering is in either class, the Effort Protocol does
+not apply — consult the session's regime (`scripts/regime-detect.py`) for
+what the session SHOULD be doing instead. See `docs/LAND-CRITERIA.md` for
+the three regimes and the size-floor rule.
+
 ## Per-target investment minimums
 
 Before declaring a target blocked, or falling back to `sorry`, or writing "this needs infrastructure" in a journal:

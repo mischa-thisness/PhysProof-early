@@ -237,8 +237,21 @@ Claude: session-loop.sh resume  # budget check: 87% used → AUTO-STOP
 The loop reads the `limits` event from `JOURNAL/activity.log` (format: `5h:USED/CAP/SECS`). Auto-stops when:
 - **5h usage >= 85%** — leaves headroom for the end-session pipeline
 - **< 10 minutes remaining** in the 5h window
+- **regime = LAND** (session 308) — `check_regime` in `session-loop.sh` calls `scripts/regime-detect.py --loop-gate` after each iteration. If the regime detector says the ready-proof pool is exhausted AND no housekeeping signal remains, the loop stops with `stop_reason=regime_land` — regardless of budget. This is the fix for session 307's under-scoping (arc closed at 6 % budget because "loop mode no longer fits the remaining work").
 
-Check manually: `bash scripts/session-loop.sh budget`
+Check manually: `bash scripts/session-loop.sh budget` · `python3 scripts/regime-detect.py`
+
+### Regime classification (session 308)
+
+Every session opens in one of three regimes, written to `.regime.json`:
+
+| Regime | Trigger | Loop behaviour |
+|--------|---------|----------------|
+| **PROOF** | ≥ 1 attackable sorry | Continue normally |
+| **HOUSEKEEPING** | 0 attackable, ≥ 1 non-proof signal (doc drift, benchmark gap, SVG warnings) | Continue — expected arc is smaller |
+| **LAND** | 0 attackable, no housekeeping signal, or 3 consecutive zero-commit iterations | Auto-stop with `regime_land` |
+
+See `docs/LAND-CRITERIA.md` for the full rule. The briefing composer surfaces the classification in a BRIEF-tier section above the heartbeat digest, so Claude sees "what kind of session is this?" before any tactical detail.
 
 ### Auto-journal generation
 

@@ -65,7 +65,7 @@ that distinguishes genuine proofs from conditional-form, axiom-discharged,
 or vacuous "done" work.
 
 **Companion paper** (session 306, April 2026): *The In-Verse Elephant,
-Compiled* (`paper/in-verse-elephant/`). A reply to Curt Jaimungal's
+Compiled* (`Papers/in-verse-elephant/`). A reply to Curt Jaimungal's
 *Reverse Elephant* plenary (Mind at Large, 15 April 2026) that compiles
 Jaimungal's four phenomena (Anamorphosis / Blocked / Cornucopia /
 Diagonalisation) plus the paper's in-reply fifth (Phantom) into a
@@ -173,6 +173,24 @@ When stuck on a sorry, classify it:
 | **Mathlib-blocked** | Missing upstream Mathlib infrastructure | Tag as `mathlib-blocker` in `.sorry-db`, don't waste time |
 
 Classification is a verdict, not a shortcut. See **Effort Protocol** below — a sorry may only be labeled with one of these categories *after* the per-target effort minimum is met. Early classification is the #1 premature-abandonment failure mode.
+
+### Target classes (session 308)
+
+Orthogonal to the classification above, `scripts/_sorry_classify.py` routes
+every open sorry into one of three classes **before** the effort audit runs.
+This was added after session 307 when the effort audit was flagging three
+paper-§8 admissions as `RED / KEEP TRYING` — a direct policy contradiction.
+
+| Class | Tags triggering it | Treatment |
+|-------|--------------------|-----------|
+| **permanent** | `permanent-by-design` · `honest-open-gap` · `paper-admission` · `in-verse-elephant-§8` | Surfaced only in the `Permanent admissions` briefing section. **Project policy: DO NOT DISCHARGE.** The sorry IS the content. Never appears in Effort audit, Strategy cards, Top proof targets, or Plausible plays. Closing one without corresponding paper revision falsifies the framework. |
+| **fatigued_blocker** | `mathlib-blocker` + status = `stuck` | Surfaced in a dedicated "Fatigued Mathlib blockers (informational, not under-invested)" block. No RED / KEEP TRYING framing — repeated retry without upstream Mathlib infrastructure is not the answer. Named-referent blockers stable across sessions. |
+| **attackable** | everything else | Normal Effort Protocol treatment (RED/YELLOW/GREEN, ladder, tokens-as-quota). |
+
+The classifier is the one place in the codebase that owns the tag-to-class
+mapping. `effort-check.py`, `strategy-card.py`, `compose-briefing.py`, and
+`regime-detect.py` all consume it — extending the permanent set means
+editing `PERMANENT_TAGS` in `scripts/_sorry_classify.py` and nothing else.
 
 ## Effort Protocol
 
@@ -466,6 +484,8 @@ Automated quality monitoring runs at session boundaries. Summaries appear in the
 - `make journal-quality` — score journal quality 0-100 across 7 dimensions (ALL=1 for all journals)
 - `make retro` — retrospective learning loop (target prediction accuracy, difficulty calibration accuracy, trend tracking)
 - `make auto-calibrate` — auto-correct difficulty ratings from attempt signals
+- `python3 scripts/regime-detect.py` — classify the current session as PROOF / HOUSEKEEPING / LAND (session 308). Writes `.regime.json`, consumed by `session-loop.sh check_regime`. See `docs/LAND-CRITERIA.md`.
+- `python3 scripts/_sorry_classify.py` — inspect per-sorry class routing (permanent / fatigued_blocker / attackable). Feeds effort-check, strategy-card, plausible-plays, regime-detect (session 308).
 
 **Dashboard intelligence modals** (accessible via pill buttons in the stats bar):
 - **Burndown timeline** — stacked area chart of proved vs remaining sorrys over sessions, milestone markers
@@ -495,12 +515,34 @@ Automated quality monitoring runs at session boundaries. Summaries appear in the
 - **Phantom-session guard** (session 247, `start-session.sh:36`): before incrementing SESSION_NUM, check whether the previous journal is a fresh auto-stub (<600s) with no new `proved` events. If so, reuse the session number — prevents the 237/245 recurring bug
 - **Stop-reason logging** (session 247, `session-loop.sh:75`): every non-trivial exit path calls `log_stop_reason <kind> <detail>`. Writes to `.session-loop-stops.log` + emits pipeline events. Answers "why did the loop stop?" without wading through logs
 
+## Session Regimes (session 308)
+
+Every session opens in one of three regimes, classified by
+`scripts/regime-detect.py` at briefing compose time and surfaced in a
+**BRIEF-tier "Regime & scope" section**. The classification is persisted to
+`.regime.json` so both the briefing composer and the autonomous loop gate
+consume the same signal.
+
+| Regime | Trigger | Action |
+|--------|---------|--------|
+| **PROOF** | ≥ 1 attackable sorry | Normal autonomous-loop behaviour. Apply Effort Protocol. Landing before exhausting the attackable pool is under-scoping. |
+| **HOUSEKEEPING** | 0 attackable sorrys AND ≥ 1 non-proof signal (benchmark domain gap, doc-freshness drift, SVG validator warnings) | Spend budget on the detected signal. Smaller arc shape (a few commits, not dozens). Land at the natural seam — don't pad past it. |
+| **LAND** | 0 attackable sorrys AND no housekeeping signal AND (all remaining sorrys permanent-or-fatigued OR 3 consecutive zero-commit iterations) | Terminate. Landing at any budget level is honest. The autonomous loop's `check_regime` gate stops the loop with stop-reason `regime_land`. |
+
+See `docs/LAND-CRITERIA.md` for the full rule, the size-floor criterion, and
+the policy implications (permanent admissions never targets, fatigued blockers
+informational not RED, heartbeat directives can override).
+
+This is the answer to session 307's *"arc under-scoped at 6 % budget; loop
+mode no longer fits the remaining work; Size-floor rule missing from LAND
+criteria."* — regime-detect is the missing rule.
+
 ## Autonomous Proof Loop
 
 For unattended proving sessions that maximize the 5-hour token budget:
 
 - `make loop-start` — cold start + writes autonomous protocol to `.session-loop-protocol.md`
-- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle (auto-stops when budget >85% or <10min remaining)
+- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle. Stops on budget ≥ 85 % **OR** regime = LAND (session 308).
 - `make loop-end MSG="final"` — clean teardown
 - `bash scripts/session-loop.sh budget` — check remaining budget
 
@@ -614,6 +656,35 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 - **~33% of axioms have experimental coverage** via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
 - Briefing shows: trust level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown.
 
+## Briefing Audit Tooling (Session 308)
+
+Three parallel agent audits of the briefing system at session 308 found five
+structural problems in the session-267 v2 pipeline. All are fixed; details in
+`docs/BRIEFING-SYSTEM.md` § "Session 308 audit". The tooling that landed:
+
+| Command / module | Purpose |
+|------------------|---------|
+| `python3 scripts/_sorry_classify.py` | Shared classifier: `permanent` / `fatigued_blocker` / `attackable`. One source of truth for tag→class routing consumed by every downstream helper. |
+| `python3 scripts/regime-detect.py` | PROOF / HOUSEKEEPING / LAND classifier + loop gate. Exit 0 → continue; exit 1 → LAND. Writes `.regime.json`. |
+| `python3 scripts/regime-detect.py --loop-gate` | Used by `session-loop.sh check_regime` to stop autonomous loops when arc is closed. |
+| `python3 scripts/papers-index.py --summary` | Compact per-domain Papers summary (~1.2 KB) replacing the 66 KB full dump in the briefing. |
+| `python3 scripts/llm-narrative-synthesis.py --dry-run` | Assemble the narrative digest without spending `claude -p` tokens — for debugging input quality. |
+| `bash scripts/mark-briefing-ingested.sh --verify` | Closed-loop handshake check — confirms a `strategy`/`insight` event fired post-briefing. |
+
+Artefacts written at session start:
+
+- `.regime.json` — regime classification + reason + sorry class counts.
+- `.llm-narrative.stats.json` — rolling success/failure rate of `claude -p` narrative calls.
+- `.llm-narrative.error.log` — timestamped stderr from any failed narrative call (fallback renders stale cache with ⚠ banner).
+- `.composer-crash.log` — if `compose-briefing.py` ever fails, its stderr lands here + a loud fallback briefing points at it.
+
+**Policy implication.** Permanent-by-design sorrys (paper-§8 admissions) were
+being flagged `RED / KEEP TRYING` by the effort audit before session 308 — a
+direct contradiction of CLAUDE.md + HonestGaps.lean policy. The classifier
+now routes them to a dedicated `Permanent admissions` section with
+explicit "DO NOT DISCHARGE" framing; they never appear in Effort audit,
+Strategy cards, Top proof targets, or Plausible plays.
+
 ## Reference Documents
 
 **MANDATORY — load at session start, before any action.** Files under `docs/` are part of the session contract, not "on demand." The briefing composer injects a hard "Read all `docs/*.md`" directive into every briefing, and `meta-orchestrator.py` injects the same directive into every generated proof-agent prompt. Summaries elsewhere in the briefing are *not* a substitute — read the real files.
@@ -622,7 +693,8 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Directory tree, conceptual architecture (3 layers + bootstrap), build order (8 parallel tracks), phase descriptions (0-9)
 - **[docs/SESSION-PROTOCOL.md](docs/SESSION-PROTOCOL.md)** — Session lifecycle (`make session`/`end`/`superend`/`loop-start`/`loop-end`), close-out protocol, journal requirements (3 acts + reference), workflow commands, hooks, autonomous loop protocol
-- **[docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md)** — Briefing composer v2 (session 267): 10 synthesis helpers, 44-section attention-economics ordering (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT), section fingerprints, prev-briefing diff. Read this before modifying `scripts/compose-briefing.py` or `scripts/start-session.sh` step 10.
+- **[docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md)** — Briefing composer v2 (session 267 → session 308 audit): synthesis helpers, attention-economics ordering (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT), section fingerprints, prev-briefing diff. Session 308 added the `Regime & scope` capsule, `Permanent admissions` section, regime-aware effort/strategy cards, fail-loud LLM narrative, and a 45 % byte-budget trim. Read this before modifying `scripts/compose-briefing.py` or `scripts/start-session.sh` step 10.
+- **[docs/LAND-CRITERIA.md](docs/LAND-CRITERIA.md)** — Three session regimes (PROOF / HOUSEKEEPING / LAND) and the size-floor rule. Answers session 307's under-scoping failure. Consumed by the autonomous loop's `check_regime` gate in `scripts/session-loop.sh`.
 - **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
 - **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 22-dimension integrity system, audit script details, build-gated linters, known findings, resolved issues
@@ -639,8 +711,8 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 - **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Per-sorry Mathlib blocker snapshot (consult on stuck sorrys; 624-line reference dump)
 - **[docs/FOCKSPACE-BLUEPRINT.md](docs/FOCKSPACE-BLUEPRINT.md)** — Pre-plan for the ~500-line `BosonNParticleSpace` / `FermionNParticleSpace` completion refactor (session 291). The only pre-plan for the two remaining open sorrys. Consult before a dedicated 5h FockSpace-refactor block; supersedes the session-269 in-file comment block as source of truth for the four-step path
-- **[paper/awareness/](paper/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
-- **[paper/in-verse-elephant/](paper/in-verse-elephant/)** — *The In-Verse Elephant, Compiled* (April 2026, session 306): a reply to Curt Jaimungal's *Reverse Elephant* plenary. Five-to-four correspondence between the paper's five phenomena (Anamorphosis/Blocked/Cornucopia/Diagonalisation/Phantom) and the honest-count buckets; §4 partial non-decorative closures for Formula→Is, Syntax→Semantics, P→Q, State→Measurement via A1–A4; §5-§6 sheaf-theoretic reading as research direction; §8 three admitted open gaps (Is→Ought, Williamson's Predicate→Extension, Whitehead's vagueness-ontological). Lean anchors in [PhysProof/Foundations/Metatheory/](PhysProof/Foundations/Metatheory/) — four new modules (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps). The §8 admissions are permanent sorrys by design.
+- **[Papers/awareness/](Papers/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
+- **[Papers/in-verse-elephant/](Papers/in-verse-elephant/)** — *The In-Verse Elephant, Compiled* (April 2026, session 306): a reply to Curt Jaimungal's *Reverse Elephant* plenary. Five-to-four correspondence between the paper's five phenomena (Anamorphosis/Blocked/Cornucopia/Diagonalisation/Phantom) and the honest-count buckets; §4 partial non-decorative closures for Formula→Is, Syntax→Semantics, P→Q, State→Measurement via A1–A4; §5-§6 sheaf-theoretic reading as research direction; §8 three admitted open gaps (Is→Ought, Williamson's Predicate→Extension, Whitehead's vagueness-ontological). Lean anchors in [PhysProof/Foundations/Metatheory/](PhysProof/Foundations/Metatheory/) — four new modules (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps). The §8 admissions are permanent sorrys by design.
 
 ## AWARENESS Capstone (Phase 10, session 257)
 
@@ -672,7 +744,7 @@ and the module's docstrings make this explicit.
 
 `PhysProof/Foundations/Metatheory/` carries four new modules
 compiling the paper *The In-Verse Elephant, Compiled*
-(`paper/in-verse-elephant/`, session 306):
+(`Papers/in-verse-elephant/`, session 306):
 
 - **`RevElephantTaxonomy.lean`** — paper §5 correspondence theorem.
   `inductive Phenomenon` (anamorphosis / blocked / cornucopia /
