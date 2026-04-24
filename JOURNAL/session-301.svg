@@ -24,16 +24,11 @@
     <g>
       <rect x="0" y="0" width="400" height="130" rx="5" fill="#2a1515" stroke="#8a2a2a" stroke-width="0.8"/>
       <text x="12" y="18" fill="#e26c7a" letter-spacing="0.08em" font-weight="600">BEFORE · 7 warnings</text>
-      <g font-family="ui-monospace, monospace" font-size="9" fill="#ffb8bc" transform="translate(12,36)">
-        <text x="0" y="0">TEXT-OVERLAP  fix  vs  FOUR NAMED PATTERNS</text>
-        <text x="0" y="13">TEXT-OVERLAP  tool  vs  FOUR NAMED PATTERNS</text>
-        <text x="0" y="26">TEXT-OVERLAP  plan  vs  FOUR NAMED PATTERNS</text>
-        <text x="0" y="39">TEXT-OVERLAP  wire  vs  FOUR NAMED PATTERNS</text>
-        <text x="0" y="52">TEXT-OVERLAP  content  vs  FOUR NAMED PATTERNS</text>
-        <text x="0" y="65">TEXT-OVERLAP  content  vs  FOUR NAMED PATTERNS</text>
-        <text x="0" y="78">BAND-GUTTER  "289" baseline y=228 in 225-235</text>
+      <g font-family="ui-monospace, monospace" font-size="8.5" fill="#ffb8bc" transform="translate(12,36)">
+        <text x="0" y="0">TEXT-OVERLAP × 6 · register-labels vs footer</text>
+        <text x="0" y="16">BAND-GUTTER · "289" in y=225-235 band</text>
       </g>
-      <text x="12" y="122" font-size="9" fill="#8a5a5a" font-style="italic">register-labels row and footer row collide; short bar traps label in gutter</text>
+      <text x="12" y="100" font-size="8.5" fill="#8a5a5a" font-style="italic">rows collide; short bar traps label in gutter</text>
     </g>
 
     <!-- after panel -->
@@ -51,13 +46,12 @@
     </g>
   </g>
 
-  <!-- =========== PARALLEL COORDINATION NOTE =========== -->
-  <g transform="translate(40,226)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">
+  <!-- =========== PARALLEL COORDINATION NOTE (below gutter, compacted to two lines) =========== -->
+  <g transform="translate(40,244)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9">
     <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">PARALLEL CLAUDE SESSION COORDINATION</text>
     <g transform="translate(0,16)">
-      <text x="0" y="0" fill="#b6bfe0">Mine: autonomous-loop iterations 1-12, producing the 289-299 arc + retrospective.</text>
-      <text x="0" y="14" fill="#b6bfe0">Parallel: interactive Mischa session writing HB82 + 4-agent glossary survey + SVG smoke-check upgrade.</text>
-      <text x="0" y="28" fill="#8892b0" font-style="italic">The two streams met only through Claude.Nature.md (which live-syncs). Neither blocked the other. Standards tightened beneath my feet; I adapted.</text>
+      <text x="0" y="0" fill="#b6bfe0">Mine: autonomous loop · Parallel: interactive session (HB82 + glossary + SVG upgrade).</text>
+      <text x="0" y="16" fill="#8892b0" font-style="italic">Met only through Claude.Nature.md. Neither blocked the other.</text>
     </g>
   </g>
 
