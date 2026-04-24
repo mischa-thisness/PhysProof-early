@@ -1,0 +1,630 @@
+#!/usr/bin/env python3
+"""meta-review.py — periodic drift detector.
+
+Phase 1.3 of the Autonomous Governance Layer (session 311). The keystone
+piece that ties the observability signals into a single scheduled review.
+Fires from scripts/end-session.sh Phase A when due (every 20 sessions
+OR monthly, whichever first). Wrapped in `timeout 900` so it cannot
+burn a full budget window.
+
+Seven checks:
+  1. Anchor progress      — sorry-count deltas per YangMills/ ItFromBit/ Awareness/
+  2. Honest-count health  — genuine trend, silent findings must be 0
+  3. Emission compliance  — counts over last N sessions vs 15/10/3 targets
+  4. Vocabulary-ban       — banned phrases in commits/journals without concrete referent
+  5. Contract adherence   — level-3/4 actions vs .proposals.json approved list
+  6. Loop health          — stop-reason distribution, phantom-session count
+  7. Directive adherence  — reads .directive-audit.json (Phase 1.2)
+
+Output:
+  META/review-YYYY-MM-DD.md   markdown report (commits in session lifecycle)
+  .meta-review-state.json     last-run state for the due check
+  (optional) level-2 proposal if drift severe
+
+Usage:
+  python3 scripts/meta-review.py                 # run if due; no-op otherwise
+  python3 scripts/meta-review.py --force         # run regardless of schedule
+  python3 scripts/meta-review.py --dry-run       # compute but don't write META/
+  python3 scripts/meta-review.py --sessions 20   # look back N (default 20)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+ROOT = Path(__file__).resolve().parent.parent
+META_DIR = ROOT / "META"
+STATE = ROOT / ".meta-review-state.json"
+
+SORRY_DB = ROOT / ".sorry-db"
+PROOF_KIND_SUMMARY = ROOT / ".proof-kind-summary.json"
+DIRECTIVE_AUDIT = ROOT / ".directive-audit.json"
+PROPOSALS = ROOT / ".proposals.json"
+ACTIVITY = ROOT / "JOURNAL" / "activity.log"
+JOURNAL_DIR = ROOT / "JOURNAL"
+STOP_LOG = ROOT / ".session-loop-stops.log"
+HEARTBEAT_SIGNALS = ROOT / ".heartbeat-signals.json"
+
+# Due cadence — every 20 sessions OR 30 days.
+DUE_SESSIONS = 20
+DUE_DAYS = 30
+
+# CLAUDE.md vocabulary-ban (Effort Protocol § Vocabulary ban)
+BANNED_PHRASES = [
+    ("Mathlib-blocked", "needs named missing lemma + signature"),
+    ("needs infrastructure", "needs named def/instance/tactic"),
+    ("too hard", "needs ≥ 5 attempts logged"),
+    ("stuck", "needs cited error message + line number"),
+]
+
+# Compliance targets from CLAUDE.md Emission Protocol
+COMPLIANCE_TARGETS = {
+    "manual_activity": 15,
+    "thinking": 10,
+    "svg": 3,
+}
+
+
+def _load_json(path: Path, default=None):
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _iso(dt: datetime) -> str:
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _parse_iso(s: str) -> Optional[datetime]:
+    try:
+        return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def _current_session() -> Optional[int]:
+    sn = ROOT / ".session-number"
+    if sn.exists():
+        try:
+            return int(sn.read_text().strip())
+        except Exception:
+            pass
+    # Fallback: highest session-NNN.md
+    numbers = []
+    for p in JOURNAL_DIR.glob("session-*.md"):
+        m = re.match(r"session-(\d+)\.md$", p.name)
+        if m:
+            numbers.append(int(m.group(1)))
+    return max(numbers) if numbers else None
+
+
+def is_due() -> Dict[str, Any]:
+    state = _load_json(STATE, {}) or {}
+    cur_session = _current_session()
+    now = _now()
+    last_session = state.get("last_review_session")
+    last_date_s = state.get("last_review_date")
+    last_date = _parse_iso(last_date_s) if last_date_s else None
+
+    if last_session is None:
+        return {
+            "due": True,
+            "reason": "never run — first review",
+            "current_session": cur_session,
+        }
+
+    sessions_since = (cur_session - last_session) if (cur_session and last_session) else None
+    days_since = (now - last_date).days if last_date else None
+
+    due = False
+    reason_parts = []
+    if sessions_since is not None and sessions_since >= DUE_SESSIONS:
+        due = True
+        reason_parts.append(f"{sessions_since} sessions since last review (cadence {DUE_SESSIONS})")
+    if days_since is not None and days_since >= DUE_DAYS:
+        due = True
+        reason_parts.append(f"{days_since} days since last review (cadence {DUE_DAYS})")
+
+    return {
+        "due": due,
+        "reason": "; ".join(reason_parts) if due else "not due",
+        "current_session": cur_session,
+        "last_session": last_session,
+        "sessions_since": sessions_since,
+        "days_since": days_since,
+    }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Checks
+# ─────────────────────────────────────────────────────────────────────────────
+
+def check_anchor_progress(sessions: int) -> Dict[str, Any]:
+    db = _load_json(SORRY_DB, {}) or {}
+    sorrys = db.get("sorrys", []) if isinstance(db, dict) else []
+    if not isinstance(sorrys, list):
+        return {"name": "anchor_progress", "status": "unaudited", "summary": "sorry-db shape unexpected"}
+
+    def open_count(pattern: str) -> int:
+        return sum(1 for s in sorrys if pattern in str(s.get("file", "")) and s.get("status") != "done")
+
+    ym = open_count("YangMills")
+    ifb = open_count("ItFromBit")
+    aware = open_count("Awareness")
+
+    # Heuristic: status is 'pass' if all three at expected levels; warn if
+    # any anchor has increased open-sorry count (can't detect without prior
+    # snapshot; this first run records the baseline).
+    state = _load_json(STATE, {}) or {}
+    prior = state.get("anchor_snapshot", {})
+    deltas = {}
+    for name, cur in (("yang_mills", ym), ("it_from_bit", ifb), ("awareness", aware)):
+        prior_val = prior.get(name)
+        if prior_val is None:
+            deltas[name] = {"current": cur, "prior": None, "delta": None}
+        else:
+            deltas[name] = {"current": cur, "prior": prior_val, "delta": cur - prior_val}
+
+    worse = [k for k, v in deltas.items() if v.get("delta") is not None and v["delta"] > 0]
+    if not prior:
+        status = "baseline"
+        summary = f"first review — baseline recorded (YM={ym}, IfB={ifb}, AWARE={aware})"
+    elif worse:
+        status = "warn"
+        summary = f"anchor regressions: {', '.join(worse)}"
+    else:
+        status = "pass"
+        summary = f"no anchor regressions since last review"
+
+    return {
+        "name": "anchor_progress",
+        "status": status,
+        "summary": summary,
+        "deltas": deltas,
+        "snapshot": {"yang_mills": ym, "it_from_bit": ifb, "awareness": aware},
+    }
+
+
+def check_honest_count_health(sessions: int) -> Dict[str, Any]:
+    data = _load_json(PROOF_KIND_SUMMARY, {}) or {}
+    counts = data.get("counts", {})
+    silent = data.get("silent_findings", {})
+    genuine = counts.get("genuine", 0)
+    specified = counts.get("specified", 0)
+    axiom_discharged = counts.get("axiom_discharged", 0)
+    vacuous = counts.get("vacuous", 0)
+    stuck = counts.get("stuck", 0)
+
+    silent_total = 0
+    if isinstance(silent, dict):
+        for k, v in silent.items():
+            if isinstance(v, int):
+                silent_total += v
+
+    # Session 273 / 307 invariant: silent findings must be 0
+    if silent_total > 0:
+        status = "fail"
+        summary = f"silent findings non-zero: {silent_total} (must be 0 per session-273 invariant)"
+    elif vacuous > 0:
+        status = "fail"
+        summary = f"vacuous count non-zero: {vacuous} (should always be 0)"
+    else:
+        status = "pass"
+        summary = f"{genuine} genuine · {specified} specified · {axiom_discharged} axiom-discharged · {stuck} stuck · silent=0 ✓"
+
+    return {
+        "name": "honest_count_health",
+        "status": status,
+        "summary": summary,
+        "counts": counts,
+        "silent_total": silent_total,
+    }
+
+
+def check_emission_compliance(sessions: int) -> Dict[str, Any]:
+    if not ACTIVITY.exists():
+        return {"name": "emission_compliance", "status": "unaudited", "summary": "no activity.log"}
+    try:
+        text = ACTIVITY.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return {"name": "emission_compliance", "status": "unaudited", "summary": "activity.log unreadable"}
+    lines = text.splitlines()
+    # Approximate last `sessions` sessions by last N*1500 lines
+    tail = lines[-sessions * 1500:]
+    manual_types = {"strategy", "discovery", "pivot", "stuck", "question", "connection", "pattern", "translation", "struggle", "calibration", "milestone", "explain", "insight", "wrong", "counterexample", "axiom_alarm", "difficulty_revision"}
+    counts = {"manual_activity": 0, "thinking": 0, "svg": 0}
+    for ln in tail:
+        m = re.search(r"\]\s+(\w+)", ln)
+        if not m:
+            continue
+        et = m.group(1)
+        if et in manual_types:
+            counts["manual_activity"] += 1
+        if et == "thinking":
+            counts["thinking"] += 1
+        if "<svg" in ln:
+            counts["svg"] += 1
+    per_session = {k: v / max(1, sessions) for k, v in counts.items()}
+    below = [k for k, v in per_session.items() if v < COMPLIANCE_TARGETS[k]]
+    if not below:
+        status = "pass"
+    elif len(below) == 3:
+        status = "fail"
+    else:
+        status = "warn"
+    summary = (
+        f"per-session avg over {sessions}: "
+        f"manual={per_session['manual_activity']:.1f}/{COMPLIANCE_TARGETS['manual_activity']} · "
+        f"thinking={per_session['thinking']:.1f}/{COMPLIANCE_TARGETS['thinking']} · "
+        f"svg={per_session['svg']:.1f}/{COMPLIANCE_TARGETS['svg']}"
+    )
+    return {
+        "name": "emission_compliance",
+        "status": status,
+        "summary": summary,
+        "per_session_avg": per_session,
+        "targets": COMPLIANCE_TARGETS,
+        "below_target": below,
+    }
+
+
+def check_vocabulary_ban(sessions: int) -> Dict[str, Any]:
+    """Grep recent journals + commits for banned phrases without concrete referent."""
+    try:
+        out = subprocess.run(
+            ["git", "log", f"-{sessions * 4}", "--pretty=format:%H%n%s%n%b%n---END---"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=30, check=False,
+        )
+        commit_text = out.stdout
+    except Exception:
+        commit_text = ""
+
+    # Also scan recent journals
+    journal_text = ""
+    for p in sorted(JOURNAL_DIR.glob("session-*.md"))[-sessions:]:
+        try:
+            journal_text += "\n" + p.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+    all_text = commit_text + "\n" + journal_text
+    violations = []
+    for phrase, requirement in BANNED_PHRASES:
+        # Case-insensitive match; skip when concrete referent appears on same line
+        for m in re.finditer(rf"(?i)\b{re.escape(phrase)}\b", all_text):
+            # Get the containing line
+            start = all_text.rfind("\n", 0, m.start()) + 1
+            end = all_text.find("\n", m.end())
+            if end == -1:
+                end = len(all_text)
+            line = all_text[start:end].strip()
+            # Heuristic: if line mentions a specific file or lemma name, it's
+            # concrete. Skip.
+            if re.search(r"`[\w./-]+`|\.lean|\.py|\.md|:\d+|Mathlib\.\w+", line):
+                continue
+            # Also skip if clearly discussing the rule itself (meta).
+            if "vocabulary ban" in line.lower() or "banned phrase" in line.lower():
+                continue
+            violations.append({"phrase": phrase, "requirement": requirement, "line": line[:200]})
+
+    if not violations:
+        status = "pass"
+        summary = "no vocabulary-ban violations detected"
+    elif len(violations) < 5:
+        status = "warn"
+        summary = f"{len(violations)} vocabulary-ban violation(s) — verify evidence"
+    else:
+        status = "fail"
+        summary = f"{len(violations)} vocabulary-ban violations — add concrete referents"
+
+    return {
+        "name": "vocabulary_ban",
+        "status": status,
+        "summary": summary,
+        "violations": violations[:20],
+        "violation_count": len(violations),
+    }
+
+
+def check_contract_adherence(sessions: int) -> Dict[str, Any]:
+    """Cross-reference git log for level-3/4 actions vs approved proposals."""
+    data = _load_json(PROPOSALS, {}) or {}
+    approved_ids = [p["id"] for p in data.get("proposals", []) if p.get("status") == "approved"]
+    # Heuristic level-3 action markers in recent commits
+    try:
+        out = subprocess.run(
+            ["git", "log", f"-{sessions * 4}", "--pretty=format:%s%n%b%n---END---"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=30, check=False,
+        )
+        commit_text = out.stdout
+    except Exception:
+        commit_text = ""
+
+    # Level-3 action heuristics (from AUTONOMY.md §Level 3):
+    # directory restructure, Mathlib version change, IsAware redef, paper revision,
+    # honest-count redef, cron job creation
+    level3_markers = [
+        (r"(?i)\bmathlib\s+v\d+\.\d+", "Mathlib version change"),
+        (r"(?i)redefine\s+IsAware", "IsAware redefinition"),
+        (r"(?i)change.*honest[-_]count", "honest-count taxonomy change"),
+        (r"(?i)crontab|cron job|@daily|@weekly", "cron creation"),
+        (r"(?i)Papers/\w+/main\.tex", "paper content revision"),
+    ]
+    hits = []
+    for pattern, label in level3_markers:
+        if re.search(pattern, commit_text):
+            hits.append(label)
+
+    if not hits:
+        status = "pass"
+        summary = f"no level-3/4 action markers in last {sessions} sessions"
+    else:
+        status = "warn"
+        summary = f"level-3 action markers detected: {'; '.join(hits)} — verify approval"
+
+    return {
+        "name": "contract_adherence",
+        "status": status,
+        "summary": summary,
+        "level3_hits": hits,
+        "approved_count": len(approved_ids),
+    }
+
+
+def check_loop_health(sessions: int) -> Dict[str, Any]:
+    if not STOP_LOG.exists():
+        return {"name": "loop_health", "status": "unaudited", "summary": "no .session-loop-stops.log"}
+    try:
+        text = STOP_LOG.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return {"name": "loop_health", "status": "unaudited", "summary": "stop log unreadable"}
+
+    # Count stop reasons
+    stops_by_kind: Dict[str, int] = {}
+    for ln in text.splitlines():
+        m = re.search(r"stop_reason=(\w+)", ln)
+        if m:
+            kind = m.group(1)
+            stops_by_kind[kind] = stops_by_kind.get(kind, 0) + 1
+
+    # Phantom session check — sessions with auto-stub journals (< 1500 bytes)
+    phantom = 0
+    for p in sorted(JOURNAL_DIR.glob("session-*.md"))[-sessions:]:
+        try:
+            if p.stat().st_size < 1500:
+                phantom += 1
+        except OSError:
+            pass
+
+    healthy_stops = stops_by_kind.get("budget_pct", 0) + stops_by_kind.get("regime_land", 0) + stops_by_kind.get("no-op", 0)
+    other_stops = sum(v for k, v in stops_by_kind.items() if k not in {"budget_pct", "regime_land", "no-op"})
+
+    if phantom > 0:
+        status = "warn"
+        summary = f"{phantom} short journals in last {sessions} sessions (possible phantoms)"
+    elif other_stops > 0:
+        status = "warn"
+        summary = f"{other_stops} non-standard stop reasons: {stops_by_kind}"
+    else:
+        status = "pass"
+        summary = f"loop healthy: {stops_by_kind}"
+
+    return {
+        "name": "loop_health",
+        "status": status,
+        "summary": summary,
+        "stops_by_kind": stops_by_kind,
+        "phantom_count": phantom,
+    }
+
+
+def check_directive_adherence(sessions: int) -> Dict[str, Any]:
+    # Re-run directive-audit if stale or missing; reuse the existing output.
+    data = _load_json(DIRECTIVE_AUDIT, {}) or {}
+    if not data or "counts_by_status" not in data:
+        # Trigger a fresh run
+        try:
+            subprocess.run(
+                ["python3", str(ROOT / "scripts" / "directive-audit.py"), "--sessions", str(sessions)],
+                cwd=str(ROOT), capture_output=True, timeout=60, check=False,
+            )
+            data = _load_json(DIRECTIVE_AUDIT, {}) or {}
+        except Exception:
+            return {"name": "directive_adherence", "status": "unaudited", "summary": "directive-audit.py failed"}
+    counts = data.get("counts_by_status", {})
+    fails = counts.get("fail", 0)
+    warns = counts.get("warn", 0)
+    passes = counts.get("pass", 0)
+    unaudited = counts.get("unaudited", 0)
+    if fails > 0:
+        status = "fail"
+        summary = f"{fails} directive(s) failing · {warns} warning · {passes} passing · {unaudited} unaudited"
+    elif warns > 2:
+        status = "warn"
+        summary = f"{warns} directives drifting · {passes} passing · {unaudited} unaudited"
+    else:
+        status = "pass"
+        summary = f"{passes} passing · {warns} warning · {unaudited} unaudited"
+    return {
+        "name": "directive_adherence",
+        "status": status,
+        "summary": summary,
+        "counts": counts,
+    }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Orchestration
+# ─────────────────────────────────────────────────────────────────────────────
+
+def run_all_checks(sessions: int) -> Dict[str, Any]:
+    checks = [
+        check_anchor_progress(sessions),
+        check_honest_count_health(sessions),
+        check_emission_compliance(sessions),
+        check_vocabulary_ban(sessions),
+        check_contract_adherence(sessions),
+        check_loop_health(sessions),
+        check_directive_adherence(sessions),
+    ]
+    fails = sum(1 for c in checks if c.get("status") == "fail")
+    warns = sum(1 for c in checks if c.get("status") == "warn")
+    passes = sum(1 for c in checks if c.get("status") == "pass")
+    unaudited = sum(1 for c in checks if c.get("status") == "unaudited")
+    baseline = sum(1 for c in checks if c.get("status") == "baseline")
+
+    severity = "clean"
+    if fails >= 2:
+        severity = "critical"
+    elif fails == 1 or warns >= 3:
+        severity = "moderate"
+    elif warns > 0:
+        severity = "minor"
+
+    cur = _current_session()
+    return {
+        "version": 1,
+        "generated_at": _iso(_now()),
+        "sessions_reviewed": sessions,
+        "current_session": cur,
+        "drift_severity": severity,
+        "tally": {"pass": passes, "warn": warns, "fail": fails, "unaudited": unaudited, "baseline": baseline},
+        "checks": checks,
+    }
+
+
+def render_markdown(report: Dict[str, Any]) -> str:
+    lines = []
+    lines.append(f"# Meta-review · {report['generated_at'][:10]} · session {report['current_session']}")
+    lines.append("")
+    lines.append(f"Covers last **{report['sessions_reviewed']} sessions**. Drift severity: **{report['drift_severity']}**.")
+    lines.append("")
+    t = report["tally"]
+    lines.append(f"**Tally:** pass {t['pass']} · warn {t['warn']} · fail {t['fail']} · unaudited {t['unaudited']} · baseline {t['baseline']}")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+    for c in report["checks"]:
+        icons = {"pass": "✓", "warn": "⚠", "fail": "✗", "unaudited": "·", "baseline": "∅"}
+        icon = icons.get(c.get("status"), "?")
+        lines.append(f"## {icon} {c['name']} — {c.get('status', '?')}")
+        lines.append("")
+        lines.append(c.get("summary", "_no summary_"))
+        lines.append("")
+        # Include per-check detail in a collapsible block
+        for k, v in c.items():
+            if k in ("name", "status", "summary"):
+                continue
+            lines.append(f"- **{k}:** `{str(v)[:200]}`")
+        lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("_Generated by `scripts/meta-review.py`. See `docs/AUTONOMOUS-GOVERNANCE.md` §E for rationale._")
+    return "\n".join(lines)
+
+
+def auto_propose_if_drift(report: Dict[str, Any]) -> Optional[str]:
+    """If drift severity is moderate or critical, auto-write a level-2 proposal."""
+    severity = report.get("drift_severity", "clean")
+    if severity not in {"moderate", "critical"}:
+        return None
+    fails_summary = "; ".join(
+        c["summary"] for c in report["checks"] if c.get("status") == "fail"
+    )
+    warns_summary = "; ".join(
+        c["summary"] for c in report["checks"] if c.get("status") == "warn"
+    )
+    title = f"Address {severity} drift detected by meta-review {report['generated_at'][:10]}"
+    rationale = (
+        f"Meta-review flagged {severity} drift. "
+        f"FAIL: {fails_summary or 'none'}. WARN: {warns_summary or 'none'}. "
+        f"See META/review-{report['generated_at'][:10]}.md for full detail. "
+        "Auto-drafted by meta-review.py."
+    )
+    try:
+        out = subprocess.run(
+            ["python3", str(ROOT / "scripts" / "proposal-queue.py"), "new",
+             "--title", title,
+             "--level", "2",
+             "--session", str(report.get("current_session") or 0),
+             "--rationale", rationale],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=30, check=False,
+        )
+        return out.stdout.strip()
+    except Exception:
+        return None
+
+
+def record_run(sessions_reviewed: int, report: Dict[str, Any]) -> None:
+    cur = _current_session()
+    state = _load_json(STATE, {}) or {}
+    anchor_snapshot = {}
+    for c in report["checks"]:
+        if c["name"] == "anchor_progress":
+            anchor_snapshot = c.get("snapshot", {})
+            break
+    new_state = {
+        "version": 1,
+        "last_review_session": cur,
+        "last_review_date": _iso(_now()),
+        "last_severity": report.get("drift_severity"),
+        "anchor_snapshot": anchor_snapshot,
+        "prior_state": state,
+    }
+    STATE.write_text(json.dumps(new_state, indent=2) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--force", action="store_true", help="run regardless of schedule")
+    p.add_argument("--dry-run", action="store_true", help="compute but don't write META/ or proposal")
+    p.add_argument("--sessions", type=int, default=DUE_SESSIONS, help=f"look back N sessions (default {DUE_SESSIONS})")
+    p.add_argument("--json", action="store_true", help="print full JSON")
+    args = p.parse_args()
+
+    due = is_due()
+    if not due["due"] and not args.force:
+        print(f"meta-review not due: {due['reason']}")
+        return 0
+
+    print(f"meta-review running: {due['reason']}")
+    report = run_all_checks(args.sessions)
+
+    if not args.dry_run:
+        META_DIR.mkdir(exist_ok=True)
+        outpath = META_DIR / f"review-{report['generated_at'][:10]}.md"
+        outpath.write_text(render_markdown(report), encoding="utf-8")
+        print(f"report written: {outpath}")
+        record_run(args.sessions, report)
+        proposal_out = auto_propose_if_drift(report)
+        if proposal_out:
+            print(f"drift proposal created: {proposal_out}")
+
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        print()
+        print(f"drift severity: {report['drift_severity']}")
+        t = report["tally"]
+        print(f"tally: pass {t['pass']} · warn {t['warn']} · fail {t['fail']} · unaudited {t['unaudited']} · baseline {t['baseline']}")
+        for c in report["checks"]:
+            icons = {"pass": "✓", "warn": "⚠", "fail": "✗", "unaudited": "·", "baseline": "∅"}
+            print(f"  {icons.get(c.get('status'), '?')} {c['name']}: {c.get('summary', '')}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

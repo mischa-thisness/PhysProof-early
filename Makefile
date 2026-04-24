@@ -306,6 +306,25 @@ audit-state-paths:
 contagion:
 	@python3 scripts/axiom-contagion.py
 
+# ── Autonomous Governance Layer (session 310+) ──────────────
+# See AUTONOMY.md + docs/AUTONOMOUS-GOVERNANCE.md for the framework.
+
+governance:
+	@bash scripts/temporal-check.sh
+	@python3 scripts/governance-state.py
+
+proposals:
+	@python3 scripts/proposal-queue.py list
+
+directive-audit:
+	@python3 scripts/directive-audit.py
+
+meta-review:
+	@python3 scripts/meta-review.py $(ARGS)
+
+heartbeat-signals:
+	@python3 scripts/extract-heartbeat-signals.py
+
 deps:
 	@python3 scripts/validate-deps.py
 
