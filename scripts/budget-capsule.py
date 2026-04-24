@@ -23,6 +23,7 @@ LIMITS_RE = re.compile(
 )
 PROVED_RE = re.compile(r"^\[(?P<time>[0-9:]+)\] proved \| (?P<name>[^|]+)")
 VITALS_RE = re.compile(r"^\[(?P<time>[0-9:]+)\] vitals \|\s*\|\s*(?P<json>\{.*)$")
+SESSION_START_RE = re.compile(r"^\[(?P<time>[0-9:]+)\] session_start \| session_(?P<n>\d+)")
 
 
 def last_match(lines, rx) -> Optional[re.Match]:
@@ -49,6 +50,51 @@ def vitals_last(lines):
             except Exception:
                 continue
     return None
+
+
+def last_proof_session(lines, journal_dir: Path) -> Optional[Tuple[int, str]]:
+    """Find the most recent proved event and return the session it lived in.
+    Scan backwards from the end of the log for the last `proved` event, then
+    walk backwards further for the session_start just before it. Returns
+    (session_number, target_name) or None if no proof has been recorded."""
+    proved_idx = None
+    target = ""
+    for i in range(len(lines) - 1, -1, -1):
+        m = PROVED_RE.match(lines[i])
+        if m:
+            proved_idx = i
+            target = m.group("name").strip()
+            break
+    if proved_idx is None:
+        return None
+
+    # Walk backwards from proved_idx to find the governing session_start.
+    # Falls back to scanning journal_dir for the highest session number if no
+    # session_start precedes the proof (pre-session-270 logs lacked them).
+    for i in range(proved_idx, -1, -1):
+        m = SESSION_START_RE.match(lines[i])
+        if m:
+            try:
+                return int(m.group("n")), target
+            except ValueError:
+                continue
+
+    # Fallback: latest journal number that predates the proof line.
+    nums = [int(re.match(r"session-(\d+)\.md$", f.name).group(1))
+            for f in journal_dir.glob("session-*.md")
+            if re.match(r"session-(\d+)\.md$", f.name)]
+    if nums:
+        return max(nums), target
+    return None
+
+
+def count_proofs_tail(lines, window: int = 7000) -> int:
+    """Count `proved` events in the last `window` log lines. Rough heuristic:
+    activity.log rotates at ~10k lines / day so 7000 ≈ a couple days. Lets
+    the capsule answer 'have we been proving things lately?' without a full
+    timestamp parse."""
+    tail = lines[-window:] if len(lines) > window else lines
+    return sum(1 for ln in tail if re.match(r"^\[[0-9:]+\] proved ", ln))
 
 
 def humanize_seconds(s: int) -> str:
@@ -80,14 +126,19 @@ def main() -> int:
     lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
 
     lim = last_match(lines, LIMITS_RE)
-    proved = last_match(lines, PROVED_RE)
     vit = vitals_last(lines)
 
-    # Count `proved` events in last 7 days' worth of entries (heuristic: tail).
-    proved_count_tail = sum(1 for ln in lines[-2000:] if " proved " in ln[:40])
+    # Session 308 — richer proof-age signal. Before s308 the capsule printed
+    # "last proof at HH:MM:SS" which didn't tell Claude HOW STALE the proof
+    # frontier was across sessions. Now surfacing: last-proof session number,
+    # sessions-since-last-proof, and proofs-in-recent-tail. See
+    # session 307's "6% budget, loop mode no longer fits" diagnosis.
+    cur_session = _session_num(Path(args.journal_dir))
+    last_proof = last_proof_session(lines, Path(args.journal_dir))
+    proved_count_tail = count_proofs_tail(lines)
 
     bits = []
-    bits.append(f"session {_session_num(Path(args.journal_dir)) }")
+    bits.append(f"session {cur_session}")
 
     if lim:
         h5u = int(lim.group("h5u"))
@@ -97,8 +148,19 @@ def main() -> int:
         bits.append(f"5h {h5u}% used ({humanize_seconds(h5s)} left)")
         bits.append(f"7d {d7u}% used ({humanize_seconds(d7s)} left)")
 
-    if proved:
-        bits.append(f"last proof at {proved.group('time')} (`{proved.group('name').strip()}`)")
+    if last_proof:
+        last_sess, last_name = last_proof
+        gap = cur_session - last_sess
+        if gap == 0:
+            age_str = "this session"
+        elif gap == 1:
+            age_str = "1 session ago"
+        else:
+            age_str = f"{gap} sessions ago"
+        short_name = last_name[:60] + ("…" if len(last_name) > 60 else "")
+        bits.append(f"last proof: session {last_sess} ({age_str}, `{short_name}`)")
+    else:
+        bits.append("last proof: none recorded in activity.log")
 
     if vit and isinstance(vit, dict):
         if "sorrys_open" in vit:
@@ -112,7 +174,7 @@ def main() -> int:
 
     total_sessions = count_sessions(Path(args.journal_dir))
     bits.append(f"journals banked: {total_sessions}")
-    bits.append(f"recent-tail `proved` events: {proved_count_tail}")
+    bits.append(f"`proved` events in recent-tail log: {proved_count_tail}")
 
     print(" · ".join(bits))
     return 0

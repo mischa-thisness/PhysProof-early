@@ -13,6 +13,40 @@ set -euo pipefail
 
 FLAGFILE=".briefing-ingested"
 
+# Session 308 handshake upgrade — `--verify` mode does NOT create the flag
+# file; it checks whether Claude (or an automated caller) appears to have
+# actually ingested the briefing. Signal: did any `strategy` or `insight`
+# event fire in activity.log after the briefing's mtime? If not, emit
+# HANDSHAKE_INCOMPLETE and exit 1. Never creates/updates the flag.
+if [ "${1:-}" = "--verify" ]; then
+    if [ ! -f ".session-briefing.md" ]; then
+        echo "HANDSHAKE_INCOMPLETE: no .session-briefing.md"
+        exit 1
+    fi
+    briefing_mtime=$(stat -c%Y .session-briefing.md 2>/dev/null || stat -f%m .session-briefing.md 2>/dev/null)
+    if [ -z "$briefing_mtime" ] || ! [ -f JOURNAL/activity.log ]; then
+        echo "HANDSHAKE_INCOMPLETE: cannot read briefing mtime or activity.log"
+        exit 1
+    fi
+    # Parse HH:MM:SS out of [HH:MM:SS] prefixes and compare to briefing time-of-day.
+    # Crude but sufficient: if the latest strategy/insight timestamp is earlier
+    # than the briefing's time-of-day, Claude hasn't emitted post-ingest.
+    briefing_hhmm=$(date -d "@${briefing_mtime}" '+%H:%M:%S' 2>/dev/null || date -r "${briefing_mtime}" '+%H:%M:%S')
+    last_strategy_time=$(grep -E '^\[[0-9:]+\] (strategy|insight) ' JOURNAL/activity.log 2>/dev/null \
+                          | tail -1 | grep -oE '^\[[0-9:]+\]' | tr -d '[]')
+    if [ -z "$last_strategy_time" ]; then
+        echo "HANDSHAKE_INCOMPLETE: no strategy/insight events recorded yet"
+        exit 1
+    fi
+    # Compare as HH:MM:SS strings (works within a single day).
+    if [[ "$last_strategy_time" < "$briefing_hhmm" ]]; then
+        echo "HANDSHAKE_INCOMPLETE: last strategy event ($last_strategy_time) predates briefing ($briefing_hhmm)"
+        exit 1
+    fi
+    echo "HANDSHAKE_OK: last strategy/insight at $last_strategy_time (briefing $briefing_hhmm)"
+    exit 0
+fi
+
 if [ ! -f ".session-briefing.md" ]; then
     echo "ERROR: No .session-briefing.md found. Run 'make session' first."
     exit 1

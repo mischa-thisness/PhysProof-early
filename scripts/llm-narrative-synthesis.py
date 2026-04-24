@@ -37,6 +37,7 @@ The briefing composer (s_llm_narrative) reads stdout.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
 import os
@@ -45,14 +46,29 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 PROJECT_DIR = Path(os.environ.get("PROJECT_DIR", Path(__file__).resolve().parent.parent))
 CACHE_DIR = PROJECT_DIR / ".llm-narrative-cache"
+ERROR_LOG = PROJECT_DIR / ".llm-narrative.error.log"
+STATS_FILE = PROJECT_DIR / ".llm-narrative.stats.json"
 MAX_INPUT_BYTES = 200_000
-TIMEOUT_SECS = 300  # 5 minutes
+TIMEOUT_SECS = 180  # 3 minutes — session 308 tightening from 300s
 MAX_BUDGET_USD = "0.50"
 MODEL = "opus"  # alias for latest Opus; falls back to default if unavailable
+
+# A fresh synthesis must carry at least this many of the six documented sections.
+# Fewer = likely a truncated / degenerate response; don't cache it.
+EXPECTED_HEADINGS = [
+    "Where we are",
+    "Threads",
+    "Accelerating",
+    "Unresolved tensions",
+    "build on",
+    "One question",
+]
+MIN_HEADINGS_FOR_VALID = 4
+MAX_CONSECUTIVE_FAILURES_BEFORE_STUCK_EVENT = 3
 
 
 def journal_files(n: int) -> List[Path]:
@@ -284,10 +300,11 @@ work.
 
 def call_claude(digest: str) -> Tuple[bool, str]:
     """Call `claude -p`. Returns (ok, body). Never raises.
-    On failure returns (False, fallback_markdown)."""
+    On failure returns (False, error_message). Also records stderr to
+    `.llm-narrative.error.log` so failures are auditable rather than silent."""
     claude_bin = shutil.which("claude")
     if not claude_bin:
-        return False, "_(llm-narrative-synthesis: `claude` CLI not on PATH — skipping)_"
+        return False, "`claude` CLI not on PATH"
 
     prompt = PROMPT_TEMPLATE.format(digest=digest)
     try:
@@ -304,18 +321,115 @@ def call_claude(digest: str) -> Tuple[bool, str]:
             timeout=TIMEOUT_SECS, check=False,
         )
     except subprocess.TimeoutExpired:
-        return False, f"_(llm-narrative-synthesis timed out after {TIMEOUT_SECS}s)_"
+        _log_error(f"timeout after {TIMEOUT_SECS}s")
+        return False, f"timeout after {TIMEOUT_SECS}s"
     except Exception as exc:
-        return False, f"_(llm-narrative-synthesis crashed: {exc})_"
+        _log_error(f"subprocess crashed: {exc}")
+        return False, f"subprocess crashed: {exc}"
 
     out = (r.stdout or "").strip()
     err = (r.stderr or "").strip()
     if r.returncode != 0 or not out:
-        msg = err[:300] if err else f"rc={r.returncode}, empty stdout"
-        return False, f"_(llm-narrative-synthesis `claude -p` failed: {msg})_"
-    # Strip the occasional leading "Here is..." preamble that slips past the prompt.
+        msg = err[:500] if err else f"rc={r.returncode}, empty stdout"
+        _log_error(f"rc={r.returncode} · stderr={err[:1500]!r} · stdout-len={len(out)}")
+        return False, msg
     out = re.sub(r"^(Here is|Here's|Below is)[^\n]*\n+", "", out, count=1)
+
+    # Validate structural shape. A degenerate response (1-2 headings) is worse
+    # than a fresh miss because it caches and gets served on subsequent runs.
+    matched = sum(1 for h in EXPECTED_HEADINGS if h.lower() in out.lower())
+    if matched < MIN_HEADINGS_FOR_VALID:
+        _log_error(f"degenerate response: only {matched}/{len(EXPECTED_HEADINGS)} "
+                   f"expected headings present; refusing to cache")
+        return False, (f"degenerate response: only {matched}/{len(EXPECTED_HEADINGS)} "
+                       "expected headings present")
     return True, out.strip()
+
+
+def _log_error(message: str) -> None:
+    """Append a timestamped line to .llm-narrative.error.log. Never raise."""
+    try:
+        ts = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        with ERROR_LOG.open("a", encoding="utf-8") as fh:
+            fh.write(f"[{ts}] {message}\n")
+    except Exception:
+        pass  # logging failure must never break the pipeline
+
+
+def _load_stats() -> dict:
+    if not STATS_FILE.exists():
+        return {"consecutive_failures": 0, "total_attempts": 0, "total_successes": 0,
+                "last_success_session": None, "last_attempt_at": None,
+                "last_attempt_outcome": None}
+    try:
+        return json.loads(STATS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {"consecutive_failures": 0, "total_attempts": 0, "total_successes": 0,
+                "last_success_session": None, "last_attempt_at": None,
+                "last_attempt_outcome": None}
+
+
+def _save_stats(stats: dict) -> None:
+    try:
+        STATS_FILE.write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _record_attempt(ok: bool) -> dict:
+    """Update the rolling stats file and return the post-update state."""
+    stats = _load_stats()
+    stats["total_attempts"] = int(stats.get("total_attempts", 0)) + 1
+    stats["last_attempt_at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    if ok:
+        stats["total_successes"] = int(stats.get("total_successes", 0)) + 1
+        stats["consecutive_failures"] = 0
+        stats["last_success_session"] = os.environ.get("SESSION_ID")
+        stats["last_attempt_outcome"] = "success"
+    else:
+        stats["consecutive_failures"] = int(stats.get("consecutive_failures", 0)) + 1
+        stats["last_attempt_outcome"] = "failure"
+    _save_stats(stats)
+    return stats
+
+
+def _emit_stuck_event(stats: dict, reason: str) -> None:
+    """Fire a `stuck` event if consecutive failures have crossed the threshold.
+    The emit.sh script is best-effort and non-blocking; failures are swallowed."""
+    emit_script = PROJECT_DIR / "scripts" / "emit.sh"
+    if not emit_script.exists():
+        return
+    try:
+        subprocess.Popen(
+            ["bash", str(emit_script), "stuck", "llm_narrative",
+             f"{stats['consecutive_failures']} consecutive failures — {reason}",
+             "2"],
+            cwd=str(PROJECT_DIR),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    except Exception:
+        pass
+
+
+def _most_recent_cache() -> Optional[Path]:
+    """Return the highest-mtime file in the cache dir, or None if empty."""
+    if not CACHE_DIR.exists():
+        return None
+    entries = sorted(CACHE_DIR.glob("*.md"), key=lambda p: p.stat().st_mtime)
+    return entries[-1] if entries else None
+
+
+def _cache_session_hint(cache_path: Path) -> str:
+    """Extract the session number from a cache entry by scanning the body for
+    the first 'Session N' reference. Best-effort — returns `?` if not found."""
+    try:
+        body = cache_path.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return "?"
+    m = re.search(r"[Ss]ession\s+(\d{2,4})", body)
+    return m.group(1) if m else "?"
 
 
 def cache_key(digest: str) -> str:
@@ -332,6 +446,8 @@ def main() -> int:
                     help="Bypass cache and re-run the claude call")
     ap.add_argument("--stdout-only", action="store_true",
                     help="Don't write to cache, just print to stdout")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="Assemble digest and print it; skip claude call")
     args = ap.parse_args()
 
     digest = build_digest(args.journals, args.heartbeats)
@@ -339,10 +455,15 @@ def main() -> int:
         print("_(llm-narrative-synthesis: no inputs — JOURNAL/, Nature.md, and sorry-db all empty)_")
         return 0
 
+    if args.dry_run:
+        print(f"<!-- llm-narrative dry-run: digest assembled ({len(digest)} bytes) -->")
+        print(digest)
+        return 0
+
     key = cache_key(digest)
     cache_path = CACHE_DIR / f"{key}.md"
 
-    # Cache hit
+    # Cache hit on EXACT digest → free, load-bearing.
     if not args.force and cache_path.exists():
         try:
             print(cache_path.read_text(encoding="utf-8", errors="replace").rstrip())
@@ -352,24 +473,60 @@ def main() -> int:
             pass
 
     ok, body = call_claude(digest)
-    stamp = f"\n<!-- llm-narrative: {'fresh' if ok else 'fallback'} key={key[:8]} model={MODEL} -->"
-    full = body.rstrip() + stamp
+    stats = _record_attempt(ok)
 
-    if ok and not args.stdout_only:
+    if ok:
+        full = body.rstrip() + (
+            f"\n<!-- llm-narrative: fresh key={key[:8]} model={MODEL} "
+            f"stats=success_rate={stats['total_successes']}/{stats['total_attempts']} -->"
+        )
+        if not args.stdout_only:
+            try:
+                CACHE_DIR.mkdir(exist_ok=True)
+                cache_path.write_text(full, encoding="utf-8")
+                # GC: keep 20 most-recent cache entries
+                entries = sorted(CACHE_DIR.glob("*.md"), key=lambda p: p.stat().st_mtime)
+                for old in entries[:-20]:
+                    try:
+                        old.unlink()
+                    except OSError:
+                        pass
+            except Exception:
+                pass
+        print(full)
+        return 0
+
+    # Failure path: try fall-forward to most recent successful synthesis so the
+    # briefing's BRIEF tier isn't blank. Surface a loud ⚠ banner so the reader
+    # notices the degraded state rather than trusting a stale snapshot.
+    fresh_error = body
+    fallback = _most_recent_cache()
+    if fallback and fallback != cache_path:
         try:
-            CACHE_DIR.mkdir(exist_ok=True)
-            cache_path.write_text(full, encoding="utf-8")
-            # GC: keep 20 most-recent cache entries
-            entries = sorted(CACHE_DIR.glob("*.md"), key=lambda p: p.stat().st_mtime)
-            for old in entries[:-20]:
-                try:
-                    old.unlink()
-                except OSError:
-                    pass
+            stale_body = fallback.read_text(encoding="utf-8", errors="replace").rstrip()
+            stale_sess = _cache_session_hint(fallback)
+            ts = dt.datetime.fromtimestamp(fallback.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+            banner = (
+                f"⚠ **STALE NARRATIVE** — last fresh synthesis at session {stale_sess} ({ts}); "
+                f"current call failed: `{fresh_error}`. See `.llm-narrative.error.log` for details.\n\n"
+                f"---\n\n"
+            )
+            print(banner + stale_body)
+            print(f"\n<!-- llm-narrative: stale-fallback key={key[:8]} "
+                  f"stale_sess={stale_sess} consecutive_failures={stats['consecutive_failures']} -->")
         except Exception:
-            pass
+            print(f"_(llm-narrative-synthesis failed: {fresh_error}; "
+                  f"stale cache unreadable — see `.llm-narrative.error.log`)_")
+            print(f"\n<!-- llm-narrative: hard-fail key={key[:8]} -->")
+    else:
+        print(f"_(llm-narrative-synthesis failed: {fresh_error}; "
+              f"no cache entry to fall back to — see `.llm-narrative.error.log`)_")
+        print(f"\n<!-- llm-narrative: hard-fail key={key[:8]} -->")
 
-    print(full)
+    # If the failure streak crosses the threshold, fire a stuck event so the
+    # dashboard sees the degraded state.
+    if stats["consecutive_failures"] >= MAX_CONSECUTIVE_FAILURES_BEFORE_STUCK_EVENT:
+        _emit_stuck_event(stats, fresh_error)
     return 0
 
 

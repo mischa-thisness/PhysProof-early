@@ -18,6 +18,55 @@ gets 80% of what it needs. If it reads everything, it gets long-chain
 reasoning affordances across the last 20 sessions, the last 3 heartbeats,
 and the entire docs/ excerpts library.
 
+## Session 308 audit — what changed
+
+A comprehensive audit (2026-04-24) found five structural problems the session
+267 v2 launch left in place. All are fixed in this version:
+
+1. **Permanent-by-design sorrys were flagged RED "KEEP TRYING"** in the effort
+   audit. The paper-§8 admissions in `HonestGaps.lean` are intentional open
+   gaps — discharging them is forbidden by project policy (CLAUDE.md § Honest-Count
+   Framework). The effort audit was directly contradicting that policy.
+   Fix: shared classifier `scripts/_sorry_classify.py` routes every sorry to
+   `permanent` / `fatigued_blocker` / `attackable`; only the attackable class
+   receives the RED/YELLOW/GREEN treatment.
+2. **LLM narrative fails silently.** Session 307's briefing had the bare line
+   `_(llm-narrative-synthesis claude -p failed: rc=1, empty stdout)_` and
+   burned up to $0.50 + 5 min with no auditable trace. Fix: `llm-narrative-synthesis.py`
+   now logs errors to `.llm-narrative.error.log`, tracks a rolling success
+   rate in `.llm-narrative.stats.json`, validates responses carry ≥ 4 of the
+   6 expected headings before caching, and falls forward to the most recent
+   cached narrative with a loud ⚠ banner if the fresh call fails.
+3. **`## Recent session context` rendered twice** (compact table + 820-line
+   synthesize-history.py fallback). Fix: dup-strip list in
+   `compose-briefing.py s_history_synthesis()` now includes
+   `## Recent session context`.
+4. **Papers index was 32 % of the briefing** (66 KB of 207 KB). Fix: the
+   section now renders a per-domain summary (~1.2 KB); the full index is
+   available on-demand via `python3 scripts/papers-index.py`.
+5. **No regime-switch signal / no LAND criterion.** Session 307's commit
+   diagnosed the missing rule: *"loop mode no longer fits the remaining
+   work; Size-floor rule missing from LAND criteria."* Fix: new
+   `scripts/regime-detect.py` classifies each session as PROOF / HOUSEKEEPING
+   / LAND, writes `.regime.json`, and gates the autonomous loop —
+   `session-loop.sh check_regime` now stops the loop with stop-reason
+   `regime_land` when no attackable work AND no housekeeping signal remain.
+   See `docs/LAND-CRITERIA.md` for the full rule.
+
+Secondary fixes:
+
+- `extract-carryforward.py` header list expanded to catch `## Carry-forward`,
+  `## For the next session`, `## What's next`, etc. (real journal headers
+  from sessions 300-306 that previously went unread). Filter floor dropped
+  15 → 15 chars so brief directives survive.
+- `budget-capsule.py` now includes `last proof: session X (N sessions ago, target)`.
+- `briefing-self-audit.py` gained four plausibility checks (policy violation,
+  LLM degradation, carryforward race, regime missing).
+- The composer's fallback briefing now leads with a ⚠⚠⚠ banner naming the
+  crash log so failure modes can't masquerade as normal.
+- `mark-briefing-ingested.sh --verify` closes the handshake loop — checks
+  that a `strategy`/`insight` event was actually emitted post-briefing.
+
 ## Architecture
 
 ```

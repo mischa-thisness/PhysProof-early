@@ -19,6 +19,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from collections import Counter
 
+# Shared classifier (permanent / fatigued_blocker / attackable)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _sorry_classify import classify, is_permanent, is_fatigued_blocker  # noqa: E402
+
 
 def load_json(p: Path) -> Any:
     if not p.exists():
@@ -105,8 +109,23 @@ def render_card(s: dict, db: dict, strategy_index: dict) -> str:
     attempts = len(hist)
     families = len({str(a.get("strategy","")).split(":",1)[0] for a in hist if a.get("strategy")})
 
+    # Policy-consistent class routing — permanent admissions are not "targets"
+    # to attempt; they are intentional paper-§8 open gaps. Fatigued Mathlib
+    # blockers are surfaced with a different verdict than "COLD START".
+    target_class = classify(s)
     out: List[str] = []
     out.append(f"### `{name}`")
+    if target_class == "permanent":
+        out.append("- ⚠ **Class:** PERMANENT ADMISSION — project policy (CLAUDE.md, "
+                   "HonestGaps.lean) forbids discharging. The sorry IS the content of the paper-§8 admission.")
+        out.append(f"- **Difficulty:** {difficulty} · **Status:** {s.get('status','?')}")
+        if status_tags:
+            out.append(f"- **Tags:** {', '.join(str(t) for t in status_tags)}")
+        out.append("- **Verdict:** DO NOT DISCHARGE (intentional open gap)")
+        return "\n".join(out)
+    if target_class == "fatigued_blocker":
+        out.append("- ℹ **Class:** FATIGUED MATHLIB BLOCKER — retry without upstream "
+                   "Mathlib infrastructure is unlikely to move the needle.")
     out.append(f"- **Difficulty:** {difficulty} · **Attempts logged:** {attempts} · **Strategy families:** {families}")
     if status_tags:
         out.append(f"- **Tags:** {', '.join(str(t) for t in status_tags)}")
@@ -148,14 +167,20 @@ def render_card(s: dict, db: dict, strategy_index: dict) -> str:
                 for k, v in hits[:4]:
                     out.append(f"  - `{k}` → {json.dumps(v)[:180]}")
 
-    # Verdict
-    verdict = "KEEP TRYING (RED)"
-    if attempts >= 5 and families >= 3 and blocker:
-        verdict = "MATHLIB-BLOCKER confirmed — pivot to validation-breadth is authorized"
-    elif attempts >= 5 and families >= 3:
-        verdict = "EFFORT MET — post-mortem required before bail"
-    elif attempts == 0:
-        verdict = "COLD START — run through the attempt ladder"
+    # Verdict. Fatigued blockers get a distinct verdict that does not imply
+    # "run through the attempt ladder again"; attackable targets keep the
+    # existing ladder-based verdict.
+    if target_class == "fatigued_blocker":
+        verdict = ("MATHLIB-BLOCKER fatigued — named referent stable across sessions; "
+                   "no finite-effort push expected to unblock. See docs/FOCKSPACE-BLUEPRINT.md.")
+    else:
+        verdict = "KEEP TRYING (RED)"
+        if attempts >= 5 and families >= 3 and blocker:
+            verdict = "MATHLIB-BLOCKER confirmed — pivot to validation-breadth is authorized"
+        elif attempts >= 5 and families >= 3:
+            verdict = "EFFORT MET — post-mortem required before bail"
+        elif attempts == 0:
+            verdict = "COLD START — run through the attempt ladder"
     out.append(f"- **Verdict:** {verdict}")
     return "\n".join(out)
 
@@ -186,10 +211,33 @@ def main() -> int:
         print("_(no open sorrys — nothing to card)_")
         return 0
 
-    print(f"*Per-target strategy cards for {len(opens)} open sorry(s):*\n")
-    for s in opens:
-        print(render_card(s, db, sidx))
-        print()
+    # Split by class so the attackable set (the ones worth strategising on) is
+    # surfaced first, fatigued is surfaced as context, and permanent is surfaced
+    # only as a policy reminder.
+    attackable = [s for s in opens if classify(s) == "attackable"]
+    fatigued = [s for s in opens if is_fatigued_blocker(s)]
+    permanent = [s for s in opens if is_permanent(s)]
+
+    if attackable:
+        print(f"*Per-target strategy cards for {len(attackable)} attackable sorry(s):*\n")
+        for s in attackable:
+            print(render_card(s, db, sidx))
+            print()
+    else:
+        print("*No attackable sorrys this session.*\n")
+
+    if fatigued:
+        print(f"*Fatigued Mathlib blockers ({len(fatigued)}) — context only, not for the attempt ladder:*\n")
+        for s in fatigued:
+            print(render_card(s, db, sidx))
+            print()
+
+    if permanent:
+        print(f"*Permanent admissions ({len(permanent)}) — DO NOT DISCHARGE (policy):*\n")
+        for s in permanent:
+            print(render_card(s, db, sidx))
+            print()
+
     return 0
 
 

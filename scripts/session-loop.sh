@@ -91,6 +91,38 @@ log_stop_reason() {
     bash scripts/emit.sh pipeline_step "loop_stop" "kind=$kind | $detail" 2>/dev/null || true
 }
 
+# ── Regime check ─────────────────────────────────────────────────────
+# Session 308: ask scripts/regime-detect.py whether the session is in
+# PROOF / HOUSEKEEPING / LAND. Returns 0 if the loop should continue,
+# 1 if it should stop. Emits the regime to the dashboard regardless.
+#
+# Addresses session 307's under-scoping: the loop previously only stopped
+# on `budget_pct >= 85%`. If the ready-proof pool is exhausted and no
+# housekeeping signal remains, the loop should terminate with regime=LAND
+# rather than cycle another empty iteration.
+check_regime() {
+    local regime_json
+    if ! regime_json=$(python3 scripts/regime-detect.py --json 2>/dev/null); then
+        echo "  Regime: unknown (regime-detect.py failed — continuing by default)"
+        log_stop_reason "no-op" "regime check: regime-detect.py failed, continuing"
+        return 0
+    fi
+    local regime
+    regime=$(echo "$regime_json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('regime','PROOF'))" 2>/dev/null)
+    local reason
+    reason=$(echo "$regime_json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('reason',''))" 2>/dev/null)
+
+    echo "  Regime: ${regime} — ${reason}"
+    bash scripts/emit.sh pipeline_step "regime" "${regime}: ${reason}" 2>/dev/null || true
+
+    if [ "$regime" = "LAND" ]; then
+        echo "  !! Regime=LAND — loop should stop (arc closed, no tractable work)"
+        log_stop_reason "regime_land" "reason: ${reason}"
+        return 1
+    fi
+    return 0
+}
+
 case "$ACTION" in
     start)
         # Cold start: first iteration of a loop
@@ -287,6 +319,19 @@ PROTOCOL
             echo ""
             echo "  Loop stopped after $ITER iterations (budget exhausted)."
             echo "  Final end-session already ran. All work committed and pushed."
+            exit 0
+        fi
+
+        # Session 308: regime gate. Budget being healthy isn't enough —
+        # if the regime is LAND, padding another iteration is under-scoping
+        # by construction. Stop gracefully.
+        if ! check_regime; then
+            emit_pipeline "loop" "loop stopping: regime=LAND after $ITER iterations"
+            rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
+            echo ""
+            echo "  Loop stopped after $ITER iterations (regime=LAND)."
+            echo "  See docs/LAND-CRITERIA.md — landing before budget exhaustion is honest"
+            echo "  when there is no attackable proof work and no detected housekeeping signal."
             exit 0
         fi
 

@@ -143,6 +143,82 @@ def main() -> int:
             except Exception:
                 pass
 
+    # ── Session 308 plausibility checks ──────────────────────────────
+    # Policy consistency: permanent-by-design sorrys must NOT appear RED in
+    # the effort audit. Before s308 the effort audit was flagging the
+    # paper-§8 admissions as "KEEP TRYING" — a direct policy violation.
+    effort_json = pd / ".effort-summary.json"
+    if effort_json.exists():
+        try:
+            es = json.loads(effort_json.read_text(encoding="utf-8", errors="replace"))
+            bad = [t for t in es.get("targets", [])
+                   if t.get("class") == "permanent" and t.get("verdict") == "RED"]
+            if bad:
+                names = ", ".join(f"`{t['name']}`" for t in bad[:4])
+                concerns.append(
+                    f"- **POLICY VIOLATION:** effort audit has {len(bad)} permanent "
+                    f"admission(s) flagged RED: {names}. Permanent-by-design sorrys "
+                    f"MUST NOT appear in the under-invested list — regression in "
+                    f"`scripts/_sorry_classify.py` or `scripts/effort-check.py`."
+                )
+        except Exception:
+            pass
+
+    # Stale-cache-not-used: if LLM narrative is failing consistently AND a fresh
+    # cache exists, the briefing should be falling forward to the cache. Flag
+    # if the stats file is missing or showing ≥ 3 consecutive failures.
+    narrative_stats = pd / ".llm-narrative.stats.json"
+    if narrative_stats.exists():
+        try:
+            st = json.loads(narrative_stats.read_text(encoding="utf-8", errors="replace"))
+            fails = int(st.get("consecutive_failures", 0))
+            if fails >= 3:
+                cache_dir = pd / ".llm-narrative-cache"
+                has_cache = cache_dir.exists() and any(cache_dir.glob("*.md"))
+                if has_cache:
+                    concerns.append(
+                        f"- **LLM NARRATIVE DEGRADED:** {fails} consecutive `claude -p` "
+                        f"failures; fresh cache present. Verify the briefing's narrative "
+                        f"section shows the STALE-fallback banner; see "
+                        f"`.llm-narrative.error.log`."
+                    )
+                else:
+                    concerns.append(
+                        f"- **LLM NARRATIVE DOWN:** {fails} consecutive failures AND no "
+                        f"cache available. Briefing will render hard-fail fallback; "
+                        f"investigate `.llm-narrative.error.log` before next session."
+                    )
+        except Exception:
+            pass
+
+    # Carryforward race: if extract-carryforward would run in the middle of a
+    # journal write, it can return empty while journals DO contain directives.
+    # Quick check: is the most recent journal file newer than the briefing?
+    briefing = pd / ".session-briefing.md"
+    if briefing.exists():
+        jd_list = sorted((pd / "JOURNAL").glob("session-*.md")) if (pd / "JOURNAL").exists() else []
+        if jd_list:
+            latest_journal = max(jd_list, key=lambda p: p.stat().st_mtime)
+            if latest_journal.stat().st_mtime > briefing.stat().st_mtime:
+                concerns.append(
+                    f"- **CARRYFORWARD RACE LIKELY:** `{latest_journal.name}` is newer than "
+                    f"the briefing. Any carry-forward items added after compose-briefing.py "
+                    f"ran will not appear in this briefing's `Strategic carry-forward` block."
+                )
+
+    # Regime sanity: regime-detect.py writes .regime.json as a side effect of
+    # the composer. If it's missing AND .sorry-db exists, the detector didn't
+    # run (or its side effect failed).
+    regime_json = pd / ".regime.json"
+    sorry_db = pd / ".sorry-db"
+    if sorry_db.exists() and not regime_json.exists():
+        concerns.append(
+            "- **REGIME NOT DETECTED:** `.regime.json` missing but `.sorry-db` is "
+            "present — `scripts/regime-detect.py` likely failed during compose. The "
+            "autonomous loop's LAND gate relies on this file; investigate before "
+            "the next `resume`."
+        )
+
     # Scanner availability check (presence of expected output keys in priority-ranking)
     pr = pd / ".priority-ranking.json"
     if pr.exists():

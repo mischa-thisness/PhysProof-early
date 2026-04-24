@@ -23,6 +23,15 @@ SECTION_HEADERS = [
     "## What should happen next",
     "## Next session notes",
     "## Next Session Notes",
+    # Session 308 expansion: journal header conventions drifted sessions
+    # 300-306. Previously unmatched variants, each observed in the real
+    # corpus:
+    "## Carry-forward",
+    "## For the next session",
+    "## What's next",
+    "## What's next for the next session",
+    "## Next",
+    "## Next steps",
 ]
 
 NUMBERED_ITEM = re.compile(r"^\s*(\d+)\.\s+(.*)$")
@@ -146,6 +155,11 @@ def main() -> int:
     ap.add_argument("--journal-dir", default="JOURNAL")
     ap.add_argument("--last", type=int, default=5)
     ap.add_argument("--top", type=int, default=8)
+    # Session 308: 20 → 15 char floor. The hard 20-char filter was silently
+    # dropping brief-but-meaningful directives ("Prove X." / "Read Y." /
+    # "Re-run Z."). 15 is still strict enough to drop bullet-list boilerplate.
+    ap.add_argument("--min-chars", type=int, default=15,
+                    help="Minimum character length for an item (default: 15, was 20 pre-s308)")
     args = ap.parse_args()
 
     jd = Path(args.journal_dir)
@@ -170,7 +184,7 @@ def main() -> int:
             continue
         for it in extract_block(body):
             # Skip items that are just headers or very short
-            if len(it) < 20:
+            if len(it) < args.min_chars:
                 continue
             items.append((session, it))
 

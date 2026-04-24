@@ -34,7 +34,14 @@ import os
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 from typing import Any
+
+# Shared sorry classifier (permanent / fatigued_blocker / attackable).
+# Permanent-by-design sorrys MUST NOT be surfaced as RED / KEEP TRYING targets:
+# project policy (CLAUDE.md, HonestGaps.lean) forbids discharging them.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _sorry_classify import classify, is_permanent, is_fatigued_blocker  # noqa: E402
 
 # ── Thresholds ─────────────────────────────────────────────────────────
 MIN_ATTEMPTS = 5
@@ -282,12 +289,24 @@ def format_target(sorry: dict) -> str:
     stats = extract_stats(sorry)
     v, unmet = verdict(stats)
     out = []
+    target_class = classify(sorry)
+    if target_class == "permanent":
+        out.append("⚠ **PERMANENT ADMISSION — DO NOT DISCHARGE.**")
+        out.append("  Project policy (CLAUDE.md, HonestGaps.lean): the sorry IS the content")
+        out.append("  of the admission. Effort verdicts below are informational only; RED")
+        out.append("  does NOT mean 'keep trying' for this class.")
+        out.append("")
+    elif target_class == "fatigued_blocker":
+        out.append("ℹ FATIGUED MATHLIB BLOCKER — retry is unlikely to move the needle")
+        out.append("  without upstream Mathlib infrastructure. See docs/FOCKSPACE-BLUEPRINT.md.")
+        out.append("")
     out.append(f"Target: {sorry['name']}")
     out.append(f"File:   {sorry.get('file','?')}:{sorry.get('line','?')}")
     tags = sorry.get("tags") or []
     if tags:
         out.append(f"Tags:   {', '.join(tags)}")
     out.append(
+        f"Class:  {target_class} | "
         f"Status: {sorry.get('status','open')} | "
         f"Difficulty: {sorry.get('difficulty','?')}"
     )
@@ -380,14 +399,18 @@ def cmd_target(args: argparse.Namespace, db: dict) -> int:
 
 
 def cmd_report(args: argparse.Namespace, db: dict) -> int:
-    sorrys = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
+    all_non_done = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
+    permanent = [s for s in all_non_done if is_permanent(s)]
+    fatigued = [s for s in all_non_done if is_fatigued_blocker(s)]
+    attackable = [s for s in all_non_done if classify(s) == "attackable"]
+
+    # Only attackable sorrys are under the RED/YELLOW/GREEN audit.
     entries = []
-    for s in sorrys:
+    for s in attackable:
         stats = extract_stats(s)
         v, _ = verdict(stats)
         entries.append((s, stats, v))
 
-    # Sort: RED (worst first, by fewest attempts) → YELLOW → GREEN
     v_order = {"RED": 0, "YELLOW": 1, "GREEN": 2}
     entries.sort(key=lambda x: (v_order[x[2]], x[1]["attempts"], x[0]["name"]))
 
@@ -397,34 +420,53 @@ def cmd_report(args: argparse.Namespace, db: dict) -> int:
     if args.under_invested:
         entries = [e for e in entries if e[2] != "GREEN"]
 
-    print(f"Effort audit — {total} open sorry(s)")
+    print(f"Effort audit — {total} attackable sorry(s)")
     print(f"  RED:    {by_v.get('RED', 0)}  (insufficient investment, keep trying)")
     print(f"  YELLOW: {by_v.get('YELLOW', 0)}  (most thresholds met, bail discouraged)")
     print(f"  GREEN:  {by_v.get('GREEN', 0)}  (bail-authorized)")
+    if permanent:
+        print(f"  PERMANENT ADMISSIONS (excluded from audit): {len(permanent)}")
+    if fatigued:
+        print(f"  FATIGUED BLOCKERS (informational): {len(fatigued)}")
     print()
 
-    if not entries:
+    if not entries and not fatigued and not permanent:
         print("  (nothing to show)")
         return 0
 
-    for s, stats, v in entries:
-        icon = VERDICT_ICON[v]
-        tags = ",".join(s.get("tags") or []) or "-"
-        diff = s.get("difficulty", "?")
-        name = s["name"]
-        line = (
-            f"  {icon} [{v:<6}] {name:<60} "
-            f"attempts={stats['attempts']:<2} "
-            f"fams={stats['distinct_families']} "
-            f"probes={stats['probes']} "
-            f"diff={diff} tags={tags}"
-        )
-        print(line)
+    if entries:
+        for s, stats, v in entries:
+            icon = VERDICT_ICON[v]
+            tags = ",".join(s.get("tags") or []) or "-"
+            diff = s.get("difficulty", "?")
+            name = s["name"]
+            line = (
+                f"  {icon} [{v:<6}] {name:<60} "
+                f"attempts={stats['attempts']:<2} "
+                f"fams={stats['distinct_families']} "
+                f"probes={stats['probes']} "
+                f"diff={diff} tags={tags}"
+            )
+            print(line)
+        print()
+        avg = sum(s["attempts"] for _, s, _ in entries) / max(len(entries), 1)
+        print(f"  Average attempts per attackable sorry: {avg:.1f}  (floor: {MIN_ATTEMPTS})")
 
-    print()
-    avg = sum(s["attempts"] for _, s, _ in entries) / max(len(entries), 1)
-    print(f"  Average attempts per open sorry: {avg:.1f}  (floor: {MIN_ATTEMPTS})")
-    # Exit code: 0 if all GREEN, 1 if any YELLOW, 2 if any RED
+    if fatigued:
+        print()
+        print("  Fatigued Mathlib blockers (do NOT classify as RED):")
+        for s in fatigued:
+            stats = extract_stats(s)
+            tags = ",".join(s.get("tags") or []) or "-"
+            print(f"    · {s['name']:<60} attempts={stats['attempts']}  tags={tags}")
+
+    if permanent:
+        print()
+        print("  Permanent admissions (project policy: DO NOT DISCHARGE):")
+        for s in permanent:
+            tags = ",".join(s.get("tags") or []) or "-"
+            print(f"    · {s['name']:<60} tags={tags}")
+
     if by_v.get("RED", 0):
         return 2
     if by_v.get("YELLOW", 0):
@@ -433,27 +475,41 @@ def cmd_report(args: argparse.Namespace, db: dict) -> int:
 
 
 def cmd_summary(args: argparse.Namespace, db: dict) -> int:
-    sorrys = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
-    if not sorrys:
+    all_non_done = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
+    if not all_non_done:
         print("Effort: no open sorrys")
         return 0
 
+    # Only attackable sorrys are audited. Permanent and fatigued-blocker classes
+    # are tracked separately so the summary doesn't tell Claude to "keep trying"
+    # on targets where effort isn't the bottleneck.
+    permanent = [s for s in all_non_done if is_permanent(s)]
+    fatigued = [s for s in all_non_done if is_fatigued_blocker(s)]
+    attackable = [s for s in all_non_done if classify(s) == "attackable"]
+
     by_v: Counter = Counter()
     zero_attempt = 0
-    for s in sorrys:
+    for s in attackable:
         stats = extract_stats(s)
         v, _ = verdict(stats)
         by_v[v] += 1
         if stats["attempts"] == 0:
             zero_attempt += 1
 
-    total = len(sorrys)
+    total = len(attackable)
     under = by_v["RED"] + by_v["YELLOW"]
-    msg = (
-        f"Effort: {by_v['RED']} RED / {by_v['YELLOW']} YELLOW / {by_v['GREEN']} GREEN "
-        f"— {under}/{total} open sorrys under-invested "
-        f"({zero_attempt} with zero attempts logged)"
-    )
+    if total > 0:
+        msg = (
+            f"Effort: {by_v['RED']} RED / {by_v['YELLOW']} YELLOW / {by_v['GREEN']} GREEN "
+            f"— {under}/{total} attackable sorrys under-invested "
+            f"({zero_attempt} with zero attempts logged)"
+        )
+    else:
+        msg = "Effort: no attackable sorrys (all open entries are permanent admissions or fatigued blockers)"
+    if fatigued:
+        msg += f" · {len(fatigued)} fatigued Mathlib blockers (informational)"
+    if permanent:
+        msg += f" · {len(permanent)} permanent admissions (do not discharge)"
     print(msg)
     return 0
 
@@ -464,11 +520,25 @@ def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
     sorrys = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
     per_target: list[dict] = []
     by_v: Counter = Counter()
+    by_class: Counter = Counter()
 
     for s in sorrys:
         stats = extract_stats(s)
         v, unmet = verdict(stats)
-        by_v[v] += 1
+        target_class = classify(s)
+        by_class[target_class] += 1
+        # Only attackable targets contribute to the RED/YELLOW/GREEN aggregation
+        # the dashboard slices by. Permanent + fatigued are tracked separately.
+        if target_class == "attackable":
+            by_v[v] += 1
+            effective_verdict = v
+            effective_unmet = unmet
+        else:
+            # Non-attackable targets (permanent / fatigued) get a sentinel
+            # verdict so downstream consumers that filter `verdict == 'RED'`
+            # can't accidentally surface them as "keep trying" targets.
+            effective_verdict = "N/A"
+            effective_unmet = []
         per_target.append({
             "name": s["name"],
             "file": s.get("file"),
@@ -476,7 +546,9 @@ def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
             "status": s.get("status", "open"),
             "difficulty": s.get("difficulty"),
             "tags": s.get("tags") or [],
-            "verdict": v,
+            "class": target_class,
+            "verdict": effective_verdict,
+            "raw_verdict": v,  # kept for debugging / dashboard legacy readers
             "attempts": stats["attempts"],
             "distinct_families": stats["distinct_families"],
             "probes": stats["probes"],
@@ -486,12 +558,13 @@ def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
             "ladder_max_step": stats["ladder_max_step"],
             "family_counts": stats["family_counts"],
             "sessions_touched": stats["sessions"],
-            "unmet": unmet,
+            "unmet": effective_unmet,
         })
 
-    # Sort worst first so UIs can slice the top N
-    v_order = {"RED": 0, "YELLOW": 1, "GREEN": 2}
-    per_target.sort(key=lambda t: (v_order[t["verdict"]], t["attempts"], t["name"]))
+    # Sort worst first so UIs can slice the top N. "N/A" (permanent/fatigued)
+    # sinks to the bottom.
+    v_order = {"RED": 0, "YELLOW": 1, "GREEN": 2, "N/A": 3}
+    per_target.sort(key=lambda t: (v_order.get(t["verdict"], 4), t["attempts"], t["name"]))
 
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -504,10 +577,16 @@ def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
         },
         "counts": {
             "total_open": len(sorrys),
+            "total_attackable": by_class.get("attackable", 0),
+            "total_fatigued_blocker": by_class.get("fatigued_blocker", 0),
+            "total_permanent": by_class.get("permanent", 0),
             "red": by_v.get("RED", 0),
             "yellow": by_v.get("YELLOW", 0),
             "green": by_v.get("GREEN", 0),
-            "zero_attempts": sum(1 for t in per_target if t["attempts"] == 0),
+            "zero_attempts": sum(
+                1 for t in per_target
+                if t["attempts"] == 0 and t["class"] == "attackable"
+            ),
             "with_postmortem": sum(1 for t in per_target if t["postmortem_written"]),
         },
         "strategy_families": list(STRATEGY_FAMILIES.keys()),
@@ -518,16 +597,39 @@ def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
     out_path = args.write_json
     with open(out_path, "w") as f:
         json.dump(payload, f, indent=2, default=str)
-    print(f"Wrote {out_path} ({len(per_target)} targets, "
-          f"{payload['counts']['red']}R/{payload['counts']['yellow']}Y/{payload['counts']['green']}G)")
+    c = payload["counts"]
+    print(f"Wrote {out_path} ({len(per_target)} targets · "
+          f"{c['total_attackable']} attackable [{c['red']}R/{c['yellow']}Y/{c['green']}G], "
+          f"{c['total_fatigued_blocker']} fatigued, {c['total_permanent']} permanent)")
     return 0
 
 
 def cmd_briefing(args: argparse.Namespace, db: dict) -> int:
-    """Briefing-hook output: markdown table of under-invested targets."""
-    sorrys = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
+    """Briefing-hook output: markdown table of under-invested *auditable* targets.
+
+    Filters out permanent-by-design admissions (paper-§8 open gaps) entirely:
+    those sorrys MUST NOT be attempted. Fatigued Mathlib blockers are rendered
+    in a separate terse block rather than alongside attackable targets.
+    """
+    all_non_done = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
+    permanent = [s for s in all_non_done if is_permanent(s)]
+    fatigued = [s for s in all_non_done if is_fatigued_blocker(s)]
+    attackable = [s for s in all_non_done if classify(s) == "attackable"]
+
+    # If there are no attackable AND no fatigued blockers, the effort audit
+    # has nothing meaningful to report — don't render the RED/KEEP-TRYING
+    # framing at all.
+    if not attackable and not fatigued:
+        if permanent:
+            print(f"*No auditable open sorrys. {len(permanent)} permanent admissions "
+                  f"are surfaced in the **Permanent admissions** section — "
+                  f"those MUST NOT be attempted (project policy).*")
+        else:
+            print("*No open sorrys under audit.*")
+        return 0
+
     entries = []
-    for s in sorrys:
+    for s in attackable:
         stats = extract_stats(s)
         v, _ = verdict(stats)
         if v == "GREEN":
@@ -538,34 +640,62 @@ def cmd_briefing(args: argparse.Namespace, db: dict) -> int:
     entries.sort(key=lambda x: (v_order[x[2]], x[1]["attempts"], x[0]["name"]))
 
     by_v = Counter(v for _, _, v in entries)
-    total_open = len(sorrys)
+    total_attackable = len(attackable)
     total_under = len(entries)
 
-    print(f"**{total_under} of {total_open} open sorrys are under-invested** "
-          f"({by_v.get('RED', 0)} RED, {by_v.get('YELLOW', 0)} YELLOW). "
-          f"Run `make effort TARGET=<name>` for the full per-target verdict + next actions.")
+    if attackable:
+        print(f"**{total_under} of {total_attackable} attackable sorrys are under-invested** "
+              f"({by_v.get('RED', 0)} RED, {by_v.get('YELLOW', 0)} YELLOW). "
+              f"Run `make effort TARGET=<name>` for the full per-target verdict + next actions.")
+    else:
+        print("*No attackable open sorrys — the ones below are fatigued Mathlib blockers.*")
     print()
-    print("| Verdict | Target | Attempts | Families | Probes | Difficulty | Tags |")
-    print("|---------|--------|---------:|---------:|-------:|-----------|------|")
 
-    for s, stats, v in entries[:args.limit]:
-        tags = ",".join(s.get("tags") or []) or "-"
-        diff = s.get("difficulty", "?")
-        name = s["name"]
-        print(
-            f"| {v} | `{name}` | {stats['attempts']} | "
-            f"{stats['distinct_families']} | {stats['probes']} | {diff} | {tags} |"
-        )
-
-    if len(entries) > args.limit:
+    if entries:
+        print("| Verdict | Target | Attempts | Families | Probes | Difficulty | Tags |")
+        print("|---------|--------|---------:|---------:|-------:|-----------|------|")
+        for s, stats, v in entries[:args.limit]:
+            tags = ",".join(s.get("tags") or []) or "-"
+            diff = s.get("difficulty", "?")
+            name = s["name"]
+            print(
+                f"| {v} | `{name}` | {stats['attempts']} | "
+                f"{stats['distinct_families']} | {stats['probes']} | {diff} | {tags} |"
+            )
+        if len(entries) > args.limit:
+            print()
+            print(f"*(+{len(entries) - args.limit} more — run `make effort-report` for full list)*")
         print()
-        print(f"*(+{len(entries) - args.limit} more — run `make effort-report` for full list)*")
+        print("**Reminder:** RED verdict means KEEP TRYING on ATTACKABLE targets. "
+              "See [docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md) for the attempt "
+              "ladder + vocabulary ban + post-mortem format. Log every attempt with "
+              "`scripts/attempt-log.py` using strategy prefixes (`mathlib-lookup:`, "
+              "`direct:`, `decomposition:`, `alt:`, `parallel:`, `verification:`, "
+              "`probe:`, `POSTMORTEM`).")
+        print()
 
-    print()
-    print("**Reminder:** RED verdict means KEEP TRYING. See [docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md) "
-          "for the attempt ladder + vocabulary ban + post-mortem format. Log every attempt with "
-          "`scripts/attempt-log.py` using strategy prefixes (`mathlib-lookup:`, `direct:`, `decomposition:`, "
-          "`alt:`, `parallel:`, `verification:`, `probe:`, `POSTMORTEM`).")
+    if fatigued:
+        print("### Fatigued Mathlib blockers (informational, not under-invested)")
+        print()
+        print("These are tagged `mathlib-blocker` and status=stuck. Retry is unlikely "
+              "to move the needle without upstream Mathlib infrastructure. Treat them as "
+              "named-referent blockers, not as effort-audit failures.")
+        print()
+        print("| Target | Attempts | Sessions touched | Named blocker |")
+        print("|--------|---------:|:----------------:|---------------|")
+        for s in fatigued:
+            stats = extract_stats(s)
+            name = s["name"]
+            tags = s.get("tags") or []
+            blocker = next((t for t in tags if "mathlib" in str(t).lower() or "blocker" in str(t).lower()), "-")
+            sess = stats.get("sessions") or []
+            sess_span = f"{min(sess)}-{max(sess)}" if sess else "-"
+            print(f"| `{name}` | {stats['attempts']} | {sess_span} | `{blocker}` |")
+        print()
+
+    if permanent:
+        print(f"*(+{len(permanent)} permanent admissions excluded from audit — "
+              f"see the **Permanent admissions** section of the briefing.)*")
     return 0
 
 

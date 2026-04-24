@@ -659,22 +659,51 @@ export PROJECT_DIR
 if [ "$BUILD_CACHED" = true ]; then export BUILD_CACHED=true; else export BUILD_CACHED=false; fi
 if $WARM_START; then export WARM_START=true; else export WARM_START=false; fi
 
-python3 scripts/compose-briefing.py 2> >(sed 's/^/   /' >&2) || {
-    echo "   ⚠ compose-briefing.py failed; falling back to minimal briefing"
+python3 scripts/compose-briefing.py 2> >(tee -a .composer-crash.log | sed 's/^/   /' >&2) || {
+    echo "   ⚠⚠⚠ compose-briefing.py FAILED — writing loud fallback briefing"
+    # Preserve the scanner outputs so investigation can happen post-mortem.
+    FALLBACK_TMPDIR="$TMPDIR_SESSION"
+    # Copy the crash log timestamp so the banner names the actual failure
+    CRASH_TS=$(date '+%Y-%m-%d %H:%M:%S')
     cat > .session-briefing.md <<MINIMAL
 # Session $SESSION_ID Briefing — $(date '+%Y-%m-%d %H:%M')
 
-⚠ **compose-briefing.py failed — this is a minimal fallback.**
+# ⚠⚠⚠ COMPOSER FAILED — MINIMAL FALLBACK BRIEFING ⚠⚠⚠
 
-## Build status
-$([ "$ERRORS" -eq 0 ] && echo "Project compiles cleanly." || echo "**$ERRORS build errors**")
+**The main briefing composer (\`scripts/compose-briefing.py\`) crashed at $CRASH_TS.**
 
-## Sorry progress
-- Open: $TOTAL · Done: $DONE · Ready: $READY · Blocked: $BLOCKED · Stuck: $STUCK
+Strategic synthesis is MISSING from this briefing:
+- No heartbeat digest · No plausible plays · No carry-forward · No LLM narrative
+- No regime capsule · No strategy cards · No effort audit
+- No cross-session digest · No open koans · No docs excerpts
 
-## Raw scanner outputs
-Inspect \`$TMPDIR_SESSION\` for individual scanner \`.out\` files.
+**Do NOT proceed as if this were a normal session.** Claude must:
+
+1. Read \`.composer-crash.log\` (stderr captured from the failed run) for the
+   error message and traceback.
+2. Inspect \`$FALLBACK_TMPDIR\` — individual scanner \`.out\` and \`.md\` files
+   are preserved there for post-mortem.
+3. Investigate the root cause before doing proof work. A missing briefing
+   means Claude has lost the carry-forward from prior sessions.
+4. Consider re-running \`bash scripts/start-session.sh\` (fresh attempt) after
+   a fix is applied.
+
+## Raw counts (only the terminal-emitted env vars)
+
+- Build: $([ "$ERRORS" -eq 0 ] && echo "clean" || echo "**$ERRORS build errors**")
+- Sorrys — open: $TOTAL · done: $DONE · ready: $READY · blocked: $BLOCKED · stuck: $STUCK
+- Raw sorry tokens: $SORRY_COUNT · Weak axioms: $WEAK_AXIOMS
+
+## Next steps
+
+- Investigate the composer crash (\`.composer-crash.log\`).
+- If the crash is a known transient: rerun \`bash scripts/start-session.sh\`.
+- If the crash looks deterministic: fix \`scripts/compose-briefing.py\` before
+  any session work; missing synthesis is not a recoverable condition for
+  autonomous work.
 MINIMAL
+    # Also emit to the live feed so the dashboard records the degradation.
+    bash scripts/emit.sh stuck "session_${SESSION_ID}" "compose-briefing.py failed — fallback briefing written" 2 2>/dev/null || true
 }
 
 BRIEFING_SIZE=$(stat -c%s .session-briefing.md 2>/dev/null || stat -f%z .session-briefing.md 2>/dev/null || echo 0)

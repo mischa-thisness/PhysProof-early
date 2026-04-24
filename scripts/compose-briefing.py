@@ -283,6 +283,22 @@ def s_budget() -> str:
     return run_helper("budget-capsule.py")
 
 
+def s_regime() -> str:
+    """Regime & scope (PROOF / HOUSEKEEPING / LAND) capsule for the BRIEF tier.
+
+    Added session 308. Before this section existed, the briefing surfaced
+    ready=0 / stuck counts as raw numbers without telling Claude whether
+    the session was in proof-work mode, housekeeping mode, or should
+    just LAND. Session 307 under-scoped to 6 % budget because "loop mode
+    no longer fits the remaining work" — a signal present in the data but
+    not surfaced anywhere.
+
+    Side effect: writes `.regime.json` so the dashboard + session-loop
+    can consume the same classification without re-running the detector.
+    """
+    return run_helper("regime-detect.py", "--write-json", str(PROJECT_DIR / ".regime.json"))
+
+
 def s_diff(main_sections: Dict[str, str]) -> str:
     return diff_prev(main_sections)
 
@@ -323,14 +339,16 @@ def s_plausible_plays() -> str:
 
 
 def s_papers_index() -> str:
-    """Index of `Papers/*.html` (184 formal scholarship papers, one per module).
+    """Compact per-domain summary of `Papers/*.html` (184 formal scholarship
+    papers, one per module).
 
-    Added session 274 (1M-context audit): Papers/ was previously unread by
-    any briefing helper. Agents working on module X had no link to module
-    X's paper. This index surfaces the filename + title + opening line for
-    each paper so agents can Read the relevant paper directly when they
-    start work on a module."""
-    return run_helper("papers-index.py", timeout=60)
+    Session 308 trim: previously inlined the full 557-line, 66 KB per-paper
+    listing (32 % of the total briefing). That content was rarely read
+    holistically — agents grep on-demand for the paper matching whichever
+    module they are editing. The full index is still available via
+    `python3 scripts/papers-index.py` when needed; the briefing now only
+    carries a per-domain summary and the grep instruction."""
+    return run_helper("papers-index.py", "--summary", timeout=30)
 
 
 def s_strategy_cards() -> str:
@@ -426,6 +444,53 @@ def s_integrity() -> str:
 
 def s_mathlib_blockers() -> str:
     return run_helper("mathlib-blocker-inventory.py")
+
+
+def s_permanent_admissions() -> str:
+    """Render a dedicated section listing permanent-by-design sorrys.
+
+    Permanent admissions are intentional open gaps (e.g. paper-§8 admissions
+    in `HonestGaps.lean`, session 306). Project policy (CLAUDE.md,
+    `HonestGaps.lean`): DO NOT DISCHARGE. The sorry IS the content of the
+    admission; closing it without corresponding paper revision falsifies
+    the framework.
+
+    Before session 308 these were surfaced as `RED / KEEP TRYING` targets in
+    the effort audit — a direct policy contradiction. Now they live in their
+    own section so Claude sees them as admissions, not targets.
+    """
+    sys.path.insert(0, str(PROJECT_DIR / "scripts"))
+    try:
+        from _sorry_classify import is_permanent as _is_perm  # noqa: PLC0415
+    except Exception:
+        return "_(classifier unavailable — cannot surface permanent admissions)_"
+    db_path = PROJECT_DIR / ".sorry-db"
+    if not db_path.exists():
+        return "_(.sorry-db unavailable)_"
+    try:
+        db = json.loads(db_path.read_text(encoding="utf-8", errors="replace"))
+    except Exception:
+        return "_(.sorry-db unreadable)_"
+    permanent = [s for s in db.get("sorrys", []) if s.get("status") != "done" and _is_perm(s)]
+    if not permanent:
+        return "_(no permanent admissions in the current sorry-db)_"
+    lines = [
+        "**Project policy: DO NOT DISCHARGE these.** They are intentional open gaps",
+        "(paper-§8 admissions, `HonestGaps.lean`, session 306). Closing one without",
+        "corresponding paper revision falsifies the framework. The sorry IS the content.",
+        "",
+        "| Target | File | Tags |",
+        "|--------|------|------|",
+    ]
+    for s in permanent:
+        name = s.get("name", "?")
+        file_line = f"{s.get('file','?')}:{s.get('line','?')}"
+        tags = ", ".join(s.get("tags") or []) or "-"
+        lines.append(f"| `{name}` | `{file_line}` | {tags} |")
+    lines.append("")
+    lines.append(f"*{len(permanent)} permanent admission(s).* "
+                 "See `docs/WITNESS-DEPTH.md` and the paper's §8 for the policy background.")
+    return "\n".join(lines)
 
 
 def s_priority() -> str:
@@ -637,6 +702,10 @@ def s_mandatory_docs() -> str:
         # (witness depth) and the "validation as proof" framing that recent
         # sessions run on. Both are CLAUDE.md Always-load entries.
         "WITNESS-DEPTH.md", "VALIDATION-AS-PROOF.md",
+        # Added session 308 (briefing audit): codifies when landing
+        # early is honest vs. under-scoping. Consumed by the loop's
+        # regime gate (check_regime in session-loop.sh).
+        "LAND-CRITERIA.md",
     }
 
     out = [
@@ -789,6 +858,11 @@ HISTORY_DUPLICATE_SECTIONS = (
     "## Activity log highlights",
     "## Difficulty calibrations",
     "## Open questions",
+    # Session 308: synthesize-history.py emits a `## Recent session context`
+    # block of its own that duplicates the compact 16-session table rendered by
+    # s_session_context(). Before adding it here, the briefing shipped ~820
+    # lines of "(minimal journal)" placeholders between lines 1675 and 2494.
+    "## Recent session context",
 )
 
 
@@ -1084,6 +1158,11 @@ def compose() -> str:
     blocks.append(("MANDATORY DOCS — read before any action", s_mandatory_docs()))
     blocks.append(("Briefing meta", s_meta()))
     blocks.append(("Budget capsule", s_budget()))
+    # Regime capsule (session 308): tells Claude whether to treat this session
+    # as PROOF / HOUSEKEEPING / LAND *before* reading the tactical detail.
+    # Routes ready-pool exhaustion into an explicit LAND signal so the loop
+    # doesn't under-scope like session 307 did.
+    blocks.append(("Regime & scope (this session)", s_regime()))
 
     # Need the main_sections_for_diff populated before diff — use fingerprints afterwards
     # So compute this diff without section cross-checks first, add them in closing self-audit.
@@ -1108,6 +1187,7 @@ def compose() -> str:
     blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
     blocks.append(("Integrity check (22 dimensions)", s_integrity()))
     blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
+    blocks.append(("Permanent admissions (DO NOT DISCHARGE)", s_permanent_admissions()))
 
     # ── INVESTIGATIVE layer ────────────────────────────────────────────────
     emit("briefing", target_id, "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)")
