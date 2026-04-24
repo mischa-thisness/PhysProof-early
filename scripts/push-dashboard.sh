@@ -529,6 +529,29 @@ if os.path.isfile('data/experiment-benchmark.json'):
     except Exception:
         pass
 
+# Module import graph — 218 PhysProof modules, ~430 internal edges (session 308).
+# The concrete data side of the paper's §6 promise
+# ("... the dependency graph is available as a JSON file served at
+#   /api/intelligence"). Source of truth for SheafOfSorries.lean's
+# abstract ModuleDAG. Ships as `intelligence.module_graph` — the full
+# modules+edges list is already compact (~80KB) and cheaper to ship
+# whole than to recompute downstream.
+if os.path.isfile('.module-import-graph.json'):
+    try:
+        with open('.module-import-graph.json') as _mgf:
+            _mg = json.load(_mgf)
+        intelligence['module_graph'] = {
+            'generated': _mg.get('generated'),
+            'schema': _mg.get('schema'),
+            'stats': _mg.get('stats', {}),
+            'modules': _mg.get('modules', []),
+            'edges': _mg.get('edges', []),
+            'roots': _mg.get('roots', []),
+            'leaves': _mg.get('leaves', []),
+        }
+    except Exception:
+        pass
+
 # Build lean file index: basename → full PhysProof/ path for ALL .lean files
 lean_file_index = {}
 for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):

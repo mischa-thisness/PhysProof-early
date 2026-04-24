@@ -565,6 +565,8 @@ monitor: ; @python3 scripts/emit-sysmetrics.py --interval 5
 build-dashboard: ; @cd dashboard && npm run build
 axiom-matrix: ; @python3 scripts/axiom-dependency-matrix.py
 conditional-form: ; @python3 scripts/detect-conditional-form.py
+module-graph: ; @python3 scripts/export-module-import-graph.py
+module-graph-md: ; @python3 scripts/export-module-import-graph.py --markdown
 
 # ── Honest-count tooling (session 247) ───────────────────────
 # These detectors expose structured fraud that the token-counting

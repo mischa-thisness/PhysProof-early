@@ -8,11 +8,11 @@ blockedBy: awareness_core, revelephant_taxonomy
 desc: Paper in-verse-elephant §5-§6 skeleton for the "sheaf of sorries" — the module-level dependency graph as Alexandrov site, the proof-kind classifier as presheaf, H^0/H^1/H^2 corresponding to global sections / Blocked obstructions / Cornucopia. Research direction; three axioms state the cohomological propositions without attempting to discharge them.
 relevance: Paper §6 closing paragraph explicitly frames these as research directions, not theorems. This module lands the framing in Lean (axioms are honest; sorry in a theorem body would be misleading). Full discharge would require Mathlib's SheafCohomology + a module-level import graph JSON — deferred.
 diffRationale: ModuleDAG structure + 3 research-direction axioms + 2 paper-§6 falsifier axioms + Agenda record. Five new axioms at physics-extended level, all with retirement paths in docstrings pointing at full Tier 4.
-ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", paper/in-verse-elephant/ (2026-04-23), §5-§6 and Appendix B
+ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", Papers/in-verse-elephant/ (2026-04-23), §5-§6 and Appendix B
 url: https://physproof.thisness.us
 links:
-  - The In-Verse Elephant, Compiled (paper) §6 | paper/in-verse-elephant/index.html#sec6 | paper
-  - Appendix B — The sheaf of sorries, in summary | paper/in-verse-elephant/index.html#appB | paper
+  - The In-Verse Elephant, Compiled (paper) §6 | Papers/in-verse-elephant/index.html#sec6 | paper
+  - Appendix B — The sheaf of sorries, in summary | Papers/in-verse-elephant/index.html#appB | paper
   - Abramsky & Brandenburger (2011) arXiv:1101.2026 | https://arxiv.org/abs/1101.2026 | paper
   - Mathlib Alexandrov topology | Topology.Order.UpperLowerSetTopology | code
 integrity: 100
@@ -154,9 +154,10 @@ axiom H0_global_sections_axiom
     Mathlib's Čech cochain complex functor applied to the
     proof-kind presheaf, with Ĥ¹ stated at the set-level (not as an
     abelian-category derived functor, since `ProofKind` is not a
-    group). Blocked on: (a) Mathlib's set-level Čech cohomology
-    reaching parity with the abelian version, (b) the module-import
-    JSON export (see `scripts/export-module-import-graph.py`, future). -/
+    group). Blocked on Mathlib's set-level Čech cohomology reaching
+    parity with the abelian version. The module-import JSON export
+    landed session 308 (see `scripts/export-module-import-graph.py`
+    → `.module-import-graph.json` → `intelligence.module_graph`). -/
 axiom H1_cech_blocked_axiom
     (G : ModuleDAG) (classify : ClassifierRestriction) : Prop
 
