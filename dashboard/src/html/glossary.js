@@ -57,6 +57,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#witness-depth">witness depth</a>
   <a href="#effort-protocol">effort protocol</a>
   <a href="#triangle">Triangle pattern</a>
+  <a href="#revelephant">RevElephant correspondence</a>
   <a href="#awareness">AWARENESS</a>
   <a href="#it-from-bit">it from bit</a>
   <a href="#kolmogorov">Kolmogorov K</a>
@@ -114,6 +115,18 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 
 <h3 id="session">session <a class="anchor" href="#session">¶</a></h3>
 <p>One work slot bracketed by <code>make session</code> (opens) and <code>make end</code> (closes + commits). Each session writes <code>JOURNAL/session-NNN.md</code> in three acts (state snapshot, event log, retrospective) plus a hand-composed <code>session-NNN.svg</code>. Gaps in session numbering indicate an aborted session; the phantom-session guard prevents auto-stubs from taking numbers.</p>
+
+<h3 id="revelephant">RevElephant correspondence <a class="anchor" href="#revelephant">¶</a></h3>
+<p>A five-to-four correspondence between PhysProof's five <a href="#proof-kind">proof-kind</a> buckets and the four phenomena Curt Jaimungal names in <em>The Reverse Elephant</em> plenary (Mind at Large, April 2026), plus one additional phenomenon (Phantom) the paper <em><a href="/in-verse-elephant">The In-Verse Elephant, Compiled</a></em> adds in reply. The phenomena catalogue five ways local agreement fails to extend to a global structure:</p>
+<ul>
+  <li><strong>Anamorphosis</strong> — local patches glue to a unique global, non-trivially (Earth → R² locally, S² globally). Corresponds to <code>.genuine</code>.</li>
+  <li><strong>Blocked</strong> — pairwise compatible local sections, no global section (sheaf cohomology, gauge anomalies, quantum contextuality). Corresponds to <code>.specified</code>-form theorems paired with <code>*_unconditional</code> stuck companions.</li>
+  <li><strong>Cornucopia</strong> — multiple incompatible global extensions (Norton's dome, GR, GUT embedding choice). Corresponds to <code>.axiomDischarged</code>.</li>
+  <li><strong>Diagonalisation</strong> — Gödelian self-reference (Gödel / Löb / Turing / Lawvere). Corresponds to <code>.vacuous</code> and the Searle-boundary <code>honest_count_pipeline_live_axiom</code>.</li>
+  <li><strong>Phantom</strong> (added in reply) — apparent global section that dissolves under scrutiny (session 270's scanner regression: 51 phantom axiom-experiment edges, coverage 71.1% → 33.6%). Corresponds to <code>.unclassified</code>.</li>
+</ul>
+<p>Lean anchors: <code>PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean</code> (the correspondence function + five <code>rfl</code> exhibits + omnibus <code>five_to_four_correspondence</code>), <code>AwarenessRevElephantBridge.lean</code> (four §4 gap closures via A1–A4), <code>SheafOfSorries.lean</code> (§5-§6 sheaf-theoretic research-direction skeleton), <code>HonestGaps.lean</code> (three §8 permanent-sorry admissions: is→ought, Williamson's predicate→extension, vagueness-ontological).</p>
+<p><strong>Honesty caveat.</strong> The correspondence is a <em>tautology of construction</em> — the phenomenon mapping is defined to make the bijection hold. Paper §5's "Proof: by exhibition" framing is preserved in Lean. The content is in the anchor theorems each row cites, not in the bijection itself.</p>
 
 <h3 id="triangle">Triangle pattern <a class="anchor" href="#triangle">¶</a></h3>
 <p>A structural template in <code>PhysProof/Foundations/</code>: three existing <a href="#pdg">benchmark</a> Measurements, independently authored for different physical regimes, share a single mathematical fixed point. The Triangle module witnesses the unity at the Lean type level — a <code>structure</code> whose three fields reference the Measurements plus accessor lemmas that the shared constant is the same. Three families have been formalized:</p>

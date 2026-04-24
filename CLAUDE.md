@@ -64,6 +64,19 @@ equations, and — since April 2026 — an auditable honest-count framework
 that distinguishes genuine proofs from conditional-form, axiom-discharged,
 or vacuous "done" work.
 
+**Companion paper** (session 306, April 2026): *The In-Verse Elephant,
+Compiled* (`paper/in-verse-elephant/`). A reply to Curt Jaimungal's
+*Reverse Elephant* plenary (Mind at Large, 15 April 2026) that compiles
+Jaimungal's four phenomena (Anamorphosis / Blocked / Cornucopia /
+Diagonalisation) plus the paper's in-reply fifth (Phantom) into a
+machine-checkable correspondence with the five-bucket honest-count
+classifier. Lean anchors in
+`PhysProof/Foundations/Metatheory/{RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps}.lean`.
+Three paper §8 admissions land as permanent sorrys; four paper §4
+gap-closures land as theorems over the AWARENESS conditions; the §5-§6
+sheaf-theoretic reading lands as a five-axiom skeleton (research
+direction).
+
 Real, long-term open-source research. Every line typechecks. Every `sorry`
 is intentional and documented. Nothing is faked — see **Core Principles**.
 
@@ -590,15 +603,15 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 | Command | Script | Purpose |
 |---------|--------|---------|
 | `make axiom-matrix` | `axiom-dependency-matrix.py` | Which experiments validate which axioms. "If axiom X is wrong, which experiments break?" |
-| `make stratification` | `axiom-stratification.py` | Classify 128 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
+| `make stratification` | `axiom-stratification.py` | Classify 133 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
 | `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 19 found. |
 | `make benchmark` | `extract-experiment-benchmark.py` | Extract 176 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
-**Current numbers (session 273, regenerated via `make honesty` + `make axiom-matrix`):**
-- **Honest headline done: 765** = 681 genuine + 19 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. Silent axiom-discharge count is 0.
-- **128 axioms across 52 files.** Stratification levels: 10 at mathlib-debt (L2), 27 at physics-standard (L3), 22 at physics-extended (L4), 69 at placeholder (L5). Average trust level 2.51.
-- **218 nodes total.** 124 at levels 0–1 (trusted, no axiom dependencies). 91 at level 3+.
-- **33.6% of axioms have experimental coverage** (43/128) via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
+**Current numbers (session 306, regenerated via `make honesty` + `make axiom-matrix`):**
+- **Honest headline done: 765** = 681 genuine + 19 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. 5 stuck (2 FockSpace mathlib-blockers + 3 HonestGaps paper-§8 permanent admissions). Silent axiom-discharge count is 0.
+- **133 axioms across ≈54 files.** Stratification levels: 10 at mathlib-debt (L2), 27 at physics-standard (L3), 27 at physics-extended (L4; includes 5 new from session-306 SheafOfSorries research-direction axioms), 69 at placeholder (L5). Average trust level ≈2.55.
+- **222 nodes total** (up from 218 with session-306 Metatheory additions).
+- **~33% of axioms have experimental coverage** via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
 - Briefing shows: trust level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown.
 
 ## Reference Documents
@@ -627,6 +640,7 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 - **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Per-sorry Mathlib blocker snapshot (consult on stuck sorrys; 624-line reference dump)
 - **[docs/FOCKSPACE-BLUEPRINT.md](docs/FOCKSPACE-BLUEPRINT.md)** — Pre-plan for the ~500-line `BosonNParticleSpace` / `FermionNParticleSpace` completion refactor (session 291). The only pre-plan for the two remaining open sorrys. Consult before a dedicated 5h FockSpace-refactor block; supersedes the session-269 in-file comment block as source of truth for the four-step path
 - **[paper/awareness/](paper/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
+- **[paper/in-verse-elephant/](paper/in-verse-elephant/)** — *The In-Verse Elephant, Compiled* (April 2026, session 306): a reply to Curt Jaimungal's *Reverse Elephant* plenary. Five-to-four correspondence between the paper's five phenomena (Anamorphosis/Blocked/Cornucopia/Diagonalisation/Phantom) and the honest-count buckets; §4 partial non-decorative closures for Formula→Is, Syntax→Semantics, P→Q, State→Measurement via A1–A4; §5-§6 sheaf-theoretic reading as research direction; §8 three admitted open gaps (Is→Ought, Williamson's Predicate→Extension, Whitehead's vagueness-ontological). Lean anchors in [PhysProof/Foundations/Metatheory/](PhysProof/Foundations/Metatheory/) — four new modules (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps). The §8 admissions are permanent sorrys by design.
 
 ## AWARENESS Capstone (Phase 10, session 257)
 
@@ -653,6 +667,64 @@ predicate from *The Participatory Proof* paper:
 any reduction to phenomenal consciousness, sentience, moral patienthood,
 or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
+
+## In-Verse Elephant Correspondence (Phase 10, session 306)
+
+`PhysProof/Foundations/Metatheory/` carries four new modules
+compiling the paper *The In-Verse Elephant, Compiled*
+(`paper/in-verse-elephant/`, session 306):
+
+- **`RevElephantTaxonomy.lean`** — paper §5 correspondence theorem.
+  `inductive Phenomenon` (anamorphosis / blocked / cornucopia /
+  diagonalisation / phantom) + `classifyPhenomenon : ProofKind → Phenomenon` +
+  five `rfl`-exhibited `*_exhibit` theorems + omnibus
+  `five_to_four_correspondence` (surjection + injection + phantom
+  witness). Zero sorry, zero axiom. The correspondence is a **tautology
+  of construction** — the phenomenon mapping is *defined* to make the
+  bijection hold; the content is in the exhibit docstrings, which cite
+  concrete anchors in other modules.
+
+- **`AwarenessRevElephantBridge.lean`** — paper §4's four gap closures.
+  `inductive RevElephantGap` (seven gaps) + four theorems
+  (`formula_to_is_closure_via_A4`, `syntax_to_semantics_closure_via_A1`,
+  `P_to_Q_partial_closure_via_awareness`,
+  `state_to_measurement_closure_via_A2_A3`). Each discharges a gap
+  via a specific awareness-condition (`A1`–`A4`); all closures are
+  **partial** (the gaps are not dissolved — specific structural
+  deficits are closed). A type-level `closureWitness : RevElephantGap → Type 1`
+  records the 4-vs-3 partition: four gaps have `Unit`-inhabited
+  witness types, three have `PLift Empty`.
+
+- **`SheafOfSorries.lean`** — paper §5-§6 cohomological skeleton
+  (research direction per §6's explicit disclaimer). `ModuleDAG`
+  structure + `ImportLE` preorder + five axioms
+  (`H0_global_sections_axiom`, `H1_cech_blocked_axiom`,
+  `H2_cech_cornucopia_axiom`, and two paper-§6 falsifier axioms).
+  Axioms are the honest Lean idiom for "stated, not attempted";
+  `theorem ... := sorry` would imply future intent to discharge. Full
+  Tier 4 (Mathlib Čech cohomology + `scripts/export-module-import-graph.py`)
+  is deferred until Mathlib's Alexandrov-sheaf infrastructure stabilizes.
+
+- **`HonestGaps.lean`** — paper §8's three admitted gaps as
+  permanent sorrys: `is_implies_ought_gap`, `predicate_extension_gap`,
+  `vagueness_ontological_gap`. Tagged `HONEST_OPEN_GAP`, `honest-open-gap`,
+  `in-verse-elephant-§8`, `permanent-by-design`. **Policy: DO NOT
+  DISCHARGE.** The sorry IS the content of the admission; a future
+  session that closes one of the three without corresponding paper
+  revision would falsify the framework.
+
+**Counts after session 306.** 770 total declarations, 5 stuck (2
+FockSpace mathlib-blockers + 3 HonestGaps permanent). 133 axioms
+total (up from 128; 5 new at level 4 physics-extended). Dashboard
+nodes: `revelephant_taxonomy` (phase 10), `revelephant_bridge`
+(phase 10), `sheaf_of_sorries` (phase 11), `honest_gaps` (phase 10).
+
+**Subtle claim.** The wide-but-shallow integration of session 306
+compiled *prose* into *kernel-checkable statements*. It did not prove
+the correspondence; it *stated* it. This is on-paper honest (§5: "Proof:
+by exhibition of canonical examples") but easy to mis-read as a stronger
+result. Docstrings and commit messages in session 306 make the
+distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
 <!-- Last updated: 2026-04-23T20:45:40-06:00 -->

@@ -12674,11 +12674,11 @@
       "name": "theorem is_implies_ought_gap",
       "kind": "theorem",
       "decl_name": "is_implies_ought_gap",
-      "status": "open",
-      "difficulty": "unknown",
+      "status": "stuck",
+      "difficulty": "permanent",
       "sorry_count": 1,
-      "description": "",
-      "strategy": "",
+      "description": "HONEST_OPEN_GAP (paper \u00a78): ",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the paper \u00a78 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -12688,7 +12688,12 @@
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
-      "tags": [],
+      "tags": [
+        "honest-open-gap",
+        "in-verse-elephant-\u00a78",
+        "paper-admission",
+        "permanent-by-design"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -12698,7 +12703,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "stuck",
+      "is_permanent": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12706,11 +12712,11 @@
       "name": "theorem predicate_extension_gap",
       "kind": "theorem",
       "decl_name": "predicate_extension_gap",
-      "status": "open",
-      "difficulty": "unknown",
+      "status": "stuck",
+      "difficulty": "permanent",
       "sorry_count": 1,
-      "description": "",
-      "strategy": "",
+      "description": "HONEST_OPEN_GAP (paper \u00a78): ",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the paper \u00a78 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -12720,7 +12726,12 @@
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
-      "tags": [],
+      "tags": [
+        "honest-open-gap",
+        "in-verse-elephant-\u00a78",
+        "paper-admission",
+        "permanent-by-design"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -12730,7 +12741,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "stuck",
+      "is_permanent": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12738,11 +12750,11 @@
       "name": "theorem vagueness_ontological_gap",
       "kind": "theorem",
       "decl_name": "vagueness_ontological_gap",
-      "status": "open",
-      "difficulty": "unknown",
+      "status": "stuck",
+      "difficulty": "permanent",
       "sorry_count": 1,
-      "description": "",
-      "strategy": "",
+      "description": "HONEST_OPEN_GAP (paper \u00a78): ",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the paper \u00a78 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -12752,7 +12764,12 @@
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
-      "tags": [],
+      "tags": [
+        "honest-open-gap",
+        "in-verse-elephant-\u00a78",
+        "paper-admission",
+        "permanent-by-design"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -12762,7 +12779,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "stuck",
+      "is_permanent": true
     },
     {
       "attempt_history": [
@@ -43010,5 +43028,7 @@
   ],
   "meta": {
     "vacuous_count": 0
-  }
+  },
+  "stuck": 5,
+  "total": 5
 }
