@@ -147,8 +147,8 @@ clickable — the modal shows the same breakdown live.
 must have an honest `_unconditional` companion alongside its conditional-form
 variant. The companion states the claim *without* taking the conclusion as
 input and has a `sorry` body. Session 247 established this pattern; the set
-is currently 19 conditional-form capstones (one was retired session 269 when
-`bit_implies_it` was removed). See `yang_mills_existence_and_mass_gap_unconditional`
+is currently 20 conditional-form capstones (session 306 added
+`state_to_measurement_closure_via_A2_A3`). See `yang_mills_existence_and_mass_gap_unconditional`
 and siblings as the template.
 
 **Silent findings**: the session-247 audit exposed a class of "silent
@@ -587,10 +587,10 @@ time to session bookends).
 
 | Command | Script | Purpose |
 |---------|--------|---------|
-| `make conditional-form` | `detect-conditional-form.py` | Theorems taking conclusion as input (hypothesis → conclusion tuple projection). Session 273 finds 19 (down from 20 after session 269). |
-| `make axiom-discharge` | `detect-axiom-discharge.py` | Theorems whose body is `some_axiom args`. Session 273 finds 65; 0 silent (60 silent finding class resolved across sessions 248–265). |
-| `make exfalso` | `detect-exfalso-vacuous.py` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. Session 273 finds 0 (session-247 finding `bit_implies_it` retired in session 269). |
-| `make unused-hyp` | `detect-unused-hypothesis.py` | Cosmetic binders never referenced in conclusion, body, or any other binder's type. Session 273 finds 84. |
+| `make conditional-form` | `detect-conditional-form.py` | Theorems taking conclusion as input (hypothesis → conclusion tuple projection). Session 308 finds 20 (session 306 added `state_to_measurement_closure_via_A2_A3`). |
+| `make axiom-discharge` | `detect-axiom-discharge.py` | Theorems whose body is `some_axiom args`. Session 308 finds 65; 0 silent (60 silent finding class resolved across sessions 248–265). |
+| `make exfalso` | `detect-exfalso-vacuous.py` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. Session 308 finds 0 (session-247 finding `bit_implies_it` retired in session 269). |
+| `make unused-hyp` | `detect-unused-hypothesis.py` | Cosmetic binders never referenced in conclusion, body, or any other binder's type. Session 308 finds 84. |
 | `make proof-kind` | `classify-proof-kind.py` | Writes `proof_kind` field on every `.sorry-db` entry + `.proof-kind-summary.json`. Headline target. |
 | `make honest` | `classify-proof-kind.py --markdown` | Print the honest breakdown as a markdown table. |
 | `make honesty` | aggregate | Run all five detectors + print the markdown summary. |
@@ -646,11 +646,11 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 |---------|--------|---------|
 | `make axiom-matrix` | `axiom-dependency-matrix.py` | Which experiments validate which axioms. "If axiom X is wrong, which experiments break?" |
 | `make stratification` | `axiom-stratification.py` | Classify 133 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
-| `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 19 found. |
+| `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 20 found. |
 | `make benchmark` | `extract-experiment-benchmark.py` | Extract 176 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
 **Current numbers (session 306, regenerated via `make honesty` + `make axiom-matrix`):**
-- **Honest headline done: 765** = 681 genuine + 19 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. 5 stuck (2 FockSpace mathlib-blockers + 3 HonestGaps paper-§8 permanent admissions). Silent axiom-discharge count is 0.
+- **Honest headline done: 766** = 681 genuine + 20 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. 5 stuck (2 FockSpace mathlib-blockers + 3 HonestGaps paper-§8 permanent admissions). Silent axiom-discharge count is 0.
 - **133 axioms across ≈54 files.** Stratification levels: 10 at mathlib-debt (L2), 27 at physics-standard (L3), 27 at physics-extended (L4; includes 5 new from session-306 SheafOfSorries research-direction axioms), 69 at placeholder (L5). Average trust level ≈2.55.
 - **222 nodes total** (up from 218 with session-306 Metatheory additions).
 - **~33% of axioms have experimental coverage** via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
