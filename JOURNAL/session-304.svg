@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 304 — minimal-scope commit. The validator-warning chase has terminated. Budget at 46%, loop continues.">
+  <title>Session 304 — minimal scope · recursive polish terminates</title>
+  <defs>
+    <radialGradient id="bg304" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg304)"/>
+
+  <text x="450" y="70" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 304 — minimal scope
+  </text>
+  <text x="450" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    session-303.svg had two warnings. Patched them. 5 lines. Commit 489b80f6. That is the session.
+  </text>
+
+  <g transform="translate(450,160)" text-anchor="middle">
+    <circle cx="0" cy="0" r="44" fill="#162a1c" stroke="#6dd58c" stroke-width="1.2"/>
+    <text x="0" y="-2" font-family="ui-monospace, monospace" font-size="11" fill="#6dd58c" font-weight="700">15 / 15</text>
+    <text x="0" y="14" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#b6bfe0">SVGs clean</text>
+  </g>
+
+  <text x="450" y="236" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#6a7590" font-style="italic">
+    The validator-chase loop terminates here. Budget 46%, 100m remaining.
+  </text>
+
+  <text x="450" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#4a5472" font-style="italic">
+    Session 304 · 5 insertions / 5 deletions · arc at rest
+  </text>
+</svg>
