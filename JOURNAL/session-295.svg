@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 295 — the three-section convention. CLAUDE.md gains ## Cross-Surface Linting (Session 290) alongside ## Innovation Tooling (s192) and ## Honest-Count Tooling (s247). Documentation-arc closure for the 289-294 seven-commit loop.">
+  <title>Session 295 — the three-section convention (CLAUDE.md arc closure)</title>
+  <defs>
+    <radialGradient id="bg295" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+    <style>
+      .new-tag { animation: nt 3.2s ease-in-out infinite; }
+      @keyframes nt {
+        0%, 100% { opacity: 0.7; }
+        50%      { opacity: 1.0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg295)"/>
+
+  <!-- title -->
+  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 295 — the three-section convention
+  </text>
+  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    CLAUDE.md already used "## &lt;Topic&gt; Tooling (Session N)" for s192 and s247. Session 295 adds a third entry for s290's glossary linter.
+  </text>
+
+  <!-- =========== THREE SECTION CARDS (teaching the convention) =========== -->
+  <g transform="translate(40,74)" font-family="ui-monospace, monospace">
+
+    <!-- session 192 -->
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="820" height="48" rx="4" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="14" y="18" font-size="11" fill="#a28de8" font-weight="700">## Innovation Tooling (Session 192)</text>
+      <text x="14" y="35" font-size="9" fill="#8892b0" font-style="italic">Seven make-targets for triage / sketches / priority / obligations / axiom-debt / prove / watch — proof-attack infrastructure</text>
+      <text x="810" y="18" text-anchor="end" font-size="9" fill="#6a7590">2026-03</text>
+    </g>
+
+    <!-- session 247 -->
+    <g transform="translate(0,58)">
+      <rect x="0" y="0" width="820" height="48" rx="4" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="14" y="18" font-size="11" fill="#a28de8" font-weight="700">## Honest-Count Tooling (Session 247)</text>
+      <text x="14" y="35" font-size="9" fill="#8892b0" font-style="italic">Five detectors for conditional-form / axiom-discharge / exfalso / unused-hyp / proof-kind — exposes structural fraud</text>
+      <text x="810" y="18" text-anchor="end" font-size="9" fill="#6a7590">2026-04</text>
+    </g>
+
+    <!-- session 290 (NEW, highlighted) -->
+    <g transform="translate(0,116)" class="new-tag">
+      <rect x="0" y="0" width="820" height="48" rx="4" fill="#162a1c" stroke="#6dd58c" stroke-width="1.0"/>
+      <text x="14" y="18" font-size="11" fill="#6dd58c" font-weight="700">## Cross-Surface Linting (Session 290) ← new</text>
+      <text x="14" y="35" font-size="9" fill="#8892b0" font-style="italic">make glossary-semantic — catches slug-in-text vs slug-in-href drift that structural integrity audits pass</text>
+      <text x="810" y="18" text-anchor="end" font-size="9" fill="#6dd58c">2026-04</text>
+    </g>
+  </g>
+
+  <!-- =========== CONVENTION TEMPLATE CALLOUT =========== -->
+  <g transform="translate(40,248)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">
+    <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">THE CONVENTION · three ingredients</text>
+    <g transform="translate(0,14)" font-size="10">
+      <text x="0" y="0" fill="#b6bfe0">①  <tspan fill="#e6eaf2">one paragraph of motivation</tspan> — what drift/gap/failure class the tooling catches</text>
+      <text x="0" y="15" fill="#b6bfe0">②  <tspan fill="#e6eaf2">one command table</tspan> — make-targets with scripts and one-line purposes</text>
+      <text x="0" y="30" fill="#b6bfe0">③  <tspan fill="#e6eaf2">(Session N) tag</tspan> — so future readers know when the tooling entered the project</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <text x="450" y="296" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#4a5472" font-style="italic">
+    Session 295 · commit fcc6a90f · 16 insertions · the 289→295 arc closes at the documentation layer
+  </text>
+</svg>
