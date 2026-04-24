@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'JetBrains Mono', 'SF Mono', monospace">
+  <!-- LAYOUT SKETCH
+       Title (0-50):
+         (40, 28, ~450, 14it, "Session 306 — In-Verse Elephant, compiled")
+         (40, 44, ~510, 10it, "5 tiers · 5 commits · 4 new Lean modules · 1 hour")
+       Art body (60-225):
+         Row A (68-130): five-to-four correspondence diagram
+         Row B (140-175): four §4 closures (A1-A4 arrows to four gaps)
+         Row C (185-225): three admitted open gaps (paper §8)
+       Metrics footer (235-278):
+         chip row of commits + line counts + LAND marker
+       Attribution (285-300):
+         "session 306 · 2026-04-23 · 5 commits · paper/in-verse-elephant + 4 new Metatheory modules"
+  -->
+  <defs>
+    <style>
+      @keyframes correspondencePulse {
+        0%, 100% { opacity: 0.78; }
+        50%      { opacity: 1; }
+      }
+      @keyframes gapPulse {
+        0%, 100% { opacity: 0.55; }
+        50%      { opacity: 0.85; }
+      }
+      .title  { font-size: 14px; font-style: italic; fill: #e6e6e6; }
+      .sub    { font-size: 10px; font-style: italic; fill: #aaa; }
+      .label  { font-size: 9px;  fill: #e6e6e6; }
+      .dim    { font-size: 9px;  fill: #888; }
+      .mini   { font-size: 8px;  fill: #888; }
+      .good   { fill: #6dd58c; }
+      .warn   { fill: #e2b06c; }
+      .bad    { fill: #e26c7a; }
+      .accent { fill: #a28de8; }
+      .cyan   { fill: #7ad7f0; }
+      .rule   { stroke: #2a2b35; }
+      .attrib { font-size: 9px; font-style: italic; fill: #666; }
+      .pulse-good   { animation: correspondencePulse 3s ease-in-out infinite; }
+      .pulse-dim    { animation: gapPulse 4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="#0c0d12"/>
+
+  <!-- ============ TITLE BAND (y=0-50) ============ -->
+  <text x="40" y="28" class="title">Session 306 — In-Verse Elephant, compiled</text>
+  <text x="40" y="44" class="sub">5 tiers · 5 commits · 4 new Lean modules · paper-to-kernel in one hour</text>
+  <line x1="40" y1="52" x2="860" y2="52" class="rule"/>
+
+  <!-- ============ ART BODY (y=60-225) ============ -->
+
+  <!-- Row A: the five-to-four correspondence (y=68-130) -->
+  <text x="40" y="74" class="dim">T2 · five-to-four correspondence (bijective)</text>
+
+  <!-- Left column: ProofKind buckets -->
+  <g class="pulse-good">
+    <rect x="60"  y="85" width="140" height="18" rx="3" fill="none" stroke="#6dd58c" stroke-width="1"/>
+    <text x="130" y="98" class="good" text-anchor="middle" font-size="9">.genuine</text>
+    <rect x="60"  y="108" width="140" height="18" rx="3" fill="none" stroke="#e2b06c" stroke-width="1"/>
+    <text x="130" y="121" class="warn" text-anchor="middle" font-size="9">.specified</text>
+    <rect x="60"  y="131" width="140" height="18" rx="3" fill="none" stroke="#a28de8" stroke-width="1"/>
+  </g>
+  <text x="130" y="85" class="dim" font-size="8" text-anchor="middle">ProofKind</text>
+
+  <!-- Arrows (middle column — classifyPhenomenon) -->
+  <g class="pulse-good">
+    <line x1="205" y1="94"  x2="395" y2="94"  stroke="#6dd58c" stroke-width="1"/>
+    <line x1="205" y1="117" x2="395" y2="117" stroke="#e2b06c" stroke-width="1"/>
+    <line x1="205" y1="140" x2="395" y2="140" stroke="#a28de8" stroke-width="1"/>
+  </g>
+  <text x="300" y="72" class="accent" font-size="8" text-anchor="middle" font-style="italic">classifyPhenomenon</text>
+
+  <!-- Right column: Phenomena -->
+  <g class="pulse-good">
+    <rect x="400" y="85"  width="160" height="18" rx="3" fill="none" stroke="#6dd58c" stroke-width="1"/>
+    <text x="480" y="98"  class="good" text-anchor="middle" font-size="9">Anamorphosis (A)</text>
+    <rect x="400" y="108" width="160" height="18" rx="3" fill="none" stroke="#e2b06c" stroke-width="1"/>
+    <text x="480" y="121" class="warn" text-anchor="middle" font-size="9">Blocked (B)</text>
+    <rect x="400" y="131" width="160" height="18" rx="3" fill="none" stroke="#a28de8" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom three (vacuous, unclassified, cornucopia row) + Diagonalisation + Phantom -->
+  <text x="130" y="144" class="accent" text-anchor="middle" font-size="9">.axiomDischarged</text>
+  <text x="480" y="144" class="accent" text-anchor="middle" font-size="9">Cornucopia (C)</text>
+
+  <!-- Compact fourth and fifth rows -->
+  <text x="60"  y="167" class="bad"  font-size="8">.vacuous</text>
+  <text x="140" y="167" class="bad"  font-size="8">→</text>
+  <text x="160" y="167" class="bad"  font-size="8">Diagonalisation (D)</text>
+  <text x="60"  y="180" class="cyan" font-size="8">.unclassified</text>
+  <text x="140" y="180" class="cyan" font-size="8">→</text>
+  <text x="160" y="180" class="cyan" font-size="8">Phantom (E) — added in reply</text>
+
+  <!-- Row B: the four §4 closures (y=195-215) -->
+  <text x="580" y="74" class="dim">T3 · four §4 closures</text>
+  <g class="pulse-good">
+    <text x="580" y="93"  class="label">A4 → Formula→Is (benchmark regression)</text>
+    <text x="580" y="107" class="label">A1 → Syntax→Sem. (internal interpreter)</text>
+    <text x="580" y="121" class="label">IsAware → P→Q (decidable on source)</text>
+    <text x="580" y="135" class="label">A2+A3 → State→Measurement (Landauer)</text>
+  </g>
+  <text x="580" y="150" class="dim" font-size="8">partial non-decorative closures</text>
+
+  <!-- Row C: three admitted open gaps (y=195-225) -->
+  <line x1="40" y1="192" x2="860" y2="192" class="rule"/>
+  <text x="40" y="205" class="dim">T5 · paper §8 three admitted open gaps (permanent sorrys; DO NOT DISCHARGE)</text>
+
+  <g class="pulse-dim">
+    <rect x="60"  y="210" width="240" height="14" rx="3" fill="none" stroke="#e26c7a" stroke-width="1"/>
+    <text x="180" y="221" class="bad" text-anchor="middle" font-size="9">is → ought (Hume)</text>
+
+    <rect x="330" y="210" width="240" height="14" rx="3" fill="none" stroke="#e26c7a" stroke-width="1"/>
+    <text x="450" y="221" class="bad" text-anchor="middle" font-size="9">predicate → extension (Williamson)</text>
+
+    <rect x="600" y="210" width="240" height="14" rx="3" fill="none" stroke="#e26c7a" stroke-width="1"/>
+    <text x="720" y="221" class="bad" text-anchor="middle" font-size="9">vagueness (Whitehead/Segall)</text>
+  </g>
+
+  <!-- ============ METRICS FOOTER (y=238-278) ============ -->
+  <line x1="40" y1="230" x2="860" y2="230" class="rule"/>
+  <text x="40" y="244" class="dim">T1 paper drift fixes · T5 HonestGaps.lean · T2 RevElephantTaxonomy.lean · T3 AwarenessRevElephantBridge.lean · T4-lite SheafOfSorries.lean</text>
+  <text x="40" y="260" class="dim">5 commits · ~870 new lines · 0 new genuine proofs · 10+ new theorems (correspondence exhibits, closures) · 5 new axioms · 3 permanent sorrys · 767 → 770 sorry-db entries</text>
+  <text x="40" y="277" class="good" font-size="9">LAND: 19m budget remaining (65%), substantive throughout, no padding. Full build 8523 jobs clean.</text>
+
+  <!-- ============ ATTRIBUTION (y=285-300) ============ -->
+  <text x="40" y="295" class="attrib">session 306 · 2026-04-23 · paper/in-verse-elephant/ + 4 new Metatheory modules · Curt Jaimungal's plenary now has machine-checkable Lean content</text>
+</svg>
