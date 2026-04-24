@@ -84,6 +84,30 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-04-24-008",
+      "created_at": "2026-04-24T21:41:50Z",
+      "expires_at": "2026-05-24T21:41:50Z",
+      "session": 311,
+      "level": 2,
+      "title": "Phase 2.1: boundary enforcement (research-gated tag + autonomy-scope-filter)",
+      "rationale": "MUST-APPROVE-FIRST item before any Phase 2 proof work per the plan's gating rules. Add 'research_gated: bool' + 'blocker_description: str' fields to .sorry-db. Seed: Yang-Mills 4D capstones (Balaban blocker), AWARENESS A2/A3/A4 axioms (human-research blockers), 2 FockSpace completeness sorrys (fatigued_mathlib_blocker). Build scripts/autonomy-scope-filter.py that strips these from priority-ranking for autonomous loops, surfaces them separately with loud 'not authorized for autonomous attack' rejection. Add --autonomous flag to scripts/assign-targets.py. Without this, autonomous loop could burn a 5h budget on Yang-Mills at 2 AM. See plan \u00a7 The boundary \u2014 mechanized.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-04-24-009",
+      "created_at": "2026-04-24T21:41:50Z",
+      "expires_at": "2026-05-24T21:41:50Z",
+      "session": 311,
+      "level": 2,
+      "title": "make end stub-journal guard should BLOCK, not just warn",
+      "rationale": "Session 311: make end auto-generated session-311.md as a template stub, warned with a big red box, but committed + pushed it anyway. Per DIRECTIVES.md 'Write real journal content BEFORE session-loop resume or make end \u2014 stubs get published.' The guard exists in end-session.sh but is non-blocking. Fix: if stub detected AND SESSION_STUB_OK=0 (default), exit 1 before Phase D (commit). Opt-out: SESSION_STUB_OK=1 make end. Mirror the EFFORT_AUDIT_SKIP pattern. Core machinery change \u2014 end-session.sh is load-bearing.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

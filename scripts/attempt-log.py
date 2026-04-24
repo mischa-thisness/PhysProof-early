@@ -163,7 +163,12 @@ def main():
     if args.key_error:
         attempt['key_error'] = args.key_error
 
-    if 'attempt_history' not in sorry:
+    # Handle three states: missing key, key with None value, key with list.
+    # The bug was: `if 'attempt_history' not in sorry` only catches missing;
+    # when value is None (common on legacy records), `.append` crashes AND
+    # effort-session-audit.py reads None as 'no attempts this session'.
+    # See session 311 journal for full diagnosis.
+    if sorry.get('attempt_history') is None:
         sorry['attempt_history'] = []
     sorry['attempt_history'].append(attempt)
 

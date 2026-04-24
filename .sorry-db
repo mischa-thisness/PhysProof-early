@@ -25269,8 +25269,8 @@
         "free_field"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-24T15:26:12.007241",
-      "last_attempt_notes": "[fail] postmortem:cascade-replication: Cascade count 25 (s310) matches 22 (s269 Agent A) within noise. Structural confirmation across 2 data points. Root cause: step 1 continuity harness for creationComponent/annihilationComponent is prerequisite; see docs/FOCKSPACE-BLUEPRINT.md.",
+      "last_attempt": "2026-04-24T15:41:17.473611",
+      "last_attempt_notes": "[fail] postmortem:cascade-replication: Cascade count 25 (s310) matches 22 (s269 Agent A) within noise. Structural confirmation across 2 data points. Step 1 continuity harness prerequisite; see docs/FOCKSPACE-BLUEPRINT.md.",
       "tags": [
         "mathlib-blocker",
         "completeness",
@@ -25285,7 +25285,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "stuck",
+      "attempt_history": [
+        {
+          "session": 310,
+          "strategy": "postmortem:cascade-replication",
+          "result": "fail",
+          "reason": "Cascade count 25 (s310) matches 22 (s269 Agent A) within noise. Structural confirmation across 2 data points. Step 1 continuity harness prerequisite; see docs/FOCKSPACE-BLUEPRINT.md.",
+          "timestamp": "2026-04-24T15:41:17.473611"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -25415,7 +25424,7 @@
         "free_field"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-24T15:26:12.074030",
+      "last_attempt": "2026-04-24T15:41:29.268924",
       "last_attempt_notes": "[fail] postmortem:paired-with-boson: Not separately attempted in s310 \u2014 blueprint specifies Fermion refactor parallels Boson via HilbertExteriorPower. Closing Boson unlocks Fermion path.",
       "tags": [
         "mathlib-blocker",
@@ -25431,7 +25440,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "stuck",
+      "attempt_history": [
+        {
+          "session": 310,
+          "strategy": "postmortem:paired-with-boson",
+          "result": "fail",
+          "reason": "Not separately attempted in s310 \u2014 blueprint specifies Fermion refactor parallels Boson via HilbertExteriorPower. Closing Boson unlocks Fermion path.",
+          "timestamp": "2026-04-24T15:41:29.268924"
+        }
+      ]
     },
     {
       "attempts": 0,
