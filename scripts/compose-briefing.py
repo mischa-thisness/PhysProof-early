@@ -55,6 +55,12 @@ TMPDIR_SESSION = Path(os.environ.get("TMPDIR_SESSION", "/tmp/physproof-session")
 SESSION_ID = os.environ.get("SESSION_ID", "???")
 WARM_START = os.environ.get("WARM_START", "false") == "true"
 
+# Session 311: lazy-tier refactor. REFERENCE + SELF-AUDIT are written to
+# separate files so the main briefing stays fast to ingest. Claude reads
+# them on demand via the Read tool. Set BRIEFING_LAZY=0 to opt out and get
+# the old monolithic briefing back. See docs/AUTONOMOUS-GOVERNANCE.md.
+BRIEFING_LAZY = os.environ.get("BRIEFING_LAZY", "1") != "0"
+
 BUILD_CACHED = os.environ.get("BUILD_CACHED", "false") == "true"
 ERRORS = int(os.environ.get("ERRORS", "0") or "0")
 BUILD_ERRORS = os.environ.get("BUILD_ERRORS", "")
@@ -253,6 +259,65 @@ def split_headings(text: str) -> Dict[str, str]:
 # ──────────────────────────────────────────────────────────────────────────────
 
 
+def lazy_tier_pointer(tier_label: str, filename: str, section_titles: List[str]) -> str:
+    """Render the pointer stub that replaces a lazy tier's inline content.
+
+    Session 311: REFERENCE + SELF-AUDIT tiers are lazy-loaded. The main briefing
+    gets a compact stub listing the sections available in the separate file,
+    so Claude knows exactly what to Read if a question routes there.
+
+    The full tier content is written to a sibling file by write_lazy_tier().
+    """
+    lines = [
+        f"_Lazy-loaded to keep the main briefing fast ({len(section_titles)} sections in separate file)._",
+        "",
+        f"**Full content → `{filename}`**",
+        "",
+        "Sections available (Read that file on demand):",
+        "",
+    ]
+    for t in section_titles:
+        lines.append(f"- {t}")
+    lines.append("")
+    lines.append("```")
+    lines.append(f"# To load the full {tier_label} tier, Read: {filename}")
+    lines.append("```")
+    return "\n".join(lines)
+
+
+def write_lazy_tier(filename: str, tier_label: str, tier_blocks: List[Tuple[str, str]]) -> int:
+    """Write a lazy tier to its own file. Returns the byte size written.
+
+    The lazy tier file is self-contained: header, fingerprinted sections,
+    footer. Mirrors the main briefing format so Claude can Read it as a
+    standalone document.
+    """
+    out: List[str] = []
+    out.append(f"# Session {SESSION_ID} Briefing — {tier_label} tier")
+    out.append("")
+    out.append(f"_Lazy-loaded tier. Main briefing: `.session-briefing.md`._")
+    out.append(f"_Generated {now_iso()}._")
+    out.append("")
+    for title, body in tier_blocks:
+        fp = fingerprint(body or "")
+        out.append(f"## {title}   <!-- fp:{fp} -->")
+        out.append("")
+        out.append(body.strip() if body else "_(empty)_")
+        out.append("")
+    out.append("```")
+    out.append(
+        f"· end of {tier_label} tier · session {SESSION_ID} · "
+        f"{len(tier_blocks)} sections · "
+        f"{sum(len(b) for _, b in tier_blocks)} bytes · "
+        f"{now_iso()} ·"
+    )
+    out.append("```")
+    text = "\n".join(out)
+    path = PROJECT_DIR / filename
+    path.write_text(text, encoding="utf-8")
+    return path.stat().st_size
+
+
 def creative_header() -> str:
     """A deliberately distinctive header so Claude notices this is the new-format briefing."""
     art = [
@@ -297,6 +362,25 @@ def s_regime() -> str:
     can consume the same classification without re-running the detector.
     """
     return run_helper("regime-detect.py", "--write-json", str(PROJECT_DIR / ".regime.json"))
+
+
+def s_governance() -> str:
+    """Governance capsule — collaboration state at a glance.
+
+    Session 311 (first Phase 1 deliverable of the Autonomous Governance Layer).
+    Wraps scripts/governance-state.py to surface:
+      - Regime (PROOF / HOUSEKEEPING / LAND) + reason
+      - Budget usage + remaining
+      - Directives count (from DIRECTIVES.md)
+      - Open proposals with IDs (from .proposals.json)
+      - Meta-review due date
+      - Anchor health (Yang-Mills · It from Bit · AWARENESS)
+      - Honest-count breakdown
+
+    Placed in the BRIEF tier so governance state is the first thing Claude
+    reads after mandatory docs + meta. See AUTONOMY.md + docs/AUTONOMOUS-GOVERNANCE.md.
+    """
+    return run_helper("governance-state.py")
 
 
 def s_diff(main_sections: Dict[str, str]) -> str:
@@ -706,7 +790,19 @@ def s_mandatory_docs() -> str:
         # early is honest vs. under-scoping. Consumed by the loop's
         # regime gate (check_regime in session-loop.sh).
         "LAND-CRITERIA.md",
+        # Added session 311 (governance layer): architecture doc for the
+        # autonomous-governance stack (proposal queue, meta-review, drift
+        # detection). Pairs with AUTONOMY.md + DIRECTIVES.md at repo root
+        # (surfaced separately below since they live outside docs/).
+        "AUTONOMOUS-GOVERNANCE.md",
     }
+
+    # Repo-root governance files (not under docs/) that are also always-load.
+    # Session 311 established these as part of the collaboration contract.
+    root_always_load = [
+        ("AUTONOMY.md", "collaboration contract — 5 initiative levels + 10 invariants"),
+        ("DIRECTIVES.md", "Mischa's standing operational directives (precedence over CLAUDE.md defaults)"),
+    ]
 
     out = [
         "**This is a hard instruction, not a suggestion.** Before taking any action",
@@ -719,6 +815,16 @@ def s_mandatory_docs() -> str:
     ]
     listed_always: List[str] = []
     listed_ref: List[str] = []
+    # Repo-root governance files come first — they are the collaboration
+    # contract, not documentation. Always read before anything else.
+    for name, purpose in root_always_load:
+        p = PROJECT_DIR / name
+        if p.exists():
+            try:
+                size = p.stat().st_size
+            except OSError:
+                size = 0
+            listed_always.append(f"- `{name}` ({size:,} bytes) — {purpose}")
     for p in files:
         rel = p.relative_to(PROJECT_DIR)
         try:
@@ -1139,10 +1245,17 @@ def s_instructions(session_file: str) -> str:
 def compose() -> str:
     """Render the full briefing. Section order follows attention economics:
     BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT.
-    Size is unbounded by design (1M context)."""
+
+    Session 311 (prop-001): BRIEF + AWARENESS + INVESTIGATIVE render inline
+    to `.session-briefing.md`; REFERENCE + SELF-AUDIT are written to separate
+    sidecar files (`.session-briefing.reference.md`, `.session-briefing.self-audit.md`)
+    when BRIEFING_LAZY=1 (default). Pointer stubs in the main briefing tell
+    Claude what's available and how to Read it. Set BRIEFING_LAZY=0 to
+    restore the old monolithic format.
+    """
     session_file = f"JOURNAL/session-{int(SESSION_ID):03d}.md" if SESSION_ID.isdigit() else f"JOURNAL/session-{SESSION_ID}.md"
 
-    # Collect main sections for diff
+    # Collect ALL sections (inline + lazy) for next-briefing diff.
     main_sections_for_diff: Dict[str, str] = {}
 
     # Emit tier-boundary events so the live dashboard sees compose progress
@@ -1151,91 +1264,129 @@ def compose() -> str:
     emit("briefing", target_id, "compose start", depth=2)
 
     # ── BRIEF layer ────────────────────────────────────────────────────────
-    emit("briefing", target_id, "tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)")
-    blocks: List[Tuple[str, str]] = []
+    emit("briefing", target_id, "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)")
+    brief_blocks: List[Tuple[str, str]] = []
     # Hard directive: the orchestrator must Read every docs/*.md before acting.
     # Placed first so it is impossible to miss. See s_mandatory_docs() docstring.
-    blocks.append(("MANDATORY DOCS — read before any action", s_mandatory_docs()))
-    blocks.append(("Briefing meta", s_meta()))
-    blocks.append(("Budget capsule", s_budget()))
+    brief_blocks.append(("MANDATORY DOCS — read before any action", s_mandatory_docs()))
+    brief_blocks.append(("Briefing meta", s_meta()))
+    brief_blocks.append(("Budget capsule", s_budget()))
     # Regime capsule (session 308): tells Claude whether to treat this session
     # as PROOF / HOUSEKEEPING / LAND *before* reading the tactical detail.
-    # Routes ready-pool exhaustion into an explicit LAND signal so the loop
-    # doesn't under-scope like session 307 did.
-    blocks.append(("Regime & scope (this session)", s_regime()))
+    brief_blocks.append(("Regime & scope (this session)", s_regime()))
+    # Governance capsule (session 311, prop-001): regime + budget + proposals +
+    # directives + meta-review + anchors + honest-count, at a glance. First
+    # thing Claude reads after mandatory docs + regime. See AUTONOMY.md.
+    brief_blocks.append(("Governance state (collaboration at a glance)", s_governance()))
 
-    # Need the main_sections_for_diff populated before diff — use fingerprints afterwards
-    # So compute this diff without section cross-checks first, add them in closing self-audit.
-    diff_block = diff_prev({})  # initial diff without sections
-    blocks.append(("Δ since last briefing", diff_block))
+    # Diff computed without section cross-checks first; fingerprints added later.
+    diff_block = diff_prev({})
+    brief_blocks.append(("Δ since last briefing", diff_block))
 
-    blocks.append(("Heartbeat digest (your own most-recent voice)", s_heartbeat_digest()))
-    blocks.append(
+    brief_blocks.append(("Heartbeat digest (your own most-recent voice)", s_heartbeat_digest()))
+    brief_blocks.append(
         ("LLM-synthesized narrative (cross-session threads · texture · tensions)",
          s_llm_narrative())
     )
-    blocks.append(("Strategic carry-forward (what you told yourself to do)", s_carryforward()))
-    blocks.append(("Today's plausible plays", s_plausible_plays()))
-    blocks.append(("Per-target strategy cards", s_strategy_cards()))
-    blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
-    blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
+    brief_blocks.append(("Strategic carry-forward (what you told yourself to do)", s_carryforward()))
+    brief_blocks.append(("Today's plausible plays", s_plausible_plays()))
+    brief_blocks.append(("Per-target strategy cards", s_strategy_cards()))
+    brief_blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
+    brief_blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
 
     # ── AWARENESS layer ────────────────────────────────────────────────────
     emit("briefing", target_id, "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)")
-    blocks.append(("Build status", s_build_status()))
-    blocks.append(("Sorry progress", s_sorry_table()))
-    blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
-    blocks.append(("Integrity check (23 dimensions)", s_integrity()))
-    blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
-    blocks.append(("Permanent admissions (DO NOT DISCHARGE)", s_permanent_admissions()))
+    awareness_blocks: List[Tuple[str, str]] = []
+    awareness_blocks.append(("Build status", s_build_status()))
+    awareness_blocks.append(("Sorry progress", s_sorry_table()))
+    awareness_blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
+    awareness_blocks.append(("Integrity check (23 dimensions)", s_integrity()))
+    awareness_blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
+    awareness_blocks.append(("Permanent admissions (DO NOT DISCHARGE)", s_permanent_admissions()))
 
     # ── INVESTIGATIVE layer ────────────────────────────────────────────────
     emit("briefing", target_id, "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)")
-    blocks.append(("Contagion-aware priority ranking", s_priority()))
-    blocks.append(("Statement triage", s_triage()))
-    blocks.append(("Near-complete proof sketches (>70% done)", s_sketches()))
-    blocks.append(("Axiom dependency per target (trust + experiments)", s_axiom_deps()))
-    blocks.append(("Axiom stratification (trust levels)", s_stratification()))
-    blocks.append(("Conditional-form tautologies (done-count inflation check)", s_conditional()))
-    blocks.append(("Calibration delta (sorry-db changes since last briefing)", s_calibration_delta()))
-    blocks.append(("Axiom-experiment dependency matrix", s_axiom_matrix()))
-    blocks.append(("Experiment benchmark (empirical grounding)", s_benchmark()))
-    blocks.append(("Cross-session digest (last 80 sessions)", s_cross_session_digest()))
-    blocks.append(("Difficulty calibration errors (last 160 events)", s_difficulty_calibrations()))
-    blocks.append(("Cheat detectors", s_cheat_detectors()))
-    blocks.append(("Target knowledge (accumulated, per target)", s_target_knowledge()))
-    blocks.append(("Batch targets (easy/trivial grouped by file)", s_batch_targets()))
-    blocks.append(("Codebase audit (dynamic, by difficulty + file)", s_codebase_audit()))
+    investigative_blocks: List[Tuple[str, str]] = []
+    investigative_blocks.append(("Contagion-aware priority ranking", s_priority()))
+    investigative_blocks.append(("Statement triage", s_triage()))
+    investigative_blocks.append(("Near-complete proof sketches (>70% done)", s_sketches()))
+    investigative_blocks.append(("Axiom dependency per target (trust + experiments)", s_axiom_deps()))
+    investigative_blocks.append(("Axiom stratification (trust levels)", s_stratification()))
+    investigative_blocks.append(("Conditional-form tautologies (done-count inflation check)", s_conditional()))
+    investigative_blocks.append(("Calibration delta (sorry-db changes since last briefing)", s_calibration_delta()))
+    investigative_blocks.append(("Axiom-experiment dependency matrix", s_axiom_matrix()))
+    investigative_blocks.append(("Experiment benchmark (empirical grounding)", s_benchmark()))
+    investigative_blocks.append(("Cross-session digest (last 80 sessions)", s_cross_session_digest()))
+    investigative_blocks.append(("Difficulty calibration errors (last 160 events)", s_difficulty_calibrations()))
+    investigative_blocks.append(("Cheat detectors", s_cheat_detectors()))
+    investigative_blocks.append(("Target knowledge (accumulated, per target)", s_target_knowledge()))
+    investigative_blocks.append(("Batch targets (easy/trivial grouped by file)", s_batch_targets()))
+    investigative_blocks.append(("Codebase audit (dynamic, by difficulty + file)", s_codebase_audit()))
 
-    # ── REFERENCE layer ────────────────────────────────────────────────────
+    # ── REFERENCE layer (lazy-loaded by default) ───────────────────────────
     emit("briefing", target_id, "tier: REFERENCE (koans · docs · intelligence · history · git · index)")
-    blocks.append(("Open questions carried forward (unresolved koans)", s_open_questions()))
-    blocks.append(("Docs excerpts (pitfalls · pillars · effort ladder)", s_docs_excerpts()))
-    blocks.append(("Papers index (184 formal scholarship papers in `Papers/`)", s_papers_index()))
-    blocks.append(("Intelligence summary (compliance · retro · journal · analytics)", s_intelligence()))
-    blocks.append(("Emission health (daemons · queue · last activity)", s_emission_health()))
-    blocks.append(("Recent session context (last 16, compact)", s_session_context()))
-    blocks.append(("Session history synthesis (last 30, full bodies)", s_history_synthesis()))
-    blocks.append(("Changes since last session (git)", s_git_context()))
-    blocks.append(("Hypothesis annotations", s_hypothesis()))
-    blocks.append(("Lean file index (filtered: open-sorrys + recent)", s_lean_index()))
+    reference_blocks: List[Tuple[str, str]] = []
+    reference_blocks.append(("Open questions carried forward (unresolved koans)", s_open_questions()))
+    reference_blocks.append(("Docs excerpts (pitfalls · pillars · effort ladder)", s_docs_excerpts()))
+    reference_blocks.append(("Papers index (184 formal scholarship papers in `Papers/`)", s_papers_index()))
+    reference_blocks.append(("Intelligence summary (compliance · retro · journal · analytics)", s_intelligence()))
+    reference_blocks.append(("Emission health (daemons · queue · last activity)", s_emission_health()))
+    reference_blocks.append(("Recent session context (last 16, compact)", s_session_context()))
+    reference_blocks.append(("Session history synthesis (last 30, full bodies)", s_history_synthesis()))
+    reference_blocks.append(("Changes since last session (git)", s_git_context()))
+    reference_blocks.append(("Hypothesis annotations", s_hypothesis()))
+    reference_blocks.append(("Lean file index (filtered: open-sorrys + recent)", s_lean_index()))
 
-    # ── SELF-AUDIT + instructions ──────────────────────────────────────────
+    # ── SELF-AUDIT + instructions (lazy-loaded by default) ─────────────────
     emit("briefing", target_id, "tier: SELF-AUDIT (blind spots · instructions)")
-    blocks.append(("Known blind spots (what this briefing didn't tell you)", s_self_audit()))
-    blocks.append((f"Your instructions for session {SESSION_ID}", s_instructions(session_file)))
+    self_audit_blocks: List[Tuple[str, str]] = []
+    self_audit_blocks.append(("Known blind spots (what this briefing didn't tell you)", s_self_audit()))
+    self_audit_blocks.append((f"Your instructions for session {SESSION_ID}", s_instructions(session_file)))
 
-    # Collect fingerprints for the main sections (for next-briefing diff).
-    for title, body in blocks:
+    # Assemble main inline blocks. BRIEFING_LAZY controls whether REFERENCE +
+    # SELF-AUDIT go inline (old behaviour) or to sidecar files (new default).
+    main_blocks: List[Tuple[str, str]] = []
+    main_blocks.extend(brief_blocks)
+    main_blocks.extend(awareness_blocks)
+    main_blocks.extend(investigative_blocks)
+
+    if BRIEFING_LAZY:
+        ref_filename = ".session-briefing.reference.md"
+        audit_filename = ".session-briefing.self-audit.md"
+        ref_size = write_lazy_tier(ref_filename, "REFERENCE", reference_blocks)
+        audit_size = write_lazy_tier(audit_filename, "SELF-AUDIT", self_audit_blocks)
+        emit("briefing", target_id, f"REFERENCE tier → {ref_filename} ({ref_size // 1024}KB, lazy)")
+        emit("briefing", target_id, f"SELF-AUDIT tier → {audit_filename} ({audit_size // 1024}KB, lazy)")
+
+        main_blocks.append((
+            "REFERENCE tier (lazy-loaded)",
+            lazy_tier_pointer("REFERENCE", ref_filename, [t for t, _ in reference_blocks]),
+        ))
+        main_blocks.append((
+            "SELF-AUDIT tier (lazy-loaded)",
+            lazy_tier_pointer("SELF-AUDIT", audit_filename, [t for t, _ in self_audit_blocks]),
+        ))
+    else:
+        main_blocks.extend(reference_blocks)
+        main_blocks.extend(self_audit_blocks)
+
+    # Collect fingerprints for ALL sections (inline + lazy) so diff_prev can
+    # still detect change in the lazy tiers across sessions.
+    for title, body in main_blocks:
         main_sections_for_diff[title] = body
+    if BRIEFING_LAZY:
+        for title, body in reference_blocks:
+            main_sections_for_diff[title] = body
+        for title, body in self_audit_blocks:
+            main_sections_for_diff[title] = body
 
-    # ── Render ────────────────────────────────────────────────────────────
+    # ── Render main briefing ──────────────────────────────────────────────
     out: List[str] = []
     out.append(f"# Session {SESSION_ID} Briefing — {now_iso()}")
     out.append("")
     out.append(creative_header())
     out.append("")
-    for title, body in blocks:
+    for title, body in main_blocks:
         fp = fingerprint(body or "")
         out.append(f"## {title}   <!-- fp:{fp} -->")
         out.append("")
@@ -1243,11 +1394,16 @@ def compose() -> str:
         out.append("")
 
     # Final closing
+    total_bytes = sum(len(b) for _, b in main_blocks)
+    lazy_suffix = ""
+    if BRIEFING_LAZY:
+        lazy_suffix = " · REFERENCE + SELF-AUDIT in sidecar files"
     out.append("```")
-    out.append(f"· end of briefing · session {SESSION_ID} · "
-               f"{len(blocks)} sections · "
-               f"{sum(len(b) for _, b in blocks)} bytes · "
-               f"{now_iso()} ·")
+    out.append(
+        f"· end of briefing · session {SESSION_ID} · "
+        f"{len(main_blocks)} sections · {total_bytes} bytes{lazy_suffix} · "
+        f"{now_iso()} ·"
+    )
     out.append("```")
     return "\n".join(out)
 
