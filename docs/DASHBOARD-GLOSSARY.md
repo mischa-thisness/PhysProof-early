@@ -50,7 +50,7 @@ One work slot bracketed by `make session` (opens) and `make end` (closes + commi
 
 A structural template in `PhysProof/Foundations/`: three existing benchmark Measurements, independently authored for different physical regimes, share a single mathematical fixed point. The Triangle module witnesses the unity at the Lean type level — a `structure` whose three fields reference the Measurements plus accessor lemmas that the shared constant is the same. Three families have been formalized:
 
-- **Information-thermodynamic** (`InformationThermodynamics/Triangle.lean`) — Landauer / Szilard / Mandelstam-Tamm, through-line $kT \ln 2$
+- **Information-thermodynamic** (`InformationThermodynamics/ThermoTriangle.lean`) — Landauer / Szilard / Mandelstam-Tamm, through-line $kT \ln 2$
 - **Holographic** (`Holography/BekensteinBousso.lean`) — Bekenstein weak-gravity / Bekenstein-Hawking horizon / Bousso covariant, through-line $1/4$
 - **Pregeometric** (`Pregeometry/Triangle.lean`) — causal-set / spin-network / LQC-bounce, through-line minimum discrete quantum $\ge 1$
 

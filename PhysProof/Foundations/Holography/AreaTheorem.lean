@@ -105,7 +105,7 @@ PAPER: Isi, Farr, Giesler, Chatziioannou, "Testing the black-hole area law with 
   "First observational test of Hawking's area theorem using GW150914 data. Inspiral and ringdown signals analyzed separately; area increase verified at 97% confidence."
 -/
 
-import PhysProof.Validation.GravitationalWaveTest
+import PhysProof.Validation.CosmologyGravity.GravitationalWaveTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -122,7 +122,7 @@ namespace Holography
     The three GW150914 Measurements referenced below
     (`gw150914_final_mass`, `gw150914_primary_initial_mass`,
     `gw150914_secondary_initial_mass`, `gw150914_energy_radiated`)
-    all live in `PhysProof/Validation/GravitationalWaveTest.lean`
+    all live in `PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean`
     — the canonical home of LIGO-Virgo experimental data. This
     module imports them and builds the Hawking-area-theorem
     structural content on top. -/

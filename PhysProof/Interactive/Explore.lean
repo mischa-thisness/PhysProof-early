@@ -77,7 +77,7 @@ PAPER: S. Navas et al. (PDG), "Review of Particle Physics", Phys. Rev. D 110, 03
 
 
 import PhysProof.Validation.FundamentalConstantsTest
-import PhysProof.Validation.BellTest
+import PhysProof.Validation.ParticlePhysics.BellTest
 import PhysProof.Foundations.ItFromBit.Interpreter
 import PhysProof.Foundations.ItFromBit.GapDetector
 import PhysProof.Foundations.CellularAutomata

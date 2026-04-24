@@ -47,7 +47,7 @@ This module completes a trio of structural Triangle families in
 
 | Family | File | Shared through-line |
 |--------|------|-------------------|
-| Information-thermodynamic | `InformationThermodynamics/Triangle.lean` (session 272) | `kT ln 2` fixed point |
+| Information-thermodynamic | `InformationThermodynamics/ThermoTriangle.lean` (session 272) | `kT ln 2` fixed point |
 | Holographic | `Holography/BekensteinBousso.lean` (session 276) | geometric constant `1/4` |
 | Pregeometric | `Pregeometry/Triangle.lean` (this file, session 280) | minimum discrete quantum |
 
@@ -107,9 +107,9 @@ PAPER: Bojowald, "Absence of a singularity in loop quantum cosmology", Phys. Rev
   "LQC bounce: the Big Bang singularity is replaced by a bounce at critical energy density. Foundational for LQC as a discretized quantum-cosmology model."
 -/
 
-import PhysProof.Validation.BenincasaDowkerTest
-import PhysProof.Validation.SpinNetworkTest
-import PhysProof.Validation.LoopQuantumCosmologyBounceTest
+import PhysProof.Validation.QuantumGravity.BenincasaDowkerTest
+import PhysProof.Validation.QuantumGravity.SpinNetworkTest
+import PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -75,10 +75,10 @@ PAPER: Popper, "The Logic of Scientific Discovery", Routledge (1959)
   "Reproducibility as a cornerstone of the scientific method"
 -/
 
-import PhysProof.Validation.BellTest
-import PhysProof.Validation.GlueballTest
-import PhysProof.Validation.WBosonTest
-import PhysProof.Validation.AsymptoticFreedomTest
+import PhysProof.Validation.ParticlePhysics.BellTest
+import PhysProof.Validation.ParticlePhysics.GlueballTest
+import PhysProof.Validation.ParticlePhysics.WBosonTest
+import PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

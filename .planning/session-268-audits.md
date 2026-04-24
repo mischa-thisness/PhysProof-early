@@ -40,7 +40,7 @@ No JSON-parse-with-manual-fallback patterns were found. The only `try: json.load
 
 ### Summary
 
-`PhysProof/Validation/ImmirziBarberoTest.lean` (session 267) publishes
+`PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean` (session 267) publishes
 three literature values for the Immirzi-Barbero parameter γ: ABCK 1998
 at `20743/100000 ≈ 0.20743`, Dreyer 2003 at `12416/100000 ≈ 0.12416`
 (with claimed formula `ln 3 / (2π√2)`), and Meissner 2004 at
@@ -112,7 +112,7 @@ in-session surgical edit.
 
 ### Applied
 
-**No.** The file `PhysProof/Validation/ImmirziBarberoTest.lean` is
+**No.** The file `PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean` is
 unchanged. Correcting the two inconsistent decimals to their canonical
 values would either (a) break the `theoreticalBound` Set.Icc for ABCK
 (0.12738 ∉ [0.2, 0.215]) — a build break — or (b) require simultaneously

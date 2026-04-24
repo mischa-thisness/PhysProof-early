@@ -45,11 +45,11 @@ Verify that definitions and theorems have the expected types. Placed in a `/-! #
 
 **Convention:** Every public definition and theorem in Validation files gets a `#check`. Analysis/Physics files use `#check` selectively for key definitions.
 
-**Location:** `PhysProof/Validation/BellTest.lean` (lines 270-305), `PhysProof/Validation/SpectralTest.lean` (lines 314-349), `PhysProof/Validation/HiggsTest.lean` (lines 127-132).
+**Location:** `PhysProof/Validation/ParticlePhysics/BellTest.lean` (lines 270-305), `PhysProof/Validation/ParticlePhysics/SpectralTest.lean` (lines 314-349), `PhysProof/Validation/ParticlePhysics/HiggsTest.lean` (lines 127-132).
 
 ### 2. `example` Statements
 
-Instantiate definitions on concrete values and verify expected results at compile time. Heavily used in `PhysProof/Validation/ConstructiveQFTTest.lean` (~50 examples).
+Instantiate definitions on concrete values and verify expected results at compile time. Heavily used in `PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean` (~50 examples).
 
 ```lean
 -- Verify beta coefficient for SU(2)
@@ -205,11 +205,11 @@ The `PhysProof/Validation/` directory (21 files) is the "experimental physics te
 - `PhysProof/Validation/Consistency.lean` -- `consistentWith` definition
 - `PhysProof/Validation/Falsifiability.lean` -- `falsifies` (modus tollens wrapper)
 - `PhysProof/Validation/TestablePrediction.lean` -- generic typeclass
-- `PhysProof/Validation/BellTest.lean` -- 4 Bell test experiments
-- `PhysProof/Validation/SpectralTest.lean` -- hydrogen spectral lines
-- `PhysProof/Validation/HiggsTest.lean` -- Higgs boson mass
-- `PhysProof/Validation/QCDTest.lean` -- proton mass / QCD
-- `PhysProof/Validation/ConstructiveQFTTest.lean` -- ~50 `example` tests
+- `PhysProof/Validation/ParticlePhysics/BellTest.lean` -- 4 Bell test experiments
+- `PhysProof/Validation/ParticlePhysics/SpectralTest.lean` -- hydrogen spectral lines
+- `PhysProof/Validation/ParticlePhysics/HiggsTest.lean` -- Higgs boson mass
+- `PhysProof/Validation/ParticlePhysics/QCDTest.lean` -- proton mass / QCD
+- `PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean` -- ~50 `example` tests
 
 **Validation proof technique (squaring trick):**
 ```lean

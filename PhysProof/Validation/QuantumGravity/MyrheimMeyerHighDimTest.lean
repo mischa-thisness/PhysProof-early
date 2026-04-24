@@ -85,7 +85,7 @@ k-element chains. Myrheim (1978) and Meyer (1988) showed that the ratio
 
 is a pure function of the ambient dimension d, independent of ρ and the
 interval volume. Under the Meyer 1988 normalization (cf.
-`PhysProof/Validation/MyrheimMeyerTest.lean` for f(2) = 1/4 and f(4) = 1/60)
+`PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean` for f(2) = 1/4 and f(4) = 1/60)
 the closed form is
 
   f(d) = d! · (d-2)! / (4 · (2d-2)!)   for d ≥ 2

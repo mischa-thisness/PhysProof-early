@@ -127,9 +127,9 @@ PAPER: Egan & Lineweaver, "A larger estimate of the entropy of the universe", Ap
   "Observable universe entropy ≈ 3.1e104 k_B (dominated by SMBHs); cosmic event horizon Bousso bound ≈ 2.6e122 k_B."
 -/
 
-import PhysProof.Validation.BekensteinTest
-import PhysProof.Validation.BoussoBoundTest
-import PhysProof.Validation.GravitationalWaveTest
+import PhysProof.Validation.QuantumGravity.BekensteinTest
+import PhysProof.Validation.QuantumGravity.BoussoBoundTest
+import PhysProof.Validation.CosmologyGravity.GravitationalWaveTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

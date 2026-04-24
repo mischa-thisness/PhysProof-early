@@ -1091,7 +1091,7 @@ def extract_code_snippets(verbose=False):
             "id": "bell_validation",
             "trust_level": 5,
             "trust_label": "Experimental Validation",
-            "source_file": "PhysProof/Validation/BellTest.lean",
+            "source_file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
             "search": "def hensen2015",
             "num_lines": 9,
             "extra_search": "theorem hensen_violates_lhv",
