@@ -156,14 +156,14 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Lean source files | 220 |
 | Lines of Lean | 132039 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
-| Open sorrys | 772 (precisely typed) |
-| Headline done | 765 = 681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous |
-| Axioms | 128 across 52 files; 33.6% with experimental coverage |
+| Open sorrys | 773 (precisely typed) |
+| Headline done | 768 = 682 genuine + 20 specified + 66 axiom-discharged + 0 vacuous |
+| Axioms | 133 across ≈54 files; ~33% with experimental coverage |
 | Experiments | 176 across 51 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
-| Dashboard nodes | 224 (across 11 phases, 0–10) |
-| Heartbeats (Claude.Nature.md) | 81 |
-| Development sessions | 308 |
+| Dashboard nodes | 222 (across 11 phases, 0–10) |
+| Heartbeats (Claude.Nature.md) | 88 |
+| Development sessions | 309 |
 | Integrity checks | 22 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8519 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |
@@ -374,7 +374,7 @@ PhysProof/
 
 ## Selected proven results
 
-As of session 297: 765 headline theorems done (681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous) against 0 open sorrys, 2 stuck. 176 experiments across 51 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
+As of session 309: 768 headline theorems done (682 genuine + 20 specified + 66 axiom-discharged + 0 vacuous) against 0 attackable open sorrys, 5 stuck (2 FockSpace Mathlib-blockers + 3 paper-§8 permanent admissions). 176 experiments across 51 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
