@@ -488,6 +488,22 @@ Seven new analysis tools, two new Lean modules, seven new Makefile targets:
 | `make prove TARGET=X` | `parallel-prove.sh` | Multi-strategy parallel proof search (3 agents, first-wins) |
 | `make watch F=Module` | `watch-build.sh` | File watcher + incremental build + heartbeat monitoring |
 
+## Cross-Surface Linting (Session 290)
+
+Catches a class of documentation drift that structural integrity audits miss:
+a link's visible text is a slug like `witness-depth` but the href points to a
+different but still-valid anchor like `#proof-kind`. The integrity scripts
+pass because the target anchor exists; only a reader notices the mismatch.
+Session 289 found one such drift in the AWARENESS glossary entry; session
+290 turned the finding into audit infrastructure.
+
+| Command | Script | Purpose |
+|---------|--------|---------|
+| `make glossary-semantic` | `check-glossary-semantic.py` | Flag slug-shaped link text whose slug differs from the href anchor. 7-fixture self-test codifies the session-289 drift as a regression test. Wired into `INTEGRITY_CHECKS` (session 292) so `make integrity` / `make superend` run it as part of the 22-check suite. |
+
+Runs on `dashboard/src/html/glossary.js` + `docs/DASHBOARD-GLOSSARY.md` by
+default. Self-test: `python3 scripts/check-glossary-semantic.py --self-test`.
+
 ## Honest-Count Tooling (Session 247)
 
 Five new analysis tools exposing structural fraud the token-counter cannot see.
