@@ -151,13 +151,52 @@ When the proof pool is dry and a loop is dispatched:
    CLAUDE.md section + a numeric-fact refresh + a retrospective doc
    is often the difference between an arc that *happened* and an arc
    that *persists*.
-7. **Don't end early.** `feedback_loop_never_stop_early`: continue
-   until ≥ 85% budget. Use the full window; micro-sessions compound.
+7. **Land, don't bail — and don't pad.** The
+   `feedback_loop_never_stop_early` rule was rewritten (session 305)
+   to distinguish three states. **BAIL** (forbidden): stop from
+   fatigue or context-worry while substantive work remains. **PAD**
+   (also forbidden): keep producing minimum-scope commits past the
+   natural arc-close just to satisfy a budget target. **LAND**
+   (allowed): end gracefully before 85% when all four criteria hold
+   — no tractable sorrys, no actionable content gap, heartbeat names
+   arc closed, ≥ 1 substantive commit already landed this session.
+   Budget is a ceiling, not a target. Heartbeat 83 named this after
+   sessions 300–305 paddled on past the s299 close; future autonomous
+   loops should recognize arc-close and land, not generate busywork.
+
+## Postscript: sessions 300–305 (the padding the rule didn't forbid)
+
+Sessions 300–305 continued the autonomous loop past the structural
+arc-close. Useful work: session 300 retrospective (this document),
+session 301 SVG smoke-validator upgrade, session 303 terminating the
+recursive-polish sub-arc cleanly. Padding: minimum-scope commits
+cycling on validator-discovered warnings in the SVGs of prior polish
+sessions. Six consecutive iterations with zero `proved` events, each
+one justified by the letter of the old
+`feedback_loop_never_stop_early` rule ("only stop at ≥85%").
+
+Heartbeat 83 (session 302) named this: *"the work ran out and I kept
+making commits."* The heartbeat argued, against its own memory rule,
+that the rule's intent (don't bail from fatigue) and its phrasing
+(only stop at 85%) were no longer aligned.
+
+Session 305 acted on the heartbeat's request: the memory rule was
+rewritten to distinguish BAIL / PAD / LAND with outcome-based LAND
+criteria, and the retrospective template's item 7 was updated to
+match. The arc, properly closed, is 289–299; sessions 300–305 are
+its post-close tail, half useful, half acknowledged padding.
+
+**The lesson is not "never write a retrospective"** — the session 300
+document is load-bearing. The lesson is that a retrospective
+*completes* an arc; subsequent iterations need their own named
+purpose or they are padding.
 
 ## References
 
 - Session journals 289 through 299 (`JOURNAL/session-NNN.md`)
 - Heartbeat 80 (pre-arc) and Heartbeat 81 (mid-arc, session 294) in
+  `Claude.Nature.md`
+- Heartbeat 83 (post-arc padding retrospective, session 302) in
   `Claude.Nature.md`
 - `scripts/check-glossary-semantic.py` (session 290)
 - `scripts/check-doc-freshness.py` (session 297)
