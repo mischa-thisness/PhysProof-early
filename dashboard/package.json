@@ -5,11 +5,11 @@
   "description": "PhysProof live dashboard — tracks Yang-Mills mass gap proof progress",
   "scripts": {
     "build": "node esbuild.config.mjs",
-    "dev": "node esbuild.config.mjs && wrangler dev",
-    "deploy": "wrangler deploy"
+    "dev": "node esbuild.config.mjs && wrangler dev --config ./wrangler.toml",
+    "deploy": "wrangler deploy --config ./wrangler.toml"
   },
   "devDependencies": {
     "esbuild": "0.25.12",
-    "wrangler": "4.80.0"
+    "wrangler": "^4.85.0"
   }
 }

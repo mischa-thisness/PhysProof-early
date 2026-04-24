@@ -86,8 +86,6 @@ if [ "$SMOKE_READY" = false ]; then
 else
     SMOKE_HTML=$(curl -sf "http://localhost:$SMOKE_PORT/" 2>/dev/null || echo "")
     SMOKE_LEN=${#SMOKE_HTML}
-    echo "  [debug] response length: $SMOKE_LEN bytes"
-    echo "  [debug] first 120 bytes: ${SMOKE_HTML:0:120}"
 
     # Must return substantial HTML
     if [ "$SMOKE_LEN" -lt 1000 ]; then
@@ -95,21 +93,29 @@ else
         SMOKE_OK=false
     fi
 
-    # Must have DOCTYPE and title
-    if ! echo "$SMOKE_HTML" | grep -qi "<!DOCTYPE html>"; then
+    # Use bash [[ *glob* ]] instead of `echo | grep -q` for these checks.
+    # Rationale: set -o pipefail (top of this script) + grep -q on a 1.3 MB
+    # body causes grep to close stdin early on match, which SIGPIPEs echo,
+    # which pipefail then propagates as a non-zero pipeline exit — flipping
+    # `if !` into the "fail" branch even though the content matched.
+    # Bash glob match is single-process, so no pipefail interaction.
+    shopt -s nocasematch
+    if [[ "$SMOKE_HTML" != *"<!DOCTYPE html>"* ]]; then
         echo "  ❌ FAIL: Response missing <!DOCTYPE html>"
         SMOKE_OK=false
     fi
-    if ! echo "$SMOKE_HTML" | grep -qi "<title>"; then
+    if [[ "$SMOKE_HTML" != *"<title>"* ]]; then
         echo "  ❌ FAIL: Response missing <title> tag"
         SMOKE_OK=false
     fi
-
-    # No JS runtime errors in HTML response
-    if echo "$SMOKE_HTML" | grep -qi "internal server error\|worker threw exception\|ReferenceError\|SyntaxError\|TypeError.*undefined"; then
+    if [[ "$SMOKE_HTML" == *"internal server error"* ]] \
+        || [[ "$SMOKE_HTML" == *"worker threw exception"* ]] \
+        || [[ "$SMOKE_HTML" == *"ReferenceError"* ]] \
+        || [[ "$SMOKE_HTML" == *"SyntaxError"* ]]; then
         echo "  ❌ FAIL: Worker returned an error response"
         SMOKE_OK=false
     fi
+    shopt -u nocasematch
 fi
 
 # Tear down

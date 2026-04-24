@@ -153,9 +153,13 @@
   - Domain: `physproof.thisness.us`
   - Account: `0e9177e2217d7e43ef702b28ef906314`
   - Worker name: `physproof-dash`
-- Cloudflare Pages (papers/static assets)
-  - Worker name: `hys-roof` (from `wrangler.jsonc`)
+- Cloudflare Pages (papers/static assets, currently unused artifact)
+  - Worker name: `hys-roof` (from `wrangler.papers.jsonc`)
   - Assets directory: `Papers/`
+  - NOTE: renamed from `wrangler.jsonc` → `wrangler.papers.jsonc` on 2026-04-24
+    because wrangler 4.x walks up the tree and was auto-discovering it from
+    `dashboard/`, shadowing `dashboard/wrangler.toml`. Invoke explicitly via
+    `wrangler --config wrangler.papers.jsonc` if ever re-enabled.
 
 **CI Pipeline:**
 - No automated CI (no `.github/workflows/` directory)
