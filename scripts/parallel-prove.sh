@@ -200,6 +200,34 @@ except Exception:
     pass
 " 2>/dev/null)
 
+# ── Session 311 (C1): hot-target detection ──
+# Count failed parallel:* attempts. If ≥ 2, this is a "hot" target and we
+# enforce strict strategy diversity (each agent forbidden from the others').
+HOT_COUNT=$(python3 -c "
+import json
+try:
+    db = json.load(open('.sorry-db'))
+    for s in db.get('sorrys', []):
+        if s.get('decl_name', s.get('name', '')) == '$TARGET':
+            ah = s.get('attempt_history', []) or []
+            fails = sum(1 for a in ah
+                        if (a.get('strategy') or '').lower().startswith('parallel:')
+                        and (a.get('result') or '').lower() not in ('success', 'proved'))
+            print(fails)
+            break
+    else:
+        print(0)
+except Exception:
+    print(0)
+" 2>/dev/null)
+
+if [ "${HOT_COUNT:-0}" -ge 2 ] 2>/dev/null; then
+    HOT_TARGET=true
+    echo "  Hot target: ${HOT_COUNT} prior parallel fails — enforcing STRICT strategy diversity"
+else
+    HOT_TARGET=false
+fi
+
 if [ "$DRY_RUN" = true ]; then
     echo "DRY RUN — would launch 3 agents with:"
     echo "  Agent 1: Mathlib search + exact?/apply?"
@@ -270,6 +298,47 @@ WHEN YOU FINISH (mandatory — Effort Protocol):
   Replace <your-agent-strategy> with: mathlib-lookup, direct, or decomposition — see below."
 
 # Agent prompts for each strategy
+# Session 311 (C1): on HOT targets, each agent is FORBIDDEN to use the other
+# two strategies. Prevents "all three agents converge on Mathlib-search" —
+# the failure mode that produced the 17/18 dry-dispatch in the April-15 run.
+if [ "$HOT_TARGET" = true ]; then
+    HOT_CLAUSE_1="
+
+## HOT TARGET — STRATEGY DIVERSITY ENFORCED
+This target has ${HOT_COUNT} prior parallel:* failures. You are **FORBIDDEN** from:
+  - manual tactic proofs (Agent 2's territory)
+  - sub-lemma decomposition (Agent 3's territory)
+Stay in Mathlib-search space. If you start writing \`have h : ...\` blocks or
+constructing sub-lemmas, you are doing Agent 2 or Agent 3's job — STOP and return.
+Your job is exhaustive library coverage: grep widely, try every \`exact?\`/\`apply?\`
+the Mathlib copy supports, and report what you found (including partial matches)."
+    HOT_CLAUSE_2="
+
+## HOT TARGET — STRATEGY DIVERSITY ENFORCED
+This target has ${HOT_COUNT} prior parallel:* failures. You are **FORBIDDEN** from:
+  - Mathlib \`exact?\`/\`apply?\`/\`simp?\` automation (Agent 1's territory)
+  - sub-lemma decomposition (Agent 3's territory)
+Stay in hand-written tactic space. If you find yourself typing \`exact?\` or
+introducing intermediate \`have\` lemmas to decompose the problem, STOP — that's
+Agent 1 or 3's work. Your value is disciplined step-by-step reasoning following
+the target's own description and the proof patterns in CLAUDE.md."
+    HOT_CLAUSE_3="
+
+## HOT TARGET — STRATEGY DIVERSITY ENFORCED
+This target has ${HOT_COUNT} prior parallel:* failures. You are **FORBIDDEN** from:
+  - Mathlib automation lookup (Agent 1's territory)
+  - monolithic manual tactic proofs (Agent 2's territory)
+Your ONLY job is decomposition. Break the goal into ≥ 3 distinct sub-lemmas
+whose conjunction discharges the target. It is ACCEPTABLE — required, even —
+to leave sorry on sub-lemmas. The decomposition itself is the deliverable
+(other agents will pick up the sub-sorrys). If you catch yourself trying to
+close the whole thing in one tactic block, pivot: that's Agent 2's work."
+else
+    HOT_CLAUSE_1=""
+    HOT_CLAUSE_2=""
+    HOT_CLAUSE_3=""
+fi
+
 PROMPT_1="$COMMON_CONTEXT
 
 YOUR STRATEGY: Mathlib search + automation. Log attempts as 'parallel:mathlib-lookup:<what>'.
@@ -278,7 +347,7 @@ YOUR STRATEGY: Mathlib search + automation. Log attempts as 'parallel:mathlib-lo
 3. Try exact?, apply?, simp?, omega, norm_num, decide
 4. If a Mathlib lemma almost works, see what's missing
 5. Report what you found
-6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:mathlib-lookup:<specific-search>'"
+6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:mathlib-lookup:<specific-search>'${HOT_CLAUSE_1}"
 
 PROMPT_2="$COMMON_CONTEXT
 
@@ -288,7 +357,7 @@ YOUR STRATEGY: Manual tactic proof following patterns. Log attempts as 'parallel
 3. Build the proof step by step using have/suffices/calc
 4. Use the existing partial proof if sketch progress > 0
 5. Report your proof or what blocked you
-6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:direct:<specific-approach>'"
+6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:direct:<specific-approach>'${HOT_CLAUSE_2}"
 
 PROMPT_3="$COMMON_CONTEXT
 
@@ -298,7 +367,7 @@ YOUR STRATEGY: Decomposition into sub-lemmas. Log attempts as 'parallel:decompos
 3. Try to prove each sub-goal independently
 4. Leave sorry on sub-goals you can't prove (with NOTE comments)
 5. Report which sub-goals are proved and which remain
-6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:decomposition:<which-decomposition>'"
+6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:decomposition:<which-decomposition>'${HOT_CLAUSE_3}"
 
 echo "Launching 3 parallel agents in worktrees..."
 echo "  Agent 1: Mathlib search + automation"

@@ -622,6 +622,14 @@ push: ; @bash scripts/push.sh $(if $(TARGET),$(TARGET),list)
 heartbeat:
 	@bash scripts/emit-heartbeat.sh "$(LABEL)" "$(TEXT)"
 
+# Session 311 (O3): parallel-dispatch outcomes matrix.
+# Shows which strategies land / stall per target; identifies hot targets
+# (≥ 2 fails, 0 successes). Writes .parallel-outcomes.json for briefing
+# helpers. Usage: make parallel-outcomes [LAST=10]
+.PHONY: parallel-outcomes
+parallel-outcomes:
+	@python3 scripts/parallel-outcomes.py $(if $(LAST),--last $(LAST),)
+
 # Move a stale file to an archive directory and log why.
 # Usage: make archive FILE=scripts/foo.py REASON="orphan: no callers"
 #        make archive FILE=docs/X.md REASON="resolved" DEST=docs/audit-archive

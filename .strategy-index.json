@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T15:28:11.657598",
+  "generated": "2026-04-24T16:23:39.646748",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -12479,6 +12479,95 @@
       "session": 282,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Three parallel Explore agents at Phase-1 start** (proof frontier,",
+      "session": 311,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Plan-agent critique before final write** flipped the sequencing \u2014",
+      "session": 311,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Each Phase 1 piece as its own atomic commit + proposal entry.** Six",
+      "session": 311,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Careful reuse of existing infrastructure.** Phase 1.6 was pure",
+      "session": 311,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work / tool smells observed:**",
+      "session": 311,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`attempt-log.py` + `effort-session-audit.py` interop.** Logged two",
+      "session": 311,
+      "heading": "What worked",
+      "sorry_refs": [
+        "attempt-log.py",
+        "effort-session-audit.py"
+      ]
+    },
+    {
+      "description": "**Parallel Claude coordination.** Another session shipped 5 commits",
+      "session": 311,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Auto-generated session-311.md stub.** `make end` created a template",
+      "session": 311,
+      "heading": "What worked",
+      "sorry_refs": [
+        "make end"
+      ]
+    },
+    {
+      "description": "**Signals derived from prose, not injected into it.** Phase 1.5's",
+      "session": 311,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Wire-before-rewrite.** Phase 1.6 added zero lines of new script;",
+      "session": 311,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Atomic commit per proposal.** Every Phase 1 piece landed as its own",
+      "session": 311,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The Phase 1 governance layer worked as designed on its first",
+      "session": 312,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lazy-tier briefing kept ingestion fast.** Main briefing 80 KB,",
+      "session": 312,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The carry-forward from session 311 stayed accurate.** Items",
+      "session": 312,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14489,119 +14578,24 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "t1_paper_drift",
-      "description": "paper/in-verse-elephant drift fixed: 4 locations updated across index.html + main.tex. Key reframing: physproof_isAware_unconditional is GENUINE at stub-witness level (session 258); the Blocked-analogue for Awareness is witness-depth, not stuck unconditional. YM Anamorphosis now cites structural spe"
-    },
-    {
-      "type": "pattern",
-      "context": "honest_gap_admission",
-      "description": "typed-sorry-as-admission: use theorem with sorry body for gaps the framework explicitly does NOT close. Three paper-\u00a78 gaps land as stuck. Classifier sees them; detectors don't flag them."
-    },
-    {
-      "type": "strategy",
-      "context": "RevElephantTaxonomy",
-      "description": "T2 starting: Phenomenon inductive (5 cases: anamorphosis/blocked/cornucopia/diagonalisation/phantom) + classifyPhenomenon function + 5 rfl exhibit theorems + omnibus five-to-four correspondence theorem. All proofs by exhibition. This is the paper's \u00a75 claim compiled."
-    },
-    {
-      "type": "strategy",
-      "context": "AwarenessRevElephantBridge",
-      "description": "T3 starting: 4 closure theorems formalizing paper \u00a74 disagreements \u2014 A4\u2192FormulaToIs, A1\u2192SyntaxToSemantics, IsAware\u2192PToQ (partial), A2+A3\u2192StateToMeasurement (partial). Plus closureWitness : JaimunglGap \u2192 Type with Unit-vs-Empty payload partitioning the 7 gaps into 4 with closure + 3 without (matches "
-    },
-    {
-      "type": "strategy",
-      "context": "SheafOfSorries_skeleton",
-      "description": "T4-lite starting: skeleton only per plan. SheafOfSorries.lean with ModuleDAG structure + 3 research-direction axioms (H0 / H1-Blocked / H2-Cornucopia) + 2 paper-\u00a76 falsifiers + SheafOfSorriesAgenda record. Python export script deferred if budget tight."
-    },
-    {
-      "type": "pattern",
-      "context": "research_direction_axioms",
-      "description": "when a paper frames claims as 'research directions, not theorems', the honest Lean idiom is axiom (stated, not proved) rather than theorem with sorry (which implies future intent to discharge). Retirement paths in docstrings."
-    },
-    {
-      "type": "pattern",
-      "context": "session_306_audit",
-      "description": "post-integration audit: verified 5 systems (sorry-db, paradigm-data, axiom-stratification, contagion-db, dashboard-glossary). 3 updated, 2 correct-out-of-box. Key update: HonestGaps sorrys promoted from 'open' to 'stuck' with is_permanent:true + 4 tags. Pattern: a 5-tier integration needs a post-aud"
-    },
-    {
-      "type": "strategy",
-      "context": "dashboard_deploy",
-      "description": "CLAUDE.md + glossary changes are CODE changes, not data-only \u2014 need make deploy (not push-dashboard.sh) to propagate. Should be run manually after audit commit lands on main."
-    },
-    {
-      "type": "strategy",
-      "context": "session_307",
-      "description": "session 307: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_307",
-      "description": "no tractable proof targets. Heartbeat 85 open wondering: do session-306 RevElephant docstrings clearly signal tautology-of-construction to a sophomore reader? Investigating + polishing."
-    },
-    {
-      "type": "discovery",
-      "context": "five_to_four_correspondence",
-      "description": "HB85 open wondering is real: the docstring says 'paper's central technical thesis' + 'Proof by exhibition' but does not contain 'tautology of construction' language. A sophomore could miss that classifyPhenomenon was defined to make the bijection hold."
-    },
-    {
-      "type": "discovery",
-      "context": "silent_findings",
-      "description": "session 307 audit surfaces: silent specified count 1 = state_to_measurement_closure_via_A2_A3 (session 306 added it). Session 273 had silent=0. Policy says keep silent at 0. Adding sorry-db entry to restore."
-    },
-    {
-      "type": "strategy",
-      "context": "session_308",
-      "description": "session 308: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_308",
-      "description": "autonomous 4hr block. regime=HOUSEKEEPING (0 attackable sorrys, doc-freshness signal). Heartbeat directives: HB86 auto-register-conditional-form.py (watch-before-automate, waiting for second silent finding), HB87 _sorry_classify.py consolidation pattern, HB88 paper honesty drift. Will investigate do"
-    },
-    {
-      "type": "strategy",
-      "context": "session_308",
-      "description": "budget is 82% (125m remaining). recalibrated: not 4hr. pivoting to scoped work: (1) CLAUDE.md drift fix, (2) scripts/export-module-import-graph.py (session-306 carry-forward #16), (3) silent-finding audit for HB86 watch, (4) unused-hyp investigation for 7 findings with 3+ unused."
-    },
-    {
-      "type": "discovery",
-      "context": "detect_unused_hypothesis",
-      "description": "84 findings \u2192 19 high-confidence + 65 low-confidence after confidence upgrade. All 7 high-severity (3+ unused) findings were implicit-tactic false positives (linarith/omega/simp). Of the 7, only 3 are now high-confidence \u2014 all ThermodynamicLimit.lean weak-form theorems documented as awaiting stronge"
-    },
-    {
-      "type": "strategy",
-      "context": "session_309",
-      "description": "session 309: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "A4_invariance_under_benchmark_revision",
-      "description": "entering attempt ladder: single attackable RED target; counterexample probe on current CompatibleExperiment suggests statement may be too strong"
-    },
-    {
-      "type": "discovery",
-      "context": "A4_invariance_under_benchmark_revision",
-      "description": "parallel session already committed identical retirement (deb78a05) while I was working \u2014 convergent evidence that same_measured + List.ext_get was the canonical careful-statement path"
-    },
-    {
       "type": "strategy",
       "context": "session_310",
       "description": "session 310: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_310",
-      "description": "attacking mathlib blockers \u2014 FockSpace sorrys flagged as fatigued. User directive: attempt to solve ourselves, eval-test-verify."
+      "context": "session-312",
+      "description": "regime LAND high-confidence: 0 attackable, 3 permanent (paper \u00a78 admissions), 2 fatigued (FockSpace mathlib-blockers). Reading briefing in full before deciding land vs heartbeat-directive override."
     },
     {
       "type": "strategy",
-      "context": "BosonNParticleSpace.instCompleteSpace",
-      "description": "Attempt full blueprint refactor: redefine BosonNParticleSpace as HilbertSymmetricPower wrapper, register instance on \u21a5(Sym[\u2102]^n h), cascade-fix operators with alg-type signature then Completion.map lift"
+      "context": "session_312",
+      "description": "session 312: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_310",
-      "description": "session 310: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session-312",
+      "description": "writing real journal documenting LAND decision (not stub) before loop end \u2014 content is the LAND classification + Phase 1 governance first production firing, recorded honestly"
     }
   ],
   "effectiveness": [
@@ -18370,10 +18364,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1744,
+    "journal_insights": 1758,
     "successful_attempts": 279,
     "failed_attempts": 7,
-    "activity_events": 23,
+    "activity_events": 4,
     "effectiveness_scored": 250
   },
   "by_module": {

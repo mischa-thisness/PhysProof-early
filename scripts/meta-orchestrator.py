@@ -24,6 +24,7 @@ import json
 import sys
 import os
 import argparse
+import subprocess
 from datetime import datetime
 from collections import defaultdict
 from pathlib import Path
@@ -54,6 +55,137 @@ def load_claims():
     return None
 
 
+def load_statement_validation():
+    """Load .statement-validation.json (written by validate-statements.py
+    during end-session truth audit). Returns name -> entry map."""
+    if os.path.exists('.statement-validation.json'):
+        try:
+            data = load_json('.statement-validation.json')
+            entries = data.get('results') or data.get('declarations') or []
+            return {e.get('name', ''): e for e in entries if e.get('name')}
+        except Exception:
+            pass
+    return {}
+
+
+def load_heartbeat_signals():
+    """Load .heartbeat-signals.json (per-heartbeat structured signals)."""
+    if os.path.exists('.heartbeat-signals.json'):
+        try:
+            return load_json('.heartbeat-signals.json')
+        except Exception:
+            pass
+    return {'heartbeats': []}
+
+
+def load_cascade_downstream():
+    """Load .priority-ranking.json downstream-target lists, keyed by target name."""
+    if not os.path.exists('.priority-ranking.json'):
+        return {}
+    try:
+        db = load_json('.priority-ranking.json')
+        out = {}
+        for t in db.get('targets', []):
+            name = t.get('name', '')
+            downstream = t.get('unlocks') or t.get('cascade_targets') or []
+            if name and downstream:
+                out[name] = downstream[:8]
+        return out
+    except Exception:
+        return {}
+
+
+def target_knowledge_bundle(name, timeout=20):
+    """Call target-knowledge.py --name X --json. Returns dict or None.
+    Keep failures silent — knowledge bundles are best-effort enrichment."""
+    try:
+        result = subprocess.run(
+            ['python3', 'scripts/target-knowledge.py', '--name', name, '--json'],
+            capture_output=True, text=True, timeout=timeout,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return json.loads(result.stdout)
+    except Exception:
+        pass
+    return None
+
+
+def papers_for_file(file_path, limit=3, timeout=10):
+    """Return up to N paper titles from Papers/modules matching the
+    target's domain (inferred from file path). Empty list on failure."""
+    parts = file_path.split('/') if file_path else []
+    if len(parts) < 3 or parts[0] != 'PhysProof':
+        return []
+    # Use the 2nd-most-specific directory as the domain keyword
+    # (e.g. Foundations/Awareness/Core.lean → "awareness").
+    domain = parts[2].lower() if len(parts) >= 3 else parts[1].lower()
+    if not domain:
+        return []
+    try:
+        result = subprocess.run(
+            ['python3', 'scripts/papers-index.py',
+             '--grep', domain, '--limit', str(limit), '--summary'],
+            capture_output=True, text=True, timeout=timeout,
+        )
+        if result.returncode == 0:
+            lines = [ln.strip() for ln in result.stdout.splitlines()
+                     if ln.strip()]
+            return lines[:limit]
+    except Exception:
+        pass
+    return []
+
+
+def heartbeat_hits_for_target(signals, name, file_path, max_hits=3):
+    """Filter signals.heartbeats to those mentioning this target by name,
+    module, or filename. Returns up to N most-recent hits (newest first)."""
+    if not signals:
+        return []
+    hbs = signals.get('heartbeats', []) or []
+    needles = set()
+    if name:
+        needles.add(name.lower())
+        # Strip module path, keep leaf identifier.
+        if '.' in name:
+            needles.add(name.rsplit('.', 1)[-1].lower())
+    if file_path:
+        leaf = Path(file_path).stem.lower()
+        if leaf:
+            needles.add(leaf)
+    hits = []
+    for hb in reversed(hbs):  # newest-first
+        blob_parts = [hb.get('text', '')]
+        blob_parts.extend(hb.get('patterns', []) or [])
+        blob_parts.extend(hb.get('files', []) or [])
+        blob_parts.extend(hb.get('affect', []) or [])
+        blob = ' '.join(str(p) for p in blob_parts).lower()
+        for n in needles:
+            if n and len(n) >= 3 and n in blob:
+                hits.append(hb)
+                break
+        if len(hits) >= max_hits:
+            break
+    return hits
+
+
+def consecutive_empty_dispatches(name, sorry_db_entry):
+    """Count the trailing consecutive `parallel:*` attempts that returned
+    no proof for this target. Used by the 'exhausted target' gate (O2)."""
+    ah = sorry_db_entry.get('attempt_history', []) or []
+    count = 0
+    for a in reversed(ah):
+        strategy = (a.get('strategy') or '').lower()
+        result = (a.get('result') or '').lower()
+        if not strategy.startswith('parallel:'):
+            continue
+        if result in ('success', 'proved'):
+            break
+        count += 1
+        if count >= 5:
+            break
+    return count
+
+
 # ── Filtering ─────────────────────────────────────────────────────────
 
 SKIP_DIFFICULTIES = {'mathlib-blocker'}
@@ -64,6 +196,8 @@ WARN_VERDICTS = {'SUSPICIOUS', 'POISONED'}
 def filter_targetable(sorry_db, priority_db, min_score=-100):
     """Filter sorrys to those worth attempting in a parallel session."""
     prio_map = {t['name']: t for t in priority_db.get('targets', [])}
+    validation_map = load_statement_validation()
+    cascade_map = load_cascade_downstream()
 
     open_sorrys = [s for s in sorry_db['sorrys']
                    if s.get('status') in ('open', 'ready')]
@@ -83,11 +217,31 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
         effective_difficulty = (prio_difficulty if prio_difficulty
                                 else difficulty)
 
+        # Session 311: honour the Truth audit verdict — if validate-statements
+        # flagged this statement as LIKELY_BUG, don't dispatch an agent at it.
+        validation = validation_map.get(name, {})
+        validation_verdict = (validation.get('verdict') or
+                              validation.get('status') or '').upper()
+
+        # Session 311: exhausted-target gate. If ≥ 3 consecutive parallel:*
+        # dispatches returned no proof, skip this target until attempt_history
+        # is manually revisited.
+        empty_dispatches = consecutive_empty_dispatches(name, s)
+        exhausted = empty_dispatches >= 3
+
+        # Session 311: contagion awareness — downstream list + size.
+        downstream = cascade_map.get(name, [])
+
         skip_reason = None
         if effective_difficulty in SKIP_DIFFICULTIES:
             skip_reason = 'mathlib-blocker'
         elif verdict in SKIP_VERDICTS:
             skip_reason = f'triage: {verdict}'
+        elif validation_verdict == 'LIKELY_BUG':
+            skip_reason = f'statement-validation: LIKELY_BUG'
+        elif exhausted:
+            skip_reason = (f'exhausted: {empty_dispatches} consecutive empty '
+                           f'parallel dispatches — reclassify before retrying')
         elif score < min_score:
             skip_reason = f'score {score} < {min_score}'
 
@@ -107,6 +261,13 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
                 'cascade_count': prio.get('cascade_count', 0),
                 'is_frontier': prio.get('is_frontier', False),
                 'attempt_count': len(s.get('attempt_history', [])),
+                'empty_dispatches': empty_dispatches,
+                'validation_verdict': validation_verdict,
+                'validation_reason': validation.get('reason', ''),
+                'downstream': downstream,
+                'tags': s.get('tags', []) or [],
+                'description': (s.get('description', '')
+                                or s.get('body', ''))[:400],
             })
 
     return targetable, skipped
@@ -155,111 +316,410 @@ def lean_module(file_path):
     return file_path.replace('/', '.').replace('.lean', '')
 
 
-def generate_agent_prompt(agent_id, assignment):
-    """Generate the full prompt for one proof agent."""
+def format_target_block(i, t, signals):
+    """Render one target as a rich context block. Session-311 enrichment:
+    contagion cascade, knowledge bundle, heartbeat hits, paper index, flags."""
+    flags = []
+    if t['verdict'] in WARN_VERDICTS:
+        flags.append(f"triage:{t['verdict']}")
+    if t['is_frontier']:
+        flags.append(f"FRONTIER cascade:{t['cascade_count']}")
+    if t['sketch_pct'] > 0:
+        flags.append(f"sketch:{int(t['sketch_pct'] * 100)}%")
+    if t['attempt_count'] > 0:
+        flags.append(f"{t['attempt_count']} prior attempts")
+    if t.get('empty_dispatches', 0) > 0:
+        flags.append(f"{t['empty_dispatches']} empty parallel dispatches")
+    vv = t.get('validation_verdict', '')
+    if vv in ('SUSPICIOUS', 'LIKELY_BUG'):
+        flags.append(f"validation:{vv}")
+    flag_str = '  [' + ', '.join(flags) + ']' if flags else ''
+
+    lines = []
+    lines.append(f"### {i}. `{t['name']}`{flag_str}")
+    lines.append(
+        f"File: `{t['file']}:{t['line']}`  ·  kind: `{t['kind']}`  ·  "
+        f"difficulty: `{t['difficulty']}`  ·  score: {t['score']}"
+    )
+
+    if t.get('strategy'):
+        lines.append(f"Strategy hint: {t['strategy']}")
+    if t.get('description'):
+        desc = t['description'][:300].replace('\n', ' ')
+        lines.append(f"Description: {desc}")
+    if t.get('validation_reason'):
+        lines.append(f"⚠ Validation flag: {t['validation_reason']}")
+
+    # I1 — contagion awareness: what proving this unblocks
+    downstream = t.get('downstream', [])
+    cascade = t.get('cascade_count', 0)
+    if downstream:
+        preview = ', '.join(f'`{d}`' for d in downstream[:5])
+        more = f' … (+{len(downstream) - 5} more)' if len(downstream) > 5 else ''
+        lines.append(f"**Unlocks {cascade or len(downstream)} downstream:** "
+                     f"{preview}{more}")
+    elif cascade > 0:
+        lines.append(f"**Unlocks {cascade} downstream sorrys** (frontier target)")
+
+    # I2 — knowledge bundle inline
+    kb = t.get('_knowledge') or {}
+    kb_lines = []
+    for key, label in (
+        ('similar_proved', 'Similar proved'),
+        ('mathlib_hits', 'Mathlib hits'),
+        ('recent_strategies', 'Recent strategies tried'),
+        ('dependencies', 'Dependencies'),
+    ):
+        vals = kb.get(key) or []
+        if vals:
+            preview = ', '.join(f'`{v}`' if isinstance(v, str) else str(v)
+                                for v in vals[:3])
+            kb_lines.append(f'{label}: {preview}')
+    if kb_lines:
+        lines.append('Knowledge bundle:')
+        for kl in kb_lines:
+            lines.append(f'  - {kl}')
+
+    # I4 — heartbeat hits for this target
+    hits = heartbeat_hits_for_target(signals, t['name'], t['file'])
+    if hits:
+        lines.append('Relevant heartbeats:')
+        for hb in hits:
+            num = hb.get('number', '?')
+            sess = hb.get('session', '?')
+            text_field = hb.get('text') or hb.get('title') or ''
+            text = str(text_field)[:140].replace('\n', ' ')
+            lines.append(f'  - HB{num} (s{sess}): {text}')
+
+    # I3 — domain papers
+    papers = t.get('_papers') or []
+    if papers:
+        lines.append('Relevant papers in index:')
+        for p in papers:
+            lines.append(f'  - {p[:120]}')
+
+    # Tags (surface permanent-by-design / honest-open-gap / etc.)
+    tags = [str(x) for x in (t.get('tags') or []) if x]
+    if tags:
+        lines.append(f"Tags: {', '.join(tags)}")
+
+    return '\n'.join(lines)
+
+
+def enrich_targets_with_context(targets):
+    """Fetch knowledge bundles + domain papers for each target. Mutates.
+    Caches papers per domain to avoid redundant subprocess calls."""
+    domain_papers_cache = {}
+    for t in targets:
+        # Domain papers (keyed by project subtree)
+        parts = t['file'].split('/') if t['file'] else []
+        domain = (parts[2].lower()
+                  if len(parts) >= 3 and parts[0] == 'PhysProof' else '')
+        if domain and domain not in domain_papers_cache:
+            domain_papers_cache[domain] = papers_for_file(t['file'])
+        t['_papers'] = domain_papers_cache.get(domain, [])
+        # Per-target knowledge bundle
+        t['_knowledge'] = target_knowledge_bundle(t['name']) or {}
+    return targets
+
+
+def generate_agent_prompt(agent_id, assignment, signals=None):
+    """Generate the full prompt for one proof agent (session-311 protocol)."""
+    if signals is None:
+        signals = load_heartbeat_signals()
+
     targets = assignment['targets']
     files = assignment['files']
 
-    target_lines = []
-    for i, t in enumerate(targets, 1):
-        flags = []
-        if t['verdict'] in WARN_VERDICTS:
-            flags.append(t['verdict'])
-        if t['is_frontier']:
-            flags.append(f'FRONTIER cascade:{t["cascade_count"]}')
-        if t['sketch_pct'] > 0:
-            flags.append(f'sketch:{t["sketch_pct"]*100:.0f}%')
-        if t['attempt_count'] > 0:
-            flags.append(f'{t["attempt_count"]} prior attempts')
-        flag_str = (' [' + ', '.join(flags) + ']') if flags else ''
-
-        target_lines.append(
-            f"  {i}. `{t['name']}` in `{t['file']}:{t['line']}`\n"
-            f"     kind: {t['kind']}, difficulty: {t['difficulty']}, "
-            f"score: {t['score']}{flag_str}\n"
-            f"     {('strategy: ' + t['strategy']) if t['strategy'] else '(no strategy hint)'}"
-        )
+    target_blocks = [format_target_block(i, t, signals)
+                     for i, t in enumerate(targets, 1)]
 
     modules = sorted(set(lean_module(f) for f in files))
-    build_cmd = ' && '.join(f'lake build {m}' for m in modules)
+    build_cmd = ' && '.join(f'bash scripts/lake-build.sh {m}' for m in modules)
+    primary_module = modules[0] if modules else 'PhysProof'
+
+    # Session id extracted from filesystem (agents need it for attempt-log)
+    session_hint = '$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE "[0-9]+" | tail -1)'
 
     return f"""You are proof agent `{agent_id}` in PhysProof's parallel meta-orchestrator.
 
-## MANDATORY DOCS (read before anything else)
-Use the Read tool on each of these files BEFORE running SETUP. Summaries in this
-prompt are lossy — the source files are the contract. Skipping this step is the
-most common source of agent drift (wrong vocabulary, wrong protocol, faked proofs).
+## Session 311 protocol — READ THIS FIRST
+This prompt was generated with session-311 enrichments:
+per-target contagion cascade, knowledge bundles, filtered heartbeat hits,
+domain paper index. The **Work Protocol** below is a 6-stage effort ladder —
+attempt-log entries per stage are MANDATORY, not advisory. `effort-session-audit.py`
+will reject the dispatch if a touched target lacks ≥ 3 logged attempts.
 
-  - `CLAUDE.md` — project conventions (NEVER fake a proof, effort protocol, sorry rules)
-  - `docs/EFFORT-PROTOCOL.md` — per-target effort minimums, attempt ladder, post-mortem
-  - `docs/PARALLEL-SESSIONS.md` — sub-agent template, worktree isolation, post-parallel checklist
-  - `docs/GOTCHAS.md` — Lean4/Mathlib pitfalls, PhysProof-specific traps
-  - `docs/AUDIT-PROTOCOL.md` — honest-count rules, build-gated linters, known findings
-  - `docs/AXIOM-DISCHARGE-PROTOCOL.md` — how to retire axioms honestly (vs. self-discharge)
+## MANDATORY DOCS (read via the Read tool BEFORE SETUP)
+Summaries in this prompt are lossy. Skipping these is the top cause of agent
+drift (wrong vocabulary, faked proofs, session-247-style false-statement grinding).
+
+  - `CLAUDE.md` — Core Principles, Honest-Count Framework, Contagion Awareness
+  - `docs/EFFORT-PROTOCOL.md` — attempt ladder, vocabulary ban, post-mortem format
+  - `docs/PARALLEL-SESSIONS.md` — worktree isolation, post-parallel checklist
+  - `docs/GOTCHAS.md` — Lean4 / Mathlib pitfalls specific to this project
+  - `docs/AUDIT-PROTOCOL.md` — truth audit, honest-count detectors
+  - `docs/AXIOM-DISCHARGE-PROTOCOL.md` — honest axiom retirement vs self-discharge
   - `docs/SESSION-PROTOCOL.md` — close-out protocol, journal requirements
 
-## SETUP (mandatory after docs read)
-1. Run: `bash scripts/setup-worktree.sh`
+## SETUP
+1. `bash scripts/setup-worktree.sh`
 2. Verify build: `{build_cmd}`
-   If build fails, try: `rm -rf .lake && bash scripts/setup-worktree.sh`
-   If still fails, report BUILD_FAILED in your JSON and stop.
+   On failure: `rm -rf .lake && bash scripts/setup-worktree.sh`. If still failing,
+   report BUILD_FAILED in the JSON and stop.
+3. Capture session id: `SESSION={session_hint}`
 
-## YOUR TARGETS (priority order)
-{chr(10).join(target_lines)}
+## YOUR TARGETS (priority order, richest context first)
+
+{chr(10).join(target_blocks)}
 
 ## FILES YOU MAY EDIT (no others)
 {chr(10).join(f'  - `{f}`' for f in files)}
 
-## PROVE-OR-SKIP CONTRACT
-For each target, in order:
-1. Read the declaration and surrounding context (100 lines each direction)
-2. Search Mathlib for related lemmas in .lake/packages/mathlib/Mathlib/
-3. Try multiple strategies: exact?, apply?, simp?, omega, norm_num, manual tactics, decomposition
-4. For `def` sorrys: you must provide the actual VALUE (construction), not just a proof term
-5. If proved:
-   - Run `lake build {modules[0] if modules else 'PhysProof'}` to verify
-   - Commit: `git add <file> && git commit -m "prove <name>: <description>"`
-6. If stuck after genuine effort (3+ approaches tried):
-   - Leave the sorry unchanged
-   - Do NOT commit anything for skipped targets
-7. Targets marked SUSPICIOUS: verify the statement makes mathematical sense first
-8. Targets marked POISONED: check if upstream sorry'd defs make it structurally unprovable
+## WORK PROTOCOL — required for every target, in order
 
-## CRITICAL RULES
-- NEVER fake a proof (no weakening to True, no trivial on non-trivial goals)
+### Stage 0 — Statement verification gate (R1)
+BEFORE any proof work, check the target's verdict:
+  `python3 -c "import json; d=json.load(open('.statement-validation.json')); print([e for e in (d.get('results') or d.get('declarations') or []) if e.get('name')=='<NAME>'])"`
+If the entry is `LIKELY_BUG` or matches a vacuity / circularity pattern, STOP:
+  `bash scripts/emit.sh stuck "false_statement_<NAME>" "validation verdict: LIKELY_BUG — skipping per session-311 protocol"`
+Record the skip in your final JSON with status=`skipped` and reason=`false_statement_gate`.
+Do not grind on provably-false statements (CLAUDE.md: 12 % historic rate).
+
+### Stage 1 — Mathlib lookup  (ladder step 1)
+- `grep -rE "theorem.*<key-symbol>" .lake/packages/mathlib/Mathlib/`
+- Try `exact?`, `apply?`, `simp?`
+- **LOG**: `python3 scripts/attempt-log.py <NAME> --session $SESSION --strategy "parallel:mathlib-lookup:<query>" --result <fail|partial|success> --reason "<what-matched-or-didn't>"`
+
+### Stage 2 — Direct tactic  (ladder step 2)
+- Manual `have`-chain / `calc` / tactic block following the target's own description
+- **LOG**: `parallel:direct:<approach>`
+
+### Stage 3 — Decomposition  (ladder step 3)
+- Break the goal into 2–4 sub-lemmas via `have`
+- Prove what you can, leave sub-sorrys with `-- NOTE:` comments
+- **LOG**: `parallel:decomposition:<how-split>`
+
+### Stage 4 — Alternative strategy  (ladder step 4)
+- Use the target's knowledge bundle: try `similar_proved` patterns, or `recent_strategies`
+  that haven't appeared in attempt_history
+- **LOG**: `parallel:alternative:<what>`
+
+### Stage 5 — Counterexample hunt (C2 — POSITIVE outcome)
+Before declaring stuck, try to FALSIFY the statement:
+- For ∀ claims, search for a concrete `x` breaking it
+- For ∃ claims, try to prove the negation
+- Use `norm_num`, `decide`, small finite cases
+If you find one, commit:
+```lean
+example : ¬ <statement> := by
+  <your counterexample>
+```
+Emit: `bash scripts/emit.sh counterexample <NAME> "concrete counterexample — statement is false"`
+Report status=`counterexample` in your JSON. This is a **proof of progress**, not a failure.
+
+### Stage 6 — Classify and retire  (ladder step 6)
+If genuinely stuck after Stages 1–5:
+1. **Named blocker.** Vocabulary ban enforced: no "Mathlib-blocked", "Too hard",
+   "Circular" without a *named* missing lemma or concrete referent. Example:
+   `parallel:classify:missing_InnerProductSpace_on_tensor_product`
+2. **Creative SVG (C3).** Emit a 900×70 SVG to the live feed sketching the
+   proof tree you explored. `bash scripts/emit.sh svg stuck_tree_<NAME> "<svg xml>"`.
+   Shows structural thinking the bullet list can't.
+3. **Post-mortem entry.** `python3 scripts/attempt-log.py <NAME> --session $SESSION --strategy "POSTMORTEM" --result fail --reason "what I tried | specific errors | named referent | what next-session should try first"`
+4. Leave the `sorry` unchanged. Do NOT commit a fake or axiom-discharged version.
+
+## DEF SORRY DISCIPLINE  (R3 — contagion hazard)
+If the target kind is `def` (not `theorem` / `lemma`):
+- You MUST construct an **actual value of the declared type**.
+- `def foo : T := trivial` / `def foo : T := sorry.elim ...` is **FRAUD** when T
+  is not trivially inhabited. See CLAUDE.md Core Principles rule 5.
+- If no value is available, retire the declaration via one of:
+  * `opaque foo : T` — preserves type, blocks downstream contagion
+  * `axiom foo : T` — requires a principled entry in `PhysProof/Axioms/MathLibDebt.lean`
+- Session 311 reminder: sorry'd defs silently poison ~139 downstream declarations
+  per `.kernel-sorry-db`. Contagion awareness is non-negotiable.
+
+## CRITICAL RULES (absolute)
+- NEVER fake a proof (no weakening to `True`, no `trivial` on non-trivial goals)
 - NEVER weaken type signatures
+- NEVER discharge a theorem against an axiom whose statement IS the conclusion
+- NEVER close via `exfalso` from an unsatisfiable hypothesis (False → anything)
 - NEVER edit files outside your assignment
-- sorry is always the right answer when you cannot prove something honestly
+- `sorry` is always the right answer when you cannot prove honestly
+
+## ATTEMPT-LOG CONTRACT
+Every target you touch must accumulate ≥ 3 attempt-log entries across the ladder
+before you declare it skipped. `effort-session-audit.py --strict` (runs at
+`make end`) blocks commits on under-investment. Don't bypass; this is the
+session-248 effort protocol.
 
 ## FINAL REPORT
-After all work, output exactly this JSON block:
+After every target is either proved, counter-exampled, or honestly skipped,
+output exactly this JSON block:
 ```json
 {{
   "agent_id": "{agent_id}",
   "build_ok": true,
   "results": [
-    {{"name": "target_name", "status": "proved", "strategy": "what worked", "lines": 12}},
-    {{"name": "target_name", "status": "skipped", "reason": "why stuck", "approaches_tried": ["a", "b", "c"]}}
+    {{"name": "target_name",
+      "status": "proved",
+      "strategy": "mathlib:Finset.sum_comm + manual calc",
+      "lines_written": 12,
+      "ladder_steps_logged": 2}},
+    {{"name": "target_name",
+      "status": "counterexample",
+      "counterexample_line": 234,
+      "lines_written": 6,
+      "ladder_steps_logged": 3}},
+    {{"name": "target_name",
+      "status": "skipped",
+      "reason": "missing: InnerProductSpace on exteriorPower (Mathlib gap)",
+      "approaches_tried": ["mathlib-lookup", "direct", "decomposition", "alternative"],
+      "ladder_steps_logged": 5}}
   ]
 }}
 ```"""
 
 
 def generate_integration_prompt(claims):
-    """Generate prompt for the post-merge integration agent."""
+    """Generate prompt for the post-merge integration agent.
+    Session 311 (O4): detects the 'all-empty-returns' case and switches to a
+    dry-dispatch post-mortem prompt that proposes target re-assignment
+    rather than attempting merges on empty branches."""
     agents_info = []
+    total_proved = 0
+    total_counterexamples = 0
+    agents_with_proofs = 0
+    dry_agents = []  # agents that returned 0 proofs / 0 counterexamples
+    skipped_breakdown = defaultdict(list)  # reason -> [target names]
+
     for agent_id, info in sorted(claims['agents'].items()):
+        targets = info.get('targets', [])
+        proved = [t['name'] for t in targets
+                  if t.get('result_status') == 'proved']
+        cx = [t['name'] for t in targets
+              if t.get('result_status') == 'counterexample']
+        skipped_this_agent = [t for t in targets
+                              if t.get('result_status') == 'skipped']
+        total_proved += len(proved)
+        total_counterexamples += len(cx)
+        if proved or cx:
+            agents_with_proofs += 1
+        else:
+            dry_agents.append(agent_id)
+
+        for t in skipped_this_agent:
+            reason = (t.get('result_reason') or 'unknown')[:80]
+            skipped_breakdown[reason].append(t['name'])
+
         if info.get('branch'):
             files_str = ', '.join(os.path.basename(f) for f in info['files'])
-            proved = [t['name'] for t in info['targets']
-                      if t.get('result_status') == 'proved']
-            agents_info.append(
-                f"  {agent_id}: branch `{info['branch']}`\n"
-                f"    files: {files_str}\n"
-                f"    proved: {', '.join(proved) if proved else '(none)'}"
-            )
+            out_lines = [
+                f"  {agent_id}: branch `{info['branch']}`",
+                f"    files: {files_str}",
+                f"    proved: {', '.join(proved) if proved else '(none)'}",
+            ]
+            if cx:
+                out_lines.append(f"    counterexamples: {', '.join(cx)}")
+            if len(skipped_this_agent) > 0:
+                out_lines.append(f"    skipped: {len(skipped_this_agent)}")
+            agents_info.append('\n'.join(out_lines))
+
+    total_landed = total_proved + total_counterexamples
+
+    # ── Fallback branch (O4): dry dispatch, propose re-assignment ──
+    if total_landed == 0:
+        skipped_summary_lines = []
+        for reason, names in sorted(skipped_breakdown.items(),
+                                    key=lambda x: -len(x[1])):
+            preview = ', '.join(names[:5])
+            more = f' (+{len(names) - 5})' if len(names) > 5 else ''
+            skipped_summary_lines.append(f"  - **{reason}**: {preview}{more}")
+
+        return f"""You are the integration agent for PhysProof's parallel proof meta-orchestrator.
+
+## Session 311 fallback path: DRY DISPATCH
+Every dispatched agent returned 0 proofs and 0 counterexamples.
+{len(dry_agents)} / {len(claims['agents'])} agents reported no progress.
+Running merges now would be noise — no real changes to land.
+
+## YOUR JOB (fallback mode)
+1. **Do NOT merge empty branches.** There is nothing to merge.
+2. **Write a dry-dispatch journal entry** capturing why this dispatch was fruitless.
+3. **Propose target re-assignment** for the next session based on the skip-reason clusters below.
+4. **Update `.sorry-db`** to mark exhausted targets for the 5-session cooldown (session-311 O2).
+
+## SKIP-REASON BREAKDOWN
+{chr(10).join(skipped_summary_lines) if skipped_summary_lines else '  (no skip reasons recorded — agents may have crashed before reporting)'}
+
+## PROCEDURE
+
+### 1. Journal the dry dispatch
+Append to the current session journal:
+```
+### Parallel dispatch — dry return
+- {len(claims['agents'])} agents, {claims.get('total_targets', 0)} targets, 0 proved, 0 counterexamples.
+- Top skip reasons: <extracted from breakdown above>
+- Recommend: <re-assignment proposal>
+```
+
+### 2. Propose target re-assignment
+Look at the skip-reason clusters. For each cluster:
+- "Mathlib gap" reasons → remove from the dispatch pool until Mathlib upgrade; file a blocker-report entry in `.mathlib-gaps.json`
+- "Statement validation" reasons → route to `python3 scripts/validate-statements.py` follow-up; may need statement rewrite
+- "Contagion / blocked_by" reasons → prove the upstream sorry FIRST; re-dispatch downstream next session
+- "Time exhausted" reasons → keep on deck; split into smaller sub-goals before next dispatch
+
+### 3. Mark exhausted targets (O2)
+For any target whose attempt_history now shows ≥ 3 consecutive `parallel:*` fails:
+```
+python3 scripts/attempt-log.py <name> --session $SESSION \\
+    --strategy "exhausted-gate" --result fail \\
+    --reason "marked exhausted — 3+ consecutive dry parallel dispatches; will re-enter pool in 5 sessions"
+```
+The meta-orchestrator's `filter_targetable` will then auto-exclude these targets.
+
+### 4. Emit a retrospective event
+`bash scripts/emit.sh pivot dispatch_dry "meta-orchestrator: 0 proofs / {len(claims['agents'])} agents — re-assignment recommended"`
+
+## DO NOT
+- Do not run `git merge` — there are no real commits worth merging.
+- Do not run `make scan` — nothing changed.
+- Do not claim the dispatch "succeeded" — a dispatch that produced 0 landings is a calibration signal, not a success.
+
+## REPORT
+```json
+{{
+  "integration_status": "dry_dispatch",
+  "agents_total": {len(claims['agents'])},
+  "agents_with_proofs": {agents_with_proofs},
+  "targets_attempted": {claims.get('total_targets', 0)},
+  "proved": 0,
+  "counterexamples": 0,
+  "skip_reason_clusters": <breakdown object>,
+  "exhausted_targets_marked": [],
+  "re_assignment_proposal": "<short prose>",
+  "next_session_action": "<what to change in the dispatch strategy>"
+}}
+```"""
+
+    # ── Normal branch: some proofs landed ──
+    summary_line = (
+        f"{total_proved} proved"
+        + (f", {total_counterexamples} counterexamples" if total_counterexamples else "")
+        + f" across {agents_with_proofs} / {len(claims['agents'])} agents"
+    )
+    dry_note = (f"\n## HEADS-UP\n"
+                f"{len(dry_agents)} agent(s) returned no landings: {', '.join(dry_agents)}.\n"
+                f"Still merge the productive ones; skip empty branches."
+                if dry_agents else "")
 
     return f"""You are the integration agent for PhysProof's parallel proof meta-orchestrator.
+
+## DISPATCH SUMMARY
+{summary_line}.
+{dry_note}
 
 ## YOUR JOB
 Merge proof agent branches into main, resolve issues, regenerate guards, verify full build.
@@ -268,11 +728,11 @@ Merge proof agent branches into main, resolve issues, regenerate guards, verify 
 {chr(10).join(agents_info) if agents_info else '  (no branches with results)'}
 
 ## PROCEDURE
-For each branch with proved sorrys:
+For each branch with proved sorrys OR committed counterexamples:
 1. `git log main..<branch> --oneline` — check for commits
 2. `git merge <branch> --no-edit` — merge into main
 3. If conflict: resolve (file-disjoint design makes this rare)
-4. `lake build <affected_module>` — verify incremental build
+4. `bash scripts/lake-build.sh <affected_module>` — verify incremental build
 5. If build fails: try to fix type mismatches; if unfixable, `git merge --abort`
 6. After merge succeeds: `git branch -d <branch>` to clean up
 
@@ -281,22 +741,25 @@ After all merges:
 1. `make contagion` — rebuild contagion DB
 2. `python3 scripts/generate-guards.py` — regenerate assert_no_sorry guards
 3. `make scan` — regenerate .sorry-db
-4. `lake build` — full build verification (MUST pass)
-5. Report results
+4. `bash scripts/lake-build.sh` — full build verification (MUST pass)
+5. `bash scripts/emit.sh milestone parallel_integration "merged {total_proved} proofs + {total_counterexamples} counterexamples"`
 
 ## CRITICAL
-- If any merge breaks the build and you cannot fix it, abort that merge and continue with others
+- If any merge breaks the build and you cannot fix it, `git merge --abort` and continue
 - Never weaken types or fake proofs to fix build errors
 - The full `lake build` at the end MUST succeed
+- Counterexamples are real landings — merge them alongside proofs
 
 ## REPORT
 ```json
 {{
   "integration_status": "success|partial|failed",
   "branches_merged": ["branch1", "branch2"],
-  "branches_skipped": ["branch3"],
+  "branches_skipped": ["branch3 (empty)"],
   "build_status": "clean|fixed|broken",
   "guards_regenerated": true,
+  "proofs_landed": {total_proved},
+  "counterexamples_landed": {total_counterexamples},
   "sorry_count_before": {claims.get('total_targets', 0)},
   "sorry_count_after": 0,
   "issues": []
@@ -545,10 +1008,17 @@ def cmd_plan(args):
           f"({claims['total_targets']} targets across "
           f"{claims['agent_count']} agents)")
 
+    # Session 311: enrich each assignment's targets with knowledge bundles +
+    # domain papers before rendering prompts. Shared heartbeat signals.
+    print("  Enriching targets with context (knowledge bundles + papers)...")
+    signals = load_heartbeat_signals()
+    for assignment in agents.values():
+        enrich_targets_with_context(assignment['targets'])
+
     prompt_dir = Path('.proof-agents')
     prompt_dir.mkdir(exist_ok=True)
     for agent_id, assignment in agents.items():
-        prompt = generate_agent_prompt(agent_id, assignment)
+        prompt = generate_agent_prompt(agent_id, assignment, signals=signals)
         (prompt_dir / f'{agent_id}.md').write_text(prompt)
 
     print(f"  Written: .proof-agents/*.md ({len(agents)} prompt files)")

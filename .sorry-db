@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T15:28:11.132793",
+  "generated": "2026-04-24T16:23:39.116444",
   "stats": {
     "total": 5,
     "total_sorry_tokens": 5,
@@ -25285,16 +25285,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "attempt_history": [
-        {
-          "session": 310,
-          "strategy": "postmortem:cascade-replication",
-          "result": "fail",
-          "reason": "Cascade count 25 (s310) matches 22 (s269 Agent A) within noise. Structural confirmation across 2 data points. Step 1 continuity harness prerequisite; see docs/FOCKSPACE-BLUEPRINT.md.",
-          "timestamp": "2026-04-24T15:41:17.473611"
-        }
-      ]
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -25440,16 +25431,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck",
-      "attempt_history": [
-        {
-          "session": 310,
-          "strategy": "postmortem:paired-with-boson",
-          "result": "fail",
-          "reason": "Not separately attempted in s310 \u2014 blueprint specifies Fermion refactor parallels Boson via HilbertExteriorPower. Closing Boson unlocks Fermion path.",
-          "timestamp": "2026-04-24T15:41:29.268924"
-        }
-      ]
+      "proof_kind": "stuck"
     },
     {
       "attempts": 0,
