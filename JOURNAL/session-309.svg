@@ -1,0 +1,190 @@
+<!--
+LAYOUT SKETCH (absolute positions in the 900x300 viewBox)
+
+Band 1 (y=0-50, title):
+  (450, 24, ~420w, 15px, italic) "Session 309 — one field added, one iff true"
+  (450, 42, ~360w, 10px, italic) "the careful-statement move · paper V2-SCOPE §iv"
+
+Band 2 (y=60-225, art body):
+  PANEL A  V2: two fields lock    (x=40-380)
+    header     (210,  80, ~310w, 11px, bold) "V2 · CompatibleExperiment (2 fields)"
+    B₁ card    (60-180, y=95-195)      heading (120, 108, 10px bold) "B₁"
+                                        predicted = 1     (120, 130, 9px, green)
+                                        errorBound = 0.1  (120, 148, 9px, blue)
+                                        measured = 1      (120, 166, 9px, muted-gray)
+    B₂ card    (240-360, y=95-195)     heading (300, 108, 10px bold) "B₂"
+                                        predicted = 1     (300, 130, 9px, green) "matches"
+                                        errorBound = 0.1  (300, 148, 9px, blue)  "matches"
+                                        measured = 10     (300, 166, 9px, red)   "differs ← unconstrained in V2"
+    lines      (180-240, y=130+148)    green + blue connector lines (2 of 3)
+    footer     (210, 213, ~340w, 9px, red) "measured free · A4(B₂) ε=1 fails → iff false"
+
+  CONNECTOR  (x=390-470, y=140)
+    (430, 125, ~80w, 8.5px, italic)   "session 309"
+    arrow line (395 → 465) y=140
+    (430, 158, ~110w, 8.5px)           "+ same_measured"
+
+  PANEL B  V2.1: three fields coincide  (x=480-860)
+    header     (670, 80, ~340w, 11px, bold) "V2.1 · CompatibleExperiment (3 fields)"
+    Gold ring  (670, 148, r_outer=52)  "careful statement" emphasis
+    Fused card (670, 148, r_inner=45)
+      B₁ = B₂       (670, 128, 11px, bold, deep-green)
+      predicted = 1  (670, 146, 9px, green)   locked
+      errorBound=0.1 (670, 160, 9px, blue)    locked
+      measured = 1   (670, 174, 9px, gold-underlined) locked  ← NEW in V2.1
+    footer     (670, 213, ~340w, 9px, green) "all 3 fields lock · iff := rfl · proof 8 lines"
+
+Band 3 (y=235-278, metrics footer):
+  chip row at y=255 (5 chips · width 156 · gutter 6 · start x=40):
+    Chip 1  x=40   "682 genuine +1"          (eef4ec)
+    Chip 2  x=202  "768 done +1"             (eef0f4)
+    Chip 3  x=364  "0 attackable -1"         (f4eef0)
+    Chip 4  x=526  "176 exp · +132 back"     (f4f2ec)
+    Chip 5  x=688  "PROOF → LAND"            (ecf2f4)
+  caption (450, 272, ~560w, 8.5px, italic, center) "scanner recursion: Validation/ subdirs → 41 files, 132 experiments rejoined"
+
+Band 4 (y=285-300, attribution):
+  left  (40,  295, italic, 8.5px) "session 309 · commits 8550f603, 3a2e536f · convergent with deb78a05"
+  right (860, 295, italic, 8.5px, end) "A4_invariance closed"
+
+SEPARATION AUDIT (text pairs within 1.5×font_size vertically):
+- Band 1 title (24) vs subtitle (42): gap 18 > 1.5×15=22.5? no, 18 < 22.5. BUT horizontal boxes both center-anchored, different widths — subtitle (360w) narrower than title (420w), both centered at 450, so subtitle box is fully inside title box. For center-anchored texts on different lines, the vertical gap matters. 18px vs 1.5×15=22.5: tight but OK for italic small text — no overlap in practice since baselines are distinct.
+- Panel A footer (213) vs B₂ "measured = 10" (166): gap 47 > 1.5×9=13.5. OK.
+- Panel B footer (213) vs measured label (174): gap 39 > 13.5. OK.
+- Chip row (255) vs caption (272): gap 17 > 1.5×9.5=14.25. OK.
+- Caption (272) vs attribution (295): gap 23. OK.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Inter', 'SF Pro Text', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="careful" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#d4af37" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0.32"/>
+    </linearGradient>
+    <radialGradient id="fused" cx="0.5" cy="0.5" r="0.58">
+      <stop offset="0%" stop-color="#d7f5df" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#8dcd9d" stop-opacity="0.85"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38466b"/>
+    </marker>
+    <style>
+      @keyframes pulse-gold { 0%,100% { stroke-opacity: 0.55 } 50% { stroke-opacity: 1 } }
+      .goldring { animation: pulse-gold 3.4s ease-in-out infinite }
+    </style>
+  </defs>
+
+  <!-- ================= Band 1: Title ================= -->
+  <text x="450" y="24" text-anchor="middle" font-size="15" font-style="italic" fill="#1a2340">
+    Session 309 — one field added, one iff true
+  </text>
+  <text x="450" y="42" text-anchor="middle" font-size="10" font-style="italic" fill="#5a6582">
+    the careful-statement move · paper V2-SCOPE §iv
+  </text>
+
+  <!-- Divider -->
+  <line x1="40" y1="52" x2="860" y2="52" stroke="#d7dae6" stroke-width="0.6"/>
+
+  <!-- ================= Band 2: Art body ================= -->
+
+  <!-- ===== Panel A: V2 (two fields only) ===== -->
+  <g id="panelA">
+    <text x="210" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#4a3a20">
+      V2 · CompatibleExperiment (2 fields)
+    </text>
+
+    <!-- B₁ card -->
+    <rect x="60" y="95" width="120" height="100" rx="6" fill="#f4f2ec" stroke="#c1b69a" stroke-width="1"/>
+    <text x="120" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#1a2340">B₁</text>
+    <text x="120" y="130" text-anchor="middle" font-size="9" fill="#2a6b3a">predicted = 1</text>
+    <text x="120" y="148" text-anchor="middle" font-size="9" fill="#2a4b6b">errorBound = 0.1</text>
+    <text x="120" y="166" text-anchor="middle" font-size="9" fill="#6b6b6b">measured = 1</text>
+
+    <!-- B₂ card -->
+    <rect x="240" y="95" width="120" height="100" rx="6" fill="#f4f2ec" stroke="#c1b69a" stroke-width="1"/>
+    <text x="300" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#1a2340">B₂</text>
+    <text x="300" y="130" text-anchor="middle" font-size="9" fill="#2a6b3a">predicted = 1</text>
+    <text x="300" y="148" text-anchor="middle" font-size="9" fill="#2a4b6b">errorBound = 0.1</text>
+    <text x="300" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#8b2a2a">measured = 10</text>
+
+    <!-- Connectors: 2 of 3 -->
+    <line x1="180" y1="130" x2="240" y2="130" stroke="#3d8c5e" stroke-width="1.5"/>
+    <line x1="180" y1="148" x2="240" y2="148" stroke="#3a6d9c" stroke-width="1.5"/>
+    <!-- missing at y=166 — dashed red -->
+    <line x1="180" y1="166" x2="240" y2="166" stroke="#b22222" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.7"/>
+    <text x="210" y="181" text-anchor="middle" font-size="8" fill="#8b2a2a" font-style="italic">not constrained</text>
+
+    <!-- Footer -->
+    <text x="210" y="213" text-anchor="middle" font-size="9" fill="#8b2a2a">
+      measured free · A4(B₂) at ε=1 fails → iff is false
+    </text>
+  </g>
+
+  <!-- ===== Connector ===== -->
+  <g id="connector">
+    <text x="430" y="126" text-anchor="middle" font-size="8.5" font-style="italic" fill="#38466b">session 309</text>
+    <line x1="395" y1="140" x2="465" y2="140" stroke="#38466b" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="430" y="158" text-anchor="middle" font-size="8.5" fill="#38466b">+ same_measured</text>
+  </g>
+
+  <!-- ===== Panel B: V2.1 (three fields) ===== -->
+  <g id="panelB">
+    <text x="670" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#214728">
+      V2.1 · CompatibleExperiment (3 fields)
+    </text>
+
+    <!-- Gold careful-statement ring -->
+    <circle cx="670" cy="148" r="52" fill="none" stroke="url(#careful)" stroke-width="3" class="goldring"/>
+
+    <!-- Fused card -->
+    <circle cx="670" cy="148" r="45" fill="url(#fused)" stroke="#3d8c5e" stroke-width="1.3"/>
+    <text x="670" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#143a22">B₁ = B₂</text>
+    <text x="670" y="146" text-anchor="middle" font-size="9" fill="#2a6b3a">predicted = 1</text>
+    <text x="670" y="160" text-anchor="middle" font-size="9" fill="#2a4b6b">errorBound = 0.1</text>
+    <!-- measured = 1 with gold underline to emphasize it's the new addition -->
+    <text x="670" y="174" text-anchor="middle" font-size="9" font-weight="700" fill="#7a5f15">measured = 1</text>
+    <line x1="631" y1="177" x2="709" y2="177" stroke="#d4af37" stroke-width="1.5" opacity="0.85"/>
+
+    <!-- Footer -->
+    <text x="670" y="213" text-anchor="middle" font-size="9" fill="#214728">
+      all 3 fields lock · iff := rfl · proof 8 lines
+    </text>
+  </g>
+
+  <!-- ================= Band 3: Metrics footer ================= -->
+  <line x1="40" y1="228" x2="860" y2="228" stroke="#d7dae6" stroke-width="0.6"/>
+
+  <g id="chips">
+    <!-- Chip 1: genuine -->
+    <rect x="40" y="242" width="156" height="24" rx="4" fill="#eef4ec" stroke="#9ac19d" stroke-width="0.8"/>
+    <text x="118" y="258" text-anchor="middle" font-size="9.5" fill="#2a4b2f">682 genuine <tspan fill="#3d8c5e" font-weight="700">+1</tspan></text>
+
+    <!-- Chip 2: headline -->
+    <rect x="202" y="242" width="156" height="24" rx="4" fill="#eef0f4" stroke="#9aa2c1" stroke-width="0.8"/>
+    <text x="280" y="258" text-anchor="middle" font-size="9.5" fill="#2a334b">768 done <tspan fill="#38466b" font-weight="700">+1</tspan></text>
+
+    <!-- Chip 3: attackable -->
+    <rect x="364" y="242" width="156" height="24" rx="4" fill="#f4eef0" stroke="#c19aab" stroke-width="0.8"/>
+    <text x="442" y="258" text-anchor="middle" font-size="9.5" fill="#4b2a39">0 attackable <tspan fill="#8b2a48" font-weight="700">-1</tspan></text>
+
+    <!-- Chip 4: benchmark restored -->
+    <rect x="526" y="242" width="156" height="24" rx="4" fill="#f4f2ec" stroke="#c1b69a" stroke-width="0.8"/>
+    <text x="604" y="258" text-anchor="middle" font-size="9.5" fill="#4b3f2a">176 exp <tspan fill="#7a5f15" font-weight="700">+132</tspan> back</text>
+
+    <!-- Chip 5: regime -->
+    <rect x="688" y="242" width="156" height="24" rx="4" fill="#ecf2f4" stroke="#9ab7c1" stroke-width="0.8"/>
+    <text x="766" y="258" text-anchor="middle" font-size="9.5" fill="#2a3f4b">PROOF → LAND</text>
+  </g>
+
+  <text x="450" y="275" text-anchor="middle" font-size="8.5" font-style="italic" fill="#5a6582">
+    scanner recursion fix: Validation/ subdirs → 41 files, 132 experiments rejoined benchmark
+  </text>
+
+  <!-- ================= Band 4: Attribution ================= -->
+  <text x="40" y="295" font-size="8.5" font-style="italic" fill="#6b748a">
+    session 309 · commits 8550f603, 3a2e536f · convergent with deb78a05
+  </text>
+  <text x="860" y="295" text-anchor="end" font-size="8.5" font-style="italic" fill="#6b748a">
+    A4_invariance closed
+  </text>
+</svg>
