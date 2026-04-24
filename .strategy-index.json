@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T16:23:39.646748",
+  "generated": "2026-04-24T16:40:55.999293",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -12568,6 +12568,18 @@
       "session": 312,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**The classifier was right twice.** Session 312 LAND verdict",
+      "session": 313,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Briefing ingestion stays fast on cold restart.** Lazy-tier",
+      "session": 313,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14596,6 +14608,11 @@
       "type": "strategy",
       "context": "session-312",
       "description": "writing real journal documenting LAND decision (not stub) before loop end \u2014 content is the LAND classification + Phase 1 governance first production firing, recorded honestly"
+    },
+    {
+      "type": "strategy",
+      "context": "session_313",
+      "description": "session 313: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -18364,10 +18381,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1758,
+    "journal_insights": 1760,
     "successful_attempts": 279,
     "failed_attempts": 7,
-    "activity_events": 4,
+    "activity_events": 5,
     "effectiveness_scored": 250
   },
   "by_module": {
