@@ -207,6 +207,9 @@ import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 
+-- Foundations: Metatheory (Phase 10 — The In-Verse Elephant, paper/in-verse-elephant/)
+import PhysProof.Foundations.Metatheory.HonestGaps
+
 -- Physics: Quantum — Information Bounds
 import PhysProof.Physics.Quantum.BekensteinBound
 import PhysProof.Physics.Quantum.JacobsonDerivation
