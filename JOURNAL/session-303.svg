@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 303 — housekeeping-arc complete. Four SVGs patched, eight warnings eliminated, validator backlog cleared.">
+  <title>Session 303 — the housekeeping arc closes</title>
+  <defs>
+    <radialGradient id="bg303" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg303)"/>
+
+  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 303 — last SVG patched, housekeeping arc complete
+  </text>
+  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    Sessions 301-303 fixed 4 SVGs from the 289-302 arc that accumulated validator warnings after the mid-loop smoke-checker upgrade. 8 warnings → 0.
+  </text>
+
+  <g transform="translate(60,88)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">
+    <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">HOUSEKEEPING TALLY · SVGs patched across 3 sessions</text>
+
+    <g font-family="ui-monospace, monospace" font-size="10.5" transform="translate(0,26)">
+      <g transform="translate(0,0)">
+        <rect x="0" y="0" width="360" height="22" rx="3" fill="#162a1c" stroke="#6dd58c" stroke-width="0.6"/>
+        <text x="12" y="15" fill="#a28de8">session 301</text>
+        <text x="150" y="15" fill="#b6bfe0">→ session-300.svg</text>
+        <text x="350" y="15" text-anchor="end" fill="#6dd58c">7 warnings → 0</text>
+      </g>
+      <g transform="translate(0,30)">
+        <rect x="0" y="0" width="360" height="22" rx="3" fill="#162a1c" stroke="#6dd58c" stroke-width="0.6"/>
+        <text x="12" y="15" fill="#a28de8">session 302</text>
+        <text x="150" y="15" fill="#b6bfe0">→ session-299.svg</text>
+        <text x="350" y="15" text-anchor="end" fill="#6dd58c">5 warnings → 0</text>
+      </g>
+      <g transform="translate(0,60)">
+        <rect x="0" y="0" width="360" height="22" rx="3" fill="#162a1c" stroke="#6dd58c" stroke-width="0.6"/>
+        <text x="12" y="15" fill="#a28de8">session 302</text>
+        <text x="150" y="15" fill="#b6bfe0">→ session-298.svg</text>
+        <text x="350" y="15" text-anchor="end" fill="#6dd58c">3 warnings → 0</text>
+      </g>
+      <g transform="translate(0,90)">
+        <rect x="0" y="0" width="360" height="22" rx="3" fill="#1e2a16" stroke="#d99c3a" stroke-width="0.8"/>
+        <text x="12" y="15" fill="#d99c3a">session 303</text>
+        <text x="150" y="15" fill="#b6bfe0">→ session-296.svg</text>
+        <text x="350" y="15" text-anchor="end" fill="#d99c3a" font-weight="700">1 warning → 0 · arc close</text>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(500,118)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">
+    <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">BACKLOG</text>
+    <text x="0" y="24" fill="#e6eaf2" font-size="40" font-weight="700">0</text>
+    <text x="0" y="48" fill="#8892b0" font-size="10" font-style="italic">warnings remaining across</text>
+    <text x="0" y="62" fill="#8892b0" font-size="10" font-style="italic">all 289-302 journal SVGs</text>
+  </g>
+
+  <g transform="translate(60,244)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">
+    <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">THE PATTERN ENCODED THIS ARC</text>
+    <text x="0" y="14" fill="#b6bfe0">standards tighten; old artifacts flag; fix the ones that matter; accept the validator's teeth.</text>
+  </g>
+
+  <text x="450" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#4a5472" font-style="italic">
+    Session 303 · commit e8ea2f33 · arc closes at the housekeeping layer
+  </text>
+</svg>
