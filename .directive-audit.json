@@ -1,34 +1,34 @@
 {
   "version": 1,
-  "generated_at": "2026-04-24T22:41:14Z",
+  "generated_at": "2026-04-24T23:43:58Z",
   "sessions_audited": 10,
   "directives_total": 32,
   "counts_by_status": {
-    "fail": 2,
-    "warn": 5,
+    "fail": 1,
+    "warn": 4,
     "unaudited": 23,
-    "pass": 2
+    "pass": 4
   },
   "results": [
     {
       "directive": "[pre-s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session.",
       "status": "fail",
-      "evidence": "~2 manual events/session (target 15-25)",
-      "count": 2,
+      "evidence": "~3 manual events/session (target 15-25)",
+      "count": 3,
       "rule": "audit_emission_count"
     },
     {
       "directive": "[pre-s310] NEVER manually emit `session_end` \u2014 `make end` handles it.",
       "status": "warn",
-      "evidence": "1 session_end events \u2014 verify not manual",
-      "count": 1,
+      "evidence": "2 session_end events \u2014 verify not manual",
+      "count": 2,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
-      "status": "fail",
-      "evidence": "~0.7 SVG emissions/session (well below target)",
-      "count": 0,
+      "status": "warn",
+      "evidence": "~1.0 SVG emissions/session (target 3)",
+      "count": 1,
       "rule": "audit_svg_emissions"
     },
     {
@@ -75,16 +75,16 @@
     },
     {
       "directive": "[pre-s310] Write real journal content BEFORE `session-loop resume` or `make end` \u2014 stubs get published.",
-      "status": "warn",
-      "evidence": "1 short journal(s) \u2014 verify not auto-stubs",
-      "count": 1,
+      "status": "pass",
+      "evidence": "all recent journals have substantive content",
+      "count": 0,
       "rule": "audit_journal_content"
     },
     {
       "directive": "[pre-s310] Auto-generated journals are STUBS \u2014 always enrich before cycling.",
-      "status": "warn",
-      "evidence": "1 short journal(s) \u2014 verify not auto-stubs",
-      "count": 1,
+      "status": "pass",
+      "evidence": "all recent journals have substantive content",
+      "count": 0,
       "rule": "audit_stub_journal_before_cycle"
     },
     {

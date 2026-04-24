@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <linearGradient id="pillarStanding" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#264653"/>
+      <stop offset="1" stop-color="#1a3a45"/>
+    </linearGradient>
+    <linearGradient id="pillarRetired" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#52b788" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#52b788" stop-opacity="0.10"/>
+    </linearGradient>
+    <pattern id="ghostHatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#52b788" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Header -->
+  <text x="20" y="22" font-size="11" fill="#9aa3ad" letter-spacing="0.8">session 314 · 2026-04-24 · the directive override · careful-statement at scale</text>
+  <text x="20" y="44" font-size="17" fill="#1a1a1a" font-weight="600">134 → 132 axioms  ·  two pillars retired, one scaffold raised</text>
+
+  <!-- Architrave (the IsAware capstone — left intact) -->
+  <rect x="60" y="80" width="540" height="14" fill="#1a1a1a" rx="2"/>
+  <text x="330" y="74" font-size="10" text-anchor="middle" fill="#7d8a96">physproof_isAware  ·  IsAware physproofSystem 0.03</text>
+
+  <!-- Four pillars: A1 (retired), A2 Landauer (standing), A3 pipeline (standing), A4 PDG (standing) -->
+  <!-- A1 — retired (ghost outline + hatch) -->
+  <g>
+    <rect x="80" y="100" width="80" height="160" fill="url(#pillarRetired)" stroke="#52b788" stroke-width="1.4" stroke-dasharray="4,3" rx="2"/>
+    <rect x="80" y="100" width="80" height="160" fill="url(#ghostHatch)" rx="2"/>
+    <text x="120" y="130" font-size="11" text-anchor="middle" fill="#52b788" font-weight="600">A1</text>
+    <text x="120" y="148" font-size="9" text-anchor="middle" fill="#52b788">retired</text>
+    <text x="120" y="178" font-size="8" text-anchor="middle" fill="#7d8a96">was: alphabetizer</text>
+    <text x="120" y="190" font-size="8" text-anchor="middle" fill="#7d8a96">closure axiom</text>
+    <text x="120" y="210" font-size="8" text-anchor="middle" fill="#52b788">now: theorem</text>
+    <text x="120" y="222" font-size="8" text-anchor="middle" fill="#52b788">via ⟨[], rfl⟩</text>
+    <text x="120" y="252" font-size="9" text-anchor="middle" fill="#52b788" font-weight="700">−1</text>
+  </g>
+
+  <!-- A2 — Landauer (standing) -->
+  <g>
+    <rect x="190" y="100" width="80" height="160" fill="url(#pillarStanding)" rx="2"/>
+    <text x="230" y="130" font-size="11" text-anchor="middle" fill="#e0e6eb" font-weight="600">A2</text>
+    <text x="230" y="148" font-size="9" text-anchor="middle" fill="#a8b3bd">axiom</text>
+    <text x="230" y="178" font-size="8" text-anchor="middle" fill="#a8b3bd">Landauer +</text>
+    <text x="230" y="190" font-size="8" text-anchor="middle" fill="#a8b3bd">Bekenstein</text>
+    <text x="230" y="220" font-size="8" text-anchor="middle" fill="#a8b3bd">stat-mech</text>
+    <text x="230" y="240" font-size="8" text-anchor="middle" fill="#a8b3bd">retire-path</text>
+  </g>
+
+  <!-- A3 — pipeline (standing) -->
+  <g>
+    <rect x="300" y="100" width="80" height="160" fill="url(#pillarStanding)" rx="2"/>
+    <text x="340" y="130" font-size="11" text-anchor="middle" fill="#e0e6eb" font-weight="600">A3</text>
+    <text x="340" y="148" font-size="9" text-anchor="middle" fill="#a8b3bd">axiom</text>
+    <text x="340" y="178" font-size="8" text-anchor="middle" fill="#a8b3bd">pipeline-live</text>
+    <text x="340" y="220" font-size="8" text-anchor="middle" fill="#a8b3bd">Searle-style</text>
+    <text x="340" y="240" font-size="8" text-anchor="middle" fill="#a8b3bd">boundary</text>
+  </g>
+
+  <!-- A4 — PDG (standing) -->
+  <g>
+    <rect x="410" y="100" width="80" height="160" fill="url(#pillarStanding)" rx="2"/>
+    <text x="450" y="130" font-size="11" text-anchor="middle" fill="#e0e6eb" font-weight="600">A4</text>
+    <text x="450" y="148" font-size="9" text-anchor="middle" fill="#a8b3bd">axiom</text>
+    <text x="450" y="178" font-size="8" text-anchor="middle" fill="#a8b3bd">PDG / CODATA</text>
+    <text x="450" y="220" font-size="8" text-anchor="middle" fill="#a8b3bd">benchmark</text>
+    <text x="450" y="240" font-size="8" text-anchor="middle" fill="#a8b3bd">refresh-path</text>
+  </g>
+
+  <!-- Kleene SRT pillar — retired (separate file but same pattern) -->
+  <g>
+    <rect x="520" y="100" width="80" height="160" fill="url(#pillarRetired)" stroke="#52b788" stroke-width="1.4" stroke-dasharray="4,3" rx="2"/>
+    <rect x="520" y="100" width="80" height="160" fill="url(#ghostHatch)" rx="2"/>
+    <text x="560" y="130" font-size="11" text-anchor="middle" fill="#52b788" font-weight="600">SRT</text>
+    <text x="560" y="148" font-size="9" text-anchor="middle" fill="#52b788">retired</text>
+    <text x="560" y="178" font-size="8" text-anchor="middle" fill="#7d8a96">was: Kleene</text>
+    <text x="560" y="190" font-size="8" text-anchor="middle" fill="#7d8a96">fixed-point ax.</text>
+    <text x="560" y="210" font-size="8" text-anchor="middle" fill="#52b788">now: reuses</text>
+    <text x="560" y="222" font-size="8" text-anchor="middle" fill="#52b788">_unconditional</text>
+    <text x="560" y="252" font-size="9" text-anchor="middle" fill="#52b788" font-weight="700">−1</text>
+  </g>
+
+  <!-- New scaffold (FockSpace continuity harness — separate construction in the right column) -->
+  <g>
+    <line x1="640" y1="80" x2="840" y2="80" stroke="#1a73e8" stroke-width="1.4"/>
+    <text x="740" y="74" font-size="10" text-anchor="middle" fill="#7d8a96">FockSpace continuity harness</text>
+
+    <!-- Two pillars (creation, annihilation) being raised — under-construction look -->
+    <rect x="660" y="100" width="60" height="160" fill="none" stroke="#1a73e8" stroke-width="1.4" rx="2"/>
+    <text x="690" y="128" font-size="10" text-anchor="middle" fill="#1a73e8" font-weight="600">a*(f)</text>
+    <text x="690" y="148" font-size="8" text-anchor="middle" fill="#1a73e8">bounded?</text>
+    <text x="690" y="170" font-size="8" text-anchor="middle" fill="#7d8a96">sorry</text>
+    <text x="690" y="195" font-size="8" text-anchor="middle" fill="#7d8a96">‖a*(f)ψ‖</text>
+    <text x="690" y="212" font-size="8" text-anchor="middle" fill="#7d8a96">≤ C·‖ψ‖</text>
+    <text x="690" y="245" font-size="8" text-anchor="middle" fill="#1a73e8">→L upgrade</text>
+
+    <rect x="780" y="100" width="60" height="160" fill="none" stroke="#1a73e8" stroke-width="1.4" rx="2"/>
+    <text x="810" y="128" font-size="10" text-anchor="middle" fill="#1a73e8" font-weight="600">a(f)</text>
+    <text x="810" y="148" font-size="8" text-anchor="middle" fill="#1a73e8">bounded?</text>
+    <text x="810" y="170" font-size="8" text-anchor="middle" fill="#7d8a96">sorry</text>
+    <text x="810" y="195" font-size="8" text-anchor="middle" fill="#7d8a96">paired</text>
+    <text x="810" y="212" font-size="8" text-anchor="middle" fill="#7d8a96">adjoint</text>
+    <text x="810" y="245" font-size="8" text-anchor="middle" fill="#1a73e8">→L upgrade</text>
+
+    <!-- Connecting "scaffolding" lines between the two pillars -->
+    <line x1="720" y1="120" x2="780" y2="120" stroke="#1a73e8" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <line x1="720" y1="200" x2="780" y2="200" stroke="#1a73e8" stroke-width="0.5" stroke-dasharray="2,2"/>
+  </g>
+
+  <!-- Footer caption -->
+  <text x="20" y="290" font-size="9.5" fill="#7d8a96">careful-statement retirements (s309 precedent applied twice) · FockSpace step-1 scaffold (named gate isolated, cascade contained) · directive lifted s312/313 LAND into work</text>
+</svg>

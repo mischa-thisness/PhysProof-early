@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T22:41:02.368265+00:00",
+  "generated": "2026-04-24T23:43:46.342160+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -420,7 +420,7 @@
     {
       "name": "honest_count_pipeline_live_axiom",
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 180,
+      "line": 213,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -436,7 +436,7 @@
     {
       "name": "landauer_bekenstein_grounding_axiom",
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 160,
+      "line": 193,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -468,23 +468,7 @@
     {
       "name": "pdg_codata_benchmark_axiom",
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 196,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "physproof_A1_alphabetization_closure_axiom",
-      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 144,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "physproof_alphabetizer_kleene_srt_axiom",
-      "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 95,
+      "line": 229,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1111,6 +1095,14 @@
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
         "[open sorry in fock]"
+      ]
+    },
+    {
+      "node_id": "fockspace_continuity_harness",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in fockspace_continuity_harness]"
       ]
     },
     {
@@ -2000,7 +1992,6 @@
       "trust_level": 4,
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
-        "physproof_A1_alphabetization_closure_axiom",
         "landauer_bekenstein_grounding_axiom",
         "honest_count_pipeline_live_axiom",
         "pdg_codata_benchmark_axiom"
@@ -2011,7 +2002,6 @@
       "trust_level": 4,
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
-        "physproof_A1_alphabetization_closure_axiom",
         "landauer_bekenstein_grounding_axiom",
         "honest_count_pipeline_live_axiom",
         "pdg_codata_benchmark_axiom"
@@ -2022,8 +2012,6 @@
       "trust_level": 4,
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
-        "physproof_alphabetizer_kleene_srt_axiom",
-        "physproof_A1_alphabetization_closure_axiom",
         "landauer_bekenstein_grounding_axiom",
         "honest_count_pipeline_live_axiom",
         "pdg_codata_benchmark_axiom"
@@ -2034,7 +2022,6 @@
       "trust_level": 4,
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
-        "physproof_A1_alphabetization_closure_axiom",
         "landauer_bekenstein_grounding_axiom",
         "honest_count_pipeline_live_axiom",
         "pdg_codata_benchmark_axiom"
@@ -3159,16 +3146,16 @@
     }
   ],
   "stats": {
-    "total_axioms": 134,
+    "total_axioms": 132,
     "by_level": {
       "2": 10,
       "3": 27,
-      "4": 28,
+      "4": 26,
       "5": 69
     },
-    "avg_trust_level": 2.51,
-    "nodes_total": 230,
+    "avg_trust_level": 2.53,
+    "nodes_total": 231,
     "nodes_at_level_0_1": 131,
-    "nodes_at_level_3_plus": 96
+    "nodes_at_level_3_plus": 97
   }
 }

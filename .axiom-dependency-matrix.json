@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T22:41:10.048637+00:00",
+  "generated": "2026-04-24T23:43:53.960451+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -335,30 +335,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.Awareness.physproof_alphabetizer_kleene_srt_axiom",
-      "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 95,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Awareness.physproof_A1_alphabetization_closure_axiom",
-      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 144,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "awareness_A1_witness_length",
-        "awareness_A2_temperature_kelvin",
-        "awareness_A3_genuine_fibre_distinct_kinds",
-        "awareness_A4_error_budget"
-      ]
-    },
-    {
       "name": "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 160,
+      "line": 193,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -371,7 +350,7 @@
     {
       "name": "PhysProof.Awareness.honest_count_pipeline_live_axiom",
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 180,
+      "line": 213,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -384,7 +363,7 @@
     {
       "name": "PhysProof.Awareness.pdg_codata_benchmark_axiom",
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 196,
+      "line": 229,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1692,8 +1671,7 @@
       "axioms_required": [
         "PhysProof.Awareness.honest_count_pipeline_live_axiom",
         "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-        "PhysProof.Awareness.pdg_codata_benchmark_axiom",
-        "PhysProof.Awareness.physproof_A1_alphabetization_closure_axiom"
+        "PhysProof.Awareness.pdg_codata_benchmark_axiom"
       ]
     },
     {
@@ -1704,8 +1682,7 @@
       "axioms_required": [
         "PhysProof.Awareness.honest_count_pipeline_live_axiom",
         "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-        "PhysProof.Awareness.pdg_codata_benchmark_axiom",
-        "PhysProof.Awareness.physproof_A1_alphabetization_closure_axiom"
+        "PhysProof.Awareness.pdg_codata_benchmark_axiom"
       ]
     },
     {
@@ -1716,8 +1693,7 @@
       "axioms_required": [
         "PhysProof.Awareness.honest_count_pipeline_live_axiom",
         "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-        "PhysProof.Awareness.pdg_codata_benchmark_axiom",
-        "PhysProof.Awareness.physproof_A1_alphabetization_closure_axiom"
+        "PhysProof.Awareness.pdg_codata_benchmark_axiom"
       ]
     },
     {
@@ -1728,8 +1704,7 @@
       "axioms_required": [
         "PhysProof.Awareness.honest_count_pipeline_live_axiom",
         "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-        "PhysProof.Awareness.pdg_codata_benchmark_axiom",
-        "PhysProof.Awareness.physproof_A1_alphabetization_closure_axiom"
+        "PhysProof.Awareness.pdg_codata_benchmark_axiom"
       ]
     },
     {
@@ -2761,13 +2736,6 @@
     "PhysProof.Axioms.antiExtLift_injective": [],
     "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure": [],
     "PhysProof.KraftInequalityHolds.placeholder": [],
-    "PhysProof.Awareness.physproof_alphabetizer_kleene_srt_axiom": [],
-    "PhysProof.Awareness.physproof_A1_alphabetization_closure_axiom": [
-      "awareness_A1_witness_length",
-      "awareness_A2_temperature_kelvin",
-      "awareness_A3_genuine_fibre_distinct_kinds",
-      "awareness_A4_error_budget"
-    ],
     "PhysProof.Awareness.landauer_bekenstein_grounding_axiom": [
       "awareness_A1_witness_length",
       "awareness_A2_temperature_kelvin",
@@ -3327,14 +3295,14 @@
     ]
   },
   "stats": {
-    "total_axioms": 134,
+    "total_axioms": 132,
     "total_experiments": 44,
-    "axioms_with_experiment_coverage": 43,
-    "coverage_pct": 32.1,
-    "axioms_with_any_usage": 72,
-    "reachable_coverage_pct": 53.7,
+    "axioms_with_experiment_coverage": 42,
+    "coverage_pct": 31.8,
+    "axioms_with_any_usage": 70,
+    "reachable_coverage_pct": 53.0,
     "dead_axioms": 62,
-    "reserved_axioms": 29,
+    "reserved_axioms": 28,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -3345,8 +3313,8 @@
         "covered": 1
       },
       "physics": {
-        "count": 130,
-        "covered": 42
+        "count": 128,
+        "covered": 41
       },
       "placeholder": {
         "count": 1,

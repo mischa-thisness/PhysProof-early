@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T16:40:55.999293",
+  "generated": "2026-04-24T17:43:40.128152",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -12580,6 +12580,50 @@
       "session": 313,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**The directive override worked as designed.** `docs/LAND-CRITERIA.md`",
+      "session": 314,
+      "heading": "What worked",
+      "sorry_refs": [
+        "docs/LAND-CRITERIA.md"
+      ]
+    },
+    {
+      "description": "**The wire-before-prove pattern delivered.** Per heartbeat 91's",
+      "session": 314,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The careful-statement retirement pattern (session 309 precedent)",
+      "session": 314,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Dispatching one Explore agent for the FockSpace deep dive was",
+      "session": 314,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Careful-statement retirement at scale.** When an axiom",
+      "session": 314,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Wire-before-prove for hard bounds.** When a continuity / norm",
+      "session": 314,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Dispatch an Explore agent for deep \"how hard is this?\"",
+      "session": 314,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14613,6 +14657,21 @@
       "type": "strategy",
       "context": "session_313",
       "description": "session 313: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_314",
+      "description": "session 314: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-314",
+      "description": "user directive overrides LAND: fresh 5h budget (295m), grind on hardest problems (FockSpace blockers + Phase 2.2 A1 closure). Reading blueprint + current state + attempt history before committing to an approach."
+    },
+    {
+      "type": "strategy",
+      "context": "session-314",
+      "description": "creating FockSpaceContinuityHarness.lean as isolated sibling \u2014 wire-before-prove pattern: state creationComponent_continuous + annihilationComponent_continuous + Hilbert lifts (step 2 of blueprint), build green with sorrys, then attack proofs. Keeps cascade contained."
     }
   ],
   "effectiveness": [
@@ -18381,10 +18440,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1760,
+    "journal_insights": 1767,
     "successful_attempts": 279,
     "failed_attempts": 7,
-    "activity_events": 5,
+    "activity_events": 8,
     "effectiveness_scored": 250
   },
   "by_module": {
