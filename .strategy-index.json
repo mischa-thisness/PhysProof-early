@@ -1,80 +1,6 @@
 {
-  "generated": "2026-04-24T12:52:56.025309",
-  "curated_patterns": [
-    {
-      "key": "monotone_bounded_cauchy",
-      "name": "Monotone bounded \u2192 Cauchy",
-      "description": "If `a\u2099` monotone+bounded in \u211d, then `a\u2099 \u2192 L` by `tendsto_atTop_ciSup`, so `\u2016T\u2098x - T\u2099x\u2016 < \u03b5`. Used for PVM integral convergence.",
-      "source": "CLAUDE.md",
-      "tags": [
-        "bounded-operator",
-        "convergence",
-        "real-analysis"
-      ],
-      "modules": [
-        "Analysis/UnboundedOperator"
-      ],
-      "successes": [],
-      "failures": []
-    },
-    {
-      "key": "sorry_proof_irrelevance",
-      "name": "Sorry proof-irrelevance",
-      "description": "`integralBounded E f h\u2081 = integralBounded E f h\u2082 by rfl` \u2014 Lean 4's sorry is canonical, so different sorry proof terms produce definitionally equal values. Enables compositional reasoning.",
-      "source": "CLAUDE.md",
-      "tags": [
-        "bounded-operator",
-        "sorry-technique"
-      ],
-      "modules": [
-        "Analysis/UnboundedOperator"
-      ],
-      "successes": [],
-      "failures": []
-    },
-    {
-      "key": "structure_extensionality_via_mk_injeq",
-      "name": "Structure extensionality via `mk.injEq`",
-      "description": "For nested structures (SpectralMeasure wrapping PVM), `funext + mk.injEq` lifts pointwise equality through all layers. Proved `spectralMeasure_unique` in 12 lines.",
-      "source": "CLAUDE.md",
-      "tags": [
-        "structure"
-      ],
-      "modules": [
-        "Analysis/UnboundedOperator"
-      ],
-      "successes": [],
-      "failures": []
-    },
-    {
-      "key": "indicator_truncation_for_dense_domains",
-      "name": "Indicator truncation for dense domains",
-      "description": "To show D is dense, construct `x\u2099 = E({|f|\u2264N})x \u2208 D`, show `x\u2099 \u2192 x`. Domain membership from uniform bound on truncated integrals.",
-      "source": "CLAUDE.md",
-      "tags": [
-        "domain-theory"
-      ],
-      "modules": [
-        "Analysis/UnboundedOperator"
-      ],
-      "successes": [],
-      "failures": []
-    },
-    {
-      "key": "bf_determinism_for_frame_conditions",
-      "name": "BF determinism for frame conditions",
-      "description": "Augment the main theorem's return type with a companion property. Then the companion follows from `bfMultiStep_terminal_eq` (terminal states unique). 6 lines instead of re-deriving the trace.",
-      "source": "CLAUDE.md",
-      "tags": [
-        "brainfuck"
-      ],
-      "modules": [
-        "Foundations/ItFromBit"
-      ],
-      "successes": [],
-      "failures": []
-    }
-  ],
+  "generated": "2026-04-24T15:28:11.657598",
+  "curated_patterns": [],
   "journal_insights": [
     {
       "description": "**Worked**: Parallel agent creation of skeleton files \u2014 3 agents created 35 files in ~15 minutes",
@@ -14563,91 +14489,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_299",
-      "description": "session 299: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "pattern",
-      "context": "three-clean-run-rule",
-      "description": "integration rule observed: a new linter earns INTEGRITY_CHECKS slot after 3 clean runs. s290\u2192s292 was 2 runs (s290 build, s291-s292 observation). s297\u2192s299 was 3 runs (s297 build, s298 first broader, s299 re-verify). Three is probably about right: one for build-time pass, one for first application, "
-    },
-    {
-      "type": "strategy",
-      "context": "session_300",
-      "description": "session 300: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_301",
-      "description": "session 301: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "svg-quality-polish",
-      "description": "the parallel session's HB82 documented a smoke-session-svg.py upgrade with text-collision detection. My recent SVGs accumulated warnings (s296=1, s298=3, s299=5, s300=7). Fix: session-300.svg (the arc-milestone) \u2014 move FOUR NAMED PATTERNS row down to avoid register-label overlap at y=240."
-    },
-    {
-      "type": "strategy",
-      "context": "session_302",
-      "description": "session 302: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_303",
-      "description": "session 303: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "pattern",
-      "context": "housekeeping-arc",
-      "description": "a housekeeping arc closed in 3 sessions: s301 fixed the milestone + discovered its own warnings, s302 fixed s298/s299 + wrote the hour-summary heartbeat, s303 cleared the last s296 warning. Total: 5 journal SVGs patched, 8 warnings eliminated. A sub-arc of the main 289-299 arc's closure."
-    },
-    {
-      "type": "strategy",
-      "context": "session_304",
-      "description": "session 304: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "pattern",
-      "context": "recursive-polish-terminates",
-      "description": "the validator-warning chase terminates at session 304: every SVG from the 289-303 arc (15 SVGs) passes the upgraded validator cleanly. Three SVG-polish sessions (301, 302, 303-304 combined) fixed 10 total warnings. No more low-hanging validator fruit in this arc."
-    },
-    {
-      "type": "strategy",
-      "context": "session_305",
-      "description": "session 305: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_305",
-      "description": "session 305: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_305",
-      "description": "honor heartbeat 83 directive: (a) revise feedback_loop_never_stop_early to distinguish bailing from landing (outcome-based), (b) start Tier 1 glossary work \u2014 bounded subset, not all 22. 75m budget remaining."
-    },
-    {
-      "type": "discovery",
-      "context": "feedback_loop_never_stop_early",
-      "description": "rule refined per heartbeat 83 directive: now distinguishes BAIL (forbidden) from PAD (also forbidden) from LAND (allowed at arc close with 4 outcome criteria). First time a memory has been revised against itself based on a heartbeat."
-    },
-    {
-      "type": "pattern",
-      "context": "session_305_landing",
-      "description": "arc-close recognition pattern: when the rule says 'keep going' but the natural arc closed N iterations ago, revise the rule toward outcome criteria. First instance where a feedback rule was updated against itself based on a heartbeat's explicit argument."
-    },
-    {
-      "type": "strategy",
-      "context": "session_306",
-      "description": "session 306: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "in_verse_elephant_integration",
-      "description": "Session 306 opens the 5-tier integration arc: T1 paper drift fixes \u2192 T5 HonestGaps.lean (3 permanent sorrys) \u2192 T2 RevElephantTaxonomy.lean (5-phenomenon inductive + correspondence theorem) \u2192 T3 AwarenessRevElephantBridge.lean (4 gap closures via A1\u2013A4) \u2192 T4-lite SheafOfSorries.lean skeleton + export"
-    },
-    {
       "type": "discovery",
       "context": "t1_paper_drift",
       "description": "paper/in-verse-elephant drift fixed: 4 locations updated across index.html + main.tex. Key reframing: physproof_isAware_unconditional is GENUINE at stub-witness level (session 258); the Blocked-analogue for Awareness is witness-depth, not stuck unconditional. YM Anamorphosis now cites structural spe"
@@ -14741,6 +14582,26 @@
       "type": "discovery",
       "context": "A4_invariance_under_benchmark_revision",
       "description": "parallel session already committed identical retirement (deb78a05) while I was working \u2014 convergent evidence that same_measured + List.ext_get was the canonical careful-statement path"
+    },
+    {
+      "type": "strategy",
+      "context": "session_310",
+      "description": "session 310: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_310",
+      "description": "attacking mathlib blockers \u2014 FockSpace sorrys flagged as fatigued. User directive: attempt to solve ourselves, eval-test-verify."
+    },
+    {
+      "type": "strategy",
+      "context": "BosonNParticleSpace.instCompleteSpace",
+      "description": "Attempt full blueprint refactor: redefine BosonNParticleSpace as HilbertSymmetricPower wrapper, register instance on \u21a5(Sym[\u2102]^n h), cascade-fix operators with alg-type signature then Completion.map lift"
+    },
+    {
+      "type": "strategy",
+      "context": "session_310",
+      "description": "session 310: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -18508,14 +18369,191 @@
     }
   ],
   "stats": {
-    "curated": 5,
+    "curated": 0,
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 7,
-    "activity_events": 36,
+    "activity_events": 23,
     "effectiveness_scored": 250
   },
   "by_module": {
+    "Algebra/LieGroup": {
+      "successes": [
+        {
+          "sorry": "liealgebra_simple",
+          "strategy": "1 line, exact hG.simple",
+          "session": 62
+        },
+        {
+          "sorry": "center_finite",
+          "strategy": "50 lines. Replaced vacuous `smooth_structure : True` with No Small Subgroups axi",
+          "session": 98
+        },
+        {
+          "sorry": "so3_trace_givens12",
+          "strategy": "8 lines. Givens rotation trace = 1 + 2cos(\u03b8) via Fin 3 diagonal sum + ring.",
+          "session": 118
+        },
+        {
+          "sorry": "so3_pi_rotations_conjugate",
+          "strategy": "modulo transitivity",
+          "session": 125
+        },
+        {
+          "sorry": "so3_pi_rotations_conjugate",
+          "strategy": "SORRY-FREE \u2014 Givens elimination",
+          "session": 126
+        },
+        {
+          "sorry": "so3_iterate_to_pi_rotation",
+          "strategy": "Partially proved. cos \u2264 0 case handled. cos > 0 needs Chebyshev doubling.",
+          "session": 129
+        },
+        {
+          "sorry": "so3_iterate_to_pi_rotation",
+          "strategy": "Chebyshev doubling",
+          "session": 130
+        },
+        {
+          "sorry": "expMap",
+          "strategy": "spectral theorem, SORRY-FREE",
+          "session": 70
+        },
+        {
+          "sorry": "unitary_diag",
+          "strategy": "(~100 lines). Hermitian decomposition: U = A_re + I\u00b7A_im where A_re = (U+U*)/2, ",
+          "session": 92
+        },
+        {
+          "sorry": "adjust_angles",
+          "strategy": "55 lines, norm_eq_one_iff + exp_eq_one_iff",
+          "session": 84
+        },
+        {
+          "sorry": "pauli_comm_T1_T2",
+          "strategy": "real proofs!",
+          "session": 57
+        },
+        {
+          "sorry": "killingForm_negative_definite",
+          "strategy": "placeholder-level (matches LieAlgebraOf abstraction)",
+          "session": 73
+        },
+        {
+          "sorry": "adjointMatrix_orthogonal",
+          "strategy": "trace bilinear form approach (re-proved existing)",
+          "session": 73
+        },
+        {
+          "sorry": "ker_subset_pair",
+          "strategy": "kernel SU(2)->SO(3) subset {+/-I} (re-proved existing)",
+          "session": 73
+        },
+        {
+          "sorry": "schurs_lemma",
+          "strategy": "intertwiner between irreducible reps is zero or bijection",
+          "session": 50
+        },
+        {
+          "sorry": "schurs_lemma_endo",
+          "strategy": "over \u2102, intertwining endomorphism is scalar multiple of identity",
+          "session": 50
+        },
+        {
+          "sorry": "lieAlgebraOfAddCommGroup",
+          "strategy": "AddCommGroup instance for LieAlgebraOf",
+          "session": 50
+        },
+        {
+          "sorry": "mkRotationSU",
+          "strategy": "fundamentalRepSU_irreducible now sorry-free",
+          "session": 68
+        },
+        {
+          "sorry": "character_conj_class",
+          "strategy": "fixes s081 regression",
+          "session": 82
+        }
+      ],
+      "failures": [
+        {
+          "sorry": "simultaneous_diag_commuting_hermitian",
+          "strategy": "blocked by Fintype gap: Mathlib's `directSum_isInternal_of_commute` (joint eigen",
+          "session": 85
+        }
+      ],
+      "patterns": []
+    },
+    "Analysis/Distribution": {
+      "successes": [
+        {
+          "sorry": "ofFunction_integrable",
+          "strategy": "**PROVED!** Schwartz \u00d7 polynomially-bounded is integrable.",
+          "session": 49
+        }
+      ],
+      "failures": [],
+      "patterns": []
+    },
+    "Analysis/FunctionalIntegral": {
+      "successes": [
+        {
+          "sorry": "cameronMartinDensity_measurable",
+          "strategy": "(4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner ",
+          "session": 134
+        }
+      ],
+      "failures": [],
+      "patterns": []
+    },
+    "Analysis/HilbertSchmidt": {
+      "successes": [
+        {
+          "sorry": "hilbertSchmidt_isCompact",
+          "strategy": "7 lines. Fintype ONB \u2192 finite-dim \u2192 LocallyCompact \u2192 compact operator",
+          "session": 87
+        },
+        {
+          "sorry": "continuousKernel_hilbertSchmidtNorm_finite",
+          "strategy": "14 lines. K continuous on compact \u2192 bounded \u2192 integral finite",
+          "session": 87
+        }
+      ],
+      "failures": [],
+      "patterns": []
+    },
+    "Analysis/SpectralGap": {
+      "successes": [
+        {
+          "sorry": "spectral_gap_implies_exponential_decay",
+          "strategy": "8 lines. **STATEMENT BUG FIXED**: SpatialSeparation was disconnected from dynami",
+          "session": 109
+        },
+        {
+          "sorry": "logSobolev_implies_spectral_gap",
+          "strategy": "DirichletFormLink bridge",
+          "session": 153
+        }
+      ],
+      "failures": [],
+      "patterns": []
+    },
+    "Analysis/SpectralTheory": {
+      "successes": [
+        {
+          "sorry": "spectrum_real",
+          "strategy": "was open, 2 sorry tokens \u2192 0",
+          "session": 9
+        },
+        {
+          "sorry": "gramSqrt_maps_to_domain",
+          "strategy": "CRITICAL PATH!",
+          "session": 82
+        }
+      ],
+      "failures": [],
+      "patterns": []
+    },
     "Analysis/UnboundedOperator": {
       "successes": [
         {
@@ -18796,12 +18834,112 @@
           "session": 255
         }
       ],
-      "patterns": [
-        "monotone_bounded_cauchy",
-        "sorry_proof_irrelevance",
-        "structure_extensionality_via_mk_injeq",
-        "indicator_truncation_for_dense_domains"
-      ]
+      "patterns": []
+    },
+    "Foundations/AlgorithmicInfo": {
+      "successes": [
+        {
+          "sorry": "solomonoff_dominance",
+          "strategy": "statement fix + proof",
+          "session": 93
+        },
+        {
+          "sorry": "invariance_theorem",
+          "strategy": "CanSimulate + mutual simulation",
+          "session": 94
+        }
+      ],
+      "failures": [],
+      "patterns": []
+    },
+    "Foundations/Awareness": {
+      "successes": [
+        {
+          "sorry": "physproof_isAware_unconditional",
+          "strategy": "direct:four-conjunction-from-stub-witnesses",
+          "session": 258
+        }
+      ],
+      "failures": [
+        {
+          "sorry": "A4_invariance_under_benchmark_revision",
+          "strategy": "probe:counterexample-search",
+          "session": 309
+        }
+      ],
+      "patterns": []
+    },
+    "Foundations/ComputableAnalysis": {
+      "successes": [
+        {
+          "sorry": "ComputableReal.toReal_add",
+          "strategy": "Real.mk_add + subsequence",
+          "session": 92
+        },
+        {
+          "sorry": "ComputableReal.toReal_pos_of_eventually_positive",
+          "strategy": "neg_abs_le + error_bound",
+          "session": 92
+        },
+        {
+          "sorry": "RatHermitian.isHermitian",
+          "strategy": "10 lines. ext + simp unfolds conjTranspose, then explicit `show` to align double",
+          "session": 92
+        },
+        {
+          "sorry": "eigenvalues_rev_monotone",
+          "strategy": "antitone composition",
+          "session": 179
+        },
+        {
+          "sorry": "RatHermitian.computableSpectralGap",
+          "strategy": "definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally corr",
+          "session": 92
+        },
+        {
+          "sorry": "universal_approximation_certified_unconditional",
+          "strategy": "mathlib-debt-axiom",
+          "session": 250
+        },
+        {
+          "sorry": "universal_approximation_certified_unconditional",
+          "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
+          "session": 252
+        },
+        {
+          "sorry": "neural_certified_gap_detection",
+          "strategy": "8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5",
+          "session": 92
+        },
+        {
+          "sorry": "neural_extends_bf_gap_detector",
+          "strategy": "5 lines. Zero network trivially approximates zero placeholder target function.",
+          "session": 92
+        }
+      ],
+      "failures": [],
+      "patterns": []
+    },
+    "Foundations/ConstructorTheory": {
+      "successes": [
+        {
+          "sorry": "quantum_no_cloning_from_constructors",
+          "strategy": "statement fix + proof",
+          "session": 93
+        },
+        {
+          "sorry": "finiteSpectrum_is_classical_info",
+          "strategy": "statement fix + proof",
+          "session": 85
+        },
+        {
+          "sorry": "hasMassGap_implies_vacuumExcitation_impossible",
+          "strategy": "FILE SORRY-FREE",
+          "session": 77
+        }
+      ],
+      "failures": [],
+      "patterns": []
     },
     "Foundations/ItFromBit": {
       "successes": [
@@ -18963,290 +19101,6 @@
           "session": 130
         }
       ],
-      "patterns": [
-        "bf_determinism_for_frame_conditions"
-      ]
-    },
-    "Algebra/LieGroup": {
-      "successes": [
-        {
-          "sorry": "liealgebra_simple",
-          "strategy": "1 line, exact hG.simple",
-          "session": 62
-        },
-        {
-          "sorry": "center_finite",
-          "strategy": "50 lines. Replaced vacuous `smooth_structure : True` with No Small Subgroups axi",
-          "session": 98
-        },
-        {
-          "sorry": "so3_trace_givens12",
-          "strategy": "8 lines. Givens rotation trace = 1 + 2cos(\u03b8) via Fin 3 diagonal sum + ring.",
-          "session": 118
-        },
-        {
-          "sorry": "so3_pi_rotations_conjugate",
-          "strategy": "modulo transitivity",
-          "session": 125
-        },
-        {
-          "sorry": "so3_pi_rotations_conjugate",
-          "strategy": "SORRY-FREE \u2014 Givens elimination",
-          "session": 126
-        },
-        {
-          "sorry": "so3_iterate_to_pi_rotation",
-          "strategy": "Partially proved. cos \u2264 0 case handled. cos > 0 needs Chebyshev doubling.",
-          "session": 129
-        },
-        {
-          "sorry": "so3_iterate_to_pi_rotation",
-          "strategy": "Chebyshev doubling",
-          "session": 130
-        },
-        {
-          "sorry": "expMap",
-          "strategy": "spectral theorem, SORRY-FREE",
-          "session": 70
-        },
-        {
-          "sorry": "unitary_diag",
-          "strategy": "(~100 lines). Hermitian decomposition: U = A_re + I\u00b7A_im where A_re = (U+U*)/2, ",
-          "session": 92
-        },
-        {
-          "sorry": "adjust_angles",
-          "strategy": "55 lines, norm_eq_one_iff + exp_eq_one_iff",
-          "session": 84
-        },
-        {
-          "sorry": "pauli_comm_T1_T2",
-          "strategy": "real proofs!",
-          "session": 57
-        },
-        {
-          "sorry": "killingForm_negative_definite",
-          "strategy": "placeholder-level (matches LieAlgebraOf abstraction)",
-          "session": 73
-        },
-        {
-          "sorry": "adjointMatrix_orthogonal",
-          "strategy": "trace bilinear form approach (re-proved existing)",
-          "session": 73
-        },
-        {
-          "sorry": "ker_subset_pair",
-          "strategy": "kernel SU(2)->SO(3) subset {+/-I} (re-proved existing)",
-          "session": 73
-        },
-        {
-          "sorry": "schurs_lemma",
-          "strategy": "intertwiner between irreducible reps is zero or bijection",
-          "session": 50
-        },
-        {
-          "sorry": "schurs_lemma_endo",
-          "strategy": "over \u2102, intertwining endomorphism is scalar multiple of identity",
-          "session": 50
-        },
-        {
-          "sorry": "lieAlgebraOfAddCommGroup",
-          "strategy": "AddCommGroup instance for LieAlgebraOf",
-          "session": 50
-        },
-        {
-          "sorry": "mkRotationSU",
-          "strategy": "fundamentalRepSU_irreducible now sorry-free",
-          "session": 68
-        },
-        {
-          "sorry": "character_conj_class",
-          "strategy": "fixes s081 regression",
-          "session": 82
-        }
-      ],
-      "failures": [
-        {
-          "sorry": "simultaneous_diag_commuting_hermitian",
-          "strategy": "blocked by Fintype gap: Mathlib's `directSum_isInternal_of_commute` (joint eigen",
-          "session": 85
-        }
-      ],
-      "patterns": []
-    },
-    "Analysis/Distribution": {
-      "successes": [
-        {
-          "sorry": "ofFunction_integrable",
-          "strategy": "**PROVED!** Schwartz \u00d7 polynomially-bounded is integrable.",
-          "session": 49
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Analysis/FunctionalIntegral": {
-      "successes": [
-        {
-          "sorry": "cameronMartinDensity_measurable",
-          "strategy": "(4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner ",
-          "session": 134
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Analysis/HilbertSchmidt": {
-      "successes": [
-        {
-          "sorry": "hilbertSchmidt_isCompact",
-          "strategy": "7 lines. Fintype ONB \u2192 finite-dim \u2192 LocallyCompact \u2192 compact operator",
-          "session": 87
-        },
-        {
-          "sorry": "continuousKernel_hilbertSchmidtNorm_finite",
-          "strategy": "14 lines. K continuous on compact \u2192 bounded \u2192 integral finite",
-          "session": 87
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Analysis/SpectralGap": {
-      "successes": [
-        {
-          "sorry": "spectral_gap_implies_exponential_decay",
-          "strategy": "8 lines. **STATEMENT BUG FIXED**: SpatialSeparation was disconnected from dynami",
-          "session": 109
-        },
-        {
-          "sorry": "logSobolev_implies_spectral_gap",
-          "strategy": "DirichletFormLink bridge",
-          "session": 153
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Analysis/SpectralTheory": {
-      "successes": [
-        {
-          "sorry": "spectrum_real",
-          "strategy": "was open, 2 sorry tokens \u2192 0",
-          "session": 9
-        },
-        {
-          "sorry": "gramSqrt_maps_to_domain",
-          "strategy": "CRITICAL PATH!",
-          "session": 82
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Foundations/AlgorithmicInfo": {
-      "successes": [
-        {
-          "sorry": "solomonoff_dominance",
-          "strategy": "statement fix + proof",
-          "session": 93
-        },
-        {
-          "sorry": "invariance_theorem",
-          "strategy": "CanSimulate + mutual simulation",
-          "session": 94
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Foundations/Awareness": {
-      "successes": [
-        {
-          "sorry": "physproof_isAware_unconditional",
-          "strategy": "direct:four-conjunction-from-stub-witnesses",
-          "session": 258
-        }
-      ],
-      "failures": [
-        {
-          "sorry": "A4_invariance_under_benchmark_revision",
-          "strategy": "probe:counterexample-search",
-          "session": 309
-        }
-      ],
-      "patterns": []
-    },
-    "Foundations/ComputableAnalysis": {
-      "successes": [
-        {
-          "sorry": "ComputableReal.toReal_add",
-          "strategy": "Real.mk_add + subsequence",
-          "session": 92
-        },
-        {
-          "sorry": "ComputableReal.toReal_pos_of_eventually_positive",
-          "strategy": "neg_abs_le + error_bound",
-          "session": 92
-        },
-        {
-          "sorry": "RatHermitian.isHermitian",
-          "strategy": "10 lines. ext + simp unfolds conjTranspose, then explicit `show` to align double",
-          "session": 92
-        },
-        {
-          "sorry": "eigenvalues_rev_monotone",
-          "strategy": "antitone composition",
-          "session": 179
-        },
-        {
-          "sorry": "RatHermitian.computableSpectralGap",
-          "strategy": "definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally corr",
-          "session": 92
-        },
-        {
-          "sorry": "universal_approximation_certified_unconditional",
-          "strategy": "mathlib-debt-axiom",
-          "session": 250
-        },
-        {
-          "sorry": "universal_approximation_certified_unconditional",
-          "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
-          "session": 252
-        },
-        {
-          "sorry": "neural_certified_gap_detection",
-          "strategy": "8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5",
-          "session": 92
-        },
-        {
-          "sorry": "neural_extends_bf_gap_detector",
-          "strategy": "5 lines. Zero network trivially approximates zero placeholder target function.",
-          "session": 92
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Foundations/ConstructorTheory": {
-      "successes": [
-        {
-          "sorry": "quantum_no_cloning_from_constructors",
-          "strategy": "statement fix + proof",
-          "session": 93
-        },
-        {
-          "sorry": "finiteSpectrum_is_classical_info",
-          "strategy": "statement fix + proof",
-          "session": 85
-        },
-        {
-          "sorry": "hasMassGap_implies_vacuumExcitation_impossible",
-          "strategy": "FILE SORRY-FREE",
-          "session": 77
-        }
-      ],
-      "failures": [],
       "patterns": []
     },
     "Foundations/Metatheory": {
