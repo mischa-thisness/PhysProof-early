@@ -250,7 +250,12 @@ def normalize_experiment(exp, source_file, domain, sorry_free):
 def extract_benchmark():
     """Extract the full experiment benchmark dataset."""
     validation_dir = os.path.join(PROJECT_DIR, 'PhysProof', 'Validation')
-    lean_files = sorted(glob.glob(os.path.join(validation_dir, '*.lean')))
+    # Recursive — commit e328d871 subdivided Validation/ into per-domain
+    # subdirectories (ParticlePhysics/, CondensedMatter/, etc). A flat glob
+    # only catches the 10 top-level files; the real count is ~56 across the
+    # subtree. Scan both top-level and subdirectories.
+    lean_files = sorted(glob.glob(os.path.join(validation_dir, '**', '*.lean'),
+                                  recursive=True))
 
     open_sorry_files = load_sorry_free_set()
 
