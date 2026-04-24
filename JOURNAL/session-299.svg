@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 299 — the 23rd check. Session 297's doc-freshness linter earned its place in INTEGRITY_CHECKS after three consecutive clean runs. The linter now runs automatically alongside 22 other checks whenever make integrity or make superend runs.">
+  <title>Session 299 — the 23rd check: three clean runs earn the slot</title>
+  <defs>
+    <radialGradient id="bg299" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+    <style>
+      .slot-pulse { animation: sp 3.5s ease-in-out infinite; }
+      @keyframes sp {
+        0%, 100% { opacity: 0.7; }
+        50%      { opacity: 1.0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg299)"/>
+
+  <!-- title -->
+  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 299 — the 23rd check earns its slot
+  </text>
+  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    Three consecutive clean runs validated doc-freshness. It now lives inside INTEGRITY_CHECKS, running automatically alongside 22 siblings.
+  </text>
+
+  <!-- =========== THREE RUNS (stacked panels) =========== -->
+  <g transform="translate(40,72)" font-family="ui-monospace, monospace" font-size="10">
+
+    <!-- run 1: session 297 build -->
+    <g>
+      <rect x="0" y="0" width="820" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="12" y="14" fill="#a28de8">RUN 1 · session 297 (build)</text>
+      <text x="250" y="14" fill="#6a7590">scanned: CLAUDE.md</text>
+      <text x="720" y="14" text-anchor="end" fill="#6dd58c">fresh ✓</text>
+      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">new linter passes on construction target</text>
+    </g>
+
+    <!-- run 2: session 298 broader -->
+    <g transform="translate(0,38)">
+      <rect x="0" y="0" width="820" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="12" y="14" fill="#a28de8">RUN 2 · session 298 (first broader)</text>
+      <text x="250" y="14" fill="#6a7590">scanned: +README + 4 docs/</text>
+      <text x="720" y="14" text-anchor="end" fill="#d99c3a">3 findings → refresh → fresh ✓</text>
+      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">linter validated by finding real drifts; 6 facts refreshed; re-run clean</text>
+    </g>
+
+    <!-- run 3: session 299 re-verify -->
+    <g transform="translate(0,76)" class="slot-pulse">
+      <rect x="0" y="0" width="820" height="30" rx="3" fill="#162a1c" stroke="#6dd58c" stroke-width="1.0"/>
+      <text x="12" y="14" fill="#6dd58c">RUN 3 · session 299 (re-verify)</text>
+      <text x="250" y="14" fill="#6dd58c">scanned: all 6 default docs</text>
+      <text x="720" y="14" text-anchor="end" fill="#6dd58c">fresh ✓ · authorize integration</text>
+      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">no regression after s298 refresh; three clean runs → wire into INTEGRITY_CHECKS</text>
+    </g>
+  </g>
+
+  <!-- =========== SLOT GRID showing 23 checks =========== -->
+  <g transform="translate(40,200)" font-family="ui-monospace, monospace" font-size="8.5">
+    <text x="0" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.08em" font-weight="600">INTEGRITY_CHECKS · 22 → 23 slots</text>
+
+    <!-- 23 slot dots: first 22 white, 23rd green -->
+    <g transform="translate(0,14)">
+      <g fill="#3a4075">
+        <circle cx="4"   cy="4" r="3.6"/>
+        <circle cx="18"  cy="4" r="3.6"/>
+        <circle cx="32"  cy="4" r="3.6"/>
+        <circle cx="46"  cy="4" r="3.6"/>
+        <circle cx="60"  cy="4" r="3.6"/>
+        <circle cx="74"  cy="4" r="3.6"/>
+        <circle cx="88"  cy="4" r="3.6"/>
+        <circle cx="102" cy="4" r="3.6"/>
+        <circle cx="116" cy="4" r="3.6"/>
+        <circle cx="130" cy="4" r="3.6"/>
+        <circle cx="144" cy="4" r="3.6"/>
+        <circle cx="158" cy="4" r="3.6"/>
+        <circle cx="172" cy="4" r="3.6"/>
+        <circle cx="186" cy="4" r="3.6"/>
+        <circle cx="200" cy="4" r="3.6"/>
+        <circle cx="214" cy="4" r="3.6"/>
+        <circle cx="228" cy="4" r="3.6"/>
+        <circle cx="242" cy="4" r="3.6"/>
+        <circle cx="256" cy="4" r="3.6"/>
+        <circle cx="270" cy="4" r="3.6"/>
+        <circle cx="284" cy="4" r="3.6"/>
+        <circle cx="298" cy="4" r="3.6"/>
+      </g>
+      <g class="slot-pulse">
+        <circle cx="312" cy="4" r="5" fill="#6dd58c"/>
+        <text x="320" y="7" fill="#6dd58c" font-weight="700">← doc-freshness (new)</text>
+      </g>
+    </g>
+
+    <text x="0" y="38" fill="#b6bfe0" font-family="ui-sans-serif, sans-serif" font-size="9.5">
+      <tspan fill="#6a7590">runs via:</tspan> <tspan fill="#e6eaf2">make integrity</tspan> · <tspan fill="#e6eaf2">make superend</tspan> · <tspan fill="#6a7590">parallel -j8</tspan>
+    </text>
+  </g>
+
+  <!-- footer -->
+  <text x="450" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#4a5472" font-style="italic">
+    Session 299 · commit 7e7679a5 · 14 insertions · the 289-299 arc enters its 11th iteration with the drift-catcher now institutional
+  </text>
+</svg>
