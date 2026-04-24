@@ -301,14 +301,35 @@ After any commit that changes session journals, proofs count, or dashboard data,
 
 Never delegate to scripts what your own creativity can produce. Never overwrite hand-crafted SVG files. `scripts/generate-session-svg.py` is deprecated (archived in `scripts/archive/`, session 309).
 
-## Emission Protocol
+## Emission Protocol (session 269, revised 310)
 
-The live feed is the project's externally-visible reasoning trace. Silence reads as linear execution; a session with only `proved` events reads as a checkmark factory, not a scientific investigation. Emit when you have something to say — quality over quota. **Full event-type reference (17 types, command syntax, depth parameter, channels, SVG-in-events) in [docs/DASHBOARD-GUIDE.md § Live Feed Emit Protocol](docs/DASHBOARD-GUIDE.md#live-feed-emit-protocol).**
+The live feed is the project's externally-visible reasoning trace. Silence reads as linear execution; a session with only `proved` events reads as a checkmark factory, not a scientific investigation. Emit when you have something to say — quality over quota. **Full event-type reference (11 primary + 6 deprecated types, command syntax, depth parameter, channels, SVG-in-events) in [docs/DASHBOARD-GUIDE.md § Live Feed Emit Protocol](docs/DASHBOARD-GUIDE.md#live-feed-emit-protocol).**
+
+**Session 310 axis split.** The activity log is a union of a cognitive
+stream (strategy/discovery/pivot/...) and a continuous telemetry stream
+(context/limits/vitals/lakebuild pumped at ~65 s cadence by daemons).
+`signal_to_noise = manual/total` is dominated by telemetry; the score
+uses `cognitive_ratio = manual/(total − telemetry − lifecycle)` instead.
+Target ≥ 40 %. Compliance target: **15 manual activity + 3 thinking + 1 SVG per session**.
+
+**Session 310 vocabulary halving.** Primary set is 11 types
+(strategy/discovery/pivot/stuck/counterexample/calibration/connection/insight/pattern/explain/milestone).
+Six are deprecated but still accepted for backward compatibility
+(wrong → calibration · question/translation → connection ·
+difficulty_revision → calibration · axiom_alarm → stuck ·
+struggle → stuck). `emission-schema.py` prints a non-fatal warning
+when a deprecated type fires.
+
+**Retro tagging.** Events emitted by `auto-emit-thinking.py` carry
+target prefix `retro:` so analytics can distinguish live cognition
+from end-of-session backfill. Retro events count toward the live feed
+but NOT toward manual-emission compliance. Don't prefix manually.
 
 **Lifecycle anchors:**
-- **Session start:** `mark-briefing-ingested.sh` auto-emits one seed `strategy` event. After ingesting the briefing, emit at least one more `strategy` specific to the session's plan.
+- **Session start:** `mark-briefing-ingested.sh` auto-emits one seed `strategy` event plus a briefing SVG (session 310). After ingesting the briefing, emit at least one more `strategy` specific to the session's plan.
 - **During work:** emit each agent completion, merge-conflict resolution, build-status transition, and key finding as it happens — don't batch.
-- **Session end:** `auto-emit-thinking.py --session-end` fills gaps from observable signals. Your manual emissions should still dominate.
+- **Proved events:** `emit.sh proved` auto-emits a celebration SVG (session 310) via `generate-celebration-svg.py`. Hand-compose only when a richer narrative SVG is warranted.
+- **Session end:** `auto-emit-thinking.py --session-end` fills gaps from observable signals. Your manual emissions should still dominate. Auto events carry `retro:` prefix.
 - **Autonomous loop:** `session-loop.sh resume` auto-emits a `calibration` event between iterations.
 
 **cwd discipline:** always `cd /home/mischa/projects/PhysProof` before calling `emit.sh`. Session 268 lost 3 manual insights because emit.sh ran from an agent worktree whose files were swept in Phase C cleanup. The worktree-guard in emit.sh redirects to canonical root, but running from repo root is the safe path.

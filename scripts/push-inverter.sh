@@ -23,6 +23,50 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
+# Session 310: PID file + stale-daemon guard, mirroring emit-sysmetrics.py.
+# Prevents accidental duplicate loops (spotted in the session-310 audit:
+# daemon-registry listed PID 1405097 while ps showed 1517795 running — a
+# stale registry entry that would have become a second daemon on re-launch).
+PID_FILE="$PROJECT_DIR/.push-inverter.pid"
+
+kill_stale_daemon() {
+    [ -f "$PID_FILE" ] || return 0
+    local old_pid
+    old_pid=$(cat "$PID_FILE" 2>/dev/null)
+    [ -z "$old_pid" ] && { rm -f "$PID_FILE"; return 0; }
+    # If the stored pid is this process, nothing to do.
+    [ "$old_pid" = "$$" ] && return 0
+    # If pid still alive, SIGTERM and wait up to 7 s for graceful exit.
+    if kill -0 "$old_pid" 2>/dev/null; then
+        kill -TERM "$old_pid" 2>/dev/null || true
+        for _ in $(seq 1 14); do
+            kill -0 "$old_pid" 2>/dev/null || break
+            sleep 0.5
+        done
+        # Force kill if still alive
+        if kill -0 "$old_pid" 2>/dev/null; then
+            kill -KILL "$old_pid" 2>/dev/null || true
+            echo "push-inverter: force-killed stale daemon pid=$old_pid" >&2
+        fi
+    fi
+    rm -f "$PID_FILE"
+}
+
+write_pid() {
+    echo "$$" > "$PID_FILE" 2>/dev/null || true
+}
+
+cleanup_pid() {
+    # Only remove the PID file if it still refers to us.
+    if [ -f "$PID_FILE" ]; then
+        local stored
+        stored=$(cat "$PID_FILE" 2>/dev/null)
+        if [ "$stored" = "$$" ]; then
+            rm -f "$PID_FILE" 2>/dev/null || true
+        fi
+    fi
+}
+
 # Load env
 if [ -f "$PROJECT_DIR/.env" ]; then
     HA_URL="${HA_URL:-$(grep '^HA_URL=' "$PROJECT_DIR/.env" 2>/dev/null | cut -d= -f2-)}"
@@ -152,7 +196,17 @@ PY
 # Main
 LOOP_INTERVAL="${2:-}"
 if [ "${1:-}" = "--loop" ] && [ -n "$LOOP_INTERVAL" ]; then
-    echo "Pushing inverter data every ${LOOP_INTERVAL}s (Ctrl+C to stop)"
+    # Session 310: kill any prior daemon before claiming the PID slot.
+    kill_stale_daemon
+    write_pid
+    trap cleanup_pid EXIT INT TERM
+
+    # NOTE: ps aux will show ha_get pipelines (`curl | python3`) as child
+    # bash subshells carrying this script's argv. That is not a re-exec
+    # cascade — it's how bash reports pipeline subshells. The PID file
+    # above tracks the ONE true loop; stale entries are cleaned at start.
+
+    echo "Pushing inverter data every ${LOOP_INTERVAL}s (Ctrl+C to stop, pid=$$)"
     while true; do
         update_heartbeat
         push_once || true

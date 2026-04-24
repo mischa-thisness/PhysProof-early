@@ -23,10 +23,28 @@ from pathlib import Path
 from typing import List, Optional
 
 
+# Session 310: kinds aligned with emission-compliance.py canonical set.
 MANUAL_EVENT_KINDS = {
-    "proved", "attempt", "pivot", "strategy", "insight", "thinking",
-    "stuck", "calibration", "discovery", "session_start",
+    # primary cognitive (session-310 protocol)
+    "proved", "strategy", "discovery", "pivot", "stuck", "counterexample",
+    "calibration", "connection", "insight", "pattern", "explain", "milestone",
+    # deprecated-but-accepted
+    "wrong", "question", "translation", "difficulty_revision",
+    "axiom_alarm", "struggle", "attempt", "code", "dependency",
+    "hypothesis", "eureka", "note",
 }
+
+AUTO_TELEMETRY_KINDS = {
+    "context", "limits", "sysmetrics", "vitals", "inverter",
+    "pipeline_step", "lakebuild",
+}
+
+LIFECYCLE_KINDS = {
+    "session_start", "session_end", "briefing", "build", "error",
+    "queue_flush", "emit_queued", "queue_rotate",
+}
+
+RETRO_TARGET_PREFIX = "retro:"
 
 
 def parse_activity_log(path: Path, tail: int = 500) -> dict:
@@ -35,7 +53,11 @@ def parse_activity_log(path: Path, tail: int = 500) -> dict:
         "total": 0,
         "manual": 0,
         "auto": 0,
+        "lifecycle": 0,
+        "retro": 0,
+        "cognitive_events": 0,
         "signal_ratio": 0.0,
+        "cognitive_ratio": 0.0,
         "last_proved": None,
         "last_pivot": None,
         "last_insight": None,
@@ -52,16 +74,27 @@ def parse_activity_log(path: Path, tail: int = 500) -> dict:
         return out
     kinds: dict[str, int] = {}
     for ln in lines:
-        m = re.match(r"^\[([^\]]+)\]\s+(\w+)", ln)
+        m = re.match(r"^\[([^\]]+)\]\s+(\w+)\s*\|\s*([^|]*)\s*\|", ln)
         if not m:
-            continue
-        ts, kind = m.group(1), m.group(2).lower()
+            # fallback for one-pipe format
+            legacy = re.match(r"^\[([^\]]+)\]\s+(\w+)", ln)
+            if not legacy:
+                continue
+            ts, kind = legacy.group(1), legacy.group(2).lower()
+            target = ""
+        else:
+            ts, kind, target = m.group(1), m.group(2).lower(), m.group(3).strip()
         out["total"] += 1
         kinds[kind] = kinds.get(kind, 0) + 1
-        if kind in MANUAL_EVENT_KINDS:
-            out["manual"] += 1
-        else:
+        is_retro = target.startswith(RETRO_TARGET_PREFIX)
+        if is_retro:
+            out["retro"] += 1
+        if kind in AUTO_TELEMETRY_KINDS:
             out["auto"] += 1
+        elif kind in LIFECYCLE_KINDS:
+            out["lifecycle"] += 1
+        elif kind in MANUAL_EVENT_KINDS and not is_retro:
+            out["manual"] += 1
         if kind == "proved" and not out["last_proved"]:
             out["last_proved"] = ts
         if kind == "pivot" and not out["last_pivot"]:
@@ -86,6 +119,10 @@ def parse_activity_log(path: Path, tail: int = 500) -> dict:
                 break
     if out["total"]:
         out["signal_ratio"] = round(out["manual"] / out["total"], 3)
+    cog = max(0, out["total"] - out["auto"] - out["lifecycle"])
+    out["cognitive_events"] = cog
+    if cog:
+        out["cognitive_ratio"] = round(out["manual"] / cog, 3)
     out["kinds"] = dict(sorted(kinds.items(), key=lambda kv: -kv[1])[:10])
     return out
 
@@ -156,21 +193,30 @@ def main() -> int:
     daemons = daemon_status(project)
     qd = queue_depth(project)
 
-    ratio = activity["signal_ratio"]
-    ratio_pct = int(round(ratio * 100))
+    # Session 310: primary signal is cognitive_ratio (manual / non-infrastructure),
+    # not raw SNR (manual / total) — the latter is telemetry-dominated and
+    # unreachable at protocol targets. Still report both for continuity.
+    cog_ratio = activity.get("cognitive_ratio", 0.0)
+    cog_pct = int(round(cog_ratio * 100))
+    legacy_ratio = activity["signal_ratio"]
+    legacy_pct = int(round(legacy_ratio * 100))
+    cog_events = activity.get("cognitive_events", 0)
 
     # One-line headline
     if activity["total"] == 0:
         head = "_(activity.log empty or missing)_"
-    elif ratio < 0.05:
-        head = (f"**⚠ Signal ratio: {ratio_pct}%** ({activity['manual']}/{activity['total']} manual events in tail of "
-                f"{args.tail}) — telemetry-heavy; watch for false confidence. Emit more `proved`/`insight`/`thinking` events.")
-    elif ratio < 0.15:
-        head = (f"Signal ratio: {ratio_pct}% ({activity['manual']}/{activity['total']} manual/last-{args.tail}) — "
-                "moderate; protocol target is 10-30%.")
+    elif cog_ratio < 0.15:
+        head = (f"**⚠ Cognitive ratio: {cog_pct}%** ({activity['manual']}/{cog_events} live manual / cognitive events"
+                f" in tail of {args.tail}, legacy SNR {legacy_pct}%) — telemetry-heavy; emit more "
+                "`strategy`/`insight`/`discovery`/`pivot` events.")
+    elif cog_ratio < 0.40:
+        head = (f"Cognitive ratio: {cog_pct}% ({activity['manual']}/{cog_events} live manual/cognitive in last-{args.tail}, "
+                f"legacy SNR {legacy_pct}%) — moderate; session-310 target ≥ 40%.")
     else:
-        head = (f"Signal ratio: {ratio_pct}% ({activity['manual']}/{activity['total']} manual/last-{args.tail}) — "
-                "healthy.")
+        head = (f"Cognitive ratio: {cog_pct}% ({activity['manual']}/{cog_events} live manual/cognitive in last-{args.tail}, "
+                f"legacy SNR {legacy_pct}%) — healthy.")
+    if activity.get("retro", 0) > 0:
+        head += f" (+{activity['retro']} retro events auto-emitted)"
     print(head)
     print()
 

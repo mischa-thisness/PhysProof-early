@@ -57,6 +57,18 @@ AUTO_TYPES = {
     'pipeline_step', 'lakebuild',
 }
 
+# Session 310: lifecycle events are neither cognitive nor telemetry —
+# they're the scaffolding. Subtracted from the cognitive denominator.
+LIFECYCLE_TYPES = {
+    'session_start', 'session_end', 'briefing', 'build', 'error',
+    'queue_flush', 'emit_queued', 'queue_rotate',
+}
+
+# Targets prefixed with this string were emitted by auto-emit-thinking.py
+# (retroactive from diff signals). They count toward the live feed but NOT
+# toward the manual-emission compliance score.
+RETRO_TARGET_PREFIX = 'retro:'
+
 
 def load_json(path: Path) -> dict:
     if not path.is_file():
@@ -99,8 +111,22 @@ def collect_session_stats(include_archive: bool = True) -> list[dict]:
         events = bucket["events"]
         tc = bucket["type_counts"]
         total = len(events)
-        manual = sum(tc.get(t, 0) for t in MANUAL_TYPES)
+        # Session 310: distinguish retro-tagged events (auto-emitted) from
+        # live cognition. Retro events count toward totals but not toward
+        # manual_events for compliance purposes.
+        live_manual_events = [
+            e for e in events
+            if e['type'] in MANUAL_TYPES
+            and not e.get('target', '').startswith(RETRO_TARGET_PREFIX)
+        ]
+        retro_events = [
+            e for e in events
+            if e.get('target', '').startswith(RETRO_TARGET_PREFIX)
+        ]
+        manual = len(live_manual_events)
         auto = sum(tc.get(t, 0) for t in AUTO_TYPES)
+        lifecycle = sum(tc.get(t, 0) for t in LIFECYCLE_TYPES)
+        cognitive_events = max(0, total - auto - lifecycle)
         proved = tc.get('proved', 0)
         stuck = tc.get('stuck', 0)
         errors = tc.get('error', 0)
@@ -111,12 +137,16 @@ def collect_session_stats(include_archive: bool = True) -> list[dict]:
         stats.append({
             'session_id': sid,
             'total_events': total,
+            'cognitive_events': cognitive_events,
             'manual_events': manual,
+            'retro_events': len(retro_events),
             'auto_events': auto,
+            'lifecycle_events': lifecycle,
             'proved': proved,
             'stuck': stuck,
             'errors': errors,
             'signal_ratio': round(manual / total, 3) if total > 0 else 0,
+            'cognitive_ratio': round(manual / cognitive_events, 3) if cognitive_events > 0 else 0,
             'stuck_to_proved': len(stuck_targets & proved_targets),
             'stuck_total': len(stuck_targets),
             'type_counts': dict(tc),
@@ -141,12 +171,13 @@ def compute_trends(session_stats: list[dict]) -> dict:
         return {'sessions_analyzed': 0}
 
     window = min(10, len(named))
-    proved_trend, signal_trend = [], []
+    proved_trend, signal_trend, cognitive_trend = [], [], []
     for i in range(len(named)):
         start = max(0, i - window + 1)
         chunk = named[start:i + 1]
         proved_trend.append(round(sum(s['proved'] for s in chunk) / len(chunk), 2))
         signal_trend.append(round(sum(s['signal_ratio'] for s in chunk) / len(chunk), 3))
+        cognitive_trend.append(round(sum(s.get('cognitive_ratio', 0) for s in chunk) / len(chunk), 3))
 
     anomalies = []
     for s in named:
@@ -155,8 +186,14 @@ def compute_trends(session_stats: list[dict]) -> dict:
             anomalies.append(f"S{sid}: 0 proofs despite {s['manual_events']} manual events")
         if s['errors'] > 5:
             anomalies.append(f"S{sid}: {s['errors']} build errors")
-        if s['signal_ratio'] < 0.02 and s['total_events'] > 40:
-            anomalies.append(f"S{sid}: {s['signal_ratio']:.1%} signal ratio (near-pure telemetry)")
+        # Session 310: cognitive-ratio anomaly replaces raw-SNR anomaly.
+        # A cognitive ratio < 0.25 means most non-infrastructure events are
+        # still not carrying cognition — the real "near-pure telemetry" signal.
+        if s.get('cognitive_ratio', 0) < 0.25 and s.get('cognitive_events', 0) > 10:
+            anomalies.append(
+                f"S{sid}: {s['cognitive_ratio']:.1%} cognitive ratio "
+                f"({s['manual_events']} manual of {s['cognitive_events']} cognitive events)"
+            )
 
     total_proved = sum(s['proved'] for s in named)
     total_stuck = sum(s['stuck_total'] for s in named)
@@ -180,11 +217,13 @@ def compute_trends(session_stats: list[dict]) -> dict:
         'avg_proved_per_session': round(total_proved / len(named), 2),
         'proved_trend': proved_trend[-20:],
         'signal_trend': signal_trend[-20:],
+        'cognitive_trend': cognitive_trend[-20:],
         'stuck_to_proved_rate': round(total_converted / total_stuck, 3) if total_stuck > 0 else 0,
         'anomalies': anomalies[-10:],
         'top_modules': dict(sorted(module_proved.items(), key=lambda x: -x[1])[:10]),
         'latest_proved_avg': proved_trend[-1] if proved_trend else 0,
         'latest_signal_avg': signal_trend[-1] if signal_trend else 0,
+        'latest_cognitive_avg': cognitive_trend[-1] if cognitive_trend else 0,
         'orphan_events': sum(s['total_events'] for s in session_stats if s['session_id'] is None),
     }
 
@@ -258,10 +297,11 @@ def format_report(trends, compliance, retro, recent_stats, include_archive: bool
 
     if trends.get('sessions_analyzed'):
         lines.extend([
-            f"  Total proofs in log window: {trends['total_proved']}",
-            f"  Avg proofs/session:         {trends['avg_proved_per_session']}",
-            f"  Stuck-to-proved rate:       {trends['stuck_to_proved_rate']:.1%}",
-            f"  Latest signal ratio (roll): {trends['latest_signal_avg']:.1%}",
+            f"  Total proofs in log window:    {trends['total_proved']}",
+            f"  Avg proofs/session:            {trends['avg_proved_per_session']}",
+            f"  Stuck-to-proved rate:          {trends['stuck_to_proved_rate']:.1%}",
+            f"  Latest signal ratio (legacy):  {trends['latest_signal_avg']:.1%}",
+            f"  Latest cognitive ratio (roll): {trends.get('latest_cognitive_avg', 0):.1%}",
             "",
         ])
 
@@ -328,6 +368,25 @@ def save_analytics(trends, compliance, retro, session_stats):
     ANALYTICS_DB.write_text(json.dumps(data, indent=2))
 
 
+def auto_backfill_gaps():
+    """Session 310: auto-backfill any compliance gaps as part of analytics.
+
+    Prior to 310, 10 of 50 recent sessions (20 %) silently dropped from
+    the compliance DB because `make end` paths crashed or skipped the
+    record step. analytics now calls backfill-compliance.py in --apply
+    mode before aggregating, closing gaps without a separate make target.
+    Best-effort; never raises.
+    """
+    try:
+        import subprocess as _sp
+        _sp.run(
+            ['python3', str(PROJECT_ROOT / 'scripts' / 'backfill-compliance.py'), '--apply'],
+            capture_output=True, timeout=30,
+        )
+    except Exception:
+        pass
+
+
 def main():
     parser = argparse.ArgumentParser(description='Cross-session emission analytics')
     parser.add_argument('--summary', action='store_true', help='One-line summary')
@@ -335,9 +394,15 @@ def main():
     parser.add_argument('--trend', type=str, help='Per-session count trend for a specific event type')
     parser.add_argument('--no-archive', action='store_true', help='Only read current activity.log')
     parser.add_argument('--rebuild', action='store_true', help='Force rebuild even without changes')
+    parser.add_argument('--no-backfill', action='store_true', help='Skip the auto-backfill step (session 310)')
     args = parser.parse_args()
 
     include_archive = not args.no_archive
+
+    # Session 310: close compliance gaps BEFORE summarising so the missing-
+    # sessions list reflects actual gaps, not stale ones.
+    if not args.no_backfill:
+        auto_backfill_gaps()
 
     session_stats = collect_session_stats(include_archive=include_archive)
     trends = compute_trends(session_stats)

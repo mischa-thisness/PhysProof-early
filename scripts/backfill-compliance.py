@@ -107,6 +107,10 @@ def backfill(target_sessions: list[int] | None, apply: bool) -> list[dict]:
             "thinking_events": compliance["thinking_events"],
             "svg_count": compliance["svg_count"],
             "signal_to_noise": compliance["signal_to_noise"],
+            # Session 310: persist cognitive metrics so analytics can chart them
+            "cognitive_ratio": compliance.get("cognitive_ratio", 0),
+            "cognitive_events": compliance.get("cognitive_events", 0),
+            "retro_events": compliance.get("retro_events", 0),
             "backfilled_partial": partial,
             "backfilled_event_count": len(events),
         }

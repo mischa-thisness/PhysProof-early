@@ -19,6 +19,9 @@ import sys
 # ── Schema definitions ──────────────────────────────────────────────
 # Each type: { required: [fields], optional: [fields], constraints: {field: rule} }
 
+# Session 310: `deprecated` marks types kept for backward compatibility
+# but not in the primary protocol table. emit.sh warns once per process
+# when a deprecated type fires (non-fatal).
 EVENT_SCHEMAS = {
     # ── Manual activity events ──
     'proved': {
@@ -86,6 +89,7 @@ EVENT_SCHEMAS = {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {},
+        'deprecated': 'session 310 — use `connection` instead (0 uses in S260–S309)',
     },
     'counterexample': {
         'required': ['target', 'message'],
@@ -96,11 +100,13 @@ EVENT_SCHEMAS = {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {},
+        'deprecated': 'session 310 — use `stuck` (or `discovery` if positive)',
     },
     'difficulty_revision': {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {},
+        'deprecated': 'session 310 — use `calibration` instead',
     },
     'attempt': {
         'required': ['target', 'message'],
@@ -124,6 +130,7 @@ EVENT_SCHEMAS = {
             'message': {'min_len': 10,
                         'hint': 'Show the friction, make it real'},
         },
+        'deprecated': 'session 310 — use `stuck` with a named blocker',
     },
     'explain': {
         'required': ['target', 'message'],
@@ -144,11 +151,13 @@ EVENT_SCHEMAS = {
             'message': {'min_len': 10,
                         'hint': 'Say what you got wrong and what you learned'},
         },
+        'deprecated': 'session 310 — use `calibration` instead (1 use in S260–S309)',
     },
     'question': {
         'required': ['target', 'message'],
         'optional': ['depth'],
         'constraints': {},
+        'deprecated': 'session 310 — use `connection` instead (2 uses in S260–S309)',
     },
     'calibration': {
         'required': ['target', 'message'],
@@ -258,6 +267,10 @@ def validate_event(payload):
     if schema is None:
         warnings.append(f"Unknown event type '{event_type}' -- no schema defined")
         return True, warnings, []
+
+    # Session 310: surface deprecation notices to the caller (non-fatal).
+    if schema.get('deprecated'):
+        warnings.append(f"Type '{event_type}' is deprecated — {schema['deprecated']}")
 
     # Check required fields
     for field in schema['required']:

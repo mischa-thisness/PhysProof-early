@@ -12,6 +12,12 @@ Derives events from activity.log patterns:
   - Auto-calibration: proved sorry timing vs difficulty rating mismatch
   - Auto-discovery: proved sorry referenced by 5+ other sorry strategies
 
+Session 310: every event emitted here is tagged with target prefix
+`retro:` so `emission-compliance.py` and `emission-analytics.py` can
+distinguish backfilled events from live cognition. Retro events still
+appear in the live feed but do not count toward manual-emission
+compliance scores.
+
 Usage:
   python3 scripts/auto-emit-thinking.py                  # analyze + emit
   python3 scripts/auto-emit-thinking.py --dry-run        # show what would emit
@@ -93,8 +99,21 @@ def parse_recent_events(minutes=120):
     return events
 
 
+RETRO_TARGET_PREFIX = 'retro:'
+
+
+def retro_target(target):
+    """Prepend the session-310 retro prefix unless already present."""
+    if not target:
+        return RETRO_TARGET_PREFIX + 'session'
+    if target.startswith(RETRO_TARGET_PREFIX):
+        return target
+    return RETRO_TARGET_PREFIX + target
+
+
 def emit_event(event_type, target, message, dry_run=False):
-    """Emit an event via emit.sh."""
+    """Emit an event via emit.sh. Session 310: always retro-tagged."""
+    target = retro_target(target)
     if dry_run:
         print(f"  [DRY RUN] {event_type} | {target} | {message}")
         return True

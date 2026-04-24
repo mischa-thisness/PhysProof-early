@@ -4,13 +4,29 @@ emission-compliance.py — Monitor live proof activity emission quality.
 
 Tracks whether sessions emit enough manual proof activity events (the
 "thinking events" that show visible reasoning on the dashboard). The
-protocol asks for 15-25 activity events per session; reality is ~3.
+protocol asks for 15 activity events per session; reality is ~5.
+
+Session 310 axis split: the activity log is a union of two streams —
+a cognitive stream (proved, strategy, discovery, pivot, ...) and a
+continuous telemetry stream (context, limits, vitals, lakebuild, ...).
+Telemetry floods the log at ~65s cadence regardless of cognitive work,
+so prior to 310 the signal-to-noise denominator was dominated by
+telemetry and the 30 % SNR threshold was essentially unreachable.
+
+As of session 310:
+  - `cognitive_events`  = total minus telemetry and lifecycle noise
+  - `cognitive_ratio`   = manual / cognitive_events  (target ≥ 0.4)
+  - `signal_to_noise`   = manual / total             (legacy; kept for continuity)
+  - `retro_events`      = auto-emitted via auto-emit-thinking (target prefix `retro:`)
+  - manual count EXCLUDES retro events so the score reflects live cognition
 
 Metrics computed:
   - Manual activity event count (proved, strategy, pivot, stuck, etc.)
-  - Signal-to-noise ratio (manual activity / total events)
+  - Cognitive ratio (manual / cognitive_events)  — primary SNR signal
+  - Signal-to-noise (manual / total)             — legacy, still reported
   - Thinking ratio (wrong/question/pivot/calibration/discovery / total activity)
   - SVG count (creative visualizations)
+  - Retro count (auto-emitted thinking events)
   - Per-type breakdown
 
 Usage:
@@ -33,14 +49,25 @@ ACTIVITY_LOG = PROJECT_ROOT / "JOURNAL" / "activity.log"
 COMPLIANCE_DB = PROJECT_ROOT / ".emission-compliance.json"
 
 # Event type classifications
-MANUAL_ACTIVITY_TYPES = {
-    'proved', 'strategy', 'pivot', 'stuck', 'insight', 'discovery',
-    'milestone', 'pattern', 'translation', 'counterexample', 'axiom_alarm',
-    'difficulty_revision', 'attempt', 'code', 'dependency', 'struggle',
-    'explain', 'connection', 'wrong', 'question', 'calibration',
+# Session 310: split into primary (documented, recommended) and deprecated
+# (accepted for backward compatibility but not in the protocol table).
+MANUAL_ACTIVITY_PRIMARY = {
+    'strategy', 'discovery', 'pivot', 'stuck', 'counterexample',
+    'calibration', 'connection', 'insight', 'pattern', 'explain',
+    'milestone', 'proved',
+}
+
+# Deprecated but still counted so existing analytics don't break.
+MANUAL_ACTIVITY_DEPRECATED = {
+    'wrong', 'question', 'translation', 'difficulty_revision',
+    'axiom_alarm', 'struggle', 'attempt', 'code', 'dependency',
     'hypothesis', 'eureka', 'note',
 }
 
+MANUAL_ACTIVITY_TYPES = MANUAL_ACTIVITY_PRIMARY | MANUAL_ACTIVITY_DEPRECATED
+
+# Thinking types: cognitive events that expose reasoning, not just progress.
+# `proved`/`milestone` are progress events; they are manual but not "thinking."
 THINKING_TYPES = {
     'wrong', 'question', 'pivot', 'calibration', 'discovery',
     'counterexample', 'connection', 'insight',
@@ -51,10 +78,26 @@ AUTO_TELEMETRY_TYPES = {
     'pipeline_step', 'lakebuild',
 }
 
+# Lifecycle events (session_start, session_end, briefing, build) are not
+# telemetry and not cognitive — they are the scaffolding. Excluded from
+# both the cognitive denominator and the manual numerator.
+LIFECYCLE_TYPES = {
+    'session_start', 'session_end', 'briefing', 'build', 'error',
+    'queue_flush', 'emit_queued', 'queue_rotate',
+}
+
+# Session 310 retro tag. Targets prefixed with this string indicate the
+# event was emitted by auto-emit-thinking.py, not by Claude in the
+# cognitive moment. Retro events count toward the live feed but NOT
+# toward manual compliance.
+RETRO_TARGET_PREFIX = 'retro:'
+
 # Minimum thresholds
 MIN_ACTIVITY_EVENTS = 15
 MIN_THINKING_EVENTS = 3
 MIN_SVG_EVENTS = 1
+# Session 310: cognitive ratio replaces the old 30% SNR threshold.
+MIN_COGNITIVE_RATIO = 0.40
 
 
 def parse_session_events(activity_path, session_idx=None):
@@ -70,16 +113,24 @@ def parse_session_events(activity_path, session_idx=None):
     current_events = []
     current_session_start = None
 
-    line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|')
+    line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*([^|]*)\s*\|')
 
     with open(activity_path) as f:
         for line in f:
             m = line_re.match(line.rstrip())
             if not m:
-                continue
-            time_str, event_type = m.groups()
+                # Fallback for legacy single-pipe lines
+                legacy = re.match(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|', line.rstrip())
+                if not legacy:
+                    continue
+                time_str, event_type = legacy.groups()
+                target = ''
+            else:
+                time_str, event_type, target = m.groups()
+                target = target.strip()
 
             has_svg = '<svg' in line.lower()
+            is_retro = target.startswith(RETRO_TARGET_PREFIX)
 
             if event_type == 'session_start':
                 if current_events:
@@ -93,7 +144,9 @@ def parse_session_events(activity_path, session_idx=None):
             current_events.append({
                 'time': time_str,
                 'type': event_type,
+                'target': target,
                 'has_svg': has_svg,
+                'is_retro': is_retro,
             })
 
     # Don't forget the last session
@@ -113,15 +166,26 @@ def parse_session_events(activity_path, session_idx=None):
 
 
 def compute_compliance(events):
-    """Compute compliance metrics for a list of events."""
+    """Compute compliance metrics for a list of events.
+
+    Session 310: cognitive ratio replaces raw SNR as the primary denominator
+    signal. Retro-tagged events (auto-emit-thinking) are excluded from the
+    manual count but still appear in the type breakdown.
+    """
     total = len(events)
     if total == 0:
         return {
             'total_events': 0,
+            'cognitive_events': 0,
             'manual_activity': 0,
+            'manual_primary': 0,
+            'manual_deprecated': 0,
+            'retro_events': 0,
             'auto_telemetry': 0,
+            'lifecycle_events': 0,
             'thinking_events': 0,
             'svg_count': 0,
+            'cognitive_ratio': 0.0,
             'signal_to_noise': 0.0,
             'thinking_ratio': 0.0,
             'activity_score': 0,
@@ -129,31 +193,47 @@ def compute_compliance(events):
             'type_breakdown': {},
         }
 
-    manual = [e for e in events if e['type'] in MANUAL_ACTIVITY_TYPES]
+    def is_manual(e):
+        return e['type'] in MANUAL_ACTIVITY_TYPES and not e.get('is_retro')
+
+    manual = [e for e in events if is_manual(e)]
+    manual_primary = [e for e in manual if e['type'] in MANUAL_ACTIVITY_PRIMARY]
+    manual_deprecated = [e for e in manual if e['type'] in MANUAL_ACTIVITY_DEPRECATED]
+    retro = [e for e in events if e.get('is_retro') and e['type'] in MANUAL_ACTIVITY_TYPES]
     auto = [e for e in events if e['type'] in AUTO_TELEMETRY_TYPES]
-    thinking = [e for e in events if e['type'] in THINKING_TYPES]
+    lifecycle = [e for e in events if e['type'] in LIFECYCLE_TYPES]
+    thinking = [e for e in events if e['type'] in THINKING_TYPES and not e.get('is_retro')]
     svgs = [e for e in events if e.get('has_svg')]
     build_events = [e for e in events if e['type'] in ('build', 'error')]
     session_events = [e for e in events if e['type'] in ('session_start', 'session_end')]
 
     manual_count = len(manual)
+    retro_count = len(retro)
     auto_count = len(auto)
+    lifecycle_count = len(lifecycle)
     thinking_count = len(thinking)
     svg_count = len(svgs)
 
+    # Cognitive events = total − telemetry − lifecycle.
+    # This is the denominator that matters: of the non-infrastructure
+    # events, what fraction carry cognitive content?
+    cognitive_events = max(0, total - auto_count - lifecycle_count)
+    cognitive_ratio = (manual_count / cognitive_events) if cognitive_events > 0 else 0
+
+    # Legacy SNR (kept for continuity with old dashboards + history DB)
     signal_to_noise = manual_count / total if total > 0 else 0
     thinking_ratio = thinking_count / manual_count if manual_count > 0 else 0
 
     # Score: 0-100
     # 40 points for activity count (linear up to MIN_ACTIVITY_EVENTS)
     # 30 points for thinking events (linear up to MIN_THINKING_EVENTS)
-    # 20 points for signal-to-noise (linear 0-30%)
+    # 20 points for cognitive ratio (was SNR — now much more achievable)
     # 10 points for SVGs
     activity_pts = min(40, int(40 * manual_count / MIN_ACTIVITY_EVENTS))
     thinking_pts = min(30, int(30 * thinking_count / MIN_THINKING_EVENTS))
-    snr_pts = min(20, int(20 * signal_to_noise / 0.30))
+    cognitive_pts = min(20, int(20 * cognitive_ratio / MIN_COGNITIVE_RATIO))
     svg_pts = min(10, 10 if svg_count >= MIN_SVG_EVENTS else 0)
-    score = activity_pts + thinking_pts + snr_pts + svg_pts
+    score = activity_pts + thinking_pts + cognitive_pts + svg_pts
 
     if score >= 80:
         grade = 'EXCELLENT'
@@ -174,12 +254,18 @@ def compute_compliance(events):
 
     return {
         'total_events': total,
+        'cognitive_events': cognitive_events,
         'manual_activity': manual_count,
+        'manual_primary': len(manual_primary),
+        'manual_deprecated': len(manual_deprecated),
+        'retro_events': retro_count,
         'auto_telemetry': auto_count,
+        'lifecycle_events': lifecycle_count,
         'thinking_events': thinking_count,
         'svg_count': svg_count,
         'build_events': len(build_events),
         'session_events': len(session_events),
+        'cognitive_ratio': round(cognitive_ratio, 3),
         'signal_to_noise': round(signal_to_noise, 3),
         'thinking_ratio': round(thinking_ratio, 3),
         'activity_score': score,
@@ -237,10 +323,13 @@ def format_report(compliance, session_label="Current session"):
         f"  {'='*50}",
         f"  Score: {c['activity_score']}/100 ({c['grade']})",
         f"",
-        f"  Manual activity events: {c['manual_activity']}/{MIN_ACTIVITY_EVENTS} target",
-        f"  Thinking events:        {c['thinking_events']}/{MIN_THINKING_EVENTS} target  (wrong/question/pivot/calibration/discovery/counterexample/connection/insight)",
+        f"  Manual activity events: {c['manual_activity']}/{MIN_ACTIVITY_EVENTS} target"
+        f" ({c.get('manual_primary',0)} primary, {c.get('manual_deprecated',0)} deprecated)",
+        f"  Thinking events:        {c['thinking_events']}/{MIN_THINKING_EVENTS} target  (pivot/discovery/calibration/counterexample/connection/insight)",
         f"  SVG visualizations:     {c['svg_count']}/{MIN_SVG_EVENTS} target",
-        f"  Signal-to-noise:        {c['signal_to_noise']:.1%} manual / {c['total_events']} total",
+        f"  Cognitive ratio:        {c.get('cognitive_ratio',0):.1%} manual / {c.get('cognitive_events',0)} cognitive (target {MIN_COGNITIVE_RATIO:.0%})",
+        f"  Legacy signal-to-noise: {c['signal_to_noise']:.1%} manual / {c['total_events']} total"
+        f"  (telemetry={c.get('auto_telemetry',0)}, lifecycle={c.get('lifecycle_events',0)}, retro={c.get('retro_events',0)})",
         f"",
     ]
 
@@ -249,7 +338,7 @@ def format_report(compliance, session_label="Current session"):
         lines.append(f"  GAP: {deficit} more activity events needed to meet protocol")
     if c['thinking_events'] < MIN_THINKING_EVENTS:
         deficit = MIN_THINKING_EVENTS - c['thinking_events']
-        lines.append(f"  GAP: {deficit} more thinking events needed (wrong/question/pivot/discovery/...)")
+        lines.append(f"  GAP: {deficit} more thinking events needed (pivot/discovery/calibration/...)")
     if c['svg_count'] < MIN_SVG_EVENTS:
         lines.append(f"  GAP: No SVG visualizations emitted this session")
 

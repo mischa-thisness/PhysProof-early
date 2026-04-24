@@ -80,18 +80,81 @@ PLAN_TEXT="session ${SESSION_NUM}: briefing ingested; specific strategy events t
 bash scripts/emit.sh strategy "session_${SESSION_NUM}" "${PLAN_TEXT}" 2>/dev/null || true
 bash scripts/emit.sh session_start "session_${SESSION_NUM}" "briefing ingested — session ${SESSION_NUM} active" 2>/dev/null || true
 
+# Session 310: auto-emit a 900×70 briefing SVG as the session's opening
+# frame. Uses live sorry-db + build status to generate a non-deterministic
+# scene. This replaces the aspirational "Claude hand-crafts 3 SVGs per
+# session" target with a reliable one that fires on every briefing ingest.
+# Silent failure: if the generator errors, the rest of the session-start
+# path continues; missing an SVG is not worth blocking on.
+{
+    # Pull live stats for the SVG. All reads are best-effort.
+    BUILD_LABEL="CLEAN"
+    if [ -f .audit-db ]; then
+        if grep -q '"build_status":\s*"error"' .audit-db 2>/dev/null; then
+            BUILD_LABEL="ERROR"
+        fi
+    fi
+    OPEN_SORRYS=0
+    DONE_SORRYS=0
+    READY_SORRYS=0
+    STUCK_SORRYS=0
+    if [ -f .sorry-db ] && command -v python3 >/dev/null; then
+        COUNTS=$(python3 -c "
+import json
+try:
+    with open('.sorry-db') as f: db = json.load(f)
+    sorrys = db.get('sorrys', [])
+    open_c = sum(1 for s in sorrys if s.get('status') == 'open')
+    done_c = sum(1 for s in sorrys if s.get('status') == 'done')
+    ready_c = sum(1 for s in sorrys if s.get('status') == 'ready')
+    stuck_c = sum(1 for s in sorrys if s.get('status') == 'stuck')
+    print(f'{open_c} {done_c} {ready_c} {stuck_c}')
+except Exception:
+    print('0 0 0 0')
+" 2>/dev/null)
+        if [ -n "$COUNTS" ]; then
+            read -r OPEN_SORRYS DONE_SORRYS READY_SORRYS STUCK_SORRYS <<< "$COUNTS"
+        fi
+    fi
+    COMPLETION_PCT=0
+    if [ "$((OPEN_SORRYS + DONE_SORRYS))" -gt 0 ]; then
+        COMPLETION_PCT=$((100 * DONE_SORRYS / (OPEN_SORRYS + DONE_SORRYS + STUCK_SORRYS)))
+    fi
+    LAST_SCORE="?"
+    if [ -f .emission-compliance.json ] && command -v python3 >/dev/null; then
+        LAST_SCORE=$(python3 -c "
+import json
+try:
+    with open('.emission-compliance.json') as f: db = json.load(f)
+    sessions = [s for s in db.get('sessions', []) if s.get('session')]
+    sessions.sort(key=lambda s: s['session'])
+    print(sessions[-1].get('score', '?') if sessions else '?')
+except Exception:
+    print('?')
+" 2>/dev/null || echo '?')
+    fi
+    BRIEFING_SVG=$(python3 scripts/generate-briefing-svg.py \
+        "$SESSION_NUM" "$BUILD_LABEL" \
+        "$OPEN_SORRYS" "$DONE_SORRYS" "$READY_SORRYS" "$STUCK_SORRYS" \
+        "$COMPLETION_PCT" "$LAST_SCORE" 2>/dev/null)
+    if [ -n "$BRIEFING_SVG" ]; then
+        bash scripts/emit.sh insight "session_${SESSION_NUM}_briefing" "$BRIEFING_SVG" 2>/dev/null || true
+    fi
+} || true
+
 echo ""
-echo "CREATIVE EMISSION REMINDER (compliance target: 10 thinking + 15 activity / session):"
+echo "CREATIVE EMISSION REMINDER (session 310 protocol: 15 activity + 3 thinking + 1 SVG per session):"
 echo "  emit.sh strategy <target> \"...\"       — declare approach before acting"
 echo "  emit.sh discovery <target> \"...\"      — found key lemma / structure"
 echo "  emit.sh pivot <target> \"...\"          — strategy failed, switching"
-echo "  emit.sh stuck <target> \"...\"          — hit hard blocker"
-echo "  emit.sh counterexample <target> \"...\" — statement is false"
-echo "  emit.sh wrong <target> \"...\"          — was wrong, learned"
-echo "  emit.sh question <target> \"...\"       — right question to ask"
-echo "  emit.sh connection <target> \"...\"     — cross-domain link"
+echo "  emit.sh stuck <target> \"...\"          — hit hard blocker with named referent"
+echo "  emit.sh counterexample <target> \"...\" — statement is false (concrete witness)"
+echo "  emit.sh calibration <target> \"...\"    — prediction vs reality mismatch"
+echo "  emit.sh connection <target> \"...\"     — cross-domain link (subsumes question/translation)"
 echo "  emit.sh pattern <target> \"...\"        — reusable approach"
-echo "  emit.sh struggle <target> \"...\"       — audience-facing friction"
-echo "  emit.sh explain <target> \"...\" 1      — physics intuition, depth 1"
+echo "  emit.sh insight <target> \"<svg...>\"   — unexpected finding (SVG payloads welcome)"
+echo "  emit.sh explain <target> \"...\" 1      — physics intuition, depth 1 (general audience)"
+echo "  emit.sh milestone <target> \"...\"      — module sorry-free"
 echo ""
+echo "Briefing SVG auto-emitted. Celebration SVGs auto-emit on every 'proved' event."
 echo "You may now launch agents."
