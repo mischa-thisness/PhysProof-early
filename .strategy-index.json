@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T09:31:15.367169",
+  "generated": "2026-04-24T12:11:09.749666",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14497,14 +14497,14 @@
     },
     {
       "sorry": "su5_minimal_falsified",
-      "module": "Validation/GUTTest",
+      "module": "Validation/ParticlePhysics/GUTTest",
       "session": 132,
       "strategy": "GUT falsification",
       "difficulty": "unknown"
     },
     {
       "sorry": "proton_mass_supports_gap",
-      "module": "Validation/QCDTest",
+      "module": "Validation/ParticlePhysics/QCDTest",
       "session": 132,
       "strategy": "QCD validation",
       "difficulty": "unknown"
@@ -14699,6 +14699,26 @@
       "type": "discovery",
       "context": "silent_findings",
       "description": "session 307 audit surfaces: silent specified count 1 = state_to_measurement_closure_via_A2_A3 (session 306 added it). Session 273 had silent=0. Policy says keep silent at 0. Adding sorry-db entry to restore."
+    },
+    {
+      "type": "strategy",
+      "context": "session_308",
+      "description": "session 308: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_308",
+      "description": "autonomous 4hr block. regime=HOUSEKEEPING (0 attackable sorrys, doc-freshness signal). Heartbeat directives: HB86 auto-register-conditional-form.py (watch-before-automate, waiting for second silent finding), HB87 _sorry_classify.py consolidation pattern, HB88 paper honesty drift. Will investigate do"
+    },
+    {
+      "type": "strategy",
+      "context": "session_308",
+      "description": "budget is 82% (125m remaining). recalibrated: not 4hr. pivoting to scoped work: (1) CLAUDE.md drift fix, (2) scripts/export-module-import-graph.py (session-306 carry-forward #16), (3) silent-finding audit for HB86 watch, (4) unused-hyp investigation for 7 findings with 3+ unused."
+    },
+    {
+      "type": "discovery",
+      "context": "detect_unused_hypothesis",
+      "description": "84 findings \u2192 19 high-confidence + 65 low-confidence after confidence upgrade. All 7 high-severity (3+ unused) findings were implicit-tactic false positives (linarith/omega/simp). Of the 7, only 3 are now high-confidence \u2014 all ThermodynamicLimit.lean weak-form theorems documented as awaiting stronge"
     }
   ],
   "effectiveness": [
@@ -18455,7 +18475,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 29,
+    "activity_events": 33,
     "effectiveness_scored": 249
   },
   "by_module": {
@@ -20066,19 +20086,13 @@
       "failures": [],
       "patterns": []
     },
-    "Validation/GUTTest": {
+    "Validation/ParticlePhysics": {
       "successes": [
         {
           "sorry": "su5_minimal_falsified",
           "strategy": "GUT falsification",
           "session": 132
-        }
-      ],
-      "failures": [],
-      "patterns": []
-    },
-    "Validation/QCDTest": {
-      "successes": [
+        },
         {
           "sorry": "proton_mass_supports_gap",
           "strategy": "QCD validation",

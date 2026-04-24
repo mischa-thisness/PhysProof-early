@@ -168,9 +168,9 @@ Total hardcoded references to root-dotfile state: **737**
 
 - `scripts/build-search-index.py:155` — PAPERS_DB = PROJECT_ROOT / ".papers-db"
 - `scripts/build-search-index.py:159` — """Extract searchable chunks from .papers-db (generated HTML papers)."""
-- `scripts/deploy-dashboard.sh:266` — # Sync papers from .papers-db to KV (paper:<path> keys)
-- `scripts/deploy-dashboard.sh:268` — PAPERS_DB="$PROJECT_DIR/.papers-db"
-- `scripts/deploy-dashboard.sh:294` — echo "   (no .papers-db found)"
+- `scripts/generate-papers.py:5` — from Lean source files, references, narratives, and sorry-db data. Outputs .papers-db JSON
+- `scripts/generate-papers.py:32` — PAPERS_DB = ".papers-db"
+- `scripts/export-papers-html.py:2` — """export-papers-html.py -- Export .papers-db entries as self-contained HTML files in Pape
 - … and 6 more
 
 ### `.effort-summary.json` → `.state/cache/effort-summary.json`

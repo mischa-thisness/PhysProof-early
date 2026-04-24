@@ -8,10 +8,10 @@ blockedBy: awareness_core
 desc: Three gaps the paper in-verse-elephant §8 admits PhysProof does not close — is→ought, predicate→extension (Williamson), vagueness-as-ontological (Whitehead). Permanent sorrys by design.
 relevance: Machine-checkable admission of the limits of the awareness scaffolding. The sorrys ARE the content; do not discharge.
 diffRationale: Three theorem shapes + three sorry bodies. Classifies as stuck, not vacuous. The point is the absence of proof.
-ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", paper/in-verse-elephant/ (2026-04-23), §8
+ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", Papers/in-verse-elephant/ (2026-04-23), §8
 url: https://physproof.thisness.us
 links:
-  - The In-Verse Elephant, Compiled (paper) | paper/in-verse-elephant/index.html | paper
+  - The In-Verse Elephant, Compiled (paper) | Papers/in-verse-elephant/index.html | paper
   - Williamson, Vagueness (1994) | https://en.wikipedia.org/wiki/Timothy_Williamson | wiki
   - Whitehead, Process and Reality | https://en.wikipedia.org/wiki/Process_and_Reality | wiki
 integrity: 100

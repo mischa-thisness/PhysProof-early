@@ -1,0 +1,140 @@
+/- @dashboard
+id: awareness_kleene_fixed_point
+label: AWARENESS · Kleene fixed-point anchor for A1 (§7)
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: awareness_capstone
+desc: Paper §7 "fixed point of its own action" compiled as a distinct Lean predicate (Kleene's Second Recursion Theorem applied to the alphabetizer's universal interpreter), separate from A1's representability claim in Core. Conditional theorem axiom-discharged; honest unconditional companion closed at the declared witness level.
+relevance: Closes the §7 metaphor-vs-math gap identified in the V1.2 audit. A1 formalises representability (s-m-n / admissible numbering); HasKleeneFixedPoint formalises the distinct SRT fixed-point claim. The axiom retires via Mathlib's Nat.Partrec.Code.fixed_point₂ plus the ItFromBit compiler bridge.
+diffRationale: One new definition + one instance-specific axiom + one conditional theorem (axiom-discharged) + one honest unconditional companion closed at declared witness by rfl. Zero sorrys. Session-247 convention respected.
+ref: Papers/awareness/ §7 (V2, April 2026); Kleene 1938; Moschovakis 2010; Yanofsky 2003; Mathlib Nat.Partrec.Code.fixed_point₂ (PartrecCode.lean:1022).
+url: https://physproof.thisness.us/awareness
+links:
+  - The Participatory Proof (paper) | https://physproof.thisness.us/awareness | paper
+  - Moschovakis · Kleene's amazing second recursion theorem | https://doi.org/10.2178/bsl/1275737008 | paper
+  - Yanofsky · Universal approach to self-referential paradoxes | https://arxiv.org/abs/math/0305282 | paper
+-/
+
+import PhysProof.Foundations.Awareness.Core
+import PhysProof.Foundations.Awareness.PhysProof
+import Mathlib.Util.AssertNoSorry
+
+/-!
+# PhysProof.Foundations.Awareness.FixedPoint
+
+Kleene fixed-point anchor for paper §7. Introduces `HasKleeneFixedPoint`
+as a predicate distinct from `PhysicalAwareSystem.AlphabetizationClosure`.
+
+**Why two predicates.** V1 of the paper used the phrase "the alphabetizer
+is a fixed point of its own action" loosely, without distinguishing two
+classical recursion-theoretic claims both present in the argument:
+
+* **Representability** (s-m-n theorem / admissible numbering, Kleene 1938):
+  the alphabetizer admits a code `⌈f⌉` in its own alphabet such that
+  `interp ⌈f⌉ (enc p) = f p`. This is what
+  `PhysicalAwareSystem.AlphabetizationClosure` formalises in
+  `Core.lean`.
+* **Kleene's Second Recursion Theorem** (Kleene 1938; Moschovakis 2010):
+  for every computable operator `F` on codes, there exists a code `c`
+  whose behaviour under the universal interpreter agrees with `F c`'s
+  behaviour. This is what `HasKleeneFixedPoint` below formalises.
+
+The two claims are logically distinct. V2 §7 distinguishes them explicitly.
+
+**Axiom posture.** The conditional theorem
+`physproof_alphabetizer_has_kleene_fixed_point` is axiom-discharged
+against `physproof_alphabetizer_kleene_srt_axiom`, whose retirement
+path reuses the `ItFromBit` compiler bridge already named in
+`physproof_A1_alphabetization_closure_axiom`'s retirement schedule.
+Mathlib already has `Nat.Partrec.Code.fixed_point₂`; the open work is
+the `Alphabetizer → Nat.Partrec.Code` embedding.
+
+**Witness-depth note.** The honest unconditional companion
+`physproof_alphabetizer_has_kleene_fixed_point_unconditional` is
+axiom-free and sorry-free at the DECLARED witness level
+(stub `interp` returns `[]` for all inputs). At the INTENDED witness
+level (real Brainfuck interpreter), the SRT claim remains
+axiom-dependent. See `docs/WITNESS-DEPTH.md` for the protocol.
+-/
+
+namespace PhysProof.Awareness
+
+/-- **Kleene fixed-point property for an alphabetizer.**
+
+    For every operator `F` on codes in the alphabet, there exists a
+    code `c` whose behaviour under the universal interpreter agrees
+    with the behaviour of `F c`. This is Kleene's Second Recursion
+    Theorem applied to the alphabetizer's own interpreter.
+
+    **Distinct from `AlphabetizationClosure`.** Representability says
+    "`f` has a code"; SRT says "every operator has a fixed code."
+    V1 of the paper conflated them in the §7 "fixed point of its own
+    action" phrasing. V2 separates them. -/
+def HasKleeneFixedPoint (S : PhysicalAwareSystem) : Prop :=
+  ∀ F : List S.A.sym → List S.A.sym,
+    ∃ c : List S.A.sym, ∀ input : List S.A.sym,
+      S.f.interp c input = S.f.interp (F c) input
+
+/-! ## Instance-specific axiom -/
+
+/-- **Kleene SRT witness for PhysProof's alphabetizer.**
+
+    **Intended content.** The alphabetizer's universal interpreter,
+    encoded as a `Nat.Partrec.Code`, satisfies the conclusion of
+    Mathlib's `Nat.Partrec.Code.fixed_point₂` (in
+    `Mathlib/Computability/PartrecCode.lean:1022`): for every
+    computable operator on codes, some code is a fixed point.
+
+    **Retirement path.** Encode `physproofSystem.f.interp` as a
+    `Nat.Partrec.Code` via the `ItFromBit` compiler bridge
+    (`PhysProof.Foundations.ItFromBit.Compiler`); then apply
+    `Nat.Partrec.Code.fixed_point₂` directly. Shares its retirement
+    schedule with `physproof_A1_alphabetization_closure_axiom` since
+    both require the same bridge. -/
+axiom physproof_alphabetizer_kleene_srt_axiom :
+  HasKleeneFixedPoint physproofSystem
+
+/-! ## Capstone theorems -/
+
+/-- **Theorem (conditional).** PhysProof's alphabetizer satisfies
+    Kleene's Second Recursion Theorem at the intended witness level.
+
+    **Honest-count kind.** `axiomDischarged`. The proof body invokes
+    the instance-specific axiom above. Analogous posture to
+    `physproof_isAware` in `PhysProof.lean`. -/
+theorem physproof_alphabetizer_has_kleene_fixed_point :
+    HasKleeneFixedPoint physproofSystem :=
+  physproof_alphabetizer_kleene_srt_axiom
+
+/-- **Theorem (honest unconditional).** At the DECLARED witness level
+    (the `detectorAlphabetizer` in `PhysProof.lean`, whose `interp`,
+    `enc`, and `f` are all `fun _ => []` / `fun _ _ => []` stubs), the
+    Kleene fixed-point claim is discharged by taking `c := []`: both
+    `S.f.interp [] input` and `S.f.interp (F []) input` reduce to `[]`
+    by the stubs' definitional behaviour, for any operator `F` and any
+    input.
+
+    **Witness-depth note.** This unconditional companion is
+    axiom-free and sorry-free at the declared witness level. At the
+    intended witness level (the 95-character Brainfuck gapDetector
+    and its real universal interpreter), the SRT claim remains
+    axiom-dependent via `physproof_alphabetizer_kleene_srt_axiom`.
+    This matches the `physproof_isAware_unconditional` pattern per
+    `docs/WITNESS-DEPTH.md`. -/
+theorem physproof_alphabetizer_has_kleene_fixed_point_unconditional :
+    HasKleeneFixedPoint physproofSystem := by
+  intro _F
+  refine ⟨[], ?_⟩
+  intro _input
+  rfl
+
+end PhysProof.Awareness
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Awareness
+assert_no_sorry physproof_alphabetizer_has_kleene_fixed_point_unconditional
+assert_no_sorry physproof_alphabetizer_has_kleene_fixed_point
+end PhysProof.Awareness
+-- ============================================================

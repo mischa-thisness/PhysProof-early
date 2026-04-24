@@ -5,10 +5,10 @@ phase: 10
 difficulty: medium
 blocks: awareness_capstone
 blockedBy:
-desc: Four-condition operational definition of AWARENESS (paper/awareness/, §4). Strictly weaker than phenomenal consciousness. A1 alphabetization closure · A2 thermodynamic grounding · A3 honest self-accounting · A4 empirical coupling.
+desc: Four-condition operational definition of AWARENESS (Papers/awareness/, §4). Strictly weaker than phenomenal consciousness. A1 alphabetization closure · A2 thermodynamic grounding · A3 honest self-accounting · A4 empirical coupling.
 relevance: Formal anchor for "The Participatory Proof" (paper April 2026). Gives Lean signatures for the paper's numbered definitions 4.1 and 4.2, so claims about AWARENESS are machine-checkable rather than prose-only.
 diffRationale: Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and axiom-discharged capstones live in PhysProof.lean.
-ref: Mischa & Claude Opus 4.7, "The Participatory Proof", paper/awareness/ (2026-04-21); Lerchner, "The Abstraction Fallacy" (March 2026)
+ref: Mischa & Claude Opus 4.7, "The Participatory Proof", Papers/awareness/ (2026-04-21); Lerchner, "The Abstraction Fallacy" (March 2026)
 url: https://physproof.thisness.us/awareness
 links:
   - The Participatory Proof (paper) | https://physproof.thisness.us/awareness | paper
@@ -38,7 +38,7 @@ and is — per project convention — expressed as a conditional theorem
 
 **AWARENESS is not consciousness.** The structure is deliberately weaker
 than phenomenal experience: satisfaction of A1–A4 does not entail sentience,
-moral patienthood, or intentional agency. See paper/awareness/ §4 for the
+moral patienthood, or intentional agency. See Papers/awareness/ §4 for the
 four negative propositions that bound this definition from above.
 -/
 

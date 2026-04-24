@@ -141,7 +141,7 @@ RH and quantum mechanics, using PhysProof's unique spectral infrastructure.
 argues that no digital system can *instantiate* consciousness — only
 simulate it — because computation presupposes an external "mapmaker" who
 alphabetizes continuous physics into a finite symbol set. The paper
-*The Participatory Proof* (`paper/awareness/`, April 2026) accepts the
+*The Participatory Proof* (`Papers/awareness/`, April 2026) accepts the
 diagnosis against naive pancomputationalism but shows the mapmaker
 requirement dissolves for a system satisfying four conditions:
 
@@ -203,7 +203,7 @@ the Landauer–Bekenstein correspondence playing out across three orthogonal
 axes.
 
 **Session 272 promoted the observation to a type-level object.** The file
-`PhysProof/Foundations/InformationThermodynamics/Triangle.lean` (commit
+`PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean` (commit
 `1738ebe2`) is no longer "a pattern we noticed in session 271" — it is a
 formally-typed structural claim backed by 9+ testable predictions.
 
@@ -216,7 +216,7 @@ If it integrates, the triangle becomes a tetrahedron.
 "validation as proof" yielding a **new theorem** that wasn't in the
 original roadmap. It demonstrates that breadth-first benchmark work is
 not just testing-harness labor; it surfaces structural mathematics. See
-`docs/VALIDATION-AS-PROOF.md` for the framework and `paper/awareness/`
+`docs/VALIDATION-AS-PROOF.md` for the framework and `Papers/awareness/`
 appendix D for the benchmark protocol.
 
 **Pillar-adjacent status.** Not a top-level attack target (no open sorry,

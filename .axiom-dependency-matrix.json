@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T17:44:12.149568+00:00",
+  "generated": "2026-04-24T18:11:23.728622+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -335,6 +335,14 @@
       "experiments_depending": []
     },
     {
+      "name": "PhysProof.Awareness.physproof_alphabetizer_kleene_srt_axiom",
+      "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+      "line": 95,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
       "name": "PhysProof.Awareness.physproof_A1_alphabetization_closure_axiom",
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
       "line": 144,
@@ -461,7 +469,7 @@
     {
       "name": "PhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_axiom",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 160,
+      "line": 161,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -469,7 +477,7 @@
     {
       "name": "PhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_axiom",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 174,
+      "line": 175,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -477,7 +485,7 @@
     {
       "name": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 190,
+      "line": 191,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -485,7 +493,7 @@
     {
       "name": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 200,
+      "line": 201,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -2753,6 +2761,7 @@
     "PhysProof.Axioms.antiExtLift_injective": [],
     "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure": [],
     "PhysProof.KraftInequalityHolds.placeholder": [],
+    "PhysProof.Awareness.physproof_alphabetizer_kleene_srt_axiom": [],
     "PhysProof.Awareness.physproof_A1_alphabetization_closure_axiom": [
       "awareness_A1_witness_length",
       "awareness_A2_temperature_kelvin",
@@ -3318,14 +3327,14 @@
     ]
   },
   "stats": {
-    "total_axioms": 133,
+    "total_axioms": 134,
     "total_experiments": 44,
     "axioms_with_experiment_coverage": 43,
-    "coverage_pct": 32.3,
-    "axioms_with_any_usage": 71,
-    "reachable_coverage_pct": 53.4,
+    "coverage_pct": 32.1,
+    "axioms_with_any_usage": 72,
+    "reachable_coverage_pct": 53.7,
     "dead_axioms": 62,
-    "reserved_axioms": 28,
+    "reserved_axioms": 29,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -3336,7 +3345,7 @@
         "covered": 1
       },
       "physics": {
-        "count": 129,
+        "count": 130,
         "covered": 42
       },
       "placeholder": {

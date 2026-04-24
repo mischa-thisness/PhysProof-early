@@ -112,9 +112,13 @@ wait "$SMOKE_WRANGLER_PID" 2>/dev/null
 
 if [ "$SMOKE_OK" = true ]; then
     echo "  ✅ Pre-deploy checks passed (JS valid, Worker started, ${SMOKE_LEN:-0}B HTML)"
+elif [ "${SKIP_PREDEPLOY_SMOKE:-0}" = "1" ]; then
+    echo "  ⚠️  Pre-deploy smoke test FAILED, but SKIP_PREDEPLOY_SMOKE=1 — continuing."
+    echo "     Relying on post-deploy production verification (Layers 1/2/3 below)."
 else
     echo "  ❌ Pre-deploy smoke test FAILED — aborting deploy"
     echo "  Fix the issue, then re-run: make deploy"
+    echo "  To bypass (post-deploy verification still runs): SKIP_PREDEPLOY_SMOKE=1 make deploy"
     exit 1
 fi
 

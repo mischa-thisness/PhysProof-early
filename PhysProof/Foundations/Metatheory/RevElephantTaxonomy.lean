@@ -8,10 +8,10 @@ blockedBy: awareness_core
 desc: Five-to-four correspondence between the paper in-verse-elephant §5 phenomena (Anamorphosis / Blocked / Cornucopia / Diagonalisation / Phantom) and the session-247 honest-count buckets (genuine / specified / axiomDischarged / vacuous / unclassified). All proofs by rfl exhibition.
 relevance: Paper §5's central technical thesis compiled into Lean. Every Jaimungal phenomenon is in bijection with one proof-kind bucket; the fifth (Phantom) is the row the paper adds in reply. Makes the correspondence kernel-checkable rather than prose-only.
 diffRationale: Inductive + def + 5 rfl theorems + omnibus correspondence. Zero sorry. Zero axioms. Leaf module.
-ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", paper/in-verse-elephant/ (2026-04-23), §5
+ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", Papers/in-verse-elephant/ (2026-04-23), §5
 url: https://physproof.thisness.us
 links:
-  - The In-Verse Elephant, Compiled (paper) | paper/in-verse-elephant/index.html | paper
+  - The In-Verse Elephant, Compiled (paper) | Papers/in-verse-elephant/index.html | paper
   - Jaimungal, The Reverse Elephant (plenary) | https://www.youtube.com/watch?v=q2Zgp2EhSk8 | video
   - Session 247 honest-count framework | docs/WITNESS-DEPTH.md | doc
 integrity: 100

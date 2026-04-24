@@ -643,6 +643,45 @@ if [ -n "$LATEST_J" ]; then
         echo "    No template. Each SVG unique. See CLAUDE.md > Three SVG moments."
         echo ""
     fi
+
+    # Title-extraction guardrail: confirm the dashboard will surface a title.
+    # Mirrors the fallback chain in scripts/push-dashboard.sh extract_title().
+    TITLE_CHECK=$(python3 - "$LATEST_J" <<'PYEOF'
+import re, sys
+with open(sys.argv[1]) as f:
+    content = f.read()
+def extract_title(c):
+    gm = re.search(r'^## Goal\s*\n(.+)', c, re.MULTILINE)
+    if gm:
+        t = gm.group(1).strip()
+        if t: return t[:200]
+    h1 = re.search(r'^#\s+Session\s+\d+\s+(?:—|–|--)\s*(.+?)\s*$', c, re.MULTILINE)
+    if h1:
+        sub = h1.group(1).strip()
+        if sub and not re.match(r'^\d{4}-\d{2}-\d{2}$', sub): return sub[:200]
+    body = re.sub(r'^#\s+Session\s+\d+.*\n', '', c, count=1, flags=re.MULTILINE)
+    for mm in re.finditer(r'\*\*([^*\n]{4,}?)\*\*', body):
+        t = mm.group(1).strip()
+        if not t: continue
+        if re.match(r'^[0-9a-f]{6,}$', t): continue
+        up = t.upper()
+        if 'TODO' in up or 'FIXME' in up: continue
+        return t[:200]
+    for line in body.splitlines():
+        s = line.strip()
+        if not s or s.startswith('#'): continue
+        s = re.sub(r'^\*+\s*', '', s)
+        s = re.sub(r'\s*\*+$', '', s)
+        s = s.strip()
+        if s: return s[:200]
+    return ''
+print(extract_title(content))
+PYEOF
+)
+    if [ -z "$TITLE_CHECK" ]; then
+        echo "  ⚠ $(basename "$LATEST_J") has no extractable title — dashboard row will render headless."
+        echo "    Add a '## Goal' section, or put a descriptive tagline on the H1 or first paragraph."
+    fi
 fi
 
 # Report Phase B

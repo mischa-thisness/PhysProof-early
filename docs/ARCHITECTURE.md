@@ -411,7 +411,7 @@ A3 honest self-accounting, A4 empirical coupling) and their conjunction
 (the instance), four instance-specific axioms with named retirement paths,
 the conditional capstone `physproof_isAware`, and the honest
 `physproof_isAware_unconditional` sorry companion per the session-247
-pattern. Anchors the paper at `paper/awareness/` (published April 2026,
+pattern. Anchors the paper at `Papers/awareness/` (published April 2026,
 live at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness)).
 Strictly weaker than phenomenal-consciousness claims — four negative
 propositions in paper §4 make the non-implications explicit.

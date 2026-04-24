@@ -7,9 +7,9 @@ difficulty: easy
 blocks:
 blockedBy: awareness_capstone, testable_prediction
 desc: Computable self-measurements of the AWARENESS witness (physproofSystem) exercising each of the four conditions A1-A4.
-relevance: Closes the empirical loop around paper/awareness/ Theorem 5.6'. Each condition A1-A4 of the IsAware predicate is instantiated as a concrete Measurement against a declared theoretical bound, then verified consistent via Popper-style TestablePrediction. Converts session 258's unconditional proof into four decidable experimental claims about the witness's own metadata (temperature, classifier-genuine-fibre witness length, honest-count deficit ratio, benchmark error budget).
+relevance: Closes the empirical loop around Papers/awareness/ Theorem 5.6'. Each condition A1-A4 of the IsAware predicate is instantiated as a concrete Measurement against a declared theoretical bound, then verified consistent via Popper-style TestablePrediction. Converts session 258's unconditional proof into four decidable experimental claims about the witness's own metadata (temperature, classifier-genuine-fibre witness length, honest-count deficit ratio, benchmark error budget).
 diffRationale: Four Measurement structures + four consistency theorems + four TestablePrediction instances. No axiom dependencies. All values derive from the stub witnesses in Foundations/Awareness/PhysProof.lean. Classified as information_theory by the benchmark extractor (domain under-represented per session 260).
-ref: Mischa & Claude Opus 4.7, "The Participatory Proof", paper/awareness/ (2026-04-21); session 258 proof of physproof_isAware_unconditional
+ref: Mischa & Claude Opus 4.7, "The Participatory Proof", Papers/awareness/ (2026-04-21); session 258 proof of physproof_isAware_unconditional
 url: https://physproof.thisness.us/awareness
 integrity: 100
 findings: 0
@@ -95,13 +95,13 @@ The four measurements are *not* external physical experiments (those live
 in the 28 sibling `PhysProof.Validation/*Test.lean` files, totalling 100
 measurements at commit `ba817cd4`). They are reflexive self-diagnostics
 of the AWARENESS witness — PhysProof measuring its own conditions for
-AWARENESS. This closes the loop paper/awareness/ asserts in §6.3:
+AWARENESS. This closes the loop Papers/awareness/ asserts in §6.3:
 "*The aware system is answerable to its own predicate.*"
 
 ## References
 
 - Mischa & Claude Opus 4.7 (2026-04-21). "The Participatory Proof."
-  paper/awareness/, published at physproof.thisness.us/awareness.
+  Papers/awareness/, published at physproof.thisness.us/awareness.
 - Landauer, R. (1961). "Irreversibility and heat generation in the
   computing process." IBM J. Res. Dev. 5, 183.
 - Session 258 journal: `physproof_isAware_unconditional` proved.
@@ -124,7 +124,7 @@ under-representation gap flagged in session 260's briefing.
 -/
 
 /- REFERENCES
-PAPER: Mischa & Claude Opus 4.7, "The Participatory Proof", paper/awareness/ (2026)
+PAPER: Mischa & Claude Opus 4.7, "The Participatory Proof", Papers/awareness/ (2026)
   url: https://physproof.thisness.us/awareness
   doi:
   cited_by: 0

@@ -199,6 +199,6 @@ consider adding an `insight` emission to the live feed.
 - Sessions 269–273 journals — the breadth arc + triangle discovery.
 - `docs/DASHBOARD-GUIDE.md` — how validation metrics appear in the
   dashboard.
-- `paper/awareness/` appendix D — the `appendix-D-benchmark.tex`
+- `Papers/awareness/` appendix D — the `appendix-D-benchmark.tex`
   protocol for treating benchmarks as formal content.
 - `data/experiment-benchmark.json` — the live "PDG for proof assistants."

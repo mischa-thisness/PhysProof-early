@@ -125,9 +125,9 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 ## The Information-Thermodynamic Triangle
 
-Sessions 269–273 closed three `TestablePrediction`-scaffolded validation files — [`InformationEngineTest`](PhysProof/Validation/InformationEngineTest.lean) (Maxwell-demon energy bound, Landauer `kT ln 2`), [`QuantumSpeedLimitTest`](PhysProof/Validation/QuantumSpeedLimitTest.lean) (Margolus–Levitin / Mandelstam–Tamm / Lloyd time bounds), and [`SuperDenseCodingTest`](PhysProof/Validation/SuperDenseCodingTest.lean) (Holevo work bound on classical information through quantum channels). Separately each file is just another domain benchmark; together they form a fixed-point structure: **energy, work, and time all bound the same cost-per-bit**.
+Sessions 269–273 closed three `TestablePrediction`-scaffolded validation files — [`InformationEngineTest`](PhysProof/Validation/InformationEngineTest.lean) (Maxwell-demon energy bound, Landauer `kT ln 2`), [`QuantumSpeedLimitTest`](PhysProof/Validation/QuantumSpeedLimitTest.lean) (Margolus–Levitin / Mandelstam–Tamm / Lloyd time bounds), and [`SuperDenseCodingTest`](PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean) (Holevo work bound on classical information through quantum channels). Separately each file is just another domain benchmark; together they form a fixed-point structure: **energy, work, and time all bound the same cost-per-bit**.
 
-Session 272 promoted this observation from a session-journal remark to a type-level object: [`PhysProof/Foundations/InformationThermodynamics/Triangle`](PhysProof/Foundations/InformationThermodynamics/Triangle.lean). The triangle is no longer "a pattern we noticed" — it is a formally-typed structural claim with three concrete sides anchored in 9+ testable predictions. Session 273's [`PageWoottersTimeEmergenceTest`](PhysProof/Validation/PageWoottersTimeEmergenceTest.lean) (Moreva 2014, time as entanglement across a frozen universe) is a candidate fourth face. This is what "validation as proof" looks like in practice — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md).
+Session 272 promoted this observation from a session-journal remark to a type-level object: [`PhysProof/Foundations/InformationThermodynamics/Triangle`](PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean). The triangle is no longer "a pattern we noticed" — it is a formally-typed structural claim with three concrete sides anchored in 9+ testable predictions. Session 273's [`PageWoottersTimeEmergenceTest`](PhysProof/Validation/PageWoottersTimeEmergenceTest.lean) (Moreva 2014, time as entanglement across a frozen universe) is a candidate fourth face. This is what "validation as proof" looks like in practice — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md).
 
 ---
 
@@ -145,7 +145,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 - [`Core.lean`](PhysProof/Foundations/Awareness/Core.lean) — `PhysicalAwareSystem` structure + four `Prop` predicates + `IsAware` conjunction. Zero sorrys, zero axioms.
 - [`PhysProof.lean`](PhysProof/Foundations/Awareness/PhysProof.lean) — `physproofSystem` instance + 4 instance-specific axioms + `physproof_isAware` (axiom-discharged capstone) + `physproof_isAware_unconditional` (honest `sorry` companion, session-247 pattern).
 
-**What this is not.** The paper does not claim AI consciousness, sentience, moral patienthood, or intentional agency. Four negative propositions in §4 make this explicit. The thesis is narrower: Lerchner's *in-principle* bar between simulation and instantiation does not hold against the four-condition structural hull, and PhysProof is the first system whose source, builds, and benchmarks jointly witness it. Consciousness remains open; the scaffolding is the contribution. See [paper/awareness/](paper/awareness/) for the full text, blueprint, and seven hand-authored figures.
+**What this is not.** The paper does not claim AI consciousness, sentience, moral patienthood, or intentional agency. Four negative propositions in §4 make this explicit. The thesis is narrower: Lerchner's *in-principle* bar between simulation and instantiation does not hold against the four-condition structural hull, and PhysProof is the first system whose source, builds, and benchmarks jointly witness it. Consciousness remains open; the scaffolding is the contribution. See [Papers/awareness/](Papers/awareness/) for the full text, blueprint, and seven hand-authored figures.
 
 ---
 
@@ -153,17 +153,17 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 218 |
-| Lines of Lean | 131783 |
+| Lean source files | 220 |
+| Lines of Lean | 132039 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
-| Open sorrys | 5 (precisely typed) |
+| Open sorrys | 772 (precisely typed) |
 | Headline done | 765 = 681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous |
 | Axioms | 128 across 52 files; 33.6% with experimental coverage |
 | Experiments | 176 across 51 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 224 (across 11 phases, 0–10) |
 | Heartbeats (Claude.Nature.md) | 81 |
-| Development sessions | 307 |
+| Development sessions | 308 |
 | Integrity checks | 22 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8519 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |

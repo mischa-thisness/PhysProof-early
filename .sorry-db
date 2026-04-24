@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-24T11:43:04.785511",
+  "generated": "2026-04-24T12:11:09.231814",
   "stats": {
-    "total": 5,
+    "total": 772,
     "total_sorry_tokens": 5,
-    "done": 766,
+    "done": 767,
     "vacuous": 0,
     "ready": 0,
     "blocked": 0,
@@ -72,11 +72,12 @@
       },
       "10": {
         "open": 3,
-        "done": 7,
+        "done": 9,
         "open_tokens": 3,
-        "done_tokens": 7
+        "done_tokens": 9
       }
-    }
+    },
+    "last_register_axiom_discharged": "2026-04-24T18:11:25.371792+00:00"
   },
   "sorrys": [
     {
@@ -8831,6 +8832,39 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+      "line": 106,
+      "name": "theorem physproof_alphabetizer_has_kleene_fixed_point",
+      "kind": "theorem",
+      "decl_name": "physproof_alphabetizer_has_kleene_fixed_point",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**Theorem (conditional).** PhysProof's alphabetizer satisfies Kleene's Second Recursion Theorem at the intended witness level.  **Honest-count kind.** `axiomDischarged`. The proof body invokes the ins",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: physproof_alphabetizer_kleene_srt_axiom",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
       "line": 247,
       "name": "theorem physproof_isAware_unconditional",
@@ -12740,7 +12774,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12776,7 +12811,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12812,7 +12848,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempt_history": [
@@ -25198,7 +25235,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -25343,7 +25381,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempts": 0,
@@ -34087,6 +34126,42 @@
         }
       ],
       "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+      "id": "awareness_kleene_fixed_point",
+      "label": "AWARENESS \u00b7 Kleene fixed-point anchor for A1 (\u00a77)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone"
+      ],
+      "desc": "Paper \u00a77 \"fixed point of its own action\" compiled as a distinct Lean predicate (Kleene's Second Recursion Theorem applied to the alphabetizer's universal interpreter), separate from A1's representability claim in Core. Conditional theorem axiom-discharged; honest unconditional companion closed at the declared witness level.",
+      "relevance": "Closes the \u00a77 metaphor-vs-math gap identified in the V1.2 audit. A1 formalises representability (s-m-n / admissible numbering); HasKleeneFixedPoint formalises the distinct SRT fixed-point claim. The axiom retires via Mathlib's Nat.Partrec.Code.fixed_point\u2082 plus the ItFromBit compiler bridge.",
+      "diffRationale": "One new definition + one instance-specific axiom + one conditional theorem (axiom-discharged) + one honest unconditional companion closed at declared witness by rfl. Zero sorrys. Session-247 convention respected.",
+      "ref": "Papers/awareness/ \u00a77 (V2, April 2026); Kleene 1938; Moschovakis 2010; Yanofsky 2003; Mathlib Nat.Partrec.Code.fixed_point\u2082 (PartrecCode.lean:1022).",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Moschovakis \u00b7 Kleene's amazing second recursion theorem",
+          "url": "https://doi.org/10.2178/bsl/1275737008",
+          "type": "paper"
+        },
+        {
+          "title": "Yanofsky \u00b7 Universal approach to self-referential paradoxes",
+          "url": "https://arxiv.org/abs/math/0305282",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -43055,5 +43130,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

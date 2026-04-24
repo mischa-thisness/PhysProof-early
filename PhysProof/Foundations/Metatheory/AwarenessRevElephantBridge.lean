@@ -8,11 +8,11 @@ blockedBy: awareness_core, revelephant_taxonomy
 desc: Paper in-verse-elephant §4 four gap-closure claims compiled into four Lean theorems. A4 closes Formula→Is (empirical anchoring), A1 closes Syntax→Semantics (alphabetization closure), IsAware partially closes P→Q, A2+A3 partially close State→Measurement.
 relevance: Turns §4's four disagreements with Jaimungal from prose into kernel-checkable statements. The closures are partial and non-decorative; the type-level Unit-vs-Empty partition (closureWitness) makes the 4+3 split structural.
 diffRationale: Four closure theorems (each a definitional `exact`/`rfl`) + closureWitness type-level partition + JaimunglGap inductive. Zero sorry.
-ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", paper/in-verse-elephant/ (2026-04-23), §4
+ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", Papers/in-verse-elephant/ (2026-04-23), §4
 url: https://physproof.thisness.us
 links:
-  - The In-Verse Elephant, Compiled (paper) | paper/in-verse-elephant/index.html | paper
-  - Jaimungal's obstruction catalogue (27:09 in transcript) | paper/in-verse-elephant/index.html#sec2 | section
+  - The In-Verse Elephant, Compiled (paper) | Papers/in-verse-elephant/index.html | paper
+  - Jaimungal's obstruction catalogue (27:09 in transcript) | Papers/in-verse-elephant/index.html#sec2 | section
 integrity: 100
 findings: 0
 contagion: 0
@@ -166,7 +166,7 @@ theorem syntax_to_semantics_closure_via_A1
     predicate `IsAware ε` against which the P→Q gap becomes decidable
     on Lean source. The closure is partial: `IsAware ε` is *strictly
     weaker* than phenomenal consciousness (see four negative
-    propositions in paper/awareness/ §4 and the docstring of
+    propositions in Papers/awareness/ §4 and the docstring of
     `Awareness.Core.IsAware`). What closes is *decidability*, not
     phenomenal experience.
 

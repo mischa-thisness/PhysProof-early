@@ -799,7 +799,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-24T09:31:32-06:00 -->
+<!-- Last updated: 2026-04-24T12:11:27-06:00 -->
 
 ## Current Project State
 
@@ -807,8 +807,8 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 5
-- Done: 766 (genuine proofs)
+- Open: 772
+- Done: 767 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 0
 - Blocked: 0
@@ -829,15 +829,7 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       307 sessions
+       308 sessions
 
 ### Next Priority
-- If a future session adds another §4 / §5 /§6 closure theorem to
-  the Metatheory modules, **register it in `.sorry-db` at the same
-  time** (either manually or via a new scanner pass). The silent=0
-  invariant is easy to break.
-- The four `*_closure_via_*` theorems are now all self-annotated for
-  the conditional-form detector's purposes. If the pattern extends
-  (A5, A6 conditions someday), the annotation convention is:
-  name "conditional-form" or "CONDITIONAL" in the docstring, and
-  state 
+(check latest journal)

@@ -671,6 +671,46 @@ if not dash_url or not sync_key:
     print('  ⚠ DASH_URL or SYNC_KEY not set, skipping journal push')
     sys.exit(0)
 
+def extract_title(content):
+    # 1. Primary: ## Goal section, first non-blank line.
+    gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
+    if gm:
+        t = gm.group(1).strip()
+        if t:
+            return t[:200]
+    # 2. H1 subtitle: "# Session NNN — <rest>" where <rest> is not a bare date.
+    h1 = re.search(r'^#\s+Session\s+\d+\s+(?:—|–|--)\s*(.+?)\s*$',
+                   content, re.MULTILINE)
+    if h1:
+        sub = h1.group(1).strip()
+        if sub and not re.match(r'^\d{4}-\d{2}-\d{2}$', sub):
+            return sub[:200]
+    # Drop the H1 line before scanning the body for candidates 3 and 4.
+    body = re.sub(r'^#\s+Session\s+\d+.*\n', '', content, count=1,
+                  flags=re.MULTILINE)
+    # 3. First bolded tagline near the top of the body.
+    for mm in re.finditer(r'\*\*([^*\n]{4,}?)\*\*', body):
+        t = mm.group(1).strip()
+        if not t:
+            continue
+        if re.match(r'^[0-9a-f]{6,}$', t):  # commit hash — skip
+            continue
+        up = t.upper()
+        if 'TODO' in up or 'FIXME' in up:
+            continue
+        return t[:200]
+    # 4. First non-blank, non-header body line.
+    for line in body.splitlines():
+        s = line.strip()
+        if not s or s.startswith('#'):
+            continue
+        s = re.sub(r'^\*+\s*', '', s)
+        s = re.sub(r'\s*\*+$', '', s)
+        s = s.strip()
+        if s:
+            return s[:200]
+    return ''
+
 entries = []
 for path in files:
     m = re.search(r'session-(\d+)', path)
@@ -679,10 +719,7 @@ for path in files:
     sid = m.group(1)
     with open(path) as f:
         content = f.read()
-    goal = ''
-    gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
-    if gm:
-        goal = gm.group(1).strip()[:200]
+    goal = extract_title(content)
     # Count sorrys proved from multiple formats:
     #   - '**done**' or '→ done' (old format)
     #   - 'N sorrys eliminated' or 'N sorry eliminated'

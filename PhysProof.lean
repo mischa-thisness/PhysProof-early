@@ -206,6 +206,8 @@ import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
 -- Foundations: Awareness (Phase 10 — The Participatory Proof, Papers/awareness/)
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
+import PhysProof.Foundations.Awareness.FixedPoint
+import PhysProof.Foundations.Awareness.A4Invariance
 
 -- Foundations: Metatheory (Phase 10 — The In-Verse Elephant, Papers/in-verse-elephant/)
 import PhysProof.Foundations.Metatheory.HonestGaps

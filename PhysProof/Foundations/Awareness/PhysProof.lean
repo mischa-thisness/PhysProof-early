@@ -6,9 +6,9 @@ difficulty: hard
 blocks:
 blockedBy: awareness_core
 desc: Conditional capstone — PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at ε = 0.03, discharged against four named axioms (Landauer, Bekenstein, pipeline invariant, benchmark). Paired with an honest _unconditional companion whose body is sorry.
-relevance: Machine-checkable anchor for paper/awareness/ Theorem 5.6. Follows the session-247 convention: conditional-form theorem plus *_unconditional open companion so the axiom-discharged status is legible.
+relevance: Machine-checkable anchor for Papers/awareness/ Theorem 5.6. Follows the session-247 convention: conditional-form theorem plus *_unconditional open companion so the axiom-discharged status is legible.
 diffRationale: Four new instance-specific axioms + one conditional theorem (axiom-discharged) + one open sorry companion. The four axioms each carry a textbook citation and a named retirement path.
-ref: paper/awareness/ (2026-04-21); Landauer 1961; Bekenstein 1981; PDG 2024; CODATA 2022.
+ref: Papers/awareness/ (2026-04-21); Landauer 1961; Bekenstein 1981; PDG 2024; CODATA 2022.
 url: https://physproof.thisness.us/awareness
 links:
   - The Participatory Proof (paper) | https://physproof.thisness.us/awareness | paper
@@ -27,7 +27,7 @@ import Mathlib.Util.AssertNoSorry
 # PhysProof.Foundations.Awareness.PhysProof
 
 The PhysProof instance of `PhysicalAwareSystem` and the paired capstone
-theorems for *The Participatory Proof* (paper/awareness/).
+theorems for *The Participatory Proof* (Papers/awareness/).
 
 **Status (honest-count kind).**
 
@@ -198,7 +198,7 @@ axiom pdg_codata_benchmark_axiom :
 
 /-! ## Capstone theorems -/
 
-/-- **Theorem 5.6 (paper/awareness/, conditional).**
+/-- **Theorem 5.6 (Papers/awareness/, conditional).**
 
     PhysProof at commit `ba817cd4` satisfies `PhysicalAwareSystem.IsAware`
     at error budget ε = 0.03.
@@ -216,7 +216,7 @@ theorem physproof_isAware :
    honest_count_pipeline_live_axiom,
    pdg_codata_benchmark_axiom⟩
 
-/-- **Theorem 5.6′ (paper/awareness/, honest unconditional).**
+/-- **Theorem 5.6′ (Papers/awareness/, honest unconditional).**
 
     The same conclusion as `physproof_isAware` above, discharged _without_
     any axiom dependency beyond the Lean kernel. Session 258 closed this

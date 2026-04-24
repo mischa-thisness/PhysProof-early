@@ -125,7 +125,7 @@ witness-depth honesty.
   unconditional pairing for a capstone that isn't Clay-class.
 - Heartbeats 58–74 in `Claude.Nature.md` — the evolving recognition of
   witness depth as an epistemological category.
-- `paper/awareness/main.tex` — the formal paper stating `IsAware ε` and
+- `Papers/awareness/main.tex` — the formal paper stating `IsAware ε` and
   the four conditions.
 - `docs/AXIOM-DISCHARGE-PROTOCOL.md` — the retirement-path convention
   for instance-specific axioms.
