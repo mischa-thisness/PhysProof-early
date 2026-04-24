@@ -9,6 +9,8 @@
 .PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
 # Session 248 effort protocol
 .PHONY: effort effort-report effort-briefing effort-audit
+# Session 308 structural-audit tooling
+.PHONY: audit-scripts
 
 help:
 	@echo "PhysProof Commands"
@@ -285,6 +287,13 @@ audit:
 	@bash scripts/audit-scan.sh
 	@echo ""
 	@bash scripts/audit-scan.sh --stats
+
+# Scripts-directory inventory: classify each script by how it's invoked.
+# Writes .state/audits/current/script-inventory.json + markdown report.
+audit-scripts:
+	@python3 scripts/audit-scripts.py --out .state/audits/current/script-inventory.md
+	@echo ""
+	@python3 scripts/audit-scripts.py --json-only
 
 contagion:
 	@python3 scripts/axiom-contagion.py
