@@ -211,6 +211,7 @@ import PhysProof.Foundations.Awareness.PhysProof
 import PhysProof.Foundations.Metatheory.HonestGaps
 import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
+import PhysProof.Foundations.Metatheory.SheafOfSorries
 
 -- Physics: Quantum — Information Bounds
 import PhysProof.Physics.Quantum.BekensteinBound
