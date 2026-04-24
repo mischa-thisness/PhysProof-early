@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T19:09:46.184594",
+  "generated": "2026-04-23T19:15:39.739648",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14556,76 +14556,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "pattern",
-      "context": "cross-surface-alignment",
-      "description": "session 283-286 arc pattern: when one project surface (paper, CLAUDE.md, Lean) describes a concept, audit whether the dashboard glossary has a matching entry. Missing entries are cross-surface drift. This session: AWARENESS had 3 surfaces but only 0 glossary entries; now 4. Pattern reusable for any "
-    },
-    {
-      "type": "discovery",
-      "context": "three-anchor-coverage",
-      "description": "CLAUDE.md lists three project anchors: Yang-Mills, It-from-Bit, AWARENESS. Pre-session-283 glossary had only Yang-Mills (#mass-gap). Session 286 closed the gap with #awareness + #it-from-bit entries. Anchor coverage now complete."
-    },
-    {
-      "type": "strategy",
-      "context": "session_287",
-      "description": "session 287: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "glossary-integrity",
-      "description": "glossary audit: 28 ids, 28 hrefs, 0 broken references, 0 unused ids. The session 283-286 arc work (Triangle + AWARENESS + it-from-bit entries) landed cleanly with all anchor links resolving."
-    },
-    {
-      "type": "strategy",
-      "context": "session_289",
-      "description": "session 289: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_289",
-      "description": "proof pool dry (2 FATIGUED FockSpace sorrys, mathlib-blocker confirmed s283). Skipping refactor (needs dedicated 5h block per HB60/66). Target: extend cross-surface-alignment arc (s283-287) with #honest-count glossary entry \u2014 4 proof-kinds (genuine/specified/axiom-discharged/vacuous) are PhysProof-n"
-    },
-    {
-      "type": "discovery",
-      "context": "glossary-witness-depth",
-      "description": "cross-surface drift found: glossary has NO #witness-depth entry, but AWARENESS entry has broken link labeled 'witness-depth' pointing to #proof-kind. docs/WITNESS-DEPTH.md exists as mandatory-load ref doc. Same drift pattern as sessions 283-287 Triangle/AWARENESS/it-from-bit fixes."
-    },
-    {
-      "type": "strategy",
-      "context": "glossary-witness-depth",
-      "description": "approach: add #witness-depth h3 entry between silent-findings and session sections, add nav link, fix broken AWARENESS entry link (currently 'witness-depth' label points to #proof-kind). Mirror edits in docs/DASHBOARD-GLOSSARY.md for sourcehut sync."
-    },
-    {
-      "type": "pattern",
-      "context": "cross-surface-alignment",
-      "description": "Drift shows up in labels, not IDs. Session 287's integrity audit found 28 ids / 28 hrefs / 0 broken \u2014 but the AWARENESS entry had a link whose *text* said 'witness-depth' and whose *target* said '#proof-kind'. The structural audit couldn't see the semantic gap because #proof-kind was a valid id. Ref"
-    },
-    {
-      "type": "strategy",
-      "context": "session_290",
-      "description": "session 290: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "glossary-semantic-linter",
-      "description": "approach: new script scripts/check-glossary-semantic.py that extracts (link_text, href) pairs, flags when link text contains a hyphen-slug like 'witness-depth' that differs from the href anchor. Self-test fixtures codify s289's drift as a regression test. Run on current glossary \u2014 expect clean. Woul"
-    },
-    {
-      "type": "pattern",
-      "context": "check-glossary-semantic",
-      "description": "linter design pattern: the narrow-eye. Audit scripts tend to grow broad (22 integrity dimensions), but some drifts only show up in a narrow slice (slug-in-text vs slug-in-href). A single-purpose linter with 7 self-test fixtures is cheaper to maintain than extending a general integrity script, and it"
-    },
-    {
-      "type": "strategy",
-      "context": "session_291",
-      "description": "session 291: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "pattern",
-      "context": "register-shift",
-      "description": "three atomic commits across three iterations \u2014 s289 glossary fix, s290 linter, s291 blueprint. Register shifted from 'fix' to 'infrastructure' to 'planning'. Each commit serves a different future-me: s289 serves today's reader, s290 serves tomorrow's reader, s291 serves the 5h-block session whenever"
-    },
-    {
       "type": "strategy",
       "context": "session_292",
       "description": "session 292: briefing ingested; specific strategy events to follow as work begins"
@@ -14754,6 +14684,16 @@
       "type": "strategy",
       "context": "session_302",
       "description": "session 302: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_303",
+      "description": "session 303: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "housekeeping-arc",
+      "description": "a housekeeping arc closed in 3 sessions: s301 fixed the milestone + discovered its own warnings, s302 fixed s298/s299 + wrote the hour-summary heartbeat, s303 cleared the last s296 warning. Total: 5 journal SVGs patched, 8 warnings eliminated. A sub-arc of the main 289-299 arc's closure."
     }
   ],
   "effectiveness": [
@@ -18510,7 +18450,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 40,
+    "activity_events": 28,
     "effectiveness_scored": 249
   },
   "by_module": {

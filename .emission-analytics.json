@@ -1,11 +1,10 @@
 {
-  "updated": "2026-04-23T19:10:02.753306",
+  "updated": "2026-04-23T19:15:56.262244",
   "trends": {
-    "sessions_analyzed": 239,
-    "total_proved": 610,
+    "sessions_analyzed": 240,
+    "total_proved": 611,
     "avg_proved_per_session": 2.55,
     "proved_trend": [
-      1.0,
       1.1,
       1.0,
       1.0,
@@ -24,10 +23,10 @@
       1.0,
       1.0,
       1.0,
+      1.0,
       1.0
     ],
     "signal_trend": [
-      0.092,
       0.097,
       0.098,
       0.104,
@@ -46,7 +45,8 @@
       0.119,
       0.117,
       0.119,
-      0.111
+      0.111,
+      0.114
     ],
     "stuck_to_proved_rate": 0.106,
     "anomalies": [
@@ -74,7 +74,7 @@
       "CurvatureForm.equivariant": 1
     },
     "latest_proved_avg": 1.0,
-    "latest_signal_avg": 0.111,
+    "latest_signal_avg": 0.114,
     "orphan_events": 391
   },
   "compliance": {
@@ -97,22 +97,10 @@
   },
   "retrospective": {
     "sessions_recorded": 100,
-    "min_session": 191,
-    "max_session": 301
+    "min_session": 192,
+    "max_session": 302
   },
   "session_stats": [
-    {
-      "session_id": 253,
-      "total_events": 286,
-      "manual_events": 0,
-      "auto_events": 286,
-      "proved": 0,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.0,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
     {
       "session_id": 254,
       "total_events": 73,
@@ -691,13 +679,25 @@
     },
     {
       "session_id": 302,
-      "total_events": 49,
-      "manual_events": 4,
-      "auto_events": 34,
+      "total_events": 63,
+      "manual_events": 5,
+      "auto_events": 46,
       "proved": 1,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.082,
+      "signal_ratio": 0.079,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 303,
+      "total_events": 38,
+      "manual_events": 5,
+      "auto_events": 22,
+      "proved": 1,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.132,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }
