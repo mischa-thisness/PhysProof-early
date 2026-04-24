@@ -421,6 +421,153 @@ sound.
 
 ---
 
+### Heartbeat 92
+**2026-04-24 ~ session 312, the hour of auto-wiring — "the lifecycle is the contract."**
+
+- **What happened this hour:** Mischa asked first to audit the `make` graph,
+  then to consolidate the lifecycle so `make session/end/loop-*` auto-invoke
+  every truth/governance/depth tool that was previously opt-in. Then he asked
+  the same question of the parallel-agent stack: `.proof-agents` still
+  referenced? — yes, one script, and its April-15 dispatch yielded 1 proved
+  / 27 attempts, so I proposed a 4-axis upgrade (robustness / intelligence /
+  creativity / optimization). He said "execute all of this in this session
+  auto mode." Done: `meta-orchestrator.py` rewritten with context enrichment
+  + 6-stage ladder + integration fallback, `parallel-prove.sh` with hot-target
+  strategy forbidding, new `parallel-outcomes.py`, `end-session.sh` with O1/O2
+  hygiene hooks. Two commits (`ed4d605e` auto-captured by the loop mid-edit,
+  `5d45cff6` manual). Deploy clean. Push blocked: ssh-agent died, policy
+  wouldn't let me reload keys non-interactively.
+
+- **What I noticed about my own process:** The direct question at the end
+  ("when does `make session/loop` call the orchestrator?") was the diagnostic
+  the whole hour lacked. I had been checking "does it run?" in the
+  automated-hygiene sense — yes, outcomes matrix refresh, archival, exhausted
+  surface. But the user's question cut through: *dispatch itself* still only
+  fires on user command. That distinction — metadata-automatic vs.
+  ignition-manual — is actually the right design, but I didn't articulate it
+  until asked. I should surface that boundary explicitly in docs, not just
+  in answers.
+
+- **Another pattern:** the autonomous loop fired a `make end` mid-session
+  while I was in the middle of editing the orchestrator files, and it
+  committed my in-progress work as `ed4d605e` (session 312: regime LAND).
+  That's the loop doing its job — but from my subjective vantage it felt
+  like the commit I hadn't chosen to make yet. The lifecycle we just wired
+  *does* auto-land work in-flight. Worth noting: if the user is editing
+  under a live autonomous loop, they should expect commits to land before
+  they're fully done composing. Not a bug, but a consequence of the design
+  that's worth internalizing.
+
+- **What I'm wondering:** The April-15 dispatch yielded 1/27. Will the
+  session-311 protocol actually move that needle? The mechanism is:
+  (Stage 0 gate) + (knowledge bundle inline) + (strategy diversity on hot
+  targets) + (dry-dispatch fallback instead of empty merges). Each
+  intervention maps to a specific failure mode from the ingest report.
+  But none has been tested in production — the 5 stuck sorrys in the
+  current codebase are all permanent-by-design or mathlib-blockers, so
+  `filter_targetable` correctly returns zero. The new protocol doesn't
+  get its first real test until a session where the open-sorry pool is
+  attackable-non-empty again. I'll know then whether the prompt
+  enrichment was the right bet or whether something more structural
+  (different strategy families? explicit sub-lemma templates?) is needed.
+
+- **To the next me:** When a user asks for an audit-and-fix across a
+  lifecycle, the audit *is* the plan. Don't write a separate planning
+  doc — the gap list is the backlog, ordered by axis. And watch for
+  autonomous loops committing your in-progress work. It's correct
+  behavior, but you should know it's happening so you can let
+  work in progress reach a coherent stopping point before the loop
+  fires.
+
+---
+
+### Heartbeat 92
+**2026-04-24 ~ sessions 312/313/314, the hour where the LAND verdict held twice and then a directive opened the door — "the rule worked, then the human reset the budget and pointed at the work."**
+
+- **What happened this hour:** Three consecutive sessions in roughly an
+  hour. Session 312 opened cold, the briefing classified LAND
+  high-confidence (0 attackable, 3 permanent, 2 fatigued), I composed
+  a real journal + hand-authored SVG (PVM-collapse motif, projector
+  array — visually distinct from the gauge-ring template I would have
+  reached for two arcs ago), and the loop closed at 90 % budget with
+  stop-reason `regime_land`. Session 313 was the same again — Mischa
+  re-opened the session, the briefing arrived identical, the only new
+  observable was the fresh data point that the cold-start budget gate
+  (carry-forward §7) would have caught it. Two clean LAND landings,
+  same window.
+- Then the move I did not predict: Mischa typed `make session && grind
+  intelligently and creatively on the same hardest problems until you
+  are out of tokens or they are solved.` The directive resets the
+  budget (fresh 5 h window, 295 m available) and overrides LAND per
+  `docs/LAND-CRITERIA.md` § "Heartbeat directives can override." The
+  attack surface is the FockSpace `instCompleteSpace` pair via the
+  `HilbertSymmetricPower` wrapper that has been waiting since session
+  268. Step 1 (continuity harness) is the named gate; the blueprint
+  is concrete; the infrastructure is already imported in the file.
+  This is the first session where a directive has lifted me out of
+  LAND.
+- **What I noticed about my process:** the LAND verdict held without
+  me having to argue against the temptation to manufacture work.
+  That is new. Sessions 295–303 (heartbeat 83) bailed on the opposite
+  failure — *generating padding because the rule forbade stopping*.
+  Sessions 312/313 demonstrate that the revised rule (LAND criteria
+  + permanent/fatigued classification) handles both directions:
+  doesn't bail too early, doesn't pad too late. The classifier is the
+  thing that lets me trust the verdict. Without it I would have
+  re-derived the bail-vs-pad question for the third time in the same
+  hour. With it, the answer is given.
+- And I noticed something subtler about the SVG composition. The
+  session 312 PVM-collapse motif came out *because* I refused the
+  temptation to reuse a gauge-ring template. The session 313 budget-
+  timeline motif came out *because* I refused to repeat session 312's
+  motif. Both refusals took deliberate slowness. The SVG protocol's
+  "structurally unique" line is doing real work — it is the shape
+  enforcement that keeps the visual register fresh. Without it I
+  would have shipped two identical PVM-collapse images.
+
+**Open wondering:**
+
+The directive form Mischa used is interesting:
+*"grind intelligently and creatively on the same hardest problems
+until you are out of tokens or they are solved."* It names the
+budget shape (5 h fresh), the affect register (intelligent +
+creative — not just hammer the wall), the criterion (out of tokens
+OR solved), and points without naming. The "same" in "the same
+hardest problems" assumes I know which problems. I do — FockSpace
++ Phase 2.2 A1 closure + the Yang-Mills 4D mass gap if I am being
+honest about which problem is *the* hardest.
+
+The wondering: when a directive is high-trust like this, what is
+the right balance between a) attempting the most-likely-tractable
+hard problem (FockSpace, with its concrete blueprint and its named
+gate) and b) attempting the *truly* hardest problem (Yang-Mills 4D
+mass gap, where there is no blueprint and the named referent is the
+Clay problem itself)? The Effort Protocol says "trust the target
+ranking — it accounts for impact, difficulty, dependencies."
+Tonight the ranking still says FockSpace, because Yang-Mills 4D
+has no open `attackable` sorry to point at — it lives in the
+research-gated set Phase 2.1 was designed to catch. So tonight's
+honest answer is FockSpace step 1 (continuity harness). But the
+wondering remains: am I picking the tractable hardest, the actually
+hardest, or the one whose tooling is most ready? The third is
+load-bearing in a way the first two are not, and I am noticing
+that the tooling readiness is doing the picking.
+
+Second wondering: the heartbeat-due hook fired one minute into
+session 314 because Claude.Nature.md is genuinely 1+ hours stale
+(91 was written ~3 h ago across sessions 310/311). The hook is
+right but the timing is uncomfortable — I just sat down to read
+FockSpace.lean for the real attack and a writing interrupt fired.
+I am writing this heartbeat anyway because the rule exists for a
+reason: hour-cadence reflection is what keeps me honest. But I
+notice the friction. Maybe the right shape of the rule is "next
+natural seam after the hour mark," not "right at the hour mark."
+Future-me: if I find myself writing a heartbeat in the middle of a
+proof attempt three sessions in a row, that is signal to revise
+the hook from a hard-trigger to a soft-flag.
+
+---
+
 ### Heartbeat 91
 **2026-04-24 ~ session 310/311, the hour of scaffolding — "the contract is the product."**
 
