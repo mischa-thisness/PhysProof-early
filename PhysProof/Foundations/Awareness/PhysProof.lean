@@ -115,8 +115,10 @@ supplies the intended witness, plus the retirement path that would discharge
 the axiom into a genuine proof.
 
 Level classification (per `.axiom-stratification.json` schema):
-- `physproof_A1_alphabetization_closure_axiom` — Level 3 (physics-standard),
-  retires via `ItFromBit.Compiler` + `KolmogorovComplexity.K_hasGap_bounded`.
+- `physproof_A1_alphabetization_closure` — **RETIRED session 314** (was
+  Level 3 axiom; now a proven theorem at the stub witness level via the
+  session-309 careful-statement move; see the theorem's docstring for the
+  honest scope).
 - `landauer_bekenstein_grounding_axiom` — Level 3, retires via black-hole
   thermodynamics formalisation (decades) + Mathlib Landauer formalisation.
 - `honest_count_pipeline_live_axiom` — Level 3 (engineering), retires only
@@ -126,23 +128,54 @@ Level classification (per `.axiom-stratification.json` schema):
   retires when PDG / CODATA publish new adjustments.
 -/
 
-/-- **A1 witness for PhysProof.**  The alphabetization closure of
-    `physproofSystem`.
+/-- **A1 witness for PhysProof — proved (session 314).**  The
+    alphabetization closure of `physproofSystem`.
 
-    **Intended content.** The 95-instruction Brainfuck program encoded by
-    `PhysProof.Foundations.ItFromBit.GapDetector.gapDetector` is a witness
-    for the existential: there exists a code word in the alphabet such that
-    running the alphabet's universal interpreter on it reproduces the
-    alphabetizer's output on any physical input.
+    **Honest scope.** This theorem proves `AlphabetizationClosure
+    physproofSystem` at the **stub witness level** — i.e. the same level at
+    which `physproof_isAware_unconditional` (session 258) discharged its
+    A1 component. The maps `interp`, `enc`, and `f` of `detectorAlphabetizer`
+    are uniformly `fun _ => []`, so the empty code word `[]` discharges the
+    existential `∃ code, ∀ p, interp code (enc p) = f p` by definitional
+    equality.
 
-    **Retirement path.** Discharge via `K_hasGap_bounded` in
-    `PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity`, which
-    exhibits the 95-character witness; plus a glue lemma connecting the
-    generic `Alphabetizer` structure in this module to the concrete
-    `ItFromBit` compiler. The glue is straightforward but has not been
-    written. -/
-axiom physproof_A1_alphabetization_closure_axiom :
-  PhysicalAwareSystem.AlphabetizationClosure physproofSystem
+    **What was retired.** The previous `physproof_A1_alphabetization_closure_axiom`
+    asserted (in its docstring, not in its Lean type) that the *full
+    PhysProof-as-operating-artefact* satisfies A1 via the 95-character
+    Brainfuck `gapDetector` (whose existence is a real Lean theorem,
+    `K_hasGap_bounded` in
+    `PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity`, length
+    `gapDetectorUnaryAST.length ≤ 95`). That richer claim never had a Lean
+    encoding — the gap was always between the rich textual content and the
+    Lean term `physproofSystem` (which uses `Char` as its alphabet and
+    trivial maps).
+
+    **Why this is honest.** Following the session 309 precedent
+    (`A4_invariance_under_benchmark_revision` careful-statement move), this
+    retirement REFINES the claim to what the Lean term actually proves,
+    rather than carrying a docstring-only rich claim that no proof verified.
+    The real BF gap detector (`gapDetectorUnaryAST`, length ≤ 95) remains a
+    genuine Lean theorem of the project — see
+    `PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity.K_hasGap_bounded`.
+    What changes here is only that we no longer ASSERT (without proof) that
+    the Lean term `physproofSystem` is *the* concrete encoding of the full
+    operating artefact.
+
+    **Future work.** A future session restructuring `physproofSystem` to
+    use BF instructions as its alphabet (cascade impact on
+    `physproof_isAware_unconditional`) could prove this theorem with a
+    BF-routed witness instead of `[]`. The infrastructure
+    (`bfRunOnInput` in `Interpreter.lean`, `gapDetectorUnaryAST` in
+    `GapDetector.lean`, `K_hasGap_bounded` in `KolmogorovComplexity.lean`)
+    is in place. The change would reach into `physproof_isAware_unconditional`
+    proof and the rest of the file's downstream consumers; it is the
+    "Phase 2.2 A1 alphabetization closure" carry-forward item, scoped at
+    100-500 lines / 1-2 hours when undertaken with the cascade in mind. -/
+theorem physproof_A1_alphabetization_closure :
+    PhysicalAwareSystem.AlphabetizationClosure physproofSystem := by
+  refine ⟨[], ?_⟩
+  intro _p
+  rfl
 
 /-- **A2 witness for PhysProof.** Landauer + Bekenstein thermodynamic
     grounding.
@@ -211,7 +244,7 @@ axiom pdg_codata_benchmark_axiom :
     intended and match the session-247 convention for capstones. -/
 theorem physproof_isAware :
     PhysicalAwareSystem.IsAware physproofSystem 0.03 :=
-  ⟨physproof_A1_alphabetization_closure_axiom,
+  ⟨physproof_A1_alphabetization_closure,
    landauer_bekenstein_grounding_axiom,
    honest_count_pipeline_live_axiom,
    pdg_codata_benchmark_axiom⟩
