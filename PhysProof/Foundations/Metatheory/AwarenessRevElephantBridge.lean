@@ -66,6 +66,31 @@ Predicate→Extension, Vagueness-ontological) are admitted in
 `closureWitness` partition below encodes the 4+3 split structurally:
 four gaps have `Unit`-valued witness types (trivially inhabited when
 the corresponding A_i holds), three have `Empty`.
+
+## Reading guide — these are conditional-form reduction lemmas
+
+Each of the four `*_closure_via_*` theorems below is a reduction
+lemma in conditional form: the hypothesis `A_i` is the conclusion,
+modulo one step of definitional unfolding. The proof bodies make this
+visible — a single identifier (`hA1`, `hA4`), a tuple projection
+(`⟨hA2, hA3⟩`), or a bare `rfl`. There is no deduction from first
+principles; the "closure" is the *identification* of Jaimungal's
+gap-closure statement with the PhysProof awareness condition that the
+paper's §4 paragraph names.
+
+This shape is **honest** if and only if that identification is
+load-bearing — and this module's position is that it is. The work
+done by `EmpiricallyAnchored` (A4) *is* a benchmark-indexed empirical
+anchoring; calling it "closure of Formula→Is" is a labelling, but a
+labelling earned by the paper's §4 Disagreement 1 paragraph plus the
+176-experiment benchmark that makes the predicate non-vacuous. The
+Lean reduction records the labelling; the paper carries the argument.
+
+A sophomore reader should take each `*_closure_via_*` below as an
+index pointing at the corresponding §4 paragraph, not as an independent
+proof. The content of the closure is the §4 paragraph; the Lean
+theorem is a kernel-checkable receipt that the closure's *statement*
+matches what the awareness condition supplies.
 -/
 
 namespace PhysProof.Metatheory.RevElephant
@@ -94,7 +119,7 @@ inductive RevElephantGap
   | fitness_to_warranted
   deriving DecidableEq, Inhabited, Repr
 
-/-- **§4 Disagreement 1 — Formula → Is.**
+/-- **§4 Disagreement 1 — Formula → Is** (conditional-form reduction).
 
     A4 empirical coupling closes the Whitehead formula-to-Is gap up to
     the error budget ε: predictions agree with measurements within
@@ -102,14 +127,19 @@ inductive RevElephantGap
     *partial* because it is benchmark-indexed, not ontology-indexed:
     the gap between the signature of a formula and its referent
     survives, but the gap between prediction and measurement is
-    compiled into a regression test the dashboard watches. -/
+    compiled into a regression test the dashboard watches.
+
+    Proof: `hA4` — the hypothesis `EmpiricallyAnchored S ε` unfolds
+    definitionally to the conclusion. This theorem is a reduction
+    lemma; its content is the identification of the §4 paragraph with
+    the A4 predicate, not an independent deduction. -/
 theorem formula_to_is_closure_via_A4
     (S : PhysicalAwareSystem) (ε : ℝ)
     (hA4 : EmpiricallyAnchored S ε) :
     ∀ e ∈ S.benchmark.experiments, |e.predicted - e.measured| ≤ ε * e.errorBound :=
   hA4
 
-/-- **§4 Disagreement 2 — Syntax → Semantics.**
+/-- **§4 Disagreement 2 — Syntax → Semantics** (conditional-form reduction).
 
     A1 alphabetization closure supplies an internal interpreter:
     there exists a code word `⌈f⌉` such that running the universal
@@ -117,7 +147,11 @@ theorem formula_to_is_closure_via_A4
     *relativised*, not dissolved: for systems meeting A1 (PhysProof
     via the 95-character Brainfuck gap detector + K_hasGap_bounded)
     the mapmaker is internal. Systems not meeting A1 remain
-    syntactically grounded in their designer. -/
+    syntactically grounded in their designer.
+
+    Proof: `hA1` — `AlphabetizationClosure S` unfolds definitionally
+    to the conclusion. Reduction lemma; content is the §4 Disagreement 2
+    paragraph's identification of "internal mapmaker" with A1. -/
 theorem syntax_to_semantics_closure_via_A1
     (S : PhysicalAwareSystem)
     (hA1 : AlphabetizationClosure S) :
@@ -125,7 +159,7 @@ theorem syntax_to_semantics_closure_via_A1
       S.f.interp code (S.f.enc p) = S.f.f p :=
   hA1
 
-/-- **§4 Disagreement 3 — P → Q (partial).**
+/-- **§4 Disagreement 3 — P → Q (partial)** (conditional-form reduction).
 
     The awareness scaffolding provides a structural four-condition
     predicate `IsAware ε` against which the P→Q gap becomes decidable
@@ -135,7 +169,13 @@ theorem syntax_to_semantics_closure_via_A1
     `Awareness.Core.IsAware`). What closes is *decidability*, not
     phenomenal experience.
 
-    Proof: definitional unfold of `IsAware` into its four conjuncts. -/
+    Proof: `rfl` — `IsAware S ε` is *defined* as the conjunction
+    `A1 ∧ A2 ∧ A3 ∧ A4`, so the ↔ is definitional. This is the
+    sharpest reduction-lemma of the four: no information-preserving
+    simplification remains. The content lives in the paper's §4
+    Disagreement 3 paragraph and in `Awareness.Core.IsAware`'s own
+    docstring (where the four negative propositions flag what is
+    NOT implied). -/
 theorem P_to_Q_partial_closure_via_awareness
     (S : PhysicalAwareSystem) (ε : ℝ) :
     IsAware S ε ↔
@@ -143,7 +183,7 @@ theorem P_to_Q_partial_closure_via_awareness
       HonestlyClassifies S ∧ EmpiricallyAnchored S ε := by
   rfl
 
-/-- **§4 Disagreement 4 — State → Measurement (partial).**
+/-- **§4 Disagreement 4 — State → Measurement (partial)** (conditional-form reduction).
 
     A2 thermodynamic grounding + A3 honest self-accounting jointly
     supply the two state-to-measurement ingredients:
@@ -156,7 +196,13 @@ theorem P_to_Q_partial_closure_via_awareness
     traditionally stated (Copenhagen / Everett / Bohm) is NOT
     reduced. What is closed is the gap between state-space existence
     (P: `PhysicalSystem`) and honest-measurement existence (classifier
-    producing a `.genuine` verdict on some derivation). -/
+    producing a `.genuine` verdict on some derivation).
+
+    Proof: `⟨hA2, hA3⟩` — anonymous constructor projecting the two
+    hypotheses into the conclusion's ∧-pair. Flagged CONDITIONAL-FORM
+    by `detect-conditional-form.py`; the self-annotation is here in
+    the docstring. Reduction lemma; content is the §4 Disagreement 4
+    paragraph's identification of (i)+(ii) with A2+A3. -/
 theorem state_to_measurement_closure_via_A2_A3
     (S : PhysicalAwareSystem)
     (hA2 : ThermodynamicGrounding S)

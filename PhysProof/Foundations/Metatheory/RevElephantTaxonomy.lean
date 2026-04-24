@@ -66,6 +66,31 @@ Jaimungal 2026's four phenomena plus a fifth (Phantom) the paper adds.
   canonical instance and is PERMANENT by design (retiring it would
   require encoding the Python detector pipeline's semantics into the
   Lean build itself).
+
+## Reading guide — what "theorem" means here
+
+**Every theorem in this module is a tautology of construction.** The
+function `classifyPhenomenon : ProofKind → Phenomenon` is *defined* to
+make the bijection hold; the five `*_exhibit` proofs reduce to `rfl`
+because each equation unfolds its left-hand side one step. The omnibus
+`five_to_four_correspondence` is a tuple of those `rfl`s plus a
+case-split on `ProofKind`.
+
+The load-bearing content is **not** the bijection itself (nothing else
+could happen once the function is defined that way) but the *exhibit
+citations* in each `*_exhibit` theorem's docstring. Those citations
+point at concrete PhysProof declarations — `spectral_gap_implies_exponential_decay`,
+`yang_mills_existence_and_mass_gap`, the GUT embeddings,
+`honest_count_pipeline_live_axiom`, the session-270 scanner fix — and
+the paper's §5 claim only cashes out insofar as each of those
+exhibit targets is itself a real witness of its bucket.
+
+The paper's §5 "Proof: by exhibition of canonical examples" phrasing is
+honest by the same standard: what is proved by exhibition is that
+each bucket is non-empty and each phenomenon has at least one
+canonical instance. A sophomore reader who stops at the Lean
+`theorem` keyword would over-read the content. Read the exhibit
+docstrings, then decide how weighty the correspondence is.
 -/
 
 namespace PhysProof.Metatheory.RevElephant
@@ -179,18 +204,38 @@ theorem diagonalisation_exhibit :
 theorem phantom_exhibit :
     classifyPhenomenon ProofKind.unclassified = Phenomenon.phantom := rfl
 
-/-- **§5 omnibus correspondence (paper's central technical thesis).**
+/-- **§5 omnibus correspondence — tautology of construction.**
 
-    `classifyPhenomenon` is:
+    **Status.** This is a theorem in the Lean sense (a typechecked
+    `Prop`) and a *tautology of construction* in the mathematical
+    sense: `classifyPhenomenon` was defined above to map
+    `.genuine ↦ .anamorphosis`, `.specified ↦ .blocked`, etc., and
+    the statement below is the bijectionhood of that exact
+    definition. Proof is five `rfl`s for surjection, a 5 × 5
+    case-split for injection, and a direct witness for the Phantom
+    row. Nothing else could happen once `classifyPhenomenon` is
+    given one constructor per bucket.
+
+    **What this does compile.** The paper's §5 thesis — that there
+    is a five-to-four correspondence (four Jaimungal phenomena plus
+    an in-reply Phantom) — becomes kernel-checkable here in the
+    specific sense that *the bucket labels and the phenomenon labels
+    agree*. The thesis's scientific content lives in the five
+    `*_exhibit` docstrings above, which cite concrete PhysProof
+    declarations (one per bucket). The content that a sophomore
+    should read for weight is those citations, not this omnibus.
+
+    **Stated content:** `classifyPhenomenon` is:
     - **surjective**: every Jaimungal phenomenon is exhibited by at
       least one proof-kind bucket;
     - **injective**: no two buckets collide in the same phenomenon;
-    - **the Phantom-extended fifth row**: there exists a bucket
-      mapping to `Phantom`, the phenomenon the paper adds.
+    - **Phantom-extended**: there exists a bucket mapping to
+      `Phantom`, the phenomenon the paper adds.
 
-    Conclusion: bucket ↔ phenomenon is a bijection
-    `ProofKind ≃ Phenomenon`. Proof by exhibition (five `rfl`s
-    packaged into one tuple). -/
+    Equivalently: bucket ↔ phenomenon is a bijection
+    `ProofKind ≃ Phenomenon` induced by the case-by-case definition
+    above. Paper §5: "Proof: by exhibition of canonical examples."
+    This Lean proof is that same exhibition, one row at a time. -/
 theorem five_to_four_correspondence :
     Function.Surjective classifyPhenomenon ∧
     Function.Injective classifyPhenomenon ∧
