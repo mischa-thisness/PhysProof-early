@@ -99,6 +99,14 @@ MIN_SVG_EVENTS = 1
 # Session 310: cognitive ratio replaces the old 30% SNR threshold.
 MIN_COGNITIVE_RATIO = 0.40
 
+# Session 311 (Tier 5 of audit): hard floor below which the session is
+# flagged ⚠ in end-session.sh output. The 0.10 floor was calibrated from
+# the audit observation that recent sessions averaged ~9% and had
+# noticeable drops (4.3% on session 306, 4.3% on session 308). Anything
+# under 10% is a "mostly-silent session" that should surface a warning
+# rather than blend in.
+COGNITIVE_RATIO_FLOOR = 0.10
+
 
 def parse_session_events(activity_path, session_idx=None):
     """Parse activity.log and group events by session.
@@ -341,6 +349,13 @@ def format_report(compliance, session_label="Current session"):
         lines.append(f"  GAP: {deficit} more thinking events needed (pivot/discovery/calibration/...)")
     if c['svg_count'] < MIN_SVG_EVENTS:
         lines.append(f"  GAP: No SVG visualizations emitted this session")
+    ratio = c.get('cognitive_ratio', 0.0)
+    if ratio < COGNITIVE_RATIO_FLOOR:
+        lines.append(f"")
+        lines.append(f"  ⚠ FLOOR: cognitive ratio {ratio:.0%} is below the {COGNITIVE_RATIO_FLOOR:.0%} floor.")
+        lines.append(f"            This session was mostly silent. Next session: emit "
+                     f"thinking events (strategy, discovery, pivot, stuck, wrong, question, "
+                     f"calibration, counterexample, connection) as real cognitive moments happen.")
 
     if c['type_breakdown']:
         lines.append(f"")
@@ -423,7 +438,14 @@ def main():
         if c['svg_count'] < MIN_SVG_EVENTS:
             gaps.append("no SVGs")
         gap_str = f" -- gaps: {', '.join(gaps)}" if gaps else ""
-        print(f"  Emission: {c['activity_score']}/100 ({c['grade']}) | {c['manual_activity']} activity, {c['thinking_events']} thinking, {c['svg_count']} SVG{gap_str}")
+        ratio = c.get('cognitive_ratio', 0.0)
+        # Session 311: prominent floor flag for mostly-silent sessions.
+        floor_flag = ""
+        if ratio < COGNITIVE_RATIO_FLOOR:
+            floor_flag = f" ⚠ ratio {ratio:.0%} < {COGNITIVE_RATIO_FLOOR:.0%} floor"
+        print(f"  Emission: {c['activity_score']}/100 ({c['grade']}) | "
+              f"ratio {ratio:.0%} | {c['manual_activity']} activity, "
+              f"{c['thinking_events']} thinking, {c['svg_count']} SVG{gap_str}{floor_flag}")
         return
 
     if args.json:

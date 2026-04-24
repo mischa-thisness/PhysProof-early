@@ -660,50 +660,84 @@ if [ "$BUILD_CACHED" = true ]; then export BUILD_CACHED=true; else export BUILD_
 if $WARM_START; then export WARM_START=true; else export WARM_START=false; fi
 
 python3 scripts/compose-briefing.py 2> >(tee -a .composer-crash.log | sed 's/^/   /' >&2) || {
-    echo "   ⚠⚠⚠ compose-briefing.py FAILED — writing loud fallback briefing"
-    # Preserve the scanner outputs so investigation can happen post-mortem.
+    # Composer failure strategy (session 310, Tier 5 of audit):
+    #   Tier A — if .session-briefing.prev.md exists, reuse it with a loud
+    #            STALE banner. Degraded but usable (previous carry-forward
+    #            + prior state, which is usually more actionable than a
+    #            minimal shell).
+    #   Tier B — if no prev exists (very first session, or prev was deleted),
+    #            fall back to the minimal 8-line shell.
     FALLBACK_TMPDIR="$TMPDIR_SESSION"
-    # Copy the crash log timestamp so the banner names the actual failure
     CRASH_TS=$(date '+%Y-%m-%d %H:%M:%S')
-    cat > .session-briefing.md <<MINIMAL
+    PREV_BRIEFING=".session-briefing.prev.md"
+
+    if [ -f "$PREV_BRIEFING" ] && [ -s "$PREV_BRIEFING" ]; then
+        echo "   ⚠⚠⚠ compose-briefing.py FAILED — using last session's briefing (STALE)"
+        PREV_SIZE=$(stat -c%s "$PREV_BRIEFING" 2>/dev/null || stat -f%z "$PREV_BRIEFING" 2>/dev/null || echo 0)
+        PREV_SIZE_KB=$((PREV_SIZE / 1024))
+        cat > .session-briefing.md <<STALE
+# ⚠⚠⚠ COMPOSER CRASHED — USING PREVIOUS SESSION'S BRIEFING ⚠⚠⚠
+
+**Session:** $SESSION_ID · **Crashed at:** $CRASH_TS · **Fallback source:** \`$PREV_BRIEFING\` (${PREV_SIZE_KB}KB)
+
+**What this means:**
+- The content below is from the **previous session** — carry-forward,
+  heartbeats, and narrative are stale by one session.
+- Live counts (\`.proof-kind-summary.json\`, \`.sorry-db\`) **have** been
+  refreshed by this session's start pipeline — trust those over any
+  counts embedded in the briefing prose below.
+- Post-mortem artefacts for this session are in \`$FALLBACK_TMPDIR\`
+  and the crash traceback in \`.composer-crash.log\`.
+
+**Before doing proof work:**
+1. Read \`.composer-crash.log\` and fix \`scripts/compose-briefing.py\` if
+   the crash is deterministic.
+2. Re-run \`bash scripts/start-session.sh\` once fixed to get a real briefing.
+3. If proceeding on the stale briefing: treat carry-forward items with
+   caution; cross-check against \`git log\` + \`.sorry-db\` for anything
+   the prior briefing claimed was pending.
+
+**Live counts this session (fresh):**
+Build: $([ "$ERRORS" -eq 0 ] && echo "clean" || echo "**$ERRORS build errors**") · Sorrys open: $TOTAL · done: $DONE · ready: $READY · blocked: $BLOCKED · stuck: $STUCK
+
+---
+
+<details><summary>Previous session's briefing (click to expand)</summary>
+
+STALE
+        cat "$PREV_BRIEFING" >> .session-briefing.md
+        echo "" >> .session-briefing.md
+        echo "</details>" >> .session-briefing.md
+        bash scripts/emit.sh stuck "session_${SESSION_ID}" "compose-briefing.py failed — using prev briefing (STALE)" 2 2>/dev/null || true
+    else
+        echo "   ⚠⚠⚠ compose-briefing.py FAILED + no prev briefing — writing minimal shell"
+        cat > .session-briefing.md <<MINIMAL
 # Session $SESSION_ID Briefing — $(date '+%Y-%m-%d %H:%M')
 
-# ⚠⚠⚠ COMPOSER FAILED — MINIMAL FALLBACK BRIEFING ⚠⚠⚠
+# ⚠⚠⚠ COMPOSER FAILED + NO FALLBACK — MINIMAL SHELL ⚠⚠⚠
 
-**The main briefing composer (\`scripts/compose-briefing.py\`) crashed at $CRASH_TS.**
+**The main briefing composer (\`scripts/compose-briefing.py\`) crashed at $CRASH_TS, and no previous briefing (\`$PREV_BRIEFING\`) exists to fall back to.**
 
-Strategic synthesis is MISSING from this briefing:
+Strategic synthesis is MISSING:
 - No heartbeat digest · No plausible plays · No carry-forward · No LLM narrative
 - No regime capsule · No strategy cards · No effort audit
 - No cross-session digest · No open koans · No docs excerpts
 
 **Do NOT proceed as if this were a normal session.** Claude must:
 
-1. Read \`.composer-crash.log\` (stderr captured from the failed run) for the
-   error message and traceback.
-2. Inspect \`$FALLBACK_TMPDIR\` — individual scanner \`.out\` and \`.md\` files
-   are preserved there for post-mortem.
-3. Investigate the root cause before doing proof work. A missing briefing
-   means Claude has lost the carry-forward from prior sessions.
-4. Consider re-running \`bash scripts/start-session.sh\` (fresh attempt) after
-   a fix is applied.
+1. Read \`.composer-crash.log\` for the error message and traceback.
+2. Inspect \`$FALLBACK_TMPDIR\` — individual scanner outputs preserved for post-mortem.
+3. Investigate the root cause before doing proof work.
+4. Re-run \`bash scripts/start-session.sh\` after a fix is applied.
 
-## Raw counts (only the terminal-emitted env vars)
+## Raw counts
 
 - Build: $([ "$ERRORS" -eq 0 ] && echo "clean" || echo "**$ERRORS build errors**")
 - Sorrys — open: $TOTAL · done: $DONE · ready: $READY · blocked: $BLOCKED · stuck: $STUCK
 - Raw sorry tokens: $SORRY_COUNT · Weak axioms: $WEAK_AXIOMS
-
-## Next steps
-
-- Investigate the composer crash (\`.composer-crash.log\`).
-- If the crash is a known transient: rerun \`bash scripts/start-session.sh\`.
-- If the crash looks deterministic: fix \`scripts/compose-briefing.py\` before
-  any session work; missing synthesis is not a recoverable condition for
-  autonomous work.
 MINIMAL
-    # Also emit to the live feed so the dashboard records the degradation.
-    bash scripts/emit.sh stuck "session_${SESSION_ID}" "compose-briefing.py failed — fallback briefing written" 2 2>/dev/null || true
+        bash scripts/emit.sh stuck "session_${SESSION_ID}" "compose-briefing.py failed + no prev — minimal shell written" 2 2>/dev/null || true
+    fi
 }
 
 BRIEFING_SIZE=$(stat -c%s .session-briefing.md 2>/dev/null || stat -f%z .session-briefing.md 2>/dev/null || echo 0)

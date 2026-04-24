@@ -556,6 +556,13 @@ orphans: ; @python3 scripts/check-orphans.py $(if $(VERBOSE),--verbose,)
 doc-state: ; @python3 scripts/update-doc-state.py $(if $(DRY),--dry-run,)
 doc-stale: ; @python3 scripts/check-doc-staleness.py
 
+# Unified dispatcher for the 6 push-* scripts. Session 311 (Tier 5 of
+# audit) added this so the distinct-purpose scripts have one discoverable
+# front door. Existing callers keep invoking the underlying scripts
+# directly — no backward-compat change. `make push` = show list.
+# Usage: make push TARGET=dashboard | deploy | diagrams | inverter | reports | annotations
+push: ; @bash scripts/push.sh $(if $(TARGET),$(TARGET),list)
+
 # Append a heartbeat entry to Claude.Nature.md and trigger sync.
 # Label is free-form (numbering is intentionally non-monotonic).
 # Usage: make heartbeat LABEL=90 TEXT="body"
