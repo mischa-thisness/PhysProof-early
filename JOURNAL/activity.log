@@ -3582,3 +3582,225 @@
 }
 [18:15:51] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [18:15:52] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[18:15:54] pipeline_step | phase_d | end: pushed 705d1257 to Forgejo
+[18:15:54] session_end | 295 | Session 294 closed the content-register arc (domain balance ≥20. 0 open, 0 done
+[18:15:54] context |  | 412675/1000000
+[18:15:55] limits |  | 5h:30/100/9845,7d:13/100/175445
+[18:15:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 698,
+  "tokens_per_proof": 477672,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 71,
+  "ts": "2026-04-23T18:15:55"
+}
+[18:16:54] context |  | 200850/1000000
+[18:16:56] limits |  | 5h:31/100/9784,7d:13/100/175383
+[18:16:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 760,
+  "tokens_per_proof": 208182,
+  "proof_velocity_h": 1.5,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 40,
+  "ts": "2026-04-23T18:16:56"
+}
+[18:17:38] pipeline_step | complete | session 295 complete: +-765 proofs, 0 done, 124s
+[18:17:38] calibration | loop_iter_8 | [auto] iteration 7 closed: session 295: 1 commit (fcc6a90f) + journal/SVG (f49eea89). Added ## Cross-Surface Linting (Session 290) section to CLAUDE.md matching s192/s247 convention. 289-295 seven-commit arc closed at the documentation layer. Budget 30%.
+[18:17:38] session_start | session_296 | session 296 starting
+[18:17:39] pipeline_step | build | session 296: build clean
+[18:17:40] context |  | 205191/1000000
+[18:17:40] pipeline_step | integrity | session 296: warm start — integrity skipped
+[18:17:41] limits |  | 5h:31/100/9739,7d:13/100/175338
+[18:17:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 805,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 41,
+  "ts": "2026-04-23T18:17:41"
+}
+[18:17:47] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:17:48] pipeline_step | integrity | session 296: all checks complete (0 failures)
+[18:17:48] briefing | session_296 | compose start
+[18:17:48] briefing | session_296 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[18:18:51] briefing | session_296 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[18:18:51] briefing | session_296 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[18:18:52] briefing | session_296 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[18:18:52] briefing | session_296 | tier: SELF-AUDIT (blind spots · instructions)
+[18:18:52] briefing | session_296 | compose complete · 278KB · 48 sections
+[18:18:52] pipeline_step | briefing | session 296: briefing written (278KB)
+[18:18:55] context |  | 0/1000000
+[18:18:56] context |  | 205191/1000000
+[18:18:58] limits |  | 5h:31/100/9661,7d:13/100/175261
+[18:18:58] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 882,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 43,
+  "ts": "2026-04-23T18:18:58"
+}
+[18:18:59] build | 296 | session start: build clean (1 lines, 0
+0 sorry)
+[18:19:01] context |  | 412675/1000000
+[18:19:02] limits |  | 5h:31/100/9657,7d:13/100/175257
+[18:19:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 886,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 74,
+  "ts": "2026-04-23T18:19:02"
+}
+[18:19:32] strategy | session_296 | session 296: briefing ingested; specific strategy events to follow as work begins
+[18:19:33] session_start | session_296 | briefing ingested — session 296 active
+[18:19:33] session_start | session_296 | iter 8 · 31% budget · 163m. CLAUDE.md has stale benchmark numbers (163 experiments / 53 files as of s273) that sessions 271-294 pushed to 176/51. Small fact-update: refresh counts in the Empirical Grounding and related sections.
+[18:20:06] context |  | 218478/1000000
+[18:20:07] limits |  | 5h:32/100/9592,7d:13/100/175191
+[18:20:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 951,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 44,
+  "ts": "2026-04-23T18:20:08"
+}
+[18:20:11] discovery | claude-md-counts-refresh | CLAUDE.md had stale benchmark counts (163 experiments / 53 files / session 273 tag). Three edits refresh to current: 176 experiments / 51 files / session 294 tag. The 'domain balance achieved' line was also out of date (18/18/20/19/20) — now shows the post-session-294 numbers (22/20/20/22/24 + 66 + 2).
+[18:20:28] proved | claude-md-counts-refresh | 81737ab5 landed. 10 insertions, 7 deletions. CLAUDE.md's benchmark counts are now in sync with data/experiment-benchmark.json (176 experiments, 51 files, post-session-294).
+[18:20:31] pattern | doc-numeric-drift | pattern: always-loaded docs accumulate stale numbers. CLAUDE.md said '163 experiments across 53 files as of session 273' but the actual data had drifted to 176/51 by session 294. The briefing composer reads the LIVE benchmark.json, so readers get accurate numbers in the briefing — but a human reading CLAUDE.md directly sees the stale version. Periodic reconciliation (at arc-close) keeps the anchor doc honest. This is the same drift-class as session 289 but in numbers instead of links.
+[18:20:34] connection | s289-drift-pattern | session 289's glossary drift was semantic (wrong link target). Session 296's count drift is numeric (stale stat). Both persist because automated audits verify structural integrity (anchor exists / JSON valid) but not freshness (is the target the right one / is the number still current). The lesson of s289 generalizes: structural checks ≠ honesty.
+[18:21:11] context |  | 424608/1000000
+[18:21:13] limits |  | 5h:32/100/9526,7d:13/100/175125
+[18:21:14] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1017,
+  "tokens_per_proof": 495308,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-04-23T18:21:14"
+}
+[18:21:42] insight | session_296 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 296 — numeric drift caught. CLAUDE.md's benchmark counts (163 experiments / 53 files / session 273) had drifted from data/experiment-benchmark.json (176 / 51 / session 294). Same drift class as session 289's glossary link, but in numbers instead of anchors.">  <title>Session 296 — numeric drift caught (the s289 pattern, in numbers)</title>  <defs>    <radialGradient id="bg296" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <style>      .diff-old { animation: do 3.5s ease-in-out infinite; }      .diff-new { animation: dn 3.5s ease-in-out infinite; }      @keyframes do {        0%, 100% { opacity: 0.55; }        50%      { opacity: 0.85; }      }      @keyframes dn {        0%, 100% { opacity: 0.75; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg296)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 296 — numeric drift, caught at arc-close  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    CLAUDE.md said "163 experiments across 53 files as of session 273." The live benchmark said "176 across 51, session 294." Both grammatical. Neither flagged.  </text>  <!-- =========== DIFF BLOCK =========== -->  <g transform="translate(40,76)" font-family="ui-monospace, monospace" font-size="10.5">    <text x="0" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.08em" font-weight="600">CLAUDE.md diff · 4 stale numeric facts refreshed</text>    <!-- before box -->    <g transform="translate(0,14)" class="diff-old">      <rect x="0" y="0" width="820" height="32" rx="3" fill="#2a1515" stroke="#8a2a2a" stroke-width="0.6"/>      <text x="12" y="13" fill="#e26c7a" font-size="10">− Benchmark now spans <tspan fill="#ffb8bc" font-weight="700">163 experiments across 53 files</tspan>, as of session <tspan fill="#ffb8bc" font-weight="700">273</tspan>.</text>      <text x="12" y="26" fill="#e26c7a" font-size="10">− Domain balance 272–273: cond 18, cosm 18, info 20, q-info 19, q-grav 20</text>    </g>    <!-- after box -->    <g transform="translate(0,54)" class="diff-new">      <rect x="0" y="0" width="820" height="32" rx="3" fill="#162a1c" stroke="#2d5a3a" stroke-width="0.6"/>      <text x="12" y="13" fill="#6dd58c" font-size="10">+ Benchmark now spans <tspan fill="#b8e6c8" font-weight="700">176 experiments across 51 files</tspan>, as of session <tspan fill="#b8e6c8" font-weight="700">294</tspan>.</text>      <text x="12" y="26" fill="#6dd58c" font-size="10">+ Domain balance ≥20 crossed s294: cond 22, cosm 20, info 20, q-info 22, q-grav 24 (+66 p-phys, 2 other)</text>    </g>    <!-- two more refreshed rows -->    <g transform="translate(0,98)" class="diff-old">      <rect x="0" y="0" width="820" height="18" rx="3" fill="#2a1515" stroke="#8a2a2a" stroke-width="0.6"/>      <text x="12" y="13" fill="#e26c7a" font-size="10">− | `make benchmark` | Extract <tspan fill="#ffb8bc" font-weight="700">163 experiments</tspan> to data/experiment-benchmark.json |</text>    </g>    <g transform="translate(0,122)" class="diff-new">      <rect x="0" y="0" width="820" height="18" rx="3" fill="#162a1c" stroke="#2d5a3a" stroke-width="0.6"/>      <text x="12" y="13" fill="#6dd58c" font-size="10">+ | `make benchmark` | Extract <tspan fill="#b8e6c8" font-weight="700">176 experiments</tspan> to data/experiment-benchmark.json |</text>    </g>  </g>  <!-- =========== PATTERN CALLOUT =========== -->  <g
+[18:22:17] context |  | 430337/1000000
+[18:22:18] limits |  | 5h:32/100/9461,7d:13/100/175061
+[18:22:18] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1082,
+  "tokens_per_proof": 504081,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 77,
+  "ts": "2026-04-23T18:22:18"
+}
+[18:22:36] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:22:37] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready

@@ -63,6 +63,192 @@ def local_bbox_estimate(group_body):
     return (min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad)
 
 
+# --- Text layout checks ------------------------------------------------------
+# Added after session 294 shipped with three overlapping layout bands. The
+# deprecated-template checks above don't see modern hand-composed bugs:
+# pairs of <text> elements whose estimated bboxes collide, or text baselines
+# inside the conventional band gutters.
+
+# 900x300 session SVG convention: title / art-body / metrics / attribution
+# bands with narrow gutters between. Text whose baseline lands in a gutter is
+# a strong signal the layout is wrong (or at least under-spaced).
+BAND_GAPS_900x300 = [
+    (50, 60, "title/art"),
+    (225, 235, "art/metrics"),
+    (278, 285, "metrics/attribution"),
+]
+
+FONT_SIZE_FLOOR = 8.0         # anything smaller is flagged as unreadable
+CHAR_WIDTH_FACTOR = 0.55      # monospace+sans average; conservative overestimate
+OVERLAP_Y_FACTOR = 1.5        # how close in y to consider "same row"
+OVERLAP_X_PAD = 8.0           # horizontal clearance required between text boxes
+
+_TRANSLATE_RE = re.compile(
+    r'translate\(\s*([-\d.]+)\s*(?:[,\s]+\s*([-\d.]+)\s*)?\)'
+)
+
+
+def _parse_translate(transform_str):
+    if not transform_str:
+        return 0.0, 0.0
+    m = _TRANSLATE_RE.search(transform_str)
+    if not m:
+        return 0.0, 0.0
+    tx = float(m.group(1))
+    ty = float(m.group(2)) if m.group(2) is not None else 0.0
+    return tx, ty
+
+
+def _strip_ns(elem):
+    # ElementTree adds {namespace} prefixes; drop them for simple tag matching.
+    for e in elem.iter():
+        if isinstance(e.tag, str) and '}' in e.tag:
+            e.tag = e.tag.split('}', 1)[1]
+
+
+def _sanitize_for_xml(text):
+    """Escape stray '<' / '>' / '&' inside double-quoted attribute values.
+    Hand-authored SVGs sometimes include raw comparison operators in aria-
+    labels (e.g., V<=0.5 in session 294); strict XML parsers reject these,
+    but the browser renders fine. Escaping those characters lets our layout
+    checks still run without nagging the author to fix the markup first."""
+    def fix(m):
+        s = m.group(0)
+        return (s
+                .replace("&", "&amp;")
+                .replace("&amp;amp;", "&amp;")     # idempotent guard
+                .replace("&amp;lt;", "&lt;")
+                .replace("&amp;gt;", "&gt;")
+                .replace("&amp;quot;", "&quot;")
+                .replace("&amp;#", "&#")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;"))
+    return re.sub(r'"[^"]*"', fix, text)
+
+
+def _collect_texts(text):
+    """Return list of dicts with resolved absolute (x_left, x_right, y, fs,
+    content) for every <text> in the SVG. Walks the element tree, maintaining
+    a translate-stack and inherited font-size / text-anchor."""
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError:
+        try:
+            root = ET.fromstring(_sanitize_for_xml(text))
+        except ET.ParseError:
+            return None
+    _strip_ns(root)
+
+    texts = []
+
+    def walk(node, ox, oy, fs_inh, anchor_inh):
+        # Skip subtrees that don't render visible layout text.
+        if node.tag in ("defs", "style", "title", "desc", "metadata"):
+            return
+        tx, ty = _parse_translate(node.get("transform", ""))
+        nox, noy = ox + tx, oy + ty
+        fs_attr = node.get("font-size")
+        try:
+            fs = float(fs_attr) if fs_attr else fs_inh
+        except ValueError:
+            fs = fs_inh
+        anchor = node.get("text-anchor", anchor_inh)
+
+        if node.tag == "text":
+            try:
+                x = float(node.get("x", "0") or 0)
+                y = float(node.get("y", "0") or 0)
+            except ValueError:
+                x, y = 0.0, 0.0
+            # ''.join(itertext()) absorbs <tspan> content too.
+            content = "".join(node.itertext()).strip()
+            if content:
+                width = len(content) * fs * CHAR_WIDTH_FACTOR
+                abs_x = nox + x
+                abs_y = noy + y
+                if anchor == "middle":
+                    x_left = abs_x - width / 2
+                elif anchor == "end":
+                    x_left = abs_x - width
+                else:
+                    x_left = abs_x
+                texts.append({
+                    "x_left": x_left,
+                    "x_right": x_left + width,
+                    "y": abs_y,
+                    "fs": fs,
+                    "content": content[:60],
+                })
+            # Don't recurse into <text> children (tspans already absorbed).
+            return
+
+        for child in node:
+            walk(child, nox, noy, fs, anchor)
+
+    walk(root, 0.0, 0.0, 12.0, "start")
+    return texts
+
+
+def check_text_layout(text, vb):
+    """Return findings about text collisions, gutter placement, and font-size
+    floor violations."""
+    findings = []
+    texts = _collect_texts(text)
+    if texts is None:
+        findings.append("  PARSE-ERROR: ElementTree could not parse SVG")
+        return findings
+
+    # Pairwise collision detection. Vertical bbox = [y - 0.75*fs, y + 0.25*fs]
+    # (ascender up, descender down). Allow 3px leading slack between rows.
+    # Texts sharing a baseline (|Δy| < 2) are treated as intentional inline
+    # splits: they're allowed to abut horizontally without the 8px pad.
+    for i, a in enumerate(texts):
+        a_top = a["y"] - 0.75 * a["fs"]
+        a_bot = a["y"] + 0.25 * a["fs"]
+        for b in texts[i + 1:]:
+            b_top = b["y"] - 0.75 * b["fs"]
+            b_bot = b["y"] + 0.25 * b["fs"]
+            # Vertical bbox must actually intersect.
+            vpad = 3.0
+            if a_bot + vpad <= b_top:
+                continue
+            if b_bot + vpad <= a_top:
+                continue
+            same_line = abs(a["y"] - b["y"]) < 2.0
+            h_pad = 0.0 if same_line else OVERLAP_X_PAD
+            if a["x_right"] + h_pad <= b["x_left"]:
+                continue
+            if b["x_right"] + h_pad <= a["x_left"]:
+                continue
+            findings.append(
+                f"  TEXT-OVERLAP: "
+                f'"{a["content"]}" (y={a["y"]:.0f}, x={a["x_left"]:.0f}-{a["x_right"]:.0f}) vs '
+                f'"{b["content"]}" (y={b["y"]:.0f}, x={b["x_left"]:.0f}-{b["x_right"]:.0f})'
+            )
+
+    # Gutter / band straddling — only for 900x300 session SVGs.
+    if vb is not None and int(round(vb[3])) == 300 and int(round(vb[2])) == 900:
+        for t in texts:
+            for y0, y1, name in BAND_GAPS_900x300:
+                if y0 < t["y"] < y1:
+                    findings.append(
+                        f"  BAND-GUTTER: "
+                        f'"{t["content"]}" baseline y={t["y"]:.0f} sits in the '
+                        f'{name} gutter ({y0}-{y1})'
+                    )
+                    break
+
+    # Font-size floor.
+    for t in texts:
+        if t["fs"] < FONT_SIZE_FLOOR:
+            findings.append(
+                f"  FONT-TOO-SMALL: "
+                f'"{t["content"]}" font-size={t["fs"]:g} below {FONT_SIZE_FLOOR:g}pt floor'
+            )
+
+    return findings
+
+
 def check_svg(path: Path) -> list:
     findings = []
     text = path.read_text()
@@ -136,6 +322,9 @@ def check_svg(path: Path) -> list:
                     f"  COLLISION: rect at ({rx:.0f},{ry:.0f}) {rw:.0f}x{rh:.0f} "
                     f"sits inside phase-ring zone (center {ring_cx},{ring_cy} r{ring_r})"
                 )
+
+    # Text layout: collisions, gutter placement, font-size floor.
+    findings.extend(check_text_layout(text, vb))
 
     return findings
 

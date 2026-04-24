@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T18:15:36.390060",
+  "generated": "2026-04-23T18:22:21.880015",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14689,6 +14689,21 @@
       "type": "pattern",
       "context": "session-tagged-sections",
       "description": "pattern: each major piece of session-specific tooling gets its own CLAUDE.md section tagged with the session number. ## Innovation Tooling (Session 192). ## Honest-Count Tooling (Session 247). Now ## Cross-Surface Linting (Session 290). Structure: one paragraph motivation + a command table. Reason: "
+    },
+    {
+      "type": "strategy",
+      "context": "session_296",
+      "description": "session 296: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "claude-md-counts-refresh",
+      "description": "CLAUDE.md had stale benchmark counts (163 experiments / 53 files / session 273 tag). Three edits refresh to current: 176 experiments / 51 files / session 294 tag. The 'domain balance achieved' line was also out of date (18/18/20/19/20) \u2014 now shows the post-session-294 numbers (22/20/20/22/24 + 66 + "
+    },
+    {
+      "type": "pattern",
+      "context": "doc-numeric-drift",
+      "description": "pattern: always-loaded docs accumulate stale numbers. CLAUDE.md said '163 experiments across 53 files as of session 273' but the actual data had drifted to 176/51 by session 294. The briefing composer reads the LIVE benchmark.json, so readers get accurate numbers in the briefing \u2014 but a human readin"
     }
   ],
   "effectiveness": [
@@ -18445,7 +18460,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 27,
+    "activity_events": 30,
     "effectiveness_scored": 249
   },
   "by_module": {
