@@ -552,11 +552,13 @@ conditional-form has an honest `*_unconditional` companion with `sorry`. See
 - `PhysProof/Axioms/MathLibDebt.lean` — Principled axiom declarations for Mathlib gaps (SymmetricPower IPS)
 - `PhysProof/Bridge/QuantumInfoBridge.lean` — Cross-project exchange (PVM-POVM bridge, info mass gap, 0 sorry)
 
-## Empirical Grounding (Session 214, expanded through 273)
+## Empirical Grounding (Session 214, expanded through 294)
 
 Testability scaffolding (session 214) that sessions 269–273 pushed into
-breadth-first "validation as proof" territory. Benchmark now spans 163
-experiments across 53 `PhysProof/Validation/*.lean` files in 7 domains.
+breadth-first "validation as proof" territory; sessions 293–294 crossed
+the domain-balance threshold (all physics domains ≥ 20 experiments).
+Benchmark now spans 176 experiments across 51 `PhysProof/Validation/*.lean`
+files in 7 domains.
 
 | Module | Purpose |
 |--------|---------|
@@ -574,9 +576,10 @@ carries measurement + theoretical bound + consistency proof + Popper falsifier;
 per-file time dropped from ~90min (session 271) to ~30min (session 272) once
 the template stabilized.
 
-**Experiment count: 163 across 53 Validation/ files (7 domains), as of session 273.**
-Domain balance achieved 272–273: condensed_matter 18, cosmology_gravity 18,
-information_theory 20, quantum_info 19, quantum_gravity 20.
+**Experiment count: 176 across 51 Validation/ files (7 domains), as of session 294.**
+Domain balance crossed ≥ 20 threshold across all five physics domains in session
+294: condensed_matter 22, cosmology_gravity 20, information_theory 20,
+quantum_info 22, quantum_gravity 24, particle_physics 66, other 2.
 
 See `docs/VALIDATION-AS-PROOF.md` for the "benchmarks are theorems" framing.
 
@@ -589,7 +592,7 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 | `make axiom-matrix` | `axiom-dependency-matrix.py` | Which experiments validate which axioms. "If axiom X is wrong, which experiments break?" |
 | `make stratification` | `axiom-stratification.py` | Classify 128 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
 | `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 19 found. |
-| `make benchmark` | `extract-experiment-benchmark.py` | Extract 163 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
+| `make benchmark` | `extract-experiment-benchmark.py` | Extract 176 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
 **Current numbers (session 273, regenerated via `make honesty` + `make axiom-matrix`):**
 - **Honest headline done: 765** = 681 genuine + 19 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. Silent axiom-discharge count is 0.
