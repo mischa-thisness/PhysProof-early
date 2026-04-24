@@ -28,8 +28,7 @@
   <g transform="translate(450,152)">
     <!-- linter center -->
     <circle cx="0" cy="0" r="32" fill="#162a32" stroke="#7ad7f0" stroke-width="1.4"/>
-    <text x="0" y="-4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#7ad7f0" font-weight="700">doc-freshness</text>
-    <text x="0" y="8" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#7ad7f0">check</text>
+    <text x="0" y="4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#7ad7f0" font-weight="700">doc-freshness</text>
 
     <!-- 5 doc nodes around the linter -->
     <!-- README.md — FLAGGED (2 findings) -->
@@ -40,13 +39,13 @@
     </g>
     <line x1="-150" y1="-55" x2="-30" y2="-16" stroke="#e26c7a" stroke-width="1.0" stroke-dasharray="3,2"/>
 
-    <!-- SESSION-PROTOCOL.md — FLAGGED (1 finding) -->
-    <g transform="translate(-220,70)" class="hit-pulse">
+    <!-- SESSION-PROTOCOL.md — FLAGGED (1 finding). Y shifted up 20 to move the "1 finding" label out of the y=225-235 metrics gutter. -->
+    <g transform="translate(-220,50)" class="hit-pulse">
       <rect x="-85" y="-18" width="170" height="36" rx="4" fill="#2a1515" stroke="#e26c7a" stroke-width="1.0"/>
       <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#e26c7a" font-weight="700">docs/SESSION-PROTOCOL.md</text>
       <text x="0" y="12" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#ffb8bc">1 finding · extract 100 (→176)</text>
     </g>
-    <line x1="-135" y1="55" x2="-30" y2="16" stroke="#e26c7a" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <line x1="-135" y1="35" x2="-30" y2="16" stroke="#e26c7a" stroke-width="1.0" stroke-dasharray="3,2"/>
 
     <!-- ARCHITECTURE.md — CLEAN -->
     <g transform="translate(220,-80)">
