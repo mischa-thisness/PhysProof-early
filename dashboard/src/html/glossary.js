@@ -131,7 +131,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 <h3 id="triangle">Triangle pattern <a class="anchor" href="#triangle">¶</a></h3>
 <p>A structural template in <code>PhysProof/Foundations/</code>: three existing <a href="#pdg">benchmark</a> Measurements, independently authored for different physical regimes, share a single mathematical fixed point. The Triangle module witnesses the unity at the Lean type level — a <code>structure</code> whose three fields reference the Measurements plus accessor lemmas that the shared constant is the same. Three families have been formalized:</p>
 <ul>
-  <li><strong>Information-thermodynamic</strong> (<code>InformationThermodynamics/Triangle.lean</code>) — <a href="#landauer">Landauer</a> / Szilard / Mandelstam-Tamm, through-line $kT \\ln 2$</li>
+  <li><strong>Information-thermodynamic</strong> (<code>InformationThermodynamics/ThermoTriangle.lean</code>) — <a href="#landauer">Landauer</a> / Szilard / Mandelstam-Tamm, through-line $kT \\ln 2$</li>
   <li><strong>Holographic</strong> (<code>Holography/BekensteinBousso.lean</code>) — <a href="#bekenstein">Bekenstein</a> weak-gravity / Bekenstein-Hawking horizon / Bousso covariant, through-line $1/4$</li>
   <li><strong>Pregeometric</strong> (<code>Pregeometry/Triangle.lean</code>) — causal-set / spin-network / LQC-bounce, through-line minimum discrete quantum $\\ge 1$</li>
 </ul>

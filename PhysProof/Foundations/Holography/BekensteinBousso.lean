@@ -158,7 +158,7 @@ namespace Holography
     regimes: weak gravity, strong gravity, and covariant
     (arbitrary light-sheet). This structure makes the unity
     visible at the Lean type level, parallel to
-    `InformationThermodynamics.Triangle`. -/
+    `InformationThermodynamics.ThermoTriangle`. -/
 structure BekensteinBoussoTriangle where
   /-- Weak-gravity bound witness. Exemplified by an EHT black-hole
       mass: a Schwarzschild BH of mass `M` has entropy
