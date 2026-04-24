@@ -193,7 +193,7 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         return new Response(paperHtml, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8" }) });
       }
 
-      // Awareness paper — "The Participatory Proof" (paper/awareness/)
+      // Awareness paper — "The Participatory Proof" (Papers/awareness/)
       if (path === "/awareness" || path === "/awareness/") {
         return new Response(AWARENESS_PAPER_HTML, {
           headers: withSecurityHeaders({
@@ -217,7 +217,7 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         });
       }
 
-      // In-Verse paper — "The In-Verse Elephant, Compiled" (paper/in-verse-elephant/)
+      // In-Verse paper — "The In-Verse Elephant, Compiled" (Papers/in-verse-elephant/)
       if (path === "/in-verse" || path === "/in-verse/") {
         return new Response(IN_VERSE_PAPER_HTML, {
           headers: withSecurityHeaders({

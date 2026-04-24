@@ -1033,6 +1033,10 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Foundations/Units"), sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "foundations-core" },
   { match: new RegExp("^(PhysProof/)?Foundations/PhysicalConstants"), sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "foundations-core" },
   { match: new RegExp("^(PhysProof/)?Foundations/Convention"), sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "foundations-core" },
+  // Session 308: explicit rules for subtrees that were falling through to the Foundations/ generic bucket.
+  { match: new RegExp("^(PhysProof/)?Foundations/Awareness/"), sub_phase: "6E", track: "D", layer: 1, pillar: "bootstrap", cluster: "awareness" },
+  { match: new RegExp("^(PhysProof/)?Foundations/Holography/"), sub_phase: "6H", track: "G", layer: 2, pillar: "bootstrap", cluster: "holography" },
+  { match: new RegExp("^(PhysProof/)?Foundations/InformationThermodynamics/"), sub_phase: "6C", track: "E", layer: 2, pillar: "bootstrap", cluster: "info-thermodynamics" },
   { match: new RegExp("^(PhysProof/)?Foundations/"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "foundations" },
   // Axioms, Bridge, Validation, Interactive
   { match: new RegExp("^(PhysProof/)?Axioms/"), sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "axiom-debt" },
@@ -1169,12 +1173,14 @@ var GRAPH_LENS = 'phase'; // phase | track | layer | pillar | frontier
 var GRAPH_COLOR_MODE = 'status'; // status | kind | trust | heat | recency
 var GRAPH_OVERLAYS = { sorryDeps: false, criticalPath: false, contagion: false, pathway: null };
 var GRAPH_FILTERS = {}; // { phase: Set, track: Set, ... } — non-matching nodes fade
+// Session 308: free-text search that fades non-matching nodes.
+var GRAPH_SEARCH = '';
 
 function _readGraphStateFromURL() {
   if (typeof URLSearchParams !== 'function' || typeof location === 'undefined') return;
   try {
     var p = new URLSearchParams(location.search || location.hash.replace(/^#/, '?'));
-    var l = p.get('lens'); if (l && ['phase','track','layer','pillar','frontier'].indexOf(l) >= 0) GRAPH_LENS = l;
+    var l = p.get('lens'); if (l && ['phase','track','layer','pillar','cluster','frontier'].indexOf(l) >= 0) GRAPH_LENS = l;
     var c = p.get('color'); if (c && ['status','kind','trust','heat','recency'].indexOf(c) >= 0) GRAPH_COLOR_MODE = c;
     var pw = p.get('pathway'); if (pw) GRAPH_OVERLAYS.pathway = pw;
     if (p.get('deps') === '1') GRAPH_OVERLAYS.sorryDeps = true;
@@ -1257,9 +1263,33 @@ function _computeGraphDerivedScalars(nodes, nodeMap, edges) {
 var _TRACK_KEY_OFFSET = 100;
 var _PILLAR_KEY_OFFSET = 200;
 var _LAYER_KEY_OFFSET = 300;
+var _CLUSTER_KEY_OFFSET = 400;
 var _TRACK_KEYS = {A: 101, B: 102, C: 103, D: 104, E: 105, F: 106, G: 107, H: 108};
 var _PILLAR_KEYS = {yang_mills: 201, gut: 202, bootstrap: 203, riemann: 204};
 var _LAYER_KEYS = {1: 301, 2: 302, 3: 303};
+// Session 308: Cluster lens. Cluster keys are string-named (e.g. "spectral-theorem");
+// we hash them to stable ints in 400-499 on first use, sorted alphabetically so
+// bands read predictably. _CLUSTER_META caches {key -> name} + inverse.
+var _CLUSTER_KEYS = null;
+var _CLUSTER_NAMES = null;
+function _ensureClusterKeys() {
+  if (_CLUSTER_KEYS) return;
+  var set = {};
+  if (typeof NODES !== 'undefined' && NODES && NODES.length) {
+    NODES.forEach(function(n) {
+      var c = n.cluster || 'unassigned';
+      set[c] = true;
+    });
+  }
+  var names = Object.keys(set).sort();
+  _CLUSTER_KEYS = {};
+  _CLUSTER_NAMES = {};
+  names.forEach(function(nm, i) {
+    var k = _CLUSTER_KEY_OFFSET + i;
+    _CLUSTER_KEYS[nm] = k;
+    _CLUSTER_NAMES[k] = nm;
+  });
+}
 
 function _bandKeyForLens(lens, node) {
   if (lens === 'layer') {
@@ -1274,19 +1304,42 @@ function _bandKeyForLens(lens, node) {
     if (!node.pillar) return 205;
     return _PILLAR_KEYS[node.pillar] || 205;
   }
+  if (lens === 'cluster') {
+    _ensureClusterKeys();
+    var cn = node.cluster || 'unassigned';
+    return _CLUSTER_KEYS[cn] !== undefined ? _CLUSTER_KEYS[cn] : (_CLUSTER_KEY_OFFSET + 999);
+  }
   if (lens === 'frontier') {
     if (node.status === 'open' || node.status === 'stuck' || node.isFrontier) return 0;
-    // 1-hop context: at least one neighbor is open/stuck
+    // 1-hop context: at least one neighbor is open/stuck/frontier
     var adj = ADJ && ADJ[node.id] ? Object.keys(ADJ[node.id]) : [];
     var ctx = false;
     for (var i = 0; i < adj.length; i++) {
       var nb = NODE_MAP[adj[i]];
-      if (nb && (nb.status === 'open' || nb.status === 'stuck')) { ctx = true; break; }
+      if (nb && (nb.status === 'open' || nb.status === 'stuck' || nb.isFrontier)) { ctx = true; break; }
     }
     return ctx ? 1 : -1; // -1 = exclude from frontier lens
   }
   // phase default
   return typeof node.phase === 'number' ? node.phase : 0;
+}
+
+// Session 308: cluster → deterministic color. Hash the cluster name to a hue
+// (0-360) and build an HSL string; picks up the current theme's saturation/
+// lightness. Strings like "causal-sets" and "spectral-theorem" map to
+// predictable hues so the Cluster lens is visually consistent across sessions.
+function _clusterHue(name) {
+  if (!name) return 200;
+  var h = 0;
+  for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) | 0;
+  return Math.abs(h) % 360;
+}
+function _clusterColor(name) {
+  return 'hsl(' + _clusterHue(name) + ' 55% 55%)';
+}
+function _clusterLabel(name) {
+  if (!name) return 'Cluster';
+  return name.split('-').map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
 }
 
 function _bandLabel(key, lens) {
@@ -1303,6 +1356,11 @@ function _bandLabel(key, lens) {
     if (key === 205) return 'Unassigned';
     var pk = Object.keys(_PILLAR_KEYS).find(function(k) { return _PILLAR_KEYS[k] === key; });
     return pk ? PILLAR_NAMES[pk] : 'Pillar';
+  }
+  if (lens === 'cluster') {
+    _ensureClusterKeys();
+    var cn = _CLUSTER_NAMES ? _CLUSTER_NAMES[key] : null;
+    return cn ? _clusterLabel(cn) : 'Cluster';
   }
   if (lens === 'frontier') {
     return key === 0 ? 'Frontier — Active Work' : 'Context — 1 Hop Away';
@@ -1326,6 +1384,11 @@ function _bandColor(key, lens) {
     var pk = Object.keys(_PILLAR_KEYS).find(function(k) { return _PILLAR_KEYS[k] === key; });
     return pk ? PILLAR_COLORS[pk] : 'var(--text2)';
   }
+  if (lens === 'cluster') {
+    _ensureClusterKeys();
+    var cn = _CLUSTER_NAMES ? _CLUSTER_NAMES[key] : null;
+    return cn ? _clusterColor(cn) : 'var(--text2)';
+  }
   if (lens === 'frontier') {
     return key === 0 ? 'var(--coral)' : 'var(--text3)';
   }
@@ -1337,7 +1400,7 @@ function _bandSubtitle(key, lens) {
     var l = key - _LAYER_KEY_OFFSET;
     return LAYER_SUBTITLES[l] || '';
   }
-  if (lens === 'track' || lens === 'pillar' || lens === 'frontier') {
+  if (lens === 'track' || lens === 'pillar' || lens === 'frontier' || lens === 'cluster') {
     return '';
   }
   return PHASE_SUBTITLES[key] || '';
@@ -1358,6 +1421,13 @@ function _bandDisplayPrefix(key, lens, compact) {
   if (lens === 'pillar') {
     var pk = Object.keys(_PILLAR_KEYS).find(function(k) { return _PILLAR_KEYS[k] === key; });
     return pk ? ({yang_mills:'YM',gut:'GUT',bootstrap:'BOOT',riemann:'RH'}[pk] || 'P') : 'P';
+  }
+  if (lens === 'cluster') {
+    _ensureClusterKeys();
+    var cn = _CLUSTER_NAMES ? _CLUSTER_NAMES[key] : null;
+    if (!cn) return 'C';
+    // Short mnemonic from first char of each word.
+    return cn.split('-').map(function(w) { return w.charAt(0).toUpperCase(); }).join('').slice(0, 4);
   }
   if (lens === 'frontier') return key === 0 ? '●' : '○';
   return '';
@@ -2806,8 +2876,13 @@ function loadIntelData() {
   }).then(function(data) {
     if (data && Object.keys(data).length > 0) {
       intelData = data;
+      // Session 308: propagate rich trust data to nodes so the Trust color lens
+      // uses the real classifier instead of the 4-line fallback.
+      _mergeIntelTrustIntoNodes();
+      // Propagate priority-ranking into is_frontier so the Frontier lens works.
+      _mergeIntelFrontierIntoNodes();
       if (currentView === 'graph') {
-        try { renderGraph(); renderDetail(); } catch (_) {}
+        try { renderGraph(); renderDetail(); renderLegend(); } catch (_) {}
       }
       return data;
     }
@@ -2817,6 +2892,49 @@ function loadIntelData() {
     return null;
   });
   return _intelDataPromise;
+}
+
+// Session 308: merge /api/intelligence.trust[id].trust_level (0-6) into node.trust_max (0-3).
+//   intel trust_level  meaning                         → node.trust_max bucket
+//   0-1                kernel / mathlib-derived         0 (pristine)
+//   2-3                proved with Mathlib-debt         1 (mathlib-debt)
+//   4-5                proved with physics/placeholder  2 (physics-axiom)
+//   6                  transitive closure has sorry     3 (open sorry)
+function _mergeIntelTrustIntoNodes() {
+  if (!intelData || !intelData.trust || typeof NODES === 'undefined') return;
+  NODES.forEach(function(n) {
+    var t = intelData.trust[n.id];
+    if (!t || typeof t.trust_level !== 'number') return;
+    var lvl = t.trust_level;
+    if (lvl <= 1) n.trust_max = 0;
+    else if (lvl <= 3) n.trust_max = 1;
+    else if (lvl <= 5) n.trust_max = 2;
+    else n.trust_max = 3;
+    n.trust_level = lvl;
+    n.trust_name = t.trust_name;
+    if (t.axioms_in_closure) n.axioms_in_closure = t.axioms_in_closure;
+  });
+}
+
+// Session 308: derive node.isFrontier from intel.priority (top-K + is_frontier flag) + status + critical set.
+function _mergeIntelFrontierIntoNodes() {
+  if (typeof NODES === 'undefined') return;
+  // 1. Collect is_frontier ids from intelligence.priority
+  var frontierIds = {};
+  if (intelData && intelData.priority) {
+    Object.keys(intelData.priority).forEach(function(k) {
+      var p = intelData.priority[k];
+      if (p && p.is_frontier) frontierIds[k] = true;
+    });
+  }
+  // 2. Also: nodes on any critical path + status open/stuck + nodes with tainted audit flags.
+  NODES.forEach(function(n) {
+    var isF = !!frontierIds[n.id]
+      || !!CRITICAL_NODES[n.id]
+      || n.status === 'open' || n.status === 'stuck' || n.status === 'ready'
+      || !!n.tainted;
+    n.isFrontier = isF;
+  });
 }
 var currentView = 'graph';
 var isSessionLive = false;
@@ -3017,6 +3135,8 @@ function buildNodes(apiNodes, sorrys) {
   Object.keys(nodeMap).forEach(function(id) { NODES.push(nodeMap[id]); });
   NODE_MAP = {};
   NODES.forEach(function(n) { NODE_MAP[n.id] = n; });
+  // Invalidate cluster-key cache (session 308 cluster lens).
+  _CLUSTER_KEYS = null; _CLUSTER_NAMES = null;
   inlineMd._fileMap = null;
   if (sorrys && sorrys.length) { mergeApiData(sorrys); }
   EDGES = [];
@@ -3033,11 +3153,9 @@ function buildNodes(apiNodes, sorrys) {
   });
   // Phase 6: Digital Physics Bootstrap depends on EVERY other node —
   // the universe's type-checker consumes all of formalized physics.
-  // Exclude LeanDojo audit gap nodes (Phase 5 audit placeholders).
-  var LEANDOJO_NODES = {"leandojo_audit":1,"clustering":1,"stress_tensor":1,"local_op_assign":1,"short_distance":1,"ope":1,"finite_mass":1};
   if (NODE_MAP["digital_physics"]) {
     NODES.forEach(function(n) {
-      if (n.id !== "digital_physics" && n.id !== "neural_verification" && !LEANDOJO_NODES[n.id]) {
+      if (n.id !== "digital_physics" && n.id !== "neural_verification") {
         EDGES.push({ from: n.id, to: "digital_physics", simulation: true });
       }
     });
@@ -4450,7 +4568,7 @@ function mergeApiData(sorrys) {
   sorrys.forEach(function(s) {
     var f = (s.file || "").replace("PhysProof/", "");
     var sc = s.sorry_count || 1;
-    if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, tokens: 0, doneTokens: 0, statuses: [], difficulties: [], kinds: {}, lastProvedSession: 0 };
+    if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, tokens: 0, doneTokens: 0, statuses: [], difficulties: [], kinds: {}, lastProvedSession: 0, sessionEvents: {} };
     fileMap[f].total++;
     fileMap[f].tokens += sc;
     if (s.status === "done") { fileMap[f].done++; fileMap[f].doneTokens += sc; }
@@ -4461,7 +4579,11 @@ function mergeApiData(sorrys) {
     if (s.status === 'done' && s.attempt_history && s.attempt_history.length > 0) {
       var lastSess = 0;
       s.attempt_history.forEach(function(a) {
-        if (a.result === 'success' && typeof a.session === 'number' && a.session > lastSess) lastSess = a.session;
+        if (a.result === 'success' && typeof a.session === 'number') {
+          if (a.session > lastSess) lastSess = a.session;
+          // Session 308 sparkline: count successful attempts per session for this file.
+          fileMap[f].sessionEvents[a.session] = (fileMap[f].sessionEvents[a.session] || 0) + 1;
+        }
       });
       if (lastSess > fileMap[f].lastProvedSession) fileMap[f].lastProvedSession = lastSess;
     }
@@ -4494,6 +4616,23 @@ function mergeApiData(sorrys) {
       Object.keys(kinds).forEach(function(k) { if (kinds[k] > bestCount) { bestCount = kinds[k]; bestKind = k; } });
       if (bestKind && !n.kind) n.kind = bestKind;
       if (fm.lastProvedSession > 0) n.last_proved_session = fm.lastProvedSession;
+      // Session 308: build sparkline series — last 12 sessions' success counts.
+      if (fm.sessionEvents) {
+        var keys = Object.keys(fm.sessionEvents).map(Number).sort(function(a,b){return a-b;});
+        if (keys.length) {
+          var minS = keys[0], maxS = keys[keys.length - 1];
+          var span = Math.max(1, maxS - minS + 1);
+          var windowSize = Math.min(12, span);
+          var startS = maxS - windowSize + 1;
+          var series = [];
+          for (var ss = startS; ss <= maxS; ss++) {
+            series.push(fm.sessionEvents[ss] || 0);
+          }
+          n.sparkSeries = series;
+          n.sparkFromSession = startS;
+          n.sparkToSession = maxS;
+        }
+      }
     } else if (n.status !== "planned" && n.sorry > 0) {
       // File not in sorry-db means all sorrys were eliminated
       n.sorry = 0;
@@ -4790,6 +4929,14 @@ function renderGraphView() {
   var html = '<div class="main-3col">'
     + '<div class="graph-wrap">'
     + '<div id="graph-controls" class="graph-controls"></div>'
+    + '<div id="graph-search-wrap" style="padding:4px 8px 0 8px;display:flex;align-items:center;gap:6px">'
+    + '  <input id="graph-search" type="search" placeholder="Search nodes — name, file, cluster…" '
+    +     'oninput="onGraphSearchInput(this.value)" '
+    +     'aria-label="Filter graph nodes by search" '
+    +     'style="flex:1;font-family:inherit;font-size:11px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);line-height:1.4;min-width:0"/>'
+    + '  <span id="graph-search-count" style="font-size:10px;color:var(--text3);white-space:nowrap"></span>'
+    + '  <button onclick="clearGraphSearch()" title="Clear search" style="font-family:inherit;font-size:10px;padding:3px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer">clear</button>'
+    + '</div>'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
     + '</div>'
@@ -4930,9 +5077,147 @@ function initMascotInteractions(container) {
 function renderGraph() {
   var graphEl = document.getElementById("graph-svg");
   if (!graphEl) return;
-  try { return _renderGraphInner(graphEl); } catch(err) {
+  try {
+    _renderGraphInner(graphEl);
+    // Session 308: re-apply filter + search dimming after re-render (renderGraph
+    // overwrites the SVG, which drops inline style.opacity set by _applyGraphFilterOpacity).
+    try { _applyGraphFilterOpacity(); } catch (_) {}
+    try { _renderMinimap(); } catch (_) {}
+  } catch(err) {
     console.error('renderGraph crashed:', err);
     graphEl.innerHTML = '<div style="color:#f66;padding:20px;font-family:monospace">Graph render error: ' + esc(err.message) + '</div>';
+  }
+}
+
+// Session 308: minimap — small overview in the bottom-left of .graph-wrap.
+// Downsampled: one dot per node (colored by phase for maximum at-a-glance density),
+// thin lines for every critical-path edge. Viewport rectangle reflects the main
+// SVG's current viewBox. Click a minimap dot to select; drag the viewport rect
+// to pan the main graph.
+function _renderMinimap() {
+  var wrap = document.querySelector('.graph-wrap');
+  if (!wrap || typeof NODES === 'undefined' || !NODES.length) return;
+  var svgEl = wrap.querySelector('svg');
+  if (!svgEl) return;
+  // Compute bounds from node positions (each <g data-id="..."> holds translate(x,y)).
+  var gs = svgEl.querySelectorAll('g[data-id]');
+  if (!gs.length) return;
+  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  var pts = [];
+  gs.forEach(function(g) {
+    var t = g.getAttribute('transform') || '';
+    var m = /translate\(\s*([\-0-9.]+)[,\s]+([\-0-9.]+)\s*\)/.exec(t);
+    if (!m) return;
+    var x = parseFloat(m[1]);
+    var y = parseFloat(m[2]);
+    var id = g.getAttribute('data-id');
+    var n = NODE_MAP[id];
+    pts.push({ x: x, y: y, id: id, phase: n ? n.phase : null, status: n ? n.status : null });
+    if (x < minX) minX = x; if (y < minY) minY = y;
+    if (x > maxX) maxX = x; if (y > maxY) maxY = y;
+  });
+  if (!pts.length || !isFinite(minX)) return;
+  // Pad bounds by the node half-size (approximate).
+  var pad = 40;
+  var bX = minX - pad, bY = minY - pad;
+  var bW = (maxX - minX) + pad * 2;
+  var bH = (maxY - minY) + pad * 2;
+
+  var mmW = 200, mmH = 140;
+  var mmScaleX = mmW / bW, mmScaleY = mmH / bH;
+  var sx = function(x) { return (x - bX) * mmScaleX; };
+  var sy = function(y) { return (y - bY) * mmScaleY; };
+
+  var mm = wrap.querySelector('#minimap');
+  if (!mm) {
+    mm = document.createElement('div');
+    mm.id = 'minimap';
+    mm.setAttribute('aria-hidden', 'true');
+    mm.style.cssText = 'position:absolute;left:8px;bottom:8px;width:' + mmW + 'px;height:' + (mmH + 14) + 'px;background:color-mix(in srgb,var(--bg3) 80%,transparent);border:1px solid var(--border);border-radius:4px;padding:2px;z-index:3;overflow:hidden;user-select:none;pointer-events:auto';
+    if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+    wrap.appendChild(mm);
+  }
+  // Build minimap SVG content.
+  var dots = '';
+  pts.forEach(function(p) {
+    var px = sx(p.x).toFixed(1);
+    var py = sy(p.y).toFixed(1);
+    var fill = (p.status === 'stuck') ? 'var(--coral)' : (typeof p.phase === 'number' ? ('var(--phase-' + p.phase + ')') : 'var(--text3)');
+    dots += '<circle cx="' + px + '" cy="' + py + '" r="1.3" fill="' + fill + '" data-minimap-id="' + p.id + '"/>';
+  });
+  // Viewport rectangle from main SVG viewBox.
+  var vb = svgEl.getAttribute('viewBox');
+  var vbParts = vb ? vb.split(/\s+/).map(Number) : [bX, bY, bW, bH];
+  var vpX = sx(vbParts[0]).toFixed(1);
+  var vpY = sy(vbParts[1]).toFixed(1);
+  var vpW = (vbParts[2] * mmScaleX).toFixed(1);
+  var vpH = (vbParts[3] * mmScaleY).toFixed(1);
+  var viewport = '<rect x="' + vpX + '" y="' + vpY + '" width="' + vpW + '" height="' + vpH + '" fill="color-mix(in srgb,var(--amber) 18%,transparent)" stroke="var(--amber)" stroke-width="0.7" pointer-events="all" style="cursor:grab" data-minimap-viewport="1"/>';
+  var label = '<text x="4" y="' + (mmH + 10) + '" font-size="8" fill="var(--text3)" font-family="inherit">minimap · drag to pan</text>';
+  mm.innerHTML = '<svg viewBox="0 0 ' + mmW + ' ' + (mmH + 14) + '" width="' + mmW + '" height="' + (mmH + 14) + '" style="display:block">'
+    + dots
+    + viewport
+    + label
+    + '</svg>';
+  // Wire interactions on the minimap SVG once.
+  if (!mm.__wired) {
+    mm.__wired = true;
+    mm.addEventListener('click', function(e) {
+      var t = e.target;
+      if (t && t.tagName === 'circle' && t.hasAttribute('data-minimap-id')) {
+        var id = t.getAttribute('data-minimap-id');
+        selectedNode = NODE_MAP[id] || null;
+        try { renderGraph(); renderDetail(); } catch (_) {}
+      } else if (t && t.tagName !== 'rect') {
+        // Click empty minimap = center viewport on that point in the main graph.
+        var rect = mm.getBoundingClientRect();
+        var cx = e.clientX - rect.left;
+        var cy = e.clientY - rect.top;
+        var worldX = cx / mmScaleX + bX;
+        var worldY = cy / mmScaleY + bY;
+        var svgEl2 = document.querySelector('.graph-wrap svg');
+        if (svgEl2) {
+          var parts = (svgEl2.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+          if (parts.length === 4) {
+            var newX = worldX - parts[2] / 2;
+            var newY = worldY - parts[3] / 2;
+            svgEl2.setAttribute('viewBox', newX + ' ' + newY + ' ' + parts[2] + ' ' + parts[3]);
+            _renderMinimap();
+          }
+        }
+      }
+    });
+    // Drag the viewport rectangle to pan.
+    var dragState = { on: false, startX: 0, startY: 0, vbStart: null };
+    mm.addEventListener('mousedown', function(e) {
+      var t = e.target;
+      if (!(t && t.hasAttribute && t.hasAttribute('data-minimap-viewport'))) return;
+      e.preventDefault();
+      var svgEl3 = document.querySelector('.graph-wrap svg');
+      if (!svgEl3) return;
+      var parts = (svgEl3.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+      if (parts.length !== 4) return;
+      dragState.on = true;
+      dragState.startX = e.clientX; dragState.startY = e.clientY;
+      dragState.vbStart = { x: parts[0], y: parts[1], w: parts[2], h: parts[3] };
+      t.style.cursor = 'grabbing';
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (!dragState.on) return;
+      var svgEl4 = document.querySelector('.graph-wrap svg');
+      if (!svgEl4) return;
+      var dx = (e.clientX - dragState.startX) / mmScaleX;
+      var dy = (e.clientY - dragState.startY) / mmScaleY;
+      svgEl4.setAttribute('viewBox', (dragState.vbStart.x + dx) + ' ' + (dragState.vbStart.y + dy) + ' ' + dragState.vbStart.w + ' ' + dragState.vbStart.h);
+      _renderMinimap();
+    });
+    window.addEventListener('mouseup', function() {
+      if (dragState.on) {
+        dragState.on = false;
+        var vpRect = mm.querySelector('rect[data-minimap-viewport]');
+        if (vpRect) vpRect.style.cursor = 'grab';
+      }
+    });
   }
 }
 function _renderGraphInner(graphEl) {
@@ -5594,34 +5879,45 @@ function _renderGraphInner(graphEl) {
     if (isSimEdge) {
       // Rainbow flowing edges — visible ONLY when digital_physics itself is selected
       var simVis = (selectedNode && selectedNode.id === 'digital_physics') ? 'inline' : 'none';
-      // Morse code 43: 4=····− 3=···−−  dot=8 dash=24 gap=8 char-gap=24
       svg += '<path d="'+d+'" fill="none" stroke="url(#rainbow-grad)" stroke-width="4" opacity="0.9"'
-        + ' stroke-dasharray="8,8,8,8,8,8,8,8,24,24,8,8,8,8,8,8,24,8,24,24"'
+        + ' stroke-dasharray="10 6"'
         + ' style="display:'+simVis+';animation:rainbow-flow 3s ease-in-out infinite"'
         + dataAttr+'/>';
     } else if (isCritical) {
+      // Critical path edges: when the criticalPath overlay is ON, show persistently
+      // (not selection-gated). Otherwise, show only on node selection.
+      var critVis = GRAPH_OVERLAYS.criticalPath ? 'inline' : vis;
+      var critBaseOpacity = GRAPH_OVERLAYS.criticalPath ? '0.55' : '0.9';
       // Critical path: glow background
-      svg += '<path d="'+d+'" fill="none" style="stroke:var(--edge-critical);stroke-width:4;opacity:0.12;display:'+vis+'"'+dataAttr+'/>';
+      svg += '<path d="'+d+'" fill="none" style="stroke:var(--edge-critical);stroke-width:4;opacity:0.12;display:'+critVis+'"'+dataAttr+'/>';
       // Critical path: main stroke with animated dash flow (fast: 1s)
       svg += '<path d="'+d+'" fill="none" stroke-dasharray="6 4"'
-        + ' style="stroke:var(--edge-critical);stroke-width:2;opacity:0.9;display:'+vis+';animation:edgeFlowFast 1s linear infinite"'
+        + ' style="stroke:var(--edge-critical);stroke-width:2;opacity:'+critBaseOpacity+';display:'+critVis+';animation:edgeFlowFast 1s linear infinite"'
         + dataAttr+'/>';
       // Critical path pulse: breathing overlay
       svg += '<path d="'+d+'" fill="none" filter="url(#proven-glow-filter)"'
-        + ' style="stroke:var(--edge-critical);stroke-width:3;display:'+vis+';animation:criticalPulse 3s ease-in-out infinite"'
+        + ' style="stroke:var(--edge-critical);stroke-width:3;display:'+critVis+';animation:criticalPulse 3s ease-in-out infinite"'
         + dataAttr+' class="critical-pulse-edge"/>';
       // Critical path glitter: gentle animated shimmer particles
       svg += '<path d="'+d+'" fill="none" filter="url(#glitter-filter)"'
-        + ' style="stroke:var(--edge-critical);stroke-width:6;opacity:0.35;display:'+vis+';animation:glitterShimmer 2.5s ease-in-out infinite"'
+        + ' style="stroke:var(--edge-critical);stroke-width:6;opacity:0.35;display:'+critVis+';animation:glitterShimmer 2.5s ease-in-out infinite"'
         + dataAttr+' class="critical-glitter-edge"/>';
     } else if (isAuditEdge) {
       svg += '<path d="'+d+'" fill="none" stroke-dasharray="4 3"'
         + ' style="stroke:var(--node-stroke-audit);stroke-width:1.2;opacity:0.7;display:'+vis+';animation:edgeFlow 3s linear infinite"'
         + dataAttr+'/>';
     } else {
-      // Normal edges with animated dash flow (3s)
+      // Normal edges: ambient low-opacity layer always visible + strong on selection.
+      // Session 308:
+      //   - dropped display:none default so the graph reads as a graph on first load;
+      //   - stroke-width now encodes cascade weight (src.blocks_count): the more a node
+      //     unblocks, the heavier its outgoing edges render. log-scaled 0.7 .. 2.6 px.
+      var normalOpacity = isSelected ? '0.85' : '0.15';
+      var _srcN = NODE_MAP[e.from];
+      var bcN = (_srcN && typeof _srcN.blocks_count === 'number') ? _srcN.blocks_count : 0;
+      var normalSW = isSelected ? 1.6 : (0.7 + Math.min(1.9, Math.log(1 + bcN) * 0.75));
       svg += '<path d="'+d+'" fill="none" stroke-dasharray="6 4"'
-        + ' style="stroke:var(--amber);stroke-width:1.5;opacity:0.8;display:'+vis+';animation:edgeFlow 3s linear infinite"'
+        + ' style="stroke:var(--amber);stroke-width:' + normalSW.toFixed(2) + ';opacity:'+normalOpacity+';animation:edgeFlow 3s linear infinite"'
         + dataAttr+'/>';
     }
     // Collect proved edges for particles (source node is proven, non-simulation)
@@ -5634,9 +5930,9 @@ function _renderGraphInner(graphEl) {
   });
 
   // ── Contagion edges ──
-  // Draw dashed red edges from nodes with sorry'd instances to nodes they poison
-  // Always visible (not toggled) — these represent silent axiom contamination
-  if (appData && appData.state && appData.state.audit && appData.state.audit.nodes) {
+  // Draw dashed red edges from nodes with sorry'd instances to nodes they poison.
+  // Session 308: gated on GRAPH_OVERLAYS.contagion (was always-on, contradicting the URL flag).
+  if (GRAPH_OVERLAYS.contagion && appData && appData.state && appData.state.audit && appData.state.audit.nodes) {
     var taintedNodeIds = {};
     appData.state.audit.nodes.forEach(function(an) {
       if (an.tainted && an.id) taintedNodeIds[an.id] = an;
@@ -5658,7 +5954,7 @@ function _renderGraphInner(graphEl) {
   // ── Sorry-level dependency edges ──
   // Draw thin dashed lines between nodes showing which sorrys block which other sorrys
   // These are hidden by default and toggled via the "Show deps" button in the legend
-  if (showSorryDeps) {
+  if (GRAPH_OVERLAYS.sorryDeps) {
     var allSorrysDep = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
     // Build a map: sorry name -> file -> node id
     var sorryToNode = {};
@@ -5722,7 +6018,7 @@ function _renderGraphInner(graphEl) {
   }
 
   // ── Critical path highlight (longest sorry dependency chain) ──
-  if (showSorryDeps) {
+  if (GRAPH_OVERLAYS.sorryDeps) {
     // Find the longest chain using BFS from all open sorrys
     var allSorrysCP = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
     var sorryGraph = {};
@@ -5939,29 +6235,40 @@ function _renderGraphInner(graphEl) {
         + ' style="display:'+(dpSelected ? 'inline' : 'none')+';animation:rainbow-flow 3s ease-in-out infinite"/>';
     }
 
-    // Kind badge (session 253 redesign) — top-right corner, shows declaration kind
+    // Kind badge — top-right corner, shows declaration kind with shape + kind color.
+    // Session 308: shapes match the legend's Kind mode (circle=def, diamond=instance,
+    // triangle=axiom, hexagon=structure/class, theorem/lemma = no badge). Colors are
+    // now kind-specific (not the neutral text3) so the shape is reinforced by hue.
     var kindBadgeCx = px + nw/2 - 10;
     var kindBadgeCy = py - nh/2 + 10;
-    var kindBadgeColor = 'var(--text3)';
     var nk = (n.kind || '').toLowerCase();
+    var kindColorMap = { def: 'var(--cyan)', opaque: 'var(--cyan)', abbrev: 'var(--cyan)', instance: 'var(--purple)', axiom: 'var(--coral)', structure: 'var(--amber)', class: 'var(--amber)' };
+    var kColor = kindColorMap[nk] || 'var(--text3)';
+    // Show the badge whenever COLOR mode is 'kind' OR the node is non-trivial (axiom/instance/class).
+    var colorModeKind = (typeof GRAPH_COLOR_MODE === 'string') && GRAPH_COLOR_MODE === 'kind';
+    var alwaysShow = (nk === 'axiom' || nk === 'instance' || nk === 'structure' || nk === 'class');
+    var badgeOpacity = colorModeKind ? 0.95 : (alwaysShow ? 0.78 : 0.5);
+    var badgeR = colorModeKind ? 4 : 3.2;
     if (!n.tainted) {
-      if (nk === 'def' || n.id === 'register_machine' || n.id === 'bf_compiler') {
-        svg += '<circle cx="' + kindBadgeCx + '" cy="' + kindBadgeCy + '" r="3" style="fill:none;stroke:' + kindBadgeColor + ';stroke-width:0.8;opacity:0.5"/>';
+      if (nk === 'def' || nk === 'opaque' || nk === 'abbrev' || n.id === 'register_machine' || n.id === 'bf_compiler') {
+        // Rounded rectangle for definitions.
+        svg += '<rect x="' + (kindBadgeCx - badgeR) + '" y="' + (kindBadgeCy - badgeR) + '" width="' + (badgeR*2) + '" height="' + (badgeR*2) + '" rx="1.2" style="fill:none;stroke:' + kColor + ';stroke-width:0.9;opacity:' + badgeOpacity + '"/>';
       } else if (nk === 'instance') {
-        svg += '<polygon points="' + kindBadgeCx + ',' + (kindBadgeCy - 3.2) + ' ' + (kindBadgeCx + 3.2) + ',' + kindBadgeCy + ' ' + kindBadgeCx + ',' + (kindBadgeCy + 3.2) + ' ' + (kindBadgeCx - 3.2) + ',' + kindBadgeCy + '" style="fill:none;stroke:' + kindBadgeColor + ';stroke-width:0.8;opacity:0.5"/>';
+        svg += '<polygon points="' + kindBadgeCx + ',' + (kindBadgeCy - badgeR) + ' ' + (kindBadgeCx + badgeR) + ',' + kindBadgeCy + ' ' + kindBadgeCx + ',' + (kindBadgeCy + badgeR) + ' ' + (kindBadgeCx - badgeR) + ',' + kindBadgeCy + '" style="fill:none;stroke:' + kColor + ';stroke-width:0.9;opacity:' + badgeOpacity + '"/>';
       } else if (nk === 'axiom') {
-        svg += '<polygon points="' + kindBadgeCx + ',' + (kindBadgeCy - 3) + ' ' + (kindBadgeCx + 3) + ',' + (kindBadgeCy + 2.5) + ' ' + (kindBadgeCx - 3) + ',' + (kindBadgeCy + 2.5) + '" style="fill:var(--cyan);stroke:var(--cyan);stroke-width:0.8;opacity:0.7"/>';
+        svg += '<polygon points="' + kindBadgeCx + ',' + (kindBadgeCy - badgeR) + ' ' + (kindBadgeCx + badgeR) + ',' + (kindBadgeCy + badgeR*0.85) + ' ' + (kindBadgeCx - badgeR) + ',' + (kindBadgeCy + badgeR*0.85) + '" style="fill:' + kColor + ';stroke:' + kColor + ';stroke-width:0.9;opacity:' + badgeOpacity + '"/>';
       } else if (nk === 'structure' || nk === 'class') {
-        // Hexagon
         var hx = kindBadgeCx, hy = kindBadgeCy;
         var pts = [];
         for (var _hi = 0; _hi < 6; _hi++) {
           var _ang = (_hi * 60 - 30) * Math.PI / 180;
-          pts.push((hx + 3 * Math.cos(_ang)).toFixed(2) + ',' + (hy + 3 * Math.sin(_ang)).toFixed(2));
+          pts.push((hx + badgeR * Math.cos(_ang)).toFixed(2) + ',' + (hy + badgeR * Math.sin(_ang)).toFixed(2));
         }
-        svg += '<polygon points="' + pts.join(' ') + '" style="fill:none;stroke:' + kindBadgeColor + ';stroke-width:0.8;opacity:0.5"/>';
+        svg += '<polygon points="' + pts.join(' ') + '" style="fill:none;stroke:' + kColor + ';stroke-width:0.9;opacity:' + badgeOpacity + '"/>';
+      } else if (colorModeKind && (nk === 'theorem' || nk === 'lemma')) {
+        // In Kind color mode, theorems get a filled green dot so they're not invisible.
+        svg += '<circle cx="' + kindBadgeCx + '" cy="' + kindBadgeCy + '" r="' + badgeR + '" style="fill:none;stroke:var(--green);stroke-width:0.9;opacity:' + badgeOpacity + '"/>';
       }
-      // theorem/lemma → no badge (default)
     }
     // Frontier breathing pulse (session 253)
     if (n.isFrontier || (n.status === 'stuck')) {
@@ -6140,18 +6447,29 @@ function _renderGraphInner(graphEl) {
     svg += '<text x="'+(px-nw/2+10)+'" y="'+(py+nh/2-5)+'" font-size="6.5" style="fill:'+starColor+'"'
       + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+(diffLabel[n.difficulty] || "\u2605")+'</text>';
 
-    // Session activity sparkline: tiny polyline showing proof activity over recent sessions
-    var _um = appData && appData.universeMetrics;
-    if (!isAudit && !isPlanned && !ns.isSimulation && n.file && _um) {
-      var tpFileSpk = n.file.indexOf('PhysProof/') === 0 ? n.file.substring(10) : (n.file || '');
-      var tpSpk = _um.temperature && _um.temperature.per_node && _um.temperature.per_node[tpFileSpk];
-      var spkHistory = tpSpk && tpSpk.session_proofs;
-      if (!spkHistory && tpSpk && tpSpk.total_proofs > 0) {
-        // Synthesize from available data: peak session creates a spike
-        var peakS = tpSpk.peak_session || 200;
-        spkHistory = [];
-        for (var si2 = 0; si2 < 8; si2++) {
-          spkHistory.push(si2 === 4 ? tpSpk.recent_proofs : 0);
+    // Session activity sparkline: tiny polyline showing proof activity over recent sessions.
+    // Session 308: primary source is node.sparkSeries (built from attempt_history in mergeApiData).
+    //              Fallback remains universeMetrics.temperature.per_node for nodes not in attempt history.
+    if (!isAudit && !isPlanned && !ns.isSimulation) {
+      var spkHistory = null;
+      var spkTemp = null;
+      if (n.sparkSeries && n.sparkSeries.length >= 2) {
+        spkHistory = n.sparkSeries;
+      } else {
+        var _um = appData && appData.universeMetrics;
+        if (n.file && _um) {
+          var tpFileSpk = n.file.indexOf('PhysProof/') === 0 ? n.file.substring(10) : (n.file || '');
+          var tpSpk = _um.temperature && _um.temperature.per_node && _um.temperature.per_node[tpFileSpk];
+          if (tpSpk) {
+            spkHistory = tpSpk.session_proofs;
+            if (!spkHistory && tpSpk.total_proofs > 0) {
+              spkHistory = [];
+              for (var si2 = 0; si2 < 8; si2++) {
+                spkHistory.push(si2 === 4 ? tpSpk.recent_proofs : 0);
+              }
+            }
+            spkTemp = tpSpk.temperature;
+          }
         }
       }
       if (spkHistory && spkHistory.length >= 2) {
@@ -6163,13 +6481,19 @@ function _renderGraphInner(graphEl) {
           if (spkHistory[ssi] > spkMax) spkMax = spkHistory[ssi];
         }
         var spkPts = [];
-        var spkLen = Math.min(spkHistory.length, 10);
+        var spkLen = Math.min(spkHistory.length, 12);
         for (var spi = 0; spi < spkLen; spi++) {
-          var sx = spkX0 + (spi / (spkLen - 1)) * spkW;
-          var sy = spkY0 + spkH - (spkHistory[spkHistory.length - spkLen + spi] / spkMax) * spkH;
-          spkPts.push(sx.toFixed(1) + ',' + sy.toFixed(1));
+          var ax = spkX0 + (spi / (spkLen - 1)) * spkW;
+          var ay = spkY0 + spkH - (spkHistory[spkHistory.length - spkLen + spi] / spkMax) * spkH;
+          spkPts.push(ax.toFixed(1) + ',' + ay.toFixed(1));
         }
-        var spkColor = tpSpk && tpSpk.temperature > 0.3 ? 'var(--amber)' : tpSpk && tpSpk.temperature > 0 ? 'var(--cyan)' : 'var(--text3)';
+        // Color by temperature if available; otherwise by last-value recency (cyan=recent, text3=dormant).
+        var lastVal = spkHistory[spkHistory.length - 1];
+        var spkColor;
+        if (spkTemp !== null && spkTemp > 0.3) spkColor = 'var(--amber)';
+        else if (spkTemp !== null && spkTemp > 0) spkColor = 'var(--cyan)';
+        else if (lastVal > 0) spkColor = 'var(--cyan)';
+        else spkColor = 'var(--text3)';
         svg += '<polyline points="' + spkPts.join(' ') + '" fill="none" stroke="' + spkColor + '" stroke-width="1" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>';
       }
     }
@@ -6592,6 +6916,12 @@ function setupHoverMinicard(graphEl) {
 
   graphEl.querySelectorAll('g[data-id]').forEach(function(el) {
     el.addEventListener('mouseenter', function(evt) {
+      // Session 308: focus+context fisheye.
+      var hid = el.getAttribute('data-id');
+      if (hid && hid !== _graphHoverFocusId) {
+        _graphHoverFocusId = hid;
+        try { _applyGraphFilterOpacity(); } catch (_) {}
+      }
       if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
       if (showTimer) clearTimeout(showTimer);
       showTimer = setTimeout(function() {
@@ -6638,6 +6968,15 @@ function setupHoverMinicard(graphEl) {
         card.style.opacity = '0';
         setTimeout(function() { card.style.display = 'none'; }, 130);
       }, 100);
+      // Session 308: clear focus after small delay so micro-motion between
+      // nodes doesn't strobe the fisheye.
+      var thisId = el.getAttribute('data-id');
+      setTimeout(function() {
+        if (_graphHoverFocusId === thisId) {
+          _graphHoverFocusId = null;
+          try { _applyGraphFilterOpacity(); } catch (_) {}
+        }
+      }, 140);
     });
   });
 }
@@ -6692,7 +7031,7 @@ function updateSelection() {
     el.style.display = show ? "inline" : "none";
   });
   // Sorry-level dependency edges: highlight connected ones when node is selected
-  if (showSorryDeps) {
+  if (GRAPH_OVERLAYS.sorryDeps) {
     graphEl.querySelectorAll(".sorry-dep-edge").forEach(function(el) {
       var from = el.getAttribute("data-dep-from");
       var to = el.getAttribute("data-dep-to");
@@ -8836,19 +9175,64 @@ function renderLegend() {
   var legendEl = document.getElementById("legend");
   if (!legendEl) return;
   var html = '<div class="legend" style="align-items:center">';
-  // Status legend
-  Object.keys(STATUS_COLORS).forEach(function(s) {
-    var icon = STATUS_ICONS[s] || '\u25CF';
-    html += '<div class="legend-item"><span style="color:'+STATUS_COLORS[s]+';font-size:11px">' + icon + '</span>'+s+'</div>';
-  });
-  html += '<div class="legend-item"><span style="color:var(--status-done);font-weight:700">\u2713</span> proven</div>';
-  html += '<div class="legend-item"><span style="color:var(--pink);font-size:9px;letter-spacing:-2px">\u25A1\u25A1</span>milestone</div>';
-  html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical</div>';
-  html += '<div class="legend-item"><span style="color:var(--warning-text);font-size:9px">\u26A0</span> tainted</div>';
-  if (showSorryDeps) {
-    html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--red);vertical-align:middle"></span> high (5+)</div>';
-    html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--amber);vertical-align:middle"></span> med (2-4)</div>';
-    html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> critical chain</div>';
+  var _mode = (typeof GRAPH_COLOR_MODE === 'string') ? GRAPH_COLOR_MODE : 'status';
+  function _legSw(color, label, title) {
+    return '<div class="legend-item" title="' + (title ? esc(title) : '') + '"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+color+';vertical-align:middle;margin-right:4px"></span>' + esc(label) + '</div>';
+  }
+  if (_mode === 'status') {
+    Object.keys(STATUS_COLORS).forEach(function(s) {
+      var icon = STATUS_ICONS[s] || '\u25CF';
+      html += '<div class="legend-item"><span style="color:'+STATUS_COLORS[s]+';font-size:11px">' + icon + '</span>'+s+'</div>';
+    });
+    html += '<div class="legend-item"><span style="color:var(--status-done);font-weight:700">\u2713</span> proven</div>';
+    html += '<div class="legend-item"><span style="color:var(--pink);font-size:9px;letter-spacing:-2px">\u25A1\u25A1</span>milestone</div>';
+  } else if (_mode === 'kind') {
+    // Session 308: legend shapes match the in-node kind glyphs so users can
+    // look up a node at a glance: circle=theorem, square=def, diamond=instance,
+    // triangle=axiom, hexagon=structure/class.
+    function _legShape(shape, color, label, title) {
+      var inner;
+      if (shape === 'circle')         inner = '<svg width="10" height="10" viewBox="0 0 10 10" style="vertical-align:middle;margin-right:4px"><circle cx="5" cy="5" r="3.2" fill="none" stroke="'+color+'" stroke-width="1"/></svg>';
+      else if (shape === 'square')    inner = '<svg width="10" height="10" viewBox="0 0 10 10" style="vertical-align:middle;margin-right:4px"><rect x="1.5" y="1.5" width="7" height="7" rx="1.3" fill="none" stroke="'+color+'" stroke-width="1"/></svg>';
+      else if (shape === 'diamond')   inner = '<svg width="10" height="10" viewBox="0 0 10 10" style="vertical-align:middle;margin-right:4px"><polygon points="5,1 9,5 5,9 1,5" fill="none" stroke="'+color+'" stroke-width="1"/></svg>';
+      else if (shape === 'triangle')  inner = '<svg width="10" height="10" viewBox="0 0 10 10" style="vertical-align:middle;margin-right:4px"><polygon points="5,1 9,8.5 1,8.5" fill="'+color+'" stroke="'+color+'" stroke-width="1"/></svg>';
+      else if (shape === 'hexagon')   inner = '<svg width="10" height="10" viewBox="0 0 10 10" style="vertical-align:middle;margin-right:4px"><polygon points="8.46,6.5 5,8.5 1.54,6.5 1.54,3.5 5,1.5 8.46,3.5" fill="none" stroke="'+color+'" stroke-width="1"/></svg>';
+      else                            inner = '<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+color+';vertical-align:middle;margin-right:4px"></span>';
+      return '<div class="legend-item" title="' + (title ? esc(title) : '') + '">' + inner + esc(label) + '</div>';
+    }
+    html += _legShape('circle',   'var(--green)',  'theorem/lemma',   'Lemmas + theorems: most of the project. Circle glyph in Kind mode.');
+    html += _legShape('square',   'var(--cyan)',   'def/opaque',      'Definitions (contagion risk if sorry-backed). Rounded-square glyph.');
+    html += _legShape('diamond',  'var(--purple)', 'instance',        'Typeclass instances. Diamond glyph.');
+    html += _legShape('triangle', 'var(--coral)',  'axiom',           'Declared axioms. Filled-triangle glyph.');
+    html += _legShape('hexagon',  'var(--amber)',  'structure/class', 'Structure + class declarations. Hexagon glyph.');
+    html += _legSw('var(--text3)',  'other',           'Unclassified kinds.');
+  } else if (_mode === 'trust') {
+    html += _legSw('var(--green)', 'pristine',      'trust 0: no non-Mathlib-debt axioms.');
+    html += _legSw('var(--cyan)',  'mathlib-debt',  'trust 1-2: principled Mathlib-debt only.');
+    html += _legSw('var(--amber)', 'physics-axiom', 'trust 3-5: physics / placeholder axioms.');
+    html += _legSw('var(--coral)', 'open-sorry',    'trust 6: transitive closure still has an open sorry.');
+  } else if (_mode === 'heat') {
+    html += _legSw('var(--text3)', 'leaf (0)',    'Blocks nothing downstream.');
+    html += _legSw('var(--cyan)',  'light (1-3)', 'Unblocks 1-3 downstream nodes.');
+    html += _legSw('var(--amber)', 'warm (4-7)',  'Unblocks 4-7 downstream nodes.');
+    html += _legSw('var(--coral)', 'hot (8+)',    'Unblocks 8+ downstream nodes: critical hub.');
+  } else if (_mode === 'recency') {
+    html += _legSw('var(--green)', '<3 sessions',    'Hot edge of active work.');
+    html += _legSw('var(--cyan)',  '3-10 sessions',  'Recently proved.');
+    html += _legSw('var(--amber)', '10-30 sessions', 'Older work.');
+    html += _legSw('var(--text3)', 'older / unknown','Long ago or never recorded.');
+  }
+  // Structural indicators, always shown.
+  html += '<span style="display:inline-block;width:1px;height:14px;background:var(--border);margin:0 6px;vertical-align:middle"></span>';
+  html += '<div class="legend-item" title="Lies on a critical path."><span style="display:inline-block;width:14px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical</div>';
+  html += '<div class="legend-item" title="Audit findings present."><span style="color:var(--warning-text);font-size:9px">\u26A0</span> tainted</div>';
+  if (GRAPH_OVERLAYS.sorryDeps) {
+    html += '<div class="legend-item" title="Sorry-level edges: 5+ downstream depend."><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--red);vertical-align:middle"></span> high (5+)</div>';
+    html += '<div class="legend-item" title="Sorry-level edges: 2-4 downstream depend."><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--amber);vertical-align:middle"></span> med (2-4)</div>';
+    html += '<div class="legend-item" title="Sorry-level edges on a critical chain."><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> critical chain</div>';
+  }
+  if (GRAPH_OVERLAYS.contagion) {
+    html += '<div class="legend-item" title="Contagion edge: source tainted, target silently unsound."><span style="display:inline-block;width:14px;height:0;border-top:1.5px dashed var(--red);vertical-align:middle"></span> contagion</div>';
   }
   html += '</div>';
   legendEl.innerHTML = html;
@@ -8881,7 +9265,8 @@ function renderGraphControls() {
     {k:'layer',    label:'Layer',    title:'Wheeler-style three layers: Computation (bottom) / Information Bridge (middle) / Physics (top). Shows how each proof bridges information to physical reality.'},
     {k:'track',    label:'Track',    title:'Parallel build tracks A-H. Groups nodes by which independent proof track they belong to — useful when parallelizing work across agents.'},
     {k:'pillar',   label:'Pillar',   title:'The four attack pillars: Yang-Mills mass gap, GUT ladder, Bootstrap loop, Riemann spectral bridge. Shows strategic grouping of the proof attack.'},
-    {k:'frontier', label:'Frontier', title:'Only open/stuck nodes plus their 1-hop context (immediate dependencies and dependents). Hides completed work to focus on active frontier.'}
+    {k:'cluster',  label:'Cluster',  title:'The finest-grained grouping: ~30 clusters derived from Lean file paths (e.g. causal-sets, spectral-theorem, awareness). Most physics-intuitive lens for navigating by topic.'},
+    {k:'frontier', label:'Frontier', title:'Only open/stuck/frontier nodes plus their 1-hop context. Hides completed work to focus on active frontier.'}
   ];
   // Camera-lens icon (52x52) — realistic stack:
   //   housing (anodized) -> focus ring (knurled) -> coating ring -> glass with
@@ -9017,9 +9402,20 @@ function renderGraphControls() {
   });
   html += '</div>';
   // --- Overlay toggles ---
-  html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Overlay</span>';
-  html += '<button title="Show sorry-level dependency edges" onclick="toggleSorryDeps()" style="' + btnStyle + 'border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + ';font-weight:' + (showSorryDeps ? '700' : '500') + '">' + (showSorryDeps ? 'Deps ✓' : 'Deps') + '</button>';
-  html += '<button title="Show proof timeline panel" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
+  // Session 308 redesign: Critical and Contagion are now real toggles (were dead URL flags).
+  // They control persistent "always-on" overlays independent of node selection.
+  var overlayChoices = [
+    {k:'criticalPath', label:'Critical',  color:'var(--edge-critical)', title:'Persistent highlight of the 3 critical paths (Yang-Mills spectral chain, Wheeler bootstrap loop, Riemann spectral bridge) even when no node is selected.'},
+    {k:'contagion',    label:'Contagion', color:'var(--red)',           title:'Red dashed edges from tainted / axiom-contaminated nodes to everything they poison downstream. Use to audit which proofs rest on shaky ground.'},
+    {k:'sorryDeps',    label:'Deps',      color:'var(--purple)',        title:'Sorry-level dependency edges: per-sorry "blocks" relationships, weighted by cascade count. Complements node-level edges; useful for spotting tight clusters of linked work.'}
+  ];
+  html += '<div style="' + groupStyle + '" title="Additive overlays — toggle on to show extra edges or highlights"><span style="' + labelStyle + '">Overlay</span>';
+  overlayChoices.forEach(function(c) {
+    var act = !!GRAPH_OVERLAYS[c.k];
+    var handler = 'toggle' + c.k.charAt(0).toUpperCase() + c.k.slice(1) + '()';
+    html += '<button title="'+c.title+'" onclick="'+handler+'" style="' + btnStyle + 'border:1px solid ' + (act ? c.color : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, ' + c.color + ' 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? c.color : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
+  });
+  html += '<button title="Show proof timeline panel below the graph" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
   html += '</div>';
   // --- Pathway dropdown ---
   var selectStyle = 'font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--bg2);color:var(--text2);line-height:1.3;';
@@ -9060,6 +9456,16 @@ function _lensCenterSymbol(lens) {
            + '<line x1="17.5" y1="11.5" x2="17.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
            + '<line x1="20"   y1="11.5" x2="20"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
            + '<line x1="11"   y1="20.5" x2="21"   y2="20.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>';
+    case 'cluster':
+      // Three small dotted clusters = grouped nodes
+      return '<circle cx="13" cy="13.5" r="0.9" fill="currentColor"/>'
+           + '<circle cx="15.2" cy="12.2" r="0.9" fill="currentColor"/>'
+           + '<circle cx="14.2" cy="15.1" r="0.9" fill="currentColor"/>'
+           + '<circle cx="19" cy="14.2" r="0.9" fill="currentColor"/>'
+           + '<circle cx="20.3" cy="16.5" r="0.9" fill="currentColor"/>'
+           + '<circle cx="17.5" cy="19.5" r="0.9" fill="currentColor"/>'
+           + '<circle cx="15.5" cy="20" r="0.9" fill="currentColor"/>'
+           + '<circle cx="13" cy="18.5" r="0.9" fill="currentColor"/>';
     case 'frontier':
       // Sun on horizon = the work-frontier
       return '<circle cx="16" cy="14.6" r="2.4" fill="currentColor"/>'
@@ -9132,7 +9538,7 @@ function setupLensMouseTracking() {
 }
 
 function setGraphLens(lens) {
-  if (['phase','track','layer','pillar','frontier'].indexOf(lens) < 0) return;
+  if (['phase','track','layer','pillar','cluster','frontier'].indexOf(lens) < 0) return;
   GRAPH_LENS = lens;
   _writeGraphStateToURL();
   renderGraph();
@@ -9158,30 +9564,114 @@ function toggleGraphFilter(key) {
   renderLegend();
   _applyGraphFilterOpacity();
 }
+// Session 308: per-node dimming via <g data-id="..."> wrappers at shell.js:5996.
+// Matches the active filter set AND the search query AND the hover focus state.
+// Hover focus creates a 2-hop fisheye: focused node opacity 1.0, 1-hop 0.85, 2-hop 0.55,
+// everything else dims to 0.12. Filter/search wins over focus (dimmed nodes stay dim).
+var _graphHoverFocusId = null;
 function _applyGraphFilterOpacity() {
-  // Fade nodes failing any active filter to 20% opacity via inline style on their wrapper.
-  // Since nodes aren't in a single group, we use a CSS filter on the SVG + per-rect class below.
   var root = document.getElementById('graph-svg');
-  if (!root) return;
+  if (!root || typeof NODES === 'undefined') return;
+  var anyFilter = !!(GRAPH_FILTERS && (GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
+  var q = (GRAPH_SEARCH || '').trim().toLowerCase();
+  var anySearch = q.length > 0;
   var matches = {};
   NODES.forEach(function(n) {
     var pass = true;
     if (GRAPH_FILTERS.hideProved && n.status === 'done' && (!n.sorry || n.sorry === 0)) pass = false;
     if (GRAPH_FILTERS.onlyFrontier && !(n.isFrontier || n.status === 'open' || n.status === 'stuck')) pass = false;
     if (GRAPH_FILTERS.axiomOnly && (n.kind || '').toLowerCase() !== 'axiom') pass = false;
+    if (pass && anySearch) {
+      var hay = ((n.label || '') + ' ' + (n.id || '') + ' ' + (n.file || '') + ' ' + (n.cluster || '') + ' ' + (n.ref || '')).toLowerCase();
+      if (hay.indexOf(q) < 0) pass = false;
+    }
     if (pass) matches[n.id] = true;
   });
-  var rects = root.querySelectorAll('svg rect');
-  if (!Object.keys(GRAPH_FILTERS).some(function(k) { return GRAPH_FILTERS[k]; })) {
-    rects.forEach(function(r) { r.style.opacity = ''; });
-    return;
+  // Compute hover focus set (1-hop + 2-hop BFS). Restrict to matches-only to
+  // avoid surfacing hidden-by-filter nodes.
+  var focusDist = null;
+  if (_graphHoverFocusId && (!anyFilter && !anySearch || matches[_graphHoverFocusId])) {
+    focusDist = {};
+    focusDist[_graphHoverFocusId] = 0;
+    var frontier = [_graphHoverFocusId];
+    for (var d = 1; d <= 2 && frontier.length; d++) {
+      var next = [];
+      for (var i = 0; i < frontier.length; i++) {
+        var neigh = ADJ[frontier[i]] || {};
+        for (var k in neigh) {
+          if (focusDist[k] === undefined && (anyFilter || anySearch ? matches[k] : true)) {
+            focusDist[k] = d;
+            next.push(k);
+          }
+        }
+      }
+      frontier = next;
+    }
   }
-  // Without data-node-id wrappers, per-node dimming is limited. For now, we rely on
-  // the re-render (renderGraph) to respect the filters in layout — see getNodeStyle.
+  var groups = root.querySelectorAll('g[data-id]');
+  groups.forEach(function(g) {
+    var id = g.getAttribute('data-id');
+    // Resolve visibility: filter+search first, then hover-fisheye within that.
+    var allowed = !anyFilter && !anySearch ? true : !!matches[id];
+    var op, pe;
+    if (!allowed) { op = '0.12'; pe = 'none'; }
+    else if (focusDist) {
+      var d2 = focusDist[id];
+      if (d2 === 0) { op = '1';    pe = ''; }
+      else if (d2 === 1) { op = '0.9'; pe = ''; }
+      else if (d2 === 2) { op = '0.55'; pe = ''; }
+      else            { op = '0.15'; pe = ''; }
+    } else if (!anyFilter && !anySearch) {
+      op = ''; pe = '';
+    } else {
+      op = '1'; pe = '';
+    }
+    g.style.opacity = op;
+    g.style.pointerEvents = pe;
+  });
+  // Update the search count pill.
+  var countEl = document.getElementById('graph-search-count');
+  if (countEl) {
+    if (anySearch) {
+      var matchCount = Object.keys(matches).length;
+      countEl.textContent = matchCount + ' of ' + NODES.length;
+    } else {
+      countEl.textContent = '';
+    }
+  }
+}
+
+// Session 308: search-as-filter debounced input handler.
+var _graphSearchTimer = null;
+function onGraphSearchInput(v) {
+  GRAPH_SEARCH = v || '';
+  if (_graphSearchTimer) clearTimeout(_graphSearchTimer);
+  _graphSearchTimer = setTimeout(function() {
+    _applyGraphFilterOpacity();
+  }, 90);
+}
+function clearGraphSearch() {
+  GRAPH_SEARCH = '';
+  var inp = document.getElementById('graph-search');
+  if (inp) inp.value = '';
+  _applyGraphFilterOpacity();
 }
 
 function toggleSorryDeps() {
-  showSorryDeps = !showSorryDeps;
+  GRAPH_OVERLAYS.sorryDeps = !GRAPH_OVERLAYS.sorryDeps;
+  _writeGraphStateToURL();
+  renderGraph();
+  renderLegend();
+}
+function toggleCriticalPath() {
+  GRAPH_OVERLAYS.criticalPath = !GRAPH_OVERLAYS.criticalPath;
+  _writeGraphStateToURL();
+  renderGraph();
+  renderLegend();
+}
+function toggleContagion() {
+  GRAPH_OVERLAYS.contagion = !GRAPH_OVERLAYS.contagion;
+  _writeGraphStateToURL();
   renderGraph();
   renderLegend();
 }
@@ -10855,8 +11345,6 @@ var CLAIM_DATASET_MAP = {
 
 // Graph coloring mode: 'status' (default) or 'grounding'
 var graphColorMode = 'status';
-// Show sorry-level dependency edges in graph
-var showSorryDeps = false;
 // Show proof timeline overlay
 var showTimeline = false;
 
@@ -11185,7 +11673,7 @@ var FORMAL_BOUNDS = [
     id: 'glueball-hierarchy',
     name: 'Glueball Mass Hierarchy',
     description: 'Lattice QCD mass spectrum: 0++ < 2++ < 0-+ with disjoint intervals \u2014 proved in Lean',
-    leanModule: 'PhysProof.Validation.GlueballTest',
+    leanModule: 'PhysProof.Validation.ParticlePhysics.GlueballTest',
     leanStatus: 'proved',
     bound: { type: 'lower', value: 1.66, label: 'm(0++) > 1.66 GeV (mass gap)' },
     dataset: 'latticeQCD',
@@ -11196,7 +11684,7 @@ var FORMAL_BOUNDS = [
     id: 'asymptotic-freedom',
     name: 'Asymptotic Freedom Running',
     description: '\u03b1_s decreases monotonically with energy \u2014 disjoint intervals proved in Lean',
-    leanModule: 'PhysProof.Validation.AsymptoticFreedomTest',
+    leanModule: 'PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest',
     leanStatus: 'proved',
     bound: { type: 'lower', value: 0.0829, label: '\u03b1_s(1 TeV) > 0.0829 (still coupled)' },
     dataset: 'couplingRunning',
@@ -11207,7 +11695,7 @@ var FORMAL_BOUNDS = [
     id: 'hubble-tension',
     name: 'Hubble Tension',
     description: 'Planck and SH0ES H\u2080 intervals are disjoint (>4\u03c3) \u2014 proved in Lean',
-    leanModule: 'PhysProof.Validation.CMBTest',
+    leanModule: 'PhysProof.Validation.CosmologyGravity.CMBTest',
     leanStatus: 'proved',
     bound: { type: 'tension', value: 4.1, label: 'Gap = 4.1 km/s/Mpc between intervals' },
     dataset: 'cmbCosmology',
@@ -11218,7 +11706,7 @@ var FORMAL_BOUNDS = [
     id: 'weinberg-angle',
     name: 'Weinberg Angle (m_W/m_Z)',
     description: 'SM predicts m_W/m_Z = cos\u03b8_W \u2248 0.8815 \u2014 measured ratio proved in [0.87, 0.89] in Lean',
-    leanModule: 'PhysProof.Validation.WBosonTest',
+    leanModule: 'PhysProof.Validation.ParticlePhysics.WBosonTest',
     leanStatus: 'proved',
     bound: { type: 'range', value: 0.8815, label: 'm_W/m_Z \u2208 [0.87, 0.89]' },
     dataset: 'cernLHC',
@@ -11229,7 +11717,7 @@ var FORMAL_BOUNDS = [
     id: 'electron-gminus2',
     name: 'Electron g-2 Precision',
     description: 'Most precise test in physics \u2014 QED prediction agrees to 13 significant figures',
-    leanModule: 'PhysProof.Validation.ElectronGMinus2Test',
+    leanModule: 'PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test',
     leanStatus: 'validated',
     bound: { type: 'lower', value: 0.00115965, label: 'a_e > 0 (QED correction exists)' },
     dataset: 'electronGMinus2',
@@ -11240,7 +11728,7 @@ var FORMAL_BOUNDS = [
     id: 'muon-gminus2-tension',
     name: 'Muon g-2 Anomaly',
     description: 'Fermilab and SM prediction intervals are disjoint (5\u03c3) \u2014 proved in Lean',
-    leanModule: 'PhysProof.Validation.MuonGMinus2Test',
+    leanModule: 'PhysProof.Validation.ParticlePhysics.MuonGMinus2Test',
     leanStatus: 'proved',
     bound: { type: 'tension', value: 249, label: '\u0394a_\u03bc = 249\u00d710\u207b\u00b9\u00b9 (5\u03c3)' },
     dataset: 'muonGMinus2',
@@ -11251,7 +11739,7 @@ var FORMAL_BOUNDS = [
     id: 'bcs-gap-ratio',
     name: 'BCS Universal Gap Ratio',
     description: '2\u0394/kT_c = 3.528 \u2014 measured ratio proved consistent with [3.50, 3.56] in Lean',
-    leanModule: 'PhysProof.Validation.SuperconductorTest',
+    leanModule: 'PhysProof.Validation.CondensedMatter.SuperconductorTest',
     leanStatus: 'proved',
     bound: { type: 'range', value: 3.528, label: '2\u0394/kT_c \u2208 [3.50, 3.56]' },
     dataset: 'superconductor',
@@ -11262,7 +11750,7 @@ var FORMAL_BOUNDS = [
     id: 'top-yukawa',
     name: 'Top Yukawa Coupling',
     description: 'Top quark Yukawa y_t = \u221a2 m_t/v \u2248 1 \u2014 m_t/v \u2208 [0.69, 0.72] proved in Lean',
-    leanModule: 'PhysProof.Validation.TopQuarkTest',
+    leanModule: 'PhysProof.Validation.ParticlePhysics.TopQuarkTest',
     leanStatus: 'proved',
     bound: { type: 'range', value: 0.701, label: 'm_t/v \u2208 [0.69, 0.72]' },
     dataset: 'topQuark',
@@ -11540,9 +12028,9 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'Continuum extrapolation (4 lattice spacings)', value: 'r\u2080m = 4.21(11)(4)', verdict: 'supports', detail: 'O(a\u00b2) scaling confirms asymptotic freedom. The gap persists as a \u2192 0. This is the continuum limit our ContinuumLimit.lean formalizes.', source: 'Morningstar-Peardon Fig. 8' },
         { measurement: 'Large-N\u2082 scaling', value: 'm/\u221a\u03c3 \u2192 const as N\u2082 \u2192 \u221e', verdict: 'supports', detail: 'Gap survives the large-N limit. Suggests the mass gap is a generic feature of non-Abelian gauge theories, not specific to SU(3).', source: 'Lucini-Teper-Wenger 2004' },
         { measurement: 'Proton mass (938.27 MeV)', value: '99% from QCD binding', verdict: 'supports', detail: 'Quark masses account for ~1% of proton mass. The rest is pure QCD binding energy. The mass gap explains why protons (and thus all visible matter) have mass.', source: 'PDG 2024' },
-        { measurement: 'Glueball hierarchy (disjoint intervals)', value: '0++ < 2++ < 0-+ PROVED', verdict: 'proved', detail: 'GlueballTest.lean proves the mass hierarchy with disjoint uncertainty intervals: 0++ upper (1.760) < 2++ lower (2.360). Not just central values \u2014 rigorous interval separation.', source: 'PhysProof.Validation.GlueballTest' },
-        { measurement: 'Asymptotic freedom (disjoint \u03b1_s)', value: '\u03b1_s running PROVED', verdict: 'proved', detail: 'AsymptoticFreedomTest.lean proves \u03b1_s intervals at m_\u03c4, M_Z, and 1 TeV are pairwise disjoint. Monotone decrease is rigorous, not just central-value comparison.', source: 'PhysProof.Validation.AsymptoticFreedomTest' },
-        { measurement: 'Quark mass spectrum', value: 'm_u < m_d < m_s << m_c < m_b', verdict: 'validates', detail: 'QuarkMassTest.lean: full quark mass hierarchy with isospin ratio m_d/m_u \u2208 [1.8, 2.8] and chiral ratio m_s/m_ud \u2208 [25, 30]. Non-zero m_u rules out strong CP solution.', source: 'PhysProof.Validation.QuarkMassTest' },
+        { measurement: 'Glueball hierarchy (disjoint intervals)', value: '0++ < 2++ < 0-+ PROVED', verdict: 'proved', detail: 'GlueballTest.lean proves the mass hierarchy with disjoint uncertainty intervals: 0++ upper (1.760) < 2++ lower (2.360). Not just central values \u2014 rigorous interval separation.', source: 'PhysProof.Validation.ParticlePhysics.GlueballTest' },
+        { measurement: 'Asymptotic freedom (disjoint \u03b1_s)', value: '\u03b1_s running PROVED', verdict: 'proved', detail: 'AsymptoticFreedomTest.lean proves \u03b1_s intervals at m_\u03c4, M_Z, and 1 TeV are pairwise disjoint. Monotone decrease is rigorous, not just central-value comparison.', source: 'PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest' },
+        { measurement: 'Quark mass spectrum', value: 'm_u < m_d < m_s << m_c < m_b', verdict: 'validates', detail: 'QuarkMassTest.lean: full quark mass hierarchy with isospin ratio m_d/m_u \u2208 [1.8, 2.8] and chiral ratio m_s/m_ud \u2208 [25, 30]. Non-zero m_u rules out strong CP solution.', source: 'PhysProof.Validation.ParticlePhysics.QuarkMassTest' },
       ],
       whatRemains: 'Rigorous proof that the continuum limit exists, satisfies Wightman axioms, and has \u0394 > 0. The lattice data is overwhelming (>34\u03c3), but a formal proof requires completing the constructive QFT pipeline in Lean4.'
     },
@@ -11578,8 +12066,8 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'GW150914 area theorem', value: '\u0394A > 0 confirmed', verdict: 'supports', detail: 'First gravitational wave detection. Final BH area > sum of initial areas. Confirms Hawking area theorem (\u0394S \u2265 0). Direct test of BH thermodynamics.', source: 'LIGO/Virgo PRL 116, 2016' },
         { measurement: 'Hawking temperature vs CMB', value: 'T_H \u226a T_CMB', verdict: 'consistent', detail: 'For stellar BHs, T_H ~ 10\u207b\u2078 K vs CMB at 2.725 K. Explains why Hawking radiation is undetectable. Consistent with but not yet direct evidence.', source: 'Hawking 1975, COBE/Planck' },
         { measurement: 'Casimir effect', value: 'Measured to 1% precision', verdict: 'supports', detail: 'Vacuum energy between plates matches QFT prediction. Demonstrates that the quantum vacuum has real, measurable energy content that Bekenstein bounds constrain.', source: 'Lamoreaux 1997, Bressi et al. 2002' },
-        { measurement: 'M87* shadow diameter', value: '42 \u00b1 3 \u03bcas (GR consistent)', verdict: 'validates', detail: 'BlackHoleTest.lean: EHT shadow diameter proved consistent with GR prediction [38, 46] \u03bcas. Strong-field GR validated near the event horizon.', source: 'PhysProof.Validation.BlackHoleTest (EHT 2019)' },
-        { measurement: 'Sgr A* shadow diameter', value: '51.8 \u00b1 2.3 \u03bcas', verdict: 'validates', detail: 'BlackHoleTest.lean: Milky Way center black hole shadow proved consistent with GR [47, 56] \u03bcas. Two independent BH observations confirm GR across mass scales.', source: 'PhysProof.Validation.BlackHoleTest (EHT 2022)' },
+        { measurement: 'M87* shadow diameter', value: '42 \u00b1 3 \u03bcas (GR consistent)', verdict: 'validates', detail: 'BlackHoleTest.lean: EHT shadow diameter proved consistent with GR prediction [38, 46] \u03bcas. Strong-field GR validated near the event horizon.', source: 'PhysProof.Validation.CosmologyGravity.BlackHoleTest (EHT 2019)' },
+        { measurement: 'Sgr A* shadow diameter', value: '51.8 \u00b1 2.3 \u03bcas', verdict: 'validates', detail: 'BlackHoleTest.lean: Milky Way center black hole shadow proved consistent with GR [47, 56] \u03bcas. Two independent BH observations confirm GR across mass scales.', source: 'PhysProof.Validation.CosmologyGravity.BlackHoleTest (EHT 2022)' },
       ],
       whatRemains: 'Bound is proved (sorry-free). Connecting it rigorously to holographic entropy (Ryu-Takayanagi) and the pregeometry program: showing spacetime itself emerges from information-theoretic constraints. 23 open sorrys across computable physics and pregeometry tracks.'
     },
@@ -11614,9 +12102,9 @@ var NARRATIVE_CLAIMS = [
         { measurement: '\u03c0\u2070\u2192\u03b3\u03b3 anomaly rate', value: '7.82 \u00b1 0.22 eV', verdict: 'validates', detail: 'Rate \u221d N_c\u00b2 from ABJ anomaly. Confirms N_c=3 to 2%, proving anomalies are real physics and cancel correctly in the full SM exactly as SU(5) predicts.', source: 'PDG 2024' },
         { measurement: 'Proton decay \u03c4 > 2.4\u00d710\u00b3\u2074 yr', value: 'Rules out minimal SU(5)', verdict: 'supports', detail: 'Super-Kamiokande limit rules out minimal Georgi-Glashow (\u03c4~10\u00b3\u00b9). Non-minimal SU(5) and Spin(10) survive. Hyper-K (~2027) will probe 10\u00b3\u2075 yr.', source: 'Super-Kamiokande 2020' },
         { measurement: 'Neutrino mass (seesaw)', value: '\u0394m\u00b2 = 7.53\u00d710\u207b\u2075 eV\u00b2', verdict: 'supports', detail: 'Spin(10)\u2019s 16-spinor includes \u03bd_R, predicting seesaw masses m\u03bd ~ v\u00b2/M_R ~ 0.01 eV. Measured \u0394m\u00b2 confirms neutrino masses exist. Evidence FOR Spin(10) over minimal SU(5).', source: 'PDG 2024, NuFIT 5.3' },
-        { measurement: 'CKM unitarity (1st row)', value: '|V_ud|\u00b2+|V_us|\u00b2 \u2248 1.000', verdict: 'validates', detail: 'CPViolationTest.lean: first-row CKM unitarity proved consistent with [0.998, 1.001]. Three-generation structure confirmed. Cabibbo hierarchy |V_ud| > |V_us| > |V_cb| proved.', source: 'PhysProof.Validation.CPViolationTest' },
-        { measurement: 'CP violation J > 0', value: 'J = (3.08\u00b10.15)\u00d710\u207b\u2075', verdict: 'validates', detail: 'CPViolationTest.lean: Jarlskog invariant is positive (proved), confirming CP violation is real. Necessary condition for baryogenesis (matter-antimatter asymmetry).', source: 'PhysProof.Validation.CPViolationTest' },
-        { measurement: 'Top quark (cross-validated)', value: 'm_t = 172.57\u00b10.29 GeV', verdict: 'validates', detail: 'TopQuarkTest.lean: CMS and ATLAS measurements agree (intervals overlap). Yukawa y_t \u2248 1 proved via m_t/v \u2208 [0.69, 0.72]. Heaviest fundamental particle formally encoded.', source: 'PhysProof.Validation.TopQuarkTest' },
+        { measurement: 'CKM unitarity (1st row)', value: '|V_ud|\u00b2+|V_us|\u00b2 \u2248 1.000', verdict: 'validates', detail: 'CPViolationTest.lean: first-row CKM unitarity proved consistent with [0.998, 1.001]. Three-generation structure confirmed. Cabibbo hierarchy |V_ud| > |V_us| > |V_cb| proved.', source: 'PhysProof.Validation.ParticlePhysics.CPViolationTest' },
+        { measurement: 'CP violation J > 0', value: 'J = (3.08\u00b10.15)\u00d710\u207b\u2075', verdict: 'validates', detail: 'CPViolationTest.lean: Jarlskog invariant is positive (proved), confirming CP violation is real. Necessary condition for baryogenesis (matter-antimatter asymmetry).', source: 'PhysProof.Validation.ParticlePhysics.CPViolationTest' },
+        { measurement: 'Top quark (cross-validated)', value: 'm_t = 172.57\u00b10.29 GeV', verdict: 'validates', detail: 'TopQuarkTest.lean: CMS and ATLAS measurements agree (intervals overlap). Yukawa y_t \u2248 1 proved via m_t/v \u2208 [0.69, 0.72]. Heaviest fundamental particle formally encoded.', source: 'PhysProof.Validation.ParticlePhysics.TopQuarkTest' },
       ],
       whatRemains: 'Anomaly cancellation is PROVED. Remaining: inclSM_SU5_mem (SM\u2192SU(5) embedding), smKernel_order (Z\u2086 kernel), coupling unification RG evolution, Spin(10) \u2192 SU(5) \u2192 SM breaking chain. 6 open sorrys in GUT track.'
     },
@@ -11636,9 +12124,9 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'QD redundancy plateau', value: 'R\u03b4 \u2248 3.2 fragments', verdict: 'validates', detail: 'Unden et al. (2019): NV center in diamond shows quantum Darwinism. Classical reality EMERGES from quantum via redundant encoding \u2014 Wheeler\u2019s bit becomes objective.', source: 'Unden et al. PRL 123' },
         { measurement: 'Spacetime discreteness limit', value: 'E_QG > 1.2\u00d7E_Planck', verdict: 'consistent', detail: 'Fermi-LAT GRB 090510: no Planck-scale dispersion. Simplest discreteness ruled out, but causal sets (Lorentz-invariant by construction) are unaffected.', source: 'Fermi-LAT Collaboration 2009' },
         { measurement: 'BH area theorem confirmed', value: '\u0394A > 0 at 95% CL', verdict: 'validates', detail: 'LIGO GW150914: final BH area exceeds sum of initial areas. First observational test of Hawking\u2019s theorem \u2014 entropy never decreases. Information is conserved.', source: 'Isi et al. PRL 127, 2021' },
-        { measurement: 'Hubble tension (disjoint)', value: 'Planck vs SH0ES PROVED disjoint', verdict: 'proved', detail: 'CMBTest.lean: Hubble constant intervals [66.82, 67.90] and [72.00, 74.08] are proved disjoint in Lean. No common value exists. The universe itself presents an information paradox.', source: 'PhysProof.Validation.CMBTest' },
-        { measurement: 'BCS gap ratio universal', value: '2\u0394/kT_c = 3.53 \u00b1 0.02', verdict: 'validates', detail: 'SuperconductorTest.lean: BCS universal prediction 3.528 proved consistent with measurement. Quantum coherence at macroscopic scales. High-T_c YBCO at 92K falsifies simple BCS limits.', source: 'PhysProof.Validation.SuperconductorTest' },
-        { measurement: 'Muon g-2 anomaly (disjoint)', value: 'Fermilab vs SM PROVED disjoint', verdict: 'proved', detail: 'MuonGMinus2Test.lean: measurement and SM prediction intervals are disjoint (5\u03c3). Possible new physics beyond the Standard Model, formally documented.', source: 'PhysProof.Validation.MuonGMinus2Test' },
+        { measurement: 'Hubble tension (disjoint)', value: 'Planck vs SH0ES PROVED disjoint', verdict: 'proved', detail: 'CMBTest.lean: Hubble constant intervals [66.82, 67.90] and [72.00, 74.08] are proved disjoint in Lean. No common value exists. The universe itself presents an information paradox.', source: 'PhysProof.Validation.CosmologyGravity.CMBTest' },
+        { measurement: 'BCS gap ratio universal', value: '2\u0394/kT_c = 3.53 \u00b1 0.02', verdict: 'validates', detail: 'SuperconductorTest.lean: BCS universal prediction 3.528 proved consistent with measurement. Quantum coherence at macroscopic scales. High-T_c YBCO at 92K falsifies simple BCS limits.', source: 'PhysProof.Validation.CondensedMatter.SuperconductorTest' },
+        { measurement: 'Muon g-2 anomaly (disjoint)', value: 'Fermilab vs SM PROVED disjoint', verdict: 'proved', detail: 'MuonGMinus2Test.lean: measurement and SM prediction intervals are disjoint (5\u03c3). Possible new physics beyond the Standard Model, formally documented.', source: 'PhysProof.Validation.ParticlePhysics.MuonGMinus2Test' },
       ],
       whatRemains: 'It from Bit core chain is SORRY-FREE (BF \u2192 gap detector \u2192 It from Bit). BF Turing completeness (register machine simulation) has 1 open sorry. Remaining: constructor theory composition, Born rule from algorithmic probability. 1 open sorry in information track.'
     }
@@ -14560,6 +15048,109 @@ function initTouchPanZoom() {
     if (e.touches.length < 2) { state.vb = null; }
     if (e.touches.length === 0) { state.panning = false; state.startVB = null; }
   });
+
+  // ──────────────────────────────────────────────────────────────────────
+  // Session 308: desktop mouse wheel zoom + click-drag pan + double-click reset.
+  // ──────────────────────────────────────────────────────────────────────
+  var mouseState = { panning: false, startX: 0, startY: 0, startVB: null, originalVB: null };
+  // Remember original viewBox for reset.
+  function captureOriginal() {
+    if (!mouseState.originalVB) mouseState.originalVB = parseVB();
+  }
+  // Zoom: wheel delta sign controls direction; ratio = 1.1 per notch. Anchor on cursor.
+  wrap.addEventListener('wheel', function(e) {
+    if (!svg.getAttribute('viewBox')) return;
+    // Only intercept if user is over the graph and the wheel is vertical-dominant.
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    captureOriginal();
+    var vb = parseVB();
+    var k = e.deltaY > 0 ? 1.12 : 1 / 1.12;
+    var rect = wrap.getBoundingClientRect();
+    // Cursor in viewBox coordinates (pre-zoom).
+    var cxR = (e.clientX - rect.left) / rect.width;
+    var cyR = (e.clientY - rect.top) / rect.height;
+    var cxVB = vb.x + cxR * vb.w;
+    var cyVB = vb.y + cyR * vb.h;
+    var newW = vb.w * k;
+    var newH = vb.h * k;
+    // Clamp min/max zoom: 0.1x .. 6x of original.
+    var origW = (mouseState.originalVB && mouseState.originalVB.w) || vb.w;
+    if (newW / origW > 6) return;
+    if (newW / origW < 0.1) return;
+    var newX = cxVB - cxR * newW;
+    var newY = cyVB - cyR * newH;
+    svg.setAttribute('viewBox', newX + ' ' + newY + ' ' + newW + ' ' + newH);
+  }, { passive: false });
+  // Click-drag pan (middle mouse OR shift+left, so normal clicks still select nodes).
+  wrap.addEventListener('mousedown', function(e) {
+    if (!(e.button === 1 || (e.button === 0 && e.shiftKey))) return;
+    e.preventDefault();
+    captureOriginal();
+    mouseState.panning = true;
+    mouseState.startX = e.clientX;
+    mouseState.startY = e.clientY;
+    mouseState.startVB = parseVB();
+    wrap.style.cursor = 'grabbing';
+  });
+  window.addEventListener('mousemove', function(e) {
+    if (!mouseState.panning || !mouseState.startVB) return;
+    e.preventDefault();
+    var rect = wrap.getBoundingClientRect();
+    var ratio = mouseState.startVB.w / rect.width;
+    var dx = (mouseState.startX - e.clientX) * ratio;
+    var dy = (mouseState.startY - e.clientY) * ratio;
+    svg.setAttribute('viewBox',
+      (mouseState.startVB.x + dx) + ' ' + (mouseState.startVB.y + dy) + ' '
+      + mouseState.startVB.w + ' ' + mouseState.startVB.h);
+  });
+  window.addEventListener('mouseup', function() {
+    if (mouseState.panning) { mouseState.panning = false; wrap.style.cursor = ''; }
+  });
+  // Double-click empty canvas = reset viewBox.
+  wrap.addEventListener('dblclick', function(e) {
+    // Only if not on a node (rect/circle inside svg).
+    var t = e.target;
+    if (t && t !== svg && (t.tagName === 'rect' || t.tagName === 'circle' || (t.closest && t.closest('g[data-node-id]')))) return;
+    if (mouseState.originalVB) {
+      svg.setAttribute('viewBox',
+        mouseState.originalVB.x + ' ' + mouseState.originalVB.y + ' '
+        + mouseState.originalVB.w + ' ' + mouseState.originalVB.h);
+    }
+  });
+
+  // Zoom controls overlay: +/-/reset buttons in bottom-right of the graph wrap.
+  if (!wrap.querySelector('.zoom-ctl')) {
+    var ctl = document.createElement('div');
+    ctl.className = 'zoom-ctl';
+    ctl.style.cssText = 'position:absolute;right:8px;bottom:8px;display:flex;gap:2px;z-index:4;background:color-mix(in srgb,var(--bg3) 80%,transparent);border:1px solid var(--border);border-radius:4px;padding:2px';
+    ctl.innerHTML = '<button title="Zoom in" aria-label="Zoom in" style="font-family:inherit;font-size:14px;line-height:1;padding:4px 8px;border:none;background:transparent;color:var(--text2);cursor:pointer">+</button>'
+      + '<button title="Zoom out" aria-label="Zoom out" style="font-family:inherit;font-size:14px;line-height:1;padding:4px 8px;border:none;background:transparent;color:var(--text2);cursor:pointer">−</button>'
+      + '<button title="Reset view" aria-label="Reset view" style="font-family:inherit;font-size:10px;line-height:1;padding:4px 6px;border:none;background:transparent;color:var(--text2);cursor:pointer">⎚</button>';
+    var btns = ctl.querySelectorAll('button');
+    btns[0].onclick = function() {
+      captureOriginal();
+      var vb = parseVB();
+      svg.setAttribute('viewBox', (vb.x + vb.w*0.06) + ' ' + (vb.y + vb.h*0.06) + ' ' + (vb.w*0.88) + ' ' + (vb.h*0.88));
+    };
+    btns[1].onclick = function() {
+      captureOriginal();
+      var vb = parseVB();
+      var origW = (mouseState.originalVB && mouseState.originalVB.w) || vb.w;
+      if (vb.w * 1.12 / origW > 6) return;
+      svg.setAttribute('viewBox', (vb.x - vb.w*0.06) + ' ' + (vb.y - vb.h*0.06) + ' ' + (vb.w*1.12) + ' ' + (vb.h*1.12));
+    };
+    btns[2].onclick = function() {
+      if (mouseState.originalVB) {
+        svg.setAttribute('viewBox',
+          mouseState.originalVB.x + ' ' + mouseState.originalVB.y + ' '
+          + mouseState.originalVB.w + ' ' + mouseState.originalVB.h);
+      }
+    };
+    // Ensure wrap is positioned so absolute children anchor to it.
+    if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+    wrap.appendChild(ctl);
+  }
 }
 
 // Re-render graph on resize (debounced)
