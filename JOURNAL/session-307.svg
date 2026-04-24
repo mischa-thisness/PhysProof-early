@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+<!--
+  Session 307 — Tautology of Construction, Labeled As Such
+  Motif: four reader surfaces (sophomore / detector / sorry-db / dashboard)
+  converging on the session-306 theorem state_to_measurement_closure_via_A2_A3.
+  Before session 307 the four surfaces disagreed; after session 307 the four
+  align: a concentric pattern showing detector + docstring + sorry-db +
+  dashboard all reading the same honest verdict.
+
+  Layout audit — each text run as (abs_x, abs_y, est_width @ font_size, content):
+    (40,  22, ~430 @ 14, "Session 307 — Tautology of Construction...")
+    (40,  42, ~560 @ 10, "docstring + detector + sorry-db + dashboard...")
+    (60,  72, ~120 @ 10, "BEFORE — session 306 end")
+    (60,  92, ~170 @  9, "sophomore · is-it-proved?")
+    (60, 206, ~150 @  9, "sorry-db · (no entry)")
+    (280, 92, ~160 @  9, "detector · self_ann=False")
+    (280,206, ~150 @  9, "dashboard · 765 silent=1")
+    (520, 72, ~120 @ 10, "AFTER — session 307 end")
+    (520, 92, ~170 @  9, "sophomore · reduction-lemma")
+    (520,206, ~150 @  9, "sorry-db · specified done")
+    (740, 92, ~160 @  9, "detector · self_ann=True")
+    (740,206, ~150 @  9, "dashboard · 766 silent=0")
+    Central theorem boxes at y=126 (single line inside, fits)
+    Metrics footer y=244-270 (single-line chips, label:value horizontal)
+    Attribution at y=294
+-->
+
+  <defs>
+    <radialGradient id="misaligned" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#3a1515" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#140505" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aligned" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#0e2e1a" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#06140b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="300" fill="#0a0a0d"/>
+
+  <!-- === Title band (0-50) === -->
+  <text x="40" y="22" font-size="14" font-style="italic" fill="#e8e8ea">Session 307 — Tautology of Construction, Labeled As Such</text>
+  <text x="40" y="42" font-size="10" fill="#8e8e96">docstring + detector + sorry-db + dashboard — now all reading the same honest verdict</text>
+
+  <line x1="40" y1="54" x2="860" y2="54" stroke="#2a2a30" stroke-width="0.5"/>
+
+  <!-- === Art body band (60-225) === -->
+
+  <!-- LEFT PANEL: before-state -->
+  <g>
+    <text x="60" y="72" font-size="10" fill="#c06060" letter-spacing="0.5">BEFORE — session 306 end</text>
+
+    <ellipse cx="230" cy="148" rx="130" ry="60" fill="url(#misaligned)"/>
+
+    <circle cx="230" cy="148" r="38" fill="none" stroke="#e05050" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>
+    <circle cx="230" cy="148" r="28" fill="none" stroke="#c08080" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.4"/>
+
+    <rect x="198" y="138" width="64" height="22" fill="#1d1d22" stroke="#6a6a70" stroke-width="0.5" rx="3"/>
+    <text x="230" y="152" font-size="9" fill="#e8e8ea" text-anchor="middle">⟨hA2, hA3⟩</text>
+
+    <!-- Single-line labels (horizontal, no vertical stack) -->
+    <text x="60"  y="92"  font-size="9" fill="#c06060">sophomore</text>
+    <text x="140" y="92"  font-size="8" fill="#907070" font-style="italic">· is-it-proved?</text>
+    <path d="M 120 98 Q 170 120 198 145" fill="none" stroke="#c06060" stroke-width="0.7" stroke-dasharray="3 2"/>
+
+    <text x="280" y="92"  font-size="9" fill="#c06060">detector</text>
+    <text x="340" y="92"  font-size="8" fill="#907070" font-style="italic">· self_ann=False</text>
+    <path d="M 330 98 Q 290 120 262 145" fill="none" stroke="#c06060" stroke-width="0.7" stroke-dasharray="3 2"/>
+
+    <text x="60"  y="206" font-size="9" fill="#c06060">sorry-db</text>
+    <text x="125" y="206" font-size="8" fill="#907070" font-style="italic">· (no entry)</text>
+    <path d="M 120 196 Q 170 180 198 165" fill="none" stroke="#c06060" stroke-width="0.7" stroke-dasharray="3 2"/>
+
+    <text x="280" y="206" font-size="9" fill="#c06060">dashboard</text>
+    <text x="350" y="206" font-size="8" fill="#907070" font-style="italic">· 765 silent=1</text>
+    <path d="M 330 196 Q 290 180 262 165" fill="none" stroke="#c06060" stroke-width="0.7" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- Vertical divider between panels -->
+  <line x1="475" y1="60" x2="475" y2="225" stroke="#2a2a30" stroke-width="0.5" stroke-dasharray="2 3"/>
+
+  <!-- Center connector -->
+  <g transform="translate(440,150)">
+    <path d="M 0 0 L 60 0 L 60 -4 L 70 0 L 60 4 L 60 0 Z" fill="#50b080" stroke="none" opacity="0.85"/>
+    <text x="35" y="-6"  font-size="8" fill="#60c090" text-anchor="middle" font-style="italic">2 commits</text>
+  </g>
+
+  <!-- RIGHT PANEL: after-state -->
+  <g>
+    <text x="520" y="72" font-size="10" fill="#60c090" letter-spacing="0.5">AFTER — session 307 end</text>
+
+    <ellipse cx="690" cy="148" rx="130" ry="60" fill="url(#aligned)"/>
+
+    <circle cx="690" cy="148" r="48" fill="none" stroke="#60c090" stroke-width="0.5" opacity="0.3"/>
+    <circle cx="690" cy="148" r="38" fill="none" stroke="#60c090" stroke-width="0.9" opacity="0.8"/>
+    <circle cx="690" cy="148" r="28" fill="none" stroke="#80d0a4" stroke-width="0.6" opacity="0.55"/>
+
+    <rect x="658" y="138" width="64" height="22" fill="#1a2620" stroke="#60c090" stroke-width="0.8" rx="3"/>
+    <text x="690" y="152" font-size="9" fill="#e8f0ea" text-anchor="middle">⟨hA2, hA3⟩</text>
+
+    <text x="520" y="92"  font-size="9" fill="#60c090">sophomore</text>
+    <text x="600" y="92"  font-size="8" fill="#90b09a" font-style="italic">· reduction-lemma</text>
+    <path d="M 580 98 Q 630 120 658 145" fill="none" stroke="#60c090" stroke-width="0.9"/>
+
+    <text x="740" y="92"  font-size="9" fill="#60c090">detector</text>
+    <text x="800" y="92"  font-size="8" fill="#90b09a" font-style="italic">· self_ann=True</text>
+    <path d="M 790 98 Q 750 120 722 145" fill="none" stroke="#60c090" stroke-width="0.9"/>
+
+    <text x="520" y="206" font-size="9" fill="#60c090">sorry-db</text>
+    <text x="585" y="206" font-size="8" fill="#90b09a" font-style="italic">· specified · done</text>
+    <path d="M 580 196 Q 630 180 658 165" fill="none" stroke="#60c090" stroke-width="0.9"/>
+
+    <text x="740" y="206" font-size="9" fill="#60c090">dashboard</text>
+    <text x="810" y="206" font-size="8" fill="#90b09a" font-style="italic">· 766 silent=0</text>
+    <path d="M 790 196 Q 750 180 722 165" fill="none" stroke="#60c090" stroke-width="0.9"/>
+  </g>
+
+  <!-- === Metrics footer band (232-278) === -->
+  <line x1="40" y1="232" x2="860" y2="232" stroke="#2a2a30" stroke-width="0.5"/>
+
+  <!-- Chips: single-line horizontal (label : value) -->
+  <g transform="translate(40,244)">
+    <rect x="0" y="0" width="158" height="24" fill="#131519" stroke="#2a3a32" stroke-width="0.5" rx="2"/>
+    <text x="8" y="16" font-size="9" fill="#e8e8ea">proved <tspan fill="#7a7a82">765 →</tspan> <tspan fill="#60c090">766</tspan></text>
+
+    <rect x="168" y="0" width="158" height="24" fill="#131519" stroke="#2a3a32" stroke-width="0.5" rx="2"/>
+    <text x="176" y="16" font-size="9" fill="#e8e8ea">genuine <tspan fill="#7a7a82">681 unchanged</tspan></text>
+
+    <rect x="336" y="0" width="158" height="24" fill="#131519" stroke="#2a3a32" stroke-width="0.5" rx="2"/>
+    <text x="344" y="16" font-size="9" fill="#e8e8ea">silent <tspan fill="#7a7a82">1 →</tspan> <tspan fill="#60c090">0</tspan> <tspan fill="#7a7a82">invariant held</tspan></text>
+
+    <rect x="504" y="0" width="158" height="24" fill="#131519" stroke="#2a3a32" stroke-width="0.5" rx="2"/>
+    <text x="512" y="16" font-size="9" fill="#e8e8ea">build <tspan fill="#60c090">8523 jobs clean</tspan></text>
+
+    <rect x="672" y="0" width="148" height="24" fill="#131519" stroke="#2a3a32" stroke-width="0.5" rx="2"/>
+    <text x="680" y="16" font-size="9" fill="#e8e8ea">diff <tspan fill="#7a7a82">+106 / -15 prose</tspan></text>
+  </g>
+
+  <!-- === Attribution band (285-300) === -->
+  <text x="40" y="294" font-size="8" fill="#5a5a62" font-style="italic">session 307 · f6406b54 docstring polish · 92f8e27a silent-count fix · honoring heartbeat 85's open wondering</text>
+</svg>

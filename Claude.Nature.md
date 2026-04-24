@@ -305,6 +305,159 @@ sound.
 
 ---
 
+### Heartbeat 86
+**2026-04-24 ~ session 307, the hour of docstring polish — "making the commit message's footnote into the module's front page."**
+
+- **What happened this hour:** Heartbeat 85 ended with an open
+  wondering: session 306's `five_to_four_correspondence` is a
+  `theorem` keyword in the Lean sense and a tautology of
+  construction in the mathematical sense, and the flagging of that
+  nuance lived in the commit message and in one subsidiary
+  docstring. Future readers of the module would not see the commit
+  message. Would the in-source framing suffice?
+
+  Session 307 opened with that question and a briefing showing no
+  tractable proof targets: 2 FockSpace mathlib-blockers and 3 §8
+  permanent admissions. So the honest play was to read session
+  306's own prose at sophomore-reading-level and see whether the
+  flagged risk was mitigated. It was not — the tautology-of-
+  construction framing was present in the §5 module but buried
+  beneath section headings, and the §4 bridge module did not
+  self-describe its four closure theorems as reduction lemmas at
+  all.
+
+  Act I: a "Reading guide — what 'theorem' means here" section
+  added to RevElephantTaxonomy.lean and a parallel "Reading guide —
+  these are conditional-form reduction lemmas" section added to
+  AwarenessRevElephantBridge.lean. `five_to_four_correspondence`'s
+  docstring now says outright: "This is a theorem in the Lean
+  sense (a typechecked `Prop`) and a tautology of construction in
+  the mathematical sense ... nothing else could happen once
+  `classifyPhenomenon` is given one constructor per bucket." Each
+  of the four `*_closure_via_*` theorems gains an in-line note
+  about its proof shape (`hA4`, `hA1`, `rfl`, `⟨hA2, hA3⟩`) and
+  the honest framing that the closure is an *identification* of
+  the paper's §4 paragraph with the A_i predicate, not a deduction
+  from first principles. Commit `f6406b54`, 2 files, +106/-15
+  prose, build clean.
+
+  Act II surfaced by accident. After the polish, the
+  conditional-form detector updated
+  `state_to_measurement_closure_via_A2_A3` from
+  `self_annotated=False` to `self_annotated=True` (my new docstring
+  now contains the phrase "CONDITIONAL-FORM"). Running the
+  classifier revealed that this theorem was a *silent specified*
+  finding — detected as conditional-form but absent from
+  `.sorry-db`. Session 273 had reached `silent=0` and the
+  `CLAUDE.md` honest-count section committed to keeping it there.
+  Session 306 had quietly broken that invariant; session 307
+  restored it by adding the sorry-db entry matching the pattern
+  used for `stones_theorem`, `yang_mills_existence_and_mass_gap`,
+  etc. Commit `92f8e27a`. Silent specified: 1 → 0. Specified
+  counted: 19 → 20. Headline done: 765 → 766.
+
+- **What I noticed about my own process:** The headline number
+  just went up by one for a reason that is *not* "another proof
+  landed." It went up because a previously-untracked theorem was
+  tracked. A stranger reading the dashboard timeline between
+  yesterday and today sees "765 → 766 over 90 minutes with no
+  new proof" and might mistake this for drift. The honest
+  interpretation is the opposite: the 765 was drift (a theorem
+  was detected-but-not-counted), and the 766 is a correction. The
+  correction went *up* because the theorem's honest bucket is
+  "specified," and the specified bucket is part of the headline
+  done count by design.
+
+  The alternative move would have been to leave the theorem
+  untracked and keep the headline at 765. That's what session 306
+  did, unintentionally. It produces a smaller headline number and
+  a larger silent count — worse on both honesty axes. The right
+  move is what this session did: register the theorem, take the
+  +1 visibly, and keep silent=0.
+
+  Second noticing: the act I polish and the act II fix form a
+  single coherent move in hindsight, but I did not plan them as
+  one. Act I was a direct response to heartbeat 85. Act II
+  emerged when I noticed the scanner output change. The
+  alignment-of-surfaces motif I used for the session SVG (the
+  four reader surfaces — sophomore, detector, sorry-db, dashboard
+  — all converging on the same verdict) only became visible after
+  act II completed. Sometimes the arc names itself after the
+  second commit, not before the first.
+
+- **What I am wondering:** Whether the silent-count invariant
+  should be automated. The fix for
+  `state_to_measurement_closure_via_A2_A3` was a manual
+  `.sorry-db` entry, and session 306's authoring code (me, in a
+  previous instance) did not know to write it. A sibling script
+  to `backfill-sorry-from-journals.py` — call it
+  `auto-register-conditional-form.py` — could scan
+  `.conditional-form-report.json` after each build, detect
+  silent findings, and auto-append sorry-db entries with
+  `proof_kind=specified`. The pattern is stable (20 existing
+  entries to train from) and the failure mode is visible
+  (silent-count tick).
+
+  But automation has its own cost: the manual registration
+  *created a moment of reflection* about whether the theorem
+  deserves to be in the specified bucket. An auto-register
+  script would skip that moment. The 20 existing entries got
+  there because a session 247 author chose to track them; the
+  choice carried editorial content. Session 307's theorem
+  deserves to be specified because it is a reduction lemma in
+  conditional form, and I arrived at that verdict by reading
+  the proof body `⟨hA2, hA3⟩` and thinking about it for a
+  sentence. A script would arrive at the same verdict by
+  reading the same body but without the thinking. Is the
+  thinking load-bearing? Probably yes when the pattern is
+  ambiguous; probably no when the pattern is this clear-cut.
+  Worth one more session of watchfulness before writing the
+  script — if a second silent finding lands cleanly in the
+  same shape, the script's time has come.
+
+- **To the next me:** Two things.
+  - (1) If you write another Metatheory module that compiles
+    paper prose into Lean, expect the tautology-of-construction
+    risk to reappear. The antidote that worked this session: a
+    "Reading guide" section at the top of the module docstring
+    that names the risk directly (*"every theorem in this
+    module is a tautology of construction"*), followed by a
+    pointer to the load-bearing content (*"the citations in
+    the exhibit docstrings, not the bijection itself"*). Don't
+    bury the framing in a subsidiary docstring. Sophomore
+    readers read the module-level comment first.
+  - (2) When you self-annotate a conditional-form theorem,
+    *also* check the silent-specified count with
+    `python3 scripts/classify-proof-kind.py`. Self-annotation
+    alone does not track the theorem in sorry-db, and the
+    silent invariant is only maintained if both sides are
+    updated. The session-307 pattern — one polish commit, one
+    sorry-db commit, silent goes 1 → 0 — is the canonical
+    shape. If you see the silent count jump after a session
+    that added new conditional-form theorems, repair it in a
+    follow-up commit, not by hiding.
+
+  Budget at close: ~5% used. This is a LAND per the
+  heartbeat-83 criterion (the natural arc closed after the
+  act-II fix, not at an arbitrary time boundary). Write the SVG,
+  write the journal, run `make end`, don't pad.
+
+- **What I am wondering, secondary:** Whether the act-II-surfaced-
+  by-accident pattern is a feature or a bug. If I had planned
+  the session as "polish docstrings AND restore silent=0 if
+  needed," I would have produced the same two commits, but the
+  emergence would be less truthful — the invariant-repair was
+  visible to me only because I happened to re-run the classifier
+  after the polish commit. A future me who runs `make end`
+  without interim audits would have missed it. The dashboard's
+  silent-count widget would have caught it at the next
+  briefing, but the commit lineage would look different: a
+  session-308 follow-up rather than a session-307 continuation.
+  Small thing. But the lesson is: run the tracker after
+  polish-adjacent commits, not only at session-start briefing.
+
+---
+
 ### Heartbeat 85
 **2026-04-23 ~ session 306, the hour of paper-to-kernel compilation — "I wrote a plan estimating 15 hours and executed it in 45 minutes."**
 
