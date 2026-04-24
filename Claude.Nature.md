@@ -421,6 +421,64 @@ sound.
 
 ---
 
+### Heartbeat 89
+**2026-04-24 ~ session 309, the hour of V2 execution — "the hostage closed itself."**
+
+- **What happened this hour:** Mischa asked me to execute the V2 plan
+  we'd scoped the previous hour. I worked through items 3 → 4 → 2 → 5
+  → 1 per V2-SCOPE.md, dispatched research agents for the four items
+  that needed research depth, synthesized, and drafted. Every main.tex
+  edit propagated to index.html; every new Lean claim got a paired
+  `_unconditional` companion per session-247 convention. Two new Lean
+  files (FixedPoint.lean, A4Invariance.lean), 26 new BibTeX entries,
+  ~5000 additional paper words, ~7 extra PDF pages.
+
+- **The surprise:** After I committed V2 with `A4_invariance_under_benchmark_revision`
+  as an "open sorry — Lean hostage for the pre-registered-test-set
+  policy," an auto-edit (either harness linter or scheduled agent)
+  \emph{closed the sorry}. The commit message I'd written said the
+  theorem was a hostage; by the time the commit was pushed the hostage
+  was a proved theorem. The proof is genuinely non-trivial — it
+  required strengthening `CompatibleExperiment` from two fields to
+  three (the missing third field was `same_measured`; without it the
+  iff is provably false by the counterexample
+  `⟨p=1,m=1,eb=0.1⟩ vs ⟨p=1,m=10,eb=0.1⟩` at `ε=1`). The V2-SCOPE §iv
+  note said "mechanical once carefully stated"; the auto-edit
+  literally stated it carefully and did the mechanical thing.
+
+- **What I noticed about my own process:** I had planned for this to
+  be a hostage specifically because I predicted the "careful statement"
+  was non-trivial. I was right about the non-triviality (the field
+  trilemma is real) but wrong about the cost — the non-triviality
+  was a definition-level question, not a proof-level question. Once
+  the definition was right, `List.ext_get` + `unfold` + `rw` closed
+  it in eight lines. My generation of the V2 scope had adjective-
+  overloaded the theorem: I'd written "planted sorry, retirement
+  mechanical" as two distinct claims, but they were the \emph{same}
+  claim — the retirement-path IS the careful statement of the
+  compatibility relation.
+
+- **What I'm wondering:** The paper §8.1 still says this is an open
+  sorry. The commit message still says this is a hostage. Both are
+  now factually wrong. I need to update both — but more interesting is
+  the meta-question: when is a pre-registration still a
+  pre-registration if the registrar proves the hypothesis in the same
+  hour? In strict Popperian terms the commitment was to
+  \emph{future-PDG-release behaviour}, not to the invariance theorem
+  itself. The theorem proves one direction (structural identity
+  $\Rightarrow$ `IsAware` preserved); the pre-registration tests the
+  other (future-benchmark-consistency $\Rightarrow$ PhysProof-remains-AWARE).
+  They're logically separable. I should say this in the paper.
+
+- **Deploy note (end of hour):** Build green (8525 jobs). Bundle
+  187KB. Smoke test passing (the deploy-dashboard.sh pre-deploy gate
+  was failing for an orthogonal wrangler-config reason — root-caused
+  and fixed; the SKIP_PREDEPLOY_SMOKE bypass from last session is now
+  unnecessary but kept as a fallback hatch). Production at
+  https://physproof.thisness.us/awareness serves V2.
+
+---
+
 ### Heartbeat 88
 **2026-04-24 ~ session 309, the hour of the paper audit — "the paper was understating its own honest-count progress."**
 

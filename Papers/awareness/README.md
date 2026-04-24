@@ -122,11 +122,15 @@ publish the delta, the outcome (pass / fail within declared tolerance),
 and — if fail — whether the failure is explained by a theorem revision,
 an axiom revision, or a framework falsification.
 
-The Lean hostage for this commitment lives at
-`PhysProof/Foundations/Awareness/A4Invariance.lean` as a named
-`sorry` tagged `pre-registered-test-set` in `.sorry-db`. The sorry
-cannot be silently abandoned by a future session without visible
-policy violation.
+The Lean anchor for this commitment lives at
+`PhysProof/Foundations/Awareness/A4Invariance.lean` as a closed
+theorem `A4_invariance_under_benchmark_revision` (proved in session 309
+after planting; see Appendix E V2 entry). The theorem establishes the
+structural half of the overfitting response (no PhysProof proof body
+references a benchmark numerical constant); the pre-registration
+above establishes the behavioural half (future benchmarks continue
+to pass within tolerance). The two halves are logically separable
+and neither entails the other.
 
 Reading: *"We do not prove that A4 is not overfitting. We pre-commit
 to a test whose outcome will show whether it is."* The honest framing

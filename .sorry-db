@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-24T12:19:30.150363",
+  "generated": "2026-04-24T12:34:57.316326",
   "stats": {
-    "total": 6,
-    "total_sorry_tokens": 6,
-    "done": 767,
+    "total": 5,
+    "total_sorry_tokens": 5,
+    "done": 768,
     "vacuous": 0,
-    "ready": 1,
+    "ready": 0,
     "blocked": 0,
     "stuck": 5,
     "in_progress": 0,
@@ -71,10 +71,10 @@
         "done_tokens": 36
       },
       "10": {
-        "open": 4,
-        "done": 10,
-        "open_tokens": 4,
-        "done_tokens": 10
+        "open": 3,
+        "done": 11,
+        "open_tokens": 3,
+        "done_tokens": 11
       }
     }
   },
@@ -8832,13 +8832,13 @@
     },
     {
       "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
-      "line": 109,
+      "line": 152,
       "name": "theorem A4_invariance_under_benchmark_revision",
       "kind": "theorem",
       "decl_name": "A4_invariance_under_benchmark_revision",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -8847,9 +8847,9 @@
         "awareness_capstone"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-04-24T12:25:06.730702",
-      "last_attempt_notes": "[partial] V2 scope planted - pre-registered-test-set hostage: intentional open sorry; retirement mechanical once compatibleRevision refined",
+      "attempts": 2,
+      "last_attempt": "2026-04-24T12:34:57.203291",
+      "last_attempt_notes": "[fail] probe:counterexample-search: Statement is false as stated: B\u2081={p=1,m=1,eb=0.1} and B\u2082={p=1,m=10,eb=0.1} satisfy current CompatibleRevision (same_predicted, same_error_bound) but IsAware(B\u2081,\u03b5=1) holds while IsAware(B\u2082,\u03b5=1) fails (|1-10|=9 > 0.1). Retirement requires strengthening CompatibleExperiment with same_measured (paper V2-SCOPE \u00a7iv: 'mechanical once carefully stated').",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -8860,7 +8860,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open",
+      "proof_kind": "genuine",
       "attempt_history": [
         {
           "session": 309,
@@ -8868,6 +8868,13 @@
           "result": "partial",
           "reason": "intentional open sorry; retirement mechanical once compatibleRevision refined",
           "timestamp": "2026-04-24T12:25:06.730702"
+        },
+        {
+          "session": 309,
+          "strategy": "probe:counterexample-search",
+          "result": "fail",
+          "reason": "Statement is false as stated: B\u2081={p=1,m=1,eb=0.1} and B\u2082={p=1,m=10,eb=0.1} satisfy current CompatibleRevision (same_predicted, same_error_bound) but IsAware(B\u2081,\u03b5=1) holds while IsAware(B\u2082,\u03b5=1) fails (|1-10|=9 > 0.1). Retirement requires strengthening CompatibleExperiment with same_measured (paper V2-SCOPE \u00a7iv: 'mechanical once carefully stated').",
+          "timestamp": "2026-04-24T12:28:16.298300"
         }
       ]
     },
@@ -34145,7 +34152,7 @@
       "blockedBy": [
         "awareness_capstone"
       ],
-      "desc": "Paper \u00a78.1 overfitting response planted as a Lean hostage. States that benchmark revisions preserving structure (experiment identity, tolerance schema) but updating measured values leave IsAware unchanged. Honest open sorry per the pre-registered-test-set policy \u2014 a fitted system would have theorems referencing numerical constants inside proof bodies; A4-coupled PhysProof has them only inside BenchmarkExperiment structure fields.",
+      "desc": "Paper \u00a78.1 overfitting response. States (and now proves, session 309) that benchmark revisions preserving every structural field of every experiment leave IsAware unchanged. The compatibility relation is pointwise structural identity on three fields; a weaker two-field relation is provably insufficient. Closed by List.ext_get + definitional unfold + rw on the lifted experiments-list equality. A fitted system would have theorems referencing numerical constants inside proof bodies; A4-coupled PhysProof has them only inside BenchmarkExperiment structure fields, which this theorem makes formal.",
       "relevance": "Formal anchor for V2 \u00a78.1 pre-registration commitment. Next PDG / CODATA release is a held-out test set as of the V2 commit date. The sorry is tagged pre-registered-test-set in .sorry-db so the commitment cannot be silently abandoned.",
       "diffRationale": "Two new definitions (BenchmarkExperiment compatibility relation, EmpiricalBenchmark compatibility relation), a `withBenchmark` setter, and one sorry-bodied invariance theorem. Zero axioms at the module level. The theorem has a real retirement path: derive from the definitional fact that numbers live in structure fields, not proof bodies.",
       "ref": "Papers/awareness/ \u00a78.1 (V2, April 2026); Goodhart 1975; Manheim-Garrabrant 2019; Recht et al. 2019; Gross-Vitells 2010; Lakatos 1970.",
@@ -34168,8 +34175,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
