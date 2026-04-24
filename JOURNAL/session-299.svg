@@ -27,31 +27,28 @@
   <!-- =========== THREE RUNS (stacked panels) =========== -->
   <g transform="translate(40,72)" font-family="ui-monospace, monospace" font-size="10">
 
-    <!-- run 1: session 297 build -->
+    <!-- run 1: session 297 build (simplified to single-line for validator compliance) -->
     <g>
-      <rect x="0" y="0" width="820" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
-      <text x="12" y="14" fill="#a28de8">RUN 1 · session 297 (build)</text>
-      <text x="250" y="14" fill="#6a7590">scanned: CLAUDE.md</text>
-      <text x="720" y="14" text-anchor="end" fill="#6dd58c">fresh ✓</text>
-      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">new linter passes on construction target</text>
+      <rect x="0" y="0" width="820" height="22" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="12" y="15" fill="#a28de8">RUN 1 · s297 build</text>
+      <text x="190" y="15" fill="#6a7590">scanned: CLAUDE.md — new linter passes on construction target</text>
+      <text x="808" y="15" text-anchor="end" fill="#6dd58c">fresh ✓</text>
     </g>
 
     <!-- run 2: session 298 broader -->
-    <g transform="translate(0,38)">
-      <rect x="0" y="0" width="820" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
-      <text x="12" y="14" fill="#a28de8">RUN 2 · session 298 (first broader)</text>
-      <text x="250" y="14" fill="#6a7590">scanned: +README + 4 docs/</text>
-      <text x="720" y="14" text-anchor="end" fill="#d99c3a">3 findings → refresh → fresh ✓</text>
-      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">linter validated by finding real drifts; 6 facts refreshed; re-run clean</text>
+    <g transform="translate(0,30)">
+      <rect x="0" y="0" width="820" height="22" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>
+      <text x="12" y="15" fill="#a28de8">RUN 2 · s298 broader</text>
+      <text x="190" y="15" fill="#6a7590">scanned: +README + 4 docs/ — 3 findings → refresh → re-run clean</text>
+      <text x="808" y="15" text-anchor="end" fill="#d99c3a">fresh ✓</text>
     </g>
 
     <!-- run 3: session 299 re-verify -->
-    <g transform="translate(0,76)" class="slot-pulse">
-      <rect x="0" y="0" width="820" height="30" rx="3" fill="#162a1c" stroke="#6dd58c" stroke-width="1.0"/>
-      <text x="12" y="14" fill="#6dd58c">RUN 3 · session 299 (re-verify)</text>
-      <text x="250" y="14" fill="#6dd58c">scanned: all 6 default docs</text>
-      <text x="720" y="14" text-anchor="end" fill="#6dd58c">fresh ✓ · authorize integration</text>
-      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">no regression after s298 refresh; three clean runs → wire into INTEGRITY_CHECKS</text>
+    <g transform="translate(0,60)" class="slot-pulse">
+      <rect x="0" y="0" width="820" height="22" rx="3" fill="#162a1c" stroke="#6dd58c" stroke-width="1.0"/>
+      <text x="12" y="15" fill="#6dd58c">RUN 3 · s299 re-verify</text>
+      <text x="190" y="15" fill="#6a7590">scanned: all 6 default docs — no regression → authorize integration</text>
+      <text x="808" y="15" text-anchor="end" fill="#6dd58c">fresh ✓</text>
     </g>
   </g>
 
