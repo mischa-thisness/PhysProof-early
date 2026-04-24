@@ -4,7 +4,11 @@ A technical reply to Curt Jaimungal's *The Reverse Elephant* plenary (Mind at
 Large, 15 April 2026), reading his four-phenomenon taxonomy of local-to-global
 failure against PhysProof's session-247 honest-count framework.
 
-**Status:** Version 1, 2026-04-23. CC-BY-SA 4.0.
+**Status:** Version 1.1, 2026-04-24. CC-BY-SA 4.0.
+Version 1.1 delta: Lean anchors for §4–§6 and §8 landed in
+`PhysProof/Foundations/Metatheory/` (four new modules); counts
+regenerated against current tip of `main` (771 declarations,
+681 / 20 / 65 / 0 / 5; 133 axiom ledger).
 
 ## Contents
 
@@ -72,10 +76,12 @@ at the commit tip of `main` at publication.
 
 Every quantitative claim in the paper carries a citation. Examples:
 
-- Bucket counts (681/19/65/0/2) → `.proof-kind-summary.json`
-- Benchmark agreement rate (161/163) → `data/experiment-benchmark.json`
-- Session-270 scanner fix (71.1% → 33.6%) → commit `d82afa12`
+- Bucket counts (681/20/65/0/5) → `.proof-kind-summary.json`
+- Benchmark agreement rate (174/176) → `data/experiment-benchmark.json`
+- Axiom ledger (133 entries across 4 levels) → `.axiom-stratification.json`
+- Session-270 scanner fix (71.1% → 33.6%; current 32.3%) → commit `d82afa12` and `.axiom-dependency-matrix.json`
 - Silent-findings count (60 → 0) → sessions 247–265 journal arc
+- Version 1.1 Lean anchors → `PhysProof/Foundations/Metatheory/{RevElephantTaxonomy,AwarenessRevElephantBridge,SheafOfSorries,HonestGaps}.lean`
 
 To reproduce a number: `grep` the corresponding JSON file in the
 repository root; the values will match.
@@ -88,4 +94,4 @@ fork. Citation:
 > Mischa & Claude Opus 4.7. *The In-Verse Elephant, Compiled:
 > Local-to-global failure as a machine-checkable taxonomy, read through a
 > Lean library of physics.* PhysProof preprint, paper/in-verse-elephant/,
-> Version 1, 2026-04-23. CC-BY-SA 4.0.
+> Version 1.1, 2026-04-24. CC-BY-SA 4.0.
