@@ -78,6 +78,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#pdg">PDG</a>
   <a href="#codata">CODATA</a>
   <a href="#arxiv">arXiv</a>
+  <a href="#changelog" style="margin-left:auto;color:var(--accent);border-bottom:1px dotted var(--accent)">changelog ↓</a>
 </div>
 
 <h2>Project vocabulary</h2>
@@ -217,6 +218,20 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 <h3 id="arxiv">arXiv <a class="anchor" href="#arxiv">¶</a></h3>
 <p>The preprint server at <a href="https://arxiv.org/" target="_blank" rel="noopener">arxiv.org</a>. Many PhysProof validation files cite an arXiv ID directly — e.g., the Cubitt–Pérez-García–Wolf spectral-gap undecidability result at arXiv:1502.04573 — tying the Lean theorem to the original paper's measurement or bound.</p>
 
+<h2 id="changelog-heading">Changelog</h2>
+
+<p style="color:var(--fg-dim);font-size:12px;margin:0 0 0.9rem">Entries added to this glossary, newest first. The project's autonomous session loop batches commits, so calendar dates cluster around a small number of landing days; ordering is the reliable signal, not the date.</p>
+
+<ul id="changelog">
+  <li><strong>Session 290 · <a href="#witness-depth">witness-depth</a></strong> — fifth honest-count dimension added; the <code>*_unconditional</code> capstone-companion convention (session 247) named in the glossary for the first time. Triggered by session 289's discovery of a link whose visible slug ("witness-depth") pointed to a different anchor ("proof-kind"); that incident also produced <code>check-glossary-semantic.py</code>, wired into <code>INTEGRITY_CHECKS</code> by session 292.</li>
+  <li><strong><a href="#kolmogorov">Kolmogorov complexity $K$</a></strong> — added alongside the <code>K(hasGap) ≤ 95</code> exhibition. First entry to carry a concrete quantitative form of Wheeler's it-from-bit on a decidable slice.</li>
+  <li><strong><a href="#it-from-bit">it from bit</a></strong> — Wheeler 1990, formalized from both sides at once: 95-character Brainfuck gap-detector (constructive) <em>and</em> the Cubitt–Pérez-García–Wolf undecidability result (general case). The glossary entry names both boundaries rather than softening one.</li>
+  <li><strong>Session 257 · <a href="#awareness">AWARENESS (small caps)</a></strong> — four-condition structural predicate introduced with <em><a href="/awareness">The Participatory Proof</a></em> (April 2026). Entry includes the paper's §4 negative propositions verbatim so no reader mistakes the technical term for phenomenal consciousness.</li>
+  <li><strong>Sessions 272 / 276 / 280 · <a href="#triangle">Triangle pattern</a></strong> — three independent physical regimes sharing a mathematical fixed point. Entry covers all three completed families: info-thermodynamic ($kT \\ln 2$), holographic ($1/4$), pregeometric (minimum discrete quantum $\\ge 1$), each with a Tetrahedron 4th vertex. Bekenstein vs. Bekenstein–Hawking attribution fixed in the same revision.</li>
+  <li><strong><a href="#chsh">CHSH</a></strong> — cross-linked to the interactive <a href="/chsh">/chsh</a> widget, the first hands-on physics surface on the dashboard (drag four measurement angles; watch $S$ move between the classical ceiling at 2 and Tsirelson's at $2\\sqrt{2}$).</li>
+  <li><strong>Initial cut</strong> — 25 terms spanning project vocabulary (<a href="#sorry-db">sorry-db</a>, <a href="#honest-count">honest-count</a>, <a href="#proof-kind">proof kind</a>, <a href="#conditional-form">conditional form</a>, <a href="#effort-protocol">effort protocol</a>, <a href="#silent-findings">silent findings</a>, <a href="#session">session</a>), physics (<a href="#wightman">Wightman</a>, <a href="#pvm">PVM</a>, <a href="#mass-gap">mass gap</a>, <a href="#spectral-gap">spectral gap</a>, <a href="#os-reconstruction">OS reconstruction</a>, <a href="#cfc">CFC</a>, <a href="#landauer">Landauer</a>, <a href="#bekenstein">Bekenstein</a>), graph &amp; information theory (<a href="#laplacian">Laplacian</a>, <a href="#density-matrix">density matrix</a>, <a href="#vn-entropy">von Neumann entropy</a>, <a href="#quantum-darwinism">quantum Darwinism</a>, <a href="#redundancy">redundancy R</a>, <a href="#cheeger">Cheeger</a>), and data sources (<a href="#pdg">PDG</a>, <a href="#codata">CODATA</a>, <a href="#arxiv">arXiv</a>).</li>
+</ul>
+
 <p class="footer-note">This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue on <a href="https://git.sr.ht/~thisness/PhysProof" target="_blank" rel="noopener">sourcehut</a>.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"><\/script>
@@ -230,6 +245,36 @@ document.addEventListener("DOMContentLoaded", function() {
     ],
     throwOnError: false
   });
+  // When this page is embedded as an iframe inside the dashboard glossary
+  // modal, hide the "Back to dashboard" link (the modal close does that job)
+  // and make non-anchor links break out to the parent frame so clicking
+  // /chsh or /awareness navigates the dashboard, not the iframe.
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch (_) { embedded = true; }
+  if (embedded) {
+    document.body.classList.add("embedded");
+    var back = document.querySelector("a.back");
+    if (back) back.style.display = "none";
+    var links = document.querySelectorAll('a[href^="/"]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href");
+      if (href && href.charAt(0) === "/" && href.indexOf("//") !== 0) {
+        links[i].setAttribute("target", "_top");
+      }
+    }
+    // Propagate internal hash changes back to the parent so deep-link state
+    // in the modal stays in sync with the iframe's scroll position.
+    window.addEventListener("hashchange", function() {
+      try { window.top.postMessage({ type: "glossary-hash", hash: window.location.hash }, "*"); } catch (_) {}
+    });
+    // Escape-to-close when focus is inside the iframe. Without this the
+    // parent modal's keydown listener never sees the key event.
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        try { window.top.postMessage({ type: "glossary-close" }, "*"); } catch (_) {}
+      }
+    });
+  }
 });
 <\/script>
 </body>
