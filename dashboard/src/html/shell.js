@@ -9367,7 +9367,10 @@ function formatEventMessage(e) {
     // When a session_NNN insight ships a 900x300, the journal panel already
     // shows it — collapse the feed render to a compact reference.
     var target = (e.target || '').toString();
-    var isSessionSvg = /viewBox\s*=\s*["']\s*0\s+0\s+900\s+300/.test(rawSvg) && /^session_\d+$/.test(target);
+    // Avoid regex \s and \d: they survive neither the HTML_BODY template literal
+    // nor esbuild's bundle pipeline (see /on[a-z]+\s*=/ lower — same stripping).
+    // Literal-only character classes keep the match intact post-build.
+    var isSessionSvg = /viewBox=["'] *0 +0 +900 +300/.test(rawSvg) && /^session_[0-9]+$/.test(target);
     if (isSessionSvg) {
       var sessId = target.replace(/^session_0*/, '') || target.replace(/^session_/, '');
       return '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:var(--bg2);border-radius:4px;font-size:10px;color:var(--text3);font-style:italic">'
