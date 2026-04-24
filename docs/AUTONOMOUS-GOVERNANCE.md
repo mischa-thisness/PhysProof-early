@@ -154,24 +154,38 @@ Last updated: 2026-04-24 (session 310)
 
 ## How the pieces compose
 
-**At session start** (inside `make session` / `start-session.sh`):
+**At session start** (`start-session.sh` Step 0c — *auto-wired*, parallel):
 1. `temporal-check.sh` writes `.temporal-state.json`
-2. `governance-state.py` writes `.governance-state.json`
-3. Meta-review due-date check — runs `meta-review.py` if due
-4. `proposal-queue.py list --status open` populates proposal section
+2. `proposal-queue.py list` → `/tmp/proposal-queue-open.log`
+3. `extract-heartbeat-signals.py` → `/tmp/heartbeat-signals-open.log`
+4. `governance-state.py` (after temporal) → `/tmp/governance-state-open.log`
 5. `DIRECTIVES.md` read into active-directives buffer
 6. Briefing composer injects Governance + Temporal capsules into briefing
+
+Total cost < 5s. Produces the state files consumed by `compose-briefing.py`.
+Also surfaced as `make governance-full` for manual invocation.
 
 **During proof work**:
 - Claude operates per AUTONOMY.md levels
 - Every level-2+ action creates a proposal before executing
 - Level-1 actions proceed normally; live feed carries the audit trail
 
-**At session end** (`make end`):
-- Learning loop runs (unchanged)
-- Proposal queue processes expirations
-- Governance-state regenerated
-- Phantom-session guard enforces real journal content
+**At session end** (`end-session.sh` — *auto-wired*, two new parallel blocks):
+
+*Truth audit* (before integrity gate):
+- `validate-statements.py` — catches vacuous/false/circular statements
+- `mathlib-gaps.py --summary` — upstream blocker census
+- `check-glossary-semantic.py` — cross-surface link drift
+- `check-doc-freshness.py` — doc numeric staleness
+- Emits a `stuck` live-feed event on any `LIKELY_BUG` finding
+
+*Governance closing* (after Effort Protocol gate):
+- `governance-state.py` — end-of-session snapshot
+- `directive-audit.py` — did the session honour DIRECTIVES.md?
+- `meta-review.py` — drift detection (self-gates on cadence)
+- Emits `stuck` on directive violations, `insight` on meta-review drift
+
+Learning loop, proposal expirations, and phantom-session guard continue as before.
 
 **Monthly / every-20-sessions**:
 - Meta-review runs automatically
@@ -200,11 +214,15 @@ Mischa can approve by running a single command or by editing a proposal in the q
 - [x] Seed `.proposals.json` and `DIRECTIVES.md`
 - [x] Update `CLAUDE.md` to reference the new docs
 
-**Session 311 (proposal):**
-- [ ] Wire governance capsule into `compose-briefing.py`
-- [ ] Add `make governance` target to Makefile
-- [ ] Build `scripts/meta-review.py` skeleton
-- [ ] First meta-review dry-run
+**Session 311:**
+- [x] Wire governance capsule into `compose-briefing.py`
+- [x] Add `make governance` target to Makefile
+- [x] Build `scripts/meta-review.py` skeleton
+- [x] First meta-review dry-run
+- [x] Auto-wire all 6 governance scripts into `start-session.sh` Step 0c + `end-session.sh` Truth audit + Governance closing blocks
+- [x] Add `make governance-full` parallel aggregator
+- [x] Wire truth-critical checks (`validate-statements`, `mathlib-gaps`, `check-glossary-semantic`, `check-doc-freshness`) into `end-session.sh`
+- [x] Wire session-308/309 structural audits (`audit-scripts`, `audit-state-paths`, `check-orphans`, `export-module-import-graph`) into `superend-session.sh`
 
 **Session 312+ (proposals):**
 - [ ] Cron jobs for scheduled meta-reviews (needs Mischa approval)

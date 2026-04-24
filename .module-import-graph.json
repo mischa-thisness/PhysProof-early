@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T18:01:15.864330+00:00",
+  "generated": "2026-04-24T21:57:15.215834+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -32,7 +32,9 @@
     "PhysProof.Computable.HydrogenSpectrum",
     "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
     "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
+    "PhysProof.Foundations.Awareness.A4Invariance",
     "PhysProof.Foundations.Awareness.Core",
+    "PhysProof.Foundations.Awareness.FixedPoint",
     "PhysProof.Foundations.Awareness.PhysProof",
     "PhysProof.Foundations.CellularAutomata",
     "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation",
@@ -393,6 +395,22 @@
     {
       "from": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
       "to": "PhysProof.Foundations.ItFromBit.ItFromBit"
+    },
+    {
+      "from": "PhysProof.Foundations.Awareness.A4Invariance",
+      "to": "PhysProof.Foundations.Awareness.Core"
+    },
+    {
+      "from": "PhysProof.Foundations.Awareness.A4Invariance",
+      "to": "PhysProof.Foundations.Awareness.PhysProof"
+    },
+    {
+      "from": "PhysProof.Foundations.Awareness.FixedPoint",
+      "to": "PhysProof.Foundations.Awareness.Core"
+    },
+    {
+      "from": "PhysProof.Foundations.Awareness.FixedPoint",
+      "to": "PhysProof.Foundations.Awareness.PhysProof"
     },
     {
       "from": "PhysProof.Foundations.Awareness.PhysProof",
@@ -1936,12 +1954,12 @@
     }
   ],
   "stats": {
-    "node_count": 218,
-    "edge_count": 428,
+    "node_count": 220,
+    "edge_count": 432,
     "external_count": 157,
-    "total_bytes": 6455860,
-    "avg_bytes_per_module": 29614.0,
-    "root_count": 78,
+    "total_bytes": 6473436,
+    "avg_bytes_per_module": 29424.7,
+    "root_count": 80,
     "leaf_count": 21,
     "max_fan_in": 53,
     "max_fan_out": 17,
@@ -1951,7 +1969,7 @@
       "Axioms": 1,
       "Bridge": 1,
       "Computable": 1,
-      "Foundations": 63,
+      "Foundations": 65,
       "Geometry": 7,
       "Interactive": 1,
       "root": 1,
@@ -1963,7 +1981,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        125
+        127
       ],
       [
         "Mathlib",
@@ -2152,6 +2170,10 @@
         7
       ],
       [
+        "PhysProof.Foundations.Awareness.Core",
+        7
+      ],
+      [
         "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
         6
       ],
@@ -2181,10 +2203,6 @@
       ],
       [
         "PhysProof.Foundations.ItFromBit.ItFromBit",
-        5
-      ],
-      [
-        "PhysProof.Foundations.Awareness.Core",
         5
       ],
       [
@@ -2294,6 +2312,8 @@
     "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
     "PhysProof.Bridge.QuantumInfoBridge",
     "PhysProof.Computable.HydrogenSpectrum",
+    "PhysProof.Foundations.Awareness.A4Invariance",
+    "PhysProof.Foundations.Awareness.FixedPoint",
     "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
     "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
     "PhysProof.Foundations.ConstructorTheory.InformationMedium",

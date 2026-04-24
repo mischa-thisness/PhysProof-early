@@ -449,6 +449,35 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 - **~33% of axioms have experimental coverage** via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
 - Briefing shows: trust level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown.
 
+## Lifecycle Wiring (Session 311)
+
+The four primary commands (`make session` / `end` / `loop-start` / `loop-end`)
+auto-invoke every truth, depth, and governance tool that used to require
+manual invocation. Blocks wired by session 311 (see
+`docs/AUTONOMOUS-GOVERNANCE.md` and `docs/SESSION-PROTOCOL.md` for full
+detail):
+
+- **`start-session.sh` Step 0c — Governance opening** (parallel, <5s):
+  `temporal-check.sh`, `proposal-queue.py list`,
+  `extract-heartbeat-signals.py`, `governance-state.py`. State files feed
+  `compose-briefing.py`'s Governance + Temporal capsules.
+- **`end-session.sh` Truth audit** (before integrity gate, parallel):
+  `validate-statements.py` (catches the ~12 % vacuous/false-statement
+  rate CLAUDE.md documents), `mathlib-gaps.py`, `check-glossary-semantic.py`,
+  `check-doc-freshness.py`. Emits a `stuck` live-feed event on any
+  `LIKELY_BUG` statement.
+- **`end-session.sh` Governance closing** (after Effort Protocol gate,
+  parallel): `governance-state.py` snapshot, `directive-audit.py`,
+  `meta-review.py` (self-gates on cadence). Emits `stuck` on directive
+  violations, `insight` on meta-review drift.
+- **`superend-session.sh` Structural audits** (Phase B, parallel):
+  `audit-scripts.py`, `audit-state-paths.py`, `check-orphans.py`,
+  `export-module-import-graph.py`. Non-fatal — surface-only.
+
+Manual aggregators: `make governance-full` (all 6 governance scripts),
+`make integrity` (all 23 standalone integrity checks). Neither needs to
+be invoked by hand in the normal flow — `make end` now reaches them.
+
 ## Briefing Audit Tooling (Session 308)
 
 Session 308 audited the briefing system and landed five tools — full detail in **[docs/BRIEFING-SYSTEM.md § Session 308 audit](docs/BRIEFING-SYSTEM.md)**:

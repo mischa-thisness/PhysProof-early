@@ -11,6 +11,8 @@
 .PHONY: effort effort-report effort-briefing effort-audit
 # Session 308 structural-audit tooling
 .PHONY: audit-scripts audit-state-paths
+# Session 310+ autonomous governance layer
+.PHONY: governance governance-full proposals directive-audit meta-review heartbeat-signals
 
 help:
 	@echo "PhysProof Commands"
@@ -69,6 +71,15 @@ help:
 	@echo "  make analytics         Emission analytics (trends, anomalies)"
 	@echo "  make journal-quality   Score journal quality (ALL=1 for all)"
 	@echo "  make retro             Retrospective learning loop"
+	@echo ""
+	@echo "  Autonomous governance (session 310+)"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make governance        Temporal + state (fast)"
+	@echo "  make governance-full   All 6 layer checks in parallel (session open/close)"
+	@echo "  make proposals         List proposal queue"
+	@echo "  make directive-audit   Did the session honour DIRECTIVES.md?"
+	@echo "  make meta-review       Drift detection (self-gates on cadence)"
+	@echo "  make heartbeat-signals Carry heartbeat directives forward"
 	@echo ""
 	@echo "  Dashboard & publishing"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -324,6 +335,29 @@ meta-review:
 
 heartbeat-signals:
 	@python3 scripts/extract-heartbeat-signals.py
+
+# Aggregator: run the full session-310 governance layer in parallel.
+# Writes .temporal-state.json, .governance-state, proposal queue report,
+# .directive-audit.json, meta-review check, heartbeat signals index.
+# Called by start-session.sh (opening) and end-session.sh (closing).
+GOVERNANCE_FULL := temporal-check-run governance-state-run proposals directive-audit heartbeat-signals meta-review-silent
+
+.PHONY: governance-full temporal-check-run governance-state-run meta-review-silent
+
+governance-full:
+	@$(MAKE) -j6 $(GOVERNANCE_FULL) --no-print-directory 2>&1
+	@echo ""
+	@echo "Governance layer complete (6 checks: temporal, state, proposals, directives, heartbeats, meta-review)."
+
+temporal-check-run:
+	@bash scripts/temporal-check.sh
+
+governance-state-run:
+	@python3 scripts/governance-state.py 2>&1 || true
+
+# meta-review self-gates on due-session cadence; keep stdout quiet when not due.
+meta-review-silent:
+	@python3 scripts/meta-review.py $(ARGS) 2>&1 | grep -v '^meta-review not due:' || true
 
 deps:
 	@python3 scripts/validate-deps.py

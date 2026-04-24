@@ -93,6 +93,24 @@ echo "+==========================================+"
 # ── Step 0a: Proactive activity.log rotation (prevent unbounded growth) ──
 bash "$(dirname "$0")/rotate-activity-log.sh" 2>/dev/null || true
 
+# ── Step 0c: Autonomous governance opening (session 310+) ──
+# See AUTONOMY.md + docs/AUTONOMOUS-GOVERNANCE.md. Produces state files
+# consumed by compose-briefing.py: .temporal-state.json, .governance-state
+# snapshot, proposal queue, heartbeat signals. Parallel — <5s total.
+echo "-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)..."
+bash scripts/temporal-check.sh 2>/dev/null &
+GOV_PID_TEMP=$!
+python3 scripts/proposal-queue.py list > /tmp/proposal-queue-open.log 2>&1 &
+GOV_PID_PROP=$!
+python3 scripts/extract-heartbeat-signals.py > /tmp/heartbeat-signals-open.log 2>&1 &
+GOV_PID_HB=$!
+wait "$GOV_PID_TEMP" "$GOV_PID_PROP" "$GOV_PID_HB" 2>/dev/null || true
+# governance-state reads .temporal-state.json — must run after temporal-check.
+python3 scripts/governance-state.py > /tmp/governance-state-open.log 2>&1 || true
+PROP_OPEN=$(grep -cE '^\s+prop-.*\[.*OPEN' /tmp/proposal-queue-open.log 2>/dev/null || true)
+PROP_OPEN=${PROP_OPEN:-0}
+echo "   Temporal + state captured; proposals open: ${PROP_OPEN}"
+
 # ── Step 0b: Freshness watchdog (quick, pre-build) ──
 echo "-> [0/10] Freshness check..."
 FRESHNESS_OUT=$(python3 scripts/freshness-watchdog.py --repair 2>/dev/null | tail -15 || echo "(freshness check unavailable)")

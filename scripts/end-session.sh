@@ -395,6 +395,42 @@ echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready
 emit_pipeline "phase_a" "end: scan complete — $TOTAL open, $DONE done (+$NEW_PROOFS), $READY ready"
 echo "  References: $REF_STATS"
 
+# ── Truth audit (truth-critical checks not reached by the hand-picked subset) ──
+# CLAUDE.md: sessions 148-153 found a 12% false-statement rate. These four
+# detectors catch vacuous/circular statements, upstream Mathlib blockers,
+# cross-surface glossary drift, and doc numeric staleness — all already in
+# the make-integrity set but previously not invoked from end-session.sh.
+# Run in parallel; capture counts for regression alerting.
+echo "  Truth audit:"
+(
+    python3 scripts/validate-statements.py > /tmp/validate-statements-end.log 2>&1 || true
+) > "$TMPDIR_END/truth-vs" &
+PID_TRUTH_VS=$!
+(
+    python3 scripts/mathlib-gaps.py --summary > /tmp/mathlib-gaps-end.log 2>&1 || true
+) > "$TMPDIR_END/truth-mg" &
+PID_TRUTH_MG=$!
+(
+    python3 scripts/check-glossary-semantic.py > /tmp/glossary-semantic-end.log 2>&1 || true
+) > "$TMPDIR_END/truth-gs" &
+PID_TRUTH_GS=$!
+(
+    python3 scripts/check-doc-freshness.py > /tmp/doc-freshness-end.log 2>&1 || true
+) > "$TMPDIR_END/truth-df" &
+PID_TRUTH_DF=$!
+wait $PID_TRUTH_VS $PID_TRUTH_MG $PID_TRUTH_GS $PID_TRUTH_DF 2>/dev/null || true
+VS_SUSPICIOUS=$(grep -c 'SUSPICIOUS' /tmp/validate-statements-end.log 2>/dev/null || true); VS_SUSPICIOUS=${VS_SUSPICIOUS:-0}
+VS_LIKELY_BUG=$(grep -c 'LIKELY_BUG' /tmp/validate-statements-end.log 2>/dev/null || true); VS_LIKELY_BUG=${VS_LIKELY_BUG:-0}
+GS_FAIL=$(grep -cE 'FAIL|drift' /tmp/glossary-semantic-end.log 2>/dev/null || true); GS_FAIL=${GS_FAIL:-0}
+DF_STALE=$(grep -cE 'stale|drift' /tmp/doc-freshness-end.log 2>/dev/null || true); DF_STALE=${DF_STALE:-0}
+echo "    Statement validation: $VS_SUSPICIOUS suspicious, $VS_LIKELY_BUG likely-bug"
+echo "    Mathlib gaps: $(tail -1 /tmp/mathlib-gaps-end.log 2>/dev/null | head -c 80)"
+echo "    Glossary semantic: $([ "$GS_FAIL" -eq 0 ] && echo 'clean' || echo "$GS_FAIL drift finding(s)")"
+echo "    Doc freshness: $([ "$DF_STALE" -eq 0 ] && echo 'clean' || echo "$DF_STALE stale doc(s)")"
+if [ "${VS_LIKELY_BUG:-0}" -gt 0 ] 2>/dev/null; then
+    bash scripts/emit.sh stuck "false_statement_detected" "validate-statements flagged $VS_LIKELY_BUG likely-bug statement(s) — see .statement-validation.json" 2>/dev/null || true
+fi
+
 # ── Integrity gate: halt on CRITICAL regressions ──
 INTEGRITY_WARNINGS=0
 
@@ -499,6 +535,38 @@ if [ -n "$SESSION_NUM_FOR_AUDIT" ]; then
         bash scripts/emit.sh pipeline_step "effort_audit_fail" "session $SESSION_NUM_FOR_AUDIT: make end blocked — touched-but-unlogged targets" 2>/dev/null || true
         exit 1
     fi
+fi
+
+# ── Autonomous governance closing (session 310+) ──
+# See AUTONOMY.md + docs/AUTONOMOUS-GOVERNANCE.md. Three closing checks:
+#   * governance-state.py — end-of-session snapshot of aggregate state
+#   * directive-audit.py  — did the session honour DIRECTIVES.md?
+#   * meta-review.py      — drift detection (self-gates on cadence)
+# Run in parallel; captured to logs for inspection. Non-fatal.
+echo "  Governance closing:"
+(
+    python3 scripts/governance-state.py > /tmp/governance-state-close.log 2>&1 || true
+) > "$TMPDIR_END/gov-state" &
+PID_GOV_STATE=$!
+(
+    python3 scripts/directive-audit.py > /tmp/directive-audit-close.log 2>&1 || true
+) > "$TMPDIR_END/gov-directive" &
+PID_GOV_DIR=$!
+(
+    python3 scripts/meta-review.py > /tmp/meta-review-close.log 2>&1 || true
+) > "$TMPDIR_END/gov-meta" &
+PID_GOV_META=$!
+wait $PID_GOV_STATE $PID_GOV_DIR $PID_GOV_META 2>/dev/null || true
+DIR_VIOL=$(grep -cE 'VIOLAT|violation|_NOT_ HONOURED' /tmp/directive-audit-close.log 2>/dev/null || true); DIR_VIOL=${DIR_VIOL:-0}
+META_DUE=$(grep -cE 'DRIFT|drift detected|CRITICAL' /tmp/meta-review-close.log 2>/dev/null || true); META_DUE=${META_DUE:-0}
+echo "    State snapshot: $(grep -m1 'Honest-count' /tmp/governance-state-close.log 2>/dev/null || echo '(unavailable)')"
+echo "    Directive audit: $([ "$DIR_VIOL" -eq 0 ] && echo 'clean' || echo "$DIR_VIOL violation(s)")"
+echo "    Meta-review: $([ "$META_DUE" -eq 0 ] && echo 'no drift' || echo "$META_DUE drift finding(s)")"
+if [ "${DIR_VIOL:-0}" -gt 0 ] 2>/dev/null; then
+    bash scripts/emit.sh stuck "directive_violation" "directive-audit flagged $DIR_VIOL violation(s) — see /tmp/directive-audit-close.log" 2>/dev/null || true
+fi
+if [ "${META_DUE:-0}" -gt 0 ] 2>/dev/null; then
+    bash scripts/emit.sh insight "meta_review_drift" "meta-review detected $META_DUE drift finding(s) — see /tmp/meta-review-close.log" 2>/dev/null || true
 fi
 
 # Store vacuous count in .sorry-db for next session's baseline

@@ -523,7 +523,36 @@ echo "    Proof-kind: $SE_PKIND_OUT"
 # Emit honesty events to the live feed (counts + deltas + alarms)
 bash scripts/emit-honesty-events.sh 2>/dev/null || true
 
-mark_phase "B_calibration" "PASS" "calibrated, $DEADEND_COUNT deadends flagged, honesty audit refreshed"
+# ── Structural audits (session 308-309) ──────────────────────────────
+# Deeper-than-session-end checks: script-inventory classification,
+# state-path migration surface, orphan-script detector, Lean module
+# import graph. All write state files under .state/ or project root.
+# Run in parallel; non-fatal.
+echo "  Structural audits (session 308-309):"
+(
+    python3 scripts/audit-scripts.py --out .state/audits/current/script-inventory.md > /tmp/audit-scripts-superend.log 2>&1 || true
+) > "$TMPDIR_END/se-struct-as" &
+PID_SE_AS=$!
+(
+    python3 scripts/audit-state-paths.py --out .state/MIGRATION-SURFACE.md > /tmp/audit-state-paths-superend.log 2>&1 || true
+) > "$TMPDIR_END/se-struct-asp" &
+PID_SE_ASP=$!
+(
+    python3 scripts/check-orphans.py > /tmp/check-orphans-superend.log 2>&1 || true
+) > "$TMPDIR_END/se-struct-orph" &
+PID_SE_ORPH=$!
+(
+    python3 scripts/export-module-import-graph.py > /tmp/module-graph-superend.log 2>&1 || true
+) > "$TMPDIR_END/se-struct-mg" &
+PID_SE_MG=$!
+wait $PID_SE_AS $PID_SE_ASP $PID_SE_ORPH $PID_SE_MG 2>/dev/null || true
+ORPH_COUNT=$(grep -cE 'orphan|No callers' /tmp/check-orphans-superend.log 2>/dev/null || true); ORPH_COUNT=${ORPH_COUNT:-0}
+echo "    Script inventory: $(tail -1 /tmp/audit-scripts-superend.log 2>/dev/null | head -c 80 || echo 'written')"
+echo "    State-path surface: $(tail -1 /tmp/audit-state-paths-superend.log 2>/dev/null | head -c 80 || echo 'written')"
+echo "    Orphans: $([ "$ORPH_COUNT" -eq 0 ] && echo 'none' || echo "$ORPH_COUNT finding(s)")"
+echo "    Module graph: $(tail -1 /tmp/module-graph-superend.log 2>/dev/null | head -c 80 || echo 'written')"
+
+mark_phase "B_calibration" "PASS" "calibrated, $DEADEND_COUNT deadends flagged, honesty audit refreshed, structural audits snapshot"
 
 # ══════════════════════════════════════════════════════════════════════
 # PHASE C: Documentation + artifacts

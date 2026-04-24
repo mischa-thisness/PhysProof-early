@@ -62,6 +62,40 @@ Wall-clock cost: ~1-2 seconds.
 Every capstone theorem flagged as conditional-form has an honest `*_unconditional`
 companion (session 247 established this pattern for all 20 flagged theorems).
 
+## Truth Audit (Session 311)
+
+Session 311 wired four truth-critical checks into `end-session.sh` that
+previously lived only as standalone `make` targets. These run in parallel
+right before the integrity gate, so they cannot be skipped:
+
+| Check | Script | What it catches |
+|-------|--------|-----------------|
+| **Statement validation** | `validate-statements.py` | Vacuous / circular / false statements. CLAUDE.md: sessions 148-153 found a 12 % false-statement rate. Emits a `stuck` live-feed event on any `LIKELY_BUG` finding. |
+| **Mathlib gaps** | `mathlib-gaps.py --summary` | Upstream Mathlib features blocking PhysProof sorrys. |
+| **Glossary semantic** | `check-glossary-semantic.py` | Cross-surface link drift (link text slug ≠ href anchor). |
+| **Doc freshness** | `check-doc-freshness.py` | Numeric staleness in `docs/*.md` versus current `.sorry-db` / proof counts. |
+
+The Truth audit is non-blocking (reports counts, emits events) but its
+output appears above the integrity-gate summary so regressions are visible
+before the commit decision.
+
+## Governance Closing (Session 311)
+
+Three governance checks run in parallel after the Effort Protocol gate in
+`end-session.sh`: `governance-state.py` (end-of-session snapshot),
+`directive-audit.py` (did the session honour `DIRECTIVES.md`?),
+`meta-review.py` (drift detection, self-gates on cadence). Emits `stuck`
+on directive violations, `insight` on meta-review drift. See
+`docs/AUTONOMOUS-GOVERNANCE.md` for the full framework.
+
+## Structural Audits (Session 311, via Session 308-309 tooling)
+
+Four deep-depth audits run in parallel in `superend-session.sh` Phase B
+after the honesty audit: `audit-scripts.py` (script-inventory classifier),
+`audit-state-paths.py` (dotfile-migration surface), `check-orphans.py`
+(multi-source orphan detector), `export-module-import-graph.py` (Lean
+topology snapshot). Non-fatal — surface-only.
+
 ## Briefing Self-Audit Plausibility Checks (Session 308)
 
 `scripts/briefing-self-audit.py` historically caught **absence** (missing

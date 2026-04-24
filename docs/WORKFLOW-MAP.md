@@ -48,6 +48,10 @@ Driver: `scripts/start-session.sh`. Roughly 780 lines. Wall-clock
 
 ```
 Step 0a  Freshness watchdog (REPAIR=1 by default; ~1 s)
+Step 0c  Governance opening (session 311; parallel, ~5 s)
+         temporal-check.sh · proposal-queue · heartbeat-signals
+         → governance-state.py (after temporal)
+         → .temporal-state.json consumed by compose-briefing
 Step 1   Lake build via scripts/lake-build.sh (flock-protected)
          → .build-clean-stamp · .last-build-output
 Step 2   Sorry scan → .sorry-db
@@ -115,6 +119,15 @@ Phase A  Scan + integrity (11 parallel, may be warm-skipped)
          Then: intelligence tools (triage · sketches · priority)
          Then: honesty audit (3 parallel detectors + classifier)
          Then: auto-calibrate + auto-emit thinking + analytics
+         Then: Truth audit (session 311; parallel)
+           validate-statements · mathlib-gaps
+           check-glossary-semantic · check-doc-freshness
+           → `stuck` event on LIKELY_BUG
+         Then: Integrity gate (halts on CRITICAL regressions)
+         Then: Effort Protocol gate
+         Then: Governance closing (session 311; parallel)
+           governance-state · directive-audit · meta-review
+           → `stuck` on directive violations · `insight` on drift
 
 Phase B  Documentation + artifacts
          Sorry regression guards · CLAUDE.md + README.md update
@@ -157,7 +170,10 @@ phases and hard gates. Wall-clock 3–8 minutes.
 ```
 Phase 0  Build gate (hard gate, retries 2×)
 Phase A  Full integrity (23 dimensions, 2 waves)
-Phase B  Calibration + learning (with honesty audit)
+Phase B  Calibration + learning (with honesty audit
+         + Structural audits, session 311; parallel:
+           audit-scripts · audit-state-paths
+           check-orphans · export-module-import-graph)
 Phase C  Documentation + artifacts
 Phase D  Cleanup (worktrees)
 Phase E  Commit + push (with sr.ht mirror)
