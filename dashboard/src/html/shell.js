@@ -58,6 +58,17 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="glossary-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:min(92vw,900px);max-height:92vh;padding:0;display:flex;flex-direction:column;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);flex:0 0 auto">
+      <span id="glossary-modal-title" style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Dashboard Glossary</span>
+      <a href="/glossary" target="_blank" rel="noopener" id="glossary-modal-open" title="Open standalone page in a new tab" style="font-size:10px;color:var(--text3);text-decoration:none;border-bottom:1px dotted var(--text3)">open in new tab ↗</a>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('glossary-modal')" style="position:static;float:none;margin-left:auto">&times;</button>
+    </div>
+    <iframe id="glossary-iframe" src="about:blank" title="Dashboard Glossary" style="border:0;width:100%;flex:1 1 auto;background:var(--bg1)" loading="lazy"></iframe>
+  </div>
+</div>
+
 <div id="claude-md-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('claude-md-modal')">&times;</button>
@@ -521,6 +532,42 @@ function openModal(modalId, triggerEl) {
   modal.style.display = 'flex';
   trapFocus(modal, triggerEl || document.activeElement);
 }
+
+// Open the glossary as an in-page modal overlay. anchor is an optional
+// fragment like "pvm" or "witness-depth"; if provided it scrolls the
+// iframe to that heading. The standalone /glossary page still works for
+// direct navigation and the "open in new tab" link inside the modal.
+function openGlossary(anchor, triggerEl) {
+  var iframe = document.getElementById('glossary-iframe');
+  var openLink = document.getElementById('glossary-modal-open');
+  var frag = anchor ? ('#' + String(anchor).replace(/^#/, '')) : '';
+  var src = '/glossary' + frag;
+  if (iframe) {
+    // Only reload if the src actually changed — avoids a KaTeX re-render flash
+    // when reopening to the same anchor. If already loaded and we have an
+    // anchor, just scroll the existing frame to it.
+    var current = iframe.getAttribute('src') || '';
+    if (current === 'about:blank' || current.split('#')[0] !== '/glossary') {
+      iframe.setAttribute('src', src);
+    } else if (frag) {
+      try {
+        var doc = iframe.contentDocument;
+        var tgt = doc && doc.getElementById(anchor.replace(/^#/, ''));
+        if (tgt) tgt.scrollIntoView();
+        else iframe.setAttribute('src', src);
+      } catch (_) { iframe.setAttribute('src', src); }
+    }
+  }
+  if (openLink) openLink.setAttribute('href', src);
+  openModal('glossary-modal', triggerEl);
+}
+
+// Bridge messages from the glossary iframe (Escape-to-close).
+window.addEventListener('message', function(e) {
+  var d = e && e.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.type === 'glossary-close') closeModal('glossary-modal');
+});
 
 function closeModal(modalId) {
   var modal = document.getElementById(modalId);
@@ -1702,8 +1749,7 @@ function showStatTip(which) {
       glance: [
         { valueHtml: (svn != null ? svn : '?'), label: 'S<sub>vN</sub>', sub: 'bits', color: 'var(--cyan)' },
         { valueHtml: (svnMax != null ? svnMax : '?'), label: 'Max log&sub;2;(N)', sub: 'upper bound', color: 'var(--text2)' },
-        { valueHtml: svnSat.toFixed(1) + '%', label: 'Saturation', sub: 'of maximum', color: svnSat > 85 ? 'var(--green)' : 'var(--amber)' },
-        { valueHtml: (ent.entropy != null ? ent.entropy : '?'), label: 'Shannon H', sub: 'bits / token', color: 'var(--purple)' }
+        { valueHtml: svnSat.toFixed(1) + '%', label: 'Saturation', sub: 'of maximum', color: svnSat > 85 ? 'var(--green)' : 'var(--amber)' }
       ],
       definition: '<p>Take the proof dependency graph&apos;s Laplacian <strong>L = D &minus; A</strong> (degree matrix minus adjacency). Normalize to a density matrix &rho; = L / tr(L), and compute its von Neumann entropy <strong>S<sub>vN</sub> = &minus;tr(&rho; log &rho;)</strong> &mdash; the same formula used for quantum states. High S<sub>vN</sub> (close to log&sub;2; N) means the graph has rich, non-trivial structure with no single dominant eigenmode. Low S<sub>vN</sub> would mean a few hub nodes dominate the topology.</p>'
         + '<p>At ' + svnSat.toFixed(1) + '% saturation, the ' + (sp.node_count || '?') + '-node proof graph is structurally complex but not maximally random &mdash; it has meaningful architecture (clusters, dependencies) without being pathologically centralized.</p>',
@@ -1720,7 +1766,7 @@ function showStatTip(which) {
             + '# scripts/compute-universe-metrics.py, compute_spectral() lines 421-428'
       },
       significance: '<p>Von Neumann entropy quantifies the entanglement of a quantum state; <code>DensityOperator.lean</code> formalizes this formula. We apply the <strong>identical operation</strong> &mdash; eigendecomposition of a Hermitian operator, trace of &rho; log &rho; &mdash; to the proof graph that contains the formalization. The formula the dashboard computes is the same formula the proofs it displays have formalized in Lean.</p>'
-        + '<p>The Shannon entropy H of the token stream is shown for comparison: it measures lexical diversity, not graph structure. S<sub>vN</sub> is the quantum analogue and the one connected to the physics being proved.</p>',
+        + '<p>The Shannon entropy H of the token stream (visible per-node in the physics signature) measures lexical diversity over a different alphabet (distinct Lean tokens, typically hundreds), so its bound is log&sub;2;(unique_tokens), not log&sub;2;(N) &mdash; the two are not directly comparable. S<sub>vN</sub> is the quantum analogue and the one connected to the physics being proved.</p>',
       drilldown: (sp.top_eigenvalues && sp.top_eigenvalues.length) ? {
         title: 'Top eigenvalues of L',
         rows: sp.top_eigenvalues.slice(0, 10).map(function(e, i) {
@@ -3559,6 +3605,25 @@ function renderHeader() {
 // pipeline cards, and any future dynamically-rendered link containers.
 function initLinkDelegation() {
   document.addEventListener('click', function(e) {
+    // Glossary links — /glossary or /glossary#anchor — open the modal overlay
+    // instead of navigating away. Existing target="_blank" links across the
+    // dashboard are intercepted too so the modal is the uniform entry point.
+    // Modifier clicks (cmd/ctrl/shift/alt + middle-click) bypass the
+    // intercept, letting users force the standalone /glossary page into a
+    // new tab. The modal's "open in new tab" link provides that escape hatch
+    // from inside the modal as well.
+    var glossaryLink = e.target.closest('a[href^="/glossary"]');
+    if (glossaryLink
+        && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
+        && e.button === 0) {
+      var href = glossaryLink.getAttribute('href') || '';
+      var hash = '';
+      var hi = href.indexOf('#');
+      if (hi >= 0) hash = href.slice(hi + 1);
+      e.preventDefault();
+      openGlossary(hash, glossaryLink);
+      return;
+    }
     // Paper links (node title in detail panel/drawer)
     var paperLink = e.target.closest('.paper-link[data-file]');
     if (paperLink) { e.preventDefault(); openPaper(paperLink.getAttribute('data-file')); return; }
