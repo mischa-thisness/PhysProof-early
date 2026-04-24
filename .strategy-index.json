@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T18:22:21.880015",
+  "generated": "2026-04-23T18:30:39.193207",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14704,6 +14704,16 @@
       "type": "pattern",
       "context": "doc-numeric-drift",
       "description": "pattern: always-loaded docs accumulate stale numbers. CLAUDE.md said '163 experiments across 53 files as of session 273' but the actual data had drifted to 176/51 by session 294. The briefing composer reads the LIVE benchmark.json, so readers get accurate numbers in the briefing \u2014 but a human readin"
+    },
+    {
+      "type": "strategy",
+      "context": "doc-freshness-linter",
+      "description": "design: extract patterns like '(\\d+) experiments', '(\\d+) axioms', '(\\d+) Validation/ files' from CLAUDE.md. For each, look up the live value from the canonical data source. Flag if literal != live. Tolerance: exact match for small counts (<100). Self-test fixtures: (a) pre-s296 state with 163 flagg"
+    },
+    {
+      "type": "pattern",
+      "context": "linter-twins",
+      "description": "the s289\u2192s290 and s296\u2192s297 pattern is now twice-verified: find a drift class by hand, write a linter with self-test fixtures that codify it as a regression. Both linters live in scripts/check-*.py. Both have Makefile targets. Both pass on current state, both flag the pre-fix state. The pattern may "
     }
   ],
   "effectiveness": [
@@ -18460,7 +18470,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 30,
+    "activity_events": 32,
     "effectiveness_scored": 249
   },
   "by_module": {
