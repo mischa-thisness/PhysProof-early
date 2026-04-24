@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-24T12:11:09.231814",
+  "generated": "2026-04-24T12:19:30.150363",
   "stats": {
-    "total": 772,
-    "total_sorry_tokens": 5,
+    "total": 6,
+    "total_sorry_tokens": 6,
     "done": 767,
     "vacuous": 0,
-    "ready": 0,
+    "ready": 1,
     "blocked": 0,
     "stuck": 5,
     "in_progress": 0,
@@ -71,13 +71,12 @@
         "done_tokens": 36
       },
       "10": {
-        "open": 3,
-        "done": 9,
-        "open_tokens": 3,
-        "done_tokens": 9
+        "open": 4,
+        "done": 10,
+        "open_tokens": 4,
+        "done_tokens": 10
       }
-    },
-    "last_register_axiom_discharged": "2026-04-24T18:11:25.371792+00:00"
+    }
   },
   "sorrys": [
     {
@@ -8832,6 +8831,47 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
+      "line": 109,
+      "name": "theorem A4_invariance_under_benchmark_revision",
+      "kind": "theorem",
+      "decl_name": "A4_invariance_under_benchmark_revision",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_capstone"
+      ],
+      "blocks": [],
+      "attempts": 1,
+      "last_attempt": "2026-04-24T12:25:06.730702",
+      "last_attempt_notes": "[partial] V2 scope planted - pre-registered-test-set hostage: intentional open sorry; retirement mechanical once compatibleRevision refined",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 309,
+          "strategy": "V2 scope planted - pre-registered-test-set hostage",
+          "result": "partial",
+          "reason": "intentional open sorry; retirement mechanical once compatibleRevision refined",
+          "timestamp": "2026-04-24T12:25:06.730702"
+        }
+      ]
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
       "line": 106,
       "name": "theorem physproof_alphabetizer_has_kleene_fixed_point",
@@ -8844,7 +8884,9 @@
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "awareness_capstone"
+      ],
       "blocks": [],
       "attempts": 0,
       "last_attempt": null,
@@ -34094,6 +34136,42 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
+      "id": "awareness_a4_invariance",
+      "label": "AWARENESS \u00b7 A4 invariance under benchmark revision (\u00a78.1)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone"
+      ],
+      "desc": "Paper \u00a78.1 overfitting response planted as a Lean hostage. States that benchmark revisions preserving structure (experiment identity, tolerance schema) but updating measured values leave IsAware unchanged. Honest open sorry per the pre-registered-test-set policy \u2014 a fitted system would have theorems referencing numerical constants inside proof bodies; A4-coupled PhysProof has them only inside BenchmarkExperiment structure fields.",
+      "relevance": "Formal anchor for V2 \u00a78.1 pre-registration commitment. Next PDG / CODATA release is a held-out test set as of the V2 commit date. The sorry is tagged pre-registered-test-set in .sorry-db so the commitment cannot be silently abandoned.",
+      "diffRationale": "Two new definitions (BenchmarkExperiment compatibility relation, EmpiricalBenchmark compatibility relation), a `withBenchmark` setter, and one sorry-bodied invariance theorem. Zero axioms at the module level. The theorem has a real retirement path: derive from the definitional fact that numbers live in structure fields, not proof bodies.",
+      "ref": "Papers/awareness/ \u00a78.1 (V2, April 2026); Goodhart 1975; Manheim-Garrabrant 2019; Recht et al. 2019; Gross-Vitells 2010; Lakatos 1970.",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Recht et al. \u00b7 ImageNet generalisation",
+          "url": "https://arxiv.org/abs/1902.10811",
+          "type": "paper"
+        },
+        {
+          "title": "Manheim & Garrabrant \u00b7 Goodhart variants",
+          "url": "https://arxiv.org/abs/1803.04585",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 1
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
       "id": "awareness_core",
       "label": "AWARENESS \u2014 four-condition predicate",
@@ -43130,8 +43208,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

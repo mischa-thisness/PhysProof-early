@@ -60,7 +60,11 @@ echo "-> Pre-deploy Worker startup test..."
 
 SMOKE_PORT=8788
 cd "$PROJECT_DIR/dashboard"
-npx wrangler dev --port "$SMOKE_PORT" 2>/dev/null &
+# --config is mandatory: wrangler 4.x walks up the tree and would otherwise
+# pick up /home/mischa/projects/PhysProof/wrangler.papers.jsonc (the Papers/
+# Pages artifact config) instead of dashboard/wrangler.toml, resulting in a
+# 215-file asset-only worker with no KV binding that 404s all routes.
+npx wrangler dev --config ./wrangler.toml --port "$SMOKE_PORT" 2>/dev/null &
 SMOKE_WRANGLER_PID=$!
 cd "$PROJECT_DIR"
 
@@ -82,6 +86,8 @@ if [ "$SMOKE_READY" = false ]; then
 else
     SMOKE_HTML=$(curl -sf "http://localhost:$SMOKE_PORT/" 2>/dev/null || echo "")
     SMOKE_LEN=${#SMOKE_HTML}
+    echo "  [debug] response length: $SMOKE_LEN bytes"
+    echo "  [debug] first 120 bytes: ${SMOKE_HTML:0:120}"
 
     # Must return substantial HTML
     if [ "$SMOKE_LEN" -lt 1000 ]; then

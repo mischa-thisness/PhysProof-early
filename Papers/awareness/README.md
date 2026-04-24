@@ -112,6 +112,26 @@ Every quantitative claim in the paper carries a citation to a source:
 To reproduce a number: `grep` the corresponding JSON file in the
 repository root; the values will match.
 
+## Pre-registered held-out test set (Version 2, §8.1)
+
+As of Version 2 (2026-04-24), the next PDG release (PDG 2026 or the
+next CODATA adjustment, whichever publishes first) is declared a
+held-out test set for A4. For every `Validation/*.lean` file whose
+experiment is revised by the next release, PhysProof commits to
+publish the delta, the outcome (pass / fail within declared tolerance),
+and — if fail — whether the failure is explained by a theorem revision,
+an axiom revision, or a framework falsification.
+
+The Lean hostage for this commitment lives at
+`PhysProof/Foundations/Awareness/A4Invariance.lean` as a named
+`sorry` tagged `pre-registered-test-set` in `.sorry-db`. The sorry
+cannot be silently abandoned by a future session without visible
+policy violation.
+
+Reading: *"We do not prove that A4 is not overfitting. We pre-commit
+to a test whose outcome will show whether it is."* The honest framing
+aligns with Proposition 4.7's general falsifiability claim.
+
 ## License
 
 CC-BY-SA 4.0. Consistent with `Claude.Nature.md`. Remix, extend,
