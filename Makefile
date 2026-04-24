@@ -38,14 +38,14 @@ help:
 	@echo ""
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
-	@echo "  make integrity         Run ALL 22 standalone checks"
+	@echo "  make integrity         Run ALL 23 standalone checks"
 	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
 	@echo "  make lint              Run env_linters + compile custom linter"
 	@echo "    Individual: audit contagion deps sig-drift sorry-docs csimp"
 	@echo "                imports axioms envcheck proof-metrics noncomputable"
 	@echo "                struct-fields tautologies instance-sorrys vacuous-axioms"
 	@echo "                citation-lint dashboard-yaml-lint proof-chain-lint"
-	@echo "                glossary-semantic"
+	@echo "                glossary-semantic doc-freshness"
 	@echo "  make validate-statements  Validate theorem statements for plausibility"
 	@echo "  make mathlib-gaps         Track Mathlib features blocking PhysProof"
 	@echo ""
@@ -259,12 +259,12 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic nolint-audit
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness nolint-audit
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
 	@echo ""
-	@echo "Full integrity suite complete (22 standalone checks + axiom trace in session)."
+	@echo "Full integrity suite complete (23 standalone checks + axiom trace in session)."
 
 nolint-audit:
 	@bash scripts/nolint-audit.sh --check

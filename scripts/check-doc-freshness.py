@@ -212,7 +212,16 @@ def main(argv: list[str]) -> int:
         return self_test()
     args = [a for a in argv[1:] if not a.startswith("-")]
     if not args:
-        args = ["CLAUDE.md"]
+        # Default scan: all always-loaded docs + README. Follows the
+        # "mandatory-load" list from CLAUDE.md §Reference Documents.
+        args = [
+            "CLAUDE.md",
+            "README.md",
+            "docs/ARCHITECTURE.md",
+            "docs/SESSION-PROTOCOL.md",
+            "docs/VALIDATION-AS-PROOF.md",
+            "docs/STRATEGY.md",
+        ]
     total = 0
     for path in args:
         if not Path(path).exists():
