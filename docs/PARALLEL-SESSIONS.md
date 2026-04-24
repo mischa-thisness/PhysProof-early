@@ -218,5 +218,5 @@ Parallel proof session targeting N sorrys across M files
 ## Related Documentation
 
 - **[SESSION-PROTOCOL.md](SESSION-PROTOCOL.md)** — Session lifecycle, `make end` pipeline, journal requirements, database persistence
-- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 22-dimension integrity system, scan deduplication via `.session-scan-stamp`
+- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 23-dimension integrity system, scan deduplication via `.session-scan-stamp`
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — Directory tree, 8 parallel tracks, knowledge architecture

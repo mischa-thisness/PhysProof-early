@@ -188,7 +188,7 @@ ${NEXT_TARGETS}
 ## Sorry status changes
 ${SORRY_CHANGES}
 
-## Session audit (22 dimensions)
+## Session audit (23 dimensions)
 Run \`make integrity\` for the full automated integrity suite. Copy the summary here.
 
 ## Files modified

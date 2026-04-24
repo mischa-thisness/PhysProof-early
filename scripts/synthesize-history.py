@@ -63,8 +63,9 @@ HEADING_VARIANTS = {
     'Hypothesis annotations': ['Hypothesis annotations'],
     'Files modified': ['Files modified'],
     'Mass gap': ['How this connects to the mass gap'],
-    'Session audit': ['Session audit', 'Session audit (22 dimensions)', 'Session audit (17 dimensions)',
-                      'Session audit (14 dimensions)', 'Session audit (13 dimensions)', 'Integrity'],
+    'Session audit': ['Session audit', 'Session audit (23 dimensions)', 'Session audit (22 dimensions)',
+                      'Session audit (17 dimensions)', 'Session audit (14 dimensions)',
+                      'Session audit (13 dimensions)', 'Integrity'],
     'Activity log highlights': ['Activity log highlights'],
 }
 

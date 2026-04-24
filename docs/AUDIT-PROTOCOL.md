@@ -1,11 +1,11 @@
 # Audit Protocol
 
-Reference document for the 22-dimension integrity system, audit script descriptions, known findings, and historical resolutions.
+Reference document for the 23-dimension integrity system, audit script descriptions, known findings, and historical resolutions.
 Read during integrity checks or when investigating audit failures.
 
-## Automated Integrity System (22 Dimensions)
+## Automated Integrity System (23 Dimensions)
 
-The session briefing (`make session`) automatically runs 22 integrity checks run during `make session` (Wave 1: 17 parallel read-only + Wave 2: 4 build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 23 integrity checks (Wave 1: parallel read-only + Wave 2: build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|

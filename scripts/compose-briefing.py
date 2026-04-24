@@ -1185,7 +1185,7 @@ def compose() -> str:
     blocks.append(("Build status", s_build_status()))
     blocks.append(("Sorry progress", s_sorry_table()))
     blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
-    blocks.append(("Integrity check (22 dimensions)", s_integrity()))
+    blocks.append(("Integrity check (23 dimensions)", s_integrity()))
     blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
     blocks.append(("Permanent admissions (DO NOT DISCHARGE)", s_permanent_admissions()))
 

@@ -166,8 +166,9 @@ REQUIRED_SECTIONS = [
 SECTION_VARIANTS = {
     'What we proved': ['What I proved', 'Progress'],
     'What we advanced': ["What we advanced but didn", 'What I advanced'],
-    'Session audit': ['Session audit (22 dimensions)', 'Session audit (17 dimensions)',
-                      'Session audit (14 dimensions)', 'Session audit (13 dimensions)', 'Integrity'],
+    'Session audit': ['Session audit (23 dimensions)', 'Session audit (22 dimensions)',
+                      'Session audit (17 dimensions)', 'Session audit (14 dimensions)',
+                      'Session audit (13 dimensions)', 'Integrity'],
     'What should happen next': ['Next session should', 'Next session'],
     'What worked': ["What worked / what didn't", "What didn't work"],
     'Sorry status changes': ['Sorry status'],

@@ -108,7 +108,7 @@ Read this before anything else.
 11. **Build status** — clean / N errors + full build-error excerpt
 12. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
 13. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (session 247+)
-14. **Integrity check (22 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
+14. **Integrity check (23 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
 15. **Mathlib blocker inventory** — shared named referents (e.g. `CompleteSpace (E ⊗[𝕜] F)`) across open sorrys
 
 ### Layer 3 — INVESTIGATIVE (deep-dive)

@@ -103,9 +103,11 @@ log_stop_reason() {
 check_regime() {
     local regime_json
     if ! regime_json=$(python3 scripts/regime-detect.py --json 2>/dev/null); then
-        echo "  Regime: unknown (regime-detect.py failed — continuing by default)"
-        log_stop_reason "no-op" "regime check: regime-detect.py failed, continuing"
-        return 0
+        # Fail-closed (flipped from fail-open): the LAND gate exists to stop
+        # under-scoping; a broken detector should not keep the loop spinning.
+        echo "  !! Regime: unknown (regime-detect.py failed — stopping loop)"
+        log_stop_reason "regime_error" "regime-detect.py failed, loop stopping (fail-closed)"
+        return 1
     fi
     local regime
     regime=$(echo "$regime_json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('regime','PROOF'))" 2>/dev/null)

@@ -4,7 +4,7 @@
 
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor triage sketches priority obligations axiom-debt prove watch benchmark
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md
 # Session 247 honest-count tooling
 .PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
 # Session 248 effort protocol
@@ -554,15 +554,7 @@ narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-na
 papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-papers.py
 diagrams: ; @bash scripts/push-diagrams.sh
 vacuous-update: ; @python3 scripts/detect-vacuous.py --update-db || true
-lint-compile: ; @lake env lean PhysProof/Linter.lean 2>&1 | tail -5 && echo "Linter compiled OK."
-guard-check: ; @python3 scripts/generate-guards.py --check
-guard-generate: ; @python3 scripts/generate-guards.py
-docs-fetch: ; @python3 scripts/fetch-hypothesis-docs.py
-docs-push: ; @bash scripts/push-reports.sh
-deadends: ; @python3 scripts/attempt-log.py --deadends
-search-index: ; @python3 scripts/build-search-index.py
 monitor: ; @python3 scripts/emit-sysmetrics.py --interval 5
-build-dashboard: ; @cd dashboard && npm run build
 axiom-matrix: ; @python3 scripts/axiom-dependency-matrix.py
 conditional-form: ; @python3 scripts/detect-conditional-form.py
 module-graph: ; @python3 scripts/export-module-import-graph.py

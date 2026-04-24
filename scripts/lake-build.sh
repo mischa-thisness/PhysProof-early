@@ -115,52 +115,61 @@ MODULE_LABEL="${1:-full}"
 # Strip PhysProof. prefix for cleaner display
 MODULE_LABEL="${MODULE_LABEL#PhysProof.}"
 
-# Emit raw log chunks — last 50 lines, split into <=450 char chunks, max 10 events
-# Uses fold to wrap long lines, then batches into multi-line chunks
-{
-    tail -50 "$LOG_FILE" 2>/dev/null | while IFS= read -r line; do
-        # Truncate individual lines to 200 chars to keep chunks readable
-        printf '%.200s\n' "$line"
-    done
-} | {
-    CHUNK=""
-    CHUNK_LINES=0
-    while IFS= read -r line; do
-        CANDIDATE="$CHUNK"
-        if [ -n "$CANDIDATE" ]; then
-            CANDIDATE="${CANDIDATE}
+# Count errors/warnings/sorrys/lines from the log.
+# `grep -c` exits 1 on zero matches; plain `|| echo 0` would append a second
+# "0" to the already-printed "0", producing a two-line value that rendered
+# as "0 0 sorry" in the dashboard summary. Swallow the exit code with
+# `|| true` instead, then default via parameter expansion.
+ERRORS=$(grep -c "error:" "$LOG_FILE" 2>/dev/null || true)
+WARNINGS=$(grep -c "warning:" "$LOG_FILE" 2>/dev/null || true)
+SORRYS=$(grep -c "uses 'sorry'" "$LOG_FILE" 2>/dev/null || true)
+LINES=$(wc -l < "$LOG_FILE" 2>/dev/null || true)
+ERRORS=${ERRORS:-0}
+WARNINGS=${WARNINGS:-0}
+SORRYS=${SORRYS:-0}
+LINES=${LINES:-0}
+
+# Raw log chunks flood the live feed with ~20-25 near-identical events per
+# invocation. Only emit them when the build actually failed (where they help
+# diagnose) or when LAKE_ALWAYS_EMIT_RAW=1 is set. Successful builds emit
+# the PASS summary only.
+if [ "$BUILD_EXIT" -ne 0 ] || [ "${LAKE_ALWAYS_EMIT_RAW:-}" = "1" ]; then
+    {
+        tail -50 "$LOG_FILE" 2>/dev/null | while IFS= read -r line; do
+            printf '%.200s\n' "$line"
+        done
+    } | {
+        CHUNK=""
+        CHUNK_LINES=0
+        while IFS= read -r line; do
+            CANDIDATE="$CHUNK"
+            if [ -n "$CANDIDATE" ]; then
+                CANDIDATE="${CANDIDATE}
 ${line}"
-        else
-            CANDIDATE="$line"
-        fi
-        # If adding this line exceeds ~440 chars, emit current chunk and start new one
-        if [ ${#CANDIDATE} -gt 440 ]; then
-            if [ -n "$CHUNK" ]; then
-                "$EMIT" lakebuild "raw:$MODULE_LABEL" "$CHUNK" 2>/dev/null || true
+            else
+                CANDIDATE="$line"
             fi
-            CHUNK="$line"
-            CHUNK_LINES=1
-        else
-            CHUNK="$CANDIDATE"
-            CHUNK_LINES=$((CHUNK_LINES + 1))
+            if [ ${#CANDIDATE} -gt 440 ]; then
+                if [ -n "$CHUNK" ]; then
+                    "$EMIT" lakebuild "raw:$MODULE_LABEL" "$CHUNK" 2>/dev/null || true
+                fi
+                CHUNK="$line"
+                CHUNK_LINES=1
+            else
+                CHUNK="$CANDIDATE"
+                CHUNK_LINES=$((CHUNK_LINES + 1))
+            fi
+        done
+        if [ -n "$CHUNK" ]; then
+            "$EMIT" lakebuild "raw:$MODULE_LABEL" "$CHUNK" 2>/dev/null || true
         fi
-    done
-    # Emit final chunk
-    if [ -n "$CHUNK" ]; then
-        "$EMIT" lakebuild "raw:$MODULE_LABEL" "$CHUNK" 2>/dev/null || true
-    fi
-} 2>/dev/null
+    } 2>/dev/null
+fi
 
-# Emit interpreted summary
-ERRORS=$(grep -c "error:" "$LOG_FILE" 2>/dev/null || echo 0)
-WARNINGS=$(grep -c "warning:" "$LOG_FILE" 2>/dev/null || echo 0)
-SORRYS=$(grep -c "uses 'sorry'" "$LOG_FILE" 2>/dev/null || echo 0)
-LINES=$(wc -l < "$LOG_FILE" 2>/dev/null || echo 0)
-
+# Emit interpreted summary (single event per invocation).
 if [ "$BUILD_EXIT" -eq 0 ]; then
     "$EMIT" lakebuild "$MODULE_LABEL" "PASS ($LINES lines, $WARNINGS warnings, $SORRYS sorry)" 2>/dev/null || true
 else
-    # Include first 3 error lines in the summary
     ERR_SAMPLE=$(grep "error:" "$LOG_FILE" 2>/dev/null | head -3 | tr '\n' ' | ' | head -c 350)
     "$EMIT" lakebuild "$MODULE_LABEL" "FAIL $ERRORS errors: $ERR_SAMPLE" 2>/dev/null || true
 fi

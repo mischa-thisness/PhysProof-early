@@ -36,7 +36,7 @@ lake build PhysProof.Test
 # Session lifecycle
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
 make end                   # wrap up session (scan + commit + push)
-make superend              # EVERYTHING: end + full 22-dim integrity + calibrate + regen + deploy + verify
+make superend              # EVERYTHING: end + full 23-dim integrity + calibrate + regen + deploy + verify
 make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
 make quick                 # quick session: build + scan + commit + push (no full audit)
 make status                # project status at a glance (~2 seconds)
@@ -57,7 +57,7 @@ make targets               # show top proof targets (runs scan first)
 make stats                 # project statistics
 make sorry                 # list ready sorrys (ALL=1 for all)
 
-# Integrity (22 dimensions: 17 Wave 1 + 4 Wave 2 + 1 Wave 3)
+# Integrity (23 dimensions: 17 Wave 1 + 4 Wave 2 + 1 Wave 3)
 make integrity             # run ALL standalone checks
 make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
 make lint                  # run env_linters + compile custom linter
@@ -346,7 +346,7 @@ Sections are organized in three acts plus a reference appendix. The validator ch
 
 **Reference (auto-extractable):**
 12. **Sorry status changes** — with scanner count (open/done)
-13. **Session audit (22 dimensions)** — integrity check results
+13. **Session audit (23 dimensions)** — integrity check results
 14. **Files modified** — git diff stat for .lean files
 15. **Activity log highlights** — highlight events from activity log
 
@@ -423,7 +423,7 @@ Ephemeral databases are gitignored and regenerated from source on each session.
 ## Related Documentation
 
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — Directory tree, conceptual architecture, 8 parallel tracks, phase descriptions, knowledge architecture, dashboard architecture
-- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 22-dimension integrity system, script descriptions, linter details, known findings
+- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 23-dimension integrity system, script descriptions, linter details, known findings
 - **[DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol
 - **[PARALLEL-SESSIONS.md](PARALLEL-SESSIONS.md)** — Multi-agent session architecture, journal format, constraints
 - **[GOTCHAS.md](GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps

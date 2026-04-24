@@ -150,7 +150,7 @@ Clicking a graph node opens a detail panel with these sections (all have hover h
 | **Physics signature** | Collapsed `R=3 . B=1.2K . T=0.4 . e=2.1x . H=4.8` row — click to expand full Darwinian/Bekenstein/Temperature/Centrality/Entropy detail | `universeMetrics` |
 | **Integrity** | Proof integrity %, axiom health %, tainted warnings | `.audit-db` |
 | **Upstream contagion** | Sorry'd definitions in the dependency chain that poison this node (BFS trace) | `paradigmData` |
-| **Audit findings** | 22-dimension integrity issues for this file | `.audit-db` |
+| **Audit findings** | 23-dimension integrity issues for this file | `.audit-db` |
 | **Dependencies** | Blocked-by / unblocks with click-to-navigate | `.sorry-db` nodes |
 | **Open sorrys** | Per-sorry: kind badge, **triage verdict badge**, **attempt count**, **sketch % badge**, sketch progress bar (X/Y steps, N gaps), attempt timeline (S179 X -> S180 X -> S194 V), reference citation, missing typeclasses, goal state | `.sorry-db` + `.triage-report.json` + `.sketch-db.json` + `.priority-ranking.json` |
 | **Proof replay** | Tactic traces for proved sorrys (step-by-step) | `.sorry-db` |
@@ -478,6 +478,6 @@ Managed via `.sysmetrics.pid`:
 ## Related Documentation
 
 - **[SESSION-PROTOCOL.md](SESSION-PROTOCOL.md)** — Session lifecycle, `make session`/`make end` pipeline, database persistence
-- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 22-dimension integrity system, scan deduplication
+- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 23-dimension integrity system, scan deduplication
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — Knowledge architecture, reference enrichment pipeline
 - **[PARALLEL-SESSIONS.md](PARALLEL-SESSIONS.md)** — Multi-agent sessions, worktree setup, scaling limits
