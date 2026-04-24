@@ -220,6 +220,7 @@ Sessions that touched this surface, in order:
 | 269 | Agent A refactor attempt, retreat at cascade (22 errors at 2-sorry cap) |
 | 271–283 | Carry-forward; no new attempts. Proof pool stayed at 2 |
 | 291 | This blueprint |
+| 310 | Cascade replication: BoseFockSpace-level wrap into HilbertSymmetricPower hit **25 errors** (23 type-mismatches + 2 assert_no_sorry regressions). Matches session-269 finding within noise. POSTMORTEM logged. Reverted cleanly. Confirmed: **step 1 (continuity harness) is the real gate** — without bounded-linearity of `creationComponent`/`annihilationComponent`, cascade cannot be closed via `UniformSpace.Completion.map`. |
 
 ## What would close this blueprint
 
