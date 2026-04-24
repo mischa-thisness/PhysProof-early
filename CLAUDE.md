@@ -194,51 +194,14 @@ editing `PERMANENT_TAGS` in `scripts/_sorry_classify.py` and nothing else.
 
 ## Effort Protocol
 
-Claude under-invests in proofs by default. Concision bias + first-strategy anchoring + "deliver progress" pressure cause abandonment at 2–5 attempts / ~100k tokens when the target is still tractable. Full protocol: **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)**. Short form:
+Claude under-invests in proofs by default (concision bias + first-strategy anchoring + "deliver progress" pressure). Full protocol and rationale in **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)**. Core rules:
 
-**Per-target minimums before declaring blocked / falling back to `sorry`:**
-
-- ≥ 5 attempts logged in `.sorry-db` (`scripts/attempt-log.py`)
-- ≥ 3 structurally distinct strategy families (not 5 tactic tweaks)
-- ≥ 3 `example` / `#check` probes in-file to validate types
-- ≥ 1 Mathlib search with grep/exact? output recorded
-- ≥ 1 counterexample attempt (`decide`, `norm_num` on concrete instance)
-- ≥ 200k tokens spent *on this target* (tokens are not scarce — the 5h budget exists to be spent)
-
-Run `make effort TARGET=<name>` for the verdict. **RED verdict = keep trying**, regardless of subjective sense that it's blocked.
-
-**Attempt ladder** (structurally distinct strategies, in order):
-
-1. Mathlib lookup (`exact?`, `apply?`, grep `.lake/packages/mathlib/`)
-2. Direct approach (most natural given the statement)
-3. Decomposition (stub key lemmas as `axiom`, verify composition typechecks)
-4. Alternative strategy (fundamentally different from #2)
-5. `make prove TARGET=<name>` — 3 parallel agents, first wins
-6. Re-run Statement Verification Protocol (suspect the statement)
-7. Only then: Mathlib-gap classification with named missing lemma
-
-**Vocabulary ban.** The following are not allowed in journals/commits/notes without the specified concrete referent:
-
-| Banned without evidence | Required |
-|-------------------------|----------|
-| "Mathlib-blocked" | Name the specific missing lemma + signature |
-| "Needs infrastructure" | Name the specific def/instance/tactic missing |
-| "Circular" | Show the circle: *"A needs B; B unfolds to C; C depends on A"* |
-| "False statement" | Provide a concrete counterexample |
-| "Too hard" | Log ≥ 5 attempts first |
-| "Stuck" | Cite the specific error message + line number |
-
-**Pre-`sorry` post-mortem (mandatory).** Before any `sorry` fallback: log a 4-part post-mortem via `attempt-log.py` with `--strategy POSTMORTEM`. Structure: (1) what I tried, ladder steps; (2) specific Lean errors; (3) what would unblock (named referent); (4) what next session should try first.
-
-**Pivot rules:**
-- Same strategy + 2 tactic tweaks still failing → escalate, don't tune
-- 3 strategies exhausted → `make prove TARGET=X` (parallel dispatch)
-- 5 strategies exhausted, no counterexample → re-suspect the statement
-- All ladder steps + post-mortem done → classify with named blocker, move on
-
-Pivot *fast* between strategies; persist *long* on the target.
-
-**Tokens-as-quota:** expected spend per difficulty — TRIVIAL 10–30k, EASY 50–100k, MEDIUM 100–300k, HARD 300k–1M, CLAY multi-session. **If under expected spend and thinking of bailing → keep going.** If over bail threshold without proof → post-mortem and move on.
+- **Per-target minimums before `sorry`:** ≥ 5 attempts · ≥ 3 distinct strategy families · ≥ 3 `example`/`#check` probes · ≥ 1 Mathlib search · ≥ 1 counterexample attempt · ≥ 200k tokens spent.
+- **Attempt ladder:** (1) Mathlib lookup → (2) direct → (3) decomposition → (4) alternative strategy → (5) `make prove TARGET=<name>` → (6) re-run Statement Verification → (7) Mathlib-gap classification with *named* missing lemma.
+- **Pre-`sorry` post-mortem mandatory.** `attempt-log.py --strategy POSTMORTEM`: what I tried · specific Lean errors · what would unblock (named referent) · what next session should try first.
+- **Vocabulary ban** (no "Mathlib-blocked", "Needs infrastructure", "Circular", "False statement", "Too hard", "Stuck" without a named concrete referent — table in the doc).
+- **Tokens-as-quota:** TRIVIAL 10–30k · EASY 50–100k · MEDIUM 100–300k · HARD 300k–1M · CLAY multi-session. Under expected spend and thinking of bailing → keep going.
+- **Pivot fast between strategies; persist long on the target.** `make effort TARGET=X` for the verdict. RED = keep trying.
 
 ## Contagion Awareness
 
@@ -691,6 +654,9 @@ Strategy cards, Top proof targets, or Plausible plays.
 
 **Always-load (every session, every orchestrator, every sub-agent working in this repo):**
 
+- **[AUTONOMY.md](AUTONOMY.md)** — Collaboration contract (session 310). Five-level initiative taxonomy (auto-execute / auto-emit / auto-propose / propose-wait / user-only) + ten hard invariants. Governs what Claude may do without asking. Consult before any level-2 or level-3 action.
+- **[DIRECTIVES.md](DIRECTIVES.md)** — Mischa's standing operational directives. Read at every session start; takes precedence over CLAUDE.md defaults when there is conflict. Distinct from `memory/` (Claude's private notes) and CLAUDE.md (architectural).
+- **[docs/AUTONOMOUS-GOVERNANCE.md](docs/AUTONOMOUS-GOVERNANCE.md)** — Architecture of the governance layer: proposal queue, temporal awareness, governance-state aggregator, meta-review loop, drift detection. Consumed by `scripts/proposal-queue.py`, `scripts/governance-state.py`, `scripts/temporal-check.sh`.
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Directory tree, conceptual architecture (3 layers + bootstrap), build order (8 parallel tracks), phase descriptions (0-9)
 - **[docs/SESSION-PROTOCOL.md](docs/SESSION-PROTOCOL.md)** — Session lifecycle (`make session`/`end`/`superend`/`loop-start`/`loop-end`), close-out protocol, journal requirements (3 acts + reference), workflow commands, hooks, autonomous loop protocol
 - **[docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md)** — Briefing composer v2 (session 267 → session 308 audit): synthesis helpers, attention-economics ordering (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT), section fingerprints, prev-briefing diff. Session 308 added the `Regime & scope` capsule, `Permanent admissions` section, regime-aware effort/strategy cards, fail-loud LLM narrative, and a 45 % byte-budget trim. Read this before modifying `scripts/compose-briefing.py` or `scripts/start-session.sh` step 10.
