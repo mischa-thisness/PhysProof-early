@@ -209,6 +209,7 @@ import PhysProof.Foundations.Awareness.PhysProof
 
 -- Foundations: Metatheory (Phase 10 — The In-Verse Elephant, paper/in-verse-elephant/)
 import PhysProof.Foundations.Metatheory.HonestGaps
+import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 
 -- Physics: Quantum — Information Bounds
 import PhysProof.Physics.Quantum.BekensteinBound
