@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T18:44:22.841282",
+  "generated": "2026-04-23T18:51:40.816186",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14734,6 +14734,11 @@
       "type": "pattern",
       "context": "three-clean-run-rule",
       "description": "integration rule observed: a new linter earns INTEGRITY_CHECKS slot after 3 clean runs. s290\u2192s292 was 2 runs (s290 build, s291-s292 observation). s297\u2192s299 was 3 runs (s297 build, s298 first broader, s299 re-verify). Three is probably about right: one for build-time pass, one for first application, "
+    },
+    {
+      "type": "strategy",
+      "context": "session_300",
+      "description": "session 300: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -18490,7 +18495,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 36,
+    "activity_events": 37,
     "effectiveness_scored": 249
   },
   "by_module": {

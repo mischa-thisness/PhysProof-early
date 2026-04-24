@@ -1,11 +1,10 @@
 {
-  "updated": "2026-04-23T18:44:38.749153",
+  "updated": "2026-04-23T18:51:57.203059",
   "trends": {
-    "sessions_analyzed": 236,
-    "total_proved": 607,
+    "sessions_analyzed": 237,
+    "total_proved": 608,
     "avg_proved_per_session": 2.57,
     "proved_trend": [
-      0.7,
       0.8,
       0.9,
       1.0,
@@ -24,10 +23,10 @@
       0.9,
       1.0,
       1.0,
+      1.0,
       1.0
     ],
     "signal_trend": [
-      0.081,
       0.075,
       0.073,
       0.092,
@@ -46,7 +45,8 @@
       0.115,
       0.118,
       0.124,
-      0.12
+      0.119,
+      0.119
     ],
     "stuck_to_proved_rate": 0.106,
     "anomalies": [
@@ -74,16 +74,16 @@
       "CurvatureForm.equivariant": 1
     },
     "latest_proved_avg": 1.0,
-    "latest_signal_avg": 0.12,
+    "latest_signal_avg": 0.119,
     "orphan_events": 391
   },
   "compliance": {
     "sessions_recorded": 50,
-    "min_session": 242,
-    "max_session": 298,
-    "avg_score_last20": 57.0,
+    "min_session": 243,
+    "max_session": 299,
+    "avg_score_last20": 58.9,
     "avg_activity_last20": 5.6,
-    "avg_svgs_last20": 1.1,
+    "avg_svgs_last20": 1.2,
     "trend": "improving",
     "gap_sessions": [
       274,
@@ -96,23 +96,11 @@
     ]
   },
   "retrospective": {
-    "sessions_recorded": 99,
+    "sessions_recorded": 100,
     "min_session": 187,
-    "max_session": 298
+    "max_session": 299
   },
   "session_stats": [
-    {
-      "session_id": 250,
-      "total_events": 20,
-      "manual_events": 5,
-      "auto_events": 15,
-      "proved": 1,
-      "stuck": 0,
-      "errors": 0,
-      "signal_ratio": 0.25,
-      "stuck_to_proved": 0,
-      "stuck_total": 0
-    },
     {
       "session_id": 251,
       "total_events": 132,
@@ -691,6 +679,18 @@
     },
     {
       "session_id": 299,
+      "total_events": 55,
+      "manual_events": 6,
+      "auto_events": 37,
+      "proved": 1,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.109,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
+    },
+    {
+      "session_id": 300,
       "total_events": 41,
       "manual_events": 5,
       "auto_events": 25,

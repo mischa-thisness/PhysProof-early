@@ -4551,3 +4551,212 @@
 }
 [18:44:37] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [18:44:38] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[18:44:40] pipeline_step | phase_d | end: pushed 617c52d6 to Forgejo
+[18:44:40] session_end | 299 | Session 297 built the doc-freshness linter, left it as a standalone. 0 open, 0 done
+[18:44:40] context |  | 502868/1000000
+[18:44:42] limits |  | 5h:39/100/8117,7d:14/100/173717
+[18:44:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2426,
+  "tokens_per_proof": 601646,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 100,
+  "ts": "2026-04-23T18:44:43"
+}
+[18:45:09] context |  | 257068/1000000
+[18:45:10] limits |  | 5h:39/100/8089,7d:14/100/173689
+[18:45:11] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2454,
+  "tokens_per_proof": 299714,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 69,
+  "ts": "2026-04-23T18:45:11"
+}
+[18:46:14] context |  | 257068/1000000
+[18:46:15] limits |  | 5h:39/100/8024,7d:14/100/173624
+[18:46:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2519,
+  "tokens_per_proof": 299714,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-23T18:46:16"
+}
+[18:46:25] pipeline_step | complete | session 299 complete: +-765 proofs, 0 done, 124s
+[18:46:25] calibration | loop_iter_12 | [auto] iteration 11 closed: session 299: 2 commits (7e7679a5 integration + c339ce70 journal/SVG). doc-freshness now in INTEGRITY_CHECKS (23-check suite). Default scan widened 1→6 docs. Three-clean-run rule articulated as tentative graduation pattern. 11 iterations, ~17 commits. Budget 35%.
+[18:46:25] session_start | session_300 | session 300 starting
+[18:46:26] pipeline_step | build | session 300: build clean
+[18:46:27] context |  | 257068/1000000
+[18:46:28] pipeline_step | integrity | session 300: warm start — integrity skipped
+[18:46:29] limits |  | 5h:39/100/8011,7d:14/100/173611
+[18:46:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2533,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-23T18:46:29"
+}
+[18:46:35] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:46:36] pipeline_step | integrity | session 300: all checks complete (0 failures)
+[18:46:36] briefing | session_300 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[18:46:36] briefing | session_300 | compose start
+[18:47:41] briefing | session_300 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[18:47:41] briefing | session_300 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[18:47:41] briefing | session_300 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[18:47:42] briefing | session_300 | tier: SELF-AUDIT (blind spots · instructions)
+[18:47:42] briefing | session_300 | compose complete · 248KB · 48 sections
+[18:47:42] pipeline_step | briefing | session 300: briefing written (248KB)
+[18:47:45] context |  | 0/1000000
+[18:47:45] context |  | 257068/1000000
+[18:47:47] limits |  | 5h:39/100/7932,7d:14/100/173532
+[18:47:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2611,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 71,
+  "ts": "2026-04-23T18:47:47"
+}
+[18:47:48] build | 300 | session start: build clean (1 lines, 0
+0 sorry)
+[18:47:50] context |  | 502868/1000000
+[18:47:51] limits |  | 5h:39/100/7928,7d:14/100/173528
+[18:47:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2615,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 103,
+  "ts": "2026-04-23T18:47:51"
+}
+[18:48:24] strategy | session_300 | session 300: briefing ingested; specific strategy events to follow as work begins
+[18:48:25] session_start | session_300 | briefing ingested — session 300 active
+[18:48:26] session_start | session_300 | iter 12 · 39% budget · 133m · session 300 (round number). 11-iteration autonomous loop delivered 17 commits across the 289-299 arc. Plan: a brief retrospective doc docs/ARC-289-299-RETROSPECTIVE.md capturing the 5-register pattern + linter-twins + three-clean-run graduation as a reusable template for future autonomous loops.
+[18:48:54] context |  | 506547/1000000
+[18:48:56] limits |  | 5h:39/100/7863,7d:14/100/173463
+[18:48:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2680,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 104,
+  "ts": "2026-04-23T18:48:57"
+}
+[18:49:40] proved | arc-retrospective | docs/ARC-289-299-RETROSPECTIVE.md landed: 11-iteration + 17-commit arc captured as reusable template. Sections: seed / iterations / patterns (five-register, linter-twins, three-clean-run, arc-close-reconciliation) / deliberate omissions / metrics / template for next autonomous loop. Session 300 milestone doc.
+[18:49:55] milestone | session-300-retrospective | dfb23f58 landed. 166 insertions. Session 300 milestone doc: the 11-iteration, 17-commit 289-299 arc captured as a reusable template. Four named patterns plus deliberate-omissions plus metrics plus template-for-next-loop.
+[18:50:00] connection | session-300-arc-close | session 300 closes the 289-299 arc with a retrospective. The arc discovered a small thing (one broken glossary link) and compounded it into: two durable linters, two wired integrity checks, two validation files, one blueprint doc, one session-tagged CLAUDE.md section, two fact-refresh passes, two self-test fixture sets (12 total), one heartbeat, and a reusable template doc. Ratio: 1 reader-discovery → 17 atomic commits → 4 named patterns. The arc-compounding ratio is large when the discovery is a drift class rather than a one-off.
+[18:50:00] context |  | 511885/1000000
+[18:50:01] limits |  | 5h:39/100/7798,7d:14/100/173398
+[18:50:01] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2745,
+  "tokens_per_proof": 612816,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 105,
+  "ts": "2026-04-23T18:50:01"
+}
+[18:51:04] context |  | 513941/1000000
+[18:51:06] limits |  | 5h:39/100/7734,7d:14/100/173334
+[18:51:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2810,
+  "tokens_per_proof": 619494,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 106,
+  "ts": "2026-04-23T18:51:06"
+}
+[18:51:14] insight | session_300 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 300 — the arc retrospective. Eleven iterations stacked as steps, each with its atomic commit and register. The arc compounded one broken glossary link into seventeen commits, two durable linters, and four named patterns.">  <title>Session 300 — eleven steps, seventeen commits, four named patterns</title>  <defs>    <radialGradient id="bg300" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <style>      .milestone-pulse { animation: mp 4s ease-in-out infinite; }      @keyframes mp {        0%, 100% { opacity: 0.85; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg300)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 300 — the arc retrospective  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    One broken glossary link → 11 iterations → 17 atomic commits → 4 named patterns. The compounding ratio is large when the seed is a drift class.  </text>  <!-- =========== STAIRCASE OF ELEVEN ITERATIONS =========== -->  <g transform="translate(50,76)" font-family="ui-monospace, monospace" font-size="9">    <!-- Session 289 — fix (tallest color, starting the ascent) -->    <g class="milestone-pulse"><rect x="0"   y="140" width="58" height="14" rx="2" fill="#a28de8" opacity="0.85"/></g>    <text x="29" y="152" text-anchor="middle" fill="#e6eaf2" font-weight="700">289</text>    <text x="29" y="164" text-anchor="middle" fill="#a28de8">fix</text>    <g class="milestone-pulse"><rect x="60"  y="130" width="58" height="24" rx="2" fill="#7ad7f0" opacity="0.85"/></g>    <text x="89" y="147" text-anchor="middle" fill="#e6eaf2" font-weight="700">290</text>    <text x="89" y="164" text-anchor="middle" fill="#7ad7f0">tool</text>    <g class="milestone-pulse"><rect x="120" y="118" width="58" height="36" rx="2" fill="#d99c3a" opacity="0.85"/></g>    <text x="149" y="135" text-anchor="middle" fill="#e6eaf2" font-weight="700">291</text>    <text x="149" y="164" text-anchor="middle" fill="#d99c3a">plan</text>    <g class="milestone-pulse"><rect x="180" y="108" width="58" height="46" rx="2" fill="#6dd58c" opacity="0.85"/></g>    <text x="209" y="125" text-anchor="middle" fill="#e6eaf2" font-weight="700">292</text>    <text x="209" y="164" text-anchor="middle" fill="#6dd58c">wire</text>    <g class="milestone-pulse"><rect x="240" y="96"  width="58" height="58" rx="2" fill="#e6eaf2" opacity="0.72"/></g>    <text x="269" y="112" text-anchor="middle" fill="#0d0f1c" font-weight="700">293</text>    <text x="269" y="164" text-anchor="middle" fill="#e6eaf2">content</text>    <g class="milestone-pulse"><rect x="300" y="86"  width="58" height="68" rx="2" fill="#e6eaf2" opacity="0.72"/></g>    <text x="329" y="102" text-anchor="middle" fill="#0d0f1c" font-weight="700">294</text>    <text x="329" y="164" text-anchor="middle" fill="#e6eaf2">content</text>    <g class="milestone-pulse"><rect x="360" y="74"  width="58" height="80" rx="2" fill="#a28de8" opacity="0.72"/></g>    <text x="389" y="90"  text-anchor="middle" fill="#e6eaf2" font-weight="700">295</text>    <text x="389" y="164" text-anchor="middle" fill="#a28de8">doc</text>    <g class="milestone-pulse"><rect x="420" y="64"  width="58" height="90" rx="2" fill="#a28de8" opacity="0.72"/></g>    <text x="449" y="80"  text-anchor="middle" fill="#e6eaf2" font-weight="700">296</text>    <text x="449" y="164" text-anchor="middle" fill="#a28de8">refresh</text>    <g class="milestone-pulse"><rect x="480" y=
+[18:51:56] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:51:57] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
