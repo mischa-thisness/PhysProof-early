@@ -58,13 +58,12 @@
     </g>
   </g>
 
-  <!-- =========== PATTERN CALLOUT =========== -->
-  <g transform="translate(40,232)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">
+  <!-- =========== PATTERN CALLOUT (compacted to 2 lines to avoid footer gutter y=278-285) =========== -->
+  <g transform="translate(40,242)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">
     <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">SAME DRIFT CLASS AS SESSION 289 · form preserved, facts misaligned</text>
     <g transform="translate(0,14)" font-size="10">
-      <text x="0" y="0" fill="#b6bfe0"><tspan fill="#a28de8">s289:</tspan>  link text "witness-depth" pointed to <tspan fill="#e26c7a">#proof-kind</tspan> → integrity checks passed; reader noticed</text>
-      <text x="0" y="14" fill="#b6bfe0"><tspan fill="#a28de8">s296:</tspan>  prose "163 experiments" in CLAUDE.md, <tspan fill="#e26c7a">176 actual</tspan> in benchmark.json → doc loads fine; reader noticed</text>
-      <text x="0" y="28" fill="#6a7590" font-style="italic">structural integrity ≠ factual freshness · a future linter could compare literals against live data</text>
+      <text x="0" y="0" fill="#b6bfe0"><tspan fill="#a28de8">s289:</tspan>  label "witness-depth" → <tspan fill="#e26c7a">#proof-kind</tspan> · <tspan fill="#a28de8">s296:</tspan>  prose 163 experiments, <tspan fill="#e26c7a">176 actual</tspan></text>
+      <text x="0" y="16" fill="#6a7590" font-style="italic">same class, different surface · s297 built the linter</text>
     </g>
   </g>
 
