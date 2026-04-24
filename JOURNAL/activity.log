@@ -3361,3 +3361,224 @@
 }
 [18:09:21] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [18:09:23] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[18:09:27] pipeline_step | phase_d | end: pushed 02a3097e to Forgejo
+[18:09:27] session_end | 294 | Session 293 closed the five-register arc with a condensed-matter. 0 open, 0 done
+[18:09:27] context |  | 391516/1000000
+[18:09:28] limits |  | 5h:29/100/10231,7d:13/100/175831
+[18:09:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 312,
+  "tokens_per_proof": 452457,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 65,
+  "ts": "2026-04-23T18:09:29"
+}
+[18:10:21] context |  | 391516/1000000
+[18:10:23] limits |  | 5h:29/100/10176,7d:13/100/175776
+[18:10:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 367,
+  "tokens_per_proof": 452457,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 66,
+  "ts": "2026-04-23T18:10:24"
+}
+[18:11:06] pipeline_step | complete | session 294 complete: +-765 proofs, 0 done, 121s
+[18:11:06] calibration | loop_iter_7 | [auto] iteration 6 closed: session 294: 3 commits — 3b763dcd HOMDipTest, 87e1d398 journal/SVG, d39bff56 Heartbeat 81. benchmark 173→176, quantum_info 19→22, domain balance ≥20 achieved across all 5 physics domains. Heartbeat 81 landed + auto-synced to live dashboard. Build 8519 clean. ~14 creative events including heartbeat. Budget 29%.
+[18:11:07] session_start | session_295 | session 295 starting
+[18:11:09] context |  | 391516/1000000
+[18:11:10] limits |  | 5h:29/100/10129,7d:13/100/175729
+[18:11:11] pipeline_step | build | session 295: build clean
+[18:11:11] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 414,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 66,
+  "ts": "2026-04-23T18:11:11"
+}
+[18:11:12] pipeline_step | integrity | session 295: warm start — integrity skipped
+[18:11:19] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:11:20] pipeline_step | integrity | session 295: all checks complete (0 failures)
+[18:11:20] briefing | session_295 | compose start
+[18:11:20] briefing | session_295 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[18:12:21] briefing | session_295 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[18:12:21] briefing | session_295 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[18:12:21] briefing | session_295 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[18:12:22] briefing | session_295 | tier: SELF-AUDIT (blind spots · instructions)
+[18:12:22] briefing | session_295 | compose complete · 281KB · 48 sections
+[18:12:22] pipeline_step | briefing | session 295: briefing written (281KB)
+[18:12:26] context |  | 0/1000000
+[18:12:26] context |  | 275397/2000000
+[18:12:28] limits |  | 5h:29/100/10051,7d:13/100/175651
+[18:12:28] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 492,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 36,
+  "ts": "2026-04-23T18:12:28"
+}
+[18:12:29] build | 295 | session start: build clean (1 lines, 0
+0 sorry)
+[18:12:31] context |  | 391516/1000000
+[18:12:32] limits |  | 5h:29/100/10047,7d:13/100/175647
+[18:12:32] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 496,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 68,
+  "ts": "2026-04-23T18:12:32"
+}
+[18:13:00] strategy | session_295 | session 295: briefing ingested; specific strategy events to follow as work begins
+[18:13:01] session_start | session_295 | briefing ingested — session 295 active
+[18:13:02] session_start | session_295 | iter 7 · 29% budget · 169m · 7 commits landed over 6 iterations. Emission trend recovered. No more content-register work (domain balance achieved). Plan: small CLAUDE.md update to surface the session 292 glossary-semantic linter in the Intelligence Layer section — cosmetic polish, closes the s289-294 documentation loop.
+[18:13:35] context |  | 400579/1000000
+[18:13:37] limits |  | 5h:30/100/9983,7d:13/100/175582
+[18:13:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 561,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 69,
+  "ts": "2026-04-23T18:13:38"
+}
+[18:13:42] strategy | claude-md-arc-closure | small CLAUDE.md update: new ## Cross-Surface Linting (Session 290) section documenting make glossary-semantic + the s289-292 arc context. Matches the style of existing session-tagged sections (Innovation Tooling s192, Honest-Count Tooling s247). Makes the s289-294 arc's infrastructure discoverable in the always-loaded doc.
+[18:13:58] proved | claude-md-cross-surface-section | fcc6a90f landed. 16 insertions. CLAUDE.md now documents make glossary-semantic as its own ## Cross-Surface Linting (Session 290) section, matching the convention of ## Innovation Tooling (s192) and ## Honest-Count Tooling (s247). Documentation arc closed.
+[18:14:01] pattern | session-tagged-sections | pattern: each major piece of session-specific tooling gets its own CLAUDE.md section tagged with the session number. ## Innovation Tooling (Session 192). ## Honest-Count Tooling (Session 247). Now ## Cross-Surface Linting (Session 290). Structure: one paragraph motivation + a command table. Reason: future sessions discover the tooling as named introductions rather than as entries buried in a generic 'make commands' list.
+[18:14:40] context |  | 180193/1000000
+[18:14:42] limits |  | 5h:30/100/9917,7d:13/100/175517
+[18:14:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 626,
+  "tokens_per_proof": 176863,
+  "proof_velocity_h": 1.6,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 38,
+  "ts": "2026-04-23T18:14:43"
+}
+[18:15:23] insight | session_295 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 295 — the three-section convention. CLAUDE.md gains ## Cross-Surface Linting (Session 290) alongside ## Innovation Tooling (s192) and ## Honest-Count Tooling (s247). Documentation-arc closure for the 289-294 seven-commit loop.">  <title>Session 295 — the three-section convention (CLAUDE.md arc closure)</title>  <defs>    <radialGradient id="bg295" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <style>      .new-tag { animation: nt 3.2s ease-in-out infinite; }      @keyframes nt {        0%, 100% { opacity: 0.7; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg295)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 295 — the three-section convention  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    CLAUDE.md already used "## &lt;Topic&gt; Tooling (Session N)" for s192 and s247. Session 295 adds a third entry for s290's glossary linter.  </text>  <!-- =========== THREE SECTION CARDS (teaching the convention) =========== -->  <g transform="translate(40,74)" font-family="ui-monospace, monospace">    <!-- session 192 -->    <g transform="translate(0,0)">      <rect x="0" y="0" width="820" height="48" rx="4" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>      <text x="14" y="18" font-size="11" fill="#a28de8" font-weight="700">## Innovation Tooling (Session 192)</text>      <text x="14" y="35" font-size="9" fill="#8892b0" font-style="italic">Seven make-targets for triage / sketches / priority / obligations / axiom-debt / prove / watch — proof-attack infrastructure</text>      <text x="810" y="18" text-anchor="end" font-size="9" fill="#6a7590">2026-03</text>    </g>    <!-- session 247 -->    <g transform="translate(0,58)">      <rect x="0" y="0" width="820" height="48" rx="4" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>      <text x="14" y="18" font-size="11" fill="#a28de8" font-weight="700">## Honest-Count Tooling (Session 247)</text>      <text x="14" y="35" font-size="9" fill="#8892b0" font-style="italic">Five detectors for conditional-form / axiom-discharge / exfalso / unused-hyp / proof-kind — exposes structural fraud</text>      <text x="810" y="18" text-anchor="end" font-size="9" fill="#6a7590">2026-04</text>    </g>    <!-- session 290 (NEW, highlighted) -->    <g transform="translate(0,116)" class="new-tag">      <rect x="0" y="0" width="820" height="48" rx="4" fill="#162a1c" stroke="#6dd58c" stroke-width="1.0"/>      <text x="14" y="18" font-size="11" fill="#6dd58c" font-weight="700">## Cross-Surface Linting (Session 290) ← new</text>      <text x="14" y="35" font-size="9" fill="#8892b0" font-style="italic">make glossary-semantic — catches slug-in-text vs slug-in-href drift that structural integrity audits pass</text>      <text x="810" y="18" text-anchor="end" font-size="9" fill="#6dd58c">2026-04</text>    </g>  </g>  <!-- =========== CONVENTION TEMPLATE CALLOUT =========== -->  <g transform="translate(40,248)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">    <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">THE CONVENTION · three ingredients</text>    <g transform="translate(0,14)" font-size="10">      <text x="0" y="0" fill="#b6bfe0">①  <tspan fill="#e6eaf2">one paragraph of motivation</tspan> — what drift/gap/failure class the tooling catches</text>      <text x="0" y="15" fill="#b6bfe0">②  <tspan fill="#e6eaf2">one command table</tsp
+[18:15:46] context |  | 412675/1000000
+[18:15:50] limits |  | 5h:30/100/9849,7d:13/100/175449
+[18:15:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 694,
+  "tokens_per_proof": 477672,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    287,
+    288,
+    289
+  ],
+  "session_elapsed_min": 71,
+  "ts": "2026-04-23T18:15:51"
+}
+[18:15:51] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:15:52] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T18:09:06.928001",
+  "generated": "2026-04-23T18:15:36.390060",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14674,6 +14674,21 @@
       "type": "pattern",
       "context": "six-register-cadence",
       "description": "289-294: fix \u2192 tool \u2192 plan \u2192 wire \u2192 content \u2192 content. The sixth register is a *repeat* of the fifth \u2014 consecutive content commits to build benchmark breadth. This matches the 'small-session cadence' heartbeat 80 described: alternation between register-shift sessions and register-hold sessions. The "
+    },
+    {
+      "type": "strategy",
+      "context": "session_295",
+      "description": "session 295: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "claude-md-arc-closure",
+      "description": "small CLAUDE.md update: new ## Cross-Surface Linting (Session 290) section documenting make glossary-semantic + the s289-292 arc context. Matches the style of existing session-tagged sections (Innovation Tooling s192, Honest-Count Tooling s247). Makes the s289-294 arc's infrastructure discoverable i"
+    },
+    {
+      "type": "pattern",
+      "context": "session-tagged-sections",
+      "description": "pattern: each major piece of session-specific tooling gets its own CLAUDE.md section tagged with the session number. ## Innovation Tooling (Session 192). ## Honest-Count Tooling (Session 247). Now ## Cross-Surface Linting (Session 290). Structure: one paragraph motivation + a command table. Reason: "
     }
   ],
   "effectiveness": [
@@ -18430,7 +18445,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 24,
+    "activity_events": 27,
     "effectiveness_scored": 249
   },
   "by_module": {

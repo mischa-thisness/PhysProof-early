@@ -344,9 +344,28 @@ When editing dashboard HTML that contains JS template literals, always escape ba
    - Be **structurally unique** — no recycled gauge-ring-waveform scaffolding from prior sessions. The motif serves the session, not the reverse.
    - **Embed physics/computation/information explanations INTO the art.** Session SVGs are the project's externally-visible reasoning trace; they teach what the work means, not just display metrics. Show the mechanism — gauge invariance as field-line curvature, PVMs as projection lattices resolving a spectrum, Landauer as kT ln 2 under an erasure, bit-from-it as a pattern dissolving into a geometric observable, symmetric tensor contraction as a rank bound, etc.
    - **Fit inside the 900×300 viewBox.** All placed content (including creature buddies and speech bubbles) must stay inside the viewport. The deprecated template generator violated this by scaling cartoon creatures 26× — those 7 broken SVGs were regenerated in session 271.
+   - **Respect the four layout bands.** The 900×300 viewBox is split vertically:
+
+     | Band | y-range | Purpose |
+     |------|---------|---------|
+     | Title | `0–50` | Session title (≤16pt italic) + one-line subtitle (≤11pt) |
+     | Art body | `60–225` | The load-bearing physics visualization |
+     | Metrics footer | `235–278` | Chips, bar rows, domain balance — single row only |
+     | Attribution | `285–300` | Session/commit/caption footer (≤9pt italic) |
+
+     No element's bounding box may straddle two bands. Session 294 shipped with three bands (right-panel bar labels, left-panel formula, bottom domain-balance header) all competing for y=232–260 because there was no gap between the art body and the metrics footer.
+
+   - **No text overlaps.** For any two `<text>` elements whose baselines sit within `1.5 × max(font_size)` of each other, their horizontal boxes must be disjoint with **≥ 8px padding**. Estimate width as `char_count × font_size × 0.55` and include any outer `<g transform="translate(...)">` shift. If a header looks long, **shorten the string** before shrinking the font — session 294's left-panel header "50:50 BEAM SPLITTER · two identical photons in, same port out" ran from x=40 to ~x=390 and crashed into the right-panel header at x=390.
+
+   - **Multi-column rows need gutters.** If the art body splits into two panels sharing a row, reserve a ≥ 20px horizontal gutter between them and constrain each column's longest text to `column_width − 16`. A two-panel split at translate(40) + translate(390) leaves a 350px left column — any text in it must fit inside ~330px at the chosen font size. Verify the panel's **header** string first; it's usually the longest.
+
+   - **Font-size floor: 9pt.** Body text ≥ 9pt. Axis ticks and fine-print captions may drop to 8pt, but **nothing below 8**. If content doesn't fit at 9pt, either shorten the text, move it to a new band, or drop the element — never squash to 7pt. This rule exists because the fix for "text overlaps" is not "make it smaller," it's "give it room."
+
+   - **Before writing, sketch the layout in a comment** at the top of the SVG. List every text run as `(abs_x, abs_y, est_width, font_size, content)` and verify no two rows overlap. Keep the comment in the SVG — it doubles as a grep target for future debugging.
+
    - **Optional: include a claude-code-buddy creature as a narrative carrier** (copperslug, mothling, axolotl, tardigrade, mantis_shrimp, jellyfish, chameleon, owl, octopus, pangolin, firefly, fox — or invent a new one if it fits). If present, the buddy must carry session-specific meaning, not decoration.
 
-   `scripts/generate-session-svg.py` is **deprecated** — it exits nonzero if invoked. `end-session.sh` prints `⚠ MISSING` and runs `scripts/smoke-session-svg.py` against the latest SVG (non-blocking; warns on overflow / template smell). Do not attempt to bypass the deprecation; compose the SVG instead.
+   `scripts/generate-session-svg.py` is **deprecated** — it exits nonzero if invoked. `end-session.sh` prints `⚠ MISSING` and runs `scripts/smoke-session-svg.py` against the latest SVG (non-blocking; warns on overflow, template smell, **text collisions**, and **band straddling**). Do not attempt to bypass the deprecation; compose the SVG instead.
 
 ### Creative guidelines
 
@@ -633,7 +652,7 @@ or intentional agency. The property is structural. The paper's disclaimer
 and the module's docstrings make this explicit.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T18:09:23-06:00 -->
+<!-- Last updated: 2026-04-23T18:15:52-06:00 -->
 
 ## Current Project State
 
@@ -663,7 +682,7 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       294 sessions
+       295 sessions
 
 ### Next Priority
 (check latest journal)

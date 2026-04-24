@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """
-smoke-session-svg.py — validate session SVGs for template-smell and overflow.
+smoke-session-svg.py — validate session SVGs for template-smell, overflow,
+text collisions, and layout-band straddling.
 
 Non-blocking warnings (exit 0) so it can be wired into end-session.sh without
-breaking the end flow. Flags the fingerprints of the deprecated template
-generator (scripts/generate-session-svg.py) that produced overflowing art for
-sessions 243, 244, 245, 252, 255, 259, 270:
+breaking the end flow. Flags:
 
   - nested translate+scale groups whose content bbox escapes the viewBox
   - any <g transform="scale(N)"> with N > 20 (the buddy_scale = 26 signature)
   - speech-bubble-shaped rects inside the phase-topology-ring zone
+  - pairs of <text> elements whose bounding boxes overlap (session-294 bug:
+    left-panel header at translate(40,78) crashed into right-panel header
+    at translate(390,78))
+  - <text> baselines sitting inside a layout-band gutter on 900x300 SVGs
+  - <text> font-size below the 8pt floor (readability)
 
 Usage:
     python3 scripts/smoke-session-svg.py              # check all JOURNAL/session-*.svg
@@ -19,6 +23,7 @@ Usage:
 import re
 import sys
 import glob
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 VIEWBOX_RE = re.compile(r'viewBox\s*=\s*"([-\d.\s]+)"')
