@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 PAPERS_DB = ".papers-db"
-OUTPUT_DIR = "Papers"
+OUTPUT_DIR = "Papers/modules"
 
 TEMPLATE = """\
 <!DOCTYPE html>
@@ -170,8 +170,10 @@ def main():
         sys.exit(0)
 
     if clean and os.path.isdir(OUTPUT_DIR):
-        import shutil
-        shutil.rmtree(OUTPUT_DIR)
+        for entry in os.listdir(OUTPUT_DIR):
+            full = os.path.join(OUTPUT_DIR, entry)
+            if os.path.isfile(full) and entry.endswith(".html"):
+                os.unlink(full)
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
