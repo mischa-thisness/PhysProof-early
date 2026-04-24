@@ -543,6 +543,24 @@ clean:
 	@lake clean 2>/dev/null || true
 	@rm -f .last-build-output .sorry-db.tmp .session-briefing.md
 
+# Find scripts with no callers anywhere in the project.
+# Multi-source checker: scans *.py *.sh *.md *.json *.js *.ts *.toml
+# *.yaml *.bib *.tex *.html + Makefile + .githooks/. Added session 309
+# after the audit exposed naive grep as 8-of-13 unreliable.
+orphans: ; @python3 scripts/check-orphans.py $(if $(VERBOSE),--verbose,)
+
+# Append a heartbeat entry to Claude.Nature.md and trigger sync.
+# Label is free-form (numbering is intentionally non-monotonic).
+# Usage: make heartbeat LABEL=90 TEXT="body"
+heartbeat:
+	@bash scripts/emit-heartbeat.sh "$(LABEL)" "$(TEXT)"
+
+# Move a stale file to an archive directory and log why.
+# Usage: make archive FILE=scripts/foo.py REASON="orphan: no callers"
+#        make archive FILE=docs/X.md REASON="resolved" DEST=docs/audit-archive
+archive:
+	@bash scripts/archive-stale.sh "$(FILE)" "$(REASON)" $(if $(DEST),--dest=$(DEST),)
+
 # ── Backward-compat aliases ──────────────────────────────────
 
 sorry-list: ; @python3 scripts/update-sorry.py --list

@@ -481,3 +481,13 @@ Statement in Mathlib, PNT proved. Number theorists own this pipeline. PhysProof 
 | Lean-QuantumInfo | Quantum information | Complementary — we have QD bridge |
 | Rothgang-Massot | Differential geometry | Upstream — their connections benefit us |
 | strongpnt | PNT, zeta function | Orthogonal — number theory |
+
+---
+
+## Historical audits
+
+Point-in-time audit reports that have served their purpose live in
+[`docs/audit-archive/`](audit-archive/) alongside the older GEMINI-*
+reports. Most recently retired: `STRUCTURAL-AUDIT-2026-04.md` (April
+2026 root-directory + `Validation/` reorganization; 5/8 findings
+resolved in the session 290–308 cleanup arc).
