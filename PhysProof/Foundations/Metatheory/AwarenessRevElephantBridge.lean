@@ -21,6 +21,7 @@ auditDate: 2026-04-23
 
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
@@ -266,3 +267,10 @@ example : closedGaps.length + admittedGaps.length = 7 := rfl
 -- the load-bearing content.
 
 end PhysProof.Metatheory.RevElephant
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Metatheory.RevElephant
+assert_no_sorry state_to_measurement_closure_via_A2_A3
+end PhysProof.Metatheory.RevElephant
+-- ============================================================

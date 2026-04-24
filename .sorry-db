@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-24T09:02:10.543506",
+  "generated": "2026-04-24T09:22:56.203237",
   "stats": {
     "total": 5,
     "total_sorry_tokens": 5,
-    "done": 765,
+    "done": 766,
     "vacuous": 0,
     "ready": 0,
     "blocked": 0,
@@ -72,9 +72,9 @@
       },
       "10": {
         "open": 3,
-        "done": 8,
+        "done": 9,
         "open_tokens": 3,
-        "done_tokens": 8
+        "done_tokens": 9
       }
     }
   },
@@ -12670,7 +12670,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 167,
+      "line": 206,
       "name": "theorem state_to_measurement_closure_via_A2_A3",
       "kind": "theorem",
       "decl_name": "state_to_measurement_closure_via_A2_A3",
@@ -12681,7 +12681,10 @@
       "strategy": "conditional-form reduction \u2014 body is \u27e8hA2, hA3\u27e9",
       "reference": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", paper/in-verse-elephant/ (2026-04-23), \u00a74",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
       "blocks": [],
       "attempts": 0,
       "last_attempt": "2026-04-24T15:15:08.850238+00:00",
@@ -43057,5 +43060,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

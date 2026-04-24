@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T20:23:35.917359",
+  "generated": "2026-04-24T09:02:11.376350",
   "stats": {
     "total_findings": 20,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 214,
+    "files_audited": 218,
     "files_with_findings": 9,
-    "files_clean": 205,
+    "files_clean": 209,
     "integrity_avg": 94
   },
   "findings": [
@@ -724,6 +724,26 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "id": "revelephant_bridge",
+      "label": "Awareness \u2194 RevElephant Bridge (\u00a74 closures)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "id": "honest_gaps",
+      "label": "Honest Open Gaps (In-Verse Elephant \u00a78)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-23"
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
       "id": "metatheory_lean4lean_adapter",
       "label": "Lean4Lean Adapter (Local Stub)",
@@ -732,6 +752,26 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-04-21"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+      "id": "revelephant_taxonomy",
+      "label": "RevElephant Taxonomy (\u00a75 correspondence)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "id": "sheaf_of_sorries",
+      "label": "Sheaf of Sorries (\u00a75-\u00a76 research direction)",
+      "phase": 11,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-23"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -1604,7 +1644,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-23"
+      "auditDate": "2026-04-24"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1708,7 +1748,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-23"
+      "auditDate": "2026-04-24"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

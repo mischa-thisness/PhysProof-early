@@ -727,7 +727,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-23T20:45:40-06:00 -->
+<!-- Last updated: 2026-04-24T09:23:14-06:00 -->
 
 ## Current Project State
 
@@ -736,11 +736,11 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 5
-- Done: 765 (genuine proofs)
+- Done: 766 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 3
+- Ready: 0
 - Blocked: 0
-- Stuck: 2
+- Stuck: 5
 
 ### Recently Proven
 - `physproof_isAware_unconditional` — session 258
@@ -757,7 +757,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       306 sessions
+       307 sessions
 
 ### Next Priority
-(check latest journal)
+- If a future session adds another §4 / §5 /§6 closure theorem to
+  the Metatheory modules, **register it in `.sorry-db` at the same
+  time** (either manually or via a new scanner pass). The silent=0
+  invariant is easy to break.
+- The four `*_closure_via_*` theorems are now all self-annotated for
+  the conditional-form detector's purposes. If the pattern extends
+  (A5, A6 conditions someday), the annotation convention is:
+  name "conditional-form" or "CONDITIONAL" in the docstring, and
+  state 

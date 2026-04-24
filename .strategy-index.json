@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T20:45:23.822170",
+  "generated": "2026-04-24T09:22:56.606531",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14557,106 +14557,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_292",
-      "description": "session 292: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "linter-integration",
-      "description": "approach: find where make end runs non-blocking dashboard/glossary checks. Options: (a) add to Makefile's end target directly, (b) add to scripts/end-session.sh in Phase A, (c) leave standalone as make glossary-semantic. Best fit is probably Phase A non-blocking warn \u2014 same slot as citation-lint + p"
-    },
-    {
-      "type": "discovery",
-      "context": "linter-integration",
-      "description": "integration point: Makefile INTEGRITY_CHECKS list. Adding glossary-semantic there makes it part of make integrity's 22-check suite. end-session.sh runs its own inline checks (not INTEGRITY_CHECKS), so this doesn't invade the session lifecycle \u2014 lower risk of breaking the loop."
-    },
-    {
-      "type": "pattern",
-      "context": "lint-integration-layers",
-      "description": "three places a linter can live: (a) standalone make target \u2014 exists as an option but not automatic, (b) INTEGRITY_CHECKS \u2014 runs on make integrity + make superend, runs alongside the other surface-level checks, (c) end-session.sh inline \u2014 runs on every make end. Cost vs benefit suggests (b) for non-c"
-    },
-    {
-      "type": "strategy",
-      "context": "session_293",
-      "description": "session 293: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "josephson-validation",
-      "description": "target: PhysProof/Validation/JosephsonTest.lean. Josephson AC effect \u2014 V=hf/(2e), the basis of the SI 2019 voltage standard. Three measurements: Josephson constant K_J=2e/h (exact since 2019), Shapiro step voltage at microwave, BCS-Ambegaokar-Baratoff critical current. Template: SuperconductorTest.l"
-    },
-    {
-      "type": "strategy",
-      "context": "session_294",
-      "description": "session 294: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "HOMDipTest",
-      "description": "HOM dip visibility is clean: V = 1 - 2\u00b7P(coincidence)/P(classical). For indistinguishable photons V \u2192 1 (perfect anti-bunching). Classical (distinguishable) photons: V \u2264 1/2. Measurements span 1987 (V \u2265 0.83) \u2192 2024 (V > 0.995 on-chip). Falsifies any 'indistinguishable photons behave classically' hi"
-    },
-    {
-      "type": "discovery",
-      "context": "domain-balance",
-      "description": "checkpoint reached: all five physics domains in the benchmark (condensed_matter, cosmology_gravity, information_theory, quantum_gravity, quantum_info) are now \u226520 experiments. Session 273 heartbeat 76 flagged cosmology_gravity at 17/111 as imbalanced; session 293-294 closed the last remaining gap by"
-    },
-    {
-      "type": "pattern",
-      "context": "six-register-cadence",
-      "description": "289-294: fix \u2192 tool \u2192 plan \u2192 wire \u2192 content \u2192 content. The sixth register is a *repeat* of the fifth \u2014 consecutive content commits to build benchmark breadth. This matches the 'small-session cadence' heartbeat 80 described: alternation between register-shift sessions and register-hold sessions. The "
-    },
-    {
-      "type": "strategy",
-      "context": "session_295",
-      "description": "session 295: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "claude-md-arc-closure",
-      "description": "small CLAUDE.md update: new ## Cross-Surface Linting (Session 290) section documenting make glossary-semantic + the s289-292 arc context. Matches the style of existing session-tagged sections (Innovation Tooling s192, Honest-Count Tooling s247). Makes the s289-294 arc's infrastructure discoverable i"
-    },
-    {
-      "type": "pattern",
-      "context": "session-tagged-sections",
-      "description": "pattern: each major piece of session-specific tooling gets its own CLAUDE.md section tagged with the session number. ## Innovation Tooling (Session 192). ## Honest-Count Tooling (Session 247). Now ## Cross-Surface Linting (Session 290). Structure: one paragraph motivation + a command table. Reason: "
-    },
-    {
-      "type": "strategy",
-      "context": "session_296",
-      "description": "session 296: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "claude-md-counts-refresh",
-      "description": "CLAUDE.md had stale benchmark counts (163 experiments / 53 files / session 273 tag). Three edits refresh to current: 176 experiments / 51 files / session 294 tag. The 'domain balance achieved' line was also out of date (18/18/20/19/20) \u2014 now shows the post-session-294 numbers (22/20/20/22/24 + 66 + "
-    },
-    {
-      "type": "pattern",
-      "context": "doc-numeric-drift",
-      "description": "pattern: always-loaded docs accumulate stale numbers. CLAUDE.md said '163 experiments across 53 files as of session 273' but the actual data had drifted to 176/51 by session 294. The briefing composer reads the LIVE benchmark.json, so readers get accurate numbers in the briefing \u2014 but a human readin"
-    },
-    {
-      "type": "strategy",
-      "context": "doc-freshness-linter",
-      "description": "design: extract patterns like '(\\d+) experiments', '(\\d+) axioms', '(\\d+) Validation/ files' from CLAUDE.md. For each, look up the live value from the canonical data source. Flag if literal != live. Tolerance: exact match for small counts (<100). Self-test fixtures: (a) pre-s296 state with 163 flagg"
-    },
-    {
-      "type": "pattern",
-      "context": "linter-twins",
-      "description": "the s289\u2192s290 and s296\u2192s297 pattern is now twice-verified: find a drift class by hand, write a linter with self-test fixtures that codify it as a regression. Both linters live in scripts/check-*.py. Both have Makefile targets. Both pass on current state, both flag the pre-fix state. The pattern may "
-    },
-    {
-      "type": "strategy",
-      "context": "session_298",
-      "description": "session 298: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "doc-freshness-linter-finds-more",
-      "description": "new linter caught 3 real drifts on first cross-doc run: README.md:162 says '53 Validation/ files' (live: 51), README.md:377 '163 experiments' (live: 176), docs/SESSION-PROTOCOL.md:86 '100 experiments' (live: 176 \u2014 wildly stale). Linter's fitness validated by finding real issues on its first broader "
-    },
-    {
-      "type": "strategy",
       "context": "session_299",
       "description": "session 299: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -14769,6 +14669,36 @@
       "type": "pattern",
       "context": "research_direction_axioms",
       "description": "when a paper frames claims as 'research directions, not theorems', the honest Lean idiom is axiom (stated, not proved) rather than theorem with sorry (which implies future intent to discharge). Retirement paths in docstrings."
+    },
+    {
+      "type": "pattern",
+      "context": "session_306_audit",
+      "description": "post-integration audit: verified 5 systems (sorry-db, paradigm-data, axiom-stratification, contagion-db, dashboard-glossary). 3 updated, 2 correct-out-of-box. Key update: HonestGaps sorrys promoted from 'open' to 'stuck' with is_permanent:true + 4 tags. Pattern: a 5-tier integration needs a post-aud"
+    },
+    {
+      "type": "strategy",
+      "context": "dashboard_deploy",
+      "description": "CLAUDE.md + glossary changes are CODE changes, not data-only \u2014 need make deploy (not push-dashboard.sh) to propagate. Should be run manually after audit commit lands on main."
+    },
+    {
+      "type": "strategy",
+      "context": "session_307",
+      "description": "session 307: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_307",
+      "description": "no tractable proof targets. Heartbeat 85 open wondering: do session-306 RevElephant docstrings clearly signal tautology-of-construction to a sophomore reader? Investigating + polishing."
+    },
+    {
+      "type": "discovery",
+      "context": "five_to_four_correspondence",
+      "description": "HB85 open wondering is real: the docstring says 'paper's central technical thesis' + 'Proof by exhibition' but does not contain 'tautology of construction' language. A sophomore could miss that classifyPhenomenon was defined to make the bijection hold."
+    },
+    {
+      "type": "discovery",
+      "context": "silent_findings",
+      "description": "session 307 audit surfaces: silent specified count 1 = state_to_measurement_closure_via_A2_A3 (session 306 added it). Session 273 had silent=0. Policy says keep silent at 0. Adding sorry-db entry to restore."
     }
   ],
   "effectiveness": [
@@ -18525,7 +18455,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 43,
+    "activity_events": 29,
     "effectiveness_scored": 249
   },
   "by_module": {
