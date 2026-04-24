@@ -1,8 +1,9 @@
 {
-  "generated": "2026-04-23T19:52:58.274182",
-  "total_triaged": 2,
+  "generated": "2026-04-23T20:45:23.873198",
+  "total_triaged": 5,
   "verdicts": {
-    "LIKELY_FALSE": 2
+    "LIKELY_FALSE": 2,
+    "UNKNOWN": 3
   },
   "results": [
     {
@@ -56,6 +57,42 @@
         "has completeness condition"
       ],
       "blocks_count": 2
+    },
+    {
+      "name": "is_implies_ought_gap",
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 88,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 0
+    },
+    {
+      "name": "predicate_extension_gap",
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 119,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 0
+    },
+    {
+      "name": "vagueness_ontological_gap",
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 150,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 0
     }
   ]
 }

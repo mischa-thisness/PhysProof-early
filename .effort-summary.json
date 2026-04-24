@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-24T01:53:04Z",
+  "generated_at": "2026-04-24T02:45:29Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 2,
-    "red": 2,
+    "total_open": 5,
+    "red": 5,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 0,
+    "zero_attempts": 3,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -32,6 +32,81 @@
     "verification"
   ],
   "targets": [
+    {
+      "name": "theorem is_implies_ought_gap",
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 88,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem predicate_extension_gap",
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 119,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem vagueness_ontological_gap",
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 150,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
     {
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",

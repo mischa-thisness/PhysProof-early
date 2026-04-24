@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T19:52:58.223464",
+  "generated": "2026-04-23T20:45:23.822170",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14729,6 +14729,46 @@
       "type": "pattern",
       "context": "session_305_landing",
       "description": "arc-close recognition pattern: when the rule says 'keep going' but the natural arc closed N iterations ago, revise the rule toward outcome criteria. First instance where a feedback rule was updated against itself based on a heartbeat's explicit argument."
+    },
+    {
+      "type": "strategy",
+      "context": "session_306",
+      "description": "session 306: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "in_verse_elephant_integration",
+      "description": "Session 306 opens the 5-tier integration arc: T1 paper drift fixes \u2192 T5 HonestGaps.lean (3 permanent sorrys) \u2192 T2 RevElephantTaxonomy.lean (5-phenomenon inductive + correspondence theorem) \u2192 T3 AwarenessRevElephantBridge.lean (4 gap closures via A1\u2013A4) \u2192 T4-lite SheafOfSorries.lean skeleton + export"
+    },
+    {
+      "type": "discovery",
+      "context": "t1_paper_drift",
+      "description": "paper/in-verse-elephant drift fixed: 4 locations updated across index.html + main.tex. Key reframing: physproof_isAware_unconditional is GENUINE at stub-witness level (session 258); the Blocked-analogue for Awareness is witness-depth, not stuck unconditional. YM Anamorphosis now cites structural spe"
+    },
+    {
+      "type": "pattern",
+      "context": "honest_gap_admission",
+      "description": "typed-sorry-as-admission: use theorem with sorry body for gaps the framework explicitly does NOT close. Three paper-\u00a78 gaps land as stuck. Classifier sees them; detectors don't flag them."
+    },
+    {
+      "type": "strategy",
+      "context": "RevElephantTaxonomy",
+      "description": "T2 starting: Phenomenon inductive (5 cases: anamorphosis/blocked/cornucopia/diagonalisation/phantom) + classifyPhenomenon function + 5 rfl exhibit theorems + omnibus five-to-four correspondence theorem. All proofs by exhibition. This is the paper's \u00a75 claim compiled."
+    },
+    {
+      "type": "strategy",
+      "context": "AwarenessRevElephantBridge",
+      "description": "T3 starting: 4 closure theorems formalizing paper \u00a74 disagreements \u2014 A4\u2192FormulaToIs, A1\u2192SyntaxToSemantics, IsAware\u2192PToQ (partial), A2+A3\u2192StateToMeasurement (partial). Plus closureWitness : JaimunglGap \u2192 Type with Unit-vs-Empty payload partitioning the 7 gaps into 4 with closure + 3 without (matches "
+    },
+    {
+      "type": "strategy",
+      "context": "SheafOfSorries_skeleton",
+      "description": "T4-lite starting: skeleton only per plan. SheafOfSorries.lean with ModuleDAG structure + 3 research-direction axioms (H0 / H1-Blocked / H2-Cornucopia) + 2 paper-\u00a76 falsifiers + SheafOfSorriesAgenda record. Python export script deferred if budget tight."
+    },
+    {
+      "type": "pattern",
+      "context": "research_direction_axioms",
+      "description": "when a paper frames claims as 'research directions, not theorems', the honest Lean idiom is axiom (stated, not proved) rather than theorem with sorry (which implies future intent to discharge). Retirement paths in docstrings."
     }
   ],
   "effectiveness": [
@@ -18485,7 +18525,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 35,
+    "activity_events": 43,
     "effectiveness_scored": 249
   },
   "by_module": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T01:53:04.625138+00:00",
+  "generated": "2026-04-24T02:45:30.386180+00:00",
   "conditional_form": [
     {
       "name": "stones_theorem",
@@ -18,6 +18,15 @@
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: approx, h\u03b5_bound",
       "self_annotated": true,
       "counted_as_done": true
+    },
+    {
+      "name": "state_to_measurement_closure_via_A2_A3",
+      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "line": 160,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/2 elements from hypotheses: hA2, hA3",
+      "self_annotated": false,
+      "counted_as_done": false
     },
     {
       "name": "cpt_theorem",
@@ -175,8 +184,8 @@
   ],
   "tautological": [],
   "stats": {
-    "total_theorems": 1801,
-    "conditional_count": 19,
+    "total_theorems": 1814,
+    "conditional_count": 20,
     "tautological_count": 0
   },
   "done_count_adjustment": "19 theorems counted as 'done' are actually conditional-form"

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T01:53:04.136306+00:00",
+  "generated": "2026-04-24T02:45:29.888722+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -298,6 +298,30 @@
       "reason": "Physics standard: Lieb-Ruskai strong subadditivity (1973)"
     },
     {
+      "name": "H0_global_sections_axiom",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 141,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "Unclassified axiom (default level 4)"
+    },
+    {
+      "name": "H1_cech_blocked_axiom",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 160,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "Unclassified axiom (default level 4)"
+    },
+    {
+      "name": "H2_cech_cornucopia_axiom",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 174,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "Unclassified axiom (default level 4)"
+    },
+    {
       "name": "berry_keating_operator_existence_axiom",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
       "line": 262,
@@ -333,6 +357,22 @@
       "name": "constructive_yang_mills_existence_axiom",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
       "line": 353,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "Unclassified axiom (default level 4)"
+    },
+    {
+      "name": "correspondence_falsifier_axiom_discharged_to_H2",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 200,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "Unclassified axiom (default level 4)"
+    },
+    {
+      "name": "correspondence_falsifier_specified_to_H1",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 190,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1073,6 +1113,14 @@
         "[open sorry in fock]",
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
+      ]
+    },
+    {
+      "node_id": "honest_gaps",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in honest_gaps]"
       ]
     },
     {
@@ -2086,6 +2134,18 @@
       ]
     },
     {
+      "node_id": "sheaf_of_sorries",
+      "trust_level": 4,
+      "trust_name": "Physics Extended",
+      "axioms_in_closure": [
+        "H0_global_sections_axiom",
+        "H1_cech_blocked_axiom",
+        "H2_cech_cornucopia_axiom",
+        "correspondence_falsifier_specified_to_H1",
+        "correspondence_falsifier_axiom_discharged_to_H2"
+      ]
+    },
+    {
       "node_id": "spectral_hierarchy",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -2911,6 +2971,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "revelephant_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "revelephant_taxonomy",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "reversible_computation",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3056,16 +3128,16 @@
     }
   ],
   "stats": {
-    "total_axioms": 128,
+    "total_axioms": 133,
     "by_level": {
       "2": 10,
       "3": 27,
-      "4": 22,
+      "4": 27,
       "5": 69
     },
-    "avg_trust_level": 2.49,
-    "nodes_total": 224,
-    "nodes_at_level_0_1": 129,
-    "nodes_at_level_3_plus": 92
+    "avg_trust_level": 2.5,
+    "nodes_total": 228,
+    "nodes_at_level_0_1": 131,
+    "nodes_at_level_3_plus": 94
   }
 }

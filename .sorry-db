@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-23T19:52:57.813565",
+  "generated": "2026-04-23T20:45:23.421984",
   "stats": {
-    "total": 2,
-    "total_sorry_tokens": 2,
+    "total": 5,
+    "total_sorry_tokens": 5,
     "done": 765,
     "vacuous": 0,
-    "ready": 0,
+    "ready": 3,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -71,9 +71,9 @@
         "done_tokens": 36
       },
       "10": {
-        "open": 0,
+        "open": 3,
         "done": 8,
-        "open_tokens": 0,
+        "open_tokens": 3,
         "done_tokens": 8
       }
     }
@@ -12667,6 +12667,102 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 88,
+      "name": "theorem is_implies_ought_gap",
+      "kind": "theorem",
+      "decl_name": "is_implies_ought_gap",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 119,
+      "name": "theorem predicate_extension_gap",
+      "kind": "theorem",
+      "decl_name": "predicate_extension_gap",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "line": 150,
+      "name": "theorem vagueness_ontological_gap",
+      "kind": "theorem",
+      "decl_name": "vagueness_ontological_gap",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -35105,6 +35201,82 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "id": "revelephant_bridge",
+      "label": "Awareness \u2194 RevElephant Bridge (\u00a74 closures)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "desc": "Paper in-verse-elephant \u00a74 four gap-closure claims compiled into four Lean theorems. A4 closes Formula\u2192Is (empirical anchoring), A1 closes Syntax\u2192Semantics (alphabetization closure), IsAware partially closes P\u2192Q, A2+A3 partially close State\u2192Measurement.",
+      "relevance": "Turns \u00a74's four disagreements with Jaimungal from prose into kernel-checkable statements. The closures are partial and non-decorative; the type-level Unit-vs-Empty partition (closureWitness) makes the 4+3 split structural.",
+      "diffRationale": "Four closure theorems (each a definitional `exact`/`rfl`) + closureWitness type-level partition + JaimunglGap inductive. Zero sorry.",
+      "ref": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", paper/in-verse-elephant/ (2026-04-23), \u00a74",
+      "url": "https://physproof.thisness.us",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-04-23",
+      "links": [
+        {
+          "title": "The In-Verse Elephant, Compiled (paper)",
+          "url": "paper/in-verse-elephant/index.html",
+          "type": "paper"
+        },
+        {
+          "title": "Jaimungal's obstruction catalogue (27:09 in transcript)",
+          "url": "paper/in-verse-elephant/index.html#sec2",
+          "type": "section"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "id": "honest_gaps",
+      "label": "Honest Open Gaps (In-Verse Elephant \u00a78)",
+      "phase": 10,
+      "difficulty": "permanent",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core"
+      ],
+      "desc": "Three gaps the paper in-verse-elephant \u00a78 admits PhysProof does not close \u2014 is\u2192ought, predicate\u2192extension (Williamson), vagueness-as-ontological (Whitehead). Permanent sorrys by design.",
+      "relevance": "Machine-checkable admission of the limits of the awareness scaffolding. The sorrys ARE the content; do not discharge.",
+      "diffRationale": "Three theorem shapes + three sorry bodies. Classifies as stuck, not vacuous. The point is the absence of proof.",
+      "ref": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", paper/in-verse-elephant/ (2026-04-23), \u00a78",
+      "url": "https://physproof.thisness.us",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-04-23",
+      "links": [
+        {
+          "title": "The In-Verse Elephant, Compiled (paper)",
+          "url": "paper/in-verse-elephant/index.html",
+          "type": "paper"
+        },
+        {
+          "title": "Williamson, Vagueness (1994)",
+          "url": "https://en.wikipedia.org/wiki/Timothy_Williamson",
+          "type": "wiki"
+        },
+        {
+          "title": "Whitehead, Process and Reality",
+          "url": "https://en.wikipedia.org/wiki/Process_and_Reality",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 3
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
       "body": "# Lean4Lean Adapter (Local Stub)\n\nThis file is the **adapter layer** that prepares PhysProof for the\nmechanical discharge of its `IsDefEq` axiom family once Lean4Lean\npublishes a v4.30-compatible branch. Session 252 (Agent 7) found the\ntwo APIs diverged in four structural ways:\n\n- PhysProof: `IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx) (e e' \u03b1 : VExpr) : Prop`\n  \u2014 free-standing axiom.\n  Lean4Lean: `VEnv.IsDefEq (env : VEnv) (uvars : Nat) : List VExpr \u2192`\n  `VExpr \u2192 VExpr \u2192 VExpr \u2192 Prop` \u2014 inductive method.\n- PhysProof: `VCtx = List VLocalDecl` (lambda or let entries).\n  Lean4Lean: `\u0393 : List VExpr` (flat list of binder types).\n- PhysProof: no explicit side conditions.\n  Lean4Lean: requires `CtxClosed`, `OnCtx`, `VEnv.WF`.\n- PhysProof: `IsDefEq.weakN : ctx ++ ctx'` extension.\n  Lean4Lean: `Ctx.LiftN n k \u0393 \u0393'` lift relation.\n\nSession 253 (2026-04-21) re-verified that Lean4Lean master is still on\n`leanprover/lean4:v4.29.0` (commit `9e068dc21e6bebb8642e00c91305d03794355c46`,\n2026-04-13) with branches {bitvec_example, cpp2025, cpp2026, itp2024,\nlogrel, master, types2025, v4.27.0-rc1} and no tags. No v4.30 branch\nexists; the direct `[[require]]` still fails at\n`Batteries/Data/List/Basic.lean:114:4` with the `List.splitOnP` clash.\n\nThis file therefore builds the **adapter locally** so that when Lean4Lean\nlands, each `IsDefEq.*` axiom in `Soundness.lean` can be replaced with\na thin wrapper theorem delegating through `toVExprCtx`.\n\n## Contents\n\n1. `toVExpr : VLocalDecl \u2192 VExpr` \u2014 extract the type component of a\n   local decl (vlam stores type; vlet stores type+value, we take type).\n2. `toVExprCtx : VCtx \u2192 List VExpr` \u2014 pointwise map.\n3. `CtxClosed`, `OnCtx`, `WFCtx` \u2014 structural side conditions.\n4. Glue axioms linking PhysProof's `IsDefEq env n ctx e e' \u03b1` to the\n   to-be-imported `env.IsDefEq uvars (toVExprCtx ctx) e e' \u03b1`.\n5. **No proofs of the IsDefEq metatheorems themselves** \u2014 only the\n   adapter shape. Discharge is blocked on the upstream toolchain bump.\n\n## Discharge Path (future)\n\nWhen Lean4Lean v4.30 lands:\n\n1. Add `[[require]] name = \"Lean4Lean\"` pointing at the v4.30 branch.\n2. Replace each `axiom` in this file with a `theorem` delegating to\n   `Lean4Lean.VEnv.IsDefEq.*`.\n3. In `Soundness.lean`, replace each `axiom IsDefEq.*` with a\n   `theorem IsDefEq.*` whose body is one line: `adapter_name args`.\n4. Run `#print axioms` on each discharged theorem \u2014 the new axiom set\n   should reference only Lean4Lean + Lean kernel axioms.",
       "id": "metatheory_lean4lean_adapter",
@@ -35144,6 +35316,94 @@
         }
       ],
       "axiom_count": 4,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+      "id": "revelephant_taxonomy",
+      "label": "RevElephant Taxonomy (\u00a75 correspondence)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "revelephant_bridge"
+      ],
+      "blockedBy": [
+        "awareness_core"
+      ],
+      "desc": "Five-to-four correspondence between the paper in-verse-elephant \u00a75 phenomena (Anamorphosis / Blocked / Cornucopia / Diagonalisation / Phantom) and the session-247 honest-count buckets (genuine / specified / axiomDischarged / vacuous / unclassified). All proofs by rfl exhibition.",
+      "relevance": "Paper \u00a75's central technical thesis compiled into Lean. Every Jaimungal phenomenon is in bijection with one proof-kind bucket; the fifth (Phantom) is the row the paper adds in reply. Makes the correspondence kernel-checkable rather than prose-only.",
+      "diffRationale": "Inductive + def + 5 rfl theorems + omnibus correspondence. Zero sorry. Zero axioms. Leaf module.",
+      "ref": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", paper/in-verse-elephant/ (2026-04-23), \u00a75",
+      "url": "https://physproof.thisness.us",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-04-23",
+      "links": [
+        {
+          "title": "The In-Verse Elephant, Compiled (paper)",
+          "url": "paper/in-verse-elephant/index.html",
+          "type": "paper"
+        },
+        {
+          "title": "Jaimungal, The Reverse Elephant (plenary)",
+          "url": "https://www.youtube.com/watch?v=q2Zgp2EhSk8",
+          "type": "video"
+        },
+        {
+          "title": "Session 247 honest-count framework",
+          "url": "docs/WITNESS-DEPTH.md",
+          "type": "doc"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "id": "sheaf_of_sorries",
+      "label": "Sheaf of Sorries (\u00a75-\u00a76 research direction)",
+      "phase": 11,
+      "difficulty": "millennium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "desc": "Paper in-verse-elephant \u00a75-\u00a76 skeleton for the \"sheaf of sorries\" \u2014 the module-level dependency graph as Alexandrov site, the proof-kind classifier as presheaf, H^0/H^1/H^2 corresponding to global sections / Blocked obstructions / Cornucopia. Research direction; three axioms state the cohomological propositions without attempting to discharge them.",
+      "relevance": "Paper \u00a76 closing paragraph explicitly frames these as research directions, not theorems. This module lands the framing in Lean (axioms are honest; sorry in a theorem body would be misleading). Full discharge would require Mathlib's SheafCohomology + a module-level import graph JSON \u2014 deferred.",
+      "diffRationale": "ModuleDAG structure + 3 research-direction axioms + 2 paper-\u00a76 falsifier axioms + Agenda record. Five new axioms at physics-extended level, all with retirement paths in docstrings pointing at full Tier 4.",
+      "ref": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", paper/in-verse-elephant/ (2026-04-23), \u00a75-\u00a76 and Appendix B",
+      "url": "https://physproof.thisness.us",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-04-23",
+      "links": [
+        {
+          "title": "The In-Verse Elephant, Compiled (paper) \u00a76",
+          "url": "paper/in-verse-elephant/index.html#sec6",
+          "type": "paper"
+        },
+        {
+          "title": "Appendix B \u2014 The sheaf of sorries, in summary",
+          "url": "paper/in-verse-elephant/index.html#appB",
+          "type": "paper"
+        },
+        {
+          "title": "Abramsky & Brandenburger (2011) arXiv:1101.2026",
+          "url": "https://arxiv.org/abs/1101.2026",
+          "type": "paper"
+        },
+        {
+          "title": "Mathlib Alexandrov topology",
+          "url": "Topology.Order.UpperLowerSetTopology",
+          "type": "code"
+        }
+      ],
+      "axiom_count": 5,
       "status": "done",
       "sorry_count": 0
     },
