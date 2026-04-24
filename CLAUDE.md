@@ -590,7 +590,7 @@ time to session bookends).
 | `make conditional-form` | `detect-conditional-form.py` | Theorems taking conclusion as input (hypothesis → conclusion tuple projection). Session 308 finds 20 (session 306 added `state_to_measurement_closure_via_A2_A3`). |
 | `make axiom-discharge` | `detect-axiom-discharge.py` | Theorems whose body is `some_axiom args`. Session 308 finds 65; 0 silent (60 silent finding class resolved across sessions 248–265). |
 | `make exfalso` | `detect-exfalso-vacuous.py` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. Session 308 finds 0 (session-247 finding `bit_implies_it` retired in session 269). |
-| `make unused-hyp` | `detect-unused-hypothesis.py` | Cosmetic binders never referenced in conclusion, body, or any other binder's type. Session 308 finds 84. |
+| `make unused-hyp` | `detect-unused-hypothesis.py` | Cosmetic binders never referenced in conclusion, body, or any other binder's type. Session 308 finds 84 (19 high-confidence, 65 low-confidence — the latter use implicit-context tactics like `linarith`/`omega`/`simp` that can consume hypotheses without naming them). |
 | `make proof-kind` | `classify-proof-kind.py` | Writes `proof_kind` field on every `.sorry-db` entry + `.proof-kind-summary.json`. Headline target. |
 | `make honest` | `classify-proof-kind.py --markdown` | Print the honest breakdown as a markdown table. |
 | `make honesty` | aggregate | Run all five detectors + print the markdown summary. |

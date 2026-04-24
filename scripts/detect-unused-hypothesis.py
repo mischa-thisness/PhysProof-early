@@ -239,15 +239,48 @@ def proof_is_trivial(proof_text):
     return False
 
 
+
+# Tactics that consume local hypotheses IMPLICITLY from context — a proof
+# using any of these cannot be scanned by name-match alone. Hypotheses flagged
+# as "unused" in such a proof are likely false positives (the tactic reaches
+# into the proof context and uses them without naming them).
+#
+# Session 308: this list is why 7 of the 7 "3+ unused" high-severity findings
+# investigated were all implicit-use false positives. The detector now records
+# a `confidence` field so consumers can prioritise the truly cosmetic subset.
+IMPLICIT_CONTEXT_TACTICS = (
+    "linarith", "nlinarith", "polyrith", "omega", "simp", "simpa",
+    "positivity", "gcongr", "norm_num", "ring", "ring_nf", "field_simp",
+    "aesop", "tauto", "trivial", "decide", "assumption", "exact?",
+    "apply?", "bv_omega", "bv_decide",
+)
+
+_IMPLICIT_TACTIC_RE = re.compile(
+    r"\b(" + "|".join(re.escape(t) for t in IMPLICIT_CONTEXT_TACTICS) + r")\b"
+)
+
+
+def proof_uses_implicit_context_tactic(proof: str) -> bool:
+    """Return True if the proof body uses any tactic that can consume
+    hypotheses from the local context without naming them explicitly."""
+    return bool(_IMPLICIT_TACTIC_RE.search(proof))
+
+
 def find_unused_hypotheses(thm):
     """Find hypotheses that are TRULY cosmetic:
     don't appear in conclusion, nor in any other binder's type,
     nor in the proof body. A truly cosmetic binder can be removed
     without changing the theorem's meaning.
+
+    Returns `(unused, confidence)` where `confidence ∈ {"high", "low"}`:
+    - high: proof is term-mode or uses only explicit-name tactics
+    - low: proof uses `linarith` / `omega` / `simp` / etc., which pull
+      hypotheses from context implicitly; any "unused" finding here is
+      suspect.
     """
     proof = thm["proof_text"]
     if proof_is_trivial(proof):
-        return []
+        return [], "high"
     sig = thm["signature_text"]
     # Strip only the theorem-keyword + name prefix from the signature, keep binders + conclusion
     m = re.search(r"(theorem|lemma)\s+" + re.escape(thm["name"]), sig)
@@ -264,7 +297,8 @@ def find_unused_hypotheses(thm):
         if occurrences <= 1:
             # Only appears at its own binding site → cosmetic
             unused.append(h)
-    return unused
+    confidence = "low" if (unused and proof_uses_implicit_context_tactic(proof)) else "high"
+    return unused, confidence
 
 
 def scan_all():
@@ -273,7 +307,7 @@ def scan_all():
         for thm in extract_theorems(fp):
             if not thm["hypotheses"]:
                 continue
-            unused = find_unused_hypotheses(thm)
+            unused, confidence = find_unused_hypotheses(thm)
             if unused:
                 findings.append({
                     "name": thm["name"],
@@ -281,6 +315,7 @@ def scan_all():
                     "line": thm["line"],
                     "unused": unused,
                     "total_hypotheses": len(thm["hypotheses"]),
+                    "confidence": confidence,
                     "proof_preview": thm["proof_text"][:160].replace("\n", " "),
                 })
     return findings
@@ -293,8 +328,17 @@ def main():
     args = ap.parse_args()
 
     findings = scan_all()
-    # Sort by (unused-count desc, name asc)
-    findings.sort(key=lambda x: (-len(x["unused"]), x["name"]))
+    # Sort by (confidence high first, unused-count desc, name asc).
+    # High-confidence findings rise to the top — those are the ones actually
+    # worth removing the hypothesis for.
+    findings.sort(key=lambda x: (
+        0 if x.get("confidence") == "high" else 1,
+        -len(x["unused"]),
+        x["name"],
+    ))
+
+    high_conf = [f for f in findings if f.get("confidence") == "high"]
+    low_conf = [f for f in findings if f.get("confidence") == "low"]
 
     report = {
         "generated": datetime.now(timezone.utc).isoformat(),
@@ -302,6 +346,9 @@ def main():
         "stats": {
             "total_findings": len(findings),
             "findings_with_3plus": sum(1 for f in findings if len(f["unused"]) >= 3),
+            "high_confidence": len(high_conf),
+            "low_confidence": len(low_conf),
+            "high_confidence_3plus": sum(1 for f in high_conf if len(f["unused"]) >= 3),
         },
     }
     with open(REPORT_PATH, "w") as fh:
@@ -312,20 +359,25 @@ def main():
         return
 
     if args.summary:
-        print(f"Unused-hypothesis findings: {len(findings)}")
-        print(f"  with 3+ unused: {report['stats']['findings_with_3plus']}")
+        print(f"Unused-hypothesis findings: {len(findings)} (high-confidence {len(high_conf)}, low-confidence {len(low_conf)})")
+        print(f"  with 3+ unused: {report['stats']['findings_with_3plus']} total, {report['stats']['high_confidence_3plus']} high-confidence")
         return
 
     print("=" * 64)
     print(f"UNUSED-HYPOTHESIS SCANNER — {len(findings)} theorems flagged")
+    print(f"  high-confidence (truly cosmetic): {len(high_conf)}")
+    print(f"  low-confidence (implicit-use tactics may reach these): {len(low_conf)}")
     print("=" * 64)
     print()
     for f in findings[:60]:
-        print(f"  {f['file']}:{f['line']}  {f['name']}")
+        conf = f.get("confidence", "?")
+        tag = "★" if conf == "high" else "·"
+        print(f"  {tag} {f['file']}:{f['line']}  {f['name']}  [{conf}-conf]")
         print(f"    unused ({len(f['unused'])}/{f['total_hypotheses']}): {', '.join(f['unused'])}")
     if len(findings) > 60:
         print(f"  ... and {len(findings) - 60} more (see {os.path.relpath(REPORT_PATH, PROJECT_DIR)})")
     print()
+    print("  ★ = high-confidence (truly cosmetic); · = low-confidence (implicit-use tactics in body)")
     print("=" * 64)
 
 
