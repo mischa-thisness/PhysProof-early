@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T17:04:38.676049",
+  "generated": "2026-04-23T18:42:04.515894",
   "stats": {
     "total_findings": 20,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 212,
+    "files_audited": 214,
     "files_with_findings": 9,
-    "files_clean": 203,
+    "files_clean": 205,
     "integrity_avg": 94
   },
   "findings": [
@@ -1952,6 +1952,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/HOMDipTest.lean",
+      "id": "hom_dip_test",
+      "label": "Hong-Ou-Mandel Two-Photon Interference",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/HiggsTest.lean",
       "id": "higgs_test",
       "label": "Higgs Boson Mass Validation",
@@ -1982,6 +1991,15 @@
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
       "id": "information_theory_benchmarks_test",
       "label": "Information-Theory Benchmarks \u2014 Shannon, Holevo, QKD",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/JosephsonTest.lean",
+      "id": "josephson_test",
+      "label": "Josephson Effect Validation",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

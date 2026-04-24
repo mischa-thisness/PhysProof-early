@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T18:37:21.007290",
+  "generated": "2026-04-23T18:44:22.841282",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14724,6 +14724,16 @@
       "type": "discovery",
       "context": "doc-freshness-linter-finds-more",
       "description": "new linter caught 3 real drifts on first cross-doc run: README.md:162 says '53 Validation/ files' (live: 51), README.md:377 '163 experiments' (live: 176), docs/SESSION-PROTOCOL.md:86 '100 experiments' (live: 176 \u2014 wildly stale). Linter's fitness validated by finding real issues on its first broader "
+    },
+    {
+      "type": "strategy",
+      "context": "session_299",
+      "description": "session 299: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "three-clean-run-rule",
+      "description": "integration rule observed: a new linter earns INTEGRITY_CHECKS slot after 3 clean runs. s290\u2192s292 was 2 runs (s290 build, s291-s292 observation). s297\u2192s299 was 3 runs (s297 build, s298 first broader, s299 re-verify). Three is probably about right: one for build-time pass, one for first application, "
     }
   ],
   "effectiveness": [
@@ -18480,7 +18490,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 34,
+    "activity_events": 36,
     "effectiveness_scored": 249
   },
   "by_module": {

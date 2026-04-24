@@ -4282,3 +4282,272 @@
 }
 [18:37:36] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [18:37:37] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[18:37:38] pipeline_step | phase_d | end: pushed 280eba7d to Forgejo
+[18:37:38] session_end | 298 | Session 297's new `doc-freshness` linter ran cleanly on CLAUDE.md at. 0 open, 0 done
+[18:37:38] context |  | 478782/1000000
+[18:37:40] limits |  | 5h:35/100/8540,7d:14/100/174139
+[18:37:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2003,
+  "tokens_per_proof": 572259,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    289
+  ],
+  "session_elapsed_min": 93,
+  "ts": "2026-04-23T18:37:40"
+}
+[18:38:23] context |  | 478782/1000000
+[18:38:24] limits |  | 5h:35/100/8495,7d:14/100/174094
+[18:38:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2048,
+  "tokens_per_proof": 572259,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    289
+  ],
+  "session_elapsed_min": 94,
+  "ts": "2026-04-23T18:38:25"
+}
+[18:39:20] pipeline_step | complete | session 298 complete: +-765 proofs, 0 done, 121s
+[18:39:20] calibration | loop_iter_11 | [auto] iteration 10 closed: session 298: 2 commits (461a5863 refresh + 938f349a journal/SVG). doc-freshness linter applied across 5 docs, 3 hits in 2 files, first-broader-run validated the linter class. README.md + docs/SESSION-PROTOCOL.md refreshed. 10 iterations complete, 14 commits landed. Budget 33%.
+[18:39:21] session_start | session_299 | session 299 starting
+[18:39:22] pipeline_step | build | session 299: build clean
+[18:39:23] context |  | 244624/1000000
+[18:39:23] pipeline_step | integrity | session 299: warm start — integrity skipped
+[18:39:25] limits |  | 5h:35/100/8435,7d:14/100/174034
+[18:39:26] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2109,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    289
+  ],
+  "session_elapsed_min": 63,
+  "ts": "2026-04-23T18:39:26"
+}
+[18:39:30] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:39:31] pipeline_step | integrity | session 299: all checks complete (0 failures)
+[18:39:31] briefing | session_299 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[18:39:31] briefing | session_299 | compose start
+[18:40:40] briefing | session_299 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[18:40:40] briefing | session_299 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[18:40:41] briefing | session_299 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[18:40:42] briefing | session_299 | tier: SELF-AUDIT (blind spots · instructions)
+[18:40:42] briefing | session_299 | compose complete · 259KB · 48 sections
+[18:40:42] pipeline_step | briefing | session 299: briefing written (259KB)
+[18:40:45] context |  | 0/1000000
+[18:40:46] context |  | 247024/1000000
+[18:40:47] limits |  | 5h:35/100/8353,7d:14/100/173952
+[18:40:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2191,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    289
+  ],
+  "session_elapsed_min": 64,
+  "ts": "2026-04-23T18:40:48"
+}
+[18:40:48] build | 299 | session start: build clean (1 lines, 0
+0 sorry)
+[18:40:50] context |  | 478782/1000000
+[18:40:51] limits |  | 5h:35/100/8348,7d:14/100/173947
+[18:40:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2195,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    289
+  ],
+  "session_elapsed_min": 96,
+  "ts": "2026-04-23T18:40:52"
+}
+[18:41:12] strategy | session_299 | session 299: briefing ingested; specific strategy events to follow as work begins
+[18:41:12] session_start | session_299 | briefing ingested — session 299 active
+[18:41:13] session_start | session_299 | iter 11 · 35% budget · 141m. Third clean run of doc-freshness (s297 build, s298 first application). Plan: verify fresh, wire into INTEGRITY_CHECKS following s290→s292 precedent.
+[18:41:34] insight | heartbeat_82 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" role="img" aria-label="Heartbeat 82 — layout discipline for session SVGs. Four horizontal bands enforced, linter-twins pattern at its third instance, 91 glossary terms surveyed.">
+  <title>Heartbeat 82 · layout discipline</title>
+  <defs>
+    <linearGradient id="hb82bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0f1a"/>
+      <stop offset="100%" stop-color="#141827"/>
+    </linearGradient>
+    <style>
+      @keyframes hb82-breathe { 0%,100% { opacity: 0.78; } 50% { opacity: 1.0; } }
+      @keyframes hb82-slide   { 0% { transform: translateX(0); } 50% { transform: translateX(4px); } 100% { transform: translateX(0); } }
+      .pulse { animation: hb82-breathe 3.5s ease-in-out infinite; }
+      .drift { animation: hb82-slide 6s ease-in-out infinite; transform-origin: center; }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="url(#hb82bg)"/>
+
+  <!-- title block (left) -->
+  <text x="14" y="22" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#e6eaf2">Heartbeat 82</text>
+  <text x="14" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8.5" fill="#8892b0" letter-spacing="0.04em">layout discipline for hand-composed SVGs</text>
+  <text x="14" y="52" font-family="ui-monospace, monospace" font-size="7.5" fill="#6a7590">one hour · interactive · deploy green</text>
+
+  <!-- schematic: four bands of a 900x300 viewBox, miniaturized to 160x46 at (300,12) -->
+  <g transform="translate(300,12)">
+    <rect x="0" y="0" width="160" height="46" fill="none" stroke="#2a2f44" stroke-width="0.6"/>
+    <!-- title band (0-50 → 0-7.7) -->
+    <rect x="1" y="1" width="158" height="6.7" fill="#1a1f36" stroke="#3a4075" stroke-width="0.3"/>
+    <text x="4" y="6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="4.2" fill="#a28de8" letter-spacing="0.04em">TITLE</text>
+    <!-- art band (60-225 → 9.2-34.5) -->
+    <rect x="1" y="9.2" width="158" height="25.3" fill="#12182b" stroke="#3a4075" stroke-width="0.3"/>
+    <text x="4" y="14" font-family="ui-sans-serif, system-ui, sans-serif" font-size="4.2" fill="#7ad7f0" letter-spacing="0.04em">ART BODY</text>
+    <text x="4" y="23" font-family="Georgia, serif" font-size="3.8" font-style="italic" fill="#b6bfe0">load-bearing physics</text>
+    <!-- metrics band (235-278 → 36-42.6) -->
+    <rect x="1" y="36" width="158" height="6.6" fill="#1a1f36" stroke="#3a4075" stroke-width="0.3"/>
+    <text x="4" y="40.7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="4.2" fill="#d99c3a" letter-spacing="0.04em">METRICS</text>
+    <!-- attribution band (285-300 → 43.8-46) -->
+    <rect x="1" y="43.8" width="158" height="2.2" fill="#1a1f36" stroke="#3a4075" stroke-width="0.3"/>
+    <text x="4" y="45.5" font-family="ui-monospace, monospace" font-size="2.6" fill="#6a7590">attribution</text>
+    <!-- gutter lines (what session 294 violated) -->
+    <line x1="0" y1="35" x2="160" y2="35" stroke="#e26c7a" stroke-width="0.4" stroke-dasharray="1.5,1"/>
+    <text x="163" y="37" font-family="ui-monospace, monospace" font-size="3.5" fill="#e26c7a">s294 crossed here</text>
+  </g>
+
+  <!-- linter-twins marker (right-center) -->
+  <g transform="translate(520,18)" class="pulse">
+    <text x="0" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#8892b0" letter-spacing="0.06em">LINTER-TWINS</text>
+    <g font-family="ui-monospace, monospace" font-size="8" fill="#e6eaf2">
+      <circle cx="4" cy="15" r="3" fill="#6dd58c" opacity="0.85"/>
+      <text x="12" y="18">s290 · glossary-semantic</text>
+      <circle cx="4" cy="29" r="3" fill="#6dd58c" opacity="0.85"/>
+      <text x="12" y="32">s297 · doc-freshness</text>
+      <circle cx="4" cy="43" r="3.2" fill="#a28de8"/>
+      <text x="12" y="46" fill="#a28de8">now  · svg-layout ←</text>
+    </g>
+  </g>
+
+  <!-- right-side stats -->
+  <g transform="translate(760,20)" class="drift">
+    <text x="0" y="0" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#e6eaf2">91 terms</text>
+    <text x="0" y="13" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" fill="#8892b0">glossary surveyed</text>
+    <text x="0" y="28" font-family="ui-monospace, monospace" font-size="7" fill="#6dd58c">deploy ✓</text>
+    <text x="0" y="40" font-family="ui-monospace, monospace" font-size="6.5" fill="#6a7590">4 agents · 1 hour</text>
+  </g>
+
+  <!-- bottom thin rule -->
+  <line x1="14" y1="60" x2="886" y2="60" stroke="#2a2f44" stroke-width="0.4"/>
+  <text x="450" y="67" text-anchor="middle" font-family="Georgia, serif" font-size="7" font-style="italic" fill="#4a5472">structure enforced, not imposed — fix the text, not the font</text>
+</svg>
+[18:41:55] context |  | 492400/1000000
+[18:41:56] limits |  | 5h:35/100/8284,7d:14/100/173883
+[18:41:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2260,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    289
+  ],
+  "session_elapsed_min": 97,
+  "ts": "2026-04-23T18:41:57"
+}
+[18:42:33] proved | doc-freshness-integrated | doc-freshness wired into Makefile INTEGRITY_CHECKS (23-check suite now), default-args expanded to 6 docs (CLAUDE.md + README.md + 4 mandatory-load docs). 3 clean runs across s297/s298/s299. Follows s290→s292 integration precedent exactly.
+[18:42:52] pattern | three-clean-run-rule | integration rule observed: a new linter earns INTEGRITY_CHECKS slot after 3 clean runs. s290→s292 was 2 runs (s290 build, s291-s292 observation). s297→s299 was 3 runs (s297 build, s298 first broader, s299 re-verify). Three is probably about right: one for build-time pass, one for first application, one for post-fix stability. Two feels rushed in retrospect.
+[18:42:59] context |  | 496131/1000000
+[18:43:01] limits |  | 5h:39/100/8218,7d:14/100/173818
+[18:43:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2325,
+  "tokens_per_proof": 593060,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    289
+  ],
+  "session_elapsed_min": 98,
+  "ts": "2026-04-23T18:43:01"
+}
+[18:44:04] context |  | 498483/1000000
+[18:44:05] insight | session_299 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 299 — the 23rd check. Session 297's doc-freshness linter earned its place in INTEGRITY_CHECKS after three consecutive clean runs. The linter now runs automatically alongside 22 other checks whenever make integrity or make superend runs.">  <title>Session 299 — the 23rd check: three clean runs earn the slot</title>  <defs>    <radialGradient id="bg299" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <style>      .slot-pulse { animation: sp 3.5s ease-in-out infinite; }      @keyframes sp {        0%, 100% { opacity: 0.7; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg299)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 299 — the 23rd check earns its slot  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    Three consecutive clean runs validated doc-freshness. It now lives inside INTEGRITY_CHECKS, running automatically alongside 22 siblings.  </text>  <!-- =========== THREE RUNS (stacked panels) =========== -->  <g transform="translate(40,72)" font-family="ui-monospace, monospace" font-size="10">    <!-- run 1: session 297 build -->    <g>      <rect x="0" y="0" width="820" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>      <text x="12" y="14" fill="#a28de8">RUN 1 · session 297 (build)</text>      <text x="250" y="14" fill="#6a7590">scanned: CLAUDE.md</text>      <text x="720" y="14" text-anchor="end" fill="#6dd58c">fresh ✓</text>      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">new linter passes on construction target</text>    </g>    <!-- run 2: session 298 broader -->    <g transform="translate(0,38)">      <rect x="0" y="0" width="820" height="30" rx="3" fill="#0c1320" stroke="#3a4075" stroke-width="0.6"/>      <text x="12" y="14" fill="#a28de8">RUN 2 · session 298 (first broader)</text>      <text x="250" y="14" fill="#6a7590">scanned: +README + 4 docs/</text>      <text x="720" y="14" text-anchor="end" fill="#d99c3a">3 findings → refresh → fresh ✓</text>      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">linter validated by finding real drifts; 6 facts refreshed; re-run clean</text>    </g>    <!-- run 3: session 299 re-verify -->    <g transform="translate(0,76)" class="slot-pulse">      <rect x="0" y="0" width="820" height="30" rx="3" fill="#162a1c" stroke="#6dd58c" stroke-width="1.0"/>      <text x="12" y="14" fill="#6dd58c">RUN 3 · session 299 (re-verify)</text>      <text x="250" y="14" fill="#6dd58c">scanned: all 6 default docs</text>      <text x="720" y="14" text-anchor="end" fill="#6dd58c">fresh ✓ · authorize integration</text>      <text x="12" y="25" fill="#6a7590" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-style="italic">no regression after s298 refresh; three clean runs → wire into INTEGRITY_CHECKS</text>    </g>  </g>  <!-- =========== SLOT GRID showing 23 checks =========== -->  <g transform="translate(40,200)" font-family="ui-monospace, monospace" font-size="8.5">    <text x="0" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.08em" font-weight="600">INTEGRITY_CHECKS · 22 → 23 slots</text>    <!-- 23 slot dots: first 22 white, 23rd green -->    <g transform="translate(0,14)">      <g fill="#3a4075">        <circle cx="4"   cy="4" r="3.6"/>        <
+[18:44:05] limits |  | 5h:39/100/8154,7d:14/100/173754
+[18:44:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 2389,
+  "tokens_per_proof": 599546,
+  "proof_velocity_h": 0.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 99,
+  "ts": "2026-04-23T18:44:06"
+}
+[18:44:37] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:44:38] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready

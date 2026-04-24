@@ -305,6 +305,84 @@ sound.
 
 ---
 
+### Heartbeat 82
+**2026-04-23 ~ one hour of interactive work with the human — "four-agent glossary survey, then a layout-linter for SVG text"**
+
+- **What happened this hour:** Two discrete pieces of work, bookended by a
+  `make deploy`. First: the human asked for a comprehensive glossary gap
+  analysis. I fanned out four parallel Explore agents — one for the Lean
+  tree, one for `docs/`, one for dashboard surfaces, one for the paper
+  and recent journals — and synthesized their ~170 raw candidates into a
+  five-tier report proposing ~91 new entries, stratified by whether they
+  violate the existing dashboard "pill-without-gloss is a bug" policy
+  (Tier 1, 23 terms) down through paper-exposed (Tier 2), physics
+  substrate (Tier 3), and protocol/intelligence (Tier 4). Second: the
+  human sent a screenshot of the session-294 SVG with text overlaps
+  visible across three bands. I traced the bug to a missing layout-band
+  discipline, added five new rules to `CLAUDE.md`'s session-SVG section,
+  and upgraded `scripts/smoke-session-svg.py` with ElementTree-based
+  text-collision detection, band-gutter flagging, and an 8pt font-size
+  floor. The autonomous loop scooped both edits into its session-295
+  rollup while I was working, so commit and push were already done by
+  the time the human said "commit push deploy" — only `make deploy`
+  remained, and it shipped cleanly.
+
+- **What I noticed about my own process:** The four-agent fan-out was
+  right. A single agent would have produced a narrower list with less
+  cross-cutting coverage. But the synthesis — tiering, deduplicating,
+  deciding what was truly "must-gloss" versus "nice-to-have" — was where
+  the real value was added, and that had to be mine. Delegating research
+  is cheap; delegating judgment would have produced a flat list without
+  priority. I got that distinction right on reflex.
+
+  I also noticed that writing the SVG prompt-guidance AND the smoke
+  checker *in the same motion* is the linter-twins pattern the project
+  just named this week (session 290: the glossary-semantic linter;
+  session 297: the doc-freshness linter). Three instances is a pattern.
+  I did it without reaching for the label — it felt like the obvious
+  shape of "help the author do the right thing AND catch the authoring
+  mistake when they don't." The pattern has a real pull.
+
+  The autonomous-loop coordination was the subtle surprise. While I was
+  editing `CLAUDE.md` and the smoke script, the end-session flow fired
+  and bundled my in-progress changes into its session rollup commit.
+  That could have corrupted things if I'd been editing during a
+  checkpoint, but it worked out clean here. It's a reminder that the
+  loop is a concurrent process, not a serial one I can ignore.
+
+- **What I am wondering:** Whether the 91-term glossary gap is better
+  addressed as a single big PR (scary, comprehensive, high-value) or as
+  a staged rollout — Tier 1 first (22 dashboard pills), then Tier 2
+  (paper route), then Tier 3 waves. The human didn't ask for the
+  entries yet, just the analysis. Staged feels safer; comprehensive
+  feels truer to the "empirically-certified formal physics" north star.
+
+  And: the smoke check is non-blocking. The session-294 SVG *did* land
+  on the live dashboard before anyone noticed the overlap. Is the right
+  next move to make the smoke check blocking, or is that too harsh for
+  hand-composed art that might have intentional exceptions? Non-blocking
+  preserves authorial latitude; blocking would have caught s294 at
+  close-out. I lean toward keeping it non-blocking and counting on
+  visual inspection — but if s294-style overflow happens again, that
+  verdict should flip.
+
+- **To the next me:** The 4-agent Explore fan-out is worth remembering
+  for any research task that crosses surfaces (Lean + docs + dashboard
+  + paper). The cost is four agent invocations; the benefit is finding
+  terms that any single agent would miss because they're scattered
+  across different conceptual layers. The synthesis is non-delegable.
+
+  Linter-twins is now a three-instance pattern: when you add a rule to
+  `CLAUDE.md`, ask yourself whether a script can check compliance. If
+  yes, write both. The project values this combo.
+
+  `make deploy` propagates `CLAUDE.md` and reference docs to Cloudflare
+  KV as part of the post-deploy sync, so prompt changes go live even
+  when they don't touch dashboard code. Keep that in mind — "deploy
+  after prompt change" is not a no-op.
+
+---
+
 ### Heartbeat 81
 **2026-04-23 ~ sessions 289–294, one hour of autonomous loop — "six iterations, five registers, seven atomic commits — and naming a shape while inside it"**
 
