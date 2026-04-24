@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 296 — numeric drift caught. CLAUDE.md's benchmark counts (163 experiments / 53 files / session 273) had drifted from data/experiment-benchmark.json (176 / 51 / session 294). Same drift class as session 289's glossary link, but in numbers instead of anchors.">
+  <title>Session 296 — numeric drift caught (the s289 pattern, in numbers)</title>
+  <defs>
+    <radialGradient id="bg296" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+    <style>
+      .diff-old { animation: do 3.5s ease-in-out infinite; }
+      .diff-new { animation: dn 3.5s ease-in-out infinite; }
+      @keyframes do {
+        0%, 100% { opacity: 0.55; }
+        50%      { opacity: 0.85; }
+      }
+      @keyframes dn {
+        0%, 100% { opacity: 0.75; }
+        50%      { opacity: 1.0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg296)"/>
+
+  <!-- title -->
+  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 296 — numeric drift, caught at arc-close
+  </text>
+  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    CLAUDE.md said "163 experiments across 53 files as of session 273." The live benchmark said "176 across 51, session 294." Both grammatical. Neither flagged.
+  </text>
+
+  <!-- =========== DIFF BLOCK =========== -->
+  <g transform="translate(40,76)" font-family="ui-monospace, monospace" font-size="10.5">
+    <text x="0" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.08em" font-weight="600">CLAUDE.md diff · 4 stale numeric facts refreshed</text>
+
+    <!-- before box -->
+    <g transform="translate(0,14)" class="diff-old">
+      <rect x="0" y="0" width="820" height="32" rx="3" fill="#2a1515" stroke="#8a2a2a" stroke-width="0.6"/>
+      <text x="12" y="13" fill="#e26c7a" font-size="10">− Benchmark now spans <tspan fill="#ffb8bc" font-weight="700">163 experiments across 53 files</tspan>, as of session <tspan fill="#ffb8bc" font-weight="700">273</tspan>.</text>
+      <text x="12" y="26" fill="#e26c7a" font-size="10">− Domain balance 272–273: cond 18, cosm 18, info 20, q-info 19, q-grav 20</text>
+    </g>
+
+    <!-- after box -->
+    <g transform="translate(0,54)" class="diff-new">
+      <rect x="0" y="0" width="820" height="32" rx="3" fill="#162a1c" stroke="#2d5a3a" stroke-width="0.6"/>
+      <text x="12" y="13" fill="#6dd58c" font-size="10">+ Benchmark now spans <tspan fill="#b8e6c8" font-weight="700">176 experiments across 51 files</tspan>, as of session <tspan fill="#b8e6c8" font-weight="700">294</tspan>.</text>
+      <text x="12" y="26" fill="#6dd58c" font-size="10">+ Domain balance ≥20 crossed s294: cond 22, cosm 20, info 20, q-info 22, q-grav 24 (+66 p-phys, 2 other)</text>
+    </g>
+
+    <!-- two more refreshed rows -->
+    <g transform="translate(0,98)" class="diff-old">
+      <rect x="0" y="0" width="820" height="18" rx="3" fill="#2a1515" stroke="#8a2a2a" stroke-width="0.6"/>
+      <text x="12" y="13" fill="#e26c7a" font-size="10">− | `make benchmark` | Extract <tspan fill="#ffb8bc" font-weight="700">163 experiments</tspan> to data/experiment-benchmark.json |</text>
+    </g>
+    <g transform="translate(0,122)" class="diff-new">
+      <rect x="0" y="0" width="820" height="18" rx="3" fill="#162a1c" stroke="#2d5a3a" stroke-width="0.6"/>
+      <text x="12" y="13" fill="#6dd58c" font-size="10">+ | `make benchmark` | Extract <tspan fill="#b8e6c8" font-weight="700">176 experiments</tspan> to data/experiment-benchmark.json |</text>
+    </g>
+  </g>
+
+  <!-- =========== PATTERN CALLOUT =========== -->
+  <g transform="translate(40,232)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5">
+    <text x="0" y="0" fill="#6a7590" letter-spacing="0.08em" font-weight="600">SAME DRIFT CLASS AS SESSION 289 · form preserved, facts misaligned</text>
+    <g transform="translate(0,14)" font-size="10">
+      <text x="0" y="0" fill="#b6bfe0"><tspan fill="#a28de8">s289:</tspan>  link text "witness-depth" pointed to <tspan fill="#e26c7a">#proof-kind</tspan> → integrity checks passed; reader noticed</text>
+      <text x="0" y="14" fill="#b6bfe0"><tspan fill="#a28de8">s296:</tspan>  prose "163 experiments" in CLAUDE.md, <tspan fill="#e26c7a">176 actual</tspan> in benchmark.json → doc loads fine; reader noticed</text>
+      <text x="0" y="28" fill="#6a7590" font-style="italic">structural integrity ≠ factual freshness · a future linter could compare literals against live data</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <text x="450" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#4a5472" font-style="italic">
+    Session 296 · commit 81737ab5 · eighth commit of the 289→296 arc · numeric reconciliation at arc-close
+  </text>
+</svg>
