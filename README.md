@@ -159,13 +159,13 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Open sorrys | 2 (precisely typed) |
 | Headline done | 765 = 681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous |
 | Axioms | 128 across 52 files; 33.6% with experimental coverage |
-| Experiments | 163 across 53 Validation/ files (7 domains — the "PDG for proof assistants") |
+| Experiments | 176 across 51 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
-| Dashboard nodes | 173 (across 11 phases, 0–10) |
-| Heartbeats (Claude.Nature.md) | 76 |
+| Dashboard nodes | 224 (across 11 phases, 0–10) |
+| Heartbeats (Claude.Nature.md) | 81 |
 | Development sessions | 297 |
 | Integrity checks | 22 dimensions (automated) |
-| Build status | Clean (`lake build` passes, 8319 jobs) |
+| Build status | Clean (`lake build` passes, 8519 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |
 
 ## Conceptual architecture
@@ -374,7 +374,7 @@ PhysProof/
 
 ## Selected proven results
 
-As of session 273: 765 headline theorems done (681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous) against 0 open sorrys, 2 stuck. 163 experiments across 53 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
+As of session 297: 765 headline theorems done (681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous) against 0 open sorrys, 2 stuck. 176 experiments across 51 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
