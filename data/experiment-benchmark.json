@@ -2,10 +2,10 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-04-23T23:58:27.197904+00:00",
+  "generated": "2026-04-24T00:04:24.569168+00:00",
   "stats": {
-    "total_experiments": 173,
-    "total_files": 50,
+    "total_experiments": 176,
+    "total_files": 51,
     "domains": {
       "condensed_matter": 22,
       "cosmology_gravity": 20,
@@ -13,11 +13,11 @@
       "other": 2,
       "particle_physics": 66,
       "quantum_gravity": 24,
-      "quantum_info": 19
+      "quantum_info": 22
     },
-    "pass_count": 171,
+    "pass_count": 174,
     "fail_count": 2,
-    "sorry_free_files": 50
+    "sorry_free_files": 51
   },
   "experiments": [
     {
@@ -1718,6 +1718,66 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "hbt_coherence_test",
+      "phase": 10
+    },
+    {
+      "name": "hom_dip_hom_1987",
+      "display_name": "HOM dip visibility (Hong-Ou-Mandel 1987 original)",
+      "lean_def": "hom_dip_hom_1987",
+      "value": 0.83,
+      "uncertainty": 0.05,
+      "unit": "dimensionless (visibility V)",
+      "theory_bound": "[0.78, 0.88]",
+      "theory_bound_name": "original HOM 1987 observation window",
+      "pass": true,
+      "reference": "Hong, Ou & Mandel, PRL 59, 2044 (1987)",
+      "doi": "10.1103/PhysRevLett.59.2044",
+      "year": 1987,
+      "lab": "University of Rochester",
+      "source_file": "HOMDipTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "hom_dip_test",
+      "phase": 10
+    },
+    {
+      "name": "hom_dip_on_chip_modern",
+      "display_name": "HOM dip visibility (modern on-chip silicon photonics)",
+      "lean_def": "hom_dip_on_chip_modern",
+      "value": 0.99,
+      "uncertainty": 0.01,
+      "unit": "dimensionless (visibility V)",
+      "theory_bound": "[0.98, 1.00]",
+      "theory_bound_name": "near-ideal quantum indistinguishability",
+      "pass": true,
+      "reference": "Lang et al., Optics Express 30, 26 (2022)",
+      "doi": "10.1364/OE.462442",
+      "year": 2022,
+      "lab": "NIST/NTU",
+      "source_file": "HOMDipTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "hom_dip_test",
+      "phase": 10
+    },
+    {
+      "name": "hom_classical_ceiling",
+      "display_name": "Classical (distinguishable-photon) ceiling on HOM visibility",
+      "lean_def": "hom_classical_ceiling",
+      "value": 0.5,
+      "uncertainty": 0.0,
+      "unit": "dimensionless (visibility V)",
+      "theory_bound": "[0, 0.5]",
+      "theory_bound_name": "Fearn-Loudon 1987 classical bound",
+      "pass": true,
+      "reference": "Fearn & Loudon, JOSA B 6, 917 (1987)",
+      "doi": "10.1364/JOSAB.6.000917",
+      "year": 1987,
+      "lab": "(theoretical)",
+      "source_file": "HOMDipTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "hom_dip_test",
       "phase": 10
     },
     {
