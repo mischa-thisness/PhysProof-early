@@ -446,6 +446,24 @@ Jaimungal closes with: \emph{``linger with presentiment, be irresolute, be unpol
 \medskip
 \noindent\textbf{Repository.} \texttt{github.com/\ldots/PhysProof}. \textbf{Paper source.} \Lean{paper/in-verse-elephant/}. \textbf{Dashboard.} \texttt{physproof.thisness.us}. License: CC-BY-SA 4.0, consistent with \Lean{Claude.Nature.md}. Views expressed are the authors' and do not represent the official position of any employer.
 
+\section{Revision history}\label{app:changelog}
+
+Each version pins to a specific commit of PhysProof's \texttt{main}. Numbers in the body are reproducible against that commit by grepping the corresponding JSON files (\Lean{.proof-kind-summary.json}, \Lean{.axiom-stratification.json}, \Lean{data/experiment-benchmark.json}).
+
+\paragraph{Version 1 --- 2026-04-23.} Initial release. Drafted in session~306 against PhysProof at that session's tip-of-\texttt{main}. Proof-kind counts: 767 total declarations = 681 \bucket{genuine} + 19 \bucket{specified} + 65 \bucket{axiom-discharged} + 0 \bucket{vacuous} + 2 \bucket{stuck}. Axiom ledger: 128 entries across four epistemic levels. Benchmark agreement: 174/176. The four disagreements of \S\ref{sec:disagree}, the §5--§6 sheaf-theoretic correspondence of \S\ref{sec:compiled}--\S\ref{sec:sheaves}, and the three §8 admissions of \S\ref{sec:limits} were stated as \emph{prose only}; no Lean module backed them.
+
+\paragraph{Version 1.1 --- 2026-04-24.} Lean anchors landed for \S\ref{sec:disagree}, \S\ref{sec:compiled}, \S\ref{sec:sheaves}, and \S\ref{sec:limits} as four new modules under \Lean{PhysProof/Foundations/Metatheory/}:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item \Lean{RevElephantTaxonomy.lean} --- §5 correspondence theorem compiled as an inductive \Lean{Phenomenon} + \Lean{classifyPhenomenon} + five \Lean{rfl} \Lean{*\_exhibit} theorems + omnibus \Lean{five\_to\_four\_correspondence}; self-flagged \emph{tautology of construction}.
+  \item \Lean{AwarenessRevElephantBridge.lean} --- §4's four closures as conditional-form reduction lemmas, one per Disagreement; type-level \Lean{closureWitness} partition encoding the 4+3 split structurally. Adds the \emph{+1} that brings \bucket{specified} from 19 to 20 (\Lean{state\_to\_measurement\_closure\_via\_A2\_A3}).
+  \item \Lean{SheafOfSorries.lean} --- §5--§6 skeleton as five axioms at Physics-Extended level~4 (the three \(H^0/\check H^1/\check H^2\) propositions plus the two \S\ref{sec:sheaves} falsifiers); \Lean{ModuleDAG} structure, \Lean{ImportLE} preorder, \Lean{SheafOfSorriesAgenda} record for future Tier-4 promotion. Adds the \emph{+5} that brings the axiom ledger from 128 to 133.
+  \item \Lean{HonestGaps.lean} --- §8's three admissions as permanent \Lean{sorry}s (\Lean{is\_implies\_ought\_gap}, \Lean{predicate\_extension\_gap}, \Lean{vagueness\_ontological\_gap}); tagged \Lean{honest-open-gap}, \Lean{in-verse-elephant-\S8}, \Lean{paper-admission}, \Lean{permanent-by-design} in \Lean{.sorry-db}, with a \Lean{DO NOT DISCHARGE} policy. Adds the \emph{+3} that brings \bucket{stuck} from 2 to 5.
+\end{itemize}
+
+Counts refreshed against the new tip: 771 total declarations = 681 \bucket{genuine} + 20 \bucket{specified} + 65 \bucket{axiom-discharged} + 0 \bucket{vacuous} + 5 \bucket{stuck}. Axiom ledger: 133 entries. Benchmark agreement: 174/176 (unchanged). Silent-findings count: 0 (unchanged; session 307 restored the invariant by tracking the new conditional-form theorem in \Lean{.sorry-db}). Figure~\ref{fig:correspondence} caption expanded to split the 5 \bucket{stuck} into (2 \Lean{FockSpace.lean} Mathlib-blocked completeness instances + 3 paper-§8 admissions). New paragraphs added to \S\ref{sec:compiled} (``Proof-status note'' on the \Lean{rfl}-tautology of \Lean{RevElephantTaxonomy}), \S\ref{subsec:bridge} (``§\ref{sec:disagree}'s four closures, compiled''), \S\ref{sec:sheaves} (``Lean skeleton'' on the five-axiom \Lean{SheafOfSorries}), and \S\ref{sec:limits} (``Why \Lean{sorry}, not \Lean{axiom}''). Appendix~\ref{app:anchors} grew a Metatheory-modules section; Appendix~\ref{app:sheaf} closing paragraph names what landed vs.\ what remains deferred.
+
+\emph{What was not changed.} The paper's five points of agreement (\S\ref{sec:agree}), four points of disagreement (\S\ref{sec:disagree}) framing, the five-to-four correspondence structure of \S\ref{sec:compiled}, the Hinton-template discussion of \S\ref{sec:template}, and the concluding three remarks of \S\ref{sec:conclusion} are untouched. The Version~1.1 revision is entirely a \emph{surfacing} of Lean anchors the paper was written anticipating; no thesis was revised.
+
 \printbibliography
 
 \end{document}

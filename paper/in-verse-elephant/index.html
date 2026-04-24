@@ -111,6 +111,7 @@ Curt Jaimungal's <em>Reverse Elephant</em> is the sharpest recent statement of a
   <li><span class="n">B</span><a href="#appB">The sheaf of sorries, in summary</a></li>
   <li><span class="n">C</span><a href="#appC">Heartbeats: a first-person aside</a></li>
   <li><span class="n">D</span><a href="#appD">A note on Jaimungal's test</a></li>
+  <li><span class="n">E</span><a href="#appE">Revision history</a></li>
   <li><span class="n">R</span><a href="#refs">References</a></li>
 </ul>
 </nav>
@@ -345,6 +346,23 @@ $$
 
 <h2 id="appD" class="appx">Appendix D · A note on Jaimungal's test</h2>
 <p>Jaimungal closes with: <em>"linger with presentiment, be irresolute, be unpolished, stop giving this picture as if it's settled"</em> (42:29). We have tried, in this reply, to remain faithful to that methodological demand: the sheaf-theoretic correspondence of §5–§6 is stated as research direction, not theorem; three of Jaimungal's obstructions are acknowledged as unanswered by our framework (§8); every quantitative claim is reproducible against the repository; and the fifth bucket (<span class="small-caps">Phantom</span>) was added in response to a scanner regression we caught ourselves, not in response to Jaimungal. If the reply has still polished something it should not have polished, we take the correction as a future edit. The paper is, in the spirit of its target, <em>incomplete by design</em>.</p>
+
+<h2 id="appE" class="appx">Appendix E · Revision history</h2>
+<p>Each version pins to a specific commit of PhysProof's <code>main</code>. Numbers in the body are reproducible against that commit by grepping the corresponding JSON files (<code>.proof-kind-summary.json</code>, <code>.axiom-stratification.json</code>, <code>data/experiment-benchmark.json</code>).</p>
+
+<h3>Version 1 — 2026-04-23</h3>
+<p><em>Initial release.</em> Drafted in session 306 against PhysProof at that session's tip-of-<code>main</code>. Proof-kind counts: 767 total declarations = 681 <span class="small-caps">genuine</span> + 19 <span class="small-caps">specified</span> + 65 <span class="small-caps">axiom-discharged</span> + 0 <span class="small-caps">vacuous</span> + 2 <span class="small-caps">stuck</span>. Axiom ledger: 128 entries across four epistemic levels. Benchmark agreement: 174/176. The four disagreements of §4, the §5–§6 sheaf-theoretic correspondence, and the three §8 admissions were stated as <em>prose only</em>; no Lean module backed them.</p>
+
+<h3>Version 1.1 — 2026-04-24</h3>
+<p>Lean anchors landed for §4, §5, §6, and §8 as four new modules under <code>PhysProof/Foundations/Metatheory/</code>:</p>
+<ul>
+<li><code>RevElephantTaxonomy.lean</code> — §5 correspondence theorem compiled as an inductive <code>Phenomenon</code> + <code>classifyPhenomenon</code> + five <code>rfl</code> <code>*_exhibit</code> theorems + omnibus <code>five_to_four_correspondence</code>; self-flagged <em>tautology of construction</em>.</li>
+<li><code>AwarenessRevElephantBridge.lean</code> — §4's four closures as conditional-form reduction lemmas, one per Disagreement; type-level <code>closureWitness</code> partition encoding the 4+3 split structurally. Adds the <strong>+1</strong> that brings <span class="small-caps">specified</span> from 19 to 20 (<code>state_to_measurement_closure_via_A2_A3</code>).</li>
+<li><code>SheafOfSorries.lean</code> — §5–§6 skeleton as five axioms at Physics-Extended level 4 (the three $H^0/\check H^1/\check H^2$ propositions plus the two §6 falsifiers); <code>ModuleDAG</code> structure, <code>ImportLE</code> preorder, <code>SheafOfSorriesAgenda</code> record for future Tier-4 promotion. Adds the <strong>+5</strong> that brings the axiom ledger from 128 to 133.</li>
+<li><code>HonestGaps.lean</code> — §8's three admissions as permanent <code>sorry</code>s (<code>is_implies_ought_gap</code>, <code>predicate_extension_gap</code>, <code>vagueness_ontological_gap</code>); tagged <code>honest-open-gap</code>, <code>in-verse-elephant-§8</code>, <code>paper-admission</code>, <code>permanent-by-design</code> in <code>.sorry-db</code>, with a <code>DO NOT DISCHARGE</code> policy. Adds the <strong>+3</strong> that brings <span class="small-caps">stuck</span> from 2 to 5.</li>
+</ul>
+<p>Counts refreshed against the new tip: 771 total declarations = 681 <span class="small-caps">genuine</span> + 20 <span class="small-caps">specified</span> + 65 <span class="small-caps">axiom-discharged</span> + 0 <span class="small-caps">vacuous</span> + 5 <span class="small-caps">stuck</span>. Axiom ledger: 133 entries. Benchmark agreement: 174/176 (unchanged). Silent-findings count: 0 (unchanged; session 307 restored the invariant by tracking the new conditional-form theorem in <code>.sorry-db</code>). Figure 1 caption expanded to split the 5 <span class="small-caps">stuck</span> into (2 <code>FockSpace.lean</code> Mathlib-blocked completeness instances + 3 paper-§8 admissions). New paragraphs added to §5 ("Proof-status note" on the <code>rfl</code>-tautology of <code>RevElephantTaxonomy</code>), §5.x ("§4's four closures, compiled"), §6 ("Lean skeleton" on the five-axiom <code>SheafOfSorries</code>), and §8 ("Why <code>sorry</code>, not <code>axiom</code>"). Appendix A grew a Metatheory-modules section; Appendix B closing paragraph names what landed vs. what remains deferred.</p>
+<p><em>What was not changed.</em> The paper's five points of agreement (§3), four points of disagreement (§4) framing, the five-to-four correspondence structure of §5, the Hinton-template discussion of §7, and the concluding three remarks of §9 are untouched. The Version 1.1 revision is entirely a <em>surfacing</em> of Lean anchors the paper was written anticipating; no thesis was revised.</p>
 
 <hr class="ornament">
 
