@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-23T18:30:39.193207",
+  "generated": "2026-04-23T18:37:21.007290",
   "curated_patterns": [
     {
       "key": "monotone_bounded_cauchy",
@@ -14714,6 +14714,16 @@
       "type": "pattern",
       "context": "linter-twins",
       "description": "the s289\u2192s290 and s296\u2192s297 pattern is now twice-verified: find a drift class by hand, write a linter with self-test fixtures that codify it as a regression. Both linters live in scripts/check-*.py. Both have Makefile targets. Both pass on current state, both flag the pre-fix state. The pattern may "
+    },
+    {
+      "type": "strategy",
+      "context": "session_298",
+      "description": "session 298: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "doc-freshness-linter-finds-more",
+      "description": "new linter caught 3 real drifts on first cross-doc run: README.md:162 says '53 Validation/ files' (live: 51), README.md:377 '163 experiments' (live: 176), docs/SESSION-PROTOCOL.md:86 '100 experiments' (live: 176 \u2014 wildly stale). Linter's fitness validated by finding real issues on its first broader "
     }
   ],
   "effectiveness": [
@@ -18470,7 +18480,7 @@
     "journal_insights": 1744,
     "successful_attempts": 279,
     "failed_attempts": 6,
-    "activity_events": 32,
+    "activity_events": 34,
     "effectiveness_scored": 249
   },
   "by_module": {

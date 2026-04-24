@@ -4047,3 +4047,238 @@
 [18:30:25] insight | session_297 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 297 — linter-twins. Two hand-caught drifts, two automated linters. Session 290 codified semantic drift; session 297 codifies numeric drift. Same shape, different surface.">  <title>Session 297 — linter-twins: two drift classes, two regression-pinned detectors</title>  <defs>    <radialGradient id="bg297" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <style>      .loop-pulse { animation: lp 4s ease-in-out infinite; }      @keyframes lp {        0%, 100% { opacity: 0.65; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg297)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 297 — linter-twins: a pattern, not a coincidence  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    Hand-catch drift → automate with fixtures that pin both pre-fix and post-fix as regression tests. Session 290 did it for labels. Session 297 does it for numbers.  </text>  <!-- =========== TWO LINTER CARDS =========== -->  <g transform="translate(40,76)" font-family="ui-monospace, monospace" font-size="10">    <!-- Linter 1: glossary-semantic (session 290) -->    <g>      <rect x="0" y="0" width="400" height="130" rx="5" fill="#0c1320" stroke="#3a4075" stroke-width="0.8"/>      <text x="12" y="18" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#a28de8" letter-spacing="0.08em" font-weight="600">LINTER TWIN I · session 290</text>      <text x="12" y="38" fill="#7ad7f0">check-glossary-semantic.py</text>      <g font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#b6bfe0">        <text x="12" y="56">drift class: <tspan fill="#e6eaf2">semantic (label/target)</tspan></text>        <text x="12" y="70">surfaces: <tspan fill="#e6eaf2">glossary.js + DASHBOARD-GLOSSARY.md</tspan></text>        <text x="12" y="84">fixtures: <tspan fill="#e6eaf2">7</tspan> (pre/post s289 drift + controls)</text>        <text x="12" y="98">integration: <tspan fill="#6dd58c">INTEGRITY_CHECKS (s292)</tspan></text>      </g>      <text x="12" y="120" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#6a7590" font-style="italic">found: "witness-depth" labeled but pointed to #proof-kind</text>    </g>    <!-- Linter 2: doc-freshness (session 297) -->    <g transform="translate(420,0)">      <rect x="0" y="0" width="400" height="130" rx="5" fill="#162a1c" stroke="#6dd58c" stroke-width="1.0"/>      <text x="12" y="18" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#6dd58c" letter-spacing="0.08em" font-weight="600">LINTER TWIN II · session 297 (new)</text>      <text x="12" y="38" fill="#7ad7f0">check-doc-freshness.py</text>      <g font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#b6bfe0">        <text x="12" y="56">drift class: <tspan fill="#e6eaf2">numeric (literal vs live data)</tspan></text>        <text x="12" y="70">surfaces: <tspan fill="#e6eaf2">CLAUDE.md + other always-loaded docs</tspan></text>        <text x="12" y="84">fixtures: <tspan fill="#e6eaf2">5</tspan> (pre/post s296 drift + controls)</text>        <text x="12" y="98">integration: <tspan fill="#d99c3a">standalone make doc-freshness (wait 1-2 sessions)</tspan></text>      </g>      <text x="12" y="120" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#6a7590" font-style="italic">found: "163 experiments" in CLAUDE.md, 176 in benchmark.json</text>    </g>  </g>  <!-- =========== SHARED PATTERN FLOW =========== -->  <g transform="translate(60,22
 [18:30:54] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
 [18:30:55] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
+[18:30:56] pipeline_step | phase_d | end: pushed 1034543b to Forgejo
+[18:30:56] session_end | 297 | Session 296 caught a numeric drift in CLAUDE.md by hand (163. 0 open, 0 done
+[18:30:56] context |  | 228542/1000000
+[18:30:57] limits |  | 5h:33/100/8943,7d:13/100/174542
+[18:30:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1601,
+  "tokens_per_proof": 258446,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    288,
+    289
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-23T18:30:57"
+}
+[18:31:05] context |  | 228542/1000000
+[18:31:07] limits |  | 5h:33/100/8933,7d:14/100/174533
+[18:31:07] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1611,
+  "tokens_per_proof": 258446,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    288,
+    289
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-23T18:31:07"
+}
+[18:32:10] context |  | 228542/1000000
+[18:32:12] limits |  | 5h:33/100/8868,7d:14/100/174468
+[18:32:12] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1676,
+  "tokens_per_proof": 258446,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    288,
+    289
+  ],
+  "session_elapsed_min": 56,
+  "ts": "2026-04-23T18:32:12"
+}
+[18:32:37] pipeline_step | complete | session 297 complete: +-765 proofs, 0 done, 120s
+[18:32:37] calibration | loop_iter_10 | [auto] iteration 9 closed: session 297: 2 commits (4989f104 doc-freshness linter + 23624ed5 journal/SVG). scripts/check-doc-freshness.py with 5-fixture self-test. Makefile: make doc-freshness. Codifies s296 numeric drift as regression. Linter-twins pattern named (s290 for labels, s297 for numbers). Budget 33%. 9 commits across 9 iterations.
+[18:32:37] session_start | session_298 | session 298 starting
+[18:32:38] pipeline_step | build | session 298: build clean
+[18:32:39] context |  | 228542/1000000
+[18:32:40] pipeline_step | integrity | session 298: warm start — integrity skipped
+[18:32:41] limits |  | 5h:33/100/8839,7d:14/100/174439
+[18:32:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1704,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    288,
+    289
+  ],
+  "session_elapsed_min": 56,
+  "ts": "2026-04-23T18:32:41"
+}
+[18:32:47] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:32:47] pipeline_step | integrity | session 298: all checks complete (0 failures)
+[18:32:47] briefing | session_298 | tier: BRIEF (mandatory-docs · meta · budget · diff · heartbeat · plays · effort)
+[18:32:47] briefing | session_298 | compose start
+[18:33:54] briefing | session_298 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[18:33:54] briefing | session_298 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[18:33:55] briefing | session_298 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[18:33:55] briefing | session_298 | tier: SELF-AUDIT (blind spots · instructions)
+[18:33:55] briefing | session_298 | compose complete · 265KB · 48 sections
+[18:33:55] pipeline_step | briefing | session 298: briefing written (265KB)
+[18:34:00] context |  | 0/1000000
+[18:34:00] context |  | 232190/1000000
+[18:34:02] limits |  | 5h:33/100/8758,7d:14/100/174358
+[18:34:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1785,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    288,
+    289
+  ],
+  "session_elapsed_min": 58,
+  "ts": "2026-04-23T18:34:02"
+}
+[18:34:03] build | 298 | session start: build clean (1 lines, 0
+0 sorry)
+[18:34:05] context |  | 459324/1000000
+[18:34:06] limits |  | 5h:33/100/8754,7d:14/100/174354
+[18:34:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1790,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    288,
+    289
+  ],
+  "session_elapsed_min": 89,
+  "ts": "2026-04-23T18:34:06"
+}
+[18:34:27] strategy | session_298 | session 298: briefing ingested; specific strategy events to follow as work begins
+[18:34:28] session_start | session_298 | briefing ingested — session 298 active
+[18:34:29] session_start | session_298 | iter 10 · 33% budget · 147m · arc 289-297 delivered 11 commits. Plan: run doc-freshness across README.md + docs/*.md — see if the new linter catches staleness elsewhere. If it does, refresh those facts. If not, keep the standalone state.
+[18:34:43] discovery | doc-freshness-linter-finds-more | new linter caught 3 real drifts on first cross-doc run: README.md:162 says '53 Validation/ files' (live: 51), README.md:377 '163 experiments' (live: 176), docs/SESSION-PROTOCOL.md:86 '100 experiments' (live: 176 — wildly stale). Linter's fitness validated by finding real issues on its first broader application.
+[18:35:09] context |  | 240874/1000000
+[18:35:10] limits |  | 5h:33/100/8689,7d:14/100/174289
+[18:35:11] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1854,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 12,
+  "max_agent_name": "a3f567f532ad",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    288,
+    289
+  ],
+  "session_elapsed_min": 59,
+  "ts": "2026-04-23T18:35:11"
+}
+[18:35:21] proved | readme-fact-refresh | README.md table refreshed: Validation/files 53→51, experiments 163→176, session-273 tag→297, dashboard nodes 173→224, heartbeats 76→81, build jobs 8319→8519. docs/SESSION-PROTOCOL.md 100→176. 6 stale facts corrected. All three docs now pass doc-freshness linter.
+[18:35:44] connection | linter-validation | doc-freshness linter (built session 297) caught 3 real drifts in README.md + docs/SESSION-PROTOCOL.md when applied session 298. The linter validated itself by finding actual issues outside the original test case (CLAUDE.md). First-encounter yield: 3 findings in 5 docs scanned. This is the pattern working as designed — hand-catch → automate → first broader run finds MORE instances of the same class. Justifies the s297 investment: not just regression-pinning s296, actively discovering more drift.
+[18:36:14] context |  | 471701/1000000
+[18:36:15] limits |  | 5h:35/100/8624,7d:14/100/174223
+[18:36:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1919,
+  "tokens_per_proof": 562546,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    288,
+    289
+  ],
+  "session_elapsed_min": 91,
+  "ts": "2026-04-23T18:36:16"
+}
+[18:37:02] insight | session_298 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 298 — linter validation. Session 297's new doc-freshness linter, applied to five mandatory-load docs for the first time, found 3 real drifts in 2 files. Hit rate 60%. Confirms the s296 drift class was broader than one surface.">  <title>Session 298 — the linter found 3 more drifts on its first broader run</title>  <defs>    <radialGradient id="bg298" cx="50%" cy="50%" r="90%">      <stop offset="0%" stop-color="#0d0f1c"/>      <stop offset="100%" stop-color="#02030a"/>    </radialGradient>    <style>      .hit-pulse { animation: hp 3s ease-in-out infinite; }      @keyframes hp {        0%, 100% { opacity: 0.7; }        50%      { opacity: 1.0; }      }    </style>  </defs>  <rect width="900" height="300" fill="url(#bg298)"/>  <!-- title -->  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">    Session 298 — the linter's first broader run: 3 hits in 5 docs  </text>  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">    Session 297's doc-freshness linter was built to regression-pin one finding. Session 298's first wider application discovered the class recurred across docs.  </text>  <!-- =========== CENTER: LINTER + RADIATING DOC NODES =========== -->  <g transform="translate(450,152)">    <!-- linter center -->    <circle cx="0" cy="0" r="32" fill="#162a32" stroke="#7ad7f0" stroke-width="1.4"/>    <text x="0" y="-4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#7ad7f0" font-weight="700">doc-freshness</text>    <text x="0" y="8" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#7ad7f0">check</text>    <!-- 5 doc nodes around the linter -->    <!-- README.md — FLAGGED (2 findings) -->    <g transform="translate(-220,-70)" class="hit-pulse">      <rect x="-70" y="-18" width="140" height="36" rx="4" fill="#2a1515" stroke="#e26c7a" stroke-width="1.0"/>      <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#e26c7a" font-weight="700">README.md</text>      <text x="0" y="12" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#ffb8bc">2 findings · 163/53 stale</text>    </g>    <line x1="-150" y1="-55" x2="-30" y2="-16" stroke="#e26c7a" stroke-width="1.0" stroke-dasharray="3,2"/>    <!-- SESSION-PROTOCOL.md — FLAGGED (1 finding) -->    <g transform="translate(-220,70)" class="hit-pulse">      <rect x="-85" y="-18" width="170" height="36" rx="4" fill="#2a1515" stroke="#e26c7a" stroke-width="1.0"/>      <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#e26c7a" font-weight="700">docs/SESSION-PROTOCOL.md</text>      <text x="0" y="12" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#ffb8bc">1 finding · extract 100 (→176)</text>    </g>    <line x1="-135" y1="55" x2="-30" y2="16" stroke="#e26c7a" stroke-width="1.0" stroke-dasharray="3,2"/>    <!-- ARCHITECTURE.md — CLEAN -->    <g transform="translate(220,-80)">      <rect x="-70" y="-18" width="140" height="36" rx="4" fill="#162a1c" stroke="#6dd58c" stroke-width="0.8"/>      <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6dd58c" font-weight="700">ARCHITECTURE.md</text>      <text x="0" y="12" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#b8e6c8">clean</text>    </g>    <line x1="150" y1="-65" x2="30" y2="-16" stroke="#6dd58c" stroke-width="0.8"/>    <!-- VALIDATION-AS-PROOF.md — CLEAN -->    <g transform="translate(230,0)">      <rect x="-82" y="-14" wi
+[18:37:19] context |  | 478782/1000000
+[18:37:20] limits |  | 5h:35/100/8560,7d:14/100/174159
+[18:37:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 2,
+  "sorrys_done": 765,
+  "build_status": "clean",
+  "build_age_s": 1984,
+  "tokens_per_proof": 572259,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    289
+  ],
+  "session_elapsed_min": 92,
+  "ts": "2026-04-23T18:37:20"
+}
+[18:37:36] pipeline_step | honesty | counts: 681g / 19s / 65a / 0v (+0 silent-axd, 2 stuck)
+[18:37:37] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-765), 0 ready
