@@ -478,6 +478,40 @@ Manual aggregators: `make governance-full` (all 6 governance scripts),
 `make integrity` (all 23 standalone integrity checks). Neither needs to
 be invoked by hand in the normal flow — `make end` now reaches them.
 
+## Parallel-Agent Protocol (Session 311)
+
+Session 311 also rewrote `scripts/meta-orchestrator.py` and
+`scripts/parallel-prove.sh` to address the April-15 dispatch's 1/27 yield.
+Full detail in `docs/PARALLEL-SESSIONS.md` and `docs/EFFORT-PROTOCOL.md`.
+Key changes:
+
+- **Per-target context enrichment** — the agent prompts emitted into
+  `.proof-agents/*.md` now include contagion cascade (what proving the
+  target unlocks), the per-target knowledge bundle (similar proved,
+  Mathlib hits, recent strategies), filtered heartbeat hits, and the
+  domain paper index. Agents don't re-search for context already in hand.
+- **6-stage effort ladder, mandatory** — Stage 0 statement-verification
+  gate, Stage 1 Mathlib, Stage 2 direct, Stage 3 decomposition, Stage 4
+  alternative, Stage 5 counterexample hunt (`status=counterexample` is a
+  positive outcome), Stage 6 classify-and-retire (900×70 SVG of the proof
+  tree + post-mortem). Each stage logs via `attempt-log.py`.
+- **Hot-target strategy diversity** (`parallel-prove.sh`) — on a target
+  with ≥ 2 prior `parallel:*` failures, each agent is explicitly forbidden
+  from the other two's strategies. Combats "all three agents converge on
+  Mathlib-search" convergence.
+- **Exhausted-target gate** — targets with ≥ 3 consecutive empty parallel
+  dispatches are auto-excluded from the plan until reclassified.
+  `make end` surfaces the list via a `note` event.
+- **Integration fallback** — when zero proofs / zero counterexamples
+  land, `meta-orchestrator integrate` emits a dry-dispatch prompt that
+  journals and proposes re-assignment instead of attempting empty merges.
+- **Auto-archive** — stale `.proof-agents/*.md` (status=`agents_complete`
+  OR age ≥ 48 h) move to `.proof-agents/archive/session-NNN/` during
+  `make end`.
+- **New tool**: `make parallel-outcomes` — strategy × target × result
+  matrix from `attempt-log` history, writes `.parallel-outcomes.json`
+  for briefing-helper consumption.
+
 ## Briefing Audit Tooling (Session 308)
 
 Session 308 audited the briefing system and landed five tools — full detail in **[docs/BRIEFING-SYSTEM.md § Session 308 audit](docs/BRIEFING-SYSTEM.md)**:

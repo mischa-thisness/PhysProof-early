@@ -167,7 +167,7 @@ If you're under the expected spend and thinking about bailing, **keep going**. I
 
 ## Integration with existing tooling
 
-- **`make prove TARGET=X`** — parallel strategy dispatch (session 192). Use at ladder step 5.
+- **`make prove TARGET=X`** — parallel strategy dispatch (session 192; session-311-upgraded). Use at ladder step 5. On hot targets (≥ 2 prior `parallel:*` failures), strategy diversity is strictly enforced: each of the 3 agents is forbidden from the other two's strategies.
 - **`make priority`** — contagion-aware target ranking (session 192). Use to choose what to invest in.
 - **`make triage`** — statement-level triage (session 192). Run before attempt on suspect targets.
 - **`make obligations TARGET=X`** — unified obligation extraction across 6 data stores. Use at ladder step 3.
@@ -176,6 +176,42 @@ If you're under the expected spend and thinking about bailing, **keep going**. I
 - **`make effort TARGET=X`** — per-target effort verdict.
 - **`make effort-report`** — under-invested targets across all open sorrys.
 - **`make effort-audit`** — this-session targets touched but not invested in.
+- **`make parallel-outcomes`** — strategy × target × result matrix (session 311 O3). Shows which strategies land per target and which targets are "hot" (≥ 2 fails, 0 successes).
+
+## Parallel-dispatch prompt protocol (session 311)
+
+Prompts emitted by `meta-orchestrator.py plan` (in `.proof-agents/*.md`) now
+enforce a **6-stage effort ladder** at the agent level, not just at the session
+level. Each stage requires an `attempt-log.py` entry before the agent may
+advance. Every target accumulates ≥ 3 logged attempts or it is treated as
+under-invested by `effort-session-audit.py`.
+
+1. **Stage 0 — Statement verification gate.** Read `.statement-validation.json`
+   for the target. If verdict is `LIKELY_BUG`, emit `stuck` and skip — do not
+   grind on provably-false statements.
+2. **Stage 1 — Mathlib lookup.** `exact?` / `apply?` / `simp?`, grep the Mathlib
+   tree. Log `parallel:mathlib-lookup:<query>`.
+3. **Stage 2 — Direct tactic.** Manual `have`-chain / `calc`. Log `parallel:direct:<approach>`.
+4. **Stage 3 — Decomposition.** Split the goal into ≥ 2 sub-lemmas. Log
+   `parallel:decomposition:<split>`.
+5. **Stage 4 — Alternative strategy.** Pull from the target's knowledge bundle
+   (`similar_proved`, `recent_strategies`) — pick an approach NOT in
+   attempt_history. Log `parallel:alternative:<what>`.
+6. **Stage 5 — Counterexample hunt.** Before declaring stuck, try to falsify
+   the statement. A committed `example : ¬ <statement>` is a **positive
+   outcome** (status=`counterexample`), not a failure.
+7. **Stage 6 — Classify and retire.** Named blocker (vocabulary ban applies),
+   900×70 SVG of the proof tree explored, post-mortem attempt-log entry.
+
+**Prompt context enrichment** (session 311 I1–I4): each target's prompt block
+includes contagion cascade (what proving it unlocks), knowledge-bundle inline
+(similar proved / mathlib hits / recent strategies), filtered heartbeat hits
+(only HBs mentioning this target / file / module), and domain paper index hits.
+Agents don't re-search for context the orchestrator already has.
+
+**Exhausted-target gate** (session 311 O2): targets with ≥ 3 consecutive empty
+`parallel:*` dispatches are auto-excluded from the plan. Reclassify or split
+before re-admitting.
 
 ## Known failure modes this protocol addresses
 

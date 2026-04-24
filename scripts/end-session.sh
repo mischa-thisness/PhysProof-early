@@ -829,6 +829,82 @@ if [ -f "$ACTIVITY_LOG" ]; then
     fi
 fi
 
+# Session 311 (O1): archive stale .proof-agents/*.md prompt files.
+# Condition: .proof-claims.json shows agents_complete OR files are > 48h old.
+# Files move to .proof-agents/archive/session-NNN/ — nothing is deleted.
+if [ -d .proof-agents ] && ls .proof-agents/agent-*.md >/dev/null 2>&1; then
+    CLAIMS_STATUS=$(python3 -c "
+import json, os
+try:
+    with open('.proof-claims.json') as f:
+        print(json.load(f).get('status', 'unknown'))
+except Exception:
+    print('no-claims')
+" 2>/dev/null)
+    OLDEST_AGE=$(find .proof-agents -maxdepth 1 -name 'agent-*.md' -printf '%T@\n' 2>/dev/null | sort -n | head -1)
+    NOW_EPOCH=$(date +%s)
+    AGE_HOURS=0
+    if [ -n "$OLDEST_AGE" ]; then
+        AGE_HOURS=$(python3 -c "print(int(($NOW_EPOCH - $OLDEST_AGE) / 3600))" 2>/dev/null || echo 0)
+    fi
+    SHOULD_ARCHIVE=false
+    if [ "$CLAIMS_STATUS" = "agents_complete" ]; then
+        SHOULD_ARCHIVE=true
+    elif [ "${AGE_HOURS:-0}" -ge 48 ] 2>/dev/null; then
+        SHOULD_ARCHIVE=true
+    fi
+    if [ "$SHOULD_ARCHIVE" = true ]; then
+        SID=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo 0)
+        ARCHIVE_DIR=".proof-agents/archive/session-${SID}"
+        mkdir -p "$ARCHIVE_DIR"
+        mv .proof-agents/agent-*.md "$ARCHIVE_DIR/" 2>/dev/null || true
+        if [ -f .proof-claims.json ]; then
+            cp .proof-claims.json "$ARCHIVE_DIR/proof-claims.json"
+        fi
+        MOVED=$(ls "$ARCHIVE_DIR"/agent-*.md 2>/dev/null | wc -l)
+        echo "  .proof-agents archived: $MOVED files → $ARCHIVE_DIR (status=$CLAIMS_STATUS, age=${AGE_HOURS}h)"
+    fi
+fi
+
+# Session 311 (O2): surface newly-exhausted targets (≥ 3 consecutive
+# empty parallel:* dispatches). filter_targetable already auto-excludes
+# them; this block just informs the operator via the live feed.
+EXHAUSTED=$(python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    hits = []
+    for s in db.get('sorrys', []):
+        if s.get('status') not in ('open', 'ready'):
+            continue
+        ah = s.get('attempt_history', []) or []
+        consec = 0
+        for a in reversed(ah):
+            strat = (a.get('strategy') or '').lower()
+            result = (a.get('result') or '').lower()
+            if not strat.startswith('parallel:'):
+                continue
+            if result in ('success', 'proved'):
+                break
+            consec += 1
+            if consec >= 5:
+                break
+        if consec >= 3:
+            hits.append(s.get('decl_name', s.get('name', '')))
+    print(','.join(hits))
+except Exception:
+    print('')
+" 2>/dev/null)
+if [ -n "$EXHAUSTED" ]; then
+    EXH_COUNT=$(echo "$EXHAUSTED" | tr ',' '\n' | wc -l)
+    echo "  Exhausted targets: $EXH_COUNT (≥ 3 consecutive empty parallel dispatches)"
+    bash scripts/emit.sh note "exhausted_targets_$(echo $EXH_COUNT)" "Parallel-dispatch exhausted: $EXHAUSTED — auto-excluded from next meta-orchestrator plan" 2>/dev/null || true
+fi
+
+# Refresh parallel-outcomes.json so briefing helpers pick up the latest matrix.
+python3 scripts/parallel-outcomes.py --json-only 2>/dev/null || true
+
 # Worktree cleanup
 WORKTREE_COUNT=0
 while IFS= read -r wt_path; do
