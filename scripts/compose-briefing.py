@@ -398,6 +398,34 @@ def s_directive_audit() -> str:
     return run_helper("directive-audit.py", "--brief", "--sessions", "10")
 
 
+def s_deadends() -> str:
+    """Surface scripts/attempt-log.py --deadends into the INVESTIGATIVE tier.
+
+    Phase 1.6 of the Autonomous Governance Layer (session 311). Sorrys
+    with 2+ failed attempts — the "dead-end index" — should be visible
+    at target-selection time so autonomous cycles don't re-attack the
+    same strategy. Complementary to priority-ranking (which scores by
+    impact) and statement-triage (which flags false/suspicious
+    statements).
+
+    Output is compact: either "no sorrys with 2+ failed attempts ✓"
+    or a list. Use `python3 scripts/attempt-log.py --suggest <name>`
+    for per-target detail when a target has dead ends.
+    """
+    raw = run_helper("attempt-log.py", "--deadends")
+    if not raw.strip():
+        return "_(attempt-log.py --deadends produced no output)_"
+    # Normalize: the script prints "  No sorrys with 2+ failed attempts." when empty
+    if "No sorrys with 2+" in raw:
+        return "_no sorrys with 2+ failed attempts ✓_"
+    lines = [
+        "Sorrys with 2+ failed attempts — check `attempt-log.py --suggest <name>` before retrying:",
+        "",
+        raw.strip(),
+    ]
+    return "\n".join(lines)
+
+
 def s_diff(main_sections: Dict[str, str]) -> str:
     return diff_prev(main_sections)
 
@@ -1328,6 +1356,10 @@ def compose() -> str:
     investigative_blocks: List[Tuple[str, str]] = []
     investigative_blocks.append(("Contagion-aware priority ranking", s_priority()))
     investigative_blocks.append(("Statement triage", s_triage()))
+    # Phase 1.6 (session 311): dead-ends index surfaced so autonomous
+    # cycles stop re-attacking same strategies. Uses existing
+    # scripts/attempt-log.py --deadends.
+    investigative_blocks.append(("Dead-ends index (sorrys with 2+ failed attempts)", s_deadends()))
     investigative_blocks.append(("Near-complete proof sketches (>70% done)", s_sketches()))
     investigative_blocks.append(("Axiom dependency per target (trust + experiments)", s_axiom_deps()))
     investigative_blocks.append(("Axiom stratification (trust levels)", s_stratification()))
