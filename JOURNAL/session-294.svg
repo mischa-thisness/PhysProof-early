@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 294 — Hong-Ou-Mandel two-photon bunching. Two indistinguishable photons entering opposite ports of a 50:50 beam splitter always exit the same port, giving a zero-coincidence dip with visibility V=1 (quantum) versus the classical ceiling V<=0.5. Benchmark 173 to 176, domain balance achieved.">
+  <title>Session 294 — HOM two-photon bunching: classical ceiling 0.5, quantum reaches 0.99</title>
+  <defs>
+    <radialGradient id="bg294" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="#0d0f1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+    <style>
+      .photon-in1 { animation: p1 4s ease-in-out infinite; }
+      .photon-in2 { animation: p2 4s ease-in-out infinite; }
+      .photon-out { animation: pout 4s ease-in-out infinite; }
+      @keyframes p1 {
+        0%   { transform: translate(0,0); opacity: 0.9; }
+        40%  { transform: translate(80px,0); opacity: 0.9; }
+        50%  { opacity: 0; }
+        100% { transform: translate(0,0); opacity: 0; }
+      }
+      @keyframes p2 {
+        0%   { transform: translate(0,0); opacity: 0.9; }
+        40%  { transform: translate(-80px,0); opacity: 0.9; }
+        50%  { opacity: 0; }
+        100% { transform: translate(0,0); opacity: 0; }
+      }
+      @keyframes pout {
+        0%, 50% { opacity: 0; transform: translate(0,0); }
+        60%     { opacity: 1.0; transform: translate(0,0); }
+        90%     { opacity: 1.0; transform: translate(140px,0); }
+        100%    { opacity: 0; transform: translate(140px,0); }
+      }
+      .bar-grow {
+        animation: bg 4.5s ease-in-out infinite;
+        transform-origin: bottom;
+      }
+      @keyframes bg {
+        0%, 100% { transform: scaleY(0.92); }
+        50%      { transform: scaleY(1.0); }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg294)"/>
+
+  <!-- title -->
+  <text x="24" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-style="italic" fill="#e6eaf2">
+    Session 294 — two-photon bunching: why 0.5 is a ceiling and 1.0 is reachable
+  </text>
+  <text x="24" y="44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#8892b0">
+    Indistinguishable photons on a beam splitter can't separate — bosonic statistics forbid it. The coincidence dip visibility measures how quantum the source is.
+  </text>
+
+  <!-- =========== LEFT: beam splitter schematic =========== -->
+  <g transform="translate(40,78)">
+    <text x="0" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.08em" font-weight="600">50:50 BEAM SPLITTER · two identical photons in, same port out</text>
+
+    <!-- input rail -->
+    <g stroke="#3a4075" stroke-width="0.6" fill="none">
+      <line x1="0" y1="40" x2="120" y2="40"/>  <!-- port a top input -->
+      <line x1="0" y1="96" x2="120" y2="96"/>  <!-- port b bottom input -->
+      <!-- bs box -->
+      <rect x="110" y="30" width="20" height="76" fill="#182538" stroke="#7ad7f0" stroke-width="0.8"/>
+      <line x1="112" y1="110" x2="128" y2="26" stroke="#d99c3a" stroke-width="1.0"/>
+      <!-- output rail -->
+      <line x1="130" y1="40" x2="260" y2="40"/>  <!-- port c top output -->
+      <line x1="130" y1="96" x2="260" y2="96"/>  <!-- port d bottom output -->
+    </g>
+
+    <!-- port labels -->
+    <g font-family="ui-monospace, monospace" font-size="9" fill="#6a7590">
+      <text x="-8" y="43" text-anchor="end">a</text>
+      <text x="-8" y="100" text-anchor="end">b</text>
+      <text x="266" y="43">c</text>
+      <text x="266" y="100">d</text>
+    </g>
+
+    <!-- incoming photons (animate toward splitter) -->
+    <g>
+      <g class="photon-in1">
+        <circle cx="10" cy="40" r="5" fill="#a28de8"/>
+        <text x="18" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#a28de8">|1⟩ₐ</text>
+      </g>
+      <g class="photon-in2">
+        <circle cx="10" cy="96" r="5" fill="#a28de8"/>
+        <text x="18" y="110" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#a28de8">|1⟩_b</text>
+      </g>
+    </g>
+
+    <!-- outgoing bunched state (animate out one port) -->
+    <g class="photon-out">
+      <circle cx="140" cy="40" r="5" fill="#6dd58c"/>
+      <circle cx="150" cy="40" r="5" fill="#6dd58c"/>
+      <text x="166" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#6dd58c">|2⟩_c</text>
+    </g>
+
+    <!-- "no coincidence" marker below -->
+    <g transform="translate(120,130)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#e26c7a" text-anchor="middle">
+      <text x="0" y="0" font-style="italic">coincidence at (c,d) = 0</text>
+      <text x="0" y="12" font-style="italic">bunching forbids separation</text>
+    </g>
+
+    <!-- amplitude cancellation formula -->
+    <g transform="translate(0,166)" font-family="Georgia, serif" font-size="11" fill="#e6eaf2">
+      <text x="0" y="0" font-style="italic">|1⟩ₐ|1⟩_b → </text>
+      <text x="72" y="0" font-style="italic">(|2⟩_c − |2⟩_d)/√2</text>
+      <text x="0" y="16" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#6a7590">reflected-reflected + transmitted-transmitted = 0</text>
+    </g>
+  </g>
+
+  <!-- =========== RIGHT: visibility bar chart =========== -->
+  <g transform="translate(390,78)">
+    <text x="0" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.08em" font-weight="600">VISIBILITY V · measured in three regimes</text>
+
+    <!-- y-axis scale 0 to 1.0 -->
+    <g stroke="#3a4075" stroke-width="0.6" fill="none">
+      <line x1="20" y1="20" x2="20" y2="140"/>
+      <line x1="20" y1="140" x2="460" y2="140"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="9" fill="#6a7590">
+      <text x="14" y="23" text-anchor="end">1.0</text>
+      <text x="14" y="80" text-anchor="end">0.5</text>
+      <text x="14" y="143" text-anchor="end">0.0</text>
+    </g>
+
+    <!-- classical ceiling reference line (dashed) -->
+    <line x1="20" y1="80" x2="460" y2="80" stroke="#e26c7a" stroke-width="0.7" stroke-dasharray="3,3"/>
+    <text x="464" y="83" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#e26c7a" font-style="italic">classical V ≤ 0.5</text>
+
+    <!-- bars: V_classical=0.5 (red), V_1987=0.83 (amber), V_modern=0.99 (green) -->
+    <!-- bar is y from 140 down to (140 - 120*V). so V=1 means 140-120=20. V=0.5 means 140-60=80. -->
+    <g class="bar-grow">
+      <rect x="60" y="80" width="80" height="60" fill="#2a1515" stroke="#e26c7a" stroke-width="0.9"/>
+      <text x="100" y="76" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#e26c7a" font-weight="700">0.5</text>
+      <text x="100" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#e26c7a">CLASSICAL</text>
+      <text x="100" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#6a7590">Fearn-Loudon 87</text>
+    </g>
+    <g class="bar-grow">
+      <rect x="200" y="40" width="80" height="100" fill="#2a2316" stroke="#d99c3a" stroke-width="0.9"/>
+      <text x="240" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#d99c3a" font-weight="700">0.83 ± 0.05</text>
+      <text x="240" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#d99c3a">HOM 1987</text>
+      <text x="240" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#6a7590">PRL 59, 2044</text>
+    </g>
+    <g class="bar-grow">
+      <rect x="340" y="21" width="80" height="119" fill="#162a1c" stroke="#6dd58c" stroke-width="0.9"/>
+      <text x="380" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#6dd58c" font-weight="700">0.99 ± 0.01</text>
+      <text x="380" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#6dd58c">ON-CHIP 2022</text>
+      <text x="380" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#6a7590">Lang et al., OpEx 30</text>
+    </g>
+  </g>
+
+  <!-- =========== BOTTOM: domain balance histogram =========== -->
+  <g transform="translate(40,232)">
+    <text x="0" y="0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#6a7590" letter-spacing="0.08em" font-weight="600">DOMAIN BALANCE · 176 experiments across 7 domains · all physics ≥ 20</text>
+
+    <g transform="translate(0,14)">
+      <!-- bars scaled: max particle_physics=66 maps to width 180; width = n * 180/66 -->
+      <!-- condensed_matter 22 -->
+      <rect x="0" y="0" width="60" height="14" fill="#0c1320" stroke="#6dd58c" stroke-width="0.5"/>
+      <text x="64" y="10" font-family="ui-monospace, monospace" font-size="9" fill="#b6bfe0">condensed 22</text>
+      <!-- cosmology_gravity 20 -->
+      <rect x="154" y="0" width="55" height="14" fill="#0c1320" stroke="#6dd58c" stroke-width="0.5"/>
+      <text x="213" y="10" font-family="ui-monospace, monospace" font-size="9" fill="#b6bfe0">cosmology 20</text>
+      <!-- information_theory 20 -->
+      <rect x="305" y="0" width="55" height="14" fill="#0c1320" stroke="#6dd58c" stroke-width="0.5"/>
+      <text x="364" y="10" font-family="ui-monospace, monospace" font-size="9" fill="#b6bfe0">info-theory 20</text>
+      <!-- quantum_info 22 -->
+      <rect x="460" y="0" width="60" height="14" fill="#162a1c" stroke="#6dd58c" stroke-width="0.8"/>
+      <text x="524" y="10" font-family="ui-monospace, monospace" font-size="9" fill="#6dd58c" font-weight="700">quantum-info 22 ←</text>
+
+      <!-- quantum_gravity 24 (smaller) -->
+      <rect x="660" y="0" width="66" height="14" fill="#0c1320" stroke="#7ad7f0" stroke-width="0.5"/>
+      <text x="730" y="10" font-family="ui-monospace, monospace" font-size="9" fill="#b6bfe0">qgravity 24</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <text x="450" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#4a5472" font-style="italic">
+    Session 294 · commit 3b763dcd · 176 experiments · sixth iteration · all physics domains cross the ≥20 threshold
+  </text>
+</svg>
