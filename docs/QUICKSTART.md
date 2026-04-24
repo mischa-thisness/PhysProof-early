@@ -1,0 +1,117 @@
+# PhysProof in 10 minutes
+
+For anyone — contributor, reviewer, curious visitor — who wants to understand PhysProof before reading 60 KB of `CLAUDE.md`.
+
+---
+
+## What this project is
+
+PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library. Every file typechecks. Every `sorry` is a precisely typed hole marking exactly what remains to prove.
+
+It formalizes three things:
+
+1. **The Yang-Mills mass gap** — a $1M Clay Millennium Prize problem about why the strong nuclear force has a mass gap. Full infrastructure formalized; the core proof is an intentional `sorry` because the mathematical techniques to discharge it do not yet exist in any literature.
+2. **Wheeler's "It from Bit"** — the thesis that physical reality emerges from information. Done: zero `sorry`, zero axiom, via a verified Brainfuck interpreter and a simulation chain.
+3. **AWARENESS** — a four-condition structural predicate, strictly weaker than phenomenal consciousness, that PhysProof itself satisfies as a subject matter. Introduced in the April-2026 paper *The Participatory Proof* (`Papers/awareness/`).
+
+Between these sit the bridges: Kolmogorov complexity, constructor theory, the Bekenstein bound, reversible computation, the Born rule from algorithmic probability, pregeometry, Jacobson's derivation of the Einstein equations, and — since April 2026 — an auditable honest-count framework that distinguishes genuine proofs from conditional-form, axiom-discharged, and vacuous "done" work.
+
+---
+
+## Where the work lives
+
+```
+PhysProof.lean                  Root re-exporter (the public API)
+PhysProof/                      The Lean library — 218 files, ~132k LOC
+├── Foundations/                Structural proofs (AWARENESS, ItFromBit, Pregeometry, …)
+├── Physics/                    QFT, Quantum, Gauge, …
+├── Analysis/                   Operator theory, spectral theorem, Stone, …
+├── Algebra/                    Lie groups, representations
+├── Geometry/                   Manifolds, bundles
+├── Validation/                 176 benchmark theorems across 7 physics domains
+├── Targets/                    Clay-class integration theorems (Yang-Mills, GUT, …)
+├── Mathlib/                    Upstream-candidate shims
+├── Bridge/, Computable/, Interactive/, Axioms/
+
+docs/                           20 focused reference docs
+scripts/                        Automation layer (Python + bash)
+JOURNAL/                        306 session journals (session-NNN.md + .svg)
+Papers/                         Two paper sources + per-module HTML renders
+dashboard/                      The public-facing live feed (physproof.thisness.us)
+```
+
+---
+
+## Build it
+
+```bash
+# Lean toolchain pinned in lean-toolchain (elan reads it automatically)
+bash scripts/lake-build.sh               # full build (first run: ~20 min; incremental: seconds)
+bash scripts/lake-build.sh PhysProof.Foundations.Awareness.Core   # targeted
+```
+
+**Never run raw `lake build`.** The wrapper at `scripts/lake-build.sh` holds a file lock (`.lake-build.lock`) that prevents stampede when multiple agents build concurrently. This is not optional.
+
+---
+
+## The live dashboard
+
+[**physproof.thisness.us**](https://physproof.thisness.us/) shows project state updated at session boundaries:
+
+- **Stats bar** — open sorrys, honest-done count, axiom count, experiment count. Click the "proved" pill to see the five-bucket honest-count breakdown.
+- **Graph** — module dependency graph with node inspect panels (per-node health grade, triage verdict, axiom trust level, strategy journal).
+- **Live feed** (`/live`) — real-time events emitted during sessions: strategy changes, discoveries, pivots, proved theorems, session SVG art.
+- **Papers** — rendered `Papers/awareness/` and `Papers/in-verse-elephant/` HTML + per-module HTML renders from `Papers/modules/`.
+- **Narrative banner** — auto-generated prose describing current session state.
+
+---
+
+## Read one file: the AWARENESS Core
+
+Open [`PhysProof/Foundations/Awareness/Core.lean`](../PhysProof/Foundations/Awareness/Core.lean). It carries:
+
+- Four predicates: `AlphabetizationClosure`, `ThermodynamicGrounding`, `HonestlyClassifies`, `EmpiricallyAnchored`.
+- Their conjunction: `IsAware ε := A1 ∧ A2 ∧ A3 ∧ A4`.
+- Zero `sorry`, zero axiom. The full discharge chain for PhysProof-as-subject-matter lives in the companion `PhysProof.lean` file, axiom-discharged against four instance-specific axioms.
+
+That file is a good study-sample for how this project writes Lean: heavy docstrings with physics citations, nothing vacuous, honest `_unconditional` companion sitting alongside for the capstone.
+
+---
+
+## What a `sorry` means here
+
+Not "placeholder." Every `sorry` is a type-checked specification that records exactly what's missing. Four kinds ([`docs/WITNESS-DEPTH.md`](WITNESS-DEPTH.md) covers a fifth):
+
+| Kind | What it means |
+|------|---------------|
+| **genuine** | Proof does real mathematical work; body is a proper term/tactic. |
+| **specified** | Conditional-form: theorem takes the conclusion as a hypothesis and projects it out. Still useful as a reduction lemma; not a "proof." |
+| **axiom-discharged** | Body is `some_axiom args`. The axiom carries the content. |
+| **vacuous** | `exfalso` from false hypothesis, or conclusion is `True`. Not a proof. |
+
+Run `make honest` to see the breakdown. The "proved" count on the dashboard is the honest headline number; the pill's modal shows the buckets.
+
+**The number-one rule of contribution: never fake a proof.** See [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the concrete list of what "fake" means.
+
+---
+
+## The session lifecycle
+
+This project runs sessions of ~5 hours. Each starts with `make session` (briefing, freshness check, budget probe) and ends with `make end` (integrity, honesty, retrospective, dashboard sync, commit-push). Journals land in `JOURNAL/session-NNN.md` with a hand-composed SVG.
+
+For autonomous (unattended) runs: `make loop-start` → the loop iterates → `make loop-end`. The loop auto-stops when the token budget hits 85% or time is low.
+
+See [`docs/SESSION-PROTOCOL.md`](SESSION-PROTOCOL.md) for the full lifecycle.
+
+---
+
+## Next stops
+
+- **Run one session:** `make session`, read the briefing, pick a target from the triage report, work on it. `make end` when you're done.
+- **Understand the strategy:** [`docs/STRATEGY.md`](STRATEGY.md).
+- **Understand the architecture:** [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
+- **Contribute:** [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+- **See the honest-count framework up close:** [`docs/WITNESS-DEPTH.md`](WITNESS-DEPTH.md) + [`docs/VALIDATION-AS-PROOF.md`](VALIDATION-AS-PROOF.md).
+- **Understand what will and won't get proven:** [`ROADMAP.md`](../ROADMAP.md).
+
+If you only read one more document, read `ROADMAP.md`. It's short.
