@@ -4365,3 +4365,71 @@ error: build failed
 [21:36:16] struggle | retro:session | [auto] 108 work events over 73 min with no proved — this is hard
 [21:36:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-768), 0 ready
 [21:36:18] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[21:37:10] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3344:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:37:21] session_end | 319 | User said "deep hard long" after `make session`, an explicit directive. 0 open, 0 done
+[21:37:21] context |  | 297619/1000000
+[21:37:23] limits |  | 5h:64/100/1957,7d:22/100/411757
+[21:37:23] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 3224,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 5,
+  "max_agent_name": "a59521f6c29c",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    1,
+    5,
+    7,
+    7
+  ],
+  "session_elapsed_min": 46,
+  "ts": "2026-04-24T21:37:23"
+}
+[21:38:13] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3344:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:39:12] pipeline_step | complete | session 319 complete: +-768 proofs, 0 done, 195s
+[21:39:15] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3349:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:44:08] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3358:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:45:48] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3358:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:47:04] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 18s · 3 errors · error: FockSpace.lean:3364:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:48:19] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 18s · 16794 lines · 100 warn · 0 sorry
+[21:48:26] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 2s · 16794 lines · 100 warn · 0 sorry
+[21:50:50] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 19s · 16803 lines · 103 warn · 0 sorry
+[21:50:56] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 2s · 16803 lines · 103 warn · 0 sorry
+[21:54:41] insight | heartbeat_97_named_vs_actual_obstacle | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="bgHB97" x1="0" x2="1">
+      <stop offset="0" stop-color="#0e1530"/>
+      <stop offset="1" stop-color="#1c2148"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="70" fill="url(#bgHB97)"/>
+  <path d="M 40 38 Q 180 22 240 38 T 460 38 T 700 38" stroke="#7d8acb" stroke-width="1.6" fill="none" stroke-dasharray="3,5" opacity="0.7"/>
+  <g transform="translate(190,38)">
+    <circle r="6" fill="#352c4d" stroke="#888"/>
+    <text x="0" y="-11" font-size="9" fill="#9aa" text-anchor="middle" font-family="serif">named obstacle</text>
+    <text x="0" y="20" font-size="8" fill="#778" text-anchor="middle" font-family="serif">Fin.cons trap (deflected)</text>
+  </g>
+  <g transform="translate(420,38)">
+    <circle r="8" fill="#5a2840" stroke="#c44" stroke-width="2"/>
+    <text x="0" y="-12" font-size="10" fill="#e88" text-anchor="middle" font-family="serif">actual obstacle</text>
+    <text x="0" y="22" font-size="8" fill="#c66" text-anchor="middle" font-family="serif">rw twin-sum (dispatched: calc + suffices)</text>
+  </g>
+  <g transform="translate(770,40)">
+    <text font-size="13" fill="#b8e8b0" font-family="serif" text-anchor="middle">‖a*(f)ψ‖² = ‖f‖²‖ψ‖² + ‖a(f)ψ‖²</text>
+    <text x="0" y="18" font-size="8" fill="#7a9" text-anchor="middle">✓ pure tensors — Reed-Simon §X.7</text>
+  </g>
+  <text x="22" y="16" font-size="9" fill="#9ab" font-family="monospace">heartbeat 97 — s320h1</text>
+</svg>
+[21:55:06] lakebuild | full | FAIL 7s · 3 errors · error: ScalarField.lean:1299:0: freeScalarField_massGap contains sorry error: Lean exited with code 1 
+[21:55:20] lakebuild | full | FAIL 7s · 3 errors · error: ScalarField.lean:1299:0: freeScalarField_massGap contains sorry error: Lean exited with code 1 
+[21:56:40] lakebuild | full | FAIL 11s · 5 errors · error: SchrodingerEquation.lean:449:0: hydrogen_hamiltonian_selfadjoint_unconditional contains sorry error: Lean exited with code 1 
+[21:56:51] lakebuild | full | FAIL 7s · 5 errors · error: SchrodingerEquation.lean:449:0: hydrogen_hamiltonian_selfadjoint_unconditional contains sorry error: Lean exited with code 1 
+[21:57:48] lakebuild | full | PASS 20s · 30966 lines · 2459 warn · 0 sorry
+[21:58:09] pipeline_step | honesty | counts: 683g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)

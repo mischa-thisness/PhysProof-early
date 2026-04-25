@@ -26118,9 +26118,9 @@
       "blocks": [
         "fockspace_completeness"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-04-24T20:44:05.209945",
-      "last_attempt_notes": "[partial] decomposition:Reed-Simon-CCR-pure-tensors: Attempted load-bearing CCR identity bosonGramPerm h (Fin.cons f g) (Fin.cons f g) = \u27e8f,f\u27e9 * gramPerm h g g + \u2016annihilation\u27e9\u00b2. Math verified by hand at n=1. Wrote 150-line proof skeleton via Laplace\u00d72 + sesqui-expansion + reindex. Failed at dependent-elaboration level (Fin.cons codomain unification). 3 workarounds tried, all bounced. Helper cons_comp_succAbove_succ landed (9 lines). Documented path: refactor with Matrix.vecCons or wrap in non-dependent def.",
+      "attempts": 3,
+      "last_attempt": "2026-04-24T21:58:52.337816",
+      "last_attempt_notes": "[partial] phase-b-diagonal-CCR-pure-tensors: Phase A (prependCons wrapper) + Phase B (bosonGramPerm_cons_self_decomp on pure tensors via Laplace + sesquilinear expansion + sum_comm) landed. Phase C (extend to general \u03c8 + bound by induction) deferred \u2014 needs off-diagonal CCR + sesquilinear bilinear extension + induction on n with annihilation_bounded_of_creation_bounded reduction.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -26145,6 +26145,13 @@
           "result": "partial",
           "reason": "Attempted load-bearing CCR identity bosonGramPerm h (Fin.cons f g) (Fin.cons f g) = \u27e8f,f\u27e9 * gramPerm h g g + \u2016annihilation\u27e9\u00b2. Math verified by hand at n=1. Wrote 150-line proof skeleton via Laplace\u00d72 + sesqui-expansion + reindex. Failed at dependent-elaboration level (Fin.cons codomain unification). 3 workarounds tried, all bounced. Helper cons_comp_succAbove_succ landed (9 lines). Documented path: refactor with Matrix.vecCons or wrap in non-dependent def.",
           "timestamp": "2026-04-24T20:44:05.209945"
+        },
+        {
+          "session": 320,
+          "strategy": "phase-b-diagonal-CCR-pure-tensors",
+          "result": "partial",
+          "reason": "Phase A (prependCons wrapper) + Phase B (bosonGramPerm_cons_self_decomp on pure tensors via Laplace + sesquilinear expansion + sum_comm) landed. Phase C (extend to general \u03c8 + bound by induction) deferred \u2014 needs off-diagonal CCR + sesquilinear bilinear extension + induction on n with annihilation_bounded_of_creation_bounded reduction.",
+          "timestamp": "2026-04-24T21:58:52.337816"
         }
       ],
       "proof_kind": "open"

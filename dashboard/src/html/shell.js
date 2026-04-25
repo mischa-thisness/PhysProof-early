@@ -2340,13 +2340,13 @@ function showStatTip(which) {
     var pkData = intelData && intelData.proof_kind;
     var pkBody = document.getElementById('proof-kind-modal-body');
     if (!pkData) {
-      pkBody.innerHTML = '<div style="padding:24px;text-align:center"><div style="font-size:11px;color:var(--text3)">Loading proof-kind breakdown…</div></div>';
+      pkBody.innerHTML = '<div style="padding:24px;text-align:center"><div style="font-size:11px;color:var(--text3)">Loading honest-count breakdown…</div></div>';
       openModal('proof-kind-modal');
       loadIntelData().then(function(data) {
         if (data && data.proof_kind) {
           showStatTip('proof-kind');
         } else {
-          pkBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Proof-kind breakdown unavailable</h2>'
+          pkBody.innerHTML = '<div style="padding:14px"><h2 style="color:var(--amber);margin:0 0 8px">Honest-count breakdown unavailable</h2>'
             + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/classify-proof-kind.py</code> and push-dashboard.sh to populate.</div></div>';
         }
       });
@@ -2361,237 +2361,198 @@ function showStatTip(which) {
     var pkStuck = pkCounts.stuck || 0;
     var pkHead = pkData.headline_done || (pkGen + pkSpec + pkAxd + pkVac);
     var pkTotal = pkData.total_declarations || (pkHead + pkStuck);
-    var pkHtml = '<div style="padding:16px;max-height:76vh;overflow:auto">';
-    pkHtml += '<h2 style="color:var(--green);margin:0 0 2px">HONESTY BREAKDOWN</h2>';
-    pkHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px">The four ways a theorem can be "proved" in Lean &mdash; only one of them is what most people mean by the word.</div>';
-    // Plain-English lead — must come before the grid cards.
-    pkHtml += '<div class="mreport-hook" style="margin:2px 0 14px">'
-      + '<strong>Not every theorem marked &ldquo;proved&rdquo; is a real proof.</strong> '
-      + 'Some are <em>assumptions dressed up as conclusions</em> (take the answer as a hypothesis, hand it back). '
-      + 'Some are <em>contradictions from a false premise</em> (if the sky is green, then 1 = 0). '
-      + 'Some are <em>one-line invocations of an axiom</em>. '
-      + 'This modal splits our <strong>' + pkHead + ' headline-done</strong> into the four honest kinds '
-      + 'so you can see which ones do real mathematical work. '
-      + 'The distinction is formalized in the '
-      + '<a href="/glossary#honest-count" target="_blank">honest-count framework</a>; '
-      + 'the four <a href="/glossary#proof-kind" target="_blank">proof kinds</a> are defined there too.'
-      + '</div>';
-    pkHtml += '<div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-bottom:12px">'
-      + '<strong>How it&apos;s computed.</strong> Four detectors scan every theorem in the Lean source: '
-      + '<code>detect-conditional-form.py</code> (specified), '
-      + '<code>detect-axiom-discharge.py</code> (axiom-discharged), '
-      + '<code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code> (vacuous). '
-      + 'Anything that passes all four is <strong>genuine</strong>. '
-      + '<code>classify-proof-kind.py</code> aggregates the results into <code>.proof-kind-summary.json</code>.</div>';
-    // Two-column body: bucket breakdown on the left, trust-weighted aggregate on the right.
-    // The auto-fit minmax 360px keeps it readable and auto-stacks on narrow screens.
-    pkHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;align-items:start;margin-bottom:14px">';
-    // ── LEFT column: proof-kind bucket breakdown ──
-    pkHtml += '<div>';
-    pkHtml += '<h3 style="color:var(--text2);margin:0 0 8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase">Proof kinds &middot; ' + pkHead + ' headline</h3>';
-    pkHtml += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+    var twData = intelData && intelData.trust_weighted;
+    var hstData = intelData && intelData.honesty_self_test;
+    var wdData = intelData && intelData.witness_depth;
+    // ── Glance cards: trust-weighted center stage, then per-bucket counts. ──
+    var pkGlance = [];
+    if (twData && typeof twData.trust_weighted_done === 'number') {
+      var twRatio = twData.trust_weighted_ratio = twData.trust_ratio || 0;
+      var twPct = (twRatio * 100).toFixed(1);
+      var twAccent = twRatio >= 0.85 ? 'var(--green)' : (twRatio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
+      pkGlance.push({
+        valueHtml: '<span style="font-variant-numeric:tabular-nums">' + twData.trust_weighted_done + '</span>',
+        label: 'Trust-weighted',
+        sub: 'of ' + (twData.raw_headline_done || pkHead) + ' raw &middot; ratio ' + twPct + '%',
+        color: twAccent
+      });
+    }
+    pkGlance.push({ valueHtml: pkGen, label: 'Genuine', sub: 'real proof, real work', color: 'var(--green)' });
+    pkGlance.push({ valueHtml: pkSpec, label: 'Specified', sub: 'conditional-form', color: 'var(--cyan)' });
+    pkGlance.push({ valueHtml: pkAxd, label: 'Axiom-disch.', sub: 'one-line invocation', color: 'var(--purple)' });
+    pkGlance.push({ valueHtml: pkVac, label: 'Vacuous', sub: 'False&rarr;anything', color: 'var(--red)' });
+    pkGlance.push({ valueHtml: pkStuck, label: 'Stuck', sub: 'effort-exhausted open', color: 'var(--amber)' });
+    if (hstData && typeof hstData.detectors_total === 'number') {
+      var hstAll = !!hstData.all_pass;
+      pkGlance.push({
+        valueHtml: (hstData.detectors_passed || 0) + '/' + (hstData.detectors_total || 0),
+        label: 'Self-test',
+        sub: hstAll ? 'fraud corpus PASS' : 'REGRESSION DETECTED',
+        color: hstAll ? 'var(--green)' : 'var(--red)'
+      });
+    }
+    if (wdData && wdData.pairs && wdData.pairs.length > 0) {
+      pkGlance.push({
+        valueHtml: wdData.pairs.length,
+        label: 'Witness pairs',
+        sub: '_unconditional companions',
+        color: 'var(--cyan)'
+      });
+    }
+    // ── Bucket-card grid (rich descriptions) — embedded in definition section. ──
     var pkCats = [
-      { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Real proof, real work. This is what the word normally means.' },
-      { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'The theorem takes its own conclusion as a hypothesis and hands it back. Useful as a reduction lemma; not a proof of the conclusion.' },
-      { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Proof body is one line: invoke an axiom. The axiom is the real claim; the "theorem" is a wrapper.' },
-      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'Proved by contradiction from a false hypothesis, or the conclusion is literally True. Technically valid, factually empty.' },
-      { key: 'stuck', label: 'Stuck', color: 'var(--amber)', desc: 'Not proved yet. The target is open, effort-exhausted, and waiting on external work (a Mathlib lemma, a new strategy, a design decision).' }
+      { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Proof does real mathematical work. Default classification when no detector fires.' },
+      { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'Conditional-form: theorem takes its conclusion as a hypothesis, repackages it via tuple projection. Useful as a reduction lemma; not a proof of the conclusion. Detector: <code>detect-conditional-form.py</code>.' },
+      { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Proof body is a single invocation of a project axiom (the axiom IS the conclusion). Detector: <code>detect-axiom-discharge.py</code>.' },
+      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'Discharged by <code>exfalso</code> from an unsatisfiable hypothesis, or the conclusion is literally <code>True</code> / <code>&exist; x, True</code>. Detectors: <code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code>.' },
+      { key: 'stuck', label: 'Stuck', color: 'var(--amber)', desc: 'Open sorry that has cleared the Effort Protocol thresholds (&ge; 5 attempts, &ge; 3 strategy families, post-mortem written) and is honestly waiting on external work.' }
     ];
+    var defHtml = '<p>Lean&apos;s kernel checks proof terms; it cannot tell you which proofs do real <em>mathematical</em> work. The honest-count framework (session 247) names four ways a theorem can be marked &ldquo;proved&rdquo; without one. Each entry below has a regex-based detector and is aggregated nightly into <code>.proof-kind-summary.json</code>.</p>';
+    defHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px">';
     pkCats.forEach(function(c) {
       var cnt = pkCounts[c.key] || 0;
-      pkHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + c.color + ';border-radius:4px;padding:10px 12px;background:var(--bg2)">';
-      pkHtml += '<div style="font-size:20px;font-weight:700;color:' + c.color + '">' + cnt + '</div>';
-      pkHtml += '<div style="font-size:11px;font-weight:600;color:var(--text);margin-top:2px">' + esc(c.label) + '</div>';
-      pkHtml += '<div style="font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4">' + esc(c.desc) + '</div>';
-      pkHtml += '</div>';
+      defHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + c.color + ';border-radius:4px;padding:9px 11px;background:var(--bg2)">';
+      defHtml += '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">';
+      defHtml += '<span style="font-size:11px;font-weight:700;color:var(--text);letter-spacing:0.02em">' + esc(c.label) + '</span>';
+      defHtml += '<span style="font-size:18px;font-weight:700;color:' + c.color + ';font-variant-numeric:tabular-nums;line-height:1">' + cnt + '</span>';
+      defHtml += '</div>';
+      defHtml += '<div style="font-size:10px;color:var(--text3);margin-top:5px;line-height:1.5">' + c.desc + '</div>';
+      defHtml += '</div>';
     });
-    pkHtml += '</div>';
-    pkHtml += '<div style="font-size:11px;color:var(--text2);margin-top:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--green);border-radius:3px">'
-      + '<span style="color:var(--text3)">Headline &quot;done&quot;:</span> <strong style="color:var(--text)">' + pkHead + '</strong>'
-      + ' <span style="color:var(--text3)">&rarr; Honest &quot;proved&quot; (genuine only):</span> <strong style="color:var(--green)">' + pkGen + '</strong>'
-      + '</div>';
-    pkHtml += '</div>'; // end LEFT column
-    // ── RIGHT column: trust-weighted aggregate ──
-    pkHtml += '<div>';
-    var twData = intelData && intelData.trust_weighted;
+    defHtml += '</div>';
+    var silentTotal = (pkSilent.specified || 0) + (pkSilent.axiom_discharged || 0) + (pkSilent.vacuous || 0);
+    if (silentTotal > 0) {
+      defHtml += '<p style="margin-top:12px"><strong>Silent findings:</strong> ' + silentTotal + ' theorems are detected by one of the scanners but are not in <code>.sorry-db</code>. They count toward the headline total but slip past the kernel-honest pipeline. Reset to zero is the goal; current breakdown is '
+        + (pkSilent.specified || 0) + ' specified / ' + (pkSilent.axiom_discharged || 0) + ' axiom-discharged / ' + (pkSilent.vacuous || 0) + ' vacuous.</p>';
+    }
+    // ── Formula: trust-weight schedule ──
+    var pkFormula = null;
     if (twData && typeof twData.trust_weighted_done === 'number') {
-      var twRaw = twData.raw_headline_done || pkHead;
-      var twWeighted = twData.trust_weighted_done;
-      var twRatio = twData.trust_ratio || 0;
-      var twPct = (twRatio * 100).toFixed(1);
-      var twColor = twRatio >= 0.85 ? 'var(--green)' : (twRatio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
-      pkHtml += '<h3 style="color:var(--cyan);margin:0 0 8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase">Trust-weighted aggregate</h3>';
-      pkHtml += '<div style="font-size:10.5px;color:var(--text3);margin-bottom:10px;line-height:1.5">'
-        + 'The headline collapses everything into one number. Trust-weighted multiplies each &quot;done&quot; entry by a confidence weight: '
-        + 'genuine = 1.0, specified = 0.3, vacuous = 0.0. Axiom-discharged is split by axiom level '
-        + '(L2 mathlib-debt = 0.85, L3 physics-standard = 0.6, L4 physics-extended = 0.4, L5 placeholder = 0.15). '
-        + 'A trust ratio below 1 means the kernel-honest count overstates how much real mathematical work is settled.'
-        + '</div>';
-      pkHtml += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">';
-      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:10px 12px;background:var(--bg2)">'
-        + '<div style="font-size:22px;font-weight:700;color:var(--text)">' + twRaw + '</div>'
-        + '<div style="font-size:10px;color:var(--text3);margin-top:2px">Raw headline</div></div>';
-      pkHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + twColor + ';border-radius:4px;padding:10px 12px;background:var(--bg2)">'
-        + '<div style="font-size:22px;font-weight:700;color:' + twColor + '">' + twWeighted + '</div>'
-        + '<div style="font-size:10px;color:var(--text3);margin-top:2px">Trust-weighted</div></div>';
-      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:10px 12px;background:var(--bg2)">'
-        + '<div style="font-size:22px;font-weight:700;color:' + twColor + '">' + twPct + '%</div>'
-        + '<div style="font-size:10px;color:var(--text3);margin-top:2px">Trust ratio</div></div>';
-      pkHtml += '</div>';
       var twBuckets = twData.per_bucket || {};
-      pkHtml += '<details open style="margin-bottom:8px"><summary style="font-size:11px;color:var(--text2);cursor:pointer">Per-bucket contribution</summary>';
-      pkHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse;margin-top:6px">';
-      pkHtml += '<tr><th style="text-align:left;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Bucket</th>'
-        + '<th style="text-align:right;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Count</th>'
-        + '<th style="text-align:right;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Weight</th>'
-        + '<th style="text-align:right;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Contribution</th></tr>';
-      ['genuine', 'specified', 'vacuous'].forEach(function(k) {
-        var b = twBuckets[k] || {};
-        pkHtml += '<tr><td style="padding:3px 8px;border-bottom:1px solid var(--border3)">' + esc(k) + '</td>'
-          + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3)">' + (b.count || 0) + '</td>'
-          + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3)">' + (b.weight != null ? b.weight.toFixed(2) : '?') + '</td>'
-          + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3);font-weight:600">' + (b.contribution != null ? b.contribution : 0) + '</td></tr>';
-      });
       var adB = twBuckets.axiom_discharged || {};
       var adByLevel = adB.by_level || {};
-      pkHtml += '<tr><td style="padding:3px 8px;border-bottom:1px solid var(--border3);color:var(--purple)">axiom-discharged</td>'
-        + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3)">' + (adB.count || 0) + '</td>'
-        + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">(per-level)</td>'
-        + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3);font-weight:600">' + (adB.total_contribution || 0) + '</td></tr>';
+      var formulaCode = 'genuine          : count * 1.00 = ' + ((twBuckets.genuine || {}).contribution || 0) + '\\n'
+                      + 'specified        : count * 0.30 = ' + ((twBuckets.specified || {}).contribution || 0) + '\\n'
+                      + 'vacuous          : count * 0.00 = 0\\n'
+                      + 'axiom-discharged : split by axiom epistemic level ↓\\n';
       Object.keys(adByLevel).sort().forEach(function(lv) {
         var li = adByLevel[lv];
-        pkHtml += '<tr><td style="padding:2px 8px 2px 24px;border-bottom:1px solid var(--border3);color:var(--text3);font-size:10px">L' + esc(lv) + ' &middot; ' + esc(li.level_name || '') + '</td>'
-          + '<td style="text-align:right;padding:2px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">' + (li.count || 0) + '</td>'
-          + '<td style="text-align:right;padding:2px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">' + (li.weight != null ? li.weight.toFixed(2) : '?') + '</td>'
-          + '<td style="text-align:right;padding:2px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">' + (li.contribution != null ? li.contribution : 0) + '</td></tr>';
+        formulaCode += '  L' + lv + ' ' + (li.level_name || '').padEnd(20, ' ').slice(0, 20)
+                     + ' : ' + (li.count || 0) + ' * ' + (li.weight != null ? li.weight.toFixed(2) : '?')
+                     + ' = ' + (li.contribution != null ? li.contribution : 0) + '\\n';
       });
-      pkHtml += '</table></details>';
-    } else {
-      pkHtml += '<h3 style="color:var(--text3);margin:0 0 8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase">Trust-weighted aggregate</h3>';
-      pkHtml += '<div style="font-size:11px;color:var(--text3);padding:10px;border:1px dashed var(--border);border-radius:4px">Run <code>python3 scripts/compute-trust-weighted.py</code> and push-dashboard.sh to populate this column.</div>';
+      formulaCode += '────────────────────────────────────────\\n'
+                   + 'trust-weighted total = ' + twData.trust_weighted_done + '\\n'
+                   + 'trust ratio          = ' + twData.trust_weighted_done + ' / ' + (twData.raw_headline_done || pkHead)
+                   + ' = ' + (twData.trust_ratio || 0).toFixed(4);
+      pkFormula = {
+        display: 'trust_weighted = &Sigma;<sub>bucket</sub> count(bucket) &middot; weight(bucket)   ;   ratio = trust_weighted / raw_headline',
+        code: formulaCode
+      };
     }
-    pkHtml += '</div>'; // end RIGHT column
-    pkHtml += '</div>'; // end two-column wrapper
-    var hstData = intelData && intelData.honesty_self_test;
-    if (hstData && typeof hstData.detectors_total === 'number') {
-      var hstPass = hstData.detectors_passed || 0;
-      var hstTotal = hstData.detectors_total || 0;
-      var hstAll = !!hstData.all_pass;
-      var hstColor = hstAll ? 'var(--green)' : 'var(--red)';
-      var hstLabel = hstAll ? 'PASS' : 'FAIL';
-      pkHtml += '<h3 style="color:' + hstColor + ';margin:18px 0 6px;font-size:13px">Honesty machinery self-test &middot; ' + hstLabel + '</h3>';
-      pkHtml += '<div style="font-size:10.5px;color:var(--text3);margin-bottom:8px;line-height:1.5">'
-        + 'Each of the five detectors above is run against a planted-fraud corpus '
-        + '(<code>tests/honesty-fraud-corpus/</code>). The corpus contains hand-written '
-        + 'examples of every fraud class. The gate fails if a detector stops catching its assigned class &mdash; '
-        + 'protecting every other claim on this page from silent regression.'
-        + '</div>';
-      pkHtml += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">';
-      pkHtml += '<div style="font-size:24px;font-weight:700;color:' + hstColor + '">' + hstPass + '/' + hstTotal + '</div>';
-      pkHtml += '<div style="font-size:10px;color:var(--text3);line-height:1.4">detectors caught their planted fraud<br/>'
-        + 'last run: ' + esc((hstData.generated || '?').replace('T', ' ').slice(0, 19)) + ' UTC</div>';
-      pkHtml += '</div>';
-      pkHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse;margin-bottom:10px">';
-      (hstData.cases || []).forEach(function(c) {
-        var passed = !!c.passed;
-        var rowColor = passed ? 'var(--green)' : 'var(--red)';
-        var note = '';
-        if (!passed) {
-          if (c.missing_positive && c.missing_positive.length) note += 'missed: ' + c.missing_positive.join(', ');
-          if (c.false_positive && c.false_positive.length) note += (note ? ' &middot; ' : '') + 'false+: ' + c.false_positive.join(', ');
-          if (c.error) note += (note ? ' &middot; ' : '') + 'error';
-        }
-        var checkMark = passed ? '&#x2713;' : '&#x2717;';
-        pkHtml += '<tr><td style="padding:3px 8px;color:' + rowColor + ';font-weight:600;width:24px">' + checkMark + '</td>'
-          + '<td style="padding:3px 8px;color:var(--text)">' + esc(c.detector || '?') + '</td>'
-          + '<td style="text-align:right;padding:3px 8px;color:var(--text3)">flagged ' + (c.flagged_count != null ? c.flagged_count : '?') + '</td>'
-          + '<td style="padding:3px 8px;color:var(--amber);font-size:10px">' + note + '</td></tr>';
-      });
-      pkHtml += '</table>';
-    }
-    var wdData = intelData && intelData.witness_depth;
+    // ── Significance: witness depth + self-test status ──
+    var sigHtml = '<p><strong>Witness depth (5th dimension).</strong> The four detectors above are <em>structural</em> &mdash; they look at the proof term. <a href="/glossary#witness-depth" target="_blank">Witness depth</a> is <em>semantic</em>: a theorem can be proved at a <em>stub</em> witness level (empty population, trivial alphabet) and unproved at the <em>intended</em> witness level (real population, rich alphabet). The session-247 <code>*_unconditional</code> companion convention is the project&apos;s mechanism for tracking this gap. Each conditional-form capstone is paired with an honest <code>sorry</code> stating the same conclusion without the smuggled hypotheses.</p>';
     if (wdData && wdData.pairs && wdData.pairs.length > 0) {
-      var wdStats = wdData.stats || {};
-      var wdPairs = wdData.pairs || [];
+      var byCls2 = (wdData.stats || {}).by_classification || {};
       var wdOrphans = wdData.orphan_specified || [];
-      pkHtml += '<h3 style="color:var(--cyan);margin:18px 0 6px;font-size:13px">Witness-depth ladder &middot; ' + wdPairs.length + ' pairs</h3>';
-      pkHtml += '<div style="font-size:10.5px;color:var(--text3);margin-bottom:8px;line-height:1.5">'
-        + 'The fifth honest-count dimension the four detectors miss '
-        + '(<a href="/glossary#witness-depth" target="_blank">witness depth</a>). '
-        + 'A theorem can be proved at a stub witness level and unproved at the rich level. '
-        + 'Every conditional-form capstone is paired with an <code>*_unconditional</code> companion stating the '
-        + 'same conclusion <em>without</em> the smuggled hypotheses or axiomatic scaffolding. This ladder shows the gap.'
-        + '</div>';
-      var byCls = (wdStats.by_classification) || {};
-      pkHtml += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">';
-      Object.keys(byCls).sort().forEach(function(k) {
-        pkHtml += '<span style="font-size:10px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:2px 8px;color:var(--text2)">'
-          + esc(k) + ' <strong style="color:var(--text)">' + byCls[k] + '</strong></span>';
+      sigHtml += '<p style="margin-top:8px">Currently <strong>' + wdData.pairs.length + '</strong> companion pairs across the codebase: ';
+      var clsBits = [];
+      Object.keys(byCls2).sort().forEach(function(k) {
+        clsBits.push(byCls2[k] + ' <em>' + k + '</em>');
       });
-      pkHtml += '</div>';
+      sigHtml += clsBits.join(' &middot; ') + '.';
+      if (wdOrphans.length > 0) {
+        sigHtml += ' <strong style="color:var(--amber)">' + wdOrphans.length + ' orphan</strong>: '
+                + '<code>' + esc(wdOrphans[0].conditional_name || '') + '</code>'
+                + (wdOrphans.length > 1 ? ' &hellip;' : '')
+                + ' has no <code>*_unconditional</code> companion.';
+      }
+      sigHtml += '</p>';
+    }
+    if (hstData && typeof hstData.detectors_total === 'number') {
+      var hstAll2 = !!hstData.all_pass;
+      var hstColor2 = hstAll2 ? 'var(--green)' : 'var(--red)';
+      sigHtml += '<p style="margin-top:8px"><strong>Honesty machinery self-test.</strong> Each detector is run against a planted-fraud corpus (<code>tests/honesty-fraud-corpus/</code>) every session. If a detector silently regresses, the gate fails before letting new fraud through the silent-findings count. <strong style="color:' + hstColor2 + '">' + (hstData.detectors_passed || 0) + '/' + (hstData.detectors_total || 0) + ' detectors</strong> caught their planted fraud at the last run.</p>';
+    }
+    // ── Drilldown: witness-depth ladder (top pairs) ──
+    var pkDrilldown = null;
+    if (wdData && wdData.pairs && wdData.pairs.length > 0) {
       var clsRank = { 'no-conditional': 0, 'axiom-shim': 1, 'specification': 2, 'smuggle-only': 3, 'kind-divergent': 4, 'type-equivalent': 5 };
-      var sortedPairs = wdPairs.slice().sort(function(a, b) {
+      var sortedPairs = wdData.pairs.slice().sort(function(a, b) {
         var ra = clsRank[a.depth_gap.classification] != null ? clsRank[a.depth_gap.classification] : 9;
         var rb = clsRank[b.depth_gap.classification] != null ? clsRank[b.depth_gap.classification] : 9;
         if (ra !== rb) return ra - rb;
         return (a.pair_name || '').localeCompare(b.pair_name || '');
       });
-      pkHtml += '<details><summary style="font-size:11px;color:var(--text2);cursor:pointer">Show all ' + sortedPairs.length + ' pairs</summary>';
-      pkHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse;margin-top:6px">';
-      pkHtml += '<tr>'
-        + '<th style="text-align:left;color:var(--text3);padding:3px 6px;border-bottom:1px solid var(--border)">Pair</th>'
-        + '<th style="text-align:left;color:var(--text3);padding:3px 6px;border-bottom:1px solid var(--border)">Class</th>'
-        + '<th style="text-align:left;color:var(--text3);padding:3px 6px;border-bottom:1px solid var(--border)">Smuggled hyps</th>'
-        + '<th style="text-align:left;color:var(--text3);padding:3px 6px;border-bottom:1px solid var(--border)">Witness axioms</th>'
-        + '</tr>';
-      sortedPairs.forEach(function(p) {
-        var dg = p.depth_gap || {};
-        var cls = dg.classification || '?';
-        var clsColor = (cls === 'axiom-shim' || cls === 'no-conditional') ? 'var(--amber)'
-          : (cls === 'specification' || cls === 'smuggle-only') ? 'var(--cyan)' : 'var(--text2)';
-        var smug = (dg.smuggled_hypotheses || []).slice(0, 5);
-        var smugStr = smug.length ? esc(smug.join(', ')) : '<span style="color:var(--text4)">&mdash;</span>';
-        if ((dg.smuggled_hypotheses || []).length > 5) smugStr += ' &hellip;';
-        var axs = (dg.witness_axioms || []).slice(0, 3);
-        var axsStr = axs.length ? esc(axs.join(', ')) : '<span style="color:var(--text4)">&mdash;</span>';
-        if ((dg.witness_axioms || []).length > 3) axsStr += ' &hellip;';
-        pkHtml += '<tr>'
-          + '<td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text)">' + esc(p.pair_name || '?') + '</td>'
-          + '<td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:' + clsColor + '">' + esc(cls) + '</td>'
-          + '<td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text2);font-size:10px">' + smugStr + '</td>'
-          + '<td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text2);font-size:10px">' + axsStr + '</td>'
-          + '</tr>';
-      });
-      pkHtml += '</table></details>';
-      if (wdOrphans.length > 0) {
-        pkHtml += '<div style="font-size:10.5px;color:var(--amber);margin-top:8px;padding:6px 10px;background:var(--bg3);border-left:2px solid var(--amber);border-radius:3px">'
-          + '<strong>Orphan conditional-form:</strong> ' + wdOrphans.length + ' capstone'
-          + (wdOrphans.length === 1 ? '' : 's')
-          + ' tagged conditional-form has no <code>*_unconditional</code> companion '
-          + '(<code>' + esc(wdOrphans[0].conditional_name || '') + '</code>'
-          + (wdOrphans.length > 1 ? ' &hellip;' : '')
-          + '). The session-247 convention requires each one to have a paired honest-sorry companion.'
-          + '</div>';
-      }
+      pkDrilldown = {
+        title: 'Witness-depth ladder &middot; ' + wdData.pairs.length + ' pairs',
+        rows: sortedPairs.map(function(p) {
+          var dg = p.depth_gap || {};
+          var cls = dg.classification || '?';
+          var clsColor = (cls === 'axiom-shim' || cls === 'no-conditional') ? 'var(--amber)'
+            : (cls === 'specification' || cls === 'smuggle-only') ? 'var(--cyan)' : 'var(--text3)';
+          var smug = (dg.smuggled_hypotheses || []).slice(0, 3);
+          var axs = (dg.witness_axioms || []).slice(0, 2);
+          var detail = '';
+          if (smug.length) detail += 'hyps: ' + esc(smug.join(', '));
+          if (axs.length) detail += (detail ? ' &middot; ' : '') + 'ax: ' + esc(axs.join(', '));
+          if (!detail) detail = (cls === 'type-equivalent' ? 'identical signature' : 'no-conditional');
+          return {
+            tag: cls.replace('-', ' '),
+            tagColor: clsColor,
+            primary: '<code>' + esc(p.pair_name || '?') + '</code>',
+            secondary: detail
+          };
+        })
+      };
     }
-    var silentTotal = (pkSilent.specified || 0) + (pkSilent.axiom_discharged || 0) + (pkSilent.vacuous || 0);
-    if (silentTotal > 0) {
-      pkHtml += '<h3 style="color:var(--amber);margin:14px 0 6px">Silent findings (not in sorry-db but detectable in source)</h3>';
-      pkHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:8px">These theorems are declared in Lean without a sorry-db entry; they would still be flagged if the detection tooling encountered them.</div>';
-      pkHtml += '<table style="width:100%;font-size:11px;border-collapse:collapse">';
-      pkHtml += '<tr><th style="text-align:left;color:var(--text3);padding:4px 8px;border-bottom:1px solid var(--border)">Category</th><th style="text-align:right;color:var(--text3);padding:4px 8px;border-bottom:1px solid var(--border)">Count</th></tr>';
-      ['specified', 'axiom_discharged', 'vacuous'].forEach(function(k) {
-        var v = pkSilent[k] || 0;
-        pkHtml += '<tr><td style="padding:4px 8px;border-bottom:1px solid var(--border3)">' + esc(k) + '</td><td style="text-align:right;padding:4px 8px;border-bottom:1px solid var(--border3);color:' + (v > 0 ? 'var(--amber)' : 'var(--text3)') + ';font-weight:' + (v > 0 ? '700' : '400') + '">' + v + '</td></tr>';
-      });
-      pkHtml += '</table>';
+    // ── Header value: raw → trust-weighted, with ratio as unit ──
+    var pkValueHtml;
+    var pkAccent;
+    if (twData && typeof twData.trust_weighted_done === 'number') {
+      var twPct2 = ((twData.trust_ratio || 0) * 100).toFixed(1);
+      pkAccent = twData.trust_ratio >= 0.85 ? 'var(--green)' : (twData.trust_ratio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
+      pkValueHtml = '<span style="font-variant-numeric:tabular-nums">' + (twData.raw_headline_done || pkHead)
+        + ' <span style="font-size:24px;color:var(--text3);font-weight:500;margin:0 8px">&rarr;</span> '
+        + twData.trust_weighted_done + '</span><span class="mreport-unit">trust-ratio ' + twPct2 + '%</span>';
+    } else {
+      pkAccent = 'var(--green)';
+      pkValueHtml = pkHead + '<span class="mreport-unit">headline done</span>';
     }
-    pkHtml += '<div style="font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">'
-      + 'Total declarations tracked: <strong>' + pkTotal + '</strong>. '
-      + 'Source: <code>.proof-kind-summary.json</code> &mdash; refreshed every session by <code>classify-proof-kind.py</code>.</div>';
-    pkHtml += '</div>';
-    pkBody.innerHTML = pkHtml;
-    openModal('proof-kind-modal');
+    renderMetricReport('proof-kind-modal', {
+      accentColor: pkAccent,
+      header: {
+        title: 'Honest Proof Count',
+        valueHtml: pkValueHtml,
+        subtitle: 'Five-bucket structural classification of every <code>done</code> declaration in <code>.sorry-db</code>, weighted by axiom epistemic level for the trust-weighted aggregate.',
+        updatedLabel: pkData.generated ? esc(pkData.generated.replace('T', ' ').slice(0, 16)) + ' UTC' : ''
+      },
+      hook: '<strong>Not every theorem marked &ldquo;proved&rdquo; is a real proof.</strong> '
+        + 'Some are <em>assumptions dressed up as conclusions</em>; some are <em>contradictions from a false premise</em>; some are <em>one-line invocations of an axiom</em>. '
+        + 'This pill splits our <strong>' + pkHead + '-headline-done</strong> into the four honest kinds, then weights each by the epistemic strength of what it leans on. '
+        + 'The framework is documented in '
+        + '<a href="/glossary#honest-count" target="_blank">honest-count</a> and the '
+        + '<a href="/glossary#proof-kind" target="_blank">four proof kinds</a>.',
+      glance: pkGlance,
+      definition: defHtml,
+      formula: pkFormula,
+      significance: sigHtml,
+      drilldown: pkDrilldown,
+      related: [
+        { key: 'effort', label: 'Effort protocol' },
+        { key: 'build', label: 'Build status' },
+        { key: 'unblocked', label: 'Open sorrys' },
+        { key: 'spectral', label: 'Spectral gap' }
+      ],
+      refs: [
+        { label: 'scripts/classify-proof-kind.py', fileHint: 'aggregator' },
+        { label: 'scripts/compute-trust-weighted.py', fileHint: 'weight schedule' },
+        { label: 'scripts/detect-witness-depth.py', fileHint: 'companion ladder' },
+        { label: 'scripts/test-honesty-detectors.py', fileHint: 'self-test corpus' },
+        { label: 'docs/WITNESS-DEPTH.md', fileHint: 'fifth honest-count dimension' },
+        { label: 'CLAUDE.md', fileHint: 'sect; Honest-Count Framework' }
+      ]
+    });
   } else if (which === 'effort') {
     var efData = intelData && intelData.effort;
     var efBody = document.getElementById('effort-modal-body');
@@ -2627,95 +2588,117 @@ function showStatTip(which) {
     var efTotal = efCounts.total_open || (efRed + efYel + efGrn);
     var efZero = efCounts.zero_attempts || 0;
     var efPM = efCounts.with_postmortem || 0;
-
-    var efHtml = '<div style="padding:16px;max-height:80vh;overflow:auto">';
-    efHtml += '<h2 style="color:var(--amber);margin:0 0 2px">EFFORT PROTOCOL &mdash; INVESTMENT VERDICT</h2>';
-    efHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">A guardrail against giving up too early on hard proofs. Glossary: <a href="/glossary#effort-protocol" target="_blank">/glossary#effort-protocol</a>.</div>';
-    efHtml += '<div class="mreport-hook" style="margin:2px 0 14px">'
-      + '<strong>Claude is biased toward giving up on hard proofs too early.</strong> '
-      + 'This pill is the guardrail. Before an open theorem can be marked &ldquo;blocked&rdquo; or fall back to <code>sorry</code>, '
-      + 'it must clear five thresholds: '
-      + '<strong>&ge; 5 attempts</strong> logged, '
-      + '<strong>&ge; 3 structurally distinct strategies</strong> tried (not five tweaks of the same tactic), '
-      + '<strong>&ge; 3 <code>#check</code>/<code>example</code> probes</strong> to test the statement, '
-      + '<strong>&ge; 1 Mathlib search</strong> recorded, and '
-      + '<strong>a written post-mortem</strong>. '
-      + '<span style="color:var(--red)">RED</span> = hasn&apos;t cleared the thresholds &mdash; <em>keep trying</em>, regardless of how blocked it feels. '
-      + '<span style="color:var(--amber)">YELLOW</span> = most thresholds met; bail discouraged. '
-      + '<span style="color:var(--green)">GREEN</span> = all met &mdash; bail authorized with a clear conscience.'
-      + '</div>';
-
-    // Verdict cards
-    efHtml += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">';
-    var verds = [
-      { key: 'red',    label: 'RED',    color: 'var(--red)',    desc: 'Insufficient investment. Keep trying.',              count: efRed },
-      { key: 'yellow', label: 'YELLOW', color: 'var(--amber)',  desc: 'Most thresholds met; bail discouraged.',             count: efYel },
-      { key: 'green',  label: 'GREEN',  color: 'var(--green)',  desc: 'All thresholds met + post-mortem. Bail authorized.', count: efGrn }
+    var efAccent = efRed > 0 ? 'var(--red)' : (efYel > 0 ? 'var(--amber)' : 'var(--green)');
+    var efGlance = [
+      { valueHtml: efRed, label: 'RED', sub: 'keep trying', color: 'var(--red)' },
+      { valueHtml: efYel, label: 'YELLOW', sub: 'bail discouraged', color: 'var(--amber)' },
+      { valueHtml: efGrn, label: 'GREEN', sub: 'bail authorized', color: 'var(--green)' },
+      { valueHtml: efTotal, label: 'Open sorrys', sub: 'currently scored', color: 'var(--text2)' },
+      { valueHtml: efZero, label: 'Zero attempts', sub: 'never touched', color: efZero > 0 ? 'var(--red)' : 'var(--text3)' },
+      { valueHtml: efPM, label: 'Post-mortems', sub: 'honest failures', color: 'var(--green)' }
     ];
-    verds.forEach(function(v) {
-      efHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + v.color + ';border-radius:4px;padding:10px 12px;background:var(--bg2)">';
-      efHtml += '<div style="font-size:22px;font-weight:700;color:' + v.color + '">' + v.count + '</div>';
-      efHtml += '<div style="font-size:11px;font-weight:600;color:var(--text);margin-top:2px">' + esc(v.label) + '</div>';
-      efHtml += '<div style="font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4">' + esc(v.desc) + '</div>';
-      efHtml += '</div>';
-    });
-    efHtml += '</div>';
-
-    // Summary strip
-    efHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--amber);border-radius:3px">'
-      + '<span style="color:var(--text3)">Open sorrys:</span> <strong>' + efTotal + '</strong>'
-      + ' · <span style="color:var(--text3)">Zero attempts logged:</span> <strong style="color:var(--red)">' + efZero + '</strong>'
-      + ' · <span style="color:var(--text3)">With post-mortem:</span> <strong style="color:var(--green)">' + efPM + '</strong>'
-      + '</div>';
-
-    // Thresholds row
-    efHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px">'
-      + '<strong style="color:var(--text2)">Thresholds:</strong> '
-      + 'attempts ≥ ' + (efThr.attempts || 5)
-      + ' · families ≥ ' + (efThr.distinct_families || 3)
-      + ' · probes ≥ ' + (efThr.probes || 3)
-      + ' · mathlib searches ≥ ' + (efThr.mathlib_searches || 1)
-      + ' · counterexample attempts ≥ ' + (efThr.counterexample_attempts || 1)
-      + '</div>';
-
-    // Top under-invested targets table (up to 20 RED/YELLOW)
-    var underRows = efRows.filter(function(r) { return r.verdict !== 'GREEN'; }).slice(0, 20);
-    if (underRows.length > 0) {
-      efHtml += '<h3 style="color:var(--amber);margin:14px 0 6px;font-size:13px">Under-invested targets (top ' + underRows.length + ')</h3>';
-      efHtml += '<table style="width:100%;font-size:11px;border-collapse:collapse">';
-      efHtml += '<tr>'
-        + '<th style="text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">V</th>'
-        + '<th style="text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Target</th>'
-        + '<th style="text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Attempts</th>'
-        + '<th style="text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Fams</th>'
-        + '<th style="text-align:right;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Probes</th>'
-        + '<th style="text-align:left;color:var(--text3);padding:4px 6px;border-bottom:1px solid var(--border)">Diff</th>'
+    var efDefHtml = '<p>Claude under-invests on hard proofs by default &mdash; concision bias, first-strategy anchoring, &ldquo;deliver progress&rdquo; pressure. Before any open theorem may be classified <code>blocked</code> or fall back to <code>sorry</code>, the Effort Protocol requires it to clear six thresholds, all logged via <code>scripts/attempt-log.py</code>.</p>';
+    efDefHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse;margin:10px 0">';
+    efDefHtml += '<tr>'
+      + '<th style="text-align:left;color:var(--text3);padding:4px 0;border-bottom:1px solid var(--border)">Threshold</th>'
+      + '<th style="text-align:right;color:var(--text3);padding:4px 0;border-bottom:1px solid var(--border)">Min</th>'
+      + '<th style="text-align:left;padding:4px 0 4px 16px;color:var(--text3);border-bottom:1px solid var(--border)">Why</th>'
+      + '</tr>';
+    var thrRows = [
+      { name: 'Attempts logged', val: efThr.attempts || 5, why: 'Defeats first-strategy anchoring.' },
+      { name: 'Distinct strategy families', val: efThr.distinct_families || 3, why: 'Five tweaks of the same tactic do not count.' },
+      { name: '<code>#check</code> / <code>example</code> probes', val: efThr.probes || 3, why: 'Verifies the statement is even instantiable.' },
+      { name: 'Mathlib searches', val: efThr.mathlib_searches || 1, why: '12% of statements turn out to be Mathlib-blocked, not unprovable.' },
+      { name: 'Counterexample attempts', val: efThr.counterexample_attempts || 1, why: 'Catches false statements before sinking time into impossible proofs.' },
+      { name: 'Written post-mortem', val: '&#x2713;', why: 'A named referent for what would unblock; never &ldquo;just hard.&rdquo;' }
+    ];
+    thrRows.forEach(function(t) {
+      efDefHtml += '<tr>'
+        + '<td style="padding:3px 0;color:var(--text);border-bottom:1px solid var(--border3)">' + t.name + '</td>'
+        + '<td style="padding:3px 0;text-align:right;color:var(--amber);font-weight:700;border-bottom:1px solid var(--border3);font-variant-numeric:tabular-nums">' + t.val + '</td>'
+        + '<td style="padding:3px 0 3px 16px;color:var(--text3);font-size:10px;border-bottom:1px solid var(--border3)">' + t.why + '</td>'
         + '</tr>';
-      underRows.forEach(function(r) {
-        var rc = r.verdict === 'RED' ? 'var(--red)' : 'var(--amber)';
-        var bareName = (r.name || '').replace(/^(theorem|def|instance|lemma|abbrev|structure) /, '');
-        efHtml += '<tr>'
-          + '<td style="padding:4px 6px;border-bottom:1px solid var(--border3);color:' + rc + ';font-weight:700">' + esc(r.verdict) + '</td>'
-          + '<td style="padding:4px 6px;border-bottom:1px solid var(--border3);font-family:monospace;font-size:10px">' + esc(bareName) + '</td>'
-          + '<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)">' + (r.attempts || 0) + '</td>'
-          + '<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)">' + (r.distinct_families || 0) + '</td>'
-          + '<td style="text-align:right;padding:4px 6px;border-bottom:1px solid var(--border3)">' + (r.probes || 0) + '</td>'
-          + '<td style="padding:4px 6px;border-bottom:1px solid var(--border3);color:var(--text3);font-size:10px">' + esc(r.difficulty || '?') + '</td>'
-          + '</tr>';
-      });
-      efHtml += '</table>';
-      if (efRows.length > underRows.length) {
-        efHtml += '<div style="font-size:10px;color:var(--text3);margin-top:6px">(+' + (efRows.length - underRows.length) + ' more targets below the top 20; run <code>make effort-report</code> for full list.)</div>';
-      }
+    });
+    efDefHtml += '</table>';
+    efDefHtml += '<p>The strategy ladder is <code>mathlib-lookup</code> &rarr; <code>direct</code> &rarr; <code>decomposition</code> &rarr; <code>alt</code> &rarr; <code>parallel</code> (<code>make prove TARGET=&hellip;</code>, three agents) &rarr; <code>verification</code> (statement-validation re-run). Sessions consistently mis-rate difficulty; <code>calibrate-difficulty.py</code> is the corrective.</p>';
+    var efFormula = {
+      display: 'verdict = GREEN  iff (attempts &ge; ' + (efThr.attempts || 5)
+        + ') &and; (families &ge; ' + (efThr.distinct_families || 3)
+        + ') &and; (probes &ge; ' + (efThr.probes || 3)
+        + ') &and; (mathlib_searches &ge; ' + (efThr.mathlib_searches || 1)
+        + ') &and; (counterexample_attempts &ge; ' + (efThr.counterexample_attempts || 1)
+        + ') &and; post-mortem',
+      code: 'YELLOW = at least half the thresholds met\\n'
+        + 'RED    = otherwise\\n'
+        + '\\n'
+        + '# scripts/effort-check.py — verdict_for(target)'
+    };
+    var efSigHtml = '<p><strong>RED is not a deadline; it is the ground truth that Claude has not actually tried.</strong> The vocabulary ban (<code>docs/EFFORT-PROTOCOL.md</code>) forbids saying &ldquo;Mathlib-blocked,&rdquo; &ldquo;Stuck,&rdquo; &ldquo;Too hard&rdquo; without a <em>named</em> referent &mdash; a specific Lean error, a specific missing lemma, a specific counterexample candidate. Generic phrases get rejected at audit time.</p>';
+    efSigHtml += '<p>Token quota: TRIVIAL 10&ndash;30k &middot; EASY 50&ndash;100k &middot; MEDIUM 100&ndash;300k &middot; HARD 300k&ndash;1M &middot; CLAY multi-session. Under expected spend and thinking of bailing &rarr; keep going. Pivot fast between strategies; persist long on the target.</p>';
+    if (efZero > 0) {
+      efSigHtml += '<p style="color:var(--amber)"><strong>' + efZero + ' open sorrys have zero attempts logged.</strong> These are pure under-investment &mdash; the lowest-cost lift. Each one needs at minimum one Mathlib lookup and one direct attempt before any classification claim is honest.</p>';
     }
-
-    efHtml += '<div style="font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">'
-      + 'Strategy ladder: <code>mathlib-lookup</code> → <code>direct</code> → <code>decomposition</code> → <code>alt</code> → <code>parallel</code> (make prove) → <code>verification</code>. '
-      + 'Log each attempt: <code>python3 scripts/attempt-log.py &lt;name&gt; --session N --strategy &apos;&lt;prefix&gt;:&lt;what&gt;&apos; --result &lt;r&gt; --reason &apos;&lt;why&gt;&apos;</code>. '
-      + 'Source: <code>.effort-summary.json</code> (session 248).</div>';
-    efHtml += '</div>';
-    efBody.innerHTML = efHtml;
-    openModal('effort-modal');
+    var underRows = efRows.filter(function(r) { return r.verdict !== 'GREEN'; }).slice(0, 25);
+    var efDrilldown = null;
+    if (underRows.length > 0) {
+      efDrilldown = {
+        title: 'Under-invested targets &middot; top ' + underRows.length + (efRows.length > underRows.length ? ' of ' + efRows.length : ''),
+        rows: underRows.map(function(r) {
+          var rc = r.verdict === 'RED' ? 'var(--red)' : 'var(--amber)';
+          var bareName = (r.name || '').replace(/^(theorem|def|instance|lemma|abbrev|structure) /, '');
+          var bits = [];
+          bits.push((r.attempts || 0) + ' att');
+          bits.push((r.distinct_families || 0) + ' fams');
+          bits.push((r.probes || 0) + ' probes');
+          if (r.difficulty) bits.push(r.difficulty);
+          return {
+            tag: r.verdict,
+            tagColor: rc,
+            primary: '<code>' + esc(bareName) + '</code>',
+            secondary: bits.join(' &middot; ')
+          };
+        })
+      };
+    }
+    renderMetricReport('effort-modal', {
+      accentColor: efAccent,
+      header: {
+        title: 'Effort Protocol Verdict',
+        valueHtml: '<span style="font-variant-numeric:tabular-nums;color:var(--red)">' + efRed + '</span>'
+          + '<span style="font-size:13px;color:var(--text3);margin:0 6px;font-weight:500">RED</span>'
+          + '<span style="font-size:36px;color:var(--text3);font-weight:300">/</span>'
+          + '<span style="font-variant-numeric:tabular-nums;color:var(--amber);margin-left:8px">' + efYel + '</span>'
+          + '<span style="font-size:13px;color:var(--text3);margin:0 6px;font-weight:500">YEL</span>'
+          + '<span style="font-size:36px;color:var(--text3);font-weight:300">/</span>'
+          + '<span style="font-variant-numeric:tabular-nums;color:var(--green);margin-left:8px">' + efGrn + '</span>'
+          + '<span style="font-size:13px;color:var(--text3);margin:0 6px;font-weight:500">GRN</span>',
+        subtitle: 'Investment audit across <strong>' + efTotal + '</strong> open sorrys. RED = thresholds unmet; bail forbidden until they are.',
+        updatedLabel: efData.generated_at ? esc(efData.generated_at.replace('T', ' ').slice(0, 16)) + ' UTC' : ''
+      },
+      hook: '<strong>Claude is biased toward giving up on hard proofs too early.</strong> '
+        + 'This pill is the guardrail. <span style="color:var(--red)">RED</span> = thresholds unmet &mdash; <em>keep trying</em>, regardless of how blocked it feels. '
+        + '<span style="color:var(--amber)">YELLOW</span> = most thresholds met; bail discouraged. '
+        + '<span style="color:var(--green)">GREEN</span> = all met + post-mortem; bail authorized with a clear conscience. '
+        + 'See <a href="/glossary#effort-protocol" target="_blank">effort-protocol</a>.',
+      glance: efGlance,
+      definition: efDefHtml,
+      formula: efFormula,
+      significance: efSigHtml,
+      drilldown: efDrilldown,
+      related: [
+        { key: 'proof-kind', label: 'Honest proofs' },
+        { key: 'unblocked', label: 'Open sorrys' },
+        { key: 'stuck', label: 'Stuck queue' },
+        { key: 'build', label: 'Build status' }
+      ],
+      refs: [
+        { label: 'docs/EFFORT-PROTOCOL.md', fileHint: 'thresholds, ladder, vocabulary ban' },
+        { label: 'scripts/effort-check.py', fileHint: 'verdict classifier' },
+        { label: 'scripts/attempt-log.py', fileHint: 'logs each attempt' },
+        { label: 'scripts/calibrate-difficulty.py', fileHint: 'difficulty corrective' },
+        { label: 'CLAUDE.md', fileHint: 'sect; Effort Protocol' }
+      ]
+    });
   } else if (which === 'emission-analytics') {
     var emData = intelData && intelData.emission_analytics;
     var emBody = document.getElementById('emission-analytics-modal-body');
