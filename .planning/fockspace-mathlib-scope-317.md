@@ -226,14 +226,18 @@ infrastructure).
 
 - ☐ Step 1 alt-path (`creationComponent_bounded_zero`, ~40-120 lines, n=0 base — independent path; deferred, not blocking)
 - ☑ Step 2 (`bosonGramPerm_abs_le`, **landed s318 309d998c**)
-- ◓ Step 3 (split into the CCR identity + sesquilinear lift):
-  - ☑ helper `cons_comp_succAbove_succ` (**landed s319 d17426c9**)
-  - ☑ Phase A wrapper `prependCons` + simp lemmas (**landed s320 e0f80298**)
-  - ☑ Phase B step 1 sesquilinear-expansion auxiliaries (**landed s320 1be9345f**)
-  - ☑ Phase B `bosonGramPerm_cons_self_decomp` (Reed-Simon CCR identity on pure tensors, **landed s320 87d8c48f**)
-  - ☑ Phase C step 1 operator-form CCR `creationComponent_tprod_sq_decomp` (**landed s320 0ded0f16**)
-  - ☐ sesquilinear lift to general elements via `AddCon.induction_on`
-- ☐ Step 4 (`annihilationComponent_bounded`, inductive on n via lifted CCR; ~60-150 lines)
+- ☑ Step 3 split into the CCR identity + sesquilinear lift, all components landed s320:
+  - ☑ helper `cons_comp_succAbove_succ` (s319 d17426c9)
+  - ☑ Phase A wrapper `prependCons` + simp lemmas (s320 e0f80298)
+  - ☑ Phase B step 1 sesquilinear-expansion auxiliaries (s320 1be9345f)
+  - ☑ Phase B `bosonGramPerm_cons_self_decomp` (Reed-Simon CCR identity on pure tensors, s320 87d8c48f)
+  - ☑ Phase C step 1 operator-form CCR `creationComponent_tprod_sq_decomp` (s320 0ded0f16)
+  - ☑ Phase C step 2 pure-tensor real-valued bound (s320 4cb8b52a)
+  - ☑ Phase C step 3a/b/c off-diagonal pure-tensor CCR variants (s320 66be7a0d, 8c77b27b, a6cef61e)
+  - ☑ Phase C step 3d sesquilinear lift to general elements (s320 514d6914)
+- ◓ Step 4 (`annihilationComponent_bounded`, inductive on n via lifted CCR; ~60-150 lines)
+  - ☑ C4a diagonal CCR norm-squared identity (s320 e2ec7c6f)
+  - ☐ C4b inductive operator bound (~150 lines mechanical, see "Path forward" below)
 - ☐ Step 5 (`creationComponent_bounded`, 0 lines — free via s315 adjoint)
 
 ## Phase C progress (session 320)
@@ -245,9 +249,47 @@ infrastructure).
 | C3a | ☑ | `66be7a0d` — off-diagonal sesquilinear-expansion auxiliary (`bosonSectorInner_annihilation_pure_tensor_off_diag`) |
 | C3b | ☑ | `8c77b27b` — off-diagonal Reed-Simon CCR identity (`bosonGramPerm_cons_decomp_off_diag`) |
 | C3c | ☑ | `a6cef61e` — off-diagonal operator-form CCR (`creationComponent_tprod_inner_decomp_off_diag` + `creationComponent_tprod_inner_eq_gramPerm`) |
-| C3d | ☐ | sesquilinear lift via `AddCon.induction_on` + `PiTensorProduct.induction_on` (now actually mechanical — both sides are sesquilinear in (ψ, η)) |
-| C4 | ☐ | inductive bound on annihilation via lifted CCR |
+| C3d | ☑ | `514d6914` — sesquilinear lift to general elements (`creationComponent_inner_decomp_general`): off-diagonal CCR on all `(ψ, η) ∈ Sym^(n+1) × Sym^(n+1)` via double `AddCon.induction_on` + `PiTensorProduct.induction_on'` (~150 lines, mirrors `annihilationComponent_adjoint`) |
+| C4a | ☑ | `e2ec7c6f` — diagonal CCR norm-squared identity (`creationComponent_norm_sq_decomp`): `‖a*(f) ψ‖² = ‖f‖² · ‖ψ‖² + ‖a(f) ψ‖²` for all ψ ∈ Sym^(n+1). Specializes the lift to ψ = η, takes RCLike.re using `inner_self_im` + `Complex.mul_re` |
+| C4b | ☐ | inductive operator bound `creationComponent_op_bounded`: `∃ C, ∀ ψ, ‖creation f n ψ‖ ≤ C · ‖ψ‖`. Two pieces left — see "Path forward (post-C4a)" below |
 | C5 | ☐ | close both sorrys via s315 adjoint reduction |
+
+## Path forward (post-C4a, session 321)
+
+The diagonal CCR norm-squared identity is the load-bearing input for the
+operator bound. With it in hand, the inductive bound proof needs:
+
+**Base n=0** (~30-50 lines):
+- Structural lemma `sym_zero_pure_form`: every `ψ ∈ Sym^0 h` equals
+  `c • SymmetricPower.tprod ℂ Fin.elim0` for some `c : ℂ`.
+  Proof via `AddCon.induction_on` + `PiTensorProduct.induction_on'`.
+  *Issue encountered s320*: `(AddCon.mk' _).map_add a₁ a₂` rewrite did
+  not match `↑(a₁ + a₂)` in the goal display. Workaround: use `change`
+  to explicitly write the goal in `mk'` form before the rewrite.
+- Then ‖creation f 0 (c • tprod Fin.elim0)‖ via:
+  `creationComponent_tprod_norm_sq_le` at n=0 gives bound `‖f‖²` on
+  `‖creation f 0 (tprod Fin.elim0)‖²`.
+  Pull out scalar c via `LinearMap.map_smul + norm_smul`.
+  ‖tprod Fin.elim0‖_{Sym^0} = 1 (computed in `vacuum_norm` proof).
+  Combine to get `‖creation f 0 ψ‖ ≤ ‖f‖ · ‖ψ‖`.
+
+**Step n=k+1** (~40-60 lines):
+- Use `creationComponent_norm_sq_decomp` (proved s320) for the diagonal CCR.
+- Bound `‖annihilation f k ψ‖`:
+  - `‖ann ψ‖²_{Sym^k} = re ⟨creation f k (ann ψ), ψ⟩_{Sym^(k+1)}` (via adjoint).
+  - Cauchy-Schwarz: `≤ ‖creation f k (ann ψ)‖ · ‖ψ‖`.
+  - IH at level k: `‖creation f k (ann ψ)‖ ≤ K · ‖ann ψ‖`.
+  - Combine: `‖ann ψ‖ ≤ K · ‖ψ‖` (for `‖ann ψ‖ > 0`; else trivial).
+- Plug into diagonal CCR: `‖creation ψ‖² = ‖f‖²‖ψ‖² + ‖ann ψ‖² ≤ (‖f‖²+K²)‖ψ‖²`.
+- Take sqrt: `‖creation ψ‖ ≤ √(‖f‖²+K²) · ‖ψ‖`.
+- C(k+1) = √(‖f‖²+K²); inductively C(n) = √(n+1)·‖f‖ (Reed-Simon).
+
+The whole bound proof is ~150 lines; both sub-pieces are mechanical
+given the structural inputs from session 320.
+
+After C4 lands, C5 is trivial (~10 lines) using the harness's
+`creation_bounded_of_annihilation_bounded` and
+`annihilation_bounded_of_creation_bounded` reductions (s315 work).
 
 ## Step C3 — what the sesquilinear lift actually needs (session 320 finding)
 
