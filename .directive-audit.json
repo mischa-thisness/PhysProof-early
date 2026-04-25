@@ -1,33 +1,33 @@
 {
   "version": 1,
-  "generated_at": "2026-04-25T19:57:34Z",
+  "generated_at": "2026-04-25T21:15:21Z",
   "sessions_audited": 10,
-  "directives_total": 33,
+  "directives_total": 37,
   "counts_by_status": {
-    "warn": 3,
-    "pass": 5,
-    "unaudited": 25
+    "warn": 4,
+    "unaudited": 29,
+    "pass": 4
   },
   "results": [
     {
       "directive": "[pre-s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session.",
       "status": "warn",
-      "evidence": "~9 manual events/session (below 15 target)",
-      "count": 8,
+      "evidence": "~6 manual events/session (below 15 target)",
+      "count": 6,
       "rule": "audit_emission_count"
     },
     {
       "directive": "[pre-s310] NEVER manually emit `session_end` \u2014 `make end` handles it.",
       "status": "warn",
-      "evidence": "7 session_end events \u2014 verify not manual",
-      "count": 7,
+      "evidence": "3 session_end events \u2014 verify not manual",
+      "count": 3,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
-      "status": "pass",
-      "evidence": "~2.3 SVG emissions/session + 317 session SVGs",
-      "count": 2,
+      "status": "warn",
+      "evidence": "~1.3 SVG emissions/session (target 3)",
+      "count": 1,
       "rule": "audit_svg_emissions"
     },
     {
@@ -96,8 +96,8 @@
     {
       "directive": "[pre-s310] NEVER stop the autonomous loop early. Only stop at \u226585% budget used. No time-based cutoffs.",
       "status": "warn",
-      "evidence": "2 early stops + 8 legitimate",
-      "count": 2,
+      "evidence": "3 early stops + 8 legitimate",
+      "count": 3,
       "rule": "audit_loop_stops"
     },
     {
@@ -235,6 +235,34 @@
     },
     {
       "directive": "[2026-04-24 s320] **The 5-hour rate-limit window's \"remaining minutes\" is a *reset countdown*, not a capacity cap.** When the window elapses, the token allowance refreshes to 100%. Shorter remaining = closer to a fresh full allowance, i.e. *more* tokens available shortly, not fewer. NEVER use window-time-remaining to scope work, choose between options, or decide whether to start a target. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). Per-target token quotas in `docs/EFFORT-PROTOCOL.md` are independent of the window and continue to apply across resets.",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-04-25 s322] **Populate the Tasks panel** as the first action of every `make session` / `make loop-start`. Use `TaskCreate` to seed the iteration's planned work (one task per phase: orient \u2192 target attempt \u2192 build \u2192 commit \u2192 SVG/journal \u2192 cycle). Mark `in_progress` BEFORE starting; mark `completed` immediately on finish. Don't batch updates. The Tasks panel is how Mischa sees what you're doing in real time without scrolling the transcript.",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-04-25 s322] **Use Plan mode (or write a Plan)** for any iteration that touches more than one Lean file or spans multiple ladder steps. The MacOS app surfaces the Plan in its own panel; an empty plan reads as \"Claude is improvising\" even when the work is structured.",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-04-25 s322] **Keep the diff sidebar legible.** Make atomic commits as you go (proof landed \u2192 commit; helper added \u2192 commit; journal/SVG \u2192 commit). Avoid one giant end-of-iteration commit that obscures the change shape in the sidebar.",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-04-25 s322] **Emit live-feed events at the same cadence as before** \u2014 the dashboard remains the durable record. The desktop panels are the *live* view; emissions are the *replay*. Both matter.",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,

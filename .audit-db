@@ -1,15 +1,15 @@
 {
-  "generated": "2026-04-25T13:11:59.120202",
+  "generated": "2026-04-25T15:05:20.521372",
   "stats": {
-    "total_findings": 22,
+    "total_findings": 20,
     "critical": 0,
     "high": 0,
     "medium": 0,
     "weak": 0,
     "low": 0,
     "files_audited": 221,
-    "files_with_findings": 10,
-    "files_clean": 211,
+    "files_with_findings": 9,
+    "files_clean": 212,
     "integrity_avg": 94
   },
   "findings": [
@@ -44,16 +44,6 @@
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 2257,
       "declaration": "FermionNParticleSpace.instCompleteSpace"
-    },
-    {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "line": 236,
-      "declaration": "creationComponent_bounded"
-    },
-    {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "line": 352,
-      "declaration": "annihilationComponent_bounded"
     },
     {
       "type": "axiom-trace",
@@ -1557,8 +1547,7 @@
       "label": "FockSpace Continuity Harness (Step 1+2 of FockSpace refactor)",
       "phase": 0,
       "integrity": 100,
-      "findings": 2,
-      "auditDate": "2026-04-25"
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",

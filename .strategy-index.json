@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-25T13:57:15.223442",
+  "generated": "2026-04-25T15:15:03.206462",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -12803,6 +12803,18 @@
       "session": 319,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Permanent admissions** section is explicit (\"DO NOT DISCHARGE\")",
+      "session": 323,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**doc-freshness refresh** pattern from session 296 (CLAUDE.md",
+      "session": 323,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14842,66 +14854,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "fockspace-mathlib-scope",
-      "description": "Iteration 3 plan: dispatched a research-phase Explore agent (worktree isolation) to scope Mathlib infrastructure for the FockSpace Reed-Simon Gram-permanent route. Deliverable: structured report at .planning/fockspace-mathlib-scope-316.md identifying named referents + gaps + recommended ladder. Sets"
-    },
-    {
-      "type": "strategy",
-      "context": "session_318",
-      "description": "session 318: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "bosonGramPerm_abs_le",
-      "description": "s317 carry-forward \u00a75: prove |bosonGramPerm h g k| \u2264 n! * \u220f \u2016g i\u2016 * \u2016k i\u2016 via Cauchy-Schwarz per-factor. Ladder step 2 of 5 toward creationComponent_bounded. Self-contained ~80 lines inside FockSpace.lean."
-    },
-    {
-      "type": "discovery",
-      "context": "bosonGramPerm_abs_le",
-      "description": "Proved: |bosonGramPerm h f g| \u2264 n! * (\u220f \u2016f i\u2016) * (\u220f \u2016g i\u2016). Triangle inequality on n! permutation summands \u2192 norm_prod for \u220f inner products \u2192 norm_inner_le_norm Cauchy-Schwarz per factor \u2192 Fintype.prod_equiv reindex via \u03c3 \u2192 Finset.sum_const + Fintype.card_perm collapses sum to n!. ~37 lines, self-co"
-    },
-    {
-      "type": "pattern",
-      "context": "permutation-sum-per-factor-reindex",
-      "description": "Reusable pattern for \u2016\u2211_\u03c3 \u220f_i term(i, \u03c3(i))\u2016 \u2264 N! * (\u03c3-independent bound): (1) norm_sum_le triangle on \u03c3, (2) norm_prod converts \u2016\u220f\u2016 \u2192 \u220f\u2016\u00b7\u2016, (3) Finset.prod_le_prod with per-factor inequality, (4) Finset.prod_mul_distrib separates products, (5) Fintype.prod_equiv \u03c3 _ _ (fun _ => rfl) reindexes \u03c3-ind"
-    },
-    {
-      "type": "strategy",
-      "context": "session_319",
-      "description": "session 319: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "creationComponent_bounded",
-      "description": "Deep work: target the sector-level CCR IDENTITY ON PURE TENSORS \u2014 bosonGramPerm(Fin.cons f g, Fin.cons f g) = \u27e8f,f\u27e9 \u00b7 bosonGramPerm(g,g) + \u03a3-of-cross-terms-that-equal-\u2016a(f)\u2a02\u209bg\u2016\u00b2. This is the actual content of Reed-Simon's Vol II Ch X.7 sector identity. Uses bosonGramPerm_cons_laplace axiom. Once pro"
-    },
-    {
-      "type": "discovery",
-      "context": "cons_comp_succAbove_succ",
-      "description": "Proved load-bearing helper: (Fin.cons f g) \u2218 Fin.succAbove (Fin.succ j) = Fin.cons f (g \u2218 Fin.succAbove j). 9 lines via Fin.eq_zero_or_eq_succ + simp on Fin.succ_succAbove_zero / Fin.succ_succAbove_succ. This is step 4 of 6 in the Reed-Simon CCR proof skeleton \u2014 the only piece that survived dependen"
-    },
-    {
-      "type": "pattern",
-      "context": "dependent-cons-elaboration",
-      "description": "Lean's Fin.cons has dependent codomain (i : Fin (n+1)) \u2192 ?\u03b1 i. In named-have contexts (vs goals where motive is fixed), Lean creates fresh metavariables for ?\u03b1 and fails to unify against non-dependent codomain \u2014 even with explicit annotations. Robust workaround for future sessions: use Matrix.vecCon"
-    },
-    {
-      "type": "strategy",
-      "context": "session_320",
-      "description": "session 320: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "creationComponent_inner_decomp_general",
-      "description": "Phase C step 3d: lift off-diagonal CCR identity from pure tensors to general (psi, eta) in Sym^(n+1) h x Sym^(n+1) h. Both LHS and RHS are sesquilinear (creation/ann linear, bSI sesquilinear) \u2014 pattern: double AddCon.induction_on + double PiTensorProduct.induction_on', mirroring conjGramOnSym_left_c"
-    },
-    {
-      "type": "discovery",
-      "context": "creationComponent_inner_decomp_general",
-      "description": "C3d done. Phase C ladder now: 6 of 8 rungs landed (3a/3b/3c/3d on top of 1/2). Next: specialize lift to diagonal psi=eta to get norm-squared CCR identity, then induct on n. n=0 base case needs separate treatment (Sym^0 \u2245 \u2102 structure)."
-    },
-    {
-      "type": "strategy",
       "context": "session_321",
       "description": "session 321: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -14954,6 +14906,21 @@
       "type": "pattern",
       "context": "coercion-display-pattern-5",
       "description": "Pattern 5 def-unfolding tax has a workaround: when norm/instance synthesis fails on Sym^0 elements at the harness level, write the helper IN FockSpace.lean using  to expose private bosonZeroInner machinery. Don't fight the elaborator at the level where the error appears; relocate to where the privat"
+    },
+    {
+      "type": "strategy",
+      "context": "session_323",
+      "description": "session 323: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "doc-freshness",
+      "description": "session 323 cold start: HOUSEKEEPING regime \u2014 0 attackable sorrys, 6 numeric drifts (683->686 genuine, 768->771 headline) across CLAUDE.md/README.md/STRATEGY.md from session 322's three new proofs. Refresh, commit, journal, land."
+    },
+    {
+      "type": "discovery",
+      "context": "doc-freshness",
+      "description": "all 6 numeric drifts refreshed: CLAUDE.md/README.md/STRATEGY.md now reflect 686 genuine + 771 headline + 0 attackable. check-doc-freshness.py reports clean across 6 files."
     }
   ],
   "effectiveness": [
@@ -18769,10 +18736,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1792,
+    "journal_insights": 1794,
     "successful_attempts": 281,
     "failed_attempts": 9,
-    "activity_events": 23,
+    "activity_events": 14,
     "effectiveness_scored": 253
   },
   "by_module": {

@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-25T13:57:34-06:00 -->
+<!-- Last updated: 2026-04-25T15:15:21-06:00 -->
 
 ## Current Project State
 
@@ -678,7 +678,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       322 sessions
+       323 sessions
 
 ### Next Priority
-(check latest journal)
+The regime detector will choose. Three live possibilities:
+
+1. **PROOF** — only if a new attackable surface opens. The two fatigued
+   FockSpace mathlib-blockers would re-attackable if `Mathlib.Topology.Algebra.Module.Completion`
+   landed `CompleteSpace` for the algebraic tensor. The Mathlib-watch
+   trigger (carry-forward §1) would auto-classify on the next
+   `.lake/packages/mathlib/` mtime change. Until then, no PROOF arc.
+
+2. **HOUSEKEEPING** — if `check-doc-freshness.py` fires again, or if
