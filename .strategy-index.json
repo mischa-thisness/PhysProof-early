@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T19:40:23.392749",
+  "generated": "2026-04-24T20:12:50.460010",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -12624,6 +12624,83 @@
       "session": 314,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "The `calc` form for `hSummand` made each intermediate equality readable.",
+      "session": 318,
+      "heading": "What worked",
+      "sorry_refs": [
+        "calc",
+        "hSummand"
+      ]
+    },
+    {
+      "description": "The constant-bound sum collapse: `rw [Finset.sum_const, Finset.card_univ,",
+      "session": 318,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Coming in at ~37 lines vs. 80 estimated: the planning doc's estimate",
+      "session": 318,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (but didn't bite):**",
+      "session": 318,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "I almost wrote a proof using `IsAbsoluteValue.abv_prod`. \u2102 has the",
+      "session": 318,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsAbsoluteValue.abv_prod"
+      ]
+    },
+    {
+      "description": "**Permutation-sum / per-factor / reindex pattern.** When proving",
+      "session": 318,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about than any textbook:**",
+      "session": 318,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The triangle inequality is on a *finite* sum over `Equiv.Perm (Fin n)`,",
+      "session": 318,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Equiv.Perm (Fin n)"
+      ]
+    },
+    {
+      "description": "The permutation-invariance of `\u220f \u2016g(\u03c3 i)\u2016 = \u220f \u2016g i\u2016` is a *theorem*,",
+      "session": 318,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u220f \u2016g(\u03c3 i)\u2016 = \u220f \u2016g i\u2016"
+      ]
+    },
+    {
+      "description": "The constant `n! * (\u220f \u2016f\u2016) * (\u220f \u2016g\u2016)` collapses three different",
+      "session": 318,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "n! * (\u220f \u2016f\u2016) * (\u220f \u2016g\u2016)"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising:**",
+      "session": 318,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14712,6 +14789,26 @@
       "type": "strategy",
       "context": "fockspace-mathlib-scope",
       "description": "Iteration 3 plan: dispatched a research-phase Explore agent (worktree isolation) to scope Mathlib infrastructure for the FockSpace Reed-Simon Gram-permanent route. Deliverable: structured report at .planning/fockspace-mathlib-scope-316.md identifying named referents + gaps + recommended ladder. Sets"
+    },
+    {
+      "type": "strategy",
+      "context": "session_318",
+      "description": "session 318: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "bosonGramPerm_abs_le",
+      "description": "s317 carry-forward \u00a75: prove |bosonGramPerm h g k| \u2264 n! * \u220f \u2016g i\u2016 * \u2016k i\u2016 via Cauchy-Schwarz per-factor. Ladder step 2 of 5 toward creationComponent_bounded. Self-contained ~80 lines inside FockSpace.lean."
+    },
+    {
+      "type": "discovery",
+      "context": "bosonGramPerm_abs_le",
+      "description": "Proved: |bosonGramPerm h f g| \u2264 n! * (\u220f \u2016f i\u2016) * (\u220f \u2016g i\u2016). Triangle inequality on n! permutation summands \u2192 norm_prod for \u220f inner products \u2192 norm_inner_le_norm Cauchy-Schwarz per factor \u2192 Fintype.prod_equiv reindex via \u03c3 \u2192 Finset.sum_const + Fintype.card_perm collapses sum to n!. ~37 lines, self-co"
+    },
+    {
+      "type": "pattern",
+      "context": "permutation-sum-per-factor-reindex",
+      "description": "Reusable pattern for \u2016\u2211_\u03c3 \u220f_i term(i, \u03c3(i))\u2016 \u2264 N! * (\u03c3-independent bound): (1) norm_sum_le triangle on \u03c3, (2) norm_prod converts \u2016\u220f\u2016 \u2192 \u220f\u2016\u00b7\u2016, (3) Finset.prod_le_prod with per-factor inequality, (4) Finset.prod_mul_distrib separates products, (5) Fintype.prod_equiv \u03c3 _ _ (fun _ => rfl) reindexes \u03c3-ind"
     }
   ],
   "effectiveness": [
@@ -18480,10 +18577,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1767,
+    "journal_insights": 1778,
     "successful_attempts": 279,
     "failed_attempts": 7,
-    "activity_events": 16,
+    "activity_events": 20,
     "effectiveness_scored": 250
   },
   "by_module": {

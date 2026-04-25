@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-24T19:40:41-06:00 -->
+<!-- Last updated: 2026-04-24T20:13:09-06:00 -->
 
 ## Current Project State
 
@@ -678,7 +678,17 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       317 sessions
+       318 sessions
 
 ### Next Priority
-(check latest journal)
+### Predictions for next session
+
+The natural next step is **the dedicated 5-8h block** that has been
+projected for several sessions now. With step 2 done, the focused
+block starts at step 3:
+
+- `bosonSectorInner_le` (FockSpace.lean): MEDIUM-HARD — the "hard
+  part" per the blueprint. ~150 lines. Approach: lift step 2 from
+  pure tensors to PiTensorProduct via `PiTensorProduct.induction_on`,
+  then to `Sym[ℂ]^n h` via `AddCon.induction_on`. Key risk: linear
+  combinations expand the bound by tri
