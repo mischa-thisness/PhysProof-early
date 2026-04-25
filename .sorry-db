@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-25T09:59:24.451220",
+  "generated": "2026-04-25T10:53:53.026031",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -25772,9 +25772,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-25T09:54:49.610234",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-25T10:53:25.813117",
+      "last_attempt_notes": "[fail] POSTMORTEM: Tried: 6 iterations of rw-based proof, each bounced on the coercion-display surface tax (Pattern 5 in docs/COERCION-DISPLAY-PATTERNS.md). Errored: norm_smul rw asymmetric on c \u2022 tprod RHS due to BosonNParticleSpace h 0 def-unfolding to Sym[\u2102]^0 h, losing instNormedAddCommGroup. Would unblock: targeted @norm-with-explicit-instance everywhere, OR squared-form bound via inner-product computation, OR promoting BosonNParticleSpace from def to abbrev. Next session: try option 1 (verbose @norm) first; sym_zero_pure_form + sym_zero_tprod_norm structural inputs already landed.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25785,7 +25785,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 321,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "Tried: 6 iterations of rw-based proof, each bounced on the coercion-display surface tax (Pattern 5 in docs/COERCION-DISPLAY-PATTERNS.md). Errored: norm_smul rw asymmetric on c \u2022 tprod RHS due to BosonNParticleSpace h 0 def-unfolding to Sym[\u2102]^0 h, losing instNormedAddCommGroup. Would unblock: targeted @norm-with-explicit-instance everywhere, OR squared-form bound via inner-product computation, OR promoting BosonNParticleSpace from def to abbrev. Next session: try option 1 (verbose @norm) first; sym_zero_pure_form + sym_zero_tprod_norm structural inputs already landed.",
+          "timestamp": "2026-04-25T10:53:25.813117"
+        }
+      ]
     },
     {
       "attempts": 0,
@@ -25807,7 +25816,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423922",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs creationComponent (sorry-d) to be defined first",
-      "line": 4016,
+      "line": 4084,
       "missing_typeclasses": [],
       "name": "def creation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25840,7 +25849,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423934",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs annihilationComponent (sorry-d) to be defined first",
-      "line": 4040,
+      "line": 4108,
       "missing_typeclasses": [],
       "name": "def annihilation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25855,7 +25864,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4239,
+      "line": 4307,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -25892,7 +25901,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4445,
+      "line": 4513,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -25955,7 +25964,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 4509,
+      "line": 4577,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -25998,7 +26007,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 4531,
+      "line": 4599,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -26041,7 +26050,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 4555,
+      "line": 4623,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -26056,7 +26065,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5029,
+      "line": 5097,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -26119,7 +26128,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 5050,
+      "line": 5118,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
