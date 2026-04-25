@@ -132,6 +132,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-04-25-003",
+      "created_at": "2026-04-25T23:08:09Z",
+      "expires_at": "2026-05-25T23:08:09Z",
+      "session": 325,
+      "level": 2,
+      "title": "FockSpace refactor: dedicated 3-commit-across-3-sessions block (7-12h)",
+      "rationale": "Sessions 269 + 310 + 325 (this) all retreated at the structural cascade boundary. Session 325 dispatched two parallel diversified agents: Plan A (refactor BosonNParticleSpace) hit 59 errors; Plan B (refactor BoseFockSpace per-component) hit 28 errors per side. Both reverted clean. Convergent finding: the boundary is mathematical, not strategy-dependent \u2014 lp.completeSpace requires per-component CompleteSpace, the algebraic per-component is genuinely incomplete, the wrap MUST happen somewhere, and below the wrap-boundary the operator-lifting work is the same magnitude either way. Blueprint's 5h estimate undershoots by 2-3\u00d7. Recommended plan (Agent A): three commits split across three dedicated sessions: (1) rename + new public-type defs only, ~1-2h, tree green; (2) Fock migration + vacuum + creation/annihilation lifts, ~3-5h, tree green; (3) CCR + adjointness + delete dead sorrys, ~3-5h, tree green. Total 7-12h. NOT single-session-tractable. Awaiting Mischa's authorization to dispatch the dedicated multi-session block (which falls outside the autonomous loop's per-iteration cadence).",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

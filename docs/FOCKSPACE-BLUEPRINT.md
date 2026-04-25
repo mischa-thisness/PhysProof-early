@@ -223,22 +223,43 @@ Sessions that touched this surface, in order:
 | 310 | Cascade replication: BoseFockSpace-level wrap into HilbertSymmetricPower hit **25 errors** (23 type-mismatches + 2 assert_no_sorry regressions). Matches session-269 finding within noise. POSTMORTEM logged. Reverted cleanly. Confirmed: **step 1 (continuity harness) is the real gate** — without bounded-linearity of `creationComponent`/`annihilationComponent`, cascade cannot be closed via `UniformSpace.Completion.map`. |
 | 318–319 | Step 2 of the harness ladder landed (`bosonGramPerm_abs_le`, s318); `cons_comp_succAbove_succ` helper landed (s319). Sector-CCR identity attempt bounced off `Fin.cons` dependent-elaboration wall; 3 workarounds named. |
 | 320 | Phase A (`prependCons` non-dependent wrapper, e0f80298), Phase B step 1 (sesquilinear-expansion auxiliaries, 1be9345f), Phase B done (`bosonGramPerm_cons_self_decomp` — Reed-Simon CCR identity on pure tensors, 87d8c48f), Phase C step 1 (operator-form CCR `creationComponent_tprod_sq_decomp`, 0ded0f16). Inductive recursion infrastructure now in place. Two attackable sorrys still open; remaining work is the n=0 base case + induction + sesquilinear lift via `AddCon.induction_on`. |
+| 322 | Step 1 (continuity harness) **closed**: `creationComponent_bounded` (Pattern 5 workaround — n=0 helper relocated into FockSpace.lean to access private `bosonZeroInner`) + `annihilationComponent_bounded` (free via adjoint reduction). Both attackable sorrys retired. `creationComponentL` / `annihilationComponentL` (`ContinuousLinearMap` upgrades) now available in the harness file. |
+| 325 | **Dual-retreat experiment** (Mischa "try harder" directive). Two parallel worktree agents with diversified strategies attempted the refactor. **Plan A** (canonical: refactor `BosonNParticleSpace := HilbertSymmetricPower (Sym[ℂ]^n h)`) hit **59 errors** at peak. **Plan B** (refactor `BoseFockSpace` per-component lp wrap; leave `BosonNParticleSpace` algebraic) hit **28 errors** in the Boson half alone (~56 expected with Fermion). Both reverted honestly, both worktrees clean (8525/8525 build). **Convergent finding (s269 + s310 + s325):** the cascade boundary at 25-30 errors per side is *structural*, not a search-direction artifact — `lp.completeSpace` requires per-component `CompleteSpace`, the algebraic per-component is genuinely incomplete, the wrap must happen *somewhere*, and below the wrap-boundary the operator-lifting work is the same magnitude either way. Blueprint's "5h" estimate undershoots by 2-3×. New estimate: 7-12h across **3 dedicated sessions** per Agent A's 3-commit plan. |
 
 ## What would close this blueprint
 
-A dedicated focused-block session by Mischa (or an autonomous loop with
-an explicit "attempt FockSpace refactor" directive — note that the 5h
-window's "remaining minutes" is a reset countdown, not a capacity cap, so
-the session size is bounded only by attention and the per-target effort
-quota, not by the wall-clock window) that:
+**Updated estimate after session 325:** the refactor needs **3 dedicated
+sessions, 7-12h total** (not single-session 5h). Agent A's 3-commit
+recommendation is now the reference plan:
 
-1. Creates the three-commit branch
-2. Follows steps 1–4 of the path
-3. Lands green with both `instCompleteSpace` sorrys closed via
-   `inferInstance` through `HilbertSymmetricPower`
-4. Updates the sorry-db status from `stuck` to `done`
-5. Removes this blueprint from `docs/` (or moves it to a
-   `docs/archive/` subdirectory as historical context).
+- **Commit 1 — rename + new public-type defs only** (~1-2h). Rename
+  current `BosonNParticleSpace` → `BosonNParticleSpaceAlg`; redefine
+  public `BosonNParticleSpace h n := HilbertSymmetricPower (BosonNParticleSpaceAlg h n)`
+  with 4 `inferInstance`-backed instances. **Do not touch `BoseFockSpace`.**
+  The two false `*Alg.instCompleteSpace` sorrys remain as-is during
+  this commit — they're isolated and unused. Tree green.
+- **Commit 2 — Fock migration + vacuum + creation/annihilation lifts**
+  (~3-5h). Migrate `BoseFockSpace` to use the new public type;
+  define `creationH`/`annihilationH` via `ContinuousLinearMap.completion`
+  (using `creationComponentL`/`annihilationComponentL` from the harness);
+  update `vacuum_norm`, `creation_zero`, `vacuum_annihilation`,
+  `creation_vacuum_component`. Tree green.
+- **Commit 3 — CCR + adjointness + delete dead sorrys** (~3-5h).
+  Density-extend remaining theorems via `Completion.denseRange_coe`;
+  delete the two `*Alg.instCompleteSpace` sorrys (they're orphan
+  after commit 1 anyway). Tree green. Both `instCompleteSpace`
+  effectively closed: the new public-type instance is genuine via
+  `inferInstance`, and the false algebraic-type sorrys are *removed*
+  rather than proved.
+
+Closure criteria:
+
+1. Three-commit branch lands clean
+2. `bash scripts/lake-build.sh` returns 0
+3. `make honesty` shows: open 5→3, done 771→773 (+2 genuine via
+   `inferInstance`), 0 axioms added
+4. `.sorry-db` status updates: `stuck` → `done` for both
+5. This blueprint moves to `docs/archive/`
 
 ## Related
 
