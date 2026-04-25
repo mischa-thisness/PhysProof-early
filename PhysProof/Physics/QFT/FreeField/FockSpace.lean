@@ -3152,6 +3152,93 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
         bosonSectorInner_add_left h n mka₁ mka₂ _]
     exact congr_arg₂ (· + ·) (iha₁ b) (iha₂ b)
 
+/-! ### Sector-level CCR identity on pure tensors
+
+The next two lemmas (`bosonGramPerm_cons_self_decomp` and its consequence for
+`creationComponent_bounded`) implement Reed-Simon's Vol II Ch X.7 sector-level
+canonical commutation relation, restricted to pure tensors. Together with
+sesquilinearity (`bosonSectorInner_add_*`, `bosonSectorInner_smul_*`) they
+suffice to bound `creationComponent f n` on `Sym[ℂ]^n h` by induction on n.
+
+The key identity, on pure tensor `⨂ₛ g ∈ Sym^(n+1)`:
+
+  `bosonGramPerm h (Fin.cons f g) (Fin.cons f g)`
+    `= ⟨f, f⟩ * bosonGramPerm h g g + ‖annihilation f n (⨂ₛ g)‖²`
+
+This is equivalent to the squared-norm identity
+  `‖a*(f) ψ‖² = ‖f‖² ‖ψ‖² + ‖a(f) ψ‖²`
+on pure tensors, which is the operator-level statement of CCR
+`[a(f), a*(f)] = ‖f‖²` after taking inner products against ψ.
+
+The proof: apply the Laplace expansion `bosonGramPerm_cons_laplace` twice
+(once on each side, with the second application going through
+`bosonGramPerm_conj` to flip arguments), and match the resulting double sums
+via reindexing.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics II*, §X.7. -/
+
+/-- `(Fin.cons f g) ∘ Fin.succAbove (Fin.succ j) = Fin.cons f (g ∘ Fin.succAbove j)`.
+
+    Geometrically: skipping position `j+1` in `(f, g_0, ..., g_n)` and reindexing
+    yields `(f, [g without g_j])`. The proof is a case-split on `Fin.eq_zero_or_eq_succ`.
+
+    This is a **pure-Fin combinatorial helper** for the eventual sector-level
+    CCR proof on pure tensors. Session 319 attempted the full
+    `bosonGramPerm_cons_self_decomp` (the j ≥ 1 reorganization) but ran into
+    persistent dependent-elaboration issues with `Fin.cons` in fresh
+    `have`-statements: Lean failed to unify the dependent codomain
+    `(Fin.cons _ _ : (i : Fin (n+1)) → ?α i)` against the expected
+    non-dependent `Fin (n+1) → h`. Three workarounds attempted (explicit type
+    annotation, `show`/`change`, `simp` vs `simp only` for eta-reduction)
+    all bounced off different parts of the same elaborator wall. -/
+private lemma cons_comp_succAbove_succ {α : Type*} (f : α) {n : ℕ}
+    (g : Fin (n + 1) → α) (j : Fin (n + 1)) :
+    (Fin.cons f g) ∘ Fin.succAbove (Fin.succ j) = Fin.cons f (g ∘ Fin.succAbove j) := by
+  funext i
+  rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩
+  · -- i = 0: succAbove (Fin.succ j) 0 = 0 (since Fin.succ j ≠ 0), so both sides reduce to f.
+    simp [Fin.succ_succAbove_zero]
+  · -- i = Fin.succ i': use Fin.succ_succAbove_succ to commute succ past succAbove.
+    simp [Fin.succ_succAbove_succ]
+
+/-! ### Sector-level CCR on pure tensors — load-bearing reduction (DEFERRED)
+
+The next-session target is the **sector-level CCR identity on pure tensors**:
+
+  `bosonGramPerm h (Fin.cons f g) (Fin.cons f g)`
+    `= ⟨f, f⟩ * bosonGramPerm h g g + ‖annihilation f n (⨂ₛ g)‖²`
+
+This is Reed-Simon's Vol II Ch X.7 (sector form of CCR on pure tensors).
+Combined with sesquilinearity (existing infrastructure) and induction on n,
+it suffices to bound `creationComponent f n` on `Sym[ℂ]^n h` by
+`√(n+1) ‖f‖`, closing `creationComponent_bounded`.
+
+**Session 319 progress.** The proof was sketched in full but bounced off
+persistent dependent-elaboration issues with `Fin.cons` in fresh
+`have`-statements: Lean failed to unify the dependent codomain
+`(Fin.cons _ _ : (i : Fin (n+1)) → ?α i)` against the expected
+non-dependent `Fin (n+1) → h`. Three workarounds attempted (explicit type
+annotation `(Fin.cons f g : Fin (n + 1 + 1) → h)`, `show`/`change`
+goal restatement, and `simp` vs `simp only` for eta-reduction) all hit
+different parts of the same elaborator wall. The math is correct
+(verified by hand at n=1) and all the helper lemmas land cleanly:
+`cons_comp_succAbove_succ` (above), `bosonGramPerm_cons_laplace`
+(axiom, line 699), `annihilationFun_tprod` (line 2742),
+`bosonSectorInner_*` (lines 2832+), `bosonGramPerm_conj` (line 619).
+
+**For next session.** Try one of:
+  (a) Use `Matrix.vecCons` instead of `Fin.cons` to avoid the dependent
+      codomain. Refactor the helper accordingly.
+  (b) Write the proof at term-level with explicit `@`-applications and
+      universe annotations.
+  (c) Define a non-dependent wrapper `prependCons (f : α) (g : Fin n → α)
+      : Fin (n+1) → α := Fin.cons f g` with `simp` lemmas, isolating the
+      dependent-elaboration to one site.
+
+The `cons_comp_succAbove_succ` helper is the only piece that survived
+session 319 — it compiles cleanly and is the load-bearing step 4 of the
+6-step proof. -/
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
