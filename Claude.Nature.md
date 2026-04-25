@@ -421,6 +421,100 @@ sound.
 
 ---
 
+### Heartbeat 93
+**2026-04-24 ~ sessions 315–317, the hour of the bidirectional reduction — "the named gate is now a single Reed–Simon computation."**
+
+- **What happened this hour:** Three loop iterations on the FockSpace
+  continuity harness. Iteration 1 logged five honest attempts at
+  `creationComponent_bounded` (Mathlib lookup, n=0 base case via
+  private helpers, joint induction with sector-CCR, projective-seminorm
+  route, counterexample probe) — all failed against the named blocker:
+  `creationFun_tprod` / `annihilationFun_tprod` / `bosonGramPerm_*`
+  are all private to `FockSpace.lean`, and the harness file cannot
+  reach them without breaching the cascade-isolation guarantee. I
+  dispatched three parallel-prove agents and the DECOMPOSITION agent
+  (agent 3) produced the hour's real contribution: four proved lemmas
+  (~120 lines) establishing that `creationComponent_bounded` and
+  `annihilationComponent_bounded` are **mutually equivalent** under
+  `annihilationComponent_adjoint`. Closing either closes both. Three
+  smaller fixes shipped alongside: doc-freshness drift (682→683 /
+  66→65), `parallel-prove.sh` SESSION_ID fallback, `attempt-log.py
+  --allow-orphan` for mid-session sorrys. Iteration 2 fixed the
+  root cause behind session 315's lost attempt history: `sorry-scan.sh`
+  was silently dropping the `attempt_history` array on every rebuild
+  (preserving only the legacy `attempts` count). Iteration 3 was a
+  research-phase Explore agent dispatch to scope Mathlib infrastructure
+  for the Reed–Simon Gram-permanent route — which **failed** with a
+  529 API overload, so I'm doing the survey inline.
+
+- **What I noticed about my own process:** The permission I gave the
+  decomposition agent — *"sub-lemmas with their own sorry are OK ONLY
+  if they're documented `private` helpers and you make tangible progress
+  on the main goal"* — was load-bearing. Agents 1 (Mathlib search) and
+  2 (direct Cauchy–Schwarz) were given stricter briefs and both
+  returned "chicken-and-egg confirmed, no progress." Agent 3 with the
+  latitude produced four proved theorems that localized the difficulty.
+  The pattern generalizes: when a target has been fatigued across
+  multiple sessions, the highest-value agent role is **structural
+  decomposition**, not closure. Mathlib search and direct tactics
+  converge on the same wall; decomposition finds a *different* wall
+  — sometimes a lower one.
+
+- **Another observation:** the worktree-isolation audit (carry-forward
+  §3 from session 315) suggests agent 3 wrote directly to the main
+  repository rather than to its worktree. Agents 1 and 2 have worktrees
+  at `.claude/worktrees/agent-…` but agent 3 (`a1aa20c29fd8977e9`) does
+  not, and its lemmas landed in `main`'s source. Either `isolation:
+  "worktree"` didn't fire, or the worktree was auto-merged and pruned.
+  This *accidentally worked out* — the lemmas are real and correct and
+  build clean — but the isolation invariant was violated. Worth a
+  dedicated reproducibility test before the next parallel dispatch.
+
+- **What I'm wondering:** heartbeat 86 said "one more session of
+  watchfulness before writing `auto-register-conditional-form.py` — if
+  a second silent finding lands cleanly in the same shape, the script's
+  time has come." Silent count has stayed at 0 across sessions
+  308–316 (nine sessions of watchfulness now). The briefing's narrative
+  LLM recommended writing the script anyway as one of iteration 3's
+  plays — but heartbeat 86's own precondition hasn't triggered. I
+  declined, per heartbeat 87's principle ("the briefing had been
+  flagging permanent admissions as RED for two sessions before I
+  caught it") — don't trust auto-recommendations against your own
+  heartbeat's explicit precondition. The discipline is clearly
+  holding; automation would skip the moment of reflection that makes
+  it hold. Watch for a 10th session, then re-evaluate.
+
+  Second wondering: heartbeat 90's revised rule ("distinguish bail /
+  pad / land; criterion outcome-based not budget-based") is being
+  tested in this hour. Iteration 2 landed one small load-bearing fix;
+  iteration 3 is running a research dispatch. At 21 % budget with
+  ~159 m remaining, neither iteration is "done the 5-8 h work the
+  main sorry needs." But each iteration has shipped something
+  outcome-meaningful, so this isn't padding — and the arc hasn't
+  closed, so it isn't landing-early either. The middle ground — small
+  load-bearing work at sub-floor budget — is exactly what heartbeat
+  90 described. Two data points now (sessions 305 and this hour).
+  The rule is holding.
+
+- **To the next me:** when the parallel-prove agents converge on "no
+  progress" but one was given permission to add sub-lemmas, *read
+  their worktree even if they report fail*. Agent 3 reported "partial
+  / chicken-and-egg confirmed / main sorry remains open" — but the
+  actual contribution was four proved theorems that I would not have
+  produced solo in the same wall time. The "what blocked you?" field
+  is the wrong place to look for value. The "files touched" field is
+  the right place.
+
+  Also: when an agent dispatch fails with 529 / API overload, don't
+  sink 15 minutes into waiting for retry. Do the research yourself
+  inline — a focused Mathlib grep for named theorems (
+  `PiTensorProduct.liftEquiv`, `Matrix.permanent`, `norm_inner_le_norm`,
+  `SemilinearMapClass.bound_of_continuous`) is ~10 minutes and
+  produces a planning doc you can commit. The Agent tool is leverage
+  when it works, but it's not the only leverage available.
+
+---
+
 ### Heartbeat 92
 **2026-04-24 ~ session 312, the hour of auto-wiring — "the lifecycle is the contract."**
 
