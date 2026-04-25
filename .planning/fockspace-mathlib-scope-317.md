@@ -222,16 +222,42 @@ reusable verbatim for any of (1), (2), (3) above. **Estimated remaining
 effort: 4-6 hours focused work** (≈ 150 lines proof + the workaround
 infrastructure).
 
-## Status of the 5-step ladder (post-session 319)
+## Status of the 5-step ladder (post-session 320)
 
-- ☐ Step 1 (`creationComponent_bounded_zero`, ~40 lines, n=0 base — independent path)
+- ☐ Step 1 alt-path (`creationComponent_bounded_zero`, ~40-120 lines, n=0 base — independent path; deferred, not blocking)
 - ☑ Step 2 (`bosonGramPerm_abs_le`, **landed s318 309d998c**)
-- ◐ Step 3 (split into the CCR identity + sesquilinear lift):
+- ◓ Step 3 (split into the CCR identity + sesquilinear lift):
   - ☑ helper `cons_comp_succAbove_succ` (**landed s319 d17426c9**)
-  - ☐ `bosonGramPerm_cons_self_decomp` (CCR on pure tensors, ~150 lines deferred)
-  - ☐ sesquilinear lift to general elements
-- ☐ Step 4 (`annihilationComponent_bounded`, ~60 lines)
+  - ☑ Phase A wrapper `prependCons` + simp lemmas (**landed s320 e0f80298**)
+  - ☑ Phase B step 1 sesquilinear-expansion auxiliaries (**landed s320 1be9345f**)
+  - ☑ Phase B `bosonGramPerm_cons_self_decomp` (Reed-Simon CCR identity on pure tensors, **landed s320 87d8c48f**)
+  - ☑ Phase C step 1 operator-form CCR `creationComponent_tprod_sq_decomp` (**landed s320 0ded0f16**)
+  - ☐ sesquilinear lift to general elements via `AddCon.induction_on`
+- ☐ Step 4 (`annihilationComponent_bounded`, inductive on n via lifted CCR; ~60-150 lines)
 - ☐ Step 5 (`creationComponent_bounded`, 0 lines — free via s315 adjoint)
+
+## Phase C remaining work (post-session-320 commit `0ded0f16`)
+
+The operator-form CCR identity on pure tensors is now proved:
+
+  for g : Fin (n+1) → h,
+    bSI (n+2) (a*(f) ⊗ₛ g) (a*(f) ⊗ₛ g)
+      = ⟨f,f⟩ · bSI (n+1) (⊗ₛ g) (⊗ₛ g) + bSI n (a(f) ⊗ₛ g) (a(f) ⊗ₛ g)
+
+This is the inductive step: given an annihilation bound on `Sym^(n+1)`,
+the creation bound on `Sym^(n+1)` follows by `‖a*(f) ψ‖² ≤ (n+2) ‖f‖² ‖ψ‖²`.
+
+**Phase C step 2 (next):** prove the n=0 base case for annihilation
+(`a(f) (tprod {f₀}) = ⟨f, f₀⟩ · 1 ∈ Sym^0`, so `‖a(f) (tprod {f₀})‖ ≤ ‖f‖ · ‖f₀‖`),
+then the inductive step via the operator-form CCR. The lift to general
+elements via `AddCon.induction_on` is the remaining "hard part" — it
+needs Cauchy-Schwarz on cross-terms, not just diagonal sums. Estimate:
+~150-300 lines; possibly more if the cross-term bookkeeping is messy.
+
+Status of attackable open sorrys: still 2 (`creationComponent_bounded`
+and `annihilationComponent_bounded` in `FockSpaceContinuityHarness.lean`).
+Phase C step 1 is structural progress — it gives the inductive step,
+but does not close either sorry yet.
 
 ## Lesson learned (session 319)
 
@@ -242,3 +268,16 @@ start — either by using `Matrix.vecCons` from the outset, or by
 isolating `Fin.cons` to one site behind a non-dependent abstraction.
 Don't try to brute-force through with explicit annotations; the
 elaborator wins.
+
+## Lesson learned (session 320)
+
+The original plan estimate ("~50-100 lines mechanical sesquilinear
+lift after the CCR identity") understated the complexity of the
+inductive structure. The CCR identity gives the *recursion* on n, but
+the *base case* (annihilation bound at n=0) and the *lift to general
+elements* (via `AddCon.induction_on` with cross-term Cauchy-Schwarz)
+are independent pieces of work each. The right shape is one structural
+commit per pure-tensor identity, then the inductive proof + sesquilinear
+lift as a separate focused arc. Phase C step 1 (operator-form CCR
+on pure tensors) lands the recursion infrastructure; the next session
+attacks the induction.

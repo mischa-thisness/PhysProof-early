@@ -221,6 +221,8 @@ Sessions that touched this surface, in order:
 | 271–283 | Carry-forward; no new attempts. Proof pool stayed at 2 |
 | 291 | This blueprint |
 | 310 | Cascade replication: BoseFockSpace-level wrap into HilbertSymmetricPower hit **25 errors** (23 type-mismatches + 2 assert_no_sorry regressions). Matches session-269 finding within noise. POSTMORTEM logged. Reverted cleanly. Confirmed: **step 1 (continuity harness) is the real gate** — without bounded-linearity of `creationComponent`/`annihilationComponent`, cascade cannot be closed via `UniformSpace.Completion.map`. |
+| 318–319 | Step 2 of the harness ladder landed (`bosonGramPerm_abs_le`, s318); `cons_comp_succAbove_succ` helper landed (s319). Sector-CCR identity attempt bounced off `Fin.cons` dependent-elaboration wall; 3 workarounds named. |
+| 320 | Phase A (`prependCons` non-dependent wrapper, e0f80298), Phase B step 1 (sesquilinear-expansion auxiliaries, 1be9345f), Phase B done (`bosonGramPerm_cons_self_decomp` — Reed-Simon CCR identity on pure tensors, 87d8c48f), Phase C step 1 (operator-form CCR `creationComponent_tprod_sq_decomp`, 0ded0f16). Inductive recursion infrastructure now in place. Two attackable sorrys still open; remaining work is the n=0 base case + induction + sesquilinear lift via `AddCon.induction_on`. |
 
 ## What would close this blueprint
 
