@@ -63,8 +63,9 @@ const HTML_BODY = `
     <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);flex:0 0 auto">
       <span id="glossary-modal-title" style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Dashboard Glossary</span>
       <a href="/glossary" target="_blank" rel="noopener" id="glossary-modal-open" title="Open standalone page in a new tab" style="font-size:10px;color:var(--text3);text-decoration:none;border-bottom:1px dotted var(--text3)">open in new tab ↗</a>
-      <a href="#" id="glossary-modal-changelog" onclick="scrollGlossaryIframeTo('changelog');return false" title="Jump to changelog (recent additions)" style="font-size:10px;color:var(--accent,#a28de8);text-decoration:none;border-bottom:1px dotted var(--accent,#a28de8);margin-left:8px">changelog ↓</a>
-      <button class="modal-close" aria-label="Close" onclick="closeModal('glossary-modal')" style="position:static;float:none;margin-left:auto">&times;</button>
+      <a href="#" id="glossary-modal-changelog" onclick="scrollGlossaryIframeTo('changelog');return false" title="Jump to changelog (recent additions)" style="font-size:10px;color:var(--accent,#a28de8);text-decoration:none;border-bottom:1px dotted var(--accent,#a28de8);margin-left:8px;display:inline-flex;align-items:center;gap:4px">changelog ↓<span id="glossary-new-dot" style="display:none;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 4px var(--green)" title="New entries since your last visit"></span></a>
+      <input id="glossary-modal-search" type="search" placeholder="Filter terms..." autocomplete="off" spellcheck="false" oninput="syncGlossarySearch(this.value)" style="flex:1 1 200px;max-width:340px;background:var(--bg2);border:1px solid var(--border);border-radius:3px;color:var(--text);padding:4px 8px;font-family:inherit;font-size:11px;outline:none;margin-left:auto">
+      <button class="modal-close" aria-label="Close" onclick="closeModal('glossary-modal')" style="position:static;float:none">&times;</button>
     </div>
     <iframe id="glossary-iframe" src="about:blank" title="Dashboard Glossary" style="border:0;width:100%;flex:1 1 auto;background:var(--bg1)" loading="lazy"></iframe>
   </div>
@@ -78,10 +79,16 @@ const HTML_BODY = `
 </div>
 
 <div id="claude-nature-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('claude-nature-modal')">&times;</button>
-    <div id="claude-nature-header" style="padding:14px 18px 0 18px;font-size:11px;color:var(--text-muted);border-bottom:1px dashed var(--text-muted);margin-bottom:10px;opacity:0.9"></div>
-    <div class="modal-body" id="claude-nature-body">Loading Claude.Nature.md...</div>
+  <div class="modal-content" style="max-width:min(96vw,1100px);width:96vw;height:92vh;max-height:92vh;padding:0;display:flex;flex-direction:column;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);flex:0 0 auto">
+      <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Claude.Nature.md</span>
+      <a href="#heartbeats" id="claude-nature-jump-heartbeats" onclick="scrollClaudeNatureTo('heartbeats');return false" title="Jump to Heartbeats section" style="font-size:10px;color:var(--accent,#a28de8);text-decoration:none;border-bottom:1px dotted var(--accent,#a28de8);margin-left:4px">heartbeats ↓</a>
+      <input id="claude-nature-search" type="search" placeholder="Filter sections..." autocomplete="off" spellcheck="false" style="flex:1 1 200px;max-width:340px;background:var(--bg2);border:1px solid var(--border);border-radius:3px;color:var(--text);padding:4px 8px;font-family:inherit;font-size:11px;outline:none;margin-left:auto">
+      <span id="claude-nature-search-count" style="font-size:10px;color:var(--text3);min-width:50px;text-align:right"></span>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('claude-nature-modal')" style="position:static;float:none">&times;</button>
+    </div>
+    <div id="claude-nature-header" style="padding:8px 14px 0 14px;font-size:10.5px;color:var(--text-muted);opacity:0.9;flex:0 0 auto"></div>
+    <div class="modal-body" id="claude-nature-body" style="flex:1 1 auto;overflow-y:auto;padding:6px 18px 24px 18px">Loading Claude.Nature.md...</div>
   </div>
 </div>
 
@@ -581,11 +588,46 @@ function scrollGlossaryIframeTo(anchor) {
   iframe.setAttribute('src', '/glossary#' + id);
 }
 
-// Bridge messages from the glossary iframe (Escape-to-close).
+// Forward search input from the parent modal's search box into the
+// iframe via postMessage (the iframe owns the entry index).
+function syncGlossarySearch(query) {
+  var iframe = document.getElementById('glossary-iframe');
+  if (!iframe || !iframe.contentWindow) return;
+  try { iframe.contentWindow.postMessage({ type: 'glossary-search-set', query: String(query || '') }, '*'); } catch (_) {}
+}
+
+// Track "since you last visited" delta. The glossary version is the
+// most recent .cl-tag text (e.g. "Session 320"); we persist it in
+// localStorage and toggle a green dot when the live value differs.
+var GLOSSARY_LAST_SEEN_KEY = 'physproof.glossary.lastSeenVersion';
+var glossaryLiveVersion = '';
+function updateGlossaryNewDot() {
+  var dot = document.getElementById('glossary-new-dot');
+  if (!dot || !glossaryLiveVersion) return;
+  var seen = '';
+  try { seen = localStorage.getItem(GLOSSARY_LAST_SEEN_KEY) || ''; } catch (_) {}
+  dot.style.display = (seen && seen === glossaryLiveVersion) ? 'none' : 'inline-block';
+}
+function markGlossaryAsSeen() {
+  if (!glossaryLiveVersion) return;
+  try { localStorage.setItem(GLOSSARY_LAST_SEEN_KEY, glossaryLiveVersion); } catch (_) {}
+  var dot = document.getElementById('glossary-new-dot');
+  if (dot) dot.style.display = 'none';
+}
+
+// Bridge messages from the glossary iframe.
 window.addEventListener('message', function(e) {
   var d = e && e.data;
   if (!d || typeof d !== 'object') return;
   if (d.type === 'glossary-close') closeModal('glossary-modal');
+  if (d.type === 'glossary-version') {
+    glossaryLiveVersion = String(d.version || '');
+    updateGlossaryNewDot();
+  }
+  if (d.type === 'glossary-hash') {
+    // Mark as seen the moment the user navigates to the changelog anchor.
+    if (d.hash && d.hash.indexOf('changelog') !== -1) markGlossaryAsSeen();
+  }
 });
 
 function closeModal(modalId) {
@@ -4045,7 +4087,7 @@ function renderHeaderHtml(navHtml) {
     + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the parallel tracks of formalization \u2014 analysis, geometry, computation, information, pregeometry, unification \u2014 converging as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining and guiding what we formalize next.</p>'
     + '</div></div>'
     + '<a href="#" onclick="openModal(&apos;claude-md-modal&apos;,this);return false" title="View project instructions and conventions" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
-    + '<a href="#" id="claude-nature-link" onclick="loadClaudeNature();openModal(&apos;claude-nature-modal&apos;,this);return false" title="Claude.Nature: self-authored nature doc with hourly heartbeats" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7) border-box;letter-spacing:0.5px;margin-top:3px;position:relative;z-index:1;display:inline-block"><span id="claude-nature-label" style="background:linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Claude.Nature</span></a>'
+    + '<a href="#" id="claude-nature-link" onclick="loadClaudeNature();openModal(&apos;claude-nature-modal&apos;,this);return false" title="Claude.Nature: self-authored nature doc with hourly heartbeats" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7) border-box;letter-spacing:0.5px;margin-top:3px;position:relative;z-index:1;display:inline-block"><span id="claude-nature-label" style="background:linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Claude.Nature</span><span id="claude-nature-new-dot" style="display:none;width:5px;height:5px;border-radius:50%;background:var(--green);margin-left:4px;vertical-align:middle;box-shadow:0 0 4px var(--green)" title="New since your last visit"></span></a>'
     + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" rel="noopener noreferrer" title="View source on SourceHut" style="position:absolute;top:-1px;left:87px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
     + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:132px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
@@ -14510,10 +14552,147 @@ function loadClaudeNature() {
   claudeNatureLoaded = true;
   fetch("/api/claude-nature").then(function(r){return r.text();}).then(function(txt){
     var el = document.getElementById("claude-nature-body");
-    if (el) el.innerHTML = renderMd(txt);
+    if (el) {
+      el.innerHTML = renderMd(txt);
+      // Restyle: wrap each top-level heading section in a card; convert
+      // the Heartbeats children (numbered ## or ### headings) into a card grid.
+      try { restyleClaudeNatureBody(el); } catch (_) {}
+      // Build the section index for search filtering
+      try { buildClaudeNatureSearchIndex(el); } catch (_) {}
+    }
   }).catch(function(){});
   // Populate the header strip inside the modal from cached meta (if any)
   renderClaudeNatureHeader();
+  // Mark as seen on open: the user is now looking at the latest version
+  try { markClaudeNatureAsSeen(); } catch (_) {}
+}
+
+// Last-visit tracking for Claude.Nature: stores last-seen mtime in localStorage.
+var CLAUDE_NATURE_LAST_SEEN_KEY = 'physproof.claudeNature.lastSeenMtime';
+function updateClaudeNatureNewDot() {
+  var dot = document.getElementById('claude-nature-new-dot');
+  if (!dot || !claudeNatureMeta) return;
+  var live = claudeNatureMeta.mtime_iso || claudeNatureMeta.updated_at || '';
+  if (!live) return;
+  var seen = '';
+  try { seen = localStorage.getItem(CLAUDE_NATURE_LAST_SEEN_KEY) || ''; } catch (_) {}
+  dot.style.display = (seen && seen === live) ? 'none' : 'inline-block';
+}
+function markClaudeNatureAsSeen() {
+  if (!claudeNatureMeta) return;
+  var live = claudeNatureMeta.mtime_iso || claudeNatureMeta.updated_at || '';
+  if (!live) return;
+  try { localStorage.setItem(CLAUDE_NATURE_LAST_SEEN_KEY, live); } catch (_) {}
+  var dot = document.getElementById('claude-nature-new-dot');
+  if (dot) dot.style.display = 'none';
+}
+
+// Restyle: wrap each top-level <h2> + following content in a card; turn
+// numbered heartbeat subsections (### Heartbeat 94 ...) into a grid of
+// compact cards. Idempotent — reruns are no-ops.
+function restyleClaudeNatureBody(root) {
+  if (!root || root.dataset.restyled === '1') return;
+  root.dataset.restyled = '1';
+  var h2s = Array.prototype.slice.call(root.querySelectorAll(':scope > h2'));
+  h2s.forEach(function(h2) {
+    var card = document.createElement('section');
+    card.className = 'cn-section';
+    var slug = (h2.id || h2.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/^-|-$/g, '');
+    card.dataset.slug = slug;
+    card.dataset.title = h2.textContent.trim();
+    h2.parentNode.insertBefore(card, h2);
+    card.appendChild(h2);
+    var n = card.nextSibling;
+    while (n && !(n.nodeType === 1 && n.tagName === 'H2')) {
+      var next = n.nextSibling;
+      card.appendChild(n);
+      n = next;
+    }
+    // Heartbeats: turn ### children into a card grid
+    if (slug === 'heartbeats' || /heartbeat/i.test(card.dataset.title)) {
+      card.classList.add('cn-heartbeats');
+      var grid = document.createElement('div');
+      grid.className = 'cn-heartbeat-grid';
+      var h3s = Array.prototype.slice.call(card.querySelectorAll(':scope > h3'));
+      h3s.forEach(function(h3) {
+        var hb = document.createElement('article');
+        hb.className = 'cn-heartbeat-card';
+        h3.parentNode.insertBefore(hb, h3);
+        hb.appendChild(h3);
+        var m = h3.nextSibling;
+        while (m && !(m.nodeType === 1 && m.tagName === 'H3')) {
+          var mNext = m.nextSibling;
+          hb.appendChild(m);
+          m = mNext;
+        }
+        // Move card under the grid
+        grid.appendChild(hb);
+      });
+      if (grid.children.length) card.appendChild(grid);
+    }
+  });
+}
+
+var claudeNatureSearchIndex = [];
+function buildClaudeNatureSearchIndex(root) {
+  claudeNatureSearchIndex = [];
+  if (!root) return;
+  var sections = root.querySelectorAll('.cn-section');
+  sections.forEach(function(s) {
+    var hbs = s.querySelectorAll('.cn-heartbeat-card');
+    if (hbs.length) {
+      hbs.forEach(function(hb) {
+        claudeNatureSearchIndex.push({ el: hb, text: hb.textContent.toLowerCase() });
+      });
+    }
+    claudeNatureSearchIndex.push({ el: s, text: s.textContent.toLowerCase(), section: true });
+  });
+  // Wire up the search input now that the index is ready
+  var inp = document.getElementById('claude-nature-search');
+  var count = document.getElementById('claude-nature-search-count');
+  if (inp && !inp.dataset.wired) {
+    inp.dataset.wired = '1';
+    var t = null;
+    inp.addEventListener('input', function() {
+      clearTimeout(t);
+      t = setTimeout(function() { applyClaudeNatureFilter(inp.value); }, 80);
+    });
+    inp.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') { inp.value = ''; applyClaudeNatureFilter(''); }
+    });
+  }
+  if (count) count.textContent = '';
+}
+function applyClaudeNatureFilter(q) {
+  q = (q || '').trim().toLowerCase();
+  var matched = 0; var visibleSections = 0;
+  // First pass: hide individual heartbeat cards that don't match.
+  claudeNatureSearchIndex.forEach(function(it) {
+    if (it.section) return;
+    var hit = !q || it.text.indexOf(q) !== -1;
+    it.el.style.display = hit ? '' : 'none';
+    if (hit) matched++;
+  });
+  // Second pass: hide sections whose entire content (incl. heartbeat cards) didn't match.
+  claudeNatureSearchIndex.forEach(function(it) {
+    if (!it.section) return;
+    if (!q) { it.el.style.display = ''; visibleSections++; return; }
+    var sectionHit = it.text.indexOf(q) !== -1;
+    if (sectionHit) { it.el.style.display = ''; visibleSections++; return; }
+    var hbs = it.el.querySelectorAll('.cn-heartbeat-card');
+    var anyVisible = false;
+    for (var i = 0; i < hbs.length; i++) { if (hbs[i].style.display !== 'none') { anyVisible = true; break; } }
+    it.el.style.display = anyVisible ? '' : 'none';
+    if (anyVisible) visibleSections++;
+  });
+  var count = document.getElementById('claude-nature-search-count');
+  if (count) count.textContent = q ? (matched + ' hits') : '';
+}
+function scrollClaudeNatureTo(slug) {
+  var body = document.getElementById('claude-nature-body');
+  if (!body) return;
+  var sec = body.querySelector('[data-slug="' + slug + '"]');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function renderClaudeNatureHeader() {
@@ -14560,6 +14739,7 @@ function loadClaudeNatureMeta() {
     claudeNatureMeta = meta;
     updateClaudeNatureBadge();
     renderClaudeNatureHeader();
+    updateClaudeNatureNewDot();
   }).catch(function(){});
 }
 

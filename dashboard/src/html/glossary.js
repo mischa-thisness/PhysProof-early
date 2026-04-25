@@ -50,6 +50,30 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   body.embedded h2 { margin-top: 1.6rem; }
   body.embedded h3 { margin-top: 1rem; }
   body.embedded .nav { margin-bottom: 1.2rem; }
+
+  /* Search box: filters the h3 entries on the page */
+  .search-box { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 0.7rem 0; margin: 0 0 1rem; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 0.6rem; }
+  .search-box input { flex: 1 1 auto; background: var(--bg2); border: 1px solid var(--rule); border-radius: 3px; color: var(--fg); padding: 0.5rem 0.8rem; font-family: inherit; font-size: 12.5px; line-height: 1.4; outline: none; transition: border-color 0.15s; }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box .search-count { font-size: 10.5px; color: var(--fg-mute); white-space: nowrap; min-width: 80px; text-align: right; }
+  .search-box .search-clear { font-size: 11px; color: var(--fg-dim); cursor: pointer; border: none; background: transparent; padding: 4px 8px; }
+  .search-box .search-clear:hover { color: var(--accent); }
+  .entry { transition: opacity 0.12s; }
+  .entry.hidden { display: none; }
+  .entry mark { background: rgba(162, 141, 232, 0.35); color: inherit; padding: 0 1px; border-radius: 2px; }
+  .search-empty { display: none; color: var(--fg-mute); font-style: italic; padding: 1.2rem 0; text-align: center; font-size: 12px; }
+  .search-box input::placeholder { color: var(--fg-mute); opacity: 0.7; }
+
+  /* Changelog cards: replaces the old flat ul with a discrete-card layout */
+  .changelog-cards { display: grid; grid-template-columns: 1fr; gap: 0.7rem; margin: 0 0 1.4rem; }
+  body.embedded .changelog-cards { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .cl-card { background: var(--bg2); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 3px; padding: 0.7rem 0.9rem; }
+  .cl-card:first-child { border-left-color: var(--accent2); }
+  .cl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.4rem; }
+  .cl-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); text-transform: uppercase; }
+  .cl-card:first-child .cl-tag { color: var(--accent2); }
+  .cl-when { font-size: 10px; color: var(--fg-mute); font-variant-numeric: tabular-nums; }
+  .cl-body p { margin: 0; font-size: 12px; line-height: 1.55; color: var(--fg); }
 </style>
 </head>
 <body>
@@ -83,11 +107,22 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#chsh">CHSH</a>
   <a href="#cfc">CFC</a>
   <a href="#os-reconstruction">OS reconstruction</a>
+  <a href="#regime">session regime</a>
+  <a href="#permanent-admission">permanent admission</a>
+  <a href="#fatigued-blocker">fatigued blocker</a>
+  <a href="#attackable-sorry">attackable sorry</a>
   <a href="#pdg">PDG</a>
   <a href="#codata">CODATA</a>
   <a href="#arxiv">arXiv</a>
   <a href="#changelog" style="margin-left:auto;color:var(--accent);border-bottom:1px dotted var(--accent)">changelog ↓</a>
 </div>
+
+<div class="search-box">
+  <input id="glossary-search" type="search" placeholder="Filter terms (e.g. &quot;regime&quot;, &quot;Bekenstein&quot;, &quot;witness&quot;)" autocomplete="off" spellcheck="false">
+  <span class="search-count" id="glossary-search-count"></span>
+  <button class="search-clear" id="glossary-search-clear" type="button" title="Clear filter">clear</button>
+</div>
+<div class="search-empty" id="glossary-search-empty">No matching terms. Try another keyword, or <a href="#" id="glossary-search-reset">clear the filter</a>.</div>
 
 <h2>Project vocabulary</h2>
 
@@ -122,6 +157,25 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 
 <h3 id="session">session <a class="anchor" href="#session">¶</a></h3>
 <p>One work slot bracketed by <code>make session</code> (opens) and <code>make end</code> (closes + commits). Each session writes <code>JOURNAL/session-NNN.md</code> in three acts (state snapshot, event log, retrospective) plus a hand-composed <code>session-NNN.svg</code>. Gaps in session numbering indicate an aborted session; the phantom-session guard prevents auto-stubs from taking numbers.</p>
+
+<h3 id="regime">session regime <a class="anchor" href="#regime">¶</a></h3>
+<p>Session 308 introduced a three-state classifier — <code>scripts/regime-detect.py</code> — that opens every session in one of three regimes and persists the verdict to <code>.regime.json</code>:</p>
+<ul>
+  <li><strong>PROOF</strong> — at least one <a href="#attackable-sorry">attackable sorry</a> exists. Apply the <a href="#effort-protocol">effort protocol</a>; landing before the attackable pool is exhausted is under-scoping.</li>
+  <li><strong>HOUSEKEEPING</strong> — zero attackable sorrys but at least one non-proof signal (benchmark domain gap, doc-freshness drift, SVG-validator warning). Spend budget on the detected signal, smaller arc shape, land at the natural seam.</li>
+  <li><strong>LAND</strong> — zero attackable sorrys, no housekeeping signal, and remaining open sorrys are all <a href="#permanent-admission">permanent</a> or <a href="#fatigued-blocker">fatigued</a>. The autonomous-loop gate stops the loop with stop-reason <code>regime_land</code>.</li>
+</ul>
+<p>The classifier exists because session 307 landed at 6 % budget while the effort audit still flagged paper-§8 admissions as RED — a direct policy contradiction. Regime is the missing rule. Full doc: <code>docs/LAND-CRITERIA.md</code>.</p>
+
+<h3 id="permanent-admission">permanent admission <a class="anchor" href="#permanent-admission">¶</a></h3>
+<p>A <code>sorry</code> tagged <code>permanent-by-design</code>, <code>honest-open-gap</code>, <code>paper-admission</code>, or <code>in-verse-elephant-§8</code>. The sorry <em>is</em> the content: closing it without corresponding paper revision falsifies the framework that admitted it. Routed by <code>scripts/_sorry_classify.py</code> into a dedicated "Permanent admissions" briefing block with explicit "DO NOT DISCHARGE" framing — never appears in effort audit, strategy cards, top-proof-targets, or plausible plays.</p>
+<p>Current set: three <code>HonestGaps.lean</code> entries from <em><a href="/in-verse">The In-Verse Elephant, Compiled</a></em> §8 (<code>is_implies_ought_gap</code>, <code>predicate_extension_gap</code>, <code>vagueness_ontological_gap</code>). The set is stable; new entries land only with a paper that admits them.</p>
+
+<h3 id="fatigued-blocker">fatigued blocker <a class="anchor" href="#fatigued-blocker">¶</a></h3>
+<p>A <code>sorry</code> tagged <code>mathlib-blocker</code> with status <code>stuck</code> — repeated retry without upstream Mathlib infrastructure is structurally not the answer. Surfaced in a dedicated "Fatigued Mathlib blockers" briefing block (informational, not RED), so the effort audit doesn't badger you to keep grinding on something that will only move when Mathlib does. Distinct from <a href="#permanent-admission">permanent admissions</a>: a fatigued blocker has a named missing referent and can be retired when that referent lands; a permanent admission has no such retirement path by design.</p>
+
+<h3 id="attackable-sorry">attackable sorry <a class="anchor" href="#attackable-sorry">¶</a></h3>
+<p>An open <code>sorry</code> that is neither <a href="#permanent-admission">permanent</a> nor a <a href="#fatigued-blocker">fatigued blocker</a> — the third bucket of the session-308 classifier. Attackable sorrys get full <a href="#effort-protocol">effort-protocol</a> treatment (RED/YELLOW/GREEN, ladder, tokens-as-quota) and are the only class the autonomous loop will spawn agents against. The PROOF regime opens whenever the attackable count is ≥ 1.</p>
 
 <h3 id="revelephant">RevElephant correspondence <a class="anchor" href="#revelephant">¶</a></h3>
 <p>A five-to-four correspondence between PhysProof's five <a href="#proof-kind">proof-kind</a> buckets and the four phenomena Curt Jaimungal names in <em>The Reverse Elephant</em> plenary (Mind at Large, April 2026), plus one additional phenomenon (Phantom) the paper <em><a href="/in-verse">The In-Verse Elephant, Compiled</a></em> adds in reply. The phenomena catalogue five ways local agreement fails to extend to a global structure:</p>
@@ -242,15 +296,71 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 
 <p style="color:var(--fg-dim);font-size:12px;margin:0 0 0.9rem">Entries added to this glossary, newest first. The project's autonomous session loop batches commits, so calendar dates cluster around a small number of landing days; ordering is the reliable signal, not the date.</p>
 
-<ul id="changelog">
-  <li><strong>Session 290 · <a href="#witness-depth">witness-depth</a></strong> — fifth honest-count dimension added; the <code>*_unconditional</code> capstone-companion convention (session 247) named in the glossary for the first time. Triggered by session 289's discovery of a link whose visible slug ("witness-depth") pointed to a different anchor ("proof-kind"); that incident also produced <code>check-glossary-semantic.py</code>, wired into <code>INTEGRITY_CHECKS</code> by session 292.</li>
-  <li><strong><a href="#kolmogorov">Kolmogorov complexity $K$</a></strong> — added alongside the <code>K(hasGap) ≤ 95</code> exhibition. First entry to carry a concrete quantitative form of Wheeler's it-from-bit on a decidable slice.</li>
-  <li><strong><a href="#it-from-bit">it from bit</a></strong> — Wheeler 1990, formalized from both sides at once: 95-character Brainfuck gap-detector (constructive) <em>and</em> the Cubitt–Pérez-García–Wolf undecidability result (general case). The glossary entry names both boundaries rather than softening one.</li>
-  <li><strong>Session 257 · <a href="#awareness">AWARENESS (small caps)</a></strong> — four-condition structural predicate introduced with <em><a href="/awareness">The Participatory Proof</a></em> (April 2026). Entry includes the paper's §4 negative propositions verbatim so no reader mistakes the technical term for phenomenal consciousness.</li>
-  <li><strong>Sessions 272 / 276 / 280 · <a href="#triangle">Triangle pattern</a></strong> — three independent physical regimes sharing a mathematical fixed point. Entry covers all three completed families: info-thermodynamic ($kT \\ln 2$), holographic ($1/4$), pregeometric (minimum discrete quantum $\\ge 1$), each with a Tetrahedron 4th vertex. Bekenstein vs. Bekenstein–Hawking attribution fixed in the same revision.</li>
-  <li><strong><a href="#chsh">CHSH</a></strong> — cross-linked to the interactive <a href="/chsh">/chsh</a> widget, the first hands-on physics surface on the dashboard (drag four measurement angles; watch $S$ move between the classical ceiling at 2 and Tsirelson's at $2\\sqrt{2}$).</li>
-  <li><strong>Initial cut</strong> — 25 terms spanning project vocabulary (<a href="#sorry-db">sorry-db</a>, <a href="#honest-count">honest-count</a>, <a href="#proof-kind">proof kind</a>, <a href="#conditional-form">conditional form</a>, <a href="#effort-protocol">effort protocol</a>, <a href="#silent-findings">silent findings</a>, <a href="#session">session</a>), physics (<a href="#wightman">Wightman</a>, <a href="#pvm">PVM</a>, <a href="#mass-gap">mass gap</a>, <a href="#spectral-gap">spectral gap</a>, <a href="#os-reconstruction">OS reconstruction</a>, <a href="#cfc">CFC</a>, <a href="#landauer">Landauer</a>, <a href="#bekenstein">Bekenstein</a>), graph &amp; information theory (<a href="#laplacian">Laplacian</a>, <a href="#density-matrix">density matrix</a>, <a href="#vn-entropy">von Neumann entropy</a>, <a href="#quantum-darwinism">quantum Darwinism</a>, <a href="#redundancy">redundancy R</a>, <a href="#cheeger">Cheeger</a>), and data sources (<a href="#pdg">PDG</a>, <a href="#codata">CODATA</a>, <a href="#arxiv">arXiv</a>).</li>
-</ul>
+<div id="changelog" class="changelog-cards">
+  <article class="cl-card">
+    <header class="cl-head">
+      <span class="cl-tag">Session 320</span>
+      <span class="cl-when">+4 entries</span>
+    </header>
+    <div class="cl-body">
+      <p><strong>Session-classifier vocabulary</strong> — added <a href="#regime">session regime</a>, <a href="#permanent-admission">permanent admission</a>, <a href="#fatigued-blocker">fatigued blocker</a>, and <a href="#attackable-sorry">attackable sorry</a>. The regime classifier landed in session 308 (<code>scripts/regime-detect.py</code> + <code>.regime.json</code>) but the briefing-driven labels weren't defined in the glossary. Adding them closes the gap between what the dashboard surfaces and what the reader can look up.</p>
+    </div>
+  </article>
+  <article class="cl-card">
+    <header class="cl-head">
+      <span class="cl-tag">Session 290</span>
+      <span class="cl-when">+1 entry</span>
+    </header>
+    <div class="cl-body">
+      <p><a href="#witness-depth">witness depth</a> — fifth honest-count dimension; the <code>*_unconditional</code> capstone-companion convention (session 247) named in the glossary for the first time. Triggered by session 289's discovery of a link whose visible slug ("witness-depth") pointed to a different anchor ("proof-kind"); that incident also produced <code>check-glossary-semantic.py</code>, wired into <code>INTEGRITY_CHECKS</code> by session 292.</p>
+    </div>
+  </article>
+  <article class="cl-card">
+    <header class="cl-head">
+      <span class="cl-tag">Sessions 286-288</span>
+      <span class="cl-when">+2 entries</span>
+    </header>
+    <div class="cl-body">
+      <p><a href="#kolmogorov">Kolmogorov complexity $K$</a> &middot; <a href="#it-from-bit">it from bit</a> — Wheeler 1990 formalized from both sides at once: 95-character Brainfuck gap-detector (constructive) <em>and</em> the Cubitt–Pérez-García–Wolf undecidability result (general case). The $K(\\mathtt{hasGap}) \\le 95$ exhibition is the first concrete quantitative form of it-from-bit on a decidable slice.</p>
+    </div>
+  </article>
+  <article class="cl-card">
+    <header class="cl-head">
+      <span class="cl-tag">Session 257</span>
+      <span class="cl-when">+1 entry</span>
+    </header>
+    <div class="cl-body">
+      <p><a href="#awareness">AWARENESS (small caps)</a> — four-condition structural predicate introduced with <em><a href="/awareness">The Participatory Proof</a></em> (April 2026). Entry includes the paper's §4 negative propositions verbatim so no reader mistakes the technical term for phenomenal consciousness.</p>
+    </div>
+  </article>
+  <article class="cl-card">
+    <header class="cl-head">
+      <span class="cl-tag">Sessions 272 / 276 / 280</span>
+      <span class="cl-when">+1 entry</span>
+    </header>
+    <div class="cl-body">
+      <p><a href="#triangle">Triangle pattern</a> — three independent physical regimes sharing a mathematical fixed point. Entry covers all three completed families: info-thermodynamic ($kT \\ln 2$), holographic ($1/4$), pregeometric (minimum discrete quantum $\\ge 1$), each with a Tetrahedron 4th vertex. Bekenstein vs. Bekenstein–Hawking attribution fixed in the same revision.</p>
+    </div>
+  </article>
+  <article class="cl-card">
+    <header class="cl-head">
+      <span class="cl-tag">CHSH cross-link</span>
+      <span class="cl-when">+1 entry</span>
+    </header>
+    <div class="cl-body">
+      <p><a href="#chsh">CHSH</a> — cross-linked to the interactive <a href="/chsh">/chsh</a> widget, the first hands-on physics surface on the dashboard (drag four measurement angles; watch $S$ move between the classical ceiling at 2 and Tsirelson's at $2\\sqrt{2}$).</p>
+    </div>
+  </article>
+  <article class="cl-card">
+    <header class="cl-head">
+      <span class="cl-tag">Initial cut</span>
+      <span class="cl-when">25 entries</span>
+    </header>
+    <div class="cl-body">
+      <p>Project vocabulary (<a href="#sorry-db">sorry-db</a>, <a href="#honest-count">honest-count</a>, <a href="#proof-kind">proof kind</a>, <a href="#conditional-form">conditional form</a>, <a href="#effort-protocol">effort protocol</a>, <a href="#silent-findings">silent findings</a>, <a href="#session">session</a>); physics (<a href="#wightman">Wightman</a>, <a href="#pvm">PVM</a>, <a href="#mass-gap">mass gap</a>, <a href="#spectral-gap">spectral gap</a>, <a href="#os-reconstruction">OS reconstruction</a>, <a href="#cfc">CFC</a>, <a href="#landauer">Landauer</a>, <a href="#bekenstein">Bekenstein</a>); graph &amp; information theory (<a href="#laplacian">Laplacian</a>, <a href="#density-matrix">density matrix</a>, <a href="#vn-entropy">von Neumann entropy</a>, <a href="#quantum-darwinism">quantum Darwinism</a>, <a href="#redundancy">redundancy R</a>, <a href="#cheeger">Cheeger</a>); data sources (<a href="#pdg">PDG</a>, <a href="#codata">CODATA</a>, <a href="#arxiv">arXiv</a>).</p>
+    </div>
+  </article>
+</div>
 
 <p class="footer-note">This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue on <a href="https://git.sr.ht/~thisness/PhysProof" target="_blank" rel="noopener">sourcehut</a>.</p>
 
@@ -264,6 +374,77 @@ document.addEventListener("DOMContentLoaded", function() {
       { left: "$",  right: "$",  display: false }
     ],
     throwOnError: false
+  });
+
+  // ─── Search filter ───────────────────────────────────────────────
+  // Treat each <h3> + the following siblings (until the next <h3>/<h2>)
+  // as one "entry" unit. Search runs over entry text + the h3 id.
+  var searchInput = document.getElementById("glossary-search");
+  var searchCount = document.getElementById("glossary-search-count");
+  var searchClear = document.getElementById("glossary-search-clear");
+  var searchEmpty = document.getElementById("glossary-search-empty");
+  var searchReset = document.getElementById("glossary-search-reset");
+  // Build entry index: each h3 → { heading, content[], text, id }
+  var entries = [];
+  var allH3 = document.querySelectorAll("body > h3");
+  allH3.forEach(function(h3) {
+    var content = [];
+    var n = h3.nextElementSibling;
+    while (n && n.tagName !== "H3" && n.tagName !== "H2") {
+      content.push(n);
+      n = n.nextElementSibling;
+    }
+    var text = (h3.textContent + " " + content.map(function(e){return e.textContent;}).join(" ")).toLowerCase();
+    entries.push({ heading: h3, content: content, text: text, id: h3.id });
+  });
+  // Section headings (h2) hide when none of their following entries match
+  var allH2 = Array.prototype.slice.call(document.querySelectorAll("body > h2"));
+  function applyFilter(q) {
+    q = (q || "").trim().toLowerCase();
+    var matched = 0;
+    entries.forEach(function(e) {
+      var hit = !q || e.text.indexOf(q) !== -1;
+      if (hit) matched++;
+      e.heading.style.display = hit ? "" : "none";
+      e.content.forEach(function(node) { node.style.display = hit ? "" : "none"; });
+    });
+    // Hide a section h2 when no entries below it (and before the next h2) are visible
+    allH2.forEach(function(h2) {
+      var n = h2.nextElementSibling;
+      var anyVisible = false;
+      while (n && n.tagName !== "H2") {
+        if (n.tagName === "H3" && n.style.display !== "none") { anyVisible = true; break; }
+        n = n.nextElementSibling;
+      }
+      // The "Changelog" h2 (id=changelog-heading) is always shown; the cards below it are not
+      // <h3> elements so they don't get hidden by the filter — leave the section header in place
+      // so the changelog stays reachable.
+      if (h2.id === "changelog-heading") { h2.style.display = ""; return; }
+      h2.style.display = (anyVisible || !q) ? "" : "none";
+    });
+    searchCount.textContent = q ? (matched + " / " + entries.length) : "";
+    searchEmpty.style.display = (q && matched === 0) ? "block" : "none";
+  }
+  if (searchInput) {
+    var debounceTimer = null;
+    searchInput.addEventListener("input", function() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function() { applyFilter(searchInput.value); }, 80);
+    });
+    searchInput.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") { searchInput.value = ""; applyFilter(""); }
+    });
+  }
+  if (searchClear) searchClear.addEventListener("click", function() { searchInput.value = ""; applyFilter(""); searchInput.focus(); });
+  if (searchReset) searchReset.addEventListener("click", function(e) { e.preventDefault(); searchInput.value = ""; applyFilter(""); searchInput.focus(); });
+  // Listen for parent-frame search messages (set from the dashboard modal)
+  window.addEventListener("message", function(e) {
+    var d = e && e.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "glossary-search-set" && searchInput) {
+      searchInput.value = String(d.query || "");
+      applyFilter(searchInput.value);
+    }
   });
   // When this page is embedded as an iframe inside the dashboard glossary
   // modal, hide the "Back to dashboard" link (the modal close does that job)
@@ -293,7 +474,23 @@ document.addEventListener("DOMContentLoaded", function() {
       if (e.key === "Escape") {
         try { window.top.postMessage({ type: "glossary-close" }, "*"); } catch (_) {}
       }
+      // Cmd/Ctrl-F or "/" focuses the search box instead of the browser find.
+      if ((e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key === "f")) && searchInput) {
+        var active = document.activeElement;
+        if (active !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      }
     });
+    // On load, post the latest changelog version so the parent can compute
+    // a "since you last visited" delta. The version marker is the text of
+    // the first .cl-tag (most recent card), e.g. "Session 320".
+    var latestTag = document.querySelector(".cl-card .cl-tag");
+    var version = latestTag ? latestTag.textContent.trim() : "";
+    var entryCount = entries ? entries.length : 0;
+    try { window.top.postMessage({ type: "glossary-version", version: version, entries: entryCount }, "*"); } catch (_) {}
   }
 });
 <\/script>

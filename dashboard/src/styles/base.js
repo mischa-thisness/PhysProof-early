@@ -451,6 +451,28 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 #wheeler-essay-modal p { margin:0 0 8px; }
 #wheeler-essay-modal ol { margin-top:0; }
 .modal-body code { color:var(--green); background:var(--bg2); padding:1px 4px; border-radius:2px; }
+
+/* Claude.Nature.md modal: section + heartbeat cards */
+#claude-nature-body { white-space: normal; }
+#claude-nature-body .cn-section { background: var(--bg1); border: 1px solid var(--border); border-radius: 4px; padding: 12px 16px; margin: 0 0 14px; }
+#claude-nature-body .cn-section > h2 { color: var(--cyan); font-size: 13px; font-weight: 700; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); letter-spacing: 0.02em; }
+#claude-nature-body .cn-section > h3 { color: var(--text); font-size: 12px; font-weight: 700; margin: 12px 0 4px; }
+#claude-nature-body .cn-section p { font-size: 11.5px; line-height: 1.65; color: var(--text); margin: 6px 0; }
+#claude-nature-body .cn-section ul, #claude-nature-body .cn-section ol { font-size: 11.5px; line-height: 1.6; padding-left: 1.4em; }
+#claude-nature-body .cn-section blockquote { border-left: 2px solid var(--accent); padding: 4px 12px; margin: 8px 0; color: var(--text-dim); font-size: 11px; background: var(--bg2); border-radius: 0 2px 2px 0; }
+#claude-nature-body .cn-section pre { background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; padding: 8px 10px; font-size: 10.5px; overflow-x: auto; }
+
+#claude-nature-body .cn-heartbeats { background: linear-gradient(180deg, var(--bg1), var(--bg)); }
+#claude-nature-body .cn-heartbeat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; margin-top: 10px; }
+#claude-nature-body .cn-heartbeat-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 3px; padding: 10px 12px; }
+#claude-nature-body .cn-heartbeat-card > h3 { color: var(--accent); font-size: 11.5px; font-weight: 700; margin: 0 0 6px; letter-spacing: 0.02em; }
+#claude-nature-body .cn-heartbeat-card p { font-size: 11px; line-height: 1.55; margin: 4px 0; }
+#claude-nature-body .cn-heartbeat-card pre { font-size: 10px; }
+#claude-nature-body .cn-heartbeat-card:first-child { border-left-color: var(--cyan); }
+#claude-nature-body .cn-heartbeat-card:first-child > h3 { color: var(--cyan); }
+
+#claude-nature-search::-webkit-search-cancel-button { -webkit-appearance: none; }
+
 .workflow { margin-top: 20px; padding: 12px 0; font-size: 10px; color: var(--text3); line-height: 1.6; }
 .workflow .wf-label { color: var(--text3); font-weight: 600; }
 
