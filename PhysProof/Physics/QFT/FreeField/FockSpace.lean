@@ -3994,6 +3994,51 @@ private lemma creationComponent_norm_sq_decomp {n : ℕ}
   rw [h_im_zero]
   ring
 
+/-- **Structural lemma at sector 0**: every `ψ : BosonNParticleSpace h 0`
+    is a scalar multiple of `SymmetricPower.tprod ℂ Fin.elim0`.
+
+    Sym^0 h is 1-dim over ℂ (isomorphic to ℂ via `symZeroToℂ`), with
+    `tprod Fin.elim0` as the generator. The proof uses `AddCon.induction_on`
+    to reduce to PiTensor representatives, then `PiTensorProduct.induction_on'`
+    to handle pure tensors and additive sums. -/
+private lemma sym_zero_pure_form (ψ : BosonNParticleSpace h 0) :
+    ∃ c : ℂ, ψ = c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
+  induction ψ using AddCon.induction_on with
+  | H a =>
+    refine a.induction_on'
+      (fun {c g} => ⟨c, ?_⟩)
+      (fun {a₁ a₂} ⟨c₁, h₁⟩ ⟨c₂, h₂⟩ => ⟨c₁ + c₂, ?_⟩)
+    · -- a = tprodCoeff c g.  g must be Fin.elim0 (only function Fin 0 → h).
+      have hg : g = Fin.elim0 := funext (fun i => i.elim0)
+      subst hg
+      show ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk'
+              (PiTensorProduct.tprodCoeff ℂ c (Fin.elim0 : Fin 0 → h)) :
+            BosonNParticleSpace h 0)
+          = c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)
+      rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]
+      rfl
+    · -- a = a₁ + a₂.  Use map_add via AddMonoidHom coercion + IHs.
+      -- IHs h₁, h₂ use `↑a` notation; we use simp to handle the ↑/mk' display.
+      have h_add : ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' (a₁ + a₂) :
+                      BosonNParticleSpace h 0)
+                  = ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₁ :
+                      BosonNParticleSpace h 0)
+                    + ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₂ :
+                        BosonNParticleSpace h 0) :=
+        ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk').map_add a₁ a₂
+      calc ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' (a₁ + a₂) :
+              BosonNParticleSpace h 0)
+          = ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₁ :
+              BosonNParticleSpace h 0)
+            + ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₂ :
+                BosonNParticleSpace h 0) := h_add
+        _ = c₁ • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)
+            + c₂ • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
+              -- h₁, h₂ are about ↑a₁, ↑a₂; ↑a = mk' a definitionally so exact closes.
+              exact congr_arg₂ (· + ·) h₁ h₂
+        _ = (c₁ + c₂) • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
+              rw [← add_smul]
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
