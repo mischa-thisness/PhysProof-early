@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-25T15:15:03.206462",
+  "generated": "2026-04-25T16:19:32.800052",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -12815,6 +12815,42 @@
       "session": 323,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**The fix-resume cycle correctly produced LAND on session 324.** The",
+      "session": 324,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Filing proposals instead of executing.** Both findings were",
+      "session": 324,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The agent-dispatch pattern for architectural questions.** The MacOS",
+      "session": 324,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Effort Protocol, Statement Verification, parallel-prove dispatch \u2014 none",
+      "session": 324,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*retracts* under LAND/HOUSEKEEPING regimes (no false-positive proof",
+      "session": 324,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern: \"label-vs-narrative drift\"** \u2014 when an automated system reports",
+      "session": 324,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14921,6 +14957,16 @@
       "type": "discovery",
       "context": "doc-freshness",
       "description": "all 6 numeric drifts refreshed: CLAUDE.md/README.md/STRATEGY.md now reflect 686 genuine + 771 headline + 0 attackable. check-doc-freshness.py reports clean across 6 files."
+    },
+    {
+      "type": "strategy",
+      "context": "session_324",
+      "description": "session 324: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "regime_detect_bug",
+      "description": "fixed scripts/session-loop.sh check_regime: was using 'if ! json=$(...)' which trips on ANY non-zero exit code. regime-detect.py uses regime-coded exit codes (0=PROOF/1=HOUSEKEEPING/2=LAND) without --loop-gate, so HOUSEKEEPING and LAND were both classified as 'detector errored'. Fix: capture output "
     }
   ],
   "effectiveness": [
@@ -18736,10 +18782,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1794,
+    "journal_insights": 1800,
     "successful_attempts": 281,
     "failed_attempts": 9,
-    "activity_events": 14,
+    "activity_events": 16,
     "effectiveness_scored": 253
   },
   "by_module": {

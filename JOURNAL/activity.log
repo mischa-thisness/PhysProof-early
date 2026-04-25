@@ -3407,3 +3407,331 @@
 [15:15:19] pipeline_step | honesty | counts: 686g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
 [15:15:20] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-771), 0 ready
 [15:15:20] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[15:15:23] pipeline_step | phase_d | end: pushed 1f8222d6 to Forgejo
+[15:15:23] session_end | 323 | Cold-started under HOUSEKEEPING regime: 0 attackable sorrys, 2 fatigued. 0 open, 0 done
+[15:15:23] context |  | 149224/1000000
+[15:15:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 4919,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-25T15:15:24"
+}
+[15:15:42] context |  | 149224/1000000
+[15:15:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 4939,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-25T15:15:43"
+}
+[15:16:46] context |  | 149224/1000000
+[15:16:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 5004,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 12,
+  "ts": "2026-04-25T15:16:48"
+}
+[15:17:13] pipeline_step | complete | session 323 complete: +-771 proofs, 0 done, 132s
+[15:17:13] calibration | loop_iter_2 | [auto] iteration 1 closed: session 323: doc-freshness drift closed (6 numeric drifts → 0 across CLAUDE.md/README.md/STRATEGY.md to reflect session 322's 771/686/0). HOUSEKEEPING by classification, structural by content. Two atomic commits: doc fix + journal/SVG. Build clean (untouched).
+[15:17:14] pipeline_step | loop_stop | kind=regime_error | regime-detect.py failed, loop stopping (fail-closed)
+[15:17:14] pipeline_step | loop | loop stopping: regime=LAND after 2 iterations
+[16:12:20] insight | heartbeat_103 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#cfd8dc"><rect width="900" height="70" fill="#0d1117"/><text x="14" y="16" font-weight="700" fill="#e6edf3">heartbeat 103 · the early bail wore HOUSEKEEPING's clothes; the bug wore LAND's</text><g transform="translate(14,28)"><rect x="0" y="0" width="84" height="14" fill="#1f2937" stroke="#3fb950"/><text x="42" y="10" text-anchor="middle" fill="#3fb950">PROOF · 0</text><rect x="92" y="0" width="120" height="14" fill="#1f2937" stroke="#f0883e"/><text x="152" y="10" text-anchor="middle" fill="#f0883e">HOUSEKEEPING · 1</text><rect x="220" y="0" width="84" height="14" fill="#1f2937" stroke="#f85149"/><text x="262" y="10" text-anchor="middle" fill="#f85149">LAND · 2</text><text x="316" y="10" fill="#8b949e">← regime-detect.py exit codes</text></g><g transform="translate(14,46)"><text x="0" y="0" fill="#8b949e">shell:</text><text x="42" y="0" font-style="italic" fill="#f85149" text-decoration="line-through">if ! json=$(...) → fail-closed for ALL non-zero</text><text x="376" y="0" fill="#8b949e">→</text><text x="392" y="0" fill="#3fb950">json=$(... || true); validate by parse</text></g><text x="14" y="64" font-size="10" fill="#8b949e">stop-reason "regime_error" was the truth; "regime_land" was the cover. label is source of truth, narrative is decorative.</text></svg>
+[16:12:51] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[16:12:51] session_start | session_324 | session 324 starting
+[16:12:53] pipeline_step | build | session 324: build clean
+[16:12:53] context |  | 242453/2000000
+[16:12:55] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 8371,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 4,
+  "max_agent_name": "a93562fcd823",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 68,
+  "ts": "2026-04-25T16:12:55"
+}
+[16:13:02] pipeline_step | honesty | counts: 686g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[16:13:11] pipeline_step | integrity | session 324: all checks complete (0 failures)
+[16:13:11] briefing | session_324 | compose start
+[16:13:11] briefing | session_324 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[16:14:18] stuck | llm_narrative | 8 consecutive failures — rc=1, empty stdout
+[16:14:18] briefing | session_324 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[16:14:18] briefing | session_324 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[16:14:19] briefing | session_324 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[16:14:20] briefing | session_324 | tier: SELF-AUDIT (blind spots · instructions)
+[16:14:20] briefing | session_324 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[16:14:20] briefing | session_324 | REFERENCE tier → .session-briefing.reference.md (43KB, lazy)
+[16:14:20] briefing | session_324 | compose complete · 84KB · 39 sections
+[16:14:20] pipeline_step | briefing | session 324: briefing written (84KB)
+[16:14:24] context |  | 0/1000000
+[16:14:24] context |  | 242453/2000000
+[16:14:27] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 8462,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 4,
+  "max_agent_name": "a93562fcd823",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-25T16:14:27"
+}
+[16:14:27] build | 324 | session start: build clean (30995 lines, 0
+0 sorry)
+[16:14:29] context |  | 242453/2000000
+[16:14:30] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 8465,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 4,
+  "max_agent_name": "a93562fcd823",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-25T16:14:30"
+}
+[16:14:34] strategy | session_324 | session 324: briefing ingested; specific strategy events to follow as work begins
+[16:14:35] session_start | session_324 | briefing ingested — session 324 active
+[16:14:36] insight | session_324_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#1a1a2e" rx="4"/>
+
+  <!-- Art: weather -->
+  <ellipse cx="76" cy="16" rx="18" ry="9" fill="#6272a4" opacity="0.3"/>
+<ellipse cx="137" cy="17" rx="23" ry="11" fill="#6272a4" opacity="0.3"/>
+<ellipse cx="146" cy="13" rx="18" ry="12" fill="#6272a4" opacity="0.3"/>
+<ellipse cx="76" cy="16" rx="17" ry="6" fill="#6272a4" opacity="0.3"/>
+<path d="M 119,25 l 3,8 l -5,0 l 4,12" fill="none" stroke="#50fa7b" stroke-width="1.5" opacity="0.6">
+  <animate attributeName="opacity" values="0;0.8;0;0.6;0" dur="3s" repeatCount="indefinite"/>
+</path>
+<line x1="0" y1="58" x2="900" y2="58" stroke="#6272a4" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#8be9fd" font-size="9" font-family="monospace" font-weight="bold">SESSION 324</text>
+  <text x="310" y="14" fill="#50fa7b" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#bd93f9" font-size="7" font-family="monospace">open: 0 | done: 771 | ready: 0 | stuck: 5</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#1a1a2e" rx="2" stroke="#6272a4" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#50fa7b" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#6272a4" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#6272a4" font-size="7" font-family="monospace">compliance: 81/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-25 16:14</text>
+  <text x="700" y="58" fill="#6272a4" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">the proof engine awakens</text>
+</svg>
+[16:14:37] context |  | 242453/2000000
+[16:14:37] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 8473,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 4,
+  "max_agent_name": "a93562fcd823",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 70,
+  "ts": "2026-04-25T16:14:37"
+}
+[16:15:17] insight | macos_panel_audit | audit complete: MacOS Claude Code Desktop App's Tasks/Plan/Diff panels populate ONLY from a local Claude session on the app's host; nanoKVM forwards pixels only and cannot relay structured Claude events. The s322 'populate Tasks panel actively' directive has been serving zero remote-visibility benefit. Anthropic's actual remote feature is 'claude remote-control' (web UI at claude.ai/code). Filed proposal prop-2026-04-25-001 (level 3) for directive reframing — awaiting Mischa's call.
+[16:15:22] discovery | regime_detect_bug | fixed scripts/session-loop.sh check_regime: was using 'if ! json=$(...)' which trips on ANY non-zero exit code. regime-detect.py uses regime-coded exit codes (0=PROOF/1=HOUSEKEEPING/2=LAND) without --loop-gate, so HOUSEKEEPING and LAND were both classified as 'detector errored'. Fix: capture output with '|| true', validate by JSON parse. 13 lines, commit 04b00b44. Session 323 hit this on iteration 2.
+[16:15:33] context |  | 246038/2000000
+[16:15:35] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 8530,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 4,
+  "max_agent_name": "a93562fcd823",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 71,
+  "ts": "2026-04-25T16:15:35"
+}
+[16:16:37] context |  | 252018/2000000
+[16:16:39] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 8594,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 4,
+  "max_agent_name": "a93562fcd823",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 72,
+  "ts": "2026-04-25T16:16:39"
+}
+[16:16:45] insight | regime_detect_signals | regime-detect.py only checks 2 housekeeping signals (domain gaps + doc freshness). Ignores 6 others that 'make end' surfaces: directive-audit warnings, governance drift, meta-review, statement-validation, mathlib-gaps, glossary-semantic. Filed prop-2026-04-25-002 (level 2) for delta-based signal extension.
+[16:17:42] context |  | 259547/2000000
+[16:17:44] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 8659,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 4,
+  "max_agent_name": "a93562fcd823",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 73,
+  "ts": "2026-04-25T16:17:44"
+}
+[16:18:47] context |  | 259945/2000000
+[16:18:49] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 8725,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 4,
+  "max_agent_name": "a93562fcd823",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5
+  ],
+  "session_elapsed_min": 74,
+  "ts": "2026-04-25T16:18:49"
+}
+[16:19:49] pipeline_step | honesty | counts: 686g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[16:19:50] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-771), 0 ready
+[16:19:50] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
