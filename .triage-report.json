@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-25T12:25:48.065182",
-  "total_triaged": 7,
+  "generated": "2026-04-25T13:57:15.272483",
+  "total_triaged": 5,
   "verdicts": {
     "LIKELY_FALSE": 2,
-    "UNKNOWN": 5
+    "UNKNOWN": 3
   },
   "results": [
     {
@@ -47,34 +47,6 @@
         "has completeness condition"
       ],
       "blocks_count": 2
-    },
-    {
-      "name": "creationComponent_bounded",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "line": 231,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 3,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
-      "name": "annihilationComponent_bounded",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "line": 347,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
     },
     {
       "name": "is_implies_ought_gap",

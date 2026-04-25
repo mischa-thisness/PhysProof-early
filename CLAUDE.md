@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-25T12:26:06-06:00 -->
+<!-- Last updated: 2026-04-25T13:57:34-06:00 -->
 
 ## Current Project State
 
@@ -656,10 +656,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 7
-- Done: 769 (genuine proofs)
+- Open: 5
+- Done: 771 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 2
+- Ready: 0
 - Blocked: 0
 - Stuck: 5
 
@@ -678,7 +678,7 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       321 sessions
+       322 sessions
 
 ### Next Priority
 (check latest journal)

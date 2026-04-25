@@ -1,33 +1,12 @@
 {
-  "generated": "2026-04-25T12:26:05.715440",
+  "generated": "2026-04-25T13:57:33.317689",
   "stats": {
-    "total": 2,
+    "total": 0,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 2,
+    "valid": 0,
     "duplicate_sets": 0
   },
-  "results": [
-    {
-      "name": "creationComponent_bounded",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "line": 231,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem creationComponent_bounded (f : h) (n : \u2115) : \u2203 C : \u211d, \u2200 \u03c8 : BosonNParticleSpace h n, \u2016creationComponent h f n \u03c8\u2016 \u2264 C * \u2016\u03c8\u2016 := by",
-      "goal_state": null
-    },
-    {
-      "name": "annihilationComponent_bounded",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "line": 347,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem annihilationComponent_bounded (f : h) (n : \u2115) : \u2203 C : \u211d, \u2200 \u03c8 : BosonNParticleSpace h (n + 1), \u2016annihilationComponent h f n \u03c8\u2016 \u2264 C * \u2016\u03c8\u2016 := by",
-      "goal_state": null
-    }
-  ],
+  "results": [],
   "duplicates": {}
 }

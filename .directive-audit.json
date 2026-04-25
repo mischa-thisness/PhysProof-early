@@ -1,33 +1,33 @@
 {
   "version": 1,
-  "generated_at": "2026-04-25T18:26:06Z",
+  "generated_at": "2026-04-25T19:57:34Z",
   "sessions_audited": 10,
   "directives_total": 33,
   "counts_by_status": {
-    "warn": 5,
-    "unaudited": 24,
-    "pass": 4
+    "warn": 3,
+    "pass": 5,
+    "unaudited": 25
   },
   "results": [
     {
       "directive": "[pre-s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session.",
       "status": "warn",
-      "evidence": "~7 manual events/session (below 15 target)",
-      "count": 6,
+      "evidence": "~9 manual events/session (below 15 target)",
+      "count": 8,
       "rule": "audit_emission_count"
     },
     {
       "directive": "[pre-s310] NEVER manually emit `session_end` \u2014 `make end` handles it.",
       "status": "warn",
-      "evidence": "6 session_end events \u2014 verify not manual",
-      "count": 6,
+      "evidence": "7 session_end events \u2014 verify not manual",
+      "count": 7,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
-      "status": "warn",
-      "evidence": "~1.7 SVG emissions/session (target 3)",
-      "count": 1,
+      "status": "pass",
+      "evidence": "~2.3 SVG emissions/session + 317 session SVGs",
+      "count": 2,
       "rule": "audit_svg_emissions"
     },
     {
@@ -60,9 +60,9 @@
     },
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
-      "status": "warn",
-      "evidence": "1 dashboard commits, 0 deploys detected",
-      "count": 1,
+      "status": "unaudited",
+      "evidence": "no recent dashboard changes to audit",
+      "count": 0,
       "rule": "audit_auto_deploy"
     },
     {
@@ -96,8 +96,8 @@
     {
       "directive": "[pre-s310] NEVER stop the autonomous loop early. Only stop at \u226585% budget used. No time-based cutoffs.",
       "status": "warn",
-      "evidence": "1 early stops + 8 legitimate",
-      "count": 1,
+      "evidence": "2 early stops + 8 legitimate",
+      "count": 2,
       "rule": "audit_loop_stops"
     },
     {

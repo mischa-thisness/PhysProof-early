@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-25T18:25:54.314463+00:00",
+  "generated": "2026-04-25T19:57:21.897746+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -1095,14 +1095,6 @@
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
         "[open sorry in fock]"
-      ]
-    },
-    {
-      "node_id": "fockspace_continuity_harness",
-      "trust_level": 6,
-      "trust_name": "Open Sorry",
-      "axioms_in_closure": [
-        "[open sorry in fockspace_continuity_harness]"
       ]
     },
     {
@@ -2587,6 +2579,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "fockspace_continuity_harness",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "fqhe_fractional_charge_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3153,9 +3151,9 @@
       "4": 26,
       "5": 69
     },
-    "avg_trust_level": 2.53,
+    "avg_trust_level": 2.51,
     "nodes_total": 231,
-    "nodes_at_level_0_1": 131,
-    "nodes_at_level_3_plus": 97
+    "nodes_at_level_0_1": 132,
+    "nodes_at_level_3_plus": 96
   }
 }
