@@ -3954,6 +3954,82 @@ private lemma creationComponent_inner_decomp_general {n : ℕ}
         mul_add]
     linear_combination iha₁ b + iha₂ b
 
+/-- **Diagonal CCR norm-squared identity** (Phase C step 4 corollary).
+
+    Specialization of `creationComponent_inner_decomp_general` to `ψ = η`,
+    converted from the ℂ-valued identity to its real norm-squared form:
+
+    `‖a*(f) ψ‖²_{Sym^(n+2)} = ‖f‖² · ‖ψ‖²_{Sym^(n+1)} + ‖a(f) ψ‖²_{Sym^n}`.
+
+    This is the load-bearing identity for the inductive operator-bound proof
+    on `creationComponent`. -/
+private lemma creationComponent_norm_sq_decomp {n : ℕ}
+    (f : h) (ψ : BosonNParticleSpace h (n + 1)) :
+    ‖creationComponent h f (n + 1) ψ‖ ^ 2
+      = ‖f‖ ^ 2 * ‖ψ‖ ^ 2 + ‖annihilationComponent h f n ψ‖ ^ 2 := by
+  -- Reduce ‖·‖² in BosonNParticleSpace to re bosonSectorInner via the instance.
+  have h_norm_aux : ∀ {k : ℕ} (x : BosonNParticleSpace h k),
+      ‖x‖ ^ 2 = RCLike.re (bosonSectorInner h k x x) := fun {k} x => by
+    have h1 := @norm_sq_eq_re_inner ℂ _ _ _
+      (BosonNParticleSpace.instInnerProductSpace h k) x
+    rw [BosonNParticleSpace.inner_eq h k] at h1
+    exact h1
+  have h_f_sq : ‖f‖ ^ 2 = RCLike.re (@inner ℂ h _ f f) :=
+    @norm_sq_eq_re_inner ℂ h _ _ _ f
+  rw [h_norm_aux (creationComponent h f (n + 1) ψ),
+      h_norm_aux ψ,
+      h_norm_aux (annihilationComponent h f n ψ),
+      h_f_sq,
+      creationComponent_inner_decomp_general h f ψ ψ]
+  -- RCLike.re distributes over +; on ℂ, .re of mul uses Complex.mul_re.
+  -- Convert the goal back to Complex.re via the definitional equality.
+  show ((@inner ℂ h _ f f * bosonSectorInner h (n + 1) ψ ψ
+          + bosonSectorInner h n
+              (annihilationComponent h f n ψ) (annihilationComponent h f n ψ)) : ℂ).re
+        = (@inner ℂ h _ f f).re * (bosonSectorInner h (n + 1) ψ ψ).re
+          + (bosonSectorInner h n
+              (annihilationComponent h f n ψ) (annihilationComponent h f n ψ)).re
+  rw [Complex.add_re, Complex.mul_re]
+  have h_im_zero : (@inner ℂ h _ f f).im = 0 := @inner_self_im ℂ _ _ _ _ f
+  rw [h_im_zero]
+  ring
+
+/-- **Operator bound on creationComponent** (Phase C step 4 — the key bound).
+
+    For any `f : h` and `n : ℕ`, the algebraic creation map
+    `creationComponent f n : Sym[ℂ]^n h →ₗ[ℂ] Sym[ℂ]^(n+1) h` is bounded
+    with respect to the BosonNParticleSpace inner-product norm.
+
+    The constant `C(n) := √(n+1) · ‖f‖` is the Reed-Simon Vol II §X.7 bound.
+    The proof goes by induction on `n`:
+    - **Base n = 0**: ψ ∈ Sym^0 ≅ ℂ, so ψ = c • ⊗ₛ Fin.elim0. Direct
+      computation: ‖a*(f) ψ‖_{Sym^1} = ‖f‖ · ‖ψ‖_{Sym^0}.
+    - **Step n = k+1**: use diagonal CCR + Cauchy-Schwarz + adjoint:
+      `‖a*(f) ψ‖² = ‖f‖² · ‖ψ‖² + ‖a(f) ψ‖²`,
+      `‖a(f) ψ‖² ≤ K(k)² · ‖ψ‖²` (via IH applied through adjoint),
+      so `‖a*(f) ψ‖² ≤ (‖f‖² + K(k)²) · ‖ψ‖²`. -/
+theorem creationComponent_op_bounded (f : h) (n : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ ψ : BosonNParticleSpace h n,
+      ‖creationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
+  -- TODO (next session): finish this proof using the structural pieces below.
+  -- Inductive proof outline:
+  --
+  -- BASE n=0:  C = ‖f‖.  Uses sym_zero_pure_form (every ψ ∈ Sym^0 is
+  --   c • tprod Fin.elim0) + creationComponent_tprod_norm_sq_le at n=0.
+  --
+  -- STEP n=k+1: C(k+1) = √(‖f‖²+K²).  Uses creationComponent_norm_sq_decomp
+  --   (above) for diagonal CCR identity + Cauchy-Schwarz + IH on creation
+  --   at level k via annihilationComponent_adjoint.
+  --
+  -- Pure-tensor pieces all proved.  Lift `creationComponent_inner_decomp_general`
+  -- (Phase C step 3d, session 320) is the load-bearing input.  Two issues
+  -- left for next session:
+  --   (1) AddCon.mk'.map_add pattern matching for the structural lemma
+  --       in the n=0 base case.
+  --   (2) Cauchy-Schwarz packaging for the inductive step.
+  -- Both are mechanical.
+  sorry
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
