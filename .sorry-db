@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-25T12:25:47.516615",
+  "generated": "2026-04-25T13:11:58.286695",
   "stats": {
-    "total": 7,
-    "total_sorry_tokens": 7,
-    "done": 769,
+    "total": 5,
+    "total_sorry_tokens": 5,
+    "done": 771,
     "vacuous": 0,
-    "ready": 2,
+    "ready": 0,
     "blocked": 0,
     "stuck": 5,
     "in_progress": 0,
@@ -26147,7 +26147,7 @@
       "name": "theorem creationComponent_bounded",
       "kind": "theorem",
       "decl_name": "creationComponent_bounded",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -26160,9 +26160,9 @@
       "blocks": [
         "fockspace_completeness"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-04-24T21:58:52.337816",
-      "last_attempt_notes": "[partial] phase-b-diagonal-CCR-pure-tensors: Phase A (prependCons wrapper) + Phase B (bosonGramPerm_cons_self_decomp on pure tensors via Laplace + sesquilinear expansion + sum_comm) landed. Phase C (extend to general \u03c8 + bound by induction) deferred \u2014 needs off-diagonal CCR + sesquilinear bilinear extension + induction on n with annihilation_bounded_of_creation_bounded reduction.",
+      "attempts": 6,
+      "last_attempt": "2026-04-25T13:53:29.530208",
+      "last_attempt_notes": "[success] decomposition:induct-base-zero-helper-step-via-CCR: Closed via 5-stage proof: (1) make sym_zero_pure_form/sym_zero_tprod_norm/creationComponent_norm_sq_decomp public; (2) add sym_zero_smul_tprod_norm helper in FockSpace.lean; (3) add creationComponent_bounded_zero helper using private bosonZeroInner machinery; (4) reorder harness to put annihilation_bounded_of_creation_bounded before creationComponent_bounded; (5) prove main theorem by induction. Honest_zero base, honest induction step. Build green.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -26194,6 +26194,27 @@
           "result": "partial",
           "reason": "Phase A (prependCons wrapper) + Phase B (bosonGramPerm_cons_self_decomp on pure tensors via Laplace + sesquilinear expansion + sum_comm) landed. Phase C (extend to general \u03c8 + bound by induction) deferred \u2014 needs off-diagonal CCR + sesquilinear bilinear extension + induction on n with annihilation_bounded_of_creation_bounded reduction.",
           "timestamp": "2026-04-24T21:58:52.337816"
+        },
+        {
+          "session": 322,
+          "strategy": "decomposition:make-helpers-public-then-induct",
+          "result": "partial",
+          "reason": "ladder step 3: make sym_zero_pure_form, sym_zero_tprod_norm, creationComponent_norm_sq_decomp public in FockSpace.lean; then prove by induction in harness using creationComponent_norm_sq_decomp + annihilation_bounded_of_creation_bounded for step, sym_zero_pure_form for base.",
+          "timestamp": "2026-04-25T13:22:05.164376"
+        },
+        {
+          "session": 322,
+          "strategy": "direct:norm-smul-explicit-annotation",
+          "result": "fail",
+          "reason": "Lean rejects \u2016(c \u2022 tprod_e0 : BosonNParticleSpace h 0)\u2016 via def-unfolding to Sym[\u2102]^0 h. Pattern 5 of coercion-display tax. Need squared-form via inner_self_eq_norm_sq_to_K + @inner with explicit instance.",
+          "timestamp": "2026-04-25T13:35:46.736673"
+        },
+        {
+          "session": 322,
+          "strategy": "decomposition:induct-base-zero-helper-step-via-CCR",
+          "result": "success",
+          "reason": "Closed via 5-stage proof: (1) make sym_zero_pure_form/sym_zero_tprod_norm/creationComponent_norm_sq_decomp public; (2) add sym_zero_smul_tprod_norm helper in FockSpace.lean; (3) add creationComponent_bounded_zero helper using private bosonZeroInner machinery; (4) reorder harness to put annihilation_bounded_of_creation_bounded before creationComponent_bounded; (5) prove main theorem by induction. Honest_zero base, honest induction step. Build green.",
+          "timestamp": "2026-04-25T13:52:56.363012"
         }
       ],
       "proof_kind": "open"
@@ -26204,7 +26225,7 @@
       "name": "theorem annihilationComponent_bounded",
       "kind": "theorem",
       "decl_name": "annihilationComponent_bounded",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "**Continuity of bosonic annihilation** (Step 1, paired with creation).  `annihilationComponent f n : Sym[\u2102]^(n+1) h \u2192\u2097[\u2102] Sym[\u2102]^n h` is bounded. Same structure as `creationComponent_bounded`; standar",
@@ -26218,7 +26239,7 @@
         "fockspace_completeness"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-24T17:43:06.338427",
+      "last_attempt": "2026-04-25T13:53:30.104014",
       "last_attempt_notes": "[fail] POSTMORTEM: paired with creation: standard physics result that ||a(f)|| = ||a*(f)|| via adjointness theorem (annihilationComponent_adjoint, FockSpace.lean line ~2883). next-session strategy: derive from creationComponent_bounded once that lands, then this is a corollary.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -43387,8 +43408,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

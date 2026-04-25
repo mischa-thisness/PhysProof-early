@@ -72,6 +72,7 @@ remaining work is:
 import Mathlib
 import PhysProof.Mathlib.HilbertTensorProduct
 import PhysProof.Physics.QFT.FreeField.FockSpace
+import Mathlib.Util.AssertNoSorry
 
 set_option linter.style.longLine false
 
@@ -209,48 +210,6 @@ theorem creation_bounded_of_annihilation_bounded
     have hmax_nn : 0 ≤ max K 0 := le_max_right _ _
     exact mul_nonneg hmax_nn hψ_nonneg
 
-/-- **Continuity of bosonic creation** (Step 1 of the FockSpace refactor).
-
-    The algebraic creation operator `creationComponent f n :
-    Sym[ℂ]^n h →ₗ[ℂ] Sym[ℂ]^(n+1) h` is bounded with respect to the
-    inherited inner-product norm.
-
-    This is the named gate identified in `docs/FOCKSPACE-BLUEPRINT.md`.
-    Closing this sorry unlocks `creationComponentL` (the
-    `ContinuousLinearMap` upgrade) and downstream the Hilbert lift.
-
-    **Tight bound:** `C = √(n+1) * ‖f‖` (Reed-Simon Vol II Ch X.7).
-    `mkContinuousOfExistsBound` only needs existence of *some* constant.
-
-    **Honest open status:** sessions 268-310 explored the full refactor
-    surface; this is the canonical isolation of the difficulty. Session
-    315 added `creation_bounded_of_annihilation_bounded` as a partial
-    decomposition: closing *either* of `creationComponent_bounded` or
-    `annihilationComponent_bounded` (e.g. via direct Gram-permanent
-    expansion) closes the other for free. -/
-theorem creationComponent_bounded
-    (f : h) (n : ℕ) :
-    ∃ C : ℝ, ∀ ψ : BosonNParticleSpace h n,
-      ‖creationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
-  sorry
-  -- @audit honest-open-gap (FockSpace step 1 — named gate)
-  -- STRATEGY (Reed-Simon): use the inner product
-  --   ⟨a*(f) ψ, a*(f) ψ⟩ = (n+1) ‖f‖² ‖ψ‖²
-  -- which follows from CCR `[a(f), a*(f)] = ‖f‖²` on the n-particle sector.
-  -- Discharging requires either:
-  --   (a) extracting the recursive form of `bosonSectorInner h (n+1)` and
-  --       showing the Gram-permanent expansion contracts under symmetrization,
-  --       OR
-  --   (b) using existing Sym^n inner-product machinery if it exposes a norm
-  --       compatible with the tensor-product norm.
-  --
-  -- SESSION 315 PARTIAL PROGRESS: see `creation_bounded_of_annihilation_bounded`
-  -- above.  The sorry can be closed by combining that lemma with a proof of
-  -- `annihilationComponent_bounded`.
-  --
-  -- BLUEPRINT-ESTIMATED EFFORT: ~30 lines (optimistic). Realistic: ~150+ lines
-  -- with non-trivial use of the symmetric-power universal property.
-
 /-- **Symmetric squared-norm identity** (session 315 helper).
 
     For any `φ : BosonNParticleSpace h (n+1)` and `f : h`,
@@ -265,14 +224,7 @@ private lemma annihilationComponent_norm_sq_eq_inner_with_creation
         (creationComponent h f n (annihilationComponent h f n φ)) φ) := by
   rw [@norm_sq_eq_re_inner ℂ _ _ _ (BosonNParticleSpace.instInnerProductSpace h n)
         (annihilationComponent h f n φ)]
-  -- ⟨a φ, a φ⟩ = ⟨a φ, a φ⟩.
-  -- We want to rewrite this via the adjoint relation
-  -- ⟨creation (annihilation φ), φ⟩ = ⟨annihilation φ, annihilation φ⟩.
   congr 1
-  -- annihilationComponent_adjoint: ⟨creation f n ψ, φ⟩ = ⟨ψ, annihilation f n φ⟩.
-  -- Plug in ψ = annihilation f n φ:
-  --   ⟨creation f n (annihilation f n φ), φ⟩
-  --     = ⟨annihilation f n φ, annihilation f n φ⟩.
   exact (annihilationComponent_adjoint h f n
     (annihilationComponent h f n φ) φ).symm
 
@@ -312,7 +264,6 @@ theorem annihilation_bounded_of_creation_bounded
       (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
         (creationComponent h f n (annihilationComponent h f n φ)) φ)
     simpa using this
-  -- ‖creation (annihilation φ)‖ ≤ K * ‖annihilation φ‖ = K * Cφ.
   have hcreK : ‖creationComponent h f n (annihilationComponent h f n φ)‖ ≤ K * Cφ := by
     rw [hCφ_def]
     exact hK (annihilationComponent h f n φ)
@@ -335,26 +286,91 @@ theorem annihilation_bounded_of_creation_bounded
     have hmax_nn : 0 ≤ max K 0 := le_max_right _ _
     exact mul_nonneg hmax_nn hφ_nonneg
 
+/-- **Continuity of bosonic creation** (Step 1 of the FockSpace refactor).
+
+    The algebraic creation operator `creationComponent f n :
+    Sym[ℂ]^n h →ₗ[ℂ] Sym[ℂ]^(n+1) h` is bounded with respect to the
+    inherited inner-product norm.
+
+    This is the named gate identified in `docs/FOCKSPACE-BLUEPRINT.md`.
+    Closing this sorry unlocks `creationComponentL` (the
+    `ContinuousLinearMap` upgrade) and downstream the Hilbert lift.
+
+    **Proof strategy (session 322).** Induction on `n`.
+
+    - **Base case `n = 0`:** every `ψ : Sym^0 h` is `c • tprod e₀`
+      (`sym_zero_pure_form`); the bound `‖creation f 0 ψ‖ ≤ K · ‖ψ‖`
+      with `K := ‖creation f 0 (tprod e₀)‖` follows from linearity and
+      `‖tprod e₀‖_{Sym^0} = 1` (`sym_zero_tprod_norm`).
+    - **Inductive step `n + 1`:** from creation bound at sector `n`,
+      derive annihilation bound at sector `n + 1` via
+      `annihilation_bounded_of_creation_bounded`; then apply the
+      diagonal CCR identity `creationComponent_norm_sq_decomp`:
+      `‖a*(f) ψ‖² = ‖f‖² · ‖ψ‖² + ‖a(f) ψ‖² ≤ (‖f‖² + L²) · ‖ψ‖²`. -/
+theorem creationComponent_bounded
+    (f : h) (n : ℕ) :
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpace h n,
+      ‖creationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
+  induction n with
+  | zero =>
+    -- Base case delegated to `creationComponent_bounded_zero` in FockSpace.lean,
+    -- which has access to the private `bosonZeroInner` machinery needed to dodge
+    -- the Pattern 5 def-unfolding tax. See docs/COERCION-DISPLAY-PATTERNS.md.
+    exact creationComponent_bounded_zero h f
+  | succ k ih =>
+    obtain ⟨L_raw, hL_raw⟩ := annihilation_bounded_of_creation_bounded h f k ih
+    -- Promote L_raw to L = max L_raw 0 ≥ 0 to avoid sign issues in squaring.
+    set L : ℝ := max L_raw 0 with hL_def
+    have hL_nn : (0 : ℝ) ≤ L := by rw [hL_def]; exact le_max_right _ _
+    have hL : ∀ φ : BosonNParticleSpace h (k + 1),
+        ‖annihilationComponent h f k φ‖ ≤ L * ‖φ‖ := fun φ =>
+      le_trans (hL_raw φ)
+        (mul_le_mul_of_nonneg_right (by rw [hL_def]; exact le_max_left _ _)
+          (norm_nonneg _))
+    refine ⟨Real.sqrt (‖f‖ ^ 2 + L ^ 2), fun φ => ?_⟩
+    -- Squared bound from the diagonal CCR identity.
+    have h_le_sq :
+        ‖creationComponent h f (k + 1) φ‖ ^ 2 ≤ (‖f‖ ^ 2 + L ^ 2) * ‖φ‖ ^ 2 := by
+      rw [creationComponent_norm_sq_decomp]
+      have h_ann_sq :
+          ‖annihilationComponent h f k φ‖ ^ 2 ≤ L ^ 2 * ‖φ‖ ^ 2 := by
+        have h1 := hL φ
+        have h3 :
+            ‖annihilationComponent h f k φ‖ ^ 2 ≤ (L * ‖φ‖) ^ 2 :=
+          pow_le_pow_left₀ (norm_nonneg _) h1 2
+        rw [mul_pow] at h3
+        exact h3
+      nlinarith [sq_nonneg (‖f‖ * ‖φ‖)]
+    -- Take square root and combine.
+    have h_norm_nn : (0 : ℝ) ≤ ‖creationComponent h f (k + 1) φ‖ := norm_nonneg _
+    have h_sum_nn : (0 : ℝ) ≤ ‖f‖ ^ 2 + L ^ 2 := by positivity
+    have h_norm_sq_eq :
+        Real.sqrt (‖creationComponent h f (k + 1) φ‖ ^ 2)
+          = ‖creationComponent h f (k + 1) φ‖ := Real.sqrt_sq h_norm_nn
+    have h_rhs_eq :
+        Real.sqrt ((‖f‖ ^ 2 + L ^ 2) * ‖φ‖ ^ 2)
+          = Real.sqrt (‖f‖ ^ 2 + L ^ 2) * ‖φ‖ := by
+      rw [Real.sqrt_mul h_sum_nn, Real.sqrt_sq (norm_nonneg _)]
+    have h_sqrt_step :
+        Real.sqrt (‖creationComponent h f (k + 1) φ‖ ^ 2)
+          ≤ Real.sqrt ((‖f‖ ^ 2 + L ^ 2) * ‖φ‖ ^ 2) :=
+      Real.sqrt_le_sqrt h_le_sq
+    linarith [h_sqrt_step, h_norm_sq_eq, h_rhs_eq]
+
 /-- **Continuity of bosonic annihilation** (Step 1, paired with creation).
 
     `annihilationComponent f n : Sym[ℂ]^(n+1) h →ₗ[ℂ] Sym[ℂ]^n h` is
     bounded. Same structure as `creationComponent_bounded`; standard
     bound is `‖a(f) ψ‖ ≤ √(n+1) ‖f‖ ‖ψ‖` on `Sym^(n+1) h`.
 
-    Session 315 added `annihilation_bounded_of_creation_bounded` as a
-    partial decomposition: closing this sorry is *equivalent* to closing
-    `creationComponent_bounded` under the adjoint relation. -/
+    **Session 322:** closes for free from `creationComponent_bounded` via
+    `annihilation_bounded_of_creation_bounded` (the adjoint reduction
+    proved above). -/
 theorem annihilationComponent_bounded
     (f : h) (n : ℕ) :
     ∃ C : ℝ, ∀ ψ : BosonNParticleSpace h (n + 1),
-      ‖annihilationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
-  sorry
-  -- @audit honest-open-gap (FockSpace step 1 — paired gate)
-  -- annihilation is the formal adjoint of creation; its norm equals
-  -- creation's norm on the same sector. The proof can either:
-  --   (a) Independently bound via the explicit ∑_j ⟨f, g_j⟩ • ⨂ form, or
-  --   (b) Derive from creationComponent_bounded + adjointness
-  --       (annihilationComponent_adjoint, FockSpace.lean:2750+).
+      ‖annihilationComponent h f n ψ‖ ≤ C * ‖ψ‖ :=
+  annihilation_bounded_of_creation_bounded h f n (creationComponent_bounded h f n)
 
 /-! ## Step 1 (continued) — Continuous-linear-map upgrades
 
@@ -401,3 +417,11 @@ end Tests
 
 end BoseFockSpace
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry BoseFockSpace.annihilationComponent_bounded
+assert_no_sorry BoseFockSpace.creationComponent_bounded
+end PhysProof
+-- ============================================================

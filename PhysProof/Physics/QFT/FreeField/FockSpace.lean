@@ -3963,7 +3963,7 @@ private lemma creationComponent_inner_decomp_general {n : ℕ}
 
     This is the load-bearing identity for the inductive operator-bound proof
     on `creationComponent`. -/
-private lemma creationComponent_norm_sq_decomp {n : ℕ}
+lemma creationComponent_norm_sq_decomp {n : ℕ}
     (f : h) (ψ : BosonNParticleSpace h (n + 1)) :
     ‖creationComponent h f (n + 1) ψ‖ ^ 2
       = ‖f‖ ^ 2 * ‖ψ‖ ^ 2 + ‖annihilationComponent h f n ψ‖ ^ 2 := by
@@ -4001,7 +4001,7 @@ private lemma creationComponent_norm_sq_decomp {n : ℕ}
     `tprod Fin.elim0` as the generator. The proof uses `AddCon.induction_on`
     to reduce to PiTensor representatives, then `PiTensorProduct.induction_on'`
     to handle pure tensors and additive sums. -/
-private lemma sym_zero_pure_form (ψ : BosonNParticleSpace h 0) :
+lemma sym_zero_pure_form (ψ : BosonNParticleSpace h 0) :
     ∃ c : ℂ, ψ = c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
   induction ψ using AddCon.induction_on with
   | H a =>
@@ -4044,7 +4044,7 @@ private lemma sym_zero_pure_form (ψ : BosonNParticleSpace h 0) :
     Same computation as in `vacuum_norm` (line 2375). Uses `@norm` with an
     explicit instance argument to pin the type to `BosonNParticleSpace h 0`,
     avoiding the def-unfolding-loses-instance issue. -/
-private lemma sym_zero_tprod_norm (h : Type u) [NormedAddCommGroup h]
+lemma sym_zero_tprod_norm (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] [CompleteSpace h] :
     @norm (BosonNParticleSpace h 0)
         (BosonNParticleSpace.instNormedAddCommGroup h 0).toNorm
@@ -4061,6 +4061,68 @@ private lemma sym_zero_tprod_norm (h : Type u) [NormedAddCommGroup h]
   unfold bosonZeroInner
   rw [symZeroToℂ_tprod]
   simp [map_one, one_mul, RCLike.one_re, Real.sqrt_one]
+
+/-- **Norm of `c • tprod Fin.elim0` in Sym^0 h** equals `‖c‖` (session 322).
+
+    The `c • tprod` form has a `Norm` synthesis trap at sector 0 (the
+    Pattern 5 def-unfolding tax in `docs/COERCION-DISPLAY-PATTERNS.md`).
+    This lemma sidesteps that by computing the norm via the explicit
+    `bosonZeroInner` form, accessing the `symZeroToℂ`/`symZeroToℂ_tprod`
+    private machinery available in this file. -/
+lemma sym_zero_smul_tprod_norm (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] [CompleteSpace h] (c : ℂ) :
+    @norm (BosonNParticleSpace h 0)
+        (BosonNParticleSpace.instNormedAddCommGroup h 0).toNorm
+        (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)) = ‖c‖ := by
+  rw [@norm_eq_sqrt_re_inner ℂ _ _ _
+      (BosonNParticleSpace.instInnerProductSpace h 0)
+      (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))]
+  change Real.sqrt (RCLike.re (bosonSectorInner h 0
+    (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))
+    (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)))) = ‖c‖
+  change Real.sqrt (RCLike.re (bosonZeroInner h
+    (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))
+    (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)))) = ‖c‖
+  unfold bosonZeroInner
+  rw [symZeroToℂ_smul, symZeroToℂ_tprod]
+  -- Goal: sqrt (re (star (c • 1) * (c • 1))) = ‖c‖.
+  simp only [mul_one]
+  -- Goal: sqrt (re (starRingEnd ℂ c * c)) = ‖c‖.
+  -- starRingEnd ℂ c = conj c, and RCLike.conj_mul gives conj c * c = ‖c‖^2 (in ℂ).
+  have h_cm : (starRingEnd ℂ) c * c = ((‖c‖ ^ 2 : ℝ) : ℂ) := by
+    rw [mul_comm]; exact_mod_cast RCLike.mul_conj c
+  rw [h_cm]
+  -- Goal: sqrt (RCLike.re ((‖c‖^2 : ℝ) : ℂ)) = ‖c‖.
+  rw [show RCLike.re (((‖c‖ ^ 2 : ℝ) : ℂ)) = ‖c‖ ^ 2 from RCLike.ofReal_re _]
+  exact Real.sqrt_sq (norm_nonneg _)
+
+/-- **Continuity of bosonic creation at sector 0** (session 322 base case).
+
+    Direct existence of a constant bounding `‖creationComponent f 0 ψ‖`
+    by `‖ψ‖`. Proved using `sym_zero_pure_form` (every Sym^0 element
+    is `c • tprod e₀`) and `sym_zero_smul_tprod_norm` (`‖c • tprod‖ = ‖c‖`).
+
+    This is the n=0 base case of the eventual `creationComponent_bounded`
+    induction. Lives in `FockSpace.lean` to access the private machinery
+    needed to dodge the Pattern 5 def-unfolding tax. -/
+lemma creationComponent_bounded_zero (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] [CompleteSpace h] (f : h) :
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpace h 0,
+      ‖creationComponent h f 0 ψ‖ ≤ C * ‖ψ‖ := by
+  refine ⟨‖creationComponent h f 0
+      (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))‖, fun ψ => ?_⟩
+  obtain ⟨c, hψ⟩ := sym_zero_pure_form h ψ
+  -- ‖creation f 0 ψ‖ at sector 1 (no def-unfolding issue at n=1).
+  have h_cre : creationComponent h f 0 ψ
+        = c • creationComponent h f 0 (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)) := by
+    rw [hψ]; exact LinearMap.map_smul _ _ _
+  have h_cre_norm : ‖creationComponent h f 0 ψ‖ = ‖c‖ *
+      ‖creationComponent h f 0 (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))‖ := by
+    rw [h_cre]; exact norm_smul _ _
+  -- ‖ψ‖ at sector 0 via sym_zero_smul_tprod_norm (the private-machinery helper).
+  have h_psi_norm : ‖ψ‖ = ‖c‖ := by
+    rw [hψ]; exact sym_zero_smul_tprod_norm h c
+  rw [h_cre_norm, h_psi_norm, mul_comm ‖c‖ _]
 
 /-! ### Creation and annihilation operators -/
 
