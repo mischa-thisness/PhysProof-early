@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T21:35:59.520097",
+  "generated": "2026-04-25T09:59:24.939690",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14931,6 +14931,21 @@
       "type": "pattern",
       "context": "dependent-cons-elaboration",
       "description": "Lean's Fin.cons has dependent codomain (i : Fin (n+1)) \u2192 ?\u03b1 i. In named-have contexts (vs goals where motive is fixed), Lean creates fresh metavariables for ?\u03b1 and fails to unify against non-dependent codomain \u2014 even with explicit annotations. Robust workaround for future sessions: use Matrix.vecCon"
+    },
+    {
+      "type": "strategy",
+      "context": "session_320",
+      "description": "session 320: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "creationComponent_inner_decomp_general",
+      "description": "Phase C step 3d: lift off-diagonal CCR identity from pure tensors to general (psi, eta) in Sym^(n+1) h x Sym^(n+1) h. Both LHS and RHS are sesquilinear (creation/ann linear, bSI sesquilinear) \u2014 pattern: double AddCon.induction_on + double PiTensorProduct.induction_on', mirroring conjGramOnSym_left_c"
+    },
+    {
+      "type": "discovery",
+      "context": "creationComponent_inner_decomp_general",
+      "description": "C3d done. Phase C ladder now: 6 of 8 rungs landed (3a/3b/3c/3d on top of 1/2). Next: specialize lift to diagonal psi=eta to get norm-squared CCR identity, then induct on n. n=0 base case needs separate treatment (Sym^0 \u2245 \u2102 structure)."
     }
   ],
   "effectiveness": [
@@ -18702,7 +18717,7 @@
     "journal_insights": 1792,
     "successful_attempts": 279,
     "failed_attempts": 7,
-    "activity_events": 24,
+    "activity_events": 27,
     "effectiveness_scored": 250
   },
   "by_module": {

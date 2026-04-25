@@ -168,6 +168,8 @@ build_err_sample() {
         | head -c 360
 }
 
+STATUS=$([ "$BUILD_EXIT" -eq 0 ] && echo "pass" || echo "fail")
+
 if [ "${CACHED:-0}" = "1" ]; then
     if [ "$BUILD_EXIT" -eq 0 ]; then
         MSG="CACHED ${ELAPSED}s · prev build ${CACHE_AGE}s ago · ${LINES} lines · ${WARNINGS} warn · ${SORRYS} sorry${REASON_TAG}"
@@ -180,6 +182,30 @@ else
     MSG="FAIL ${ELAPSED}s · ${ERRORS} errors · $(build_err_sample)${REASON_TAG}"
 fi
 
-"$EMIT" lakebuild "$MODULE_LABEL" "$MSG" 2>/dev/null || true
+# Dedupe to keep the live feed signal-rich during proof iteration.
+# Suppress when: same module + same status + no explicit reason + within cooldown.
+# Status transitions (PASS↔FAIL), reason-tagged builds, new modules, and gaps
+# beyond the cooldown still emit. Override with LAKE_FORCE_EMIT=1.
+COOLDOWN="${LAKE_EMIT_COOLDOWN_SEC:-300}"
+LAST_EMIT_FILE="$PROJECT_ROOT/.last-build-emit"
+SUPPRESS_EMIT=0
+if [ "${LAKE_FORCE_EMIT:-}" != "1" ] && [ -z "${LAKE_BUILD_REASON:-}" ] && [ -f "$LAST_EMIT_FILE" ]; then
+    PREV_LINE=$(cat "$LAST_EMIT_FILE" 2>/dev/null || echo "")
+    PREV_TS="${PREV_LINE%%|*}"
+    PREV_REST="${PREV_LINE#*|}"
+    PREV_STATUS="${PREV_REST%%|*}"
+    PREV_MODULE="${PREV_REST#*|}"
+    if [ -n "$PREV_TS" ] && [ "$PREV_MODULE" = "$MODULE_LABEL" ] && [ "$PREV_STATUS" = "$STATUS" ]; then
+        AGE=$(( $(date +%s) - PREV_TS ))
+        if [ "$AGE" -lt "$COOLDOWN" ]; then
+            SUPPRESS_EMIT=1
+        fi
+    fi
+fi
+
+if [ "$SUPPRESS_EMIT" = "0" ]; then
+    "$EMIT" lakebuild "$MODULE_LABEL" "$MSG" 2>/dev/null || true
+    printf '%s|%s|%s' "$(date +%s)" "$STATUS" "$MODULE_LABEL" > "$LAST_EMIT_FILE" 2>/dev/null || true
+fi
 
 exit $BUILD_EXIT

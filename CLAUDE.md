@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-24T21:36:18-06:00 -->
+<!-- Last updated: 2026-04-25T09:59:43-06:00 -->
 
 ## Current Project State
 
@@ -657,7 +657,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 7
-- Done: 768 (genuine proofs)
+- Done: 769 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 2
 - Blocked: 0
@@ -678,18 +678,7 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       319 sessions
+       320 sessions
 
 ### Next Priority
-### Predictions for next session
-
-The right setup for next session is:
-
-1. **First 30 minutes**: implement the wrapper from option (3) of the
-   Path Forward — `prependCons (f : α) (g : Fin n → α) : Fin (n+1) → α
-   := Fin.cons f g`. Prove `prependCons_zero` and `prependCons_succ`
-   as simp lemmas. Establish that `bosonGramPerm_cons_laplace` can be
-   restated using `prependCons` (it should — they're defeq).
-
-2. **Next 2-3 hours**: rewrite the 6-step skeleton from this session
-   using `prepend
+(check latest journal)
