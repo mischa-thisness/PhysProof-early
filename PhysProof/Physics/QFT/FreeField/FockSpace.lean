@@ -3476,6 +3476,49 @@ private lemma bosonGramPerm_cons_self_decomp {n : ℕ}
   intro k2 _
   ring
 
+/-- **Pure-tensor squared norm of `creationComponent`** equals the
+    `bosonGramPerm` of the prepended-cons sequence. Pure plumbing of
+    `creationFun_tprod` through `bosonSectorInner_tprod_tprod`. -/
+private lemma creationComponent_tprod_sq_eq_gramPerm
+    {n : ℕ} (f : h) (g : Fin n → h) :
+    bosonSectorInner h (n + 1)
+        (creationComponent h f n (SymmetricPower.tprod ℂ g))
+        (creationComponent h f n (SymmetricPower.tprod ℂ g))
+      = bosonGramPerm h (Fin.cons f g) (Fin.cons f g) := by
+  -- creationComponent on a pure tensor prepends f via Fin.cons.
+  show bosonSectorInner h (n + 1)
+      (creationFun h f n (SymmetricPower.tprod ℂ g))
+      (creationFun h f n (SymmetricPower.tprod ℂ g))
+    = bosonGramPerm h (Fin.cons f g) (Fin.cons f g)
+  rw [creationFun_tprod h f n g]
+  exact bosonSectorInner_tprod_tprod h (n + 1) (Fin.cons f g) (Fin.cons f g)
+
+/-- **Operator-form CCR on pure tensors** (squared-norm version).
+
+    For `g : Fin (n+1) → h`,
+    `‖a*(f) ⨂ₛ g‖²_{Sym^(n+2)} = ⟨f, f⟩ · ‖⨂ₛ g‖²_{Sym^(n+1)} + ‖a(f) ⨂ₛ g‖²_{Sym^n}`.
+
+    Annihilation maps `Sym^(n+1) → Sym^n`, so the n-shift on the
+    annihilation term is intrinsic to the identity (not an off-by-one).
+    This is `bosonGramPerm_cons_self_decomp` lifted to operator form via
+    `creationComponent_tprod_sq_eq_gramPerm` + `bosonSectorInner_tprod_tprod`.
+    The Reed-Simon identity in the form most useful for the inductive
+    `creationComponent_bounded` chain. -/
+private lemma creationComponent_tprod_sq_decomp
+    {n : ℕ} (f : h) (g : Fin (n + 1) → h) :
+    bosonSectorInner h (n + 2)
+        (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ g))
+        (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ g))
+      = @inner ℂ h _ f f
+          * bosonSectorInner h (n + 1)
+              (SymmetricPower.tprod ℂ g) (SymmetricPower.tprod ℂ g)
+        + bosonSectorInner h n
+            (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+            (annihilationComponent h f n (SymmetricPower.tprod ℂ g)) := by
+  rw [creationComponent_tprod_sq_eq_gramPerm h f g,
+      bosonGramPerm_cons_self_decomp h f g,
+      ← bosonSectorInner_tprod_tprod h (n + 1) g g]
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
