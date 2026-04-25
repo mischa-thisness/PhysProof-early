@@ -126,7 +126,7 @@ if [ -t 1 ]; then
     fi
     if [ "$budget_used_pct" != "null" ]; then
         mins=$((budget_secs_left / 60))
-        echo "  Budget:         ${budget_used_pct}% used, ${mins}m remaining in 5h window"
+        echo "  Reset countdown: ${mins}m until refresh (${budget_used_pct}% of 5h window elapsed)"
     fi
     if [ "$session_num" != "null" ]; then
         echo "  Session:        $session_num"

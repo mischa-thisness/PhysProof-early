@@ -4,7 +4,7 @@
 Aggregates:
   - Temporal state (.temporal-state.json)
   - Regime (.regime.json)
-  - Budget (from activity.log via temporal-check.sh)
+  - 5h reset countdown (informational; from activity.log via temporal-check.sh)
   - Open proposals (.proposals.json)
   - Meta-review due date (.meta-review-state.json if present)
   - Directives in force (DIRECTIVES.md)
@@ -227,9 +227,9 @@ def render(state: dict[str, Any]) -> str:
     bud = state["budget"]
     if bud.get("used_pct") is not None:
         mins = (bud.get("secs_remaining") or 0) // 60
-        lines.append(f"Budget:              {bud['used_pct']}% used, {mins}m remaining")
+        lines.append(f"Reset countdown:     {mins}m until refresh ({bud['used_pct']}% of 5h window elapsed)")
     else:
-        lines.append("Budget:              unknown")
+        lines.append("Reset countdown:     unknown")
 
     temp = state["temporal"]
     if temp.get("session_number"):

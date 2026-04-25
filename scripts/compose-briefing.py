@@ -15,7 +15,7 @@ Outputs:
   - .session-briefing.prev.md is preserved from the previous run for diffing
 
 Ordering:
-  [BRIEF] Header → meta → diff-since-last → budget capsule → heartbeat digest →
+  [BRIEF] Header → meta → diff-since-last → reset-countdown capsule → heartbeat digest →
           strategic carry-forward → today's plays → top-target strategy card
   [AWARENESS] Build → sorry/honest-kind stats → integrity → Mathlib blocker inventory
   [INVESTIGATIVE] Priority → triage → sketches → axiom-per-target → empirical alignment
@@ -354,9 +354,11 @@ def s_regime() -> str:
     Added session 308. Before this section existed, the briefing surfaced
     ready=0 / stuck counts as raw numbers without telling Claude whether
     the session was in proof-work mode, housekeeping mode, or should
-    just LAND. Session 307 under-scoped to 6 % budget because "loop mode
-    no longer fits the remaining work" — a signal present in the data but
-    not surfaced anywhere.
+    just LAND. Session 307's incident — sometimes summarized as "6 %
+    budget" — was actually about content shape ("loop mode no longer fits
+    the remaining work"), not capacity. The regime classifier surfaces
+    that content signal directly. The 5h reset countdown never enters
+    the verdict.
 
     Side effect: writes `.regime.json` so the dashboard + session-loop
     can consume the same classification without re-running the detector.
@@ -370,7 +372,7 @@ def s_governance() -> str:
     Session 311 (first Phase 1 deliverable of the Autonomous Governance Layer).
     Wraps scripts/governance-state.py to surface:
       - Regime (PROOF / HOUSEKEEPING / LAND) + reason
-      - Budget usage + remaining
+      - 5h reset countdown (informational; never gates work)
       - Directives count (from DIRECTIVES.md)
       - Open proposals with IDs (from .proposals.json)
       - Meta-review due date

@@ -13,7 +13,7 @@ The session-loop infrastructure works: Claude can run unattended for hours, prov
 | # | Gap | Closure |
 |---|-----|---------|
 | 1 | Time blindness | `temporal-check.sh` + `.temporal-state.json` |
-| 2 | Budget myopia | Existing `budget-capsule.py` + mid-session checkpoint proposal (level 2) |
+| 2 | Reset-cycle awareness | `budget-capsule.py` reports the 5h reset countdown (informational telemetry; never gates work — reframed session 320) |
 | 3 | Long-horizon amnesia | `meta-review.py` writing `META/review-*.md` |
 | 4 | Initiative calibration | `AUTONOMY.md` five-level taxonomy |
 | 5 | Drift detection | Meta-review loop + contract adherence check |
@@ -56,7 +56,8 @@ Writes at session start:
 - Current date + ISO timestamp + day-of-week
 - Last session end timestamp (from `JOURNAL/activity.log`)
 - Hours since last session (wall-clock, not session-clock)
-- Current 5h budget window usage
+- Current 5h reset countdown — % of window elapsed and minutes until refresh
+  (informational only; window state never gates the loop or per-target effort)
 - Any cron fires since last session (from `~/.claude/schedules/` log, if present)
 
 The briefing composer reads this and renders a "Temporal" capsule. Claude consumes it to decide:
@@ -73,7 +74,7 @@ $ python3 scripts/governance-state.py
 PhysProof Governance State — 2026-04-24 14:22 UTC
 ─────────────────────────────────────────────────
 Regime:              PROOF (2 attackable sorrys)
-Budget:              12% used, 4h 23m remaining
+Reset countdown:     4h 23m until refresh (12% of 5h window elapsed)
 Session:             310
 Last session:        309 ended 2026-04-24 13:47 (35 min ago)
 Directives in force: 29
@@ -226,7 +227,6 @@ Mischa can approve by running a single command or by editing a proposal in the q
 
 **Session 312+ (proposals):**
 - [ ] Cron jobs for scheduled meta-reviews (needs Mischa approval)
-- [ ] Mid-session budget checkpoints in session-loop.sh (level 2)
 - [ ] Proposal auto-expiry daemon
 - [ ] Drift-detection alert emissions on the live feed
 

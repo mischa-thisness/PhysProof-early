@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """
-budget-capsule.py — Single-line budget/velocity/age capsule for the top of the briefing.
+budget-capsule.py — Single-line capsule for the top of the briefing:
+                    reset countdown, proof-frontier age, velocity.
 
 Reads JOURNAL/activity.log for:
-- Most recent `limits` event (5h/7d usage + seconds remaining)
+- Most recent `limits` event — surfaced as a *reset countdown*, not a
+  budget. The 5h/7d windows refresh automatically; "time left" is the
+  countdown to refresh, not a measure of work capacity. Window state
+  never gates work — see scripts/session-loop.sh and CLAUDE.md.
 - Most recent `proved` event (age since last proof)
 - Recent `vitals` event (session elapsed, sorrys_open/done, velocity)
 - Session count (how many journals)
@@ -132,7 +136,10 @@ def main() -> int:
     # "last proof at HH:MM:SS" which didn't tell Claude HOW STALE the proof
     # frontier was across sessions. Now surfacing: last-proof session number,
     # sessions-since-last-proof, and proofs-in-recent-tail. See
-    # session 307's "6% budget, loop mode no longer fits" diagnosis.
+    # session 307's "loop mode no longer fits the remaining work"
+    # diagnosis (the canonical phrasing was "6% budget" — but the budget
+    # number was incidental; the diagnosis is about content-shape, not
+    # capacity).
     cur_session = _session_num(Path(args.journal_dir))
     last_proof = last_proof_session(lines, Path(args.journal_dir))
     proved_count_tail = count_proofs_tail(lines)
@@ -145,8 +152,10 @@ def main() -> int:
         h5s = int(lim.group("h5s"))
         d7u = int(lim.group("d7u"))
         d7s = int(lim.group("d7s"))
-        bits.append(f"5h {h5u}% used ({humanize_seconds(h5s)} left)")
-        bits.append(f"7d {d7u}% used ({humanize_seconds(d7s)} left)")
+        # Reset countdown — informational. "Until refresh" is when the
+        # token allowance resets to 100%; not a work-capacity cap.
+        bits.append(f"5h reset in {humanize_seconds(h5s)} ({h5u}% of window elapsed)")
+        bits.append(f"7d reset in {humanize_seconds(d7s)} ({d7u}% of window elapsed)")
 
     if last_proof:
         last_sess, last_name = last_proof

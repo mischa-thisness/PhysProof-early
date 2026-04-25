@@ -224,9 +224,11 @@ Sessions that touched this surface, in order:
 
 ## What would close this blueprint
 
-A dedicated 5-hour session by Mischa (or an autonomous loop with >4h
-budget remaining and explicit "attempt FockSpace refactor" directive)
-that:
+A dedicated focused-block session by Mischa (or an autonomous loop with
+an explicit "attempt FockSpace refactor" directive — note that the 5h
+window's "remaining minutes" is a reset countdown, not a capacity cap, so
+the session size is bounded only by attention and the per-target effort
+quota, not by the wall-clock window) that:
 
 1. Creates the three-commit branch
 2. Follows steps 1–4 of the path

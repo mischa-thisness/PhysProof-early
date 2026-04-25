@@ -82,6 +82,10 @@ Last updated: 2026-04-24 (session 310)
 - [2026-04-24 s310] Use the proposal queue (`scripts/proposal-queue.py`) for any level-2 or level-3 initiative per `AUTONOMY.md`. Execute immediately for levels 0 and 1. Refuse level 4.
 - [2026-04-24 s310] Run `python3 scripts/governance-state.py` at the start of any session where the state of the collaboration is unclear (first session of the day, after a long gap, or when the user asks "how are we doing?").
 
+### Reset cycle vs capacity (new session 320)
+
+- [2026-04-24 s320] **The 5-hour rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap.** When the window elapses, the token allowance refreshes to 100%. Shorter remaining = closer to a fresh full allowance, i.e. *more* tokens available shortly, not fewer. NEVER use window-time-remaining to scope work, choose between options, or decide whether to start a target. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). Per-target token quotas in `docs/EFFORT-PROTOCOL.md` are independent of the window and continue to apply across resets.
+
 ## Superseded
 
 *(none yet — this section will accumulate entries as Mischa retires or replaces directives.)*

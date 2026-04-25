@@ -8,7 +8,7 @@ This protocol exists because Claude's default behavior under-invests. Self-repor
 
 ## Core principle
 
-> Tokens are not scarce. The 5-hour budget exists to be spent. The rare failure mode is "Claude burned 500k tokens on a sorry"; the common failure mode is "Claude touched 6 sorrys, abandoned each at attempt 2, shipped nothing."
+> Tokens are not scarce. The 5-hour rate-limit window's "remaining minutes" is a *reset countdown* — when the window elapses, the token allowance refreshes to 100 %. Window time never gates per-target effort; per-target spend is governed by the quotas below. The rare failure mode is "Claude burned 500k tokens on a sorry"; the common failure mode is "Claude touched 6 sorrys, abandoned each at attempt 2, shipped nothing."
 >
 > When in doubt: keep trying.
 
@@ -56,7 +56,7 @@ Effort check verdict:
 - **YELLOW** (bail discouraged): most minimums met, warning issued, proceed at your judgment
 - **RED** (no bail): insufficient investment — **keep trying**
 
-A RED verdict overrides any subjective sense that the target is blocked. If effort-check is RED, you have not earned the right to declare the sorry blocked. The budget exists; spend it.
+A RED verdict overrides any subjective sense that the target is blocked. If effort-check is RED, you have not earned the right to declare the sorry blocked. Spend the per-target token quota (see *Tokens-as-quota mindset* below) before bailing — the 5h reset countdown is irrelevant to the verdict.
 
 ## Pre-attempt checklist (5 checks, 2–5 minutes)
 
@@ -151,9 +151,16 @@ The audit is informational but surfaces the premature-abandonment pattern so it'
 
 ## Tokens-as-quota mindset
 
-The 5-hour session budget is ~1.5M tokens of headroom. A typical proof burns 50–150k tokens including reading, searching, writing, and building. A session should prove 2–4 sorrys *or* deeply invest in 1–2 hard ones — not touch 8 and abandon 6.
+The per-target token quotas below describe **how much should be spent on a
+specific target before bailing**, not a session-wall-clock budget. They are
+independent of the 5-hour rate-limit window — when the window elapses, the
+allowance refreshes; the quotas continue to apply across windows.
 
-**Explicit budget suggestions per target:**
+A typical proof burns 50–150k tokens including reading, searching, writing,
+and building. A session should prove 2–4 sorrys *or* deeply invest in 1–2
+hard ones — not touch 8 and abandon 6.
+
+**Per-target token quotas:**
 
 | Target difficulty | Expected token spend | Bail threshold |
 |-------------------|---------------------|----------------|
@@ -164,6 +171,11 @@ The 5-hour session budget is ~1.5M tokens of headroom. A typical proof burns 50�
 | CLAY-CLASS | Multi-session | Never bail in a single session; decompose instead |
 
 If you're under the expected spend and thinking about bailing, **keep going**. If you're over the bail threshold without a proof, **post-mortem and move on** (the marginal return has dropped).
+
+**Window time is not a quota.** The 5h window's "remaining minutes" is a
+reset countdown — it does not enter the bail decision. If a HARD target is
+mid-attempt at the 4h45m mark and the window is about to refresh, you keep
+going; the next iteration will have a fresh allowance.
 
 ## Integration with existing tooling
 

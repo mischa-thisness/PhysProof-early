@@ -3,31 +3,37 @@
 regime-detect.py — Classify the session's working regime.
 
 PhysProof's briefing was designed for PROOF regime (attackable sorrys exist,
-ready pool populated). At session 307 the project exited that regime and the
-autonomous loop under-scoped the arc to 6 % budget because no signal told it
-"loop mode no longer fits the remaining work."
+ready pool populated). At session 307 the project exited that regime and
+the autonomous loop kept iterating because no signal told it "loop mode
+no longer fits the remaining work." (The session-307 incident is sometimes
+described as "under-scoping at 6 % budget" — but the budget figure is
+incidental; the under-scoping was about *content*, not capacity.)
+
+The 5h rate-limit window's "remaining minutes" is a reset countdown, not
+a measure of work capacity, and never enters the LAND classifier — only
+content signals (attackable pool, housekeeping signals, zero-commit
+streak) do.
 
 This detector classifies each new session into one of three regimes and
 emits a single-line capsule plus a JSON artefact that the briefing composer,
 session-loop, and dashboard can consume:
 
   PROOF        — ≥ 1 attackable sorry (from _sorry_classify). Normal
-                 autonomous-loop mode. Budget can be spent on proofs.
+                 autonomous-loop mode. Effort Protocol applies.
 
   HOUSEKEEPING — 0 attackable sorrys AND ≥ 1 pending non-proof signal:
                  benchmark domain gap (< 20 experiments), doc drift,
                  SVG validator warnings, open-question items in
-                 Claude.Nature.md carry-forward. Budget can be spent,
-                 but expected arc shape is smaller (housekeeping
-                 commits, not proof progress).
+                 Claude.Nature.md carry-forward. Smaller arc shape
+                 (housekeeping commits, not proof progress).
 
   LAND         — 0 attackable sorrys AND no HOUSEKEEPING signals AND
                  either (a) every remaining sorry is permanent-by-design
                  or fatigued-Mathlib-blocker, or (b) three consecutive
                  iterations of the current loop have closed with
                  0 commits. LAND is the explicit "landing is honest"
-                 regime; session-loop.sh should terminate rather than
-                 cycle another iteration.
+                 regime; session-loop.sh terminates rather than cycle
+                 another iteration. Window time never figures in this verdict.
 
 Outputs (stdout, when run without flags):
   A single-line summary suitable for the briefing's BRIEF tier.
@@ -227,8 +233,9 @@ def format_capsule(data: dict) -> str:
     if r == "PROOF":
         lines.append(
             "**Action.** Normal autonomous-loop behaviour: pick an attackable target, "
-            "apply the Effort Protocol. Budget spend is justified by expected proof "
-            "progress. Landing before exhausting the attackable pool is under-scoping."
+            "apply the Effort Protocol. Token spend on a target is governed by per-target "
+            "quotas (TRIVIAL/EASY/MEDIUM/HARD/CLAY), not by the 5h reset countdown. "
+            "Landing before exhausting the attackable pool is under-scoping."
         )
     elif r == "HOUSEKEEPING":
         lines.append(

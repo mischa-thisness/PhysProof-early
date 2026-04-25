@@ -1,8 +1,12 @@
 # LAND Criteria — When Landing Early Is Honest
 
-Written session 308 after session 307 closed at 6 % budget with a commit message
-naming the missing rule: *"arc under-scoped at 6% budget; loop mode no longer
-fits the remaining work; Size-floor rule missing from LAND criteria."*
+Written session 308 after session 307 closed with a commit message naming the
+missing rule: *"arc under-scoped at 6% budget; loop mode no longer fits the
+remaining work; Size-floor rule missing from LAND criteria."* The "6 % budget"
+phrasing is incidental — the under-scoping was a *content* problem (no
+attackable work, no housekeeping signal), not a capacity problem. The 5h
+rate-limit window's "remaining minutes" never enters the LAND verdict.
+(Reframed session 320.)
 
 This document codifies the rule that was implicit in the arc but absent from
 the tooling.
@@ -23,9 +27,10 @@ blocker (stuck status + `mathlib-blocker` tag, meaning repeated attempts have
 produced a stable named referent but no unblocking progress).
 
 **What to do.** Normal autonomous-loop behaviour. Pick the top-ranked
-attackable target, apply the Effort Protocol attempt ladder. Budget spend is
-justified by expected proof progress. Landing before exhausting the attackable
-pool is under-scoping.
+attackable target, apply the Effort Protocol attempt ladder. Token spend is
+governed by per-target quotas (TRIVIAL/EASY/MEDIUM/HARD/CLAY in
+`docs/EFFORT-PROTOCOL.md`); the 5h reset countdown does not enter the
+decision. Landing before exhausting the attackable pool is under-scoping.
 
 ### HOUSEKEEPING
 
@@ -33,7 +38,7 @@ Zero attackable sorrys AND at least one non-proof signal: benchmark domain
 below the experiment floor, doc-freshness drift, SVG validator warnings, or a
 heartbeat-directed task.
 
-**What to do.** Spend budget on the detected signal. Arc shape is smaller than
+**What to do.** Address the detected signal. Arc shape is smaller than
 PROOF mode: a few commits, not dozens. Land at the natural seam when the
 signal is exhausted — don't pad past it. One honest housekeeping commit is not
 under-scoping, it's landing.
@@ -46,10 +51,10 @@ Zero attackable sorrys AND no detected housekeeping signal AND either:
 - three consecutive autonomous-loop iterations have closed with zero commits
   (the loop is padding).
 
-**What to do.** Terminate the session. Landing at any budget level is honest
-here — the ready-proof pool is exhausted, there is no detected non-proof
-signal, and the loop has nothing to bite into. Escalate to user context
-(heartbeat directive, explicit plan) or end cleanly.
+**What to do.** Terminate the session. Landing at any point in the 5h reset
+cycle is honest here — the ready-proof pool is exhausted, there is no
+detected non-proof signal, and the loop has nothing to bite into. Escalate
+to user context (heartbeat directive, explicit plan) or end cleanly.
 
 ## Size-floor rule
 
@@ -70,10 +75,12 @@ either padding (wrong) or a real problem (blocked / build-broken).
 
 ## Policy implications
 
-- **The autonomous loop cannot pad.** `session-loop.sh` now calls
-  `check_regime` after `check_budget`. Regime=LAND stops the loop regardless
-  of budget, with stop-reason `regime_land` recorded in
-  `.session-loop-stops.log`.
+- **The autonomous loop cannot pad.** `session-loop.sh` calls `check_regime`
+  on every resume. Regime=LAND is the **only** programmatic loop-stop signal
+  (alongside hard errors), with stop-reason `regime_land` recorded in
+  `.session-loop-stops.log`. The 5h reset countdown is reported as
+  informational telemetry but never gates the loop. (Reframed session 320 —
+  the previous `budget_pct >= 85%` stop gate was removed.)
 - **Permanent admissions are never targets.** `effort-check.py` and
   `strategy-card.py` route them to a dedicated section and never flag them
   `RED / KEEP TRYING`. Attempting one would commit policy fraud

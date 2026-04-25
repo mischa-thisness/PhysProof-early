@@ -46,8 +46,8 @@ make backfill              # backfill sorry-db strategy/attempts from journal hi
 make loop-start            # cold start autonomous loop (writes protocol + briefing)
 make loop-end MSG="..."    # clean teardown of loop state
 # Mid-loop (called by Claude, not by human):
-# bash scripts/session-loop.sh resume "summary"   # warm end→start, auto-stops on budget
-# bash scripts/session-loop.sh budget              # check 5h budget remaining
+# bash scripts/session-loop.sh resume "summary"   # warm end→start, auto-stops on regime=LAND
+# bash scripts/session-loop.sh budget              # report 5h reset countdown (informational)
 
 # Build & query
 make build                 # build + error analysis
@@ -207,16 +207,21 @@ Session NNN Close-Out:
 
 ## Autonomous Proof Loop (`make loop-start`)
 
-For unattended proving that maximizes the 5-hour token budget. No human in the loop.
+For unattended proving over multiple 5-hour rate-limit windows. No human in the loop.
+
+The 5-hour window's "remaining minutes" is a *reset countdown* (when it
+elapses, the token allowance refreshes to 100%) — never a capacity cap.
+The loop stops on **content** signals: regime = LAND, attackable pool
+exhausted, or hard error. (Reframed session 320.)
 
 ### How it works
 
 ```
 Human: make loop-start          # one command, walk away
 Claude: [reads protocol + briefing, picks targets, proves, emits 40-50 events]
-Claude: session-loop.sh resume  # warm end→start cycle, auto-stops on budget
+Claude: session-loop.sh resume  # warm end→start cycle, auto-stops on regime=LAND
 Claude: [reads new briefing, picks next targets, proves, emits]
-Claude: session-loop.sh resume  # budget check: 87% used → AUTO-STOP
+Claude: session-loop.sh resume  # regime=LAND (no attackable work) → AUTO-STOP
 ```
 
 ### Pipeline per iteration

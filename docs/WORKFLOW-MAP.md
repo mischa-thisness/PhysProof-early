@@ -32,9 +32,9 @@ overview; the protocol doc is the fine print.
      │                  │      │  (warm end→start)│
      └────────┬─────────┘      └────────┬─────────┘
               │                         │
-              │                         │ LAND? budget ≥ 85%?
-              │                         │    yes → STOP
-              │                         │    no  → next iteration
+              │                         │ regime = LAND?
+              │                         │    yes → STOP (5h reset countdown
+              │                         │    no  → next iteration  is informational only)
               ▼                         ▼
           commit + push           commit + push, back to PROOF WORK
 ```
@@ -243,8 +243,8 @@ event emitted. Answers "why did the loop stop?" without log diving.
 | Warm-start cache | start-session.sh:103 | Skips build if no .lean changes |
 | Effort audit | end-session.sh:472 | Blocks commit on under-invested targets |
 | Phantom-stub | end-session.sh:797 | Skips commit on empty auto-journal |
-| Budget | session-loop.sh budget | Stops loop at ≥ 85% of 5 h |
-| Regime | session-loop.sh check_regime | Stops loop on LAND (fail-closed) |
+| Reset countdown | session-loop.sh budget | Reports 5h until allowance refresh (informational; never stops loop) |
+| Regime | session-loop.sh check_regime | Stops loop on LAND (fail-closed). Only programmatic stop signal. |
 | Integrity check | INTEGRITY_CHECKS (23 dims) | Warns (not blocks) at session start/end |
 
 ---

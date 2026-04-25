@@ -107,6 +107,7 @@ These are **hard rules**, not defaults. Violating them is a breach of contract.
 8. **NEVER weaken the honest-count framework** to make numbers look better. If the detectors find something, it stays found.
 9. **NEVER operate cross-worktree.** Agents editing Lean files MUST use `isolation: "worktree"`. emit.sh must run from repo root.
 10. **NEVER commit sensitive data.** `.env`, credentials, private keys, 1Password references — these are never tracked.
+11. **NEVER gate work on the 5-hour rate-limit window's "remaining minutes."** That value is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes. Per-target effort is governed by quotas in `docs/EFFORT-PROTOCOL.md`. Window state may be displayed as informational telemetry but never determines whether to start, continue, or end a target. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). (Added session 320.)
 
 ## The proposal queue
 
@@ -175,3 +176,4 @@ When in doubt, err toward asking. The cost of a proposal is one line in a JSON f
 ## Revision log
 
 - **v1.0** (2026-04-24, session 310) — initial contract. Five levels, ten invariants, proposal queue, directives file, meta-review loop.
+- **v1.1** (2026-04-24, session 320) — added invariant #11: never gate work on 5h window time-remaining (reset countdown, not capacity cap). Companion edit to `DIRECTIVES.md` "Reset cycle vs capacity" entry.

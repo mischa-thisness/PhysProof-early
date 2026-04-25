@@ -1,7 +1,16 @@
 #!/bin/bash
 # session-loop.sh — Autonomous session loop orchestrator
 #
-# Chains start→(yield for proof work)→end→start→... until budget exhausted.
+# Chains start→(yield for proof work)→end→start→... until the active arc
+# closes (regime=LAND), the attackable pool is exhausted, a hard error
+# occurs, or the user explicitly stops.
+#
+# NOTE: The 5-hour rate-limit window's "remaining minutes" is a *reset
+# countdown*, NOT a measure of remaining work capacity. When the window
+# elapses, the token allowance refreshes to 100%. Window time is reported
+# as informational telemetry only — never as a stop trigger. Real
+# constraints are content-based (no attackable work) or rate-limit hits
+# (429/529), not "85% of window elapsed." (Reframed 2026-04-24, session 320.)
 #
 # The loop doesn't keep a shell process alive during proof work. It:
 #   1. Runs start-session (cold or warm)
@@ -23,57 +32,56 @@ cd "$(git rev-parse --show-toplevel)"
 ACTION="${1:-start}"
 MSG="${2:-"loop session"}"
 
-# ── Budget check ─────────────────────────────────────────────────────
-# Parses the latest limits event from activity.log to determine if
-# there's enough budget for another loop iteration.
+# ── Reset-countdown reporter ─────────────────────────────────────────
+# Reports the 5-hour rate-limit window state as INFORMATIONAL TELEMETRY.
+# Never returns 1 — window state does not stop the loop.
 #
-# Returns: 0 = budget available, 1 = budget exhausted
-# Prints: budget status line
+# The 5h window is a rate-limit reset cycle: when it elapses, the token
+# allowance refreshes to 100%. "Remaining minutes" is a countdown to
+# refresh, not a measure of work capacity. Shorter remaining = closer
+# to a full reset = MORE tokens available shortly, not fewer.
+#
+# Loop stop signals are content-based (regime=LAND, no attackable work)
+# or hard errors. Rate-limit hits (429/529) are handled separately by
+# the calling agent (retry/wait or pivot activity).
+#
+# Returns: always 0 (telemetry only — never a stop trigger).
+# Prints: reset-countdown status line.
 #
 # Format in activity.log: [HH:MM:SS] limits |  | 5h:USED/CAP/SECS,7d:USED/CAP/SECS
+# (Reframed 2026-04-24, session 320 — was previously a budget-stop gate.)
 check_budget() {
-    local max_pct="${1:-85}"  # stop when 5h usage exceeds this %
+    # The first arg used to be a threshold percent; it's now ignored.
+    # Kept for callsite compatibility.
+    local _ignored_legacy_threshold="${1:-}"
 
     local latest
     latest=$(grep '^\[.*\] limits' JOURNAL/activity.log 2>/dev/null | tail -1)
     if [ -z "$latest" ]; then
-        echo "  Budget: unknown (no limits data in activity.log) — CONTINUE (no-data default)"
-        log_stop_reason "no-op" "budget check: no limits data, continuing by default"
-        return 0  # assume OK if no data
+        echo "  Reset countdown: unknown (no limits data in activity.log)"
+        return 0
     fi
 
     # Extract 5h window: "5h:USED/CAP/SECS_REMAINING"
     local five_h
     five_h=$(echo "$latest" | grep -oP '5h:\K[0-9]+/[0-9]+/[0-9]+')
     if [ -z "$five_h" ]; then
-        echo "  Budget: unknown (could not parse limits) — CONTINUE (parse failure)"
-        log_stop_reason "no-op" "budget check: limits parse failure, continuing by default"
+        echo "  Reset countdown: unknown (could not parse limits)"
         return 0
     fi
 
     local used cap secs_left
     IFS='/' read -r used cap secs_left <<< "$five_h"
 
-    local pct_used=0
+    local pct_elapsed=0
     if [ "$cap" -gt 0 ] 2>/dev/null; then
-        pct_used=$((used * 100 / cap))
+        pct_elapsed=$((used * 100 / cap))
     fi
     local mins_left=$((secs_left / 60))
 
-    echo "  Budget: ${pct_used}% used (${used}/${cap}), ${mins_left}m remaining in 5h window"
+    echo "  Reset countdown: ${mins_left}m until allowance refresh (currently ${pct_elapsed}% of window elapsed; ${used}/${cap})"
 
-    # Stop conditions:
-    # 1. Usage exceeds threshold (leave room for make end)
-    if [ "$pct_used" -ge "$max_pct" ]; then
-        echo "  !! Budget threshold reached (${pct_used}% >= ${max_pct}%) — stop looping"
-        log_stop_reason "budget_pct" "pct_used=${pct_used}%, threshold=${max_pct}%, mins_left=${mins_left}m"
-        return 1
-    fi
-
-    # No time-based cutoff — only stop when usage % exceeds threshold.
-    # The 5h window resets automatically; remaining minutes are informational only.
-    # (Previous protocol text said "< 10 min" — code never enforced that. Aligned 2026-04-20.)
-
+    # Window state never stops the loop — this is telemetry only.
     return 0
 }
 
@@ -96,10 +104,11 @@ log_stop_reason() {
 # PROOF / HOUSEKEEPING / LAND. Returns 0 if the loop should continue,
 # 1 if it should stop. Emits the regime to the dashboard regardless.
 #
-# Addresses session 307's under-scoping: the loop previously only stopped
-# on `budget_pct >= 85%`. If the ready-proof pool is exhausted and no
-# housekeeping signal remains, the loop should terminate with regime=LAND
-# rather than cycle another empty iteration.
+# Since session 320 this is the *only* programmatic loop-stop signal
+# (alongside hard errors). The previous `budget_pct >= 85%` gate was
+# removed: the 5h window time is a reset countdown, not a capacity cap.
+# If the ready-proof pool is exhausted and no housekeeping signal
+# remains, the loop terminates with regime=LAND.
 check_regime() {
     local regime_json
     if ! regime_json=$(python3 scripts/regime-detect.py --json 2>/dev/null); then
@@ -172,7 +181,7 @@ Emit using: `bash scripts/emit.sh TYPE TARGET "message" [depth]`
 - Get stuck: `emit.sh stuck TARGET "blocked: [why]. classified: [type]"`
 - Pivot to new target: `emit.sh pivot TARGET "moving on because: [reason]. next: [new target]"`
 - Recalibrate difficulty: `emit.sh difficulty_revision TARGET "was [old], actually [new] because [why]"`
-- Check budget: `emit.sh pipeline_step budget "N% used, Nm remaining"`
+- Note reset countdown: `emit.sh pipeline_step reset_countdown "Nm until refresh, N% of window elapsed"` (informational; never gates work)
 - Start a cycle: `emit.sh pipeline_step loop "cycling: [summary of iteration]"`
 
 **Audience events (3-5 per iteration, depth=1, write for a general audience):**
@@ -258,14 +267,17 @@ After the SVG is written, the smoke validator runs automatically during
 ### 6. Cycle
 Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
 - **Step 5.5 must be done first — resume does NOT auto-generate SVGs.**
-- This auto-generates your journal, warm-ends, budget-checks, warm-starts
-- If budget exhausted: it auto-stops cleanly. You're done.
-- If budget OK: new briefing is ready. Go back to step 1.
+- This auto-generates your journal, warm-ends, reports the reset countdown
+  (informational), warm-starts.
+- The loop stops only on regime=LAND, exhausted attackable pool, or hard
+  error — NOT on the 5h-window time-remaining (that's a reset countdown,
+  not a capacity cap).
+- New briefing is ready after warm-start. Go back to step 1.
 
 ## KEY RULES
 - NEVER fake a proof. `sorry` is always better than weakening a statement.
 - NEVER go silent. If you're thinking, emit what you're thinking.
-- **NEVER bail early.** Tokens are not scarce — the 5h budget exists to be spent. Before any `sorry` fallback: run `make effort TARGET=<name>`. RED verdict means KEEP TRYING. See docs/EFFORT-PROTOCOL.md.
+- **NEVER bail early.** Tokens are not scarce. The 5h window's "remaining minutes" is a reset countdown — when it elapses, the allowance refreshes. Per-target effort minimums are governed by `docs/EFFORT-PROTOCOL.md`; window time never gates them. Before any `sorry` fallback: run `make effort TARGET=<name>`. RED verdict means KEEP TRYING.
 - **Log every attempt** with `scripts/attempt-log.py` using the strategy-prefix convention (mathlib-lookup / direct / decomposition / alt / parallel / verification / probe / POSTMORTEM). An un-logged attempt is an un-earned bail.
 - **Vocabulary ban.** "Mathlib-blocked" / "needs infrastructure" / "circular" / "false" / "too hard" / "stuck" are banned without a concrete named referent (specific missing lemma, exact Lean error, concrete counterexample). No vague abandonment.
 - **Pivot fast between strategies, persist long on the target.** Same strategy failing twice → escalate to next ladder step; don't tactic-tune. 3 strategies exhausted → `make prove TARGET=<name>` for 3 parallel agents.
@@ -313,27 +325,22 @@ PROTOCOL
         bash scripts/emit.sh calibration "loop_iter_${ITER}" \
             "[auto] iteration $LOOP_ITERATION closed: $MSG" 1 2>/dev/null || true
 
-        # Check budget before starting another iteration
-        if ! check_budget 85; then
-            emit_pipeline "loop" "loop stopping: budget exhausted after $ITER iterations"
-            log_stop_reason "budget_exhausted" "iterations=$ITER, final_end_ran=true"
-            rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
-            echo ""
-            echo "  Loop stopped after $ITER iterations (budget exhausted)."
-            echo "  Final end-session already ran. All work committed and pushed."
-            exit 0
-        fi
+        # Reset countdown — informational only (never stops the loop).
+        # The 5h window's "remaining minutes" is a refresh countdown, not
+        # a capacity cap. (Reframed 2026-04-24, session 320.)
+        check_budget
 
-        # Session 308: regime gate. Budget being healthy isn't enough —
-        # if the regime is LAND, padding another iteration is under-scoping
+        # Session 308: regime gate — the *only* programmatic stop signal.
+        # If the regime is LAND, padding another iteration is under-scoping
         # by construction. Stop gracefully.
         if ! check_regime; then
             emit_pipeline "loop" "loop stopping: regime=LAND after $ITER iterations"
             rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
             echo ""
             echo "  Loop stopped after $ITER iterations (regime=LAND)."
-            echo "  See docs/LAND-CRITERIA.md — landing before budget exhaustion is honest"
-            echo "  when there is no attackable proof work and no detected housekeeping signal."
+            echo "  See docs/LAND-CRITERIA.md — landing on content (no attackable proof"
+            echo "  work, no housekeeping signal) is the honest stop. Reset countdown does"
+            echo "  not factor in: when the 5h window elapses, the allowance refreshes."
             exit 0
         fi
 
@@ -382,21 +389,20 @@ PROTOCOL
         ;;
 
     budget)
-        # Check budget without taking any action
-        # Second arg is threshold % (default 85)
-        BUDGET_THRESHOLD="${2:-85}"
-        [[ "$BUDGET_THRESHOLD" =~ ^[0-9]+$ ]] || BUDGET_THRESHOLD=85
-        check_budget "$BUDGET_THRESHOLD"
-        exit $?
+        # Report the 5h reset countdown (informational telemetry).
+        # Always exits 0 — the window state never gates anything.
+        # The legacy second arg (threshold %) is accepted but ignored.
+        check_budget "${2:-}"
+        exit 0
         ;;
 
     *)
         echo "Usage: session-loop.sh [start|resume|end|budget] [message]"
         echo ""
         echo "  start          Cold start first session, yield for proof work"
-        echo "  resume MSG     Warm end→start, yield (auto-stops if budget exhausted)"
+        echo "  resume MSG     Warm end→start, yield (auto-stops only on regime=LAND or hard error)"
         echo "  end MSG        Final end, teardown loop state"
-        echo "  budget [PCT]   Check if budget allows another iteration (default: 85%)"
+        echo "  budget         Report the 5h reset countdown (informational; never gates work)"
         exit 1
         ;;
 esac

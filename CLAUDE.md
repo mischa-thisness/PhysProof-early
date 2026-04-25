@@ -378,12 +378,12 @@ criteria."* — regime-detect is the missing rule.
 
 ## Autonomous Proof Loop
 
-For unattended proving sessions that maximize the 5-hour token budget:
+For unattended proving sessions:
 
 - `make loop-start` — cold start + writes autonomous protocol to `.session-loop-protocol.md`
-- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle. Stops on budget ≥ 85 % **OR** regime = LAND (session 308).
+- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle. Stops on **regime = LAND** (session 308) or hard error. The 5h rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes to 100 %. Window state never gates the loop. (Reframed session 320.)
 - `make loop-end MSG="final"` — clean teardown
-- `bash scripts/session-loop.sh budget` — check remaining budget
+- `bash scripts/session-loop.sh budget` — report the 5h reset countdown (informational telemetry)
 
 The loop auto-generates journals (`generate-auto-journal.py`), uses warm-start to skip redundant integrity checks (~10s vs ~90s), and emits 40-50 dashboard events per iteration. See `.session-loop-protocol.md` for the full autonomous protocol.
 

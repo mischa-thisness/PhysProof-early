@@ -99,7 +99,7 @@ Run `make honest` to see the breakdown. The "proved" count on the dashboard is t
 
 This project runs sessions of ~5 hours. Each starts with `make session` (briefing, freshness check, budget probe) and ends with `make end` (integrity, honesty, retrospective, dashboard sync, commit-push). Journals land in `JOURNAL/session-NNN.md` with a hand-composed SVG.
 
-For autonomous (unattended) runs: `make loop-start` → the loop iterates → `make loop-end`. The loop auto-stops when the token budget hits 85% or time is low.
+For autonomous (unattended) runs: `make loop-start` → the loop iterates → `make loop-end`. The loop auto-stops when the active arc closes (regime = LAND, attackable pool exhausted, or hard error). The 5h rate-limit window's "remaining minutes" is a *reset countdown* — when it elapses, the token allowance refreshes — and never gates the loop.
 
 See [`docs/SESSION-PROTOCOL.md`](SESSION-PROTOCOL.md) for the full lifecycle.
 
