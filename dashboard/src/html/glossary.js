@@ -43,6 +43,13 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   .nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-size: 11px; padding: 0.8rem 1rem; background: var(--bg2); border-radius: 4px; margin: 0 0 1.8rem; }
   .nav a { color: var(--fg-dim); border-bottom: none; }
   .nav a:hover { color: var(--accent); }
+  /* Embedded mode: shrink padding + widen the column when iframed by the dashboard modal */
+  body.embedded { max-width: 1080px; padding: 1.1rem 1.4rem 3rem; font-size: 13px; line-height: 1.62; }
+  body.embedded h1 { font-size: 1.3rem; }
+  body.embedded .subtitle { margin-bottom: 1.2rem; }
+  body.embedded h2 { margin-top: 1.6rem; }
+  body.embedded h3 { margin-top: 1rem; }
+  body.embedded .nav { margin-bottom: 1.2rem; }
 </style>
 </head>
 <body>

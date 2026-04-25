@@ -59,7 +59,7 @@ const HTML_BODY = `
 </div>
 
 <div id="glossary-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:min(92vw,900px);max-height:92vh;padding:0;display:flex;flex-direction:column;overflow:hidden">
+  <div class="modal-content" style="max-width:min(96vw,1200px);width:96vw;height:92vh;max-height:92vh;padding:0;display:flex;flex-direction:column;overflow:hidden">
     <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);flex:0 0 auto">
       <span id="glossary-modal-title" style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Dashboard Glossary</span>
       <a href="/glossary" target="_blank" rel="noopener" id="glossary-modal-open" title="Open standalone page in a new tab" style="font-size:10px;color:var(--text3);text-decoration:none;border-bottom:1px dotted var(--text3)">open in new tab ↗</a>
