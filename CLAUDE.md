@@ -442,8 +442,8 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 | `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 20 found. |
 | `make benchmark` | `extract-experiment-benchmark.py` | Extract 176 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
-**Current numbers (session 309, regenerated via `make honesty` + `make axiom-matrix`):**
-- **Honest headline done: 768** = 682 genuine + 20 specified (conditional-form) + 66 axiom-discharged + 0 vacuous. 5 stuck (2 FockSpace mathlib-blockers + 3 HonestGaps paper-§8 permanent admissions). Silent axiom-discharge count is 0. Session 309 closed `A4_invariance_under_benchmark_revision` via the careful-statement move (paper V2-SCOPE §iv) — +1 genuine.
+**Current numbers (session 314, regenerated via `make honesty` + `make axiom-matrix`):**
+- **Honest headline done: 768** = 683 genuine + 20 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. 5 stuck (2 FockSpace mathlib-blockers + 3 HonestGaps paper-§8 permanent admissions); 2 attackable open in the FockSpace continuity harness (sibling file). Silent axiom-discharge count is 0. Session 309 closed `A4_invariance_under_benchmark_revision` via the careful-statement move (paper V2-SCOPE §iv); session 314 retired `physproof_A1_alphabetization_closure_axiom` and `physproof_alphabetizer_kleene_srt_axiom` via the same precedent (134 → 132 axioms).
 - **133 axioms across ≈54 files.** Stratification levels: 10 at mathlib-debt (L2), 27 at physics-standard (L3), 27 at physics-extended (L4; includes 5 new from session-306 SheafOfSorries research-direction axioms), 69 at placeholder (L5). Average trust level ≈2.55.
 - **222 nodes total** (up from 218 with session-306 Metatheory additions).
 - **~33% of axioms have experimental coverage** via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.

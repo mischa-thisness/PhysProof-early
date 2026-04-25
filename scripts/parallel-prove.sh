@@ -25,6 +25,10 @@ TARGET="${1:-}"
 DRY_RUN=false
 AUTO=false
 
+# Session ID: use $SESSION_ID if exported, else .session-number, else most-recent journal, else 0.
+# Fixes session-315 'unbound variable' under `set -u` when invoked outside a loop.
+SESSION_ID="${SESSION_ID:-$(cat .session-number 2>/dev/null || ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo 0)}"
+
 for arg in "$@"; do
     case "$arg" in
         --dry-run) DRY_RUN=true ;;

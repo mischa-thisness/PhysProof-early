@@ -25,7 +25,7 @@ the demonstration **visible, continuous, and accelerating**.
 
 ### Pillar 1: Yang-Mills Mass Gap ($1M Millennium Prize)
 
-**Current state (session 309):** 0 attackable open, 5 stuck (2 FockSpace Mathlib-blockers + 3 paper-§8 permanent admissions), 768 headline done (682 genuine + 20 specified + 66 axiom-discharged + 0 vacuous). Both FockSpace-stuck sorrys are in the same file — see the architectural note below. Two attack strategies formalized (lattice + Euclidean/OS).
+**Current state (session 314):** 2 attackable open (FockSpace continuity harness step 1), 5 stuck (2 FockSpace completeness Mathlib-blockers + 3 paper-§8 permanent admissions), 768 headline done (683 genuine + 20 specified + 65 axiom-discharged + 0 vacuous). The continuity-harness sorrys live in a sibling file isolating step 1 of the FockSpace refactor; the legacy completeness sorrys remain in FockSpace.lean. Two attack strategies formalized (lattice + Euclidean/OS).
 
 **The FockSpace architectural pause (sessions 266–273 carry-forward):**
 The FockSpace refactor has now been deferred 8 consecutive sessions. Session
