@@ -64,9 +64,6 @@ body {
 .pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
 .pp-stat-sep { color: var(--border); font-size: 9px; user-select: none; opacity: 0.28; margin: 0 -2px; }
-.pp-stat-anchor-row { display: inline-flex; gap: 6px; align-items: baseline; }
-.pp-stat-anchor { display: inline-flex; gap: 2px; align-items: baseline; font-size: 12px; font-weight: 700; }
-.pp-stat-anchor .d { font-size: 10px; transform: translateY(-1px); display: inline-block; }
 .pp-progress { display: flex; align-items: center; gap: 8px; }
 .pp-progress-bar { width: 80px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .pp-progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }
