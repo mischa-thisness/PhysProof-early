@@ -3775,6 +3775,185 @@ private lemma creationComponent_tprod_norm_sq_le
     rw [← hsq_g]; ring
   exact heq.le
 
+/-! ### Phase C step 3d (session 320): sesquilinear lift to general elements
+
+The pure-tensor off-diagonal CCR identity
+`creationComponent_tprod_inner_decomp_off_diag` lifts to all
+`(ψ, η) ∈ Sym^(n+1) h × Sym^(n+1) h` by sesquilinearity. Both sides are
+linear in `η` (creation/annihilation are linear maps; `bosonSectorInner`
+is linear in its right argument) and conjugate-linear in `ψ`. The proof
+mirrors `annihilationComponent_adjoint` (FockSpace.lean §x.7), using a
+double `AddCon.induction_on` to reduce to PiTensor representatives,
+followed by nested `PiTensorProduct.induction_on'`. The diagonal restriction
+`ψ = η` then yields the operator-form CCR
+`‖a*(f) ψ‖²_{Sym^(n+2)} = ‖f‖² · ‖ψ‖²_{Sym^(n+1)} + ‖a(f) ψ‖²_{Sym^n}`,
+which closes the operator bound on `creationComponent` by induction on n. -/
+
+/-- **Off-diagonal sector-level CCR identity, lifted to general elements**.
+
+    Extends `creationComponent_tprod_inner_decomp_off_diag` from
+    `(⊗ₛg, ⊗ₛk)` to all `(ψ, η) ∈ BosonNParticleSpace h (n+1) ×
+    BosonNParticleSpace h (n+1)` via sesquilinearity. The diagonal case
+    `ψ = η` gives the operator-form CCR
+    `‖a*(f) ψ‖² = ‖f‖² · ‖ψ‖² + ‖a(f) ψ‖²`, which is the load-bearing
+    identity for the inductive operator-bound proof on
+    `creationComponent`. -/
+private lemma creationComponent_inner_decomp_general {n : ℕ}
+    (f : h) (ψ η : BosonNParticleSpace h (n + 1)) :
+    bosonSectorInner h (n + 2)
+        (creationComponent h f (n + 1) ψ)
+        (creationComponent h f (n + 1) η)
+      = @inner ℂ h _ f f
+          * bosonSectorInner h (n + 1) ψ η
+        + bosonSectorInner h n
+            (annihilationComponent h f n ψ)
+            (annihilationComponent h f n η) := by
+  -- Reduce ψ, η to PiTensor representatives.
+  suffices H : ∀ (a b : ⨂[ℂ] (_ : Fin (n + 1)), h),
+      bosonSectorInner h (n + 2)
+          (creationComponent h f (n + 1)
+            ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' a))
+          (creationComponent h f (n + 1)
+            ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b))
+        = @inner ℂ h _ f f
+            * bosonSectorInner h (n + 1)
+                ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' a)
+                ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b)
+          + bosonSectorInner h n
+              (annihilationComponent h f n
+                ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' a))
+              (annihilationComponent h f n
+                ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b)) by
+    induction ψ using AddCon.induction_on with
+    | H a =>
+      induction η using AddCon.induction_on with
+      | H b => exact H a b
+  -- Nested induction on a (outer) and b (inner).
+  intro a
+  refine a.induction_on' (fun {c g} => ?_) (fun {a₁ a₂} iha₁ iha₂ => ?_)
+  · -- Outer case: a = tprodCoeff c g.  Inner induction on b.
+    intro b
+    refine b.induction_on' (fun {d k} => ?_) (fun {b₁ b₂} ihb₁ ihb₂ => ?_)
+    · -- Generator-generator case.
+      have h_mk_a : ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk'
+            (PiTensorProduct.tprodCoeff ℂ c g) :
+              BosonNParticleSpace h (n + 1)) = c • SymmetricPower.tprod ℂ g := by
+        rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]; rfl
+      have h_mk_b : ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk'
+            (PiTensorProduct.tprodCoeff ℂ d k) :
+              BosonNParticleSpace h (n + 1)) = d • SymmetricPower.tprod ℂ k := by
+        rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]; rfl
+      rw [h_mk_a, h_mk_b]
+      -- Push c, d through creation and annihilation via LinearMap.map_smul (as `have`).
+      have h_cre_c : (creationComponent h f (n + 1)) (c • SymmetricPower.tprod ℂ g) =
+          c • (creationComponent h f (n + 1)) (SymmetricPower.tprod ℂ g) :=
+        LinearMap.map_smul (creationComponent h f (n + 1)) c (SymmetricPower.tprod ℂ g)
+      have h_cre_d : (creationComponent h f (n + 1)) (d • SymmetricPower.tprod ℂ k) =
+          d • (creationComponent h f (n + 1)) (SymmetricPower.tprod ℂ k) :=
+        LinearMap.map_smul (creationComponent h f (n + 1)) d (SymmetricPower.tprod ℂ k)
+      have h_ann_c : (annihilationComponent h f n) (c • SymmetricPower.tprod ℂ g) =
+          c • (annihilationComponent h f n) (SymmetricPower.tprod ℂ g) :=
+        LinearMap.map_smul (annihilationComponent h f n) c (SymmetricPower.tprod ℂ g)
+      have h_ann_d : (annihilationComponent h f n) (d • SymmetricPower.tprod ℂ k) =
+          d • (annihilationComponent h f n) (SymmetricPower.tprod ℂ k) :=
+        LinearMap.map_smul (annihilationComponent h f n) d (SymmetricPower.tprod ℂ k)
+      rw [h_cre_c, h_cre_d, h_ann_c, h_ann_d]
+      -- Pull out c, d via bSI sesquilinearity, packaged as `have`s, then
+      -- combine with the pure-tensor identity via `linear_combination`.
+      have h_lhs_smul :
+          bosonSectorInner h (n + 2)
+              (c • creationComponent h f (n + 1) (SymmetricPower.tprod ℂ g))
+              (d • creationComponent h f (n + 1) (SymmetricPower.tprod ℂ k))
+            = starRingEnd ℂ c * d *
+                bosonSectorInner h (n + 2)
+                  (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ g))
+                  (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ k)) := by
+        have h1 := bosonSectorInner_smul_left h (n + 2) c
+              (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ g))
+              (d • creationComponent h f (n + 1) (SymmetricPower.tprod ℂ k))
+        have h2 := bosonSectorInner_smul_right h (n + 2) d
+              (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ g))
+              (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ k))
+        linear_combination h1 + (starRingEnd ℂ c) * h2
+      have h_rhs1_smul :
+          bosonSectorInner h (n + 1) (c • SymmetricPower.tprod ℂ g)
+              (d • SymmetricPower.tprod ℂ k)
+            = starRingEnd ℂ c * d *
+                bosonSectorInner h (n + 1) (SymmetricPower.tprod ℂ g)
+                  (SymmetricPower.tprod ℂ k) := by
+        have h1 := bosonSectorInner_smul_left h (n + 1) c
+              (SymmetricPower.tprod ℂ g) (d • SymmetricPower.tprod ℂ k)
+        have h2 := bosonSectorInner_smul_right h (n + 1) d
+              (SymmetricPower.tprod ℂ g) (SymmetricPower.tprod ℂ k)
+        linear_combination h1 + (starRingEnd ℂ c) * h2
+      have h_rhs2_smul :
+          bosonSectorInner h n
+              (c • annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+              (d • annihilationComponent h f n (SymmetricPower.tprod ℂ k))
+            = starRingEnd ℂ c * d *
+                bosonSectorInner h n
+                  (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+                  (annihilationComponent h f n (SymmetricPower.tprod ℂ k)) := by
+        have h1 := bosonSectorInner_smul_left h n c
+              (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+              (d • annihilationComponent h f n (SymmetricPower.tprod ℂ k))
+        have h2 := bosonSectorInner_smul_right h n d
+              (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+              (annihilationComponent h f n (SymmetricPower.tprod ℂ k))
+        linear_combination h1 + (starRingEnd ℂ c) * h2
+      have h_pt := creationComponent_tprod_inner_decomp_off_diag h f g k
+      linear_combination h_lhs_smul + (starRingEnd ℂ c * d) * h_pt
+        - (@inner ℂ h _ f f) * h_rhs1_smul - h_rhs2_smul
+    · -- Inner additive: b = b₁ + b₂.
+      set mka : BosonNParticleSpace h (n + 1) :=
+        (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk'
+          (PiTensorProduct.tprodCoeff ℂ c g) with hmka_def
+      set mkb₁ : BosonNParticleSpace h (n + 1) :=
+        (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b₁ with hmkb₁_def
+      set mkb₂ : BosonNParticleSpace h (n + 1) :=
+        (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b₂ with hmkb₂_def
+      have h_mk_add :
+          ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' (b₁ + b₂) :
+            BosonNParticleSpace h (n + 1)) = mkb₁ + mkb₂ :=
+        (AddCon.mk' _).map_add b₁ b₂
+      have h_cre_add : (creationComponent h f (n + 1)) (mkb₁ + mkb₂) =
+          (creationComponent h f (n + 1)) mkb₁ +
+          (creationComponent h f (n + 1)) mkb₂ :=
+        LinearMap.map_add (creationComponent h f (n + 1)) _ _
+      have h_ann_add : (annihilationComponent h f n) (mkb₁ + mkb₂) =
+          (annihilationComponent h f n) mkb₁ + (annihilationComponent h f n) mkb₂ :=
+        LinearMap.map_add (annihilationComponent h f n) _ _
+      rw [h_mk_add, h_cre_add, h_ann_add,
+          bosonSectorInner_add_right h (n + 2) (creationComponent h f (n + 1) mka) _ _,
+          bosonSectorInner_add_right h (n + 1) mka mkb₁ mkb₂,
+          bosonSectorInner_add_right h n (annihilationComponent h f n mka) _ _,
+          mul_add]
+      linear_combination ihb₁ + ihb₂
+  · -- Outer additive: a = a₁ + a₂.
+    intro b
+    set mka₁ : BosonNParticleSpace h (n + 1) :=
+      (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' a₁ with hmka₁_def
+    set mka₂ : BosonNParticleSpace h (n + 1) :=
+      (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' a₂ with hmka₂_def
+    set mkb : BosonNParticleSpace h (n + 1) :=
+      (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b with hmkb_def
+    have h_mk_add :
+        ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' (a₁ + a₂) :
+          BosonNParticleSpace h (n + 1)) = mka₁ + mka₂ :=
+      (AddCon.mk' _).map_add a₁ a₂
+    have h_cre_add : (creationComponent h f (n + 1)) (mka₁ + mka₂) =
+        (creationComponent h f (n + 1)) mka₁ + (creationComponent h f (n + 1)) mka₂ :=
+      LinearMap.map_add (creationComponent h f (n + 1)) _ _
+    have h_ann_add : (annihilationComponent h f n) (mka₁ + mka₂) =
+        (annihilationComponent h f n) mka₁ + (annihilationComponent h f n) mka₂ :=
+      LinearMap.map_add (annihilationComponent h f n) _ _
+    rw [h_mk_add, h_cre_add, h_ann_add,
+        bosonSectorInner_add_left h (n + 2) _ _ (creationComponent h f (n + 1) mkb),
+        bosonSectorInner_add_left h (n + 1) mka₁ mka₂ mkb,
+        bosonSectorInner_add_left h n _ _ (annihilationComponent h f n mkb),
+        mul_add]
+    linear_combination iha₁ b + iha₂ b
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
