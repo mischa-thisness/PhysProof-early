@@ -4631,3 +4631,77 @@ error: build failed
 [10:54:09] pipeline_step | honesty | counts: 684g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
 [10:54:10] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-769), 0 ready
 [10:54:10] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[10:55:04] context |  | 548390/1000000
+[10:55:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 769,
+  "build_status": "clean",
+  "build_age_s": 1132,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    5,
+    7,
+    7
+  ],
+  "session_elapsed_min": 768,
+  "ts": "2026-04-25T10:55:06"
+}
+[10:55:15] session_end | 321 | Continuation of session 320's Phase C work. Session 320 landed the. 0 open, 0 done
+[10:55:15] context |  | 548390/1000000
+[10:55:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 769,
+  "build_status": "clean",
+  "build_age_s": 1143,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    5,
+    7,
+    7
+  ],
+  "session_elapsed_min": 768,
+  "ts": "2026-04-25T10:55:17"
+}
+[10:56:09] context |  | 548390/1000000
+[10:56:11] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 769,
+  "build_status": "clean",
+  "build_age_s": 1197,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    5,
+    7,
+    7
+  ],
+  "session_elapsed_min": 769,
+  "ts": "2026-04-25T10:56:11"
+}
+[10:57:04] pipeline_step | complete | session 321 complete: +-769 proofs, 0 done, 193s
+[12:26:04] pipeline_step | honesty | counts: 684g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[12:26:05] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-769), 0 ready
+[12:26:05] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

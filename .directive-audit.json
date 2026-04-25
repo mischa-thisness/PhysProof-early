@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-04-25T16:54:11Z",
+  "generated_at": "2026-04-25T18:26:06Z",
   "sessions_audited": 10,
   "directives_total": 33,
   "counts_by_status": {
@@ -19,8 +19,8 @@
     {
       "directive": "[pre-s310] NEVER manually emit `session_end` \u2014 `make end` handles it.",
       "status": "warn",
-      "evidence": "5 session_end events \u2014 verify not manual",
-      "count": 5,
+      "evidence": "6 session_end events \u2014 verify not manual",
+      "count": 6,
       "rule": "audit_no_manual_session_end"
     },
     {
@@ -61,8 +61,8 @@
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
       "status": "warn",
-      "evidence": "2 dashboard commits, 0 deploys detected",
-      "count": 2,
+      "evidence": "1 dashboard commits, 0 deploys detected",
+      "count": 1,
       "rule": "audit_auto_deploy"
     },
     {
