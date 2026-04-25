@@ -264,6 +264,12 @@ def extract_benchmark():
     domain_counts = defaultdict(int)
     pass_count = 0
     fail_count = 0
+    sorry_free_exp_count = 0
+    with_doi_count = 0
+    lab_counts = defaultdict(int)
+    year_counts = defaultdict(int)
+    phase_counts = defaultdict(int)
+    file_exp_counts = defaultdict(int)
 
     for filepath in lean_files:
         exps = parse_experiment_blocks(filepath)
@@ -287,11 +293,44 @@ def extract_benchmark():
 
             experiments.append(normalized)
             domain_counts[domain] += 1
+            file_exp_counts[basename] += 1
 
             if normalized.get('pass') is True:
                 pass_count += 1
             elif normalized.get('pass') is False:
                 fail_count += 1
+
+            if normalized.get('sorry_free'):
+                sorry_free_exp_count += 1
+            if normalized.get('doi'):
+                with_doi_count += 1
+            lab = (normalized.get('lab') or '').strip()
+            if lab:
+                lab_counts[lab] += 1
+            yr = normalized.get('year')
+            if isinstance(yr, int) and yr > 0:
+                year_counts[yr] += 1
+            ph = normalized.get('phase')
+            if ph is not None:
+                phase_counts[str(ph)] += 1
+
+    # Derived rollups
+    years_seen = sorted(year_counts.keys()) if year_counts else []
+    year_min = years_seen[0] if years_seen else None
+    year_max = years_seen[-1] if years_seen else None
+    decade_counts = defaultdict(int)
+    for y, n in year_counts.items():
+        decade_counts[(y // 10) * 10] += n
+
+    top_labs = sorted(lab_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
+    top_files = sorted(file_exp_counts.items(),
+                       key=lambda kv: (-kv[1], kv[0]))[:5]
+
+    total_exp = len(experiments)
+    pass_rate = (pass_count / total_exp) if total_exp else 0.0
+    sorry_free_rate = (sorry_free_exp_count / total_exp) if total_exp else 0.0
+    doi_rate = (with_doi_count / total_exp) if total_exp else 0.0
+    avg_per_file = (total_exp / file_count) if file_count else 0.0
 
     # Build the output
     now = datetime.now(timezone.utc).isoformat()
@@ -307,15 +346,29 @@ def extract_benchmark():
         "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
         "generated": now,
         "stats": {
-            "total_experiments": len(experiments),
+            "total_experiments": total_exp,
             "total_files": file_count,
             "domains": dict(sorted(domain_counts.items())),
             "pass_count": pass_count,
             "fail_count": fail_count,
+            "pass_rate": round(pass_rate, 4),
             "sorry_free_files": sum(
                 1 for f in lean_files
                 if parse_experiment_blocks(f) and is_sorry_free(f, open_sorry_files)
             ),
+            "sorry_free_experiments": sorry_free_exp_count,
+            "sorry_free_rate": round(sorry_free_rate, 4),
+            "with_doi": with_doi_count,
+            "doi_rate": round(doi_rate, 4),
+            "unique_labs": len(lab_counts),
+            "top_labs": [{"lab": k, "count": v} for k, v in top_labs],
+            "top_files": [{"file": k, "count": v} for k, v in top_files],
+            "avg_per_file": round(avg_per_file, 2),
+            "year_min": year_min,
+            "year_max": year_max,
+            "year_span": (year_max - year_min) if (year_min and year_max) else 0,
+            "decades": dict(sorted(decade_counts.items())),
+            "phases": dict(sorted(phase_counts.items())),
         },
         "experiments": experiments,
     }

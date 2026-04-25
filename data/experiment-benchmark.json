@@ -2,7 +2,7 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-04-25T03:36:13.679425+00:00",
+  "generated": "2026-04-25T14:21:50.495911+00:00",
   "stats": {
     "total_experiments": 176,
     "total_files": 51,
@@ -17,7 +17,79 @@
     },
     "pass_count": 174,
     "fail_count": 2,
-    "sorry_free_files": 51
+    "pass_rate": 0.9886,
+    "sorry_free_files": 51,
+    "sorry_free_experiments": 176,
+    "sorry_free_rate": 1.0,
+    "with_doi": 171,
+    "doi_rate": 0.9716,
+    "unique_labs": 96,
+    "top_labs": [
+      {
+        "lab": "PDG",
+        "count": 27
+      },
+      {
+        "lab": "CODATA",
+        "count": 11
+      },
+      {
+        "lab": "PhysProof (causal-set self-measurement)",
+        "count": 9
+      },
+      {
+        "lab": "EHT",
+        "count": 5
+      },
+      {
+        "lab": "LIGO",
+        "count": 4
+      }
+    ],
+    "top_files": [
+      {
+        "file": "ParticleZooTest.lean",
+        "count": 14
+      },
+      {
+        "file": "FundamentalConstantsTest.lean",
+        "count": 8
+      },
+      {
+        "file": "GravitationalWaveTest.lean",
+        "count": 6
+      },
+      {
+        "file": "AsymptoticFreedomTest.lean",
+        "count": 5
+      },
+      {
+        "file": "GlueballTest.lean",
+        "count": 5
+      }
+    ],
+    "avg_per_file": 3.45,
+    "year_min": 1929,
+    "year_max": 2026,
+    "year_span": 97,
+    "decades": {
+      "1920": 1,
+      "1940": 2,
+      "1950": 1,
+      "1960": 6,
+      "1970": 6,
+      "1980": 12,
+      "1990": 9,
+      "2000": 22,
+      "2010": 49,
+      "2020": 68
+    },
+    "phases": {
+      "1": 8,
+      "10": 100,
+      "3": 22,
+      "4": 46
+    }
   },
   "experiments": [
     {

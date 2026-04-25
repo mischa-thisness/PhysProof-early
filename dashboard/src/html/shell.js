@@ -2995,13 +2995,142 @@ function showStatTip(which) {
         + '<strong>Not loaded.</strong> <code>data/experiment-benchmark.json</code> has not yet been bundled into the dashboard intelligence payload. Run <code>python3 scripts/extract-experiment-benchmark.py</code> then <code>bash scripts/push-dashboard.sh</code> to surface the stats.</div>';
     } else {
       var domKeys = Object.keys(ebS.domains || {}).sort();
-      exHtml += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">';
-      exHtml += '<div style="background:var(--bg2);padding:10px;border-radius:6px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--cyan)">' + ebS.total_experiments + '</div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">experiments</div></div>';
-      exHtml += '<div style="background:var(--bg2);padding:10px;border-radius:6px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--text2)">' + (ebS.total_files || '—') + '</div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">files</div></div>';
-      exHtml += '<div style="background:var(--bg2);padding:10px;border-radius:6px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--green)">' + (ebS.pass_count || 0) + '</div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">pass</div></div>';
+      var totalExp = ebS.total_experiments || 0;
+      var totalFiles = ebS.total_files || 0;
+      var passN = ebS.pass_count || 0;
       var _failN = ebS.fail_count || 0;
-      exHtml += '<div style="background:var(--bg2);padding:10px;border-radius:6px;text-align:center"><div style="font-size:22px;font-weight:700;color:' + (_failN ? 'var(--amber)' : 'var(--text2)') + '">' + _failN + '</div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">fail</div></div>';
+      var passRate = (typeof ebS.pass_rate === 'number') ? ebS.pass_rate : (totalExp ? passN / totalExp : 0);
+      var failRate = totalExp ? (_failN / totalExp) : 0;
+      var sorryFreeFiles = ebS.sorry_free_files || 0;
+      var sorryFreeExp = ebS.sorry_free_experiments || 0;
+      var sorryFreeRate = (typeof ebS.sorry_free_rate === 'number') ? ebS.sorry_free_rate : (totalExp ? sorryFreeExp / totalExp : 0);
+      var withDoi = ebS.with_doi || 0;
+      var doiRate = (typeof ebS.doi_rate === 'number') ? ebS.doi_rate : (totalExp ? withDoi / totalExp : 0);
+      var uniqueLabs = ebS.unique_labs || 0;
+      var avgPerFile = (typeof ebS.avg_per_file === 'number') ? ebS.avg_per_file : (totalFiles ? (totalExp / totalFiles) : 0);
+      var yearMin = ebS.year_min || null;
+      var yearMax = ebS.year_max || null;
+      var yearSpan = ebS.year_span || (yearMin && yearMax ? (yearMax - yearMin) : 0);
+      var domainCount = domKeys.length;
+      var pct = function(x) { return (x * 100).toFixed(x >= 0.995 ? 0 : 1) + '%'; };
+      var fmtTs = function(iso) {
+        if (!iso) return '';
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          var now = Date.now();
+          var diffMin = Math.round((now - d.getTime()) / 60000);
+          if (diffMin < 1) return 'just now';
+          if (diffMin < 60) return diffMin + 'm ago';
+          if (diffMin < 60 * 24) return Math.round(diffMin / 60) + 'h ago';
+          return Math.round(diffMin / (60 * 24)) + 'd ago';
+        } catch (_e) { return ''; }
+      };
+      var generatedAgo = fmtTs(ebBundle && ebBundle.generated);
+
+      // Header status bar — primary stats
+      exHtml += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px">';
+      exHtml += '<div style="background:var(--bg2);padding:10px 8px;border-radius:6px;text-align:center;border-top:2px solid var(--cyan)">'
+        + '<div style="font-size:22px;font-weight:700;color:var(--cyan);line-height:1.1">' + totalExp + '</div>'
+        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px">experiments</div>'
+        + '<div style="font-size:9px;color:var(--text3);margin-top:2px">~' + avgPerFile.toFixed(1) + ' / file</div>'
+        + '</div>';
+      exHtml += '<div style="background:var(--bg2);padding:10px 8px;border-radius:6px;text-align:center;border-top:2px solid var(--text3)">'
+        + '<div style="font-size:22px;font-weight:700;color:var(--text);line-height:1.1">' + (totalFiles || '—') + '</div>'
+        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px">files</div>'
+        + '<div style="font-size:9px;color:var(--text3);margin-top:2px">' + sorryFreeFiles + ' sorry-free</div>'
+        + '</div>';
+      exHtml += '<div style="background:var(--bg2);padding:10px 8px;border-radius:6px;text-align:center;border-top:2px solid var(--green)">'
+        + '<div style="font-size:22px;font-weight:700;color:var(--green);line-height:1.1">' + passN + '</div>'
+        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px">pass</div>'
+        + '<div style="font-size:9px;color:var(--green);margin-top:2px;opacity:0.85">' + pct(passRate) + '</div>'
+        + '</div>';
+      exHtml += '<div style="background:var(--bg2);padding:10px 8px;border-radius:6px;text-align:center;border-top:2px solid ' + (_failN ? 'var(--amber)' : 'var(--text3)') + '">'
+        + '<div style="font-size:22px;font-weight:700;color:' + (_failN ? 'var(--amber)' : 'var(--text2)') + ';line-height:1.1">' + _failN + '</div>'
+        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px">fail</div>'
+        + '<div style="font-size:9px;color:' + (_failN ? 'var(--amber)' : 'var(--text3)') + ';margin-top:2px;opacity:0.85">' + (_failN ? pct(failRate) : '0%') + '</div>'
+        + '</div>';
       exHtml += '</div>';
+
+      // Pass-rate progress strip
+      exHtml += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:10px;color:var(--text3)">'
+        + '<span style="text-transform:uppercase;letter-spacing:0.06em;font-weight:600">pass rate</span>'
+        + '<div style="flex:1;height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;position:relative">'
+        +   '<div style="position:absolute;left:0;top:0;bottom:0;width:' + (passRate * 100).toFixed(2) + '%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div>'
+        + '</div>'
+        + '<span style="color:var(--text2);font-variant-numeric:tabular-nums">' + passN + ' / ' + totalExp + '</span>'
+        + '<span style="color:var(--green);font-weight:700;font-variant-numeric:tabular-nums;min-width:48px;text-align:right">' + pct(passRate) + '</span>'
+        + '</div>';
+
+      // Secondary stats — domains, labs, DOI, year span, sorry-free
+      exHtml += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px">';
+      var _scell = function(value, label, sub, color) {
+        return '<div style="background:var(--bg2);padding:8px 6px;border-radius:5px;text-align:center;border:1px solid var(--border)">'
+          + '<div style="font-size:15px;font-weight:700;color:' + (color || 'var(--text)') + ';line-height:1.1">' + value + '</div>'
+          + '<div style="font-size:8px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-top:3px">' + label + '</div>'
+          + (sub ? '<div style="font-size:8px;color:var(--text3);margin-top:2px;opacity:0.85">' + sub + '</div>' : '')
+          + '</div>';
+      };
+      exHtml += _scell(domainCount, 'domains', domKeys.length ? esc(domKeys[0].replace(/_/g, ' ').slice(0, 12)) + '…' : '', 'var(--purple)');
+      exHtml += _scell(uniqueLabs, 'labs', 'observatories', 'var(--cyan)');
+      exHtml += _scell(withDoi, 'with DOI', pct(doiRate) + ' coverage', 'var(--text)');
+      exHtml += _scell(sorryFreeExp, 'sorry-free', pct(sorryFreeRate), 'var(--green)');
+      exHtml += _scell(
+        (yearMin && yearMax) ? (yearMin + '–' + (yearMax % 100 < 10 ? '0' + (yearMax % 100) : (yearMax % 100))) : '—',
+        'year span',
+        yearSpan ? (yearSpan + ' yr range') : '',
+        'var(--amber)'
+      );
+      exHtml += '</div>';
+
+      // Top labs strip
+      var topLabs = (ebS.top_labs || []).slice(0, 5);
+      if (topLabs.length) {
+        exHtml += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;font-size:10px;color:var(--text3)">'
+          + '<span style="text-transform:uppercase;letter-spacing:0.06em;font-weight:600;color:var(--text3);margin-right:2px">top sources</span>';
+        topLabs.forEach(function(t) {
+          // Strip "(...)" suffixes without using \( in regex — esbuild's
+          // template-literal pipeline strips single backslashes (see line ~10131
+          // for the same gotcha). Use indexOf so the build is robust.
+          var labRaw = (t.lab || '').toString();
+          var _pi = labRaw.indexOf(' (');
+          var labName = (_pi > 0) ? labRaw.slice(0, _pi) : labRaw;
+          exHtml += '<span style="background:var(--bg2);padding:3px 8px;border-radius:11px;border:1px solid var(--border);color:var(--text2);font-size:10px">'
+            + '<strong style="color:var(--text)">' + esc(labName) + '</strong>'
+            + ' <span style="color:var(--text3);font-variant-numeric:tabular-nums">' + t.count + '</span>'
+            + '</span>';
+        });
+        exHtml += '</div>';
+      }
+
+      // Decade distribution sparkline
+      var decadesObj = ebS.decades || {};
+      var decadeKeys = Object.keys(decadesObj).map(function(k) { return parseInt(k, 10); }).filter(function(k) { return !isNaN(k); }).sort(function(a, b) { return a - b; });
+      if (decadeKeys.length) {
+        var decMax = 0;
+        decadeKeys.forEach(function(d) { if (decadesObj[d] > decMax) decMax = decadesObj[d]; });
+        exHtml += '<div style="display:flex;align-items:flex-end;gap:3px;margin-bottom:10px;padding:8px 10px;background:var(--bg2);border-radius:5px">'
+          + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-right:6px;align-self:center">decades</div>';
+        decadeKeys.forEach(function(d) {
+          var n = decadesObj[d] || 0;
+          var h = decMax ? Math.max(2, Math.round((n / decMax) * 26)) : 2;
+          var label = (d % 100 < 10 ? '0' + (d % 100) : (d % 100)) + 's';
+          exHtml += '<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;min-width:18px">'
+            + '<div style="font-size:8px;color:var(--text3);font-variant-numeric:tabular-nums">' + n + '</div>'
+            + '<div title="' + d + 's: ' + n + ' experiments" style="width:100%;height:' + h + 'px;background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:2px 2px 0 0;opacity:' + (0.4 + 0.6 * (decMax ? n / decMax : 0)).toFixed(2) + '"></div>'
+            + '<div style="font-size:8px;color:var(--text3);font-variant-numeric:tabular-nums">’' + label + '</div>'
+            + '</div>';
+        });
+        exHtml += '</div>';
+      }
+
+      // Generated-at meta line
+      if (generatedAgo) {
+        exHtml += '<div style="font-size:9px;color:var(--text3);text-align:right;margin:-4px 0 8px;letter-spacing:0.04em">'
+          + 'regenerated ' + esc(generatedAgo)
+          + '</div>';
+      }
+
       exHtml += '<div style="font-size:12px;font-weight:700;color:var(--heading-color);margin:14px 0 6px">Domain coverage</div>';
       exHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">';
       domKeys.forEach(function(k) {
