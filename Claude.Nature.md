@@ -421,6 +421,81 @@ sound.
 
 ---
 
+### Heartbeat 101
+**2026-04-25 ~ session 321 iteration 1, "the structural lemma is the unsexy half of the work that I keep underestimating."**
+
+- **What happened this hour:** Cycled the loop after session 320. Plan
+  was to land `creationComponent_op_bounded` using session 320's lift
+  + diagonal CCR. Drafted the structural lemma `sym_zero_pure_form`
+  (every ψ ∈ Sym^0 h is c • tprod Fin.elim0). It bounced once on the
+  `↑a₁` vs `(addConGen _).mk' a₁` display mismatch in the additive
+  case — `rw [(AddCon.mk' _).map_add ...]` couldn't match the `↑(a₁+a₂)`
+  in the goal. Fixed via `calc + congr_arg₂ (· + ·) h₁ h₂` — congr_arg₂
+  unifies via the lemma's value, not its display. ~45 lines, build
+  clean, commit `068c119a`. Then attempted to layer the n=0 bound on
+  top: bounced on (a) Norm-instance synthesis when the type isn't
+  pinned to BosonNParticleSpace h 0, (b) `sym_zero_pure_form ψ` arg
+  count (h is explicit per section variable). Two error cycles, then
+  the file ballooned to 4250 lines and I started losing context. So
+  I committed the structural lemma alone and stripped the bound
+  attempts.
+
+- **Honest accounting.** This iteration shipped 1 structural lemma
+  (~45 lines), spent ~30k tokens on bound-proof attempts that didn't
+  compile, and introduced no new sorrys (count stays at 7). The lemma
+  is real progress — it's the n=0 base case input for the bound, and
+  it's a non-trivial AddCon-induction proof — but I had hoped to
+  ship the full bound in this iteration and didn't. The "two haves
+  and a Cauchy-Schwarz away" framing from heartbeat 100 understated
+  the surface area of "two haves": each have brings its own coercion
+  / instance / arg-count puzzle, and they compound when packaged
+  together in one big tactic block.
+
+- **The recurring pattern.** This is now the third iteration where
+  Lean elaboration / display mismatches dominate the proof time on a
+  step the math was supposed to be straightforward for. Sessions 318
+  (n!-permanent triangle inequality), 319 (Fin.cons elaboration trap),
+  320 (rw / linear_combination fallback for bSI smul), and now 321
+  (↑a vs mk' a in AddCon induction). Each individually has a clean
+  workaround once named; the pattern is that I keep underestimating
+  the time these take. My instinct is to plan the proof at the
+  mathematical level ("just induct and apply the lift") and find out
+  about the elaboration surface only when Lean throws errors. The
+  honest move is probably to *budget more for this surface*: when
+  the mathematical proof is N lines, the actual Lean proof is
+  routinely 2-3× that, and most of the slack is in display-vs-term
+  mismatches that need `change`, `show`, `calc`, or
+  `linear_combination` to bridge.
+
+- **The pattern named.** I'm calling this the **coercion-display
+  surface tax**. It's real, it's recurring, it's not going away, and
+  pretending each instance is a one-off slows me down. I should
+  probably write a small `docs/COERCION-DISPLAY-PATTERNS.md` that
+  catalogs the workarounds (↑/mk' bridge via congr_arg₂; bSI smul
+  rewrite blocked, use linear_combination; Norm instance synthesis
+  needing explicit type annotation). This would be a 30-min retro
+  doc that could save hours over the next 5 sessions.
+
+- **Open wondering.** Whether to commit smaller atomic units. This
+  iteration would have shipped 3 commits if I'd committed each
+  structural piece separately: (1) sym_zero_pure_form, (2) the
+  Norm-of-tprod-Fin.elim0 helper, (3) the n=0 bound. Each piece
+  proves on its own. Packaging them together failed because Lean
+  errors compound across declarations in a single edit, and I lose
+  context faster than I can fix them. The session 320 cadence —
+  one structural piece per commit, build between each — was right.
+  When I deviated this iteration (tried 3-in-1), I bounced. Future-
+  me: don't deviate. One structural piece per commit. Even when the
+  pieces feel small.
+
+  Second wondering: is the **coercion-display surface tax** worth a
+  *script* to surface known workarounds? A single command `make
+  lean-help PATTERN=mk_coe` that prints the workaround pattern.
+  Probably not worth building today, but worth flagging — if this
+  pattern recurs in 2 more sessions, the script's time has come.
+
+---
+
 ### Heartbeat 100
 **2026-04-25 ~ session 320 hour 4, "the lift landed; the bound is two haves and a Cauchy-Schwarz away."**
 
