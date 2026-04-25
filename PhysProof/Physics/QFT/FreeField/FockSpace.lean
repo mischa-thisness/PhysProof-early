@@ -4039,6 +4039,29 @@ private lemma sym_zero_pure_form (ψ : BosonNParticleSpace h 0) :
         _ = (c₁ + c₂) • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
               rw [← add_smul]
 
+/-- **Norm of `tprod Fin.elim0` in Sym^0 h** equals 1.
+
+    Same computation as in `vacuum_norm` (line 2375). Uses `@norm` with an
+    explicit instance argument to pin the type to `BosonNParticleSpace h 0`,
+    avoiding the def-unfolding-loses-instance issue. -/
+private lemma sym_zero_tprod_norm (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] [CompleteSpace h] :
+    @norm (BosonNParticleSpace h 0)
+        (BosonNParticleSpace.instNormedAddCommGroup h 0).toNorm
+        (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)) = 1 := by
+  rw [@norm_eq_sqrt_re_inner ℂ _ _ _
+      (BosonNParticleSpace.instInnerProductSpace h 0)
+      (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))]
+  change Real.sqrt (RCLike.re (bosonSectorInner h 0
+    (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))
+    (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)))) = 1
+  change Real.sqrt (RCLike.re (bosonZeroInner h
+    (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))
+    (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)))) = 1
+  unfold bosonZeroInner
+  rw [symZeroToℂ_tprod]
+  simp [map_one, one_mul, RCLike.one_re, Real.sqrt_one]
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
