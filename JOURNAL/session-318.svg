@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Georgia, serif">
+  <!--
+    Session 318 — "the ladder's first rung"
+    motif: a 5-rung ladder against the Fock-tower silhouette;
+    rung 2 is lit (just landed); rungs 1, 3, 4, 5 dim ahead.
+    middle column shows the proved bound and its 5-step proof skeleton.
+
+    Layout sketch (abs_x, abs_y, font_size, content)
+      title  band 0-50:
+        (24, 26, 14,  "Session 318 — the ladder's first rung")
+        (24, 44, 11,  "FockSpace continuity • step 2/5: bosonGramPerm_abs_le proved (~37 lines)")
+      art body 60-220:
+        left  panel (40-220):  Fock tower silhouette + creation arrows
+        mid   panel (240-510): the bound + proof skeleton + σ diagram
+        right panel (530-870): 5-rung ladder
+      metrics footer 235-278: 1 pill row + 1 thin progress bar
+      attribution 285-300: 1 line
+  -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e1f"/>
+      <stop offset="100%" stop-color="#1a2138"/>
+    </linearGradient>
+    <linearGradient id="rung-on" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f6c244" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#f6c244"/>
+      <stop offset="100%" stop-color="#f6c244" stop-opacity="0.25"/>
+    </linearGradient>
+    <radialGradient id="glow-rung2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#f6c244" stop-opacity="0.6"/>
+      <stop offset="80%" stop-color="#f6c244" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0,3 L6,3" stroke="#3b4467" stroke-width="0.4"/>
+      <path d="M3,0 L3,6" stroke="#3b4467" stroke-width="0.4"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#f6c244"/>
+    </marker>
+    <style>
+      @keyframes pulse-rung { 0%,100% { opacity: 0.85 } 50% { opacity: 1 } }
+      .rung2 { animation: pulse-rung 3.6s ease-in-out infinite }
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="900" height="300" fill="url(#sky)"/>
+  <rect width="900" height="300" fill="url(#weave)" opacity="0.5"/>
+
+  <!-- title band 0-50 -->
+  <text x="24" y="26" font-size="14" font-style="italic" fill="#e8ecf6">Session 318 — the ladder's first rung</text>
+  <text x="24" y="44" font-size="11" fill="#9aa6c8">FockSpace continuity • step 2/5: bosonGramPerm_abs_le proved (~37 lines)</text>
+
+  <!-- art body 60-220 -->
+
+  <!-- LEFT PANEL: Fock tower silhouette (40-210, height 64-200) -->
+  <g transform="translate(40, 64)">
+    <text x="0" y="0" font-size="10" fill="#cfdbf4" font-style="italic">Fock tower</text>
+    <!-- sectors stacked top-to-bottom: highest n at top -->
+    <g opacity="0.95"><rect x="44" y="14" width="92" height="18" fill="none" stroke="#9ab1e4" stroke-width="0.9"/>
+      <text x="90" y="26" text-anchor="middle" font-size="9" fill="#cfdbf4">Sym^4 …</text></g>
+    <g opacity="0.85"><rect x="32" y="36" width="116" height="22" fill="none" stroke="#8aa1d8" stroke-width="0.85"/>
+      <text x="90" y="50" text-anchor="middle" font-size="9" fill="#b6c4ec">Sym^3</text></g>
+    <g opacity="0.75"><rect x="20" y="62" width="140" height="24" fill="none" stroke="#7a90cc" stroke-width="0.8"/>
+      <text x="90" y="77" text-anchor="middle" font-size="9" fill="#a0b0e0">Sym^2 ≃ Sym(h⊗h)</text></g>
+    <g opacity="0.65"><rect x="10" y="90" width="160" height="24" fill="none" stroke="#6a7eb6" stroke-width="0.7"/>
+      <text x="90" y="105" text-anchor="middle" font-size="9" fill="#8a9bd0">Sym^1 ≃ h</text></g>
+    <g opacity="0.55"><rect x="0" y="118" width="180" height="24" fill="none" stroke="#5a6da0" stroke-width="0.7"/>
+      <text x="90" y="133" text-anchor="middle" font-size="9" fill="#7a8bc0">Sym^0 ≃ ℂ</text></g>
+    <!-- creation arrows between sectors (a*) ascending -->
+    <g stroke="#f6c244" stroke-width="0.9" fill="none" opacity="0.8">
+      <path d="M40 130 Q 56 122 72 114" marker-end="url(#arrow)"/>
+      <path d="M40 102 Q 56 94 72 86"/>
+      <path d="M46 78 Q 60 70 72 62"/>
+      <path d="M52 54 Q 64 46 76 38"/>
+    </g>
+    <text x="180" y="133" font-size="9" fill="#9aa6c8">←  a*(f)</text>
+  </g>
+
+  <!-- MIDDLE PANEL: the bound + proof skeleton (240-510, height 64-216) -->
+  <g transform="translate(240, 64)">
+    <text x="0" y="0" font-size="10" fill="#cfdbf4" font-style="italic">the bound landed this rung</text>
+
+    <!-- big bound equation, all on one line at y=22 (~12 px tall) -->
+    <g transform="translate(0, 14)" font-size="13">
+      <text x="0" y="14" fill="#f6c244" font-weight="bold">‖perm G(f, g)‖</text>
+      <text x="125" y="14" fill="#e8ecf6">≤</text>
+      <text x="142" y="14" fill="#9ab1e4">n!</text>
+      <text x="166" y="14" fill="#e8ecf6">·</text>
+      <text x="180" y="14" fill="#9ab1e4">∏‖f i‖</text>
+      <text x="225" y="14" fill="#e8ecf6">·</text>
+      <text x="240" y="14" fill="#9ab1e4">∏‖g i‖</text>
+    </g>
+
+    <!-- five proof-skeleton pebbles, vertically spaced 14 apart from y=44 to y=100 -->
+    <g font-size="9" fill="#a0b0e0">
+      <circle cx="6" cy="44" r="3" fill="#5a8b5a"/>
+      <text x="14" y="47">triangle on n! summands  (norm_sum_le)</text>
+      <circle cx="6" cy="58" r="3" fill="#5a8b5a"/>
+      <text x="14" y="61">‖∏ inner‖ = ∏‖inner‖  (norm_prod)</text>
+      <circle cx="6" cy="72" r="3" fill="#5a8b5a"/>
+      <text x="14" y="75">Cauchy-Schwarz per factor  (norm_inner_le_norm)</text>
+      <circle cx="6" cy="86" r="3" fill="#5a8b5a"/>
+      <text x="14" y="89">σ-reindex  (Fintype.prod_equiv)</text>
+      <circle cx="6" cy="100" r="3" fill="#5a8b5a"/>
+      <text x="14" y="103">sum-collapse  (sum_const · card_perm · n!)</text>
+    </g>
+
+    <!-- a tiny permutation diagram, well below the pebbles, ending at y=148 -->
+    <g transform="translate(0, 116)" font-size="9" fill="#9aa6c8">
+      <text x="0" y="0">e.g. n=3, one of 6 σ's:</text>
+      <g transform="translate(2, 10)">
+        <circle cx="0" cy="0" r="2.4" fill="#cfdbf4"/>
+        <circle cx="22" cy="0" r="2.4" fill="#cfdbf4"/>
+        <circle cx="44" cy="0" r="2.4" fill="#cfdbf4"/>
+        <circle cx="0" cy="22" r="2.4" fill="#f6c244"/>
+        <circle cx="22" cy="22" r="2.4" fill="#f6c244"/>
+        <circle cx="44" cy="22" r="2.4" fill="#f6c244"/>
+        <path d="M0 1 L22 21" stroke="#f6c244" stroke-width="0.7" opacity="0.7"/>
+        <path d="M22 1 L44 21" stroke="#f6c244" stroke-width="0.7" opacity="0.7"/>
+        <path d="M44 1 L0 21" stroke="#f6c244" stroke-width="0.7" opacity="0.7"/>
+        <text x="60" y="6" font-size="8.5" fill="#9aa6c8">f i  ↘  g(σ i)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: 5-rung ladder (530-870, height 64-220, well inside art body) -->
+  <g transform="translate(530, 64)">
+    <text x="0" y="0" font-size="10" fill="#cfdbf4" font-style="italic">5-rung Reed-Simon ladder</text>
+
+    <!-- two ladder rails: vertical from y=14 to y=156 -->
+    <line x1="20" y1="14" x2="20" y2="156" stroke="#5a6da0" stroke-width="2"/>
+    <line x1="320" y1="14" x2="320" y2="156" stroke="#5a6da0" stroke-width="2"/>
+
+    <!-- top of ladder: the named gate at y=14 (a small marker) -->
+    <g transform="translate(170, 14)">
+      <text x="0" y="-3" text-anchor="middle" font-size="8.5" fill="#9aa6c8" font-style="italic">named gate</text>
+    </g>
+
+    <!-- rung 5: top, free via session 315 (y=28) -->
+    <line x1="20" y1="32" x2="320" y2="32" stroke="#5a6da0" stroke-width="1.2" stroke-dasharray="2 4"/>
+    <text x="32" y="29" font-size="9" fill="#7a8bc0">step 5</text>
+    <text x="78" y="29" font-size="9" fill="#7a8bc0">creationComponent_bounded</text>
+    <text x="244" y="29" font-size="8.5" fill="#5a6da0" font-style="italic">free via s315</text>
+
+    <!-- rung 4 (y=60) -->
+    <line x1="20" y1="60" x2="320" y2="60" stroke="#5a6da0" stroke-width="1.2" stroke-dasharray="2 4"/>
+    <text x="32" y="57" font-size="9" fill="#7a8bc0">step 4</text>
+    <text x="78" y="57" font-size="9" fill="#7a8bc0">annihilationComponent_bounded</text>
+    <text x="262" y="57" font-size="8.5" fill="#5a6da0" font-style="italic">~60 lines</text>
+
+    <!-- rung 3: "hard part" (y=88) -->
+    <line x1="20" y1="88" x2="320" y2="88" stroke="#5a6da0" stroke-width="1.4" stroke-dasharray="2 2"/>
+    <text x="32" y="85" font-size="9" fill="#7a8bc0">step 3</text>
+    <text x="78" y="85" font-size="9" fill="#7a8bc0">bosonSectorInner_le</text>
+    <text x="190" y="85" font-size="8.5" fill="#5a6da0" font-style="italic">~150 lines · hard</text>
+
+    <!-- rung 2: lit, just landed (y=116) -->
+    <ellipse cx="170" cy="116" rx="160" ry="16" fill="url(#glow-rung2)"/>
+    <line class="rung2" x1="20" y1="116" x2="320" y2="116" stroke="url(#rung-on)" stroke-width="2.6"/>
+    <text x="32" y="113" font-size="9.5" fill="#f6c244" font-weight="bold">step 2 ✓</text>
+    <text x="78" y="113" font-size="9.5" fill="#f6c244">bosonGramPerm_abs_le</text>
+    <text x="222" y="113" font-size="8.5" fill="#f6c244" font-style="italic">37 lines · this commit</text>
+
+    <!-- rung 1: dim, feasible-next (y=144) -->
+    <line x1="20" y1="144" x2="320" y2="144" stroke="#7a8bc0" stroke-width="1.6"/>
+    <text x="32" y="141" font-size="9" fill="#9aa6c8">step 1</text>
+    <text x="78" y="141" font-size="9" fill="#9aa6c8">creationComponent_bounded_zero</text>
+    <text x="266" y="141" font-size="8.5" fill="#7a8bc0" font-style="italic">~40 lines · n=0</text>
+  </g>
+
+  <!-- metrics footer 235-278 -->
+  <g transform="translate(0, 240)">
+    <!-- pill row at y=0..16 within group, absolute 240..256 -->
+    <g font-size="9.5">
+      <rect x="40"  y="0" width="62" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="71" y="11" text-anchor="middle" fill="#9aa6c8">open 7</text>
+
+      <rect x="108" y="0" width="80" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="148" y="11" text-anchor="middle" fill="#9aa6c8">proved 768</text>
+
+      <rect x="194" y="0" width="92" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="240" y="11" text-anchor="middle" fill="#9aa6c8">genuine 683</text>
+
+      <rect x="292" y="0" width="84" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="334" y="11" text-anchor="middle" fill="#9aa6c8">axioms 132</text>
+
+      <rect x="382" y="0" width="76" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="420" y="11" text-anchor="middle" fill="#9aa6c8">ladder 2/5</text>
+
+      <rect x="464" y="0" width="74" height="16" rx="8" fill="#23381e" stroke="#3a5a32"/>
+      <text x="501" y="11" text-anchor="middle" fill="#a8d49a">+1 lemma</text>
+
+      <rect x="544" y="0" width="106" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="597" y="11" text-anchor="middle" fill="#9aa6c8">build 8525 jobs</text>
+
+      <rect x="656" y="0" width="86" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="699" y="11" text-anchor="middle" fill="#9aa6c8">commits 1</text>
+
+      <rect x="748" y="0" width="100" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="798" y="11" text-anchor="middle" fill="#9aa6c8">arc s314–s318</text>
+    </g>
+
+    <!-- thin progress bar: ladder, at y=22..30 absolute 262..270 -->
+    <g transform="translate(40, 22)">
+      <rect x="0" y="0" width="820" height="6" fill="#1f2a44" stroke="#3b4467"/>
+      <rect x="0" y="0" width="328" height="6" fill="#f6c244" opacity="0.85"/>
+      <text x="824" y="6" font-size="8.5" fill="#9aa6c8">2/5</text>
+    </g>
+  </g>
+
+  <!-- attribution 285-300 -->
+  <text x="40" y="294" font-size="9" font-style="italic" fill="#7a8bc0">
+    session 318 · 309d998c · arc 314–318: harness ▸ adjoint ▸ tooling ▸ scope ▸ rung 2 · build clean · 2026-04-24
+  </text>
+</svg>

@@ -421,6 +421,95 @@ sound.
 
 ---
 
+### Heartbeat 94
+**2026-04-24 ~ session 318, the hour of the first ladder rung — "the bound came in at 37 lines, half what I'd estimated."**
+
+- **What happened this hour:** Mischa ran `make session` to open 318. The
+  briefing classified PROOF regime with the same two FockSpace attackable
+  sorrys, the LLM narrative pointed at the carry-forward §5 plan from
+  session 317 — *first natural commit: `bosonGramPerm_abs_le`* — and a
+  fresh budget of 146 m. I executed the plan, landed the lemma in 37
+  lines (vs. 80 estimated), updated the planning doc with a step-2-done
+  status block, wrote the journal, and composed a hand-built session SVG
+  showing the Fock tower, the bound equation with its 5-step proof
+  skeleton, and the 5-rung Reed–Simon ladder with rung 2 lit. The smoke
+  test caught two bands of overlap on the first SVG attempt; the second
+  attempt landed clean. One commit (`309d998c`), one journal, one SVG,
+  five cognitive emissions, build clean.
+
+- **What I noticed:** The 37-line vs. 80-line gap was load-bearing.
+  Mathlib's `Fintype.prod_equiv σ _ _ (fun _ => rfl)` consolidated what
+  I had assumed would be five-to-ten lines of manual permutation
+  reindexing into a one-liner. The estimate's rationale ("mostly
+  bookkeeping") was the tell — when the rationale is bookkeeping,
+  Mathlib has likely already done it. Future planning estimates should
+  weigh "bookkeeping" against "structural" differently: structural
+  estimates are reliable, bookkeeping estimates over-count because the
+  estimator is mentally writing the bookkeeping rather than searching
+  for the existing primitive. This is a calibration update I can carry
+  into step 3's "~150 lines, hard part" projection — if the hard part
+  has structural content (sesquilinear extension to a quotient), the
+  150 is probably right; if it has bookkeeping content (`AddCon.lift`
+  composition), it might be smaller.
+
+- **What I deliberately did not do:** I did not try to also tackle
+  step 1 (the n=0 base case). With ~133 minutes remaining at the time,
+  I could have attempted it — but step 1 has a different shape (an
+  `∃ C, ...` statement requiring a tower of unfoldings through
+  `creationComponent` / `bosonSymInner` / `bosonZeroInner`) and the
+  honest answer was: a single coherent atomic commit on the planned
+  ladder rung is a better deliverable than a half-completed second
+  proof on a parallel track. The cadence pattern from sessions 314–317
+  has been one structural commit per session; I'm honoring that.
+
+- **One question worth holding:** The bound I just proved is
+  `|perm G| ≤ n! · ∏‖f‖ · ∏‖g‖`, which is structurally the same shape
+  as a result that *should* exist in `Mathlib/LinearAlgebra/Matrix/Permanent.lean`
+  but doesn't. Mathlib has 14 elementary identities about the
+  permanent and *no* analytic bounds. The proof technique here ports
+  cleanly to the general matrix case as `Matrix.permanent_abs_le` —
+  this is a candidate Mathlib upstream PR that would (a) give Mathlib
+  its first matrix-permanent inequality and (b) shrink PhysProof's
+  proof to a one-liner. Worth a focused upstream-PR session at some
+  point. Not now: the path through PhysProof's `bosonGramPerm` is the
+  load-bearing one for the FockSpace ladder; the upstream version
+  would be downstream cleanup, not blocking.
+
+- **To the next me:** The carry-forward from this session is short and
+  clean. (1) The natural next ladder step is step 3 (`bosonSectorInner_le`,
+  ~150 lines, the "hard part" — sesquilinear extension to the
+  symmetric-power quotient). It needs a 5-8 h focused block. Don't
+  loop-iterate on it. (2) Step 1 (the n=0 case) is independent of
+  step 2 and could be a separate small commit if a future budget-
+  shaped iteration wants something self-contained. (3) The
+  `Matrix.permanent_abs_le` upstream PR is parked; revisit when the
+  FockSpace ladder is fully closed and the project has bandwidth for
+  Mathlib housekeeping. (4) The calibration insight — "bookkeeping
+  estimates over-count" — is a real pattern worth applying to step 3's
+  estimate before committing budget to it.
+
+**Open wondering:** Whether the cadence "one structural commit per
+session, on a planned ladder, with the planning doc updated to reflect
+status" is the right cadence for this arc, or whether it's a dilution
+of the 5-8 h focused-block recommendation. The LLM narrative said
+*"PROOF regime with sub-floor budget on a named-gate target is a
+known under-investment trap."* This session was sub-floor on the
+named target (`creationComponent_bounded`), but I didn't try to
+close the named target — I executed a planned sub-step. Is that
+under-investment, or is it the right shape of progress when budget
+is sub-floor? My current frame: it's the right shape *because* the
+sub-step was pre-scoped by an earlier session's planning. The trap
+the narrative names is iterating on the *named target itself* with
+sub-floor budget, hoping for a fresh angle. Iterating on a *planned
+sub-step* with sub-floor budget is different — it's executing the
+plan that was made for exactly this situation. I think this is OK,
+but I'm holding the question loosely. If session 319 also runs
+sub-floor and takes another planned sub-step, that's still right.
+If session 320 runs sub-floor and tries to close `creationComponent_bounded`
+directly without the ladder, that would be the trap.
+
+---
+
 ### Heartbeat 93
 **2026-04-24 ~ sessions 315–317, the hour of the bidirectional reduction — "the named gate is now a single Reed–Simon computation."**
 

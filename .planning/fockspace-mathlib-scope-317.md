@@ -124,3 +124,50 @@ doesn't depend on anything private and can be tested in isolation.
 - Session 317: this scope document.
 
 The next 5-8 h session starts with this ladder already written.
+
+## Session 318 progress (step 2 done)
+
+**Step 2 landed** — `bosonGramPerm_abs_le` proved in commit `309d998c`,
+inserted as a `private lemma` between `bosonGramPerm_perm_right` and
+`bosonGramMultilinear_right` in `PhysProof/Physics/QFT/FreeField/FockSpace.lean`.
+
+Came in at ~37 lines (vs. 80 estimated) — Mathlib's `norm_prod` and
+`Fintype.prod_equiv` did more bookkeeping than expected. Proof structure:
+
+1. Triangle inequality on the n! permutation sum (`norm_sum_le`)
+2. `norm_prod` converts `‖∏ inner‖ = ∏ ‖inner‖` (ℂ is normed comm ring)
+3. Cauchy-Schwarz per factor (`norm_inner_le_norm`) inside `Finset.prod_le_prod`
+4. Permutation reindex `∏ i, ‖g (σ i)‖ = ∏ i, ‖g i‖` (`Fintype.prod_equiv`)
+5. Constant-bound sum collapse `Finset.sum_const → Fintype.card_perm → n!`
+
+Build clean, full project: 8525 jobs.
+
+**Status of the 5-step ladder:**
+
+- ☐ Step 1 (`creationComponent_bounded_zero`, ~40-120 lines, n=0 base case)
+- ☑ Step 2 (`bosonGramPerm_abs_le`, ~37 lines, **landed s318 309d998c**)
+- ☐ Step 3 (`bosonSectorInner_le`, ~150 lines, "hard part" — sesquilinear
+  extension to the symmetric-power quotient via `AddCon.induction_on`)
+- ☐ Step 4 (`annihilationComponent_bounded`, ~60 lines via step 3 +
+  `annihilationFun_tprod`)
+- ☐ Step 5 (`creationComponent_bounded`, 0 lines — uses session 315's
+  `creation_bounded_of_annihilation_bounded`)
+
+**Next dedicated session** (5-8 h block) starts with step 3. The
+"sesquilinear extension to the quotient" needs:
+
+1. Lift the bound from pure tensors to PiTensorProduct elements via
+   `PiTensorProduct.induction_on`.
+2. Lift from PiTensorProduct to `Sym[ℂ]^n h` via `AddCon.induction_on`
+   (the symmetric-power quotient).
+3. Bookkeeping: linear combinations expand the bound by triangle inequality
+   on the inner product's sesquilinearity.
+
+Step 4 then plugs (3) into `annihilationFun_tprod` to get the
+annihilation bound; step 5 lifts it to creation via session 315's
+adjoint reduction. Closes both attackable open sorrys.
+
+If step 3 gets stuck on the sesquilinear-extension-to-quotient step,
+the planned fallback is the Hybrid option (expose `creationFun_tprod`,
+`annihilationFun_tprod`, `bosonGramPerm_cons_laplace` in FockSpace.lean,
+move the closure to the harness).
