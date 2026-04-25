@@ -110,11 +110,15 @@ log_stop_reason() {
 # If the ready-proof pool is exhausted and no housekeeping signal
 # remains, the loop terminates with regime=LAND.
 check_regime() {
+    # regime-detect.py uses regime-coded exit codes (0=PROOF, 1=HOUSEKEEPING,
+    # 2=LAND) when run without --loop-gate. In --json mode the JSON payload
+    # is the source of truth; the exit code is informational only. Capture
+    # the output and validate by parsing — DO NOT trip on the exit code.
     local regime_json
-    if ! regime_json=$(python3 scripts/regime-detect.py --json 2>/dev/null); then
-        # Fail-closed (flipped from fail-open): the LAND gate exists to stop
-        # under-scoping; a broken detector should not keep the loop spinning.
-        echo "  !! Regime: unknown (regime-detect.py failed — stopping loop)"
+    regime_json=$(python3 scripts/regime-detect.py --json 2>/dev/null || true)
+    if [ -z "$regime_json" ]; then
+        # Real error: detector produced no output. Fail-closed.
+        echo "  !! Regime: unknown (regime-detect.py produced no JSON — stopping loop)"
         log_stop_reason "regime_error" "regime-detect.py failed, loop stopping (fail-closed)"
         return 1
     fi
@@ -122,6 +126,11 @@ check_regime() {
     regime=$(echo "$regime_json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('regime','PROOF'))" 2>/dev/null)
     local reason
     reason=$(echo "$regime_json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('reason',''))" 2>/dev/null)
+    if [ -z "$regime" ]; then
+        echo "  !! Regime: unknown (JSON parse failed — stopping loop)"
+        log_stop_reason "regime_error" "regime-detect.py JSON parse failed, loop stopping (fail-closed)"
+        return 1
+    fi
 
     echo "  Regime: ${regime} — ${reason}"
     bash scripts/emit.sh pipeline_step "regime" "${regime}: ${reason}" 2>/dev/null || true
