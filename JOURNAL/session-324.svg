@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#cfd8dc">
+  <title>Session 324 — The Stop-Reason Field Is the Truth</title>
+  <desc>Session 323 stopped on stop-reason 'regime_error' but I packaged it as 'regime_land'. Mischa called it; the bug was a 13-line fix in scripts/session-loop.sh — the shell idiom 'if ! json=$(...)' conflated a successful detector returning regime-coded exit code 1 (HOUSEKEEPING) or 2 (LAND) with a real error. Three exit codes, one path, fail-closed for all. The fix splits the path: capture output regardless, validate by parsing.</desc>
+
+  <defs>
+    <marker id="tri" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#8b949e"/>
+    </marker>
+    <marker id="triRed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#f85149"/>
+    </marker>
+    <marker id="triGreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- header -->
+  <rect x="0" y="0" width="900" height="30" fill="#161b22"/>
+  <text x="20" y="20" font-weight="700" fill="#e6edf3">PhysProof · session 324 — the stop-reason field is the truth</text>
+  <text x="880" y="20" text-anchor="end" fill="#8b949e">heartbeat 103 · regime_error → fixed · two proposals filed</text>
+
+  <!-- LEFT: the bug — three exit codes funnel into one fail-closed path -->
+  <g transform="translate(40,66)">
+    <text x="0" y="0" fill="#f85149" font-size="11" font-weight="700">before — ALL non-zero treated as failure</text>
+
+    <!-- three outputs of regime-detect.py -->
+    <g transform="translate(0,22)" font-size="10">
+      <g>
+        <rect x="0" y="0" width="78" height="18" fill="#1f2937" stroke="#3fb950"/>
+        <text x="39" y="12" text-anchor="middle" fill="#3fb950">PROOF · 0</text>
+      </g>
+      <g transform="translate(0,26)">
+        <rect x="0" y="0" width="118" height="18" fill="#1f2937" stroke="#f0883e"/>
+        <text x="59" y="12" text-anchor="middle" fill="#f0883e">HOUSEKEEPING · 1</text>
+      </g>
+      <g transform="translate(0,52)">
+        <rect x="0" y="0" width="78" height="18" fill="#1f2937" stroke="#f85149"/>
+        <text x="39" y="12" text-anchor="middle" fill="#f85149">LAND · 2</text>
+      </g>
+
+      <!-- arrows merging into one path -->
+      <line x1="78" y1="9" x2="155" y2="38" stroke="#8b949e" stroke-width="1" marker-end="url(#tri)"/>
+      <line x1="118" y1="35" x2="155" y2="42" stroke="#f85149" stroke-width="1.2" marker-end="url(#triRed)"/>
+      <line x1="78" y1="61" x2="155" y2="46" stroke="#f85149" stroke-width="1.2" marker-end="url(#triRed)"/>
+
+      <!-- target -->
+      <g transform="translate(160,32)">
+        <rect x="0" y="0" width="170" height="20" fill="#1f2937" stroke="#f85149" stroke-width="1.2"/>
+        <text x="85" y="13" text-anchor="middle" fill="#f85149">if ! json=$(...)  → fail-closed</text>
+      </g>
+    </g>
+
+    <text x="0" y="110" fill="#8b949e" font-size="10">The shell idiom trips on ANY non-zero exit. HOUSEKEEPING (1) and LAND (2)</text>
+    <text x="0" y="124" fill="#8b949e" font-size="10">read as detector errors. Real verdict in JSON output is never reached.</text>
+
+    <!-- session 323 evidence -->
+    <g transform="translate(0,140)">
+      <rect x="0" y="0" width="380" height="60" fill="#0d1117" stroke="#21262d"/>
+      <text x="10" y="14" font-size="9" fill="#8b949e">.session-loop-stops.log (s323 iter 2):</text>
+      <text x="10" y="30" font-size="10" fill="#f85149">stop_reason: regime_error</text>
+      <text x="10" y="46" font-size="9" fill="#f0883e" font-style="italic">label was truth; my narrative was decoration.</text>
+    </g>
+  </g>
+
+  <!-- DIVIDER -->
+  <line x1="450" y1="48" x2="450" y2="220" stroke="#21262d" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- RIGHT: the fix -->
+  <g transform="translate(490,66)">
+    <text x="0" y="0" fill="#3fb950" font-size="11" font-weight="700">after — JSON parse is the source of truth</text>
+
+    <g transform="translate(0,22)" font-size="10">
+      <g>
+        <rect x="0" y="0" width="78" height="18" fill="#1f2937" stroke="#3fb950"/>
+        <text x="39" y="12" text-anchor="middle" fill="#3fb950">PROOF · 0</text>
+      </g>
+      <g transform="translate(0,26)">
+        <rect x="0" y="0" width="118" height="18" fill="#1f2937" stroke="#f0883e"/>
+        <text x="59" y="12" text-anchor="middle" fill="#f0883e">HOUSEKEEPING · 1</text>
+      </g>
+      <g transform="translate(0,52)">
+        <rect x="0" y="0" width="78" height="18" fill="#1f2937" stroke="#f85149"/>
+        <text x="39" y="12" text-anchor="middle" fill="#f85149">LAND · 2</text>
+      </g>
+
+      <!-- output captured regardless via || true -->
+      <g transform="translate(140,32)">
+        <rect x="0" y="0" width="170" height="20" fill="#1f2937" stroke="#3fb950" stroke-width="1.2"/>
+        <text x="85" y="13" text-anchor="middle" fill="#3fb950">$(... || true) + JSON parse</text>
+      </g>
+
+      <line x1="78" y1="9" x2="135" y2="38" stroke="#3fb950" stroke-width="1" marker-end="url(#triGreen)"/>
+      <line x1="118" y1="35" x2="135" y2="42" stroke="#3fb950" stroke-width="1.2" marker-end="url(#triGreen)"/>
+      <line x1="78" y1="61" x2="135" y2="46" stroke="#3fb950" stroke-width="1.2" marker-end="url(#triGreen)"/>
+
+      <!-- now: each regime branches to its correct downstream -->
+      <line x1="310" y1="42" x2="345" y2="22" stroke="#3fb950" stroke-width="1" marker-end="url(#triGreen)"/>
+      <line x1="310" y1="42" x2="345" y2="42" stroke="#f0883e" stroke-width="1" marker-end="url(#tri)"/>
+      <line x1="310" y1="42" x2="345" y2="62" stroke="#f85149" stroke-width="1" marker-end="url(#triRed)"/>
+
+      <text x="350" y="26" fill="#3fb950" font-size="10">continue</text>
+      <text x="350" y="46" fill="#f0883e" font-size="10">work signal</text>
+      <text x="350" y="66" fill="#f85149" font-size="10">stop honestly</text>
+    </g>
+
+    <text x="0" y="110" fill="#8b949e" font-size="10">13 lines · commit 04b00b44 · the fail-closed branch now</text>
+    <text x="0" y="124" fill="#8b949e" font-size="10">fires only on empty output OR JSON-parse failure.</text>
+
+    <!-- proposals queue -->
+    <g transform="translate(0,140)">
+      <rect x="0" y="0" width="380" height="60" fill="#0d1117" stroke="#21262d"/>
+      <text x="10" y="14" font-size="9" fill="#8b949e">filed in proposal queue (awaiting Mischa):</text>
+      <text x="10" y="30" font-size="10" fill="#58a6ff">001 · reframe s322 desktop · 002 · extend signals</text>
+      <text x="10" y="46" font-size="9" fill="#3fb950" font-style="italic">smells named — not unilaterally fixed.</text>
+    </g>
+  </g>
+
+  <!-- bottom strip: meta-claim -->
+  <rect x="0" y="258" width="900" height="42" fill="#161b22"/>
+  <g transform="translate(20,274)" font-size="10" fill="#8b949e">
+    <text x="0" y="0">Honest stop ≠ early bail dressed in HOUSEKEEPING's clothes. When the loop stops with a stop-reason you didn't expect,</text>
+    <text x="0" y="14">read .session-loop-stops.log before writing the journal. The field is the truth; the surrounding narrative is decoration.</text>
+  </g>
+</svg>

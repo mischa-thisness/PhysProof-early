@@ -108,6 +108,30 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-04-25-001",
+      "created_at": "2026-04-25T22:15:11Z",
+      "expires_at": "2026-05-25T22:15:11Z",
+      "session": 324,
+      "level": 3,
+      "title": "Reframe s322 desktop-app directive: nanoKVM cannot relay panel state",
+      "rationale": "Investigation in session 323 (heartbeat 103) confirmed via Anthropic docs research that the MacOS Claude Code Desktop App's Tasks/Plan/Diff panels populate ONLY from a Claude Code session running on the app's host. nanoKVM forwards pixels only \u2014 it cannot relay structured Claude events (TaskCreate/TaskUpdate/file diffs) to the MacOS app. The s322 directive in DIRECTIVES.md ('populate Tasks panel actively') has therefore been served zero remote-visibility benefit across sessions 322-324. Two alternatives: (a) drop the directive, (b) reframe it from 'remote visibility' to 'working-memory scaffolding' since TaskCreate IS useful to Claude even if Mischa can't see it. Recommendation: replace the s322 entry with a corrected entry pointing at 'claude remote-control' (Anthropic's actual remote feature, web UI at claude.ai/code) or accept that remote visibility = the dashboard live feed (which nanoKVM CAN show). Awaiting Mischa's preference before editing DIRECTIVES.md.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-04-25-002",
+      "created_at": "2026-04-25T22:16:43Z",
+      "expires_at": "2026-05-25T22:16:43Z",
+      "session": 324,
+      "level": 2,
+      "title": "Extend regime-detect.py signal set: directive-audit + governance + statement-validation",
+      "rationale": "regime-detect.py currently checks only 2 housekeeping signals: _domain_gaps() and _doc_freshness_has_issues(). It ignores: (1) directive-audit.py warnings (today: 4 WARN + 29 UNAUDITED), (2) governance-state.py drift, (3) meta-review drift, (4) statement-validation suspicious/likely-bug flags, (5) mathlib-gaps signals, (6) glossary-semantic warnings. These all run via 'make end' but don't influence the loop's regime decision. Risk of naive extension: if any of these have static baseline noise (29 unaudited directives that have been unaudited for months), HOUSEKEEPING fires constantly and the LAND verdict becomes unreachable. Proposed nuanced fix: each new signal must be DELTA-based (new drift since last session) or EXCEEDS-THRESHOLD (e.g., >= 1 likely-bug statement, >= 1 governance directive WARN that's new). Would surface real housekeeping work the loop currently misses, without breaking LAND-CRITERIA's size-floor rule. Level 2 (auto-propose) \u2014 change to a load-bearing classifier; awaiting Mischa's read before edit.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
