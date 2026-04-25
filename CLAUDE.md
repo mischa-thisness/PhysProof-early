@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-25T16:19:51-06:00 -->
+<!-- Last updated: 2026-04-25T17:13:02-06:00 -->
 
 ## Current Project State
 
@@ -678,17 +678,16 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       324 sessions
+       325 sessions
 
 ### Next Priority
-Three live possibilities for session 325, ranked:
+Three live possibilities, ranked:
 
-1. **Mischa responds to one or both proposals.** Approving
-   prop-2026-04-25-001 unlocks a 5-line edit to DIRECTIVES.md.
-   Approving prop-2026-04-25-002 unlocks a ~30-line addition to
-   `regime-detect.py` plus accompanying test cases. Either is a
-   one-iteration HOUSEKEEPING task.
+1. **Mischa approves `prop-2026-04-25-003`.** The dedicated 3-commit-across-3-sessions
+   block is dispatched. 7-12h split into structurally distinct units
+   per Agent A's recommendation. This is the canonical next step and
+   the highest-leverage outcome.
 
-2. **Mathlib v4.31 lands `CompleteSpace` for algebraic tensors.** The
-   two fatigued blockers become attackable; the regime classifier
-   produces PROOF; the aut
+2. **Mischa approves an upstream-Mathlib-contribution alternative.**
+   Either (a) PhysProof contributes `CompleteSpace (E ⊗[𝕜] F)` upstream
+   and waits for the merge (2-4 weeks; PhysProof gets the close f

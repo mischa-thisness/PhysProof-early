@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-25T16:19:32.800052",
+  "generated": "2026-04-25T17:12:43.230642",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -12851,6 +12851,54 @@
       "session": 324,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Parallel-prove protocol's hot-target diversity rule.** The protocol",
+      "session": 325,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worktree isolation.** Both agents made substantial edits, both",
+      "session": 325,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**No-cap-on-sorry policy during the attempt.** Both agents iterated",
+      "session": 325,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The 5h estimate in the blueprint was wrong by 2-3\u00d7.** The blueprint",
+      "session": 325,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pivot fast-but-stay-on-target.** I was tempted to dispatch a third",
+      "session": 325,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Plan A's 59 errors > Plan B's 28** but the convergence is on *kind*",
+      "session": 325,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern: parallel-diversification convergence.** When two independent",
+      "session": 325,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Anti-pattern: the third-agent temptation.** When a hot-target",
+      "session": 325,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -14967,6 +15015,26 @@
       "type": "discovery",
       "context": "regime_detect_bug",
       "description": "fixed scripts/session-loop.sh check_regime: was using 'if ! json=$(...)' which trips on ANY non-zero exit code. regime-detect.py uses regime-coded exit codes (0=PROOF/1=HOUSEKEEPING/2=LAND) without --loop-gate, so HOUSEKEEPING and LAND were both classified as 'detector errored'. Fix: capture output "
+    },
+    {
+      "type": "strategy",
+      "context": "session_325",
+      "description": "session 325: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "fockspace_completeness",
+      "description": "session 325: USER OVERRIDE of LAND classification \u2014 Mischa said 'resume loop, try harder' authorizing the FockSpace completeness 5-8h dedicated block per FOCKSPACE-BLUEPRINT.md. Attacking BosonNParticleSpace.instCompleteSpace + FermionNParticleSpace.instCompleteSpace via Hilbert-completion refactor."
+    },
+    {
+      "type": "strategy",
+      "context": "fockspace_refactor",
+      "description": "Phase 2 of FockSpace blueprint: refactor BosonNParticleSpace from Sym[\u2102]^n h (algebraic) to HilbertSymmetricPower (Sym[\u2102]^n h) (completion). Sessions 269/310 retreated at 22-25 error cascade due to 2-sorry cap; this session has no cap and the harness file (sessions 318-322) provides continuity prere"
+    },
+    {
+      "type": "pattern",
+      "context": "parallel_diversification",
+      "description": "parallel-prove protocol earned its place: two agents with diversified strategies (Plan A vs Plan B) converged on the same boundary by INDEPENDENT paths. The convergence is structural evidence \u2014 not a coincidence. Pattern: when two distinct agents both retreat at the same error count from different a"
     }
   ],
   "effectiveness": [
@@ -18782,10 +18850,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1800,
+    "journal_insights": 1808,
     "successful_attempts": 281,
     "failed_attempts": 9,
-    "activity_events": 16,
+    "activity_events": 20,
     "effectiveness_scored": 253
   },
   "by_module": {
