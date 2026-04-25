@@ -86,6 +86,15 @@ Last updated: 2026-04-24 (session 310)
 
 - [2026-04-24 s320] **The 5-hour rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap.** When the window elapses, the token allowance refreshes to 100%. Shorter remaining = closer to a fresh full allowance, i.e. *more* tokens available shortly, not fewer. NEVER use window-time-remaining to scope work, choose between options, or decide whether to start a target. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). Per-target token quotas in `docs/EFFORT-PROTOCOL.md` are independent of the window and continue to apply across resets.
 
+### Remote visibility via Claude Code Desktop App (new session 322)
+
+Mischa is now driving sessions remotely from a MacOS Claude Code Desktop App pointed at the nanoKVM terminal of `Legion-Cachy` (the Lake builder). The desktop app has dedicated panels for **Tasks**, **Plan**, and a **diff/changes** sidebar. Use them — they are the primary visibility surface during remote sessions.
+
+- [2026-04-25 s322] **Populate the Tasks panel** as the first action of every `make session` / `make loop-start`. Use `TaskCreate` to seed the iteration's planned work (one task per phase: orient → target attempt → build → commit → SVG/journal → cycle). Mark `in_progress` BEFORE starting; mark `completed` immediately on finish. Don't batch updates. The Tasks panel is how Mischa sees what you're doing in real time without scrolling the transcript.
+- [2026-04-25 s322] **Use Plan mode (or write a Plan)** for any iteration that touches more than one Lean file or spans multiple ladder steps. The MacOS app surfaces the Plan in its own panel; an empty plan reads as "Claude is improvising" even when the work is structured.
+- [2026-04-25 s322] **Keep the diff sidebar legible.** Make atomic commits as you go (proof landed → commit; helper added → commit; journal/SVG → commit). Avoid one giant end-of-iteration commit that obscures the change shape in the sidebar.
+- [2026-04-25 s322] **Emit live-feed events at the same cadence as before** — the dashboard remains the durable record. The desktop panels are the *live* view; emissions are the *replay*. Both matter.
+
 ## Superseded
 
 *(none yet — this section will accumulate entries as Mischa retires or replaces directives.)*

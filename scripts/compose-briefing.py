@@ -805,6 +805,39 @@ def s_open_questions() -> str:
     return "\n".join(out).rstrip()
 
 
+def s_remote_visibility() -> str:
+    """Hard directive (session 322): Mischa is driving sessions remotely
+    from a MacOS Claude Code Desktop App pointed at the nanoKVM terminal
+    of `Legion-Cachy` (the Lake builder). The desktop app has dedicated
+    panels for Tasks, Plan, and a diff/changes sidebar. Keep them
+    populated — they are the primary live-visibility surface.
+
+    The dashboard live feed remains the durable record (replay). The
+    desktop panels are the *live* view. Both matter; both are required."""
+    return (
+        "**Remote operation active.** Sessions run on `Legion-Cachy` "
+        "(nanoKVM terminal) and Mischa watches via the MacOS Claude Code "
+        "Desktop App. Three panels need active population:\n"
+        "\n"
+        "1. **Tasks panel** — first action of every iteration: `TaskCreate` "
+        "to seed the planned work (one task per phase: orient → target attempt → "
+        "build → commit → SVG/journal → cycle). Mark `in_progress` BEFORE "
+        "starting; mark `completed` immediately on finish. Don't batch updates.\n"
+        "2. **Plan panel** — for any iteration that touches more than one "
+        "Lean file or spans multiple ladder steps, write a Plan (or use Plan "
+        "mode). An empty plan reads as 'Claude is improvising' even when the "
+        "work is structured.\n"
+        "3. **Diff sidebar** — make atomic commits as you go (proof landed → "
+        "commit; helper added → commit; journal/SVG → commit). Avoid one "
+        "giant end-of-iteration commit that obscures the change shape.\n"
+        "\n"
+        "Live-feed events (`emit.sh`) continue at the same cadence — they "
+        "are the *replay*. The desktop panels are the *live* view. Both "
+        "matter. See `DIRECTIVES.md` § 'Remote visibility via Claude Code "
+        "Desktop App' for the full directive."
+    )
+
+
 def s_mandatory_docs() -> str:
     """Hard directive: the orchestrator must Read every `docs/*.md` file
     before taking any action this session. Summaries elsewhere in the
@@ -1314,6 +1347,11 @@ def compose() -> str:
     # Hard directive: the orchestrator must Read every docs/*.md before acting.
     # Placed first so it is impossible to miss. See s_mandatory_docs() docstring.
     brief_blocks.append(("MANDATORY DOCS — read before any action", s_mandatory_docs()))
+    # Remote-app visibility directive (session 322). Mischa drives sessions
+    # remotely from a MacOS Claude Code Desktop App pointed at the nanoKVM
+    # terminal. Tasks/Plan/diff panels are the primary live surface — keep
+    # them populated.
+    brief_blocks.append(("Remote desktop-app visibility directive", s_remote_visibility()))
     brief_blocks.append(("Briefing meta", s_meta()))
     brief_blocks.append(("Budget capsule", s_budget()))
     # Regime capsule (session 308): tells Claude whether to treat this session
