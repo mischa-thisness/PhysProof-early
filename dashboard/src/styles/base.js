@@ -297,53 +297,75 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
 /* Wide metric-report modal — near-viewport technical report */
 .modal-content.modal-content-report { max-width: min(95vw, 1400px); max-height: 92vh; width: 95%; padding: 0; }
-.modal-content.modal-content-report .modal-close.mreport-close { position: absolute; top: 12px; right: 12px; float: none; }
-.mreport { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr); gap: 18px; padding: 22px 26px 26px; }
+.modal-content.modal-content-report .modal-close.mreport-close { position: absolute; top: 14px; right: 14px; float: none; }
+.mreport { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr); gap: 24px; padding: 26px 30px 28px; }
+@media (max-width: 760px) { .mreport { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px 22px; } .mreport-aside { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 18px; } }
 .mreport-main { min-width: 0; }
-.mreport-aside { min-width: 0; border-left: 1px solid var(--border); padding-left: 18px; }
-.mreport-header { display: flex; flex-direction: column; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; padding-right: 40px; }
-.mreport-title { font-size: 10px; font-weight: 700; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; }
-.mreport-value { font-size: 48px; font-weight: 700; line-height: 1.0; font-variant-numeric: tabular-nums; color: var(--text); margin-top: 6px; }
-.mreport-value .mreport-unit { font-size: 20px; color: var(--text3); font-weight: 500; margin-left: 6px; letter-spacing: 0.02em; }
-.mreport-subtitle { font-size: 11.5px; color: var(--text2); line-height: 1.55; max-width: 72ch; margin-top: 8px; }
-.mreport-updated { font-size: 9px; color: var(--text3); margin-top: 6px; letter-spacing: 0.04em; }
-.mreport-section { margin-bottom: 18px; }
-.mreport-section-title { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 8px; border-bottom: 1px dashed var(--border); padding-bottom: 3px; }
-.mreport-hook { font-size: 12.5px; line-height: 1.6; color: var(--text); background: color-mix(in srgb, var(--amber) 6%, transparent); border-left: 3px solid var(--amber); padding: 10px 14px; margin: 0 0 18px; border-radius: 0 4px 4px 0; max-width: 72ch; }
+.mreport-aside { min-width: 0; border-left: 1px solid var(--border); padding-left: 22px; }
+.mreport-header { display: flex; flex-direction: column; gap: 4px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px; padding-right: 48px; }
+.mreport-title { font-size: 10px; font-weight: 700; color: var(--text3); letter-spacing: 0.10em; text-transform: uppercase; }
+.mreport-value { font-size: 52px; font-weight: 700; line-height: 1.0; font-variant-numeric: tabular-nums; color: var(--text); margin-top: 8px; letter-spacing: -0.01em; }
+.mreport-value .mreport-unit { font-size: 18px; color: var(--text3); font-weight: 500; margin-left: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+.mreport-subtitle { font-size: 12px; color: var(--text2); line-height: 1.6; max-width: 76ch; margin-top: 10px; }
+.mreport-subtitle strong { color: var(--text); font-weight: 600; }
+.mreport-updated { font-size: 9px; color: var(--text3); margin-top: 8px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.mreport-section { margin-bottom: 22px; }
+.mreport-section:last-child { margin-bottom: 0; }
+.mreport-section-title { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; color: var(--text3); margin-bottom: 10px; padding-bottom: 4px; position: relative; }
+.mreport-section-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 24px; height: 1px; background: currentColor; opacity: 0.6; }
+.mreport-hook { font-size: 12.5px; line-height: 1.65; color: var(--text); background: color-mix(in srgb, var(--amber) 5%, transparent); border-left: 3px solid var(--amber); padding: 12px 16px; margin: 0 0 22px; border-radius: 0 4px 4px 0; max-width: 76ch; }
 .mreport-hook strong { color: var(--text); font-weight: 700; }
 .mreport-hook code { color: var(--green); background: var(--bg2); padding: 1px 5px; border-radius: 3px; font-size: 11px; font-family: inherit; }
+.mreport-hook em { color: var(--text); font-style: normal; border-bottom: 1px dotted color-mix(in srgb, var(--text) 35%, transparent); padding-bottom: 1px; }
 .mreport-hook a { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
 .mreport-hook a:hover { color: var(--text); border-bottom-color: var(--text); }
 .mreport-prose { font-size: 11.5px; line-height: 1.7; color: var(--text); }
-.mreport-prose p { margin: 0; }
-.mreport-prose p + p { margin-top: 8px; }
+.mreport-prose p { margin: 0; max-width: 78ch; }
+.mreport-prose p + p { margin-top: 10px; }
+.mreport-prose p + table, .mreport-prose table + p { margin-top: 10px; }
 .mreport-prose code { color: var(--green); background: var(--bg2); padding: 1px 5px; border-radius: 3px; font-size: 10.5px; font-family: inherit; }
 .mreport-prose strong { color: var(--text); font-weight: 700; }
-.mreport-prose a { color: var(--amber); text-decoration: none; }
-.mreport-prose a:hover { text-decoration: underline; }
-.mreport-formula { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--cyan); border-radius: 4px; padding: 10px 12px; font-family: inherit; font-size: 10.5px; line-height: 1.65; white-space: pre-wrap; color: var(--text); overflow-x: auto; }
-.mreport-formula-display { font-size: 12px; color: var(--text); margin-bottom: 8px; }
-.mreport-formula-code { color: var(--text2); }
-.mreport-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 16px; }
-.mreport-glance-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--purple); border-radius: 4px; padding: 8px 10px; }
-.mreport-glance-val { font-size: 18px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text); }
-.mreport-glance-label { font-size: 8.5px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
-.mreport-glance-sub { font-size: 9px; color: var(--text3); margin-top: 3px; opacity: 0.85; }
-.mreport-trend { margin-bottom: 16px; }
+.mreport-prose a { color: var(--amber); text-decoration: none; border-bottom: 1px dotted color-mix(in srgb, var(--amber) 50%, transparent); }
+.mreport-prose a:hover { border-bottom-color: var(--amber); }
+.mreport-formula { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--cyan); border-radius: 4px; padding: 12px 14px; font-family: inherit; font-size: 11px; line-height: 1.7; white-space: pre-wrap; color: var(--text); overflow-x: auto; }
+.mreport-formula-display { font-size: 12.5px; color: var(--text); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed color-mix(in srgb, var(--border) 80%, transparent); letter-spacing: 0.01em; }
+.mreport-formula-display sub, .mreport-formula-display sup { font-size: 9.5px; color: var(--text3); }
+.mreport-formula-code { color: var(--text2); font-size: 10.5px; }
+.mreport-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 18px; }
+.mreport-glance-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--purple); border-radius: 4px; padding: 10px 12px; transition: border-color 0.15s ease, transform 0.15s ease; }
+.mreport-glance-card:hover { border-color: color-mix(in srgb, var(--text2) 30%, var(--border)); }
+.mreport-glance-val { font-size: 20px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text); letter-spacing: -0.005em; }
+.mreport-glance-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; font-weight: 600; }
+.mreport-glance-sub { font-size: 9.5px; color: var(--text3); margin-top: 3px; opacity: 0.85; line-height: 1.4; }
+.mreport-trend { margin-bottom: 18px; }
 .mreport-trend svg { width: 100%; height: auto; display: block; }
-.mreport-drill { max-height: 44vh; overflow-y: auto; }
-.mreport-drill-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding: 6px 4px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); font-size: 10.5px; align-items: baseline; cursor: pointer; }
+.mreport-drill { max-height: 48vh; overflow-y: auto; padding-right: 4px; }
+.mreport-drill::-webkit-scrollbar { width: 6px; }
+.mreport-drill::-webkit-scrollbar-thumb { background: var(--border3); border-radius: 3px; }
+.mreport-drill-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding: 7px 4px; border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); font-size: 10.5px; align-items: baseline; cursor: pointer; transition: background 0.12s ease; }
 .mreport-drill-row:last-child { border-bottom: none; }
-.mreport-drill-row:hover { background: var(--bg2); }
-.mreport-drill-tag { font-size: 8px; padding: 2px 6px; border-radius: 3px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--bg1); }
+.mreport-drill-row:hover { background: color-mix(in srgb, var(--bg2) 80%, transparent); }
+.mreport-drill-tag { font-size: 8px; padding: 2px 7px; border-radius: 3px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bg1); white-space: nowrap; line-height: 1.4; }
 .mreport-drill-primary { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mreport-drill-secondary { color: var(--text3); font-size: 9.5px; text-align: right; white-space: nowrap; }
+.mreport-drill-primary code { color: var(--text); background: none; padding: 0; font-size: 10.5px; font-family: inherit; }
+.mreport-drill-secondary { color: var(--text3); font-size: 9.5px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mreport-drill-empty { font-size: 10.5px; color: var(--text3); font-style: italic; padding: 8px 4px; }
-.mreport-refs { font-size: 10px; color: var(--text3); line-height: 1.7; }
-.mreport-refs code { color: var(--amber); background: none; padding: 0; }
+.mreport-refs { font-size: 10.5px; color: var(--text3); line-height: 1.8; }
+.mreport-refs > div { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; }
+.mreport-refs > div::before { content: "\\203A"; color: var(--text3); opacity: 0.5; flex-shrink: 0; }
+.mreport-refs code { color: var(--amber); background: none; padding: 0; font-family: inherit; font-size: 10.5px; }
+.mreport-refs a { color: var(--amber); text-decoration: none; }
+.mreport-refs a:hover { text-decoration: underline; }
 .mreport-related { display: flex; flex-wrap: wrap; gap: 6px; }
-.mreport-related-chip { font-size: 9.5px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 12px; color: var(--text2); cursor: pointer; user-select: none; background: none; font-family: inherit; }
-.mreport-related-chip:hover { border-color: var(--amber); color: var(--amber); }
+.mreport-related-chip { font-size: 9.5px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 14px; color: var(--text2); cursor: pointer; user-select: none; background: none; font-family: inherit; transition: all 0.15s ease; letter-spacing: 0.02em; }
+.mreport-related-chip:hover { border-color: var(--amber); color: var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); }
+.mreport-prose table { font-size: 10.5px; border-collapse: collapse; width: 100%; }
+.mreport-prose table th { font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; font-size: 9px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.mreport-prose table td { padding: 5px 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+.mreport-prose details { margin-top: 10px; }
+.mreport-prose details summary { font-size: 11px; color: var(--text2); cursor: pointer; padding: 4px 0; user-select: none; }
+.mreport-prose details summary:hover { color: var(--text); }
+.mreport-prose details[open] summary { color: var(--text); margin-bottom: 6px; }
 .lean-copy { font-size:12px; color:var(--text3); cursor:pointer; background:none; border:1px solid var(--border); padding:2px 6px; border-radius:3px; font-family:inherit; }
 .lean-copy:hover { color:var(--green); border-color:var(--green); }
 .lean-modal-content { max-width:1100px !important; }
