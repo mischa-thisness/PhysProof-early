@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T20:12:49.922526",
+  "generated": "2026-04-24T20:53:25.371756",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -25774,7 +25774,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423922",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs creationComponent (sorry-d) to be defined first",
-      "line": 3174,
+      "line": 3261,
       "missing_typeclasses": [],
       "name": "def creation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25807,7 +25807,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423934",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs annihilationComponent (sorry-d) to be defined first",
-      "line": 3198,
+      "line": 3285,
       "missing_typeclasses": [],
       "name": "def annihilation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25822,7 +25822,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3397,
+      "line": 3484,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -25859,7 +25859,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3603,
+      "line": 3690,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -25922,7 +25922,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 3667,
+      "line": 3754,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -25965,7 +25965,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 3689,
+      "line": 3776,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -26008,7 +26008,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 3713,
+      "line": 3800,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -26023,7 +26023,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4187,
+      "line": 4274,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -26086,7 +26086,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 4208,
+      "line": 4295,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -26118,9 +26118,9 @@
       "blocks": [
         "fockspace_completeness"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-24T20:03:22.713744",
-      "last_attempt_notes": "[partial] decomposition:bosonGramPerm_abs_le: Step 2 of 5 ladder proved (~37 lines): |bosonGramPerm h f g| \u2264 n! * \u220f \u2016f\u2016 * \u220f \u2016g\u2016 via triangle + Cauchy-Schwarz per factor + permutation reindex. Self-contained inside FockSpace.lean (private lemma between bosonGramPerm_perm_right and bosonGramMultilinear_right). Build clean. Next ladder step: bosonSectorInner_le (sesquilinear extension to quotient, ~150 lines).",
+      "attempts": 2,
+      "last_attempt": "2026-04-24T20:44:05.209945",
+      "last_attempt_notes": "[partial] decomposition:Reed-Simon-CCR-pure-tensors: Attempted load-bearing CCR identity bosonGramPerm h (Fin.cons f g) (Fin.cons f g) = \u27e8f,f\u27e9 * gramPerm h g g + \u2016annihilation\u27e9\u00b2. Math verified by hand at n=1. Wrote 150-line proof skeleton via Laplace\u00d72 + sesqui-expansion + reindex. Failed at dependent-elaboration level (Fin.cons codomain unification). 3 workarounds tried, all bounced. Helper cons_comp_succAbove_succ landed (9 lines). Documented path: refactor with Matrix.vecCons or wrap in non-dependent def.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -26138,6 +26138,13 @@
           "result": "partial",
           "reason": "Step 2 of 5 ladder proved (~37 lines): |bosonGramPerm h f g| \u2264 n! * \u220f \u2016f\u2016 * \u220f \u2016g\u2016 via triangle + Cauchy-Schwarz per factor + permutation reindex. Self-contained inside FockSpace.lean (private lemma between bosonGramPerm_perm_right and bosonGramMultilinear_right). Build clean. Next ladder step: bosonSectorInner_le (sesquilinear extension to quotient, ~150 lines).",
           "timestamp": "2026-04-24T20:03:22.713744"
+        },
+        {
+          "session": 319,
+          "strategy": "decomposition:Reed-Simon-CCR-pure-tensors",
+          "result": "partial",
+          "reason": "Attempted load-bearing CCR identity bosonGramPerm h (Fin.cons f g) (Fin.cons f g) = \u27e8f,f\u27e9 * gramPerm h g g + \u2016annihilation\u27e9\u00b2. Math verified by hand at n=1. Wrote 150-line proof skeleton via Laplace\u00d72 + sesqui-expansion + reindex. Failed at dependent-elaboration level (Fin.cons codomain unification). 3 workarounds tried, all bounced. Helper cons_comp_succAbove_succ landed (9 lines). Documented path: refactor with Matrix.vecCons or wrap in non-dependent def.",
+          "timestamp": "2026-04-24T20:44:05.209945"
         }
       ],
       "proof_kind": "open"

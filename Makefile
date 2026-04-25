@@ -665,6 +665,9 @@ register-axiom-discharge: axiom-discharge
 exfalso: ; @python3 scripts/detect-exfalso-vacuous.py
 proof-kind: ; @python3 scripts/classify-proof-kind.py
 honest: ; @python3 scripts/classify-proof-kind.py --markdown
+honesty-self-test: ; @python3 scripts/test-honesty-detectors.py
+witness-depth: ; @python3 scripts/detect-witness-depth.py
+trust-weighted: ; @python3 scripts/compute-trust-weighted.py
 
 # Aggregate: all four cheat detectors + classifier, for session-end auditing
 honesty:
@@ -682,5 +685,10 @@ honesty:
 	@echo ""
 	@echo "── Honest proof-kind breakdown ────────────────────────────"
 	@python3 scripts/classify-proof-kind.py --markdown
+	@echo ""
+	@echo "── Honesty machinery self-test ────────────────────────────"
+	@python3 scripts/test-honesty-detectors.py --quiet \
+	  && echo "  All 5 detectors pass against tests/honesty-fraud-corpus/" \
+	  || echo "  FAIL: see .honesty-self-test.json"
 	@echo ""
 	@bash scripts/emit-honesty-events.sh 2>/dev/null || true

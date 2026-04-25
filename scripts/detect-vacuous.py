@@ -260,10 +260,11 @@ def scan_file(filepath):
     return results
 
 
-def scan_all():
-    """Scan all Lean files in the project."""
+def scan_all(scan_root=None):
+    """Scan all Lean files under scan_root (defaults to PhysProof's LEAN_DIR)."""
     all_results = []
-    for root, _dirs, files in os.walk(LEAN_DIR):
+    root_dir = scan_root if scan_root else LEAN_DIR
+    for root, _dirs, files in os.walk(root_dir):
         for fname in sorted(files):
             if not fname.endswith(".lean"):
                 continue
@@ -543,6 +544,10 @@ def main():
                         help="Print counts only")
     parser.add_argument("--file", type=str, default=None,
                         help="Scan a single file instead of all")
+    parser.add_argument("--root", type=str, default=None,
+                        help="Override Lean source root (use for adversarial "
+                             "self-test against tests/honesty-fraud-corpus/; "
+                             "implies --update-db is skipped)")
     args = parser.parse_args()
 
     # Scan
@@ -552,7 +557,7 @@ def main():
             fpath = os.path.join(PROJECT_DIR, fpath)
         results = scan_file(fpath)
     else:
-        results = scan_all()
+        results = scan_all(scan_root=args.root)
 
     # Output
     if args.json:
@@ -562,13 +567,13 @@ def main():
     else:
         print_report(results)
 
-    # Update sorry-db
-    if args.update_db:
+    # Update sorry-db (skip when --root overrides scan: corpus is not in .sorry-db)
+    if args.update_db and not args.root:
         n = update_sorry_db(results)
         print(f"Updated {n} .sorry-db entries with vacuous flag.")
 
-    # Fix Lean files
-    if args.fix:
+    # Fix Lean files (skip when --root overrides scan: corpus is read-only)
+    if args.fix and not args.root:
         n = fix_lean_files(results)
         print(f"Annotated {n} Lean files with AUDIT comments.")
 

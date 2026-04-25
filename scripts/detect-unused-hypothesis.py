@@ -301,9 +301,10 @@ def find_unused_hypotheses(thm):
     return unused, confidence
 
 
-def scan_all():
+def scan_all(scan_root=None):
     findings = []
-    for fp in find_lean_files(LEAN_DIR):
+    root_dir = scan_root if scan_root else LEAN_DIR
+    for fp in find_lean_files(root_dir):
         for thm in extract_theorems(fp):
             if not thm["hypotheses"]:
                 continue
@@ -325,9 +326,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--root", type=str, default=None,
+                    help="Override Lean source root (skips writing the "
+                         "production report file; use for adversarial "
+                         "self-test against tests/honesty-fraud-corpus/)")
     args = ap.parse_args()
 
-    findings = scan_all()
+    skip_report_write = args.root is not None
+    findings = scan_all(scan_root=args.root)
     # Sort by (confidence high first, unused-count desc, name asc).
     # High-confidence findings rise to the top — those are the ones actually
     # worth removing the hypothesis for.
@@ -351,8 +357,9 @@ def main():
             "high_confidence_3plus": sum(1 for f in high_conf if len(f["unused"]) >= 3),
         },
     }
-    with open(REPORT_PATH, "w") as fh:
-        json.dump(report, fh, indent=2)
+    if not skip_report_write:
+        with open(REPORT_PATH, "w") as fh:
+            json.dump(report, fh, indent=2)
 
     if args.json:
         print(json.dumps(report, indent=2))

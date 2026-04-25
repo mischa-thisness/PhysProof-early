@@ -164,10 +164,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--root", type=str, default=None,
+                    help="Override Lean source root (skips writing the "
+                         "production report file; use for adversarial "
+                         "self-test against tests/honesty-fraud-corpus/)")
     args = ap.parse_args()
 
+    scan_root = args.root if args.root else LEAN_DIR
+    skip_report_write = args.root is not None
     findings = []
-    for fp in find_lean_files(LEAN_DIR):
+    for fp in find_lean_files(scan_root):
         for thm in extract_theorems_with_context(fp):
             proof = thm["proof_clean"]
             if is_exfalso_proof(proof):
@@ -190,8 +196,9 @@ def main():
         "high_severity": sum(1 for f in findings if f["severity"] == "high"),
         "findings": findings,
     }
-    with open(REPORT_PATH, "w") as fh:
-        json.dump(report, fh, indent=2)
+    if not skip_report_write:
+        with open(REPORT_PATH, "w") as fh:
+            json.dump(report, fh, indent=2)
 
     if args.json:
         print(json.dumps(report, indent=2))

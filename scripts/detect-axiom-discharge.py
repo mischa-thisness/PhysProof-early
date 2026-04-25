@@ -205,9 +205,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--root", type=str, default=None,
+                    help="Override Lean source root (skips writing the "
+                         "production report file; use for adversarial "
+                         "self-test against tests/honesty-fraud-corpus/)")
     args = ap.parse_args()
 
-    files = find_lean_files(LEAN_DIR)
+    scan_root = args.root if args.root else LEAN_DIR
+    skip_report_write = args.root is not None
+    files = find_lean_files(scan_root)
     axioms = collect_axioms(files)
     axiom_names = set(axioms.keys())
     # Also allow `Namespace.axiom_name` references to resolve to `axiom_name`
@@ -241,8 +247,9 @@ def main():
         "total_findings": len(findings),
         "findings": findings,
     }
-    with open(REPORT_PATH, "w") as fh:
-        json.dump(report, fh, indent=2)
+    if not skip_report_write:
+        with open(REPORT_PATH, "w") as fh:
+            json.dump(report, fh, indent=2)
 
     if args.json:
         print(json.dumps(report, indent=2))

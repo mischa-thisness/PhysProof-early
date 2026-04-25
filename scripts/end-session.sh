@@ -354,6 +354,29 @@ cat "$TMPDIR_END/honesty-axd" "$TMPDIR_END/honesty-exf" "$TMPDIR_END/honesty-uh"
 PKIND_OUT=$(python3 scripts/classify-proof-kind.py --summary 2>/dev/null || echo "(proof-kind classifier unavailable)")
 echo "    Proof-kind: $PKIND_OUT"
 
+# ── Honesty machinery self-test (session 319) ──
+# The five detectors above + classify-proof-kind are unverified — if any
+# of them silently regresses tomorrow, the silent-findings count would still
+# report 0. Run each detector against the planted-fraud corpus in
+# tests/honesty-fraud-corpus/ and assert each fixture is correctly flagged.
+HONESTY_SELF_OUT=$(python3 scripts/test-honesty-detectors.py --quiet 2>/dev/null && echo "5/5 detectors pass" || echo "FAIL — see .honesty-self-test.json")
+echo "    Honesty self-test: $HONESTY_SELF_OUT"
+if echo "$HONESTY_SELF_OUT" | grep -q "FAIL"; then
+    bash scripts/emit.sh stuck "honesty_self_test_fail" "test-honesty-detectors flagged a regression — see .honesty-self-test.json" 2>/dev/null || true
+fi
+
+# ── Witness-depth audit (session 319) ──
+# The fifth honest-count dimension. For each `_unconditional` companion,
+# computes the depth gap (smuggled hypotheses, witness axioms, classification).
+WITNESS_DEPTH_OUT=$(python3 scripts/detect-witness-depth.py --summary 2>/dev/null || echo "(witness-depth unavailable)")
+echo "    Witness-depth: $WITNESS_DEPTH_OUT"
+
+# ── Trust-weighted aggregate (session 319) ──
+# Joins proof-kind classification with axiom stratification to produce a
+# trust-weighted "done" count weighted by axiom epistemic level.
+TRUST_WEIGHTED_OUT=$(python3 scripts/compute-trust-weighted.py --summary 2>/dev/null || echo "(trust-weighted unavailable)")
+echo "    Trust-weighted: $TRUST_WEIGHTED_OUT"
+
 # Emit honesty events to the live feed (counts + deltas + alarms).
 # Uses .proof-kind-summary.prev.json to detect session-over-session changes:
 #   - insight honest_count_shift   on genuine-count change

@@ -468,6 +468,44 @@ if os.path.isfile('.unused-hypothesis-report.json'):
     intelligence['unused_hypothesis'] = {r['name']: r for r in uh.get('findings', [])}
     intelligence['unused_hypothesis_stats'] = uh.get('stats', {})
 
+# Honesty machinery self-test — adversarial fraud-corpus gate (session 319)
+if os.path.isfile('.honesty-self-test.json'):
+    with open('.honesty-self-test.json') as f:
+        hst = json.load(f)
+    intelligence['honesty_self_test'] = {
+        'generated': hst.get('generated'),
+        'detectors_total': hst.get('detectors_total'),
+        'detectors_passed': hst.get('detectors_passed'),
+        'detectors_failed': hst.get('detectors_failed'),
+        'all_pass': hst.get('all_pass'),
+        'cases': hst.get('cases', []),
+    }
+
+# Witness-depth report — `_unconditional` companion ladder (session 319)
+if os.path.isfile('.witness-depth-report.json'):
+    with open('.witness-depth-report.json') as f:
+        wd = json.load(f)
+    intelligence['witness_depth'] = {
+        'generated': wd.get('generated'),
+        'stats': wd.get('stats', {}),
+        'pairs': wd.get('pairs', []),
+        'orphan_specified': wd.get('orphan_specified', []),
+    }
+
+# Trust-weighted done — per-bucket weighted aggregate (session 319)
+if os.path.isfile('.trust-weighted.json'):
+    with open('.trust-weighted.json') as f:
+        tw = json.load(f)
+    intelligence['trust_weighted'] = {
+        'generated': tw.get('generated'),
+        'raw_headline_done': tw.get('raw_headline_done'),
+        'trust_weighted_done': tw.get('trust_weighted_done'),
+        'trust_ratio': tw.get('trust_ratio'),
+        'per_bucket': tw.get('per_bucket', {}),
+        'weights_used': tw.get('weights_used', {}),
+        'unknown_axioms_count': tw.get('unknown_axioms_count', 0),
+    }
+
 # Effort summary — per-target investment verdicts (session 248)
 if os.path.isfile('.effort-summary.json'):
     with open('.effort-summary.json') as f:

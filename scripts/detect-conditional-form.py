@@ -576,10 +576,16 @@ def main():
                         help="JSON output only (no stderr)")
     parser.add_argument("--summary", action="store_true",
                         help="Summary counts only")
+    parser.add_argument("--root", type=str, default=None,
+                        help="Override Lean source root (skips writing the "
+                             "production report file; use for adversarial "
+                             "self-test against tests/honesty-fraud-corpus/)")
     args = parser.parse_args()
 
-    lean_files = find_lean_files(LEAN_DIR)
-    done_names = load_sorry_db()
+    scan_root = args.root if args.root else LEAN_DIR
+    skip_report_write = args.root is not None
+    lean_files = find_lean_files(scan_root)
+    done_names = load_sorry_db() if not skip_report_write else set()
 
     total_theorems = 0
     conditional_form = []
@@ -626,8 +632,9 @@ def main():
         ),
     }
 
-    with open(REPORT_PATH, "w") as fh:
-        json.dump(report, fh, indent=2)
+    if not skip_report_write:
+        with open(REPORT_PATH, "w") as fh:
+            json.dump(report, fh, indent=2)
 
     if args.json:
         print(json.dumps(report, indent=2))

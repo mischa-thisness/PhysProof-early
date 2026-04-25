@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-24T20:13:09-06:00 -->
+<!-- Last updated: 2026-04-24T20:53:44-06:00 -->
 
 ## Current Project State
 
@@ -678,17 +678,18 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       318 sessions
+       319 sessions
 
 ### Next Priority
 ### Predictions for next session
 
-The natural next step is **the dedicated 5-8h block** that has been
-projected for several sessions now. With step 2 done, the focused
-block starts at step 3:
+The right setup for next session is:
 
-- `bosonSectorInner_le` (FockSpace.lean): MEDIUM-HARD — the "hard
-  part" per the blueprint. ~150 lines. Approach: lift step 2 from
-  pure tensors to PiTensorProduct via `PiTensorProduct.induction_on`,
-  then to `Sym[ℂ]^n h` via `AddCon.induction_on`. Key risk: linear
-  combinations expand the bound by tri
+1. **First 30 minutes**: implement the wrapper from option (3) of the
+   Path Forward — `prependCons (f : α) (g : Fin n → α) : Fin (n+1) → α
+   := Fin.cons f g`. Prove `prependCons_zero` and `prependCons_succ`
+   as simp lemmas. Establish that `bosonGramPerm_cons_laplace` can be
+   restated using `prependCons` (it should — they're defeq).
+
+2. **Next 2-3 hours**: rewrite the 6-step skeleton from this session
+   using `prepend
