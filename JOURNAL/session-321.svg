@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg321" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1224"/>
+      <stop offset="1" stop-color="#1a2540"/>
+    </linearGradient>
+    <linearGradient id="symbpure" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="ccoercion" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg321)"/>
+
+  <text x="20" y="28" font-size="13" fill="#94a3b8" letter-spacing="1.5">SESSION 321 · STRUCTURAL INPUTS + COERCION CATALOG</text>
+  <text x="20" y="50" font-size="20" fill="#fef3c7" font-weight="600">when rw fails on a visible pattern, name the surface</text>
+
+  <!-- Left: the n=0 base case structural inputs -->
+  <g transform="translate(70, 110)">
+    <text x="0" y="-8" font-size="11" fill="#7dd3fc" letter-spacing="1">N=0 STRUCTURAL INPUTS</text>
+    <!-- sym_zero_pure_form box -->
+    <rect x="0" y="6" width="220" height="42" fill="none" stroke="url(#symbpure)" stroke-width="1.4" rx="3"/>
+    <text x="10" y="22" font-size="9" fill="#7dd3fc" font-weight="600">sym_zero_pure_form</text>
+    <text x="10" y="36" font-size="8" fill="#cbd5e1">∀ ψ ∈ Sym⁰, ∃ c, ψ = c•⊗ₛ∅</text>
+    <text x="10" y="46" font-size="7" fill="#64748b">commit 068c119a · ~45 lines</text>
+    <!-- sym_zero_tprod_norm box -->
+    <rect x="0" y="62" width="220" height="42" fill="none" stroke="url(#symbpure)" stroke-width="1.4" rx="3"/>
+    <text x="10" y="78" font-size="9" fill="#7dd3fc" font-weight="600">sym_zero_tprod_norm</text>
+    <text x="10" y="92" font-size="8" fill="#cbd5e1">‖⊗ₛ∅‖_{Sym⁰} = 1</text>
+    <text x="10" y="102" font-size="7" fill="#64748b">commit 7f91aed0 · ~20 lines</text>
+  </g>
+
+  <!-- center: the wall -->
+  <g transform="translate(330, 130)">
+    <text x="0" y="-25" font-size="11" fill="#fb923c" letter-spacing="1">THE WALL</text>
+    <!-- "wall" of vertical lines representing the elaboration tax -->
+    <g stroke="#fb923c" stroke-width="0.8" opacity="0.6">
+      <line x1="0" y1="-15" x2="0" y2="60"/>
+      <line x1="6" y1="-12" x2="6" y2="58"/>
+      <line x1="12" y1="-15" x2="12" y2="60"/>
+      <line x1="18" y1="-13" x2="18" y2="59"/>
+      <line x1="24" y1="-15" x2="24" y2="60"/>
+      <line x1="30" y1="-12" x2="30" y2="58"/>
+      <line x1="36" y1="-15" x2="36" y2="60"/>
+      <line x1="42" y1="-13" x2="42" y2="59"/>
+      <line x1="48" y1="-15" x2="48" y2="60"/>
+      <line x1="54" y1="-12" x2="54" y2="58"/>
+    </g>
+    <text x="0" y="78" font-size="9" fill="#fbbf24">def-unfold loses</text>
+    <text x="0" y="90" font-size="9" fill="#fbbf24">Norm instance</text>
+  </g>
+
+  <!-- Right: the docs catalog -->
+  <g transform="translate(440, 110)">
+    <text x="0" y="-8" font-size="11" fill="#fbbf24" letter-spacing="1">COERCION-DISPLAY PATTERNS · 5</text>
+    <g font-size="8" fill="#cbd5e1">
+      <text x="0" y="14">1. ↑a vs (mk' a) → calc + congr_arg₂</text>
+      <text x="0" y="28">2. def-unfold loses inst → @norm explicit</text>
+      <text x="0" y="42">3. bSI smul rw fails → linear_combination</text>
+      <text x="0" y="56">4. map_smul rw fails → show ... from</text>
+      <text x="0" y="70">5. norm_smul asymmetric → OPEN</text>
+    </g>
+    <text x="0" y="90" font-size="8" fill="#64748b">commit f76a3d46 · ~180 lines</text>
+    <text x="0" y="102" font-size="7" fill="#64748b">docs/COERCION-DISPLAY-PATTERNS.md</text>
+  </g>
+
+  <!-- bottom: the lesson -->
+  <g transform="translate(450, 240)" text-anchor="middle">
+    <text font-size="14" fill="#fef3c7" font-style="italic">when rw mysteriously fails, the pattern has a name</text>
+    <text y="20" font-size="10" fill="#94a3b8">six iterations · two structural inputs · five workaround patterns · one wall named</text>
+  </g>
+
+  <!-- corner -->
+  <text x="880" y="25" text-anchor="end" font-size="9" fill="#64748b" letter-spacing="1.5">FOCKSPACE CONTINUITY · 2026·04·25</text>
+  <text x="880" y="285" text-anchor="end" font-size="8" fill="#64748b">SORRY COUNT: 7 (UNCHANGED)</text>
+</svg>
