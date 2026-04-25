@@ -28,6 +28,20 @@ function withSecurityHeaders(headers) {
   return { ...headers, ...securityHeaders };
 }
 
+// Same-origin variant: lets the dashboard iframe its own pages (e.g. /glossary)
+// while still blocking cross-origin clickjacking. Used by routes that the
+// shell intentionally embeds via <iframe>.
+function withFramableSecurityHeaders(headers) {
+  const csp = securityHeaders["Content-Security-Policy"]
+    .replace("frame-ancestors 'none'", "frame-ancestors 'self'");
+  return {
+    ...headers,
+    ...securityHeaders,
+    "X-Frame-Options": "SAMEORIGIN",
+    "Content-Security-Policy": csp,
+  };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -109,8 +123,10 @@ export default {
 
       // Dashboard glossary — explains every stat-pill term the header assumes you know.
       // Deep-linkable (e.g. /glossary#pvm). Mirrors docs/DASHBOARD-GLOSSARY.md.
+      // Uses framable headers so the dashboard shell can embed it as an iframe
+      // inside the in-page modal; cross-origin embedding is still blocked.
       if (path === "/glossary") {
-        return new Response(GLOSSARY_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+        return new Response(GLOSSARY_HTML, { headers: withFramableSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // Interactive Bell/CHSH demo — the first hands-on physics surface on the dashboard.

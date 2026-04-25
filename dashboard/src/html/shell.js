@@ -63,6 +63,7 @@ const HTML_BODY = `
     <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);flex:0 0 auto">
       <span id="glossary-modal-title" style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Dashboard Glossary</span>
       <a href="/glossary" target="_blank" rel="noopener" id="glossary-modal-open" title="Open standalone page in a new tab" style="font-size:10px;color:var(--text3);text-decoration:none;border-bottom:1px dotted var(--text3)">open in new tab ↗</a>
+      <a href="#" id="glossary-modal-changelog" onclick="scrollGlossaryIframeTo('changelog');return false" title="Jump to changelog (recent additions)" style="font-size:10px;color:var(--accent,#a28de8);text-decoration:none;border-bottom:1px dotted var(--accent,#a28de8);margin-left:8px">changelog ↓</a>
       <button class="modal-close" aria-label="Close" onclick="closeModal('glossary-modal')" style="position:static;float:none;margin-left:auto">&times;</button>
     </div>
     <iframe id="glossary-iframe" src="about:blank" title="Dashboard Glossary" style="border:0;width:100%;flex:1 1 auto;background:var(--bg1)" loading="lazy"></iframe>
@@ -560,6 +561,24 @@ function openGlossary(anchor, triggerEl) {
   }
   if (openLink) openLink.setAttribute('href', src);
   openModal('glossary-modal', triggerEl);
+}
+
+// Scroll the glossary iframe to a named anchor (e.g. 'changelog').
+// Used by the modal header's "changelog ↓" jump-link. Falls back to a
+// reload-with-fragment if cross-frame scroll access is denied.
+function scrollGlossaryIframeTo(anchor) {
+  var iframe = document.getElementById('glossary-iframe');
+  if (!iframe) return;
+  var id = String(anchor || '').replace(/^#/, '');
+  if (!id) return;
+  try {
+    var doc = iframe.contentDocument;
+    // Prefer the heading anchor (e.g. "changelog-heading") so the section
+    // title is visible at the top, not the first list item.
+    var tgt = doc && (doc.getElementById(id + '-heading') || doc.getElementById(id));
+    if (tgt) { tgt.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  } catch (_) { /* fall through */ }
+  iframe.setAttribute('src', '/glossary#' + id);
 }
 
 // Bridge messages from the glossary iframe (Escape-to-close).
