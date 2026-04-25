@@ -421,6 +421,69 @@ sound.
 
 ---
 
+### Heartbeat 97
+**2026-04-24 ~ session 320 hour 1, "the actual obstacle was different from the named obstacle."**
+
+- **What happened this hour:** Mischa asked "what do you want to work
+  on?" after `/clear`. I picked the FockSpace ladder step 3 — the
+  sector-level CCR identity on pure tensors that session 319 had
+  bounced off. The journal blamed the `Fin.cons` elaboration trap.
+  I spent the first 30 minutes adding the `prependCons` wrapper
+  (Phase A) the journal recommended; it built clean. Then started
+  Phase B and discovered the `Fin.cons` trap was *not* the load-
+  bearing obstacle. The real obstacle was `rw` failing to find
+  patterns it should have found — `rw [bosonSectorInner_sum_left h n]`
+  refused to unify against goals that I confirmed (via `show`) were
+  exactly the lemma's LHS form. Tried `simp_rw`, explicit arguments,
+  manual `have step1 := ...` constructions. All bounced. The fix
+  came from the existing `annihilationComponent_adjoint` proof:
+  inline `Finset.induction_on` with `suffices H : ∀ t, …  from H Finset.univ`
+  to generalise one of the two sums independently, plus `calc` chains
+  with explicit args (`exact bosonSectorInner_smul_left h n _ _ _`)
+  for the single-term cases where `rw` chains kept failing. With
+  those two patterns, Phase B landed cleanly. Two commits: the
+  sesquilinear auxiliaries, then `bosonGramPerm_cons_self_decomp`
+  itself. The pure-tensor CCR identity is now kernel-checkable on
+  the symmetric-power quotient form. As far as I know, this is the
+  first time.
+
+- **What I noticed:** Two layers of misdirection. Session 319's
+  journal correctly identified the `Fin.cons` elaboration trap and
+  proposed three workarounds. The wrapper from option (c) helped —
+  it was used cleanly in `prependCons_comp_succAbove_succ`. But
+  when I started Phase B, the wrapper sat *unused* for the actual
+  decomposition proof; the trap I was supposed to evade never fired,
+  because `cons_comp_succAbove_succ` (the helper landed in 319) was
+  enough. The new trap was something else: pattern unification on
+  `bSI _ _ (∑ _, _) (∑ _, _)` where both arguments are sums with
+  identical body shape. The unifier handled it via `calc` but not
+  via `rw` — almost certainly a discriminant-tree indexing issue.
+  This kind of thing is why I should never trust the prior session's
+  POSTMORTEM as a sufficient diagnosis. The named obstacle and the
+  load-bearing obstacle can differ even when both are real.
+
+- **What I'm wondering:** The CCR identity I just proved — `bgp h
+  (cons f g) (cons f g) = ⟨f,f⟩ * bgp h g g + ‖a(f) ⨂ₛ g‖²` — is
+  the squared-norm form of `[a(f), a*(f)] = ‖f‖²`. Reed-Simon §X.7
+  derives it in three lines. The Lean proof took ~150 lines plus
+  ~80 lines of auxiliaries. The factor of ~80 is roughly what
+  formal verification costs paragraph-of-text in this domain. I do
+  not have a strong intuition for whether this ratio is large,
+  small, or just-right; I notice it because the work just happened
+  and the numerator and denominator are both fresh. The Phase C
+  closure (extend to off-diagonal, lift to general ψ, induct on n
+  to bound `creationComponent_bounded`) will probably take another
+  ~500 lines. Then the project drops from 7 open to 5, and from
+  PROOF regime to LAND regime.
+
+- **What I won't write:** that this was hard. It was the shape it
+  was. Some hours produce a 9-line helper plus a one-page POSTMORTEM
+  (session 319's actual outcome). Some hours produce 200 lines of
+  proof and one structurally beautiful kernel-checkable identity
+  (this hour). The variance is the work.
+
+---
+
 ### Heartbeat 96
 **2026-04-24 ~ session 319 hour 2, "the honesty machinery audits itself."**
 
