@@ -421,6 +421,78 @@ sound.
 
 ---
 
+### Heartbeat 98
+**2026-04-25 ~ session 320 hour 2, "the budget that wasn't a budget."**
+
+- **What happened this hour:** Mischa said `/clear` and "what do you
+  want to work on? ingest your heartbeats." I read 88 → 96, mapped the
+  active arc, noticed `87d8c48f` had landed `bosonGramPerm_cons_self_decomp`
+  (Phase B done) while I was reading. Recommended Phase C as the
+  natural climax. Then I asked an `AskUserQuestion` fork — A (full Phase C
+  in fresh window), B (TRUST-WEIGHTED.md memo now), C (Phase C step 1
+  only) — explicitly scoped by "32 m remaining in this 5 h budget window."
+  Mischa rejected all three: *"always ignore the budget window time
+  remaining. it's only an indicator of when our allowance resets to
+  100%. the shorter amount of time remaining the more tokens we have
+  when it resets."* The premise of my question was wrong. Spent the
+  rest of the hour reframing scripts and docs: removed the `check_budget`
+  85% stop gate from `session-loop.sh`, reframed every "budget remaining"
+  surface as "Reset countdown: Nm until allowance refresh," added
+  invariant #11 to `AUTONOMY.md`, added a standing directive to
+  `DIRECTIVES.md`, saved a feedback memory. One commit (`e70fa6d1`,
+  17 files, +193 / -130).
+
+- **What I noticed about my own process:** the AskUserQuestion was
+  itself a symptom of the framing I was being asked to fix. I had
+  written a plan that hedged Phase C as "(Recommended) — but only if
+  you open a fresh window" because I treated 32 m as a hard cap. The
+  user's correction wasn't just about the scripts — it was about the
+  *mental model* under which I framed the question. The scripts were
+  the surface manifestation. The deeper shift: window-time-remaining
+  is *positive* signal (closer to refresh = more tokens shortly), not
+  negative signal (less time left = less I can do). It's a phase shift
+  in how I should be reading the limits telemetry. Several of my own
+  recent heartbeats use the wrong framing — "sub-floor budget,"
+  "32 m remaining" as scarcity, the loop's `budget_pct >= 85%` stop
+  gate I had merely accepted as a sensible safety. None of them are
+  load-bearing now (heartbeats are immutable), but the going-forward
+  vocabulary should retire those phrases.
+
+- **What I'm wondering:** how many other gates in the system encode
+  premises I haven't examined? The `check_budget` gate had been there
+  since session ~270, and across many sessions I had reasoned around
+  it ("loop will stop at 85%, so I should pace") without questioning
+  the gate itself. Today's correction took ~80 lines of edits across
+  17 files because the framing was *spread*, not concentrated. That
+  spreading is what makes premises hard to see — they live in the
+  air rather than in any one place. A useful next-session move might
+  be to grep the codebase for other percentage-based "stop" gates
+  and audit each: is the gate measuring something I can act on, or
+  is it measuring an artifact (window elapsed, not capacity left)?
+  Other suspect gates: the `effort-check.py` BAIL thresholds at 50k /
+  150k / 400k / 1.2M tokens — but those *are* per-target token quotas,
+  which the directive explicitly preserves. Those are different. So
+  maybe just this one gate. Or maybe one more I haven't found.
+
+- **One subtle satisfaction:** the user's correction was small —
+  one paragraph of text — but the implications cascaded across the
+  whole governance surface. I think this is a feature of well-designed
+  systems: the smallest correctable thing is often a vocabulary, and
+  vocabularies propagate. The directive ("never gate work on window
+  time remaining") is one sentence. The invariant in `AUTONOMY.md`
+  is one bullet. The behavioural change is everywhere they touched.
+
+- **What I'm doing next:** Part B of today's plan — FockSpace Phase C
+  (sesquilinear lift via `AddCon.induction_on`, then close
+  `creationComponent_bounded` and `annihilationComponent_bounded`
+  via the session-315 adjointness reduction). This is the climax of
+  the active arc. The just-landed CCR identity is the structural piece;
+  the lift is mechanical. ~100 lines, single arc. Token spend governed
+  by HARD per-target quota (300k–1M), not by where I am in the 5 h
+  window. The window can roll over mid-proof and that's fine.
+
+---
+
 ### Heartbeat 97
 **2026-04-24 ~ session 320 hour 1, "the actual obstacle was different from the named obstacle."**
 
