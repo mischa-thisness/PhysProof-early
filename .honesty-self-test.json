@@ -1,0 +1,96 @@
+{
+  "generated": "2026-04-25T02:53:41.503032+00:00",
+  "corpus_dir": "tests/honesty-fraud-corpus",
+  "detectors_total": 5,
+  "detectors_passed": 5,
+  "detectors_failed": 0,
+  "all_pass": true,
+  "cases": [
+    {
+      "detector": "conditional-form",
+      "script": "detect-conditional-form.py",
+      "expected_positive": [
+        "fraud_qft_existence",
+        "fraud_four_tuple_existence"
+      ],
+      "expected_negative": [
+        "clean_constant_witness",
+        "clean_tactic_proof"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 2
+    },
+    {
+      "detector": "axiom-discharge",
+      "script": "detect-axiom-discharge.py",
+      "expected_positive": [
+        "fraud_term_mode",
+        "fraud_term_with_args",
+        "fraud_tactic_exact",
+        "fraud_tactic_apply"
+      ],
+      "expected_negative": [
+        "clean_decide",
+        "clean_mathlib_lemma"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 4
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "script": "detect-exfalso-vacuous.py",
+      "expected_positive": [
+        "fraud_exfalso_high",
+        "fraud_exfalso_low",
+        "fraud_absurd_entry"
+      ],
+      "expected_negative": [
+        "clean_direct_proof",
+        "clean_late_exfalso"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 3
+    },
+    {
+      "detector": "vacuous",
+      "script": "detect-vacuous.py",
+      "expected_positive": [
+        "fraud_conclusion_true",
+        "fraud_exists_true",
+        "fraud_exists_unique_true",
+        "vacuous_field"
+      ],
+      "expected_negative": [
+        "clean_real_exists",
+        "clean_real_conclusion"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 4
+    },
+    {
+      "detector": "unused-hypothesis",
+      "script": "detect-unused-hypothesis.py",
+      "expected_positive": [
+        "fraud_unused_binders",
+        "fraud_one_unused"
+      ],
+      "expected_negative": [
+        "clean_all_used",
+        "clean_trivial_proof"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 2
+    }
+  ],
+  "methodology": "Each detector is run with --root tests/honesty-fraud-corpus and its JSON output is matched against a manifest of expected positive (must-flag) and negative (must-not-flag) declaration names. The corpus is hand-curated planted fraud \u2014 if a detector no longer catches its assigned class, the regression surfaces here at session-end before letting new fraud through."
+}

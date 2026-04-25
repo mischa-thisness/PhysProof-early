@@ -2404,6 +2404,162 @@ function showStatTip(which) {
       + '<span style="color:var(--text3)">Headline &quot;done&quot;:</span> <strong style="color:var(--text)">' + pkHead + '</strong>'
       + ' <span style="color:var(--text3)">&rarr; Honest &quot;proved&quot; (genuine only):</span> <strong style="color:var(--green)">' + pkGen + '</strong>'
       + '</div>';
+    var twData = intelData && intelData.trust_weighted;
+    if (twData && typeof twData.trust_weighted_done === 'number') {
+      var twRaw = twData.raw_headline_done || pkHead;
+      var twWeighted = twData.trust_weighted_done;
+      var twRatio = twData.trust_ratio || 0;
+      var twPct = (twRatio * 100).toFixed(1);
+      var twColor = twRatio >= 0.85 ? 'var(--green)' : (twRatio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
+      pkHtml += '<h3 style="color:var(--cyan);margin:18px 0 6px;font-size:13px">Trust-weighted aggregate</h3>';
+      pkHtml += '<div style="font-size:10.5px;color:var(--text3);margin-bottom:8px;line-height:1.5">'
+        + 'The headline collapses everything into one number. Trust-weighted multiplies each &quot;done&quot; entry by a confidence weight: '
+        + 'genuine = 1.0, specified = 0.3, vacuous = 0.0. Axiom-discharged is split by axiom level '
+        + '(L2 mathlib-debt = 0.85, L3 physics-standard = 0.6, L4 physics-extended = 0.4, L5 placeholder = 0.15). '
+        + 'A trust ratio below 1 means the kernel-honest count overstates how much real mathematical work is settled.'
+        + '</div>';
+      pkHtml += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">';
+      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:8px 10px;background:var(--bg2)">'
+        + '<div style="font-size:18px;font-weight:700;color:var(--text)">' + twRaw + '</div>'
+        + '<div style="font-size:10px;color:var(--text3)">Raw headline</div></div>';
+      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:8px 10px;background:var(--bg2)">'
+        + '<div style="font-size:18px;font-weight:700;color:' + twColor + '">' + twWeighted + '</div>'
+        + '<div style="font-size:10px;color:var(--text3)">Trust-weighted</div></div>';
+      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:8px 10px;background:var(--bg2)">'
+        + '<div style="font-size:18px;font-weight:700;color:' + twColor + '">' + twPct + '%</div>'
+        + '<div style="font-size:10px;color:var(--text3)">Trust ratio</div></div>';
+      pkHtml += '</div>';
+      var twBuckets = twData.per_bucket || {};
+      pkHtml += '<details style="margin-bottom:12px"><summary style="font-size:11px;color:var(--text2);cursor:pointer">Per-bucket contribution</summary>';
+      pkHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse;margin-top:6px">';
+      pkHtml += '<tr><th style="text-align:left;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Bucket</th>'
+        + '<th style="text-align:right;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Count</th>'
+        + '<th style="text-align:right;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Weight</th>'
+        + '<th style="text-align:right;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Contribution</th></tr>';
+      ['genuine', 'specified', 'vacuous'].forEach(function(k) {
+        var b = twBuckets[k] || {};
+        pkHtml += '<tr><td style="padding:3px 8px;border-bottom:1px solid var(--border3)">' + esc(k) + '</td>'
+          + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3)">' + (b.count || 0) + '</td>'
+          + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3)">' + (b.weight != null ? b.weight.toFixed(2) : '?') + '</td>'
+          + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3);font-weight:600">' + (b.contribution != null ? b.contribution : 0) + '</td></tr>';
+      });
+      var adB = twBuckets.axiom_discharged || {};
+      var adByLevel = adB.by_level || {};
+      pkHtml += '<tr><td style="padding:3px 8px;border-bottom:1px solid var(--border3);color:var(--purple)">axiom-discharged</td>'
+        + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3)">' + (adB.count || 0) + '</td>'
+        + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">(per-level)</td>'
+        + '<td style="text-align:right;padding:3px 8px;border-bottom:1px solid var(--border3);font-weight:600">' + (adB.total_contribution || 0) + '</td></tr>';
+      Object.keys(adByLevel).sort().forEach(function(lv) {
+        var li = adByLevel[lv];
+        pkHtml += '<tr><td style="padding:2px 8px 2px 24px;border-bottom:1px solid var(--border3);color:var(--text3);font-size:10px">L' + esc(lv) + ' &middot; ' + esc(li.level_name || '') + '</td>'
+          + '<td style="text-align:right;padding:2px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">' + (li.count || 0) + '</td>'
+          + '<td style="text-align:right;padding:2px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">' + (li.weight != null ? li.weight.toFixed(2) : '?') + '</td>'
+          + '<td style="text-align:right;padding:2px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">' + (li.contribution != null ? li.contribution : 0) + '</td></tr>';
+      });
+      pkHtml += '</table></details>';
+    }
+    var hstData = intelData && intelData.honesty_self_test;
+    if (hstData && typeof hstData.detectors_total === 'number') {
+      var hstPass = hstData.detectors_passed || 0;
+      var hstTotal = hstData.detectors_total || 0;
+      var hstAll = !!hstData.all_pass;
+      var hstColor = hstAll ? 'var(--green)' : 'var(--red)';
+      var hstLabel = hstAll ? 'PASS' : 'FAIL';
+      pkHtml += '<h3 style="color:' + hstColor + ';margin:18px 0 6px;font-size:13px">Honesty machinery self-test &middot; ' + hstLabel + '</h3>';
+      pkHtml += '<div style="font-size:10.5px;color:var(--text3);margin-bottom:8px;line-height:1.5">'
+        + 'Each of the five detectors above is run against a planted-fraud corpus '
+        + '(<code>tests/honesty-fraud-corpus/</code>). The corpus contains hand-written '
+        + 'examples of every fraud class. The gate fails if a detector stops catching its assigned class &mdash; '
+        + 'protecting every other claim on this page from silent regression.'
+        + '</div>';
+      pkHtml += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">';
+      pkHtml += '<div style="font-size:24px;font-weight:700;color:' + hstColor + '">' + hstPass + '/' + hstTotal + '</div>';
+      pkHtml += '<div style="font-size:10px;color:var(--text3);line-height:1.4">detectors caught their planted fraud<br/>'
+        + 'last run: ' + esc((hstData.generated || '?').replace('T', ' ').slice(0, 19)) + ' UTC</div>';
+      pkHtml += '</div>';
+      pkHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse;margin-bottom:10px">';
+      (hstData.cases || []).forEach(function(c) {
+        var passed = !!c.passed;
+        var rowColor = passed ? 'var(--green)' : 'var(--red)';
+        var note = '';
+        if (!passed) {
+          if (c.missing_positive && c.missing_positive.length) note += 'missed: ' + c.missing_positive.join(', ');
+          if (c.false_positive && c.false_positive.length) note += (note ? ' &middot; ' : '') + 'false+: ' + c.false_positive.join(', ');
+          if (c.error) note += (note ? ' &middot; ' : '') + 'error';
+        }
+        var checkMark = passed ? '&#x2713;' : '&#x2717;';
+        pkHtml += '<tr><td style="padding:3px 8px;color:' + rowColor + ';font-weight:600;width:24px">' + checkMark + '</td>'
+          + '<td style="padding:3px 8px;color:var(--text)">' + esc(c.detector || '?') + '</td>'
+          + '<td style="text-align:right;padding:3px 8px;color:var(--text3)">flagged ' + (c.flagged_count != null ? c.flagged_count : '?') + '</td>'
+          + '<td style="padding:3px 8px;color:var(--amber);font-size:10px">' + note + '</td></tr>';
+      });
+      pkHtml += '</table>';
+    }
+    var wdData = intelData && intelData.witness_depth;
+    if (wdData && wdData.pairs && wdData.pairs.length > 0) {
+      var wdStats = wdData.stats || {};
+      var wdPairs = wdData.pairs || [];
+      var wdOrphans = wdData.orphan_specified || [];
+      pkHtml += '<h3 style="color:var(--cyan);margin:18px 0 6px;font-size:13px">Witness-depth ladder &middot; ' + wdPairs.length + ' pairs</h3>';
+      pkHtml += '<div style="font-size:10.5px;color:var(--text3);margin-bottom:8px;line-height:1.5">'
+        + 'The fifth honest-count dimension the four detectors miss '
+        + '(<a href="/glossary#witness-depth" target="_blank">witness depth</a>). '
+        + 'A theorem can be proved at a stub witness level and unproved at the rich level. '
+        + 'Every conditional-form capstone is paired with an <code>*_unconditional</code> companion stating the '
+        + 'same conclusion <em>without</em> the smuggled hypotheses or axiomatic scaffolding. This ladder shows the gap.'
+        + '</div>';
+      var byCls = (wdStats.by_classification) || {};
+      pkHtml += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">';
+      Object.keys(byCls).sort().forEach(function(k) {
+        pkHtml += '<span style="font-size:10px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:2px 8px;color:var(--text2)">'
+          + esc(k) + ' <strong style="color:var(--text)">' + byCls[k] + '</strong></span>';
+      });
+      pkHtml += '</div>';
+      var clsRank = { 'no-conditional': 0, 'axiom-shim': 1, 'specification': 2, 'smuggle-only': 3, 'kind-divergent': 4, 'type-equivalent': 5 };
+      var sortedPairs = wdPairs.slice().sort(function(a, b) {
+        var ra = clsRank[a.depth_gap.classification] != null ? clsRank[a.depth_gap.classification] : 9;
+        var rb = clsRank[b.depth_gap.classification] != null ? clsRank[b.depth_gap.classification] : 9;
+        if (ra !== rb) return ra - rb;
+        return (a.pair_name || '').localeCompare(b.pair_name || '');
+      });
+      pkHtml += '<details><summary style="font-size:11px;color:var(--text2);cursor:pointer">Show all ' + sortedPairs.length + ' pairs</summary>';
+      pkHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse;margin-top:6px">';
+      pkHtml += '<tr>'
+        + '<th style="text-align:left;color:var(--text3);padding:3px 6px;border-bottom:1px solid var(--border)">Pair</th>'
+        + '<th style="text-align:left;color:var(--text3);padding:3px 6px;border-bottom:1px solid var(--border)">Class</th>'
+        + '<th style="text-align:left;color:var(--text3);padding:3px 6px;border-bottom:1px solid var(--border)">Smuggled hyps</th>'
+        + '<th style="text-align:left;color:var(--text3);padding:3px 6px;border-bottom:1px solid var(--border)">Witness axioms</th>'
+        + '</tr>';
+      sortedPairs.forEach(function(p) {
+        var dg = p.depth_gap || {};
+        var cls = dg.classification || '?';
+        var clsColor = (cls === 'axiom-shim' || cls === 'no-conditional') ? 'var(--amber)'
+          : (cls === 'specification' || cls === 'smuggle-only') ? 'var(--cyan)' : 'var(--text2)';
+        var smug = (dg.smuggled_hypotheses || []).slice(0, 5);
+        var smugStr = smug.length ? esc(smug.join(', ')) : '<span style="color:var(--text4)">&mdash;</span>';
+        if ((dg.smuggled_hypotheses || []).length > 5) smugStr += ' &hellip;';
+        var axs = (dg.witness_axioms || []).slice(0, 3);
+        var axsStr = axs.length ? esc(axs.join(', ')) : '<span style="color:var(--text4)">&mdash;</span>';
+        if ((dg.witness_axioms || []).length > 3) axsStr += ' &hellip;';
+        pkHtml += '<tr>'
+          + '<td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text)">' + esc(p.pair_name || '?') + '</td>'
+          + '<td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:' + clsColor + '">' + esc(cls) + '</td>'
+          + '<td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text2);font-size:10px">' + smugStr + '</td>'
+          + '<td style="padding:3px 6px;border-bottom:1px solid var(--border3);color:var(--text2);font-size:10px">' + axsStr + '</td>'
+          + '</tr>';
+      });
+      pkHtml += '</table></details>';
+      if (wdOrphans.length > 0) {
+        pkHtml += '<div style="font-size:10.5px;color:var(--amber);margin-top:8px;padding:6px 10px;background:var(--bg3);border-left:2px solid var(--amber);border-radius:3px">'
+          + '<strong>Orphan conditional-form:</strong> ' + wdOrphans.length + ' capstone'
+          + (wdOrphans.length === 1 ? '' : 's')
+          + ' tagged conditional-form has no <code>*_unconditional</code> companion '
+          + '(<code>' + esc(wdOrphans[0].conditional_name || '') + '</code>'
+          + (wdOrphans.length > 1 ? ' &hellip;' : '')
+          + '). The session-247 convention requires each one to have a paired honest-sorry companion.'
+          + '</div>';
+      }
+    }
     var silentTotal = (pkSilent.specified || 0) + (pkSilent.axiom_discharged || 0) + (pkSilent.vacuous || 0);
     if (silentTotal > 0) {
       pkHtml += '<h3 style="color:var(--amber);margin:14px 0 6px">Silent findings (not in sorry-db but detectable in source)</h3>';

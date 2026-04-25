@@ -1,0 +1,1298 @@
+{
+  "generated": "2026-04-25T02:53:41.663513+00:00",
+  "stats": {
+    "companions_total": 26,
+    "by_classification": {
+      "axiom-shim": 9,
+      "specification": 11,
+      "smuggle-only": 3,
+      "no-conditional": 2,
+      "type-equivalent": 1
+    },
+    "orphan_specified_count": 1
+  },
+  "pairs": [
+    {
+      "pair_name": "OS_massGap_implies_Wightman_massGap",
+      "conditional": {
+        "name": "OS_massGap_implies_Wightman_massGap",
+        "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+        "line": 1566,
+        "kind": "specified",
+        "hypotheses": [
+          "H_space",
+          "hgap",
+          "qft",
+          "\u0394"
+        ],
+        "conclusion_preview": "\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space) "
+      },
+      "unconditional": {
+        "name": "OS_massGap_implies_Wightman_massGap_unconditional",
+        "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+        "line": 1684,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H_space",
+          "hos",
+          "h\u0394",
+          "os",
+          "qft",
+          "\u0394"
+        ],
+        "conclusion_preview": "\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space) "
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hgap"
+        ],
+        "shared_hypotheses": [
+          "H_space",
+          "qft",
+          "\u0394"
+        ],
+        "witness_axioms": [
+          "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+        ],
+        "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "OS_reconstruction",
+      "conditional": {
+        "name": "OS_reconstruction",
+        "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+        "line": 1496,
+        "kind": "specified",
+        "hypotheses": [
+          "H_space",
+          "hnt",
+          "qft"
+        ],
+        "conclusion_preview": "\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space) "
+      },
+      "unconditional": {
+        "name": "OS_reconstruction_unconditional",
+        "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+        "line": 1535,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H_space",
+          "qft"
+        ],
+        "conclusion_preview": "\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space) "
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hnt"
+        ],
+        "shared_hypotheses": [
+          "H_space",
+          "qft"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "atoms_form_crystals",
+      "conditional": {
+        "name": "atoms_form_crystals",
+        "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+        "line": 175,
+        "kind": "specified",
+        "hypotheses": [
+          "\u0394_band",
+          "\u0394_qcd"
+        ],
+        "conclusion_preview": "\u2203 (\u0394_band : \u211d), 0 < \u0394_band"
+      },
+      "unconditional": {
+        "name": "atoms_form_crystals_unconditional",
+        "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+        "line": 197,
+        "status": "done",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "hgap",
+          "\u0394_band",
+          "\u0394_qcd"
+        ],
+        "conclusion_preview": "\u2203 (\u0394_band : \u211d), 0 < \u0394_band \u2227\n      -- The band gap is bounded above by the upstream QCD gap\n      -- (real condensed-mat"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [
+          "\u0394_band",
+          "\u0394_qcd"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "berryKeatingConjecture",
+      "conditional": {
+        "name": "berryKeatingConjecture",
+        "file": "PhysProof/Targets/RiemannHypothesis.lean",
+        "line": 209,
+        "kind": "specified",
+        "hypotheses": [
+          "H",
+          "bk"
+        ],
+        "conclusion_preview": "\u2203 (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace \u2102 H)\n      (_ : CompleteSpace H), Nonempty (BerryKeatingO"
+      },
+      "unconditional": {
+        "name": "berryKeatingConjecture_unconditional",
+        "file": "PhysProof/Targets/RiemannHypothesis.lean",
+        "line": 292,
+        "status": "done",
+        "tags": [
+          "millennium-prize",
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H"
+        ],
+        "conclusion_preview": "\u2203 (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace \u2102 H)\n      (_ : CompleteSpace H), Nonempty (BerryKeatingO"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "bk"
+        ],
+        "shared_hypotheses": [
+          "H"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "bit_implies_it",
+      "conditional": {
+        "name": "bit_implies_it",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "bit_implies_it_unconditional",
+        "file": "PhysProof/Targets/ItFromBitBridge.lean",
+        "line": 424,
+        "status": "done",
+        "tags": [],
+        "hypotheses": [
+          "E",
+          "T",
+          "h0_spec",
+          "hE_support",
+          "hgap",
+          "hq_excited",
+          "hrat_in_spec",
+          "hsa"
+        ],
+        "conclusion_preview": "\u211d, 0 < \u0394 \u2227 HasMassGap T hsa E \u0394"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "cpt_implies_equal_masses",
+      "conditional": {
+        "name": "cpt_implies_equal_masses",
+        "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+        "line": 553,
+        "kind": "specified",
+        "hypotheses": [
+          "-a",
+          "a",
+          "h_intertwine",
+          "qft",
+          "v",
+          "\u0398"
+        ],
+        "conclusion_preview": "\u0398 U(a,1) = U(-a,1) \u0398 on D.\n         This implies [M\u00b2, \u0398] = 0, hence equal masses. -/\n      \u2200 (a : MinkowskiSpace) (v : H"
+      },
+      "unconditional": {
+        "name": "cpt_implies_equal_masses_unconditional",
+        "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+        "line": 587,
+        "status": "done",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "-a",
+          "a",
+          "qft",
+          "v",
+          "\u0398"
+        ],
+        "conclusion_preview": "\u2203 (\u0398 : CPTOperator H),\n      \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192\n        \u0398.toFun (qft.poincareRep (a,"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_intertwine"
+        ],
+        "shared_hypotheses": [
+          "-a",
+          "a",
+          "qft",
+          "v",
+          "\u0398"
+        ],
+        "witness_axioms": [
+          "jost_cpt_theorem"
+        ],
+        "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "cpt_theorem",
+      "conditional": {
+        "name": "cpt_theorem",
+        "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+        "line": 323,
+        "kind": "specified",
+        "hypotheses": [
+          "a",
+          "h_dom",
+          "h_intertwine",
+          "h_vac",
+          "qft",
+          "v",
+          "\u0398",
+          "\u2200"
+        ],
+        "conclusion_preview": "\u0398 U(a,1) = U(-a,1) \u0398 on D. -/\n      (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192\n        \u0398.toFun (qft.poincar"
+      },
+      "unconditional": {
+        "name": "cpt_theorem_unconditional",
+        "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+        "line": 467,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "a",
+          "qft",
+          "v",
+          "\u0398",
+          "\u2200"
+        ],
+        "conclusion_preview": "\u2203 (\u0398 : CPTOperator H),\n      \u0398.toFun qft.vacuum = qft.vacuum \u2227\n      (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft."
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_dom",
+          "h_intertwine",
+          "h_vac"
+        ],
+        "shared_hypotheses": [
+          "a",
+          "qft",
+          "v",
+          "\u0398",
+          "\u2200"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "hydrogen_hamiltonian_selfadjoint",
+      "conditional": {
+        "name": "hydrogen_hamiltonian_selfadjoint",
+        "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+        "line": 383,
+        "kind": "specified",
+        "hypotheses": [
+          "H_hilb",
+          "T",
+          "audit",
+          "hT"
+        ],
+        "conclusion_preview": "\u2203 (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace \u2102 H_hilb)\n      (_ : CompleteSpace H_hilb) (T :"
+      },
+      "unconditional": {
+        "name": "hydrogen_hamiltonian_selfadjoint_unconditional",
+        "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+        "line": 429,
+        "status": "done",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H_hilb",
+          "T"
+        ],
+        "conclusion_preview": "\u2203 (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace \u2102 H_hilb)\n      (_ : CompleteSpace H_hilb) (T :"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "audit",
+          "hT"
+        ],
+        "shared_hypotheses": [
+          "H_hilb",
+          "T"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "lattice_to_wightman",
+      "conditional": {
+        "name": "lattice_to_wightman",
+        "file": "PhysProof/Targets/MassGapFromLattice.lean",
+        "line": 1392,
+        "kind": "specified",
+        "hypotheses": [
+          "H_space",
+          "hgap",
+          "hnt",
+          "h\u0394",
+          "qft",
+          "\u0394"
+        ],
+        "conclusion_preview": "\u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394"
+      },
+      "unconditional": {
+        "name": "lattice_to_wightman_unconditional",
+        "file": "PhysProof/Targets/MassGapFromLattice.lean",
+        "line": 1460,
+        "status": "done",
+        "tags": [
+          "millennium-prize",
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H_space",
+          "qft"
+        ],
+        "conclusion_preview": "\u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hgap",
+          "hnt",
+          "h\u0394",
+          "\u0394"
+        ],
+        "shared_hypotheses": [
+          "H_space",
+          "qft"
+        ],
+        "witness_axioms": [
+          "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+          "placeholder"
+        ],
+        "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "neural_extends_bf_gap_detection",
+      "conditional": {
+        "name": "neural_extends_bf_gap_detection",
+        "file": "PhysProof/Targets/NeuralVerification.lean",
+        "line": 1036,
+        "kind": "specified",
+        "hypotheses": [
+          "H",
+          "R",
+          "W\u2081",
+          "W\u2082",
+          "b\u2081",
+          "b\u2082",
+          "hH",
+          "h_approx",
+          "m",
+          "n",
+          "\u03b5"
+        ],
+        "conclusion_preview": "\u2203 (m : \u2115) -- number of hidden units\n      (W\u2081 : Matrix (Fin m) (Fin (n * n)) \u211d) (b\u2081 : Fin m \u2192 \u211d)\n      (W\u2082 : Matrix (Fin"
+      },
+      "unconditional": {
+        "name": "neural_extends_bf_gap_detection_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 320,
+        "status": "done",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H",
+          "R",
+          "W\u2081",
+          "W\u2082",
+          "b\u2081",
+          "b\u2082",
+          "hH",
+          "m",
+          "n",
+          "\u03b5"
+        ],
+        "conclusion_preview": "\u2203 (m : \u2115)\n      (W\u2081 : Matrix (Fin m) (Fin (n * n)) \u211d) (b\u2081 : Fin m \u2192 \u211d)\n      (W\u2082 : Matrix (Fin 1) (Fin m) \u211d) (b\u2082 : Fin 1"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_approx"
+        ],
+        "shared_hypotheses": [
+          "H",
+          "R",
+          "W\u2081",
+          "W\u2082",
+          "b\u2081",
+          "b\u2082",
+          "hH",
+          "m",
+          "n",
+          "\u03b5"
+        ],
+        "witness_axioms": [
+          "hermitian_eigenvalues\u2080_continuous",
+          "multivariate_UAT_relu_mlp_certified"
+        ],
+        "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "os_reconstruction_with_mass_gap",
+      "conditional": {
+        "name": "os_reconstruction_with_mass_gap",
+        "file": "PhysProof/Targets/MassGapFromOS.lean",
+        "line": 530,
+        "kind": "specified",
+        "hypotheses": [
+          "H_space",
+          "hgap'",
+          "hnt",
+          "h\u0394'",
+          "qft",
+          "\u0394'"
+        ],
+        "conclusion_preview": "\u211d, 0 < \u0394' \u2227 qft.hasMassGap \u0394'"
+      },
+      "unconditional": {
+        "name": "os_reconstruction_with_mass_gap_unconditional",
+        "file": "PhysProof/Targets/MassGapFromOS.lean",
+        "line": 576,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H_space",
+          "hgap",
+          "os",
+          "qft",
+          "\u0394"
+        ],
+        "conclusion_preview": "\u211d, 0 < \u0394' \u2227 qft.hasMassGap \u0394'"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hgap'",
+          "hnt",
+          "h\u0394'",
+          "\u0394'"
+        ],
+        "shared_hypotheses": [
+          "H_space",
+          "qft"
+        ],
+        "witness_axioms": [
+          "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+        ],
+        "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "physproof_alphabetizer_has_kleene_fixed_point",
+      "conditional": {
+        "name": "physproof_alphabetizer_has_kleene_fixed_point",
+        "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+        "line": 125,
+        "kind": "genuine",
+        "hypotheses": [],
+        "conclusion_preview": "HasKleeneFixedPoint physproofSystem"
+      },
+      "unconditional": {
+        "name": "physproof_alphabetizer_has_kleene_fixed_point_unconditional",
+        "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+        "line": 101,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [],
+        "conclusion_preview": "HasKleeneFixedPoint physproofSystem"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "type-equivalent"
+      },
+      "discovery_source": "source-only"
+    },
+    {
+      "pair_name": "physproof_isAware",
+      "conditional": {
+        "name": "physproof_isAware",
+        "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+        "line": 245,
+        "kind": "?",
+        "hypotheses": [],
+        "conclusion_preview": "PhysicalAwareSystem.IsAware physproofSystem 0.03"
+      },
+      "unconditional": {
+        "name": "physproof_isAware_unconditional",
+        "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+        "line": 280,
+        "status": "done",
+        "tags": [],
+        "hypotheses": [],
+        "conclusion_preview": "PhysicalAwareSystem.IsAware physproofSystem 0.03"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "honest_count_pipeline_live_axiom",
+          "landauer_bekenstein_grounding_axiom",
+          "pdg_codata_benchmark_axiom"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "spectral_gap_halting_reduction",
+      "conditional": {
+        "name": "spectral_gap_halting_reduction",
+        "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "line": 605,
+        "kind": "specified",
+        "hypotheses": [
+          "c",
+          "encode",
+          "h_comp",
+          "h_halting"
+        ],
+        "conclusion_preview": "\u2203 (encode : Nat.Partrec.Code \u2192 LatticeHamiltonianDesc),\n      Computable encode \u2227\n      \u2200 (c : Nat.Partrec.Code),\n      "
+      },
+      "unconditional": {
+        "name": "spectral_gap_halting_reduction_unconditional",
+        "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "line": 808,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "c",
+          "encode"
+        ],
+        "conclusion_preview": "\u2203 (encode : Nat.Partrec.Code \u2192 LatticeHamiltonianDesc),\n      Computable encode \u2227\n      \u2200 (c : Nat.Partrec.Code),\n      "
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_comp",
+          "h_halting"
+        ],
+        "shared_hypotheses": [
+          "c",
+          "encode"
+        ],
+        "witness_axioms": [
+          "borchers_wightman_hk_gap_transfer",
+          "borchers_wightman_hk_net",
+          "stones_theorem_bijection_nontrivial_axiom"
+        ],
+        "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "spectral_gap_hierarchy",
+      "conditional": {
+        "name": "spectral_gap_hierarchy",
+        "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+        "line": 228,
+        "kind": "specified",
+        "hypotheses": [
+          "E_crystal",
+          "E_qcd",
+          "Ham_crystal",
+          "Ham_qcd",
+          "hgap_band",
+          "hgap_qcd",
+          "hsa_crystal",
+          "hsa_qcd",
+          "\u0394_band",
+          "\u0394_qcd"
+        ],
+        "conclusion_preview": "-- Both gaps exist and are instances of the same predicate\n    HasMassGap Ham_qcd hsa_qcd E_qcd \u0394_qcd \u2227\n    HasMassGap H"
+      },
+      "unconditional": {
+        "name": "spectral_gap_hierarchy_unconditional",
+        "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+        "line": 292,
+        "status": "done",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "E_crystal",
+          "E_qcd",
+          "H_crystal",
+          "Ham_crystal",
+          "Ham_qcd",
+          "hsa_crystal",
+          "hsa_qcd",
+          "\u0394_band",
+          "\u0394_qcd"
+        ],
+        "conclusion_preview": "\u2203 (H_crystal : Type)\n      (_ : NormedAddCommGroup H_crystal)\n      (_ : InnerProductSpace \u2102 H_crystal)\n      (_ : Compl"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hgap_band",
+          "hgap_qcd"
+        ],
+        "shared_hypotheses": [
+          "E_crystal",
+          "E_qcd",
+          "Ham_crystal",
+          "Ham_qcd",
+          "hsa_crystal",
+          "hsa_qcd",
+          "\u0394_band",
+          "\u0394_qcd"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "stones_theorem",
+      "conditional": {
+        "name": "stones_theorem",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2018,
+        "kind": "specified",
+        "hypotheses": [
+          "A",
+          "G",
+          "forward",
+          "h_forward_gen",
+          "h_reverse_sa",
+          "\u03a6",
+          "\u2200"
+        ],
+        "conclusion_preview": "\u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243\n           StronglyContUnitaryGroup H),\n      -- The reverse map"
+      },
+      "unconditional": {
+        "name": "stones_theorem_unconditional",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2299,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "A",
+          "G",
+          "\u03a6",
+          "\u2200"
+        ],
+        "conclusion_preview": "\u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243\n           StronglyContUnitaryGroup H),\n      (\u2200 (G : StronglyCo"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "forward",
+          "h_forward_gen",
+          "h_reverse_sa"
+        ],
+        "shared_hypotheses": [
+          "A",
+          "G",
+          "\u03a6",
+          "\u2200"
+        ],
+        "witness_axioms": [
+          "stones_theorem_bijection_nontrivial_axiom"
+        ],
+        "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "thermodynamic_limit_exists",
+      "conditional": {
+        "name": "thermodynamic_limit_exists",
+        "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "line": 141,
+        "kind": "genuine",
+        "hypotheses": [
+          "d",
+          "family",
+          "hd",
+          "hdecay",
+          "huniform",
+          "h\u0394\u2080",
+          "os_inf",
+          "\u0394\u2080"
+        ],
+        "conclusion_preview": "\u2203 (os_inf : OSTheory), os_inf.hasMassGap \u0394\u2080"
+      },
+      "unconditional": {
+        "name": "thermodynamic_limit_exists_unconditional",
+        "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "line": 1002,
+        "status": "done",
+        "tags": [],
+        "hypotheses": [
+          "d",
+          "family",
+          "hdecay",
+          "huniform",
+          "h\u0394\u2080",
+          "\u0394\u2080"
+        ],
+        "conclusion_preview": "Nonempty (InfiniteVolumeLimitData d family \u0394\u2080)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hd",
+          "os_inf"
+        ],
+        "shared_hypotheses": [
+          "d",
+          "family",
+          "hdecay",
+          "huniform",
+          "h\u0394\u2080",
+          "\u0394\u2080"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "thermodynamic_limit_preserves_OS",
+      "conditional": {
+        "name": "thermodynamic_limit_preserves_OS",
+        "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "line": 169,
+        "kind": "genuine",
+        "hypotheses": [
+          "d",
+          "family",
+          "hOS",
+          "hd",
+          "h\u0394\u2080",
+          "os_inf",
+          "\u0394\u2080"
+        ],
+        "conclusion_preview": "\u2203 (os_inf : OSTheory), os_inf.hasMassGap \u0394\u2080"
+      },
+      "unconditional": {
+        "name": "thermodynamic_limit_preserves_OS_unconditional",
+        "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "line": 1026,
+        "status": "done",
+        "tags": [],
+        "hypotheses": [
+          "d",
+          "family",
+          "hOS",
+          "hdecay",
+          "h\u0394\u2080",
+          "\u0394\u2080"
+        ],
+        "conclusion_preview": "Nonempty (InfiniteVolumeLimitData d family \u0394\u2080)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hd",
+          "os_inf"
+        ],
+        "shared_hypotheses": [
+          "d",
+          "family",
+          "hOS",
+          "h\u0394\u2080",
+          "\u0394\u2080"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "thermodynamic_limit_preserves_gap",
+      "conditional": {
+        "name": "thermodynamic_limit_preserves_gap",
+        "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "line": 191,
+        "kind": "genuine",
+        "hypotheses": [
+          "d",
+          "family",
+          "hd",
+          "huniform",
+          "h\u0394\u2080",
+          "os_inf",
+          "\u0394\u2080"
+        ],
+        "conclusion_preview": "\u2203 (os_inf : OSTheory), os_inf.hasMassGap \u0394\u2080"
+      },
+      "unconditional": {
+        "name": "thermodynamic_limit_preserves_gap_unconditional",
+        "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "line": 1050,
+        "status": "done",
+        "tags": [],
+        "hypotheses": [
+          "d",
+          "family",
+          "hdecay",
+          "huniform",
+          "h\u0394\u2080",
+          "\u0394\u2080"
+        ],
+        "conclusion_preview": "Nonempty (InfiniteVolumeLimitData d family \u0394\u2080)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hd",
+          "os_inf"
+        ],
+        "shared_hypotheses": [
+          "d",
+          "family",
+          "huniform",
+          "h\u0394\u2080",
+          "\u0394\u2080"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "transferMatrix_positive",
+      "conditional": {
+        "name": "transferMatrix_positive",
+        "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+        "line": 333,
+        "kind": "specified",
+        "hypotheses": [
+          "A",
+          "L",
+          "h_factor",
+          "temporalAction",
+          "\u03b2",
+          "\u03bc",
+          "\u03c8"
+        ],
+        "conclusion_preview": "\u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G),\n      \u2200 (\u03c8 : SpatialLatticeHilbert d L G),\n        tr"
+      },
+      "unconditional": {
+        "name": "transferMatrix_positive_unconditional",
+        "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+        "line": 451,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "A",
+          "L",
+          "temporalAction",
+          "\u03b2",
+          "\u03bc",
+          "\u03c8"
+        ],
+        "conclusion_preview": "\u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G),\n      \u2200 (\u03c8 : SpatialLatticeHilbert d L G),\n        tr"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_factor"
+        ],
+        "shared_hypotheses": [
+          "A",
+          "L",
+          "temporalAction",
+          "\u03b2",
+          "\u03bc",
+          "\u03c8"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "universal_approximation_certified",
+      "conditional": {
+        "name": "universal_approximation_certified",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+        "line": 122,
+        "kind": "specified",
+        "hypotheses": [
+          "K",
+          "approx",
+          "f",
+          "h\u03b5_bound",
+          "k",
+          "n",
+          "\u03b5"
+        ],
+        "conclusion_preview": "\u2203 (approx : CertifiedNeuralApprox n k f K), approx.\u03b5 \u2264 \u03b5"
+      },
+      "unconditional": {
+        "name": "universal_approximation_certified_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+        "line": 397,
+        "status": "done",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "K",
+          "approx",
+          "f",
+          "h\u03b5",
+          "k",
+          "n",
+          "\u03b5"
+        ],
+        "conclusion_preview": "\u2203 (approx : CertifiedNeuralApprox n k f K), approx.\u03b5 \u2264 \u03b5"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h\u03b5_bound"
+        ],
+        "shared_hypotheses": [
+          "K",
+          "approx",
+          "f",
+          "k",
+          "n",
+          "\u03b5"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "universal_approximation_scalar",
+      "conditional": {
+        "name": "universal_approximation_scalar",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "universal_approximation_scalar_unconditional",
+        "file": "PhysProof/Targets/NeuralVerification.lean",
+        "line": 650,
+        "status": "done",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "W\u2081",
+          "W\u2082",
+          "b\u2081",
+          "b\u2082",
+          "f",
+          "hab",
+          "hf",
+          "h\u03b5",
+          "m",
+          "\u03b5"
+        ],
+        "conclusion_preview": "\u2203 (m : \u2115) (W\u2081 : Matrix (Fin m) (Fin 1) \u211d) (b\u2081 : Fin m \u2192 \u211d)\n      (W\u2082 : Matrix (Fin 1) (Fin m) \u211d) (b\u2082 : Fin 1 \u2192 \u211d),\n     "
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "wightman_to_haagKastler",
+      "conditional": {
+        "name": "wightman_to_haagKastler",
+        "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+        "line": 607,
+        "kind": "specified",
+        "hypotheses": [
+          "h_gap",
+          "hk",
+          "qft"
+        ],
+        "conclusion_preview": "\u211d, qft.hasMassGap \u0394 \u2192 hk.hasMassGap \u0394"
+      },
+      "unconditional": {
+        "name": "wightman_to_haagKastler_unconditional",
+        "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+        "line": 794,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "qft"
+        ],
+        "conclusion_preview": "\u211d, qft.hasMassGap \u0394 \u2192 hk.hasMassGap \u0394"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_gap",
+          "hk"
+        ],
+        "shared_hypotheses": [
+          "qft"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "yang_mills_3d_mass_gap",
+      "conditional": {
+        "name": "yang_mills_3d_mass_gap",
+        "file": "PhysProof/Targets/YangMillsMassGap.lean",
+        "line": 499,
+        "kind": "specified",
+        "hypotheses": [
+          "G",
+          "H_space",
+          "hgap",
+          "hnt",
+          "h\u0394",
+          "qft",
+          "\u0394"
+        ],
+        "conclusion_preview": "\u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394"
+      },
+      "unconditional": {
+        "name": "yang_mills_3d_mass_gap_unconditional",
+        "file": "PhysProof/Targets/YangMillsMassGap.lean",
+        "line": 529,
+        "status": "done",
+        "tags": [
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "G",
+          "H_space",
+          "qft"
+        ],
+        "conclusion_preview": "\u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hgap",
+          "hnt",
+          "h\u0394",
+          "\u0394"
+        ],
+        "shared_hypotheses": [
+          "G",
+          "H_space",
+          "qft"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "yang_mills_continuum_limit",
+      "conditional": {
+        "name": "yang_mills_continuum_limit",
+        "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+        "line": 126,
+        "kind": "specified",
+        "hypotheses": [
+          "rg"
+        ],
+        "conclusion_preview": "Prop"
+      },
+      "unconditional": {
+        "name": "yang_mills_continuum_limit_unconditional",
+        "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+        "line": 300,
+        "status": "done",
+        "tags": [
+          "millennium-prize",
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "\u0394'"
+        ],
+        "conclusion_preview": "\u2203 (\u0394' : \u211d), ContinuumMassGap \u0394'"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "rg"
+        ],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "yang_mills_existence_and_mass_gap",
+      "conditional": {
+        "name": "yang_mills_existence_and_mass_gap",
+        "file": "PhysProof/Targets/YangMillsMassGap.lean",
+        "line": 241,
+        "kind": "specified",
+        "hypotheses": [
+          "G",
+          "H_space",
+          "classicalAction",
+          "eulerLagrangeOp",
+          "hcl",
+          "hgap",
+          "hnt",
+          "h\u0394",
+          "qft",
+          "\u0394",
+          "\u2203"
+        ],
+        "conclusion_preview": "-/\n      qft.hasClassicalLimit classicalAction eulerLagrangeOp"
+      },
+      "unconditional": {
+        "name": "yang_mills_existence_and_mass_gap_unconditional",
+        "file": "PhysProof/Targets/YangMillsMassGap.lean",
+        "line": 387,
+        "status": "done",
+        "tags": [
+          "millennium-prize",
+          "capstone",
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "G",
+          "H_space",
+          "classicalAction",
+          "eulerLagrangeOp",
+          "qft",
+          "\u0394",
+          "\u2203"
+        ],
+        "conclusion_preview": "\u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpa"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hcl",
+          "hgap",
+          "hnt",
+          "h\u0394"
+        ],
+        "shared_hypotheses": [
+          "G",
+          "H_space",
+          "classicalAction",
+          "eulerLagrangeOp",
+          "qft",
+          "\u0394",
+          "\u2203"
+        ],
+        "witness_axioms": [
+          "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+        ],
+        "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    }
+  ],
+  "orphan_specified": [
+    {
+      "conditional_name": "state_to_measurement_closure_via_A2_A3",
+      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "line": 207,
+      "classification": "CONDITIONAL-FORM",
+      "expected_companion": "state_to_measurement_closure_via_A2_A3_unconditional"
+    }
+  ],
+  "methodology": "For each `_unconditional` companion (tagged honest-unconditional or named with the suffix), compute the conditional partner and extract the depth gap: smuggled hypotheses, witness axioms, and proof-kind delta. Orphan-specified are conditional-form capstones with no `_unconditional` companion; the session-247 convention requires every conditional-form capstone to have one."
+}
