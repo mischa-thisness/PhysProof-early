@@ -3221,10 +3221,10 @@ private lemma prependCons_eq_cons {α : Type*} {n : ℕ} (f : α) (g : Fin n →
     prependCons f g = Fin.cons f g := rfl
 
 @[simp] private lemma prependCons_zero {α : Type*} {n : ℕ} (f : α) (g : Fin n → α) :
-    prependCons f g 0 = f := Fin.cons_zero f g
+    prependCons f g 0 = f := rfl
 
 @[simp] private lemma prependCons_succ {α : Type*} {n : ℕ} (f : α) (g : Fin n → α)
-    (i : Fin n) : prependCons f g i.succ = g i := Fin.cons_succ f g i
+    (i : Fin n) : prependCons f g i.succ = g i := rfl
 
 /-- `cons_comp_succAbove_succ` restated for `prependCons`. -/
 private lemma prependCons_comp_succAbove_succ {α : Type*} (f : α) {n : ℕ}
