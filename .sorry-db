@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T17:43:39.588282",
+  "generated": "2026-04-24T19:24:32.299412",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -26101,7 +26101,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "line": 112,
+      "line": 231,
       "name": "theorem creationComponent_bounded",
       "kind": "theorem",
       "decl_name": "creationComponent_bounded",
@@ -26118,9 +26118,9 @@
       "blocks": [
         "fockspace_completeness"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-04-24T17:43:06.274828",
-      "last_attempt_notes": "[fail] POSTMORTEM: tried: mkContinuousOfExistsBound API + Explore agent deep analysis (1500-word structured report). errored: no Lean compiler errors yet (proof body was sorry); structural analysis revealed missing infrastructure across (a) Gram-permanent norm bound via Laplace expansion, (b) density of pure tensors in Sym[C]^n h, (c) bound extension via continuous-on-dense lift. would-unblock: prove bosonGramPerm_bound as standalone lemma in HilbertTensorProduct.lean or new sibling file (~150+ lines per agent estimate, vs ~30 line blueprint optimistic estimate). next-session should try first: bosonGramPerm_norm_bound via Laplace-expansion of permanent of Cauchy-Schwarz-bounded inner-product matrix, then density argument via Sym[C]^n h's quotient structure on PiTensorProduct. Reed-Simon Vol II X.7 standard physics, NOT Mathlib v4.30 standard.",
+      "attempts": 9,
+      "last_attempt": "2026-04-24T19:08:03.646932",
+      "last_attempt_notes": "[fail] parallel:mathlib-lookup:SemilinearMapClass.bound_of_continuous-equivalence-confirmed: Confirmed via fresh Mathlib search: LinearMap continuity \u27fa existence of bound (SemilinearMapClass.bound_of_continuous in .lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Basic.lean:116). LinearMap.continuous_of_finiteDimensional (Topology/Algebra/Module/FiniteDimension.lean:274) requires [FiniteDimensional \ud835\udd5c E] which is FALSE for general h (e.g. \u2113\u00b2(\u2115)). The harness can publicly access annihilationComponent_adjoint (FockSpace.lean:2883) but NOT creationFun_tprod, annihilationFun_tprod, bosonGramPerm_* (all private). Tried: Cauchy-Schwarz via annihilationComponent_adjoint giving \u2016creation(f)\u03c8\u2016\u00b2 \u2264 \u2016\u03c8\u2016\u00b7\u2016annihilation(f)(creation(f)\u03c8)\u2016 \u2014 but this requires bounding annihilation, which is the SAME problem (recursion does not terminate). The composite operator T = ann\u2218cre on Sym^n h is self-adjoint and positive but bounding it has the same architectural barrier. Hahn-Banach (exists_extension_norm_eq) extends bounded functionals, does not construct bounds. No progress without sector-level CCR or making FockSpace private lemmas public.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -26135,7 +26135,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "line": 135,
+      "line": 347,
       "name": "theorem annihilationComponent_bounded",
       "kind": "theorem",
       "decl_name": "annihilationComponent_bounded",

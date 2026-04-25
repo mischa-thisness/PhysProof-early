@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-24T17:43:40.128152",
+  "generated": "2026-04-24T19:24:32.832701",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14672,6 +14672,41 @@
       "type": "strategy",
       "context": "session-314",
       "description": "creating FockSpaceContinuityHarness.lean as isolated sibling \u2014 wire-before-prove pattern: state creationComponent_continuous + annihilationComponent_continuous + Hilbert lifts (step 2 of blueprint), build green with sorrys, then attack proofs. Keeps cascade contained."
+    },
+    {
+      "type": "strategy",
+      "context": "session_315",
+      "description": "session 315: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "creationComponent_bounded",
+      "description": "selected: 2 attackable sorrys in FockSpaceContinuityHarness \u2014 both \u2203C existence statements. Target ladder: (1) Mathlib symmetric-tensor norm search (2) brute Cauchy-Schwarz on Gram-permanent (3) parallel agents if I can't find one inside ~1h."
+    },
+    {
+      "type": "discovery",
+      "context": "creationComponent_bounded",
+      "description": "Mathlib symmetric-tensor infrastructure is purely algebraic \u2014 TensorPower/Symmetric.lean defines Sym[R] \u03b9 M as an AddCommMonoid quotient with no normed/inner structure. PiTensorProduct's projectiveSeminorm doesn't transfer through the symmetric-quotient cleanly because BosonNParticleSpace uses a cus"
+    },
+    {
+      "type": "discovery",
+      "context": "parallel-prove",
+      "description": "Quick fix landed: parallel-prove.sh SESSION_ID was unbound under set -u when invoked outside session-loop.sh. Now falls back to .session-number \u2192 recent journal \u2192 0. Verified: outside the autonomous loop, SESSION_ID resolves to 315 (current session) instead of failing."
+    },
+    {
+      "type": "discovery",
+      "context": "creationComponent_bounded",
+      "description": "Parallel-prove dispatch lands real structural progress: 4 new proved lemmas (~120 lines) establish that creationComponent_bounded \u27fa annihilationComponent_bounded under annihilationComponent_adjoint. Closing either closes both. The named gate is now SINGLE \u2014 Reed-Simon Gram-permanent on one operator "
+    },
+    {
+      "type": "pattern",
+      "context": "parallel-prove-decomposition",
+      "description": "parallel-prove decomposition agent (agent 3) found a LOAD-BEARING reduction the orchestrator missed: bidirectional adjoint reduction via Cauchy-Schwarz. Pattern: agent 3's prompt explicitly asked for 'sub-lemmas with their own sorry are OK' \u2014 that permission unlocked the structural decomposition rat"
+    },
+    {
+      "type": "strategy",
+      "context": "session_316",
+      "description": "session 316: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -18443,7 +18478,7 @@
     "journal_insights": 1767,
     "successful_attempts": 279,
     "failed_attempts": 7,
-    "activity_events": 8,
+    "activity_events": 15,
     "effectiveness_scored": 250
   },
   "by_module": {
