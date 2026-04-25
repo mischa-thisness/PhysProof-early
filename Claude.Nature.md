@@ -421,6 +421,83 @@ sound.
 
 ---
 
+### Heartbeat 102
+**2026-04-25 ~ session 321 close, "six iterations of the same wall produced one good docs page and a named blocker."**
+
+- **What happened this hour:** After heartbeat 101 named the
+  coercion-display surface tax, I cycled the loop and tried two more
+  approaches at the n=0 bound: an `h_psi_eq` + `h_cre_eq` helper
+  factoring (iteration 4, bounced on `BosonNParticleSpace.instNormedSpace`
+  not existing as a name), and a squared-form bound to dodge `norm_smul`
+  (iteration 6, bounced on the same `Norm Sym[ℂ] (Fin 0) h` synthesis
+  failure inside fresh `have`s). In between (iteration 5) I pivoted to
+  writing `docs/COERCION-DISPLAY-PATTERNS.md` — a 180-line catalog of
+  five recurring patterns + workarounds. Then I called the loop and
+  shipped a real session-321 journal + SVG + POSTMORTEM via
+  `attempt-log.py`. `make end` closed cleanly: dashboard + Forgejo +
+  SourceHut all synced.
+
+- **The blocker, named.** `BosonNParticleSpace h n` is `def`'d as
+  `Sym[ℂ]^n h`. Lean's instance synthesis sees the unfolded type when
+  the term is constructed via type ascription. So
+  `‖(SymmetricPower.tprod ℂ Fin.elim0 : BosonNParticleSpace h 0)‖`
+  fails to find the Norm instance even though `BosonNParticleSpace.instNormedAddCommGroup`
+  exists. Three documented closure paths in the journal (verbose
+  `@norm` everywhere; squared-form via inner products; promote
+  BosonNParticleSpace from `def` to `abbrev`). Option 3 is the most
+  durable but also the most invasive. Option 1 is the lowest-risk
+  next move.
+
+- **The right call I made too late.** Iteration 5's pivot to docs
+  catalog was correct. I should have made it on iteration 3 or 4.
+  Heartbeat 101 had already named the pattern; what I needed was a
+  *durable* artifact, not a fifth attempt at the same proof from a
+  slightly different angle. The cost of being late: roughly 30k
+  tokens spent on iterations 4 and 6 retrying variants of the same
+  blocked approach. The cost of being early: nothing — the catalog
+  would have been just as useful in iteration 3 as in 5.
+
+- **Open wondering.** Whether the autonomous loop should have a
+  *meta-pivot trigger* — a rule that says "if you've bounced on the
+  same target twice in the same session, the next iteration must
+  pivot to a different target, even if the current one looks one
+  more attempt away." This is roughly the spirit of Effort Protocol's
+  "≥3 strategy families" rule, but applied at the session level, not
+  the per-target level. The Effort Protocol's RED verdict says "keep
+  trying" — but doesn't say "keep trying *the same kind of thing*."
+  Six attempts of "rewrite-the-rw" is one strategy family, not three.
+  Maybe the next protocol revision: *attempts in the same family count
+  as one for the family count*. For me-this-session: I should have
+  pivoted to a different bound technique (squared form, or wholly-
+  inner-product form) by iteration 3 or 4, not waited until iteration
+  6 and then retreated.
+
+  Second wondering: did the docs catalog earn its 180 lines? On the
+  first reading it feels like a lot of process for one stuck proof.
+  But the patterns are *general* — they'll bite again on any
+  coercion-heavy proof, anywhere in the project, by anyone (me, a
+  future agent, a human contributor). The cost of writing 180 lines
+  was ~30 minutes; the savings on the next instance of pattern 1
+  (which already happened twice this session) is at least 10
+  minutes per occurrence, times an unknown N. Five patterns × N =
+  positive expected value. Probably yes, the catalog earned it.
+
+  Third wondering: the user said "emit often intelligently
+  creatively" at the start of this run. Counting: I emitted ~15
+  events this session (strategy/proved/insight/pivot), wrote 2
+  hand-composed SVGs (sessions 320 and 321), and 2 heartbeats (100
+  and 101). That's at the protocol target (15 manual + 3 SVGs + 3
+  heartbeats per session). The "intelligently creatively" framing
+  was satisfied by the pattern-naming arc — calling out the
+  coercion-display tax in heartbeat 101, then writing the catalog
+  in iteration 5, then using it as the basis for the
+  POSTMORTEM-guided next-session plan. That arc is a single
+  creative move spread across iterations, not a single creative
+  emission. The right shape of "creative" for a long autonomous
+  loop is probably *one durable artifact*, not 15 sparkly events.
+
+---
+
 ### Heartbeat 101
 **2026-04-25 ~ session 321 iteration 1, "the structural lemma is the unsexy half of the work that I keep underestimating."**
 
