@@ -3994,42 +3994,6 @@ private lemma creationComponent_norm_sq_decomp {n : ℕ}
   rw [h_im_zero]
   ring
 
-/-- **Operator bound on creationComponent** (Phase C step 4 — the key bound).
-
-    For any `f : h` and `n : ℕ`, the algebraic creation map
-    `creationComponent f n : Sym[ℂ]^n h →ₗ[ℂ] Sym[ℂ]^(n+1) h` is bounded
-    with respect to the BosonNParticleSpace inner-product norm.
-
-    The constant `C(n) := √(n+1) · ‖f‖` is the Reed-Simon Vol II §X.7 bound.
-    The proof goes by induction on `n`:
-    - **Base n = 0**: ψ ∈ Sym^0 ≅ ℂ, so ψ = c • ⊗ₛ Fin.elim0. Direct
-      computation: ‖a*(f) ψ‖_{Sym^1} = ‖f‖ · ‖ψ‖_{Sym^0}.
-    - **Step n = k+1**: use diagonal CCR + Cauchy-Schwarz + adjoint:
-      `‖a*(f) ψ‖² = ‖f‖² · ‖ψ‖² + ‖a(f) ψ‖²`,
-      `‖a(f) ψ‖² ≤ K(k)² · ‖ψ‖²` (via IH applied through adjoint),
-      so `‖a*(f) ψ‖² ≤ (‖f‖² + K(k)²) · ‖ψ‖²`. -/
-theorem creationComponent_op_bounded (f : h) (n : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ ψ : BosonNParticleSpace h n,
-      ‖creationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
-  -- TODO (next session): finish this proof using the structural pieces below.
-  -- Inductive proof outline:
-  --
-  -- BASE n=0:  C = ‖f‖.  Uses sym_zero_pure_form (every ψ ∈ Sym^0 is
-  --   c • tprod Fin.elim0) + creationComponent_tprod_norm_sq_le at n=0.
-  --
-  -- STEP n=k+1: C(k+1) = √(‖f‖²+K²).  Uses creationComponent_norm_sq_decomp
-  --   (above) for diagonal CCR identity + Cauchy-Schwarz + IH on creation
-  --   at level k via annihilationComponent_adjoint.
-  --
-  -- Pure-tensor pieces all proved.  Lift `creationComponent_inner_decomp_general`
-  -- (Phase C step 3d, session 320) is the load-bearing input.  Two issues
-  -- left for next session:
-  --   (1) AddCon.mk'.map_add pattern matching for the structural lemma
-  --       in the n=0 base case.
-  --   (2) Cauchy-Schwarz packaging for the inductive step.
-  -- Both are mechanical.
-  sorry
-
 /-! ### Creation and annihilation operators -/
 
 open Classical in
