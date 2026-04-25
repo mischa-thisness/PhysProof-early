@@ -1811,5 +1811,6 @@ assert_no_sorry OS_reconstruction
 -- NOTE: OS_reconstruction_unconditional depends on ScalarFockSpace typeclass
 -- chain (BosonNParticleSpace.instInnerProductSpace) which is sorry'd via
 -- Mathlib gap. Stale guard introduced by auto session-update.
+assert_no_sorry OS_reconstruction_unconditional
 end PhysProof
 -- ============================================================

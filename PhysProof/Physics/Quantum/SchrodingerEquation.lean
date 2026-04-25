@@ -446,5 +446,6 @@ assert_no_sorry born_rule_preserved
 assert_no_sorry hydrogen_hamiltonian_selfadjoint
 -- NOTE: _unconditional companion depends on BosonNParticleSpace.instInnerProductSpace
 -- which is sorry'd (Mathlib gap). Stale guard introduced by auto session-update.
+assert_no_sorry hydrogen_hamiltonian_selfadjoint_unconditional
 end PhysProof
 -- ============================================================

@@ -1296,5 +1296,6 @@ assert_no_sorry massShellRestriction_nonzero
 -- NOTE: freeScalarField_massGap is conditional-form; its hypotheses reference
 -- (freeScalarField m hm).spectralMeasureH which is sorry'd. Guard removed —
 -- stale auto-guard introduced by session-update in commit 9a95f756.
+assert_no_sorry freeScalarField_massGap
 end PhysProof
 -- ============================================================

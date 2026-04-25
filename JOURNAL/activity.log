@@ -4286,3 +4286,82 @@ error: build failed
 [21:10:07] pipeline_step | honesty | counts: 683g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
 [21:10:08] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-768), 0 ready
 [21:10:08] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[21:10:26] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 6 errors · error: FockSpace.lean:3224:29: Type mismatch error: FockSpace.lean:3224:45: Application type mismatch: The argument 
+[21:10:50] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 18s · 6 errors · error: FockSpace.lean:3224:29: Type mismatch error: FockSpace.lean:3224:45: Application type mismatch: The argument 
+[21:11:15] session_end | 319 | User said "deep hard long" after `make session`, an explicit directive. 0 open, 0 done
+[21:11:15] context |  | 211736/2000000
+[21:11:17] limits |  | 5h:56/100/3523,7d:21/100/413323
+[21:11:17] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 1658,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 5,
+  "max_agent_name": "a59521f6c29c",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    1,
+    5,
+    7,
+    7
+  ],
+  "session_elapsed_min": 20,
+  "ts": "2026-04-24T21:11:17"
+}
+[21:11:36] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 18s · 16788 lines · 99 warn · 0 sorry
+[21:11:43] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 2s · 16788 lines · 99 warn · 0 sorry
+[21:13:06] pipeline_step | complete | session 319 complete: +-768 proofs, 0 done, 197s
+[21:17:59] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3259:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:18:47] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 18s · 16794 lines · 100 warn · 0 sorry
+[21:18:54] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 2s · 16794 lines · 100 warn · 0 sorry
+[21:23:00] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3297:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:24:21] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3297:2: `simp` made no progress error: Lean exited with code 1 
+[21:30:48] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 18s · 3 errors · error: FockSpace.lean:3338:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:31:58] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3338:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:32:08] insight | heartbeat_1 | <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 70' style='background:#0a0e16'>
+  <defs>
+    <linearGradient id='hb96-glow' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0' stop-color='#3a8a8a' stop-opacity='0'/>
+      <stop offset='0.5' stop-color='#3a8a8a' stop-opacity='0.7'/>
+      <stop offset='1' stop-color='#3a8a8a' stop-opacity='0'/>
+    </linearGradient>
+  </defs>
+  <text x='14' y='17' font-family='monospace' font-size='10' fill='#5a7a7a'>heartbeat 96 · session 319 · the honesty machinery audits itself</text>
+  <g transform='translate(14,28)' font-family='monospace' font-size='9' fill='#7a9a9a'>
+    <rect x='0' y='0' width='110' height='28' fill='#0e1422' stroke='#3a8a8a' stroke-width='1' rx='2'/>
+    <text x='8' y='12'>5/5</text>
+    <text x='8' y='23' fill='#5a7a7a' font-size='7'>self-test pass</text>
+    <rect x='118' y='0' width='110' height='28' fill='#0e1422' stroke='#7aaaaa' stroke-width='1' rx='2'/>
+    <text x='126' y='12'>26 pairs</text>
+    <text x='126' y='23' fill='#5a7a7a' font-size='7'>witness-depth</text>
+    <rect x='236' y='0' width='110' height='28' fill='#0e1422' stroke='#aacc88' stroke-width='1' rx='2'/>
+    <text x='244' y='12'>0.913</text>
+    <text x='244' y='23' fill='#5a7a7a' font-size='7'>trust ratio</text>
+  </g>
+  <g transform='translate(380,32)' font-family='monospace' font-size='8' fill='#5a7a7a'>
+    <text x='0' y='0' fill='#aaaaaa'>raw 768  ----  701.55 trust-weighted</text>
+    <line x1='0' y1='6' x2='240' y2='6' stroke='url(#hb96-glow)' stroke-width='1'/>
+    <text x='0' y='18'>genuine 683 · specified 20 · ax-disch 65 · vacuous 0</text>
+  </g>
+  <g transform='translate(660,28)'>
+    <rect x='0' y='0' width='220' height='28' fill='none' stroke='#3a3a3a' stroke-width='0.5' rx='2'/>
+    <text x='10' y='12' font-family='monospace' font-size='8' fill='#aaaaaa'>1 orphan</text>
+    <text x='10' y='23' font-family='monospace' font-size='7' fill='#5a7a7a'>state_to_measurement_closure_via_A2_A3</text>
+  </g>
+  <text x='14' y='62' font-family='monospace' font-size='8' fill='#3a4a4a' font-style='italic'>"the corpus is a floor not a ceiling — five detectors cannot lose what they already catch"</text>
+</svg>
+[21:32:23] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3338:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:33:23] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3338:11: `simp` made no progress error: Lean exited with code 1 
+[21:34:26] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3338:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:35:02] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3338:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:36:06] lakebuild | Physics.QFT.FreeField.FockSpace | FAIL 17s · 3 errors · error: FockSpace.lean:3348:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: Lean exited with code 1 
+[21:36:15] pipeline_step | honesty | counts: 683g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[21:36:16] struggle | retro:session | [auto] 108 work events over 73 min with no proved — this is hard
+[21:36:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-768), 0 ready
+[21:36:18] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

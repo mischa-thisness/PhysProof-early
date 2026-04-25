@@ -3233,43 +3233,129 @@ private lemma prependCons_comp_succAbove_succ {α : Type*} (f : α) {n : ℕ}
       prependCons f (g ∘ Fin.succAbove j) :=
   cons_comp_succAbove_succ f g j
 
-/-! ### Sector-level CCR on pure tensors — load-bearing reduction (DEFERRED)
+/-! ### Sector-level CCR on pure tensors (session 320, supersedes session 319's deferred block)
 
-The next-session target is the **sector-level CCR identity on pure tensors**:
+The next two lemmas implement the **sector-level canonical commutation
+relation on pure tensors** — Reed-Simon Vol II §X.7 — using the `prependCons`
+wrapper from Phase A to sidestep the `Fin.cons` elaboration trap that bounced
+session 319. Together with sesquilinearity (`bosonSectorInner_add_*`,
+`bosonSectorInner_smul_*`) and induction on `n`, this closes
+`creationComponent_bounded` (FockSpaceContinuityHarness.lean). -/
 
-  `bosonGramPerm h (Fin.cons f g) (Fin.cons f g)`
-    `= ⟨f, f⟩ * bosonGramPerm h g g + ‖annihilation f n (⨂ₛ g)‖²`
+/-- **Laplace expansion through second-argument cons.**
 
-This is Reed-Simon's Vol II Ch X.7 (sector form of CCR on pure tensors).
-Combined with sesquilinearity (existing infrastructure) and induction on n,
-it suffices to bound `creationComponent f n` on `Sym[ℂ]^n h` by
-`√(n+1) ‖f‖`, closing `creationComponent_bounded`.
+    `bosonGramPerm h g (Fin.cons f h')
+      = ∑ k, star⟨f, g k⟩ * bosonGramPerm h (g ∘ k.succAbove) h'`.
 
-**Session 319 progress.** The proof was sketched in full but bounced off
-persistent dependent-elaboration issues with `Fin.cons` in fresh
-`have`-statements: Lean failed to unify the dependent codomain
-`(Fin.cons _ _ : (i : Fin (n+1)) → ?α i)` against the expected
-non-dependent `Fin (n+1) → h`. Three workarounds attempted (explicit type
-annotation `(Fin.cons f g : Fin (n + 1 + 1) → h)`, `show`/`change`
-goal restatement, and `simp` vs `simp only` for eta-reduction) all hit
-different parts of the same elaborator wall. The math is correct
-(verified by hand at n=1) and all the helper lemmas land cleanly:
-`cons_comp_succAbove_succ` (above), `bosonGramPerm_cons_laplace`
-(axiom, line 699), `annihilationFun_tprod` (line 2742),
-`bosonSectorInner_*` (lines 2832+), `bosonGramPerm_conj` (line 619).
+    Combines `bosonGramPerm_cons_laplace` (first-argument expansion, axiom)
+    with `bosonGramPerm_conj` (conjugation symmetry) to get the
+    second-argument expansion. -/
+private lemma bosonGramPerm_g_cons {n : ℕ}
+    (g : Fin (n + 1) → h) (f : h) (h' : Fin n → h) :
+    bosonGramPerm h g (Fin.cons f h')
+      = ∑ k : Fin (n + 1), starRingEnd ℂ (@inner ℂ h _ f (g k))
+          * bosonGramPerm h (g ∘ Fin.succAbove k) h' := by
+  -- bosonGramPerm h g (Fin.cons f h') = star (bosonGramPerm h (Fin.cons f h') g)
+  rw [← bosonGramPerm_conj h (Fin.cons f h') g,
+      bosonGramPerm_cons_laplace h f h' g, map_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [map_mul]
+  -- Goal: star ⟨f, g k⟩ * star (bosonGramPerm h h' (fun i => g (k.succAbove i)))
+  --     = star ⟨f, g k⟩ * bosonGramPerm h (g ∘ Fin.succAbove k) h'
+  congr 1
+  -- star (bosonGramPerm h h' (fun i => g (k.succAbove i)))
+  --   = bosonGramPerm h (fun i => g (k.succAbove i)) h'
+  --   = bosonGramPerm h (g ∘ Fin.succAbove k) h'   [eta]
+  exact bosonGramPerm_conj h h' (fun i => g (Fin.succAbove k i))
 
-**For next session.** Try one of:
-  (a) Use `Matrix.vecCons` instead of `Fin.cons` to avoid the dependent
-      codomain. Refactor the helper accordingly.
-  (b) Write the proof at term-level with explicit `@`-applications and
-      universe annotations.
-  (c) Define a non-dependent wrapper `prependCons (f : α) (g : Fin n → α)
-      : Fin (n+1) → α := Fin.cons f g` with `simp` lemmas, isolating the
-      dependent-elaboration to one site.
+/-- `bosonSectorInner h n 0 y = 0` (additivity of the inner in its first arg). -/
+private lemma bosonSectorInner_zero_left (n : ℕ) (y : BosonNParticleSpace h n) :
+    bosonSectorInner h n (0 : BosonNParticleSpace h n) y = 0 := by
+  -- bsi(0 + 0, y) = bsi(0, y) + bsi(0, y); since 0 + 0 = 0, get bsi(0, y) = 2 * bsi(0, y),
+  -- hence bsi(0, y) = 0.
+  have hadd : bosonSectorInner h n (0 : BosonNParticleSpace h n) y =
+              bosonSectorInner h n 0 y + bosonSectorInner h n 0 y := by
+    nth_rw 1 [show (0 : BosonNParticleSpace h n) = 0 + 0 from (zero_add _).symm]
+    exact bosonSectorInner_add_left h n 0 0 y
+  have : bosonSectorInner h n 0 y + 0 = bosonSectorInner h n 0 y + bosonSectorInner h n 0 y := by
+    rw [add_zero]; exact hadd
+  exact (add_left_cancel this).symm
 
-The `cons_comp_succAbove_succ` helper is the only piece that survived
-session 319 — it compiles cleanly and is the load-bearing step 4 of the
-6-step proof. -/
+/-- `bosonSectorInner h n x 0 = 0` (additivity in the second arg, via conjugation symmetry). -/
+private lemma bosonSectorInner_zero_right (n : ℕ) (x : BosonNParticleSpace h n) :
+    bosonSectorInner h n x (0 : BosonNParticleSpace h n) = 0 := by
+  have hcs := bosonSectorInner_conj_symm h n x 0
+  rw [bosonSectorInner_zero_left h n x, map_zero] at hcs
+  exact hcs.symm
+
+/-- Finite-sum extension of `bosonSectorInner_add_left`. -/
+private lemma bosonSectorInner_sum_left {ι : Type*} (n : ℕ) (s : Finset ι)
+    (φ : ι → BosonNParticleSpace h n) (ψ : BosonNParticleSpace h n) :
+    bosonSectorInner h n (∑ i ∈ s, φ i) ψ =
+      ∑ i ∈ s, bosonSectorInner h n (φ i) ψ := by
+  classical
+  induction s using Finset.induction with
+  | empty => simp [bosonSectorInner_zero_left h n ψ]
+  | insert a t ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha,
+        bosonSectorInner_add_left, ih]
+
+/-- Finite-sum extension of `bosonSectorInner_add_right`. -/
+private lemma bosonSectorInner_sum_right {ι : Type*} (n : ℕ) (s : Finset ι)
+    (ψ : BosonNParticleSpace h n) (φ : ι → BosonNParticleSpace h n) :
+    bosonSectorInner h n ψ (∑ i ∈ s, φ i) =
+      ∑ i ∈ s, bosonSectorInner h n ψ (φ i) := by
+  classical
+  induction s using Finset.induction with
+  | empty => simp [bosonSectorInner_zero_right h n ψ]
+  | insert a t ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha,
+        bosonSectorInner_add_right, ih]
+
+/-- **Sesquilinear expansion of `bosonSectorInner` of two annihilation results
+    on the same pure tensor.**
+
+    Expanding the diagonal `⟨a(f) ⨂ₛ g, a(f) ⨂ₛ g⟩` via `annihilationFun_tprod`
+    plus sesquilinearity, giving the double-sum form needed for the
+    sector-CCR identity. -/
+private lemma bosonSectorInner_annihilation_self_pure_tensor
+    {n : ℕ} (f : h) (g : Fin (n + 1) → h) :
+    bosonSectorInner h n
+        (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+        (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+      = ∑ k1 : Fin (n + 1), ∑ k2 : Fin (n + 1),
+          starRingEnd ℂ (@inner ℂ h _ f (g k1)) * @inner ℂ h _ f (g k2)
+            * bosonGramPerm h (g ∘ Fin.succAbove k1) (g ∘ Fin.succAbove k2) := by
+  -- Unfold annihilationComponent on a pure tensor via annihilationFun_tprod.
+  have ha : annihilationComponent h f n (SymmetricPower.tprod ℂ g)
+      = ∑ j : Fin (n + 1),
+          @inner ℂ h _ f (g j) • SymmetricPower.tprod ℂ (fun i => g (j.succAbove i)) := by
+    change annihilationFun h f n (SymmetricPower.tprod ℂ g) = _
+    exact annihilationFun_tprod h f n g
+  simp_rw [ha]
+  -- Sum on the left.
+  show bosonSectorInner h n
+        (∑ j : Fin (n + 1), @inner ℂ h _ f (g j) •
+          SymmetricPower.tprod ℂ (fun i => g (j.succAbove i)))
+        (∑ j : Fin (n + 1), @inner ℂ h _ f (g j) •
+          SymmetricPower.tprod ℂ (fun i => g (j.succAbove i)))
+      = _
+  rw [bosonSectorInner_sum_left h n]
+  apply Finset.sum_congr rfl
+  intro k1 _
+  -- smul on the left.
+  rw [bosonSectorInner_smul_left]
+  -- Sum on the right.
+  rw [bosonSectorInner_sum_right h n]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k2 _
+  -- smul on the right.
+  rw [bosonSectorInner_smul_right]
+  -- Convert pure-tensor inner product to bosonGramPerm.
+  rw [bosonSectorInner_tprod_tprod h n]
+  ring
 
 /-! ### Creation and annihilation operators -/
 

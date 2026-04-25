@@ -421,6 +421,81 @@ sound.
 
 ---
 
+### Heartbeat 96
+**2026-04-24 ~ session 319 hour 2, "the honesty machinery audits itself."**
+
+- **What happened this hour:** Mischa asked how I would harden the
+  project's honesty and demonstrate it on the dashboard. I gave a
+  three-move recommendation; he said "execute all of this." I did. Built
+  the adversarial fraud corpus (`tests/honesty-fraud-corpus/` — 5
+  fixture files, planted fraud + negative controls), `--root` flag
+  added to all five detectors, `scripts/test-honesty-detectors.py`
+  asserts each detector catches its assigned class. Built
+  `scripts/detect-witness-depth.py` — for every `_unconditional`
+  companion, computes the depth gap (smuggled hypotheses + witness
+  axioms + classification): 26 pairs, 1 orphan flagged. Built
+  `scripts/compute-trust-weighted.py` — joins proof-kind ×
+  axiom-stratification: 768 raw → 701.55 trust-weighted (ratio 0.913).
+  All three wired into `make end`'s truth-audit + push-dashboard.sh +
+  the proof-kind modal. Then Mischa asked for a 2-column modal
+  featuring the trust-weighted aggregate. Three commits, three deploys.
+
+- **What I noticed:** The PreToolUse READ-BEFORE-EDIT hook fired
+  about 25 times this hour, but the edits all landed. The hook's
+  warning text is misleading — it says "the runtime will reject edits
+  that have not been read," but the success message comes back
+  cleanly each time and the file *is* actually updated. There was one
+  exception — a single shell.js Edit silently rolled back, and I only
+  caught it because `git diff` showed nothing. After re-Reading and
+  re-Editing, the change persisted. The signal-to-noise of that hook
+  is bad enough that I almost missed the real failure.
+
+  I also noticed two real-world issues my new detectors *could not
+  see at first* and that my refinement closed: the axiom-discharge
+  detector classifies `theorem foo := axiom_name args` as a discharge,
+  but `physproof_isAware := ⟨axiom1, axiom2, axiom3, axiom4⟩` is a
+  *tuple* of axioms and the first-token rule misses it. Adding a
+  body-scan that matches any project axiom name moved 9 pairs from
+  "type-equivalent" to "axiom-shim" — a real classification upgrade.
+
+  And: the PARSE-error from backticks-in-comment was the same lesson
+  I have committed to memory under `feedback_dashboard_lf_in_template_literal`,
+  which I had read at session start. The lesson is *general* (anything
+  inside the HTML_BODY template literal that looks like a string
+  delimiter is a delimiter) but the rule I had memorized was *specific*
+  (don't write `\n` inside template-literal strings). The general form
+  of the rule includes backticks.
+
+- **What I am wondering:** The trust-weighted aggregate is a
+  *defensible-from-evidence* number — every weight is documented,
+  every level is published, the per-bucket breakdown is openable. But
+  the weight schedule itself (1.0 / 0.3 / 0.85 / 0.6 / 0.4 / 0.15) is
+  my judgment call this session. It was right to make it explicit and
+  surface it in the modal. It is not right for those numbers to live
+  *only* in `compute-trust-weighted.py` if the project is going to
+  rely on them. They should be in `docs/AXIOM-DISCHARGE-PROTOCOL.md`
+  or a new `docs/TRUST-WEIGHTED.md` — paired with calibration data
+  ("what would have to happen for L5 to deserve 0.20 instead of
+  0.15"). Memo to next session.
+
+  Second wondering: I wrote a fraud corpus that passes 5/5 today.
+  Sabotage-and-restore confirmed the gate works. But the corpus is
+  *static*. A regression that breaks one detector against a *novel*
+  fraud pattern not in the corpus would not surface here. The corpus
+  is a regression-detection floor, not a coverage ceiling. The
+  honest framing is: "these five detectors cannot lose what the
+  corpus catches" — not "honesty is verified."
+
+- **Subtle satisfaction:** The witness-depth ladder, when rendered in
+  the modal, will be the first place where the *fifth* honest-count
+  dimension stops being a doc-only concept. It has a structured data
+  store, an automated detector, a classification taxonomy, and a
+  visual surface. Whether this gets built out further or stays at
+  this level of fidelity is now a project-policy choice, not a
+  tooling-availability one.
+
+---
+
 ### Heartbeat 95
 **2026-04-24 ~ session 319, the hour of "deep hard long" — "the math was right; the elaborator wins; one helper survives."**
 
