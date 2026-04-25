@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <linearGradient id="parchment" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef6e4"/>
+      <stop offset="1" stop-color="#f5ead2"/>
+    </linearGradient>
+    <linearGradient id="rungProved" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a9d8f" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#52b788" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="rungOpen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e76f51" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#f4a261" stop-opacity="0.40"/>
+    </linearGradient>
+    <pattern id="gate" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#264653" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+    <marker id="arrUp" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L6,4 L0,8 z" fill="#264653"/>
+    </marker>
+    <marker id="arrDown" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L6,4 L0,8 z" fill="#7c5e3c"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="900" height="300" fill="url(#parchment)"/>
+
+  <!-- header -->
+  <text x="22" y="28" font-size="13" fill="#264653" font-weight="700">session 315 — the named gate held</text>
+  <text x="22" y="46" font-size="10" fill="#1a3a45" opacity="0.78">FockSpace continuity harness · two attackable sorrys · effort: 5 attempts / 4 strategy families / YELLOW verdict</text>
+  <text x="22" y="60" font-size="10" fill="#1a3a45" opacity="0.62">budget under the 5–8h floor — POSTMORTEM logged · doc-freshness drift fixed in passing</text>
+
+  <!-- LEFT — Fock ladder of bosonic sectors -->
+  <g transform="translate(40, 88)">
+    <text x="0" y="-6" font-size="10" fill="#264653" font-weight="600">bosonic Fock ladder · Sym[ℂ]^n h</text>
+
+    <!-- ladder rungs from n=0 (bottom) to n=4 (top) -->
+    <!-- proved sectors (norm structure exists) shown solid; open continuity bound shown dotted -->
+    <g font-size="10" fill="#264653">
+      <!-- n=4 -->
+      <rect x="40" y="6"  width="200" height="14" fill="url(#rungProved)" rx="2"/>
+      <text x="0"   y="17">n=4</text>
+      <text x="245" y="17" opacity="0.55">Sym[ℂ]^4 h</text>
+      <!-- n=3 -->
+      <rect x="40" y="34" width="200" height="14" fill="url(#rungProved)" rx="2"/>
+      <text x="0"   y="45">n=3</text>
+      <text x="245" y="45" opacity="0.55">Sym[ℂ]^3 h</text>
+      <!-- n=2 -->
+      <rect x="40" y="62" width="200" height="14" fill="url(#rungProved)" rx="2"/>
+      <text x="0"   y="73">n=2</text>
+      <text x="245" y="73" opacity="0.55">Sym[ℂ]^2 h</text>
+      <!-- n=1 (attackable bound) -->
+      <rect x="40" y="90" width="200" height="14" fill="url(#rungOpen)" rx="2"/>
+      <text x="0"   y="101">n=1</text>
+      <text x="245" y="101" font-weight="600" fill="#7d3a23">∃C? (open)</text>
+      <!-- n=0 (attackable bound) -->
+      <rect x="40" y="118" width="200" height="14" fill="url(#rungOpen)" rx="2"/>
+      <text x="0"   y="129">n=0</text>
+      <text x="245" y="129" font-weight="600" fill="#7d3a23">∃C? (open)</text>
+      <!-- vacuum below -->
+      <circle cx="100" cy="146" r="5" fill="#264653"/>
+      <text x="112" y="150" opacity="0.55">|0⟩  ‖·‖ = 1</text>
+    </g>
+
+    <!-- creation arrows up the right side, annihilation arrows down the left -->
+    <g stroke="#264653" stroke-width="1.2" fill="none">
+      <path d="M225,128 L225,108" marker-end="url(#arrUp)"/>
+      <path d="M225,100 L225,80"  marker-end="url(#arrUp)"/>
+      <path d="M225,72  L225,52"  marker-end="url(#arrUp)"/>
+      <path d="M225,44  L225,24"  marker-end="url(#arrUp)"/>
+    </g>
+    <g stroke="#7c5e3c" stroke-width="1.2" fill="none">
+      <path d="M55,24  L55,44"   marker-end="url(#arrDown)"/>
+      <path d="M55,52  L55,72"   marker-end="url(#arrDown)"/>
+      <path d="M55,80  L55,100"  marker-end="url(#arrDown)"/>
+      <path d="M55,108 L55,128"  marker-end="url(#arrDown)"/>
+    </g>
+    <text x="200" y="22" font-size="9" fill="#264653" opacity="0.95">a*(f)</text>
+    <text x="62"  y="22" font-size="9" fill="#7c5e3c" opacity="0.95">a(f)</text>
+
+    <!-- the named-gate bracket on n=0,1 -->
+    <path d="M280,89 L292,89 L292,133 L280,133" stroke="#7d3a23" stroke-width="1.2" fill="none"/>
+    <text x="298" y="115" font-size="9" fill="#7d3a23">named gate</text>
+  </g>
+
+  <!-- CENTER — the structural identity -->
+  <g transform="translate(420, 92)">
+    <text x="0" y="0" font-size="10" fill="#264653" font-weight="600">the identity that would close it</text>
+    <text x="0" y="22" font-size="11" fill="#1a3a45">‖a*(f) ψ‖² = ‖f‖²·‖ψ‖² + ‖a(f) ψ‖²</text>
+    <text x="0" y="38" font-size="9" fill="#1a3a45" opacity="0.75">for ψ ∈ Sym^n h, n ≥ 1 — the SECTOR-LEVEL CCR</text>
+    <text x="0" y="58" font-size="9" fill="#1a3a45" opacity="0.75">currently proved only at the Fock level (ccr_axiom)</text>
+    <text x="0" y="78" font-size="11" fill="#1a3a45">induction: C(n)² ≤ (n+1)·‖f‖²</text>
+    <text x="0" y="92" font-size="9" fill="#1a3a45" opacity="0.75">base C(0) = ‖f‖  ⇒  Reed–Simon √(n+1)·‖f‖</text>
+
+    <!-- staircase glyph -->
+    <g transform="translate(180, 12)" stroke="#2a9d8f" fill="none" stroke-width="1.4">
+      <path d="M0,75 L20,75 L20,60 L40,60 L40,45 L60,45 L60,30 L80,30 L80,15 L100,15"/>
+      <circle cx="0"   cy="75" r="2.5" fill="#2a9d8f"/>
+      <circle cx="20"  cy="60" r="2.5" fill="#2a9d8f"/>
+      <circle cx="40"  cy="45" r="2.5" fill="#2a9d8f"/>
+      <circle cx="60"  cy="30" r="2.5" fill="#2a9d8f"/>
+      <circle cx="80"  cy="15" r="2.5" fill="#2a9d8f"/>
+    </g>
+  </g>
+
+  <!-- RIGHT — strategy attempts and verdicts -->
+  <g transform="translate(700, 88)">
+    <text x="0" y="0" font-size="10" fill="#264653" font-weight="600">attempt ladder · 5 / 5</text>
+    <g font-size="9" fill="#1a3a45">
+      <text x="0" y="20">①  mathlib-lookup       <tspan fill="#7d3a23">×</tspan></text>
+      <text x="0" y="36">②  n=0 base case        <tspan fill="#7d3a23">×</tspan> private helpers</text>
+      <text x="0" y="52">③  joint induction      <tspan fill="#7d3a23">×</tspan> CCR sector-gap</text>
+      <text x="0" y="68">④  projective seminorm  <tspan fill="#7d3a23">×</tspan> norm mismatch</text>
+      <text x="0" y="84">⑤  counterexample probe <tspan fill="#2a9d8f">·</tspan> stmt OK</text>
+      <text x="0" y="104" font-weight="600" fill="#264653">parallel: 3 agents in worktrees</text>
+      <text x="0" y="118" opacity="0.7">mathlib-search · direct · decomposition</text>
+    </g>
+  </g>
+
+  <!-- creature: a small bookworm-bear with a quill, perched on the strategy column -->
+  <g transform="translate(820, 230)">
+    <ellipse cx="0" cy="0" rx="14" ry="10" fill="#a8763e"/>
+    <ellipse cx="-8" cy="-10" rx="5" ry="5" fill="#a8763e"/>
+    <ellipse cx="8" cy="-10" rx="5" ry="5" fill="#a8763e"/>
+    <circle cx="-6" cy="-11" r="1.6" fill="#1a3a45"/>
+    <circle cx="6" cy="-11" r="1.6" fill="#1a3a45"/>
+    <path d="M-3,-6 Q0,-4 3,-6" stroke="#1a3a45" stroke-width="0.9" fill="none"/>
+    <!-- pen / quill, pointing back toward the attempt log -->
+    <line x1="-14" y1="-2" x2="-34" y2="-12" stroke="#264653" stroke-width="1.4"/>
+  </g>
+
+  <!-- footer / meta strip -->
+  <text x="22" y="266" font-size="8.5" fill="#7c5e3c" opacity="0.78">
+    +0 proved · 6 attempts logged on creationComponent_bounded · 1 doc-freshness fix · 1 SESSION_ID-fallback fix
+  </text>
+  <text x="22" y="278" font-size="8.5" fill="#7c5e3c" opacity="0.62">
+    regime PROOF · budget under the 5–8h floor · heartbeat 92: "the lifecycle is the contract"
+  </text>
+</svg>
