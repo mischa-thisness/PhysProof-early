@@ -468,6 +468,50 @@ private lemma bosonGramPerm_perm_right (h : Type u) [NormedAddCommGroup h]
   exact Equiv.sum_comp (Equiv.mulLeft τ)
     (fun σ' => ∏ i : Fin n, @inner ℂ h _ (f i) (g (σ' i)))
 
+/-- Absolute-value bound on the Gram permanent: `bosonGramPerm` is bounded by `n!`
+    times the product of norms of its two factor sequences.
+
+    Proof: triangle inequality on the `n!` permutation summands, then Cauchy-Schwarz
+    (`norm_inner_le_norm`) on each of the `n` inner-product factors inside a summand,
+    then reindexing `∏ i, ‖g (σ i)‖ = ∏ i, ‖g i‖` via the permutation.
+
+    This is the first step on the Reed-Simon Gram-permanent ladder toward
+    `creationComponent_bounded` / `annihilationComponent_bounded`. The shape parallels
+    Mathlib's `Matrix.permanent` (no absolute-value bound proved upstream as of
+    Lean v4.30.0-rc1; see `.planning/fockspace-mathlib-scope-317.md`).
+
+    Reference: Reed & Simon, *Methods of Modern Mathematical Physics II: Fourier Analysis,
+    Self-Adjointness*, §X.7 (Bosonic Fock Space). -/
+private lemma bosonGramPerm_abs_le (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    ‖bosonGramPerm h f g‖ ≤ (n.factorial : ℝ) * (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+  -- Each summand `∏ i, ⟨f i, g (σ i)⟩` is bounded by `(∏ ‖f‖) * (∏ ‖g‖)` via
+  -- Cauchy-Schwarz per factor + permutation-invariance of the second product.
+  have hSummand : ∀ σ : Equiv.Perm (Fin n),
+      ‖∏ i, @inner ℂ h _ (f i) (g (σ i))‖ ≤ (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+    intro σ
+    calc ‖∏ i, @inner ℂ h _ (f i) (g (σ i))‖
+        = ∏ i, ‖@inner ℂ h _ (f i) (g (σ i))‖ := norm_prod _ _
+      _ ≤ ∏ i, ‖f i‖ * ‖g (σ i)‖ :=
+          Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+            (fun _ _ => norm_inner_le_norm _ _)
+      _ = (∏ i, ‖f i‖) * (∏ i, ‖g (σ i)‖) := Finset.prod_mul_distrib
+      _ = (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+          congr 1
+          exact Fintype.prod_equiv σ (fun i => ‖g (σ i)‖) (fun i => ‖g i‖)
+            (fun _ => rfl)
+  -- Triangle inequality on the sum + constant-bound + n! count.
+  calc ‖bosonGramPerm h f g‖
+      = ‖∑ σ : Equiv.Perm (Fin n), ∏ i, @inner ℂ h _ (f i) (g (σ i))‖ := rfl
+    _ ≤ ∑ σ : Equiv.Perm (Fin n), ‖∏ i, @inner ℂ h _ (f i) (g (σ i))‖ :=
+        norm_sum_le _ _
+    _ ≤ ∑ _σ : Equiv.Perm (Fin n), (∏ i, ‖f i‖) * (∏ i, ‖g i‖) :=
+        Finset.sum_le_sum (fun σ _ => hSummand σ)
+    _ = (n.factorial : ℝ) * (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+            nsmul_eq_mul]
+        ring
+
 /-- For fixed `f : Fin n → h`, the map `g ↦ bosonGramPerm f g` is multilinear.
     This is the key step that allows lifting through PiTensorProduct.lift. -/
 private noncomputable def bosonGramMultilinear_right (h : Type u) [NormedAddCommGroup h]
