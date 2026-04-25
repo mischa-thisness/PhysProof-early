@@ -33,8 +33,14 @@ def save_db(db):
     os.replace(tmp_path, '.sorry-db')
 
 
-def find_sorry(db, name):
-    """Find sorry by name (exact or substring match)."""
+def find_sorry(db, name, allow_orphan=False):
+    """Find sorry by name (exact or substring match).
+
+    If allow_orphan=True and no entry matches, append a stub entry to the
+    db (kind='orphan', no file/line) so logging works for sorrys added
+    mid-session before the next `make scan`.  Carry-forward §10 from
+    session 314.
+    """
     sorrys = db.get('sorrys', [])
     for i, s in enumerate(sorrys):
         if s['name'] == name:
@@ -47,7 +53,23 @@ def find_sorry(db, name):
         for i, s in matches:
             print(f"  [{i}] {s['name']} ({s['file']}:{s['line']})")
         sys.exit(1)
+    if allow_orphan:
+        stub = {
+            'name': name,
+            'file': '',
+            'line': 0,
+            'status': 'orphan-logged',
+            'difficulty': 'unknown',
+            'kind': 'orphan',
+            'attempt_history': [],
+            'note': 'Stub created by attempt-log --allow-orphan; replace on next `make scan`.',
+        }
+        sorrys.append(stub)
+        db['sorrys'] = sorrys
+        return len(sorrys) - 1, stub
     print(f"No sorry found matching '{name}'")
+    print("  (re-run `make scan` if this is a new mid-session sorry,")
+    print("   or pass --allow-orphan to append a stub entry to .sorry-db)")
     sys.exit(1)
 
 
@@ -85,6 +107,8 @@ def main():
     parser.add_argument('--deadends', action='store_true', help='List sorrys with 2+ failed attempts')
     parser.add_argument('--suggest', action='store_true', help='Show what NOT to try for a sorry')
     parser.add_argument('--summary', action='store_true', help='One-line summary for session briefing')
+    parser.add_argument('--allow-orphan', action='store_true',
+                        help='If sorry not in DB, append a stub entry (mid-session sorrys before next scan)')
     args = parser.parse_args()
 
     db = load_db()
@@ -129,7 +153,7 @@ def main():
         parser.print_help()
         return
 
-    idx, sorry = find_sorry(db, args.name)
+    idx, sorry = find_sorry(db, args.name, allow_orphan=args.allow_orphan)
 
     if args.show or args.suggest:
         show_attempts(sorry)
