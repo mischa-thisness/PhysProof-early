@@ -2998,3 +2998,432 @@ error: build failed
 [19:24:48] pipeline_step | honesty | counts: 683g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
 [19:24:49] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-768), 0 ready
 [19:24:50] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[19:24:58] pipeline_step | phase_d | end: pushed f6679562 to Forgejo
+[19:24:58] session_end | 316 | Loop iteration 2 of session 315's autonomous run. Briefing classified. 0 open, 0 done
+[19:24:58] context |  | 784605/4000000
+[19:24:59] limits |  | 5h:20/100/9900,7d:16/100/419701
+[19:25:00] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6463,
+  "tokens_per_proof": 450000,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 50,
+  "ts": "2026-04-24T19:25:00"
+}
+[19:25:27] context |  | 784605/4000000
+[19:25:28] limits |  | 5h:20/100/9871,7d:16/100/419672
+[19:25:28] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6491,
+  "tokens_per_proof": 450000,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 51,
+  "ts": "2026-04-24T19:25:28"
+}
+[19:26:31] context |  | 784605/4000000
+[19:26:34] limits |  | 5h:21/100/9806,7d:16/100/419607
+[19:26:34] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6557,
+  "tokens_per_proof": 450000,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 52,
+  "ts": "2026-04-24T19:26:34"
+}
+[19:26:52] pipeline_step | complete | session 316 complete: +-768 proofs, 0 done, 141s
+[19:26:52] calibration | loop_iter_3 | [auto] iteration 2 closed: session 316 iter 2: closed carry-forward §4 (sorry-scan.sh now preserves attempt_history on rebuild) — was silently dropping structured attempt records since session 192 era, exposed by 9-attempt loss on creationComponent_bounded during s315; one commit, one journal, one before/after SVG, build clean
+[19:26:53] pipeline_step | regime | PROOF: 2 attackable sorry(s) available
+[19:26:53] session_start | session_317 | session 317 starting
+[19:26:55] pipeline_step | build | session 317: build clean
+[19:26:55] context |  | 784605/4000000
+[19:26:56] limits |  | 5h:21/100/9783,7d:16/100/419584
+[19:26:57] pipeline_step | integrity | session 317: warm start — integrity skipped
+[19:26:57] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6580,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 52,
+  "ts": "2026-04-24T19:26:57"
+}
+[19:27:04] pipeline_step | honesty | counts: 683g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[19:27:05] pipeline_step | integrity | session 317: all checks complete (0 failures)
+[19:27:05] briefing | session_317 | compose start
+[19:27:05] briefing | session_317 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[19:30:06] briefing | session_317 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[19:30:06] briefing | session_317 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[19:30:06] briefing | session_317 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[19:30:07] briefing | session_317 | tier: SELF-AUDIT (blind spots · instructions)
+[19:30:07] briefing | session_317 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[19:30:07] briefing | session_317 | REFERENCE tier → .session-briefing.reference.md (42KB, lazy)
+[19:30:07] briefing | session_317 | compose complete · 81KB · 38 sections
+[19:30:07] pipeline_step | briefing | session 317: briefing written (81KB)
+[19:30:12] context |  | 0/1000000
+[19:30:13] context |  | 784605/4000000
+[19:30:14] limits |  | 5h:21/100/9585,7d:16/100/419386
+[19:30:15] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6778,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 56,
+  "ts": "2026-04-24T19:30:15"
+}
+[19:30:16] build | 317 | session start: build clean (30944 lines, 0
+0 sorry)
+[19:30:18] context |  | 784605/4000000
+[19:30:18] limits |  | 5h:21/100/9581,7d:16/100/419382
+[19:30:19] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6782,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 56,
+  "ts": "2026-04-24T19:30:19"
+}
+[19:31:12] strategy | session_317 | session 317: briefing ingested; specific strategy events to follow as work begins
+[19:31:12] session_start | session_317 | briefing ingested — session 317 active
+[19:31:13] insight | session_317_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0e1008" rx="4"/>
+
+  <!-- Art: starchart -->
+  <line x1="0" y1="0" x2="0" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="100" y1="0" x2="100" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="200" y1="0" x2="200" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="300" y1="0" x2="300" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="400" y1="0" x2="400" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="500" y1="0" x2="500" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="600" y1="0" x2="600" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="700" y1="0" x2="700" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="800" y1="0" x2="800" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="900" y1="0" x2="900" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="0" x2="900" y2="0" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="14" x2="900" y2="14" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="28" x2="900" y2="28" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="42" x2="900" y2="42" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="56" x2="900" y2="56" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="70" x2="900" y2="70" stroke="#335533" stroke-width="0.3" opacity="0.15"/>
+<circle cx="144" cy="40" r="4" fill="#88ff44" opacity="0.8" filter="url(#briefGlow)"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#88ff44" font-size="9" font-family="monospace" font-weight="bold">SESSION 317</text>
+  <text x="310" y="14" fill="#44aaff" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff8844" font-size="7" font-family="monospace">open: 2 | done: 768 | ready: 0 | stuck: 5</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0e1008" rx="2" stroke="#335533" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#44aaff" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#335533" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#335533" font-size="7" font-family="monospace">compliance: 45/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-24 19:31</text>
+  <text x="700" y="58" fill="#335533" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">from bits to theorems</text>
+</svg>
+[19:31:22] context |  | 792745/4000000
+[19:31:24] limits |  | 5h:23/100/9516,7d:16/100/419316
+[19:31:24] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6847,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 57,
+  "ts": "2026-04-24T19:31:24"
+}
+[19:32:24] strategy | fockspace-mathlib-scope | Iteration 3 plan: dispatched a research-phase Explore agent (worktree isolation) to scope Mathlib infrastructure for the FockSpace Reed-Simon Gram-permanent route. Deliverable: structured report at .planning/fockspace-mathlib-scope-316.md identifying named referents + gaps + recommended ladder. Sets up the next dedicated 5-8h session.
+[19:32:27] context |  | 796278/4000000
+[19:32:29] limits |  | 5h:23/100/9451,7d:16/100/419251
+[19:32:29] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6912,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 58,
+  "ts": "2026-04-24T19:32:29"
+}
+[19:33:32] context |  | 797067/4000000
+[19:33:33] limits |  | 5h:23/100/9386,7d:16/100/419186
+[19:33:34] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 6977,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 59,
+  "ts": "2026-04-24T19:33:34"
+}
+[19:34:36] context |  | 797067/4000000
+[19:34:38] limits |  | 5h:23/100/9321,7d:16/100/419122
+[19:34:39] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 7042,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 60,
+  "ts": "2026-04-24T19:34:39"
+}
+[19:35:42] context |  | 797813/4000000
+[19:35:43] limits |  | 5h:23/100/9256,7d:16/100/419057
+[19:35:44] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 7107,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 61,
+  "ts": "2026-04-24T19:35:44"
+}
+[19:36:47] context |  | 802733/4000000
+[19:36:48] limits |  | 5h:23/100/9191,7d:16/100/418992
+[19:36:49] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 7172,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 62,
+  "ts": "2026-04-24T19:36:49"
+}
+[19:37:20] insight | heartbeat_93 | <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 70' font-family='monospace'><defs><linearGradient id='hb93bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fef6e4'/><stop offset='1' stop-color='#f1e2c2'/></linearGradient></defs><rect width='900' height='70' fill='url(#hb93bg)'/><text x='14' y='22' font-size='12' fill='#264653' font-weight='700'>heartbeat 93 · sessions 315–317 · the bidirectional reduction</text><text x='14' y='38' font-size='9' fill='#1a3a45' opacity='0.78'>the decomposition agent produced four proved lemmas where mathlib-search + direct tactics both found walls</text><g transform='translate(14, 48)' font-size='8'><text fill='#2a9d8f' font-weight='600'>cre-bnd</text><text x='55' fill='#264653'>⟺</text><text x='75' fill='#2a9d8f' font-weight='600'>ann-bnd</text><text x='145' fill='#7d3a23'>(named gate: one Reed–Simon Gram-permanent)</text></g><text x='14' y='65' font-size='8.5' fill='#7c5e3c' opacity='0.65'>heartbeat 90 holding: small load-bearing work at sub-floor budget is neither bail nor pad nor land</text></svg>
+[19:37:52] context |  | 682643/3000000
+[19:37:53] limits |  | 5h:23/100/9126,7d:16/100/418927
+[19:37:54] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 7237,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 63,
+  "ts": "2026-04-24T19:37:54"
+}
+[19:38:57] context |  | 392877/1000000
+[19:38:58] limits |  | 5h:23/100/9061,7d:16/100/418862
+[19:38:59] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 7302,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    8,
+    1,
+    5
+  ],
+  "session_elapsed_min": 64,
+  "ts": "2026-04-24T19:38:59"
+}
+[19:40:02] context |  | 399106/1000000
+[19:40:03] limits |  | 5h:24/100/8996,7d:17/100/418796
+[19:40:04] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 4,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 768,
+  "build_status": "clean",
+  "build_age_s": 7367,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "ad7bcf291448",
+  "compressions": 1,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    1,
+    5
+  ],
+  "session_elapsed_min": 65,
+  "ts": "2026-04-24T19:40:04"
+}
+[19:40:17] pipeline_step | loop | Landing per heartbeat 90 outcome-based criterion. 3-iteration arc closed: s315 bidirectional reduction (4 proved lemmas), s316 sorry-scan attempt_history fix, s317 Mathlib scope ladder. 8 commits, 140 lines of proved Lean, 3 tooling fixes. Next dedicated 5-8h session picks up at ladder step 1 (bosonGramPerm_abs_le, ~80 lines self-contained). Budget 23% used, ~151m remaining — sub-floor for the remaining work, so continuing would be padding.
+[19:40:38] pipeline_step | honesty | counts: 683g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[19:40:39] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-768), 0 ready
+[19:40:40] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
