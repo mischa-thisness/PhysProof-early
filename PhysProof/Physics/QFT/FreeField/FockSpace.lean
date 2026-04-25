@@ -3661,6 +3661,22 @@ private lemma creationComponent_tprod_sq_eq_gramPerm
   rw [creationFun_tprod h f n g]
   exact bosonSectorInner_tprod_tprod h (n + 1) (Fin.cons f g) (Fin.cons f g)
 
+/-- **Off-diagonal pure-tensor inner product of `creationComponent`** equals
+    `bosonGramPerm` on the prepended-cons sequences. Polarization of
+    `creationComponent_tprod_sq_eq_gramPerm`. -/
+private lemma creationComponent_tprod_inner_eq_gramPerm
+    {n : ℕ} (f : h) (g k : Fin n → h) :
+    bosonSectorInner h (n + 1)
+        (creationComponent h f n (SymmetricPower.tprod ℂ g))
+        (creationComponent h f n (SymmetricPower.tprod ℂ k))
+      = bosonGramPerm h (Fin.cons f g) (Fin.cons f k) := by
+  show bosonSectorInner h (n + 1)
+      (creationFun h f n (SymmetricPower.tprod ℂ g))
+      (creationFun h f n (SymmetricPower.tprod ℂ k))
+    = bosonGramPerm h (Fin.cons f g) (Fin.cons f k)
+  rw [creationFun_tprod h f n g, creationFun_tprod h f n k]
+  exact bosonSectorInner_tprod_tprod h (n + 1) (Fin.cons f g) (Fin.cons f k)
+
 /-- **Operator-form CCR on pure tensors** (squared-norm version).
 
     For `g : Fin (n+1) → h`,
@@ -3686,6 +3702,32 @@ private lemma creationComponent_tprod_sq_decomp
   rw [creationComponent_tprod_sq_eq_gramPerm h f g,
       bosonGramPerm_cons_self_decomp h f g,
       ← bosonSectorInner_tprod_tprod h (n + 1) g g]
+
+/-- **Off-diagonal operator-form CCR on pure tensors**.
+
+    Polarization of `creationComponent_tprod_sq_decomp`. For
+    `g, k : Fin (n+1) → h`,
+    `bSI (n+2) (a*(f) ⊗ₛ g) (a*(f) ⊗ₛ k)
+       = ⟨f, f⟩ · bSI (n+1) (⊗ₛ g) (⊗ₛ k) + bSI n (a(f) ⊗ₛ g) (a(f) ⊗ₛ k)`.
+
+    Both sides are sesquilinear in (g, k) when extended via the AddCon
+    structure, so this identity propagates to all (ψ, η) ∈ Sym^(n+1) × Sym^(n+1)
+    by linearity. The diagonal restriction `ψ = η` then closes the
+    operator bound by induction on n. -/
+private lemma creationComponent_tprod_inner_decomp_off_diag
+    {n : ℕ} (f : h) (g k : Fin (n + 1) → h) :
+    bosonSectorInner h (n + 2)
+        (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ g))
+        (creationComponent h f (n + 1) (SymmetricPower.tprod ℂ k))
+      = @inner ℂ h _ f f
+          * bosonSectorInner h (n + 1)
+              (SymmetricPower.tprod ℂ g) (SymmetricPower.tprod ℂ k)
+        + bosonSectorInner h n
+            (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+            (annihilationComponent h f n (SymmetricPower.tprod ℂ k)) := by
+  rw [creationComponent_tprod_inner_eq_gramPerm h f g k,
+      bosonGramPerm_cons_decomp_off_diag h f g k,
+      ← bosonSectorInner_tprod_tprod h (n + 1) g k]
 
 /-- **Pure-tensor real-valued bound on `creationComponent`** via the Gram
     permanent absolute-value bound (Cauchy-Schwarz on each factor).
