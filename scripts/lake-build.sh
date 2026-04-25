@@ -18,10 +18,14 @@
 #   bash scripts/lake-build.sh PhysProof.Module.Name :olean  # specific facet
 #
 # Environment:
-#   LAKE_BUILD_LOG  — override log path (default: .last-build-output)
-#   LAKE_QUIET=1    — suppress verbose flag (still saves log)
-#   LAKE_NO_EMIT=1  — skip dashboard emission (useful for nested calls)
-#   LAKE_NO_LOCK=1  — skip lockfile (for nested calls that already hold the lock)
+#   LAKE_BUILD_LOG     — override log path (default: .last-build-output)
+#   LAKE_QUIET=1       — suppress verbose flag (still saves log)
+#   LAKE_NO_EMIT=1     — skip dashboard emission (useful for nested calls)
+#   LAKE_NO_LOCK=1     — skip lockfile (for nested calls that already hold the lock)
+#   LAKE_BUILD_REASON  — short "why this build" hint, appended to the live-feed
+#                        event in [brackets]. Example:
+#                          LAKE_BUILD_REASON="bosonSectorInner_le ladder step 3" \
+#                            bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FockSpace
 
 set -uo pipefail
 
@@ -34,6 +38,10 @@ VERBOSE_FLAG="-v"
 if [ "${LAKE_QUIET:-}" = "1" ]; then
     VERBOSE_FLAG=""
 fi
+
+# Wall-time start: covers lock wait + actual build, so the elapsed reported
+# in the dashboard event matches what the user actually waited for.
+BUILD_START=$(date +%s)
 
 # ── Concurrent build protection ──────────────────────────────────────
 # Uses flock(1) to serialize lake build invocations. If another build is
@@ -77,6 +85,9 @@ if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
                     else
                         BUILD_EXIT=0
                     fi
+                    # Mark this invocation as a cache reuse so the summary event distinguishes it.
+                    CACHED=1
+                    CACHE_AGE=$LOG_AGE
                     # Release lock and skip to emit
                     exec 9>&-
                     # Jump past the build step
@@ -129,49 +140,46 @@ WARNINGS=${WARNINGS:-0}
 SORRYS=${SORRYS:-0}
 LINES=${LINES:-0}
 
-# Raw log chunks flood the live feed with ~20-25 near-identical events per
-# invocation. Only emit them when the build actually failed (where they help
-# diagnose) or when LAKE_ALWAYS_EMIT_RAW=1 is set. Successful builds emit
-# the PASS summary only.
-if [ "$BUILD_EXIT" -ne 0 ] || [ "${LAKE_ALWAYS_EMIT_RAW:-}" = "1" ]; then
-    {
-        tail -50 "$LOG_FILE" 2>/dev/null | while IFS= read -r line; do
-            printf '%.200s\n' "$line"
-        done
-    } | {
-        CHUNK=""
-        CHUNK_LINES=0
-        while IFS= read -r line; do
-            CANDIDATE="$CHUNK"
-            if [ -n "$CANDIDATE" ]; then
-                CANDIDATE="${CANDIDATE}
-${line}"
-            else
-                CANDIDATE="$line"
-            fi
-            if [ ${#CANDIDATE} -gt 440 ]; then
-                if [ -n "$CHUNK" ]; then
-                    "$EMIT" lakebuild "raw:$MODULE_LABEL" "$CHUNK" 2>/dev/null || true
-                fi
-                CHUNK="$line"
-                CHUNK_LINES=1
-            else
-                CHUNK="$CANDIDATE"
-                CHUNK_LINES=$((CHUNK_LINES + 1))
-            fi
-        done
-        if [ -n "$CHUNK" ]; then
-            "$EMIT" lakebuild "raw:$MODULE_LABEL" "$CHUNK" 2>/dev/null || true
-        fi
-    } 2>/dev/null
+# Single interpreted summary per invocation. Earlier versions tail-chunked the
+# build log into ~11 separate `raw:$MODULE_LABEL` events; the dashboard hid
+# those messages inside <details> blocks, producing rows of empty-looking
+# "LAKE BUILD <module>" headers (11+ per failed build) with no visible
+# content. The full log lives at .last-build-output for anyone who needs it;
+# the live feed gets one enriched event with what + why + result.
+
+ELAPSED=$(( $(date +%s) - BUILD_START ))
+
+# Optional caller-supplied "why this build" hint, appended in brackets.
+# Set LAKE_BUILD_REASON in the calling shell, e.g.
+#   LAKE_BUILD_REASON="bosonSectorInner_le ladder step 3" bash scripts/lake-build.sh ...
+REASON_TAG=""
+if [ -n "${LAKE_BUILD_REASON:-}" ]; then
+    CLEAN_REASON=$(printf '%s' "$LAKE_BUILD_REASON" | tr -d '\n\r\t' | head -c 120)
+    REASON_TAG=" [${CLEAN_REASON}]"
 fi
 
-# Emit interpreted summary (single event per invocation).
-if [ "$BUILD_EXIT" -eq 0 ]; then
-    "$EMIT" lakebuild "$MODULE_LABEL" "PASS ($LINES lines, $WARNINGS warnings, $SORRYS sorry)" 2>/dev/null || true
+# Compact errors: drop the long PhysProof/.../ path prefix, keep basename + line:col.
+# Two errors fit comfortably in the 600-char message budget along with the prefix.
+build_err_sample() {
+    grep "error:" "$LOG_FILE" 2>/dev/null \
+        | head -2 \
+        | sed -E 's|[^ ]*/([^/]+\.lean)|\1|g' \
+        | tr '\n' ' ' \
+        | head -c 360
+}
+
+if [ "${CACHED:-0}" = "1" ]; then
+    if [ "$BUILD_EXIT" -eq 0 ]; then
+        MSG="CACHED ${ELAPSED}s · prev build ${CACHE_AGE}s ago · ${LINES} lines · ${WARNINGS} warn · ${SORRYS} sorry${REASON_TAG}"
+    else
+        MSG="CACHED FAIL ${ELAPSED}s · prev build ${CACHE_AGE}s ago · ${ERRORS} errors · $(build_err_sample)${REASON_TAG}"
+    fi
+elif [ "$BUILD_EXIT" -eq 0 ]; then
+    MSG="PASS ${ELAPSED}s · ${LINES} lines · ${WARNINGS} warn · ${SORRYS} sorry${REASON_TAG}"
 else
-    ERR_SAMPLE=$(grep "error:" "$LOG_FILE" 2>/dev/null | head -3 | tr '\n' ' | ' | head -c 350)
-    "$EMIT" lakebuild "$MODULE_LABEL" "FAIL $ERRORS errors: $ERR_SAMPLE" 2>/dev/null || true
+    MSG="FAIL ${ELAPSED}s · ${ERRORS} errors · $(build_err_sample)${REASON_TAG}"
 fi
+
+"$EMIT" lakebuild "$MODULE_LABEL" "$MSG" 2>/dev/null || true
 
 exit $BUILD_EXIT
