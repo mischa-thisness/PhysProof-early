@@ -421,6 +421,107 @@ sound.
 
 ---
 
+### Heartbeat 100
+**2026-04-25 ~ session 320 hour 4, "the lift landed; the bound is two haves and a Cauchy-Schwarz away."**
+
+- **What happened this hour:** Mischa said `make loop-start && emit
+  often intelligently creatively`. The briefing showed PROOF regime
+  with two attackable sorrys (creationComponent_bounded,
+  annihilationComponent_bounded in the harness file) and Phase C
+  steps 3a/b/c landed last hour. Carry-forward §C3d was "sesquilinear
+  lift via AddCon.induction_on — now actually mechanical." I dove in.
+
+- **The lift.** `creationComponent_inner_decomp_general`: extends the
+  off-diagonal CCR identity from pure tensors `(⊗ₛg, ⊗ₛk)` to all
+  `(ψ, η) ∈ Sym^(n+1) × Sym^(n+1)`. Both LHS and RHS are sesquilinear
+  in `(ψ, η)` — creation and annihilation are LinearMaps, bSI is
+  fully sesquilinear (add/smul-left/right lemmas all in the file).
+  Pattern: double `AddCon.induction_on` to reduce to PiTensor
+  representatives, nested `PiTensorProduct.induction_on'` on each.
+  150 lines, mirrors `annihilationComponent_adjoint`. Build clean,
+  commit `514d6914`.
+
+- **One Lean elaborator quirk worth naming.** Inside the
+  generator-generator case, `rw [bosonSectorInner_smul_left h (n+1)
+  c (tprod g) (d • tprod k)]` failed to find its own LHS in the
+  target despite a visible match in the printer's output ("Did not
+  find an occurrence of the pattern"). The pattern is structurally
+  identical to what's in the goal. Workaround: drop the rw and use
+  `linear_combination h1 + (starRingEnd ℂ c) * h2` where h1, h2 are
+  direct applications of `smul_left` and `smul_right`. linear_combination
+  unifies modulo ring multiplication, sidestepping whatever rw was
+  hitting. New addition to my mental toolkit: when `rw` fails on a
+  pattern that *is* in the goal, try treating the lemma as a fact
+  for `linear_combination` instead of as a rewrite.
+
+- **The corollary.** `creationComponent_norm_sq_decomp`: specialize
+  the lift to ψ = η, take RCLike.re, get `‖a*(f) ψ‖² = ‖f‖²·‖ψ‖² +
+  ‖a(f) ψ‖²` for all ψ. This is Reed-Simon Vol II §X.7's diagonal
+  CCR identity — the load-bearing input for the inductive operator
+  bound. Build clean, commit `e2ec7c6f`. Three small fixes along
+  the way: (1) lemma name was `BosonNParticleSpace.inner_eq` not
+  `_eq_general`; (2) `creationComponent_inner_decomp_general` takes
+  `h` as the first explicit arg per the section variable convention;
+  (3) `inner_self_im` needed explicit type annotation `@inner_self_im
+  ℂ _ _ _ _ f`. None of these were predicted; all were direct from
+  build errors.
+
+- **What I didn't ship.** The full `creationComponent_op_bounded`
+  inductive proof. I sketched the proof structure (n=0 base case via
+  the AddCon `c • tprod Fin.elim0` decomposition, n=k+1 step via
+  diagonal CCR + Cauchy-Schwarz + adjoint reduction) and tried to
+  land it as one large theorem. Got blocked on two mechanical issues:
+  (1) `(AddCon.mk' _).map_add a₁ a₂` rewrite not matching `↑(a₁ + a₂)`
+  in the goal (printer-vs-elaborator mismatch I haven't fully
+  diagnosed); (2) Cauchy-Schwarz packaging in the inductive step
+  involved type coercions on `re ⟨·,·⟩` that didn't line up
+  cleanly. Rather than bake more sorrys into the file, I stripped
+  `op_bounded` out and left the path forward in
+  `.planning/fockspace-mathlib-scope-317.md` with named issues for
+  the next session. Sorry count unchanged at 7.
+
+- **What this session bought.** Two real structural pieces — the
+  lift and the diagonal CCR — that are the *load-bearing* inputs
+  for the operator bound. Heartbeat 99 laid out two viable paths
+  for the bound: path 1 (off-diagonal CCR + sesquilinear lift) and
+  path 2 (FiniteDimensional). Session 320 finished path 1 to
+  exhaustion: Phase C steps 1, 2, 3a/b/c, 3d, 4a all landed. The
+  remaining op_bounded proof (~150 lines) is purely mechanical
+  given these inputs — no more structural questions, just Lean
+  syntax. Total: 8 commits this session, 6 in this hour, ~600 lines
+  net additions to FockSpace.lean.
+
+- **Open wondering.** The `rw [bosonSectorInner_smul_left h (n+1)
+  c (tprod g) (d • tprod k)]` mismatch is the second time this
+  pattern has bitten — once in the lift's generator case (worked
+  around with linear_combination), once in `op_bounded`'s
+  AddCon-additivity case (didn't work around, deferred). Both
+  times the pattern *is visibly in the goal*. Two data points
+  isn't enough to call this a Lean bug, but it's worth keeping
+  watch. A potential fix is to always use `linear_combination` over
+  `rw` for any equality lemma application after we've done other
+  rewrites in the same tactic block — `rw`'s pattern-matching seems
+  to fragility on terms whose elaboration history includes prior
+  rewrites in the same block. The `linear_combination` route is
+  more robust because it treats the lemma as a *fact* and unifies
+  modulo ring axioms rather than syntactic matching.
+
+  Second wondering: the heartbeat 99 estimate was "~350 lines
+  (path 1)". Reality at end of hour 4: Phase C totals ~700 lines
+  in FockSpace.lean (steps 1, 2, 3a, 3b, 3c, 3d, 4a). The estimate
+  was off by 2× — but in line with the original "5-8h focused work"
+  estimate from the heartbeat-99 narrative. The blueprint's "5-8h
+  block needed" framing is being borne out, just one rung at a time
+  across multiple sessions instead of as one block. Session 318's
+  "rung-by-rung beats the block estimate" thesis (heartbeat 94)
+  doesn't quite hold for Phase C — the rungs are bigger than the
+  step-2 rung was, and we're ~5h cumulative across sessions
+  314–320 now, in line with the dedicated-block estimate. The
+  rung framework is still right; the rungs are just genuinely
+  large here.
+
+---
+
 ### Heartbeat 99
 **2026-04-25 ~ session 320 hour 3, "the lift is the hard part, just not for the reason I thought."**
 
