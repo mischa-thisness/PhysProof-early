@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <linearGradient id="parchment3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef6e4"/>
+      <stop offset="1" stop-color="#efe1c4"/>
+    </linearGradient>
+    <linearGradient id="stepBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a9d8f" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2a9d8f" stop-opacity="0.08"/>
+    </linearGradient>
+    <marker id="arr3" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L6,4 L0,8 z" fill="#264653"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#parchment3)"/>
+
+  <!-- header -->
+  <text x="22" y="28" font-size="13" fill="#264653" font-weight="700">session 317 — the ladder written, not climbed</text>
+  <text x="22" y="46" font-size="10" fill="#1a3a45" opacity="0.78">iter 3 · research dispatch failed 529 · inline Mathlib survey · 5-step ladder for the next 5-8h block</text>
+  <text x="22" y="60" font-size="10" fill="#1a3a45" opacity="0.62">one planning doc + one heartbeat · 22% budget spent · arc closing</text>
+
+  <!-- the 5-step ladder (horizontal) -->
+  <g transform="translate(40, 96)">
+    <text x="0" y="-6" font-size="10" fill="#264653" font-weight="600">ladder (.planning/fockspace-mathlib-scope-317.md)</text>
+
+    <!-- step 1 -->
+    <rect x="0"   y="4" width="140" height="58" rx="4" fill="url(#stepBox)" stroke="#2a9d8f" stroke-opacity="0.5"/>
+    <text x="10" y="22" font-size="10" fill="#264653" font-weight="600">1. n=0 base</text>
+    <text x="10" y="37" font-size="8.5" fill="#1a3a45" opacity="0.78">symZeroToℂ + bosonZeroInner</text>
+    <text x="10" y="50" font-size="8.5" fill="#7c5e3c" opacity="0.75">~40 lines</text>
+
+    <!-- arrow -->
+    <line x1="146" y1="33" x2="160" y2="33" stroke="#264653" stroke-width="1.2" marker-end="url(#arr3)"/>
+
+    <!-- step 2 -->
+    <rect x="166" y="4" width="150" height="58" rx="4" fill="url(#stepBox)" stroke="#2a9d8f" stroke-opacity="0.5"/>
+    <text x="176" y="22" font-size="10" fill="#264653" font-weight="600">2. perm_abs_le</text>
+    <text x="176" y="37" font-size="8.5" fill="#1a3a45" opacity="0.78">C-S per factor, self-contained</text>
+    <text x="176" y="50" font-size="8.5" fill="#7c5e3c" opacity="0.75">~80 lines · first commit</text>
+
+    <line x1="322" y1="33" x2="336" y2="33" stroke="#264653" stroke-width="1.2" marker-end="url(#arr3)"/>
+
+    <!-- step 3 -->
+    <rect x="342" y="4" width="160" height="58" rx="4" fill="url(#stepBox)" stroke="#2a9d8f" stroke-opacity="0.5"/>
+    <text x="352" y="22" font-size="10" fill="#264653" font-weight="600">3. sectorInner_le</text>
+    <text x="352" y="37" font-size="8.5" fill="#1a3a45" opacity="0.78">sesquilinear extend to quotient</text>
+    <text x="352" y="50" font-size="8.5" fill="#7c5e3c" opacity="0.75">~150 lines (hard part)</text>
+
+    <line x1="508" y1="33" x2="522" y2="33" stroke="#264653" stroke-width="1.2" marker-end="url(#arr3)"/>
+
+    <!-- step 4 -->
+    <rect x="528" y="4" width="150" height="58" rx="4" fill="url(#stepBox)" stroke="#2a9d8f" stroke-opacity="0.5"/>
+    <text x="538" y="22" font-size="10" fill="#264653" font-weight="600">4. ann_bounded</text>
+    <text x="538" y="37" font-size="8.5" fill="#1a3a45" opacity="0.78">annihilationFun_tprod + step 3</text>
+    <text x="538" y="50" font-size="8.5" fill="#7c5e3c" opacity="0.75">~60 lines</text>
+
+    <line x1="684" y1="33" x2="698" y2="33" stroke="#264653" stroke-width="1.2" marker-end="url(#arr3)"/>
+
+    <!-- step 5 -->
+    <rect x="704" y="4" width="156" height="58" rx="4" fill="#2a9d8f" fill-opacity="0.45" stroke="#2a9d8f"/>
+    <text x="714" y="22" font-size="10" fill="#264653" font-weight="600">5. cre_bounded</text>
+    <text x="714" y="37" font-size="8.5" fill="#1a3a45" opacity="0.85">session 315's reduction</text>
+    <text x="714" y="50" font-size="8.5" fill="#2a9d8f" font-weight="600">0 lines — free!</text>
+  </g>
+
+  <!-- breakdown of what's on which side of the boundary -->
+  <g transform="translate(40, 188)">
+    <text x="0" y="0" font-size="10" fill="#264653" font-weight="600">what's public · what's private · what Mathlib has</text>
+    <g font-size="9" fill="#1a3a45">
+      <text x="0"   y="18" fill="#2a9d8f" font-weight="600">public (usable):</text>
+      <text x="110" y="18" opacity="0.85">annihilationComponent_adjoint · Matrix.permanent · PiTensorProduct.liftEquiv · norm_inner_le_norm</text>
+
+      <text x="0"   y="34" fill="#7d3a23" font-weight="600">private (needed):</text>
+      <text x="110" y="34" opacity="0.85">creationFun_tprod · annihilationFun_tprod · bosonGramPerm_* · bosonSectorInner_tprod_tprod_*</text>
+
+      <text x="0"   y="50" fill="#7c5e3c" font-weight="600">mathlib gap:</text>
+      <text x="110" y="50" opacity="0.85">SymmetricPower has no normed structure · Matrix.permanent_abs_le does not exist</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <text x="22" y="274" font-size="8.5" fill="#7c5e3c" opacity="0.78">
+    research dispatch failed (529) · inline survey recovered the arc · next session starts at step 1
+  </text>
+  <text x="22" y="288" font-size="8.5" fill="#7c5e3c" opacity="0.62">
+    arc total sessions 315-317: 8 commits · 140 lines proved Lean · 3 tooling fixes · 1 heartbeat · 1 scope doc
+  </text>
+</svg>
