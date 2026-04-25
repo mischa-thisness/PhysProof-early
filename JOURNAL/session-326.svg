@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Session 326 — "the LAND regime had a housekeeping signal hiding in its self-audit"
+  Layout sketch (verify no text overlaps, ≥9pt fonts, all inside 900×300):
+
+    TITLE band  0–50:
+      ( 20, 30,  ~700, 14pt) Session 326 — the housekeeping signal in the self-audit
+      ( 20, 46,  ~640,  9pt) 10-session degradation diagnosed in env, fixed in 49 lines, commit 612a5838
+
+    ART body  60–225 (three columns + center diamond):
+      LEFT pre-fix col   x= 20–290  (red path: script → claude -p → BLOCK → 180s → +failure)
+      CENTER diamond     x=310–590  (env probe: CLAUDECODE=1 ?)
+      RIGHT post-fix col x=610–880  (teal path: detect → cache fallback → info banner)
+      Fox buddy at (790, 200) holding magnifying glass over CLAUDECODE token
+
+    METRICS  235–278 (chips):
+      single row of 5 chips, 36px tall, padding ≥8px
+
+    ATTR band  285–300:
+      ( 20, 295, ~720, 8pt italic) caption
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif, Georgia, 'Iowan Old Style', serif">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9f6ee"/>
+      <stop offset="100%" stop-color="#f1ecdf"/>
+    </linearGradient>
+    <marker id="arrowR" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#7a6a52"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#9d3826"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#2d6e6a"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <!-- ============= TITLE BAND ============= -->
+  <text x="20" y="30" font-size="14" font-style="italic" fill="#2a2a2a">
+    Session 326 — the housekeeping signal in the self-audit
+  </text>
+  <text x="20" y="46" font-size="9" fill="#6a6053">
+    10-session degradation diagnosed in env, fixed in 49 lines, atomic commit 612a5838 · LAND regime upheld
+  </text>
+  <line x1="20" y1="54" x2="880" y2="54" stroke="#d6cdb8" stroke-width="0.5"/>
+
+  <!-- ============= ART BODY 60–225 ============= -->
+
+  <!-- Column titles -->
+  <text x="155" y="72" font-size="10" font-weight="600" fill="#9d3826" text-anchor="middle">PRE-FIX (10 sessions, silent burn)</text>
+  <text x="450" y="72" font-size="10" font-weight="600" fill="#a17522" text-anchor="middle">DETECTION GATE</text>
+  <text x="745" y="72" font-size="10" font-weight="600" fill="#2d6e6a" text-anchor="middle">POST-FIX (deferred, honest)</text>
+
+  <!-- ============= LEFT COLUMN: pre-fix path (red) ============= -->
+  <!-- Step 1: script -->
+  <rect x="35" y="84" width="240" height="22" rx="3" fill="#fff" stroke="#9d3826" stroke-width="1"/>
+  <text x="155" y="99" font-size="9" fill="#3a2a25" text-anchor="middle">llm-narrative-synthesis.py · main()</text>
+  <line x1="155" y1="106" x2="155" y2="118" stroke="#9d3826" stroke-width="1" marker-end="url(#arrowRed)"/>
+
+  <!-- Step 2: spawn -->
+  <rect x="35" y="120" width="240" height="22" rx="3" fill="#fff" stroke="#9d3826" stroke-width="1"/>
+  <text x="155" y="135" font-size="9" fill="#3a2a25" text-anchor="middle">claude -p --dangerously-skip-permissions</text>
+  <line x1="155" y1="142" x2="155" y2="154" stroke="#9d3826" stroke-width="1" marker-end="url(#arrowRed)"/>
+
+  <!-- Step 3: BLOCKED -->
+  <rect x="35" y="156" width="240" height="26" rx="3" fill="#f4dad2" stroke="#9d3826" stroke-width="1.4"/>
+  <text x="155" y="174" font-size="10" font-weight="700" fill="#9d3826" text-anchor="middle">⊘ BLOCKED · rc=1 · stdout-len=32</text>
+
+  <!-- Step 4: counters -->
+  <line x1="155" y1="184" x2="155" y2="196" stroke="#9d3826" stroke-width="1" marker-end="url(#arrowRed)"/>
+  <rect x="35" y="198" width="240" height="22" rx="3" fill="#fff" stroke="#9d3826" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="155" y="213" font-size="9" fill="#6e3a2c" text-anchor="middle">+1 to consecutive_failures · STALE banner</text>
+
+  <!-- ============= CENTER: detection gate (amber) ============= -->
+  <!-- Diamond shape -->
+  <polygon points="450,90 590,140 450,190 310,140"
+           fill="#fdf4dd" stroke="#a17522" stroke-width="1.4"/>
+  <text x="450" y="125" font-size="10" font-weight="700" fill="#7d5618" text-anchor="middle">env CLAUDECODE</text>
+  <text x="450" y="142" font-size="14" font-weight="700" fill="#7d5618" text-anchor="middle">==  1 ?</text>
+  <text x="450" y="160" font-size="8.5" fill="#7d5618" text-anchor="middle">(or CLAUDE_CODE_ENTRYPOINT)</text>
+
+  <!-- YES arrow → right column -->
+  <path d="M 590,140 L 605,140" stroke="#2d6e6a" stroke-width="1.6" fill="none" marker-end="url(#arrowTeal)"/>
+  <text x="600" y="133" font-size="9" font-weight="600" fill="#2d6e6a" text-anchor="end">YES</text>
+
+  <!-- NO arrow ↓ to cron path indicator -->
+  <path d="M 450,190 L 450,206" stroke="#7a6a52" stroke-width="1.2" fill="none" marker-end="url(#arrowR)"/>
+  <text x="455" y="201" font-size="9" fill="#7a6a52">NO → cron / fresh terminal: call normally</text>
+
+  <!-- ============= RIGHT COLUMN: post-fix path (teal) ============= -->
+  <rect x="610" y="84" width="270" height="22" rx="3" fill="#fff" stroke="#2d6e6a" stroke-width="1"/>
+  <text x="745" y="99" font-size="9" fill="#1f3a37" text-anchor="middle">is_nested_claude_session() → True</text>
+  <line x1="745" y1="106" x2="745" y2="118" stroke="#2d6e6a" stroke-width="1" marker-end="url(#arrowTeal)"/>
+
+  <rect x="610" y="120" width="270" height="22" rx="3" fill="#fff" stroke="#2d6e6a" stroke-width="1"/>
+  <text x="745" y="135" font-size="9" fill="#1f3a37" text-anchor="middle">_most_recent_cache() → 02fc625b.md</text>
+  <line x1="745" y1="142" x2="745" y2="154" stroke="#2d6e6a" stroke-width="1" marker-end="url(#arrowTeal)"/>
+
+  <!-- ℹ banner block -->
+  <rect x="610" y="156" width="270" height="26" rx="3" fill="#dceeec" stroke="#2d6e6a" stroke-width="1.4"/>
+  <text x="745" y="174" font-size="10" font-weight="700" fill="#1f3a37" text-anchor="middle">ℹ NESTED SESSION · cache fallback</text>
+
+  <!-- counters untouched -->
+  <line x1="745" y1="184" x2="745" y2="196" stroke="#2d6e6a" stroke-width="1" marker-end="url(#arrowTeal)"/>
+  <rect x="610" y="198" width="270" height="22" rx="3" fill="#fff" stroke="#2d6e6a" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="745" y="213" font-size="9" fill="#1f3a37" text-anchor="middle">stats untouched · error log untouched</text>
+
+  <!-- ============= FOX BUDDY (small, with magnifying glass) ============= -->
+  <!-- Fox at (50, 248) tail, peeking at diamond -->
+  <g transform="translate(265, 215)">
+    <!-- body -->
+    <ellipse cx="0" cy="3" rx="9" ry="5" fill="#c87637" stroke="#7d3f1c" stroke-width="0.6"/>
+    <!-- head -->
+    <circle cx="-7" cy="-2" r="4.5" fill="#d68549" stroke="#7d3f1c" stroke-width="0.6"/>
+    <!-- ears -->
+    <polygon points="-10,-6 -8,-3 -7,-7" fill="#d68549" stroke="#7d3f1c" stroke-width="0.4"/>
+    <polygon points="-5,-7 -4,-3 -3,-6" fill="#d68549" stroke="#7d3f1c" stroke-width="0.4"/>
+    <!-- snout -->
+    <polygon points="-10,-1 -7,1 -11,1" fill="#fff2d8" stroke="#7d3f1c" stroke-width="0.3"/>
+    <!-- eye -->
+    <circle cx="-7.5" cy="-2.5" r="0.7" fill="#1c1410"/>
+    <!-- tail -->
+    <path d="M 8,2 Q 16,-3 18,4 Q 14,6 8,5 z" fill="#c87637" stroke="#7d3f1c" stroke-width="0.4"/>
+    <circle cx="17.5" cy="3.5" r="2" fill="#fff2d8" stroke="#7d3f1c" stroke-width="0.3"/>
+    <!-- magnifying glass aimed up-right toward diamond -->
+    <line x1="-2" y1="0" x2="6" y2="-8" stroke="#5a4a30" stroke-width="0.8"/>
+    <circle cx="9" cy="-11" r="5.5" fill="none" stroke="#5a4a30" stroke-width="1"/>
+    <circle cx="9" cy="-11" r="4.7" fill="#fdfaf2" fill-opacity="0.6"/>
+  </g>
+
+  <!-- separator before metrics band -->
+  <line x1="20" y1="228" x2="880" y2="228" stroke="#d6cdb8" stroke-width="0.5"/>
+
+  <!-- ============= METRICS BAND 235–278 (single-line chips) ============= -->
+  <!-- regime chip -->
+  <g transform="translate(20, 244)">
+    <rect width="146" height="28" rx="4" fill="#fff" stroke="#a17522" stroke-width="0.8"/>
+    <text x="73" y="18" font-size="10" font-weight="700" fill="#7d5618" text-anchor="middle">Regime · LAND upheld</text>
+  </g>
+  <!-- sorrys chip -->
+  <g transform="translate(176, 244)">
+    <rect width="146" height="28" rx="4" fill="#fff" stroke="#7a6a52" stroke-width="0.8"/>
+    <text x="73" y="18" font-size="10" font-weight="700" fill="#3a3329" text-anchor="middle">Sorrys · 0 attack / 5 stuck</text>
+  </g>
+  <!-- substantive commit chip -->
+  <g transform="translate(332, 244)">
+    <rect width="170" height="28" rx="4" fill="#fff" stroke="#2d6e6a" stroke-width="0.8"/>
+    <text x="85" y="18" font-size="10" font-weight="700" fill="#2d6e6a" text-anchor="middle">Commit · 612a5838 (1 substantive)</text>
+  </g>
+  <!-- refresh state chip -->
+  <g transform="translate(512, 244)">
+    <rect width="170" height="28" rx="4" fill="#fff" stroke="#9d3826" stroke-width="0.8"/>
+    <text x="85" y="18" font-size="10" font-weight="700" fill="#9d3826" text-anchor="middle">Refresh · deferred (cron resets)</text>
+  </g>
+  <!-- honest chip -->
+  <g transform="translate(692, 244)">
+    <rect width="188" height="28" rx="4" fill="#fff" stroke="#3a3329" stroke-width="0.8"/>
+    <text x="94" y="18" font-size="10" font-weight="700" fill="#3a3329" text-anchor="middle">Size-floor · honest landing met</text>
+  </g>
+
+  <!-- ============= ATTRIBUTION 285–300 ============= -->
+  <text x="20" y="295" font-size="8" font-style="italic" fill="#6a6053">
+    Session 326 · 2026-04-25 · commit 612a5838 · scripts/llm-narrative-synthesis.py +49 lines · build cached · 5 sorrys (2 fatigued + 3 permanent) · 686 genuine + 20 specified + 65 axiom-discharged
+  </text>
+</svg>

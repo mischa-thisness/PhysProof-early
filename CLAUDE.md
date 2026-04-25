@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-25T17:13:02-06:00 -->
+<!-- Last updated: 2026-04-25T17:33:21-06:00 -->
 
 ## Current Project State
 
@@ -678,16 +678,17 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       325 sessions
+       326 sessions
 
 ### Next Priority
-Three live possibilities, ranked:
+**Immediate (next non-nested session):**
 
-1. **Mischa approves `prop-2026-04-25-003`.** The dedicated 3-commit-across-3-sessions
-   block is dispatched. 7-12h split into structurally distinct units
-   per Agent A's recommendation. This is the canonical next step and
-   the highest-leverage outcome.
+The next time `make session` runs in a context without `CLAUDECODE` set
+(scheduled cron, fresh terminal launch), the synthesis will succeed
+normally and reset `consecutive_failures` to 0. Until then, the
+self-audit `LLM NARRATIVE DEGRADED` warning will continue to fire —
+which IS accurate signal under the current operating mode.
 
-2. **Mischa approves an upstream-Mathlib-contribution alternative.**
-   Either (a) PhysProof contributes `CompleteSpace (E ⊗[𝕜] F)` upstream
-   and waits for the merge (2-4 weeks; PhysProof gets the close f
+**Possible follow-on housekeeping (1 hour each, optional):**
+
+1. **Expand the briefing self-audit's text** to distinguish "def
