@@ -242,7 +242,10 @@ infrastructure).
 |------|--------|--------|
 | C1 | ☑ | `0ded0f16` — operator-form CCR on pure tensors (`creationComponent_tprod_sq_decomp`): `‖a*(f) ⊗ₛ g‖²_{Sym^(n+2)} = ⟨f,f⟩ · ‖⊗ₛ g‖²_{Sym^(n+1)} + ‖a(f) ⊗ₛ g‖²_{Sym^n}` |
 | C2 | ☑ | `4cb8b52a` — pure-tensor real-valued bound (`creationComponent_tprod_norm_sq_le`): `‖a*(f) ⊗ₛ g‖² ≤ (n+1)! · ‖f‖² · ∏‖g_i‖²` |
-| C3 | ☐ | sesquilinear lift to general elements (the *real* hard part — see below) |
+| C3a | ☑ | `66be7a0d` — off-diagonal sesquilinear-expansion auxiliary (`bosonSectorInner_annihilation_pure_tensor_off_diag`) |
+| C3b | ☑ | `8c77b27b` — off-diagonal Reed-Simon CCR identity (`bosonGramPerm_cons_decomp_off_diag`) |
+| C3c | ☑ | `a6cef61e` — off-diagonal operator-form CCR (`creationComponent_tprod_inner_decomp_off_diag` + `creationComponent_tprod_inner_eq_gramPerm`) |
+| C3d | ☐ | sesquilinear lift via `AddCon.induction_on` + `PiTensorProduct.induction_on` (now actually mechanical — both sides are sesquilinear in (ψ, η)) |
 | C4 | ☐ | inductive bound on annihilation via lifted CCR |
 | C5 | ☐ | close both sorrys via s315 adjoint reduction |
 
