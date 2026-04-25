@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#cfd8dc">
+  <title>Session 323 — Self-Description Drift Closed (HOUSEKEEPING)</title>
+  <desc>The kernel state advanced from 768 to 771 across session 322; the always-load docs still quoted 768. Session 323 closes the drift — A1 alphabetization closure applied to the project's own bibliography.</desc>
+
+  <defs>
+    <marker id="tri" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- header -->
+  <rect x="0" y="0" width="900" height="30" fill="#161b22"/>
+  <text x="20" y="20" font-weight="700" fill="#e6edf3">PhysProof · session 323 — self-description drift closed</text>
+  <text x="880" y="20" text-anchor="end" fill="#8b949e">HOUSEKEEPING · 0 attackable · 6 doc drifts → 0</text>
+
+  <!-- LEFT: kernel state (truth) -->
+  <g transform="translate(40,64)">
+    <text x="0" y="0" fill="#8b949e" font-size="11">kernel state ( .sorry-db · live )</text>
+
+    <!-- compact dot lattice: 16 columns × 7 rows = 112 dots, scaled-out for the 686 -->
+    <g transform="translate(0,12)" fill="#3fb950">
+      <g opacity="0.55" id="ksGrid">
+        <g id="dotrow"><circle cx="0" cy="0" r="1.4"/><circle cx="6" cy="0" r="1.4"/><circle cx="12" cy="0" r="1.4"/><circle cx="18" cy="0" r="1.4"/><circle cx="24" cy="0" r="1.4"/><circle cx="30" cy="0" r="1.4"/><circle cx="36" cy="0" r="1.4"/><circle cx="42" cy="0" r="1.4"/><circle cx="48" cy="0" r="1.4"/><circle cx="54" cy="0" r="1.4"/><circle cx="60" cy="0" r="1.4"/><circle cx="66" cy="0" r="1.4"/><circle cx="72" cy="0" r="1.4"/><circle cx="78" cy="0" r="1.4"/><circle cx="84" cy="0" r="1.4"/><circle cx="90" cy="0" r="1.4"/><circle cx="96" cy="0" r="1.4"/><circle cx="102" cy="0" r="1.4"/><circle cx="108" cy="0" r="1.4"/><circle cx="114" cy="0" r="1.4"/><circle cx="120" cy="0" r="1.4"/><circle cx="126" cy="0" r="1.4"/><circle cx="132" cy="0" r="1.4"/><circle cx="138" cy="0" r="1.4"/><circle cx="144" cy="0" r="1.4"/><circle cx="150" cy="0" r="1.4"/><circle cx="156" cy="0" r="1.4"/><circle cx="162" cy="0" r="1.4"/><circle cx="168" cy="0" r="1.4"/><circle cx="174" cy="0" r="1.4"/><circle cx="180" cy="0" r="1.4"/><circle cx="186" cy="0" r="1.4"/><circle cx="192" cy="0" r="1.4"/><circle cx="198" cy="0" r="1.4"/><circle cx="204" cy="0" r="1.4"/><circle cx="210" cy="0" r="1.4"/><circle cx="216" cy="0" r="1.4"/><circle cx="222" cy="0" r="1.4"/><circle cx="228" cy="0" r="1.4"/><circle cx="234" cy="0" r="1.4"/><circle cx="240" cy="0" r="1.4"/><circle cx="246" cy="0" r="1.4"/><circle cx="252" cy="0" r="1.4"/><circle cx="258" cy="0" r="1.4"/></g>
+        <use href="#dotrow" y="6"/>
+        <use href="#dotrow" y="12"/>
+        <use href="#dotrow" y="18"/>
+        <use href="#dotrow" y="24"/>
+        <use href="#dotrow" y="30"/>
+        <use href="#dotrow" y="36"/>
+        <use href="#dotrow" y="42"/>
+        <use href="#dotrow" y="48"/>
+        <use href="#dotrow" y="54"/>
+        <use href="#dotrow" y="60"/>
+        <use href="#dotrow" y="66"/>
+        <use href="#dotrow" y="72"/>
+        <use href="#dotrow" y="78"/>
+        <use href="#dotrow" y="84"/>
+      </g>
+
+      <!-- two new (s322) proofs glow at the trailing edge -->
+      <circle cx="252" cy="84" r="3.2" fill="#f0883e"/>
+      <circle cx="252" cy="84" r="6" fill="none" stroke="#f0883e" stroke-width="0.8" opacity="0.5"/>
+      <circle cx="258" cy="84" r="3.2" fill="#f0883e"/>
+      <circle cx="258" cy="84" r="6" fill="none" stroke="#f0883e" stroke-width="0.8" opacity="0.5"/>
+    </g>
+
+    <!-- count summary (clean, no sub-annotation) -->
+    <g transform="translate(0,124)" font-size="11">
+      <text x="0" y="0" fill="#3fb950" font-weight="700">686</text>
+      <text x="30" y="0" fill="#8b949e">genuine</text>
+      <text x="0" y="14" fill="#8b949e">+ 20 specified · + 65 axiom-discharged · + 0 vacuous</text>
+      <text x="0" y="32" fill="#e6edf3" font-weight="700">═ 771</text>
+      <text x="50" y="32" fill="#8b949e" font-weight="400">honest headline · session 322 closed +2</text>
+    </g>
+  </g>
+
+  <!-- DIVIDER -->
+  <line x1="450" y1="48" x2="450" y2="240" stroke="#21262d" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- freshness gate (placed in the gutter above the divider so it doesn't overlap text) -->
+  <g transform="translate(450,42)">
+    <circle cx="0" cy="0" r="14" fill="#0d1117" stroke="#58a6ff" stroke-width="1.2"/>
+    <text x="0" y="3" text-anchor="middle" font-size="10" fill="#58a6ff">audit</text>
+  </g>
+  <path d="M 386,42 L 432,42" stroke="#8b949e" stroke-width="1" fill="none" marker-end="url(#tri)"/>
+  <path d="M 468,42 L 514,42" stroke="#8b949e" stroke-width="1" fill="none" marker-end="url(#tri)"/>
+
+  <!-- RIGHT: doc state (the self-description) -->
+  <g transform="translate(490,64)">
+    <text x="0" y="0" fill="#8b949e" font-size="11">doc state ( CLAUDE.md · README.md · STRATEGY.md )</text>
+
+    <g transform="translate(0,16)" font-size="10.5">
+      <!-- BEFORE -->
+      <text x="0" y="0" fill="#8b949e" font-style="italic">before — stale</text>
+      <g transform="translate(0,14)" fill="#f85149">
+        <text x="0" y="0">CLAUDE.md:446   <tspan fill="#f85149" text-decoration="line-through">768 = 683 + 20 + 65 + 0</tspan></text>
+      </g>
+      <g transform="translate(0,28)" fill="#f85149">
+        <text x="0" y="0">README.md:160   <tspan fill="#f85149" text-decoration="line-through">768 = 683 + 20 + 65 + 0</tspan></text>
+      </g>
+      <g transform="translate(0,42)" fill="#f85149">
+        <text x="0" y="0">README.md:377   <tspan fill="#f85149" text-decoration="line-through">768 head · 2 attack</tspan></text>
+      </g>
+      <g transform="translate(0,56)" fill="#f85149">
+        <text x="0" y="0">STRATEGY.md:28  <tspan fill="#f85149" text-decoration="line-through">768 done · 2 attack</tspan></text>
+      </g>
+
+      <!-- AFTER -->
+      <text x="0" y="80" fill="#8b949e" font-style="italic">after — fresh</text>
+      <g transform="translate(0,94)" fill="#3fb950">
+        <text x="0" y="0">CLAUDE.md:446   771 = 686 + 20 + 65 + 0</text>
+      </g>
+      <g transform="translate(0,108)" fill="#3fb950">
+        <text x="0" y="0">README.md:160   771 = 686 + 20 + 65 + 0</text>
+      </g>
+      <g transform="translate(0,122)" fill="#3fb950">
+        <text x="0" y="0">README.md:377   771 head · 0 attack</text>
+      </g>
+      <g transform="translate(0,136)" fill="#3fb950">
+        <text x="0" y="0">STRATEGY.md:28  771 done · 0 attack</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- bottom strip: meta-claim -->
+  <rect x="0" y="258" width="900" height="42" fill="#161b22"/>
+  <g transform="translate(20,274)" font-size="10" fill="#8b949e">
+    <text x="0" y="0">A1 closure (paper §4): the alphabetizer is a term of its own alphabet — a project that describes itself must keep the description and the kernel synchronized.</text>
+    <text x="0" y="14">freshness 6/6 · drift Δ = (768→771, 683→686, s314→s322 ref) · HOUSEKEEPING by classification, structural by content.</text>
+  </g>
+</svg>
