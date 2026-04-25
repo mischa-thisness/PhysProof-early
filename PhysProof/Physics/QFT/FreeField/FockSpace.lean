@@ -3410,6 +3410,72 @@ private lemma bosonSectorInner_annihilation_self_pure_tensor
     congr 1
     exact hexpand_right kk
 
+/-- **Sector-level CCR identity on pure tensors** (Reed-Simon Vol II §X.7).
+
+    `bosonGramPerm h (Fin.cons f g) (Fin.cons f g)
+      = ⟨f, f⟩ * bosonGramPerm h g g
+        + ⟨a(f) ⨂ₛ g, a(f) ⨂ₛ g⟩_{Sym^n}`.
+
+    The squared-norm form of the canonical commutation relation
+    `[a(f), a*(f)] = ‖f‖²` restricted to pure tensors. With sesquilinearity
+    and induction on `n`, this suffices to bound `creationComponent f n`,
+    closing `creationComponent_bounded` (FockSpaceContinuityHarness.lean). -/
+private lemma bosonGramPerm_cons_self_decomp {n : ℕ}
+    (f : h) (g : Fin (n + 1) → h) :
+    bosonGramPerm h (Fin.cons f g) (Fin.cons f g)
+      = @inner ℂ h _ f f * bosonGramPerm h g g
+        + bosonSectorInner h n
+            (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+            (annihilationComponent h f n (SymmetricPower.tprod ℂ g)) := by
+  -- Step 1: Laplace expand LHS along the cons of arg 1.
+  rw [bosonGramPerm_cons_laplace h f g (Fin.cons f g)]
+  -- Step 2: Split the (n+2)-sum at j=0 vs j=j'.succ.
+  rw [Fin.sum_univ_succ]
+  -- Step 3: Substitute the bosonSectorInner on the RHS.
+  rw [bosonSectorInner_annihilation_self_pure_tensor h f g]
+  -- Step 4: Simplify the j=0 summand to ⟨f, f⟩ * bosonGramPerm h g g.
+  have h_j0 :
+      @inner ℂ h _ f ((Fin.cons f g : Fin (n + 2) → h) 0) *
+        bosonGramPerm h g (fun i =>
+          (Fin.cons f g : Fin (n + 2) → h) ((0 : Fin (n + 2)).succAbove i))
+      = @inner ℂ h _ f f * bosonGramPerm h g g := by
+    -- (Fin.cons f g) 0 = f and (0 : Fin (n+2)).succAbove i = i.succ → (Fin.cons f g) i.succ = g i.
+    have hg : (fun i : Fin (n + 1) =>
+          (Fin.cons f g : Fin (n + 2) → h) ((0 : Fin (n + 2)).succAbove i)) = g := by
+      funext i
+      rw [Fin.zero_succAbove, Fin.cons_succ]
+    rw [hg, Fin.cons_zero]
+  rw [h_j0]
+  -- Step 5: Cancel the ⟨f, f⟩ * bosonGramPerm h g g term on each side.
+  rw [add_right_inj]
+  -- Step 6: Simplify each j'-term using cons_succ + cons_comp_succAbove_succ + bosonGramPerm_g_cons.
+  -- Each j'-term becomes ⟨f, g j'⟩ * (∑ k, star⟨f, g k⟩ * bgp(g ∘ k.succAbove)(g ∘ j'.succAbove)).
+  -- Distribute mul into the inner sum.
+  have hsimp : ∀ j' : Fin (n + 1),
+      @inner ℂ h _ f ((Fin.cons f g : Fin (n + 2) → h) j'.succ) *
+        bosonGramPerm h g
+          (fun i => (Fin.cons f g : Fin (n + 2) → h) (j'.succ.succAbove i))
+      = ∑ k : Fin (n + 1),
+          @inner ℂ h _ f (g j') *
+            (starRingEnd ℂ (@inner ℂ h _ f (g k))
+              * bosonGramPerm h (g ∘ Fin.succAbove k) (g ∘ Fin.succAbove j')) := by
+    intro j'
+    rw [Fin.cons_succ]
+    have h_eta : (fun i : Fin (n + 1) =>
+          (Fin.cons f g : Fin (n + 2) → h) (j'.succ.succAbove i))
+        = Fin.cons f (g ∘ Fin.succAbove j') := cons_comp_succAbove_succ f g j'
+    rw [h_eta, bosonGramPerm_g_cons h g f (g ∘ Fin.succAbove j'), Finset.mul_sum]
+  rw [Finset.sum_congr rfl (fun j' _ => hsimp j')]
+  -- Step 7: Now LHS = ∑ j', ∑ k, ⟨f, g j'⟩ * (star⟨f, g k⟩ * bgp(...k.succAbove..., ...j'.succAbove...))
+  --         RHS = ∑ k1, ∑ k2, star⟨f, g k1⟩ * ⟨f, g k2⟩ * bgp(...k1.succAbove..., ...k2.succAbove...)
+  -- Swap the LHS sum order (j' ↔ k → k1, k → k1, j' → k2).
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k1 _
+  apply Finset.sum_congr rfl
+  intro k2 _
+  ring
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
