@@ -3519,6 +3519,52 @@ private lemma creationComponent_tprod_sq_decomp
       bosonGramPerm_cons_self_decomp h f g,
       ← bosonSectorInner_tprod_tprod h (n + 1) g g]
 
+/-- **Pure-tensor real-valued bound on `creationComponent`** via the Gram
+    permanent absolute-value bound (Cauchy-Schwarz on each factor).
+
+    `‖a*(f) ⨂ₛ g‖²_{Sym^(n+1)} ≤ (n+1)! · ‖f‖² · ∏ ‖g i‖²`.
+
+    This is `creationComponent_tprod_sq_eq_gramPerm` chained with
+    `bosonGramPerm_abs_le` and `Fin.prod_cons`. The constant `(n+1)!`
+    is loose by a factor of `n!` versus the operator-norm bound — but
+    sufficient for boundedness once lifted to general elements. -/
+private lemma creationComponent_tprod_norm_sq_le
+    {n : ℕ} (f : h) (g : Fin n → h) :
+    ‖creationComponent h f n (SymmetricPower.tprod ℂ g)‖ ^ 2
+      ≤ ((n + 1).factorial : ℝ) * ‖f‖ ^ 2 * (∏ i, ‖g i‖ ^ 2) := by
+  -- ‖x‖² = re ⟨x, x⟩ for the Sym^(n+1) inner product
+  rw [@norm_sq_eq_re_inner ℂ _ _ _
+      (BosonNParticleSpace.instInnerProductSpace h (n + 1))
+      (creationComponent h f n (SymmetricPower.tprod ℂ g))]
+  -- The inner product = bosonSectorInner = bosonGramPerm of cons
+  have hsq : @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
+      (creationComponent h f n (SymmetricPower.tprod ℂ g))
+      (creationComponent h f n (SymmetricPower.tprod ℂ g))
+      = bosonGramPerm h (Fin.cons f g) (Fin.cons f g) :=
+    creationComponent_tprod_sq_eq_gramPerm h f g
+  rw [hsq]
+  -- re z ≤ |re z| ≤ ‖z‖
+  refine le_trans (RCLike.re_le_norm _) ?_
+  -- ‖bgp h (cons f g) (cons f g)‖ ≤ (n+1)! · ∏ ‖cons f g‖ · ∏ ‖cons f g‖
+  refine le_trans (bosonGramPerm_abs_le h (Fin.cons f g) (Fin.cons f g)) ?_
+  -- ∏ ‖cons f g i‖ = ‖f‖ · ∏ ‖g i‖, so product² = ‖f‖² · ∏‖g i‖²
+  have hprod : (∏ i, ‖(Fin.cons f g : Fin (n + 1) → h) i‖) = ‖f‖ * ∏ i, ‖g i‖ := by
+    rw [show (fun i : Fin (n + 1) => ‖(Fin.cons f g : Fin (n + 1) → h) i‖)
+        = Fin.cons (‖f‖) (fun i => ‖g i‖) by
+          funext i; refine Fin.cases ?_ ?_ i <;> simp]
+    exact Fin.prod_cons ‖f‖ _
+  -- Two factors of the prod, so two ‖f‖ · ∏‖g‖ — square them out.
+  rw [hprod]
+  have hsq_g : (∏ i, ‖g i‖) ^ 2 = ∏ i, ‖g i‖ ^ 2 := by
+    rw [← Finset.prod_pow]
+  -- Goal: ((n+1)! : ℝ) * (‖f‖ * ∏‖g i‖) * (‖f‖ * ∏‖g i‖)
+  --       ≤ ((n+1)! : ℝ) * ‖f‖² * ∏ ‖g i‖²
+  -- Pull squares: (‖f‖ * P)² = ‖f‖² * P². Then the two sides are equal.
+  have heq : ((n + 1).factorial : ℝ) * (‖f‖ * ∏ i, ‖g i‖) * (‖f‖ * ∏ i, ‖g i‖)
+      = ((n + 1).factorial : ℝ) * ‖f‖ ^ 2 * ∏ i, ‖g i‖ ^ 2 := by
+    rw [← hsq_g]; ring
+  exact heq.le
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
