@@ -2383,7 +2383,13 @@ function showStatTip(which) {
       + '<code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code> (vacuous). '
       + 'Anything that passes all four is <strong>genuine</strong>. '
       + '<code>classify-proof-kind.py</code> aggregates the results into <code>.proof-kind-summary.json</code>.</div>';
-    pkHtml += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">';
+    // Two-column body: bucket breakdown on the left, trust-weighted aggregate on the right.
+    // The auto-fit minmax 360px keeps it readable and auto-stacks on narrow screens.
+    pkHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;align-items:start;margin-bottom:14px">';
+    // ── LEFT column: proof-kind bucket breakdown ──
+    pkHtml += '<div>';
+    pkHtml += '<h3 style="color:var(--text2);margin:0 0 8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase">Proof kinds &middot; ' + pkHead + ' headline</h3>';
+    pkHtml += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
     var pkCats = [
       { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Real proof, real work. This is what the word normally means.' },
       { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'The theorem takes its own conclusion as a hypothesis and hands it back. Useful as a reduction lemma; not a proof of the conclusion.' },
@@ -2400,10 +2406,13 @@ function showStatTip(which) {
       pkHtml += '</div>';
     });
     pkHtml += '</div>';
-    pkHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--green);border-radius:3px">'
+    pkHtml += '<div style="font-size:11px;color:var(--text2);margin-top:10px;padding:8px 10px;background:var(--bg3);border-left:2px solid var(--green);border-radius:3px">'
       + '<span style="color:var(--text3)">Headline &quot;done&quot;:</span> <strong style="color:var(--text)">' + pkHead + '</strong>'
       + ' <span style="color:var(--text3)">&rarr; Honest &quot;proved&quot; (genuine only):</span> <strong style="color:var(--green)">' + pkGen + '</strong>'
       + '</div>';
+    pkHtml += '</div>'; // end LEFT column
+    // ── RIGHT column: trust-weighted aggregate ──
+    pkHtml += '<div>';
     var twData = intelData && intelData.trust_weighted;
     if (twData && typeof twData.trust_weighted_done === 'number') {
       var twRaw = twData.raw_headline_done || pkHead;
@@ -2411,26 +2420,26 @@ function showStatTip(which) {
       var twRatio = twData.trust_ratio || 0;
       var twPct = (twRatio * 100).toFixed(1);
       var twColor = twRatio >= 0.85 ? 'var(--green)' : (twRatio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
-      pkHtml += '<h3 style="color:var(--cyan);margin:18px 0 6px;font-size:13px">Trust-weighted aggregate</h3>';
-      pkHtml += '<div style="font-size:10.5px;color:var(--text3);margin-bottom:8px;line-height:1.5">'
+      pkHtml += '<h3 style="color:var(--cyan);margin:0 0 8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase">Trust-weighted aggregate</h3>';
+      pkHtml += '<div style="font-size:10.5px;color:var(--text3);margin-bottom:10px;line-height:1.5">'
         + 'The headline collapses everything into one number. Trust-weighted multiplies each &quot;done&quot; entry by a confidence weight: '
         + 'genuine = 1.0, specified = 0.3, vacuous = 0.0. Axiom-discharged is split by axiom level '
         + '(L2 mathlib-debt = 0.85, L3 physics-standard = 0.6, L4 physics-extended = 0.4, L5 placeholder = 0.15). '
         + 'A trust ratio below 1 means the kernel-honest count overstates how much real mathematical work is settled.'
         + '</div>';
       pkHtml += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">';
-      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:8px 10px;background:var(--bg2)">'
-        + '<div style="font-size:18px;font-weight:700;color:var(--text)">' + twRaw + '</div>'
-        + '<div style="font-size:10px;color:var(--text3)">Raw headline</div></div>';
-      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:8px 10px;background:var(--bg2)">'
-        + '<div style="font-size:18px;font-weight:700;color:' + twColor + '">' + twWeighted + '</div>'
-        + '<div style="font-size:10px;color:var(--text3)">Trust-weighted</div></div>';
-      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:8px 10px;background:var(--bg2)">'
-        + '<div style="font-size:18px;font-weight:700;color:' + twColor + '">' + twPct + '%</div>'
-        + '<div style="font-size:10px;color:var(--text3)">Trust ratio</div></div>';
+      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:10px 12px;background:var(--bg2)">'
+        + '<div style="font-size:22px;font-weight:700;color:var(--text)">' + twRaw + '</div>'
+        + '<div style="font-size:10px;color:var(--text3);margin-top:2px">Raw headline</div></div>';
+      pkHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + twColor + ';border-radius:4px;padding:10px 12px;background:var(--bg2)">'
+        + '<div style="font-size:22px;font-weight:700;color:' + twColor + '">' + twWeighted + '</div>'
+        + '<div style="font-size:10px;color:var(--text3);margin-top:2px">Trust-weighted</div></div>';
+      pkHtml += '<div style="border:1px solid var(--border);border-radius:4px;padding:10px 12px;background:var(--bg2)">'
+        + '<div style="font-size:22px;font-weight:700;color:' + twColor + '">' + twPct + '%</div>'
+        + '<div style="font-size:10px;color:var(--text3);margin-top:2px">Trust ratio</div></div>';
       pkHtml += '</div>';
       var twBuckets = twData.per_bucket || {};
-      pkHtml += '<details style="margin-bottom:12px"><summary style="font-size:11px;color:var(--text2);cursor:pointer">Per-bucket contribution</summary>';
+      pkHtml += '<details open style="margin-bottom:8px"><summary style="font-size:11px;color:var(--text2);cursor:pointer">Per-bucket contribution</summary>';
       pkHtml += '<table style="width:100%;font-size:10.5px;border-collapse:collapse;margin-top:6px">';
       pkHtml += '<tr><th style="text-align:left;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Bucket</th>'
         + '<th style="text-align:right;color:var(--text3);padding:3px 8px;border-bottom:1px solid var(--border)">Count</th>'
@@ -2457,7 +2466,12 @@ function showStatTip(which) {
           + '<td style="text-align:right;padding:2px 8px;border-bottom:1px solid var(--border3);color:var(--text3)">' + (li.contribution != null ? li.contribution : 0) + '</td></tr>';
       });
       pkHtml += '</table></details>';
+    } else {
+      pkHtml += '<h3 style="color:var(--text3);margin:0 0 8px;font-size:12px;letter-spacing:0.04em;text-transform:uppercase">Trust-weighted aggregate</h3>';
+      pkHtml += '<div style="font-size:11px;color:var(--text3);padding:10px;border:1px dashed var(--border);border-radius:4px">Run <code>python3 scripts/compute-trust-weighted.py</code> and push-dashboard.sh to populate this column.</div>';
     }
+    pkHtml += '</div>'; // end RIGHT column
+    pkHtml += '</div>'; // end two-column wrapper
     var hstData = intelData && intelData.honesty_self_test;
     if (hstData && typeof hstData.detectors_total === 'number') {
       var hstPass = hstData.detectors_passed || 0;
