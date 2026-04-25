@@ -251,7 +251,9 @@ infrastructure).
 | C3c | ☑ | `a6cef61e` — off-diagonal operator-form CCR (`creationComponent_tprod_inner_decomp_off_diag` + `creationComponent_tprod_inner_eq_gramPerm`) |
 | C3d | ☑ | `514d6914` — sesquilinear lift to general elements (`creationComponent_inner_decomp_general`): off-diagonal CCR on all `(ψ, η) ∈ Sym^(n+1) × Sym^(n+1)` via double `AddCon.induction_on` + `PiTensorProduct.induction_on'` (~150 lines, mirrors `annihilationComponent_adjoint`) |
 | C4a | ☑ | `e2ec7c6f` — diagonal CCR norm-squared identity (`creationComponent_norm_sq_decomp`): `‖a*(f) ψ‖² = ‖f‖² · ‖ψ‖² + ‖a(f) ψ‖²` for all ψ ∈ Sym^(n+1). Specializes the lift to ψ = η, takes RCLike.re using `inner_self_im` + `Complex.mul_re` |
-| C4b | ☐ | inductive operator bound `creationComponent_op_bounded`: `∃ C, ∀ ψ, ‖creation f n ψ‖ ≤ C · ‖ψ‖`. Two pieces left — see "Path forward (post-C4a)" below |
+| C4b-i | ☑ | `068c119a` — `sym_zero_pure_form`: every ψ ∈ Sym^0 h is `c • tprod Fin.elim0` for some `c : ℂ`. Workaround for ↑/mk' display mismatch: `calc + congr_arg₂ (· + ·)` |
+| C4b-ii | ☑ | `7f91aed0` — `sym_zero_tprod_norm`: `‖tprod Fin.elim0‖_{Sym^0} = 1`. Workaround for def-unfolding-loses-instance: state with `@norm (BosonNParticleSpace h 0) (instNormedAddCommGroup h 0).toNorm` to pin the type |
+| C4b-iii | ☐ | inductive operator bound `creationComponent_op_bounded`: `∃ C, ∀ ψ, ‖creation f n ψ‖ ≤ C · ‖ψ‖`. n=0 base case has all structural inputs — see "Path forward" below |
 | C5 | ☐ | close both sorrys via s315 adjoint reduction |
 
 ## Path forward (post-C4a, session 321)
