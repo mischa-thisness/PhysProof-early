@@ -382,7 +382,8 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
         old = old_db.get(old_key) or old_db_by_decl.get((g['file'], g['name']))
         if old:
             for field in ['status', 'difficulty', 'estimated_lines', 'blocked_by',
-                          'blocks', 'attempts', 'last_attempt', 'last_attempt_notes',
+                          'blocks', 'attempts', 'attempt_history',
+                          'last_attempt', 'last_attempt_notes',
                           'strategy', 'reference', 'tags',
                           'dummy_model_candidate', 'is_axiom_candidate',
                           'downgrade_strategy', 'universe_polymorphism',
