@@ -3579,6 +3579,71 @@ private lemma bosonGramPerm_cons_self_decomp {n : ℕ}
   intro k2 _
   ring
 
+/-- **Off-diagonal sector-level CCR identity on pure tensors**.
+
+    Polarization of `bosonGramPerm_cons_self_decomp`. For `g, k : Fin (n+1) → h`:
+
+    `bgp h (Fin.cons f g) (Fin.cons f k)
+       = ⟨f, f⟩ * bgp h g k
+         + bSI h n (a(f) ⨂ₛ g) (a(f) ⨂ₛ k)`.
+
+    Combined with sesquilinearity in (ψ, η), this extends the diagonal
+    operator-form CCR from pure tensors to all of Sym^(n+1) via
+    polarization (path 1 of the Phase C closure).
+
+    Proof structure mirrors the diagonal `bosonGramPerm_cons_self_decomp`
+    with `g → k` substitution on the right-arg side. -/
+private lemma bosonGramPerm_cons_decomp_off_diag {n : ℕ}
+    (f : h) (g k : Fin (n + 1) → h) :
+    bosonGramPerm h (Fin.cons f g) (Fin.cons f k)
+      = @inner ℂ h _ f f * bosonGramPerm h g k
+        + bosonSectorInner h n
+            (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+            (annihilationComponent h f n (SymmetricPower.tprod ℂ k)) := by
+  rw [bosonGramPerm_cons_laplace h f g (Fin.cons f k)]
+  rw [Fin.sum_univ_succ]
+  rw [bosonSectorInner_annihilation_pure_tensor_off_diag h f g k]
+  -- j=0 term: ⟨f, (cons f k) 0⟩ · bgp h g (fun i => (cons f k)(0.succAbove i))
+  --         = ⟨f, f⟩ · bgp h g k.
+  have h_j0 :
+      @inner ℂ h _ f ((Fin.cons f k : Fin (n + 2) → h) 0) *
+        bosonGramPerm h g (fun i =>
+          (Fin.cons f k : Fin (n + 2) → h) ((0 : Fin (n + 2)).succAbove i))
+      = @inner ℂ h _ f f * bosonGramPerm h g k := by
+    have hk : (fun i : Fin (n + 1) =>
+          (Fin.cons f k : Fin (n + 2) → h) ((0 : Fin (n + 2)).succAbove i)) = k := by
+      funext i
+      rw [Fin.zero_succAbove, Fin.cons_succ]
+    rw [hk, Fin.cons_zero]
+  rw [h_j0]
+  rw [add_right_inj]
+  -- Each j' term: ⟨f, k j'⟩ · bgp h g (fun i => (cons f k)(j'.succ.succAbove i))
+  --         expands to a sum over k1 via cons_comp_succAbove_succ + bgp_g_cons.
+  have hsimp : ∀ j' : Fin (n + 1),
+      @inner ℂ h _ f ((Fin.cons f k : Fin (n + 2) → h) j'.succ) *
+        bosonGramPerm h g
+          (fun i => (Fin.cons f k : Fin (n + 2) → h) (j'.succ.succAbove i))
+      = ∑ k1 : Fin (n + 1),
+          @inner ℂ h _ f (k j') *
+            (starRingEnd ℂ (@inner ℂ h _ f (g k1))
+              * bosonGramPerm h (g ∘ Fin.succAbove k1) (k ∘ Fin.succAbove j')) := by
+    intro j'
+    rw [Fin.cons_succ]
+    have h_eta : (fun i : Fin (n + 1) =>
+          (Fin.cons f k : Fin (n + 2) → h) (j'.succ.succAbove i))
+        = Fin.cons f (k ∘ Fin.succAbove j') := cons_comp_succAbove_succ f k j'
+    rw [h_eta, bosonGramPerm_g_cons h g f (k ∘ Fin.succAbove j'), Finset.mul_sum]
+  rw [Finset.sum_congr rfl (fun j' _ => hsimp j')]
+  -- LHS = ∑_{j'} ∑_{k1} ⟨f, k j'⟩ * (star⟨f, g k1⟩ * bgp(g ∘ k1, k ∘ j'))
+  -- RHS = ∑_{k1} ∑_{k2} star⟨f, g k1⟩ * ⟨f, k k2⟩ * bgp(g ∘ k1, k ∘ k2)
+  -- Swap j' ↔ k1 then rename j' → k2.
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k1 _
+  apply Finset.sum_congr rfl
+  intro k2 _
+  ring
+
 /-- **Pure-tensor squared norm of `creationComponent`** equals the
     `bosonGramPerm` of the prepended-cons sequence. Pure plumbing of
     `creationFun_tprod` through `bosonSectorInner_tprod_tprod`. -/
