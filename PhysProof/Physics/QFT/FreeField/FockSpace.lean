@@ -3201,6 +3201,38 @@ private lemma cons_comp_succAbove_succ {α : Type*} (f : α) {n : ℕ}
   · -- i = Fin.succ i': use Fin.succ_succAbove_succ to commute succ past succAbove.
     simp [Fin.succ_succAbove_succ]
 
+/-! ### `Fin.cons` non-dependent wrapper (session 320 Phase A)
+
+`Fin.cons : (a : α 0) → ((i : Fin n) → α i.succ) → ((i : Fin (n+1)) → α i)` has a
+dependent codomain. Inside fresh `have`-statements where the motive isn't fixed
+by context, Lean creates metavariables for `α` and fails to unify them against
+the expected non-dependent codomain (the "Fin.cons elaboration trap" of session
+319). The wrapper below is *definitionally* `Fin.cons` but exposes a
+non-dependent signature `α → (Fin n → α) → (Fin (n+1) → α)`, sidestepping the
+trap. Simp lemmas `prependCons_zero` / `prependCons_succ` recover the value at
+each index. -/
+
+/-- Non-dependent wrapper for `Fin.cons`. Identical value, easier elaboration. -/
+private def prependCons {α : Type*} {n : ℕ} (f : α) (g : Fin n → α) :
+    Fin (n + 1) → α :=
+  Fin.cons f g
+
+private lemma prependCons_eq_cons {α : Type*} {n : ℕ} (f : α) (g : Fin n → α) :
+    prependCons f g = Fin.cons f g := rfl
+
+@[simp] private lemma prependCons_zero {α : Type*} {n : ℕ} (f : α) (g : Fin n → α) :
+    prependCons f g 0 = f := Fin.cons_zero f g
+
+@[simp] private lemma prependCons_succ {α : Type*} {n : ℕ} (f : α) (g : Fin n → α)
+    (i : Fin n) : prependCons f g i.succ = g i := Fin.cons_succ f g i
+
+/-- `cons_comp_succAbove_succ` restated for `prependCons`. -/
+private lemma prependCons_comp_succAbove_succ {α : Type*} (f : α) {n : ℕ}
+    (g : Fin (n + 1) → α) (j : Fin (n + 1)) :
+    prependCons f g ∘ Fin.succAbove (Fin.succ j) =
+      prependCons f (g ∘ Fin.succAbove j) :=
+  cons_comp_succAbove_succ f g j
+
 /-! ### Sector-level CCR on pure tensors — load-bearing reduction (DEFERRED)
 
 The next-session target is the **sector-level CCR identity on pure tensors**:
