@@ -236,28 +236,58 @@ infrastructure).
 - ☐ Step 4 (`annihilationComponent_bounded`, inductive on n via lifted CCR; ~60-150 lines)
 - ☐ Step 5 (`creationComponent_bounded`, 0 lines — free via s315 adjoint)
 
-## Phase C remaining work (post-session-320 commit `0ded0f16`)
+## Phase C progress (session 320)
 
-The operator-form CCR identity on pure tensors is now proved:
+| Step | Status | Commit |
+|------|--------|--------|
+| C1 | ☑ | `0ded0f16` — operator-form CCR on pure tensors (`creationComponent_tprod_sq_decomp`): `‖a*(f) ⊗ₛ g‖²_{Sym^(n+2)} = ⟨f,f⟩ · ‖⊗ₛ g‖²_{Sym^(n+1)} + ‖a(f) ⊗ₛ g‖²_{Sym^n}` |
+| C2 | ☑ | `4cb8b52a` — pure-tensor real-valued bound (`creationComponent_tprod_norm_sq_le`): `‖a*(f) ⊗ₛ g‖² ≤ (n+1)! · ‖f‖² · ∏‖g_i‖²` |
+| C3 | ☐ | sesquilinear lift to general elements (the *real* hard part — see below) |
+| C4 | ☐ | inductive bound on annihilation via lifted CCR |
+| C5 | ☐ | close both sorrys via s315 adjoint reduction |
 
-  for g : Fin (n+1) → h,
-    bSI (n+2) (a*(f) ⊗ₛ g) (a*(f) ⊗ₛ g)
-      = ⟨f,f⟩ · bSI (n+1) (⊗ₛ g) (⊗ₛ g) + bSI n (a(f) ⊗ₛ g) (a(f) ⊗ₛ g)
+## Step C3 — what the sesquilinear lift actually needs (session 320 finding)
 
-This is the inductive step: given an annihilation bound on `Sym^(n+1)`,
-the creation bound on `Sym^(n+1)` follows by `‖a*(f) ψ‖² ≤ (n+2) ‖f‖² ‖ψ‖²`.
+The naive approach via `AddCon.induction_on` does NOT work for the
+operator bound. For `ψ = ψ₁ + ψ₂`:
+- `‖a*(f) (ψ₁ + ψ₂)‖² = ‖a*(f) ψ₁‖² + 2 Re ⟨a*(f) ψ₁, a*(f) ψ₂⟩ + ‖a*(f) ψ₂‖²`
+- ≤ `(‖a*(f) ψ₁‖ + ‖a*(f) ψ₂‖)²` ≤ `(C ‖ψ₁‖ + C ‖ψ₂‖)²`
+- = `C² (‖ψ₁‖ + ‖ψ₂‖)²`
 
-**Phase C step 2 (next):** prove the n=0 base case for annihilation
-(`a(f) (tprod {f₀}) = ⟨f, f₀⟩ · 1 ∈ Sym^0`, so `‖a(f) (tprod {f₀})‖ ≤ ‖f‖ · ‖f₀‖`),
-then the inductive step via the operator-form CCR. The lift to general
-elements via `AddCon.induction_on` is the remaining "hard part" — it
-needs Cauchy-Schwarz on cross-terms, not just diagonal sums. Estimate:
-~150-300 lines; possibly more if the cross-term bookkeeping is messy.
+But `(‖ψ₁‖ + ‖ψ₂‖)² ≥ ‖ψ₁ + ψ₂‖²` (the triangle inequality goes the
+*wrong* way for the operator bound). So per-summand bounds don't
+compose into an operator bound.
 
-Status of attackable open sorrys: still 2 (`creationComponent_bounded`
-and `annihilationComponent_bounded` in `FockSpaceContinuityHarness.lean`).
-Phase C step 1 is structural progress — it gives the inductive step,
-but does not close either sorry yet.
+The two viable closure paths:
+
+**Path 1 — Polarized (off-diagonal) CCR identity.** Prove the
+sesquilinear-extension form:
+  `bSI (a*(f) ⊗ₛ g) (a*(f) ⊗ₛ k) = ⟨f,f⟩ · bSI (⊗ₛ g) (⊗ₛ k) + bSI (a(f) ⊗ₛ g) (a(f) ⊗ₛ k)`
+for all `g, k : Fin (n+1) → h` (not just `k = g`). This requires extending
+`bosonGramPerm_cons_self_decomp` to the off-diagonal `bgp h (cons f g) (cons f k)`.
+Then by sesquilinearity of both sides in (ψ, ψ), the diagonal CCR
+identity holds for *all* ψ ∈ Sym^(n+1) (not just pure tensors). Strong
+induction on n then gives the operator bound. Estimate: ~200 lines for
+the off-diagonal CCR + ~100 for the inductive bound + ~50 for the
+sesquilinear lift via polarization.
+
+**Path 2 — `mkContinuousOfExistsBound` via `LinearMap.continuous_of_finiteDimensional`
+for the n=0 base case + recursive step.** The n=0 case has 1-dim domain
+(Sym^0 ≅ ℂ), so `creationComponent f 0` is automatically continuous if
+`FiniteDimensional ℂ (BosonNParticleSpace h 0)` is established. Then
+recursive bound via the diagonal CCR + induction. Estimate: ~80 lines
+for the FiniteDim instance + ~150 for the recursive bound.
+
+Path 1 is the more general approach (yields the right asymptotic bound
+`√(n+1)·‖f‖`); path 2 yields a worse constant but lands faster.
+
+## Status of attackable open sorrys
+
+Still 2 (`creationComponent_bounded` and `annihilationComponent_bounded`
+in `FockSpaceContinuityHarness.lean`). Phase C steps 1+2 are structural
+progress — they give the recursion building block + the pure-tensor
+bound, but do not close either sorry yet. The next session needs path 1
+or path 2 above.
 
 ## Lesson learned (session 319)
 

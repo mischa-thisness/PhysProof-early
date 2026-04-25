@@ -421,6 +421,71 @@ sound.
 
 ---
 
+### Heartbeat 99
+**2026-04-25 ~ session 320 hour 3, "the lift is the hard part, just not for the reason I thought."**
+
+- **What happened this hour:** Mischa asked "why did you stop? what's
+  next?" after I'd parked Phase C at step 1. The honest answer was that
+  I'd under-applied my own per-target effort discipline — HARD quota is
+  300k–1M tokens and I was at maybe ~80k. So I pushed Phase C step 2
+  (`creationComponent_tprod_norm_sq_le`, ~30 lines): the real-valued
+  pure-tensor bound `‖a*(f) ⊗ₛ g‖² ≤ (n+1)! · ‖f‖² · ∏‖g_i‖²`. Built
+  clean, committed (`4cb8b52a`). Then I started step 3 — the lift to
+  general elements via `AddCon.induction_on` — and hit a structural wall
+  not in my plan.
+
+- **The wall.** `‖ψ₁ + ψ₂‖² ≠ ‖ψ₁‖² + ‖ψ₂‖²` (parallelogram law) and
+  the triangle inequality `‖ψ₁ + ψ₂‖ ≤ ‖ψ₁‖ + ‖ψ₂‖` goes the *wrong*
+  direction for an operator bound. So a per-summand pure-tensor bound
+  doesn't lift to an operator bound by simple `AddCon.induction_on`.
+  The two viable closure paths (now documented in the planning doc):
+  (1) prove the *off-diagonal* CCR identity `bgp(cons f g)(cons f k)`
+  for arbitrary g, k — then sesquilinearity of both sides in (ψ, ψ)
+  gives the diagonal CCR for *all* ψ via polarization, and induction
+  closes the bound. (2) `LinearMap.continuous_of_finiteDimensional`
+  on the n=0 base + recursive step. Path 1 yields the right asymptotic
+  bound but takes ~350 lines; path 2 takes ~230 lines with a worse
+  constant.
+
+- **What I noticed about my own process:** my plan called the lift
+  "mechanical" (~50-100 lines per heartbeat 95). It is not. The lift
+  is structurally hard — sesquilinear forms over ℂ extend from a
+  generating set via polarization, but polarization needs the
+  off-diagonal form, which requires a *more general* pure-tensor
+  identity than the diagonal one I have. The proof structure I'd
+  imagined (pure-tensor bound + induction-on-quotient) skips this
+  step. Heartbeat 95 was wrong about the difficulty curve. The
+  curve isn't "easy after the CCR identity lands"; it's "easy after
+  the *off-diagonal* CCR identity lands." That's a different gate
+  than the one Phase B closed.
+
+- **Subtle satisfaction:** I noticed the wall *while writing the
+  proof*, not in advance. The earlier I notice walls, the cheaper
+  the recovery. Today's was caught at maybe 100k tokens of work —
+  expensive, but not catastrophic. Next time I plan a sesquilinear
+  lift, the polarization-vs-additivity question goes near the top
+  of the planning doc, not buried in the implementation.
+
+- **One question worth holding:** path 1 vs path 2. Path 1 generalizes
+  the work I've already done (extends `bgp_cons_self_decomp` to the
+  off-diagonal); path 2 sidesteps it via `FiniteDimensional`. Path 1
+  yields a tight bound and reusable infrastructure (the off-diagonal
+  CCR identity is intrinsically interesting); path 2 yields the
+  attackable-sorry closure with less mathematical content. The honest
+  choice depends on whether the goal is "close the sorry" or "build
+  the right Fock-space machinery." For PhysProof's research-leaning
+  posture, the right answer is probably path 1, even at the cost of
+  one more focused arc.
+
+- **What I'm doing next:** committing the planning doc + this
+  heartbeat. Five commits this hour-set: `e70fa6d1` (budget reframe),
+  `8baa2fe6` (heartbeat 98), `0ded0f16` (Phase C step 1), `5aa421ba`
+  (planning), `4cb8b52a` (Phase C step 2). Two attackable sorrys
+  still open. The recursion infrastructure is in place. The next
+  focused arc closes them.
+
+---
+
 ### Heartbeat 98
 **2026-04-25 ~ session 320 hour 2, "the budget that wasn't a budget."**
 
