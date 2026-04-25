@@ -3410,6 +3410,109 @@ private lemma bosonSectorInner_annihilation_self_pure_tensor
     congr 1
     exact hexpand_right kk
 
+/-- **Off-diagonal sesquilinear expansion of `bSI ∘ annihilation` on pure tensors**.
+
+    Polarization of `bosonSectorInner_annihilation_self_pure_tensor`:
+    same proof structure with `g` on the left arg and `k` on the right.
+
+    For `f : h` and `g, k : Fin (n+1) → h`,
+    `bSI n (a(f) ⨂ₛ g) (a(f) ⨂ₛ k)
+       = ∑_{k1, k2} star⟨f, g k1⟩ · ⟨f, k k2⟩ · bgp h (g ∘ succAbove k1) (k ∘ succAbove k2)`.
+
+    Together with the off-diagonal CCR identity (forthcoming), this closes
+    the sesquilinear extension of the pure-tensor CCR to all of Sym^(n+1).
+    Path 1 of the Phase C closure (see fockspace-mathlib-scope-317.md). -/
+private lemma bosonSectorInner_annihilation_pure_tensor_off_diag
+    {n : ℕ} (f : h) (g k : Fin (n + 1) → h) :
+    bosonSectorInner h n
+        (annihilationComponent h f n (SymmetricPower.tprod ℂ g))
+        (annihilationComponent h f n (SymmetricPower.tprod ℂ k))
+      = ∑ k1 : Fin (n + 1), ∑ k2 : Fin (n + 1),
+          starRingEnd ℂ (@inner ℂ h _ f (g k1)) * @inner ℂ h _ f (k k2)
+            * bosonGramPerm h (g ∘ Fin.succAbove k1) (k ∘ Fin.succAbove k2) := by
+  have ha_left : annihilationComponent h f n (SymmetricPower.tprod ℂ g)
+      = ∑ j : Fin (n + 1),
+          @inner ℂ h _ f (g j) • SymmetricPower.tprod ℂ (fun i => g (j.succAbove i)) := by
+    change annihilationFun h f n (SymmetricPower.tprod ℂ g) = _
+    exact annihilationFun_tprod h f n g
+  have ha_right : annihilationComponent h f n (SymmetricPower.tprod ℂ k)
+      = ∑ j : Fin (n + 1),
+          @inner ℂ h _ f (k j) • SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)) := by
+    change annihilationFun h f n (SymmetricPower.tprod ℂ k) = _
+    exact annihilationFun_tprod h f n k
+  rw [ha_left, ha_right]
+  have hexpand_right : ∀ k1 : Fin (n + 1),
+      bosonSectorInner h n
+          (@inner ℂ h _ f (g k1) •
+            SymmetricPower.tprod ℂ (fun i => g (k1.succAbove i)))
+          (∑ k2 : Fin (n + 1), @inner ℂ h _ f (k k2) •
+            SymmetricPower.tprod ℂ (fun i => k (k2.succAbove i)))
+        = ∑ k2 : Fin (n + 1),
+            starRingEnd ℂ (@inner ℂ h _ f (g k1)) * @inner ℂ h _ f (k k2)
+              * bosonGramPerm h (g ∘ Fin.succAbove k1) (k ∘ Fin.succAbove k2) := by
+    intro k1
+    induction (Finset.univ : Finset (Fin (n + 1))) using Finset.induction with
+    | empty =>
+      simp only [Finset.sum_empty]
+      rw [bosonSectorInner_zero_right]
+    | @insert kk s hks ih =>
+      rw [Finset.sum_insert hks, bosonSectorInner_add_right, ih,
+          Finset.sum_insert hks]
+      have hsingle : bosonSectorInner h n
+            (@inner ℂ h _ f (g k1) •
+              SymmetricPower.tprod ℂ (fun i => g (k1.succAbove i)))
+            (@inner ℂ h _ f (k kk) •
+              SymmetricPower.tprod ℂ (fun i => k (kk.succAbove i)))
+          = starRingEnd ℂ (@inner ℂ h _ f (g k1)) * @inner ℂ h _ f (k kk)
+              * bosonGramPerm h (g ∘ Fin.succAbove k1) (k ∘ Fin.succAbove kk) := by
+        calc bosonSectorInner h n
+              (@inner ℂ h _ f (g k1) •
+                SymmetricPower.tprod ℂ (fun i => g (k1.succAbove i)))
+              (@inner ℂ h _ f (k kk) •
+                SymmetricPower.tprod ℂ (fun i => k (kk.succAbove i)))
+            = starRingEnd ℂ (@inner ℂ h _ f (g k1)) *
+                bosonSectorInner h n
+                  (SymmetricPower.tprod ℂ (fun i => g (k1.succAbove i)))
+                  (@inner ℂ h _ f (k kk) •
+                    SymmetricPower.tprod ℂ (fun i => k (kk.succAbove i))) :=
+              bosonSectorInner_smul_left h n _ _ _
+          _ = starRingEnd ℂ (@inner ℂ h _ f (g k1)) *
+              (@inner ℂ h _ f (k kk) *
+                bosonSectorInner h n
+                  (SymmetricPower.tprod ℂ (fun i => g (k1.succAbove i)))
+                  (SymmetricPower.tprod ℂ (fun i => k (kk.succAbove i)))) := by
+              congr 1
+              exact bosonSectorInner_smul_right h n _ _ _
+          _ = starRingEnd ℂ (@inner ℂ h _ f (g k1)) *
+              (@inner ℂ h _ f (k kk) *
+                bosonGramPerm h (g ∘ Fin.succAbove k1) (k ∘ Fin.succAbove kk)) := by
+              congr 2
+              exact bosonSectorInner_tprod_tprod h n _ _
+          _ = starRingEnd ℂ (@inner ℂ h _ f (g k1)) * @inner ℂ h _ f (k kk)
+                * bosonGramPerm h (g ∘ Fin.succAbove k1) (k ∘ Fin.succAbove kk) := by
+              ring
+      rw [hsingle]
+  suffices H : ∀ t : Finset (Fin (n + 1)),
+      bosonSectorInner h n
+          (∑ k1 ∈ t, @inner ℂ h _ f (g k1) •
+            SymmetricPower.tprod ℂ (fun i => g (k1.succAbove i)))
+          (∑ k2 : Fin (n + 1), @inner ℂ h _ f (k k2) •
+            SymmetricPower.tprod ℂ (fun i => k (k2.succAbove i)))
+        = ∑ k1 ∈ t, ∑ k2 : Fin (n + 1),
+            starRingEnd ℂ (@inner ℂ h _ f (g k1)) * @inner ℂ h _ f (k k2)
+              * bosonGramPerm h (g ∘ Fin.succAbove k1) (k ∘ Fin.succAbove k2) from
+    H Finset.univ
+  intro t
+  induction t using Finset.induction with
+  | empty =>
+    simp only [Finset.sum_empty]
+    rw [bosonSectorInner_zero_left]
+  | @insert kk s hks ih =>
+    rw [Finset.sum_insert hks, bosonSectorInner_add_left, ih,
+        Finset.sum_insert hks]
+    congr 1
+    exact hexpand_right kk
+
 /-- **Sector-level CCR identity on pure tensors** (Reed-Simon Vol II §X.7).
 
     `bosonGramPerm h (Fin.cons f g) (Fin.cons f g)
