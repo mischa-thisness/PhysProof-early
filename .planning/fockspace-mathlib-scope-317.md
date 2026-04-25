@@ -171,3 +171,74 @@ If step 3 gets stuck on the sesquilinear-extension-to-quotient step,
 the planned fallback is the Hybrid option (expose `creationFun_tprod`,
 `annihilationFun_tprod`, `bosonGramPerm_cons_laplace` in FockSpace.lean,
 move the closure to the harness).
+
+## Session 319 progress (helper landed, CCR identity deferred)
+
+Session 319 attempted **step 3 via the Reed-Simon CCR-on-pure-tensors
+route**, going deeper than the original step-3 plan. Target identity:
+
+  `bosonGramPerm h (Fin.cons f g) (Fin.cons f g)`
+    `= ⟨f, f⟩ * bosonGramPerm h g g`
+    `+ bosonSectorInner h n (annihilation f n (⨂ₛ g)) (annihilation f n (⨂ₛ g))`
+
+This is Reed-Simon Vol II Ch X.7's sector-form CCR on pure tensors. Math
+verified by hand at n=1. Combined with sesquilinearity (existing
+infrastructure), induction on n closes `creationComponent_bounded`.
+
+**Landed** (commit `d17426c9`): `cons_comp_succAbove_succ` helper —
+  `(Fin.cons f g) ∘ Fin.succAbove (Fin.succ j) = Fin.cons f (g ∘ Fin.succAbove j)`
+~9 lines via `Fin.eq_zero_or_eq_succ` + simp on
+`Fin.succ_succAbove_zero` and `Fin.succ_succAbove_succ`. Step 4 of 6
+in the proof skeleton.
+
+**Deferred**: The full `bosonGramPerm_cons_self_decomp` (~150 lines).
+Bounced off persistent dependent-elaboration issues with `Fin.cons`:
+the dependent codomain `(i : Fin (n+1)) → ?α i` fails to unify against
+non-dependent `Fin (n+1) → h` in fresh `have`-statements. Three
+workarounds tried (explicit annotation, show/change, simp variants) —
+all hit different parts of the same wall.
+
+**Path forward (next session):**
+
+1. **Matrix.vecCons refactor** — `Matrix.vecCons` is non-dependent
+   (signature `α → (Fin n → α) → (Fin (n+1) → α)`) and definitionally
+   equal to `Fin.cons`. Rewrite the helper and the big lemma using
+   `Matrix.vecCons` to avoid the dependent-codomain trap. May require
+   adapting how the lemma interacts with `bosonGramPerm_cons_laplace`
+   (which uses `Fin.cons` in its statement).
+
+2. **Term-level @-applications** — write the proof in term mode with
+   `@Fin.cons (n+1) (fun _ => h) f g` everywhere, forcing the elaborator
+   to see the constant-codomain `α`. More verbose but bypasses
+   metavariable inference.
+
+3. **Non-dependent wrapper** — define `prependCons (f : α) (g : Fin n → α)
+   : Fin (n+1) → α := Fin.cons f g`, prove `prependCons_zero`,
+   `prependCons_succ`, etc. Isolate the dependent-elaboration to one
+   site; the rest of the proof works with `prependCons`.
+
+The full 6-step proof skeleton was hand-derived this session and is
+reusable verbatim for any of (1), (2), (3) above. **Estimated remaining
+effort: 4-6 hours focused work** (≈ 150 lines proof + the workaround
+infrastructure).
+
+## Status of the 5-step ladder (post-session 319)
+
+- ☐ Step 1 (`creationComponent_bounded_zero`, ~40 lines, n=0 base — independent path)
+- ☑ Step 2 (`bosonGramPerm_abs_le`, **landed s318 309d998c**)
+- ◐ Step 3 (split into the CCR identity + sesquilinear lift):
+  - ☑ helper `cons_comp_succAbove_succ` (**landed s319 d17426c9**)
+  - ☐ `bosonGramPerm_cons_self_decomp` (CCR on pure tensors, ~150 lines deferred)
+  - ☐ sesquilinear lift to general elements
+- ☐ Step 4 (`annihilationComponent_bounded`, ~60 lines)
+- ☐ Step 5 (`creationComponent_bounded`, 0 lines — free via s315 adjoint)
+
+## Lesson learned (session 319)
+
+When proving identities involving `Fin.cons`, **always check first**
+whether the proof will need fresh `have`-statements typed at non-dependent
+codomain. If yes, plan around the dependent-elaboration issue from the
+start — either by using `Matrix.vecCons` from the outset, or by
+isolating `Fin.cons` to one site behind a non-dependent abstraction.
+Don't try to brute-force through with explicit annotations; the
+elaborator wins.

@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Georgia, serif">
+  <!--
+    Session 319 — "deep hard long, and the elaborator wins"
+    motif: a climber halfway up a vertical face. The wall is the
+    `Fin.cons` dependent-codomain elaboration. The climber holds one
+    pin (cons_comp_succAbove_succ) and three coiled ropes (the three
+    documented workarounds for next session). The CCR identity floats
+    above the wall as the named summit, partly hidden by clouds.
+
+    Layout sketch (abs_x, abs_y, font_size, content)
+      title  band 0-50:
+        (24, 26, 14, "Session 319 — deep hard long, and the elaborator wins")
+        (24, 44, 11, "FockSpace ladder step 3 attempted • Reed-Simon CCR on pure tensors")
+      art body 60-220:
+        left  panel (40-360):  the climbing scene — wall + climber + pin + ropes
+        right panel (380-870): the CCR identity (above clouds) + 3 ropes/labels
+      metrics footer 235-278: 1 pill row + 1 progress bar
+      attribution 285-300: 1 line
+
+    Smoke-tested layout: each text element's bounding box stays disjoint
+    from neighbors with ≥ 8 px padding.
+  -->
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#1a1d3a"/>
+      <stop offset="60%"  stop-color="#2c2549"/>
+      <stop offset="100%" stop-color="#0c0d24"/>
+    </linearGradient>
+    <linearGradient id="wall-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#3a3251"/>
+      <stop offset="50%"  stop-color="#4a4263"/>
+      <stop offset="100%" stop-color="#3a3251"/>
+    </linearGradient>
+    <pattern id="rock" width="14" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 0 L14 0 L14 22 L0 22 z" fill="#4a4263" opacity="0.0"/>
+      <path d="M0 6 Q 4 4 8 8 T 14 6" stroke="#5a5273" stroke-width="0.6" fill="none" opacity="0.5"/>
+      <path d="M0 16 Q 5 14 10 18 T 14 14" stroke="#2a2541" stroke-width="0.5" fill="none" opacity="0.6"/>
+    </pattern>
+    <pattern id="cloud-tex" width="80" height="20" patternUnits="userSpaceOnUse">
+      <ellipse cx="20" cy="10" rx="22" ry="6" fill="#aab0d8" opacity="0.18"/>
+      <ellipse cx="60" cy="14" rx="26" ry="5" fill="#aab0d8" opacity="0.12"/>
+    </pattern>
+    <radialGradient id="summit-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%"   stop-color="#f6c244" stop-opacity="0.65"/>
+      <stop offset="80%"  stop-color="#f6c244" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      @keyframes pin-pulse  { 0%,100% { opacity: 0.85 } 50% { opacity: 1 } }
+      .pin-landed { animation: pin-pulse 4s ease-in-out infinite }
+      @keyframes rope-sway  { 0%,100% { transform: rotate(0deg) } 50% { transform: rotate(0.4deg) } }
+      .rope-coil { animation: rope-sway 8s ease-in-out infinite; transform-origin: center }
+    </style>
+  </defs>
+
+  <!-- background sky -->
+  <rect width="900" height="300" fill="url(#dawn)"/>
+
+  <!-- title band 0-50 -->
+  <text x="24" y="26" font-size="14" font-style="italic" fill="#e8ecf6">Session 319 — deep hard long, and the elaborator wins</text>
+  <text x="24" y="44" font-size="11" fill="#9aa6c8">FockSpace ladder step 3 attempted • Reed-Simon CCR on pure tensors</text>
+
+  <!-- art body 60-220 -->
+
+  <!-- LEFT: vertical wall (40 - 200, y from 60 to 220) -->
+  <g transform="translate(40, 60)">
+    <!-- wall body -->
+    <rect x="0" y="0" width="160" height="160" fill="url(#wall-grad)"/>
+    <rect x="0" y="0" width="160" height="160" fill="url(#rock)"/>
+
+    <!-- wall label, vertically; sits in the lower-left, away from pin labels -->
+    <text x="10" y="20" font-size="9" fill="#cfdbf4" font-style="italic">Fin.cons wall</text>
+
+    <!-- the landed pin (rung 2 from session 318 in the wall — bosonGramPerm_abs_le) -->
+    <g transform="translate(60, 144)">
+      <circle cx="0" cy="0" r="3" fill="#f6c244"/>
+      <text x="6" y="3" font-size="8.5" fill="#f6c244">s318: bosonGramPerm_abs_le</text>
+    </g>
+
+    <!-- the freshly-driven pin from this session (cons_comp_succAbove_succ) -->
+    <g class="pin-landed" transform="translate(60, 100)">
+      <ellipse cx="0" cy="0" rx="4.5" ry="3" fill="#f6c244"/>
+      <line x1="-4" y1="0" x2="4" y2="0" stroke="#aa7a18" stroke-width="0.6"/>
+      <text x="9" y="-2" font-size="8.5" fill="#a8d49a">s319: cons_comp_succAbove_succ ✓</text>
+    </g>
+
+    <!-- the three failed elaborator-attempt scratches near the new pin -->
+    <g stroke="#7a4a4a" stroke-width="0.6" opacity="0.85" fill="none">
+      <path d="M52 116 L 70 116"/>
+      <path d="M51 122 L 69 124"/>
+      <path d="M53 128 L 68 130"/>
+    </g>
+    <text x="70" y="124" font-size="8" fill="#9a6a6a">3 attempts</text>
+
+    <!-- the climber dangling on the rope, holding one pin -->
+    <g transform="translate(108, 100)">
+      <!-- rope from above to climber -->
+      <path d="M0 -40 Q 1 -20 0 0" stroke="#cfa86a" stroke-width="0.8" fill="none"/>
+      <!-- climber: simple stick figure -->
+      <circle cx="0" cy="0" r="3.4" fill="#cfdbf4"/>
+      <line x1="0" y1="3" x2="0" y2="11" stroke="#cfdbf4" stroke-width="1.4"/>
+      <line x1="0" y1="6" x2="-5" y2="3" stroke="#cfdbf4" stroke-width="1"/>
+      <line x1="0" y1="6" x2="5" y2="9" stroke="#cfdbf4" stroke-width="1"/>
+      <line x1="0" y1="11" x2="-3" y2="17" stroke="#cfdbf4" stroke-width="1"/>
+      <line x1="0" y1="11" x2="3" y2="17" stroke="#cfdbf4" stroke-width="1"/>
+      <!-- tiny pin in left hand -->
+      <ellipse cx="-5" cy="3" rx="1.6" ry="0.9" fill="#f6c244"/>
+    </g>
+
+    <!-- next-session goal sketch above the wall, in the cloud line, partly visible -->
+  </g>
+
+  <!-- CLOUDS at y ≈ 78-104 in absolute coords (band edge 60-220), spanning broadly -->
+  <g transform="translate(0, 0)" opacity="0.85">
+    <ellipse cx="240" cy="92"  rx="62" ry="12" fill="#384062" opacity="0.55"/>
+    <ellipse cx="320" cy="100" rx="80" ry="14" fill="#3e466a" opacity="0.45"/>
+    <ellipse cx="450" cy="86"  rx="76" ry="13" fill="#404870" opacity="0.50"/>
+    <ellipse cx="560" cy="98"  rx="68" ry="13" fill="#3a4264" opacity="0.55"/>
+    <ellipse cx="670" cy="90"  rx="74" ry="14" fill="#404870" opacity="0.50"/>
+    <ellipse cx="800" cy="100" rx="60" ry="12" fill="#384062" opacity="0.55"/>
+    <rect x="220" y="78" width="600" height="32" fill="url(#cloud-tex)"/>
+  </g>
+
+  <!-- RIGHT: the CCR-identity summit + workaround ropes (220 - 870, y 60 - 220) -->
+  <g transform="translate(220, 60)">
+    <!-- summit glow above the clouds -->
+    <ellipse cx="320" cy="14" rx="220" ry="14" fill="url(#summit-glow)"/>
+
+    <!-- summit text: the CCR identity, above the clouds -->
+    <text x="320" y="14" text-anchor="middle" font-size="11" font-style="italic" fill="#f6c244">named summit (Reed-Simon X.7)</text>
+    <text x="320" y="32" text-anchor="middle" font-size="11" fill="#cfdbf4">‖perm(cons f g, cons f g)‖ = ⟨f, f⟩ · perm(g, g) + ‖a(f) ⨂ₛ g‖²</text>
+
+    <!-- separator line under the summit, just below the clouds at y ≈ 50 (relative) -->
+    <line x1="20" y1="50" x2="620" y2="50" stroke="#5a6da0" stroke-width="0.4" stroke-dasharray="2 3" opacity="0.5"/>
+    <text x="20" y="46" font-size="8.5" fill="#7a8bc0" font-style="italic">cloud line — partial visibility</text>
+
+    <!-- the three coiled ropes (workarounds), labeled, below the cloud line -->
+    <g transform="translate(20, 70)">
+      <text x="0" y="0" font-size="10" fill="#cfdbf4" font-style="italic">three ropes for the next ascent:</text>
+
+      <!-- rope 1 -->
+      <g class="rope-coil" transform="translate(20, 22)">
+        <circle cx="0" cy="0" r="6" fill="none" stroke="#cfa86a" stroke-width="1"/>
+        <circle cx="0" cy="0" r="4" fill="none" stroke="#cfa86a" stroke-width="0.8"/>
+        <circle cx="0" cy="0" r="2" fill="none" stroke="#cfa86a" stroke-width="0.6"/>
+      </g>
+      <text x="34" y="18" font-size="9" fill="#cfdbf4">(1)  Matrix.vecCons refactor</text>
+      <text x="34" y="30" font-size="8" fill="#9aa6c8" font-style="italic">non-dependent variant in Mathlib</text>
+
+      <!-- rope 2 -->
+      <g class="rope-coil" transform="translate(20, 50)">
+        <circle cx="0" cy="0" r="6" fill="none" stroke="#cfa86a" stroke-width="1"/>
+        <circle cx="0" cy="0" r="4" fill="none" stroke="#cfa86a" stroke-width="0.8"/>
+        <circle cx="0" cy="0" r="2" fill="none" stroke="#cfa86a" stroke-width="0.6"/>
+      </g>
+      <text x="34" y="46" font-size="9" fill="#cfdbf4">(2)  term-level @-applications</text>
+      <text x="34" y="58" font-size="8" fill="#9aa6c8" font-style="italic">force ?α via @Fin.cons _ (fun _ => h)</text>
+
+      <!-- rope 3 — slightly higher to keep caption out of band gutter -->
+      <g class="rope-coil" transform="translate(20, 78)">
+        <circle cx="0" cy="0" r="6" fill="none" stroke="#cfa86a" stroke-width="1"/>
+        <circle cx="0" cy="0" r="4" fill="none" stroke="#cfa86a" stroke-width="0.8"/>
+        <circle cx="0" cy="0" r="2" fill="none" stroke="#cfa86a" stroke-width="0.6"/>
+      </g>
+      <text x="34" y="74" font-size="9" fill="#a8d49a">(3)  prependCons wrapper</text>
+      <text x="34" y="86" font-size="8" fill="#9aa6c8" font-style="italic">isolate dependent issue to one site</text>
+
+      <!-- a small recommended-flag on rope 3 -->
+      <g transform="translate(290, 74)">
+        <polygon points="0,-6 10,0 0,6" fill="#a8d49a"/>
+        <text x="14" y="3" font-size="8.5" fill="#a8d49a">recommended next session</text>
+      </g>
+    </g>
+
+    <!-- a tiny owl observer perched off to the side, with text well separated -->
+    <g transform="translate(540, 134)">
+      <ellipse cx="0" cy="0" rx="8" ry="9" fill="#5a4a6a"/>
+      <ellipse cx="-2.5" cy="-2" rx="2.5" ry="2.5" fill="#cfdbf4"/>
+      <ellipse cx="2.5" cy="-2" rx="2.5" ry="2.5" fill="#cfdbf4"/>
+      <circle cx="-2.5" cy="-2" r="1.2" fill="#0a0e1f"/>
+      <circle cx="2.5" cy="-2" r="1.2" fill="#0a0e1f"/>
+      <polygon points="-1,1 1,1 0,3" fill="#cfa86a"/>
+      <text x="14" y="2" font-size="8.5" fill="#9aa6c8" font-style="italic">"math right; tools wrong"</text>
+    </g>
+  </g>
+
+  <!-- metrics footer 235-278 -->
+  <g transform="translate(0, 240)">
+    <g font-size="9.5">
+      <rect x="40"  y="0" width="62" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="71" y="11" text-anchor="middle" fill="#9aa6c8">open 7</text>
+
+      <rect x="108" y="0" width="80" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="148" y="11" text-anchor="middle" fill="#9aa6c8">proved 768</text>
+
+      <rect x="194" y="0" width="92" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="240" y="11" text-anchor="middle" fill="#9aa6c8">genuine 683</text>
+
+      <rect x="292" y="0" width="84" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="334" y="11" text-anchor="middle" fill="#9aa6c8">axioms 132</text>
+
+      <rect x="382" y="0" width="76" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="420" y="11" text-anchor="middle" fill="#9aa6c8">ladder ≈2.3/5</text>
+
+      <rect x="464" y="0" width="74" height="16" rx="8" fill="#23381e" stroke="#3a5a32"/>
+      <text x="501" y="11" text-anchor="middle" fill="#a8d49a">+1 helper</text>
+
+      <rect x="544" y="0" width="106" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="597" y="11" text-anchor="middle" fill="#9aa6c8">build 8525 jobs</text>
+
+      <rect x="656" y="0" width="86" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="699" y="11" text-anchor="middle" fill="#9aa6c8">attempts 2</text>
+
+      <rect x="748" y="0" width="100" height="16" rx="8" fill="#1f2a44" stroke="#3b4467"/>
+      <text x="798" y="11" text-anchor="middle" fill="#9aa6c8">elaborator wall</text>
+    </g>
+
+    <!-- progress bar: ladder 5 steps, ~2.3/5 done (step 2 + helper) -->
+    <g transform="translate(40, 22)">
+      <rect x="0" y="0" width="820" height="6" fill="#1f2a44" stroke="#3b4467"/>
+      <rect x="0" y="0" width="378" height="6" fill="#f6c244" opacity="0.85"/>
+      <text x="824" y="6" font-size="8.5" fill="#9aa6c8">~2.3/5</text>
+    </g>
+  </g>
+
+  <!-- attribution 285-300 -->
+  <text x="40" y="294" font-size="9" font-style="italic" fill="#7a8bc0">
+    session 319 · d17426c9 · arc 314–319: harness ▸ adjoint ▸ tooling ▸ scope ▸ rung 2 ▸ rope cache · build clean · 2026-04-24
+  </text>
+</svg>
