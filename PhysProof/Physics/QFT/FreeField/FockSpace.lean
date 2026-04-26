@@ -5350,6 +5350,90 @@ private lemma fermionicAnnihilationComponent_ιMulti
   rw [SetLike.val_smul, SetLike.val_smul]
   rw [exteriorPower.ιMulti_apply_coe]
 
+/-! #### Stage 3 (session 333): Matrix Laplace expansion for `fermionGramDet`.
+
+The matrix-side analogue of Stage 1: `Matrix.det_succ_row_zero` applied to
+the Gram matrix of `(Fin.cons g k, j)`:
+
+    fermionGramDet h (Fin.cons g k) j =
+      ∑ i : Fin (n+1), (-1)^i • ⟨g, j i⟩ • fermionGramDet h k (j ∘ Fin.succAbove i)
+
+This is the determinant-side identity that, together with Stages 1-2,
+will give the adjoint at ιMulti × ιMulti. -/
+
+private lemma fermionGramDet_cons_laplace
+    {n : ℕ} (g : h) (k : Fin n → h) (j : Fin (n + 1) → h) :
+    fermionGramDet h (Fin.cons g k) j =
+      ∑ i : Fin (n + 1), (-1 : ℂ) ^ (i : ℕ) * (@inner ℂ h _ g (j i)) *
+        fermionGramDet h k (j ∘ Fin.succAbove i) := by
+  -- Unfold both sides as Matrix.det
+  simp only [fermionGramDet]
+  -- LHS: det (Matrix.of (fun (i : Fin (n+1)) (j' : Fin (n+1)) => ⟨(cons g k) i, j j'⟩))
+  -- Apply det_succ_row_zero on row 0:
+  rw [Matrix.det_succ_row_zero]
+  -- Goal: ∑ j_idx, (-1)^j_idx * A 0 j_idx * det(A.submatrix Fin.succ j_idx.succAbove)
+  --      = ∑ i, (-1)^i * ⟨g, j i⟩ * det(Matrix.of (fun (i' j') => ⟨k i', j (succAbove i j')⟩))
+  -- Where A 0 j_idx = ⟨(cons g k) 0, j j_idx⟩ = ⟨g, j j_idx⟩
+  -- And A.submatrix Fin.succ j_idx.succAbove = (i', j') ↦ ⟨(cons g k) (succ i'), j (succAbove j_idx j')⟩
+  --                                          = (i', j') ↦ ⟨k i', j (succAbove j_idx j')⟩  (cons_succ)
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  -- Goal: (-1)^i * A 0 i * det(A.submatrix succ i.succAbove)
+  --     = (-1)^i * ⟨g, j i⟩ * det(Matrix.of (fun i' j' => ⟨k i', j (succAbove i j')⟩))
+  -- The (-1)^i and ⟨g, j i⟩ pieces match definitionally; only the det parts need work.
+  -- A.submatrix succ i.succAbove (i', j') = ⟨(cons g k) (succ i'), j (succAbove i j')⟩
+  --                                       = ⟨k i', j (succAbove i j')⟩  (cons_succ)
+  -- This makes A.submatrix = Matrix.of (fun i' j' => ⟨k i', j (succAbove i j')⟩) definitionally,
+  -- so the whole expression is rfl.
+  rfl
+
+/-! #### Stage 3 (session 333): Adjoint at ιMulti × ιMulti generators.
+
+The Boson side proved the analogue `annihilationComponent_adjoint` over
+multiple sessions (~session 237) via `bosonGramPerm_cons_laplace`. The
+Fermion side follows the same template, with the alternating sign
+introduced by the determinant (vs. permanent on the Boson side).
+
+The adjoint identity at ιMulti × ιMulti generators:
+    ⟨c*(f) ιMulti(k), ιMulti(j)⟩_{n+1} = ⟨ιMulti(k), c(f) ιMulti(j)⟩_n
+
+Both sides reduce via `fermionExteriorInner_ιMulti` to the matrix
+identity `fermionGramDet_cons_laplace`. -/
+
+private lemma fermionicCreationComponent_adjoint_ιMulti
+    {n : ℕ} (f : h) (k : Fin n → h) (j : Fin (n + 1) → h) :
+    @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+      (fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n k))
+      (exteriorPower.ιMulti ℂ (n + 1) j) =
+    @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+      (exteriorPower.ιMulti ℂ n k)
+      (fermionicAnnihilationComponent h f n (exteriorPower.ιMulti ℂ (n + 1) j)) := by
+  -- Step 1: Bridge LHS via fermionicCreationComponent_ιMulti.
+  rw [fermionicCreationComponent_ιMulti h f k]
+  -- LHS: ⟨ιMulti (cons f k), ιMulti j⟩ = fermionExteriorInner (ιMulti (cons f k)) (ιMulti j)
+  -- = fermionGramDet h (cons f k) j
+  show fermionExteriorInner h (exteriorPower.ιMulti ℂ (n + 1) (Fin.cons f k))
+      (exteriorPower.ιMulti ℂ (n + 1) j) = _
+  rw [fermionExteriorInner_ιMulti]
+  -- LHS: fermionGramDet h (cons f k) j
+  -- Step 2: Bridge RHS via fermionicAnnihilationComponent_ιMulti.
+  rw [fermionicAnnihilationComponent_ιMulti h f j]
+  -- RHS: ⟨ιMulti k, ∑ i, (-1)^i • ⟨f, j i⟩ • ιMulti (j ∘ succAbove i)⟩
+  -- Use sesquilinear right-additivity (= linearity in 2nd argument).
+  show _ = fermionExteriorInner h (exteriorPower.ιMulti ℂ n k)
+      (∑ i : Fin (n + 1), (-1 : ℂ) ^ (i : ℕ) • (@inner ℂ h _ f (j i)) •
+        exteriorPower.ιMulti ℂ n (j ∘ Fin.succAbove i))
+  -- Push fermionExteriorInner through the sum (right-additivity).
+  rw [fermionExteriorInner_sum_right]
+  -- ∑ i, ⟨ιMulti k, (-1)^i • ⟨f, j i⟩ • ιMulti (j ∘ succAbove i)⟩
+  -- Use right-smul-linearity twice.
+  simp_rw [fermionExteriorInner_smul_right]
+  simp_rw [fermionExteriorInner_ιMulti]
+  -- ∑ i, (-1)^i * (⟨f, j i⟩ * fermionGramDet h k (j ∘ succAbove i))
+  -- Apply Stage 3a lemma: fermionGramDet h (cons f k) j = ∑ i, (-1)^i * ⟨f, j i⟩ * fermionGramDet h k (j ∘ succAbove i)
+  rw [fermionGramDet_cons_laplace]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  ring
+
 /-! #### Rung 3a (session 331, partial): structural lemmas for sector-0 lift.
 
 The `Λ^0 h` sector is 1-dimensional, isomorphic to `ℂ` via the algebra
