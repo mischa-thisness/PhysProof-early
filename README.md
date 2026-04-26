@@ -157,7 +157,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Lines of Lean | 133752 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 3 (precisely typed) |
-| Headline done | 771 = 686 genuine + 20 specified + 65 axiom-discharged + 0 vacuous |
+| Headline done | 775 = 690 genuine + 20 specified + 65 axiom-discharged + 0 vacuous |
 | Axioms | 133 across ≈54 files; ~33% with experimental coverage |
 | Experiments | 176 across 51 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
@@ -374,7 +374,7 @@ PhysProof/
 
 ## Selected proven results
 
-As of session 322: 771 headline theorems done (686 genuine + 20 specified + 65 axiom-discharged + 0 vacuous) against 0 attackable open sorrys (FockSpace continuity harness step 1 closed in session 322 via `creationComponent_bounded` + `annihilationComponent_bounded`), 5 stuck (2 FockSpace completeness Mathlib-blockers + 3 paper-§8 permanent admissions). 176 experiments across 51 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
+As of session 329: 775 headline theorems done (690 genuine + 20 specified + 65 axiom-discharged + 0 vacuous) against 0 attackable open sorrys (FockSpace continuity harness closed in session 322 via `creationComponent_bounded` + `annihilationComponent_bounded`; FockSpace completeness arc closed across sessions 328-329 via `HilbertSymmetricPower` / `HilbertExteriorPower` wrappers + density-extended `creationH` / `annihilationH` / fermionic ladder lifts, retiring the 2 fatigued `*Alg.instCompleteSpace` mathlib-blockers as orphans), 3 stuck (all paper-§8 permanent admissions). 176 experiments across 51 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 

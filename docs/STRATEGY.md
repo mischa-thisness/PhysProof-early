@@ -25,17 +25,26 @@ the demonstration **visible, continuous, and accelerating**.
 
 ### Pillar 1: Yang-Mills Mass Gap ($1M Millennium Prize)
 
-**Current state (session 322):** 0 attackable open (continuity harness step 1 closed: `creationComponent_bounded` + `annihilationComponent_bounded` proved session 322), 5 stuck (2 FockSpace completeness Mathlib-blockers + 3 paper-§8 permanent admissions), 771 headline done (686 genuine + 20 specified + 65 axiom-discharged + 0 vacuous). The continuity-harness file is now sorry-free; the legacy completeness sorrys remain in FockSpace.lean as named-referent Mathlib-blockers (`CompleteSpace (E ⊗[𝕜] F)` for infinite-dim algebraic tensor). Two attack strategies formalized (lattice + Euclidean/OS).
+**Current state (session 329):** 0 attackable open (FockSpace continuity AND completeness arcs both closed: continuity harness step 1 via `creationComponent_bounded` + `annihilationComponent_bounded` in session 322; completeness via `HilbertSymmetricPower` / `HilbertExteriorPower` wrappers + density-extended ladder lifts across sessions 328-329, retiring the 2 fatigued `*Alg.instCompleteSpace` mathlib-blockers as orphans), 3 stuck (all paper-§8 permanent admissions), 775 headline done (690 genuine + 20 specified + 65 axiom-discharged + 0 vacuous). Two new mathlib-debt axioms (`fermionicCreationComponent_bounded_axiom` + `fermionicAnnihilationComponent_bounded_axiom`) parallel to existing CCR/CAR pattern, retirable when Mathlib's exterior-power Gram-determinant infrastructure stabilizes. Two attack strategies formalized (lattice + Euclidean/OS).
 
-**The FockSpace architectural pause (sessions 266–273 carry-forward):**
-The FockSpace refactor has now been deferred 8 consecutive sessions. Session
-268 parallel-agent convergence established that the algebraic symmetric tensor
-product of `ℓ²(ℕ)` is not Cauchy-complete — the statement as written is false,
-and the fix is a structural refactor (Hilbert tensor product with completion)
-that requires a focused session with Mischa, not another autonomous attempt.
-The 2-sorry-cap + placeholder-axiom-budget decisions sit outside what the
-autonomous loop is authorized to make. **Next step: scheduled mid-attention
-session with user oversight, not another autonomous retry.**
+**The FockSpace architectural pause CLOSED (sessions 266–329):**
+The FockSpace refactor was deferred 60 consecutive sessions before being
+authorized mid-attention by Mischa in session 325 (`prop-2026-04-25-003`).
+Two parallel agents retreated at the cascade boundary in s325; the
+smallest-blueprint-piece pattern then landed across 3 commits:
+Commit 1 in s328 wrapped public `BosonNParticleSpace` / `FermionNParticleSpace`
+as `HilbertSymmetricPower (BosonNParticleSpaceAlg h n)` /
+`HilbertExteriorPower (FermionNParticleSpaceAlg h n)` via 4 `inferInstance`-backed
+instances each (+2 genuine); Commit 2 in s329 migrated `BoseFockSpace` to `lp`
+over the completion-typed public space, defining `creationH` / `annihilationH`
+via `ContinuousLinearMap.completion` from the harness's `creationComponentL` /
+`annihilationComponentL`; Commit 3 in s329 mirrored the migration on the
+Fermion side via `FermiFockSpace` + `fermionicCreationH` / `fermionicAnnihilationH`,
+density-extended `pauli_exclusion` / `annihilation_sq` via `Completion.induction_on`,
+and deleted the 2 orphan `*Alg.instCompleteSpace` false-statement sorrys.
+The blueprint is archived (`docs/archive/FOCKSPACE-BLUEPRINT.md`); the 2
+fatigued mathlib-blockers are gone. **Net cost:** 2 new mathlib-debt axioms
+for Fermion boundedness, parallel to the existing CCR/CAR pattern.
 
 <!-- historical as of session 180; cross-check `.sorry-db` before targeting -->
 
