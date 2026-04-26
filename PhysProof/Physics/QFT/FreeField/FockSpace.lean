@@ -5309,6 +5309,47 @@ private lemma contractLeft_ιMulti_eq_alt_sum
     rw [show ((-1 : ℂ) ^ ((i : ℕ)) * (-1)) = - ((-1 : ℂ) ^ (i : ℕ)) from by ring]
     rw [neg_smul]
 
+/-! #### Stage 2 (session 333): subtype-level Laplace expansion of `fermionicAnnihilationComponent` on `ιMulti`.
+
+The subtype-level analogue of Stage 1's `contractLeft_ιMulti_eq_alt_sum`,
+expressed in terms of `fermionicAnnihilationComponent` (which equals
+`contractLeft (innerSL ℂ f).toLinearMap` on the `.val` projection):
+
+    fermionicAnnihilationComponent f n (ιMulti (n+1) j) = ∑ i, (-1)^i • ⟨f, j i⟩ • ιMulti n (j ∘ Fin.succAbove i)
+
+This is the analogue of the Boson `annihilationFun_tprod` and is the
+key step needed for the adjoint identity at ιMulti × ιMulti generators
+(Stage 3 below). -/
+
+private lemma fermionicAnnihilationComponent_ιMulti
+    (f : h) {n : ℕ} (j : Fin (n + 1) → h) :
+    fermionicAnnihilationComponent h f n (exteriorPower.ιMulti ℂ (n + 1) j) =
+      ∑ i : Fin (n + 1), (-1 : ℂ) ^ (i : ℕ) • (@inner ℂ h _ f (j i)) •
+        exteriorPower.ιMulti ℂ n (j ∘ Fin.succAbove i) := by
+  refine Subtype.ext ?_
+  -- LHS.val = contractLeft (innerSL ℂ f).toLinearMap (ιMulti).val (definitional)
+  show CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+      ((exteriorPower.ιMulti ℂ (n + 1) j : ↥(⋀[ℂ]^(n + 1) h)).val :
+        ExteriorAlgebra ℂ h) =
+      ((∑ i : Fin (n + 1), (-1 : ℂ) ^ (i : ℕ) • (@inner ℂ h _ f (j i)) •
+        exteriorPower.ιMulti ℂ n (j ∘ Fin.succAbove i) :
+          ↥(⋀[ℂ]^n h)).val : ExteriorAlgebra ℂ h)
+  -- Convert .val of ιMulti to ExteriorAlgebra.ιMulti via ιMulti_apply_coe (rfl)
+  rw [exteriorPower.ιMulti_apply_coe]
+  -- Apply Stage 1: contractLeft d (ιMulti j) = ∑ ...
+  -- Use @ to fix universe and let the implicit n unify.
+  rw [@contractLeft_ιMulti_eq_alt_sum h _ _ _ ((innerSL ℂ f).toLinearMap) n j]
+  -- Both sides should now be sums of identical terms (up to .val handling).
+  -- d (j i) = (innerSL ℂ f).toLinearMap (j i) = innerSL ℂ f (j i) = ⟨f, j i⟩
+  simp only [ContinuousLinearMap.coe_coe, innerSL_apply_apply]
+  -- Now LHS: ∑ i, (-1)^i • ⟨f, j i⟩ • ExteriorAlgebra.ιMulti ℂ n (j ∘ succAbove i)
+  -- RHS: (∑ i, (-1)^i • ⟨f, j i⟩ • exteriorPower.ιMulti ℂ n (j ∘ succAbove i)).val
+  -- Need: .val of subtype-sum = sum of .val of ιMulti's.
+  rw [Submodule.coe_sum]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [SetLike.val_smul, SetLike.val_smul]
+  rw [exteriorPower.ιMulti_apply_coe]
+
 /-! #### Rung 3a (session 331, partial): structural lemmas for sector-0 lift.
 
 The `Λ^0 h` sector is 1-dimensional, isomorphic to `ℂ` via the algebra
