@@ -340,7 +340,7 @@ theorem antiExtLift_injective
     PhysProof.antiExtLift ℂ h n x = 0 → x = 0 := by
   intro hx
   -- antiExtLift = elemMap ∘ toTensorPower
-  rw [PhysProof.antiExtLift_eq_elemMap_comp_toTensorPower] at hx
+  rw [_root_.PhysProof.antiExtLift_eq_elemMap_comp_toTensorPower] at hx
   -- hx : elemMap (toTensorPower x) = 0. By elemMap_injective, toTensorPower x = 0.
   simp only [LinearMap.coe_comp, Function.comp_apply] at hx
   have h1 : exteriorPower.toTensorPower ℂ h n x = 0 :=
@@ -348,7 +348,7 @@ theorem antiExtLift_injective
   -- toTensorPower is injective, so x = 0.
   have h2 : exteriorPower.toTensorPower ℂ h n x = exteriorPower.toTensorPower ℂ h n 0 := by
     rw [h1, map_zero]
-  exact PhysProof.toTensorPower_injective ℂ h n h2
+  exact _root_.PhysProof.toTensorPower_injective ℂ h n h2
 
 /-- **Definiteness of the fermionic Gram-determinant quadratic form**
     (session 253, proved from `antiExtLift_injective` — previously a standalone

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T11:09:40.995315",
+  "generated": "2026-04-26T11:15:10.557521",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -32539,7 +32539,7 @@
       "proof_kind": "genuine"
     },
     {
-      "name": "fermionicCreationComponent_bounded_axiom",
+      "name": "symMap_descent_injective",
       "file": "",
       "line": 0,
       "status": "orphan-logged",
@@ -32548,23 +32548,46 @@
       "attempt_history": [
         {
           "session": 333,
-          "strategy": "path-A:Laplace expansion + adjoint via car_sector_graded",
+          "strategy": "agent3:plan-A-build-piTensorOfIter-leftInverse",
           "result": "fail",
-          "reason": "starting Stage 1 of multi-stage proof",
-          "timestamp": "2026-04-26T11:25:20.184605"
+          "reason": "Path A planning",
+          "timestamp": "2026-04-26T11:23:11.003589"
         },
         {
           "session": 333,
-          "strategy": "path-A:Stage 1 contractLeft_\u03b9Multi_eq_alt_sum landed (algebra-level Laplace, ~120 LOC, commit 27e85e77)",
-          "result": "partial",
-          "reason": "Stage 1 of 4-stage plan complete; Stage 2 = subtype-level adjoint at \u03b9Multi \u00d7 \u03b9Multi generators next",
-          "timestamp": "2026-04-26T11:40:24.425315"
+          "strategy": "agent3:piTensorOfIter-leftInverse-then-AvG",
+          "result": "success",
+          "reason": "Built piTensorOfIter as recursive Nat.rec linear left-inverse to elemMap (using prependLinear bilinear lift via TensorProduct.lift + LinearMap.llcomp). Proved piTensorOfIter (elemMap a) = a by induction on n via tprod cases. Got elemMap_injective. Then symMap = elemMap \u2218 avgPiTensor (lift.unique on tprod), so symMap a = 0 \u2192 avgPiTensor a = 0. Applied SymmetricPower.mk to get mk(avg a) = 0. Used SymmetricPower.tprod_equiv (Mathlib) to show mk(avg a) = (n!) \u2022 mk(a). Cancelled via n!\u22600 in \u2102. Files: PhysProof/Mathlib/SymMapDescent.lean (391 LOC, new), PhysProof/Axioms/MathLibDebt.lean (axiom\u2192theorem delegating to SymMapDescent), PhysProof/Physics/QFT/FreeField/FockSpace.lean (consumer updated). Full project build PASSES.",
+          "timestamp": "2026-04-26T11:55:31.999159"
         }
       ],
       "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
       "attempts": 2,
-      "last_attempt": "2026-04-26T11:40:24.425315",
-      "last_attempt_notes": "[partial] path-A:Stage 1 contractLeft_\u03b9Multi_eq_alt_sum landed (algebra-level Laplace, ~120 LOC, commit 27e85e77): Stage 1 of 4-stage plan complete; Stage 2 = subtype-level adjoint at \u03b9Multi \u00d7 \u03b9Multi generators next"
+      "last_attempt": "2026-04-26T11:55:31.999159",
+      "last_attempt_notes": "[success] agent3:piTensorOfIter-leftInverse-then-AvG: Built piTensorOfIter as recursive Nat.rec linear left-inverse to elemMap (using prependLinear bilinear lift via TensorProduct.lift + LinearMap.llcomp). Proved piTensorOfIter (elemMap a) = a by induction on n via tprod cases. Got elemMap_injective. Then symMap = elemMap \u2218 avgPiTensor (lift.unique on tprod), so symMap a = 0 \u2192 avgPiTensor a = 0. Applied SymmetricPower.mk to get mk(avg a) = 0. Used SymmetricPower.tprod_equiv (Mathlib) to show mk(avg a) = (n!) \u2022 mk(a). Cancelled via n!\u22600 in \u2102. Files: PhysProof/Mathlib/SymMapDescent.lean (391 LOC, new), PhysProof/Axioms/MathLibDebt.lean (axiom\u2192theorem delegating to SymMapDescent), PhysProof/Physics/QFT/FreeField/FockSpace.lean (consumer updated). Full project build PASSES.",
+      "proof_kind": "orphan-logged"
+    },
+    {
+      "name": "antiExtLift_injective",
+      "file": "",
+      "line": 0,
+      "status": "orphan-logged",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 333,
+          "strategy": "Stream B (Agent 2): factored as elemMap \u2218 toTensorPower; proved toTensorPower_injective via tensorToExt n!-section; axiom-discharged on elemMap_injective helper",
+          "result": "success",
+          "reason": "Theorem replaces axiom. Helper axiom elemMap_injective added (universal property of n-fold tensor products, retirable when Mathlib lands PiTensorProduct.iterEquiv).",
+          "timestamp": "2026-04-26T11:45:13.707023"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-04-26T11:45:13.707023",
+      "last_attempt_notes": "[success] Stream B (Agent 2): factored as elemMap \u2218 toTensorPower; proved toTensorPower_injective via tensorToExt n!-section; axiom-discharged on elemMap_injective helper: Theorem replaces axiom. Helper axiom elemMap_injective added (universal property of n-fold tensor products, retirable when Mathlib lands PiTensorProduct.iterEquiv).",
+      "proof_kind": "orphan-logged"
     }
   ],
   "nodes": [
@@ -43558,8 +43581,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
