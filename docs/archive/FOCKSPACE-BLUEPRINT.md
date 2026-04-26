@@ -1,6 +1,33 @@
-# FockSpace Refactor Blueprint
+# FockSpace Refactor Blueprint  [ARCHIVED — CLOSED session 329, 2026-04-25]
 
-> **Status:** Preparation document for the ~500-line `BosonNParticleSpace` /
+> **Status: ARCHIVED.** This blueprint's three-commit plan landed across
+> sessions 328-329:
+> - **Commit 1** (s328, `07609039`): rename + new public-type defs + 4
+>   `inferInstance`-backed instances on each side. +2 genuine.
+> - **Commit 2** (s329, `4c708738`): BoseFockSpace migration + `creationH`/
+>   `annihilationH` lifts via `ContinuousLinearMap.completion`; 4 vacuum/
+>   creation/annihilation theorems re-proved; ccr_vacuum re-proved (~90
+>   lines); ZERO new sorrys. The s325-cascade boundary at ~28 errors was
+>   permeable once boundedness theorems inlined into FockSpace.lean.
+> - **Commit 3** (s329, `a737aaf7`): Fermion-side mirror migration via
+>   `FermiFockSpace` + `fermionicCreationH`/`fermionicAnnihilationH`;
+>   `pauli_exclusion`/`annihilation_sq` density-extended via
+>   `Completion.induction_on`; the 2 orphan `*Alg.instCompleteSpace`
+>   false-statement sorrys DELETED (+2 genuine via removal); 2 new
+>   mathlib-debt axioms (`fermionicCreationComponent_bounded_axiom` +
+>   `fermionicAnnihilationComponent_bounded_axiom`) parallel to existing
+>   CCR/CAR pattern, retirable when Mathlib's exterior-power
+>   Gram-determinant infrastructure stabilizes.
+>
+> **Outcome.** Open sorrys 5 → 3 (only the 3 paper-§8 permanent
+> admissions remain). Honest genuine 686 → 690 (+4). Headline 771 → 775.
+> Build 8525/8525 green throughout.
+>
+> Original pre-plan content preserved below for historical reference.
+
+---
+
+> **Status (original):** Preparation document for the ~500-line `BosonNParticleSpace` /
 > `FermionNParticleSpace` completion refactor. Written session 291 (autonomous
 > loop) to consolidate the scattered session-268/269 planning into a single
 > entry point for whenever the dedicated 5-hour block is dispatched.
