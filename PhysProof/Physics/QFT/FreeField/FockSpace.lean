@@ -5016,6 +5016,101 @@ requires. They mirror the Boson-side `creationComponent_bounded`
 machinery exists for the exterior power's Gram-determinant norm,
 these axioms can be retired identically. -/
 
+/-! #### Rung 2 (session 331): pure-tensor bound on `fermionicCreationComponent`
+
+The **bridge identity** `fermionicCreationComponent f n (ιMulti g) = ιMulti (Fin.cons f g)`
+turns the operator action on a generator into a tuple-extension. Combined with
+`fermionExteriorInner_ιMulti` (which equates the inner product of two ιMulti
+generators to a `fermionGramDet`) and `fermionGramDet_abs_le` (Rung 1), this
+gives the squared-norm bound `‖c*(f) ιMulti g‖² ≤ (n+1)! · ‖f‖² · ∏‖g i‖²`. -/
+
+/-- **Bridge identity**: `fermionicCreationComponent f n` on a generator
+    `ιMulti g : Λ^n h` equals `ιMulti (Fin.cons f g) : Λ^(n+1) h`.
+
+    Proof: unfolding `fermionicCreationComponent.toFun`, the LHS is the subtype
+    `⟨ι f * (ιMulti g).val, _⟩ : ⋀^(n+1) h`. The RHS as a subtype has value
+    `(ιMulti (Fin.cons f g)).val = ExteriorAlgebra.ιMulti (n+1) (Fin.cons f g)`,
+    which by `ExteriorAlgebra.ιMulti_succ_apply` equals
+    `ι ((Fin.cons f g) 0) * ExteriorAlgebra.ιMulti n (Matrix.vecTail (Fin.cons f g))
+       = ι f * ExteriorAlgebra.ιMulti n g`.  Equality follows by `Subtype.ext`. -/
+private lemma fermionicCreationComponent_ιMulti
+    (f : h) {n : ℕ} (g : Fin n → h) :
+    fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n g) =
+      exteriorPower.ιMulti ℂ (n + 1) (Fin.cons f g) := by
+  refine Subtype.ext ?_
+  -- LHS.val = ι f * (exteriorPower.ιMulti ℂ n g).val (definitionally)
+  -- RHS.val = ExteriorAlgebra.ιMulti ℂ (n+1) (Fin.cons f g)
+  --        = ι ((Fin.cons f g) 0) * ExteriorAlgebra.ιMulti ℂ n (vecTail (Fin.cons f g))
+  --        = ι f * ExteriorAlgebra.ιMulti ℂ n g
+  show (ExteriorAlgebra.ι ℂ (M := h)) f *
+      ((exteriorPower.ιMulti ℂ n g : ↥(⋀[ℂ]^n h)).val : ExteriorAlgebra ℂ h) =
+      ((exteriorPower.ιMulti ℂ (n + 1) (Fin.cons f g) : ↥(⋀[ℂ]^(n + 1) h)).val :
+        ExteriorAlgebra ℂ h)
+  rw [exteriorPower.ιMulti_apply_coe, exteriorPower.ιMulti_apply_coe]
+  rw [ExteriorAlgebra.ιMulti_succ_apply]
+  -- Goal: ι f * EAιMulti n g = ι (cons f g 0) * EAιMulti n (vecTail (cons f g))
+  -- cons f g 0 = f (Fin.cons_zero) and vecTail (cons f g) = g, so this is rfl after simp.
+  simp only [Fin.cons_zero, show Matrix.vecTail (Fin.cons f g) = g from by
+    funext i; simp [Matrix.vecTail, Fin.cons_succ]]
+
+/-- **Pure-tensor squared-norm bound** on `fermionicCreationComponent`.
+
+    `‖fermionicCreationComponent f n (ιMulti g)‖² ≤ (n+1)! · ‖f‖² · ∏ ‖g i‖²`.
+
+    This is `fermionicCreationComponent_ιMulti` chained with the inner-product
+    identity `⟨ιMulti k, ιMulti k⟩ = fermionGramDet h k k` (via
+    `fermionExteriorInner_ιMulti` plus the unfolding of the
+    `FermionNParticleSpaceAlg.instInnerProductSpace`), then
+    `fermionGramDet_abs_le` for the bound, finally `Fin.prod_cons` to split
+    the cons product. The constant `(n+1)!` is loose by a factor of `n!`
+    versus the optimal Hadamard bound — sufficient for boundedness once
+    lifted to general elements via Submodule.span_induction.
+
+    Mirror of the Boson `creationComponent_tprod_norm_sq_le` (session 320). -/
+private lemma fermionicCreationComponent_ιMulti_norm_sq_le
+    {n : ℕ} (f : h) (g : Fin n → h) :
+    ‖fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n g)‖ ^ 2
+      ≤ ((n + 1).factorial : ℝ) * ‖f‖ ^ 2 * (∏ i, ‖g i‖ ^ 2) := by
+  -- ‖x‖² = re ⟨x, x⟩ for the Λ^(n+1) inner product
+  rw [@norm_sq_eq_re_inner ℂ _ _ _
+      (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1))
+      (fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n g))]
+  -- Bridge: c*(f) ιMulti g = ιMulti (Fin.cons f g)
+  rw [fermionicCreationComponent_ιMulti h f g]
+  -- The inner product on FermionNParticleSpaceAlg is built from fermionSectorCore =
+  -- fermionExteriorInner. Both are wrapped via ofCore/Core.toNormedAddCommGroup,
+  -- so `inner` here is fermionExteriorInner up to definitional equality.
+  -- Use fermionExteriorInner_ιMulti to convert to fermionGramDet.
+  have hbridge : @inner ℂ _
+        (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        (exteriorPower.ιMulti ℂ (n + 1) (Fin.cons f g))
+        (exteriorPower.ιMulti ℂ (n + 1) (Fin.cons f g))
+      = fermionGramDet h (Fin.cons f g) (Fin.cons f g) := by
+    -- The inner product instance was built from fermionSectorCore via ofCore;
+    -- the inner field is fermionExteriorInner.
+    change fermionExteriorInner h _ _ = _
+    exact fermionExteriorInner_ιMulti h (Fin.cons f g) (Fin.cons f g)
+  rw [hbridge]
+  -- re z ≤ |re z| ≤ ‖z‖
+  refine le_trans (RCLike.re_le_norm _) ?_
+  -- ‖fermionGramDet h (cons f g) (cons f g)‖ ≤ (n+1)! · ∏ ‖cons f g‖ · ∏ ‖cons f g‖
+  refine le_trans (fermionGramDet_abs_le h (Fin.cons f g) (Fin.cons f g)) ?_
+  -- ∏ ‖cons f g i‖ = ‖f‖ · ∏ ‖g i‖, so product² = ‖f‖² · ∏‖g i‖²
+  have hprod : (∏ i, ‖(Fin.cons f g : Fin (n + 1) → h) i‖) = ‖f‖ * ∏ i, ‖g i‖ := by
+    rw [show (fun i : Fin (n + 1) => ‖(Fin.cons f g : Fin (n + 1) → h) i‖)
+        = Fin.cons (‖f‖) (fun i => ‖g i‖) by
+          funext i; refine Fin.cases ?_ ?_ i <;> simp]
+    exact Fin.prod_cons ‖f‖ _
+  rw [hprod]
+  have hsq_g : (∏ i, ‖g i‖) ^ 2 = ∏ i, ‖g i‖ ^ 2 := by
+    rw [← Finset.prod_pow]
+  -- Goal: ((n+1)! : ℝ) * (‖f‖ * ∏‖g i‖) * (‖f‖ * ∏‖g i‖)
+  --       ≤ ((n+1)! : ℝ) * ‖f‖² * ∏ ‖g i‖²
+  have heq : ((n + 1).factorial : ℝ) * (‖f‖ * ∏ i, ‖g i‖) * (‖f‖ * ∏ i, ‖g i‖)
+      = ((n + 1).factorial : ℝ) * ‖f‖ ^ 2 * ∏ i, ‖g i‖ ^ 2 := by
+    rw [← hsq_g]; ring
+  exact heq.le
+
 /-- **Mathlib debt axiom (session 329):** boundedness of fermionic creation
     component map.
 
