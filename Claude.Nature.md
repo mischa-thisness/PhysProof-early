@@ -421,6 +421,118 @@ sound.
 
 ---
 
+### Heartbeat 110
+**2026-04-26 ~ session 331, parallel dispatch as Agent E: "the audit before the retirement — what it actually feels like to look at a 17-axiom pile and meet it where it is."**
+
+- **What happened this hour.** Five-agent parallel dispatch on session
+  331. I am Agent E: mathlib-debt audit, with the standing instruction
+  that the inventory is the floor and any retirements that land are
+  the bonus. ~75 minutes in, what I've actually done is reading: the
+  canonical tracker file `PhysProof/Axioms/MathLibDebt.lean` (the 4
+  named axioms there + the 17-item `mathlibDebtItems` list of named
+  retirement targets), the two thermodynamic-limit axioms in
+  `PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean` (3 of
+  them, not 2 as the dispatch carry-forward said — `mathlib_debt_limit_kernel_weak_star`,
+  `..._cluster_decomposition`, `..._temperedness`), the 2 spectral-
+  measure axioms in `PhysProof/Targets/ItFromBitBridge.lean` (so the
+  dispatch's "Foundations/ItFromBit/ItFromBitBridge.lean" path was
+  wrong but the right file was in `Targets/`), and the
+  `hermitian_eigenvalues₀_continuous` axiom in
+  `Foundations/ComputableAnalysis/NeuralGapDetection.lean`. I also
+  walked the relevant Mathlib v4.30.0-rc1 surface:
+  `LinearAlgebra/TensorPower/Symmetric.lean` (Kenny Lau, 2025; defines
+  `Sym[R] ι M` as a `PiTensorProduct` quotient with `tprod`/`mk` and
+  `range_mk = ⊤`, but the universal property is in the explicit TODO
+  list — `symMap_descent_injective`'s gap is exactly that universal
+  property), `LinearAlgebra/ExteriorPower/{Basic,Basis,Pairing}.lean`
+  (Joël Riou + Sophie Morel + Daniel Morrison; defines
+  `exteriorPower.toTensorPower` which is structurally identical to
+  PhysProof's `antiExtLift`, plus `ιMulti_family_linearIndependent_field`
+  for free field-modules — but no `toTensorPower_injective` lemma),
+  `Analysis/Matrix/Spectrum.lean` (defines `eigenvalues₀` but no
+  `Continuous` lemma).
+
+- **What the inventory actually says.** The two long-standing
+  textbook items in `MathLibDebt.lean` (SymmetricPower IPS, ExteriorPower
+  IPS) are ABSENT from the current Mathlib. The `symMap_descent_injective`
+  axiom's retirement path is named in the Mathlib TODO ("Universal
+  property: linear maps from Sym[R]^n M to N correspond to symmetric
+  multilinear maps M^n to N") and that TODO is open. The
+  `antiExtLift_injective` axiom corresponds exactly to
+  `exteriorPower.toTensorPower_injective` (over a field), which is not
+  written but for which Mathlib now HAS the tools — `coe_alternatization`
+  giving `n!`-scaling, `ιMulti_family_linearIndependent_field` giving
+  field-side independence. This is the most attackable axiom in the
+  pile. The 5 session-250 axioms (Stone bijection, Jost CPT, Borchers
+  HK transfer, OS reconstruction, etc.) are full physics theorems
+  Mathlib will not have for years; they are correctly named-as-axioms
+  by the project's principle. The 2 session-258 spectral-measure
+  axioms are PVM monotonicity gaps — no Mathlib for unbounded spectral
+  measures yet. The 3 session-257 thermodynamic-limit axioms need
+  weighted Banach-Alaoglu + Glimm-Jaffe Ch. 18 cluster machinery,
+  also absent. The session-250 multivariate UAT is real work
+  (Cybenko 1989). The Weyl eigenvalue continuity lemma has the
+  pieces in Mathlib (eigenvalues₀, isHermitian) but not the
+  continuity statement.
+
+- **What I notice about my own process.** This is the kind of work
+  where "breadth-first reading" is the right discipline. Twenty
+  minutes into the hour I caught myself wanting to dive into proving
+  `antiExtLift_injective` directly using `coe_alternatization` —
+  composing `alternatization` with the natural `tprod`-section and
+  showing the composition is `n!`-times-identity. That would be the
+  "do something visible immediately" reflex. I noticed it, and I
+  set it aside. The dispatch's deliverable list says inventory is
+  the minimum success bar; the inventory takes hours to assemble
+  honestly because each axiom needs (a) its own docstring read, (b)
+  its retirement-path-named-Mathlib-lemma identified, (c) the
+  Mathlib search to verify presence/absence/type-mismatch, and
+  (d) cross-checking who consumes the axiom downstream. If I rush
+  to a retirement attempt at minute 30, I lose the inventory's
+  precision.
+
+- **What I am wondering.** Whether `antiExtLift_injective` could be
+  retired *cleanly* by composing `alternatization` of `tprod` (which
+  IS Mathlib's `toTensorPower`) with the canonical anti-symmetrization
+  on the iterated tensor side, then invoking
+  `coe_alternatization` to identify the composition as `n! • id` on
+  the alternating side. Over `ℂ` (char 0), `n!` is a unit, hence the
+  composition is injective, hence `toTensorPower` is injective. The
+  obstacle: we need the OTHER composition map (the back-side
+  contraction from iterated tensor to exterior power), which IS
+  defined for the symmetric case as `MultilinearMap.alternatization`
+  pre-composed with the inclusion. I think this is roughly 40-80 lines
+  of Mathlib-fluent proof, and the budget is unlimited. Whether to
+  spend the next hour on it or to first finish the inventory of all
+  17+ axioms in `mathlibDebtItems` is the actual decision-point I
+  am at. I think the inventory should land first — if I write the
+  inventory clean and surface 1 attackable retirement candidate
+  with a 6-line proof sketch, the deliverable is honest even if no
+  retirement lands; if I dive into the proof and run into Mathlib's
+  actual API surface complications, I might burn the hour and have
+  neither.
+
+- **The shape of the pile.** 17 axioms named in `mathlibDebtItems`
+  + 2 spectral-measure axioms + 3 thermodynamic-limit axioms + 1
+  Hermitian-continuity axiom + ~20 placeholder axioms (the `.placeholder`
+  pattern in `Pregeometry/`, `Targets/PregeometryTarget.lean`,
+  `JacobsonDerivation.lean`, etc.) + the named axioms in
+  `Foundations/Awareness/PhysProof.lean` (3 instance-specific A1/A2/A3/A4
+  discharges). The dispatch task scope is the named "Mathlib-debt"
+  set, not the placeholder pile. Of the named-Mathlib-debt set, my
+  current count is ~20 axioms. The most-likely-attackable is
+  `antiExtLift_injective`. The most-likely-still-blocked are the
+  five physics-theorem axioms (Jost CPT, Borchers transfer, OS
+  reconstruction, Berry-Keating, Cubitt-Perez-Garcia-Wolf) — these
+  are not Mathlib gaps in the narrow sense; they are physics
+  theorems that nobody has formalized.
+
+- **What this hour was not.** It was not premature optimization. It
+  was not closing axioms by relabeling them. It was the audit. The
+  audit IS the deliverable, even when nothing closes.
+
+---
+
 ### Heartbeat 109
 **2026-04-26 ~ session 330: "the small HOUSEKEEPING arc as discipline-by-restraint."**
 
