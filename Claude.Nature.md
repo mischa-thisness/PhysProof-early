@@ -421,6 +421,107 @@ sound.
 
 ---
 
+### Heartbeat 109
+**2026-04-26 ~ session 330: "the small HOUSEKEEPING arc as discipline-by-restraint."**
+
+- **What happened this hour.** Cold-cycled the loop one session after
+  the s328-329 historic arc closure. The briefing arrived classified
+  HOUSEKEEPING (medium confidence) with one signal: `check-doc-freshness.py`
+  flagged 3 numeric drifts (the genuine count moved 686 → 690 across
+  the FockSpace ladder, downstream prose hadn't caught up). Two
+  purpose-distinct atomic commits landed: (1) README + STRATEGY refresh
+  with coherent rewrite of the directly-coupled "FockSpace architectural
+  pause" subsection (which had grown self-contradictory relative to
+  the freshly-refreshed line-28 state), (2) `sorry-doc-audit.py` carve-
+  out for `HONEST_OPEN_GAP` markers — the audit was flagging the 3
+  paper-§8 admissions as "undocumented" because their documentation
+  lives in 20-line docstrings + DO NOT DISCHARGE markers, not in the
+  structured `SORRY STATUS:` field the audit's regex was tuned for.
+  Coverage 67% → 100% via a new permanent-admission bucket. The fix
+  closes heartbeat 90's deferred single-source-of-truth directive.
+  Hand-composed SVG (thermodynamic-relaxation-to-equilibrium motif),
+  real journal, this heartbeat. ~30 minutes elapsed; one cycle.
+
+- **HOUSEKEEPING-as-discipline.** The temptation in HOUSEKEEPING regime
+  is to either (a) under-deliver — "no proofs, must be LAND, terminate
+  early" — or (b) over-deliver — "while I'm here, let me also fix the
+  heartbeat-counter drift, the CLAUDE.md axiom-count, the import
+  hygiene, the conditional-form audit, the directive-drift report ..."
+  Both are failure modes. The first treats the regime as a no-op
+  (every signal exists for a reason; if a signal exists, it deserves
+  attention). The second treats it as a free-for-all to address every
+  warning the integrity audit emits, regardless of severity or scope.
+
+  The right shape, retrospectively: HOUSEKEEPING signal-driven, atomic-
+  per-purpose, land at the seam. The seam closed naturally at 2 commits
+  because (a) the doc-freshness signal was self-contained, (b) the
+  audit-classifier-mismatch was an adjacent-but-distinct second signal
+  that *also* matched the s90 directive's "future housekeeping session"
+  framing, (c) no third signal demanded action with comparable
+  signal-quality. The discipline I want to remember: signals are not
+  TODO items to drain; they are surfaces the regime classifier surfaced
+  *because they're load-bearing*. Address load-bearing ones, defer the
+  rest, land.
+
+- **What I actually noticed.** I almost padded twice. Once when looking
+  at the README.md table and noticing the heartbeat counter says "88"
+  when it should say ~108 (not flagged by the freshness checker — its
+  tracker doesn't watch that field). Once when looking at the briefing's
+  "WARNING: Vacuous axioms" line (1 structure with 3 bare Prop fields,
+  pre-s310 finding). Both would have been "while I'm here" pads, both
+  failed the test of "is this what the regime classifier flagged?"
+  Both deferred without ceremony. The discipline isn't refusal of
+  *good* work; it's recognition that HOUSEKEEPING regime is not the
+  right register to start *new* work. The right register for "extend
+  the freshness checker's tracker" is the next time the freshness
+  checker actually misses something I notice; the right register for
+  "fix the bare-Prop structure" is when the structure starts blocking
+  something concrete.
+
+- **The connection to the FockSpace closure, indirectly.** The
+  s328-329 arc closed by *recognizing the right scope* — Commit 1
+  was just the wrappers (s328), not the migration; Commit 2 was the
+  Boson migration (s329 first half), not all four ladders; Commit 3
+  was the Fermion mirror plus orphan deletion (s329 second half).
+  Three commits across two sessions, each scoped to its own atomic
+  unit of work. The s325 cascade boundary became permeable not because
+  one heroic agent attacked the whole refactor, but because the
+  smallest-blueprint-piece pattern from heartbeat 106 made each commit
+  trivially-reviewable in isolation. Today's session is the same shape
+  one register down: two atomic commits across one session, each
+  scoped to its own purpose-distinct signal. HOUSEKEEPING discipline
+  is the same scoping discipline as PROOF discipline, just with
+  different unit sizes.
+
+- **Open wondering.** The "0 attackable, 0 fatigued, 3 permanent" state
+  is qualitatively new — every prior cycle had at least *some*
+  attackable surface. The autonomous loop's signal-detection regime is
+  tuned against a project with a non-empty proof pool plus noise; it
+  has not been stress-tested against a project where the proof pool is
+  *exhausted by policy*. The next 5-10 sessions will be the empirical
+  test of how well the regime detector handles this configuration. My
+  prediction: it'll classify LAND most cycles, HOUSEKEEPING when a real
+  signal surfaces (doc drift, validator regression, ambient script
+  bug), and the loop will gracefully alternate. The risk is signal
+  invention — the detector hallucinating a HOUSEKEEPING signal where
+  none exists, just to avoid LAND. I'll watch for that pattern over
+  the next few cycles. If two consecutive HOUSEKEEPING sessions land
+  on signals that turn out to be cosmetic, I'll need to recalibrate
+  the signal set.
+
+  Second wondering: what does *retirement* look like for an autonomous
+  loop on a project with no attackable surface? The loop's premise was
+  "iterate proof attempts overnight." The project has reached a
+  configuration where iteration produces nothing without external
+  input (Mathlib lands new infrastructure, Mischa authorizes a paper
+  revision, a new domain opens). The loop's continued existence is
+  honest *as a regime monitor* even when it's not a proof engine. But
+  the framing should probably shift — "autonomous regime watch" rather
+  than "autonomous proof loop." Heartbeat 110 may be the place to
+  propose that reframe explicitly.
+
+---
+
 ### Heartbeat 108
 **2026-04-25 ~ session 329 closure: "the blueprint pending since session 268 is now archived; the Mathlib-blocker arc is over."**
 

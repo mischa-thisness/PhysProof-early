@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SF Mono, Consolas, monospace">
+  <!--
+    session 330 · housekeeping after the phase transition
+    motif: thermodynamic relaxation to equilibrium · the wake of the s328-329 FockSpace closure
+    physics: an exponential decay  A(t) = A∞ + (A₀ − A∞) · e^(−t/τ)
+    information: alignment metric  doc-state, audit-classifier, policy ↔ kernel reality
+    no creature — the meaning is structural, not mascot-ed
+  -->
+
+  <!-- background -->
+  <rect width="900" height="300" fill="#fbfaf6"/>
+
+  <!-- header band -->
+  <rect x="0" y="0" width="900" height="36" fill="#1a1a2e"/>
+  <text x="14" y="23" font-size="13" fill="#fbfaf6" font-weight="bold">session 330 · HOUSEKEEPING</text>
+  <text x="244" y="23" font-size="11" fill="#9ca3af">relaxation toward equilibrium · 0 fatigued · 3 paper-§8 stuck</text>
+  <text x="886" y="23" font-size="11" fill="#fbfaf6" text-anchor="end">775 done · 690 genuine</text>
+
+  <!-- left panel: the s328-329 phase transition (commemorative) -->
+  <g transform="translate(20, 56)">
+    <text x="0" y="14" font-size="10" fill="#374151" font-weight="bold">phase transition (s328-329)</text>
+    <text x="0" y="28" font-size="9" fill="#6b7280">60-session blueprint closed</text>
+
+    <!-- before: 5 sorrys, including 2 fatigued boxes -->
+    <g transform="translate(0, 48)">
+      <text x="0" y="0" font-size="9" fill="#6b7280">before:</text>
+      <rect x="42" y="-9" width="14" height="14" rx="2" fill="#dc2626" opacity="0.7"/>
+      <rect x="60" y="-9" width="14" height="14" rx="2" fill="#dc2626" opacity="0.7"/>
+      <rect x="78" y="-9" width="14" height="14" rx="2" fill="#1a1a2e" opacity="0.7"/>
+      <rect x="96" y="-9" width="14" height="14" rx="2" fill="#1a1a2e" opacity="0.7"/>
+      <rect x="114" y="-9" width="14" height="14" rx="2" fill="#1a1a2e" opacity="0.7"/>
+      <text x="134" y="2" font-size="9" fill="#6b7280">= 5</text>
+    </g>
+    <text x="42" y="68" font-size="8" fill="#dc2626">2 fatigued</text>
+    <text x="170" y="68" font-size="8" fill="#1a1a2e">3 permanent</text>
+
+    <!-- arrow -->
+    <g transform="translate(0, 88)">
+      <path d="M 6 0 L 195 0" stroke="#9ca3af" stroke-width="1.2" fill="none"/>
+      <path d="M 190 -4 L 195 0 L 190 4" stroke="#9ca3af" stroke-width="1.2" fill="none"/>
+      <text x="40" y="-4" font-size="8" fill="#6b7280">3-commit ladder via Completion</text>
+      <text x="40" y="9" font-size="8" fill="#6b7280">prop-2026-04-25-003 · +4 genuine</text>
+    </g>
+
+    <!-- after: 3 sorrys, all permanent -->
+    <g transform="translate(0, 120)">
+      <text x="0" y="0" font-size="9" fill="#6b7280">after:</text>
+      <rect x="42" y="-9" width="14" height="14" rx="2" fill="#1a1a2e" opacity="0.7"/>
+      <rect x="60" y="-9" width="14" height="14" rx="2" fill="#1a1a2e" opacity="0.7"/>
+      <rect x="78" y="-9" width="14" height="14" rx="2" fill="#1a1a2e" opacity="0.7"/>
+      <text x="100" y="2" font-size="9" fill="#1a1a2e" font-weight="bold">= 3 (paper-§8)</text>
+    </g>
+    <text x="0" y="158" font-size="8" fill="#9ca3af" font-style="italic">FIRST 0-fatigued state since s266</text>
+  </g>
+
+  <!-- center panel: the relaxation curve  A(t) = A∞ + (A₀ − A∞) e^(−t/τ) -->
+  <g transform="translate(240, 56)">
+    <text x="0" y="14" font-size="10" fill="#374151" font-weight="bold">alignment relaxation</text>
+    <text x="0" y="28" font-size="9" fill="#6b7280">A(t) = A∞ + (A₀ − A∞)·e^(−t/τ)  ·  doc ↔ kernel</text>
+
+    <!-- axes -->
+    <g transform="translate(0, 50)">
+      <!-- y axis (alignment %) -->
+      <line x1="0" y1="0" x2="0" y2="120" stroke="#374151" stroke-width="1"/>
+      <text x="-5" y="6" font-size="8" fill="#374151" text-anchor="end">100%</text>
+      <text x="-5" y="64" font-size="8" fill="#374151" text-anchor="end">~67%</text>
+      <text x="-5" y="118" font-size="8" fill="#374151" text-anchor="end">drift</text>
+
+      <!-- x axis (session axis) -->
+      <line x1="0" y1="120" x2="380" y2="120" stroke="#374151" stroke-width="1"/>
+      <text x="50" y="134" font-size="8" fill="#6b7280">s328 close</text>
+      <text x="200" y="134" font-size="8" fill="#6b7280">s329 archive</text>
+      <text x="330" y="134" font-size="8" fill="#9ca3af">s330 (now)</text>
+
+      <!-- the relaxation curve -->
+      <path d="M 0 64 Q 80 64 130 32 T 260 8 T 360 4" stroke="#0ea5e9" stroke-width="2.2" fill="none"/>
+      <!-- target equilibrium line (100%) -->
+      <line x1="0" y1="4" x2="380" y2="4" stroke="#10b981" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.6"/>
+      <text x="370" y="-2" font-size="8" fill="#10b981" text-anchor="end">A∞ = 100%</text>
+
+      <!-- s330 marker -->
+      <circle cx="335" cy="4" r="4" fill="#10b981"/>
+      <line x1="335" y1="4" x2="335" y2="120" stroke="#10b981" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.5"/>
+
+      <!-- annotations along the curve -->
+      <text x="14" y="56" font-size="8" fill="#dc2626">686 stale</text>
+      <text x="14" y="86" font-size="8" fill="#dc2626">5-stuck stale</text>
+      <text x="14" y="100" font-size="8" fill="#dc2626">"deferred 8 sessions"</text>
+
+      <text x="160" y="22" font-size="8" fill="#0ea5e9">README + STRATEGY refresh</text>
+      <text x="160" y="34" font-size="8" fill="#0ea5e9">audit HONEST_OPEN_GAP carve-out</text>
+    </g>
+  </g>
+
+  <!-- right panel: the three audit lanes -->
+  <g transform="translate(680, 56)">
+    <text x="0" y="14" font-size="10" fill="#374151" font-weight="bold">audit · 3 lanes (s330)</text>
+    <text x="0" y="28" font-size="9" fill="#6b7280">classifier ↔ project policy</text>
+
+    <!-- lane 1: documented (6) -->
+    <g transform="translate(0, 44)">
+      <rect x="0" y="0" width="200" height="22" rx="3" fill="#10b981" opacity="0.18"/>
+      <text x="6" y="14" font-size="9" fill="#065f46" font-weight="bold">documented (SORRY STATUS)</text>
+      <text x="194" y="14" font-size="9" fill="#065f46" font-weight="bold" text-anchor="end">6</text>
+    </g>
+
+    <!-- lane 2: permanent — new s330 lane -->
+    <g transform="translate(0, 76)">
+      <rect x="0" y="0" width="200" height="22" rx="3" fill="#1a1a2e" opacity="0.14"/>
+      <text x="6" y="14" font-size="9" fill="#1a1a2e" font-weight="bold">permanent (HONEST_OPEN_GAP)</text>
+      <text x="194" y="14" font-size="9" fill="#1a1a2e" font-weight="bold" text-anchor="end">3</text>
+      <text x="0" y="36" font-size="8" fill="#9ca3af">↑ new lane this session</text>
+    </g>
+
+    <!-- lane 3: undocumented (now 0) -->
+    <g transform="translate(0, 124)">
+      <rect x="0" y="0" width="200" height="22" rx="3" fill="#fbfaf6" stroke="#9ca3af" stroke-width="0.6"/>
+      <text x="6" y="14" font-size="9" fill="#9ca3af">undocumented</text>
+      <text x="194" y="14" font-size="9" fill="#10b981" font-weight="bold" text-anchor="end">0</text>
+    </g>
+
+    <!-- coverage scoreboard -->
+    <g transform="translate(0, 162)">
+      <text x="0" y="0" font-size="9" fill="#6b7280">coverage</text>
+      <text x="55" y="0" font-size="11" fill="#dc2626" text-decoration="line-through">67%</text>
+      <text x="92" y="0" font-size="11" fill="#374151">→</text>
+      <text x="112" y="0" font-size="11" fill="#10b981" font-weight="bold">100%</text>
+    </g>
+  </g>
+
+  <!-- bottom band -->
+  <rect x="0" y="266" width="900" height="34" fill="#1a1a2e"/>
+  <text x="14" y="287" font-size="10" fill="#fbfaf6">two commits · README + STRATEGY refresh · sorry-doc-audit HONEST_OPEN_GAP carve-out · doc-freshness clean</text>
+  <text x="886" y="287" font-size="10" fill="#9ca3af" text-anchor="end">τ ≈ one session</text>
+</svg>
