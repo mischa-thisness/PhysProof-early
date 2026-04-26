@@ -5189,6 +5189,126 @@ private lemma fermionicCreationComponent_ιMulti_elim0_norm_sq_le (f : h) :
   -- 0+1 = 1, factorial 1 = 1, product over Fin 0 is 1
   simpa using h_le
 
+/-! #### Rung 3 (session 333): Algebra-level Laplace expansion of `contractLeft` on `ιMulti`.
+
+The key identity that bridges the algebra-level `contractLeft d (ιMulti j)`
+to the inner-product / Gram-determinant world is the cofactor expansion:
+
+    contractLeft d (ιMulti (n+1) j) = ∑ i : Fin (n+1), (-1)^i • d (j i) • ιMulti n (j ∘ succAbove i)
+
+This is the algebra-level Laplace cofactor expansion of the determinant
+along the row corresponding to the "removed" particle, transferred from
+linear algebra to the exterior-algebra setting via Mathlib's
+`CliffordAlgebra.contractLeft_ι_mul`.
+
+Proof: induction on n. Base (n=0): `ιMulti 1 j = ι (j 0)`, `contractLeft d (ι v) = d v • 1`,
+RHS sum has only `i=0` with `(-1)^0 = 1`. Step: `ιMulti (n+2) j = ι (j 0) * ιMulti (n+1) (vecTail j)`,
+apply `contractLeft_ι_mul` and the IH on `ιMulti (n+1) (vecTail j)`, regroup.
+
+This is the missing identity for both the bound proof (Stage 4 below) and the
+adjoint proof (Stage 2 below). Algebra-level statement → no inner product
+machinery needed at this stage. -/
+
+private lemma contractLeft_ιMulti_eq_alt_sum
+    (d : Module.Dual ℂ h) :
+    ∀ {n : ℕ} (j : Fin (n + 1) → h),
+    CliffordAlgebra.contractLeft d (ExteriorAlgebra.ιMulti ℂ (n + 1) j) =
+      ∑ i : Fin (n + 1), (-1 : ℂ) ^ (i : ℕ) • d (j i) •
+        ExteriorAlgebra.ιMulti ℂ n (j ∘ Fin.succAbove i) := by
+  intro n
+  induction n with
+  | zero =>
+    intro j
+    -- LHS: contractLeft d (ιMulti 1 j) = contractLeft d (ι (j 0))
+    rw [show ExteriorAlgebra.ιMulti ℂ 1 j = ExteriorAlgebra.ι ℂ (j 0) from by
+      rw [ExteriorAlgebra.ιMulti_succ_apply]
+      simp [ExteriorAlgebra.ιMulti_zero_apply]]
+    rw [CliffordAlgebra.contractLeft_ι]
+    -- Goal: algebraMap ℂ _ (d (j 0)) = ∑ i : Fin 1, (-1)^(i:ℕ) • d (j i) • ιMulti 0 (j ∘ succAbove i)
+    rw [Fin.sum_univ_succ]
+    simp only [Fin.val_zero, pow_zero, one_smul, Finset.sum_empty, Finset.univ_eq_empty, add_zero,
+               Fin.sum_univ_zero]
+    -- Goal: algebraMap ℂ _ (d (j 0)) = d (j 0) • ιMulti 0 (j ∘ succAbove 0)
+    rw [ExteriorAlgebra.ιMulti_zero_apply]
+    -- Goal: algebraMap ℂ _ (d (j 0)) = d (j 0) • 1
+    rw [Algebra.algebraMap_eq_smul_one]
+  | succ k ih =>
+    intro j
+    -- ιMulti (k+2) j = ι (j 0) * ιMulti (k+1) (vecTail j)
+    rw [ExteriorAlgebra.ιMulti_succ_apply]
+    -- contractLeft d (ι (j 0) * ιMulti (k+1) (vecTail j))
+    rw [CliffordAlgebra.contractLeft_ι_mul]
+    -- = d(j 0) • ιMulti (k+1) (vecTail j) - ι (j 0) * (contractLeft d (ιMulti (k+1) (vecTail j)))
+    rw [ih (Matrix.vecTail j)]
+    -- = d(j 0) • ιMulti (k+1) (vecTail j) - ι (j 0) * ∑ i, (-1)^i • d(vecTail j i) • ιMulti k ((vecTail j) ∘ succAbove i)
+    -- RHS: ∑ i : Fin (k+2), (-1)^i • d (j i) • ιMulti (k+1) (j ∘ succAbove i)
+    -- Use a key fact first: j ∘ succAbove 0 = vecTail j
+    have hsuccAbove0 : (j : Fin (k + 2) → h) ∘ (Fin.succAbove (0 : Fin (k + 2)))
+        = Matrix.vecTail j := by
+      funext i
+      simp [Matrix.vecTail, Fin.succAbove_zero]
+    -- Split RHS via Fin.sum_univ_succ: i=0 + ∑ over Fin.succ.
+    -- IMPORTANT: scope to RHS via conv_rhs since IH already produced ∑ on the LHS.
+    conv_rhs => rw [Fin.sum_univ_succ]
+    -- Simplify i=0 term: (-1)^0 • d (j 0) • ιMulti (k+1) (j ∘ succAbove 0)
+    --                    = d (j 0) • ιMulti (k+1) (vecTail j)
+    rw [show ((-1 : ℂ) ^ ((0 : Fin (k + 2)) : ℕ)) • (d (j 0)) •
+        ExteriorAlgebra.ιMulti ℂ (k + 1) (j ∘ Fin.succAbove (0 : Fin (k + 2))) =
+        d (j 0) • ExteriorAlgebra.ιMulti ℂ (k + 1) (Matrix.vecTail j) from by
+      rw [hsuccAbove0]; simp]
+    -- Goal LHS: d(j 0) • ιMulti (k+1) (vecTail j) - ι (j 0) * ∑ i, (-1)^i • d(vecTail j i) • ιMulti k ((vecTail j) ∘ succAbove i)
+    -- Goal RHS: d (j 0) • ιMulti (k+1) (vecTail j) + ∑ i : Fin (k+1), (-1)^(i.succ : ℕ) • d (j (succ i)) • ιMulti (k+1) (j ∘ succAbove (succ i))
+    -- After Fin.sum_univ_succ on RHS: the i=0 term is the matched first term, sum is over i.succ.
+    -- Subtract: residual identity
+    --   - ι (j 0) * ∑ i, (-1)^i • d (vecTail j i) • ιMulti k (vecTail j ∘ succAbove i)
+    --   = ∑ i, (-1)^(succ i : ℕ) • d (j (succ i)) • ιMulti (k+1) (j ∘ succAbove (succ i))
+    -- Cancel matching first terms first via add_right_inj.
+    -- Goal LHS: A - B; Goal RHS: A + C where A = d(j 0) • ιMulti (vecTail j).
+    -- Rewrite LHS as A + (-B) then cancel.
+    rw [sub_eq_add_neg]
+    rw [add_right_inj]
+    -- Now: - (ι (j 0) * ∑ i, ...) = ∑ i : Fin (k+1), ...
+    rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    -- - ι (j 0) * ((-1)^i • d (vecTail j i) • ιMulti k (vecTail j ∘ succAbove i))
+    --   = (-1)^(succ i : ℕ) • d (j (succ i)) • ιMulti (k+1) (j ∘ succAbove (succ i))
+    -- Step 1: vecTail j i = j (succ i)
+    have hvt : (Matrix.vecTail j) i = j (Fin.succ i) := by simp [Matrix.vecTail]
+    rw [hvt]
+    -- Step 2: ι (j 0) * ιMulti k (vecTail j ∘ succAbove i) = ιMulti (k+1) (cons (j 0) (vecTail j ∘ succAbove i))
+    have hcons :
+        (ExteriorAlgebra.ι ℂ : h →ₗ[ℂ] ExteriorAlgebra ℂ h) (j 0) *
+          ExteriorAlgebra.ιMulti ℂ k ((Matrix.vecTail j) ∘ Fin.succAbove i) =
+        ExteriorAlgebra.ιMulti ℂ (k + 1)
+          (Fin.cons (j 0) ((Matrix.vecTail j) ∘ Fin.succAbove i)) := by
+      rw [ExteriorAlgebra.ιMulti_succ_apply]
+      have : Matrix.vecTail (Fin.cons (j 0) ((Matrix.vecTail j) ∘ Fin.succAbove i)) =
+          (Matrix.vecTail j) ∘ Fin.succAbove i := by
+        funext m
+        simp [Matrix.vecTail, Fin.cons_succ]
+      rw [this, Fin.cons_zero]
+    -- Step 3: cons (j 0) (vecTail j ∘ succAbove i) = j ∘ succAbove (succ i)
+    have hcomp : Fin.cons (j 0) ((Matrix.vecTail j) ∘ Fin.succAbove i) =
+        j ∘ Fin.succAbove (Fin.succ i) := by
+      funext m
+      refine Fin.cases ?_ ?_ m
+      · simp [Fin.cons_zero, Fin.succ_succAbove_zero]
+      · intro k0
+        simp [Fin.cons_succ, Matrix.vecTail, Fin.succ_succAbove_succ]
+    -- Combine via mul_smul_comm to push smul past mul, then apply hcons + hcomp.
+    have h_mul_smul : ∀ (a b : ℂ) (x : ExteriorAlgebra ℂ h),
+        (ExteriorAlgebra.ι ℂ : h →ₗ[ℂ] ExteriorAlgebra ℂ h) (j 0) * (a • b • x) =
+        a • b • ((ExteriorAlgebra.ι ℂ : h →ₗ[ℂ] ExteriorAlgebra ℂ h) (j 0) * x) := by
+      intro a b x
+      rw [Algebra.mul_smul_comm, Algebra.mul_smul_comm]
+    rw [h_mul_smul, hcons, hcomp]
+    -- Goal: -((-1)^i • d (j (succ i)) • ιMulti (k+1) (j ∘ succAbove (succ i)))
+    --     = (-1)^(succ i : ℕ) • d (j (succ i)) • ιMulti (k+1) (j ∘ succAbove (succ i))
+    -- Use Fin.val_succ: (succ i : ℕ) = (i : ℕ) + 1, then pow_succ + neg_smul.
+    rw [Fin.val_succ, pow_succ]
+    rw [show ((-1 : ℂ) ^ ((i : ℕ)) * (-1)) = - ((-1 : ℂ) ^ (i : ℕ)) from by ring]
+    rw [neg_smul]
+
 /-! #### Rung 3a (session 331, partial): structural lemmas for sector-0 lift.
 
 The `Λ^0 h` sector is 1-dimensional, isomorphic to `ℂ` via the algebra
