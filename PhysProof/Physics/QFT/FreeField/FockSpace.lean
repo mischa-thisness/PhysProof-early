@@ -1954,6 +1954,65 @@ private lemma fermionGramDet_eq_sum_sign_prod
   congr 1
   exact congr_arg f (Equiv.symm_apply_apply σ k)
 
+/-- Absolute-value bound on the Gram determinant: `fermionGramDet` is bounded by `n!`
+    times the product of norms of its two factor sequences.
+
+    Proof: triangle inequality on the `n!` permutation summands (the signs `±1` from
+    `Equiv.Perm.sign` cancel out under `‖·‖`), then Cauchy-Schwarz
+    (`norm_inner_le_norm`) on each of the `n` inner-product factors inside a summand,
+    then reindexing `∏ i, ‖g (ρ i)‖ = ∏ i, ‖g i‖` via the permutation.
+
+    This is the fermionic analogue of `bosonGramPerm_abs_le` (session 318) and
+    is the Rung 1 step toward retiring `fermionicCreationComponent_bounded_axiom`
+    (session 331 hand-prove ladder, mirroring session 322 for the Boson side).
+    The constant `n!` is loose by a factor of `n!` versus the optimal Hadamard
+    bound `∏ ‖f_i‖ · ∏ ‖g_i‖`, but sufficient for boundedness once lifted to
+    general elements.
+
+    Reference: Reed & Simon, *Methods of Modern Mathematical Physics II:
+    Fourier Analysis, Self-Adjointness*, §X.7 (Antisymmetric Fock Space). -/
+private lemma fermionGramDet_abs_le (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    ‖fermionGramDet h f g‖ ≤ (n.factorial : ℝ) * (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+  -- Each summand `sign(ρ) * ∏ i, ⟨f i, g (ρ i)⟩` is bounded by `(∏ ‖f‖) * (∏ ‖g‖)`
+  -- via Cauchy-Schwarz per factor + permutation-invariance of the second product +
+  -- the sign having absolute value 1.
+  have hSummand : ∀ ρ : Equiv.Perm (Fin n),
+      ‖((Equiv.Perm.sign ρ : ℤ) : ℂ) * ∏ i, @inner ℂ h _ (f i) (g (ρ i))‖ ≤
+        (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+    intro ρ
+    -- ‖sign(ρ) * ∏‖ = ‖sign(ρ)‖ * ‖∏‖ = 1 * ‖∏‖ since sign(ρ) ∈ {±1}.
+    rw [norm_mul]
+    have hsign : ‖((Equiv.Perm.sign ρ : ℤ) : ℂ)‖ = 1 := by
+      rcases Int.units_eq_one_or (Equiv.Perm.sign ρ) with hs | hs
+      · simp [hs]
+      · simp [hs]
+    rw [hsign, one_mul]
+    calc ‖∏ i, @inner ℂ h _ (f i) (g (ρ i))‖
+        = ∏ i, ‖@inner ℂ h _ (f i) (g (ρ i))‖ := norm_prod _ _
+      _ ≤ ∏ i, ‖f i‖ * ‖g (ρ i)‖ :=
+          Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+            (fun _ _ => norm_inner_le_norm _ _)
+      _ = (∏ i, ‖f i‖) * (∏ i, ‖g (ρ i)‖) := Finset.prod_mul_distrib
+      _ = (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+          congr 1
+          exact Fintype.prod_equiv ρ (fun i => ‖g (ρ i)‖) (fun i => ‖g i‖)
+            (fun _ => rfl)
+  -- Triangle inequality on the sum + constant-bound + n! count.
+  calc ‖fermionGramDet h f g‖
+      = ‖∑ ρ : Equiv.Perm (Fin n),
+          ((Equiv.Perm.sign ρ : ℤ) : ℂ) * ∏ i, @inner ℂ h _ (f i) (g (ρ i))‖ := by
+            rw [fermionGramDet_eq_sum_sign_prod]
+    _ ≤ ∑ ρ : Equiv.Perm (Fin n),
+          ‖((Equiv.Perm.sign ρ : ℤ) : ℂ) * ∏ i, @inner ℂ h _ (f i) (g (ρ i))‖ :=
+          norm_sum_le _ _
+    _ ≤ ∑ _ρ : Equiv.Perm (Fin n), (∏ i, ‖f i‖) * (∏ i, ‖g i‖) :=
+          Finset.sum_le_sum (fun ρ _ => hSummand ρ)
+    _ = (n.factorial : ℝ) * (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+              nsmul_eq_mul]
+          ring
+
 /-- Helper: the self-inner-product `fermionExteriorInner h x x`, when `x` is
     expanded via sesquilinearity over a Finsupp representation
     `x = ∑_{f ∈ S} c f • ιMulti f`, equals the explicit quadratic form
