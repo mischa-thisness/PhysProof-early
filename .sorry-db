@@ -32537,6 +32537,34 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "name": "fermionicCreationComponent_bounded_axiom",
+      "file": "",
+      "line": 0,
+      "status": "orphan-logged",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 333,
+          "strategy": "path-A:Laplace expansion + adjoint via car_sector_graded",
+          "result": "fail",
+          "reason": "starting Stage 1 of multi-stage proof",
+          "timestamp": "2026-04-26T11:25:20.184605"
+        },
+        {
+          "session": 333,
+          "strategy": "path-A:Stage 1 contractLeft_\u03b9Multi_eq_alt_sum landed (algebra-level Laplace, ~120 LOC, commit 27e85e77)",
+          "result": "partial",
+          "reason": "Stage 1 of 4-stage plan complete; Stage 2 = subtype-level adjoint at \u03b9Multi \u00d7 \u03b9Multi generators next",
+          "timestamp": "2026-04-26T11:40:24.425315"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 2,
+      "last_attempt": "2026-04-26T11:40:24.425315",
+      "last_attempt_notes": "[partial] path-A:Stage 1 contractLeft_\u03b9Multi_eq_alt_sum landed (algebra-level Laplace, ~120 LOC, commit 27e85e77): Stage 1 of 4-stage plan complete; Stage 2 = subtype-level adjoint at \u03b9Multi \u00d7 \u03b9Multi generators next"
     }
   ],
   "nodes": [

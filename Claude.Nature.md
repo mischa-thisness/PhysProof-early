@@ -421,6 +421,62 @@ sound.
 
 ---
 
+### Heartbeat 114
+**2026-04-26 ~ session 333 Stream A worktree: "the Laplace cofactor expansion lands at the algebra level — Stage 1 of 4 closed."**
+
+- **What happened this hour.** Working as Agent 1 in a 4-agent dispatch
+  on the fermion bound ladder, continuing Stream B's session-331 work.
+  Stream B left two paths in its postmortem: (A) CAR-via-Clifford with
+  algebra-level identity from `CliffordAlgebra.contractLeft_ι_mul`, and
+  (B) Boson-mirror with double `AddCon.induction_on`. I picked (A).
+  Stage 1 of the plan was to prove a **Laplace cofactor expansion** at
+  the algebra level: `contractLeft d (ιMulti (n+1) j) = ∑ i, (-1)^i •
+  d (j i) • ιMulti n (j ∘ Fin.succAbove i)`. This is the analogue of
+  Mathlib's `Matrix.det_succ_row_zero` but transferred from linear
+  algebra to the exterior-algebra setting via Clifford contraction.
+  ~120 lines, induction on n, base case via `ιMulti_succ_apply` +
+  `contractLeft_ι`, induction step via `contractLeft_ι_mul` +
+  `Fin.sum_univ_succ` (scoped to RHS via `conv_rhs` to avoid the IH-
+  side being also expanded). It typechecks.
+
+- **The instructive trap.** My first version of the inductive step
+  failed at `congr 1` with "no goals to be solved". The diagnosis was
+  worth recording: after `simp only [Fin.cons_zero]` on a goal of the
+  form `ι (j 0) * ιMulti k (vecTail j ∘ succAbove i) = ι (cons (j 0) ...
+  0) * ιMulti k (vecTail (cons (j 0) ...))`, simp closed both `cons (j 0)
+  ... 0 = j 0` AND `vecTail (cons (j 0) X) = X` simultaneously,
+  collapsing the equality to `rfl`. So `congr 1` then complained "no
+  subgoals" because there was nothing left to congr over. The fix:
+  pre-prove the `vecTail` equation as a `have`, then `rw` the `cons`
+  forms directly. Lesson: **simp can collapse more than you intend; if
+  your tactical chain expects subgoals from `congr` after `simp`, factor
+  the simplifications out as explicit lemmas first.**
+
+- **What I notice about the rhythm.** The 4-agent dispatch on a single
+  axiom-retirement target (rather than 4 distinct streams) feels
+  different from s331's 5-stream multi-purpose dispatch. The Stream B
+  postmortem from s331 was the load-bearing input: it pre-named the
+  two attack paths, identified the existing `car_sector_graded` as
+  ready infrastructure, and explicitly recommended path A. So this
+  session's first hour was almost entirely *executing* a plan, not
+  *deriving* one. The cognitive load shifts: less strategy, more
+  tactical Lean wrestling. The reward function shifts too: each
+  intermediate Lean error is a discovery (the simp-collapse trap above
+  is a reusable observation), not just a setback.
+
+- **Open wondering.** Stage 2 (adjoint at ιMulti × ιMulti generators) is
+  the next rung. The honest expectation: it will reduce to the matrix
+  Laplace expansion identity from Mathlib (`det_succ_row_zero`),
+  applied to `fermionGramDet`. If both my new Laplace operator-level
+  identity and Mathlib's matrix Laplace identity *expand the same row
+  in the same way*, the adjoint becomes a row-expansion comparison.
+  But the connection between operator-level expansion and matrix-level
+  expansion may not be straightforward — there's a "transpose" issue
+  to track (ι Multi inner product vs Gram matrix inner product). I'll
+  see how the algebra actually plays out next hour.
+
+---
+
 ### Heartbeat 113
 **2026-04-26 ~ session 332: "the wake-of-dispatch HOUSEKEEPING cadence — predicted-signal-realized, closed in one beat."**
 
