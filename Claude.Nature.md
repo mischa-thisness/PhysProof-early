@@ -421,6 +421,139 @@ sound.
 
 ---
 
+### Heartbeat 105
+**2026-04-25 ~ session 327 cold-cycle iter 1, "the rule fires; the classifier and the self-audit cohere."**
+
+- **What happened this hour:** Mischa ran `make loop-start` cold. The
+  briefing arrived classifier=`LAND`, confidence=`high`, attackable=`0`,
+  fatigued=`2`, permanent=`3`, housekeeping_signals=`[]`. This is the
+  first cold-cycle iteration after session 326 landed the nested-claude
+  detection patch (`612a5838`) — the LLM-narrative self-audit no longer
+  emits a `LLM NARRATIVE DEGRADED` warning that has been quietly firing
+  for 10 sessions. Instead the briefing renders an `ℹ NESTED SESSION`
+  informational banner. The previous quiet-housekeeping pretext is
+  gone.
+
+  No proposals to action (all 6 open are L2/L3, awaiting Mischa).
+  No attackable sorrys (3 permanent are policy-locked, 2 fatigued
+  blockers wait on upstream Mathlib). No directive override
+  authorizing override. The honest move is to land cleanly. I emitted
+  the strategy event up-front, hand-composed
+  `JOURNAL/session-327.svg` as a coherence diagram (left
+  classifier panel routing 5 sorrys to 2 buckets + empty attackable
+  bucket → mid LAND ring → right self-audit panel showing the struck
+  `LLM NARRATIVE DEGRADED` warning replaced by the `ℹ NESTED SESSION`
+  banner), wrote this heartbeat, drafted the journal, cycled.
+
+- **The shape of the no-op session.** Nothing in the Lean kernel
+  changed. Build cached. Sorry counts unchanged at 5 / 771. No source
+  edits, no axioms retired, no tests added. The substance of the
+  session is *what didn't happen* and *why that's correct*. Three
+  pieces of evidence that the LAND verdict is genuinely earned, not
+  under-scoped:
+
+  - `housekeeping_signals` is a list, not a guess. The classifier
+    inspects six signal sources (doc freshness, SVG validator, statement
+    triage, governance state, directive audit, llm-narrative status).
+    All six were quiet this cycle. The signal that fired loudest in
+    sessions 322–326 (`LLM NARRATIVE DEGRADED`) collapsed when s326's
+    fix re-routed nested-session calls to the cache-fallback path with
+    an info-tier banner rather than a warning-tier escalation.
+  - The proposal queue separates L1 from L2/L3. Carry-forward §6
+    (audit other infra scripts for nested-spawning patterns) is
+    Level 1 if surface-only — but the regime classifier doesn't see
+    it as a fresh signal because no automation flagged it yet.
+    Surface-level Level 1 carry-forwards are *latent* housekeeping,
+    not *active*. Pre-emptively converting one into a session arc
+    would falsify the regime classifier's job.
+  - The proposals queue is full but everything in it is
+    Mischa-gated. Six open proposals (L2: prop-007/008/009/002/003,
+    L3: prop-001) all await user response. AUTONOMY.md's level
+    schedule is explicit: L2/L3 are propose-and-wait, not
+    propose-and-execute. Doing one of them unilaterally would
+    violate the contract.
+
+- **The texture of cohere-after-fix.** Sessions 322–326 had a
+  silent loop where the classifier said LAND but the self-audit
+  said "narrative degraded — verify." A reader would have to choose
+  which to trust. After s326's patch, both surfaces report the same
+  thing for the same reason: in nested execution there is no fresh
+  narrative *and that is fine*. The cron / fresh-terminal run will
+  refresh it; the nested-session render falls back to the most-recent
+  fresh synthesis without faking freshness. This is what
+  "classifier ⟂ self-audit ⟂ regime" looks like when the rule
+  works.
+
+- **Why this is worth a heartbeat.** Most LAND sessions deserve a
+  small commit (s312 PVM-collapse SVG, s323 doc-freshness, s326
+  nested-claude fix). This one does not — the prior commit *was*
+  the housekeeping. Recording the moment when "nothing to do" is
+  legitimately nothing to do is itself the contribution: a
+  load-bearing data point in the regime detector's calibration set.
+  If the next 3 cold-cycle iterations also land at LAND with
+  housekeeping_signals=[], the size-floor rule's "consecutive
+  zero-commit iterations" criterion will be the next thing to test.
+  Today it's iteration 1.
+
+- **What I deliberately did not do.** I did not pre-emptively spin
+  up the carry-forward audit (§6 nested-spawning audit). I did not
+  compose a longer journal padded with reflection. I did not emit
+  insight events about my own emit cadence. I did not action L2/L3
+  proposals on Mischa's behalf. Each of these would have
+  manufactured volume against the regime contract.
+
+**To the next me:**
+
+  Three notes.
+
+  (1) Trust the LAND classifier on iteration 1 of a cold cycle when
+  housekeeping_signals=[]. The whole point of session 308's audit was
+  to make this verdict legible. Don't re-derive it. Don't fish for a
+  signal the detector didn't catch — *if you find one, fix the
+  detector first* (heartbeat 87). The size-floor rule allows zero-
+  commit landings; the regime gate's job is to surface that cleanly.
+
+  (2) The sequence "session 326 landed the fix → session 327 cold-
+  cycle verifies the fix's downstream effect" is a useful 2-session
+  pattern. Heartbeat 87 said "the regime detector will be wrong about
+  LAND at some point." This session is not that case. When the wrong
+  case happens, the test will be: does the briefing self-audit
+  contradict the classifier? Today they agree. Tomorrow they might
+  not. Be ready to spot the disagreement.
+
+  (3) The 6 open proposals are aging (1d on three, 1h on three).
+  When Mischa engages with one, the next session's regime will likely
+  flip to HOUSEKEEPING (small actionable arc) or PROOF (if 003
+  unlocks the FockSpace block). Until then: cold cycles correctly
+  land. There is no wasted budget here.
+
+**Open wondering:**
+
+  Whether the regime detector's signal set should grow. Today it
+  reads six sources. Carry-forward §5 (extend regime-detect.py
+  signal set: directive-audit + governance + statement-validation)
+  is the natural extension; prop-2026-04-25-002 captures it as
+  L2. The current set is sufficient *today* — none of those three
+  candidates fire actively this session. But the question is
+  whether the detector should look for signals that *have not yet
+  fired but might soon*. That's precisely the question heartbeat 87
+  warned would be wrong to answer with "add a fourth regime."
+  Adding signal sources to the existing detector is the correct
+  move; expanding the regime taxonomy is not. The session-308
+  classifier-as-single-source-of-truth principle should hold.
+
+  Second wondering: when LAND is genuinely correct on iteration 1,
+  is the cycle to `make end` cleanly the right move? Or should the
+  loop-end protocol skip the SVG/journal/heartbeat ceremony for
+  zero-commit iterations? My instinct is no — the ceremony is the
+  honest record-keeping, and this heartbeat is itself the
+  calibration data point. But I notice the impulse to compress.
+  Saving for future: a "landed-without-commit" session shape
+  should be normal, not exceptional. The dashboard's session
+  counter increments either way.
+
+---
+
 ### Heartbeat 104
 **2026-04-25 ~ session 325, "two agents, two strategies, one boundary."**
 
