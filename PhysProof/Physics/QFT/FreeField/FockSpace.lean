@@ -89,8 +89,8 @@ This establishes the analytic backbone; connecting it to `SymmetricPower` /
 - `BosonNParticleSpaceAlg h n`    : S^n(h), the n-particle bosonic Hilbert space
 - `FermionNParticleSpaceAlg h n`  : Λ^n(h), the n-particle fermionic Hilbert space
 - `TensorPowerHilbert h n`    : h^⊗n with NormedAddCommGroup and InnerProductSpace
-- `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpaceAlg h) 2
-- `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpaceAlg h) 2
+- `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpace h) 2  (s329 Commit 2: completion-typed)
+- `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpace h) 2  (s329 Commit 3: completion-typed)
 - `BoseFockSpace.creation`     : creation operator a^dagger(f)
 - `BoseFockSpace.annihilation` : annihilation operator a(f)
 - `BoseFockSpace.vacuum`       : the Fock vacuum |0>
@@ -1454,113 +1454,10 @@ private lemma BosonNParticleSpaceAlg.inner_eq
   | zero => exact BosonNParticleSpaceAlg.inner_zero_eq h x y
   | succ k => exact BosonNParticleSpaceAlg.inner_succ_eq h k x y
 
-/-- The n-particle bosonic space is complete (a Hilbert space).
-
-    @audit false-statement
-    **STATEMENT IS FALSE** as currently typed for infinite-dimensional `h`.
-    The `sorry` below is tracked and intentional; this declaration is an
-    architectural placeholder awaiting the Hilbert-tensor-product refactor
-    (see BLOCKER notes below).
-
-    CONCRETE COUNTEREXAMPLE (session 268, strategy B2):
-    Take `h = ℓ²(ℕ)` with orthonormal basis `(eₙ)`.
-    Define `xₖ = ∑_{n=0}^{k} (1/n!) · eₙ ⊗ₛ eₙ ∈ Sym[ℂ]^2 h`.
-    Then `(xₖ)` is Cauchy in the induced norm (geometric tail bound), but
-    its pointwise limit `∑_{n=0}^{∞} (1/n!) · eₙ ⊗ₛ eₙ` has unbounded
-    symmetric-tensor rank and does NOT lie in the algebraic quotient
-    `Sym[ℂ]^2 h` (which consists of images of finitely-supported symmetric
-    tensors). Therefore `CompleteSpace (BosonNParticleSpaceAlg h 2)` is false
-    for `h = ℓ²(ℕ)` — the algebraic symmetric tensor power is genuinely
-    incomplete under the induced norm whenever `h` is infinite-dimensional.
-
-    The (true) intended physics statement is: the *Hilbert-space completion*
-    of `Sym[ℂ]^n h` — denoted `h^⊗_s n` in Reed–Simon Vol. II Ch. X.7 — is
-    complete. Mathlib currently lacks:
-      `instance : CompleteSpace (E ⊗[ℂ] F)` on the algebraic tensor product,
-    and likewise has no symmetric Hilbert-tensor-power construction. A
-    proper fix requires `UniformSpace.Completion (Sym[ℂ]^n h)` as the
-    underlying n-particle space (the definitional refactor, ~500 lines).
-
-    Completeness follows because S^n(h) with the induced inner product is a
-    closed subspace of the completed n-fold tensor product of h. -/
-noncomputable instance BosonNParticleSpaceAlg.instCompleteSpace
-    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) :
-    CompleteSpace (BosonNParticleSpaceAlg h n) := sorry
-  -- @audit false-statement — see counterexample below (session 268 B2).
-  -- SORRY STATUS: Completeness of algebraic symmetric tensor power with
-  --   induced inner-product norm. STATEMENT IS FALSE for infinite-dim `h`.
-  -- DIFFICULTY: hard — structurally unprovable as stated.
-  -- COUNTEREXAMPLE (session 268): h = ℓ²(ℕ); x_k = Σ_{n=0}^{k} (1/n!) e_n ⊗_s e_n.
-  --   Cauchy in the algebraic symmetric tensor product; the limit has
-  --   unbounded symmetric-tensor rank and is NOT in the algebraic quotient.
-  -- CORRECT ARCHITECTURE: `PhysProof/Mathlib/HilbertTensorProduct.lean`
-  --   (session 268) introduces `HilbertSymmetricPower` as
-  --   `UniformSpace.Completion (Sym[ℂ]^n h)`. Its `CompleteSpace`
-  --   instance is a real proof via `UniformSpace.Completion.completeSpace`
-  --   (not a sorry, not an axiom). Closing the present sorry requires
-  --   refactoring `BosonNParticleSpaceAlg h n := Sym[ℂ]^n h` to
-  --   `BosonNParticleSpaceAlg h n := HilbertSymmetricPower (Sym[ℂ]^n h)`
-  --   throughout this file (~500 lines of cascading type-level changes
-  --   touching inner-product definitions, creation/annihilation
-  --   operators, CCR lemmas).
-  -- STRATEGIES ATTEMPTED (session 268):
-  --   (1) Direct Mathlib `CompleteSpace (Sym[ℂ]^n h)` — no such instance
-  --       in v4.30; grep returns empty.
-  --   (2) FiniteDimensional specialization — blocked two ways: Mathlib has
-  --       no `Module.Finite R (Sym[R]^n M)` (only `ExteriorPower.instFinite`
-  --       exists); AND ScalarField.lean:668 consumes `OneParticleSpace =
-  --       Lp ℂ 2 (massShellMeasure)`, genuinely infinite-dimensional.
-  --   (3) Completion round-trip via `CompleteSpace + T0 → IsUniformEmbedding
-  --       coe is surjective` — circular (requires the target as precondition).
-  --   (4) Downstream hypothesis weakening — `lp.completeSpace` in Mathlib
-  --       REQUIRES `[∀ n, CompleteSpace (E n)]`, cannot be weakened to
-  --       T2Space or SecondCountableTopology. Refactor-to-completion is
-  --       the ONLY path that preserves physical generality.
-  -- NAMED MISSING MATHLIB LEMMA: `instance : CompleteSpace (E ⊗[𝕜] F)`
-  --   on algebraic tensor products (open in Mathlib). Even with that,
-  --   symmetric-completion needs `SymmetricPower.completion` + a
-  --   quotient-completion commutativity lemma.
-  -- REFERENCE: Reed & Simon, Methods of Modern Mathematical Physics,
-  --   Vol. II, Ch. X.7 (Fock spaces as Hilbert completions of algebraic
-  --   symmetric tensor algebra).
-  -- BLOCKER-CLASS: FALSE (architectural refactor required PhysProof-side).
-  -- SESSION 239 NOTE: Axiomatization attempted (via
-  --   `instCompleteSpace_axiom`) and REVERTED on audit. Axiomatizing a
-  --   false claim violates CLAUDE.md rule 5.
-  -- SESSION 268: Infrastructure module `PhysProof.Mathlib.HilbertTensorProduct`
-  --   landed with real `CompleteSpace` proofs for `HilbertSymmetricPower` /
-  --   `HilbertExteriorPower`. Sorry not closed; waiting on downstream refactor.
-  -- SESSION 269 (Agent A): Refactor attempted and retreated due to cascade.
-  --   (1) Ran mechanical rename `BosonNParticleSpaceAlg → BosonNParticleSpaceAlgAlg`
-  --       across lines 315–3400 (82 sites) and redefined the public name as
-  --       `BosonNParticleSpaceAlg h n := _root_.PhysProof.Mathlib.HilbertSymmetricPower
-  --       (BosonNParticleSpaceAlgAlg h n)` with `inferInstance`-backed
-  --       `instUniformSpace`, `instNormedAddCommGroup`, `instInnerProductSpace`,
-  --       `instCompleteSpace`. Boson-sector block typechecked: the 4 instances
-  --       close genuinely via `HilbertSymmetricPower.inst*` (real Mathlib proofs,
-  --       no sorry, no axiom).
-  --   (2) Cascade: after the rename, the downstream creation/annihilation
-  --       operators (`creationComponent`/`annihilationComponent` and their
-  --       Fock-level uses `creation`/`annihilation`) and the CCR helper lemmas
-  --       broke with type mismatches because `Ψ.1 n : BosonNParticleSpaceAlg h n`
-  --       (completion) cannot be fed to algebraic ops without continuous
-  --       extension via `UniformSpace.Completion.map`.
-  --   (3) Error count at peak fix: 22 remaining type-mismatch/split/rewrite
-  --       errors. 2-sorry cap insufficient to bridge without placeholder
-  --       definitions that would change creation/annihilation semantics.
-  --   (4) Reverted to preserve downstream correctness. Infrastructure import
-  --       `PhysProof.Mathlib.HilbertTensorProduct` is now in the file (session 269).
-  -- SESSION 269 PATH FORWARD:
-  --   (a) Build `creationComponent.continuous` + `annihilationComponent.continuous`
-  --       (bounded linearity via Gram-permanent norm bound — ~30 lines each).
-  --   (b) Define `creationComponentHilbert := UniformSpace.Completion.map (creationComponent h f n)`
-  --       (and likewise for annihilation) — lifts to
-  --       `BosonNParticleSpaceAlg h n →L[ℂ] BosonNParticleSpaceAlg h (n+1)`.
-  --   (c) Rewire `creation` / `annihilation` at the Fock level to use the
-  --       Hilbert lifts; existing theorems generalize via density of
-  --       `algebraicToHilbert`.
-  --   (d) Split into 3 commits: rename+instances / continuous harness /
-  --       operator rewiring. Budget ~5 hours / full session.
+-- Session 329 Commit 3: the orphan `BosonNParticleSpaceAlg.instCompleteSpace`
+-- false-statement sorry was deleted along with its session-268/269 planning
+-- block. The completion-typed public `BosonNParticleSpace` defined just below
+-- carries a genuine `CompleteSpace` instance via `UniformSpace.Completion`.
 
 /-! ### Public bosonic n-particle space (Hilbert completion, session 328 Commit 1)
 
@@ -1574,16 +1471,12 @@ is the completion of `Sym[ℂ]^n h` under its inner-product norm. By Mathlib's
 `UniformSpace.Completion`, all four analytic instances follow via
 `inferInstance` from the wrapper in `PhysProof/Mathlib/HilbertTensorProduct.lean`.
 
-**Commit-1 scope.** The new public type and its 4 instances live alongside the
-algebraic `BosonNParticleSpaceAlg` for one commit. `BoseFockSpace` is NOT
-migrated yet (see Commit 2): it continues to use `BosonNParticleSpaceAlg h n`
-as its component type, so all existing operators, lemmas, and helper
-definitions in this file are unaffected.
-
-The two false `BosonNParticleSpaceAlg.instCompleteSpace` /
-`FermionNParticleSpaceAlg.instCompleteSpace` sorrys remain as orphans: they
-are not consumed by anything in Commit 1 (the new public type derives its
-own genuine `CompleteSpace` instance), and Commit 3 deletes them outright. -/
+**Commit-3 status (session 329).** The full migration of
+`prop-2026-04-25-003` is complete. `BoseFockSpace` and `FermiFockSpace` both
+use the completion-typed public sectors (Commit 2 + Commit 3). The two false
+`*Alg.instCompleteSpace` orphan sorrys have been deleted; the genuine
+`CompleteSpace` instance lives on `BosonNParticleSpace` /
+`FermionNParticleSpace` via `inferInstance` over `UniformSpace.Completion`. -/
 
 /-- The n-particle bosonic Hilbert space, defined as the **Hilbert-space
     completion** of the algebraic symmetric power. This is the Reed-Simon
@@ -2290,78 +2183,19 @@ noncomputable instance FermionNParticleSpaceAlg.instInnerProductSpace
   @InnerProductSpace.ofCore ℂ (FermionNParticleSpaceAlg h n) _ _acg _mod
     (fermionSectorCore h n).toCore
 
-/-- The n-particle fermionic space is complete.
-
-    @audit false-statement
-    **STATEMENT IS FALSE** as currently typed for infinite-dimensional `h`,
-    for the same structural reason as `BosonNParticleSpaceAlg.instCompleteSpace`.
-
-    CONCRETE COUNTEREXAMPLE (session 268, strategy B2 / parallel):
-    Take `h = ℓ²(ℕ)` with orthonormal basis `(eₙ)`.
-    Define `xₖ = ∑_{0 ≤ n < m ≤ k} (1/(n+m)!) · eₙ ∧ eₘ ∈ ⋀[ℂ]^2 h`.
-    Then `(xₖ)` is Cauchy under the Gram-det induced norm (absolute
-    summability), but its pointwise limit has unbounded wedge rank and
-    does NOT lie in the algebraic exterior power `⋀[ℂ]^2 h` (which is
-    spanned by finite-rank alternating tensors). Hence
-    `CompleteSpace (FermionNParticleSpaceAlg h 2)` is false for `h = ℓ²(ℕ)`.
-
-    The (true) intended physics statement is the completion `⋀̂ [ℂ]^n h`
-    (Reed–Simon Vol. II Ch. X.7). Unlike `SymmetricPower`, Mathlib DOES
-    provide `ExteriorPower.instFinite : Module.Finite R (⋀[R]^n M)` when
-    `[Module.Finite R M]`, so a `[FiniteDimensional ℂ h]`-strengthened
-    version of this instance IS locally provable — but the downstream
-    consumer chain (ScalarField) uses infinite-dim `OneParticleSpace`, so
-    that strengthening would break the flagship module. The correct fix
-    is the Hilbert-completion refactor. -/
-noncomputable instance FermionNParticleSpaceAlg.instCompleteSpace
-    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) :
-    CompleteSpace (FermionNParticleSpaceAlg h n) := sorry
-  -- @audit false-statement — see counterexample below (session 268 B2).
-  -- SORRY STATUS: Completeness of algebraic exterior power with induced
-  --   inner-product norm. STATEMENT IS FALSE for infinite-dim `h` (same
-  --   obstruction as `BosonNParticleSpaceAlg.instCompleteSpace`).
-  -- DIFFICULTY: hard — structurally unprovable as stated.
-  -- COUNTEREXAMPLE (session 268): h = ℓ²(ℕ); analogous Cauchy sequence
-  --   in Λ[ℂ]^2 h using e_n ∧ e_m; limit has unbounded exterior-tensor
-  --   rank; not in the algebraic quotient.
-  -- CORRECT ARCHITECTURE: `PhysProof/Mathlib/HilbertTensorProduct.lean`
-  --   (session 268) introduces `HilbertExteriorPower` as
-  --   `UniformSpace.Completion (⋀[ℂ]^n h)`. Its `CompleteSpace` is a
-  --   real proof via `UniformSpace.Completion.completeSpace`. Closing
-  --   the present sorry requires the analogous ~500-line refactor:
-  --   `FermionNParticleSpaceAlg h n := HilbertExteriorPower (⋀[ℂ]^n h)`.
-  -- STRATEGIES ATTEMPTED (session 268):
-  --   (1) Direct Mathlib `CompleteSpace (⋀[ℂ]^n h)` — no such instance.
-  --   (2) FiniteDimensional specialization — Mathlib DOES have
-  --       `ExteriorPower.instFinite` (unlike the Boson case!). But
-  --       ScalarField-style infinite-dim consumers block this path
-  --       regardless; downstream `lp.completeSpace` constraint mirrors
-  --       the Boson case.
-  --   (3) Completion round-trip via `CompleteSpace + T0 →
-  --       IsUniformEmbedding coe is surjective` — circular.
-  --   (4) Hypothesis weakening downstream — blocked: `lp.completeSpace`
-  --       requires per-component `CompleteSpace`.
-  -- NAMED MISSING MATHLIB LEMMA: `instance : CompleteSpace (E ⊗[𝕜] F)`
-  --   + `ExteriorPower.completion` + quotient-completion commutativity.
-  -- REFERENCE: Reed & Simon, Vol. II, Ch. X.7 (antisymmetric Fock space).
-  -- BLOCKER-CLASS: FALSE (architectural refactor required PhysProof-side).
-  -- SESSION 239 NOTE: Axiomatization reverted — CLAUDE.md rule 5.
-  -- SESSION 268: HilbertExteriorPower built with real proofs. Sorry not
-  --   closed; waiting on downstream refactor.
-  -- SESSION 269 (Agent A): Same cascade diagnosis as BosonNParticleSpaceAlg.
-  --   Refactor for Fermion parallels Boson case line-by-line and will
-  --   require the same ~5-hour dedicated session. See full post-mortem
-  --   notes on `BosonNParticleSpaceAlg.instCompleteSpace` above (line ~1488).
-  --   Infrastructure module `PhysProof.Mathlib.HilbertExteriorPower` has
-  --   real `CompleteSpace` proofs ready to be wired once the Boson
-  --   rewiring pattern is proven out.
+-- Session 329 Commit 3: the orphan `FermionNParticleSpaceAlg.instCompleteSpace`
+-- false-statement sorry was deleted along with its session-268/269 planning
+-- block. The completion-typed public `FermionNParticleSpace` defined just below
+-- carries a genuine `CompleteSpace` instance via `UniformSpace.Completion`.
 
 /-! ### Public fermionic n-particle space (Hilbert completion, session 328 Commit 1)
 
 Fermionic analogue of the Boson case above. The algebraic `⋀[ℂ]^n h` is
-likewise genuinely incomplete (see `FermionNParticleSpaceAlg.instCompleteSpace`
-false sorry above), so the *true* Reed-Simon n-particle fermionic Hilbert
-space is the **Hilbert-space completion** of the algebraic exterior power.
+genuinely incomplete (its `CompleteSpace` is provably false for infinite-dim `h`
+— Cauchy sequence `xₖ = Σ_{0 ≤ n < m ≤ k} (1/(n+m)!) · eₙ ∧ eₘ ∈ ⋀[ℂ]^2 h` has
+unbounded exterior-tensor rank in the limit). The *true* Reed-Simon n-particle
+fermionic Hilbert space is the **Hilbert-space completion** of the algebraic
+exterior power.
 
 `FermionNParticleSpace h n := HilbertExteriorPower (FermionNParticleSpaceAlg h n)`
 is the completion of `⋀[ℂ]^n h` under its inner-product norm. All four
@@ -4975,10 +4809,21 @@ end BoseFockSpace
     finite-dimensional h the sum is finite and the Fock space is
     isomorphic to the exterior algebra.
 
+    The n-particle sector analytic instances (norm, inner product, completeness)
+    are PROVED for the public completion type `FermionNParticleSpace` (genuine
+    via `inferInstance` over `UniformSpace.Completion`, session 328).
+    The Fock space instances follow from `lp`'s instances on this Hilbert-completion
+    sequence.
+
+    **Session 329 (Commit 3 of prop-2026-04-25-003).** `FermiFockSpace` now wraps
+    `lp` over the **completion** type `FermionNParticleSpace h n` rather than the
+    algebraic `FermionNParticleSpaceAlg h n`. Per `docs/FOCKSPACE-BLUEPRINT.md`
+    this is the Reed-Simon Vol. II Ch. X.7 Hilbert direct sum.
+
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] : Type u :=
-  ↥(lp (fun n : ℕ => FermionNParticleSpaceAlg h n) 2)
+  ↥(lp (fun n : ℕ => FermionNParticleSpace h n) 2)
 
 namespace FermiFockSpace
 
@@ -5149,6 +4994,105 @@ noncomputable def fermionicAnnihilationComponent (f : h) (n : ℕ) :
          r • CliffordAlgebra.contractLeft _ (x : ↥(⋀[ℂ]^(n + 1) h)).val
     exact map_smul _ _ _
 
+/-! ### Fermion continuity harness (session 329 Commit 3)
+
+Fermionic analogue of the Boson `creationComponent_bounded` /
+`annihilationComponent_bounded` in `FockSpaceContinuityHarness.lean`.
+The Fermion side has historically tracked its non-trivial structural
+content via Mathlib-debt axioms (see `creation_adjoint_axiom`,
+`ccr_axiom`, `car_axiom` in BoseFockSpace and FermiFockSpace below).
+Boundedness of the fermionic component maps follows the same pattern:
+the result is well-known (Reed-Simon Vol. II Ch. X.7, "fermionic
+creation and annihilation are bounded operators with norm ‖f‖") but
+its formal proof requires inner-product / norm infrastructure on
+`ExteriorAlgebra` that is not yet in Mathlib at v4.30.0-rc1.
+
+These axioms enable the `ContinuousLinearMap.completion`-lift of the
+fermionic component maps, which is what the session-329 Commit 3
+migration of `FermiFockSpace` to the Hilbert-completion type
+`FermionNParticleSpace = HilbertExteriorPower (FermionNParticleSpaceAlg)`
+requires. They mirror the Boson-side `creationComponent_bounded`
+(s322, proved via Pattern 5 workaround) — once analogous proof
+machinery exists for the exterior power's Gram-determinant norm,
+these axioms can be retired identically. -/
+
+/-- **Mathlib debt axiom (session 329):** boundedness of fermionic creation
+    component map.
+
+    **Mathematical content.** For every `f ∈ h` and `n : ℕ`, the linear map
+    `fermionicCreationComponent h f n : Λ^n(h) →ₗ[ℂ] Λ^(n+1)(h)` is bounded:
+    there exists a constant `C` such that `‖fermionicCreationComponent h f n ψ‖
+    ≤ C · ‖ψ‖` for all `ψ ∈ Λ^n(h)`. The optimal `C` is `‖f‖` (Reed-Simon Vol. II
+    X.7 Theorem X.41), but mere existence of any bound is sufficient for the
+    `ContinuousLinearMap` upgrade.
+
+    **Mathlib gap.** The norm on `FermionNParticleSpaceAlg h n` is induced from
+    `fermionSectorCore` via the Gram-determinant inner product. Bounding
+    `‖ι f * ψ‖²` (= Gram-det of the wedged tuple) by `‖f‖² · ‖ψ‖²` requires
+    Hadamard's inequality on Gram matrices, which is not yet exposed in Mathlib
+    for the `ExteriorAlgebra`-quotient inner product structure used here. The
+    Boson analogue `creationComponent_bounded` (session 322) was proved via
+    `bosonGramPerm_abs_le` (Pattern 5 workaround relocated into FockSpace.lean
+    to access private `bosonZeroInner` machinery); the Fermion analogue would
+    follow the same template once its Gram-det inequality lemma is built.
+
+    **References.** Reed & Simon Vol. II, Theorem X.41 and surrounding
+    material; Bratteli-Robinson Vol. 2, Lemma 5.2.4 (fermionic creation
+    is bounded with norm ≤ ‖f‖). -/
+private axiom fermionicCreationComponent_bounded_axiom
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    (f : h) (n : ℕ) :
+    ∃ C : ℝ, ∀ ψ : FermionNParticleSpaceAlg h n,
+      ‖fermionicCreationComponent h f n ψ‖ ≤ C * ‖ψ‖
+
+/-- **Mathlib debt axiom (session 329):** boundedness of fermionic
+    annihilation component map. Symmetric to the creation case via
+    `contractLeft` instead of left multiplication. The same Mathlib gap
+    applies. Reference: Reed & Simon Vol. II Theorem X.41. -/
+private axiom fermionicAnnihilationComponent_bounded_axiom
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    (f : h) (n : ℕ) :
+    ∃ C : ℝ, ∀ ψ : FermionNParticleSpaceAlg h (n + 1),
+      ‖fermionicAnnihilationComponent h f n ψ‖ ≤ C * ‖ψ‖
+
+/-- The continuous-linear-map upgrade of `fermionicCreationComponent`
+    (session 329 Commit 3). Built via `mkContinuousOfExistsBound` from the
+    boundedness axiom. Mirrors the Boson `creationComponentL`. -/
+noncomputable def fermionicCreationComponentL (f : h) (n : ℕ) :
+    FermionNParticleSpaceAlg h n →L[ℂ] FermionNParticleSpaceAlg h (n + 1) :=
+  LinearMap.mkContinuousOfExistsBound (fermionicCreationComponent h f n)
+    (fermionicCreationComponent_bounded_axiom h f n)
+
+/-- The continuous-linear-map upgrade of `fermionicAnnihilationComponent`
+    (session 329 Commit 3). Mirrors the Boson `annihilationComponentL`. -/
+noncomputable def fermionicAnnihilationComponentL (f : h) (n : ℕ) :
+    FermionNParticleSpaceAlg h (n + 1) →L[ℂ] FermionNParticleSpaceAlg h n :=
+  LinearMap.mkContinuousOfExistsBound (fermionicAnnihilationComponent h f n)
+    (fermionicAnnihilationComponent_bounded_axiom h f n)
+
+/-! ### Fermionic Hilbert-completion lifts (session 329 Commit 3)
+
+`fermionicCreationH` / `fermionicAnnihilationH` lift the algebraic
+continuous-linear-map operators `fermionicCreationComponentL` /
+`fermionicAnnihilationComponentL` to the Hilbert-completion
+`FermionNParticleSpace h n` via `ContinuousLinearMap.completion`
+(Mathlib's lift of a CLM through `UniformSpace.Completion`). This is
+the Fermion mirror of the Boson `creationH` / `annihilationH`. -/
+
+/-- **Fermionic creation lift to the Hilbert completion** (session 329).
+    Lifts `fermionicCreationComponentL h f n` from the algebraic CLM
+    `FermionNParticleSpaceAlg h n →L[ℂ] FermionNParticleSpaceAlg h (n+1)`
+    to the completion-typed CLM
+    `FermionNParticleSpace h n →L[ℂ] FermionNParticleSpace h (n+1)`. -/
+noncomputable def fermionicCreationH (f : h) (n : ℕ) :
+    FermionNParticleSpace h n →L[ℂ] FermionNParticleSpace h (n + 1) :=
+  (fermionicCreationComponentL h f n).completion
+
+/-- **Fermionic annihilation lift to the Hilbert completion** (session 329). -/
+noncomputable def fermionicAnnihilationH (f : h) (n : ℕ) :
+    FermionNParticleSpace h (n + 1) →L[ℂ] FermionNParticleSpace h n :=
+  (fermionicAnnihilationComponentL h f n).completion
+
 open Classical in
 /-- Fermionic creation operator c†(f) on F_-(h) for f ∈ h.
 
@@ -5171,10 +5115,13 @@ open Classical in
 noncomputable def creation (f : h) :
     FermiFockSpace h → FermiFockSpace h :=
   fun Ψ =>
-    let component : (n : ℕ) → FermionNParticleSpaceAlg h n := fun n =>
+    -- After session 329 Commit 3, `Ψ.1 n : FermionNParticleSpace h n`
+    -- (the Hilbert completion). Per-component creation uses `fermionicCreationH`,
+    -- the `ContinuousLinearMap.completion`-lift of `fermionicCreationComponentL`.
+    let component : (n : ℕ) → FermionNParticleSpace h n := fun n =>
       match n with
       | 0     => 0  -- c†(f) contributes nothing to the 0-particle sector
-      | n + 1 => fermionicCreationComponent h f n (Ψ.1 n)
+      | n + 1 => fermionicCreationH h f n (Ψ.1 n)
     -- c†(f) is unbounded: total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
@@ -5191,12 +5138,15 @@ open Classical in
     Satisfies c(f)|0⟩ = 0 (the vacuum contains no particles to annihilate),
     and together with creation satisfies the CAR: {c(f), c†(g)} = ⟨f,g⟩·I.
 
+    **Session 329** (Commit 3): operates on the Hilbert-completion type via
+    `fermionicAnnihilationH = fermionicAnnihilationComponentL.completion`.
+
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def annihilation (f : h) :
     FermiFockSpace h → FermiFockSpace h :=
   fun Ψ =>
-    let component : (n : ℕ) → FermionNParticleSpaceAlg h n := fun n =>
-      fermionicAnnihilationComponent h f n (Ψ.1 (n + 1))
+    let component : (n : ℕ) → FermionNParticleSpace h n := fun n =>
+      fermionicAnnihilationH h f n (Ψ.1 (n + 1))
     -- c(f) is unbounded: total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
@@ -5215,7 +5165,7 @@ theorem annihilation_zero (f : h) :
   suffices h_comp : ∀ n, (annihilation h f (0 : FermiFockSpace h)).1 n = 0 by
     apply Subtype.ext; funext n; exact h_comp n
   intro n
-  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpaceAlg h m) := fun _ => rfl
+  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpace h m) := fun _ => rfl
   show (annihilation h f (0 : FermiFockSpace h)).1 n = 0
   simp only [annihilation]
   split
@@ -5228,7 +5178,7 @@ theorem creation_zero (f : h) :
   suffices h_comp : ∀ n, (creation h f (0 : FermiFockSpace h)).1 n = 0 by
     apply Subtype.ext; funext n; exact h_comp n
   intro n
-  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpaceAlg h m) := fun _ => rfl
+  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpace h m) := fun _ => rfl
   show (creation h f (0 : FermiFockSpace h)).1 n = 0
   simp only [creation]
   split
@@ -5238,31 +5188,51 @@ theorem creation_zero (f : h) :
   · rfl
 
 /-- Helper: each component of fermionic `annihilation h f Ψ` at sector n is either 0
-(when the output is not square-summable) or `fermionicAnnihilationComponent h f n (Ψ.1 (n+1))`.
-This factorizes the dite branching. -/
+(when the output is not square-summable) or `fermionicAnnihilationH h f n (Ψ.1 (n+1))`.
+This factorizes the dite branching.
+
+**Session 329 (Commit 3):** updated to use the Hilbert-completion lift
+`fermionicAnnihilationH` instead of the algebraic `fermionicAnnihilationComponent`. -/
 theorem annihilation_component_eq (f : h) (Ψ : FermiFockSpace h) (n : ℕ) :
     (annihilation h f Ψ).1 n = 0 ∨
-    (annihilation h f Ψ).1 n = fermionicAnnihilationComponent h f n (Ψ.1 (n + 1)) := by
+    (annihilation h f Ψ).1 n = fermionicAnnihilationH h f n (Ψ.1 (n + 1)) := by
   simp only [annihilation]
   split
   · right; rfl
   · left; rfl
 
+/-- The 0-particle algebraic vacuum element of the algebraic exterior power
+    `Λ^0(h) = FermionNParticleSpaceAlg h 0`. The identity 1 ∈ ExteriorAlgebra ℂ h
+    lives in degree 0 (i.e. in `⋀[ℂ]^0 h = (ExteriorAlgebra.ι ℂ).range ^ 0 = ⊤`).
+    Session 329 Commit 3: this is the algebraic vacuum embedded into the
+    Hilbert-completion `FermionNParticleSpace h 0` via `Completion.toComplL`. -/
+noncomputable def vacuumAlg : FermionNParticleSpaceAlg h 0 :=
+  ⟨1,
+    set_option backward.isDefEq.respectTransparency false in by
+      simpa only [pow_zero, Submodule.one_eq_span, SetLike.mem_coe] using
+        Submodule.mem_span_singleton_self (1 : ExteriorAlgebra ℂ h)⟩
+
 /-- The fermionic Fock vacuum |0⟩: the state with zero particles in every sector.
 
     Ω = (1, 0, 0, ...) where the n=0 component is 1 ∈ ℂ ≅ Λ⁰(h)
-    and all higher components are 0 ∈ Λ^n(h).
+    embedded into the **completion** `FermionNParticleSpace h 0` via
+    `UniformSpace.Completion.toComplL`, and all higher components are
+    0 ∈ Λ^n(h).
 
     The vacuum is the unique (up to phase) unit vector in F_-(h) that is
-    annihilated by all annihilation operators: c(f)|0⟩ = 0 for all f ∈ h. -/
+    annihilated by all annihilation operators: c(f)|0⟩ = 0 for all f ∈ h.
+
+    **Session 329** (Commit 3 of `prop-2026-04-25-003`). The completion
+    coercion `(↑) : Λ^0 h → Completion (Λ^0 h)` is the
+    `UniformSpace.Completion.toComplL` isometric inclusion, which preserves
+    norms. -/
 noncomputable def vacuum : FermiFockSpace h :=
-  -- The n=0 sector element: 1 ∈ ⋀^0 h = (ExteriorAlgebra.ι ℂ).range ^ 0 = ⊤.
-  -- The identity 1 in the exterior algebra lives in degree 0.
+  -- Inject vacuumAlg into the Hilbert completion `FermionNParticleSpace h 0`
+  -- via the canonical Completion coercion (an isometric embedding), then
+  -- embed at index 0 of the lp direct sum.
   lp.single 2 0
-    (⟨1,
-      set_option backward.isDefEq.respectTransparency false in by
-        simpa only [pow_zero, Submodule.one_eq_span, SetLike.mem_coe] using
-          Submodule.mem_span_singleton_self (1 : ExteriorAlgebra ℂ h)⟩ : FermionNParticleSpaceAlg h 0)
+    ((UniformSpace.Completion.toComplL :
+        FermionNParticleSpaceAlg h 0 →L[ℂ] FermionNParticleSpace h 0) (vacuumAlg h))
 
 /-- Fermionic annihilation of the vacuum is zero: c(f)|0⟩ = 0.
 
@@ -5281,7 +5251,8 @@ theorem vacuum_annihilation (f : h) :
   change (annihilation h f (vacuum h)).1 n = 0
   simp only [annihilation]
   split
-  · simp only [hvac n, map_zero]
+  · -- Session 329 Commit 3: fermionicAnnihilationH is a CLM, so it sends 0 to 0.
+    simp only [hvac n, map_zero]
   · rfl
 
 /-- Applying creation to the vacuum produces a one-particle state at sector 1.
@@ -5296,7 +5267,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
     (creation h g (vacuum h)).1 n =
     match n with
     | 0 => 0
-    | 1 => fermionicCreationComponent h g 0 ((vacuum h).1 0)
+    | 1 => fermionicCreationH h g 0 ((vacuum h).1 0)
     | _ + 2 => 0 := by
   -- The creation component function on the vacuum has finite support (at most {1}).
   -- So Memℓp holds and the dite takes the positive branch.
@@ -5304,10 +5275,10 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
     simp only [vacuum]
     exact lp.single_apply_ne 2 0 _ (by omega : m + 1 ≠ 0)
   -- Define the component function
-  set component : (k : ℕ) → FermionNParticleSpaceAlg h k := fun k =>
+  set component : (k : ℕ) → FermionNParticleSpace h k := fun k =>
     match k with
     | 0 => 0
-    | k + 1 => fermionicCreationComponent h g k ((vacuum h).1 k) with hcomp
+    | k + 1 => fermionicCreationH h g k ((vacuum h).1 k) with hcomp
   -- Show component k = 0 for k ≠ 1
   have hcomp_eq : ∀ k, k ≠ 1 → component k = 0 := by
     intro k hk
@@ -5315,7 +5286,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
     | 0 => rfl
     | 1 => omega
     | k + 2 =>
-      change fermionicCreationComponent h g (k + 1) ((vacuum h).1 (k + 1)) = 0
+      change fermionicCreationH h g (k + 1) ((vacuum h).1 (k + 1)) = 0
       rw [hvac_succ]; exact map_zero _
   -- Show Memℓp
   have hmem : Memℓp component 2 := by
@@ -5334,7 +5305,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
   | 0 => rfl
   | 1 => rfl
   | n + 2 =>
-    change fermionicCreationComponent h g (n + 1) ((vacuum h).1 (n + 1)) = 0
+    change fermionicCreationH h g (n + 1) ((vacuum h).1 (n + 1)) = 0
     rw [hvac_succ]; exact map_zero _
 
 omit [CompleteSpace h] in
@@ -5424,13 +5395,12 @@ theorem car_vacuum (f g : h) :
   have hcv := creation_vacuum_component h g
   -- Set up the creation result
   set Ψ := creation h g (vacuum h) with hΨ_def
-  -- Annihilation component reads sector k+1 of creation-on-vacuum.
-  -- At k=0: nontrivial. At k>=1: zero (sector k+1 >= 2 is 0).
-  set ann_comp : (k : ℕ) → FermionNParticleSpaceAlg h k := fun k =>
-    fermionicAnnihilationComponent h f k (Ψ.1 (k + 1)) with hann_def
+  -- Per session 329 Commit 3: ann_comp now lives in FermionNParticleSpace (completion).
+  set ann_comp : (k : ℕ) → FermionNParticleSpace h k := fun k =>
+    fermionicAnnihilationH h f k (Ψ.1 (k + 1)) with hann_def
   have hann_zero : ∀ k, k ≥ 1 → ann_comp k = 0 := by
     intro k hk
-    change fermionicAnnihilationComponent h f k (Ψ.1 (k + 1)) = 0
+    change fermionicAnnihilationH h f k (Ψ.1 (k + 1)) = 0
     have : Ψ.1 (k + 1) = 0 := by
       have h2 : k + 1 ≥ 2 := by omega
       obtain ⟨m, hm⟩ : ∃ m, k + 1 = m + 2 := ⟨k - 1, by omega⟩
@@ -5447,57 +5417,89 @@ theorem car_vacuum (f g : h) :
       exact hk (hann_zero k this))
   match n with
   | 0 =>
-    -- LHS: fermionicAnnihilationComponent f 0 (fermionicCreationComponent g 0 (vacuum.1 0))
-    -- RHS: ⟨f,g⟩ • (vacuum h).1 0
+    -- LHS: fermionicAnnihilationH f 0 (Ψ.1 1) where Ψ.1 1 = fermionicCreationH g 0 ((vacuum h).1 0).
+    -- Using (vacuum h).1 0 = ↑(vacuumAlg h) (Completion.coe-image of the algebraic
+    -- vacuum), and ContinuousLinearMap.completion_apply_coe twice, we reduce
+    -- the LHS to ↑(fermionicAnnihilationComponent f 0 (fermionicCreationComponent g 0 vacuumAlg)).
+    -- Original computation proved this equals ⟨f,g⟩ • vacuumAlg, and Completion.coe_smul
+    -- gives ↑(⟨f,g⟩ • vacuumAlg) = ⟨f,g⟩ • ↑vacuumAlg = ⟨f,g⟩ • (vacuum h).1 0.
     change (annihilation h f Ψ).1 0 = _
     simp only [annihilation]
     rw [dif_pos hmem]
-    change fermionicAnnihilationComponent h f 0 (Ψ.1 1) = _
-    rw [show Ψ.1 1 = fermionicCreationComponent h g 0 ((vacuum h).1 0) from hcv 1]
-    -- Need: fermionicAnnihilationComponent f 0 (fermionicCreationComponent g 0 vac₀) = ⟨f,g⟩ • vac₀
-    set vac₀ := (vacuum h).1 0 with hvac₀_def
-    have hvac₀_val : (vac₀ : ↥(⋀[ℂ]^0 h)).val = (1 : ExteriorAlgebra ℂ h) := by
-      simp only [hvac₀_def, vacuum, lp.single_apply_self]
-    -- Creation: fermionicCreationComponent g 0 vac₀ = ⟨ι g * 1, ...⟩
-    have h_create_val :
-        (fermionicCreationComponent h g 0 vac₀ : ↥(⋀[ℂ]^1 h)).val =
-        (ExteriorAlgebra.ι ℂ (M := h)) g * (1 : ExteriorAlgebra ℂ h) := by
-      change (ExteriorAlgebra.ι ℂ (M := h)) g * (vac₀ : ↥(⋀[ℂ]^0 h)).val = _
-      rw [hvac₀_val]
-    -- Use car_sector_level with x = 1:
-    --   contractLeft d (ι g * 1) + ι g * contractLeft d 1 = ⟨f,g⟩ • 1
-    --   contractLeft d 1 = 0, so contractLeft d (ι g * 1) = ⟨f,g⟩ • 1
-    apply Subtype.ext
-    change CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
-        ((fermionicCreationComponent h g 0 vac₀ : ↥(⋀[ℂ]^1 h)).val) = _
-    rw [h_create_val]
-    have h_car := car_sector_level h f g (1 : ExteriorAlgebra ℂ h)
-    rw [CliffordAlgebra.contractLeft_one, mul_zero, add_zero] at h_car
-    rw [h_car]
-    -- RHS after Subtype.ext: the .val of ((⟨f,g⟩ • vacuum h).1 0)
-    -- We need: ⟨f,g⟩ • (1 : ExteriorAlgebra) = RHS.val
-    -- The RHS is the val of the n=0 component of ⟨f,g⟩ • vacuum h
-    -- ⟨f,g⟩ • vacuum h = ⟨f,g⟩ • lp.single 2 0 vac₀
-    -- (⟨f,g⟩ • lp.single 2 0 vac₀).1 0 = ⟨f,g⟩ • vac₀ (by lp.smul_apply)
-    -- vac₀.val = 1, so (⟨f,g⟩ • vac₀).val = ⟨f,g⟩ • 1
-    -- RHS: .val of ((⟨f,g⟩ • vacuum h).1 0)
-    -- = .val of (⟨f,g⟩ • vac₀)    (smul distributes over lp components)
-    -- = ⟨f,g⟩ • vac₀.val           (Submodule smul is smul on val)
-    -- = ⟨f,g⟩ • 1                  (by hvac₀_val)
-    -- = ⟨f,g⟩ * 1                  (smul = mul in algebra)
-    -- LHS is also ⟨f,g⟩ • 1 from h_car, QED.
+    show fermionicAnnihilationH h f 0 (Ψ.1 1) = _
+    rw [show Ψ.1 1 = fermionicCreationH h g 0 ((vacuum h).1 0) from hcv 1]
+    -- Reduce fermionicAnnihilationH and fermionicCreationH to algebraic versions via completion_apply_coe.
+    -- (vacuum h).1 0 = toComplL vacuumAlg = ↑vacuumAlg
+    have hvac0 : (vacuum h).1 0 =
+        ((vacuumAlg h : FermionNParticleSpaceAlg h 0) :
+          UniformSpace.Completion (FermionNParticleSpaceAlg h 0)) := by
+      simp only [vacuum, lp.single_apply_self]
+      rfl
+    rw [hvac0]
+    -- fermionicCreationH g 0 (↑vacuumAlg) = ↑(fermionicCreationComponentL g 0 vacuumAlg).
+    rw [show fermionicCreationH h g 0
+          ((vacuumAlg h : FermionNParticleSpaceAlg h 0) :
+            UniformSpace.Completion (FermionNParticleSpaceAlg h 0))
+        = ((fermionicCreationComponentL h g 0 (vacuumAlg h) : FermionNParticleSpaceAlg h 1) :
+            UniformSpace.Completion (FermionNParticleSpaceAlg h 1)) from
+      (fermionicCreationComponentL h g 0).completion_apply_coe (vacuumAlg h)]
+    -- fermionicAnnihilationH f 0 (↑(fermionicCreationComponentL g 0 vacuumAlg))
+    --   = ↑(fermionicAnnihilationComponentL f 0 (fermionicCreationComponentL g 0 vacuumAlg))
+    rw [show fermionicAnnihilationH h f 0
+          ((fermionicCreationComponentL h g 0 (vacuumAlg h) : FermionNParticleSpaceAlg h 1) :
+            UniformSpace.Completion (FermionNParticleSpaceAlg h 1))
+        = ((fermionicAnnihilationComponentL h f 0
+            (fermionicCreationComponentL h g 0 (vacuumAlg h)) : FermionNParticleSpaceAlg h 0) :
+            UniformSpace.Completion (FermionNParticleSpaceAlg h 0)) from
+      (fermionicAnnihilationComponentL h f 0).completion_apply_coe
+        (fermionicCreationComponentL h g 0 (vacuumAlg h))]
+    -- Algebraic claim: fermionicAnnihilationComponent f 0 (fermionicCreationComponent g 0 vacuumAlg)
+    --   = ⟨f, g⟩ • vacuumAlg. Same as the original car_vacuum sector-0 chain.
+    have h_alg : fermionicAnnihilationComponentL h f 0
+          (fermionicCreationComponentL h g 0 (vacuumAlg h)) =
+        (inner (𝕜 := ℂ) f g) • vacuumAlg h := by
+      change fermionicAnnihilationComponent h f 0
+          (fermionicCreationComponent h g 0 (vacuumAlg h)) =
+        (inner (𝕜 := ℂ) f g) • vacuumAlg h
+      -- Original car_vacuum sector-0 chain:
+      -- fermionicAnnihilationComponent f 0 (fermionicCreationComponent g 0 vac₀) = ⟨f,g⟩ • vac₀
+      have hvac₀_val : (vacuumAlg h : ↥(⋀[ℂ]^0 h)).val = (1 : ExteriorAlgebra ℂ h) := rfl
+      have h_create_val :
+          (fermionicCreationComponent h g 0 (vacuumAlg h) : ↥(⋀[ℂ]^1 h)).val =
+          (ExteriorAlgebra.ι ℂ (M := h)) g * (1 : ExteriorAlgebra ℂ h) := by
+        change (ExteriorAlgebra.ι ℂ (M := h)) g * (vacuumAlg h : ↥(⋀[ℂ]^0 h)).val = _
+        rw [hvac₀_val]
+      apply Subtype.ext
+      change CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+          ((fermionicCreationComponent h g 0 (vacuumAlg h) : ↥(⋀[ℂ]^1 h)).val) = _
+      rw [h_create_val]
+      have h_car := car_sector_level h f g (1 : ExteriorAlgebra ℂ h)
+      rw [CliffordAlgebra.contractLeft_one, mul_zero, add_zero] at h_car
+      rw [h_car]
+      rfl
+    rw [h_alg]
+    -- Goal: ↑(⟨f,g⟩ • vacuumAlg h) = (⟨f,g⟩ • vacuum h).1 0.
+    -- Use Completion.coe_smul + the lp.single_smul characterization.
+    rw [show ((((inner (𝕜 := ℂ) f g) • vacuumAlg h : FermionNParticleSpaceAlg h 0) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h 0)))
+        = (inner (𝕜 := ℂ) f g) •
+              ((vacuumAlg h : FermionNParticleSpaceAlg h 0) :
+                UniformSpace.Completion (FermionNParticleSpaceAlg h 0)) from
+      UniformSpace.Completion.coe_smul (inner (𝕜 := ℂ) f g) (vacuumAlg h)]
+    -- Goal: ⟨f,g⟩ • ↑(vacuumAlg h) = (⟨f,g⟩ • vacuum h).1 0.
+    rw [← hvac0]
     rfl
   | n + 1 =>
-    -- Both sides are 0 at sector n+1
     change (annihilation h f Ψ).1 (n + 1) = _
     simp only [annihilation]
     rw [dif_pos hmem]
-    change fermionicAnnihilationComponent h f (n + 1) (Ψ.1 (n + 2)) = _
+    show fermionicAnnihilationH h f (n + 1) (Ψ.1 (n + 2)) = _
     have : Ψ.1 (n + 2) = 0 := by
       rw [show n + 2 = (n) + 2 from rfl]; exact hcv (n + 2) ▸ rfl
     rw [this, map_zero]
+    -- RHS: smul on vacuum at sector n+1
     symm; change (inner (𝕜 := ℂ) f g) • (vacuum h).1 (n + 1) = 0
-    rw [show (vacuum h).1 (n + 1) = (0 : FermionNParticleSpaceAlg h (n + 1)) from by
+    rw [show (vacuum h).1 (n + 1) = (0 : FermionNParticleSpace h (n + 1)) from by
       simp [vacuum]]
     exact smul_zero _
 
@@ -5545,19 +5547,35 @@ theorem car (f g : h) (Ψ : FermiFockSpace h) :
 
 open Classical in
 /-- Helper: each component of `creation h f Φ` is either 0 (at sector 0, or when the
-output is not square-summable) or `fermionicCreationComponent h f n (Φ.1 n)` at sector n+1. -/
+output is not square-summable) or `fermionicCreationH h f n (Φ.1 n)` at sector n+1.
+
+**Session 329 (Commit 3):** updated to use the Hilbert-completion lift
+`fermionicCreationH` instead of the algebraic `fermionicCreationComponent`. -/
 private lemma creation_component_eq (f : h) (Φ : FermiFockSpace h) (n : ℕ) :
     (creation h f Φ).1 n =
     if _h_mem : Memℓp (fun n => match n with
-      | 0 => (0 : FermionNParticleSpaceAlg h 0)
-      | n + 1 => fermionicCreationComponent h f n (Φ.1 n)) 2 then
+      | 0 => (0 : FermionNParticleSpace h 0)
+      | n + 1 => fermionicCreationH h f n (Φ.1 n)) 2 then
       (match n with
-      | 0 => (0 : FermionNParticleSpaceAlg h 0)
-      | n + 1 => fermionicCreationComponent h f n (Φ.1 n))
-    else (0 : ↥(lp (fun n => FermionNParticleSpaceAlg h n) 2)).1 n := by
+      | 0 => (0 : FermionNParticleSpace h 0)
+      | n + 1 => fermionicCreationH h f n (Φ.1 n))
+    else (0 : ↥(lp (fun n => FermionNParticleSpace h n) 2)).1 n := by
   simp only [creation]
   split <;> rfl
 
+/-- **Pauli exclusion: c†(f)² = 0** for fermionic creation.
+
+    This is a direct consequence of `(ι f)² = 0` in the exterior algebra
+    (`ExteriorAlgebra.ι_sq_zero`), lifted to the Hilbert-completion type
+    via `ContinuousLinearMap.completion_apply_coe`. The algebraic identity
+    `fermionicCreationComponentL f (n+1) ∘ fermionicCreationComponentL f n = 0`
+    holds, and `(0).completion = 0` extends it to the completion.
+
+    **Session 329 (Commit 3):** the proof now goes through density extension:
+    `fermionicCreationH = (fermionicCreationComponentL).completion`, and the
+    composition of completions is the completion of the composition. Since
+    the algebraic composition is 0 (by Pauli at the algebraic level), the
+    completion-typed composition is also 0. -/
 theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
     creation h f (creation h f Ψ) = 0 := by
   -- The key identity is (ι f)² = 0 in the exterior algebra (ExteriorAlgebra.ι_sq_zero).
@@ -5569,39 +5587,72 @@ theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
     rw [h_comp m]
     rfl
   intro n
-  -- Approach: prove the result for each case of the outer dite and inner dite.
-  -- First, we define shorthands for the component functions.
-  -- For any Φ, creation h f Φ uses: let component := ...; dite (Memℓp component 2) ...
-  -- We need to handle the nested dites.
-  --
-  -- Key identity: for ANY Φ : FermiFockSpace h, and n ≥ 2,
-  --   if (creation h f Φ).1 n = fermionicCreationComponent h f (n-1) (Φ.1 (n-1))
-  --   then (creation h f (creation h f Ψ)).1 n involves ι f * ι f * x = 0.
-  --   If any dite returns 0, the output is also 0 since the map is linear (sends 0 to 0).
-  --
-  -- We proceed by analyzing (creation h f Ψ') where Ψ' = creation h f Ψ.
-  -- Split on the outer dite.
+  -- Helper: for any Φ, creation gives either 0 or the H-lift applied to Φ.1 n.
   have key : ∀ (Φ : FermiFockSpace h) (n : ℕ),
       (creation h f Φ).1 (n + 1) = 0 ∨
-      (creation h f Φ).1 (n + 1) = fermionicCreationComponent h f n (Φ.1 n) := by
+      (creation h f Φ).1 (n + 1) = fermionicCreationH h f n (Φ.1 n) := by
     intro Φ m
     simp only [creation]
     split
     · right; rfl
     · left; rfl
-  -- Now prove pauli: (creation f (creation f Ψ)).1 n = 0 for all n
+  -- Sector 0: always 0.
   have h_zero : ∀ (Φ : FermiFockSpace h), (creation h f Φ).1 0 = 0 := by
     intro Φ; simp only [creation]; split <;> rfl
-  -- For creation f X at sector 0: always 0.
-  -- For creation f X at sector n+1: either 0, or fermionicCreationComponent f n (X.1 n).
-  -- So creation f (creation f Ψ) at sector 0 = 0 ✓
-  -- At sector 1: either 0, or fermionicCreationComponent f 0 ((creation f Ψ).1 0)
-  --            = fermionicCreationComponent f 0 0 = 0 ✓
-  -- At sector n+2: either 0, or fermionicCreationComponent f (n+1) ((creation f Ψ).1 (n+1))
-  --   and (creation f Ψ).1 (n+1) is either 0 or fermionicCreationComponent f n (Ψ.1 n)
-  --   In either case: fermionicCreationComponent f (n+1) 0 = 0, or
-  --   fermionicCreationComponent f (n+1) (fermionicCreationComponent f n (Ψ.1 n))
-  --   = ι f * (ι f * x) = (ι f)² * x = 0 ✓
+  -- Algebraic Pauli at the component level: fermionicCreationComponent f (n+1) (fermionicCreationComponent f n x) = 0.
+  have alg_pauli_comp : ∀ (n : ℕ) (x : FermionNParticleSpaceAlg h n),
+      fermionicCreationComponent h f (n + 1)
+        (fermionicCreationComponent h f n x) = 0 := by
+    intro k x
+    apply Subtype.ext
+    simp only [fermionicCreationComponent, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul]
+    rfl
+  -- Density-extension Pauli at the H-lift level: fermionicCreationH f (n+1) (fermionicCreationH f n y) = 0.
+  -- Strategy: induction on `y` via `Completion.induction_on`. On the dense `coe`-image
+  -- of the algebraic space, both H-lifts reduce to component maps via
+  -- `ContinuousLinearMap.completion_apply_coe`, and the algebraic identity closes the goal.
+  have H_pauli : ∀ (n : ℕ) (y : FermionNParticleSpace h n),
+      fermionicCreationH h f (n + 1)
+        (fermionicCreationH h f n y) = 0 := by
+    intro k y
+    -- Define the predicate P(y) := composition of H-lifts at y is 0.
+    -- We'll show P holds on the dense `coe` image, then extend by closedness.
+    have h_continuous : Continuous (fun y : FermionNParticleSpace h k =>
+        fermionicCreationH h f (k + 1) (fermionicCreationH h f k y)) :=
+      (fermionicCreationH h f (k + 1)).continuous.comp
+        (fermionicCreationH h f k).continuous
+    refine UniformSpace.Completion.induction_on (p := fun y =>
+        fermionicCreationH h f (k + 1) (fermionicCreationH h f k y) = 0) y ?_ ?_
+    · -- IsClosed { y | LHS = 0 }: continuous function = constant 0 is closed.
+      exact isClosed_eq h_continuous continuous_const
+    · -- For coerced x, both H-lifts equal coe-of-component-map.
+      intro x
+      rw [show fermionicCreationH h f k
+              ((x : FermionNParticleSpaceAlg h k) :
+                UniformSpace.Completion (FermionNParticleSpaceAlg h k))
+          = ((fermionicCreationComponentL h f k x : FermionNParticleSpaceAlg h (k + 1)) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h (k + 1))) from
+        (fermionicCreationComponentL h f k).completion_apply_coe x]
+      rw [show fermionicCreationH h f (k + 1)
+              ((fermionicCreationComponentL h f k x : FermionNParticleSpaceAlg h (k + 1)) :
+                UniformSpace.Completion (FermionNParticleSpaceAlg h (k + 1)))
+          = ((fermionicCreationComponentL h f (k + 1)
+              (fermionicCreationComponentL h f k x) : FermionNParticleSpaceAlg h (k + 2)) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h (k + 2))) from
+        (fermionicCreationComponentL h f (k + 1)).completion_apply_coe
+          (fermionicCreationComponentL h f k x)]
+      -- Now reduce the algebraic CLM composition to the component composition,
+      -- which is 0 by alg_pauli_comp.
+      have h_alg : fermionicCreationComponentL h f (k + 1)
+            (fermionicCreationComponentL h f k x) = 0 := by
+        change fermionicCreationComponent h f (k + 1)
+          (fermionicCreationComponent h f k x) = 0
+        exact alg_pauli_comp k x
+      rw [h_alg]
+      -- Goal: (↑(0 : FermionNParticleSpaceAlg h (k+2)) : Completion ...) = 0.
+      exact UniformSpace.Completion.coe_zero
+  -- Now combine: (creation (creation Ψ)).1 n = 0.
   match n with
   | 0 => exact h_zero _
   | 1 =>
@@ -5614,11 +5665,7 @@ theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
     · rw [h1]
       rcases key Ψ n with h2 | h2
       · rw [h2]; exact map_zero _
-      · rw [h2]
-        apply Subtype.ext
-        simp only [fermionicCreationComponent, LinearMap.coe_mk, AddHom.coe_mk]
-        rw [← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul]
-        rfl
+      · rw [h2]; exact H_pauli n (Ψ.1 n)
 
 /-- **Annihilation squared is zero:** c(f)² = 0 for fermionic annihilation.
 
@@ -5643,37 +5690,73 @@ theorem annihilation_sq (f : h) (Ψ : FermiFockSpace h) :
     change (annihilation h f (annihilation h f Ψ)).1 m = (0 : FermiFockSpace h).1 m
     rw [h_comp m]; rfl
   intro n
-  -- Helper: for any Φ, annihilation at sector n is either 0 or the sector map applied
+  -- Helper: for any Φ, annihilation at sector n is either 0 or the H-lift applied
   have key : ∀ (Φ : FermiFockSpace h) (k : ℕ),
       (annihilation h f Φ).1 k = 0 ∨
-      (annihilation h f Φ).1 k = fermionicAnnihilationComponent h f k (Φ.1 (k + 1)) := by
+      (annihilation h f Φ).1 k = fermionicAnnihilationH h f k (Φ.1 (k + 1)) := by
     intro Φ k
     simp only [annihilation]
     split
     · right; rfl
     · left; rfl
+  -- Algebraic annihilation_sq at the component level: contractLeft squared = 0.
+  have alg_ann_sq_comp : ∀ (n : ℕ) (x : FermionNParticleSpaceAlg h (n + 2)),
+      fermionicAnnihilationComponent h f n
+        (fermionicAnnihilationComponent h f (n + 1) x) = 0 := by
+    intro k x
+    apply Subtype.ext
+    simp only [fermionicAnnihilationComponent, LinearMap.coe_mk, AddHom.coe_mk]
+    change CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+      (CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap) _) = _
+    rw [CliffordAlgebra.contractLeft_contractLeft]
+    rfl
+  -- Density-extension annihilation_sq at the H-lift level via Completion.induction_on.
+  have H_ann_sq : ∀ (n : ℕ) (y : FermionNParticleSpace h (n + 2)),
+      fermionicAnnihilationH h f n
+        (fermionicAnnihilationH h f (n + 1) y) = 0 := by
+    intro k y
+    have h_continuous : Continuous (fun y : FermionNParticleSpace h (k + 2) =>
+        fermionicAnnihilationH h f k (fermionicAnnihilationH h f (k + 1) y)) :=
+      (fermionicAnnihilationH h f k).continuous.comp
+        (fermionicAnnihilationH h f (k + 1)).continuous
+    refine UniformSpace.Completion.induction_on (p := fun y =>
+        fermionicAnnihilationH h f k (fermionicAnnihilationH h f (k + 1) y) = 0) y ?_ ?_
+    · exact isClosed_eq h_continuous continuous_const
+    · intro x
+      rw [show fermionicAnnihilationH h f (k + 1)
+              ((x : FermionNParticleSpaceAlg h (k + 2)) :
+                UniformSpace.Completion (FermionNParticleSpaceAlg h (k + 2)))
+          = ((fermionicAnnihilationComponentL h f (k + 1) x :
+                FermionNParticleSpaceAlg h (k + 1)) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h (k + 1))) from
+        (fermionicAnnihilationComponentL h f (k + 1)).completion_apply_coe x]
+      rw [show fermionicAnnihilationH h f k
+              ((fermionicAnnihilationComponentL h f (k + 1) x :
+                  FermionNParticleSpaceAlg h (k + 1)) :
+                UniformSpace.Completion (FermionNParticleSpaceAlg h (k + 1)))
+          = ((fermionicAnnihilationComponentL h f k
+              (fermionicAnnihilationComponentL h f (k + 1) x) :
+                FermionNParticleSpaceAlg h k) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h k)) from
+        (fermionicAnnihilationComponentL h f k).completion_apply_coe
+          (fermionicAnnihilationComponentL h f (k + 1) x)]
+      have h_alg : fermionicAnnihilationComponentL h f k
+            (fermionicAnnihilationComponentL h f (k + 1) x) = 0 := by
+        change fermionicAnnihilationComponent h f k
+          (fermionicAnnihilationComponent h f (k + 1) x) = 0
+        exact alg_ann_sq_comp k x
+      rw [h_alg]
+      exact UniformSpace.Completion.coe_zero
   -- For annihilation f X at sector n:
-  -- either 0, or fermionicAnnihilationComponent f n (X.1 (n+1))
+  -- either 0, or fermionicAnnihilationH f n (X.1 (n+1))
   -- For X = annihilation f Ψ:
-  --   X.1 (n+1) is either 0 or fermionicAnnihilationComponent f (n+1) (Ψ.1 (n+2))
-  --   In the 0 case: map_zero gives 0
-  --   In the nonzero case: the composition is contractLeft d (contractLeft d (Ψ.val))
-  --   which is 0 by contractLeft_contractLeft.
+  --   X.1 (n+1) is either 0 or fermionicAnnihilationH f (n+1) (Ψ.1 (n+2))
   rcases key (annihilation h f Ψ) n with h1 | h1
   · exact h1
   · rw [h1]
     rcases key Ψ (n + 1) with h2 | h2
     · rw [h2]; exact map_zero _
-    · rw [h2]
-      -- Core: fermionicAnnihilationComponent f n (fermionicAnnihilationComponent f (n+1) (Ψ.1 (n+2)))
-      -- = ⟨contractLeft d (contractLeft d x), ...⟩ = ⟨0, ...⟩ = 0
-      apply Subtype.ext
-      simp only [fermionicAnnihilationComponent, LinearMap.coe_mk, AddHom.coe_mk]
-      -- Goal: contractLeft d (contractLeft d x.val) = (0 : ↥(⋀[ℂ]^n h)).val
-      change CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
-        (CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap) _) = _
-      rw [CliffordAlgebra.contractLeft_contractLeft]
-      rfl
+    · rw [h2]; exact H_ann_sq n (Ψ.1 (n + 2))
 
 end FermiFockSpace
 

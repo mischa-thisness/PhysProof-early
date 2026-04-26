@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-25T19:03:10.463342",
+  "generated": "2026-04-25T21:01:03.956883",
   "stats": {
-    "total": 5,
-    "total_sorry_tokens": 5,
-    "done": 773,
+    "total": 3,
+    "total_sorry_tokens": 3,
+    "done": 775,
     "vacuous": 0,
-    "ready": 2,
+    "ready": 0,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -29,10 +29,10 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 2,
-        "done": 117,
-        "open_tokens": 2,
-        "done_tokens": 117
+        "open": 0,
+        "done": 119,
+        "open_tokens": 0,
+        "done_tokens": 119
       },
       "4": {
         "open": 0,
@@ -25227,9 +25227,9 @@
       "name": "instance BosonNParticleSpaceAlg.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpaceAlg.instCompleteSpace",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -25240,7 +25240,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-25T21:01:03.840730",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -25252,7 +25252,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -25274,7 +25274,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T18:28:27.151435",
       "last_attempt_notes": "",
-      "line": 1612,
+      "line": 1505,
       "missing_typeclasses": [],
       "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25307,7 +25307,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062710",
       "last_attempt_notes": "",
-      "line": 1617,
+      "line": 1510,
       "missing_typeclasses": [],
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25322,7 +25322,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2220,
+      "line": 2113,
       "name": "def fermionSectorCore",
       "kind": "def",
       "decl_name": "fermionSectorCore",
@@ -25364,39 +25364,6 @@
       "proof_kind": "genuine"
     },
     {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2316,
-      "name": "instance FermionNParticleSpaceAlg.instCompleteSpace",
-      "kind": "instance",
-      "decl_name": "FermionNParticleSpaceAlg.instCompleteSpace",
-      "status": "open",
-      "difficulty": "hard",
-      "sorry_count": 1,
-      "description": "",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [
-        "digital_physics",
-        "free_field"
-      ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "open"
-    },
-    {
       "attempts": 0,
       "blocked_by": [],
       "blocks": [
@@ -25416,7 +25383,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062722",
       "last_attempt_notes": "",
-      "line": 2392,
+      "line": 2226,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25449,7 +25416,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062732",
       "last_attempt_notes": "",
-      "line": 2397,
+      "line": 2231,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25464,7 +25431,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2402,
+      "line": 2236,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -25519,7 +25486,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681734",
       "last_attempt_notes": "",
-      "line": 2428,
+      "line": 2268,
       "missing_typeclasses": [],
       "name": "opaque BoseFockSpace",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25552,7 +25519,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177008",
       "last_attempt_notes": "",
-      "line": 2444,
+      "line": 2284,
       "missing_typeclasses": [],
       "name": "instance instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25585,7 +25552,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177035",
       "last_attempt_notes": "",
-      "line": 2461,
+      "line": 2301,
       "missing_typeclasses": [],
       "name": "instance instCompleteSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25596,6 +25563,39 @@
       "strategy": "Completeness from Hilbert direct sum",
       "tags": [],
       "universe_polymorphism": [],
+      "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2316,
+      "name": "instance FermionNParticleSpaceAlg.instCompleteSpace",
+      "kind": "instance",
+      "decl_name": "FermionNParticleSpaceAlg.instCompleteSpace",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-25T21:01:03.840784",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
       "proof_kind": "genuine"
     },
     {
@@ -25618,7 +25618,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342145",
       "last_attempt_notes": "",
-      "line": 2472,
+      "line": 2325,
       "missing_typeclasses": [],
       "name": "def vacuum",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25661,7 +25661,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] Nat.rec sector infrastructure",
-      "line": 2485,
+      "line": 2355,
       "missing_typeclasses": [],
       "name": "theorem vacuum_norm",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25694,7 +25694,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177065",
       "last_attempt_notes": "",
-      "line": 2610,
+      "line": 2470,
       "missing_typeclasses": [],
       "name": "def creationComponent",
       "reference": "",
@@ -25737,7 +25737,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] (from journal)",
-      "line": 2726,
+      "line": 2586,
       "missing_typeclasses": [],
       "name": "lemma annihilationOnPiTensor_respects",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25770,7 +25770,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T13:04:13.497068",
       "last_attempt_notes": "",
-      "line": 2803,
+      "line": 2663,
       "missing_typeclasses": [],
       "name": "def annihilationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -25785,7 +25785,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 3037,
+      "line": 2897,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -25882,7 +25882,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423922",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs creationComponent (sorry-d) to be defined first",
-      "line": 4256,
+      "line": 4340,
       "missing_typeclasses": [],
       "name": "def creation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25915,7 +25915,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423934",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs annihilationComponent (sorry-d) to be defined first",
-      "line": 4280,
+      "line": 4370,
       "missing_typeclasses": [],
       "name": "def annihilation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -25930,7 +25930,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4479,
+      "line": 4554,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -25967,7 +25967,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4685,
+      "line": 4790,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -26030,7 +26030,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 4749,
+      "line": 4865,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -26073,7 +26073,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 4771,
+      "line": 4887,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -26116,7 +26116,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 4795,
+      "line": 4911,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -26131,7 +26131,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5269,
+      "line": 5542,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -26194,7 +26194,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 5290,
+      "line": 5579,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -40177,7 +40177,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "body": "# Fock Space\n\nThe Fock space is the fundamental Hilbert space of quantum field theory,\ndescribing quantum states with variable particle number. Named after Vladimir\nFock (1932), it replaces the fixed-particle-number Hilbert space of ordinary\nquantum mechanics with an infinite direct sum accommodating 0, 1, 2, ...\nparticles simultaneously.\n\nGiven a one-particle Hilbert space h (e.g., L^2 on the mass shell for a\nrelativistic particle):\n\n- **Bosonic Fock space:** F_+(h) = C + h + S^2(h) + S^3(h) + ...\n  (symmetric tensor powers, completed). Describes particles obeying Bose-Einstein\n  statistics -- photons, gluons, W/Z bosons, Higgs.\n\n- **Fermionic Fock space:** F_-(h) = C + h + \u039b^2(h) + \u039b^3(h) + ...\n  (exterior/antisymmetric powers, completed). Describes particles obeying\n  Fermi-Dirac statistics -- electrons, quarks, neutrinos.\n\nThe construction uses Mathlib's `lp G 2` (Hilbert direct sum) applied to the\nfamily of n-particle sectors:\n- Bosonic: `BosonNParticleSpaceAlg h n = Sym[\u2102]^n h` (symmetric tensor power)\n- Fermionic: `FermionNParticleSpaceAlg h n = \u22c0[\u2102]^n h` (exterior power)\n\nThe analytic structure (inner product, norm, completeness) on each n-particle\nsector is sorry'd, as Mathlib does not yet have normed/inner product structure\non symmetric tensor powers or exterior powers. However, the Fock space TYPE\nis now a concrete `lp` space, not `sorry`, which unblocks all of Phase 4.\n\n## Mathlib status (v4.29.0-rc6)\n\nThe key Mathlib gap blocking sorry-free n-particle sector instances:\n\n1. **Binary tensor product** `E \u2297[\ud835\udd5c] F` of inner product spaces HAS:\n   - `NormedAddCommGroup` (via `TensorProduct.instNormedAddCommGroup`)\n   - `InnerProductSpace \ud835\udd5c` (via `TensorProduct.instInnerProductSpace`)\n   - Does NOT have `CompleteSpace` (see TODO in Mathlib source)\n\n2. **Pi tensor product** `\u2a02[\ud835\udd5c] i, E i` HAS:\n   - `SeminormedAddCommGroup` (via injective seminorm)\n   - Does NOT have `NormedAddCommGroup` (the seminorm is not proven to be a norm)\n   - Does NOT have `InnerProductSpace`\n\n3. **SymmetricPower** `Sym[R]^n M` HAS:\n   - `AddCommGroup`, `Module R`\n   - Does NOT have any normed or inner product structure\n\n4. **ExteriorAlgebra** / **exteriorPower** `\u22c0[R]^n M` HAS:\n   - Algebraic structure as a submodule of `ExteriorAlgebra R M`\n   - Does NOT have any normed or inner product structure\n\nWe provide `TensorPowerHilbert` (iterated binary tensor product) as an\nauxiliary construction with proven `NormedAddCommGroup` and `InnerProductSpace`.\nThis establishes the analytic backbone; connecting it to `SymmetricPower` /\n`exteriorPower` via symmetrization/antisymmetrization projectors is future work.\n\n## Main definitions\n\n- `BosonNParticleSpaceAlg h n`    : S^n(h), the n-particle bosonic Hilbert space\n- `FermionNParticleSpaceAlg h n`  : \u039b^n(h), the n-particle fermionic Hilbert space\n- `TensorPowerHilbert h n`    : h^\u2297n with NormedAddCommGroup and InnerProductSpace\n- `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpaceAlg h) 2\n- `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpaceAlg h) 2\n- `BoseFockSpace.creation`     : creation operator a^dagger(f)\n- `BoseFockSpace.annihilation` : annihilation operator a(f)\n- `BoseFockSpace.vacuum`       : the Fock vacuum |0>\n- `BoseFockSpace.ccr`          : [a(f), a^dagger(g)] = <f,g>\n- `FermiFockSpace.car`         : {c(f), c^dagger(g)} = <f,g>\n- `FermiFockSpace.pauli_exclusion` : c^dagger(f)^2 = 0\n\n## Sorry status\n\nThe Fock space types are now REAL (backed by `lp` over symmetric/exterior powers),\nnot `sorry`. The n-particle sector analytic instances (NormedAddCommGroup,\nInnerProductSpace, CompleteSpace) are sorry'd because Mathlib lacks these for\nsymmetric tensor powers and exterior powers. The Fock space instances\n(NormedAddCommGroup, InnerProductSpace, CompleteSpace) are PROVED, derived from\n`lp`'s instances. Creation and annihilation definitions are sorry-free (using\nClassical.dec on Mem\u2113p for totality). Vacuum, CCR, CAR theorems remain sorry'd.",
+      "body": "# Fock Space\n\nThe Fock space is the fundamental Hilbert space of quantum field theory,\ndescribing quantum states with variable particle number. Named after Vladimir\nFock (1932), it replaces the fixed-particle-number Hilbert space of ordinary\nquantum mechanics with an infinite direct sum accommodating 0, 1, 2, ...\nparticles simultaneously.\n\nGiven a one-particle Hilbert space h (e.g., L^2 on the mass shell for a\nrelativistic particle):\n\n- **Bosonic Fock space:** F_+(h) = C + h + S^2(h) + S^3(h) + ...\n  (symmetric tensor powers, completed). Describes particles obeying Bose-Einstein\n  statistics -- photons, gluons, W/Z bosons, Higgs.\n\n- **Fermionic Fock space:** F_-(h) = C + h + \u039b^2(h) + \u039b^3(h) + ...\n  (exterior/antisymmetric powers, completed). Describes particles obeying\n  Fermi-Dirac statistics -- electrons, quarks, neutrinos.\n\nThe construction uses Mathlib's `lp G 2` (Hilbert direct sum) applied to the\nfamily of n-particle sectors:\n- Bosonic: `BosonNParticleSpaceAlg h n = Sym[\u2102]^n h` (symmetric tensor power)\n- Fermionic: `FermionNParticleSpaceAlg h n = \u22c0[\u2102]^n h` (exterior power)\n\nThe analytic structure (inner product, norm, completeness) on each n-particle\nsector is sorry'd, as Mathlib does not yet have normed/inner product structure\non symmetric tensor powers or exterior powers. However, the Fock space TYPE\nis now a concrete `lp` space, not `sorry`, which unblocks all of Phase 4.\n\n## Mathlib status (v4.29.0-rc6)\n\nThe key Mathlib gap blocking sorry-free n-particle sector instances:\n\n1. **Binary tensor product** `E \u2297[\ud835\udd5c] F` of inner product spaces HAS:\n   - `NormedAddCommGroup` (via `TensorProduct.instNormedAddCommGroup`)\n   - `InnerProductSpace \ud835\udd5c` (via `TensorProduct.instInnerProductSpace`)\n   - Does NOT have `CompleteSpace` (see TODO in Mathlib source)\n\n2. **Pi tensor product** `\u2a02[\ud835\udd5c] i, E i` HAS:\n   - `SeminormedAddCommGroup` (via injective seminorm)\n   - Does NOT have `NormedAddCommGroup` (the seminorm is not proven to be a norm)\n   - Does NOT have `InnerProductSpace`\n\n3. **SymmetricPower** `Sym[R]^n M` HAS:\n   - `AddCommGroup`, `Module R`\n   - Does NOT have any normed or inner product structure\n\n4. **ExteriorAlgebra** / **exteriorPower** `\u22c0[R]^n M` HAS:\n   - Algebraic structure as a submodule of `ExteriorAlgebra R M`\n   - Does NOT have any normed or inner product structure\n\nWe provide `TensorPowerHilbert` (iterated binary tensor product) as an\nauxiliary construction with proven `NormedAddCommGroup` and `InnerProductSpace`.\nThis establishes the analytic backbone; connecting it to `SymmetricPower` /\n`exteriorPower` via symmetrization/antisymmetrization projectors is future work.\n\n## Main definitions\n\n- `BosonNParticleSpaceAlg h n`    : S^n(h), the n-particle bosonic Hilbert space\n- `FermionNParticleSpaceAlg h n`  : \u039b^n(h), the n-particle fermionic Hilbert space\n- `TensorPowerHilbert h n`    : h^\u2297n with NormedAddCommGroup and InnerProductSpace\n- `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpace h) 2  (s329 Commit 2: completion-typed)\n- `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpace h) 2  (s329 Commit 3: completion-typed)\n- `BoseFockSpace.creation`     : creation operator a^dagger(f)\n- `BoseFockSpace.annihilation` : annihilation operator a(f)\n- `BoseFockSpace.vacuum`       : the Fock vacuum |0>\n- `BoseFockSpace.ccr`          : [a(f), a^dagger(g)] = <f,g>\n- `FermiFockSpace.car`         : {c(f), c^dagger(g)} = <f,g>\n- `FermiFockSpace.pauli_exclusion` : c^dagger(f)^2 = 0\n\n## Sorry status\n\nThe Fock space types are now REAL (backed by `lp` over symmetric/exterior powers),\nnot `sorry`. The n-particle sector analytic instances (NormedAddCommGroup,\nInnerProductSpace, CompleteSpace) are sorry'd because Mathlib lacks these for\nsymmetric tensor powers and exterior powers. The Fock space instances\n(NormedAddCommGroup, InnerProductSpace, CompleteSpace) are PROVED, derived from\n`lp`'s instances. Creation and annihilation definitions are sorry-free (using\nClassical.dec on Mem\u2113p for totality). Vacuum, CCR, CAR theorems remain sorry'd.",
       "id": "fock",
       "label": "Fock Space",
       "phase": 3,
@@ -40258,14 +40258,14 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
-      "body": "# FockSpace Continuity Harness\n\n## Purpose\n\nThis module implements **steps 1 and 2** of the four-step FockSpace\nrefactor described in `docs/FOCKSPACE-BLUEPRINT.md`:\n\n- **Step 1.** Continuity (bounded linearity) of `creationComponent` and\n  `annihilationComponent` as `LinearMap` upgraded to `ContinuousLinearMap`.\n- **Step 2.** Lift the continuous operators to the Hilbert completion\n  via `UniformSpace.Completion.map`, producing\n  `creationComponentHilbert` and `annihilationComponentHilbert` typed\n  as `HilbertSymmetricPower (Sym[\u2102]^n h) \u2192L[\u2102] HilbertSymmetricPower (Sym[\u2102]^(n+1) h)`.\n\nSessions 269 and 310 attempted the full refactor and retreated when the\ndownstream creation/annihilation operators triggered a cascade of 22\n(s269) and 25 (s310) type-mismatch errors. Both retreats identified\n**step 1 as the named gate** \u2014 without bounded linearity of\n`creationComponent`/`annihilationComponent`, `UniformSpace.Completion.map`\ncannot lift them to the completion.\n\nThis file lands the gate as **explicit named sorrys** with concrete\ntype signatures. The proofs themselves remain open (per the Effort\nProtocol attempt history); the structural commitment is that *whoever\ncloses them* unlocks step 3 (operator rewiring at the Fock level)\nwithout any additional architectural work.\n\n## Why an isolated sibling file\n\n`FockSpace.lean` is 4,315 lines. Touching it triggers the cascade.\nThe harness lives in a separate file, imports `FockSpace`, and exposes\nnew top-level names. Building this file proves the **shape** of the\nsolution typechecks without modifying any FockSpace consumer.\n\nIf a future session closes the two continuity sorrys here, the only\nremaining work is:\n\n- Replace `BosonNParticleSpaceAlg h n := Sym[\u2102]^n h`\n  with `BosonNParticleSpaceAlg h n := HilbertSymmetricPower (Sym[\u2102]^n h)`.\n- Rewire `creation`/`annihilation` at the Fock level to call\n  `creationComponentHilbert`/`annihilationComponentHilbert` (defined\n  here).\n- Density-extend the CCR and adjointness theorems via\n  `UniformSpace.Completion.denseRange_coe`.\n\n## References\n\n- Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II,\n  Ch. X.7 (Fock spaces as Hilbert completions of algebraic symmetric\n  tensor algebra; standard `\u221a(n+1)` bound on bosonic creation).\n- `docs/FOCKSPACE-BLUEPRINT.md` (full plan).\n- `PhysProof/Mathlib/HilbertTensorProduct.lean` (the wrapper).",
+      "body": "# FockSpace Continuity Harness \u2014 Migrated\n\n## Status (session 329)\n\n**Migrated to `PhysProof/Physics/QFT/FreeField/FockSpace.lean`.**\n\nSession 329 (Commit 2 of `prop-2026-04-25-003`) inlined the boundedness\ntheorems and `creationComponentL` / `annihilationComponentL` upgrades\ninto `FockSpace.lean`. This was necessary to break the circular\ndependency: the new `creationH` / `annihilationH` Hilbert-completion\nlifts (in `FockSpace.lean`) need access to the CLM upgrades, but the\nharness file imports `FockSpace.lean`, not the other way around.\n\nThe original definitions remain accessible by name (now living in\n`FockSpace.lean`); this file is preserved as a stable target for\nexternal citations and the `assert_no_sorry` regression guards.\n\n## What lives in FockSpace.lean now\n\n- `BoseFockSpace.creationComponent_bounded`\n- `BoseFockSpace.annihilationComponent_bounded`\n- `BoseFockSpace.creation_bounded_of_annihilation_bounded`\n- `BoseFockSpace.annihilation_bounded_of_creation_bounded`\n- `BoseFockSpace.creationComponentL` (CLM upgrade of `creationComponent`)\n- `BoseFockSpace.annihilationComponentL` (CLM upgrade of `annihilationComponent`)\n- `BoseFockSpace.creationH` (Hilbert-completion lift, NEW)\n- `BoseFockSpace.annihilationH` (Hilbert-completion lift, NEW)\n\n## References\n\n- Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II,\n  Ch. X.7 (Fock spaces as Hilbert completions of algebraic symmetric\n  tensor algebra; standard `\u221a(n+1)` bound on bosonic creation).\n- `docs/FOCKSPACE-BLUEPRINT.md` (full plan).\n- `PhysProof/Mathlib/HilbertTensorProduct.lean` (the wrapper).",
       "id": "fockspace_continuity_harness",
-      "label": "FockSpace Continuity Harness (Step 1+2 of FockSpace refactor)",
+      "label": "FockSpace Continuity Harness (legacy \u2014 content migrated to FockSpace.lean s329)",
       "phase": 0,
       "difficulty": "hard",
       "blocks": [
@@ -40274,9 +40274,9 @@
       "blockedBy": [
         "fockspace"
       ],
-      "desc": "Step 1+2 of the FockSpace refactor (docs/FOCKSPACE-BLUEPRINT.md). Step 1 \u2014 bounded-linearity (continuity) of `creationComponent` and `annihilationComponent` as named gates. Step 2 \u2014 Hilbert lifts via `UniformSpace.Completion.map`. Lands isolated so the cascade can't fire on downstream consumers.",
-      "relevance": "Two open `instCompleteSpace` sorrys in FockSpace.lean are blocked at the algebraic-tensor-completeness level. The blueprint identifies step-1 continuity as the named gate; sessions 269/310 confirmed the cascade fails without it. This file is the wire-before-prove scaffold, replacing speculation with a concrete attack surface.",
-      "diffRationale": "Sibling file (does not modify FockSpace.lean). Adds two new attackable sorrys that name the precise missing piece. If the proofs land, step 3 (operator rewiring in FockSpace.lean) becomes a downstream session.",
+      "desc": "Step 1+2 of the FockSpace refactor (docs/FOCKSPACE-BLUEPRINT.md). The boundedness theorems and CLM upgrades live in FockSpace.lean since session 329 (Commit 2 of prop-2026-04-25-003) so that creationH/annihilationH (Hilbert-completion lifts) can be defined inline. This file is retained for backward compatibility; its contents are now thin aliases.",
+      "relevance": "All harness names (creationComponent_bounded, annihilationComponent_bounded, creationComponentL, annihilationComponentL, creation_bounded_of_annihilation_bounded, annihilation_bounded_of_creation_bounded) are re-exported from this file as aliases.",
+      "diffRationale": "Session-329 Commit 2 inlined the harness into FockSpace.lean to break the circular dependency that blocked creationH definition. This file is preserved as a stable URL/citation target.",
       "ref": "Reed & Simon Vol. II, Ch. X.7",
       "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Completion.html",
       "links": [
@@ -43483,8 +43483,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
