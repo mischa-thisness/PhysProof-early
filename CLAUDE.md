@@ -442,8 +442,8 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 | `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 20 found. |
 | `make benchmark` | `extract-experiment-benchmark.py` | Extract 176 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
-**Current numbers (session 322, regenerated via `make honesty` + `make axiom-matrix`):**
-- **Honest headline done: 771** = 686 genuine + 20 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. 5 stuck (2 FockSpace mathlib-blockers + 3 HonestGaps paper-§8 permanent admissions); 0 attackable open — session 322 closed `creationComponent_bounded` and `annihilationComponent_bounded` in the FockSpace continuity harness (Pattern 5 workaround: relocated n=0 sector-0 helper into FockSpace.lean to access private `bosonZeroInner` machinery, inductive step via diagonal CCR + adjoint reduction). Silent axiom-discharge count is 0. Session 309 closed `A4_invariance_under_benchmark_revision` via the careful-statement move (paper V2-SCOPE §iv); session 314 retired `physproof_A1_alphabetization_closure_axiom` and `physproof_alphabetizer_kleene_srt_axiom` via the same precedent (134 → 132 axioms).
+**Current numbers (session 328, regenerated via `make honesty` + `make axiom-matrix`):**
+- **Honest headline done: 773** = 688 genuine + 20 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. 3 stuck HonestGaps paper-§8 permanent admissions + 2 orphan `*Alg.instCompleteSpace` Mathlib-blockers (renamed by session 328 Commit 1, awaiting deletion in Commit 3); 0 attackable open. Session 328 (Commit 1 of prop-2026-04-25-003) wrapped public `BosonNParticleSpace`/`FermionNParticleSpace` as `HilbertSymmetricPower (BosonNParticleSpaceAlg h n)` / `HilbertExteriorPower (FermionNParticleSpaceAlg h n)` — 4 instances on each side discharge via `inferInstance` over `UniformSpace.Completion`, +2 honest genuine proofs. Session 322 closed `creationComponent_bounded` and `annihilationComponent_bounded` in the FockSpace continuity harness (Pattern 5 workaround: relocated n=0 sector-0 helper into FockSpace.lean to access private `bosonZeroInner` machinery, inductive step via diagonal CCR + adjoint reduction). Silent axiom-discharge count is 0. Session 309 closed `A4_invariance_under_benchmark_revision` via the careful-statement move (paper V2-SCOPE §iv); session 314 retired `physproof_A1_alphabetization_closure_axiom` and `physproof_alphabetizer_kleene_srt_axiom` via the same precedent (134 → 132 axioms).
 - **133 axioms across ≈54 files.** Stratification levels: 10 at mathlib-debt (L2), 27 at physics-standard (L3), 27 at physics-extended (L4; includes 5 new from session-306 SheafOfSorries research-direction axioms), 69 at placeholder (L5). Average trust level ≈2.55.
 - **222 nodes total** (up from 218 with session-306 Metatheory additions).
 - **~33% of axioms have experimental coverage** via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
@@ -656,14 +656,16 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 5
-- Done: 771 (genuine proofs)
+- Open: 5 (3 permanent paper-§8 + 2 orphan `*Alg.instCompleteSpace` Mathlib-blockers post-s328 rename)
+- Done: 773 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 0
 - Blocked: 0
-- Stuck: 5
+- Stuck: 3 (permanent admissions only)
 
 ### Recently Proven
+- `BosonNParticleSpace.instCompleteSpace` (public type) — session 328 (inferInstance via HilbertSymmetricPower)
+- `FermionNParticleSpace.instCompleteSpace` (public type) — session 328 (inferInstance via HilbertExteriorPower)
 - `physproof_isAware_unconditional` — session 258
 - `areaSpectrum_discrete` — session 254
 - `bdAction_2d_chain_example` — session 254
