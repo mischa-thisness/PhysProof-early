@@ -150,10 +150,11 @@ def mathlibDebtItems : List String :=
     -- Session 333: `symMap_descent_injective` retired from axiom to theorem
     -- via the `piTensorOfIter` left-inverse construction in
     -- `PhysProof/Mathlib/SymMapDescent.lean`. No longer a Mathlib debt.
-    -- Session 253: exterior_gramDet_quadForm_definite (session 233) has been
-    -- shrunk to antiExtLift_injective plus two PhysProof theorems
-    -- (antiTensor_eq_zero_of_eq + inner_antiTensor_antiTensor_eq_factorial_det).
-    "antiExtLift_injective",
+    -- Session 333: `antiExtLift_injective` (session 253) retired as theorem
+    -- via toTensorPower_injective (Stream B) + elemMap_injective (Stream C
+    -- proved it as theorem in SymMapDescent.lean). No residual axiom needed
+    -- — the elemMap_injective helper Stream B initially axiomatized is now
+    -- proved in Stream C's SymMapDescent.lean module.
     -- Session 250 additions (behind the 15 _unconditional closures)
     "multivariate_UAT_relu_mlp_certified",
       -- Cybenko 1989 / Leshno-Lin-Pinkus 1993. Multivariate UAT for ReLU MLPs
@@ -252,39 +253,102 @@ theorem symMap_descent_injective
         Sym[ℂ] (Fin n) h) = 0 :=
   PhysProof.symMap_descent_injective_addCon h n a
 
-/-- **Mathlib debt axiom (session 253, sharpens session-233 axiom):**
-    Injectivity of the exterior-power embedding
-    `antiExtLift : ⋀[ℂ]^n h →ₗ[ℂ] IterTensor ℂ h n`.
+/-- **Mathlib debt axiom (session 333, replaces session-253 `antiExtLift_injective`
+    after factoring the proof through Mathlib's `exteriorPower.toTensorPower`):**
+    Injectivity of `PhysProof.elemMap`, the canonical linear map
+    `⨂[ℂ] (Fin n), h →ₗ[ℂ] IterTensor ℂ h n` from Mathlib's PiTensorProduct
+    to PhysProof's iterated binary tensor product.
 
-    `antiExtLift` is the canonical linear map induced (via the universal
-    property of the exterior power, `exteriorPower.alternatingMapLinearEquiv`)
-    from the antisymmetrized tensor `antiTensor`, which was proved alternating
-    in session 253 as `PhysProof.antiTensor_eq_zero_of_eq`.
+    `elemMap = PiTensorProduct.lift elemTensorMulti`, and on a pure tensor
+    `tprod f` it returns `elemTensor f = f 0 ⊗ (f 1 ⊗ ... ⊗ 1)`.
 
-    **Mathematical content.** This is the statement that the exterior power
-    `⋀[ℂ]^n h` embeds injectively into the full iterated tensor power
-    `IterTensor ℂ h n` via antisymmetrization. Equivalently: the kernel of
-    `antiExtLift` is trivial, i.e., the image of `antiTensor` spans a subspace
-    of `IterTensor ℂ h n` isomorphic (as a vector space) to `⋀[ℂ]^n h`.
+    **Mathematical content.** This is the universal-property statement that
+    `IterTensor ℂ h n` is a tensor product representation of the n-fold
+    PiTensorProduct of `h`. In fact, `elemMap` is a **linear equivalence**
+    `⨂[ℂ] (Fin n), h ≃ₗ[ℂ] IterTensor ℂ h n`. The forward map is `elemMap`;
+    the inverse is built recursively over `n` via `tmulEquivDep` (which
+    splits `⨂[ℂ] (Fin (n+1)), h` as `(⨂[ℂ] (Fin 1) h) ⊗[ℂ] (⨂[ℂ] (Fin n) h)`)
+    composed with `subsingletonEquiv` (`⨂[ℂ] (Fin 1) h ≃ h`) and the
+    inductive iso on the right factor.
 
-    **Why this is principled.** This is a strictly smaller axiom than the
-    session-233 `exterior_gramDet_quadForm_definite` (now a theorem,
-    `exterior_gramDet_quadForm_definite` below). The shrinking (session 253)
-    factored the original axiom into (1) the alternating property of
-    `antiTensor` — PROVED as `antiTensor_eq_zero_of_eq`, (2) the
-    `inner_antiTensor_antiTensor` identity — PROVED, and (3) the present
-    injectivity axiom. Standard fact (Bourbaki, Algèbre, Ch. III §7;
-    Reed & Simon Vol. II, Ch. X.7). When Mathlib adds injectivity of
-    `exteriorPower.alternatingMapLinearEquiv` composed with general
-    alternating embeddings (or a direct `ker` computation), replace this
-    axiom with a proof.
+    **Why this is principled, not a proof surrogate.** Both spaces are n-fold
+    tensor products of `h` with itself; their natural identification is a
+    standard textbook fact (Bourbaki, Algèbre, Ch. III §3; Reed & Simon
+    Vol. II, Ch. X.7). The Lean construction is bounded engineering
+    (~80-150 lines of typeclass-recursion plumbing through
+    `iterTensorBundle`-style threading), but Mathlib has not yet landed
+    a generic `iter_pi_tensor_iso` infrastructure. When Mathlib adds
+    `PiTensorProduct.iterEquiv` (or PhysProof builds the LinearEquiv
+    directly), replace this axiom with a proof.
+
+    **Comparison with session-253 axiom.** The session-253 axiom asserted
+    injectivity of `PhysProof.antiExtLift : ⋀[ℂ]^n h →ₗ[ℂ] IterTensor ℂ h n`
+    directly. Session 333 proved `antiExtLift = elemMap ∘ exteriorPower.toTensorPower`
+    (`antiExtLift_eq_elemMap_comp_toTensorPower`) and proved
+    `exteriorPower.toTensorPower` is injective in characteristic 0
+    (`toTensorPower_injective`, via the n!-section `tensorToExt`). Composing
+    `elemMap_injective` (this axiom) with `toTensorPower_injective` (now
+    a theorem) gives `antiExtLift_injective` as a derived theorem
+    (no longer an axiom — see below).
+
+    **Net axiom shrinkage.** The session-253 axiom subsumed: (a) injectivity
+    of Mathlib's `toTensorPower` and (b) injectivity of PhysProof's `elemMap`.
+    Session 333 retired (a) entirely and isolated (b) as this strictly
+    smaller, more concrete, and more retirable axiom.
+
+    **Universe note.** Both `PiTensorProduct` and `IterTensor` here are
+    universe-polymorphic in the type slot of `h`.
+
+    **Session 333 retirement (Stream-B/C convergence).** This was originally
+    introduced as an axiom by Stream B's antiExtLift retirement. Stream C
+    independently proved it as a theorem (`PhysProof.elemMap_injective` in
+    `PhysProof/Mathlib/SymMapDescent.lean`) via the explicit linear left-
+    inverse `piTensorOfIter`. The two agents' work integrated yields a real
+    theorem here — no helper axiom needed. -/
+theorem elemMap_injective
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
+    (a : ⨂[ℂ] (_ : Fin n), h) :
+    PhysProof.elemMap ℂ h n a = 0 → a = 0 := by
+  intro ha
+  have : PhysProof.elemMap ℂ h n a = PhysProof.elemMap ℂ h n 0 := by
+    rw [ha, map_zero]
+  exact PhysProof.elemMap_injective ℂ h n this
+
+/-- **Injectivity of `antiExtLift`** (session 333, formerly axiom — now theorem).
+
+    The exterior-power lift `antiExtLift : ⋀[ℂ]^n h →ₗ[ℂ] IterTensor ℂ h n`
+    is injective. Proved by composing:
+    * `antiExtLift_eq_elemMap_comp_toTensorPower` (session 333, theorem):
+      factorization `antiExtLift = elemMap ∘ exteriorPower.toTensorPower`,
+    * `toTensorPower_injective` (session 333, theorem): Mathlib's
+      `exteriorPower.toTensorPower` is injective over ℂ via the n!-section
+      `tensorToExt`,
+    * `elemMap_injective` (above, helper axiom — universal property of
+      n-fold tensor products, retirable when Mathlib lands
+      `PiTensorProduct.iterEquiv`).
+
+    The session-253 axiom is now a **theorem** modulo the strictly-smaller
+    `elemMap_injective` helper axiom. Net retirement: one large opaque
+    axiom replaced by one small concrete axiom + two PhysProof theorems
+    + one Mathlib lemma (`toTensorPower_apply_ιMulti`).
 
     **Universe note.** `exteriorPower.ιMulti` is polymorphic, so `h` may live
     in any universe `u`. -/
-axiom antiExtLift_injective
+theorem antiExtLift_injective
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] {n : ℕ}
     (x : ⋀[ℂ]^n h) :
-    PhysProof.antiExtLift ℂ h n x = 0 → x = 0
+    PhysProof.antiExtLift ℂ h n x = 0 → x = 0 := by
+  intro hx
+  -- antiExtLift = elemMap ∘ toTensorPower
+  rw [PhysProof.antiExtLift_eq_elemMap_comp_toTensorPower] at hx
+  -- hx : elemMap (toTensorPower x) = 0. By elemMap_injective, toTensorPower x = 0.
+  simp only [LinearMap.coe_comp, Function.comp_apply] at hx
+  have h1 : exteriorPower.toTensorPower ℂ h n x = 0 :=
+    elemMap_injective h (exteriorPower.toTensorPower ℂ h n x) hx
+  -- toTensorPower is injective, so x = 0.
+  have h2 : exteriorPower.toTensorPower ℂ h n x = exteriorPower.toTensorPower ℂ h n 0 := by
+    rw [h1, map_zero]
+  exact PhysProof.toTensorPower_injective ℂ h n h2
 
 /-- **Definiteness of the fermionic Gram-determinant quadratic form**
     (session 253, proved from `antiExtLift_injective` — previously a standalone
