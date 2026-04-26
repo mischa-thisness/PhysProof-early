@@ -5500,6 +5500,104 @@ private lemma fermionicCreationComponent_adjoint_ιMulti_general_right
     exact fermionicCreationComponent_adjoint_ιMulti h f k j
   rw [h_eq]
 
+/-! #### Stage 4b (session 333): Extend adjoint to fully general ψ via conjugated form + linearMap_ext.
+
+The original adjoint `⟨c*(f) ψ, φ⟩ = ⟨ψ, c(f) φ⟩` is conjugate-linear in ψ
+(for fixed φ), which Mathlib's `linearMap_ext` cannot handle directly.
+
+Workaround: take the conjugate. The equivalent identity
+`⟨φ, c*(f) ψ⟩ = ⟨c(f) φ, ψ⟩` is LINEAR in ψ for fixed φ, and Stage 4a
+already gave the version where φ is general. By conjugating Stage 4a:
+
+    ⟨φ, c*(f) ιMulti(k)⟩ = conj⟨c*(f) ιMulti(k), φ⟩ = conj⟨ιMulti(k), c(f) φ⟩ = ⟨c(f) φ, ιMulti(k)⟩
+
+So at ιMulti, the conjugated form holds for all φ. Then lift in ψ via
+`linearMap_ext`. Then conjugate back to recover the standard form. -/
+
+private lemma fermionicCreationComponent_adjoint_general
+    {n : ℕ} (f : h) (ψ : FermionNParticleSpaceAlg h n) (φ : FermionNParticleSpaceAlg h (n + 1)) :
+    @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+      (fermionicCreationComponent h f n ψ) φ =
+    @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+      ψ (fermionicAnnihilationComponent h f n φ) := by
+  -- Strategy: show the conjugated identity ⟨φ, c*(f) ψ⟩ = ⟨c(f) φ, ψ⟩ via linearMap_ext on ψ.
+  -- Define maps in ψ:
+  let lhs_map_conj : (⋀[ℂ]^n h) →ₗ[ℂ] ℂ := {
+    toFun := fun ξ => @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+      φ (fermionicCreationComponent h f n ξ)
+    map_add' := by
+      intros x y
+      have h1 : fermionicCreationComponent h f n (x + y) =
+          fermionicCreationComponent h f n x + fermionicCreationComponent h f n y :=
+        map_add (fermionicCreationComponent h f n) x y
+      rw [h1]
+      exact @inner_add_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)) _ _ _
+    map_smul' := by
+      intros c x
+      have h1 : fermionicCreationComponent h f n (c • x) =
+          c • fermionicCreationComponent h f n x :=
+        map_smul (fermionicCreationComponent h f n) c x
+      rw [h1]
+      exact @inner_smul_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)) _ _ _
+  }
+  let rhs_map_conj : (⋀[ℂ]^n h) →ₗ[ℂ] ℂ := {
+    toFun := fun ξ => @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+      (fermionicAnnihilationComponent h f n φ) ξ
+    map_add' := by
+      intros x y
+      exact @inner_add_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n) _ _ _
+    map_smul' := by
+      intros c x
+      exact @inner_smul_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n) _ _ _
+  }
+  -- Key step: lhs_map_conj = rhs_map_conj
+  have h_eq : lhs_map_conj = rhs_map_conj := by
+    apply exteriorPower.linearMap_ext
+    ext k
+    -- Goal: lhs_map_conj (ιMulti k) = rhs_map_conj (ιMulti k)
+    -- LHS: ⟨φ, c*(f) ιMulti(k)⟩
+    -- RHS: ⟨c(f) φ, ιMulti(k)⟩
+    show @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        φ (fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n k)) =
+      @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        (fermionicAnnihilationComponent h f n φ) (exteriorPower.ιMulti ℂ n k)
+    -- Apply Stage 4a: ⟨c*(f) ιMulti(k), φ⟩ = ⟨ιMulti(k), c(f) φ⟩
+    -- Conjugate both sides:
+    -- conj ⟨c*(f) ιMulti(k), φ⟩ = ⟨φ, c*(f) ιMulti(k)⟩
+    -- conj ⟨ιMulti(k), c(f) φ⟩ = ⟨c(f) φ, ιMulti(k)⟩
+    have h_adj := fermionicCreationComponent_adjoint_ιMulti_general_right h f k φ
+    -- Take conj of both sides
+    have h_conj : starRingEnd ℂ
+        (@inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+          (fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n k)) φ) =
+      starRingEnd ℂ
+        (@inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+          (exteriorPower.ιMulti ℂ n k) (fermionicAnnihilationComponent h f n φ)) := by
+      rw [h_adj]
+    rw [@inner_conj_symm ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)) _ _,
+        @inner_conj_symm ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n) _ _] at h_conj
+    exact h_conj
+  -- Now apply at ψ: lhs_map_conj ψ = rhs_map_conj ψ
+  -- That gives: ⟨φ, c*(f) ψ⟩ = ⟨c(f) φ, ψ⟩
+  -- Conjugate both sides to get the original form: ⟨c*(f) ψ, φ⟩ = ⟨ψ, c(f) φ⟩
+  have h_conj_at_ψ : @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        φ (fermionicCreationComponent h f n ψ) =
+      @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        (fermionicAnnihilationComponent h f n φ) ψ := by
+    have := DFunLike.congr_fun h_eq ψ
+    exact this
+  -- Now conjugate to flip:
+  have h_orig : starRingEnd ℂ
+      (@inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        φ (fermionicCreationComponent h f n ψ)) =
+    starRingEnd ℂ
+      (@inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        (fermionicAnnihilationComponent h f n φ) ψ) := by
+    rw [h_conj_at_ψ]
+  rw [@inner_conj_symm ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)) _ _,
+      @inner_conj_symm ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n) _ _] at h_orig
+  exact h_orig
+
 /-! #### Rung 3a (session 331, partial): structural lemmas for sector-0 lift.
 
 The `Λ^0 h` sector is 1-dimensional, isomorphic to `ℂ` via the algebra
