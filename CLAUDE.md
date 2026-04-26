@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-26T12:43:00-06:00 -->
+<!-- Last updated: 2026-04-26T12:51:06-06:00 -->
 
 ## Current Project State
 
@@ -678,9 +678,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       333 sessions
+       334 sessions
 
 ### Next Priority
-1. **Refresh README.md / CLAUDE.md / STRATEGY.md** for the new s333 numbers (132→130 axioms, L2 10→21, trust 2.55→2.35, plus narrative of 3 retirements). Doc-freshness will surface this next session as a HOUSEKEEPING signal.
-2. **Look at the remaining mathlib-debt axioms** for any that benefit from the convergent-helper pattern. Stream E's full inventory (10 axioms) is a good starting point.
-3. **`weighted_stepFun_L2_convergence`** is now the highest-leverage outstanding mathlib-debt axiom (used
+1. **Extend the freshness checker's tracker** to include axiom count,
+   L2/L3/L4 per-level counts, and trust-weighted average. Single-source-
+   of-truth pattern. Estimated 30-60 LOC change to
+   `scripts/check-doc-freshness.py`.
+2. **Inspect README.md and STRATEGY.md** for axiom-related literals
+   that might also drift. (Spot check today found none, but a deeper
+   pass would confirm.)
+3. **Continue Mathlib-blocker dispatches** if Mischa wants to. The
+   convergent-helper finding from s333 su

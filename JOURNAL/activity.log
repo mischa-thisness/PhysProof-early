@@ -3845,3 +3845,255 @@
 [12:32:41] lakebuild | full | PASS 49s · 31121 lines · 2481 warn · 0 sorry
 [12:42:58] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [12:43:00] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-774), 0 ready
+[12:43:06] pipeline_step | phase_d | end: pushed c89a5293 to Forgejo
+[12:43:07] session_end | 333 | Mischa: *"make session && attempt to solve Mathlib blockers."* I dispatched. 0 open, 0 done
+[12:43:07] context |  | 862879/2000000
+[12:43:09] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 3,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 489,
+  "tokens_per_proof": 421833,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 195,
+  "ts": "2026-04-26T12:43:09"
+}
+[12:45:14] pipeline_step | complete | session 333 complete: +-774 proofs, 0 done, 153s
+[12:45:55] session_start | session_334 | session 334 starting
+[12:45:57] context |  | 864383/2000000
+[12:45:59] pipeline_step | build | session 334: build clean
+[12:45:59] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 660,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 198,
+  "ts": "2026-04-26T12:45:59"
+}
+[12:46:08] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:46:18] pipeline_step | integrity | session 334: all checks complete (0 failures)
+[12:46:18] briefing | session_334 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[12:46:18] briefing | session_334 | compose start
+[12:46:19] briefing | session_334 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:46:19] briefing | session_334 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:46:19] briefing | session_334 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:46:20] briefing | session_334 | tier: SELF-AUDIT (blind spots · instructions)
+[12:46:20] briefing | session_334 | REFERENCE tier → .session-briefing.reference.md (46KB, lazy)
+[12:46:20] briefing | session_334 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[12:46:20] briefing | session_334 | compose complete · 75KB · 39 sections
+[12:46:20] pipeline_step | briefing | session 334: briefing written (75KB)
+[12:46:23] context |  | 0/1000000
+[12:46:23] context |  | 864383/2000000
+[12:46:24] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 685,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 198,
+  "ts": "2026-04-26T12:46:24"
+}
+[12:46:25] build | 334 | session start: build clean (31227 lines, 0
+0 sorry)
+[12:46:27] context |  | 864383/2000000
+[12:46:28] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 689,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 198,
+  "ts": "2026-04-26T12:46:28"
+}
+[12:47:31] context |  | 867914/2000000
+[12:47:33] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 754,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 199,
+  "ts": "2026-04-26T12:47:33"
+}
+[12:48:36] context |  | 869574/2000000
+[12:48:38] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 818,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 200,
+  "ts": "2026-04-26T12:48:38"
+}
+[12:49:40] context |  | 878592/2000000
+[12:49:42] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 883,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 201,
+  "ts": "2026-04-26T12:49:42"
+}
+[12:50:45] context |  | 883711/2000000
+[12:50:48] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 948,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 203,
+  "ts": "2026-04-26T12:50:48"
+}
+[12:51:04] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:51:06] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-774), 0 ready
