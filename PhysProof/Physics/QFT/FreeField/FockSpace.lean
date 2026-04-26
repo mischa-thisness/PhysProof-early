@@ -5434,6 +5434,72 @@ private lemma fermionicCreationComponent_adjoint_ιMulti
   refine Finset.sum_congr rfl (fun i _ => ?_)
   ring
 
+/-! #### Stage 4a (session 333): Extend adjoint to general φ (linear in 2nd argument).
+
+For fixed `ψ = ιMulti k`, both sides of the adjoint are linear in φ:
+- LHS: `⟨c*(f) ιMulti(k), φ⟩_{n+1}` — inner is linear on right
+- RHS: `⟨ιMulti(k), c(f) φ⟩_n` — c(f) is linear, inner is linear on right
+
+So we can lift via `exteriorPower.linearMap_ext` (universal property of exterior power). -/
+
+private lemma fermionicCreationComponent_adjoint_ιMulti_general_right
+    {n : ℕ} (f : h) (k : Fin n → h)
+    (φ : FermionNParticleSpaceAlg h (n + 1)) :
+    @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+      (fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n k))
+      φ =
+    @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+      (exteriorPower.ιMulti ℂ n k)
+      (fermionicAnnihilationComponent h f n φ) := by
+  -- Strategy: define LHS, RHS as linear maps in φ, show they agree on ιMulti generators (Stage 3),
+  -- then linearMap_ext concludes equality on all φ.
+  -- Build the linear maps:
+  let lhs_map : (⋀[ℂ]^(n + 1) h) →ₗ[ℂ] ℂ := {
+    toFun := fun ϕ => @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+      (fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n k))
+      ϕ
+    map_add' := by
+      intros
+      exact @inner_add_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)) _ _ _
+    map_smul' := by
+      intros
+      exact @inner_smul_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)) _ _ _
+  }
+  let rhs_map : (⋀[ℂ]^(n + 1) h) →ₗ[ℂ] ℂ := {
+    toFun := fun ϕ => @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+      (exteriorPower.ιMulti ℂ n k)
+      (fermionicAnnihilationComponent h f n ϕ)
+    map_add' := by
+      intros x y
+      have h1 : fermionicAnnihilationComponent h f n (x + y) =
+          fermionicAnnihilationComponent h f n x + fermionicAnnihilationComponent h f n y :=
+        map_add (fermionicAnnihilationComponent h f n) x y
+      rw [h1]
+      exact @inner_add_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n) _ _ _
+    map_smul' := by
+      intros c x
+      have h1 : fermionicAnnihilationComponent h f n (c • x) =
+          c • fermionicAnnihilationComponent h f n x :=
+        map_smul (fermionicAnnihilationComponent h f n) c x
+      rw [h1]
+      exact @inner_smul_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n) _ _ _
+  }
+  -- Show lhs_map φ = rhs_map φ via linearMap_ext.
+  show lhs_map φ = rhs_map φ
+  have h_eq : lhs_map = rhs_map := by
+    apply exteriorPower.linearMap_ext
+    -- Goal: lhs_map.compAlternatingMap (ιMulti) = rhs_map.compAlternatingMap (ιMulti)
+    ext j
+    -- Goal: lhs_map (ιMulti j) = rhs_map (ιMulti j) — exactly Stage 3.
+    show @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        (fermionicCreationComponent h f n (exteriorPower.ιMulti ℂ n k))
+        (exteriorPower.ιMulti ℂ (n + 1) j) =
+      @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        (exteriorPower.ιMulti ℂ n k)
+        (fermionicAnnihilationComponent h f n (exteriorPower.ιMulti ℂ (n + 1) j))
+    exact fermionicCreationComponent_adjoint_ιMulti h f k j
+  rw [h_eq]
+
 /-! #### Rung 3a (session 331, partial): structural lemmas for sector-0 lift.
 
 The `Λ^0 h` sector is 1-dimensional, isomorphic to `ℂ` via the algebra
