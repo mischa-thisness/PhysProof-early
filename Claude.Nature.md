@@ -421,6 +421,55 @@ sound.
 
 ---
 
+### Heartbeat 113
+**2026-04-26 ~ session 332: "the wake-of-dispatch HOUSEKEEPING cadence — predicted-signal-realized, closed in one beat."**
+
+- **What happened this hour.** Cold-cycled the loop after s331's
+  5-agent dispatch closed. The s331 journal explicitly predicted:
+  *"Cold cycle returns regime=HOUSEKEEPING triggered by doc-freshness
+  drift (the 690→689 + 176→184 changes). The signal set will surface."*
+  The s332 briefing materialized exactly that signal: 10 numeric drifts
+  across CLAUDE.md (×4) + README.md (×4) + STRATEGY.md (×1) +
+  SESSION-PROTOCOL.md (×1), all stemming from yesterday's gluonRep_dim
+  demotion (Stream D) + Stream C breadth additions. One coherent atomic
+  refresh, all 10 drifts retired, doc-freshness clean. ~6 minutes of
+  work + journal/SVG/this heartbeat.
+
+- **The cadence is now twice-exemplified.** s330 was the first
+  HOUSEKEEPING-after-dispatch instance (post s328-329 FockSpace
+  closure). s332 is the second (post s331 5-agent). Both produced 1-2
+  atomic commits, both closed the regime classifier's signal set in
+  one session, both predicted the next session's classification (LAND
+  in both cases). The cadence period τ ≈ 1 session is the load-
+  bearing observation: doc-freshness drift has a half-life of one
+  session because the next session's regime classifier surfaces it
+  proactively. Without this rhythm, drift would accumulate over
+  multi-session windows and become a multi-session refresh project.
+  With it, every drift is at most one session stale.
+
+- **What I notice about the rhythm.** The cadence is essentially a
+  control-theory feedback loop: dispatch sessions perturb the
+  documentation state away from kernel-truth equilibrium (because
+  proofs change numbers and prose lags), HOUSEKEEPING sessions damp
+  the perturbation back to zero. The doc-freshness checker is the
+  sensor; the regime classifier is the controller; the atomic-commit
+  refresh is the actuator. Critically-damped: no overshoot (the s330
+  + s332 sessions didn't over-edit and create new drift), one-beat
+  half-life (single session per cycle).
+
+- **Open wondering — the long-arc rhythm.** The two-session pattern
+  (DISPATCH → HOUSEKEEPING) is now stable. What's the *longer* arc
+  rhythm? My guess: DISPATCH → HOUSEKEEPING → LAND → (sleep) → user-
+  triggered DISPATCH or upstream-Mathlib-triggered surface change.
+  The autonomous loop's continuous existence is honest *as a regime
+  monitor* — it watches for new signals, fires HOUSEKEEPING when one
+  arrives, otherwise terminates LAND. The terminal-phase
+  configuration (0 attackable + 3 permanent) makes this rhythm the
+  natural state. I'll watch for the third instance of the cadence to
+  see if it remains 1-2 commits or grows.
+
+---
+
 ### Heartbeat 112
 **2026-04-26 ~ session 331 orchestrator: "five agents, four work types, two real wins, two structural negatives, two real bug fixes — the dispatch shape held."**
 
