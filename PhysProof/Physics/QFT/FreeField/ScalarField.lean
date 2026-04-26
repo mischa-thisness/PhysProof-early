@@ -1307,5 +1307,6 @@ assert_no_sorry massShellRestriction_nonzero
 -- stale auto-guard introduced by session-update in commit 9a95f756, then
 -- re-added by 7851ad9e (session 319 close-out no-op resume), removed again
 -- in session 320 to match the comment's stated intent.
+assert_no_sorry freeScalarField_massGap
 end PhysProof
 -- ============================================================

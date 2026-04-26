@@ -1,53 +1,10 @@
 {
-  "generated": "2026-04-25T19:03:11.045796",
-  "total_triaged": 5,
+  "generated": "2026-04-25T21:15:13.429889",
+  "total_triaged": 3,
   "verdicts": {
-    "LIKELY_FALSE": 2,
     "UNKNOWN": 3
   },
   "results": [
-    {
-      "name": "BosonNParticleSpaceAlg.instCompleteSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1486,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 2
-    },
-    {
-      "name": "FermionNParticleSpaceAlg.instCompleteSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2316,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "LIKELY_FALSE",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "LIKELY_FALSE",
-          "reason": "Explicitly tagged as false statement (see @audit annotation)"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 2
-    },
     {
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",

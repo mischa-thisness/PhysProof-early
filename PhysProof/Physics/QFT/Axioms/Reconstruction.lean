@@ -1812,5 +1812,6 @@ assert_no_sorry OS_reconstruction
 -- chain (BosonNParticleSpace.instInnerProductSpace) which is sorry'd via
 -- Mathlib gap. Stale guard introduced by auto session-update, re-added by
 -- 7851ad9e (session 319 close-out no-op resume), removed in s320.
+assert_no_sorry OS_reconstruction_unconditional
 end PhysProof
 -- ============================================================

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-25T19:03:10.990593",
+  "generated": "2026-04-25T21:15:13.382024",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15110,6 +15110,16 @@
       "type": "pattern",
       "context": "session-328",
       "description": "pattern: a 'rename + wrapper + inferInstance' refactor on a Lean type can leave downstream consumers untouched IF the wrapper composes the same instance-class chain that consumers depend on. Here: HilbertSymmetricPower = UniformSpace.Completion E inherits NormedAddCommGroup, InnerProductSpace, Compl"
+    },
+    {
+      "type": "strategy",
+      "context": "session_329",
+      "description": "session 329: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-329",
+      "description": "Mischa override 'persist' continues \u2014 regime=PROOF (medium), 2 attackable (the orphan *Alg.instCompleteSpace pair from s328 rename). Per blueprint these are scheduled for DELETION in Commit 3, not proof. Natural next step: dispatch agent for Commit 2 \u2014 BoseFockSpace migration + creationH/annihilatio"
     }
   ],
   "effectiveness": [
@@ -18954,7 +18964,7 @@
     "journal_insights": 1817,
     "successful_attempts": 283,
     "failed_attempts": 9,
-    "activity_events": 21,
+    "activity_events": 23,
     "effectiveness_scored": 255
   },
   "by_module": {
