@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T09:43:28.973599",
+  "generated": "2026-04-26T09:55:30.048054",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -2723,11 +2723,12 @@
       "strategy": "",
       "tags": [
         "tautological",
-        "definitional-rfl"
+        "definitional-rfl",
+        "tracked-tautology"
       ],
       "universe_polymorphism": [],
-      "vacuous": false,
-      "proof_kind": "genuine"
+      "vacuous": true,
+      "proof_kind": "vacuous"
     },
     {
       "attempts": 0,
@@ -32536,6 +32537,28 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "name": "fermionicCreationComponent_bounded_axiom",
+      "file": "",
+      "line": 0,
+      "status": "orphan-logged",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 331,
+          "strategy": "decomposition:5-rung-boson-mirror",
+          "result": "fail",
+          "reason": "design phase: planning ladder. Rung 0 = sector-0 direct, Rung 1 = fermionGramDet_abs_le, Rung 2 = pure-tensor bound, Rung 3 = sesquilinear lift via Submodule.span_induction, Rung 4 = induction",
+          "timestamp": "2026-04-26T10:28:09.291721"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-04-26T10:28:09.291721",
+      "last_attempt_notes": "[fail] decomposition:5-rung-boson-mirror: design phase: planning ladder. Rung 0 = sector-0 direct, Rung 1 = fermionGramDet_abs_le, Rung 2 = pure-tensor bound, Rung 3 = sesquilinear lift via Submodule.span_induction, Rung 4 = induction",
+      "proof_kind": "orphan-logged"
     }
   ],
   "nodes": [
@@ -43483,8 +43506,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

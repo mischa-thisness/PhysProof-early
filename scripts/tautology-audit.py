@@ -300,7 +300,13 @@ def scan_all():
 
 
 def check_sorry_db_status(results):
-    """Cross-reference findings with sorry-db to find false-done entries."""
+    """Cross-reference findings with sorry-db to find false-done entries.
+
+    A `done` entry that matches a tautology pattern is a false-done UNLESS
+    the project has already honestly self-classified it as vacuous (via the
+    classifier's `proof_kind=vacuous` or the `vacuous=true` field). The
+    honest demotion already adjusts the genuine count downward; surfacing
+    it again as "false-done" is double-counting (session 331 calibration)."""
     if not os.path.isfile(SORRY_DB_PATH):
         return []
 
@@ -308,20 +314,32 @@ def check_sorry_db_status(results):
         db = json.load(f)
 
     false_done = []
+    tracked_tautologies = []
     finding_names = {r["decl_name"] for r in results}
 
     for entry in db.get("sorrys", []):
-        if entry.get("status") == "done":
-            # Match by name (strip "theorem " prefix if present)
-            entry_name = entry.get("name", "")
-            clean_name = re.sub(r"^(theorem|lemma|def)\s+", "", entry_name)
-            if clean_name in finding_names:
-                false_done.append({
-                    "name": clean_name,
-                    "file": entry.get("file", ""),
-                    "line": entry.get("line", 0),
-                })
+        if entry.get("status") != "done":
+            continue
+        # Match by name (strip "theorem " prefix if present)
+        entry_name = entry.get("name", "")
+        clean_name = re.sub(r"^(theorem|lemma|def)\s+", "", entry_name)
+        if clean_name not in finding_names:
+            continue
+        record = {
+            "name": clean_name,
+            "file": entry.get("file", ""),
+            "line": entry.get("line", 0),
+        }
+        # Honest tracking: the project has self-classified this as vacuous
+        # (via classifier `proof_kind=vacuous` or the explicit `vacuous` flag).
+        # That demotion already reduces the genuine count, so it's not "false-done".
+        if entry.get("vacuous") or entry.get("proof_kind") == "vacuous":
+            tracked_tautologies.append(record)
+            continue
+        false_done.append(record)
 
+    # Stash tracked count on the function for callers that want it.
+    check_sorry_db_status.last_tracked = tracked_tautologies
     return false_done
 
 
@@ -383,6 +401,14 @@ def print_report(results):
             print(f"    {fd['name']} ({fd['file']}:{fd['line']})")
         print()
 
+    tracked = getattr(check_sorry_db_status, "last_tracked", []) or []
+    if tracked:
+        print(f"  \033[36mTRACKED-VACUOUS: {len(tracked)} tautological proofs are "
+              f"honestly demoted (proof_kind=vacuous):\033[0m")
+        for tr in tracked:
+            print(f"    {tr['name']} ({tr['file']}:{tr['line']})")
+        print()
+
     by_pattern = {}
     for r in results:
         p = r["pattern"]
@@ -399,6 +425,8 @@ def print_report(results):
         print(f"    {p}: {by_pattern[p]}")
     if false_done:
         print(f"  False-done in sorry-db: {len(false_done)}")
+    if tracked:
+        print(f"  Tracked-vacuous in sorry-db: {len(tracked)}")
     print(f"{'='*70}\n")
 
 
@@ -422,11 +450,13 @@ def print_summary(results):
 
 def print_json(results):
     false_done = check_sorry_db_status(results)
+    tracked = getattr(check_sorry_db_status, "last_tracked", []) or []
     output = {
         "total": len(results),
         "by_severity": {},
         "by_pattern": {},
         "false_done": false_done,
+        "tracked_vacuous": tracked,
         "findings": results,
     }
     for r in results:
