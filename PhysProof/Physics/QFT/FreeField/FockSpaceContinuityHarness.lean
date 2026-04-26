@@ -52,8 +52,8 @@ solution typechecks without modifying any FockSpace consumer.
 If a future session closes the two continuity sorrys here, the only
 remaining work is:
 
-- Replace `BosonNParticleSpace h n := Sym[ℂ]^n h`
-  with `BosonNParticleSpace h n := HilbertSymmetricPower (Sym[ℂ]^n h)`.
+- Replace `BosonNParticleSpaceAlg h n := Sym[ℂ]^n h`
+  with `BosonNParticleSpaceAlg h n := HilbertSymmetricPower (Sym[ℂ]^n h)`.
 - Rewire `creation`/`annihilation` at the Fock level to call
   `creationComponentHilbert`/`annihilationComponentHilbert` (defined
   here).
@@ -110,19 +110,19 @@ toward the named gate, without closing the underlying sorry. -/
 
 /-- **Squared-norm identity via the adjoint** (session 315 helper).
 
-    For any `ψ : BosonNParticleSpace h n` and `f : h`,
+    For any `ψ : BosonNParticleSpaceAlg h n` and `f : h`,
     `‖creation f n ψ‖² = re ⟨ψ, annihilation f n (creation f n ψ)⟩`.
 
     This is an immediate consequence of `annihilationComponent_adjoint`
     applied with `φ = creation f n ψ` plus the standard inner-product
     identity `‖x‖² = re ⟨x, x⟩`. -/
 private lemma creationComponent_norm_sq_eq_inner_with_annihilation
-    (f : h) (n : ℕ) (ψ : BosonNParticleSpace h n) :
+    (f : h) (n : ℕ) (ψ : BosonNParticleSpaceAlg h n) :
     ‖creationComponent h f n ψ‖ ^ 2 =
-      RCLike.re (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
         ψ (annihilationComponent h f n (creationComponent h f n ψ))) := by
   -- Step 1: ‖x‖² = re ⟨x, x⟩.
-  rw [@norm_sq_eq_re_inner ℂ _ _ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1))
+  rw [@norm_sq_eq_re_inner ℂ _ _ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1))
         (creationComponent h f n ψ)]
   -- Step 2: rewrite ⟨creation ψ, creation ψ⟩ via the adjointness relation.
   congr 1
@@ -146,9 +146,9 @@ private lemma creationComponent_norm_sq_eq_inner_with_annihilation
     advocates Reed-Simon's Gram-permanent expansion route. -/
 theorem creation_bounded_of_annihilation_bounded
     (f : h) (n : ℕ)
-    (hann : ∃ K : ℝ, ∀ φ : BosonNParticleSpace h (n + 1),
+    (hann : ∃ K : ℝ, ∀ φ : BosonNParticleSpaceAlg h (n + 1),
       ‖annihilationComponent h f n φ‖ ≤ K * ‖φ‖) :
-    ∃ C : ℝ, ∀ ψ : BosonNParticleSpace h n,
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpaceAlg h n,
       ‖creationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
   obtain ⟨K, hK⟩ := hann
   -- Take C = max K 0 to ensure non-negativity (avoids C < 0 corner case).
@@ -158,22 +158,22 @@ theorem creation_bounded_of_annihilation_bounded
   -- Show Cψ ≤ max K 0 * ‖ψ‖.
   -- Step 1: Cψ² = re ⟨ψ, annihilation (creation ψ)⟩.
   have hsq : Cψ ^ 2 =
-      RCLike.re (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
         ψ (annihilationComponent h f n (creationComponent h f n ψ))) := by
     rw [hCψ_def]
     exact creationComponent_norm_sq_eq_inner_with_annihilation h f n ψ
   -- Step 2: re ⟨a, b⟩ ≤ ‖a‖ · ‖b‖ via Cauchy-Schwarz + re ≤ |·|.
   have hCS :
-      RCLike.re (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
         ψ (annihilationComponent h f n (creationComponent h f n ψ))) ≤
         ‖ψ‖ * ‖annihilationComponent h f n (creationComponent h f n ψ)‖ := by
     -- @abs_inner_le_norm gives |⟨ψ, x⟩| ≤ ‖ψ‖ * ‖x‖, and re ≤ |·|.
     refine le_trans ?_ (@norm_inner_le_norm ℂ _ _ _
-      (BosonNParticleSpace.instInnerProductSpace h n) ψ
+      (BosonNParticleSpaceAlg.instInnerProductSpace h n) ψ
       (annihilationComponent h f n (creationComponent h f n ψ)))
     -- re z ≤ ‖z‖ in ℂ.
     have := @RCLike.re_le_norm ℂ _
-      (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner
+      (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
         ψ (annihilationComponent h f n (creationComponent h f n ψ)))
     simpa using this
   -- Step 3: bound ‖annihilation (creation ψ)‖ ≤ K * ‖creation ψ‖ = K * Cψ.
@@ -212,17 +212,17 @@ theorem creation_bounded_of_annihilation_bounded
 
 /-- **Symmetric squared-norm identity** (session 315 helper).
 
-    For any `φ : BosonNParticleSpace h (n+1)` and `f : h`,
+    For any `φ : BosonNParticleSpaceAlg h (n+1)` and `f : h`,
     `‖annihilation f n φ‖² = re ⟨creation f n (annihilation f n φ), φ⟩`.
 
     Mirrors `creationComponent_norm_sq_eq_inner_with_annihilation`,
     swapping the roles. -/
 private lemma annihilationComponent_norm_sq_eq_inner_with_creation
-    (f : h) (n : ℕ) (φ : BosonNParticleSpace h (n + 1)) :
+    (f : h) (n : ℕ) (φ : BosonNParticleSpaceAlg h (n + 1)) :
     ‖annihilationComponent h f n φ‖ ^ 2 =
-      RCLike.re (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
         (creationComponent h f n (annihilationComponent h f n φ)) φ) := by
-  rw [@norm_sq_eq_re_inner ℂ _ _ _ (BosonNParticleSpace.instInnerProductSpace h n)
+  rw [@norm_sq_eq_re_inner ℂ _ _ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n)
         (annihilationComponent h f n φ)]
   congr 1
   exact (annihilationComponent_adjoint h f n
@@ -240,28 +240,28 @@ private lemma annihilationComponent_norm_sq_eq_inner_with_creation
     adjointness. -/
 theorem annihilation_bounded_of_creation_bounded
     (f : h) (n : ℕ)
-    (hcre : ∃ K : ℝ, ∀ ψ : BosonNParticleSpace h n,
+    (hcre : ∃ K : ℝ, ∀ ψ : BosonNParticleSpaceAlg h n,
       ‖creationComponent h f n ψ‖ ≤ K * ‖ψ‖) :
-    ∃ C : ℝ, ∀ φ : BosonNParticleSpace h (n + 1),
+    ∃ C : ℝ, ∀ φ : BosonNParticleSpaceAlg h (n + 1),
       ‖annihilationComponent h f n φ‖ ≤ C * ‖φ‖ := by
   obtain ⟨K, hK⟩ := hcre
   refine ⟨max K 0, ?_⟩
   intro φ
   set Cφ : ℝ := ‖annihilationComponent h f n φ‖ with hCφ_def
   have hsq : Cφ ^ 2 =
-      RCLike.re (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
         (creationComponent h f n (annihilationComponent h f n φ)) φ) := by
     rw [hCφ_def]
     exact annihilationComponent_norm_sq_eq_inner_with_creation h f n φ
   have hCS :
-      RCLike.re (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
         (creationComponent h f n (annihilationComponent h f n φ)) φ) ≤
         ‖creationComponent h f n (annihilationComponent h f n φ)‖ * ‖φ‖ := by
     refine le_trans ?_ (@norm_inner_le_norm ℂ _ _ _
-      (BosonNParticleSpace.instInnerProductSpace h (n + 1))
+      (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1))
       (creationComponent h f n (annihilationComponent h f n φ)) φ)
     have := @RCLike.re_le_norm ℂ _
-      (@inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
+      (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
         (creationComponent h f n (annihilationComponent h f n φ)) φ)
     simpa using this
   have hcreK : ‖creationComponent h f n (annihilationComponent h f n φ)‖ ≤ K * Cφ := by
@@ -309,7 +309,7 @@ theorem annihilation_bounded_of_creation_bounded
       `‖a*(f) ψ‖² = ‖f‖² · ‖ψ‖² + ‖a(f) ψ‖² ≤ (‖f‖² + L²) · ‖ψ‖²`. -/
 theorem creationComponent_bounded
     (f : h) (n : ℕ) :
-    ∃ C : ℝ, ∀ ψ : BosonNParticleSpace h n,
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpaceAlg h n,
       ‖creationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
   induction n with
   | zero =>
@@ -322,7 +322,7 @@ theorem creationComponent_bounded
     -- Promote L_raw to L = max L_raw 0 ≥ 0 to avoid sign issues in squaring.
     set L : ℝ := max L_raw 0 with hL_def
     have hL_nn : (0 : ℝ) ≤ L := by rw [hL_def]; exact le_max_right _ _
-    have hL : ∀ φ : BosonNParticleSpace h (k + 1),
+    have hL : ∀ φ : BosonNParticleSpaceAlg h (k + 1),
         ‖annihilationComponent h f k φ‖ ≤ L * ‖φ‖ := fun φ =>
       le_trans (hL_raw φ)
         (mul_le_mul_of_nonneg_right (by rw [hL_def]; exact le_max_left _ _)
@@ -368,7 +368,7 @@ theorem creationComponent_bounded
     proved above). -/
 theorem annihilationComponent_bounded
     (f : h) (n : ℕ) :
-    ∃ C : ℝ, ∀ ψ : BosonNParticleSpace h (n + 1),
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpaceAlg h (n + 1),
       ‖annihilationComponent h f n ψ‖ ≤ C * ‖ψ‖ :=
   annihilation_bounded_of_creation_bounded h f n (creationComponent_bounded h f n)
 
@@ -382,14 +382,14 @@ upgrades. These do not require sorrys themselves — they are
     `LinearMap.mkContinuousOfExistsBound` from `creationComponent_bounded`. -/
 def creationComponentL
     (f : h) (n : ℕ) :
-    BosonNParticleSpace h n →L[ℂ] BosonNParticleSpace h (n + 1) :=
+    BosonNParticleSpaceAlg h n →L[ℂ] BosonNParticleSpaceAlg h (n + 1) :=
   LinearMap.mkContinuousOfExistsBound (creationComponent h f n)
     (creationComponent_bounded h f n)
 
 /-- The continuous-linear-map upgrade of `annihilationComponent`. -/
 def annihilationComponentL
     (f : h) (n : ℕ) :
-    BosonNParticleSpace h (n + 1) →L[ℂ] BosonNParticleSpace h n :=
+    BosonNParticleSpaceAlg h (n + 1) →L[ℂ] BosonNParticleSpaceAlg h n :=
   LinearMap.mkContinuousOfExistsBound (annihilationComponent h f n)
     (annihilationComponent_bounded h f n)
 
@@ -400,12 +400,12 @@ section Tests
 /-- The continuous-linear-map upgrade exists with the right type. -/
 example (h : Type) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
     (f : h) (n : ℕ) :
-    BosonNParticleSpace h n →L[ℂ] BosonNParticleSpace h (n + 1) :=
+    BosonNParticleSpaceAlg h n →L[ℂ] BosonNParticleSpaceAlg h (n + 1) :=
   creationComponentL h f n
 
 example (h : Type) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
     (f : h) (n : ℕ) :
-    BosonNParticleSpace h (n + 1) →L[ℂ] BosonNParticleSpace h n :=
+    BosonNParticleSpaceAlg h (n + 1) →L[ℂ] BosonNParticleSpaceAlg h n :=
   annihilationComponentL h f n
 
 #check @creationComponent_bounded

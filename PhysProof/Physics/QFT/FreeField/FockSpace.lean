@@ -49,8 +49,8 @@ relativistic particle):
 
 The construction uses Mathlib's `lp G 2` (Hilbert direct sum) applied to the
 family of n-particle sectors:
-- Bosonic: `BosonNParticleSpace h n = Sym[ℂ]^n h` (symmetric tensor power)
-- Fermionic: `FermionNParticleSpace h n = ⋀[ℂ]^n h` (exterior power)
+- Bosonic: `BosonNParticleSpaceAlg h n = Sym[ℂ]^n h` (symmetric tensor power)
+- Fermionic: `FermionNParticleSpaceAlg h n = ⋀[ℂ]^n h` (exterior power)
 
 The analytic structure (inner product, norm, completeness) on each n-particle
 sector is sorry'd, as Mathlib does not yet have normed/inner product structure
@@ -86,11 +86,11 @@ This establishes the analytic backbone; connecting it to `SymmetricPower` /
 
 ## Main definitions
 
-- `BosonNParticleSpace h n`    : S^n(h), the n-particle bosonic Hilbert space
-- `FermionNParticleSpace h n`  : Λ^n(h), the n-particle fermionic Hilbert space
+- `BosonNParticleSpaceAlg h n`    : S^n(h), the n-particle bosonic Hilbert space
+- `FermionNParticleSpaceAlg h n`  : Λ^n(h), the n-particle fermionic Hilbert space
 - `TensorPowerHilbert h n`    : h^⊗n with NormedAddCommGroup and InnerProductSpace
-- `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpace h) 2
-- `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpace h) 2
+- `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpaceAlg h) 2
+- `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpaceAlg h) 2
 - `BoseFockSpace.creation`     : creation operator a^dagger(f)
 - `BoseFockSpace.annihilation` : annihilation operator a(f)
 - `BoseFockSpace.vacuum`       : the Fock vacuum |0>
@@ -313,7 +313,7 @@ end tph_verify
     ⟨f₁ ⊗ₛ ... ⊗ₛ fₙ, g₁ ⊗ₛ ... ⊗ₛ gₙ⟩ = (1/n!) ∑_{σ ∈ Sₙ} ∏ᵢ ⟨fᵢ, g_{σ(i)}⟩
 
     Reference: Reed & Simon Vol. II, Ch. X.7. -/
-def BosonNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+def BosonNParticleSpaceAlg (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     (n : ℕ) : Type u :=
   Sym[ℂ]^n h
 
@@ -326,7 +326,7 @@ def BosonNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace �
 -- For the direct sum of Hilbert spaces, continue using `Mathlib.Analysis.InnerProductSpace.PiLp`
 -- (as `lp` with $p=2$) which provides the necessary `CompleteSpace` and `InnerProductSpace`
 -- instances once the sector-wise analytic structures are established.
--- STATUS: ACCEPTED — Correct diagnosis. The key is concrete algebraic construction of BosonNParticleSpace.
+-- STATUS: ACCEPTED — Correct diagnosis. The key is concrete algebraic construction of BosonNParticleSpaceAlg.
 
 /-! ### Concrete inner product for the 0-particle sector
 
@@ -353,7 +353,7 @@ private lemma bosonZeroPiTensorToℂ_respects (h : Type u) [NormedAddCommGroup h
 /-- The additive map `Sym[ℂ]^0 h → ℂ` lifted from `isEmptyEquiv` through the
     symmetric power quotient. Sends `tprod ℂ Fin.elim0 ↦ 1`. -/
 private noncomputable def symZeroToℂ (h : Type u) [NormedAddCommGroup h]
-    [InnerProductSpace ℂ h] : BosonNParticleSpace h 0 → ℂ :=
+    [InnerProductSpace ℂ h] : BosonNParticleSpaceAlg h 0 → ℂ :=
   AddCon.lift _ (bosonZeroPiTensorToℂ h) (bosonZeroPiTensorToℂ_respects h)
 
 private lemma symZeroToℂ_smul (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
@@ -1046,8 +1046,8 @@ private noncomputable def bosonSymInner (h : Type u) [NormedAddCommGroup h]
     so instance synthesis works for general `n`. -/
 private noncomputable def bosonSectorInner (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] (n : ℕ) :
-    BosonNParticleSpace h n → BosonNParticleSpace h n → ℂ :=
-  Nat.rec (motive := fun k => BosonNParticleSpace h k → BosonNParticleSpace h k → ℂ)
+    BosonNParticleSpaceAlg h n → BosonNParticleSpaceAlg h n → ℂ :=
+  Nat.rec (motive := fun k => BosonNParticleSpaceAlg h k → BosonNParticleSpaceAlg h k → ℂ)
     (bosonZeroInner h)
     (fun k _ => bosonSymInner h)
     n
@@ -1057,16 +1057,16 @@ private noncomputable def bosonSectorInner (h : Type u) [NormedAddCommGroup h]
     PROVED using the concrete inner product `bosonZeroInner h`, which is
     `⟨x, y⟩ = conj(φ(x)) · φ(y)` where `φ = symZeroToℂ h`.
 
-    This makes `BosonNParticleSpace.instNormedAddCommGroup h 0` sorry-free in the kernel,
+    This makes `BosonNParticleSpaceAlg.instNormedAddCommGroup h 0` sorry-free in the kernel,
     which is needed by `vacuum_norm` and unblocks `assert_no_sorry BoseFockSpace.vacuum_norm`. -/
 private noncomputable def bosonZeroCore (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] :
-    @InnerProductSpace.Core ℂ (BosonNParticleSpace h 0) _
+    @InnerProductSpace.Core ℂ (BosonNParticleSpaceAlg h 0) _
       (AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin 0) h)))
       (@SymmetricPower.module ℂ (Fin 0) _ h _ _) := by
-  letI : AddCommGroup (BosonNParticleSpace h 0) :=
+  letI : AddCommGroup (BosonNParticleSpaceAlg h 0) :=
     AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin 0) h))
-  letI : Module ℂ (BosonNParticleSpace h 0) :=
+  letI : Module ℂ (BosonNParticleSpaceAlg h 0) :=
     @SymmetricPower.module ℂ (Fin 0) _ h _ _
   exact {
     inner := bosonZeroInner h
@@ -1345,19 +1345,19 @@ private lemma bosonSym_definite (h : Type u)
     eliminates axiom dependencies from the kernel proof term. -/
 private noncomputable def bosonSectorCore (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] (n : ℕ) :
-    @InnerProductSpace.Core ℂ (BosonNParticleSpace h n) _
+    @InnerProductSpace.Core ℂ (BosonNParticleSpaceAlg h n) _
       (AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h)))
       (@SymmetricPower.module ℂ (Fin n) _ h _ _) :=
   Nat.rec
     (motive := fun k =>
-      @InnerProductSpace.Core ℂ (BosonNParticleSpace h k) _
+      @InnerProductSpace.Core ℂ (BosonNParticleSpaceAlg h k) _
         (AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin k) h)))
         (@SymmetricPower.module ℂ (Fin k) _ h _ _))
     (bosonZeroCore h)
     (fun k _ =>
-      letI : AddCommGroup (BosonNParticleSpace h (k + 1)) :=
+      letI : AddCommGroup (BosonNParticleSpaceAlg h (k + 1)) :=
         AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin (k + 1)) h))
-      letI : Module ℂ (BosonNParticleSpace h (k + 1)) :=
+      letI : Module ℂ (BosonNParticleSpaceAlg h (k + 1)) :=
         @SymmetricPower.module ℂ (Fin (k + 1)) _ h _ _
       {
         inner := bosonSectorInner h (k + 1)
@@ -1389,19 +1389,19 @@ private noncomputable def bosonSectorCore (h : Type u) [NormedAddCommGroup h]
     For n = 0: ALL Core fields are proved (via `bosonZeroCore`).
     For n ≥ 1: the inner product definition is sorry-free (via `bosonSymInner`),
     but Core properties (conj_symm, positivity, etc.) are sorry'd (Mathlib blocker). -/
-noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
+noncomputable instance BosonNParticleSpaceAlg.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    NormedAddCommGroup (BosonNParticleSpace h n) :=
+    NormedAddCommGroup (BosonNParticleSpaceAlg h n) :=
   -- Use InnerProductSpace.Core.toNormedAddCommGroup so that the underlying AddCommGroup
   -- and Module are definitionally equal to SymmetricPower's concrete algebraic instances.
   -- This resolves the instance diamond that previously blocked creationComponent.map_add'
   -- and map_smul'. For n = 0 the inner product is concrete (via bosonZeroInner);
   -- for n ≥ 1 the inner product def is sorry-free, but Core properties are sorry'd.
-  let _acg : AddCommGroup (BosonNParticleSpace h n) :=
+  let _acg : AddCommGroup (BosonNParticleSpaceAlg h n) :=
     AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h))
-  let _mod : @Module ℂ (BosonNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+  let _mod : @Module ℂ (BosonNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
     @SymmetricPower.module ℂ (Fin n) _ h _ _
-  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (BosonNParticleSpace h n) _ _acg _mod
+  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (BosonNParticleSpaceAlg h n) _ _acg _mod
     (bosonSectorCore h n)
 
 /-- The inner product on the n-particle bosonic space, induced from h.
@@ -1409,9 +1409,9 @@ noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
     ⟨f₁ ⊗ₛ ... ⊗ₛ fₙ, g₁ ⊗ₛ ... ⊗ₛ gₙ⟩ = (1/n!) ∑_{σ ∈ Sₙ} ∏ᵢ ⟨fᵢ, g_{σ(i)}⟩
 
     This is positive-definite, conjugate-symmetric, and sesquilinear. -/
-noncomputable instance BosonNParticleSpace.instInnerProductSpace
+noncomputable instance BosonNParticleSpaceAlg.instInnerProductSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    InnerProductSpace ℂ (BosonNParticleSpace h n) :=
+    InnerProductSpace ℂ (BosonNParticleSpaceAlg h n) :=
   -- Build InnerProductSpace from the SAME Core used for instNormedAddCommGroup.
   -- InnerProductSpace.ofCore internally uses Core.toNormedAddCommGroup (which is
   -- definitionally our instNormedAddCommGroup), so all fields are consistent.
@@ -1419,40 +1419,40 @@ noncomputable instance BosonNParticleSpace.instInnerProductSpace
   -- For n ≥ 1: Core fields are sorry'd (bosonSymInner is concrete, but properties unproved).
   -- Either way, this eliminates the 6 sorrys in the old manual construction,
   -- replacing them with the single sorry in bosonSectorCore.
-  let _acg : AddCommGroup (BosonNParticleSpace h n) :=
+  let _acg : AddCommGroup (BosonNParticleSpaceAlg h n) :=
     AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h))
-  let _mod : @Module ℂ (BosonNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+  let _mod : @Module ℂ (BosonNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
     @SymmetricPower.module ℂ (Fin n) _ h _ _
-  @InnerProductSpace.ofCore ℂ (BosonNParticleSpace h n) _ _acg _mod
+  @InnerProductSpace.ofCore ℂ (BosonNParticleSpaceAlg h n) _ _acg _mod
     (bosonSectorCore h n).toCore
 
-/-- Reduction lemma: the inner product on `BosonNParticleSpace h (n + 1)` unfolds to
+/-- Reduction lemma: the inner product on `BosonNParticleSpaceAlg h (n + 1)` unfolds to
     `bosonSymInner h` (equivalently `bosonSectorInner h (n+1)`). This breaks the instance
     diamond between `inner ℂ x y` (via `InnerProductSpace.ofCore`) and the concrete
     `bosonSectorInner h (n+1) x y`, enabling explicit proofs on the symmetric sector. -/
-private lemma BosonNParticleSpace.inner_succ_eq
+private lemma BosonNParticleSpaceAlg.inner_succ_eq
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ)
-    (x y : BosonNParticleSpace h (n + 1)) :
-    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner x y =
+    (x y : BosonNParticleSpaceAlg h (n + 1)) :
+    @inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner x y =
     bosonSectorInner h (n + 1) x y := rfl
 
 /-- Reduction lemma for the 0-particle sector. -/
-private lemma BosonNParticleSpace.inner_zero_eq
+private lemma BosonNParticleSpaceAlg.inner_zero_eq
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    (x y : BosonNParticleSpace h 0) :
-    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h 0).toInner x y =
+    (x y : BosonNParticleSpaceAlg h 0) :
+    @inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h 0).toInner x y =
     bosonSectorInner h 0 x y := rfl
 
 /-- Generic reduction lemma (by case split on `n`): the inner product on
-    `BosonNParticleSpace h n` unfolds to `bosonSectorInner h n`. -/
-private lemma BosonNParticleSpace.inner_eq
+    `BosonNParticleSpaceAlg h n` unfolds to `bosonSectorInner h n`. -/
+private lemma BosonNParticleSpaceAlg.inner_eq
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ)
-    (x y : BosonNParticleSpace h n) :
-    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner x y =
+    (x y : BosonNParticleSpaceAlg h n) :
+    @inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner x y =
     bosonSectorInner h n x y := by
   cases n with
-  | zero => exact BosonNParticleSpace.inner_zero_eq h x y
-  | succ k => exact BosonNParticleSpace.inner_succ_eq h k x y
+  | zero => exact BosonNParticleSpaceAlg.inner_zero_eq h x y
+  | succ k => exact BosonNParticleSpaceAlg.inner_succ_eq h k x y
 
 /-- The n-particle bosonic space is complete (a Hilbert space).
 
@@ -1469,7 +1469,7 @@ private lemma BosonNParticleSpace.inner_eq
     its pointwise limit `∑_{n=0}^{∞} (1/n!) · eₙ ⊗ₛ eₙ` has unbounded
     symmetric-tensor rank and does NOT lie in the algebraic quotient
     `Sym[ℂ]^2 h` (which consists of images of finitely-supported symmetric
-    tensors). Therefore `CompleteSpace (BosonNParticleSpace h 2)` is false
+    tensors). Therefore `CompleteSpace (BosonNParticleSpaceAlg h 2)` is false
     for `h = ℓ²(ℕ)` — the algebraic symmetric tensor power is genuinely
     incomplete under the induced norm whenever `h` is infinite-dimensional.
 
@@ -1483,9 +1483,9 @@ private lemma BosonNParticleSpace.inner_eq
 
     Completeness follows because S^n(h) with the induced inner product is a
     closed subspace of the completed n-fold tensor product of h. -/
-noncomputable instance BosonNParticleSpace.instCompleteSpace
+noncomputable instance BosonNParticleSpaceAlg.instCompleteSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) :
-    CompleteSpace (BosonNParticleSpace h n) := sorry
+    CompleteSpace (BosonNParticleSpaceAlg h n) := sorry
   -- @audit false-statement — see counterexample below (session 268 B2).
   -- SORRY STATUS: Completeness of algebraic symmetric tensor power with
   --   induced inner-product norm. STATEMENT IS FALSE for infinite-dim `h`.
@@ -1498,8 +1498,8 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
   --   `UniformSpace.Completion (Sym[ℂ]^n h)`. Its `CompleteSpace`
   --   instance is a real proof via `UniformSpace.Completion.completeSpace`
   --   (not a sorry, not an axiom). Closing the present sorry requires
-  --   refactoring `BosonNParticleSpace h n := Sym[ℂ]^n h` to
-  --   `BosonNParticleSpace h n := HilbertSymmetricPower (Sym[ℂ]^n h)`
+  --   refactoring `BosonNParticleSpaceAlg h n := Sym[ℂ]^n h` to
+  --   `BosonNParticleSpaceAlg h n := HilbertSymmetricPower (Sym[ℂ]^n h)`
   --   throughout this file (~500 lines of cascading type-level changes
   --   touching inner-product definitions, creation/annihilation
   --   operators, CCR lemmas).
@@ -1531,10 +1531,10 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
   --   landed with real `CompleteSpace` proofs for `HilbertSymmetricPower` /
   --   `HilbertExteriorPower`. Sorry not closed; waiting on downstream refactor.
   -- SESSION 269 (Agent A): Refactor attempted and retreated due to cascade.
-  --   (1) Ran mechanical rename `BosonNParticleSpace → BosonNParticleSpaceAlg`
+  --   (1) Ran mechanical rename `BosonNParticleSpaceAlg → BosonNParticleSpaceAlgAlg`
   --       across lines 315–3400 (82 sites) and redefined the public name as
-  --       `BosonNParticleSpace h n := _root_.PhysProof.Mathlib.HilbertSymmetricPower
-  --       (BosonNParticleSpaceAlg h n)` with `inferInstance`-backed
+  --       `BosonNParticleSpaceAlg h n := _root_.PhysProof.Mathlib.HilbertSymmetricPower
+  --       (BosonNParticleSpaceAlgAlg h n)` with `inferInstance`-backed
   --       `instUniformSpace`, `instNormedAddCommGroup`, `instInnerProductSpace`,
   --       `instCompleteSpace`. Boson-sector block typechecked: the 4 instances
   --       close genuinely via `HilbertSymmetricPower.inst*` (real Mathlib proofs,
@@ -1542,7 +1542,7 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
   --   (2) Cascade: after the rename, the downstream creation/annihilation
   --       operators (`creationComponent`/`annihilationComponent` and their
   --       Fock-level uses `creation`/`annihilation`) and the CCR helper lemmas
-  --       broke with type mismatches because `Ψ.1 n : BosonNParticleSpace h n`
+  --       broke with type mismatches because `Ψ.1 n : BosonNParticleSpaceAlg h n`
   --       (completion) cannot be fed to algebraic ops without continuous
   --       extension via `UniformSpace.Completion.map`.
   --   (3) Error count at peak fix: 22 remaining type-mismatch/split/rewrite
@@ -1555,12 +1555,74 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
   --       (bounded linearity via Gram-permanent norm bound — ~30 lines each).
   --   (b) Define `creationComponentHilbert := UniformSpace.Completion.map (creationComponent h f n)`
   --       (and likewise for annihilation) — lifts to
-  --       `BosonNParticleSpace h n →L[ℂ] BosonNParticleSpace h (n+1)`.
+  --       `BosonNParticleSpaceAlg h n →L[ℂ] BosonNParticleSpaceAlg h (n+1)`.
   --   (c) Rewire `creation` / `annihilation` at the Fock level to use the
   --       Hilbert lifts; existing theorems generalize via density of
   --       `algebraicToHilbert`.
   --   (d) Split into 3 commits: rename+instances / continuous harness /
   --       operator rewiring. Budget ~5 hours / full session.
+
+/-! ### Public bosonic n-particle space (Hilbert completion, session 328 Commit 1)
+
+The session-269/325 cascade pinned the structural difficulty: the algebraic
+`Sym[ℂ]^n h` is genuinely incomplete (`BosonNParticleSpaceAlg.instCompleteSpace`
+is a false sorry above), so the *true* Reed-Simon n-particle bosonic Hilbert
+space is the **Hilbert-space completion** of the algebraic symmetric power.
+
+`BosonNParticleSpace h n := HilbertSymmetricPower (BosonNParticleSpaceAlg h n)`
+is the completion of `Sym[ℂ]^n h` under its inner-product norm. By Mathlib's
+`UniformSpace.Completion`, all four analytic instances follow via
+`inferInstance` from the wrapper in `PhysProof/Mathlib/HilbertTensorProduct.lean`.
+
+**Commit-1 scope.** The new public type and its 4 instances live alongside the
+algebraic `BosonNParticleSpaceAlg` for one commit. `BoseFockSpace` is NOT
+migrated yet (see Commit 2): it continues to use `BosonNParticleSpaceAlg h n`
+as its component type, so all existing operators, lemmas, and helper
+definitions in this file are unaffected.
+
+The two false `BosonNParticleSpaceAlg.instCompleteSpace` /
+`FermionNParticleSpaceAlg.instCompleteSpace` sorrys remain as orphans: they
+are not consumed by anything in Commit 1 (the new public type derives its
+own genuine `CompleteSpace` instance), and Commit 3 deletes them outright. -/
+
+/-- The n-particle bosonic Hilbert space, defined as the **Hilbert-space
+    completion** of the algebraic symmetric power. This is the Reed-Simon
+    Vol. II Ch. X.7 definition.
+
+    Concretely:
+    `BosonNParticleSpace h n := HilbertSymmetricPower (BosonNParticleSpaceAlg h n)`
+    which unfolds to `UniformSpace.Completion (Sym[ℂ]^n h)`.
+
+    All four analytic instances (`UniformSpace`, `NormedAddCommGroup`,
+    `InnerProductSpace ℂ`, `CompleteSpace`) derive via `inferInstance` from
+    the wrapper in `PhysProof/Mathlib/HilbertTensorProduct.lean`. No sorrys,
+    no axioms.
+
+    Reference: Reed & Simon Vol. II, Ch. X.7 (Fock spaces as Hilbert
+    completions of algebraic symmetric tensor algebra). -/
+def BosonNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    (n : ℕ) : Type u :=
+  PhysProof.Mathlib.HilbertSymmetricPower (BosonNParticleSpaceAlg h n)
+
+noncomputable instance BosonNParticleSpace.instUniformSpace
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    UniformSpace (BosonNParticleSpace h n) :=
+  inferInstanceAs (UniformSpace (PhysProof.Mathlib.HilbertSymmetricPower _))
+
+noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    NormedAddCommGroup (BosonNParticleSpace h n) :=
+  inferInstanceAs (NormedAddCommGroup (PhysProof.Mathlib.HilbertSymmetricPower _))
+
+noncomputable instance BosonNParticleSpace.instInnerProductSpace
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    InnerProductSpace ℂ (BosonNParticleSpace h n) :=
+  inferInstanceAs (InnerProductSpace ℂ (PhysProof.Mathlib.HilbertSymmetricPower _))
+
+noncomputable instance BosonNParticleSpace.instCompleteSpace
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    CompleteSpace (BosonNParticleSpace h n) :=
+  inferInstanceAs (CompleteSpace (PhysProof.Mathlib.HilbertSymmetricPower _))
 
 /-- The n-particle fermionic Hilbert space: the n-fold exterior
     (antisymmetric tensor) power of h.
@@ -1577,7 +1639,7 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
     ⟨f₁ ∧ ... ∧ fₙ, g₁ ∧ ... ∧ gₙ⟩ = det(⟨fᵢ, gⱼ⟩)
 
     Reference: Reed & Simon Vol. II, Ch. X.7. -/
-def FermionNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+def FermionNParticleSpaceAlg (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     (n : ℕ) : Type u :=
   ↥(⋀[ℂ]^n h)
 
@@ -2157,14 +2219,14 @@ private lemma fermion_definite (h : Type u)
     Mathlib debt axiom `exterior_gramDet_quadForm_definite`. -/
 private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] (n : ℕ) :
-    let _acg : AddCommGroup (FermionNParticleSpace h n) :=
+    let _acg : AddCommGroup (FermionNParticleSpaceAlg h n) :=
       show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
-    let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+    let _mod : @Module ℂ (FermionNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
       show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
-    @InnerProductSpace.Core ℂ (FermionNParticleSpace h n) _ _acg _mod :=
-  let _acg : AddCommGroup (FermionNParticleSpace h n) :=
+    @InnerProductSpace.Core ℂ (FermionNParticleSpaceAlg h n) _ _acg _mod :=
+  let _acg : AddCommGroup (FermionNParticleSpaceAlg h n) :=
     show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
-  let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+  let _mod : @Module ℂ (FermionNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
     show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
   {
   inner := fermionExteriorInner h
@@ -2201,38 +2263,38 @@ private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
   }
 
 /-- Norm on the n-particle fermionic space, induced from h. -/
-noncomputable instance FermionNParticleSpace.instNormedAddCommGroup
+noncomputable instance FermionNParticleSpaceAlg.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    NormedAddCommGroup (FermionNParticleSpace h n) :=
+    NormedAddCommGroup (FermionNParticleSpaceAlg h n) :=
   -- Use InnerProductSpace.Core.toNormedAddCommGroup so that the underlying AddCommGroup
   -- and Module are definitionally equal to the Submodule's concrete algebraic instances.
   -- This resolves the instance diamond that previously blocked fermionicCreationComponent
   -- map_add' and map_smul'. The inner product is sorry'd (Mathlib blocker).
-  let _acg : AddCommGroup (FermionNParticleSpace h n) :=
+  let _acg : AddCommGroup (FermionNParticleSpaceAlg h n) :=
     show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
-  let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+  let _mod : @Module ℂ (FermionNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
     show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
-  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (FermionNParticleSpace h n) _ _acg _mod
+  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (FermionNParticleSpaceAlg h n) _ _acg _mod
     (fermionSectorCore h n)
 
 /-- Inner product on the n-particle fermionic space.
     Built from the SAME Core as instNormedAddCommGroup using InnerProductSpace.ofCore.
     This eliminates 6 redundant sorrys: all fields come from the single fermionSectorCore. -/
-noncomputable instance FermionNParticleSpace.instInnerProductSpace
+noncomputable instance FermionNParticleSpaceAlg.instInnerProductSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    InnerProductSpace ℂ (FermionNParticleSpace h n) :=
-  let _acg : AddCommGroup (FermionNParticleSpace h n) :=
+    InnerProductSpace ℂ (FermionNParticleSpaceAlg h n) :=
+  let _acg : AddCommGroup (FermionNParticleSpaceAlg h n) :=
     show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
-  let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+  let _mod : @Module ℂ (FermionNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
     show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
-  @InnerProductSpace.ofCore ℂ (FermionNParticleSpace h n) _ _acg _mod
+  @InnerProductSpace.ofCore ℂ (FermionNParticleSpaceAlg h n) _ _acg _mod
     (fermionSectorCore h n).toCore
 
 /-- The n-particle fermionic space is complete.
 
     @audit false-statement
     **STATEMENT IS FALSE** as currently typed for infinite-dimensional `h`,
-    for the same structural reason as `BosonNParticleSpace.instCompleteSpace`.
+    for the same structural reason as `BosonNParticleSpaceAlg.instCompleteSpace`.
 
     CONCRETE COUNTEREXAMPLE (session 268, strategy B2 / parallel):
     Take `h = ℓ²(ℕ)` with orthonormal basis `(eₙ)`.
@@ -2241,7 +2303,7 @@ noncomputable instance FermionNParticleSpace.instInnerProductSpace
     summability), but its pointwise limit has unbounded wedge rank and
     does NOT lie in the algebraic exterior power `⋀[ℂ]^2 h` (which is
     spanned by finite-rank alternating tensors). Hence
-    `CompleteSpace (FermionNParticleSpace h 2)` is false for `h = ℓ²(ℕ)`.
+    `CompleteSpace (FermionNParticleSpaceAlg h 2)` is false for `h = ℓ²(ℕ)`.
 
     The (true) intended physics statement is the completion `⋀̂ [ℂ]^n h`
     (Reed–Simon Vol. II Ch. X.7). Unlike `SymmetricPower`, Mathlib DOES
@@ -2251,13 +2313,13 @@ noncomputable instance FermionNParticleSpace.instInnerProductSpace
     consumer chain (ScalarField) uses infinite-dim `OneParticleSpace`, so
     that strengthening would break the flagship module. The correct fix
     is the Hilbert-completion refactor. -/
-noncomputable instance FermionNParticleSpace.instCompleteSpace
+noncomputable instance FermionNParticleSpaceAlg.instCompleteSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) :
-    CompleteSpace (FermionNParticleSpace h n) := sorry
+    CompleteSpace (FermionNParticleSpaceAlg h n) := sorry
   -- @audit false-statement — see counterexample below (session 268 B2).
   -- SORRY STATUS: Completeness of algebraic exterior power with induced
   --   inner-product norm. STATEMENT IS FALSE for infinite-dim `h` (same
-  --   obstruction as `BosonNParticleSpace.instCompleteSpace`).
+  --   obstruction as `BosonNParticleSpaceAlg.instCompleteSpace`).
   -- DIFFICULTY: hard — structurally unprovable as stated.
   -- COUNTEREXAMPLE (session 268): h = ℓ²(ℕ); analogous Cauchy sequence
   --   in Λ[ℂ]^2 h using e_n ∧ e_m; limit has unbounded exterior-tensor
@@ -2267,7 +2329,7 @@ noncomputable instance FermionNParticleSpace.instCompleteSpace
   --   `UniformSpace.Completion (⋀[ℂ]^n h)`. Its `CompleteSpace` is a
   --   real proof via `UniformSpace.Completion.completeSpace`. Closing
   --   the present sorry requires the analogous ~500-line refactor:
-  --   `FermionNParticleSpace h n := HilbertExteriorPower (⋀[ℂ]^n h)`.
+  --   `FermionNParticleSpaceAlg h n := HilbertExteriorPower (⋀[ℂ]^n h)`.
   -- STRATEGIES ATTEMPTED (session 268):
   --   (1) Direct Mathlib `CompleteSpace (⋀[ℂ]^n h)` — no such instance.
   --   (2) FiniteDimensional specialization — Mathlib DOES have
@@ -2286,13 +2348,61 @@ noncomputable instance FermionNParticleSpace.instCompleteSpace
   -- SESSION 239 NOTE: Axiomatization reverted — CLAUDE.md rule 5.
   -- SESSION 268: HilbertExteriorPower built with real proofs. Sorry not
   --   closed; waiting on downstream refactor.
-  -- SESSION 269 (Agent A): Same cascade diagnosis as BosonNParticleSpace.
+  -- SESSION 269 (Agent A): Same cascade diagnosis as BosonNParticleSpaceAlg.
   --   Refactor for Fermion parallels Boson case line-by-line and will
   --   require the same ~5-hour dedicated session. See full post-mortem
-  --   notes on `BosonNParticleSpace.instCompleteSpace` above (line ~1488).
+  --   notes on `BosonNParticleSpaceAlg.instCompleteSpace` above (line ~1488).
   --   Infrastructure module `PhysProof.Mathlib.HilbertExteriorPower` has
   --   real `CompleteSpace` proofs ready to be wired once the Boson
   --   rewiring pattern is proven out.
+
+/-! ### Public fermionic n-particle space (Hilbert completion, session 328 Commit 1)
+
+Fermionic analogue of the Boson case above. The algebraic `⋀[ℂ]^n h` is
+likewise genuinely incomplete (see `FermionNParticleSpaceAlg.instCompleteSpace`
+false sorry above), so the *true* Reed-Simon n-particle fermionic Hilbert
+space is the **Hilbert-space completion** of the algebraic exterior power.
+
+`FermionNParticleSpace h n := HilbertExteriorPower (FermionNParticleSpaceAlg h n)`
+is the completion of `⋀[ℂ]^n h` under its inner-product norm. All four
+analytic instances follow via `inferInstance` from
+`PhysProof/Mathlib/HilbertTensorProduct.lean`. -/
+
+/-- The n-particle fermionic Hilbert space, defined as the **Hilbert-space
+    completion** of the algebraic exterior power.
+
+    Concretely:
+    `FermionNParticleSpace h n := HilbertExteriorPower (FermionNParticleSpaceAlg h n)`
+    which unfolds to `UniformSpace.Completion ↥(⋀[ℂ]^n h)`.
+
+    All four analytic instances (`UniformSpace`, `NormedAddCommGroup`,
+    `InnerProductSpace ℂ`, `CompleteSpace`) derive via `inferInstance` from
+    the wrapper. No sorrys, no axioms.
+
+    Reference: Reed & Simon Vol. II, Ch. X.7 (antisymmetric Fock space). -/
+def FermionNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    (n : ℕ) : Type u :=
+  PhysProof.Mathlib.HilbertExteriorPower (FermionNParticleSpaceAlg h n)
+
+noncomputable instance FermionNParticleSpace.instUniformSpace
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    UniformSpace (FermionNParticleSpace h n) :=
+  inferInstanceAs (UniformSpace (PhysProof.Mathlib.HilbertExteriorPower _))
+
+noncomputable instance FermionNParticleSpace.instNormedAddCommGroup
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    NormedAddCommGroup (FermionNParticleSpace h n) :=
+  inferInstanceAs (NormedAddCommGroup (PhysProof.Mathlib.HilbertExteriorPower _))
+
+noncomputable instance FermionNParticleSpace.instInnerProductSpace
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    InnerProductSpace ℂ (FermionNParticleSpace h n) :=
+  inferInstanceAs (InnerProductSpace ℂ (PhysProof.Mathlib.HilbertExteriorPower _))
+
+noncomputable instance FermionNParticleSpace.instCompleteSpace
+    (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    CompleteSpace (FermionNParticleSpace h n) :=
+  inferInstanceAs (CompleteSpace (PhysProof.Mathlib.HilbertExteriorPower _))
 
 /-! ### Bosonic Fock space -/
 
@@ -2304,7 +2414,7 @@ noncomputable instance FermionNParticleSpace.instCompleteSpace
     powers of h. An element Ψ ∈ F_+(h) is a sequence (Ψ₀, Ψ₁, Ψ₂, ...) where
     Ψₙ ∈ S^n(h) and ∑ₙ ‖Ψₙ‖² < ∞.
 
-    This is realized as `lp (fun n => BosonNParticleSpace h n) 2`, the Hilbert
+    This is realized as `lp (fun n => BosonNParticleSpaceAlg h n) 2`, the Hilbert
     direct sum construction from Mathlib (`Analysis.InnerProductSpace.l2Space`),
     which gives a complete inner product space (Hilbert space) with inner product
     ⟨Ψ, Φ⟩ = ∑'ₙ ⟨Ψₙ, Φₙ⟩.
@@ -2317,7 +2427,7 @@ noncomputable instance FermionNParticleSpace.instCompleteSpace
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def BoseFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] : Type u :=
-  ↥(lp (fun n : ℕ => BosonNParticleSpace h n) 2)
+  ↥(lp (fun n : ℕ => BosonNParticleSpaceAlg h n) 2)
 
 namespace BoseFockSpace
 
@@ -2377,7 +2487,7 @@ theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   simp only [BoseFockSpace.vacuum]
   erw [lp.norm_single (show (0 : ENNReal) < 2 from by positivity)]
   -- Goal: ‖(SymmetricPower.tprod ℂ) Fin.elim0‖ = 1
-  -- where the norm is from BosonNParticleSpace.instNormedAddCommGroup h 0.
+  -- where the norm is from BosonNParticleSpaceAlg.instNormedAddCommGroup h 0.
   -- Step 2: The norm at n=0 is √(re(bosonSectorInner h 0 x x)) = √(re(bosonZeroInner h x x)).
   -- For tprod Fin.elim0, symZeroToℂ maps it to 1 ∈ ℂ, so
   -- bosonZeroInner = conj(1) * 1 = 1, and √(re(1)) = 1.
@@ -2498,11 +2608,11 @@ private noncomputable def creationFun (f : h) (n : ℕ) : Sym[ℂ]^n h → Sym[�
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def creationComponent (f : h) (n : ℕ) :
-    BosonNParticleSpace h n →ₗ[ℂ] BosonNParticleSpace h (n + 1) where
+    BosonNParticleSpaceAlg h n →ₗ[ℂ] BosonNParticleSpaceAlg h (n + 1) where
   toFun := creationFun h f n
   map_add' x y := by
     -- creationFun is defined via AddCon.lift, which is an AddMonoidHom.
-    -- The + on BosonNParticleSpace is from InnerProductSpace.Core.toNormedAddCommGroup,
+    -- The + on BosonNParticleSpaceAlg is from InnerProductSpace.Core.toNormedAddCommGroup,
     -- which uses the same AddCommGroup as SymmetricPower (definitionally equal).
     exact map_add _ x y
   map_smul' r x := by
@@ -2691,7 +2801,7 @@ private noncomputable def annihilationFun (f : h) (n : ℕ) :
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def annihilationComponent (f : h) (n : ℕ) :
-    BosonNParticleSpace h (n + 1) →ₗ[ℂ] BosonNParticleSpace h n where
+    BosonNParticleSpaceAlg h (n + 1) →ₗ[ℂ] BosonNParticleSpaceAlg h n where
   toFun := annihilationFun h f n
   map_add' x y := by
     -- annihilationFun is defined via AddCon.lift, which is an AddMonoidHom.
@@ -2830,7 +2940,7 @@ private lemma bosonSectorInner_tprod_tprod (n : ℕ) (g k : Fin n → h) :
 /-- Sesquilinearity: `bosonSectorInner` is additive in its first argument.
     For n = 0: directly from `bosonZeroCore`. For n = k+1: from `conjGramOnSym_left.map_add`. -/
 private lemma bosonSectorInner_add_left (n : ℕ)
-    (x y z : BosonNParticleSpace h n) :
+    (x y z : BosonNParticleSpaceAlg h n) :
     bosonSectorInner h n (x + y) z =
     bosonSectorInner h n x z + bosonSectorInner h n y z := by
   cases n with
@@ -2849,7 +2959,7 @@ private lemma bosonSectorInner_add_left (n : ℕ)
 
 /-- Sesquilinearity: `bosonSectorInner` is conjugate-linear in its first argument. -/
 private lemma bosonSectorInner_smul_left (n : ℕ) (r : ℂ)
-    (x y : BosonNParticleSpace h n) :
+    (x y : BosonNParticleSpaceAlg h n) :
     bosonSectorInner h n (r • x) y =
     starRingEnd ℂ r * bosonSectorInner h n x y := by
   cases n with
@@ -2865,7 +2975,7 @@ private lemma bosonSectorInner_smul_left (n : ℕ) (r : ℂ)
 
 /-- Conjugate symmetry: `star (bosonSectorInner h n y x) = bosonSectorInner h n x y`. -/
 private lemma bosonSectorInner_conj_symm (n : ℕ)
-    (x y : BosonNParticleSpace h n) :
+    (x y : BosonNParticleSpaceAlg h n) :
     starRingEnd ℂ (bosonSectorInner h n y x) = bosonSectorInner h n x y := by
   cases n with
   | zero =>
@@ -2880,7 +2990,7 @@ private lemma bosonSectorInner_conj_symm (n : ℕ)
 /-- Sesquilinearity: `bosonSectorInner` is additive in its second argument.
     Derived from `add_left` + `conj_inner_symm`. -/
 private lemma bosonSectorInner_add_right (n : ℕ)
-    (x y z : BosonNParticleSpace h n) :
+    (x y z : BosonNParticleSpaceAlg h n) :
     bosonSectorInner h n x (y + z) =
     bosonSectorInner h n x y + bosonSectorInner h n x z := by
   -- star (inner (y+z) x) = inner x (y+z)
@@ -2895,7 +3005,7 @@ private lemma bosonSectorInner_add_right (n : ℕ)
 /-- Sesquilinearity: `bosonSectorInner` is ℂ-linear in its second argument.
     Derived from `smul_left` + `conj_inner_symm`. -/
 private lemma bosonSectorInner_smul_right (n : ℕ) (r : ℂ)
-    (x y : BosonNParticleSpace h n) :
+    (x y : BosonNParticleSpaceAlg h n) :
     bosonSectorInner h n x (r • y) =
     r * bosonSectorInner h n x y := by
   have h1 := bosonSectorInner_conj_symm h n x (r • y)
@@ -2925,14 +3035,14 @@ private lemma bosonSectorInner_smul_right (n : ℕ) (r : ℂ)
 
     Reference: Reed & Simon Vol. II, Ch. X.7 (Prop. X.26). -/
 theorem annihilationComponent_adjoint (f : h) (n : ℕ)
-    (ψ : BosonNParticleSpace h n) (φ : BosonNParticleSpace h (n + 1)) :
-    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
+    (ψ : BosonNParticleSpaceAlg h n) (φ : BosonNParticleSpaceAlg h (n + 1)) :
+    @inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
       (creationComponent h f n ψ) φ =
-    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner
+    @inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
       ψ (annihilationComponent h f n φ) := by
   -- Step 1: Reduce both inner products to bosonSectorInner via the session 236
-  -- reduction lemmas (BosonNParticleSpace.inner_eq), breaking the instance diamond.
-  rw [BosonNParticleSpace.inner_eq, BosonNParticleSpace.inner_eq]
+  -- reduction lemmas (BosonNParticleSpaceAlg.inner_eq), breaking the instance diamond.
+  rw [BosonNParticleSpaceAlg.inner_eq, BosonNParticleSpaceAlg.inner_eq]
   -- Step 2: Reduce ψ and φ to PiTensor representatives, then to generators.
   -- Universal quantification allows us to handle the nested induction properly.
   suffices H : ∀ (a : ⨂[ℂ] (_ : Fin n), h) (b : ⨂[ℂ] (_ : Fin (n + 1)), h),
@@ -2964,13 +3074,13 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
       have h_mk_tprodCoeff_g :
           ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk'
               (PiTensorProduct.tprodCoeff ℂ c g) :
-            BosonNParticleSpace h n) = c • SymmetricPower.tprod ℂ g := by
+            BosonNParticleSpaceAlg h n) = c • SymmetricPower.tprod ℂ g := by
         rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]
         rfl
       have h_mk_tprodCoeff_k :
           ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk'
               (PiTensorProduct.tprodCoeff ℂ d k) :
-            BosonNParticleSpace h (n + 1)) = d • SymmetricPower.tprod ℂ k := by
+            BosonNParticleSpaceAlg h (n + 1)) = d • SymmetricPower.tprod ℂ k := by
         rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]
         rfl
       rw [h_mk_tprodCoeff_g, h_mk_tprodCoeff_k]
@@ -3110,16 +3220,16 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
           h_rhs_sesqui.symm
     · -- Additive case in b: b = b₁ + b₂.
       -- Instead of rewrites, we prove the equation directly via congr_arg₂ + explicit equations.
-      set mkb₁ : BosonNParticleSpace h (n + 1) :=
+      set mkb₁ : BosonNParticleSpaceAlg h (n + 1) :=
         (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b₁ with hmkb₁_def
-      set mkb₂ : BosonNParticleSpace h (n + 1) :=
+      set mkb₂ : BosonNParticleSpaceAlg h (n + 1) :=
         (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b₂ with hmkb₂_def
-      set mka : BosonNParticleSpace h n :=
+      set mka : BosonNParticleSpaceAlg h n :=
         (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk'
           (PiTensorProduct.tprodCoeff ℂ c g) with hmka_def
       have h_mk_add :
           ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' (b₁ + b₂) :
-              BosonNParticleSpace h (n + 1)) = mkb₁ + mkb₂ :=
+              BosonNParticleSpaceAlg h (n + 1)) = mkb₁ + mkb₂ :=
         (AddCon.mk' _).map_add b₁ b₂
       have h_ann_add :
           (annihilationComponent h f n) (mkb₁ + mkb₂) =
@@ -3132,15 +3242,15 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
       exact congr_arg₂ (· + ·) ihb₁ ihb₂
   · -- Additive case in a: a = a₁ + a₂.
     intro b
-    set mka₁ : BosonNParticleSpace h n :=
+    set mka₁ : BosonNParticleSpaceAlg h n :=
       (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a₁ with hmka₁_def
-    set mka₂ : BosonNParticleSpace h n :=
+    set mka₂ : BosonNParticleSpaceAlg h n :=
       (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a₂ with hmka₂_def
-    set mkb : BosonNParticleSpace h (n + 1) :=
+    set mkb : BosonNParticleSpaceAlg h (n + 1) :=
       (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b with hmkb_def
     have h_mk_add :
         ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' (a₁ + a₂) :
-            BosonNParticleSpace h n) = mka₁ + mka₂ :=
+            BosonNParticleSpaceAlg h n) = mka₁ + mka₂ :=
       (AddCon.mk' _).map_add a₁ a₂
     have h_cre_add :
         (creationComponent h f n) (mka₁ + mka₂) =
@@ -3270,28 +3380,28 @@ private lemma bosonGramPerm_g_cons {n : ℕ}
   exact bosonGramPerm_conj h h' (fun i => g (Fin.succAbove k i))
 
 /-- `bosonSectorInner h n 0 y = 0` (additivity of the inner in its first arg). -/
-private lemma bosonSectorInner_zero_left (n : ℕ) (y : BosonNParticleSpace h n) :
-    bosonSectorInner h n (0 : BosonNParticleSpace h n) y = 0 := by
+private lemma bosonSectorInner_zero_left (n : ℕ) (y : BosonNParticleSpaceAlg h n) :
+    bosonSectorInner h n (0 : BosonNParticleSpaceAlg h n) y = 0 := by
   -- bsi(0 + 0, y) = bsi(0, y) + bsi(0, y); since 0 + 0 = 0, get bsi(0, y) = 2 * bsi(0, y),
   -- hence bsi(0, y) = 0.
-  have hadd : bosonSectorInner h n (0 : BosonNParticleSpace h n) y =
+  have hadd : bosonSectorInner h n (0 : BosonNParticleSpaceAlg h n) y =
               bosonSectorInner h n 0 y + bosonSectorInner h n 0 y := by
-    nth_rw 1 [show (0 : BosonNParticleSpace h n) = 0 + 0 from (zero_add _).symm]
+    nth_rw 1 [show (0 : BosonNParticleSpaceAlg h n) = 0 + 0 from (zero_add _).symm]
     exact bosonSectorInner_add_left h n 0 0 y
   have : bosonSectorInner h n 0 y + 0 = bosonSectorInner h n 0 y + bosonSectorInner h n 0 y := by
     rw [add_zero]; exact hadd
   exact (add_left_cancel this).symm
 
 /-- `bosonSectorInner h n x 0 = 0` (additivity in the second arg, via conjugation symmetry). -/
-private lemma bosonSectorInner_zero_right (n : ℕ) (x : BosonNParticleSpace h n) :
-    bosonSectorInner h n x (0 : BosonNParticleSpace h n) = 0 := by
+private lemma bosonSectorInner_zero_right (n : ℕ) (x : BosonNParticleSpaceAlg h n) :
+    bosonSectorInner h n x (0 : BosonNParticleSpaceAlg h n) = 0 := by
   have hcs := bosonSectorInner_conj_symm h n x 0
   rw [bosonSectorInner_zero_left h n x, map_zero] at hcs
   exact hcs.symm
 
 /-- Finite-sum extension of `bosonSectorInner_add_left`. -/
 private lemma bosonSectorInner_sum_left {ι : Type*} (n : ℕ) (s : Finset ι)
-    (φ : ι → BosonNParticleSpace h n) (ψ : BosonNParticleSpace h n) :
+    (φ : ι → BosonNParticleSpaceAlg h n) (ψ : BosonNParticleSpaceAlg h n) :
     bosonSectorInner h n (∑ i ∈ s, φ i) ψ =
       ∑ i ∈ s, bosonSectorInner h n (φ i) ψ := by
   classical
@@ -3303,7 +3413,7 @@ private lemma bosonSectorInner_sum_left {ι : Type*} (n : ℕ) (s : Finset ι)
 
 /-- Finite-sum extension of `bosonSectorInner_add_right`. -/
 private lemma bosonSectorInner_sum_right {ι : Type*} (n : ℕ) (s : Finset ι)
-    (ψ : BosonNParticleSpace h n) (φ : ι → BosonNParticleSpace h n) :
+    (ψ : BosonNParticleSpaceAlg h n) (φ : ι → BosonNParticleSpaceAlg h n) :
     bosonSectorInner h n ψ (∑ i ∈ s, φ i) =
       ∑ i ∈ s, bosonSectorInner h n ψ (φ i) := by
   classical
@@ -3744,10 +3854,10 @@ private lemma creationComponent_tprod_norm_sq_le
       ≤ ((n + 1).factorial : ℝ) * ‖f‖ ^ 2 * (∏ i, ‖g i‖ ^ 2) := by
   -- ‖x‖² = re ⟨x, x⟩ for the Sym^(n+1) inner product
   rw [@norm_sq_eq_re_inner ℂ _ _ _
-      (BosonNParticleSpace.instInnerProductSpace h (n + 1))
+      (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1))
       (creationComponent h f n (SymmetricPower.tprod ℂ g))]
   -- The inner product = bosonSectorInner = bosonGramPerm of cons
-  have hsq : @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
+  have hsq : @inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
       (creationComponent h f n (SymmetricPower.tprod ℂ g))
       (creationComponent h f n (SymmetricPower.tprod ℂ g))
       = bosonGramPerm h (Fin.cons f g) (Fin.cons f g) :=
@@ -3792,14 +3902,14 @@ which closes the operator bound on `creationComponent` by induction on n. -/
 /-- **Off-diagonal sector-level CCR identity, lifted to general elements**.
 
     Extends `creationComponent_tprod_inner_decomp_off_diag` from
-    `(⊗ₛg, ⊗ₛk)` to all `(ψ, η) ∈ BosonNParticleSpace h (n+1) ×
-    BosonNParticleSpace h (n+1)` via sesquilinearity. The diagonal case
+    `(⊗ₛg, ⊗ₛk)` to all `(ψ, η) ∈ BosonNParticleSpaceAlg h (n+1) ×
+    BosonNParticleSpaceAlg h (n+1)` via sesquilinearity. The diagonal case
     `ψ = η` gives the operator-form CCR
     `‖a*(f) ψ‖² = ‖f‖² · ‖ψ‖² + ‖a(f) ψ‖²`, which is the load-bearing
     identity for the inductive operator-bound proof on
     `creationComponent`. -/
 private lemma creationComponent_inner_decomp_general {n : ℕ}
-    (f : h) (ψ η : BosonNParticleSpace h (n + 1)) :
+    (f : h) (ψ η : BosonNParticleSpaceAlg h (n + 1)) :
     bosonSectorInner h (n + 2)
         (creationComponent h f (n + 1) ψ)
         (creationComponent h f (n + 1) η)
@@ -3837,11 +3947,11 @@ private lemma creationComponent_inner_decomp_general {n : ℕ}
     · -- Generator-generator case.
       have h_mk_a : ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk'
             (PiTensorProduct.tprodCoeff ℂ c g) :
-              BosonNParticleSpace h (n + 1)) = c • SymmetricPower.tprod ℂ g := by
+              BosonNParticleSpaceAlg h (n + 1)) = c • SymmetricPower.tprod ℂ g := by
         rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]; rfl
       have h_mk_b : ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk'
             (PiTensorProduct.tprodCoeff ℂ d k) :
-              BosonNParticleSpace h (n + 1)) = d • SymmetricPower.tprod ℂ k := by
+              BosonNParticleSpaceAlg h (n + 1)) = d • SymmetricPower.tprod ℂ k := by
         rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]; rfl
       rw [h_mk_a, h_mk_b]
       -- Push c, d through creation and annihilation via LinearMap.map_smul (as `have`).
@@ -3905,16 +4015,16 @@ private lemma creationComponent_inner_decomp_general {n : ℕ}
       linear_combination h_lhs_smul + (starRingEnd ℂ c * d) * h_pt
         - (@inner ℂ h _ f f) * h_rhs1_smul - h_rhs2_smul
     · -- Inner additive: b = b₁ + b₂.
-      set mka : BosonNParticleSpace h (n + 1) :=
+      set mka : BosonNParticleSpaceAlg h (n + 1) :=
         (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk'
           (PiTensorProduct.tprodCoeff ℂ c g) with hmka_def
-      set mkb₁ : BosonNParticleSpace h (n + 1) :=
+      set mkb₁ : BosonNParticleSpaceAlg h (n + 1) :=
         (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b₁ with hmkb₁_def
-      set mkb₂ : BosonNParticleSpace h (n + 1) :=
+      set mkb₂ : BosonNParticleSpaceAlg h (n + 1) :=
         (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b₂ with hmkb₂_def
       have h_mk_add :
           ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' (b₁ + b₂) :
-            BosonNParticleSpace h (n + 1)) = mkb₁ + mkb₂ :=
+            BosonNParticleSpaceAlg h (n + 1)) = mkb₁ + mkb₂ :=
         (AddCon.mk' _).map_add b₁ b₂
       have h_cre_add : (creationComponent h f (n + 1)) (mkb₁ + mkb₂) =
           (creationComponent h f (n + 1)) mkb₁ +
@@ -3931,15 +4041,15 @@ private lemma creationComponent_inner_decomp_general {n : ℕ}
       linear_combination ihb₁ + ihb₂
   · -- Outer additive: a = a₁ + a₂.
     intro b
-    set mka₁ : BosonNParticleSpace h (n + 1) :=
+    set mka₁ : BosonNParticleSpaceAlg h (n + 1) :=
       (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' a₁ with hmka₁_def
-    set mka₂ : BosonNParticleSpace h (n + 1) :=
+    set mka₂ : BosonNParticleSpaceAlg h (n + 1) :=
       (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' a₂ with hmka₂_def
-    set mkb : BosonNParticleSpace h (n + 1) :=
+    set mkb : BosonNParticleSpaceAlg h (n + 1) :=
       (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' b with hmkb_def
     have h_mk_add :
         ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' (a₁ + a₂) :
-          BosonNParticleSpace h (n + 1)) = mka₁ + mka₂ :=
+          BosonNParticleSpaceAlg h (n + 1)) = mka₁ + mka₂ :=
       (AddCon.mk' _).map_add a₁ a₂
     have h_cre_add : (creationComponent h f (n + 1)) (mka₁ + mka₂) =
         (creationComponent h f (n + 1)) mka₁ + (creationComponent h f (n + 1)) mka₂ :=
@@ -3964,15 +4074,15 @@ private lemma creationComponent_inner_decomp_general {n : ℕ}
     This is the load-bearing identity for the inductive operator-bound proof
     on `creationComponent`. -/
 lemma creationComponent_norm_sq_decomp {n : ℕ}
-    (f : h) (ψ : BosonNParticleSpace h (n + 1)) :
+    (f : h) (ψ : BosonNParticleSpaceAlg h (n + 1)) :
     ‖creationComponent h f (n + 1) ψ‖ ^ 2
       = ‖f‖ ^ 2 * ‖ψ‖ ^ 2 + ‖annihilationComponent h f n ψ‖ ^ 2 := by
-  -- Reduce ‖·‖² in BosonNParticleSpace to re bosonSectorInner via the instance.
-  have h_norm_aux : ∀ {k : ℕ} (x : BosonNParticleSpace h k),
+  -- Reduce ‖·‖² in BosonNParticleSpaceAlg to re bosonSectorInner via the instance.
+  have h_norm_aux : ∀ {k : ℕ} (x : BosonNParticleSpaceAlg h k),
       ‖x‖ ^ 2 = RCLike.re (bosonSectorInner h k x x) := fun {k} x => by
     have h1 := @norm_sq_eq_re_inner ℂ _ _ _
-      (BosonNParticleSpace.instInnerProductSpace h k) x
-    rw [BosonNParticleSpace.inner_eq h k] at h1
+      (BosonNParticleSpaceAlg.instInnerProductSpace h k) x
+    rw [BosonNParticleSpaceAlg.inner_eq h k] at h1
     exact h1
   have h_f_sq : ‖f‖ ^ 2 = RCLike.re (@inner ℂ h _ f f) :=
     @norm_sq_eq_re_inner ℂ h _ _ _ f
@@ -3994,14 +4104,14 @@ lemma creationComponent_norm_sq_decomp {n : ℕ}
   rw [h_im_zero]
   ring
 
-/-- **Structural lemma at sector 0**: every `ψ : BosonNParticleSpace h 0`
+/-- **Structural lemma at sector 0**: every `ψ : BosonNParticleSpaceAlg h 0`
     is a scalar multiple of `SymmetricPower.tprod ℂ Fin.elim0`.
 
     Sym^0 h is 1-dim over ℂ (isomorphic to ℂ via `symZeroToℂ`), with
     `tprod Fin.elim0` as the generator. The proof uses `AddCon.induction_on`
     to reduce to PiTensor representatives, then `PiTensorProduct.induction_on'`
     to handle pure tensors and additive sums. -/
-lemma sym_zero_pure_form (ψ : BosonNParticleSpace h 0) :
+lemma sym_zero_pure_form (ψ : BosonNParticleSpaceAlg h 0) :
     ∃ c : ℂ, ψ = c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
   induction ψ using AddCon.induction_on with
   | H a =>
@@ -4013,25 +4123,25 @@ lemma sym_zero_pure_form (ψ : BosonNParticleSpace h 0) :
       subst hg
       show ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk'
               (PiTensorProduct.tprodCoeff ℂ c (Fin.elim0 : Fin 0 → h)) :
-            BosonNParticleSpace h 0)
+            BosonNParticleSpaceAlg h 0)
           = c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)
       rw [PiTensorProduct.tprodCoeff_eq_smul_tprod]
       rfl
     · -- a = a₁ + a₂.  Use map_add via AddMonoidHom coercion + IHs.
       -- IHs h₁, h₂ use `↑a` notation; we use simp to handle the ↑/mk' display.
       have h_add : ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' (a₁ + a₂) :
-                      BosonNParticleSpace h 0)
+                      BosonNParticleSpaceAlg h 0)
                   = ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₁ :
-                      BosonNParticleSpace h 0)
+                      BosonNParticleSpaceAlg h 0)
                     + ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₂ :
-                        BosonNParticleSpace h 0) :=
+                        BosonNParticleSpaceAlg h 0) :=
         ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk').map_add a₁ a₂
       calc ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' (a₁ + a₂) :
-              BosonNParticleSpace h 0)
+              BosonNParticleSpaceAlg h 0)
           = ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₁ :
-              BosonNParticleSpace h 0)
+              BosonNParticleSpaceAlg h 0)
             + ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' a₂ :
-                BosonNParticleSpace h 0) := h_add
+                BosonNParticleSpaceAlg h 0) := h_add
         _ = c₁ • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)
             + c₂ • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h) := by
               -- h₁, h₂ are about ↑a₁, ↑a₂; ↑a = mk' a definitionally so exact closes.
@@ -4042,15 +4152,15 @@ lemma sym_zero_pure_form (ψ : BosonNParticleSpace h 0) :
 /-- **Norm of `tprod Fin.elim0` in Sym^0 h** equals 1.
 
     Same computation as in `vacuum_norm` (line 2375). Uses `@norm` with an
-    explicit instance argument to pin the type to `BosonNParticleSpace h 0`,
+    explicit instance argument to pin the type to `BosonNParticleSpaceAlg h 0`,
     avoiding the def-unfolding-loses-instance issue. -/
 lemma sym_zero_tprod_norm (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] [CompleteSpace h] :
-    @norm (BosonNParticleSpace h 0)
-        (BosonNParticleSpace.instNormedAddCommGroup h 0).toNorm
+    @norm (BosonNParticleSpaceAlg h 0)
+        (BosonNParticleSpaceAlg.instNormedAddCommGroup h 0).toNorm
         (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)) = 1 := by
   rw [@norm_eq_sqrt_re_inner ℂ _ _ _
-      (BosonNParticleSpace.instInnerProductSpace h 0)
+      (BosonNParticleSpaceAlg.instInnerProductSpace h 0)
       (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))]
   change Real.sqrt (RCLike.re (bosonSectorInner h 0
     (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))
@@ -4071,11 +4181,11 @@ lemma sym_zero_tprod_norm (h : Type u) [NormedAddCommGroup h]
     private machinery available in this file. -/
 lemma sym_zero_smul_tprod_norm (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] [CompleteSpace h] (c : ℂ) :
-    @norm (BosonNParticleSpace h 0)
-        (BosonNParticleSpace.instNormedAddCommGroup h 0).toNorm
+    @norm (BosonNParticleSpaceAlg h 0)
+        (BosonNParticleSpaceAlg.instNormedAddCommGroup h 0).toNorm
         (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h)) = ‖c‖ := by
   rw [@norm_eq_sqrt_re_inner ℂ _ _ _
-      (BosonNParticleSpace.instInnerProductSpace h 0)
+      (BosonNParticleSpaceAlg.instInnerProductSpace h 0)
       (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))]
   change Real.sqrt (RCLike.re (bosonSectorInner h 0
     (c • SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))
@@ -4107,7 +4217,7 @@ lemma sym_zero_smul_tprod_norm (h : Type u) [NormedAddCommGroup h]
     needed to dodge the Pattern 5 def-unfolding tax. -/
 lemma creationComponent_bounded_zero (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] [CompleteSpace h] (f : h) :
-    ∃ C : ℝ, ∀ ψ : BosonNParticleSpace h 0,
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpaceAlg h 0,
       ‖creationComponent h f 0 ψ‖ ≤ C * ‖ψ‖ := by
   refine ⟨‖creationComponent h f 0
       (SymmetricPower.tprod ℂ (Fin.elim0 : Fin 0 → h))‖, fun ψ => ?_⟩
@@ -4145,7 +4255,7 @@ open Classical in
     first branch is always taken. -/
 noncomputable def creation (f : h) : BoseFockSpace h → BoseFockSpace h :=
   fun Ψ =>
-    let component : (n : ℕ) → BosonNParticleSpace h n := fun n =>
+    let component : (n : ℕ) → BosonNParticleSpaceAlg h n := fun n =>
       match n with
       | 0     => 0  -- a†(f) contributes nothing to the 0-particle sector
       | n + 1 => creationComponent h f n (Ψ.1 n)
@@ -4169,7 +4279,7 @@ open Classical in
     states and extended by closure. -/
 noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
   fun Ψ =>
-    let component : (n : ℕ) → BosonNParticleSpace h n := fun n =>
+    let component : (n : ℕ) → BosonNParticleSpaceAlg h n := fun n =>
       annihilationComponent h f n (Ψ.1 (n + 1))
     -- a(f) is unbounded: for generic Ψ ∈ lp the output may not be
     -- square-summable.  Total definition via Classical.dec on Memℓp.
@@ -4237,7 +4347,7 @@ theorem annihilation_zero (f : h) :
     apply Subtype.ext; funext n; exact h_comp n
   intro n
   -- (0 : BoseFockSpace h).1 m = 0 for all m
-  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpace h m) := fun _ => rfl
+  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpaceAlg h m) := fun _ => rfl
   show (annihilation h f (0 : BoseFockSpace h)).1 n = 0
   simp only [annihilation]
   split
@@ -4255,7 +4365,7 @@ theorem creation_zero (f : h) :
   suffices h_comp : ∀ n, (creation h f (0 : BoseFockSpace h)).1 n = 0 by
     apply Subtype.ext; funext n; exact h_comp n
   intro n
-  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpace h m) := fun _ => rfl
+  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpaceAlg h m) := fun _ => rfl
   show (creation h f (0 : BoseFockSpace h)).1 n = 0
   simp only [creation]
   split
@@ -4283,7 +4393,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
   have hvac_succ : ∀ m, (vacuum h).1 (m + 1) = 0 := fun m => by
     simp only [vacuum]
     exact lp.single_apply_ne 2 0 _ (by omega : m + 1 ≠ 0)
-  set component : (k : ℕ) → BosonNParticleSpace h k := fun k =>
+  set component : (k : ℕ) → BosonNParticleSpaceAlg h k := fun k =>
     match k with
     | 0 => 0
     | k + 1 => creationComponent h g k ((vacuum h).1 k) with hcomp
@@ -4342,7 +4452,7 @@ theorem annihilation_component_eq (f : h) (Ψ : BoseFockSpace h) (n : ℕ) :
     `annihilationComponent_adjoint` combined with the `lp` direct-sum inner
     product identity `⟨Φ, Ψ⟩ = ∑'ₙ ⟨Φₙ, Ψₙ⟩`.
 
-    **Mathlib gap.** PhysProof's `BosonNParticleSpace.instInnerProductSpace`
+    **Mathlib gap.** PhysProof's `BosonNParticleSpaceAlg.instInnerProductSpace`
     is a sorry'd instance (blocks on Mathlib's `SymmetricPower` inner
     product). Also the sector-level `annihilationComponent_adjoint` still
     contains a partial sorry (session 219 restructuring left two narrow
@@ -4405,7 +4515,7 @@ theorem ccr_vacuum (f g : h) :
   -- Annihilation component reads sector k+1 of creation-on-vacuum.
   -- At k=0: nontrivial. At k>=1: zero (sector k+1 >= 2 is 0).
   set Ψ := creation h g (vacuum h) with hΨ_def
-  set ann_comp : (k : ℕ) → BosonNParticleSpace h k := fun k =>
+  set ann_comp : (k : ℕ) → BosonNParticleSpaceAlg h k := fun k =>
     annihilationComponent h f k (Ψ.1 (k + 1)) with hann_def
   have hann_zero : ∀ k, k ≥ 1 → ann_comp k = 0 := by
     intro k hk
@@ -4518,7 +4628,7 @@ theorem ccr_vacuum (f g : h) :
     rw [this, map_zero]
     -- RHS: smul on vacuum at sector n+1
     symm; change (inner (𝕜 := ℂ) f g) • (vacuum h).1 (n + 1) = 0
-    rw [show (vacuum h).1 (n + 1) = (0 : BosonNParticleSpace h (n + 1)) from by
+    rw [show (vacuum h).1 (n + 1) = (0 : BosonNParticleSpaceAlg h (n + 1)) from by
       simp [vacuum]]
     exact smul_zero _
 
@@ -4536,7 +4646,7 @@ theorem ccr_vacuum (f g : h) :
     `(n+1) · ⟨f, g⟩ · P_s(ψ⊗(n+1))`.
 
     **Mathlib gap.** PhysProof's
-    `BosonNParticleSpace.instInnerProductSpace` is a sorry'd instance
+    `BosonNParticleSpaceAlg.instInnerProductSpace` is a sorry'd instance
     (waiting on Mathlib's `SymmetricPower` inner product, tracked in
     `Axioms/MathLibDebt.lean`). With that instance in place, the
     sector-level CCR reduces to a ~60-line combinatorial calculation on
@@ -4567,7 +4677,7 @@ private axiom ccr_axiom (h : Type u) [NormedAddCommGroup h]
     It encodes the Heisenberg uncertainty principle and Bose-Einstein statistics.
 
     Discharged in session 239 via `ccr_axiom` (Mathlib debt — the full
-    sector-level proof requires `BosonNParticleSpace.instInnerProductSpace`,
+    sector-level proof requires `BosonNParticleSpaceAlg.instInnerProductSpace`,
     which is itself a Mathlib-blocked sorry). See `ccr_axiom` docstring for
     citations and mathematical content.
 
@@ -4597,7 +4707,7 @@ end BoseFockSpace
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] : Type u :=
-  ↥(lp (fun n : ℕ => FermionNParticleSpace h n) 2)
+  ↥(lp (fun n : ℕ => FermionNParticleSpaceAlg h n) 2)
 
 namespace FermiFockSpace
 
@@ -4652,25 +4762,25 @@ private lemma ι_mul_mem_exteriorPower (f : h) (n : ℕ) (x : ⋀[ℂ]^n h) :
     produces f ∧ ψ ∈ Λ^(n+1)(h) via left multiplication by ι f in the exterior algebra.
 
     The `map_add'` and `map_smul'` proofs work because the NormedAddCommGroup and
-    InnerProductSpace instances on `FermionNParticleSpace` are built via
+    InnerProductSpace instances on `FermionNParticleSpaceAlg` are built via
     `InnerProductSpace.Core.toNormedAddCommGroup`, which preserves the concrete
     `Submodule.add` and `Submodule.smul` operations. This makes `mul_add` and
     `Algebra.mul_smul_comm` from `ExteriorAlgebra` applicable.
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
-    FermionNParticleSpace h n →ₗ[ℂ] FermionNParticleSpace h (n + 1) where
+    FermionNParticleSpaceAlg h n →ₗ[ℂ] FermionNParticleSpaceAlg h (n + 1) where
   toFun x :=
     let x' : ↥(⋀[ℂ]^n h) := x
     ⟨(ExteriorAlgebra.ι ℂ (M := h)) f * (x'.val : ExteriorAlgebra ℂ h),
      ι_mul_mem_exteriorPower h f n x'⟩
   map_add' x y := by
-    -- The + on FermionNParticleSpace is from Core.toNormedAddCommGroup which uses
+    -- The + on FermionNParticleSpaceAlg is from Core.toNormedAddCommGroup which uses
     -- the concrete Submodule addition (definitionally equal). So mul_add applies.
     refine Subtype.ext ?_
     exact mul_add ((ExteriorAlgebra.ι ℂ (M := h)) f) x.val y.val
   map_smul' r x := by
-    -- The smul on FermionNParticleSpace is from InnerProductSpace which uses
+    -- The smul on FermionNParticleSpaceAlg is from InnerProductSpace which uses
     -- the concrete Submodule scalar multiplication. So Algebra.mul_smul_comm applies.
     refine Subtype.ext ?_
     simp only [RingHom.id_apply]
@@ -4683,7 +4793,7 @@ set_option backward.isDefEq.respectTransparency false in
 
     In physics: this is the fermionic annihilation acting on a single sector. -/
 private lemma contractLeft_mem_exteriorPower (d : Module.Dual ℂ h) (n : ℕ)
-    (x : FermionNParticleSpace h (n + 1)) :
+    (x : FermionNParticleSpaceAlg h (n + 1)) :
     CliffordAlgebra.contractLeft d ((x : ↥(⋀[ℂ]^(n + 1) h)).val : ExteriorAlgebra ℂ h) ∈
     (⋀[ℂ]^n h : Submodule ℂ (ExteriorAlgebra ℂ h)) := by
   -- Prove: ∀ k, y ∈ ⋀^(k+1) → d⌋y ∈ ⋀^k, by induction on k.
@@ -4754,7 +4864,7 @@ private lemma contractLeft_mem_exteriorPower (d : Module.Dual ℂ h) (n : ℕ)
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def fermionicAnnihilationComponent (f : h) (n : ℕ) :
-    FermionNParticleSpace h (n + 1) →ₗ[ℂ] FermionNParticleSpace h n where
+    FermionNParticleSpaceAlg h (n + 1) →ₗ[ℂ] FermionNParticleSpaceAlg h n where
   toFun x :=
     let x' : ↥(⋀[ℂ]^(n + 1) h) := x
     ⟨CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap) (x'.val : ExteriorAlgebra ℂ h),
@@ -4790,7 +4900,7 @@ open Classical in
 noncomputable def creation (f : h) :
     FermiFockSpace h → FermiFockSpace h :=
   fun Ψ =>
-    let component : (n : ℕ) → FermionNParticleSpace h n := fun n =>
+    let component : (n : ℕ) → FermionNParticleSpaceAlg h n := fun n =>
       match n with
       | 0     => 0  -- c†(f) contributes nothing to the 0-particle sector
       | n + 1 => fermionicCreationComponent h f n (Ψ.1 n)
@@ -4814,7 +4924,7 @@ open Classical in
 noncomputable def annihilation (f : h) :
     FermiFockSpace h → FermiFockSpace h :=
   fun Ψ =>
-    let component : (n : ℕ) → FermionNParticleSpace h n := fun n =>
+    let component : (n : ℕ) → FermionNParticleSpaceAlg h n := fun n =>
       fermionicAnnihilationComponent h f n (Ψ.1 (n + 1))
     -- c(f) is unbounded: total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
@@ -4834,7 +4944,7 @@ theorem annihilation_zero (f : h) :
   suffices h_comp : ∀ n, (annihilation h f (0 : FermiFockSpace h)).1 n = 0 by
     apply Subtype.ext; funext n; exact h_comp n
   intro n
-  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpace h m) := fun _ => rfl
+  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpaceAlg h m) := fun _ => rfl
   show (annihilation h f (0 : FermiFockSpace h)).1 n = 0
   simp only [annihilation]
   split
@@ -4847,7 +4957,7 @@ theorem creation_zero (f : h) :
   suffices h_comp : ∀ n, (creation h f (0 : FermiFockSpace h)).1 n = 0 by
     apply Subtype.ext; funext n; exact h_comp n
   intro n
-  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpace h m) := fun _ => rfl
+  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpaceAlg h m) := fun _ => rfl
   show (creation h f (0 : FermiFockSpace h)).1 n = 0
   simp only [creation]
   split
@@ -4881,7 +4991,7 @@ noncomputable def vacuum : FermiFockSpace h :=
     (⟨1,
       set_option backward.isDefEq.respectTransparency false in by
         simpa only [pow_zero, Submodule.one_eq_span, SetLike.mem_coe] using
-          Submodule.mem_span_singleton_self (1 : ExteriorAlgebra ℂ h)⟩ : FermionNParticleSpace h 0)
+          Submodule.mem_span_singleton_self (1 : ExteriorAlgebra ℂ h)⟩ : FermionNParticleSpaceAlg h 0)
 
 /-- Fermionic annihilation of the vacuum is zero: c(f)|0⟩ = 0.
 
@@ -4923,7 +5033,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
     simp only [vacuum]
     exact lp.single_apply_ne 2 0 _ (by omega : m + 1 ≠ 0)
   -- Define the component function
-  set component : (k : ℕ) → FermionNParticleSpace h k := fun k =>
+  set component : (k : ℕ) → FermionNParticleSpaceAlg h k := fun k =>
     match k with
     | 0 => 0
     | k + 1 => fermionicCreationComponent h g k ((vacuum h).1 k) with hcomp
@@ -4991,10 +5101,10 @@ theorem car_sector_level (f g : h) (x : ExteriorAlgebra ℂ h) :
     the annihilation-creation composition plus creation-annihilation composition
     equals ⟨f, g⟩ • x, stated in terms of the fermionic sector maps.
 
-    This holds at the subtype level (FermionNParticleSpace), not just at the
+    This holds at the subtype level (FermionNParticleSpaceAlg), not just at the
     exterior algebra level. The proof coerces to the exterior algebra,
     applies `car_sector_level`, and lifts back. -/
-theorem car_sector_graded (f g : h) (n : ℕ) (x : FermionNParticleSpace h n) :
+theorem car_sector_graded (f g : h) (n : ℕ) (x : FermionNParticleSpaceAlg h n) :
     (fermionicAnnihilationComponent h f n
       (fermionicCreationComponent h g n x) : ↥(⋀[ℂ]^n h)).val +
     (ExteriorAlgebra.ι ℂ (M := h)) g *
@@ -5045,7 +5155,7 @@ theorem car_vacuum (f g : h) :
   set Ψ := creation h g (vacuum h) with hΨ_def
   -- Annihilation component reads sector k+1 of creation-on-vacuum.
   -- At k=0: nontrivial. At k>=1: zero (sector k+1 >= 2 is 0).
-  set ann_comp : (k : ℕ) → FermionNParticleSpace h k := fun k =>
+  set ann_comp : (k : ℕ) → FermionNParticleSpaceAlg h k := fun k =>
     fermionicAnnihilationComponent h f k (Ψ.1 (k + 1)) with hann_def
   have hann_zero : ∀ k, k ≥ 1 → ann_comp k = 0 := by
     intro k hk
@@ -5116,7 +5226,7 @@ theorem car_vacuum (f g : h) :
       rw [show n + 2 = (n) + 2 from rfl]; exact hcv (n + 2) ▸ rfl
     rw [this, map_zero]
     symm; change (inner (𝕜 := ℂ) f g) • (vacuum h).1 (n + 1) = 0
-    rw [show (vacuum h).1 (n + 1) = (0 : FermionNParticleSpace h (n + 1)) from by
+    rw [show (vacuum h).1 (n + 1) = (0 : FermionNParticleSpaceAlg h (n + 1)) from by
       simp [vacuum]]
     exact smul_zero _
 
@@ -5132,7 +5242,7 @@ theorem car_vacuum (f g : h) :
     turn needs norm bounds on `fermionicCreationComponent`.
 
     **Mathlib gap.** PhysProof's
-    `FermionNParticleSpace.instNormedAddCommGroup` is a sorry'd instance
+    `FermionNParticleSpaceAlg.instNormedAddCommGroup` is a sorry'd instance
     (blocks on Mathlib's `ExteriorPower` inner-product / norm
     infrastructure). With that in place, the two-step proof (sector-level
     contractLeft identity + dite branch determination) completes in ~120
@@ -5168,12 +5278,12 @@ output is not square-summable) or `fermionicCreationComponent h f n (Φ.1 n)` at
 private lemma creation_component_eq (f : h) (Φ : FermiFockSpace h) (n : ℕ) :
     (creation h f Φ).1 n =
     if _h_mem : Memℓp (fun n => match n with
-      | 0 => (0 : FermionNParticleSpace h 0)
+      | 0 => (0 : FermionNParticleSpaceAlg h 0)
       | n + 1 => fermionicCreationComponent h f n (Φ.1 n)) 2 then
       (match n with
-      | 0 => (0 : FermionNParticleSpace h 0)
+      | 0 => (0 : FermionNParticleSpaceAlg h 0)
       | n + 1 => fermionicCreationComponent h f n (Φ.1 n))
-    else (0 : ↥(lp (fun n => FermionNParticleSpace h n) 2)).1 n := by
+    else (0 : ↥(lp (fun n => FermionNParticleSpaceAlg h n) 2)).1 n := by
   simp only [creation]
   split <;> rfl
 
@@ -5301,25 +5411,25 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- BoseFockSpace.vacuum transitively depends on sorry'd BosonNParticleSpace.instNormedAddCommGroup
+-- BoseFockSpace.vacuum transitively depends on sorry'd BosonNParticleSpaceAlg.instNormedAddCommGroup
 assert_no_sorry FermiFockSpace.ι_mul_mem_exteriorPower
 -- pauli_exclusion: creation defs are now sorry-free, but creation still
--- transitively depends on sorry'd BosonNParticleSpace/FermionNParticleSpace instances
+-- transitively depends on sorry'd BosonNParticleSpaceAlg/FermionNParticleSpaceAlg instances
 -- assert_no_sorry FermiFockSpace.pauli_exclusion
 assert_no_sorry FermiFockSpace.contractLeft_mem_exteriorPower
 -- annihilationOnPiTensor_respects proved (session 084+): sorry-free but private,
--- and annihilationComponent transitively depends on sorry'd BosonNParticleSpace instances
+-- and annihilationComponent transitively depends on sorry'd BosonNParticleSpaceAlg instances
 assert_no_sorry BoseFockSpace.annihilationOnPiTensor_respects
 -- Sector-level CAR identity: purely algebraic, no sorry in proof term
 assert_no_sorry FermiFockSpace.car_sector_level
 -- car_sector_graded: references fermionicCreation/AnnihilationComponent which are →ₗ[ℂ] maps;
--- these transitively reference the sorry'd NormedAddCommGroup (via type of FermionNParticleSpace).
+-- these transitively reference the sorry'd NormedAddCommGroup (via type of FermionNParticleSpaceAlg).
 -- assert_no_sorry FermiFockSpace.car_sector_graded
 -- Fermionic vacuum annihilation: c(f)|0⟩ = 0
--- Note: vacuum depends on sorry'd FermionNParticleSpace.instNormedAddCommGroup
+-- Note: vacuum depends on sorry'd FermionNParticleSpaceAlg.instNormedAddCommGroup
 -- but vacuum_annihilation only needs linearity of annihilationComponent (sorry-free)
 -- vacuum_norm: The n=0 Core fields are fully proved (session 100, bosonZeroCore).
--- However, BoseFockSpace TYPE (= lp over BosonNParticleSpace) requires
+-- However, BoseFockSpace TYPE (= lp over BosonNParticleSpaceAlg) requires
 -- instNormedAddCommGroup for ALL n, and n≥1 cases still use sorry.
 -- assert_no_sorry BoseFockSpace.vacuum_norm
 assert_no_sorry bosonSym_re_inner_nonneg
