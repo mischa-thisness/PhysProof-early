@@ -442,8 +442,20 @@ PID_TRUTH_GS=$!
 ) > "$TMPDIR_END/truth-df" &
 PID_TRUTH_DF=$!
 wait $PID_TRUTH_VS $PID_TRUTH_MG $PID_TRUTH_GS $PID_TRUTH_DF 2>/dev/null || true
-VS_SUSPICIOUS=$(grep -c 'SUSPICIOUS' /tmp/validate-statements-end.log 2>/dev/null || true); VS_SUSPICIOUS=${VS_SUSPICIOUS:-0}
-VS_LIKELY_BUG=$(grep -c 'LIKELY_BUG' /tmp/validate-statements-end.log 2>/dev/null || true); VS_LIKELY_BUG=${VS_LIKELY_BUG:-0}
+# Read counts from the JSON the validator always writes — grep'ing the human
+# report double-counts the literal header lines `SUSPICIOUS:` and `LIKELY_BUG:`
+# which fire even when the audit found 0 of either (regression source for the
+# 30-session-recurring `false_statement_detected` event, fixed session 331).
+VS_JSON=/home/mischa/projects/PhysProof/.statement-validation.json
+if [ -f "$VS_JSON" ]; then
+    VS_SUSPICIOUS=$(python3 -c "import json; d=json.load(open('$VS_JSON')); print(d.get('stats',{}).get('suspicious',0))" 2>/dev/null || echo 0)
+    VS_LIKELY_BUG=$(python3 -c "import json; d=json.load(open('$VS_JSON')); print(d.get('stats',{}).get('likely_bug',0))" 2>/dev/null || echo 0)
+else
+    VS_SUSPICIOUS=0
+    VS_LIKELY_BUG=0
+fi
+VS_SUSPICIOUS=${VS_SUSPICIOUS:-0}
+VS_LIKELY_BUG=${VS_LIKELY_BUG:-0}
 GS_FAIL=$(grep -cE 'FAIL|drift' /tmp/glossary-semantic-end.log 2>/dev/null || true); GS_FAIL=${GS_FAIL:-0}
 DF_STALE=$(grep -cE 'stale|drift' /tmp/doc-freshness-end.log 2>/dev/null || true); DF_STALE=${DF_STALE:-0}
 echo "    Statement validation: $VS_SUSPICIOUS suspicious, $VS_LIKELY_BUG likely-bug"
