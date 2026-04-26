@@ -1,51 +1,52 @@
 {
   "version": 1,
-  "generated_at": "2026-04-26T15:43:48Z",
+  "generated_at": "2026-04-26T17:01:00Z",
   "temporal": {
     "date": "2026-04-26",
     "day_of_week": "Sunday",
-    "last_session_end": "2026-04-26T15:28:08Z",
+    "last_session_end": "2026-04-26T15:55:26Z",
     "hours_since_last_session": 0.0,
     "gap_class": "active",
-    "session_number": 330
+    "session_number": 331
   },
   "budget": {
     "used_pct": null,
     "secs_remaining": null
   },
   "regime": {
-    "kind": "HOUSEKEEPING",
-    "reason": "doc freshness: check-doc-freshness.py reports drift / stale references"
+    "kind": "LAND",
+    "reason": "no attackable sorrys; 3 permanent, 0 fatigued; no housekeeping signals detected"
   },
   "directives_active": 37,
   "proposals": {
-    "open": 6,
+    "open": 7,
     "open_ids": [
       "prop-2026-04-24-007",
       "prop-2026-04-24-008",
       "prop-2026-04-24-009",
       "prop-2026-04-25-001",
       "prop-2026-04-25-002",
-      "prop-2026-04-25-003"
+      "prop-2026-04-25-003",
+      "prop-2026-04-26-001"
     ],
     "by_status": {
       "approved": 6,
-      "open": 6
+      "open": 7
     }
   },
   "meta_review": {
     "initialized": true,
-    "last_review_session": 310,
-    "last_review_date": "2026-04-24T21:02:56Z",
-    "next_due_session": 330,
-    "sessions_until_due": 0
+    "last_review_session": 330,
+    "last_review_date": "2026-04-26T15:43:48Z",
+    "next_due_session": 350,
+    "sessions_until_due": 19
   },
   "honest_count": {
     "available": true,
-    "genuine": 690,
+    "genuine": 689,
     "specified": 20,
     "axiom_discharged": 65,
-    "vacuous": 0,
+    "vacuous": 1,
     "open": 3,
     "silent": 0
   },

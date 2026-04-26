@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-26T09:43:49-06:00 -->
+<!-- Last updated: 2026-04-26T11:01:00-06:00 -->
 
 ## Current Project State
 
@@ -657,8 +657,8 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 3
-- Done: 775 (genuine proofs)
-- Vacuous: 0 (trivial/True — not real proofs)
+- Done: 774 (genuine proofs)
+- Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 0
 - Blocked: 0
 - Stuck: 3
@@ -678,16 +678,10 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       330 sessions
+       331 sessions
 
 ### Next Priority
-The project sits at an unusual state — 0 attackable, 0 fatigued, 3
-permanent. The autonomous loop's `check_regime` gate will likely classify
-the next iteration as **LAND** unless a new housekeeping signal surfaces
-or a non-loop directive opens new territory.
+### Concrete next-target candidates
 
-### Concrete next-target candidates (no immediate proof work, but seeded):
-
-1. **None on the open-sorry surface.** All 3 open sorrys are permanent
-   admissions; project policy forbids attempting them. The autonomous
-   loop should not targ
+1. **Continue the fermion ladder** (Stream B carry-forward). Next rung is Rung 3 — sector-CAR identity via `CliffordAlgebra.contractLeft_ι_mul`. Stream B's report names two specific paths (CAR-via-Clifford vs Boson-mirror); the CAR-via-Clifford path is recommended. Estimated 1-2 more sessions to land both fermion bound axiom retirements.
+2. **Refresh README.md / STRATEGY.md / CLAUDE.md numbers** for the new s331 state (690 → 689 genuine + 176 → 184 experiment

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T15:43:43.780188+00:00",
+  "generated": "2026-04-26T17:00:55.231419+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -1832,6 +1832,34 @@
       "axioms_required": []
     },
     {
+      "name": "heisenberg_to_sql_ratio_n4",
+      "display_name": "Heisenberg/SQL phase-uncertainty ratio at N=4 photons (1/2)",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "heisenberg_to_sql_ratio_n3",
+      "display_name": "Heisenberg/SQL phase-uncertainty ratio at N=3 photons (1/\u221a3)",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "nagata_four_photon_visibility",
+      "display_name": "Nagata 2007 four-entangled-photon NOON visibility V",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "nagata_phase_sensitivity_multiple",
+      "display_name": "Nagata 2007 phase-sensitivity multiple of SQL",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "toyabe_info_engine_work_ratio",
       "display_name": "Toyabe info-to-energy (colloidal Brownian particle, W/kT)",
       "file": "PhysProof/Validation/InformationEngineTest.lean",
@@ -2533,6 +2561,34 @@
         "PhysProof.pathVelocity_const_coords",
         "PhysProof.pathVelocity_coords"
       ]
+    },
+    {
+      "name": "buzek_hillery_universal_1to2_ceiling",
+      "display_name": "Bu\u017eek-Hillery 1->2 universal cloning ceiling F = 5/6 \u2248 0.8333",
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lamas_linares_photon_cloning_fidelity",
+      "display_name": "Lamas-Linares 2002 single-photon parametric cloning (F)",
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "cummins_nmr_cloning_fidelity",
+      "display_name": "Cummins 2002 three-qubit NMR cloning (F at Bu\u017eek-Hillery bound)",
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "sciarrino_1to3_phase_covariant_cloning",
+      "display_name": "Sciarrino 2005 1->3 phase-covariant cloner (F_cov \u2248 5/6)",
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "pass": true,
+      "axioms_required": []
     },
     {
       "name": "mandelstam_tamm_saturation_coefficient",
@@ -3296,7 +3352,7 @@
   },
   "stats": {
     "total_axioms": 132,
-    "total_experiments": 44,
+    "total_experiments": 52,
     "axioms_with_experiment_coverage": 42,
     "coverage_pct": 31.8,
     "axioms_with_any_usage": 70,

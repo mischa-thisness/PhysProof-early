@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T09:43:29.499727",
+  "generated": "2026-04-26T11:00:40.948994",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13023,6 +13023,160 @@
       "session": 330,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**5-agent parallel dispatch with mixed-purpose streams.** CLAUDE.md cautions against mixing infrastructure + proof agents in the same batch (context-switching bleeds proof velocity). Mischa's \"execute",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worktree isolation for Lean-touching streams (A, B, C).** Zero stampede risk on `.olean` cache. Streams D and E worked on main since they were investigation-and-targeted-fix; both committed cleanly.",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": [
+        ".olean"
+      ]
+    },
+    {
+      "description": "**Per-agent quality gates.** Each agent's prompt explicitly authorized \"1 honest negative is worth 5 fake retirements\" \u2014 and Streams A and E both honored that. The negatives are real findings (named g",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Cherry-pick-then-rebuild integration.** B + C's worktree commits cherry-picked onto main with 1 conflict (PhysProof.lean import line) and 1 missed commit (range off-by-one). Both fixed with single c",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work cleanly.**",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Heartbeat 110 collision.** Stream A and Stream E both wrote heartbeat 110 to their respective workspaces (A in worktree, E on main). E's reached main first; A's became heartbeat 111 at integration. ",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Cherry-pick range syntax** (`A~2..A` exclusive of A~2) almost dropped the first of 3 commits. Caught at log inspection. **Lesson:** when cherry-picking N commits from a branch, double-check the coun",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": [
+        "A~2..A"
+      ]
+    },
+    {
+      "description": "**Considered and rejected.**",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Merging streams via `git merge --no-ff`* (preserving branch shape). Rejected: project convention is linear `git log --oneline`. Cherry-pick gives the same content with cleaner history.",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": [
+        "git merge --no-ff",
+        "git log --oneline"
+      ]
+    },
+    {
+      "description": "*Auto-archiving worktrees during integration*. Deferred \u2014 the orchestrator's `make end` Phase B handles worktree cleanup (stale \u226548h or status=agents_complete). Manual cleanup mid-session would race w",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": [
+        "make end"
+      ]
+    },
+    {
+      "description": "*Refreshing README.md / STRATEGY.md preemptively for the new s331 numbers (775 unchanged but 690\u2192689 + 176\u2192184 etc.)*. Rejected \u2014 the doc-freshness signal will surface next session and trigger HOUSEKE",
+      "session": 331,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The 5-stream parallel-dispatch shape.** When the user authorizes \"execute all of this in parallel\" against a list of N independent candidate streams:",
+      "session": 331,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Each stream gets a self-contained agent prompt with project-policy context, effort-protocol enforcement, and explicit deliverables.",
+      "session": 331,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Lean-touching streams use worktree isolation.",
+      "session": 331,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Investigation/analysis streams work on main.",
+      "session": 331,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Per-stream quality gate: \"1 honest result beats 5 fake ones.\"",
+      "session": 331,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Per-stream commit discipline: atomic, named per logical unit.",
+      "session": 331,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Integration step: cherry-pick from worktrees onto main, build verify, resolve singleton-resource collisions (heartbeats, shared state files).",
+      "session": 331,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The negative-result-as-finding pattern.** Streams A and E both returned 0 retirements but with comprehensive named-referent inventories. The honest framing: an audit's value is the precision of its ",
+      "session": 331,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The careful-statement supply is upstream-Mathlib-bound, not search-bound.** Stream A's structural finding: the local supply of careful-statement retirement candidates was exhausted at sessions 309 +",
+      "session": 331,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Definitional `rfl` theorems can silently inflate the genuine count.** Stream D's `gluonRep_dim` finding: a theorem proved by `rfl` against a definition that returns a specific numeric value (here `2",
+      "session": 331,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "rfl",
+        "gluonRep_dim",
+        "rfl",
+        "2*4 = 8",
+        "tracked_vacuous",
+        "gluonRep_dim"
+      ]
+    },
+    {
+      "description": "**Parsing bugs in lifecycle scripts can fire the same false alarm 19 times before being investigated.** Stream D's `false_statement_detected` finding: `end-session.sh:446` was using `grep -c LIKELY_BU",
+      "session": 331,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "false_statement_detected",
+        "end-session.sh:446",
+        "grep -c LIKELY_BUG",
+        "LIKELY_BUG: 0",
+        "grep -c"
+      ]
     }
   ],
   "successful_strategies": [
@@ -15093,6 +15247,31 @@
       "type": "pattern",
       "context": "session-330",
       "description": "single-source-of-truth fix landed for sorry-doc-audit: HONEST_OPEN_GAP marker now exempts paper-\u00a78 admissions from SORRY STATUS field requirement. Coverage 67% \u2192 100%. Aligns audit's classifier with project policy (the marker IS the documentation). Heartbeat 90's deferred housekeeping item closed."
+    },
+    {
+      "type": "strategy",
+      "context": "session-331",
+      "description": "5-agent parallel deep-work dispatch authorized: A=axiom retirement scout, B=fermionicCreation/Annihilation bound, C=information_theory benchmark extension, D=tautology/false-done investigation, E=mathlib-debt axiom-watch. All Opus, all worktree-isolated for Lean touches, all under Effort Protocol. M"
+    },
+    {
+      "type": "strategy",
+      "context": "scout_complete",
+      "description": "Stream A scout: 64 axiom-discharged classified \u2014 11 underscore-axioms all principled mathlib-debt with named upstream gaps; 50/52 placeholders Tier 4 research-frontier; 2/52 documentary structural would refactor placeholder\u2192placeholder. Local careful-statement supply exhausted. Net retirements lande"
+    },
+    {
+      "type": "discovery",
+      "context": "session-331-A",
+      "description": "axiom-retirement scout returned NEGATIVE: 0 of 64 axiom-discharged theorems are careful-statement retirement candidates. Supply is exhausted \u2014 every entry is either explicit Mathlib-debt with named gap (Tier 0/1) or Tier 4 research-frontier opaque-Prop (off-limits per project policy). Carry-forward:"
+    },
+    {
+      "type": "discovery",
+      "context": "session-331-D",
+      "description": "tautology/false-done investigation closed two real recurring bugs: (1) gluonRep_dim was a definitional rfl that should have been classified vacuous, not genuine \u2014 fixed via .sorry-db reclassify + tautology-audit tracked_vacuous bucket; (2) the 19-session-recurring false_statement_detected stuck even"
+    },
+    {
+      "type": "discovery",
+      "context": "session-331-E",
+      "description": "mathlib-debt audit returned 0 retirements but a comprehensive inventory: 10 active gaps + 6 Lean4Lean kernel axioms; all 10 retirement-path lemmas verifiably ABSENT from Mathlib v4.30.0-rc1. Notable upstream signals: Mathlib.LinearAlgebra.TensorPower.Symmetric (Kenny Lau, 2025) has universal-propert"
     }
   ],
   "effectiveness": [
@@ -18934,10 +19113,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1828,
+    "journal_insights": 1850,
     "successful_attempts": 283,
     "failed_attempts": 9,
-    "activity_events": 4,
+    "activity_events": 9,
     "effectiveness_scored": 255
   },
   "by_module": {
