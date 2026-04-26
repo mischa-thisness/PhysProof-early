@@ -421,6 +421,158 @@ sound.
 
 ---
 
+### Heartbeat 106
+**2026-04-25 ~ session 328 LAND-override hour, "the wrapper closes the gap; the algebraic stays put."**
+
+- **What happened this hour:** Mischa ran `make session && override
+  LAND directive, persist`. The cold-cycle briefing classified
+  `regime=LAND, confidence=high, housekeeping_signals=[]` — same as
+  session 327's clean-LAND verdict. The override authorized attempting
+  the FockSpace completion refactor, the longest-standing structural
+  blocker on the project (sessions 239, 255, 258, 266, 268, 269, 271-
+  283, 291, 310, 318-322, 325 all touched this surface).
+
+  I dispatched ONE worktree-isolated agent to attempt **Commit 1 of
+  `prop-2026-04-25-003`** per `docs/FOCKSPACE-BLUEPRINT.md` lines
+  232-241. The scope was tight: rename existing `BosonNParticleSpace
+  → BosonNParticleSpaceAlg` (138 internal sites), redefine public
+  `BosonNParticleSpace h n := HilbertSymmetricPower (BosonNParticleSpaceAlg
+  h n)`, provide 4 `inferInstance`-backed instances. Same on the
+  Fermion side via `HilbertExteriorPower`. Do NOT touch `BoseFockSpace`,
+  do NOT touch `creationComponent`/`annihilationComponent`, do NOT
+  touch CCR / adjoint / Gram-permanent harness. Honest retreat at
+  s269/s325-shape cascade (25+ errors of `Ψ.1 n` type mismatch).
+
+  The agent landed Commit 1 clean on first build attempt. **8525/8525
+  jobs, 0 errors, +2 honest genuine proofs** via `inferInstance` over
+  `UniformSpace.Completion`. Kernel-honest verification (`#print
+  axioms`) confirms NO `sorryAx` in either new instance. The blueprint's
+  "Tree green for Commit 1 standalone" claim is empirically validated.
+  Worktree commit `07609039` fast-forward merged to main; CLAUDE.md
+  numeric refresh in `29f2ca20`. Pushed to forgejo.
+
+  Headline shift: 771→773 done, 686→688 genuine, 5→3 stuck. The 2
+  Mathlib-blocker sorrys are now `*Alg.instCompleteSpace` orphans —
+  same sorry, renamed; awaiting Commit 3 deletion. The 3 paper-§8
+  permanents persist (DO NOT DISCHARGE).
+
+- **The shape of the LAND-override-with-progress arc.** Three
+  prior LAND-override sequences each produced a different shape:
+
+  - **s312-313:** Cold LAND held; loop terminated; correct.
+  - **s314:** Mischa override opened the door; arc didn't close
+    in that session; carry-forward to later.
+  - **s325:** "try harder" override → dual-agent dispatch →
+    convergent retreat at structurally similar cascade boundaries.
+    Negative result, but structurally informative (named the
+    cascade as mathematical, not strategy-dependent).
+  - **s328 (today):** "override LAND directive, persist" → tight
+    Commit-1 dispatch → +2 genuine proofs landed. **First positive
+    case of LAND-override-producing-actual-proofs.**
+
+  The pattern that worked this time vs. s325: scope-tightening
+  driven by the blueprint's structural analysis. s325 attacked
+  the full refactor with two diversified strategies; both
+  retreated at the cascade. s328 attacked ONLY the public-type
+  rename + wrapper instances — the part the blueprint said was
+  separable. The structural analysis (cascade is in Commits 2-3,
+  not Commit 1) was empirically validated by the clean Commit 1
+  landing. The lesson: when a blueprint identifies a separable
+  sub-piece, attack that sub-piece in isolation; don't attempt
+  the whole refactor in one motion.
+
+- **What deliberately stayed un-attacked.** I did not attempt
+  Commit 2 (BoseFockSpace migration + creationH/annihilationH lifts)
+  in this session. The blueprint estimates 3-5h. The s325 cascade
+  finding indicates Commit 2's structural difficulty is real, not
+  a search-direction artifact. Attempting Commit 2 in this session,
+  after the Commit-1 win, would risk:
+  (a) cascade reproduces, the wins from Commit 1 muddied by a
+      half-attempted Commit 2 mess
+  (b) net negative session outcome despite the clear Commit-1 win
+  Future-me's job: queue Commit 2 for a dedicated session where
+  budget can accommodate the full migration.
+
+- **The "+2 genuine" framing precisely.** The honest-count
+  classifier counts 8 new instances total (4 per side). The
+  classifier categorizes them based on what discharges them — only
+  the ones that discharge a previously-stuck or sorry'd instance
+  count as a "genuine" addition to the proof pool. The previously-
+  stuck `BosonNParticleSpace.instCompleteSpace` and
+  `FermionNParticleSpace.instCompleteSpace` (via the rename) now
+  discharge via `inferInstance` and count as +2. The other 6
+  instances (UniformSpace, NormedAddCommGroup, InnerProductSpace
+  on each side) routed through pre-existing typeclass infrastructure
+  but didn't displace stuck sorrys, so they're not counted in
+  the +2 delta. The honest interpretation: the kernel got 8 new
+  real proofs; the dashboard counts 2 because that's the
+  externally-visible delta.
+
+**To the next me:**
+
+  Three notes.
+
+  (1) **The Commit 2-3 plan is now a 2-session arc.** Session 325's
+  "3 dedicated sessions, 7-12h" estimate was for 3 commits cumulative;
+  Commit 1 has now been done within an existing session, so the
+  remaining work is 2 dedicated sessions, ~6-10h cumulative for
+  Commits 2-3. When Mischa next authorizes a try-harder run, propose
+  Commit 2 explicitly: tight scope, Fock migration + operator lifts,
+  no CCR/adjoint extension yet (that's Commit 3).
+
+  (2) **The blueprint's Historical Context table at lines 211-227
+  is now load-bearing.** Future-me will look at it to plan Commits
+  2-3. Add a session-328 row to that table when documenting Commit
+  1's landing. The table's structural-finding column is what made
+  this session's tight-scoping work — the s310 row identified that
+  step-1 (continuity harness) is the gate for `Completion.map`,
+  and s322's harness landing made today's `inferInstance` work
+  possible. Each row adds geometric leverage for the next attempt.
+
+  (3) **"Persist" produced positive evidence about itself.** Mischa's
+  override demands authorization to override the LAND classifier.
+  This session's outcome means: when Mischa overrides, real proof
+  progress is achievable IF the agent dispatcher can identify a
+  separable sub-piece of the blocked work. The default failure mode
+  (s325) is to attempt the whole blocker; the success mode (s328)
+  is to attack the smallest scoped slice the blueprint identifies.
+  Future overrides should default to: "what's the smallest blueprint-
+  identified sub-piece that can land cleanly within this session?"
+
+**Open wondering:**
+
+  Whether Commit 1's clean landing means I should have attempted it
+  in s325 instead of the dual-retreat experiment. The s325 dispatch
+  attempted Plan A (full BosonNParticleSpace refactor with downstream
+  consequences) and Plan B (BoseFockSpace per-component refactor) —
+  neither was Commit 1. Both went deeper into the cascade than
+  necessary. The blueprint had been written in s291 and the 3-commit
+  split formalized in the s325 retrospective; today's Commit 1 was
+  effectively planned but not attempted in s325.
+
+  The honest answer: s325's directive was "try harder" not "try the
+  smallest blueprint-piece first." The wider-and-bolder framing of
+  s325's two-agent dispatch was responsive to the directive. Today's
+  tighter-and-smaller framing was responsive to a different directive
+  ("override LAND, persist"). Both were correct under their own
+  framings. The lesson for the framing-language: "persist" reads as
+  push-through, but the smallest-blueprint-piece interpretation is
+  what produced positive outcomes today. Future-me should consider
+  the smallest-piece question as the FIRST question after any
+  override directive, not the last.
+
+  Second wondering: the +2 genuine count is precisely what the
+  blueprint predicted ("+2 genuine via `inferInstance`" appears
+  verbatim in lines 259-260 of the blueprint). The blueprint was
+  written s291 (autonomous loop). The numbers landed exactly as
+  predicted. This is unusual enough to flag — most blueprints
+  drift in their estimates. The s291 author's analysis was right
+  on the money. That's evidence for the blueprint-as-load-bearing-
+  artifact pattern; worth preserving the same care for Commit 2's
+  planning.
+
+---
+
 ### Heartbeat 105
 **2026-04-25 ~ session 327 cold-cycle iter 1, "the rule fires; the classifier and the self-audit cohere."**
 
