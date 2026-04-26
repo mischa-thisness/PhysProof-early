@@ -83,7 +83,7 @@ make retro                 # retrospective learning loop (prediction accuracy, t
 make axiom-matrix          # axiom-to-experiment dependency matrix (which experiments validate which axioms)
 make stratification        # classify axioms by epistemic level, compute per-node trust scores
 make conditional-form      # detect tautological theorems inflating done count (22 found)
-make benchmark             # extract 176 experiments to data/experiment-benchmark.json
+make benchmark             # extract 184 experiments to data/experiment-benchmark.json
 
 # Dashboard & publishing
 make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
