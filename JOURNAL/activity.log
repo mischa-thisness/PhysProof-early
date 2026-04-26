@@ -2998,3 +2998,229 @@
 [17:33:19] pipeline_step | honesty | counts: 686g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
 [17:33:20] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-771), 0 ready
 [17:33:21] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[17:33:23] pipeline_step | phase_d | end: pushed 75daeecd to Forgejo
+[17:33:23] session_end | 326 | Cold start. The briefing classified regime = **LAND** (high confidence): 0. 0 open, 0 done
+[17:33:23] context |  | 260216/1000000
+[17:33:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 13199,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5
+  ],
+  "session_elapsed_min": 15,
+  "ts": "2026-04-25T17:33:24"
+}
+[17:33:51] context |  | 260216/1000000
+[17:33:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 13228,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5
+  ],
+  "session_elapsed_min": 15,
+  "ts": "2026-04-25T17:33:52"
+}
+[17:34:55] context |  | 260216/1000000
+[17:34:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 13292,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5
+  ],
+  "session_elapsed_min": 16,
+  "ts": "2026-04-25T17:34:57"
+}
+[17:35:14] pipeline_step | complete | session 326 complete: +-771 proofs, 0 done, 134s
+[18:05:51] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[18:05:51] session_start | session_327 | session 327 starting
+[18:05:53] pipeline_step | build | session 327: build clean
+[18:05:54] context |  | 56387/1000000
+[18:05:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 15151,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-25T18:05:56"
+}
+[18:06:02] pipeline_step | honesty | counts: 686g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[18:06:11] pipeline_step | integrity | session 327: all checks complete (0 failures)
+[18:06:11] briefing | session_327 | compose start
+[18:06:11] briefing | session_327 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[18:06:12] briefing | session_327 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[18:06:12] briefing | session_327 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[18:06:12] briefing | session_327 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[18:06:13] briefing | session_327 | tier: SELF-AUDIT (blind spots · instructions)
+[18:06:13] briefing | session_327 | REFERENCE tier → .session-briefing.reference.md (43KB, lazy)
+[18:06:13] briefing | session_327 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[18:06:13] briefing | session_327 | compose complete · 82KB · 39 sections
+[18:06:13] pipeline_step | briefing | session 327: briefing written (82KB)
+[18:06:18] context |  | 0/1000000
+[18:06:19] context |  | 56387/1000000
+[18:06:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 15175,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-25T18:06:20"
+}
+[18:06:21] build | 327 | session start: build clean (30995 lines, 0
+0 sorry)
+[18:08:09] strategy | session_327 | session 327: briefing ingested; specific strategy events to follow as work begins
+[18:08:09] session_start | session_327 | briefing ingested — session 327 active
+[18:08:10] insight | session_327_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#12081e" rx="4"/>
+
+  <!-- Art: strata -->
+  <rect x="0" y="15" width="900" height="55" fill="#ff6655" opacity="0.12"/>
+<polyline points="0,18.5 10,18.0 20,18.2 30,17.7 40,18.2 50,17.8 60,18.2 70,18.1 80,17.9 90,18.0 100,17.8 110,18.3 120,17.8 130,18.2 140,17.6 150,17.9 160,18.1 170,18.5 180,17.8 190,17.9 200,17.9 210,17.5 220,18.5 230,17.5 240,18.0 250,18.4 260,17.6 270,17.6 280,18.1 290,17.7 300,17.9 310,17.9 320,17.8 330,18.0 340,18.3 350,18.0 360,17.9 370,18.3 380,18.4 390,18.1 400,17.7 410,17.8 420,18.0 430,18.0 440,17.6 450,18.4 460,18.4 470,18.4 480,18.4 490,18.2 500,18.4 510,18.0 520,18.0 530,18.0 540,17.7 550,17.9 560,18.1 570,17.9 580,18.0 590,17.6 600,17.7 610,18.0 620,18.1 630,17.7 640,17.8 650,17.8 660,18.4 670,18.3 680,18.1 690,18.1 700,18.3 710,17.7 720,18.5 730,18.0 740,17.8 750,17.6 760,18.2 770,18.2 780,18.5 790,18.4 800,18.3 810,18.2 820,17.6 830,18.3 840,17.7 850,17.8 860,18.3 870,17.8 880,18.5 890,18.1 900,17.9" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,23.6 10,23.7 20,24.1 30,24.4 40,24.3 50,23.6 60,24.0 70,24.2 80,24.2 90,24.4 100,23.5 110,24.0 120,24.1 130,23.7 140,24.2 150,23.6 160,23.8 170,23.9 180,24.2 190,23.6 200,24.1 210,23.9 220,24.5 230,24.3 240,24.2 250,24.4 260,24.4 270,24.0 280,23.9 290,23.5 300,24.0 310,24.1 320,23.5 330,24.2 340,23.8 350,24.5 360,24.3 370,24.1 380,24.0 390,24.0 400,24.0 410,24.3 420,24.2 430,24.0 440,24.0 450,23.5 460,23.9 470,23.9 480,24.1 490,24.4 500,23.8 510,23.6 520,24.1 530,24.3 540,23.9 550,23.6 560,24.1 570,23.9 580,23.8 590,24.0 600,24.5 610,24.0 620,24.5 630,24.3 640,24.0 650,24.1 660,24.3 670,23.8 680,24.1 690,24.1 700,23.7 710,24.4 720,24.2 730,24.3 740,24.4 750,23.9 760,24.1 770,23.6 780,24.3 790,24.4 800,23.6 810,23.5 820,23.5 830,24.2 840,24.4 850,23.5 860,23.7 870,24.1 880,23.8 890,24.5 900,23.8" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,30.4 10,30.5 20,30.0 30,30.4 40,29.5 50,30.2 60,29.9 70,29.9 80,30.1 90,29.8 100,29.5 110,30.3 120,30.0 130,30.0 140,30.5 150,30.1 160,30.5 170,30.2 180,30.1 190,29.5 200,29.7 210,30.2 220,30.0 230,29.9 240,29.9 250,29.7 260,30.3 270,29.8 280,29.9 290,29.5 300,29.6 310,30.4 320,30.0 330,30.3 340,29.7 350,29.5 360,30.4 370,29.9 380,30.2 390,29.7 400,29.6 410,30.4 420,30.5 430,29.9 440,29.7 450,29.8 460,30.1 470,30.1 480,29.8 490,29.9 500,29.7 510,29.6 520,30.4 530,29.7 540,30.1 550,30.1 560,30.3 570,30.2 580,30.1 590,30.4 600,29.6 610,30.3 620,30.4 630,30.2 640,30.3 650,29.8 660,29.9 670,30.3 680,30.4 690,30.1 700,29.9 710,29.8 720,29.7 730,29.6 740,29.9 750,30.2 760,29.8 770,29.9 780,30.5 790,30.3 800,29.9 810,29.8 820,30.0 830,30.4 840,30.3 850,29.7 860,30.2 870,30.1 880,29.6 890,29.9 900,30.2" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,36.0 10,36.3 20,36.4 30,36.3 40,36.1 50,36.4 60,35.5 70,35.6 80,35.5 90,36.4 100,35.6 110,35.8 120,36.4 130,35.5 140,35.7 150,36.1 160,35.6 170,36.0 180,35.9 190,35.7 200,36.0 210,36.4 220,36.0 230,36.0 240,36.3 250,36.3 260,35.5 270,36.2 280,35.9 290,36.2 300,36.3 310,35.8 320,36.4 330,36.3 340,35.9 350,36.3 360,35.6 370,35.6 380,35.9 390,36.0 400,35.9 410,36.0 420,35.9 430,36.3 440,36.2 450,36.2 460,36.1 470,36.4 480,36.0 490,35.6 500,35.6 510,36.4 520,35.6 530,36.3 540,35.8 550,36.4 560,35.5 570,35.5 580,35.8 590,35.6 600,35.8 610,35.5 620,36.0 630,36.2 640,35.5 650,35.6 660,35.6 670,36.0 680,36.0 690,36.4 700,36.0 710,35.9 720,35.9 730,36.0 740,36.3 750,36.0 760,36.1 770,35.7 780,36.1 790,36.3 800,36.5 810,36.4 820,36.5 830,36.3 840,35.8 850,35.9 860,36.4 870,36.3 880,36.4 890,36.1 900,35.9" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,42.3 10,41.7 20,42.2 30,41.9 40,42.3 50,41.7 60,42.5 70,41.8 80,41.6 90,42.1 100,42.2 110,42.3 120,41.9 130,41.9 140,41.7 150,42.2 160,41.7 170,42.3 180,41.7 190,42.2 200,42.0 210,42.0 220,41.6 230,42.5 240,42.4 250,42.2 260,42.3 270,41.6 280,42.2 290,41.9 300,41.6 310,41.5 320,42.0 330,41.6 340,41.8 350,42.2 360,41.8 370,42.4 380,42.1 390,42.3 400,41.7 410,41.8 420,41.6 430,41.5 440,42.0 450,42.0 460,41.5 470,42.2 480,41.6 490,41.6 500,42.4 510,42.5 520,42.4 530,42.1 540,42.1 550,42.3 560,41.6 570,41.5 580,41.6 590,42.5 600,42.0 610,41.9 620,42.4 630,41.6 640,41.9 650,41.7 660,42.3 670,41.6 680,41.8 690,42.3 700,42.2 710,41.7 720,42.0 730,42.2 740,41.6 750,41.8 760,42.0 770,41.8 780,41.7 790,41.6 800,42.2 810,42.5 820,42.3 830,41.9 840,42.2 850,42.5 860,42.1 870,42.3 880,42.1 890,42.1 900,42.1" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,47.8 10,47.7 20,48.0 30,47.9 40,47.8 50,47.6 60,48.4 70,48.5 80,48.2 90,47.9 100,48.2 110,47.8 120,48.1 130,47.9 140,47.6 150,48.3 160,48.4 170,48.1 180,48.2 190,48.0 200,48.3 210,47.7 220,48.0 230,48.0 240,47.5 250,48.0 260,48.1 270,48.0 280,48.4 290,47.6 300,48.5 310,48.2 320,48.1 330,47.5 340,48.0 350,47.9 360,47.8 370,48.0 380,48.0 390,47.5 400,48.0 410,48.2 420,48.0 430,48.3 440,48.3 450,48.1 460,48.2 470,48.1 480,48.2 490,48.3 500,48.2 510,47.8 520,47.6 530,47.8 540,47.7 550,48.0 560,47.9 570,47.8 580,48.2 590,47.5 600,48.5 610,48.4 620,48.3 630,47.8 640,48.4 650,47.8 660,48.4 670,48.1 680,47.7 690,47.9 700,47.7 710,47.5 720,47.6 730,47.8 740,48.4 750,48.4 760,47.8 770,48.0 780,47.8 790,48.2 800,47.8 810,47.5 820,47.7 830,47.8 840,48.1 850,48.4 860,48.4 870,47.6 880,48.4 890,48.1 900,47.9" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,54.0 10,53.9 20,54.2 30,54.3 40,53.7 50,54.0 60,54.3 70,53.7 80,53.6 90,53.5 100,54.0 110,53.6 120,53.5 130,53.8 140,54.3 150,53.8 160,54.0 170,53.8 180,54.5 190,54.3 200,54.0 210,54.5 220,53.5 230,53.9 240,54.4 250,54.0 260,54.2 270,53.6 280,53.6 290,54.3 300,54.3 310,54.2 320,54.1 330,53.9 340,54.3 350,53.9 360,54.3 370,53.6 380,53.6 390,54.2 400,54.5 410,53.8 420,54.2 430,53.8 440,53.6 450,53.6 460,54.4 470,54.0 480,53.8 490,54.1 500,53.9 510,53.6 520,53.8 530,53.8 540,53.5 550,53.9 560,53.6 570,54.0 580,53.7 590,53.7 600,54.1 610,53.5 620,53.9 630,54.1 640,54.0 650,54.5 660,54.2 670,53.6 680,53.8 690,54.1 700,54.3 710,53.6 720,53.6 730,54.4 740,53.8 750,54.1 760,54.3 770,54.0 780,53.9 790,54.2 800,53.7 810,53.8 820,54.2 830,53.8 840,54.3 850,54.1 860,54.1 870,54.1 880,53.8 890,54.0 900,53.9" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,60.2 10,60.0 20,60.4 30,60.4 40,59.7 50,59.5 60,60.3 70,60.0 80,59.9 90,60.0 100,59.5 110,60.1 120,60.3 130,60.2 140,60.5 150,59.8 160,59.9 170,60.4 180,59.5 190,59.5 200,59.8 210,59.6 220,59.8 230,60.2 240,60.5 250,59.9 260,59.9 270,60.5 280,60.0 290,59.9 300,60.3 310,59.7 320,59.6 330,60.5 340,59.7 350,60.4 360,60.1 370,59.7 380,60.0 390,59.6 400,60.2 410,59.7 420,60.2 430,60.3 440,60.2 450,60.1 460,59.8 470,60.1 480,60.3 490,60.2 500,60.3 510,60.1 520,59.9 530,60.0 540,59.8 550,60.5 560,59.6 570,59.8 580,59.8 590,59.9 600,60.3 610,59.6 620,60.0 630,59.7 640,60.4 650,59.8 660,59.6 670,59.8 680,60.2 690,59.8 700,60.2 710,59.7 720,60.0 730,59.8 740,60.2 750,60.4 760,60.3 770,60.3 780,60.0 790,59.6 800,60.2 810,60.0 820,60.1 830,60.1 840,60.0 850,60.2 860,60.0 870,59.8 880,60.4 890,60.3 900,59.6" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,65.8 10,65.7 20,65.9 30,65.6 40,66.5 50,66.2 60,65.7 70,66.4 80,66.0 90,65.7 100,66.2 110,65.6 120,66.3 130,65.8 140,66.2 150,66.0 160,66.2 170,66.3 180,65.5 190,66.4 200,65.8 210,66.1 220,65.8 230,66.1 240,65.8 250,65.8 260,66.5 270,65.7 280,66.2 290,66.2 300,65.6 310,66.3 320,66.2 330,66.1 340,65.7 350,66.1 360,66.5 370,66.4 380,66.0 390,65.7 400,65.6 410,66.2 420,66.5 430,65.6 440,65.9 450,66.5 460,66.4 470,66.2 480,65.6 490,65.6 500,66.2 510,65.8 520,65.7 530,65.6 540,66.3 550,66.0 560,65.6 570,66.1 580,66.4 590,66.2 600,65.8 610,65.6 620,65.6 630,66.1 640,66.1 650,66.5 660,66.0 670,66.5 680,65.7 690,66.3 700,65.5 710,65.6 720,65.5 730,66.5 740,65.9 750,66.0 760,66.4 770,65.8 780,65.7 790,65.8 800,65.5 810,66.4 820,65.8 830,65.8 840,66.0 850,66.0 860,66.1 870,66.1 880,65.9 890,65.8 900,66.1" fill="none" stroke="#ff6655" stroke-width="0.3" opacity="0.15"/>
+<rect x="0" y="12" width="900" height="3" fill="#50fa7b" opacity="0.08"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#bd93f9" font-size="9" font-family="monospace" font-weight="bold">SESSION 327</text>
+  <text x="310" y="14" fill="#ff6655" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#50fa7b" font-size="7" font-family="monospace">open: 0 | done: 771 | ready: 0 | stuck: 5</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#12081e" rx="2" stroke="#4d3377" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ff6655" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#4d3377" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#4d3377" font-size="7" font-family="monospace">compliance: 81/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-25 18:08</text>
+  <text x="700" y="58" fill="#4d3377" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">resuming the search</text>
+</svg>
+[18:08:21] strategy | session-327 | cold-cycle iteration 1: regime=LAND classified by briefing — 0 attackable, 2 fatigued (FockSpace mathlib-blockers), 3 permanent (HonestGaps paper-§8). plan: honor classifier, verify no missed housekeeping signal, hand-compose SVG, write real heartbeat 105 + journal, cycle. carry-forward §1-3 (Mathlib-watch + meta-review hook + Phase 2.3) is HOUSEKEEPING-bait but blocked on upstream signals. proposals 001/002/003 await Mischa. honest landing, not under-scoping.
+[18:08:25] context |  | 109084/1000000
+[18:08:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 15303,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-04-25T18:08:27"
+}
+[18:09:26] insight | session-327 | LAND verdict cross-checked: 0 attackable, 2 fatigued, 3 permanent. confidence=high. housekeeping_signals=[] (the s326 nested-claude fix collapsed the LLM NARRATIVE DEGRADED self-audit warning, which has been the only quiet housekeeping pretext for 10 sessions). proposals queue: 6 OPEN, all L2/L3 — require Mischa response. honest LAND.
+[18:15:22] insight | session-327 | iteration 1 of cohere-after-fix sequence: post-s326 nested-claude patch, briefing self-audit no longer emits LLM NARRATIVE DEGRADED warning. classifier and self-audit agree. recorded as calibration data point in heartbeat 105.
+[18:15:26] explain | session-327 | what 'LAND' means in plain terms: the project's automated regime classifier inspects 6 signal sources (sorry classes, doc freshness, SVG validator warnings, directive drift, statement-validation, llm-narrative status). When all 6 are quiet AND no attackable proof work remains, the verdict is LAND — terminate the session honestly rather than manufacture work. Today: all 6 quiet, 0 attackable, classifier says LAND with high confidence. Honoring.
+[18:15:28] connection | session-327 | this connects to heartbeat 87's directive: 'when the regime detector is wrong about LAND, resist the urge to add a fourth regime — add the signal to HOUSEKEEPING's detector instead.' Today's cohere-state is the OPPOSITE case (regime detector is RIGHT about LAND); the cohere data point is what calibrates the detector for the eventual WRONG case.
+[18:16:45] pipeline_step | honesty | counts: 686g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[18:16:46] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-771), 0 ready
+[18:16:46] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

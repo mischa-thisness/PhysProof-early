@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-25T17:33:02.594749",
+  "generated": "2026-04-25T18:16:28.978190",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14993,56 +14993,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_321",
-      "description": "session 321: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "creationComponent_op_bounded",
-      "description": "Session 321: implement the operator bound using the lift + diagonal CCR from session 320. Plan: (1) sym_zero_pure_form structural lemma via AddCon induction with  to canonicalize. (2) n=0 base case via creationComponent_tprod_norm_sq_le. (3) n=k+1 step via diagonal CCR + Cauchy-Schwarz + adjoint. ~1"
-    },
-    {
-      "type": "strategy",
-      "context": "session_321",
-      "description": "session 321: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_321",
-      "description": "session 321: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_321",
-      "description": "session 321: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "COERCION-DISPLAY-PATTERNS",
-      "description": "Pivot iteration 5: write docs/COERCION-DISPLAY-PATTERNS.md (heartbeat 101's wondering: catalog the recurring rw failures + workarounds). Real housekeeping that helps future iterations of FockSpace work. Avoids compounding on Lean instance synthesis issues."
-    },
-    {
-      "type": "strategy",
-      "context": "session_322",
-      "description": "session 322: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "creationComponent_bounded",
-      "description": "session 322 strategy: target the n=0 base case and inductive step in tandem. Heartbeat 100 said 'two haves and a Cauchy-Schwarz away'; heartbeat 102 named coercion-display surface tax as the wall. Plan: write the bound proof structurally first (induction skeleton with base + step), then refine each "
-    },
-    {
-      "type": "strategy",
-      "context": "creationComponent_bounded",
-      "description": "ladder step 3 (decomposition): make sym_zero_pure_form / sym_zero_tprod_norm / creationComponent_norm_sq_decomp public so harness file can use them. Then prove creationComponent_bounded inductively in harness: base via sym_zero_pure_form, step via diagonal CCR identity + adjoint reduction."
-    },
-    {
-      "type": "discovery",
-      "context": "creationComponent_bounded",
-      "description": "private\u2192public flip on three FockSpace helpers built clean. Build green (8269 jobs); harness green (8270 jobs). Helpers now visible cross-file: sym_zero_pure_form, sym_zero_tprod_norm, creationComponent_norm_sq_decomp."
-    },
-    {
       "type": "pattern",
       "context": "coercion-display-pattern-5",
       "description": "Pattern 5 def-unfolding tax has a workaround: when norm/instance synthesis fails on Sym^0 elements at the harness level, write the helper IN FockSpace.lean using  to expose private bosonZeroInner machinery. Don't fight the elaborator at the level where the error appears; relocate to where the privat"
@@ -15111,6 +15061,16 @@
       "type": "pattern",
       "context": "nested_claude_detection",
       "description": "Reusable pattern: when a script under scripts/ shells out to 'claude -p' for synthesis or research, gate the call on CLAUDECODE/CLAUDE_CODE_ENTRYPOINT. Inside-the-harness invocations get blocked with rc=1, empty stderr, ~32-char stdout (the parent's permission-denial). Other scripts to audit for the"
+    },
+    {
+      "type": "strategy",
+      "context": "session_327",
+      "description": "session 327: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-327",
+      "description": "cold-cycle iteration 1: regime=LAND classified by briefing \u2014 0 attackable, 2 fatigued (FockSpace mathlib-blockers), 3 permanent (HonestGaps paper-\u00a78). plan: honor classifier, verify no missed housekeeping signal, hand-compose SVG, write real heartbeat 105 + journal, cycle. carry-forward \u00a71-3 (Mathli"
     }
   ],
   "effectiveness": [
@@ -18929,7 +18889,7 @@
     "journal_insights": 1817,
     "successful_attempts": 281,
     "failed_attempts": 9,
-    "activity_events": 24,
+    "activity_events": 16,
     "effectiveness_scored": 253
   },
   "by_module": {
