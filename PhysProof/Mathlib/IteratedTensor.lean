@@ -65,6 +65,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.Multilinear.Curry
 import Mathlib.LinearAlgebra.PiTensorProduct
 import Mathlib.LinearAlgebra.ExteriorPower.Basic
+import Mathlib.LinearAlgebra.ExteriorPower.Pairing
 import PhysProof.Mathlib.ULiftInnerProduct
 
 /-!
@@ -1260,5 +1261,151 @@ example (𝕜 : Type) [RCLike 𝕜] (h : Type) [NormedAddCommGroup h] [InnerProd
         ∑ ρ : Equiv.Perm (Fin 2), ((Equiv.Perm.sign ρ : ℤ) : 𝕜) *
           ∏ k : Fin 2, inner 𝕜 ((f i) k) ((f j) (ρ k))) :=
   fermionGramDet_quadForm_re_nonneg' 𝕜 h f c
+
+/-! ### Section to the exterior power (session 333)
+
+The `n!`-section of Mathlib's `exteriorPower.toTensorPower`. We construct
+`tensorToExt : ⨂[𝕜]^n h →ₗ[𝕜] ⋀[𝕜]^n h` as the lift of
+`(exteriorPower.ιMulti 𝕜 n).toMultilinearMap`. Composition with
+`exteriorPower.toTensorPower` yields `(n!) • id`, which proves
+`exteriorPower.toTensorPower` injective in characteristic 0.
+
+This is the foundation for retiring the `antiExtLift_injective` axiom in
+`PhysProof/Axioms/MathLibDebt.lean`. -/
+
+/-- Linear map from the iterated PiTensorProduct to the exterior power,
+    obtained by lifting the alternating map `exteriorPower.ιMulti` to the
+    universal property of `PiTensorProduct`.
+
+    On a pure tensor `tprod f`, this returns `ιMulti f`. -/
+noncomputable def tensorToExt (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    (⨂[𝕜] (_ : Fin n), h) →ₗ[𝕜] ⋀[𝕜]^n h :=
+  PiTensorProduct.lift (exteriorPower.ιMulti 𝕜 n).toMultilinearMap
+
+/-- `tensorToExt` on a pure tensor returns the wedge product `ιMulti`. -/
+@[simp]
+theorem tensorToExt_tprod (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) (f : Fin n → h) :
+    tensorToExt 𝕜 h n (PiTensorProduct.tprod 𝕜 f) =
+      exteriorPower.ιMulti 𝕜 n f := by
+  unfold tensorToExt
+  rw [PiTensorProduct.lift.tprod]
+  rfl
+
+/-- **Section identity (session 333).** The composition
+    `tensorToExt ∘ exteriorPower.toTensorPower` is `(n!) • id` on
+    `⋀[𝕜]^n h`. Proof: both maps factor through `ιMulti` (the spanning
+    set of the exterior power), and on `ιMulti f` the LHS expands as
+    `∑_σ sign(σ) • ιMulti(f∘σ) = ∑_σ sign(σ)² • ιMulti f = (#Perm) • ιMulti f`
+    by the alternating property `AlternatingMap.map_perm`. The number of
+    permutations on `Fin n` equals `n!` by `Fintype.card_perm`. -/
+theorem tensorToExt_comp_toTensorPower (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    (tensorToExt 𝕜 h n).comp (exteriorPower.toTensorPower 𝕜 h n) =
+      (n.factorial : 𝕜) • (LinearMap.id : ⋀[𝕜]^n h →ₗ[𝕜] ⋀[𝕜]^n h) := by
+  -- It suffices to check on the spanning set ιMulti R n.
+  apply exteriorPower.linearMap_ext
+  ext f
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply]
+  rw [exteriorPower.toTensorPower_apply_ιMulti]
+  -- LHS: tensorToExt (∑_σ sign(σ) • tprod(f∘σ))
+  rw [map_sum]
+  -- LHS: ∑_σ tensorToExt(sign(σ) • tprod(f∘σ))
+  --    = ∑_σ sign(σ) • tensorToExt(tprod(f∘σ))
+  --    = ∑_σ sign(σ) • ιMulti(f∘σ)
+  --    = ∑_σ sign(σ) • (sign(σ) • ιMulti f)   by AlternatingMap.map_perm
+  --    = ∑_σ (sign(σ))² • ιMulti f
+  --    = ∑_σ ιMulti f
+  --    = (Fintype.card (Perm (Fin n))) • ιMulti f
+  --    = n! • ιMulti f
+  have key : ∀ σ : Equiv.Perm (Fin n),
+      tensorToExt 𝕜 h n (Equiv.Perm.sign σ • PiTensorProduct.tprod 𝕜 (fun i => f (σ i))) =
+        exteriorPower.ιMulti 𝕜 n f := by
+    intro σ
+    rw [Units.smul_def, map_zsmul, tensorToExt_tprod]
+    -- Goal: ((sign σ : ℤ)) • ιMulti (fun i => f (σ i)) = ιMulti f
+    have hperm : exteriorPower.ιMulti 𝕜 n (f ∘ σ) =
+        Equiv.Perm.sign σ • exteriorPower.ιMulti 𝕜 n f :=
+      AlternatingMap.map_perm (exteriorPower.ιMulti 𝕜 n) f σ
+    -- (f ∘ σ) i = f (σ i)
+    have hfun : (fun i => f (σ i)) = f ∘ σ := rfl
+    rw [hfun, hperm, Units.smul_def, smul_smul]
+    -- Goal: ((sign σ : ℤ) * (sign σ : ℤ)) • ιMulti f = ιMulti f
+    have hsq : ((Equiv.Perm.sign σ : ℤ) * (Equiv.Perm.sign σ : ℤ)) = 1 := by
+      rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h
+      · rw [h]; simp
+      · rw [h]; simp
+    rw [hsq, one_smul]
+  simp_rw [key]
+  -- Goal: ∑ σ : Perm (Fin n), ιMulti f = (n.factorial : 𝕜) • LinearMap.id (ιMulti f)
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
+  -- Goal: n.factorial • ιMulti f = (n.factorial : 𝕜) • LinearMap.id (ιMulti f)
+  rw [LinearMap.smul_apply, LinearMap.id_apply]
+  -- Goal: n.factorial • ιMulti f = (n.factorial : 𝕜) • ιMulti f
+  exact (Nat.cast_smul_eq_nsmul 𝕜 n.factorial _).symm
+
+/-- **`exteriorPower.toTensorPower` is injective over ℂ.** Direct corollary
+    of `tensorToExt_comp_toTensorPower`: if `toTensorPower x = 0`, then
+    `(n!) • x = tensorToExt(toTensorPower x) = 0`, and since `n! ≠ 0` in ℂ
+    we get `x = 0`. -/
+theorem toTensorPower_injective (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    Function.Injective (exteriorPower.toTensorPower 𝕜 h n) := by
+  rw [← LinearMap.ker_eq_bot]
+  rw [Submodule.eq_bot_iff]
+  intro x hx
+  have hx' : exteriorPower.toTensorPower 𝕜 h n x = 0 := hx
+  -- Apply tensorToExt to both sides.
+  have hfact : (tensorToExt 𝕜 h n).comp (exteriorPower.toTensorPower 𝕜 h n) x =
+      ((n.factorial : 𝕜) • (LinearMap.id : ⋀[𝕜]^n h →ₗ[𝕜] ⋀[𝕜]^n h)) x := by
+    rw [tensorToExt_comp_toTensorPower]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.smul_apply,
+    LinearMap.id_coe, id_eq] at hfact
+  rw [hx', map_zero] at hfact
+  -- hfact : 0 = (n.factorial : 𝕜) • x, so (n.factorial : 𝕜) • x = 0.
+  have hsmul : (n.factorial : 𝕜) • x = 0 := hfact.symm
+  -- n.factorial > 0, hence (n.factorial : 𝕜) ≠ 0 in characteristic 0.
+  have hne : (n.factorial : 𝕜) ≠ 0 := by
+    have hpos : 0 < n.factorial := Nat.factorial_pos n
+    exact_mod_cast hpos.ne'
+  rcases smul_eq_zero.mp hsmul with h1 | h2
+  · exact absurd h1 hne
+  · exact h2
+
+/-- **Factorization of `antiExtLift` (session 333).** The PhysProof
+    antisymmetric-lift map factors as `antiExtLift = elemMap ∘ toTensorPower`.
+
+    Proof: both sides are linear maps on `⋀[𝕜]^n h`. By `linearMap_ext`, it
+    suffices to check on the spanning set `ιMulti R n`. On `ιMulti f`:
+    * LHS: `antiExtLift (ιMulti f) = antiTensor f` (by `antiExtLift_ιMulti`)
+    * RHS: `elemMap (toTensorPower (ιMulti f)) = elemMap (∑_σ sign(σ) • tprod(f∘σ))
+            = ∑_σ sign(σ) • elemTensor(f∘σ) = antiTensor f`.
+
+    This identifies the PhysProof construction with a composition of two
+    Mathlib-direct maps, enabling axiom shrinking via injectivity of the
+    factors. -/
+theorem antiExtLift_eq_elemMap_comp_toTensorPower (𝕜 : Type u_𝕜) [RCLike 𝕜]
+    (h : Type u_h) [NormedAddCommGroup h] [InnerProductSpace 𝕜 h]
+    (n : ℕ) :
+    antiExtLift 𝕜 h n = (elemMap 𝕜 h n).comp (exteriorPower.toTensorPower 𝕜 h n) := by
+  apply exteriorPower.linearMap_ext
+  ext f
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
+    antiExtLift_ιMulti]
+  rw [exteriorPower.toTensorPower_apply_ιMulti]
+  -- LHS: antiTensor f. RHS: elemMap (∑_σ sign(σ) • tprod(f∘σ)).
+  rw [map_sum]
+  -- RHS: ∑_σ elemMap(sign(σ) • tprod(f∘σ))
+  unfold antiTensor
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [Units.smul_def, map_zsmul, elemMap_tprod]
+  -- Goal: ((sign σ : ℤ) : 𝕜) • elemTensor (f ∘ σ) = (sign σ : ℤ) •ℤ elemTensor (f ∘ σ)
+  rw [Int.cast_smul_eq_zsmul]
+  rfl
 
 end PhysProof
