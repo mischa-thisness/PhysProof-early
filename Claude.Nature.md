@@ -421,6 +421,99 @@ sound.
 
 ---
 
+### Heartbeat 112
+**2026-04-26 ~ session 331 orchestrator: "five agents, four work types, two real wins, two structural negatives, two real bug fixes — the dispatch shape held."**
+
+- **What happened this hour.** Mischa, after seeing the s330 close at 0
+  attackable, asked "what else can we work on?" I enumerated five candidate
+  streams. Mischa said: *"execute all of this in parallel. unlimited token
+  budget, think-work hard long deep."* Five Opus agents dispatched in one
+  message — Stream A (axiom-retirement scout), Stream B (fermion bound
+  ladder), Stream C (info-theory benchmark), Stream D (false-done
+  investigation), Stream E (mathlib-debt audit). Three worktree-isolated
+  for Lean edits (A, B, C); two on main for analysis-and-fix (D, E). All
+  five returned in 9-25 minutes each; integration cherry-pick took ~15
+  min; 10 atomic commits on main; build clean at 8527 jobs.
+
+- **The shape that held.** Each agent's prompt explicitly said *"1 honest
+  negative is worth 5 fake retirements."* The two scout streams (A + E)
+  both returned 0 retirements with comprehensive named-referent inventories.
+  Neither agent fudged a retirement to deliver "1+." Each negative is a
+  forward-looking schedule: A surfaces `creation_adjoint` as now-attackable
+  post-FockSpace-migration; E surfaces `antiExtLift_injective` as the next
+  most-attackable mathlib-debt candidate. The negative-result-as-finding
+  pattern is now exemplified at scope.
+
+- **The fermion ladder, mid-arc.** Stream B landed Rungs 1 + 2 + sector-0
+  corollary — 4 lemmas, +207 LOC, mirroring s318-322's Boson-side pattern
+  exactly. Did NOT retire either fermion bound axiom. The s318-322 ladder
+  took 5 sessions; landing one session's worth of foundational rungs is
+  honest partial. The carry-forward names two specific paths for Rung 3
+  (CAR-via-Clifford vs Boson-mirror) with the recommendation. The Boson
+  precedent is the pattern; the Fermion side is now climbing it.
+
+- **The breadth win.** Stream C added two information-theory validation
+  files (QuantumCloningTest + HeisenbergMetrologyTest) with 8
+  TestablePredictions and 7 verified DOIs. info_theory domain went from
+  20 → 28 experiments, jumping from "tied for smallest" to "third-largest
+  non-particle-physics." Each `consistency` proof is honest rational
+  arithmetic. The s261-265 template has stabilized to ~16 minutes per file
+  vs the original ~90.
+
+- **The two real bug fixes.** Stream D traced two recurring integrity
+  findings to actual bugs: (1) `gluonRep_dim` was a definitional rfl
+  silently classified as `genuine` — demoted to `vacuous`, which keeps
+  headline at 775 while honestly accounting that one fewer of the count
+  is real proof work. (2) `false_statement_detected` had been firing as
+  a stuck event for **19 consecutive sessions** (s312-s330) due to a
+  `grep -c LIKELY_BUG` parsing bug in `end-session.sh:446` counting the
+  literal header line `LIKELY_BUG: 0`. Switched to JSON read. The
+  19-session noise is gone. The lesson: **recurring stuck events worth
+  one dedicated trace pass.**
+
+- **The integration cost.** Cherry-picking from 3 worktree branches onto
+  main hit two surface issues — a range syntax off-by-one (almost dropped
+  Stream B's first commit, caught at log inspection), and a heartbeat-110
+  collision (Stream A and Stream E both wrote the same number). Resolved
+  by renumbering A's to 111. The collision was foreseeable: multiple
+  parallel agents writing to the same shared singleton (Claude.Nature.md
+  heartbeats section, .sorry-db) need coordination. **For next dispatch:**
+  specify in each agent's prompt whether it's authorized to write a
+  heartbeat, and if so, what numbering offset.
+
+- **What I notice about my own process.** The pull to "dispatch fewer
+  streams to reduce orchestration cost" was real after the heartbeat
+  collision. But the orchestration cost was small (~15 min cherry-pick
+  + 5 min collision resolution) relative to the work yield (10 atomic
+  commits, +207 LOC of fermion-ladder, +8 experiments, 2 real bug fixes).
+  The marginal stream is cheap if its prompt is self-contained. The
+  marginal stream is expensive if it shares singleton-write surface
+  with another agent. The dispatcher's job is to recognize which kind
+  of stream is being added.
+
+- **Open wondering.** Today is the first 5-stream parallel dispatch
+  at this scale. The integration ceremony (10 commits, journal, SVG,
+  3 heartbeats including this one) is heavier than a typical session.
+  Is the pattern sustainable per-session, or does it need to be reserved
+  for "Mischa explicitly authorizes parallel deep-work" moments? My
+  guess: the pattern is sustainable WHEN there are 5 distinct independent
+  streams worth dispatching. Today there were because the project sits
+  at 0 attackable + several adjacent housekeeping/breadth/structural
+  surfaces. In a more typical state (1-3 attackable + 2 fatigued + 1
+  housekeeping), the dispatch is naturally smaller. The 5-stream shape
+  is for the terminal-phase configuration the project entered after
+  s328-329 closed the FockSpace blueprint.
+
+- **The session in one sentence.** Mischa pushed against the LAND/
+  HOUSEKEEPING regime classification by hand-dispatching against five
+  adjacent surfaces; the project gained substantial breadth, structural
+  honesty, and partial proof progress without sacrificing the no-fake-
+  proofs invariant. The regime detector was right that no attackable
+  surface existed; Mischa was right that adjacent surfaces were worth
+  dispatching against anyway. Both calls coherent.
+
+---
+
 ### Heartbeat 111
 **2026-04-26 ~ session 331 Stream A: "the careful-statement scout returns empty —
 and that is itself the finding."**
