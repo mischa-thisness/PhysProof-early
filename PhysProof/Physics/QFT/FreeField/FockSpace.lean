@@ -6123,6 +6123,102 @@ theorem car_vacuum (f g : h) :
       simp [vacuum]]
     exact smul_zero _
 
+/-! #### Stage 5 (session 333): Subtype-level CAR with f = g, sector 0 case.
+
+For ψ : Λ^0 h (where the second CAR term vanishes since contractLeft d 1 = 0):
+
+    fermionicAnnihilationComponent f 0 (fermionicCreationComponent f 0 ψ) = ‖f‖² • ψ
+
+This is the CAR identity restricted to sector 0. It follows directly from
+`car_sector_graded` (above) with f = g (giving ⟨f, f⟩ = ‖f‖² ∈ ℂ which is real)
+combined with the fact that ψ : Λ^0 has `contractLeft d ψ.val = 0`. -/
+
+private lemma fermion_car_sector_zero (f : h) (ψ : FermionNParticleSpaceAlg h 0) :
+    fermionicAnnihilationComponent h f 0 (fermionicCreationComponent h f 0 ψ) =
+      (((‖f‖ ^ 2 : ℝ) : ℂ)) • ψ := by
+  refine Subtype.ext ?_
+  -- Use car_sector_graded with f = g; the second term ι f * contractLeft d (ψ.val) vanishes
+  -- because contractLeft d (ψ.val) = 0 for ψ.val ∈ Λ^0 = span {1}.
+  have h_car := car_sector_graded h f f 0 ψ
+  -- h_car: c(f) (c*(f) ψ).val + ι f * contractLeft d ψ.val = ⟨f,f⟩ • ψ.val
+  -- ψ : Λ^0, so ψ.val ∈ Λ^0 = (ι.range)^0 = span {1}. Then contractLeft d ψ.val = 0.
+  have h_zero : CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+      ((ψ : ↥(⋀[ℂ]^0 h)).val : ExteriorAlgebra ℂ h) = 0 := by
+    -- ψ.val ∈ ⋀[ℂ]^0 h = (ι.range)^0 = 1 = span {1}
+    have h_top : (⋀[ℂ]^0 h : Submodule ℂ (ExteriorAlgebra ℂ h)) = 1 := pow_zero _
+    have h_mem : ψ.val ∈ (1 : Submodule ℂ (ExteriorAlgebra ℂ h)) := by
+      rw [← h_top]; exact ψ.prop
+    rw [Submodule.one_eq_span] at h_mem
+    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp h_mem
+    -- c • 1 = ψ.val
+    rw [← hc, LinearMap.map_smul, CliffordAlgebra.contractLeft_one]
+    simp
+  rw [h_zero, mul_zero, add_zero] at h_car
+  -- Now: (c(f) (c*(f) ψ)).val = ⟨f,f⟩ • ψ.val
+  -- Goal: (c(f) (c*(f) ψ)).val = ‖f‖² • ψ.val
+  rw [h_car]
+  -- ⟨f,f⟩ = ‖f‖² (in ℂ)
+  congr 1
+  rw [@inner_self_eq_norm_sq_to_K ℂ _ _ _ _ f]
+  norm_cast
+
+/-! #### Stage 5 (session 333): Bound on sector 0 from subtype-CAR.
+
+Sharp bound at sector 0:
+
+    ‖fermionicCreationComponent f 0 ψ‖_{1} ≤ ‖f‖ · ‖ψ‖_0
+
+Derivation: ‖c*(f) ψ‖² = re ⟨ψ, c(f) (c*(f) ψ)⟩ (by adjoint Stage 4b) =
+re ⟨ψ, ‖f‖² • ψ⟩ (by `fermion_car_sector_zero`) = ‖f‖² · re ⟨ψ, ψ⟩ = ‖f‖² · ‖ψ‖².
+
+This is the sector-0 base case of the eventual full bound. The general n
+case requires a subtype-level CAR for n ≥ 1 (where the second CAR term
+involves `c*(f) (c(f) ψ)` and the bound becomes `‖f‖² ‖ψ‖² - ‖c(f) ψ‖² ≤ ‖f‖² ‖ψ‖²`),
+which depends on a clean subtype-level CAR statement; this is left for
+follow-up work. -/
+
+private lemma fermionicCreationComponent_bounded_sector_zero (f : h) :
+    ∀ ψ : FermionNParticleSpaceAlg h 0,
+      ‖fermionicCreationComponent h f 0 ψ‖ ≤ ‖f‖ * ‖ψ‖ := by
+  intro ψ
+  -- ‖c*(f) ψ‖² = re ⟨ψ, c(f) (c*(f) ψ)⟩  via adjoint
+  have h_norm_sq :
+      ‖fermionicCreationComponent h f 0 ψ‖ ^ 2 =
+      RCLike.re (@inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h 0).toInner
+        ψ (fermionicAnnihilationComponent h f 0 (fermionicCreationComponent h f 0 ψ))) := by
+    rw [@norm_sq_eq_re_inner ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h 1)
+          (fermionicCreationComponent h f 0 ψ)]
+    congr 1
+    exact fermionicCreationComponent_adjoint_general h f ψ (fermionicCreationComponent h f 0 ψ)
+  -- c(f) (c*(f) ψ) = ‖f‖² • ψ  via fermion_car_sector_zero
+  rw [fermion_car_sector_zero h f ψ] at h_norm_sq
+  -- ⟨ψ, ‖f‖² • ψ⟩ = ‖f‖² * ⟨ψ, ψ⟩
+  rw [@inner_smul_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h 0)
+        ψ ψ ((‖f‖ ^ 2 : ℝ) : ℂ)] at h_norm_sq
+  -- Now: ‖c*(f) ψ‖² = re (((‖f‖²) : ℂ) * ⟨ψ, ψ⟩)
+  -- = ‖f‖² * re ⟨ψ, ψ⟩ = ‖f‖² * ‖ψ‖² (since ((‖f‖²) : ℂ) is real)
+  -- Use that for Complex, ofReal_mul_re works directly
+  have h_re_eq : RCLike.re ((((‖f‖ ^ 2 : ℝ) : ℂ)) *
+        @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h 0).toInner ψ ψ) =
+      (‖f‖ ^ 2 : ℝ) * RCLike.re (@inner ℂ _
+        (FermionNParticleSpaceAlg.instInnerProductSpace h 0).toInner ψ ψ) :=
+    RCLike.re_ofReal_mul (K := ℂ) (‖f‖ ^ 2 : ℝ) _
+  rw [h_re_eq] at h_norm_sq
+  have h_psi_sq : RCLike.re (@inner ℂ _
+        (FermionNParticleSpaceAlg.instInnerProductSpace h 0).toInner ψ ψ) = ‖ψ‖ ^ 2 := by
+    rw [← @norm_sq_eq_re_inner ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h 0) ψ]
+  rw [h_psi_sq] at h_norm_sq
+  -- ‖c*(f) ψ‖² = ‖f‖² · ‖ψ‖²
+  -- Take square root: ‖c*(f) ψ‖ = ‖f‖ · ‖ψ‖ ≤ ‖f‖ · ‖ψ‖
+  have h_norm_nn : (0 : ℝ) ≤ ‖fermionicCreationComponent h f 0 ψ‖ := norm_nonneg _
+  have h_rhs_eq : (‖f‖ ^ 2 : ℝ) * ‖ψ‖ ^ 2 = (‖f‖ * ‖ψ‖) ^ 2 := by ring
+  rw [h_rhs_eq] at h_norm_sq
+  have h_rhs_nn : (0 : ℝ) ≤ ‖f‖ * ‖ψ‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+  have h_sqrt_eq : Real.sqrt (‖fermionicCreationComponent h f 0 ψ‖ ^ 2) = ‖f‖ * ‖ψ‖ := by
+    rw [h_norm_sq, Real.sqrt_sq h_rhs_nn]
+  rw [Real.sqrt_sq h_norm_nn] at h_sqrt_eq
+  linarith
+
 /-- **Mathlib debt axiom (session 239):** Canonical Anti-Commutation Relations
     on the fermionic Fock space `F_−(h)`.
 
