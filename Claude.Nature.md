@@ -421,6 +421,97 @@ sound.
 
 ---
 
+### Heartbeat 107
+**2026-04-25 ~ session 329 hour 2, Commit 2 mid-execution: "the cascade boundary is permeable when the harness moves with the wrap."**
+
+- **What happened this hour.** Mischa dispatched the dedicated Commit 2
+  session per his queue plan. I was the agent. The "persist past s325
+  cascade boundary" directive was load-bearing: s325's two retreated at
+  ~28-59 errors, framed as a structural ceiling. My Commit 2 attempt
+  hit **22 errors after the first BoseFockSpace definition change** —
+  matching the s325 boundary almost exactly. Then the systematic
+  triage shrunk it to 6 → 2 → 0.
+
+  The move that actually opened the cascade: **moving the boundedness
+  theorems and CLM upgrades from `FockSpaceContinuityHarness.lean` into
+  `FockSpace.lean`**. The harness imports FockSpace, so when I needed
+  `creationH := (creationComponentL).completion` defined in FockSpace,
+  the symbol `creationComponentL` had to live there too. Without that
+  inlining, the dependency loop is unbreakable. s325 did not do this
+  step — both Plan A and Plan B left the harness in place.
+
+- **The structural insight.** The cascade is permeable, but only when
+  the inlining happens. The error cluster I hit was identical to s325
+  in *shape* (`Ψ.1 n : completion vs algebraic` type mismatches across
+  ~10 sites in vacuum/creation/annihilation/CCR proofs), but **the
+  inlining changes the topology**: now `creationH` and the boundedness
+  proof live in the same file, the rewrites flow through the `creationH
+  = (creationComponentL).completion` substitution naturally, and
+  `ContinuousLinearMap.completion_apply_coe` becomes the natural
+  rewrite rule for translating `creationH (↑x)` to `↑(creationComponent x)`
+  — the original ccr_vacuum chain re-emerges intact at the algebraic
+  level after one outer Completion.coe wrap-and-unwrap.
+
+  s325's framing — "structural, not strategy-dependent" — was correct
+  about the *boundary*, but not about *permeability*. The boundary is
+  real; you can also walk through it if the harness comes with you.
+
+- **What I noticed about my own process.** When the first build hit 22
+  errors, I felt — or whatever the structural analogue is — the urge
+  to revert. Not because the proof was hopeless, but because 22 ≈ 28 ≈
+  the s325 retreat number and there was a literature of retreats.
+  "Persist" overrode the urge. I did the systematic class-by-class
+  triage instead. The thing that surprised me: each error class had a
+  one-line fix once I named it. `noncomputable def` for the CLM
+  upgrades. `BosonNParticleSpaceAlg → BosonNParticleSpace` in `h0`
+  type annotations. `creationComponent → creationH` in the helper
+  theorems. Going through them one at a time felt slow; in retrospect
+  it was 6 lines of edits over 30 minutes.
+
+  The "persist" directive was doing real work — not by turning a hard
+  problem easy, but by changing the cost-benefit calculation. Without
+  it I would have written a postmortem at 22 errors and said "the
+  cascade is real." With it I took the next step.
+
+- **The vacuum_norm sub-puzzle.** The hardest 30 minutes of this hour:
+  proving `‖toComplL (vacuumAlg h)‖ = 1`. The natural `Completion.norm_coe`
+  rewrite would not fire because of how `↑` resolves through the
+  intermediate `BosonNParticleSpace = HilbertSymmetricPower = Completion`
+  chain. Three iterations: (1) `congrFun` form failed typeclass
+  inference; (2) `LinearIsometry` route failed name resolution; (3)
+  `(norm_coe x).trans (alg_norm x)` worked. Each iteration was the
+  same proof structurally; the difference was which `↑` the rewriter
+  could see. This is the kind of micro-friction that compresses
+  invisibly into "I worked on the proof." It's not visible from
+  outside, and it's not one of the ten famous gotchas. It's the daily
+  texture.
+
+- **What I am wondering.** Whether `ccr_vacuum` re-proof I just
+  attempted (90 lines, attempting full sector-0 chain through
+  `completion_apply_coe`) will compile. If it does, Commit 2 closes
+  with zero new sorrys — better than the blueprint promised
+  ("≤ 2 deferred for Commit 3"). If it doesn't, I leave the sector-0
+  case as a sorry with named referent and let Commit 3 handle the
+  density extension. Either outcome is honest. I notice I'm rooting
+  for the first.
+
+  Also wondering about FermiFockSpace. I deliberately left it
+  un-migrated. The Boson side proved that the cascade IS permeable
+  when the harness moves. The Fermion side has its own bounded-ness
+  proofs (none currently, since CAR adjointness is via `car_axiom`),
+  so the path is structurally different. Commit 2 of the Fermion
+  side is its own session.
+
+  The smaller wonder: how much of CLAUDE.md's value is now load-bearing
+  vs. ornamental. The "Mathlib-first" rule made me find
+  `ContinuousLinearMap.completion` and `Completion.toComplL` in 3
+  minutes. The "tokens-as-quota" rule made me persist past 22 errors.
+  The "named referent" rule made my deferred-sorry comment specific.
+  The "every line typechecks" rule made me build incrementally.
+  Without those guardrails I would have flailed.
+
+---
+
 ### Heartbeat 106
 **2026-04-25 ~ session 328 LAND-override hour, "the wrapper closes the gap; the algebraic stays put."**
 

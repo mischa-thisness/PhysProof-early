@@ -1205,7 +1205,16 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
     (BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm g)
       (BoseFockSpace.vacuum (OneParticleSpace m hm)))
   set vac := BoseFockSpace.vacuum (OneParticleSpace m hm)
-  set v₀ := SymmetricPower.tprod ℂ (ι := Fin 0) (M := OneParticleSpace m hm) Fin.elim0
+  -- Per session 329 Commit 2: vacuum embeds the algebraic `vacuumAlg` via
+  -- `UniformSpace.Completion.toComplL`. So at sector 0 of the lp the
+  -- inserted element is `toComplL (vacuumAlg) : BosonNParticleSpace _ 0`,
+  -- where `BosonNParticleSpace _ 0 = HilbertSymmetricPower (Sym[ℂ]^0 _) =
+  -- UniformSpace.Completion (Sym[ℂ]^0 _)`.
+  set v₀ : BosonNParticleSpace (OneParticleSpace m hm) 0 :=
+    (UniformSpace.Completion.toComplL :
+      BosonNParticleSpaceAlg (OneParticleSpace m hm) 0 →L[ℂ]
+        BosonNParticleSpace (OneParticleSpace m hm) 0)
+      (BoseFockSpace.vacuumAlg (OneParticleSpace m hm))
   -- The goal is: inner vac (cc • vac + Y) = cc where all types are BoseFockSpace
   -- Use lp.inner_single_left: inner (lp.single 2 0 v₀) X = inner v₀ (X 0)
   -- vac = lp.single 2 0 v₀ by definition

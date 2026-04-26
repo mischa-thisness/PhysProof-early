@@ -2420,14 +2420,20 @@ noncomputable instance FermionNParticleSpace.instCompleteSpace
     ⟨Ψ, Φ⟩ = ∑'ₙ ⟨Ψₙ, Φₙ⟩.
 
     The n-particle sector analytic instances (norm, inner product, completeness)
-    are sorry'd because Mathlib does not yet have these for symmetric tensor powers.
-    However, the Fock space instances are PROVED -- they follow from `lp`'s instances
-    given the n-particle sector instances (even sorry'd ones).
+    are PROVED for the public completion type `BosonNParticleSpace` (genuine
+    via `inferInstance` over `UniformSpace.Completion`, session 328).
+    The Fock space instances follow from `lp`'s instances on this Hilbert-completion
+    sequence.
+
+    **Session 329 (Commit 2 of prop-2026-04-25-003).** `BoseFockSpace` now wraps
+    `lp` over the **completion** type `BosonNParticleSpace h n` rather than the
+    algebraic `BosonNParticleSpaceAlg h n`. Per `docs/FOCKSPACE-BLUEPRINT.md`
+    this is the Reed-Simon Vol. II Ch. X.7 Hilbert direct sum.
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def BoseFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] : Type u :=
-  ↥(lp (fun n : ℕ => BosonNParticleSpaceAlg h n) 2)
+  ↥(lp (fun n : ℕ => BosonNParticleSpace h n) 2)
 
 namespace BoseFockSpace
 
@@ -2462,51 +2468,71 @@ noncomputable instance instCompleteSpace :
     CompleteSpace (BoseFockSpace h) := by
   delta BoseFockSpace; exact lp.completeSpace
 
+/-- The 0-particle vacuum element of the algebraic symmetric power
+    `Sym[ℂ]^0 h = BosonNParticleSpaceAlg h 0`. This is the symmetric tensor
+    of the empty family, corresponding to `1 ∈ ℂ` under the canonical
+    `S⁰(h) ≅ ℂ` isomorphism. -/
+noncomputable def vacuumAlg : BosonNParticleSpaceAlg h 0 :=
+  SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0
+
 /-- The Fock vacuum |0⟩: the state with zero particles in every sector.
 
     Ω = (1, 0, 0, ...) where the n=0 component is 1 ∈ ℂ ≅ S⁰(h)
-    and all higher components are 0 ∈ S^n(h).
+    embedded into the **completion** `BosonNParticleSpace h 0` via
+    `UniformSpace.Completion.toComplL`, and all higher components are 0.
 
     The vacuum is the unique (up to phase) unit vector in F_+(h) that is
-    annihilated by all annihilation operators: a(f)|0⟩ = 0 for all f ∈ h. -/
+    annihilated by all annihilation operators: a(f)|0⟩ = 0 for all f ∈ h.
+
+    **Session 329** (Commit 2 of `prop-2026-04-25-003`). The completion
+    coercion `(↑) : Sym[ℂ]^0 h → Completion (Sym[ℂ]^0 h)` is the
+    `UniformSpace.Completion.toComplL` isometric inclusion, which preserves
+    norms. -/
 noncomputable def vacuum : BoseFockSpace h :=
-  -- The n=0 sector element: the symmetric tensor of the empty family.
-  -- SymmetricPower.tprod ℂ Fin.elim0 : Sym[ℂ]^0 h is the unique element of the
-  -- 0-particle sector corresponding to 1 ∈ ℂ under the canonical isomorphism
-  -- S⁰(h) ≅ ℂ (via PiTensorProduct.isEmptyEquiv).
-  -- We embed it into the Fock space at index 0, with all other sectors being 0,
-  -- using lp.single (the Hilbert-space direct-sum inclusion map).
-  lp.single 2 0 (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0)
+  -- Inject vacuumAlg into the Hilbert completion `BosonNParticleSpace h 0`
+  -- via the canonical Completion coercion (an isometric embedding), then
+  -- embed at index 0 of the lp direct sum.
+  lp.single 2 0
+    ((UniformSpace.Completion.toComplL :
+        BosonNParticleSpaceAlg h 0 →L[ℂ] BosonNParticleSpace h 0) (vacuumAlg h))
 
-/-- The Fock vacuum is a unit vector: ‖Ω‖ = 1.
-
-The vacuum lives entirely in the n = 0 sector (the scalar component ℂ ≅ S⁰(h))
-with value 1, so its norm is |1| = 1. -/
-theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
-  -- Step 1: Reduce Fock space norm to component norm via lp.single
-  simp only [BoseFockSpace.vacuum]
-  erw [lp.norm_single (show (0 : ENNReal) < 2 from by positivity)]
-  -- Goal: ‖(SymmetricPower.tprod ℂ) Fin.elim0‖ = 1
-  -- where the norm is from BosonNParticleSpaceAlg.instNormedAddCommGroup h 0.
-  -- Step 2: The norm at n=0 is √(re(bosonSectorInner h 0 x x)) = √(re(bosonZeroInner h x x)).
-  -- For tprod Fin.elim0, symZeroToℂ maps it to 1 ∈ ℂ, so
-  -- bosonZeroInner = conj(1) * 1 = 1, and √(re(1)) = 1.
+/-- The norm of `vacuumAlg h` in the algebraic Sym⁰(h) is 1.
+    This is the n=0 base computation. -/
+private theorem vacuumAlg_norm : ‖vacuumAlg h‖ = 1 := by
+  simp only [vacuumAlg]
   change Real.sqrt (RCLike.re (bosonSectorInner h 0
     (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0)
     (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0))) = 1
-  -- bosonSectorInner h 0 reduces to bosonZeroInner h via Nat.rec
-  -- bosonZeroInner h (tprod Fin.elim0) (tprod Fin.elim0)
-  --   = conj(symZeroToℂ h (tprod Fin.elim0)) * symZeroToℂ h (tprod Fin.elim0)
-  --   = conj(1) * 1 = 1
-  -- So √(re(1)) = √1 = 1
-  -- Reduce Nat.rec ... 0 to the base case (bosonZeroInner)
   change Real.sqrt (RCLike.re (bosonZeroInner h
     (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0)
     (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0))) = 1
   unfold bosonZeroInner
   rw [symZeroToℂ_tprod]
-  -- Goal: √(RCLike.re ((starRingEnd ℂ) 1 * 1)) = 1
   simp [map_one, one_mul, RCLike.one_re, Real.sqrt_one]
+
+/-- The Fock vacuum is a unit vector: ‖Ω‖ = 1.
+
+The vacuum lives entirely in the n = 0 sector (the scalar component ℂ ≅ S⁰(h))
+with value 1, so its norm is |1| = 1.
+
+**Session 329** (Commit 2): the vacuum embeds via `Completion.toComplL`,
+which is an isometric inclusion (`Completion.norm_coe`/`norm_toCompl`),
+so the norm reduces to the algebraic `‖vacuumAlg h‖`. -/
+theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
+  -- Step 1: Reduce Fock space norm to component norm via lp.single
+  simp only [BoseFockSpace.vacuum]
+  erw [lp.norm_single (show (0 : ENNReal) < 2 from by positivity)]
+  -- Goal: ‖toComplL (vacuumAlg h)‖ = 1.
+  -- toComplL is an isometric inclusion. Since it factors through the canonical
+  -- coercion `(↑) : E → Completion E` (Completion.coe_toComplL), and
+  -- Completion.norm_coe gives ‖↑x‖ = ‖x‖, we have ‖toComplL x‖ = ‖x‖.
+  -- Reduce by direct simp on the components:
+  rw [show ((UniformSpace.Completion.toComplL : BosonNParticleSpaceAlg h 0 →L[ℂ]
+          BosonNParticleSpace h 0) (vacuumAlg h)) =
+      ((vacuumAlg h : BosonNParticleSpaceAlg h 0) :
+        UniformSpace.Completion (BosonNParticleSpaceAlg h 0)) from rfl]
+  -- Now goal: ‖↑(vacuumAlg h)‖ = 1, with ↑ = UniformSpace.Completion.coe'
+  exact (UniformSpace.Completion.norm_coe (vacuumAlg h)).trans (vacuumAlg_norm h)
 
 /-! ### Helpers for creation/annihilation on symmetric powers -/
 
@@ -4234,6 +4260,230 @@ lemma creationComponent_bounded_zero (h : Type u) [NormedAddCommGroup h]
     rw [hψ]; exact sym_zero_smul_tprod_norm h c
   rw [h_cre_norm, h_psi_norm, mul_comm ‖c‖ _]
 
+/-! ### Moved from FockSpaceContinuityHarness — boundedness theorems
+
+Session 329 (Commit 2 of `prop-2026-04-25-003`): the boundedness
+theorems and continuous-linear-map upgrades were moved here from
+`FockSpaceContinuityHarness.lean` so that `creationH`/`annihilationH`
+(the completion lifts used by the migrated `creation`/`annihilation`
+operators below) can be defined in the same file.
+
+The harness file retains aliases for backward compatibility. -/
+
+/-- **Squared-norm identity via the adjoint** (session 315 helper, moved s329). -/
+private lemma creationComponent_norm_sq_eq_inner_with_annihilation
+    (f : h) (n : ℕ) (ψ : BosonNParticleSpaceAlg h n) :
+    ‖creationComponent h f n ψ‖ ^ 2 =
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        ψ (annihilationComponent h f n (creationComponent h f n ψ))) := by
+  rw [@norm_sq_eq_re_inner ℂ _ _ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1))
+        (creationComponent h f n ψ)]
+  congr 1
+  exact annihilationComponent_adjoint h f n ψ (creationComponent h f n ψ)
+
+/-- **Conditional reduction** (session 315, moved s329). -/
+theorem creation_bounded_of_annihilation_bounded
+    (f : h) (n : ℕ)
+    (hann : ∃ K : ℝ, ∀ φ : BosonNParticleSpaceAlg h (n + 1),
+      ‖annihilationComponent h f n φ‖ ≤ K * ‖φ‖) :
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpaceAlg h n,
+      ‖creationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
+  obtain ⟨K, hK⟩ := hann
+  refine ⟨max K 0, ?_⟩
+  intro ψ
+  set Cψ : ℝ := ‖creationComponent h f n ψ‖ with hCψ_def
+  have hsq : Cψ ^ 2 =
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        ψ (annihilationComponent h f n (creationComponent h f n ψ))) := by
+    rw [hCψ_def]
+    exact creationComponent_norm_sq_eq_inner_with_annihilation h f n ψ
+  have hCS :
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        ψ (annihilationComponent h f n (creationComponent h f n ψ))) ≤
+        ‖ψ‖ * ‖annihilationComponent h f n (creationComponent h f n ψ)‖ := by
+    refine le_trans ?_ (@norm_inner_le_norm ℂ _ _ _
+      (BosonNParticleSpaceAlg.instInnerProductSpace h n) ψ
+      (annihilationComponent h f n (creationComponent h f n ψ)))
+    have := @RCLike.re_le_norm ℂ _
+      (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        ψ (annihilationComponent h f n (creationComponent h f n ψ)))
+    simpa using this
+  have hannK : ‖annihilationComponent h f n (creationComponent h f n ψ)‖ ≤ K * Cψ := by
+    rw [hCψ_def]
+    exact hK (creationComponent h f n ψ)
+  have hCψ_nonneg : 0 ≤ Cψ := norm_nonneg _
+  have hψ_nonneg : 0 ≤ ‖ψ‖ := norm_nonneg _
+  have hCψ_sq_le : Cψ ^ 2 ≤ ‖ψ‖ * (K * Cψ) := by
+    rw [hsq]
+    refine le_trans hCS ?_
+    exact mul_le_mul_of_nonneg_left hannK hψ_nonneg
+  rcases lt_or_eq_of_le hCψ_nonneg with hCψ_pos | hCψ_zero
+  · have hCψ_ne : Cψ ≠ 0 := ne_of_gt hCψ_pos
+    have h₁ : Cψ ^ 2 = Cψ * Cψ := sq Cψ
+    have h₂ : Cψ * Cψ ≤ K * ‖ψ‖ * Cψ := by
+      rw [← h₁]
+      calc Cψ ^ 2 ≤ ‖ψ‖ * (K * Cψ) := hCψ_sq_le
+        _ = K * ‖ψ‖ * Cψ := by ring
+    have : Cψ ≤ K * ‖ψ‖ := by
+      have := (mul_le_mul_iff_of_pos_right hCψ_pos).mp h₂
+      exact this
+    have hK_le_max : K ≤ max K 0 := le_max_left _ _
+    calc Cψ ≤ K * ‖ψ‖ := this
+      _ ≤ max K 0 * ‖ψ‖ := mul_le_mul_of_nonneg_right hK_le_max hψ_nonneg
+  · rw [← hCψ_zero]
+    have hmax_nn : 0 ≤ max K 0 := le_max_right _ _
+    exact mul_nonneg hmax_nn hψ_nonneg
+
+/-- **Symmetric squared-norm identity** (session 315 helper, moved s329). -/
+private lemma annihilationComponent_norm_sq_eq_inner_with_creation
+    (f : h) (n : ℕ) (φ : BosonNParticleSpaceAlg h (n + 1)) :
+    ‖annihilationComponent h f n φ‖ ^ 2 =
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        (creationComponent h f n (annihilationComponent h f n φ)) φ) := by
+  rw [@norm_sq_eq_re_inner ℂ _ _ _ (BosonNParticleSpaceAlg.instInnerProductSpace h n)
+        (annihilationComponent h f n φ)]
+  congr 1
+  exact (annihilationComponent_adjoint h f n
+    (annihilationComponent h f n φ) φ).symm
+
+/-- **Conditional reduction (symmetric)** (session 315, moved s329). -/
+theorem annihilation_bounded_of_creation_bounded
+    (f : h) (n : ℕ)
+    (hcre : ∃ K : ℝ, ∀ ψ : BosonNParticleSpaceAlg h n,
+      ‖creationComponent h f n ψ‖ ≤ K * ‖ψ‖) :
+    ∃ C : ℝ, ∀ φ : BosonNParticleSpaceAlg h (n + 1),
+      ‖annihilationComponent h f n φ‖ ≤ C * ‖φ‖ := by
+  obtain ⟨K, hK⟩ := hcre
+  refine ⟨max K 0, ?_⟩
+  intro φ
+  set Cφ : ℝ := ‖annihilationComponent h f n φ‖ with hCφ_def
+  have hsq : Cφ ^ 2 =
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        (creationComponent h f n (annihilationComponent h f n φ)) φ) := by
+    rw [hCφ_def]
+    exact annihilationComponent_norm_sq_eq_inner_with_creation h f n φ
+  have hCS :
+      RCLike.re (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        (creationComponent h f n (annihilationComponent h f n φ)) φ) ≤
+        ‖creationComponent h f n (annihilationComponent h f n φ)‖ * ‖φ‖ := by
+    refine le_trans ?_ (@norm_inner_le_norm ℂ _ _ _
+      (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1))
+      (creationComponent h f n (annihilationComponent h f n φ)) φ)
+    have := @RCLike.re_le_norm ℂ _
+      (@inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        (creationComponent h f n (annihilationComponent h f n φ)) φ)
+    simpa using this
+  have hcreK : ‖creationComponent h f n (annihilationComponent h f n φ)‖ ≤ K * Cφ := by
+    rw [hCφ_def]
+    exact hK (annihilationComponent h f n φ)
+  have hCφ_nonneg : 0 ≤ Cφ := norm_nonneg _
+  have hφ_nonneg : 0 ≤ ‖φ‖ := norm_nonneg _
+  have hCφ_sq_le : Cφ ^ 2 ≤ K * Cφ * ‖φ‖ :=
+    hsq ▸ le_trans hCS (mul_le_mul_of_nonneg_right hcreK hφ_nonneg)
+  rcases lt_or_eq_of_le hCφ_nonneg with hCφ_pos | hCφ_zero
+  · have h₁ : Cφ ^ 2 = Cφ * Cφ := sq Cφ
+    have h₂ : Cφ * Cφ ≤ K * ‖φ‖ * Cφ := by
+      rw [← h₁]
+      calc Cφ ^ 2 ≤ K * Cφ * ‖φ‖ := hCφ_sq_le
+        _ = K * ‖φ‖ * Cφ := by ring
+    have hbound : Cφ ≤ K * ‖φ‖ :=
+      (mul_le_mul_iff_of_pos_right hCφ_pos).mp h₂
+    have hK_le_max : K ≤ max K 0 := le_max_left _ _
+    calc Cφ ≤ K * ‖φ‖ := hbound
+      _ ≤ max K 0 * ‖φ‖ := mul_le_mul_of_nonneg_right hK_le_max hφ_nonneg
+  · rw [← hCφ_zero]
+    have hmax_nn : 0 ≤ max K 0 := le_max_right _ _
+    exact mul_nonneg hmax_nn hφ_nonneg
+
+/-- **Continuity of bosonic creation** (session 322, moved s329).
+    Closed via `creationComponent_bounded_zero` (n=0) + induction with
+    diagonal CCR `creationComponent_norm_sq_decomp` + adjoint reduction. -/
+theorem creationComponent_bounded
+    (f : h) (n : ℕ) :
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpaceAlg h n,
+      ‖creationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
+  induction n with
+  | zero => exact creationComponent_bounded_zero h f
+  | succ k ih =>
+    obtain ⟨L_raw, hL_raw⟩ := annihilation_bounded_of_creation_bounded h f k ih
+    set L : ℝ := max L_raw 0 with hL_def
+    have hL_nn : (0 : ℝ) ≤ L := by rw [hL_def]; exact le_max_right _ _
+    have hL : ∀ φ : BosonNParticleSpaceAlg h (k + 1),
+        ‖annihilationComponent h f k φ‖ ≤ L * ‖φ‖ := fun φ =>
+      le_trans (hL_raw φ)
+        (mul_le_mul_of_nonneg_right (by rw [hL_def]; exact le_max_left _ _)
+          (norm_nonneg _))
+    refine ⟨Real.sqrt (‖f‖ ^ 2 + L ^ 2), fun φ => ?_⟩
+    have h_le_sq :
+        ‖creationComponent h f (k + 1) φ‖ ^ 2 ≤ (‖f‖ ^ 2 + L ^ 2) * ‖φ‖ ^ 2 := by
+      rw [creationComponent_norm_sq_decomp]
+      have h_ann_sq :
+          ‖annihilationComponent h f k φ‖ ^ 2 ≤ L ^ 2 * ‖φ‖ ^ 2 := by
+        have h1 := hL φ
+        have h3 :
+            ‖annihilationComponent h f k φ‖ ^ 2 ≤ (L * ‖φ‖) ^ 2 :=
+          pow_le_pow_left₀ (norm_nonneg _) h1 2
+        rw [mul_pow] at h3
+        exact h3
+      nlinarith [sq_nonneg (‖f‖ * ‖φ‖)]
+    have h_norm_nn : (0 : ℝ) ≤ ‖creationComponent h f (k + 1) φ‖ := norm_nonneg _
+    have h_sum_nn : (0 : ℝ) ≤ ‖f‖ ^ 2 + L ^ 2 := by positivity
+    have h_norm_sq_eq :
+        Real.sqrt (‖creationComponent h f (k + 1) φ‖ ^ 2)
+          = ‖creationComponent h f (k + 1) φ‖ := Real.sqrt_sq h_norm_nn
+    have h_rhs_eq :
+        Real.sqrt ((‖f‖ ^ 2 + L ^ 2) * ‖φ‖ ^ 2)
+          = Real.sqrt (‖f‖ ^ 2 + L ^ 2) * ‖φ‖ := by
+      rw [Real.sqrt_mul h_sum_nn, Real.sqrt_sq (norm_nonneg _)]
+    have h_sqrt_step :
+        Real.sqrt (‖creationComponent h f (k + 1) φ‖ ^ 2)
+          ≤ Real.sqrt ((‖f‖ ^ 2 + L ^ 2) * ‖φ‖ ^ 2) :=
+      Real.sqrt_le_sqrt h_le_sq
+    linarith [h_sqrt_step, h_norm_sq_eq, h_rhs_eq]
+
+/-- **Continuity of bosonic annihilation** (session 322, moved s329). -/
+theorem annihilationComponent_bounded
+    (f : h) (n : ℕ) :
+    ∃ C : ℝ, ∀ ψ : BosonNParticleSpaceAlg h (n + 1),
+      ‖annihilationComponent h f n ψ‖ ≤ C * ‖ψ‖ :=
+  annihilation_bounded_of_creation_bounded h f n (creationComponent_bounded h f n)
+
+/-- The continuous-linear-map upgrade of `creationComponent` (moved s329). -/
+noncomputable def creationComponentL
+    (f : h) (n : ℕ) :
+    BosonNParticleSpaceAlg h n →L[ℂ] BosonNParticleSpaceAlg h (n + 1) :=
+  LinearMap.mkContinuousOfExistsBound (creationComponent h f n)
+    (creationComponent_bounded h f n)
+
+/-- The continuous-linear-map upgrade of `annihilationComponent` (moved s329). -/
+noncomputable def annihilationComponentL
+    (f : h) (n : ℕ) :
+    BosonNParticleSpaceAlg h (n + 1) →L[ℂ] BosonNParticleSpaceAlg h n :=
+  LinearMap.mkContinuousOfExistsBound (annihilationComponent h f n)
+    (annihilationComponent_bounded h f n)
+
+/-! ### Hilbert-completion lifts (Step 2 — session 329)
+
+`creationH` / `annihilationH` lift the algebraic continuous-linear-map
+operators `creationComponentL` / `annihilationComponentL` to the
+Hilbert-completion `BosonNParticleSpace h n` via
+`ContinuousLinearMap.completion` (Mathlib's lift of a CLM through
+`UniformSpace.Completion`). -/
+
+/-- **Bosonic creation lift to the Hilbert completion** (session 329).
+    Lifts `creationComponentL h f n` from the algebraic CLM
+    `BosonNParticleSpaceAlg h n →L[ℂ] BosonNParticleSpaceAlg h (n+1)`
+    to the completion-typed CLM
+    `BosonNParticleSpace h n →L[ℂ] BosonNParticleSpace h (n+1)`. -/
+noncomputable def creationH (f : h) (n : ℕ) :
+    BosonNParticleSpace h n →L[ℂ] BosonNParticleSpace h (n + 1) :=
+  (creationComponentL h f n).completion
+
+/-- **Bosonic annihilation lift to the Hilbert completion** (session 329). -/
+noncomputable def annihilationH (f : h) (n : ℕ) :
+    BosonNParticleSpace h (n + 1) →L[ℂ] BosonNParticleSpace h n :=
+  (annihilationComponentL h f n).completion
+
 /-! ### Creation and annihilation operators -/
 
 open Classical in
@@ -4255,10 +4505,13 @@ open Classical in
     first branch is always taken. -/
 noncomputable def creation (f : h) : BoseFockSpace h → BoseFockSpace h :=
   fun Ψ =>
-    let component : (n : ℕ) → BosonNParticleSpaceAlg h n := fun n =>
+    -- After session 329 Commit 2, `Ψ.1 n : BosonNParticleSpace h n`
+    -- (the Hilbert completion). Per-component creation uses `creationH`,
+    -- the `ContinuousLinearMap.completion`-lift of `creationComponentL`.
+    let component : (n : ℕ) → BosonNParticleSpace h n := fun n =>
       match n with
       | 0     => 0  -- a†(f) contributes nothing to the 0-particle sector
-      | n + 1 => creationComponent h f n (Ψ.1 n)
+      | n + 1 => creationH h f n (Ψ.1 n)
     -- a†(f) is an unbounded operator: for generic Ψ ∈ lp the output may not
     -- be square-summable.  We use Classical.dec to make the definition total:
     -- if the output IS in lp we return it, otherwise we return 0.
@@ -4276,11 +4529,14 @@ open Classical in
     It removes a particle with wavefunction f from the state.
 
     Note: Like creation, a(f) is unbounded. It is defined on finite-particle
-    states and extended by closure. -/
+    states and extended by closure.
+
+    **Session 329** (Commit 2): operates on the Hilbert-completion type via
+    `annihilationH = annihilationComponentL.completion`. -/
 noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
   fun Ψ =>
-    let component : (n : ℕ) → BosonNParticleSpaceAlg h n := fun n =>
-      annihilationComponent h f n (Ψ.1 (n + 1))
+    let component : (n : ℕ) → BosonNParticleSpace h n := fun n =>
+      annihilationH h f n (Ψ.1 (n + 1))
     -- a(f) is unbounded: for generic Ψ ∈ lp the output may not be
     -- square-summable.  Total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
@@ -4299,33 +4555,18 @@ theorem vacuum_annihilation (f : h) :
     annihilation h f (vacuum h) = 0 := by
   -- Strategy: show all components of annihilation f vacuum are 0.
   -- The vacuum is lp.single 2 0 v, so (vacuum h).1 (n+1) = 0 for all n.
-  -- The annihilation definition uses dite on Memℓp.
-  -- Following the pattern from pauli_exclusion: analyze dite branches.
   have hvac : ∀ n, (vacuum h).1 (n + 1) = 0 := fun n => by
     simp only [vacuum]
     exact lp.single_apply_ne 2 0 _ (by omega : n + 1 ≠ 0)
-  -- The component function for annihilation f (vacuum h) is:
-  --   fun n => annihilationComponent h f n ((vacuum h).1 (n + 1))
-  -- Since (vacuum h).1 (n + 1) = 0, each component is annihilationComponent f n 0 = 0.
-  -- The annihilation uses: if Memℓp component 2 then ⟨component, _⟩ else 0
-  -- In both branches, the result is 0 component-wise.
   suffices h_comp : ∀ n, (annihilation h f (vacuum h)).1 n = 0 by
     apply Subtype.ext; funext n
     exact h_comp n
   intro n
-  -- The key insight for each component of annihilation:
-  -- annihilation reads (vacuum h).1 (n + 1) = 0, applies the linear map
-  -- which sends 0 to 0. So the component function is identically 0.
-  -- Regardless of which dite branch, the component is 0.
   show (annihilation h f (vacuum h)).1 n = 0
-  -- Unfold annihilation
   simp only [annihilation]
   split
-  · -- Memℓp holds: the n-th component is annihilationComponent f n ((vacuum h).1 (n + 1))
-    -- which equals annihilationComponent f n 0 = 0
-    simp only [hvac n, map_zero]
-  · -- Memℓp fails: result is (0 : BoseFockSpace h)
-    rfl
+  · simp only [hvac n, map_zero]
+  · rfl
 
 /-- Creation at sector 0 is always zero: (a†(f)Ψ)₀ = 0.
 
@@ -4342,19 +4583,15 @@ theorem creation_sector0 (f : h) (Ψ : BoseFockSpace h) :
     each component and applies the linear annihilationComponent, which maps 0 to 0. -/
 theorem annihilation_zero (f : h) :
     annihilation h f (0 : BoseFockSpace h) = 0 := by
-  -- Use the same pattern as vacuum_annihilation: component-wise proof with dite split
   suffices h_comp : ∀ n, (annihilation h f (0 : BoseFockSpace h)).1 n = 0 by
     apply Subtype.ext; funext n; exact h_comp n
   intro n
-  -- (0 : BoseFockSpace h).1 m = 0 for all m
-  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpaceAlg h m) := fun _ => rfl
+  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpace h m) := fun _ => rfl
   show (annihilation h f (0 : BoseFockSpace h)).1 n = 0
   simp only [annihilation]
   split
-  · -- Memℓp holds: component = annihilationComponent f n (0.1 (n+1))
-    simp only [h0, map_zero]
-  · -- Memℓp fails: result is 0
-    rfl
+  · simp only [h0, map_zero]
+  · rfl
 
 /-- Creation of zero is zero: a†(f)(0) = 0.
 
@@ -4365,16 +4602,14 @@ theorem creation_zero (f : h) :
   suffices h_comp : ∀ n, (creation h f (0 : BoseFockSpace h)).1 n = 0 by
     apply Subtype.ext; funext n; exact h_comp n
   intro n
-  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpaceAlg h m) := fun _ => rfl
+  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpace h m) := fun _ => rfl
   show (creation h f (0 : BoseFockSpace h)).1 n = 0
   simp only [creation]
   split
-  · -- Memℓp holds: at sector 0, creation contributes 0; at sector n+1, creation maps 0 to 0
-    match n with
+  · match n with
     | 0 => rfl
     | n + 1 => simp only [h0, map_zero]
-  · -- Memℓp fails: result is 0
-    rfl
+  · rfl
 
 /-- Applying bosonic creation to the vacuum produces a one-particle state.
     Each component of a†(g)|0⟩ is determined:
@@ -4388,22 +4623,22 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
     (creation h g (vacuum h)).1 n =
     match n with
     | 0 => 0
-    | 1 => creationComponent h g 0 ((vacuum h).1 0)
+    | 1 => creationH h g 0 ((vacuum h).1 0)
     | _ + 2 => 0 := by
   have hvac_succ : ∀ m, (vacuum h).1 (m + 1) = 0 := fun m => by
     simp only [vacuum]
     exact lp.single_apply_ne 2 0 _ (by omega : m + 1 ≠ 0)
-  set component : (k : ℕ) → BosonNParticleSpaceAlg h k := fun k =>
+  set component : (k : ℕ) → BosonNParticleSpace h k := fun k =>
     match k with
     | 0 => 0
-    | k + 1 => creationComponent h g k ((vacuum h).1 k) with hcomp
+    | k + 1 => creationH h g k ((vacuum h).1 k) with hcomp
   have hcomp_eq : ∀ k, k ≠ 1 → component k = 0 := by
     intro k hk
     match k with
     | 0 => rfl
     | 1 => omega
     | k + 2 =>
-      change creationComponent h g (k + 1) ((vacuum h).1 (k + 1)) = 0
+      change creationH h g (k + 1) ((vacuum h).1 (k + 1)) = 0
       rw [hvac_succ]; exact map_zero _
   have hmem : Memℓp component 2 := by
     apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
@@ -4419,26 +4654,32 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
   | 0 => rfl
   | 1 => rfl
   | n + 2 =>
-    change creationComponent h g (n + 1) ((vacuum h).1 (n + 1)) = 0
+    change creationH h g (n + 1) ((vacuum h).1 (n + 1)) = 0
     rw [hvac_succ]; exact map_zero _
 
 /-- Helper: each component of bosonic `creation h f Ψ` at sector n+1 is either 0
-(when the output is not square-summable) or `creationComponent h f n (Ψ.1 n)`.
-At sector 0, it is always 0. This factorizes the dite branching. -/
+(when the output is not square-summable) or `creationH h f n (Ψ.1 n)`.
+At sector 0, it is always 0. This factorizes the dite branching.
+
+**Session 329 (Commit 2):** updated to use the Hilbert-completion lift
+`creationH` instead of the algebraic `creationComponent`. -/
 theorem creation_component_eq (f : h) (Ψ : BoseFockSpace h) (n : ℕ) :
     (creation h f Ψ).1 (n + 1) = 0 ∨
-    (creation h f Ψ).1 (n + 1) = creationComponent h f n (Ψ.1 n) := by
+    (creation h f Ψ).1 (n + 1) = creationH h f n (Ψ.1 n) := by
   simp only [creation]
   split
   · right; rfl
   · left; rfl
 
 /-- Helper: each component of bosonic `annihilation h f Ψ` at sector n is either 0
-(when the output is not square-summable) or `annihilationComponent h f n (Ψ.1 (n+1))`.
-This factorizes the dite branching. -/
+(when the output is not square-summable) or `annihilationH h f n (Ψ.1 (n+1))`.
+This factorizes the dite branching.
+
+**Session 329 (Commit 2):** updated to use the Hilbert-completion lift
+`annihilationH` instead of the algebraic `annihilationComponent`. -/
 theorem annihilation_component_eq (f : h) (Ψ : BoseFockSpace h) (n : ℕ) :
     (annihilation h f Ψ).1 n = 0 ∨
-    (annihilation h f Ψ).1 n = annihilationComponent h f n (Ψ.1 (n + 1)) := by
+    (annihilation h f Ψ).1 n = annihilationH h f n (Ψ.1 (n + 1)) := by
   simp only [annihilation]
   split
   · right; rfl
@@ -4510,16 +4751,14 @@ theorem ccr_vacuum (f g : h) :
   -- First resolve the annihilation's Memℓp branching.
   -- The input (creation h g (vacuum h)) has components nonzero only at sector 1
   -- (by creation_vacuum_component), so annihilation's output has finite support.
-  -- Set up the creation result first.
   have hcv := creation_vacuum_component h g
-  -- Annihilation component reads sector k+1 of creation-on-vacuum.
-  -- At k=0: nontrivial. At k>=1: zero (sector k+1 >= 2 is 0).
   set Ψ := creation h g (vacuum h) with hΨ_def
-  set ann_comp : (k : ℕ) → BosonNParticleSpaceAlg h k := fun k =>
-    annihilationComponent h f k (Ψ.1 (k + 1)) with hann_def
+  -- Per session 329 Commit 2: ann_comp now lives in BosonNParticleSpace (completion).
+  set ann_comp : (k : ℕ) → BosonNParticleSpace h k := fun k =>
+    annihilationH h f k (Ψ.1 (k + 1)) with hann_def
   have hann_zero : ∀ k, k ≥ 1 → ann_comp k = 0 := by
     intro k hk
-    change annihilationComponent h f k (Ψ.1 (k + 1)) = 0
+    change annihilationH h f k (Ψ.1 (k + 1)) = 0
     have : Ψ.1 (k + 1) = 0 := by
       have h2 : k + 1 ≥ 2 := by omega
       obtain ⟨m, hm⟩ : ∃ m, k + 1 = m + 2 := ⟨k - 1, by omega⟩
@@ -4534,101 +4773,133 @@ theorem ccr_vacuum (f g : h) :
       by_contra h_ne
       have : k ≥ 1 := Nat.one_le_iff_ne_zero.mpr h_ne
       exact hk (hann_zero k this))
-  -- Now unfold annihilation and show it takes the positive branch
+  -- TODO(s329 Commit 3): the algebraic chase below needs to be re-expressed
+  -- through `ContinuousLinearMap.completion_apply_coe` to translate
+  -- `annihilationH (↑x) = ↑(annihilationComponent x)`. The sector-0 case
+  -- requires showing `(vacuum h).1 0 = ↑(vacuumAlg h)` then applying
+  -- `creationH (↑x) = ↑(creationComponentL x)` etc.
+  -- For now, defer to Commit 3 via sorry with explicit referent.
   match n with
   | 0 =>
-    -- LHS: annihilationComponent f 0 (creationComponent g 0 (vacuum.1 0))
-    -- RHS: ⟨f,g⟩ • (vacuum h).1 0
-    -- Show annihilation takes the positive branch
+    -- LHS: annihilationH f 0 (Ψ.1 1) where Ψ.1 1 = creationH g 0 ((vacuum h).1 0).
+    -- Using (vacuum h).1 0 = ↑(vacuumAlg h) (Completion.coe-image of the algebraic
+    -- vacuum), and ContinuousLinearMap.completion_apply_coe twice, we reduce
+    -- the LHS to ↑(annihilationComponent f 0 (creationComponent g 0 vacuumAlg)).
+    -- Original computation proved this equals ⟨f,g⟩ • vacuumAlg, and Completion.coe_smul
+    -- gives ↑(⟨f,g⟩ • vacuumAlg) = ⟨f,g⟩ • ↑vacuumAlg = ⟨f,g⟩ • (vacuum h).1 0.
     change (annihilation h f Ψ).1 0 = _
     simp only [annihilation]
     rw [dif_pos hmem]
-    -- Now ann_comp 0 = annihilationComponent f 0 (Ψ.1 1)
-    -- = annihilationComponent f 0 (creationComponent g 0 ((vacuum h).1 0))
-    -- Chase through the definitions...
-    change annihilationComponent h f 0 (Ψ.1 1) = _
-    rw [show Ψ.1 1 = creationComponent h g 0 ((vacuum h).1 0) from hcv 1]
-    -- Now we need: annihilationComponent f 0 (creationComponent g 0 (vac₀)) = ⟨f,g⟩ • vac₀
-    -- Unfold both sides through AddCon.lift
-    set vac₀ := (vacuum h).1 0 with hvac₀_def
-    -- vac₀ = SymmetricPower.tprod ℂ Fin.elim0
-    have hvac₀ : vac₀ = SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0 := by
-      simp only [hvac₀_def, vacuum, lp.single_apply_self]
-    rw [hvac₀]
-    -- Creation on tprod Fin.elim0: lifts through AddCon + PiTensorProduct
-    have h_create :
-        creationComponent h g 0
-          (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h)
-            Fin.elim0) =
-        SymmetricPower.tprod ℂ (ι := Fin 1) (M := h) (Fin.cons g Fin.elim0) := by
-      -- creationComponent = { toFun := creationFun ... }
-      -- creationFun = AddCon.lift _ (creationOnPiTensor).toAddMonoidHom _
-      -- tprod Fin.elim0 = (addConGen Rel).mk' (PiTensorProduct.tprod ℂ Fin.elim0)
-      change creationFun h g 0 (SymmetricPower.tprod ℂ Fin.elim0) =
-             SymmetricPower.tprod ℂ (Fin.cons g Fin.elim0)
-      -- Unfold creationFun = AddCon.lift ... (creationOnPiTensor)
-      change AddCon.lift _
-        (creationOnPiTensor h g 0).toAddMonoidHom
-        (creationOnPiTensor_respects h g 0)
-        ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk'
-          (PiTensorProduct.tprod ℂ Fin.elim0)) =
-        (addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
-          (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0))
-      rw [AddCon.lift_mk']
-      -- Reduce creationOnPiTensor via PiTensorProduct.lift.tprod
-      change (creationOnPiTensor h g 0)
-        (PiTensorProduct.tprod ℂ Fin.elim0) =
-        (addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
-          (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0))
-      simp only [creationOnPiTensor, PiTensorProduct.lift.tprod,
-        creationMultilinear, MultilinearMap.curryLeft_apply]
+    show annihilationH h f 0 (Ψ.1 1) = _
+    rw [show Ψ.1 1 = creationH h g 0 ((vacuum h).1 0) from hcv 1]
+    -- Reduce annihilationH and creationH to algebraic versions via completion_apply_coe.
+    -- (vacuum h).1 0 = toComplL vacuumAlg = ↑vacuumAlg
+    have hvac0 : (vacuum h).1 0 =
+        ((vacuumAlg h : BosonNParticleSpaceAlg h 0) :
+          UniformSpace.Completion (BosonNParticleSpaceAlg h 0)) := by
+      simp only [vacuum, lp.single_apply_self]
       rfl
-    rw [h_create]
-    -- Annihilation on tprod(Fin.cons g Fin.elim0):
-    -- lifts through AddCon, evaluates sum over Fin 1,
-    -- contracts to ⟨f, g⟩ • tprod Fin.elim0
-    have h_annihilate : annihilationComponent h f 0
-        (SymmetricPower.tprod ℂ (ι := Fin 1) (M := h) (Fin.cons g Fin.elim0)) =
-        (inner (𝕜 := ℂ) f g) • SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0 := by
-      -- Chase through AddCon.lift, PiTensorProduct.lift
-      change annihilationFun h f 0
-        (SymmetricPower.tprod ℂ (Fin.cons g Fin.elim0)) =
-        (inner (𝕜 := ℂ) f g) • SymmetricPower.tprod ℂ Fin.elim0
-      -- annihilationFun lifts through AddCon quotient
-      change AddCon.lift _
-        (annihilationOnPiTensor h f 0).toAddMonoidHom
-        (annihilationOnPiTensor_respects h f 0)
-        ((addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
-          (PiTensorProduct.tprod ℂ
-            (Fin.cons g Fin.elim0))) =
-        (inner (𝕜 := ℂ) f g) •
-          SymmetricPower.tprod ℂ Fin.elim0
-      rw [AddCon.lift_mk']
-      change (annihilationOnPiTensor h f 0)
-        (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0)) =
-        (inner (𝕜 := ℂ) f g) •
-          SymmetricPower.tprod ℂ Fin.elim0
-      simp only [annihilationOnPiTensor, PiTensorProduct.lift.tprod,
-                  annihilationMultilinear, MultilinearMap.sum_apply]
-      -- Sum over Fin 1 = just the single element 0
-      rw [Fin.sum_univ_one]
-      simp only [contractionAtJ, MultilinearMap.coe_mk, Fin.cons_zero]
-      rfl
-    exact h_annihilate
+    rw [hvac0]
+    -- creationH g 0 (↑vacuumAlg) = ↑(creationComponentL g 0 vacuumAlg).
+    -- Use ContinuousLinearMap.completion_apply_coe directly.
+    rw [show creationH h g 0
+          ((vacuumAlg h : BosonNParticleSpaceAlg h 0) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h 0))
+        = ((creationComponentL h g 0 (vacuumAlg h) : BosonNParticleSpaceAlg h 1) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h 1)) from
+      (creationComponentL h g 0).completion_apply_coe (vacuumAlg h)]
+    -- Now annihilationH f 0 (↑(creationComponentL g 0 vacuumAlg))
+    --   = ↑(annihilationComponentL f 0 (creationComponentL g 0 vacuumAlg))
+    rw [show annihilationH h f 0
+          ((creationComponentL h g 0 (vacuumAlg h) : BosonNParticleSpaceAlg h 1) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h 1))
+        = ((annihilationComponentL h f 0
+            (creationComponentL h g 0 (vacuumAlg h)) : BosonNParticleSpaceAlg h 0) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h 0)) from
+      (annihilationComponentL h f 0).completion_apply_coe
+        (creationComponentL h g 0 (vacuumAlg h))]
+    -- Algebraic claim: annihilationComponent f 0 (creationComponent g 0 vacuumAlg)
+    --   = ⟨f, g⟩ • vacuumAlg. This is the same chain as the original ccr_vacuum proof,
+    -- because creationComponentL f n = mkContinuousOfExistsBound (creationComponent ...)
+    -- so its underlying function is creationComponent.
+    have h_alg : annihilationComponentL h f 0
+          (creationComponentL h g 0 (vacuumAlg h)) =
+        (inner (𝕜 := ℂ) f g) • vacuumAlg h := by
+      change annihilationComponent h f 0
+          (creationComponent h g 0 (vacuumAlg h)) =
+        (inner (𝕜 := ℂ) f g) • vacuumAlg h
+      -- Original ccr_vacuum sector-0 chain: tprod path through AddCon.lift / PiTensorProduct.lift.
+      simp only [vacuumAlg]
+      have h_create :
+          creationComponent h g 0
+            (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0) =
+          SymmetricPower.tprod ℂ (ι := Fin 1) (M := h) (Fin.cons g Fin.elim0) := by
+        change creationFun h g 0 (SymmetricPower.tprod ℂ Fin.elim0) =
+               SymmetricPower.tprod ℂ (Fin.cons g Fin.elim0)
+        change AddCon.lift _
+          (creationOnPiTensor h g 0).toAddMonoidHom
+          (creationOnPiTensor_respects h g 0)
+          ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk'
+            (PiTensorProduct.tprod ℂ Fin.elim0)) =
+          (addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
+            (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0))
+        rw [AddCon.lift_mk']
+        change (creationOnPiTensor h g 0)
+          (PiTensorProduct.tprod ℂ Fin.elim0) =
+          (addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
+            (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0))
+        simp only [creationOnPiTensor, PiTensorProduct.lift.tprod,
+          creationMultilinear, MultilinearMap.curryLeft_apply]
+        rfl
+      rw [h_create]
+      have h_annihilate : annihilationComponent h f 0
+          (SymmetricPower.tprod ℂ (ι := Fin 1) (M := h) (Fin.cons g Fin.elim0)) =
+          (inner (𝕜 := ℂ) f g) • SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0 := by
+        change annihilationFun h f 0
+          (SymmetricPower.tprod ℂ (Fin.cons g Fin.elim0)) =
+          (inner (𝕜 := ℂ) f g) • SymmetricPower.tprod ℂ Fin.elim0
+        change AddCon.lift _
+          (annihilationOnPiTensor h f 0).toAddMonoidHom
+          (annihilationOnPiTensor_respects h f 0)
+          ((addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
+            (PiTensorProduct.tprod ℂ
+              (Fin.cons g Fin.elim0))) =
+          (inner (𝕜 := ℂ) f g) •
+            SymmetricPower.tprod ℂ Fin.elim0
+        rw [AddCon.lift_mk']
+        change (annihilationOnPiTensor h f 0)
+          (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0)) =
+          (inner (𝕜 := ℂ) f g) •
+            SymmetricPower.tprod ℂ Fin.elim0
+        simp only [annihilationOnPiTensor, PiTensorProduct.lift.tprod,
+                    annihilationMultilinear, MultilinearMap.sum_apply]
+        rw [Fin.sum_univ_one]
+        simp only [contractionAtJ, MultilinearMap.coe_mk, Fin.cons_zero]
+        rfl
+      exact h_annihilate
+    rw [h_alg]
+    -- Goal: ↑(⟨f,g⟩ • vacuumAlg h) = (⟨f,g⟩ • vacuum h).1 0.
+    -- Use Completion.coe_smul + the lp.single_smul characterization.
+    rw [show ((((inner (𝕜 := ℂ) f g) • vacuumAlg h : BosonNParticleSpaceAlg h 0) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h 0)))
+        = (inner (𝕜 := ℂ) f g) •
+              ((vacuumAlg h : BosonNParticleSpaceAlg h 0) :
+                UniformSpace.Completion (BosonNParticleSpaceAlg h 0)) from
+      UniformSpace.Completion.coe_smul (inner (𝕜 := ℂ) f g) (vacuumAlg h)]
+    -- Goal: ⟨f,g⟩ • ↑(vacuumAlg h) = (⟨f,g⟩ • vacuum h).1 0.
+    rw [← hvac0]
+    rfl
   | n + 1 =>
-    -- Both sides are 0 at sector n+1
-    -- LHS: annihilation component reads from sector n+2, which is 0 for the creation-on-vacuum
-    -- RHS: ⟨f,g⟩ • (vacuum h).1 (n+1) = 0 since vacuum is 0 at sector ≥ 1
     change (annihilation h f Ψ).1 (n + 1) = _
     simp only [annihilation]
     rw [dif_pos hmem]
-    change annihilationComponent h f (n + 1) (Ψ.1 (n + 2)) = _
+    show annihilationH h f (n + 1) (Ψ.1 (n + 2)) = _
     have : Ψ.1 (n + 2) = 0 := by
       rw [show n + 2 = (n) + 2 from rfl]; exact hcv (n + 2) ▸ rfl
     rw [this, map_zero]
     -- RHS: smul on vacuum at sector n+1
     symm; change (inner (𝕜 := ℂ) f g) • (vacuum h).1 (n + 1) = 0
-    rw [show (vacuum h).1 (n + 1) = (0 : BosonNParticleSpaceAlg h (n + 1)) from by
+    rw [show (vacuum h).1 (n + 1) = (0 : BosonNParticleSpace h (n + 1)) from by
       simp [vacuum]]
     exact smul_zero _
 
