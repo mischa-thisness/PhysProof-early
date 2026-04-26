@@ -4097,3 +4097,420 @@
 }
 [12:51:04] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [12:51:06] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-774), 0 ready
+[12:51:08] pipeline_step | phase_d | end: pushed 6f9472b2 to Forgejo
+[12:51:08] session_end | 334 | Cold-cycled after s333's 4-agent dispatch closed. The s333 journal predicted. 0 open, 0 done
+[12:51:08] context |  | 883711/2000000
+[12:51:09] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 970,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 203,
+  "ts": "2026-04-26T12:51:09"
+}
+[12:51:52] context |  | 883711/2000000
+[12:51:54] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1015,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 204,
+  "ts": "2026-04-26T12:51:54"
+}
+[12:52:57] context |  | 883711/2000000
+[12:52:59] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1080,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 205,
+  "ts": "2026-04-26T12:52:59"
+}
+[12:53:07] pipeline_step | complete | session 334 complete: +-774 proofs, 0 done, 141s
+[12:53:26] session_start | session_335 | session 335 starting
+[12:53:28] pipeline_step | build | session 335: build clean
+[12:53:28] context |  | 887822/2000000
+[12:53:28] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1109,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 205,
+  "ts": "2026-04-26T12:53:28"
+}
+[12:53:37] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:53:46] pipeline_step | integrity | session 335: all checks complete (0 failures)
+[12:53:46] briefing | session_335 | compose start
+[12:53:46] briefing | session_335 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[12:53:47] briefing | session_335 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:53:47] briefing | session_335 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:53:47] briefing | session_335 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:53:48] briefing | session_335 | tier: SELF-AUDIT (blind spots · instructions)
+[12:53:48] briefing | session_335 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[12:53:48] briefing | session_335 | REFERENCE tier → .session-briefing.reference.md (45KB, lazy)
+[12:53:48] briefing | session_335 | compose complete · 74KB · 39 sections
+[12:53:48] pipeline_step | briefing | session 335: briefing written (74KB)
+[12:53:51] context |  | 0/1000000
+[12:53:52] context |  | 887822/2000000
+[12:53:53] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1133,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 206,
+  "ts": "2026-04-26T12:53:53"
+}
+[12:53:53] build | 335 | session start: build clean (31227 lines, 0
+0 sorry)
+[12:53:55] context |  | 887822/2000000
+[12:53:56] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1137,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 206,
+  "ts": "2026-04-26T12:53:56"
+}
+[12:54:59] context |  | 467478/1000000
+[12:55:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1201,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 42,
+  "max_agent_name": "ab8e123eab09",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 207,
+  "ts": "2026-04-26T12:55:00"
+}
+[12:55:48] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[12:55:48] session_start | session_335 | session 335 starting
+[12:55:49] pipeline_step | build | session 335: build clean
+[12:55:58] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:56:03] context |  | 58456/1000000
+[12:56:05] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1266,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-26T12:56:05"
+}
+[12:56:06] pipeline_step | integrity | session 335: all checks complete (0 failures)
+[12:56:07] briefing | session_335 | compose start
+[12:56:07] briefing | session_335 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[12:56:07] briefing | session_335 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:56:07] briefing | session_335 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:56:08] briefing | session_335 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:56:09] briefing | session_335 | tier: SELF-AUDIT (blind spots · instructions)
+[12:56:09] briefing | session_335 | REFERENCE tier → .session-briefing.reference.md (45KB, lazy)
+[12:56:09] briefing | session_335 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[12:56:09] briefing | session_335 | compose complete · 74KB · 39 sections
+[12:56:09] pipeline_step | briefing | session 335: briefing written (74KB)
+[12:56:12] context |  | 0/1000000
+[12:56:13] context |  | 58456/1000000
+[12:56:14] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1274,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-26T12:56:13"
+}
+[12:56:14] build | 335 | session start: build clean (31227 lines, 0
+0 sorry)
+[12:58:08] strategy | session_335 | session 335: briefing ingested; specific strategy events to follow as work begins
+[12:58:09] session_start | session_335 | briefing ingested — session 335 active
+[12:58:10] insight | session_335_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0e1008" rx="4"/>
+
+  <!-- Art: rings -->
+  <circle cx="80" cy="35" r="5" fill="none" stroke="#44aaff" stroke-width="1.3" opacity="0.40"/>
+<circle cx="80" cy="35" r="11" fill="none" stroke="#44aaff" stroke-width="1.2" opacity="0.40"/>
+<circle cx="80" cy="35" r="13" fill="none" stroke="#44aaff" stroke-width="1.4" opacity="0.40"/>
+<circle cx="80" cy="35" r="23" fill="none" stroke="#44aaff" stroke-width="1.6" opacity="0.40"/>
+<circle cx="80" cy="35" r="27" fill="none" stroke="#44aaff" stroke-width="1.4" opacity="0.40"/>
+<circle cx="80" cy="35" r="27" fill="none" stroke="#44aaff" stroke-width="1.3" opacity="0.40"/>
+<circle cx="80" cy="35" r="4" fill="#44aaff" opacity="0.7" filter="url(#briefGlow)"/>
+<text x="80" y="81" text-anchor="middle" font-family="monospace" font-size="7" fill="#335533" opacity="0.5">99%</text>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#88ff44" font-size="9" font-family="monospace" font-weight="bold">SESSION 335</text>
+  <text x="310" y="14" fill="#44aaff" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff8844" font-size="7" font-family="monospace">open: 0 | done: 775 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0e1008" rx="2" stroke="#335533" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#44aaff" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#335533" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#335533" font-size="7" font-family="monospace">compliance: 92/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-26 12:58</text>
+  <text x="700" y="58" fill="#335533" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">another session begins</text>
+</svg>
+[12:58:18] context |  | 95994/1000000
+[12:58:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1401,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-04-26T12:58:20"
+}
+[12:58:27] strategy | s335-housekeeping | session 335: regime=LAND classifier returned no signals, but heartbeat 116 named carry-forward #1 (extend freshness tracker for axiom counts + L2/L3/L4 + trust avg). Heartbeat directive overrides LAND. Single-source-of-truth pattern, ~30-60 LOC.
+[12:58:36] connection | s335-housekeeping | this closes the classifier-vs-state-of-truth gap pattern — third instance after s333 (mathlibDebtItems parser) and s334 (untracked axiom counts). Each instance fixed the surface; this fixes the orchestrator's eyes.
+[13:01:01] insight | check-doc-freshness | extending tracker schema: 4 new axiom-level lookups (L2/L3/L4/L5) + 1 trust-weighted-avg float lookup with 0.05 tolerance; existing 3-tuples migrate to 4-tuples to thread tolerance support through lint_file
+[13:03:40] proved | check-doc-freshness | extended freshness tracker: L2/L3/L4/L5 axiom-level patterns + trust-weighted-avg float pattern with 0.05 tolerance. Self-test 9 fixtures pass. Integration test: corrupting L2 21→99 and trust 2.35→2.95 fires both findings; revert clean.
+[13:03:41] insight | celebration_check-doc-freshness | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#1a0a0a" rx="4"/>
+
+  <!-- Art: bloom -->
+  <path d="M 55,35 Q 62,33 69,36 Q 61,37 55,35" fill="#ffcc44" opacity="0.25" stroke="#ffcc44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.25" dur="5.6s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 64,39 71,48 Q 61,44 55,35" fill="#ff9988" opacity="0.17" stroke="#ff9988" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.17" dur="5.7s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 60,43 59,53 Q 54,44 55,35" fill="#ffcc44" opacity="0.17" stroke="#ffcc44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.17" dur="4.4s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 55,47 48,57 Q 48,45 55,35" fill="#ff9988" opacity="0.27" stroke="#ff9988" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.27" dur="5.0s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 51,41 43,44 Q 48,38 55,35" fill="#ff9988" opacity="0.36" stroke="#ff9988" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.36" dur="5.0s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 49,37 43,36 Q 49,34 55,35" fill="#ff6655" opacity="0.31" stroke="#ff6655" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.31" dur="5.7s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 49,32 45,26 Q 51,29 55,35" fill="#ffcc44" opacity="0.18" stroke="#ffcc44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.18" dur="3.1s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 48,27 46,15 Q 54,24 55,35" fill="#ff6655" opacity="0.23" stroke="#ff6655" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.23" dur="3.3s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 56,24 63,14 Q 62,26 55,35" fill="#ff9988" opacity="0.20" stroke="#ff9988" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.20" dur="6.0s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 61,27 71,24 Q 64,32 55,35" fill="#ffcc44" opacity="0.35" stroke="#ffcc44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.35" dur="4.5s" fill="freeze"/>
+</path>
+<circle cx="51.0" cy="33.2" r="1.0" fill="#ff9988" opacity="0.63"/>
+<circle cx="53.6" cy="36.7" r="1.2" fill="#ff9988" opacity="0.46"/>
+<circle cx="59.8" cy="34.8" r="1.1" fill="#ff9988" opacity="0.55"/>
+<circle cx="53.7" cy="40.2" r="0.6" fill="#ff9988" opacity="0.71"/>
+<circle cx="50.5" cy="32.9" r="0.5" fill="#ff9988" opacity="0.52"/>
+<circle cx="54.2" cy="31.3" r="0.9" fill="#ff9988" opacity="0.40"/>
+<circle cx="55" cy="35" r="3" fill="#ff6655" opacity="0.9" filter="url(#celebGlow)"/>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#ff6655" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">check-doc-freshness</text>
+  <text x="135" y="52" fill="#ffcc44" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ffcc44" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#ff9988" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">cascade ripple</text>
+</svg>
+[13:03:47] discovery | check-doc-freshness | the integer/float delta formatting branch worked first try — '-78' (L2 int) and '-0.61' (trust float) both render correctly. tolerance=0.05 is the sweet spot: catches s333-style 0.21 drift, ignores ≈-rounding noise.
+[13:04:15] insight | check-doc-freshness | carry-forward #2 confirmed: deep grep across CLAUDE.md, README.md, docs/*.md shows the L2/L3/L4/L5 stratification literals + 'Average trust level' literal are CLAUDE.md-exclusive (line 447). README/STRATEGY are clean of axiom-level drift literals.
+[13:04:52] milestone | check-doc-freshness | 1 atomic commit landed (fb98fd0b): freshness tracker now covers axiom-level + trust-avg literals. Third infrastructure response to the classifier-vs-state-of-truth gap pattern in three sessions.
+[13:08:15] pattern | check-doc-freshness | tolerance as a numeric primitive: the freshness-checker now encodes the natural-language ≈ semantics directly in the tracker schema — 0.05 absorbs rounding, flags the s333-style 0.21 drift. Reusable for any future float literal.
+[13:08:26] explain | check-doc-freshness | what a freshness-tracker does in plain language: it reads numbers like '21 axioms at level 2' from CLAUDE.md and compares them to the same numbers in the live data file. If the doc says 21 but reality says 22, it flags drift. Today's commit extended what numbers it watches — the population at each axiom-trust-level + the average trust score — so silent drift gets caught at session boundaries instead of by inspection.
+[13:09:21] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[13:09:22] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-774), 0 ready

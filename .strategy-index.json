@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T12:50:48.156105",
+  "generated": "2026-04-26T13:09:04.855839",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13349,6 +13349,92 @@
       "session": 334,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Tolerance as a numeric primitive.** The `\u2248` symbol in CLAUDE.md",
+      "session": 335,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2248"
+      ]
+    },
+    {
+      "description": "**Migrating to 4-tuples first, not adding a parallel float-CHECK list.**",
+      "session": 335,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Replacing the static `s296-post-fix` fixture with a live-derived",
+      "session": 335,
+      "heading": "What worked",
+      "sorry_refs": [
+        "s296-post-fix"
+      ]
+    },
+    {
+      "description": "**Deep-grep confirmation of carry-forward #2.** The s334 close",
+      "session": 335,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Extending the tracker to a YAML config-driven schema.** The s334",
+      "session": 335,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Carry-forward #3** (continue Mathlib-blocker dispatches). The s334",
+      "session": 335,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Other doc-freshness extensions**: 65 axiom-discharged count, 20",
+      "session": 335,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Tolerance as the encoding of `\u2248`.** The freshness checker now has",
+      "session": 335,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2248"
+      ]
+    },
+    {
+      "description": "**The third structural response to the classifier-vs-state-of-truth",
+      "session": 335,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The single-source-of-truth pattern threaded through.** The schema",
+      "session": 335,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*around* this surface \u2014 it caught total axiom count via the existing",
+      "session": 335,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Why the trust-avg pattern uses tolerance not exact match.** A",
+      "session": 335,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A small but worth-noting idiom.** The `_live_or(default, fn)`",
+      "session": 335,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "_live_or(default, fn)"
+      ]
     }
   ],
   "successful_strategies": [
@@ -15469,6 +15555,26 @@
       "type": "discovery",
       "context": "session-333-agent4",
       "description": "hermitian_eigenvalues\u2080_continuous: 0 retirement (Mathlib gap genuine, Weyl perturbation 500-1000 LOC out of scope). BUT real meta-win: axiom-stratification.py was systematically misclassifying 12 mathlib-debt axioms as L4 because it only checked file path; now parses mathlibDebtItems definition from"
+    },
+    {
+      "type": "strategy",
+      "context": "session_335",
+      "description": "session 335: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "s335-housekeeping",
+      "description": "session 335: regime=LAND classifier returned no signals, but heartbeat 116 named carry-forward #1 (extend freshness tracker for axiom counts + L2/L3/L4 + trust avg). Heartbeat directive overrides LAND. Single-source-of-truth pattern, ~30-60 LOC."
+    },
+    {
+      "type": "discovery",
+      "context": "check-doc-freshness",
+      "description": "the integer/float delta formatting branch worked first try \u2014 '-78' (L2 int) and '-0.61' (trust float) both render correctly. tolerance=0.05 is the sweet spot: catches s333-style 0.21 drift, ignores \u2248-rounding noise."
+    },
+    {
+      "type": "pattern",
+      "context": "check-doc-freshness",
+      "description": "tolerance as a numeric primitive: the freshness-checker now encodes the natural-language \u2248 semantics directly in the tracker schema \u2014 0.05 absorbs rounding, flags the s333-style 0.21 drift. Reusable for any future float literal."
     }
   ],
   "effectiveness": [
@@ -19310,10 +19416,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1873,
+    "journal_insights": 1886,
     "successful_attempts": 283,
     "failed_attempts": 9,
-    "activity_events": 14,
+    "activity_events": 18,
     "effectiveness_scored": 255
   },
   "by_module": {
