@@ -57,6 +57,7 @@ import PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest
 import PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest
 import PhysProof.Validation.InformationEngineTest
 import PhysProof.Validation.QuantumSpeedLimitTest
+import PhysProof.Validation.QuantumCloningTest
 import PhysProof.Validation.QuantumInfo.SuperDenseCodingTest
 import PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest
 import PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest
