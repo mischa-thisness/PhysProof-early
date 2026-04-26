@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T11:09:41.521901",
+  "generated": "2026-04-26T12:42:42.186715",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13195,6 +13195,122 @@
       "session": 332,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**4-agent parallel dispatch with Mathlib-blocker focus.** Mixed work types (substantive proofs + careful-statement + investigation) all under one orchestration. Each agent self-contained.",
+      "session": 333,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The convergent helper axiom (Agents 2 + 3).** Pure parallel dispatch sometimes produces convergent insights \u2014 both agents independently identified `elemMap_injective` as the load-bearing universal-p",
+      "session": 333,
+      "heading": "What worked",
+      "sorry_refs": [
+        "elemMap_injective"
+      ]
+    },
+    {
+      "description": "**The conjugate-trick (Agent 1, Stage 4b).** Workaround for missing semilinear universal property in Mathlib's AlternatingMap/exteriorPower \u2014 take the conjugate of the adjoint identity to convert from",
+      "session": 333,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Honest negatives carry forward.** Agent 4's path-D investigation correctly identified that the consumer needs the full Weyl perturbation theorem (consumer audit was the diagnostic). The meta-fix to ",
+      "session": 333,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work cleanly.**",
+      "session": 333,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Cherry-pick `--abort` semantics surprised me.** I used `--abort` to bail out of a partial cherry-pick failure (Agent 1's last commit `.sorry-db` conflict). It rolled back ALL 8 successful prior cher",
+      "session": 333,
+      "heading": "What worked",
+      "sorry_refs": [
+        "--abort",
+        "--abort",
+        ".sorry-db",
+        ".sorry-db",
+        "--skip",
+        "--abort"
+      ]
+    },
+    {
+      "description": "**Stale `.olean` post-cherry-pick.** After cherry-picking Agent 2's commits, `MathLibDebt.lean` failed to find `PhysProof.antiExtLift_eq_elemMap_comp_toTensorPower` even though IteratedTensor.lean com",
+      "session": 333,
+      "heading": "What worked",
+      "sorry_refs": [
+        ".olean",
+        "MathLibDebt.lean",
+        "PhysProof.antiExtLift_eq_elemMap_comp_toTensorPower",
+        ".olean",
+        "rm .lake/build/lib/lean/PhysProof/Mathlib/IteratedTensor.olean"
+      ]
+    },
+    {
+      "description": "**Heartbeat 114 from Agent 1 in worktree.** Agent 1 wrote a heartbeat in its worktree commit. When integrated, this heartbeat 114 appears at the top of Claude.Nature.md, so my orchestrator heartbeat m",
+      "session": 333,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The convergent-helper-axiom dispatch pattern.** When N parallel agents attack distinct but mathematically related axioms, they may independently identify the same load-bearing helper. If one agent a",
+      "session": 333,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "elemMap_injective"
+      ]
+    },
+    {
+      "description": "**The conjugate-trick for missing semilinear universal property.** When Lean's `linearMap_ext` fails because the adjoint identity is conjugate-linear in one argument but the universal property is for ",
+      "session": 333,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "linearMap_ext",
+        "linearMap_ext"
+      ]
+    },
+    {
+      "description": "**The Mathlib-direction contribution.** Some PhysProof axiom retirements produce theorems that are themselves potential Mathlib upstream contributions. Agent 2's `toTensorPower_injective` over \u2102 via t",
+      "session": 333,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "toTensorPower_injective",
+        "tensorToExt",
+        "Mathlib.LinearAlgebra.ExteriorPower.Pairing.lean"
+      ]
+    },
+    {
+      "description": "**The full fermion-bound ladder closes the symmetry between Boson and Fermion FockSpace.** Before today, the s328-329 FockSpace migration left the Fermion side with 2 mathlib-debt axioms (`fermionicCr",
+      "session": 333,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "fermionicCreationComponent_bounded_axiom",
+        "fermionicAnnihilationComponent_bounded_axiom"
+      ]
+    },
+    {
+      "description": "**Two tensor-product surface retirements + the convergent helper.** Agents 2 + 3 both touched the IterTensor / SymmetricPower / ExteriorPower triangle. The convergence on `elemMap_injective` was struc",
+      "session": 333,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "elemMap_injective"
+      ]
+    },
+    {
+      "description": "**The classifier-vs-source-of-truth pattern strikes again.** Agent 4's meta-fix to axiom-stratification.py is the THIRD instance this week of a classifier silently disagreeing with the source-of-truth",
+      "session": 333,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "_sorry_classify.py",
+        "mathlibDebtItems"
+      ]
     }
   ],
   "successful_strategies": [
@@ -15300,6 +15416,21 @@
       "type": "strategy",
       "context": "session-332",
       "description": "HOUSEKEEPING regime as predicted in s331 journal: 10 doc-freshness drifts from gluonRep_dim demotion (690\u2192689 genuine) + Stream C breadth (176\u2192184 experiments, 51\u219253 files). Plan: refresh CLAUDE.md + README.md + STRATEGY.md + SESSION-PROTOCOL.md coherently per s330 pattern, single atomic commit, lan"
+    },
+    {
+      "type": "strategy",
+      "context": "session_333",
+      "description": "session 333: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-333",
+      "description": "4-agent parallel Mathlib-blocker dispatch: Agent 1 continues Stream B fermion ladder Rung 3 (CAR-via-Clifford recommended); Agent 2 attacks antiExtLift_injective (Stream E's most-attackable, ~80 lines via AlternatingMap.map_perm + n!-scaling); Agent 3 attacks symMap_descent_injective (Stream E's Ken"
+    },
+    {
+      "type": "discovery",
+      "context": "session-333-agent4",
+      "description": "hermitian_eigenvalues\u2080_continuous: 0 retirement (Mathlib gap genuine, Weyl perturbation 500-1000 LOC out of scope). BUT real meta-win: axiom-stratification.py was systematically misclassifying 12 mathlib-debt axioms as L4 because it only checked file path; now parses mathlibDebtItems definition from"
     }
   ],
   "effectiveness": [
@@ -19141,10 +19272,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1853,
+    "journal_insights": 1867,
     "successful_attempts": 283,
     "failed_attempts": 9,
-    "activity_events": 11,
+    "activity_events": 14,
     "effectiveness_scored": 255
   },
   "by_module": {

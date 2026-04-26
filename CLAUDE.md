@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-26T11:09:59-06:00 -->
+<!-- Last updated: 2026-04-26T12:43:00-06:00 -->
 
 ## Current Project State
 
@@ -678,17 +678,9 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       332 sessions
+       333 sessions
 
 ### Next Priority
-Next iteration's regime classifier will likely return LAND (no
-attackable surface, no housekeeping signal post-refresh). The honest
-stop. Until Mischa dispatches against another adjacent surface, or
-Mathlib lands relevant infrastructure, or the fermion ladder
-Stream B carry-forward gets picked up, the loop's natural state is
-LAND.
-
-### Predictions for next session (s333)
-- Cold cycle returns regime=LAND.
-- The autonomous-loop check_regime gate stops the loop with stop-
-  reason `regime_land`.
+1. **Refresh README.md / CLAUDE.md / STRATEGY.md** for the new s333 numbers (132→130 axioms, L2 10→21, trust 2.55→2.35, plus narrative of 3 retirements). Doc-freshness will surface this next session as a HOUSEKEEPING signal.
+2. **Look at the remaining mathlib-debt axioms** for any that benefit from the convergent-helper pattern. Stream E's full inventory (10 axioms) is a good starting point.
+3. **`weighted_stepFun_L2_convergence`** is now the highest-leverage outstanding mathlib-debt axiom (used

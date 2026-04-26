@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T17:09:55.544616+00:00",
+  "generated": "2026-04-26T18:42:56.345842+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -298,30 +298,9 @@
       ]
     },
     {
-      "name": "PhysProof.Axioms.symMap_descent_injective",
-      "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 254,
-      "level": 1,
-      "level_label": "mathlib-debt",
-      "experiments_depending": [
-        "holometer_null_result",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "planck_length_codata"
-      ]
-    },
-    {
-      "name": "PhysProof.Axioms.antiExtLift_injective",
-      "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 290,
-      "level": 1,
-      "level_label": "mathlib-debt",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 419,
+      "line": 477,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -392,7 +371,7 @@
     {
       "name": "PhysProof.hermitian_eigenvalues\u2080_continuous",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
-      "line": 124,
+      "line": 173,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1713,7 +1692,6 @@
       "file": "PhysProof/Validation/DigitalTest.lean",
       "pass": true,
       "axioms_required": [
-        "PhysProof.Axioms.symMap_descent_injective",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
         "PhysProof.GaussianCharFunctionHolds.placeholder",
@@ -1747,7 +1725,6 @@
       "file": "PhysProof/Validation/DigitalTest.lean",
       "pass": true,
       "axioms_required": [
-        "PhysProof.Axioms.symMap_descent_injective",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
         "PhysProof.GaussianCharFunctionHolds.placeholder",
@@ -1907,7 +1884,6 @@
       "file": "PhysProof/Validation/LandauerTest.lean",
       "pass": true,
       "axioms_required": [
-        "PhysProof.Axioms.symMap_descent_injective",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
         "PhysProof.GaussianCharFunctionHolds.placeholder",
@@ -1940,7 +1916,6 @@
       "file": "PhysProof/Validation/LandauerTest.lean",
       "pass": true,
       "axioms_required": [
-        "PhysProof.Axioms.symMap_descent_injective",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
         "PhysProof.GaussianCharFunctionHolds.placeholder",
@@ -2783,13 +2758,6 @@
       "z_boson_mass",
       "z_boson_width"
     ],
-    "PhysProof.Axioms.symMap_descent_injective": [
-      "holometer_null_result",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "planck_length_codata"
-    ],
-    "PhysProof.Axioms.antiExtLift_injective": [],
     "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure": [],
     "PhysProof.KraftInequalityHolds.placeholder": [],
     "PhysProof.Awareness.landauer_bekenstein_grounding_axiom": [
@@ -3351,22 +3319,22 @@
     ]
   },
   "stats": {
-    "total_axioms": 132,
+    "total_axioms": 130,
     "total_experiments": 52,
-    "axioms_with_experiment_coverage": 42,
-    "coverage_pct": 31.8,
-    "axioms_with_any_usage": 70,
-    "reachable_coverage_pct": 53.0,
+    "axioms_with_experiment_coverage": 41,
+    "coverage_pct": 31.5,
+    "axioms_with_any_usage": 68,
+    "reachable_coverage_pct": 52.3,
     "dead_axioms": 62,
-    "reserved_axioms": 28,
+    "reserved_axioms": 27,
     "by_level": {
       "kernel": {
         "count": 0,
         "covered": 0
       },
       "mathlib-debt": {
-        "count": 3,
-        "covered": 1
+        "count": 1,
+        "covered": 0
       },
       "physics": {
         "count": 128,
