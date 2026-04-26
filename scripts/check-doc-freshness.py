@@ -57,6 +57,31 @@ def live_axiom_count() -> int | None:
     return data.get("stats", {}).get("total_axioms")
 
 
+def live_axiom_level(level: int) -> int | None:
+    """Per-level axiom count from axiom-stratification.json.
+
+    Levels: 2 = mathlib-debt, 3 = physics-standard, 4 = physics-extended,
+    5 = placeholder. Added session 335 per heartbeat 116 carry-forward
+    (close the classifier-vs-state-of-truth gap on stratification literals).
+    """
+    data = _load_json(".axiom-stratification.json")
+    by_level = data.get("stats", {}).get("by_level", {})
+    return by_level.get(str(level))
+
+
+def live_axiom_trust_avg() -> float | None:
+    """Trust-weighted average level (lower = closer to kernel).
+
+    Added session 335 per heartbeat 116 carry-forward. Float-valued — the
+    matching CHECK uses tolerance=0.05 to absorb rounding (CLAUDE.md uses
+    `≈` notation) while still flagging real drift (e.g. 2.55 → 2.34 was
+    the s333 stratification-fix delta).
+    """
+    data = _load_json(".axiom-stratification.json")
+    avg = data.get("stats", {}).get("avg_trust_level")
+    return float(avg) if avg is not None else None
+
+
 def live_sorry_stat(key: str) -> int | None:
     data = _load_json(".sorry-db")
     return data.get("stats", {}).get(key)
@@ -71,76 +96,146 @@ def live_proof_kind(key: str) -> int | None:
     return data.get("counts", {}).get(key)
 
 
-# (pattern, label, live-lookup) triples. The pattern's first capture
-# group is the literal that the linter compares against the live value.
-# Patterns are narrow on purpose — broad patterns produce false positives
-# from unrelated text (tables, code examples, etc.).
-CHECKS: list[tuple[re.Pattern, str, Callable[[], int | None]]] = [
+# (pattern, label, live-lookup, tolerance) tuples. The pattern's first
+# capture group is the literal that the linter compares against the live
+# value. Patterns are narrow on purpose — broad patterns produce false
+# positives from unrelated text (tables, code examples, etc.).
+#
+# tolerance:
+#   None — integer-only, exact match required (the default).
+#   float — float-valued comparison; |claimed - live| < tolerance is fresh.
+#           Used for the trust-weighted average where CLAUDE.md uses `≈`
+#           rounding notation (session 335 extension).
+CHECKS: list[
+    tuple[re.Pattern, str, Callable[[], int | float | None], float | None]
+] = [
     (
         re.compile(r"\b(\d{2,4})\s+experiments?\s+across\b", re.IGNORECASE),
         "experiments across (benchmark.json total_experiments)",
         live_benchmark_experiments,
+        None,
     ),
     (
         re.compile(r"\bacross\s+(\d{2,4})\s+`?PhysProof/Validation", re.IGNORECASE),
         "Validation files (benchmark.json total_files)",
         live_benchmark_files,
+        None,
     ),
     (
         re.compile(r"\b(\d{2,4})\s+Validation/\s+files\b"),
         "Validation/ files (benchmark.json total_files)",
         live_benchmark_files,
+        None,
     ),
     (
         re.compile(r"\bExtract\s+(\d{2,4})\s+experiments\b", re.IGNORECASE),
         "make benchmark target (benchmark.json total_experiments)",
         live_benchmark_experiments,
+        None,
     ),
     (
         re.compile(r"\b(\d{2,4})\s+axioms\s+across\s+\d+\s+files\b", re.IGNORECASE),
         "axioms across files (axiom-stratification.json total_axioms)",
         live_axiom_count,
+        None,
+    ),
+    # Session 335: stratification-level counts. The "N at <slug> (LK"
+    # form is the literal CLAUDE.md uses; broad enough to also match
+    # README/STRATEGY drift if those files start carrying the literal.
+    (
+        re.compile(r"\b(\d{1,3})\s+at\s+mathlib-debt\s*\(\s*L2\b", re.IGNORECASE),
+        "L2 mathlib-debt axioms (axiom-stratification.json by_level.2)",
+        lambda: live_axiom_level(2),
+        None,
+    ),
+    (
+        re.compile(r"\b(\d{1,3})\s+at\s+physics-standard\s*\(\s*L3\b", re.IGNORECASE),
+        "L3 physics-standard axioms (axiom-stratification.json by_level.3)",
+        lambda: live_axiom_level(3),
+        None,
+    ),
+    (
+        re.compile(r"\b(\d{1,3})\s+at\s+physics-extended\s*\(\s*L4\b", re.IGNORECASE),
+        "L4 physics-extended axioms (axiom-stratification.json by_level.4)",
+        lambda: live_axiom_level(4),
+        None,
+    ),
+    (
+        re.compile(r"\b(\d{1,3})\s+at\s+placeholder\s*\(\s*L5\b", re.IGNORECASE),
+        "L5 placeholder axioms (axiom-stratification.json by_level.5)",
+        lambda: live_axiom_level(5),
+        None,
+    ),
+    # Session 335: trust-weighted average (float, tolerance 0.05).
+    # CLAUDE.md uses "Average trust level **≈2.35**" notation; the `≈`
+    # is approximation, so 0.01-0.04 rounding is allowed. The s333 delta
+    # (2.55 → 2.34) is 0.21 — well outside tolerance — and would flag.
+    (
+        re.compile(
+            r"Average\s+trust\s+level\s+[*~≈\s]*?(\d+\.\d{1,3})",
+            re.IGNORECASE,
+        ),
+        "average trust level (axiom-stratification.json avg_trust_level)",
+        live_axiom_trust_avg,
+        0.05,
     ),
     (
         re.compile(r"\b(?:genuine|honest\s+genuine|honest\s+proved)\s*[=:]*\s*(\d{3,4})\b", re.IGNORECASE),
         "genuine proof count (proof-kind-summary.counts.genuine)",
         lambda: live_proof_kind("genuine"),
+        None,
     ),
     (
         re.compile(r"\b(\d{3,4})\s+genuine(?:\s+proofs?)?\b", re.IGNORECASE),
         "genuine proof count (proof-kind-summary.counts.genuine)",
         lambda: live_proof_kind("genuine"),
+        None,
     ),
     (
         re.compile(r"\bHeadline\s+\"?done\"?:?\s*(\d{3,4})\b", re.IGNORECASE),
         "headline done count (proof-kind-summary.headline_done)",
         lambda: live_proof_kind("headline_done"),
+        None,
     ),
     (
         re.compile(r"\bheadline\s+done:?\s*(\d{3,4})\b", re.IGNORECASE),
         "headline done count (proof-kind-summary.headline_done)",
         lambda: live_proof_kind("headline_done"),
+        None,
     ),
 ]
 
 
-def lint_file(path: str) -> list[tuple[int, str, str, int, int]]:
-    """Return findings: (line_num, label, literal, claimed, live)."""
+def lint_file(
+    path: str,
+) -> list[tuple[int, str, str, float | int, float | int]]:
+    """Return findings: (line_num, label, literal, claimed, live).
+
+    Session 335: claimed/live may be float (trust-weighted avg) — the
+    tolerance field on the CHECK entry decides exact vs approximate
+    comparison.
+    """
     content = Path(path).read_text()
-    findings: list[tuple[int, str, str, int, int]] = []
-    lines = content.splitlines()
-    for pattern, label, live_lookup in CHECKS:
+    findings: list[tuple[int, str, str, float | int, float | int]] = []
+    for pattern, label, live_lookup, tolerance in CHECKS:
         live = live_lookup()
         if live is None:
             continue
         for m in pattern.finditer(content):
             literal = m.group(1)
             try:
-                claimed = int(literal)
+                if tolerance is None:
+                    claimed: int | float = int(literal)
+                else:
+                    claimed = float(literal)
             except ValueError:
                 continue
-            if claimed == live:
-                continue
+            if tolerance is None:
+                if claimed == live:
+                    continue
+            else:
+                if abs(float(claimed) - float(live)) < tolerance:
+                    continue
             # Find the line number of this match.
             offset = m.start()
             line_num = content[:offset].count("\n") + 1
@@ -150,17 +245,30 @@ def lint_file(path: str) -> list[tuple[int, str, str, int, int]]:
     return findings
 
 
+# Some fixtures need to reference the *current* live values so they
+# don't go stale every time the benchmark moves. Lazy lookups via
+# lambdas mean fixtures evaluate against whatever the live source
+# currently reports.
+def _live_or(default: int, fn: Callable[[], int | float | None]) -> int | float:
+    val = fn()
+    return val if val is not None else default
+
+
 SELF_TEST_FIXTURES = [
     (
         "s296-pre-fix",
         "Benchmark spans 163 experiments across 53 files as of session 273.",
         # expected stale detections depend on live data; we assert at
-        # least 1 finding for 163 vs current 176 (regardless of 53/files)
+        # least 1 finding for 163 vs current live (regardless of 53/files)
         lambda ns: ns >= 1,
     ),
     (
-        "s296-post-fix",
-        "Benchmark spans 176 experiments across 51 files as of session 294.",
+        # s335: dynamic — reference live value so this stays green
+        # across benchmark growth (was hardcoded 176 pre-s335; failed
+        # silently after s331 grew benchmark to 184).
+        "experiments-fresh-dynamic",
+        f"Benchmark spans {_live_or(0, live_benchmark_experiments)} "
+        f"experiments across {_live_or(0, live_benchmark_files)} files.",
         lambda ns: ns == 0,
     ),
     (
@@ -177,6 +285,37 @@ SELF_TEST_FIXTURES = [
         "code-example-guard",
         "in code: `benchmark.total = 176;`",
         # narrow pattern doesn't match bare numbers in code examples
+        lambda ns: ns == 0,
+    ),
+    # Session 335: stratification + trust-avg fixtures.
+    (
+        "stratification-stale-L2",
+        "Stratification levels: 10 at mathlib-debt (L2 — historical pre-s333),"
+        " 27 at physics-standard (L3), 27 at physics-extended (L4).",
+        # 3 stale literals (10/27/27) — at minimum L2 will mismatch live
+        lambda ns: ns >= 1,
+    ),
+    (
+        "stratification-fresh-dynamic",
+        f"Stratification levels: {_live_or(0, lambda: live_axiom_level(2))} "
+        f"at mathlib-debt (L2), "
+        f"{_live_or(0, lambda: live_axiom_level(3))} at physics-standard (L3), "
+        f"{_live_or(0, lambda: live_axiom_level(4))} at physics-extended (L4), "
+        f"{_live_or(0, lambda: live_axiom_level(5))} at placeholder (L5).",
+        lambda ns: ns == 0,
+    ),
+    (
+        "trust-avg-stale",
+        "Average trust level **≈2.55** (was 2.55 before s333 stratification fix).",
+        # 2.55 is well outside tolerance (0.05) of any plausible current
+        # live value (~2.34), so this should flag at least once
+        lambda ns: ns >= 1,
+    ),
+    (
+        "trust-avg-rounding-tolerance",
+        # CLAUDE.md uses ≈2.35 while live may report 2.34 — within
+        # tolerance, should NOT flag
+        f"Average trust level **≈{_live_or(0.0, live_axiom_trust_avg) + 0.01:.2f}**.",
         lambda ns: ns == 0,
     ),
 ]
@@ -231,13 +370,18 @@ def main(argv: list[str]) -> int:
         if findings:
             print(f"{path}:")
             for line_num, label, literal, claimed, live in findings:
-                delta = live - claimed
+                delta = float(live) - float(claimed)
                 sign = "+" if delta > 0 else ""
+                # Float deltas (trust-avg) want decimals; int deltas don't.
+                if isinstance(claimed, float) or isinstance(live, float):
+                    delta_str = f"{sign}{delta:.2f}"
+                else:
+                    delta_str = f"{sign}{int(delta)}"
                 print(
                     f"  line {line_num}: {label}"
                 )
                 print(
-                    f"    claimed {claimed}, live {live} ({sign}{delta}) — "
+                    f"    claimed {claimed}, live {live} ({delta_str}) — "
                     f"literal: {literal!r}"
                 )
             total += len(findings)
