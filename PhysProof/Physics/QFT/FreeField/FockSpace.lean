@@ -154,6 +154,7 @@ import Mathlib.Util.AssertNoSorry
 import PhysProof.Mathlib.PermanentPosSemidef
 import PhysProof.Mathlib.IteratedTensor
 import PhysProof.Mathlib.HilbertTensorProduct
+import PhysProof.Mathlib.SymMapDescent
 import PhysProof.Axioms.MathLibDebt
 
 open TensorProduct
@@ -1332,7 +1333,10 @@ private lemma bosonSym_definite (h : Type u)
     · exact h
   have h_symMap : PhysProof.symMap ℂ h (k + 1) a = 0 :=
     inner_self_eq_zero.mp h_inner
-  exact PhysProof.Axioms.symMap_descent_injective h (k + 1) a h_symMap
+  -- Session 333: retired the axiom `PhysProof.Axioms.symMap_descent_injective`
+  -- in favour of the theorem `PhysProof.symMap_descent_injective_addCon`,
+  -- which discharges via `elemMap_injective` + `mk_avg_complex` + `(n!) ≠ 0`.
+  exact PhysProof.symMap_descent_injective_addCon h (k + 1) a h_symMap
 
 /-- The `InnerProductSpace.Core` for the n-particle bosonic sector.
     Built via `Nat.rec` so that:

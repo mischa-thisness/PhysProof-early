@@ -126,6 +126,7 @@ import Mathlib.LinearAlgebra.ExteriorPower.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import PhysProof.Mathlib.IteratedTensor
+import PhysProof.Mathlib.SymMapDescent
 
 noncomputable section
 
@@ -146,7 +147,9 @@ def mathlibDebtItems : List String :=
   [ -- Pre-existing Mathlib debt
     "SymmetricPower_normedAddCommGroup_innerProductSpace",
     "ExteriorPower_normedAddCommGroup_innerProductSpace",
-    "symMap_descent_injective",
+    -- Session 333: `symMap_descent_injective` retired from axiom to theorem
+    -- via the `piTensorOfIter` left-inverse construction in
+    -- `PhysProof/Mathlib/SymMapDescent.lean`. No longer a Mathlib debt.
     -- Session 253: exterior_gramDet_quadForm_definite (session 233) has been
     -- shrunk to antiExtLift_injective plus two PhysProof theorems
     -- (antiTensor_eq_zero_of_eq + inner_antiTensor_antiTensor_eq_factorial_det).
@@ -223,40 +226,31 @@ corresponding upstream infrastructure arrives.
 
 universe u
 
-/-- **Mathlib debt axiom (session 233):** In characteristic 0, the symmetrization
-    map `symMap : ⨂[ℂ] (Fin n), h → IterTensor ℂ h n` factors through the
+/-- **Retired Mathlib-debt axiom (session 233 → session 333):**
+
+    In characteristic 0, the symmetrization map
+    `symMap : ⨂[ℂ] (Fin n), h → IterTensor ℂ h n` factors through the
     symmetric-power quotient `Sym[ℂ]^n h` injectively.
 
     Concretely: if `symMap a = 0` in `IterTensor ℂ h n`, then the image of `a`
     under the quotient map `mk' : PiTensor → Sym[ℂ]^n h` is zero.
 
-    **Mathematical content.** Over a field of characteristic 0, the symmetrizer
-    `P_s = (1/n!) · Σ_σ σ` is a projector on `V^{⊗n}` whose image is the space
-    of symmetric tensors and whose kernel is the "non-symmetric part." The
-    quotient `V^{⊗n} / Sym.Rel` is naturally isomorphic to `image(P_s)` via the
-    map induced by `symMap`; in particular, this induced map is injective.
+    **Session 333 retirement.** This is now a **theorem**, not an axiom,
+    discharged by `PhysProof.symMap_descent_injective_addCon` in
+    `PhysProof/Mathlib/SymMapDescent.lean`. The proof builds an explicit
+    linear left-inverse `piTensorOfIter` to `elemMap`, derives
+    `elemMap_injective` from it, then applies the averaging identity
+    `mk' (avgPiTensor a) = (n!) • mk' a` and the `n! ≠ 0` cancellation in `ℂ`.
 
-    **Why this is principled, not a proof surrogate.** This axiom states a
-    known theorem of elementary multilinear algebra (Bourbaki, Algèbre, Ch. III
-    §6; Reed & Simon Vol. II, Ch. X.7). Its proof requires a careful analysis
-    of the group algebra `ℂ[S_n]` and its idempotent decomposition, which is
-    not yet in Mathlib. Crucially, the statement is NOT trivially equivalent
-    to the conclusion we use it for (`bosonSectorCore.definite`): that
-    conclusion additionally requires the bilinear bridge
-    `conjGramOnPiTensor_left_eq_inv_card_inner_symMap` (proved in session 232).
-
-    **Universe note.** `SymmetricPower.Rel` requires the scalar field and
-    indexing type to share a universe. We fix `𝕜 := ℂ` (at `Type 0`) to match
-    `Fin n : Type 0`, which is the only instance used in PhysProof.
-
-    When Mathlib adds `SymmetricPower.symmetrization_injective` (or equivalent),
-    replace this axiom with a direct proof via that infrastructure. -/
-axiom symMap_descent_injective
+    The axiom name is preserved as a `theorem` so that downstream callers
+    (e.g. `bosonSym_definite` in `FockSpace.lean`) need no signature change. -/
+theorem symMap_descent_injective
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     (n : ℕ) (a : ⨂[ℂ] (_ : Fin n), h) :
     PhysProof.symMap ℂ h n a = 0 →
     ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a :
-        Sym[ℂ] (Fin n) h) = 0
+        Sym[ℂ] (Fin n) h) = 0 :=
+  PhysProof.symMap_descent_injective_addCon h n a
 
 /-- **Mathlib debt axiom (session 253, sharpens session-233 axiom):**
     Injectivity of the exterior-power embedding
