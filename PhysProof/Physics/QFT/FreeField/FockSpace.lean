@@ -6219,6 +6219,164 @@ private lemma fermionicCreationComponent_bounded_sector_zero (f : h) :
   rw [Real.sqrt_sq h_norm_nn] at h_sqrt_eq
   linarith
 
+/-! #### Stage 6 (session 333): Subtype-level CAR with f = g, general n+1 case.
+
+For ψ : Λ^(n+1) h, the CAR identity at the subtype level:
+
+    fermionicAnnihilationComponent f (n+1) (fermionicCreationComponent f (n+1) ψ) +
+    fermionicCreationComponent f n (fermionicAnnihilationComponent f n ψ) = ‖f‖² • ψ
+
+This is the analogue of `fermion_car_sector_zero` extended to all n ≥ 0,
+using both branches of the algebra-level CAR (the second term ι f * contractLeft d ψ.val
+no longer vanishes because ψ.val ∈ Λ^(n+1) supports nontrivial contraction).
+
+The key insight: the second algebra term equals
+`(fermionicCreationComponent f n (fermionicAnnihilationComponent f n ψ)).val`
+because both unfold to `ι f * contractLeft d ψ.val` (one is by construction,
+the other by composition). -/
+
+private lemma fermion_car_sector_succ (f : h) (n : ℕ) (ψ : FermionNParticleSpaceAlg h (n + 1)) :
+    fermionicAnnihilationComponent h f (n + 1) (fermionicCreationComponent h f (n + 1) ψ) +
+    fermionicCreationComponent h f n (fermionicAnnihilationComponent h f n ψ) =
+      (((‖f‖ ^ 2 : ℝ) : ℂ)) • ψ := by
+  refine Subtype.ext ?_
+  -- LHS.val = (c(f) (c*(f) ψ)).val + (c*(f) (c(f) ψ)).val
+  -- RHS.val = ‖f‖² • ψ.val
+  have h_car := car_sector_graded h f f (n + 1) ψ
+  -- h_car: (c(f) (c*(f) ψ)).val + ι f * contractLeft d ψ.val = ⟨f,f⟩ • ψ.val
+  -- The second term ι f * contractLeft d (ψ.val) equals (c*(f) (c(f) ψ)).val by definition.
+  have h_second : (ExteriorAlgebra.ι ℂ : h →ₗ[ℂ] ExteriorAlgebra ℂ h) f *
+        CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+          ((ψ : ↥(⋀[ℂ]^(n + 1) h)).val : ExteriorAlgebra ℂ h) =
+      ((fermionicCreationComponent h f n (fermionicAnnihilationComponent h f n ψ) :
+        ↥(⋀[ℂ]^(n + 1) h)).val : ExteriorAlgebra ℂ h) := by
+    -- (c*(f) (c(f) ψ)).val = ι f * (c(f) ψ).val = ι f * contractLeft d ψ.val
+    rfl
+  rw [h_second] at h_car
+  -- h_car: (c(f) (c*(f) ψ)).val + (c*(f) (c(f) ψ)).val = ⟨f,f⟩ • ψ.val
+  -- Now the LHS of h_car is the .val of the LHS of the goal.
+  show ((fermionicAnnihilationComponent h f (n + 1)
+        (fermionicCreationComponent h f (n + 1) ψ) : ↥(⋀[ℂ]^(n + 1) h)).val :
+        ExteriorAlgebra ℂ h) +
+      ((fermionicCreationComponent h f n (fermionicAnnihilationComponent h f n ψ) :
+        ↥(⋀[ℂ]^(n + 1) h)).val : ExteriorAlgebra ℂ h) = _
+  -- Goal LHS matches h_car LHS.
+  rw [h_car]
+  -- Goal: ⟨f,f⟩ • ψ.val = ‖f‖² • ψ.val
+  congr 1
+  rw [@inner_self_eq_norm_sq_to_K ℂ _ _ _ _ f]
+  norm_cast
+
+/-! #### Stage 6b (session 333): General-n bound from subtype-CAR + adjoint.
+
+For ψ : Λ^(n+1) h, the sharp bound:
+
+    ‖fermionicCreationComponent f (n+1) ψ‖² = ‖f‖² · ‖ψ‖² - ‖fermionicAnnihilationComponent f n ψ‖² ≤ ‖f‖² ‖ψ‖²
+
+Proof:
+- ‖c*(f) ψ‖² = re ⟨c*(f) ψ, c*(f) ψ⟩ = re ⟨ψ, c(f) (c*(f) ψ)⟩ (Stage 4b adjoint)
+- = re ⟨ψ, ‖f‖² • ψ - c*(f) (c(f) ψ)⟩ (Stage 6a `fermion_car_sector_succ`)
+- = ‖f‖² · re ⟨ψ, ψ⟩ - re ⟨ψ, c*(f) (c(f) ψ)⟩ (sub_right + smul_right)
+- For the second term: by Stage 4b applied to ξ = c(f) ψ, η = ψ:
+    ⟨c*(f) (c(f) ψ), ψ⟩ = ⟨c(f) ψ, c(f) ψ⟩
+  Take conj of both sides + inner_conj_symm:
+    ⟨ψ, c*(f) (c(f) ψ)⟩ = conj ⟨c(f) ψ, c(f) ψ⟩ = ⟨c(f) ψ, c(f) ψ⟩  (since diagonal inner is real)
+  So re ⟨ψ, c*(f) (c(f) ψ)⟩ = re ⟨c(f) ψ, c(f) ψ⟩ = ‖c(f) ψ‖²
+- ‖c*(f) ψ‖² = ‖f‖² ‖ψ‖² - ‖c(f) ψ‖² ≤ ‖f‖² ‖ψ‖²
+- Take sqrt. -/
+
+private lemma fermionicCreationComponent_bounded_sector_succ (f : h) (n : ℕ) :
+    ∀ ψ : FermionNParticleSpaceAlg h (n + 1),
+      ‖fermionicCreationComponent h f (n + 1) ψ‖ ≤ ‖f‖ * ‖ψ‖ := by
+  intro ψ
+  -- Step 1: ‖c*(f) ψ‖² = re ⟨ψ, c(f) (c*(f) ψ)⟩  via adjoint
+  have h_norm_sq :
+      ‖fermionicCreationComponent h f (n + 1) ψ‖ ^ 2 =
+      RCLike.re (@inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+        ψ (fermionicAnnihilationComponent h f (n + 1)
+            (fermionicCreationComponent h f (n + 1) ψ))) := by
+    rw [@norm_sq_eq_re_inner ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 2))
+          (fermionicCreationComponent h f (n + 1) ψ)]
+    congr 1
+    exact fermionicCreationComponent_adjoint_general h f ψ
+      (fermionicCreationComponent h f (n + 1) ψ)
+  -- Step 2: c(f) (c*(f) ψ) = ‖f‖² • ψ - c*(f) (c(f) ψ)  via Stage 6a CAR
+  have h_car := fermion_car_sector_succ h f n ψ
+  -- h_car: c(f) (c*(f) ψ) + c*(f) (c(f) ψ) = ‖f‖² • ψ
+  have h_split : fermionicAnnihilationComponent h f (n + 1)
+      (fermionicCreationComponent h f (n + 1) ψ) =
+    (((‖f‖ ^ 2 : ℝ) : ℂ)) • ψ -
+      fermionicCreationComponent h f n (fermionicAnnihilationComponent h f n ψ) :=
+    eq_sub_of_add_eq h_car
+  rw [h_split] at h_norm_sq
+  -- ⟨ψ, ‖f‖² • ψ - c*(f) (c(f) ψ)⟩ = ‖f‖² ⟨ψ, ψ⟩ - ⟨ψ, c*(f) (c(f) ψ)⟩
+  rw [@inner_sub_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1))
+        ψ _ _] at h_norm_sq
+  rw [@inner_smul_right ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1))
+        ψ ψ ((‖f‖ ^ 2 : ℝ) : ℂ)] at h_norm_sq
+  -- Use adjoint to convert ⟨ψ, c*(f) (c(f) ψ)⟩ = ‖c(f) ψ‖²
+  -- Stage 4b: ⟨c*(f) (c(f) ψ), ψ⟩ = ⟨c(f) ψ, c(f) ψ⟩
+  have h_4b := fermionicCreationComponent_adjoint_general h f
+    (fermionicAnnihilationComponent h f n ψ) ψ
+  -- Conjugate: ⟨ψ, c*(f) (c(f) ψ)⟩ = conj ⟨c*(f) (c(f) ψ), ψ⟩ = conj ⟨c(f) ψ, c(f) ψ⟩
+  have h_conj_eq : @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
+      ψ (fermionicCreationComponent h f n (fermionicAnnihilationComponent h f n ψ)) =
+    starRingEnd ℂ
+      (@inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        (fermionicAnnihilationComponent h f n ψ) (fermionicAnnihilationComponent h f n ψ)) := by
+    rw [← h_4b]
+    rw [@inner_conj_symm ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)) _ _]
+  rw [h_conj_eq] at h_norm_sq
+  -- conj ⟨c(f) ψ, c(f) ψ⟩ = ⟨c(f) ψ, c(f) ψ⟩  (since self-inner is real)
+  rw [@inner_self_conj ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n) _]
+    at h_norm_sq
+  -- Now: ‖c*(f) ψ‖² = re (((‖f‖² : ℂ)) * ⟨ψ, ψ⟩ - ⟨c(f) ψ, c(f) ψ⟩)
+  -- = re (((‖f‖² : ℂ)) * ⟨ψ, ψ⟩) - re ⟨c(f) ψ, c(f) ψ⟩
+  -- = ‖f‖² · ‖ψ‖² - ‖c(f) ψ‖²
+  rw [show RCLike.re ((((‖f‖ ^ 2 : ℝ) : ℂ)) *
+        @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner ψ ψ -
+        @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+          (fermionicAnnihilationComponent h f n ψ) (fermionicAnnihilationComponent h f n ψ)) =
+      RCLike.re ((((‖f‖ ^ 2 : ℝ) : ℂ)) *
+        @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner ψ ψ) -
+      RCLike.re (@inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        (fermionicAnnihilationComponent h f n ψ) (fermionicAnnihilationComponent h f n ψ))
+      from by rw [map_sub]] at h_norm_sq
+  -- Convert re (↑(‖f‖²) * z) → ‖f‖² * re z
+  have h_re_real : RCLike.re ((((‖f‖ ^ 2 : ℝ) : ℂ)) *
+        @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner ψ ψ) =
+      (‖f‖ ^ 2 : ℝ) * RCLike.re (@inner ℂ _
+        (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner ψ ψ) :=
+    RCLike.re_ofReal_mul (K := ℂ) _ _
+  rw [h_re_real] at h_norm_sq
+  have h_psi_sq : RCLike.re (@inner ℂ _
+        (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner ψ ψ) = ‖ψ‖ ^ 2 := by
+    rw [← @norm_sq_eq_re_inner ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)) ψ]
+  have h_ann_sq : RCLike.re (@inner ℂ _
+        (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner
+        (fermionicAnnihilationComponent h f n ψ)
+        (fermionicAnnihilationComponent h f n ψ)) =
+      ‖fermionicAnnihilationComponent h f n ψ‖ ^ 2 := by
+    rw [← @norm_sq_eq_re_inner ℂ _ _ _ (FermionNParticleSpaceAlg.instInnerProductSpace h n)
+          (fermionicAnnihilationComponent h f n ψ)]
+  rw [h_psi_sq, h_ann_sq] at h_norm_sq
+  -- ‖c*(f) ψ‖² = ‖f‖² · ‖ψ‖² - ‖c(f) ψ‖² ≤ ‖f‖² · ‖ψ‖²
+  -- Bound: drop the negative term.
+  have h_ann_nn : (0 : ℝ) ≤ ‖fermionicAnnihilationComponent h f n ψ‖ ^ 2 := sq_nonneg _
+  have h_le_sq : ‖fermionicCreationComponent h f (n + 1) ψ‖ ^ 2 ≤ (‖f‖ ^ 2 : ℝ) * ‖ψ‖ ^ 2 := by
+    rw [h_norm_sq]; linarith
+  -- Take sqrt: ‖c*(f) ψ‖ ≤ √(‖f‖² · ‖ψ‖²) = ‖f‖ · ‖ψ‖
+  have h_lhs_nn : (0 : ℝ) ≤ ‖fermionicCreationComponent h f (n + 1) ψ‖ := norm_nonneg _
+  have h_rhs_eq : (‖f‖ ^ 2 : ℝ) * ‖ψ‖ ^ 2 = (‖f‖ * ‖ψ‖) ^ 2 := by ring
+  rw [h_rhs_eq] at h_le_sq
+  have h_prod_nn : (0 : ℝ) ≤ ‖f‖ * ‖ψ‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+  -- From a² ≤ b² with both nonneg, get a ≤ b via sqrt.
+  have h_sqrt :
+      Real.sqrt (‖fermionicCreationComponent h f (n + 1) ψ‖ ^ 2) ≤
+      Real.sqrt ((‖f‖ * ‖ψ‖) ^ 2) := Real.sqrt_le_sqrt h_le_sq
+  rw [Real.sqrt_sq h_lhs_nn, Real.sqrt_sq h_prod_nn] at h_sqrt
+  exact h_sqrt
+
 /-- **Mathlib debt axiom (session 239):** Canonical Anti-Commutation Relations
     on the fermionic Fock space `F_−(h)`.
 
