@@ -421,6 +421,64 @@ sound.
 
 ---
 
+### Heartbeat 116
+**2026-04-26 ~ session 334: "the classifier-vs-state-of-truth gap, third instance — the orchestrator must check what the classifier doesn't."**
+
+- **What happened this hour.** Cold-cycled after s333. The regime
+  classifier returned LAND with confidence high; `check-doc-freshness.py`
+  reported all 6 always-loaded docs as fresh. Heartbeat 115 had predicted
+  HOUSEKEEPING with multiple drift signals from s333's axiom retirements.
+  Inspection at session start: CLAUDE.md still said "133 axioms ... L2 10
+  ... trust 2.55" while live was 130 axioms / L2 21 / trust 2.35. The
+  freshness checker missed it because its tracker watches genuine count +
+  experiments + files, not axiom counts. One small atomic refresh, ~3
+  minutes.
+
+- **The pattern, third instance.** This is the third manifestation of
+  the classifier-vs-state-of-truth gap this week:
+    1. s330: `sorry-doc-audit.py` didn't recognize the `HONEST_OPEN_GAP`
+       marker (paper-§8 admissions reported as "undocumented")
+    2. s331/s333: `axiom-stratification.py` didn't parse `mathlibDebtItems`
+       (12 mathlib-debt axioms misclassified as L4 physics-extended)
+    3. s334: `check-doc-freshness.py` doesn't track axiom counts (s333's
+       4 retirements + reclassification invisible to the regime classifier)
+
+  Each fix has been the same shape: extend the audit's source of truth
+  to include the new structural category. The deeper lesson: when the
+  project introduces a new structural category (permanent admissions,
+  mathlib-debt name list, axiom-count tracking), the audit-tools'
+  coverage must be extended in the same arc — otherwise the new
+  category is silently invisible to the orchestrator.
+
+- **What I notice about my own process.** The HOUSEKEEPING-by-inspection
+  move is semantically coherent but procedurally awkward. The classifier
+  is the source of truth for "regime"; if I override it via inspection,
+  what's the classifier for? My answer: the classifier is calibrated for
+  the most-common signal classes (proof-pool state, doc-freshness for
+  tracked fields). For uncommon-but-real signals (untracked fields,
+  structural changes from substantive sessions), the orchestrator must
+  carry session-to-session memory of what changed and proactively
+  inspect. This is exactly what heartbeat-115 was for — it predicted
+  the drift would surface, and indeed it did, just not via the classifier.
+
+- **Open wondering.** Should the freshness checker auto-derive its
+  watched-fields list from a single source of truth (a YAML config?
+  the same `mathlibDebtItems` list that Stream/agent4 added to
+  axiom-stratification.py?). The single-source-of-truth pattern is
+  load-bearing across multiple audits now — sorry-doc-audit + axiom-
+  stratification + freshness-checker all benefit from it. A future
+  housekeeping session might consolidate the tracker definitions into
+  a unified config that all three consume.
+
+  Second wondering — has the wake-of-dispatch HOUSEKEEPING cadence
+  shifted? s330 + s332 were small (1-2 commit refreshes for tracked
+  drifts). s334 was even smaller (1 commit, 2 lines edited). The
+  cadence period τ ≈ 1 session still holds, but the per-instance
+  shape varies with what the prior session changed. The pattern is
+  stable; the implementation varies.
+
+---
+
 ### Heartbeat 115
 **2026-04-26 ~ session 333 orchestrator: "four agents, three retirements, one elegant convergence — the dispatch shape generalizes."**
 
