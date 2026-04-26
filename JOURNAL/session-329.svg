@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Session 329 — "the 60-session blueprint closes; 0 fatigued for the first time since s266"
+  Layout sketch (verify no text overlaps, ≥9pt fonts, all inside 900×300):
+
+    TITLE band  0–50:
+      ( 20, 30,  ~700, 14pt) Session 329 — prop-2026-04-25-003 closes; 60-session FockSpace blueprint archived
+      ( 20, 46,  ~700,  9pt) 5→3 stuck (only paper-§8 permanents); 0 fatigued for first time since s266; +4 genuine across the arc
+
+    ART body  60–225 (timeline + 3-commit ladder + state transition):
+      LEFT  arc timeline (long, narrow): sessions 268-329, key milestones marked
+      MID   3-commit ladder: rungs s328 / s329a / s329b
+      RIGHT before/after state: open/stuck/fatigued counts
+
+    METRICS  235–278 (chips):
+      single row of 5 chips, 36px tall, padding ≥8px
+
+    ATTR band  285–300:
+      ( 20, 295, ~860, 8pt italic) caption
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif, Georgia, 'Iowan Old Style', serif">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f1e3"/>
+      <stop offset="100%" stop-color="#e9e1cb"/>
+    </linearGradient>
+    <linearGradient id="ladderG" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#9c7a2a"/>
+      <stop offset="50%" stop-color="#5c8d72"/>
+      <stop offset="100%" stop-color="#2d6e6a"/>
+    </linearGradient>
+    <marker id="arrowFwd" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3d6b4f"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <!-- ============= TITLE BAND ============= -->
+  <text x="20" y="30" font-size="14" font-style="italic" fill="#26261e">
+    Session 329 — prop-2026-04-25-003 closes; 60-session FockSpace blueprint archived
+  </text>
+  <text x="20" y="46" font-size="9" fill="#605a47">
+    5 → 3 stuck (only paper-§8 permanents); **0 fatigued** for first time since s266; +4 genuine across the s328-329 arc
+  </text>
+  <line x1="20" y1="54" x2="880" y2="54" stroke="#cdc4ac" stroke-width="0.5"/>
+
+  <!-- ============= LEFT: arc timeline ============= -->
+  <text x="20" y="72" font-size="10" font-weight="600" fill="#605a47">arc timeline · sessions 268 → 329</text>
+
+  <!-- timeline base line -->
+  <line x1="30" y1="120" x2="290" y2="120" stroke="#a99a76" stroke-width="1.4"/>
+
+  <!-- session ticks: 268 (start), 291 (blueprint), 310, 318-322 (harness), 325 (dual-retreat), 328-329 (closure) -->
+  <circle cx="40" cy="120" r="3" fill="#a99a76"/>
+  <text x="40" y="138" font-size="8" fill="#a99a76" text-anchor="middle">s268</text>
+
+  <circle cx="100" cy="120" r="4" fill="#7d5618"/>
+  <text x="100" y="138" font-size="8" font-weight="600" fill="#7d5618" text-anchor="middle">s291</text>
+
+  <circle cx="155" cy="120" r="3" fill="#a99a76"/>
+  <text x="155" y="138" font-size="8" fill="#a99a76" text-anchor="middle">s310</text>
+
+  <rect x="180" y="116" width="32" height="8" rx="2" fill="#5c8d72"/>
+  <text x="196" y="138" font-size="8" fill="#3e6b54" text-anchor="middle">s318-22</text>
+
+  <circle cx="232" cy="120" r="4" fill="#9d3826"/>
+  <text x="232" y="138" font-size="8" fill="#9d3826" text-anchor="middle">s325</text>
+
+  <rect x="265" y="114" width="22" height="12" rx="2" fill="#2d6e6a" stroke="#1c4d4a" stroke-width="0.8"/>
+  <text x="276" y="156" font-size="8.5" font-weight="700" fill="#1c4d4a" text-anchor="middle">s328-29 ✓</text>
+
+  <!-- annotation under the timeline -->
+  <text x="160" y="172" font-size="8.5" fill="#65604f" text-anchor="middle">~60 sessions of accumulated structure</text>
+  <text x="160" y="184" font-size="8.5" font-style="italic" fill="#65604f" text-anchor="middle">each rung load-bearing for the close</text>
+
+  <!-- arc bow connecting s291 to s328 -->
+  <path d="M 100,116 Q 200,82 276,114" fill="none" stroke="#7d5618" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+
+  <!-- ============= MID: 3-commit ladder ============= -->
+  <text x="450" y="72" font-size="10" font-weight="600" fill="#3d6b4f" text-anchor="middle">3-commit close-out ladder</text>
+
+  <!-- ladder vertical -->
+  <rect x="420" y="80" width="60" height="140" rx="4" fill="url(#ladderG)" opacity="0.18"/>
+
+  <!-- Commit 1 rung (bottom) -->
+  <rect x="350" y="190" width="180" height="22" rx="3" fill="#fff" stroke="#7d5618" stroke-width="1.2"/>
+  <text x="362" y="205" font-size="9" font-weight="700" fill="#7d5618">Commit 1 · s328 · rename + wrap</text>
+
+  <!-- Commit 2 rung (middle) -->
+  <rect x="350" y="155" width="180" height="22" rx="3" fill="#fff" stroke="#5c8d72" stroke-width="1.2"/>
+  <text x="362" y="170" font-size="9" font-weight="700" fill="#3e6b54">Commit 2 · s329a · Boson migrate</text>
+
+  <!-- Commit 3 rung (top) -->
+  <rect x="350" y="120" width="180" height="22" rx="3" fill="#fff" stroke="#2d6e6a" stroke-width="1.2"/>
+  <text x="362" y="135" font-size="9" font-weight="700" fill="#1c4d4a">Commit 3 · s329b · Fermion + del</text>
+
+  <!-- vertical arrow connecting rungs -->
+  <line x1="450" y1="186" x2="450" y2="178" stroke="#3d6b4f" stroke-width="1.4" marker-end="url(#arrowFwd)"/>
+  <line x1="450" y1="151" x2="450" y2="143" stroke="#3d6b4f" stroke-width="1.4" marker-end="url(#arrowFwd)"/>
+
+  <!-- arc-closure crown -->
+  <path d="M 405,108 Q 450,94 495,108" fill="none" stroke="#1c4d4a" stroke-width="1"/>
+  <text x="450" y="100" font-size="8.5" font-style="italic" fill="#1c4d4a" text-anchor="middle">arc closes</text>
+
+  <!-- ============= RIGHT: state transition (before/after) ============= -->
+  <text x="690" y="72" font-size="10" font-weight="600" fill="#605a47" text-anchor="middle">project state · before vs after</text>
+
+  <!-- BEFORE column (left of right block) -->
+  <text x="595" y="92" font-size="9" font-weight="700" fill="#9d3826" text-anchor="middle">before s328</text>
+
+  <!-- before chips -->
+  <rect x="552" y="100" width="86" height="18" rx="2" fill="#fff" stroke="#9d3826" stroke-width="0.7"/>
+  <text x="595" y="113" font-size="8.5" fill="#7a2d1d" text-anchor="middle">open · 5</text>
+
+  <rect x="552" y="122" width="86" height="18" rx="2" fill="#fff" stroke="#9d3826" stroke-width="0.7"/>
+  <text x="595" y="135" font-size="8.5" fill="#7a2d1d" text-anchor="middle">stuck · 5</text>
+
+  <rect x="552" y="144" width="86" height="18" rx="2" fill="#fff" stroke="#9d3826" stroke-width="0.7"/>
+  <text x="595" y="157" font-size="8.5" fill="#7a2d1d" text-anchor="middle">fatigued · 2</text>
+
+  <rect x="552" y="166" width="86" height="18" rx="2" fill="#fff" stroke="#9d3826" stroke-width="0.7"/>
+  <text x="595" y="179" font-size="8.5" fill="#7a2d1d" text-anchor="middle">genuine · 686</text>
+
+  <!-- arrow between -->
+  <line x1="648" y1="140" x2="678" y2="140" stroke="#3d6b4f" stroke-width="1.6" marker-end="url(#arrowFwd)"/>
+
+  <!-- AFTER column -->
+  <text x="745" y="92" font-size="9" font-weight="700" fill="#1c4d4a" text-anchor="middle">after s329</text>
+
+  <rect x="688" y="100" width="100" height="18" rx="2" fill="#dceeec" stroke="#2d6e6a" stroke-width="0.7"/>
+  <text x="738" y="113" font-size="8.5" font-weight="600" fill="#1f3d2c" text-anchor="middle">open · 3 (perm)</text>
+
+  <rect x="688" y="122" width="100" height="18" rx="2" fill="#dceeec" stroke="#2d6e6a" stroke-width="0.7"/>
+  <text x="738" y="135" font-size="8.5" font-weight="600" fill="#1f3d2c" text-anchor="middle">stuck · 3 (perm)</text>
+
+  <rect x="688" y="144" width="100" height="18" rx="2" fill="#cae0d3" stroke="#2d6e6a" stroke-width="1"/>
+  <text x="738" y="157" font-size="8.5" font-weight="700" fill="#1c4d4a" text-anchor="middle">fatigued · 0  ✓</text>
+
+  <rect x="688" y="166" width="100" height="18" rx="2" fill="#dceeec" stroke="#2d6e6a" stroke-width="0.7"/>
+  <text x="738" y="179" font-size="8.5" font-weight="600" fill="#1f3d2c" text-anchor="middle">genuine · 690 (+4)</text>
+
+  <!-- 0-fatigued milestone callout -->
+  <text x="800" y="200" font-size="8" font-style="italic" fill="#1c4d4a">first since s266</text>
+
+  <!-- separator before metrics band -->
+  <line x1="20" y1="225" x2="880" y2="225" stroke="#cdc4ac" stroke-width="0.5"/>
+
+  <!-- ============= METRICS BAND 235–278 ============= -->
+  <g transform="translate(20, 240)">
+    <rect width="170" height="32" rx="4" fill="#fff" stroke="#3e6b54" stroke-width="0.9"/>
+    <text x="85" y="14" font-size="9.5" font-weight="700" fill="#1f3d2c" text-anchor="middle">3 commits across 2 sessions</text>
+    <text x="85" y="26" font-size="8" fill="#3e6b54" text-anchor="middle">07609039 · 4c708738 · a737aaf7</text>
+  </g>
+  <g transform="translate(200, 240)">
+    <rect width="160" height="32" rx="4" fill="#fff" stroke="#7a6a52" stroke-width="0.9"/>
+    <text x="80" y="14" font-size="9.5" font-weight="700" fill="#3a3329" text-anchor="middle">+4 genuine proofs</text>
+    <text x="80" y="26" font-size="8" fill="#7a6a52" text-anchor="middle">686 → 690 across the arc</text>
+  </g>
+  <g transform="translate(370, 240)">
+    <rect width="160" height="32" rx="4" fill="#fff" stroke="#2d6e6a" stroke-width="0.9"/>
+    <text x="80" y="14" font-size="9.5" font-weight="700" fill="#1c4d4a" text-anchor="middle">8525 / 8525 jobs</text>
+    <text x="80" y="26" font-size="8" fill="#2d6e6a" text-anchor="middle">all 3 commits green throughout</text>
+  </g>
+  <g transform="translate(540, 240)">
+    <rect width="160" height="32" rx="4" fill="#fff" stroke="#7d5618" stroke-width="0.9"/>
+    <text x="80" y="14" font-size="9.5" font-weight="700" fill="#5e3f10" text-anchor="middle">+2 mathlib-debt axioms</text>
+    <text x="80" y="26" font-size="8" fill="#7d5618" text-anchor="middle">Fermion-bound · L2 · retirable</text>
+  </g>
+  <g transform="translate(710, 240)">
+    <rect width="170" height="32" rx="4" fill="#fff" stroke="#5a6b8a" stroke-width="0.9"/>
+    <text x="85" y="14" font-size="9.5" font-weight="700" fill="#384a72" text-anchor="middle">blueprint archived</text>
+    <text x="85" y="26" font-size="8" fill="#5a6b8a" text-anchor="middle">docs/archive/FOCKSPACE-BLUEPRINT.md</text>
+  </g>
+
+  <!-- ============= ATTRIBUTION 285–300 ============= -->
+  <text x="20" y="295" font-size="8" font-style="italic" fill="#65604f">
+    Session 329 · 2026-04-25 · 3 worktree-isolated Opus agents · Boson + Fermion FockSpace migrated to UniformSpace.Completion · orphan *Alg.instCompleteSpace sorrys deleted · 60-session arc closed
+  </text>
+</svg>

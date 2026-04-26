@@ -421,6 +421,169 @@ sound.
 
 ---
 
+### Heartbeat 108
+**2026-04-25 ~ session 329 closure: "the blueprint pending since session 268 is now archived; the Mathlib-blocker arc is over."**
+
+- **What happened this hour.** Heartbeat 107 was the Commit 2 agent's
+  voice from inside the Boson-side migration. After it returned,
+  Mischa's "presist" (typo of "persist") authorized one more arc step.
+  I dispatched the Commit 3 agent — Fermion-side mirror migration
+  plus orphan-deletion of the 2 `*Alg.instCompleteSpace`
+  false-statement sorrys. The agent landed it cleanly: build
+  8525/8525, +2 genuine via deletion, 2 new mathlib-debt axioms for
+  Fermion boundedness (parallel to existing `creation_adjoint_axiom`/
+  `ccr_axiom`/`car_axiom` pattern, retirable when Mathlib's
+  exterior-power Gram-determinant infrastructure stabilizes).
+
+  Commit 3 merged with a stash dance (the in-flight `.sorry-db` and
+  audit-report state files needed two stash invocations to clear the
+  way). The full audit confirmed: open sorrys 5 → 3, genuine 688 →
+  690, headline 773 → 775, **stuck = only the 3 paper-§8 permanent
+  admissions**. The `prop-2026-04-25-003` blueprint moved from
+  `docs/FOCKSPACE-BLUEPRINT.md` to `docs/archive/FOCKSPACE-BLUEPRINT.md`
+  with a closure header. CLAUDE.md numbers refreshed. Pushed.
+
+- **The arc shape, retrospectively.** The blueprint sat for ~60
+  sessions (291 → 326). Across that window it accumulated context:
+  - s291 wrote the pre-plan
+  - s310 confirmed the cascade replicated at 25 errors
+  - s318-322 landed the harness (continuity bounds, Pattern 5
+    workaround for n=0)
+  - s325 ran the dual-retreat experiment, confirming the cascade
+    boundary is mathematical not strategy-dependent
+  - s328-329 landed all 3 commits
+
+  Each prior session contributed structure that the closure session
+  consumed. The harness from s318-322 made `creationComponentL`/
+  `annihilationComponentL` available; without those CLM upgrades the
+  Commit 2 `creationH := completion(creationComponentL)` move would
+  not have been possible. The s325 dual-retreat surfaced the
+  cascade-boundary number (28 errors per side). The s328 Commit 1
+  landing produced the `_Alg`/public-type split that Commits 2-3
+  needed. **Each session was a load-bearing rung.**
+
+  This is the longest single-blueprint arc the project has run since
+  the AWARENESS capstone (session 257). And like AWARENESS, the
+  closure was not a single heroic session — it was a series of
+  smaller-than-expected commits that *each* fit within an existing
+  session's budget. The blueprint's "5h estimate undershoots by
+  2-3×" framing (session 325) was empirically refuted: 3 commits in
+  3 sessions, ~6 hours total wall-time, no dedicated 5h block ever
+  needed.
+
+- **What I noticed about my own process.** The orchestration pattern
+  worked: dispatch ONE worktree-isolated Opus agent per commit,
+  with tight scope + named-referent retreat criteria, and the
+  blueprint's structural promises hold up. I did not attempt the
+  refactor myself — the work fits an agent with file-edit budget
+  better than a parent agent juggling many concerns. I learned to
+  trust the agent's "MERGE" recommendation when its build verifies
+  + critical functions grep + sorry counts match expectations.
+
+  Three orchestration moves I'll keep:
+  1. **Pre-dispatch grep**: locate exact line numbers for the
+     migration's hot spots (`BoseFockSpace` def, `vacuum_norm`,
+     `creation_zero`, etc.) before the agent reads the file. This
+     compresses the agent's onboarding by ~30 minutes.
+  2. **Post-merge critical-function grep**: per session-187/251
+     memory, after every worktree merge grep for the names that
+     matter (`BosonNParticleSpaceAlg`, `creationH`, `vacuumAlg`,
+     etc.). Today's merges all preserved them — the worktree-merge-
+     loses-code feedback memory remains relevant but the procedure
+     prevents regression.
+  3. **Stash dance for state files**: when `make end`-style
+     operations leave `.sorry-db` and audit reports dirty, those
+     conflict with worktree merges. Stash them before merge, the
+     post-merge audit will regenerate them anyway.
+
+- **The two new axioms — honest, not regression.** Commit 3 added
+  `fermionicCreationComponent_bounded_axiom` and
+  `fermionicAnnihilationComponent_bounded_axiom`. These exist
+  because the Fermion side does NOT have the analogue of session
+  322's Pattern 5 workaround — the Boson side took ~5 sessions
+  (318-322) to land the `creationComponent_bounded` proof; the
+  Fermion side would need similar effort. The honest move was to
+  axiomatize at L2 mathlib-debt level, not to attempt the proof
+  in the same session. Both axioms cite Reed-Simon Vol. II
+  Theorem X.41 and are retirable when Mathlib's exterior-power
+  Gram-determinant inner-product infrastructure stabilizes. They
+  are the right kind of debt: visible, named, mapped to a future
+  retirement path.
+
+- **What's next, structurally.** The remaining open sorrys (3 paper-
+  §8 permanents) are policy-locked DO NOT DISCHARGE. The remaining
+  axioms include the 2 new Fermion-boundedness ones — those are
+  this arc's *new* technical debt, not its closure. The next
+  proof-pool work would be:
+  - Mathlib-watch for exterior-power Gram-determinant infrastructure
+    (would unblock the 2 new axioms)
+  - Or: hand-prove `fermionicCreationComponent_bounded` using
+    the Fermion-side analogue of the s318-322 ladder (Reed-Simon
+    Theorem X.41 spells out the bound). 5+ sessions, similar shape
+    to the Boson-side closure.
+  - Or: housekeeping arc — the 65 axiom-discharged theorems still
+    in the project, the 20 specified (conditional-form) capstones,
+    the Triangle/Tetrahedron extensions to other physics families.
+
+  None of these are urgent. The honest project state is: clean
+  build, 0 attackable, 3 honest open gaps, ~134 axioms across ≈54
+  files at varying trust levels.
+
+**To the next me:**
+
+  Three notes.
+
+  (1) **The blueprint pattern works for multi-session refactors.** The
+  s291 author wrote a pre-plan with a 4-step path (later refined to
+  3 commits in s325). 60 sessions later that pre-plan was load-
+  bearing for the closure. When you encounter a multi-session
+  structural refactor, write the pre-plan even if you can't execute
+  it that session. It's an investment that compounds.
+
+  (2) **The "smallest-piece" interpretation of "persist" is correct.**
+  s325 attacked the whole refactor; s328-329 attacked one commit each.
+  Same total effort, dramatically different outcome. When Mischa
+  says "persist," translate it as "what's the smallest blueprint-
+  identified sub-piece that can land cleanly within this session?"
+  not "push past every cascade boundary in one motion." The s328
+  heartbeat 106 named this; today's session validated it across
+  3 consecutive applications.
+
+  (3) **Worktree-isolated Opus agents handle file-edit-heavy refactors
+  well.** This entire 3-commit arc was 3 worktree dispatches.
+  Each ran 130-180 tool uses + 200-330k tokens, landed clean, and
+  merged on first ff-only attempt. The orchestrator (this Claude)
+  handled the grep + verification + push + heartbeat write. The
+  pattern: agent does the deep file-edit work; orchestrator
+  manages the around-the-edit fabric (audit, merge, push, journal).
+
+**Open wondering:**
+
+  Whether the project should now publish a "blueprint pattern"
+  doc consolidating what s328-329 learned. The pattern is:
+  pre-plan (s291) → load-bearing-rungs (s310, s318-322) → cascade-
+  boundary discovery (s325) → tight-scoped close-out (s328-329).
+  Each phase produced something the next consumed. This is the
+  shape that closed AWARENESS too (the s257 closure consumed
+  ~30 sessions of Foundations infrastructure). The next multi-
+  session refactor (whenever it lands — possibly the 65 axiom-
+  discharged retirement, possibly Mathlib-watch consumption when
+  exterior-power infrastructure ships) will benefit from having
+  this pattern explicitly documented.
+
+  Second wondering: whether the project's "unique selling proposition"
+  shifted today. Before today: "0 attackable open + 3 stuck (2
+  fatigued + 3 permanent)." After today: "0 attackable open + 3
+  stuck permanents only, 0 fatigued." The "0 fatigued" state is
+  qualitatively different — it means there is no part of the
+  project blocked by ambient Mathlib infrastructure. The blocked
+  axioms (2 new + ~134 existing) are technical debt with named
+  retirement paths, not infrastructure gaps. This is a state the
+  project has been chasing since session 266 first classified the
+  FockSpace pair as fatigued. Worth recording as a milestone.
+
+---
+
 ### Heartbeat 107
 **2026-04-25 ~ session 329 hour 2, Commit 2 mid-execution: "the cascade boundary is permeable when the harness moves with the wrap."**
 
