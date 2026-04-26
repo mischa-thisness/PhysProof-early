@@ -5111,6 +5111,50 @@ private lemma fermionicCreationComponent_ιMulti_norm_sq_le
     rw [← hsq_g]; ring
   exact heq.le
 
+/-- **Sector-0 corollary** (session 331): the `n = 0, g = Fin.elim0`
+    specialization of `fermionicCreationComponent_ιMulti_norm_sq_le` gives
+    a sharp bound at sector 0 on the canonical generator `ιMulti elim0`:
+    `‖c*(f) ιMulti elim0‖² ≤ ‖f‖²`.
+
+    This is a Rung-2 derived fact that anchors any future Rung-3 lift via
+    `Submodule.span_induction` (since `Λ^0 h = span {1} = span {ιMulti elim0}`,
+    every ψ ∈ Λ^0 is `c · ιMulti elim0` for some `c ∈ ℂ`). -/
+private lemma fermionicCreationComponent_ιMulti_elim0_norm_sq_le (f : h) :
+    ‖fermionicCreationComponent h f 0 (exteriorPower.ιMulti ℂ 0 (Fin.elim0))‖ ^ 2
+      ≤ ‖f‖ ^ 2 := by
+  have h_le := fermionicCreationComponent_ιMulti_norm_sq_le h (n := 0) f Fin.elim0
+  -- 0+1 = 1, factorial 1 = 1, product over Fin 0 is 1
+  simpa using h_le
+
+/-! #### Rung 3a (session 331, partial): structural lemmas for sector-0 lift.
+
+The `Λ^0 h` sector is 1-dimensional, isomorphic to `ℂ` via the algebra
+embedding `ℂ → ExteriorAlgebra ℂ h`.  Every element of `Λ^0 h` is a
+scalar multiple of the canonical generator `ιMulti elim0`, whose
+underlying ExteriorAlgebra element is `1`.
+
+The Boson side has analogous machinery (`sym_zero_pure_form`,
+`sym_zero_smul_tprod_norm`) — the Pattern 5 def-unfolding tax that
+plagued sessions 320-322 lives at sector 0 (the base case of induction)
+because of the special `Sym^0 h ≅ ℂ` (via `bosonZeroInner` /
+`symZeroToℂ`).
+
+For fermions, sector 0 is structurally simpler: `⋀^0 h = (ι.range)^0 = 1
+= Submodule.span {1}`, no quotient. But the same Pattern-5-style trap
+applies because `ψ : FermionNParticleSpaceAlg h 0 = ↥(⋀^0 h)` is a
+`Subtype` whose `Norm` instance comes via `InnerProductSpace.Core.toNormedAddCommGroup`
+on `fermionSectorCore` — which is *opaque* in terms of how scalar
+multiplication interacts with `Subtype.val`. The Boson workaround
+(unfolding the inner product to its concrete `bosonZeroInner` form) was
+the load-bearing structural insight; the fermion analogue would need
+a `fermion_zero_pure_form` + `fermion_zero_smul_ιMulti_elim0_norm`
+ladder paralleling the Boson `sym_zero_*` infrastructure.
+
+This represents 1-2 sessions of additional work and is left for a
+future session. -/
+
+
+
 /-- **Mathlib debt axiom (session 329):** boundedness of fermionic creation
     component map.
 
@@ -5130,6 +5174,15 @@ private lemma fermionicCreationComponent_ιMulti_norm_sq_le
     `bosonGramPerm_abs_le` (Pattern 5 workaround relocated into FockSpace.lean
     to access private `bosonZeroInner` machinery); the Fermion analogue would
     follow the same template once its Gram-det inequality lemma is built.
+
+    **Session 331 partial-progress** (Rungs 1-2 of the boson-mirror ladder
+    landed): `fermionGramDet_abs_le` (Hadamard-via-triangle), the
+    bridge identity `fermionicCreationComponent_ιMulti`, the pure-tensor bound
+    `fermionicCreationComponent_ιMulti_norm_sq_le`, and the sector-0
+    specialization `fermionicCreationComponent_ιMulti_elim0_norm_sq_le` are
+    all proven. The remaining rungs (sesquilinear lift to general elements via
+    `Submodule.span_induction` + adjoint-reduction OR sector-CAR identity)
+    require multi-session work parallel to s319-s322 for Boson.
 
     **References.** Reed & Simon Vol. II, Theorem X.41 and surrounding
     material; Bratteli-Robinson Vol. 2, Lemma 5.2.4 (fermionic creation
