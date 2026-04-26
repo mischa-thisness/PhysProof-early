@@ -1,15 +1,15 @@
 {
-  "generated": "2026-04-25T19:08:18.305229",
+  "generated": "2026-04-26T09:28:23.463012",
   "stats": {
-    "total_findings": 20,
+    "total_findings": 18,
     "critical": 0,
     "high": 0,
     "medium": 0,
     "weak": 0,
     "low": 0,
     "files_audited": 221,
-    "files_with_findings": 9,
-    "files_clean": 212,
+    "files_with_findings": 8,
+    "files_clean": 213,
     "integrity_avg": 94
   },
   "findings": [
@@ -36,34 +36,24 @@
       "declaration": "os1VanishingRate_tendsto_zero"
     },
     {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1489,
-      "declaration": "BosonNParticleSpaceAlg.instCompleteSpace"
-    },
-    {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2319,
-      "declaration": "FermionNParticleSpaceAlg.instCompleteSpace"
-    },
-    {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1267,
+      "line": 1276,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1269,
+      "line": 1278,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1271,
+      "line": 1280,
       "declaration": "freeScalarField_twoPoint"
     },
     {
@@ -1544,7 +1534,7 @@
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
       "id": "fockspace_continuity_harness",
-      "label": "FockSpace Continuity Harness (Step 1+2 of FockSpace refactor)",
+      "label": "FockSpace Continuity Harness (legacy \u2014 content migrated to FockSpace.lean s329)",
       "phase": 0,
       "integrity": 100,
       "findings": 0
@@ -1668,7 +1658,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-25"
+      "auditDate": "2026-04-26"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1772,7 +1762,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-25"
+      "auditDate": "2026-04-26"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-25T21:15:32-06:00 -->
+<!-- Last updated: 2026-04-26T09:43:49-06:00 -->
 
 ## Current Project State
 
@@ -678,7 +678,16 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       329 sessions
+       330 sessions
 
 ### Next Priority
-(check latest journal)
+The project sits at an unusual state — 0 attackable, 0 fatigued, 3
+permanent. The autonomous loop's `check_regime` gate will likely classify
+the next iteration as **LAND** unless a new housekeeping signal surfaces
+or a non-loop directive opens new territory.
+
+### Concrete next-target candidates (no immediate proof work, but seeded):
+
+1. **None on the open-sorry surface.** All 3 open sorrys are permanent
+   admissions; project policy forbids attempting them. The autonomous
+   loop should not targ

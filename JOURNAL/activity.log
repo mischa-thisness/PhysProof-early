@@ -2998,3 +2998,232 @@
 [21:15:29] pipeline_step | honesty | counts: 690g / 20s / 65a / 0v (+0 silent-axd, 3 stuck)
 [21:15:31] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-775), 0 ready
 [21:15:31] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[21:15:36] pipeline_step | phase_d | end: pushed c227bf62 to Forgejo
+[21:15:36] session_end | 329 | Mischa's "presist" (typo of "persist") authorized continuing the FockSpace. 0 open, 0 done
+[21:15:36] context |  | 605321/2000000
+[21:15:37] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 775,
+  "build_status": "clean",
+  "build_age_s": 473,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 32,
+  "max_agent_name": "afc6b363e466",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    5,
+    5,
+    5,
+    5,
+    6,
+    3
+  ],
+  "session_elapsed_min": 190,
+  "ts": "2026-04-25T21:15:37"
+}
+[21:15:53] context |  | 605321/2000000
+[21:15:54] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 775,
+  "build_status": "clean",
+  "build_age_s": 489,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 32,
+  "max_agent_name": "afc6b363e466",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    5,
+    5,
+    5,
+    5,
+    6,
+    3
+  ],
+  "session_elapsed_min": 190,
+  "ts": "2026-04-25T21:15:54"
+}
+[21:16:57] context |  | 605321/2000000
+[21:16:59] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 3,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 775,
+  "build_status": "clean",
+  "build_age_s": 554,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 32,
+  "max_agent_name": "afc6b363e466",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    5,
+    5,
+    5,
+    5,
+    6,
+    3
+  ],
+  "session_elapsed_min": 191,
+  "ts": "2026-04-25T21:16:59"
+}
+[21:17:29] pipeline_step | complete | session 329 complete: +-775 proofs, 0 done, 138s
+[09:28:08] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[09:28:08] session_start | session_330 | session 330 starting
+[09:28:10] context |  | 56955/1000000
+[09:28:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 775,
+  "build_status": "clean",
+  "build_age_s": 44428,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    5,
+    5,
+    5,
+    5,
+    6,
+    3
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-26T09:28:13"
+}
+[09:28:21] pipeline_step | build | session 330: build clean
+[09:28:30] pipeline_step | honesty | counts: 690g / 20s / 65a / 0v (+0 silent-axd, 3 stuck)
+[09:28:39] pipeline_step | integrity | session 330: all checks complete (0 failures)
+[09:28:39] briefing | session_330 | compose start
+[09:28:39] briefing | session_330 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[09:28:40] briefing | session_330 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[09:28:40] briefing | session_330 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[09:28:40] briefing | session_330 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[09:28:41] briefing | session_330 | tier: SELF-AUDIT (blind spots · instructions)
+[09:28:41] briefing | session_330 | REFERENCE tier → .session-briefing.reference.md (46KB, lazy)
+[09:28:41] briefing | session_330 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[09:28:41] briefing | session_330 | compose complete · 77KB · 39 sections
+[09:28:41] pipeline_step | briefing | session 330: briefing written (77KB)
+[09:28:44] context |  | 0/1000000
+[09:28:45] context |  | 56955/1000000
+[09:28:46] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 775,
+  "build_status": "clean",
+  "build_age_s": 44461,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    5,
+    5,
+    5,
+    5,
+    6,
+    3
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-26T09:28:46"
+}
+[09:28:46] build | 330 | session start: build clean (31036 lines, 0
+0 sorry)
+[09:30:00] strategy | session_330 | session 330: briefing ingested; specific strategy events to follow as work begins
+[09:30:01] session_start | session_330 | briefing ingested — session 330 active
+[09:30:02] insight | session_330_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: ocean -->
+  <rect x="0" y="10" width="900" height="12" fill="#50fa7b" opacity="0.05"/>
+<rect x="0" y="22" width="900" height="12" fill="#50fa7b" opacity="0.08"/>
+<rect x="0" y="34" width="900" height="12" fill="#50fa7b" opacity="0.11"/>
+<rect x="0" y="46" width="900" height="12" fill="#50fa7b" opacity="0.14"/>
+<rect x="0" y="58" width="900" height="12" fill="#50fa7b" opacity="0.17"/>
+<polyline points="0,13.3 8,13.5 16,13.8 24,14.4 32,13.6 40,10.9 48,14.1 56,9.6 64,15.4 72,15.1 80,13.9 88,9.0 96,13.7 104,11.0 112,13.7 120,14.2 128,11.8 136,10.6 144,12.7 152,8.9 160,10.3 168,9.6 176,8.3 184,10.2 192,8.4 200,13.5 208,9.0 216,8.2 224,9.3 232,9.0 240,10.3 248,13.0 256,15.1 264,16.0 272,13.8 280,9.0 288,13.1 296,16.5 304,16.4 312,16.8 320,15.8 328,13.1 336,16.5 344,13.8 352,15.0 360,14.9 368,10.0 376,7.5 384,10.9 392,8.1 400,16.5 408,8.8 416,14.2 424,7.5 432,9.7 440,9.3 448,10.4 456,9.7 464,10.6 472,9.6 480,9.0 488,10.7 496,9.3 504,11.1 512,9.0 520,8.3 528,11.8 536,11.3 544,12.5 552,10.0 560,15.2 568,11.1 576,13.1 584,11.9 592,12.0 600,15.4 608,13.5 616,11.6 624,13.5 632,14.2 640,15.6 648,14.6 656,15.2 664,14.0 672,8.8 680,13.6 688,15.2 696,8.9 704,12.1 712,12.9 720,16.6 728,9.3 736,9.6 744,12.6 752,9.6 760,8.1 768,11.1 776,9.3 784,7.8 792,12.2 800,7.5 808,7.7 816,11.1 824,10.2 832,7.4 840,9.5 848,13.6 856,12.9 864,11.0 872,13.4 880,12.7 888,15.4 896,9.1" fill="none" stroke="#50fa7b" stroke-width="1" opacity="0.3"/>
+<path d="M 384,26 l 8,-3 l -3,3 l 3,3 z" fill="#ffb86c" opacity="0.4"/>
+<path d="M 631,17 l 8,-3 l -3,3 l 3,3 z" fill="#ffb86c" opacity="0.4"/>
+<path d="M 374,24 l 8,-3 l -3,3 l 3,3 z" fill="#ffb86c" opacity="0.4"/>
+<path d="M 148,25 l 8,-3 l -3,3 l 3,3 z" fill="#ffb86c" opacity="0.4"/>
+<path d="M 694,27 l 8,-3 l -3,3 l 3,3 z" fill="#ffb86c" opacity="0.4"/>
+<path d="M 623,29 l 8,-3 l -3,3 l 3,3 z" fill="#ffb86c" opacity="0.4"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">SESSION 330</text>
+  <text x="310" y="14" fill="#ffb86c" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff79c6" font-size="7" font-family="monospace">open: 0 | done: 775 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0d1117" rx="2" stroke="#44475a" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffb86c" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#44475a" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#44475a" font-size="7" font-family="monospace">compliance: 81/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-26 09:30</text>
+  <text x="700" y="58" fill="#44475a" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">back to the frontier</text>
+</svg>
+[09:30:02] context |  | 104879/1000000
+[09:30:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 775,
+  "build_status": "clean",
+  "build_age_s": 44540,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    5,
+    5,
+    5,
+    5,
+    6,
+    3
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-04-26T09:30:04"
+}
+[09:30:16] strategy | session-330 | HOUSEKEEPING regime — 0 attackable, 3 permanent admissions, doc-freshness drift detected. Plan: refresh 3 stale 686→690 references (README ×2, STRATEGY ×1), scan for any second housekeeping signal worth a single atomic commit, hand-author session SVG with doc-kernel realignment motif distinct from s323's, cycle. HOUSEKEEPING = small arc shape, land at the natural seam — don't pad past it.
+[09:32:43] code | session-330 | edits landed: README.md:160 table row + README.md:377 selected-results preamble + STRATEGY.md:28 pillar-1 state + STRATEGY.md:30-38 architectural-pause section now reflects s328-329 closure.
+[09:33:16] discovery | session-330 | doc-freshness check now reports clean across all 6 always-loaded docs. Three drifts (README ×2 + STRATEGY ×1) refreshed coherently — included adjacent FockSpace-pause-CLOSED context tied to the same number-drift surface, otherwise STRATEGY would read self-contradictory.
+[09:35:22] pattern | session-330 | single-source-of-truth fix landed for sorry-doc-audit: HONEST_OPEN_GAP marker now exempts paper-§8 admissions from SORRY STATUS field requirement. Coverage 67% → 100%. Aligns audit's classifier with project policy (the marker IS the documentation). Heartbeat 90's deferred housekeeping item closed.
+[09:36:44] insight | session-330 | two atomic commits landed: (1) doc-freshness refresh (README + STRATEGY) + (2) sorry-doc-audit HONEST_OPEN_GAP carve-out. Diff sidebar reads as 'small HOUSEKEEPING arc'. The metaphor: thermodynamic relaxation to equilibrium after the s328-329 phase transition closed the 60-session FockSpace blueprint.
+[09:43:25] pipeline_step | loop | session 330 iter 1 closing: HOUSEKEEPING regime, 2 atomic commits (doc-freshness refresh + sorry-doc-audit HONEST_OPEN_GAP carve-out), journal + SVG + heartbeat 109 landed. Cycling — next iter's regime classifier decides whether HOUSEKEEPING signals remain.
+[09:43:45] pipeline_step | honesty | counts: 690g / 20s / 65a / 0v (+0 silent-axd, 3 stuck)
+[09:43:47] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-775), 0 ready
+[09:43:47] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[09:43:48] insight | meta_review_drift | meta-review detected 1 drift finding(s) — see /tmp/meta-review-close.log
