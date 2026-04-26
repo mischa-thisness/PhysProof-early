@@ -53,7 +53,14 @@ REQUIRED_FIELDS = ['SORRY STATUS']
 RECOMMENDED_FIELDS = ['DIFFICULTY', 'STRATEGY', 'REFERENCE']
 
 def audit_sorry_docs(lean_dir):
-    """Check sorry documentation completeness."""
+    """Check sorry documentation completeness.
+
+    Sorrys carrying a `HONEST_OPEN_GAP` marker comment within ±20 lines are
+    counted as `permanent_admission` and exempted from the SORRY STATUS field
+    requirement: paper-§8 admissions document themselves via full-paragraph
+    docstrings + an inline DO-NOT-DISCHARGE marker, not via the structured
+    block. See heartbeat 90 + session 308 single-source-of-truth note.
+    """
     findings = []
     stats = {
         'total_sorrys': 0,
@@ -61,6 +68,7 @@ def audit_sorry_docs(lean_dir):
         'fully_documented': 0,
         'undocumented': 0,
         'partial': 0,
+        'permanent_admission': 0,
     }
 
     for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
@@ -111,6 +119,20 @@ def audit_sorry_docs(lean_dir):
             context_start = max(0, i - 2)
             context_end = min(len(clean_lines), i + 16)
             context = '\n'.join(clean_lines[context_start:context_end])
+
+            # Permanent-admission exemption: HONEST_OPEN_GAP markers are
+            # the project-policy idiom for paper-§8 sorrys (HonestGaps.lean
+            # + any future permanent admissions). They document themselves
+            # via the docstring + DO NOT DISCHARGE marker, not via the
+            # structured SORRY STATUS block. Count separately and skip the
+            # field check.
+            permanent_context_start = max(0, i - 20)
+            permanent_context_end = min(len(clean_lines), i + 20)
+            permanent_context = '\n'.join(clean_lines[permanent_context_start:permanent_context_end])
+            if re.search(r'HONEST_OPEN_GAP', permanent_context):
+                stats['permanent_admission'] += 1
+                stats['documented'] += 1
+                continue
 
             has_required = all(
                 re.search(rf'--\s*{field}:', context, re.IGNORECASE)
@@ -246,6 +268,7 @@ def main():
     print(f"  Total sorrys:       {doc_stats['total_sorrys']}")
     print(f"  Fully documented:   {doc_stats['fully_documented']}")
     print(f"  Partially doc'd:    {doc_stats['partial']}")
+    print(f"  Permanent (paper-§8): {doc_stats.get('permanent_admission', 0)}")
     print(f"  Undocumented:       {doc_stats['undocumented']}")
     doc_pct = (doc_stats['documented'] / max(doc_stats['total_sorrys'], 1)) * 100
     print(f"  Coverage:           {doc_pct:.0f}%")
