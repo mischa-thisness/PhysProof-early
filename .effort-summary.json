@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-26T00:16:35Z",
+  "generated_at": "2026-04-26T01:03:17Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -9,13 +9,13 @@
   },
   "counts": {
     "total_open": 5,
-    "total_attackable": 0,
-    "total_fatigued_blocker": 2,
+    "total_attackable": 2,
+    "total_fatigued_blocker": 0,
     "total_permanent": 3,
-    "red": 0,
+    "red": 2,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 0,
+    "zero_attempts": 2,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -35,6 +35,60 @@
     "verification"
   ],
   "targets": [
+    {
+      "name": "instance BosonNParticleSpaceAlg.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1486,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "instance FermionNParticleSpaceAlg.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2316,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
     {
       "name": "theorem is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -110,60 +164,6 @@
       "postmortem_written": false,
       "ladder_max_step": 0,
       "family_counts": {},
-      "sessions_touched": [],
-      "unmet": []
-    },
-    {
-      "name": "instance BosonNParticleSpace.instCompleteSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1486,
-      "status": "stuck",
-      "difficulty": "hard",
-      "tags": [
-        "mathlib-blocker",
-        "completeness",
-        "infinite-dim-algebraic-tensor"
-      ],
-      "class": "fatigued_blocker",
-      "verdict": "N/A",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {
-        "legacy": 1
-      },
-      "sessions_touched": [],
-      "unmet": []
-    },
-    {
-      "name": "instance FermionNParticleSpace.instCompleteSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2254,
-      "status": "stuck",
-      "difficulty": "hard",
-      "tags": [
-        "mathlib-blocker",
-        "completeness",
-        "infinite-dim-algebraic-tensor"
-      ],
-      "class": "fatigued_blocker",
-      "verdict": "N/A",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {
-        "legacy": 1
-      },
       "sessions_touched": [],
       "unmet": []
     }

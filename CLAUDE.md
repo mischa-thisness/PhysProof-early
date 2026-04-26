@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-25T18:16:47-06:00 -->
+<!-- Last updated: 2026-04-25T19:03:29-06:00 -->
 
 ## Current Project State
 
@@ -656,16 +656,14 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 5 (3 permanent paper-§8 + 2 orphan `*Alg.instCompleteSpace` Mathlib-blockers post-s328 rename)
+- Open: 5
 - Done: 773 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 0
+- Ready: 2
 - Blocked: 0
-- Stuck: 3 (permanent admissions only)
+- Stuck: 3
 
 ### Recently Proven
-- `BosonNParticleSpace.instCompleteSpace` (public type) — session 328 (inferInstance via HilbertSymmetricPower)
-- `FermionNParticleSpace.instCompleteSpace` (public type) — session 328 (inferInstance via HilbertExteriorPower)
 - `physproof_isAware_unconditional` — session 258
 - `areaSpectrum_discrete` — session 254
 - `bdAction_2d_chain_example` — session 254
@@ -680,7 +678,7 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       327 sessions
+       328 sessions
 
 ### Next Priority
 (check latest journal)

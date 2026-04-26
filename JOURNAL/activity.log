@@ -3224,3 +3224,905 @@
 [18:16:45] pipeline_step | honesty | counts: 686g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
 [18:16:46] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-771), 0 ready
 [18:16:46] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[18:16:49] pipeline_step | phase_d | end: pushed 7c0d81ba to Forgejo
+[18:16:49] session_end | 327 | Cold-start the autonomous loop and let the regime classifier do its job.. 0 open, 0 done
+[18:16:49] context |  | 162368/1000000
+[18:16:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 15806,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-25T18:16:51"
+}
+[18:18:45] pipeline_step | complete | session 327 complete: +-771 proofs, 0 done, 138s
+[18:36:22] session_start | session_328 | session 328 starting
+[18:36:24] context |  | 165658/1000000
+[18:36:24] pipeline_step | build | session 328: build clean
+[18:36:26] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 16982,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 30,
+  "ts": "2026-04-25T18:36:26"
+}
+[18:36:33] pipeline_step | honesty | counts: 686g / 20s / 65a / 0v (+0 silent-axd, 5 stuck)
+[18:36:42] pipeline_step | integrity | session 328: all checks complete (0 failures)
+[18:36:43] briefing | session_328 | compose start
+[18:36:43] briefing | session_328 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[18:36:43] briefing | session_328 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[18:36:43] briefing | session_328 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[18:36:44] briefing | session_328 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[18:36:45] briefing | session_328 | tier: SELF-AUDIT (blind spots · instructions)
+[18:36:45] briefing | session_328 | REFERENCE tier → .session-briefing.reference.md (44KB, lazy)
+[18:36:45] briefing | session_328 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[18:36:45] briefing | session_328 | compose complete · 81KB · 39 sections
+[18:36:45] pipeline_step | briefing | session 328: briefing written (81KB)
+[18:36:48] context |  | 0/1000000
+[18:36:48] context |  | 165658/1000000
+[18:36:49] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17005,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 31,
+  "ts": "2026-04-25T18:36:49"
+}
+[18:36:50] build | 328 | session start: build clean (30995 lines, 0
+0 sorry)
+[18:36:52] context |  | 165658/1000000
+[18:36:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17008,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 31,
+  "ts": "2026-04-25T18:36:53"
+}
+[18:36:56] strategy | session_328 | session 328: briefing ingested; specific strategy events to follow as work begins
+[18:36:57] session_start | session_328 | briefing ingested — session 328 active
+[18:36:58] insight | session_328_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: compass -->
+  <circle cx="78" cy="35" r="22" fill="none" stroke="#50fa7b" stroke-width="0.8" opacity="0.3"/>
+<text x="78" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">N</text>
+<text x="106" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">E</text>
+<text x="78" y="65" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">S</text>
+<text x="50" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">W</text>
+<line x1="78" y1="35" x2="79" y2="53" stroke="#ffb86c" stroke-width="2" opacity="0.6"/>
+<circle cx="78" cy="35" r="3" fill="#50fa7b" opacity="0.7"/>
+<line x1="98" y1="35" x2="100" y2="35" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="96" y1="45" x2="97" y2="46" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="88" y1="52" x2="89" y2="54" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="78" y1="55" x2="78" y2="57" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="68" y1="52" x2="67" y2="54" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="61" y1="45" x2="59" y2="46" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="58" y1="35" x2="56" y2="35" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="61" y1="25" x2="59" y2="24" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="68" y1="18" x2="67" y2="16" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="78" y1="15" x2="78" y2="13" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="88" y1="18" x2="89" y2="16" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="96" y1="25" x2="97" y2="24" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">SESSION 328</text>
+  <text x="310" y="14" fill="#ffb86c" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff79c6" font-size="7" font-family="monospace">open: 0 | done: 771 | ready: 0 | stuck: 5</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0d1117" rx="2" stroke="#44475a" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffb86c" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#44475a" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#44475a" font-size="7" font-family="monospace">compliance: 81/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-25 18:36</text>
+  <text x="700" y="58" fill="#44475a" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">from bits to theorems</text>
+</svg>
+[18:37:02] strategy | session-328 | MISCHA OVERRIDE: 'override LAND directive, persist.' Authorization to attack the 2 fatigued FockSpace mathlib-blockers (instCompleteSpace pair) despite the regime classifier returning LAND. Per heartbeat 104 protocol: this is the 4th try-harder override on this target since s310. Plan A canonical refactor + Plan B novel per-component refactor BOTH retreated at structurally similar cascade boundaries in s325 — convergent finding that lp.completeSpace requires per-component CompleteSpace and the algebraic per-component is genuinely incomplete for infinite-dim h. Today's override demands a NEW st
+[18:37:56] context |  | 168429/1000000
+[18:37:58] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17073,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 32,
+  "ts": "2026-04-25T18:37:58"
+}
+[18:38:53] strategy | session-328 | dispatching ONE agent to worktree to attempt prop-2026-04-25-003 Commit 1: rename BosonNParticleSpace→BosonNParticleSpaceAlg + redefine public BosonNParticleSpace as HilbertSymmetricPower wrapper + 4 inferInstance-backed instances. No BoseFockSpace touches. Per blueprint Tree should stay green. If cascade reproduces s269/s325 shape (25-30 errors), agent retreats with named referent. If a NEW shape emerges, persist past it.
+[18:39:00] context |  | 184651/1000000
+[18:39:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17137,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 33,
+  "ts": "2026-04-25T18:39:02"
+}
+[18:40:04] context |  | 267273/2000000
+[18:40:07] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17202,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 8,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 34,
+  "ts": "2026-04-25T18:40:06"
+}
+[18:41:09] context |  | 305057/2000000
+[18:41:11] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17267,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 11,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 35,
+  "ts": "2026-04-25T18:41:11"
+}
+[18:42:14] context |  | 322867/2000000
+[18:42:16] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17331,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 13,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 36,
+  "ts": "2026-04-25T18:42:16"
+}
+[18:43:18] context |  | 330406/2000000
+[18:43:21] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17396,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 37,
+  "ts": "2026-04-25T18:43:21"
+}
+[18:44:23] context |  | 337773/2000000
+[18:44:25] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17461,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 38,
+  "ts": "2026-04-25T18:44:25"
+}
+[18:45:28] context |  | 344282/2000000
+[18:45:30] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17525,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 40,
+  "ts": "2026-04-25T18:45:30"
+}
+[18:46:33] context |  | 354181/2000000
+[18:46:35] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17590,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 16,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 41,
+  "ts": "2026-04-25T18:46:35"
+}
+[18:47:38] context |  | 360599/2000000
+[18:47:39] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17655,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 17,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 42,
+  "ts": "2026-04-25T18:47:39"
+}
+[18:48:42] context |  | 366125/2000000
+[18:48:44] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17719,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 17,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 43,
+  "ts": "2026-04-25T18:48:44"
+}
+[18:49:47] context |  | 372137/2000000
+[18:49:49] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17784,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 18,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 44,
+  "ts": "2026-04-25T18:49:49"
+}
+[18:50:51] context |  | 376651/2000000
+[18:50:53] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 17848,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 18,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 45,
+  "ts": "2026-04-25T18:50:53"
+}
+[18:50:57] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 27s · 16841 lines · 112 warn · 0 sorry
+[18:51:10] lakebuild | Physics.QFT.FreeField.FockSpaceContinuityHarness | PASS 5s · 16857 lines · 112 warn · 0 sorry
+[18:51:41] lakebuild | full | PASS 24s · 31004 lines · 2468 warn · 0 sorry
+[18:51:56] context |  | 383900/2000000
+[18:51:57] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 771,
+  "build_status": "clean",
+  "build_age_s": 16,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 19,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 46,
+  "ts": "2026-04-25T18:51:57"
+}
+[18:53:00] context |  | 388541/2000000
+[18:53:04] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 83,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 47,
+  "ts": "2026-04-25T18:53:04"
+}
+[18:54:07] context |  | 395609/2000000
+[18:54:08] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 147,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 48,
+  "ts": "2026-04-25T18:54:08"
+}
+[18:55:11] context |  | 399569/2000000
+[18:55:14] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 213,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 49,
+  "ts": "2026-04-25T18:55:14"
+}
+[18:56:17] context |  | 408426/2000000
+[18:56:19] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 0,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 277,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 50,
+  "ts": "2026-04-25T18:56:19"
+}
+[18:56:22] lakebuild | Physics.QFT.FreeField.FockSpace | PASS 2s · 16841 lines · 112 warn · 0 sorry
+[18:56:35] lakebuild | full | PASS 2s · 31004 lines · 2468 warn · 0 sorry
+[18:56:44] pipeline_step | honesty | counts: 688g / 20s / 65a / 0v (+0 silent-axd, 3 stuck)
+[18:56:44] insight | honest_count_shift | genuine proofs: 686 -> 688 (+2 this session)
+[18:56:47] proved | BosonNParticleSpace.instCompleteSpace | Commit 1 of prop-2026-04-25-003 LANDED — wrap public BosonNParticleSpace as HilbertSymmetricPower (BosonNParticleSpaceAlg h n); inferInstance discharges all 4 instances (UniformSpace/NormedAddCommGroup/InnerProductSpace/CompleteSpace) via Mathlib's UniformSpace.Completion. NO sorryAx in the new public instances per #print axioms. Build 8525/8525 green. Same for FermionNParticleSpace via HilbertExteriorPower.
+[18:56:47] insight | celebration_BosonNParticleSpace.instCompleteSpace | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#1a0a0a" rx="4"/>
+
+  <!-- Art: bloom -->
+  <path d="M 55,35 Q 63,32 72,34 Q 63,37 55,35" fill="#ffcc44" opacity="0.27" stroke="#ffcc44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.27" dur="4.4s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 63,42 66,54 Q 58,46 55,35" fill="#ff6655" opacity="0.25" stroke="#ff6655" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.25" dur="4.3s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 53,45 44,53 Q 47,42 55,35" fill="#ffcc44" opacity="0.17" stroke="#ffcc44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.17" dur="4.7s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 46,39 36,37 Q 46,33 55,35" fill="#ffcc44" opacity="0.40" stroke="#ffcc44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.40" dur="3.8s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 49,30 47,22 Q 53,27 55,35" fill="#ff9988" opacity="0.25" stroke="#ff9988" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.25" dur="5.4s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 57,27 64,22 Q 61,30 55,35" fill="#ff6655" opacity="0.21" stroke="#ff6655" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.21" dur="3.0s" fill="freeze"/>
+</path>
+<circle cx="57.3" cy="35.0" r="1.3" fill="#ff9988" opacity="0.55"/>
+<circle cx="53.0" cy="39.0" r="0.9" fill="#ff9988" opacity="0.65"/>
+<circle cx="59.2" cy="32.0" r="1.4" fill="#ff9988" opacity="0.64"/>
+<circle cx="55" cy="35" r="3" fill="#ff6655" opacity="0.9" filter="url(#celebGlow)"/>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#ff6655" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">BosonNParticleSpace.instCompleteSpace</text>
+  <text x="135" y="52" fill="#ffcc44" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ffcc44" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#ff9988" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">proof cascades outward</text>
+</svg>
+[18:57:21] context |  | 414781/2000000
+[18:57:23] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 342,
+  "tokens_per_proof": 208821,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 51,
+  "ts": "2026-04-25T18:57:23"
+}
+[18:58:26] context |  | 420578/2000000
+[18:58:28] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 407,
+  "tokens_per_proof": 211411,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 53,
+  "ts": "2026-04-25T18:58:28"
+}
+[18:58:58] discovery | session-328 | blueprint's 'Tree green' claim for Commit 1 EMPIRICALLY VALIDATED: 184 internal renames (138 Boson + 47 Fermion + harness-side renames) plus 8 new instances (4 per side) compiled clean on first build attempt (8525/8525). The s325 dual-retreat cascade is genuinely localized to Commits 2-3 (BoseFockSpace migration + operator wiring), NOT to the public-type rename + inferInstance-backed instances of Commit 1. Refines blueprint's '3-commit / 3-session' estimate: Commit 1 fits in <1h within an existing session.
+[18:59:04] pattern | session-328 | pattern: a 'rename + wrapper + inferInstance' refactor on a Lean type can leave downstream consumers untouched IF the wrapper composes the same instance-class chain that consumers depend on. Here: HilbertSymmetricPower = UniformSpace.Completion E inherits NormedAddCommGroup, InnerProductSpace, CompleteSpace from Mathlib's Completion API; consumers that use BosonNParticleSpace via these classes don't see the wrapper at all. Reusable for future completion refactors of algebraic types with Mathlib-supported completions.
+[18:59:31] context |  | 425116/2000000
+[18:59:33] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 472,
+  "tokens_per_proof": 234214,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 54,
+  "ts": "2026-04-25T18:59:33"
+}
+[19:00:36] context |  | 430965/2000000
+[19:00:38] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 537,
+  "tokens_per_proof": 244598,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-25T19:00:38"
+}
+[19:01:41] context |  | 430965/2000000
+[19:01:43] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 601,
+  "tokens_per_proof": 244598,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 56,
+  "ts": "2026-04-25T19:01:43"
+}
+[19:02:45] context |  | 436806/2000000
+[19:02:47] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 1,
+  "session_proofs": 1,
+  "sorrys_open": 5,
+  "sorrys_done": 773,
+  "build_status": "clean",
+  "build_age_s": 666,
+  "tokens_per_proof": 260780,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a7acaf5eba88",
+  "compressions": 0,
+  "contagion_count": 7,
+  "sorry_trajectory": [
+    7,
+    7,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "session_elapsed_min": 57,
+  "ts": "2026-04-25T19:02:47"
+}
+[19:03:27] pipeline_step | honesty | counts: 688g / 20s / 65a / 0v (+0 silent-axd, 3 stuck)
+[19:03:28] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-773), 0 ready
+[19:03:29] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

@@ -1,12 +1,33 @@
 {
-  "generated": "2026-04-25T18:16:46.708640",
+  "generated": "2026-04-25T19:03:29.019719",
   "stats": {
-    "total": 0,
+    "total": 2,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 0,
+    "valid": 2,
     "duplicate_sets": 0
   },
-  "results": [],
+  "results": [
+    {
+      "name": "BosonNParticleSpaceAlg.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1486,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable instance BosonNParticleSpaceAlg.instCompleteSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115) : CompleteSpace (BosonNParticleSpaceAlg h n) := sorry",
+      "goal_state": null
+    },
+    {
+      "name": "FermionNParticleSpaceAlg.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2316,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable instance FermionNParticleSpaceAlg.instCompleteSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115) : CompleteSpace (FermionNParticleSpaceAlg h n) := sorry",
+      "goal_state": null
+    }
+  ],
   "duplicates": {}
 }
