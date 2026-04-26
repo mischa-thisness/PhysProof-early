@@ -34,6 +34,41 @@ LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 CONTAGION_DB = os.path.join(PROJECT_DIR, ".contagion-db")
 OUTPUT = os.path.join(PROJECT_DIR, ".axiom-stratification.json")
+MATHLIB_DEBT_LEAN = os.path.join(LEAN_DIR, "Axioms", "MathLibDebt.lean")
+
+
+def load_mathlib_debt_items():
+    """Extract the canonical Mathlib-debt axiom names from
+    `PhysProof/Axioms/MathLibDebt.lean`'s `mathlibDebtItems` list.
+
+    These names are the project's authoritative declaration that an axiom is
+    Mathlib-debt (level 2), regardless of where the axiom is *declared*. The
+    convention (session 250+) declares each Mathlib-debt axiom adjacent to its
+    consumer (e.g. `hermitian_eigenvalues₀_continuous` lives in
+    `NeuralGapDetection.lean`, not in `MathLibDebt.lean`), but the central list
+    in `mathlibDebtItems` is the single source of truth for classification.
+
+    Session 333: this loader was added to fix 12 systematically misclassified
+    Mathlib-debt axioms that the prior file-path-based rule missed.
+    """
+    if not os.path.exists(MATHLIB_DEBT_LEAN):
+        return set()
+    try:
+        with open(MATHLIB_DEBT_LEAN, encoding='utf-8', errors='replace') as f:
+            content = f.read()
+    except Exception:
+        return set()
+    # Match the `def mathlibDebtItems : List String := [ ... ]` block.
+    m = re.search(
+        r'def\s+mathlibDebtItems\s*:\s*List\s+String\s*:?=\s*\[(.*?)\]',
+        content, re.DOTALL)
+    if not m:
+        return set()
+    block = m.group(1)
+    # Extract every double-quoted string. Lean comments are stripped out by the
+    # quoted-string regex naturally — comments cannot contain unescaped `"`.
+    names = re.findall(r'"([^"\\]+)"', block)
+    return set(names)
 
 LEVEL_NAMES = {
     0: "Lean Kernel",
@@ -66,6 +101,11 @@ REFERENCE_PATTERNS = [
     r"TEXTBOOK:", r"PAPER:", r"doi:", r"arXiv:",
     r"Reference:", r"REFERENCE:",
 ]
+
+# Authoritative Mathlib-debt axiom names. Loaded once at module import time
+# from `PhysProof/Axioms/MathLibDebt.lean`. See `load_mathlib_debt_items` for
+# rationale (session 333).
+MATHLIB_DEBT_NAMES = load_mathlib_debt_items()
 
 
 def find_all_axioms():
@@ -163,6 +203,16 @@ def classify_axiom(ax):
     # Level 2: Mathlib debt axioms
     if 'MathLibDebt' in filepath or 'mathlibDebt' in name.lower():
         return 2, f"Axiom in MathLibDebt infrastructure"
+    # Authoritative Mathlib-debt list — names declared in `mathlibDebtItems`
+    # within `PhysProof/Axioms/MathLibDebt.lean`. This catches the (current)
+    # 12 axioms that follow the "declare adjacent to consumer" convention
+    # (e.g. `hermitian_eigenvalues₀_continuous` in `NeuralGapDetection.lean`,
+    # `transferMatrix_spectral_square_root_exists` in `TransferMatrix.lean`,
+    # the Cubitt-Perez-Wolf trio in `SpectralGapHaltingReduction.lean`, etc.).
+    # Session 333 added this rule after a stratification audit showed the
+    # narrow file-path rule was missing 12 of 18 declared debt items.
+    if name in MATHLIB_DEBT_NAMES:
+        return 2, "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
     # Metatheory/Soundness axioms are about Lean's own kernel -- known math
     if 'Metatheory/Soundness' in filepath:
         return 2, "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"

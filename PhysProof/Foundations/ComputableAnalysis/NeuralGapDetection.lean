@@ -118,9 +118,58 @@ theorem of perturbation theory, universally cited (Bhatia Thm VI.2.1;
 Kato Ch. II §5; Horn-Johnson Thm 4.3.1). Its Lean formalization is
 ~500-1000 lines, not yet in Mathlib.
 
-**Retirement path.** When Mathlib ships Weyl's inequality or
-`IsHermitian.eigenvalues₀_continuous`, replace this axiom with a
-direct proof and remove from the debt tracker. -/
+**Retirement path (named referent).** Add to Mathlib one of:
+  * `Matrix.IsHermitian.eigenvalues₀_continuous` — direct continuity
+    of `eigenvalues₀` as a map from the Hermitian-matrix subspace
+    (i.e. `{H // H.IsHermitian}` with the subspace topology induced
+    from `Matrix n n ℝ`) into `Fin (Fintype.card n) → ℝ`. The standard
+    proof goes via Weyl's perturbation inequality
+    `|λₖ(A) - λₖ(B)| ≤ ‖A - B‖_op` (Bhatia Thm VI.2.1), which itself
+    follows from the Courant-Fischer min-max characterization
+    `λₖ(A) = max_{V ⊆ ℝⁿ, dim V = k} min_{x ∈ V, ‖x‖=1} ⟨x, Ax⟩`
+    plus continuity of the inner product.
+  * `Polynomial.real_roots_continuous_of_sorted` — the k-th sorted
+    real root of a real polynomial of degree n with continuously
+    varying coefficients is itself continuous in the coefficients.
+    Combined with `Matrix.IsHermitian.sort_roots_charpoly_eq_eigenvalues₀`
+    (already in Mathlib, `Mathlib/Analysis/Matrix/Spectrum.lean:174`),
+    this yields the eigenvalue continuity directly.
+
+**Why session-333 investigation could not retire this axiom.** Stream E
+(session 331) flagged `Mathlib.Analysis.Matrix.HermitianFunctionalCalculus.lean`
+(Bannon/Loreaux 2024) as a "stepping stone." Session 333 confirmed:
+* The CFC infrastructure (`continuous_cfcHomSuperset_left`,
+  `continuousOn_cfc`) supplies continuity of `A ↦ cfc f A` for *fixed
+  continuous* `f` — NOT continuity of `A ↦ k-th eigenvalue of A`.
+* Eigenvalue extraction from a Hermitian matrix as a function of the
+  matrix entries cannot be expressed as `cfc f` for any single
+  continuous `f` (because a `f` returning the k-th eigenvalue would
+  need to know the spectral ordering of `A`, which is the very thing
+  we're trying to compute).
+* `Mathlib.Topology.Instances.Matrix` provides `Continuous.matrix_det`
+  (continuity of `det` in matrix entries), so `det(A - λI)` is
+  continuous in `(A, λ)`. Combining with
+  `Mathlib.Analysis.Matrix.Spectrum.lean:roots_charpoly_eq_eigenvalues₀`
+  (eigenvalues are charpoly roots) reduces the problem to
+  *continuity of sorted real polynomial roots in the coefficients*,
+  which is a textbook fact (Horn-Johnson App. D) but absent from
+  Mathlib.
+* The consumer `spectralGapMatrix_continuous` only uses indices
+  `k = ⟨n-2, _⟩` and `k = ⟨n-1, _⟩` (the smallest two eigenvalues
+  in antitone-sorted order), but no weakening to "continuity of the
+  smallest two eigenvalues only" is achievable in Mathlib v4.30.0-rc1
+  short of the full perturbation theorem — `iInf` of Rayleigh
+  quotients gives the smallest eigenvalue continuously, but the
+  second-smallest requires min-max with subspace constraints,
+  not yet wired in Mathlib.
+
+**Consumer flow.** This axiom feeds `spectralGapMatrix_continuous`
+(in `Targets/NeuralVerification.lean`), which discharges the
+hypothesis `h_eig_cont` parameterizing that conditional theorem. The
+gap continuity then powers `gapExtended : Fin (n*n) → ℝ`'s continuity
+on the compact cube `[-R, R]^(n*n)`, which the multivariate UAT
+(`multivariate_UAT_relu_mlp_certified`, also Mathlib-debt) consumes
+to produce a uniform ε-approximating ReLU MLP. -/
 axiom hermitian_eigenvalues₀_continuous (n : ℕ)
     (k : Fin (Fintype.card (Fin n))) :
     Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
