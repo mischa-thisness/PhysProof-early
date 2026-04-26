@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T09:55:30.857298",
+  "generated": "2026-04-26T11:04:09.490478",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 221,
+    "files_audited": 223,
     "files_with_findings": 8,
-    "files_clean": 213,
+    "files_clean": 215,
     "integrity_avg": 94
   },
   "findings": [
@@ -1927,6 +1927,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "id": "heisenberg_metrology_test",
+      "label": "Heisenberg-Limit Metrology \u2014 NOON-State Phase Estimation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/InformationEngineTest.lean",
       "id": "information_engine_test",
       "label": "Information Engines \u2014 Maxwell's Demon & Szilard's Bound",
@@ -2135,6 +2144,15 @@
       "id": "particle_zoo_test",
       "label": "Particle Zoo (PDG 2024)",
       "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "id": "quantum_cloning_test",
+      "label": "Quantum Cloning Bounds \u2014 Bu\u017eek-Hillery, Werner, Sciarrino",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
