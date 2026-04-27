@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T19:09:11.114787+00:00",
+  "generated": "2026-04-27T01:34:58.905999+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -244,7 +244,7 @@
     {
       "name": "inclPS_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 225,
+      "line": 213,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
@@ -253,14 +253,6 @@
       "name": "inclSU5_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
       "line": 201,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
-    },
-    {
-      "name": "inclSU5_Spin10_injective",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 213,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
@@ -421,14 +413,6 @@
       "name": "correspondence_falsifier_specified_to_H1",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "line": 191,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "dilworth_statement",
-      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
-      "line": 341,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1065,8 +1049,7 @@
       "trust_name": "Placeholder",
       "axioms_in_closure": [
         "BDActionContinuumLimitHolds.placeholder",
-        "order_plus_number_eq_geometry",
-        "dilworth_statement"
+        "order_plus_number_eq_geometry"
       ]
     },
     {
@@ -1075,8 +1058,7 @@
       "trust_name": "Placeholder",
       "axioms_in_closure": [
         "BDActionContinuumLimitHolds.placeholder",
-        "order_plus_number_eq_geometry",
-        "dilworth_statement"
+        "order_plus_number_eq_geometry"
       ]
     },
     {
@@ -1095,8 +1077,7 @@
         "HauptvermutungHolds.placeholder",
         "MalamentTheoremHolds.placeholder",
         "KleitmanRothschildHolds.placeholder",
-        "order_plus_number_eq_geometry",
-        "dilworth_statement"
+        "order_plus_number_eq_geometry"
       ]
     },
     {
@@ -1116,8 +1097,7 @@
       "trust_name": "Placeholder",
       "axioms_in_closure": [
         "RideoutSorkinClassificationHolds.placeholder",
-        "order_plus_number_eq_geometry",
-        "dilworth_statement"
+        "order_plus_number_eq_geometry"
       ]
     },
     {
@@ -1230,8 +1210,7 @@
         "SpontaneousDimensionalReductionHolds.placeholder",
         "LawWithoutLawHolds.placeholder",
         "BitCountDeterminesDimensionHolds.placeholder",
-        "order_plus_number_eq_geometry",
-        "dilworth_statement"
+        "order_plus_number_eq_geometry"
       ]
     },
     {
@@ -1290,7 +1269,6 @@
         "Spin10.instTopologicalSpace",
         "Spin10.instCompactSimpleLieGroup",
         "inclSU5_Spin10",
-        "inclSU5_Spin10_injective",
         "inclPS_Spin10",
         "ElitzurTheoremHolds.placeholder",
         "FmsMechanismHolds.placeholder",
@@ -1366,7 +1344,6 @@
         "Spin10.instTopologicalSpace",
         "Spin10.instCompactSimpleLieGroup",
         "inclSU5_Spin10",
-        "inclSU5_Spin10_injective",
         "inclPS_Spin10",
         "PatiSalamSpinIsomorphismHolds.placeholder",
         "compact_simple_classification",
@@ -1623,7 +1600,6 @@
         "SpinNetworkFromTriangulationHolds.placeholder",
         "SpinNetworkHolonomyHolds.placeholder",
         "order_plus_number_eq_geometry",
-        "dilworth_statement",
         "ClebschGordanDecompHolds.placeholder",
         "LieGroupRepIsSmooth.placeholder"
       ]
@@ -1640,7 +1616,6 @@
         "BootstrapHolds.placeholder",
         "UniverseBitCountBoundHolds.placeholder",
         "order_plus_number_eq_geometry",
-        "dilworth_statement",
         "HauptvermutungHolds.placeholder",
         "MalamentTheoremHolds.placeholder",
         "KleitmanRothschildHolds.placeholder",
@@ -1799,7 +1774,6 @@
         "MyrheimMeyerDimensionHolds.placeholder",
         "MyrheimMeyer2dHolds.placeholder",
         "order_plus_number_eq_geometry",
-        "dilworth_statement",
         "HauptvermutungHolds.placeholder",
         "MalamentTheoremHolds.placeholder",
         "KleitmanRothschildHolds.placeholder"
@@ -1979,15 +1953,6 @@
       ]
     },
     {
-      "node_id": "causal_set",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "order_plus_number_eq_geometry",
-        "dilworth_statement"
-      ]
-    },
-    {
       "node_id": "constructive_qft_test",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -2067,6 +2032,14 @@
       "axioms_in_closure": [
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited"
+      ]
+    },
+    {
+      "node_id": "causal_set",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "order_plus_number_eq_geometry"
       ]
     },
     {
@@ -3134,11 +3107,11 @@
     }
   ],
   "stats": {
-    "total_axioms": 130,
+    "total_axioms": 128,
     "by_level": {
       "2": 21,
-      "3": 26,
-      "4": 14,
+      "3": 25,
+      "4": 13,
       "5": 69
     },
     "avg_trust_level": 2.34,

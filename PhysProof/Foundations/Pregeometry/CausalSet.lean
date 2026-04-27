@@ -316,35 +316,5 @@ theorem bekenstein_constrains_causet_size :
   intro R E _hR _hE
   exact Real.exp_pos _
 
-/-- **Axiomatic placeholder Prop** for Dilworth's theorem specialised to
-    finite causal sets: the minimum number of antichains covering `C`
-    equals the length of its longest chain. Opaque so the audit
-    distinguishes this Mathlib-debt claim from content-free `True`.
-    Formalising requires `Finpartition` + chain/antichain predicates
-    on `C`. -/
-opaque DilworthHolds (C : Type*) [CausalSet C] [Fintype C] : Prop
-
-set_option linter.unusedFintypeInType false in
-/-- **Dilworth's theorem** for finite causal sets: the minimum number
-of antichains needed to cover the causet equals the length of the longest chain.
-
-This is a classical combinatorial result (Dilworth 1950) with deep physical meaning:
-the "width" of spacetime (spatial extent) times the "height" (temporal depth)
-bounds the total number of events.
-
-**RESERVED (session 269):** no current usage site. Kept as a principled
-Mathlib-debt axiom for future proofs of causal-set dimensionality,
-spatial-extent bounds, and the width×height bound on causet cardinality.
-Pairs with `DilworthHolds` (opaque Prop) above so that `#print axioms`
-on downstream dimensionality theorems surfaces this gap explicitly when
-a dependency is added. -/
-axiom dilworth_statement {C : Type*} [CausalSet C] [Fintype C] : DilworthHolds C
-  -- SORRY STATUS: Dilworth's theorem for finite partial orders
-  -- DIFFICULTY: Hard (combinatorial; Mathlib may have partial support)
-  -- REFERENCE: Dilworth, Annals of Math. 51 (1950) 161-166
-  -- Upgraded (session 242) from `True := by trivial` to an opaque-
-  -- predicate axiom, surfacing the Mathlib debt in `#print axioms`.
-  -- Session 269: confirmed no current usage site; kept as RESERVED
-  -- Mathlib-debt for future causal-set dimensionality proofs.
 
 end PhysProof.Pregeometry
