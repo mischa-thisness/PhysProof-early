@@ -457,6 +457,32 @@ theorem proj_subset (E : ProjectionValuedMeasure H) (S T : Set ℝ) (h : S ⊆ T
   rw [Set.inter_eq_left.mpr h] at this
   exact this.symm
 
+/-- **PVM monotonicity for zero projections.** If `S ⊆ T` and `E.proj T = 0`,
+    then `E.proj S = 0`. Direct consequence of `proj_subset`: from
+    `(proj S).toClm ∘ (proj T).toClm = (proj S).toClm`, substituting
+    `(proj T).toClm = 0` forces `(proj S).toClm = 0`, hence
+    `proj S = OrthogonalProjection.zero` by structure extensionality.
+
+    This is the key monotonicity property for spectral-measure arguments
+    (e.g., retiring `mathlib_debt_spectralMeasure_Ici_nonzero_of_excited`
+    in `ItFromBitBridge.lean`). -/
+theorem proj_subset_zero (E : ProjectionValuedMeasure H) (S T : Set ℝ)
+    (h : S ⊆ T) (hzero : E.proj T = OrthogonalProjection.zero) :
+    E.proj S = OrthogonalProjection.zero := by
+  have hcomp : (E.proj S).toClm.comp (E.proj T).toClm = (E.proj S).toClm :=
+    E.proj_subset S T h
+  -- After substituting hzero: (proj S).toClm ∘ 0 = (proj S).toClm, hence (proj S).toClm = 0.
+  rw [hzero] at hcomp
+  simp only [OrthogonalProjection.zero, ContinuousLinearMap.comp_zero] at hcomp
+  -- hcomp : 0 = (E.proj S).toClm
+  have hclm_zero : (E.proj S).toClm = 0 := hcomp.symm
+  -- Use the same pattern as `OrthogonalProjection.ext_of_diag_inner`:
+  -- destructure both sides and reduce to clm-equality via mk.injEq.
+  cases h_eq : E.proj S
+  simp only [OrthogonalProjection.zero, OrthogonalProjection.mk.injEq]
+  rw [h_eq] at hclm_zero
+  exact hclm_zero
+
 /-- For S ⊆ T, ‖E(S)x‖² ≤ ‖E(T)x‖². This is because E(S) = E(S)E(T),
 so ‖E(S)x‖ = ‖E(S)(E(T)x)‖ ≤ ‖E(T)x‖ by projection contractivity. -/
 theorem norm_proj_mono (E : ProjectionValuedMeasure H) (S T : Set ℝ)
@@ -954,6 +980,7 @@ assert_no_sorry ProjectionValuedMeasure.inner_proj_disjoint
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_le
 assert_no_sorry ProjectionValuedMeasure.proj_subset
+assert_no_sorry ProjectionValuedMeasure.proj_subset_zero
 assert_no_sorry ProjectionValuedMeasure.norm_proj_mono
 assert_no_sorry ProjectionValuedMeasure.norm_proj_Ico_mono
 assert_no_sorry ProjectionValuedMeasure.norm_sq_proj_Ico_mono
