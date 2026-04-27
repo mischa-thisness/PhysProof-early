@@ -361,6 +361,81 @@ theorem os1VanishingRate_bound {η : ℝ} (hη : 0 < η) (hη1 : η < 1) :
     _ = η := mul_one η
     _ < 1 := hη1
 
+/-- **Eriksson-grade quantitative bound.**
+
+For η ∈ (0, 1), `os1VanishingRate η ≤ 2 · η^(3/2)`. This is the Eriksson
+Master Map (Paper 88, Thm 4.2) form `os1VanishingRate η ≤ K · η^(2-ε)`
+specialized to `(K, ε) = (2, 1/2)`.
+
+## Quantitative strength
+
+This is **strictly tighter** than `os1VanishingRate_bound` for small η:
+- `os1VanishingRate_bound` gives `< 1` (a uniform bound).
+- This theorem gives `≤ 2 · η^(3/2)` (a polynomial decay rate).
+
+At η = 10⁻⁸ the bound becomes `2 · 10⁻¹²`, a useful upper estimate
+above Eriksson's pointwise value `1.84 × 10⁻¹⁵`. The bound's
+ratio to the actual rate vanishes in the continuum limit because
+`log(η⁻¹) / (2 η^(-1/2)) → 0` as η → 0⁺.
+
+## Proof strategy
+
+`Real.log_le_sub_one_of_pos` applied at `x = η^(-1/2)` gives
+`log(η^(-1/2)) ≤ η^(-1/2) - 1 ≤ η^(-1/2)`. Using
+`log(η^(-1/2)) = (1/2) · log(η⁻¹)` (via `Real.log_rpow`), this yields
+`log(η⁻¹) ≤ 2 · η^(-1/2)`. Multiplying by η² gives the result, since
+`η² · η^(-1/2) = η^(3/2)`.
+
+Reference: Eriksson, *Master Map for the Constructive 4D SU(N)
+Yang-Mills Mass Gap*, viXra:2602.0117v2, Paper 88, Theorem 4.2;
+Symanzik, Nucl. Phys. B 226 (1983).
+
+Added session 339 (parallel:eriksson-quant-bound, Stream C). -/
+theorem os1VanishingRate_quantitative {η : ℝ} (hη : 0 < η) (hη1 : η < 1) :
+    os1VanishingRate η ≤ 2 * η ^ ((3 : ℝ) / 2) := by
+  unfold os1VanishingRate
+  -- For η ∈ (0,1), log(η⁻¹) ≥ 0, so |log η⁻¹| = log η⁻¹.
+  have hη_inv_pos : 0 < η⁻¹ := inv_pos.mpr hη
+  have hη_inv_one : 1 ≤ η⁻¹ := one_le_inv_iff₀.mpr ⟨hη, hη1.le⟩
+  have hlog_nonneg : 0 ≤ Real.log η⁻¹ := Real.log_nonneg hη_inv_one
+  rw [abs_of_nonneg hlog_nonneg]
+  -- Key inequality: log(η⁻¹) ≤ 2 · η^(-1/2).
+  -- From log_le_sub_one_of_pos at x = η^(-1/2) > 0:
+  --   log(η^(-1/2)) ≤ η^(-1/2) - 1 ≤ η^(-1/2)
+  -- and log(η^(-1/2)) = (-1/2)·log(η) = (1/2)·log(η⁻¹).
+  have hη_neg_half_pos : 0 < η ^ (-(1 : ℝ) / 2) := Real.rpow_pos_of_pos hη _
+  have hlog_at_neg_half :
+      Real.log (η ^ (-(1 : ℝ) / 2)) ≤ η ^ (-(1 : ℝ) / 2) - 1 :=
+    Real.log_le_sub_one_of_pos hη_neg_half_pos
+  -- Rewrite log(η^(-1/2)) = (-1/2)·log(η).
+  have hlog_rpow : Real.log (η ^ (-(1 : ℝ) / 2)) = (-(1 : ℝ) / 2) * Real.log η :=
+    Real.log_rpow hη _
+  -- Rewrite log(η⁻¹) = -log(η).
+  have hlog_inv : Real.log η⁻¹ = -Real.log η := Real.log_inv η
+  -- Combine: (1/2)·log(η⁻¹) = (-1/2)·log(η) ≤ η^(-1/2) - 1 < η^(-1/2).
+  have h_half_log_le : (1 : ℝ) / 2 * Real.log η⁻¹ ≤ η ^ (-(1 : ℝ) / 2) := by
+    have : (-(1 : ℝ) / 2) * Real.log η ≤ η ^ (-(1 : ℝ) / 2) - 1 := by
+      rw [← hlog_rpow]; exact hlog_at_neg_half
+    have hrewrite : (1 : ℝ) / 2 * Real.log η⁻¹ = (-(1 : ℝ) / 2) * Real.log η := by
+      rw [hlog_inv]; ring
+    linarith [this, hrewrite]
+  -- Therefore log(η⁻¹) ≤ 2 · η^(-1/2).
+  have h_log_le : Real.log η⁻¹ ≤ 2 * η ^ (-(1 : ℝ) / 2) := by
+    linarith
+  -- Multiply by η² > 0 to get η²·log(η⁻¹) ≤ η²·(2·η^(-1/2)) = 2·η^(3/2).
+  have hη_sq_nonneg : 0 ≤ η ^ 2 := sq_nonneg η
+  calc η ^ 2 * Real.log η⁻¹
+      ≤ η ^ 2 * (2 * η ^ (-(1 : ℝ) / 2)) := by
+        exact mul_le_mul_of_nonneg_left h_log_le hη_sq_nonneg
+    _ = 2 * (η ^ 2 * η ^ (-(1 : ℝ) / 2)) := by ring
+    _ = 2 * η ^ ((3 : ℝ) / 2) := by
+        congr 1
+        -- Show η^2 · η^(-1/2) = η^(3/2) = η^(2 + (-1/2)).
+        have h_rpow_two : η ^ ((2 : ℕ) : ℝ) = η ^ 2 := Real.rpow_natCast η 2
+        rw [← h_rpow_two, ← Real.rpow_add hη]
+        congr 1
+        norm_num
+
 /-- **OS1 vanishing rate tends to zero as η → 0⁺.**
 
 This is the key quantitative result: the breaking of Euclidean rotation
