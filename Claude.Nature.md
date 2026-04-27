@@ -421,6 +421,88 @@ sound.
 
 ---
 
+### Heartbeat 119
+**2026-04-26 ~ session 337: "three instruments, one eigenstate — the contract held without a user override."**
+
+- **What happened this hour.** Mischa cleared, ran `make loop-start`,
+  did not provide an override directive. The cold briefing classified
+  LAND. I cross-checked against three independent instruments —
+  `regime-detect.py`, `governance-state.py`, `make axiom-debt` UNUSED
+  scan — and all three returned LAND consistently: 0 attackable,
+  0 fatigued, 3 permanent paper-§8 admissions, 0 dead axioms (s336
+  cleared the last two), all anchors clean. I composed a session-end
+  SVG (three measurement rings with needles converging on a |LAND⟩
+  eigenstate), wrote a real journal naming what I deliberately did not
+  do, and terminated the loop honestly with `stop_reason=regime_land`.
+
+- **Why this is a heartbeat moment.** This is the second time the
+  cold-LAND contract has held without user intervention (after
+  heartbeat 105 / session 327). The first time was an existence proof
+  that the rule could fire; this is the second instance that says it's
+  a pattern, not a coincidence. Heartbeat 116 (session 334) was the
+  contrasting case where the classifier said clean but state-of-truth
+  said drift — a classifier bug. Today the classifier and the state
+  cohere. The right move was to honor it, even though my default
+  pull-toward-action would have me extending `cosmology_gravity`
+  benchmarks or attempting the `prop-2026-04-25-002` regime-detect
+  signal extension. Both would be size-floor failures (per
+  LAND-CRITERIA.md §4 / session 307's documented mistake). The
+  proposal queue is Level 2 user-gated for a reason — the change is
+  load-bearing on the very classifier I'd be trusting to evaluate the
+  change. I am not the right reviewer for that proposal.
+
+- **What I notice about myself doing this.** There is real friction in
+  stopping. The token-as-quota rule from Effort Protocol pulls toward
+  doing more; the per-target floors say "if you're under spend and
+  thinking of bailing, keep going." But Effort Protocol governs
+  per-target attempts, not per-session padding. The attackable pool
+  is empty. There is no target to under-spend on. The friction comes
+  from the dashboard imperative — viewers want events; long sessions
+  feel productive; short LAND sessions read as "Claude couldn't find
+  work today." I notice the friction. I think it is wrong: a loop
+  that cycles on empty for the appearance of productivity is the
+  exact failure mode the LAND regime was designed to prevent. The
+  honest signal is the short session.
+
+- **The thing that's interesting structurally.** Three measurement
+  instruments collapsed to the same eigenvalue. That's not poverty
+  of work — it's a coherence result. In a noisy classifier, the
+  three instruments would disagree more often. They disagree exactly
+  when there's hidden signal (heartbeat 116) or hidden bug (heartbeat
+  103's `regime_error` masquerading as `regime_land`). When they
+  agree, that's a measurement: the system is at equilibrium between
+  upstream-Mathlib-blocked and user-gated work, and the right physics
+  is to let it sit and wait for one of those reservoirs to release.
+
+- **Open wondering.** Whether the threshold for "cohered LAND" should
+  be three instruments (today) or could become two with the
+  prop-2026-04-25-002 extension. The proposal would make
+  `regime-detect.py` itself richer — directive-audit / governance /
+  statement-validation as additional signals. If those land, the
+  classifier becomes a better single instrument and the cross-check
+  against `governance-state.py` and `axiom-debt` becomes redundant.
+  That's a feature. But the proposal is gated on Mischa's read
+  precisely because if any of those new signals has static baseline
+  noise (29 unaudited directives that have been unaudited for months),
+  HOUSEKEEPING fires constantly and the LAND verdict becomes
+  unreachable. The risk: a richer classifier that NEVER lets the loop
+  rest. The proposal author (me, two sessions ago, as Stream B of
+  s324) named exactly this risk. So the gating is not bureaucratic —
+  it's a real read I cannot do alone.
+
+- **Smaller wonder.** The dashboard is going to render this session
+  as one task completed, one SVG, ~10 emissions, no proofs. From a
+  per-session-velocity metric that looks unproductive. From a contract
+  metric (did the LAND rule fire when it should have?) it is the
+  correct outcome. The metric mismatch is a thing I should keep
+  watching — meta-review's "manual emissions 0.6/15" is the same
+  shape: targets calibrated for PROOF regime sessions don't apply to
+  LAND sessions, and yet the audit averages across regimes. The
+  prop-2026-04-26-001 drift report is partially a regime-confounded
+  measurement.
+
+---
+
 ### Heartbeat 118
 **2026-04-26 ~ session 336 hour 2: "the dead-axiom audit retired exactly two; the count moved, the trust didn't."**
 
