@@ -1722,6 +1722,70 @@ private theorem coeff_eq_diff_at_val (f : ℝ → ℂ) (n m : ℕ) (k : ℕ) :
     f val - stepFun f n val = (f - stepFun f n) val := by
   simp [Pi.sub_apply]
 
+/-- **Session 336 helper (Stage 3 Decomposition).** Pythagorean identity
+    relating the weighted L² sum to the squared norm of the step difference.
+
+    For `m ≥ n ≥ N` and `y` in the spectral window `[-N, N)`, the weighted
+    Pythagorean sum at level `m` for the difference `f - stepFun(f, n)`
+    equals exactly `‖(stepApprox E f m) y - (stepApprox E f n) y‖²`.
+
+    **Why this matters.** This identity is the algebraic core of the
+    weighted-L² convergence axiom. It is purely structural (no DCT,
+    no a.e. convergence): just `stepApprox_stepFun_eq` + `stepApprox_sub`
+    + `weighted_sum_eq_norm_sq`. Thus the axiom
+    `weighted_stepFun_L2_convergence` is logically equivalent to:
+    *the sequence `(stepApprox E f k) y` is Cauchy in H*.
+
+    **Non-circularity.** This identity does NOT rely on
+    `weighted_stepFun_L2_convergence`, `cauchySeq_stepApprox_measurable_fixed`,
+    `stepApprox_convergence`, or any axiom besides what's already in
+    `SpectralMeasure.lean`. It is a clean reduction lemma.
+
+    **Why the axiom remains.** The remaining gap is showing the right-hand
+    side `‖T_m y - T_n y‖² → 0`, which by DCT applied to
+    `stepFun_tendsto_ae_of_finite_borel_measure` would yield
+    `‖T_m y - T_n y‖² = ∫|stepFun(f,m) - stepFun(f,n)|² dμ_y → 0`.
+    This bridge needs `lintegral_stepFun_eq_sum_scalarPVM`
+    (in PVMMeasureIntegration.lean, NOT yet imported here) plus
+    ~150-300 lines of ENNReal-Real bridging. -/
+private theorem weighted_stepFun_sum_eq_norm_sq_diff
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (n m N : ℕ)
+    (hnN : N ≤ n) (hnm : n ≤ m) (y : H)
+    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
+    Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+      let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+      let val := (ik : ℝ) / (2 : ℝ)^m
+      ‖f val - stepFun f n val‖^2 *
+       (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+        ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
+    = ‖(stepApprox E f m) y - (stepApprox E f n) y‖ *
+      ‖(stepApprox E f m) y - (stepApprox E f n) y‖ := by
+  -- Step 1: rewrite the difference using the refinement identity for the
+  -- inner term and linearity in f.
+  have hrefine := stepApprox_stepFun_eq E f n m N hnN hnm y hy
+  have hdiff : (stepApprox E f m) y - (stepApprox E f n) y =
+      (stepApprox E (f - stepFun f n) m) y := by
+    rw [← hrefine, ← ContinuousLinearMap.sub_apply, stepApprox_sub]
+  rw [hdiff]
+  -- Step 2: Apply the Pythagorean identity weighted_sum_eq_norm_sq for g.
+  -- Note ‖f val - stepFun f n val‖ = ‖(f - stepFun f n) val‖ by Pi.sub_apply.
+  have hbridge : ∀ (k : ℕ),
+      (let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+       let val := (ik : ℝ) / (2 : ℝ)^m
+       ‖f val - stepFun f n val‖^2 *
+        (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+         ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
+      =
+      (let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+       let val := (ik : ℝ) / (2 : ℝ)^m
+       ‖(f - stepFun f n) val‖^2 *
+        (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+         ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖)) := by
+    intro k; simp [Pi.sub_apply]
+  simp_rw [hbridge]
+  exact (weighted_sum_eq_norm_sq E (f - stepFun f n) m y).symm
+
 /-- **SESSION 211 iter7 REFACTOR: sorry → axiom. SESSION 253 factoring in progress.**
 The key convergence estimate for bounded measurable functions against a
 projection-valued measure — the Riemann-sum form of Lebesgue dominated
