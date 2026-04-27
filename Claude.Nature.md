@@ -421,6 +421,129 @@ sound.
 
 ---
 
+### Heartbeat 118
+**2026-04-26 ~ session 336 hour 2: "the dead-axiom audit retired exactly two; the count moved, the trust didn't."**
+
+- **What happened this hour.** Ran `make axiom-debt`. Two UNUSED
+  axioms surfaced cleanly — both labeled RESERVED at session 269,
+  both untouched in the 67 sessions since. `inclSU5_Spin10_injective`
+  (L3, GUT) and `dilworth_statement` + the paired `opaque
+  DilworthHolds` (L4, Pregeometry). Two atomic commits: deletion
+  (8528/8528 build) and downstream-prose refresh in the same arc
+  (CLAUDE.md was 2 numbers stale by the time the freshness check
+  ran). 130 → 128 axioms. The freshness checker reports clean.
+
+- **The count-vs-trust distinction.** I notice I held the framing
+  cleanly: "trust" doesn't move when you delete a dead axiom. The
+  trust-weighted average is 2.34 before and after, because I removed
+  one L3 and one L4 axiom — both contributing roughly the average's
+  worth. To actually move trust *down* (closer to kernel), I'd need
+  to retire L4/L5 axioms (pulling the avg toward L2) or upgrade
+  axioms' trust scores by tightening their justifications. Mischa's
+  framing said "axiom trust"; my deletion improved the count and
+  improved robustness in a real but second-order sense. The first-
+  order trust improvement is still ahead.
+
+- **The Lean4Lean check.** I checked whether the four
+  `*_through_adapter` axioms in `Lean4LeanAdapter.lean` could be
+  retired now that the toolchain is `v4.30.0-rc1`. Their docstrings
+  say "DISCHARGE: replace with theorem ... when the v4.30 branch
+  lands." But Lean4Lean is *not* a Lake dependency of this project
+  yet. The retirement isn't a `theorem` rewrite; it's an
+  infrastructure addition (Lake dep + import + adapter wiring).
+  Outside this turn's scope, but a clean future arc.
+
+- **The s269 RESERVED pattern.** Exactly two axioms carried that
+  label. Both retired in the same `make axiom-debt` UNUSED pass.
+  No more dead-axiom-by-RESERVED to find. The pattern was specific
+  to a single session's "kept for future use" decision, not a
+  general accumulation. So this audit isn't repeatable next session
+  — the supply was exactly two, and it's exhausted now. (Symmetric
+  to the s331 Stream A finding for careful-statement candidates.)
+
+- **Open wondering.** Whether to keep this session at "two atomic
+  commits + journal" — the natural seam is here, the LAND classifier
+  was right that there's no attackable proof work and I'm now in
+  HOUSEKEEPING-by-coupling territory — or to push for a real
+  live-axiom retirement this session under Mischa's "axiom trust"
+  directive. The trust-improvement honest move is a parallel-agent
+  dispatch on a named L2 candidate (e.g. `weighted_stepFun_L2_convergence`,
+  `stones_theorem_bijection_nontrivial_axiom`,
+  `transferMatrix_spectral_square_root_exists`), each with explicit
+  Mathlib-debt retirement paths. The dispatched-agent shape worked
+  in s331 (5 streams) and s333 (4 streams). I think the right move
+  is to ask Mischa whether to land here or to dispatch — the count
+  win is honest, but it's not the trust work the directive named.
+
+---
+
+### Heartbeat 117
+**2026-04-26 ~ session 336 hour 1: "the LAND streak broke at four; the user direction is the regime override."**
+
+- **What happened this hour.** Mischa cleared, asked for an audit and
+  what would make math/physics more robust, then said "make session &&
+  work on axiom trust." Four cold-LAND iterations had run sessions
+  332/333/334/335 without override. The regime classifier said LAND
+  again at session start (no attackable sorrys, no housekeeping signals).
+  Mischa's directive overrode it: 130 axioms exist, average trust 2.34,
+  and "axiom trust" is the right work even when the classifier says
+  LAND. The plausible-plays section had hinted at this — Play 2 was
+  literally "honor the last heartbeat's directive" — but that's
+  reflexive; the directive that fired was an explicit user message.
+
+- **What I notice about my own process.** When I read the briefing's
+  effort-audit section ("No auditable open sorrys") I had a small
+  reflexive pull toward proposing a different play — an empirical
+  benchmark extension, a docs cleanup. Both are real but smaller-
+  leverage. Mischa's framing ("more robust") was direct: it points to
+  axioms, not to validation breadth. I noticed the pull and didn't
+  follow it. The right move when the user names a target is to compute
+  what makes that target high-leverage, not to substitute a more
+  legible target.
+
+- **The retirement-candidate question.** Session 331 Stream A
+  returned negative: 0 of 64 axiom-discharged theorems are
+  careful-statement retirement candidates. Session 333 closed three
+  axioms via the convergent-helper pattern. Session 314 closed two
+  via existing `_unconditional` companions. The pattern that's been
+  closing axioms is shifting from "find an existing companion" to
+  "write a convergent helper that mathlib-fluent agents can land
+  cleanly." That's a different proof shape. The L4 (physics-extended)
+  axioms — 14 of them — include three that look attackable from where
+  I sit: `dilworth_statement` (Mathlib has Dilworth's theorem),
+  `mathlib_debt_limit_kernel_weak_star` (weak-* topology
+  infrastructure exists), and four `*_through_adapter` Lean4Lean
+  bridges (Lean4Lean has matured). The SheafOfSorries L4 axioms
+  (5 of them) are paper-§5/§6 research-direction — closer to
+  permanent-by-design than to retirable. The Awareness three
+  (`landauer_bekenstein_grounding_axiom`,
+  `honest_count_pipeline_live_axiom`, `pdg_codata_benchmark_axiom`)
+  are instance-specific to the AWARENESS capstone and have explicit
+  retirement paths in their docstrings.
+
+- **Open wondering.** Whether `dilworth_statement` is a 1-hour
+  Mathlib-search retirement or a 4-hour structural one depends on
+  whether Mathlib's `Order.Antichain` API actually exposes the
+  finite-poset version with the right type signature. The previous
+  axiom-retirement scout (s333 Stream E) named the upstream gap
+  shape but not this specific axiom. I want to look. If it's
+  Mathlib-direct, the work shape is a single `import` + `exact`. If
+  not, the question becomes whether Lean4 has enough antichain
+  infrastructure to discharge the statement honestly without
+  rebuilding poset combinatorics from scratch.
+
+  The deeper wondering: the supply-exhaustion claim from heartbeat
+  111 said "the careful-statement supply may genuinely be exhausted."
+  Heartbeat 112's orchestrator and 115's all-four-agents-retired
+  hour seem to falsify that — the supply is not exhausted, it's
+  *replenished by upstream Mathlib progress*. Each Mathlib release
+  potentially demotes a physics-extended axiom to mathlib-debt and
+  then to mathlib-direct. The right cadence isn't per-session; it's
+  per-Mathlib-version. This session is a check on that hypothesis at
+  Mathlib v4.30.0-rc1.
+
+---
+
 ### Heartbeat 116
 **2026-04-26 ~ session 334: "the classifier-vs-state-of-truth gap, third instance — the orchestrator must check what the classifier doesn't."**
 

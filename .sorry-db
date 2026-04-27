@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T13:09:04.325713",
+  "generated": "2026-04-26T20:08:57.712632",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -4740,9 +4740,9 @@
       "blocks": [
         "pvm_bridge"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-04-21T19:25:47.156592",
-      "last_attempt_notes": "[fail] POSTMORTEM: Tried: 100-line DCT helper inline in PVMIntegration.lean using stepFun_tendsto_ae_of_finite_borel_measure + tendsto_lintegral_of_dominated_convergence. Errored: 5 Mathlib API issues \u2014 unimported Mathlib.MeasureTheory.Function.Floor, \u222b\u207b ... \u2202\u03bc parsing inside nested fun, \u2016\u00b7\u2016\u208a vs ENNReal.ofReal coercion mismatches, pow_le_pow_left type issues. Would unblock: clean starting point with PVMWeightedL2.lean as new file importing both PVMIntegration and PVMMeasureIntegration. Next session: create the new file first; the cross-file plumbing requires a fresh import structure not the inline approach.",
+      "attempts": 4,
+      "last_attempt": "2026-04-26T19:47:24.175968",
+      "last_attempt_notes": "[fail] verification:stage-0-statement-check: Stage 0: statement is non-vacuous (E exists, hy is consistent \u2014 set y=E([-N,N))y for any y in projection range); non-circular (DCT is upstream of PVM Pythagorean sum). Hypotheses: f bounded by C, measurable, y in spectral window. Conclusion: weighted sum of |f-stepFun(f,n)|^2 * |E(I_k)y|^2 converges to 0. Three uses confirmed: cauchySeq_stepApprox_measurable_fixed line 1827, line 1898 internal use within same lemma, comment refs only elsewhere. stepFun is private to PVMIntegration; PVMMeasureIntegration has the bridge lemmas (lintegral_indicator_scalarPVMMeasure, lintegral_simpleFun_scalarPVMMeasure, lintegral_stepFun_eq_sum_scalarPVM). Stage 0 verdict: statement well-formed, not vacuous, factoring path is clear in principle.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4775,6 +4775,13 @@
           "result": "fail",
           "reason": "Tried: 100-line DCT helper inline in PVMIntegration.lean using stepFun_tendsto_ae_of_finite_borel_measure + tendsto_lintegral_of_dominated_convergence. Errored: 5 Mathlib API issues \u2014 unimported Mathlib.MeasureTheory.Function.Floor, \u222b\u207b ... \u2202\u03bc parsing inside nested fun, \u2016\u00b7\u2016\u208a vs ENNReal.ofReal coercion mismatches, pow_le_pow_left type issues. Would unblock: clean starting point with PVMWeightedL2.lean as new file importing both PVMIntegration and PVMMeasureIntegration. Next session: create the new file first; the cross-file plumbing requires a fresh import structure not the inline approach.",
           "timestamp": "2026-04-21T19:25:47.156592"
+        },
+        {
+          "session": 336,
+          "strategy": "verification:stage-0-statement-check",
+          "result": "fail",
+          "reason": "Stage 0: statement is non-vacuous (E exists, hy is consistent \u2014 set y=E([-N,N))y for any y in projection range); non-circular (DCT is upstream of PVM Pythagorean sum). Hypotheses: f bounded by C, measurable, y in spectral window. Conclusion: weighted sum of |f-stepFun(f,n)|^2 * |E(I_k)y|^2 converges to 0. Three uses confirmed: cauchySeq_stepApprox_measurable_fixed line 1827, line 1898 internal use within same lemma, comment refs only elsewhere. stepFun is private to PVMIntegration; PVMMeasureIntegration has the bridge lemmas (lintegral_indicator_scalarPVMMeasure, lintegral_simpleFun_scalarPVMMeasure, lintegral_stepFun_eq_sum_scalarPVM). Stage 0 verdict: statement well-formed, not vacuous, factoring path is clear in principle.",
+          "timestamp": "2026-04-26T19:47:24.175968"
         }
       ]
     },
@@ -4799,7 +4806,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2078,
+      "line": 2142,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -4814,7 +4821,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2186,
+      "line": 2250,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -4867,7 +4874,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 2290,
+      "line": 2354,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -4901,7 +4908,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 2521,
+      "line": 2585,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -4935,7 +4942,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 2782,
+      "line": 2846,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -4969,7 +4976,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3007,
+      "line": 3071,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -4984,7 +4991,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3157,
+      "line": 3221,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -8692,7 +8699,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2299,
+      "line": 2364,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -20409,7 +20416,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 283,
+      "line": 271,
       "name": "theorem baez_huerta_commutative",
       "kind": "theorem",
       "decl_name": "baez_huerta_commutative",
@@ -24581,7 +24588,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 451,
+      "line": 500,
       "name": "theorem transferMatrix_positive_unconditional",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive_unconditional",
@@ -24640,7 +24647,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342090",
       "last_attempt_notes": "",
-      "line": 569,
+      "line": 618,
       "missing_typeclasses": [],
       "name": "def partitionFunction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -36159,7 +36166,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 2,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -38780,7 +38787,7 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 7,
+      "axiom_count": 6,
       "status": "done",
       "sorry_count": 0
     },

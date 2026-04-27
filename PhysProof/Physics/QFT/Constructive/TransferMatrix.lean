@@ -418,7 +418,56 @@ nontrivial `d ≥ 2, L ≥ 1` case invokes the Mathlib-debt axiom.
     * Mercer's theorem for positive continuous kernels,
 
     replace this axiom with a direct proof. See `mathlibDebtItems` in
-    `PhysProof/Axioms/MathLibDebt.lean`. -/
+    `PhysProof/Axioms/MathLibDebt.lean`.
+
+    **Session 336 verification (Agent TRANSFER POSTMORTEM).** Stages 0-5 of
+    the Effort Protocol attempted; all confirmed Mathlib-debt status:
+
+    * **Stage 0 (statement-verification):** the type signature wraps the
+      raw function space `(Fin N → G) → ℂ` (no `InnerProductSpace`,
+      no `L²` completion in `SpatialLatticeHilbert`'s definition).
+      The axiom claims existence of *any* `A : V → V` with `T = A∘A`,
+      not a continuous linear `A` on an L²-completion. So the abstract
+      content is "T has a square root as a raw set-theoretic function,"
+      a weaker claim than the operator-level spectral sqrt.
+    * **Stage 1 (Mathlib search v4.30):**
+      `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.lean`
+      has `CFC.sqrt` for non-negative elements of a C\*-algebra, but
+      `(V → V)` (raw functions) is not a C\*-algebra. No `Mercer`
+      theorem; no Hilbert-Schmidt operator API for integral operators
+      on `L²(G^N, Haar)`; `MeasureTheory/Function/L2Space.lean` defines
+      L² but not the spectral toolkit.
+    * **Stage 2 (direct proof):** define `A := T` ⇒ requires `T` idempotent
+      (false generally); define `A` as integral op with kernel
+      `exp(-β·S/2)` ⇒ requires the kernel semigroup property
+      `K(U,V) = ∫ K(U,W) K(W,V) dπ(W)` (false generally — not the
+      heat kernel).
+    * **Stage 3 (decomposition via choice):** for `T : V → V` linear
+      on infinite-dim ℂ-vector space, sqrt-existence requires the
+      right Jordan-block structure (e.g. `[[0,1],[0,0]]` has no sqrt).
+      Constructing the Jordan decomposition needs Hamel basis + AC,
+      which Mathlib has but not packaged for "every linear op has sqrt
+      under its-own-Jordan-conditions" — that decomposition is itself
+      the work. AC-only set-theoretic squarings: every function `f`
+      on infinite `V` does NOT always admit `g` with `g∘g = f` —
+      witness any `f` whose orbit graph has an odd-length open chain.
+    * **Stage 4 (alternative — narrow statement):** restricting
+      `temporalAction` to be symmetric (`hsymm`) would let us invoke
+      the (still missing) spectral theorem; but downstream
+      `transferMatrix_positive_unconditional` uses the axiom WITHOUT
+      `hsymm`, so narrowing breaks downstream.
+    * **Stage 5 (probe small cases):** for `G = Unit` or `G = ZMod 2`
+      with `d=2, L=1`, the lattice has at most 2 elements and `T` is
+      a 2×2 ℂ-matrix; sqrt exists by elementary means. But the axiom
+      needs to be proved uniformly across all `(d, L, G, μ, temporalAction)`,
+      not case-by-case.
+
+    **Named referent for retirement.** The smallest blocking Mathlib
+    item: `Mathlib.Analysis.HilbertSpace.HilbertSchmidt` (does not yet
+    exist) plus `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus`
+    extended to compact operators on `L²(X, μ)` (currently restricted
+    to C\*-algebras). Estimated Mathlib timeline: post-v4.30, no PR
+    in flight per a search of the Mathlib4 repository as of session 336. -/
 axiom transferMatrix_spectral_square_root_exists
     (L : ℕ) (β : ℝ) (_hβ : 0 < β) (_hL : 1 ≤ L) (_hd : 2 ≤ d)
     (μ : MeasureTheory.Measure G)

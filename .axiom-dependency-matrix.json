@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T19:09:18.844677+00:00",
+  "generated": "2026-04-27T02:09:11.984571+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -265,7 +265,7 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1782,
+      "line": 1846,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -273,7 +273,7 @@
     {
       "name": "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2108,
+      "line": 2122,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -532,14 +532,6 @@
       "name": "PhysProof.Pregeometry.order_plus_number_eq_geometry",
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
       "line": 300,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Pregeometry.dilworth_statement",
-      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
-      "line": 341,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1056,17 +1048,9 @@
       ]
     },
     {
-      "name": "PhysProof.inclSU5_Spin10_injective",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 213,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.inclPS_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 225,
+      "line": 213,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1321,7 +1305,7 @@
     {
       "name": "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 422,
+      "line": 471,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2801,7 +2785,6 @@
     "PhysProof.Pregeometry.CdtPhaseStructureHolds.placeholder": [],
     "PhysProof.Pregeometry.CdtSpectralDimensionReductionHolds.placeholder": [],
     "PhysProof.Pregeometry.order_plus_number_eq_geometry": [],
-    "PhysProof.Pregeometry.dilworth_statement": [],
     "PhysProof.Pregeometry.RideoutSorkinClassificationHolds.placeholder": [],
     "PhysProof.Pregeometry.SpontaneousDimensionalReductionHolds.placeholder": [],
     "PhysProof.Pregeometry.LawWithoutLawHolds.placeholder": [],
@@ -3047,7 +3030,6 @@
       "z_boson_mass",
       "z_boson_width"
     ],
-    "PhysProof.inclSU5_Spin10_injective": [],
     "PhysProof.inclPS_Spin10": [
       "electron_mass",
       "jpsi_mass",
@@ -3319,13 +3301,13 @@
     ]
   },
   "stats": {
-    "total_axioms": 130,
+    "total_axioms": 128,
     "total_experiments": 52,
     "axioms_with_experiment_coverage": 41,
-    "coverage_pct": 31.5,
+    "coverage_pct": 32.0,
     "axioms_with_any_usage": 68,
-    "reachable_coverage_pct": 52.3,
-    "dead_axioms": 62,
+    "reachable_coverage_pct": 53.1,
+    "dead_axioms": 60,
     "reserved_axioms": 27,
     "by_level": {
       "kernel": {
@@ -3337,7 +3319,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 128,
+        "count": 126,
         "covered": 41
       },
       "placeholder": {
