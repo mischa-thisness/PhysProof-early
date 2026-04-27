@@ -2093,6 +2093,20 @@ whether the ambient Hilbert space `H` is a subsingleton.
     *spectral-theoretic content* of the theorem, not the structural
     triviality of the `H = {0}` case.
 
+    **Session 336 decomposition attempt (POSTMORTEM):** an attempt was
+    made to replace this single axiom with a composition of
+    `spectral_theorem` (existing) + smaller axioms for (a) Stone-quotient
+    dominated convergence and (b) uniqueness of unitary group from
+    generator. The decomposition does not shrink the trust-level depth:
+    showing `Function.Bijective` of the forward map requires *uniqueness*
+    of the unitary group from its generator, which is itself essentially
+    Stone's theorem (forward direction = Hahn-Hellinger spectral theorem
+    + Stone-Bochner construction). The axioms compose at the same trust
+    level, and the resulting proof has more surface area than the single
+    bundled axiom. Until Mathlib ships
+    `UnboundedContinuousFunctionalCalculus.exists_unique_unitary_group`,
+    a decomposed form is NOT preferable to the single axiom.
+
     **Retirement path.** When Mathlib ships a Borel functional calculus
     for unbounded self-adjoint operators (tracked upstream as
     `UnboundedContinuousFunctionalCalculus` or similar), replace this
@@ -2114,6 +2128,57 @@ axiom stones_theorem_bijection_nontrivial_axiom
         (Φ.symm G).val.IsSelfAdjoint) ∧
       (∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
         (Φ A).generator = A.val)
+
+/-! ### Session 336 decomposition attempt — POSTMORTEM
+
+An attempt was made to decompose `stones_theorem_bijection_nontrivial_axiom`
+into smaller, more localized axioms. The intended decomposition was:
+
+* Use existing `spectral_theorem` axiom (gives unique spectral measure
+  `E` for any self-adjoint `A`).
+* Use existing `stones_theorem_reverse` (sorry-free) for the
+  generator-is-self-adjoint direction.
+* Introduce a new smaller axiom `stones_quotient_convergence_axiom` for
+  the dominated-convergence step blocking `stones_theorem_forward`.
+* Introduce a new smaller axiom `stones_unitary_uniqueness_axiom` for
+  the fact that two strongly continuous unitary groups with equal
+  generators are equal.
+* Compose into a real `theorem` for the bijection.
+
+**Why this was abandoned (session 336).** The decomposed form has
+*more axiomatic surface area* than the bundled form, not less:
+
+1. The `stones_unitary_uniqueness_axiom` is essentially Stone's theorem
+   itself in disguise: showing `G₁.generator = G₂.generator → G₁ = G₂`
+   for strongly continuous unitary groups requires either (i) the full
+   spectral / Borel functional calculus to recover `G_i = e^{itA}` from
+   each generator and conclude equality, or (ii) Stone-Hille-Yosida
+   semigroup uniqueness (which Mathlib v4.30 also lacks for unbounded
+   self-adjoint generators).
+
+2. The `stones_quotient_convergence_axiom` is the dominated-convergence
+   step that `stones_theorem_forward` already passes through as a
+   conditional-form hypothesis. Lifting it to an axiom does not shrink
+   the trust-level depth.
+
+3. The bundled axiom `stones_theorem_bijection_nontrivial_axiom` covers
+   exactly the spectral-theoretic content. Splitting it adds bridge
+   plumbing without reducing the upstream Mathlib gap.
+
+**Verdict:** keep the single bundled axiom until Mathlib ships
+`UnboundedContinuousFunctionalCalculus`. The named upstream referent is
+`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unbounded`
+(does not exist in v4.30; bounded variant lives at
+`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`).
+
+Estimated LOC for full retirement once Mathlib catches up:
+* ~80 LOC for the forward direction wiring (`spectralUnitaryGroup` +
+  `spectralGenerator_extends`/`_restriction` composed via
+  `spectral_theorem`'s `∃!` witness).
+* ~40 LOC for the `Equiv` plumbing (`Equiv.ofBijective` after proving
+  injectivity from generator-uniqueness and surjectivity from forward
+  existence).
+-/
 
 /-- **Helper (Subsingleton H):** the zero operator with full domain. -/
 private def zeroUnboundedOperator_ofSubsingleton [Subsingleton H] :
