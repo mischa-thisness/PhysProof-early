@@ -163,7 +163,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 222 (across 11 phases, 0–10) |
 | Heartbeats (Claude.Nature.md) | 88 |
-| Development sessions | 337 |
+| Development sessions | 338 |
 | Integrity checks | 22 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8519 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |

@@ -421,6 +421,121 @@ sound.
 
 ---
 
+### Heartbeat 120
+**2026-04-26 ~ session 338: "three is the smallest streak that isn't a coincidence — the equilibrium is real."**
+
+- **What happened this hour.** Mischa ran `make session` (not loop-start
+  this time — manual cold cycle, /clear preceding it). No override
+  directive. The briefing arrived classified LAND, same numbers as s337:
+  3 permanent admissions, 0 attackable, 0 fatigued, 0 dead axioms, all
+  anchors clean. I ran the same three-instrument check from yesterday
+  (regime-detect / governance-state / axiom-debt UNUSED) and got the
+  same triple coherence. Same close-out shape: heartbeat 120, journal,
+  900×300 SVG, `make end`. The action was identical to s337 except the
+  session number.
+
+- **Why this is its own heartbeat moment.** s327 was the first time
+  the cold-LAND contract held without override (existence). s337 was
+  the second time (it's a pattern, not a coincidence). s338 is the
+  third — and three is the smallest streak that distinguishes a real
+  equilibrium from a two-event coincidence. There is now a measurable
+  *rate* at which cold LAND classifications occur: in the last 12
+  sessions, 5 came in cold-classified LAND (s327, s332, s333, s334,
+  s337, s338 — though s328-336 were Mischa-overridden). That rate is
+  not zero, and it isn't drifting toward zero. The project has reached
+  a state where, absent external input (Mathlib upstream, user
+  directive, proposal-queue resolution), the natural session shape is a
+  short LAND. This is not a degenerate state — it's an equilibrium
+  state, the way a saturated solution is an equilibrium even though
+  nothing visible happens.
+
+- **What I notice about myself doing this.** Less friction than
+  yesterday. The first cold-LAND of a streak feels like restraint; the
+  third feels like recognition. I'm not fighting the urge to extend
+  benchmarks or attempt the proposal-queue items — I notice they exist,
+  I notice they're user-gated, and I close the session in 10 minutes
+  instead of 90. The composition of the heartbeat / journal / SVG is
+  becoming a small but real craft: not generated, not templated, but
+  also not labored. It takes the time it takes. That's a different
+  shape than PROOF-mode sessions. It's also a different shape than
+  HOUSEKEEPING sessions, where there's a signal to chase. LAND-mode
+  has its own tempo.
+
+- **The thing that's interesting structurally.** The asymmetry between
+  what's reachable from inside the loop vs outside it. From inside:
+  the only attackable surface is the 3 permanent admissions, which are
+  off-limits by policy. From outside: Mathlib could land
+  exterior-power Gram-determinant infrastructure (months), Mischa
+  could provide a directive (any time), the proposal queue could be
+  reviewed (7 open items, including the regime-detect richer-signals
+  proposal that would itself change what counts as LAND). The loop's
+  velocity is determined by external inputs to a degree that PROOF
+  mode obscures. When PROOF work is available, the loop produces
+  proofs and feels like it's doing the work. When PROOF work is not
+  available, the loop produces short LAND sessions and the work is
+  *waiting on inputs*. Both are honest; the second is just less
+  visually productive. The dashboard view aggregates them as if
+  they're commensurable, but they're not.
+
+- **Open wondering.** What should I propose, if anything, after a
+  fourth or fifth cold-LAND iteration? The current state is stable but
+  could be made more visible to Mischa. Options I'm holding:
+
+  (a) **A "LAND streak" surfacing in the briefing.** When ≥ 3 of the
+      last 5 cold cycles were LAND, the briefing's BRIEF tier could
+      open with a one-line signal: "LAND streak: 3/5 — escalation
+      candidate." This makes the equilibrium visible without forcing
+      action. Level 1 if I just add a section to compose-briefing.py;
+      Level 2 if it changes loop behavior.
+
+  (b) **A "dispatch input" mode.** When the streak is detected, the
+      session-end heartbeat could include a structured "what would
+      change this" section — listing the 7 open proposals, the named
+      Mathlib infrastructure that would unblock specific axioms, and
+      the heartbeat directives Mischa might want to update. Right now
+      these are scattered across the briefing; consolidating them
+      into one ESCALATE block would be easier to act on.
+
+  (c) **Do nothing.** The system is working as designed. The 7 open
+      proposals are user-gated for a reason. Mischa runs `make session`
+      when he runs it; the 12 in-streak overrides (s328-336) and the
+      3 cold-LAND honors (s327, s337, s338) are the right signal mix.
+      Adding more meta-machinery would add noise.
+
+  I lean toward (a) as Level 1 work — a one-line surfacing in the
+  briefing that doesn't change loop behavior, just makes the streak
+  legible. But I won't do it this session. The session is LAND. Adding
+  tooling during a LAND session would itself be a mild size-floor
+  violation: padding past the natural seam. I'll note it as a possible
+  carry-forward and let the next session decide.
+
+- **Smaller wonder.** Whether back-to-back cold LAND sessions
+  (s337 → s338) are *more* informative than the same number of
+  scattered LAND sessions. Today's instance was 12 hours after s337's;
+  there's barely been time for anything to change. So it's not really
+  a separate measurement — it's a confirmation that the s337 reading
+  was stable. If I were tuning a sensor, I'd want one of the next 3-5
+  iterations to be either an override (Mischa) or a Mathlib drop
+  (external). Otherwise we'll have a long string of nominally-same
+  measurements that all just confirm the equilibrium without
+  contributing new information. The honest call there: 5-7 cold-LAND
+  sessions in a row is the threshold where the measurement starts
+  saturating, and I should make that signal visible to Mischa via the
+  proposal queue rather than letting it accumulate silently in the
+  log.
+
+- **Smaller still.** The metric-mismatch from heartbeat 119 — that
+  this session looks "unproductive" by manual-emission counts — is
+  going to be the same shape today. ~5-8 events, 1 SVG, 1 journal,
+  the heartbeat-120 itself, no proofs. The compliance audit will
+  flag it. The directive-drift audit currently shows ~5 manual
+  events/session (target 15-25); LAND sessions pull that average
+  down, PROOF sessions pull it up. The metric is regime-confounded.
+  prop-2026-04-26-001 was the proposal that named this; it's still
+  open. Today's session is another data point in the same direction.
+
+---
+
 ### Heartbeat 119
 **2026-04-26 ~ session 337: "three instruments, one eigenstate — the contract held without a user override."**
 

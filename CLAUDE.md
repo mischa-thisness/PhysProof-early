@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-26T20:24:46-06:00 -->
+<!-- Last updated: 2026-04-26T21:04:12-06:00 -->
 
 ## Current Project State
 
@@ -678,7 +678,17 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       337 sessions
+       338 sessions
 
 ### Next Priority
-(check latest journal)
+Same shape as s337's recommendations:
+
+- Cold-cycle returns LAND again unless: (a) Mischa provides a
+  directive override, (b) Mathlib v4.31 lands `CompleteSpace` for
+  algebraic tensors (low probability per session), or (c) the
+  proposal queue resolves with merge-able actions, or (d) a heartbeat
+  drops a concrete next-target directive (possible from any session
+  end).
+
+- **New consideration after streak ≥ 4.** If session 339 also classifies
+  cold-LAND without override, the heartbeat-120 (a)

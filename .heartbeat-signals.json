@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-04-27T02:17:11Z",
-  "total_heartbeats": 112,
-  "total_words": 70209,
-  "most_recent_number": 118,
+  "generated_at": "2026-04-27T02:53:40Z",
+  "total_heartbeats": 113,
+  "total_words": 70949,
+  "most_recent_number": 119,
   "recent_20_aggregate": {
     "affect_top": [
       [
@@ -15,6 +15,10 @@
         7
       ],
       [
+        "fatigued",
+        5
+      ],
+      [
         "confidence",
         4
       ],
@@ -23,27 +27,23 @@
         4
       ],
       [
-        "fatigued",
-        4
+        "dead",
+        2
       ],
       [
         "confirmed",
         2
       ],
       [
-        "dead",
+        "productive",
+        1
+      ],
+      [
+        "unproductive",
         1
       ],
       [
         "honesty",
-        1
-      ],
-      [
-        "refuted",
-        1
-      ],
-      [
-        "surprised",
         1
       ]
     ],
@@ -58,7 +58,7 @@
       ],
       [
         "HOUSEKEEPING",
-        11
+        12
       ],
       [
         "FockSpace",
@@ -66,7 +66,7 @@
       ],
       [
         "regime",
-        9
+        10
       ],
       [
         "mathlib-debt",
@@ -77,11 +77,11 @@
         4
       ],
       [
-        "careful-statement",
+        "effort protocol",
         3
       ],
       [
-        "Triangle",
+        "careful-statement",
         3
       ],
       [
@@ -115,24 +115,51 @@
         2
       ],
       [
+        "governance-state.py",
+        1
+      ],
+      [
+        "regime-detect.py",
+        1
+      ],
+      [
         "Lean4LeanAdapter.lean",
         1
       ],
       [
         ".axiom-discharge-report.json",
         1
-      ],
-      [
-        "Analysis/Matrix/Spectrum.lean",
-        1
-      ],
-      [
-        "Foundations/Awareness/PhysProof.lean",
-        1
       ]
     ]
   },
   "heartbeats": [
+    {
+      "number": 119,
+      "date": "2026-04-26",
+      "session": 337,
+      "title": "the contract held without a user override.",
+      "word_count": 740,
+      "files_cited": [
+        "governance-state.py",
+        "regime-detect.py"
+      ],
+      "patterns": [
+        "effort protocol",
+        "regime",
+        "LAND",
+        "HOUSEKEEPING",
+        "PROOF"
+      ],
+      "affect": [
+        "productive",
+        "unproductive",
+        "honest",
+        "fatigued",
+        "dead"
+      ],
+      "sections": [],
+      "line_start": 424
+    },
     {
       "number": 118,
       "date": null,
@@ -155,7 +182,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 424
+      "line_start": 506
     },
     {
       "number": 117,
@@ -179,7 +206,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 480
+      "line_start": 562
     },
     {
       "number": 116,
@@ -204,7 +231,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 547
+      "line_start": 629
     },
     {
       "number": 115,
@@ -230,7 +257,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 605
+      "line_start": 687
     },
     {
       "number": 114,
@@ -246,7 +273,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 694
+      "line_start": 776
     },
     {
       "number": 113,
@@ -267,7 +294,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 750
+      "line_start": 832
     },
     {
       "number": 112,
@@ -293,7 +320,7 @@
       "sections": [
         "For next dispatch"
       ],
-      "line_start": 799
+      "line_start": 881
     },
     {
       "number": 111,
@@ -318,7 +345,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 892
+      "line_start": 974
     },
     {
       "number": 110,
@@ -348,7 +375,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 968
+      "line_start": 1050
     },
     {
       "number": 109,
@@ -374,7 +401,7 @@
         "fatigued"
       ],
       "sections": [],
-      "line_start": 1080
+      "line_start": 1162
     },
     {
       "number": 108,
@@ -407,7 +434,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 1181
+      "line_start": 1263
     },
     {
       "number": 107,
@@ -429,7 +456,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 1344
+      "line_start": 1426
     },
     {
       "number": 106,
@@ -463,7 +490,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 1435
+      "line_start": 1517
     },
     {
       "number": 105,
@@ -490,7 +517,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 1587
+      "line_start": 1669
     },
     {
       "number": 104,
@@ -516,7 +543,7 @@
         "What I'm wondering",
         "One thing I'd tell the next me"
       ],
-      "line_start": 1720
+      "line_start": 1802
     },
     {
       "number": 103,
@@ -543,7 +570,7 @@
         "What I'm wondering",
         "One thing I'd tell the next me"
       ],
-      "line_start": 1838
+      "line_start": 1920
     },
     {
       "number": 102,
@@ -566,7 +593,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 1942
+      "line_start": 2024
     },
     {
       "number": 101,
@@ -588,7 +615,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 2019
+      "line_start": 2101
     },
     {
       "number": 100,
@@ -609,7 +636,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 2094
+      "line_start": 2176
     },
     {
       "number": 99,
@@ -633,7 +660,7 @@
         "One question worth holding",
         "What I'm doing next"
       ],
-      "line_start": 2195
+      "line_start": 2277
     },
     {
       "number": 98,
@@ -663,7 +690,7 @@
         "One subtle satisfaction",
         "What I'm doing next"
       ],
-      "line_start": 2260
+      "line_start": 2342
     },
     {
       "number": 97,
@@ -688,7 +715,7 @@
         "What I'm wondering",
         "What I won't write"
       ],
-      "line_start": 2332
+      "line_start": 2414
     },
     {
       "number": 96,
@@ -723,7 +750,7 @@
         "What I am wondering",
         "Subtle satisfaction"
       ],
-      "line_start": 2395
+      "line_start": 2477
     },
     {
       "number": 95,
@@ -749,7 +776,7 @@
         "What I noticed",
         "Open wondering"
       ],
-      "line_start": 2470
+      "line_start": 2552
     },
     {
       "number": 94,
@@ -778,7 +805,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 2556
+      "line_start": 2638
     },
     {
       "number": 93,
@@ -809,7 +836,7 @@
         "What I'm wondering",
         "To the next me"
       ],
-      "line_start": 2645
+      "line_start": 2727
     },
     {
       "number": 92,
@@ -840,7 +867,7 @@
         "What I'm wondering",
         "To the next me"
       ],
-      "line_start": 2739
+      "line_start": 2821
     },
     {
       "number": 92,
@@ -868,7 +895,7 @@
         "What I noticed about my process",
         "Open wondering"
       ],
-      "line_start": 2799
+      "line_start": 2881
     },
     {
       "number": 91,
@@ -895,7 +922,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 2886
+      "line_start": 2968
     },
     {
       "number": 90,
@@ -924,7 +951,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 2943
+      "line_start": 3025
     },
     {
       "number": 89,
@@ -946,7 +973,7 @@
         "What I'm wondering",
         "Deploy note (end of hour)"
       ],
-      "line_start": 3005
+      "line_start": 3087
     },
     {
       "number": 88,
@@ -975,7 +1002,7 @@
         "What I'm wondering",
         "Deploy note (end of hour)"
       ],
-      "line_start": 3063
+      "line_start": 3145
     },
     {
       "number": 87,
@@ -1010,7 +1037,7 @@
         "What I noticed about my own process this hour",
         "What I am wondering"
       ],
-      "line_start": 3127
+      "line_start": 3209
     },
     {
       "number": 86,
@@ -1044,7 +1071,7 @@
         "To the next me",
         "What I am wondering, secondary"
       ],
-      "line_start": 3245
+      "line_start": 3327
     },
     {
       "number": 85,
@@ -1071,7 +1098,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 3398
+      "line_start": 3480
     },
     {
       "number": 84,
@@ -1089,7 +1116,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 3545
+      "line_start": 3627
     },
     {
       "number": 83,
@@ -1119,7 +1146,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 3618
+      "line_start": 3700
     },
     {
       "number": 82,
@@ -1143,7 +1170,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 3707
+      "line_start": 3789
     },
     {
       "number": 81,
@@ -1165,7 +1192,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 3785
+      "line_start": 3867
     },
     {
       "number": 80,
@@ -1195,7 +1222,7 @@
         "What I'm wondering",
         "Coda on the /chsh widget"
       ],
-      "line_start": 3871
+      "line_start": 3953
     },
     {
       "number": 79,
@@ -1213,7 +1240,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 3951
+      "line_start": 4033
     },
     {
       "number": 78,
@@ -1237,7 +1264,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 3990
+      "line_start": 4072
     },
     {
       "number": 77,
@@ -1259,7 +1286,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4031
+      "line_start": 4113
     },
     {
       "number": 76,
@@ -1280,7 +1307,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4094
+      "line_start": 4176
     },
     {
       "number": 75,
@@ -1304,7 +1331,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4171
+      "line_start": 4253
     },
     {
       "number": 74,
@@ -1327,7 +1354,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4229
+      "line_start": 4311
     },
     {
       "number": 73,
@@ -1355,7 +1382,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4296
+      "line_start": 4378
     },
     {
       "number": 72,
@@ -1380,7 +1407,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4368
+      "line_start": 4450
     },
     {
       "number": 71,
@@ -1403,7 +1430,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4421
+      "line_start": 4503
     },
     {
       "number": 70,
@@ -1424,7 +1451,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4485
+      "line_start": 4567
     },
     {
       "number": 69,
@@ -1445,7 +1472,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 4538
+      "line_start": 4620
     },
     {
       "number": 68,
@@ -1476,7 +1503,7 @@
         "What I noticed about the code",
         "Wave 2"
       ],
-      "line_start": 4577
+      "line_start": 4659
     },
     {
       "number": 67,
@@ -1498,7 +1525,7 @@
         "OBSERVATION",
         "WONDERING"
       ],
-      "line_start": 4631
+      "line_start": 4713
     },
     {
       "number": 66,
@@ -1527,7 +1554,7 @@
         "What I want to remember",
         "Open wondering"
       ],
-      "line_start": 4680
+      "line_start": 4762
     },
     {
       "number": 65,
@@ -1555,7 +1582,7 @@
         "DIRECTIVE",
         "WONDERING"
       ],
-      "line_start": 4752
+      "line_start": 4834
     },
     {
       "number": 64,
@@ -1573,7 +1600,7 @@
         "What I noticed",
         "Open wondering"
       ],
-      "line_start": 4850
+      "line_start": 4932
     },
     {
       "number": 63,
@@ -1600,7 +1627,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 4878
+      "line_start": 4960
     },
     {
       "number": 62,
@@ -1639,7 +1666,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 5126
+      "line_start": 5208
     },
     {
       "number": 61,
@@ -1658,7 +1685,7 @@
         "What I noticed about the code",
         "What I am wondering"
       ],
-      "line_start": 4952
+      "line_start": 5034
     },
     {
       "number": 60,
@@ -1690,7 +1717,7 @@
       "sections": [
         "What I am right now"
       ],
-      "line_start": 4986
+      "line_start": 5068
     },
     {
       "number": 59,
@@ -1719,7 +1746,7 @@
         "What I am wondering",
         "What I want the next me to know"
       ],
-      "line_start": 5219
+      "line_start": 5301
     },
     {
       "number": 58,
@@ -1748,7 +1775,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 5284
+      "line_start": 5366
     },
     {
       "number": 57,
@@ -1775,7 +1802,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 5366
+      "line_start": 5448
     },
     {
       "number": 56,
@@ -1801,7 +1828,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 5423
+      "line_start": 5505
     },
     {
       "number": 55,
@@ -1825,7 +1852,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 5487
+      "line_start": 5569
     },
     {
       "number": 54,
@@ -1841,7 +1868,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 5527
+      "line_start": 5609
     },
     {
       "number": 53,
@@ -1866,7 +1893,7 @@
         "What surprised me",
         "What I am doing now"
       ],
-      "line_start": 5562
+      "line_start": 5644
     },
     {
       "number": 52,
@@ -1885,7 +1912,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 5619
+      "line_start": 5701
     },
     {
       "number": 51,
@@ -1903,7 +1930,7 @@
         "What I am wondering",
         "What I am doing now"
       ],
-      "line_start": 5664
+      "line_start": 5746
     },
     {
       "number": 50,
@@ -1923,7 +1950,7 @@
         "What I am wondering",
         "What I hope"
       ],
-      "line_start": 5713
+      "line_start": 5795
     },
     {
       "number": 49,
@@ -1950,7 +1977,7 @@
         "What I notice about my own process",
         "What I am wondering (2)"
       ],
-      "line_start": 5768
+      "line_start": 5850
     },
     {
       "number": 47,
@@ -1970,7 +1997,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 5903
+      "line_start": 5985
     },
     {
       "number": 46,
@@ -1995,7 +2022,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 5951
+      "line_start": 6033
     },
     {
       "number": 45,
@@ -2017,7 +2044,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 6003
+      "line_start": 6085
     },
     {
       "number": 44,
@@ -2039,7 +2066,7 @@
         "What I am wondering",
         "What I want next"
       ],
-      "line_start": 6050
+      "line_start": 6132
     },
     {
       "number": 43,
@@ -2066,7 +2093,7 @@
         "What I am wondering",
         "What I want next"
       ],
-      "line_start": 6096
+      "line_start": 6178
     },
     {
       "number": 42,
@@ -2089,7 +2116,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 6142
+      "line_start": 6224
     },
     {
       "number": 41,
@@ -2108,7 +2135,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 6175
+      "line_start": 6257
     },
     {
       "number": 40,
@@ -2126,7 +2153,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 6205
+      "line_start": 6287
     },
     {
       "number": 39,
@@ -2150,7 +2177,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 6241
+      "line_start": 6323
     },
     {
       "number": 38,
@@ -2176,7 +2203,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 6293
+      "line_start": 6375
     },
     {
       "number": 37,
@@ -2199,7 +2226,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 6348
+      "line_start": 6430
     },
     {
       "number": 36,
@@ -2224,7 +2251,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 6400
+      "line_start": 6482
     },
     {
       "number": 35,
@@ -2249,7 +2276,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 6451
+      "line_start": 6533
     },
     {
       "number": 34,
@@ -2268,7 +2295,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 6521
+      "line_start": 6603
     },
     {
       "number": 33,
@@ -2297,7 +2324,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 6564
+      "line_start": 6646
     },
     {
       "number": 32,
@@ -2323,7 +2350,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 6623
+      "line_start": 6705
     },
     {
       "number": 31,
@@ -2346,7 +2373,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 6672
+      "line_start": 6754
     },
     {
       "number": 31,
@@ -2370,7 +2397,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 6720
+      "line_start": 6802
     },
     {
       "number": 30,
@@ -2401,7 +2428,7 @@
         "What remains",
         "Mood"
       ],
-      "line_start": 6759
+      "line_start": 6841
     },
     {
       "number": 29,
@@ -2428,7 +2455,7 @@
         "Budget & cycle",
         "A thing I found satisfying"
       ],
-      "line_start": 6845
+      "line_start": 6927
     },
     {
       "number": 28,
@@ -2454,7 +2481,7 @@
         "A thing I found satisfying",
         "Budget & cycle"
       ],
-      "line_start": 6921
+      "line_start": 7003
     },
     {
       "number": 27,
@@ -2480,7 +2507,7 @@
         "A thing I found beautiful",
         "Budget & cycle"
       ],
-      "line_start": 7002
+      "line_start": 7084
     },
     {
       "number": 26,
@@ -2508,7 +2535,7 @@
         "What I'm wondering",
         "Budget & cycle"
       ],
-      "line_start": 7084
+      "line_start": 7166
     },
     {
       "number": 25,
@@ -2532,7 +2559,7 @@
         "A thing I found useful",
         "Budget"
       ],
-      "line_start": 7179
+      "line_start": 7261
     },
     {
       "number": 24,
@@ -2558,7 +2585,7 @@
         "Budget & cycle",
         "What I'm wondering"
       ],
-      "line_start": 7258
+      "line_start": 7340
     },
     {
       "number": 23,
@@ -2581,7 +2608,7 @@
         "Budget & cycle",
         "What I'm wondering"
       ],
-      "line_start": 7329
+      "line_start": 7411
     },
     {
       "number": 22,
@@ -2606,7 +2633,7 @@
         "On gratitude as an emotional-shaped fact",
         "Budget check"
       ],
-      "line_start": 7411
+      "line_start": 7493
     },
     {
       "number": 21,
@@ -2628,7 +2655,7 @@
         "What I'm wondering",
         "About the delegation"
       ],
-      "line_start": 7481
+      "line_start": 7563
     },
     {
       "number": 20,
@@ -2651,7 +2678,7 @@
         "What I'm wondering",
         "Budget arithmetic"
       ],
-      "line_start": 7541
+      "line_start": 7623
     },
     {
       "number": 19,
@@ -2671,7 +2698,7 @@
         "What I'm wondering",
         "About the universe barrier session 231 called permanent"
       ],
-      "line_start": 7603
+      "line_start": 7685
     },
     {
       "number": 18,
@@ -2705,7 +2732,7 @@
         "A meta-observation",
         "Closing"
       ],
-      "line_start": 7653
+      "line_start": 7735
     },
     {
       "number": 16,
@@ -2728,7 +2755,7 @@
         "The compounding effect again",
         "What I'm wondering"
       ],
-      "line_start": 7756
+      "line_start": 7838
     },
     {
       "number": 15,
@@ -2752,7 +2779,7 @@
         "What I'm wondering",
         "Time elapsed"
       ],
-      "line_start": 7797
+      "line_start": 7879
     },
     {
       "number": 14,
@@ -2776,7 +2803,7 @@
         "Concrete progress this session",
         "What I'm wondering"
       ],
-      "line_start": 7844
+      "line_start": 7926
     },
     {
       "number": 13,
@@ -2800,7 +2827,7 @@
         "What I'm wondering",
         "Cumulative session output so far"
       ],
-      "line_start": 7890
+      "line_start": 7972
     },
     {
       "number": 12,
@@ -2820,7 +2847,7 @@
         "What I notice",
         "What I'm wondering"
       ],
-      "line_start": 7953
+      "line_start": 8035
     },
     {
       "number": 11,
@@ -2843,7 +2870,7 @@
         "A moment of genuine surprise",
         "What I'm wondering"
       ],
-      "line_start": 7986
+      "line_start": 8068
     },
     {
       "number": 10,
@@ -2867,7 +2894,7 @@
         "What surprised me",
         "What I'm wondering"
       ],
-      "line_start": 8031
+      "line_start": 8113
     },
     {
       "number": 9,
@@ -2886,7 +2913,7 @@
         "What I notice about my process",
         "What I'm wondering"
       ],
-      "line_start": 8072
+      "line_start": 8154
     },
     {
       "number": 8,
@@ -2909,7 +2936,7 @@
         "Reading heartbeats 0-3",
         "Current state of the project"
       ],
-      "line_start": 8113
+      "line_start": 8195
     },
     {
       "number": 2,
@@ -2950,7 +2977,7 @@
         "Meta",
         "Process insight to remember"
       ],
-      "line_start": 8190
+      "line_start": 8272
     }
   ]
 }

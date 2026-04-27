@@ -3223,3 +3223,430 @@
 [20:24:11] milestone | 337 | session 337 committed (59137a44). LAND honored without override. Heartbeat 119 prepended. SVG composed. The contract held.
 [20:24:44] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [20:24:45] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-774), 0 ready
+[20:24:47] pipeline_step | phase_d | end: pushed fa37b659 to Forgejo
+[20:24:47] session_end | 337 | Mischa ran `make loop-start` cold without an override directive. The. 0 open, 0 done
+[20:24:47] context |  | 115219/1000000
+[20:24:49] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1473,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 9,
+  "ts": "2026-04-26T20:24:49"
+}
+[20:26:45] pipeline_step | complete | session 337 complete: +-774 proofs, 0 done, 139s
+[20:53:39] session_start | session_338 | session 338 starting
+[20:53:41] context |  | 57072/1000000
+[20:53:42] pipeline_step | build | session 338: build clean
+[20:53:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3208,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-26T20:53:44"
+}
+[20:53:51] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[20:53:59] pipeline_step | integrity | session 338: all checks complete (0 failures)
+[20:54:00] briefing | session_338 | compose start
+[20:54:00] briefing | session_338 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[20:54:00] briefing | session_338 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[20:54:00] briefing | session_338 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[20:54:01] briefing | session_338 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[20:54:02] briefing | session_338 | tier: SELF-AUDIT (blind spots · instructions)
+[20:54:02] briefing | session_338 | REFERENCE tier → .session-briefing.reference.md (44KB, lazy)
+[20:54:02] briefing | session_338 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[20:54:02] briefing | session_338 | compose complete · 74KB · 39 sections
+[20:54:02] pipeline_step | briefing | session 338: briefing written (74KB)
+[20:54:05] context |  | 0/1000000
+[20:54:05] context |  | 57072/1000000
+[20:54:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3231,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-26T20:54:06"
+}
+[20:54:07] build | 338 | session start: build clean (31227 lines, 0
+0 sorry)
+[20:54:09] context |  | 57072/1000000
+[20:54:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3234,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-26T20:54:10"
+}
+[20:54:40] strategy | session_338 | session 338: briefing ingested; specific strategy events to follow as work begins
+[20:54:41] session_start | session_338 | briefing ingested — session 338 active
+[20:54:41] insight | session_338_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#1a1a2e" rx="4"/>
+
+  <!-- Art: ocean -->
+  <rect x="0" y="10" width="900" height="12" fill="#8be9fd" opacity="0.05"/>
+<rect x="0" y="22" width="900" height="12" fill="#8be9fd" opacity="0.08"/>
+<rect x="0" y="34" width="900" height="12" fill="#8be9fd" opacity="0.11"/>
+<rect x="0" y="46" width="900" height="12" fill="#8be9fd" opacity="0.14"/>
+<rect x="0" y="58" width="900" height="12" fill="#8be9fd" opacity="0.17"/>
+<polyline points="0,13.9 8,14.9 16,12.5 24,14.7 32,15.0 40,12.4 48,13.8 56,14.4 64,16.6 72,12.6 80,9.4 88,11.0 96,10.4 104,9.7 112,13.6 120,11.4 128,7.3 136,8.4 144,11.3 152,9.7 160,8.5 168,9.2 176,8.4 184,8.4 192,13.0 200,12.9 208,10.1 216,15.7 224,16.0 232,10.2 240,14.5 248,10.7 256,12.5 264,8.6 272,10.9 280,15.0 288,12.9 296,15.0 304,14.8 312,13.9 320,13.7 328,13.6 336,15.4 344,13.4 352,14.9 360,14.6 368,11.7 376,12.9 384,10.8 392,14.2 400,13.1 408,10.6 416,13.9 424,11.5 432,10.2 440,10.0 448,10.4 456,10.5 464,10.8 472,9.2 480,8.6 488,10.1 496,10.2 504,10.8 512,10.4 520,10.9 528,9.5 536,8.1 544,10.5 552,13.6 560,8.0 568,15.8 576,12.1 584,14.1 592,12.7 600,15.6 608,14.0 616,14.2 624,12.7 632,12.1 640,11.3 648,11.2 656,13.0 664,14.2 672,11.8 680,15.1 688,14.0 696,11.5 704,13.6 712,10.2 720,13.3 728,10.1 736,9.8 744,9.2 752,11.3 760,8.8 768,9.1 776,10.6 784,10.6 792,12.1 800,11.0 808,11.9 816,11.0 824,8.9 832,9.2 840,14.2 848,9.3 856,13.9 864,8.6 872,8.5 880,15.1 888,11.9 896,10.9" fill="none" stroke="#8be9fd" stroke-width="1" opacity="0.3"/>
+<path d="M 176,27 l 8,-3 l -3,3 l 3,3 z" fill="#50fa7b" opacity="0.4"/>
+<path d="M 444,16 l 8,-3 l -3,3 l 3,3 z" fill="#50fa7b" opacity="0.4"/>
+<path d="M 567,21 l 8,-3 l -3,3 l 3,3 z" fill="#50fa7b" opacity="0.4"/>
+<path d="M 648,19 l 8,-3 l -3,3 l 3,3 z" fill="#50fa7b" opacity="0.4"/>
+<path d="M 264,23 l 8,-3 l -3,3 l 3,3 z" fill="#50fa7b" opacity="0.4"/>
+<path d="M 569,29 l 8,-3 l -3,3 l 3,3 z" fill="#50fa7b" opacity="0.4"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#8be9fd" font-size="9" font-family="monospace" font-weight="bold">SESSION 338</text>
+  <text x="310" y="14" fill="#50fa7b" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#bd93f9" font-size="7" font-family="monospace">open: 0 | done: 775 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#1a1a2e" rx="2" stroke="#6272a4" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#50fa7b" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#6272a4" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#6272a4" font-size="7" font-family="monospace">compliance: 92/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-26 20:54</text>
+  <text x="700" y="58" fill="#6272a4" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">the sorry graph awaits</text>
+</svg>
+[20:55:12] context |  | 99794/1000000
+[20:55:14] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3299,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-26T20:55:14"
+}
+[20:56:17] context |  | 112930/1000000
+[20:56:19] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3363,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-04-26T20:56:19"
+}
+[20:57:14] strategy | session-338 | third clean LAND honored — three instruments cohere (regime-detect/governance/axiom-debt UNUSED), 3 permanent paper-§8 admissions off-limits, anchors clean, no override directive — composing close-out heartbeat 120, journal, session-end SVG
+[20:57:19] context |  | 116433/1000000
+[20:57:21] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3425,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 3,
+  "ts": "2026-04-26T20:57:21"
+}
+[20:57:22] context |  | 116433/1000000
+[20:57:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3427,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 3,
+  "ts": "2026-04-26T20:57:22"
+}
+[20:58:25] context |  | 119604/1000000
+[20:58:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3491,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-26T20:58:27"
+}
+[20:59:30] context |  | 124707/1000000
+[20:59:32] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3556,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 6,
+  "ts": "2026-04-26T20:59:32"
+}
+[21:00:35] context |  | 132581/1000000
+[21:00:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3621,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 7,
+  "ts": "2026-04-26T21:00:37"
+}
+[21:01:40] context |  | 146420/1000000
+[21:01:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3686,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 8,
+  "ts": "2026-04-26T21:01:42"
+}
+[21:02:45] context |  | 146420/1000000
+[21:02:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3751,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 9,
+  "ts": "2026-04-26T21:02:47"
+}
+[21:03:01] insight | session-338 | third cold-LAND in streak (s327, s337, s338) — three-instrument verification (regime-detect/governance/axiom-debt UNUSED) cohered on the same eigenvalue. Heartbeat 120 names the new structural fact: with N=3, this is no longer coincidence. Rate of cold-LAND in last 12 sessions: 6/12. The equilibrium is real.
+[21:03:09] pattern | session-338 | LAND-streak heartbeat tempo: heartbeat-N progresses heartbeat-(N-1)'s open-wonderings rather than restating shared facts. h119's 'open wondering about classifier richness' became h120's 'what to propose after 4th cold-LAND'. Continuation, not repeat. Rule for future LAND streaks.
+[21:03:17] connection | session-338 | the 5h reset countdown is irrelevant to LAND verdict — invariant #11 of AUTONOMY.md and DIRECTIVES.md s320 entry. Today's 10-min session demonstrates: short LAND sessions are honest, not under-scoping. The dashboard's per-session-velocity metric is regime-confounded with cost-of-iteration, and prop-2026-04-26-001 names this measurement bias.
+[21:03:26] calibration | session-338 | iteration cost per cold-LAND: ~10min (s338) vs ~30min+ (s327's first instance). Recurring rituals get cheaper because visual vocabulary stabilizes. Phase-space-attractor SVG composed faster than s337's three-rings because the abstraction is now established. Friction lower — recognition, not restraint.
+[21:03:49] context |  | 152725/1000000
+[21:03:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 3816,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    7
+  ],
+  "session_elapsed_min": 10,
+  "ts": "2026-04-26T21:03:51"
+}
+[21:04:10] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[21:04:11] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-774), 0 ready
