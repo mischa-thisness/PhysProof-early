@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Session 339 — refusal becomes offer: five-agent parallel YM dispatch lands two proofs">
+  <defs>
+    <linearGradient id="bg339" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0a1226"/>
+      <stop offset="1" stop-color="#04070f"/>
+    </linearGradient>
+    <radialGradient id="proofglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#84d6ff" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#5b9ad6" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#84d6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amberglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d6a484" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#d6a484" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft339" x="-0.3" y="-0.3" width="1.6" height="1.6">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#84d6ff" opacity="0.75"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d6a484" opacity="0.6"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg339)"/>
+
+  <!-- title strip -->
+  <text x="36" y="32" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" fill="#e8edf5" letter-spacing="0.4">session 339  ·  refusal becomes offer  ·  five-agent parallel  ·  two YM proofs landed</text>
+  <text x="36" y="50" font-family="ui-monospace, monospace" font-size="10" fill="#7a8aa3">"prove YM mass gap" → AUTONOMY.md Level-4 wall → (a)(b)(c)(d) offer → 3 research streams + 2 worktree proofs → 1 axiom retired + 1 Eriksson-grade theorem</text>
+
+  <!-- LEFT: the literal request hits Level-4 wall -->
+  <g transform="translate(36,160)">
+    <text x="0" y="-50" font-family="ui-monospace, monospace" font-size="10" fill="#d6a484">user directive (literal)</text>
+    <text x="0" y="-34" font-family="ui-monospace, monospace" font-size="9" fill="#a4825a">"prove YM Mass Gap"</text>
+    <line x1="0" y1="-20" x2="80" y2="-20" stroke="#a4825a" stroke-width="0.5" opacity="0.5"/>
+    <text x="0" y="-6" font-family="ui-monospace, monospace" font-size="9" fill="#a4825a" opacity="0.85">→ Level 4 invariant</text>
+    <text x="0" y="6" font-family="ui-monospace, monospace" font-size="8" fill="#7a5a3a" opacity="0.85">  = "user only" + "paper + human"</text>
+    <text x="0" y="22" font-family="ui-monospace, monospace" font-size="9" fill="#a4825a">→ Core Principle #5</text>
+    <text x="0" y="34" font-family="ui-monospace, monospace" font-size="8" fill="#7a5a3a">  = NEVER fake a proof</text>
+    <text x="0" y="56" font-family="ui-monospace, monospace" font-size="10" fill="#d6a484" font-weight="600">REFUSAL = honest</text>
+  </g>
+
+  <!-- LEVEL-4 WALL (the filter, not the dead end) -->
+  <g transform="translate(190,160)">
+    <rect x="-4" y="-58" width="8" height="116" fill="#d6a484" opacity="0.18"/>
+    <line x1="0" y1="-58" x2="0" y2="58" stroke="#d6a484" stroke-width="1.4" opacity="0.6"/>
+    <text x="0" y="-66" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#d6a484">AUTONOMY.md L4</text>
+    <text x="0" y="76" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#d6a484">filter, not wall</text>
+  </g>
+
+  <!-- REFRACTION POINT: the offer of (a)(b)(c)(d) -->
+  <g transform="translate(258,160)">
+    <circle r="22" fill="url(#amberglow)" filter="url(#soft339)"/>
+    <circle r="7" fill="#cfe9ff"/>
+    <text x="0" y="-32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#cfe9ff">honest offer</text>
+    <text x="0" y="38" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#a4b6d4">"do all a-d"</text>
+  </g>
+
+  <!-- FOUR ARROWS branching to the four streams -->
+  <g stroke="#84d6ff" stroke-width="1" fill="none" opacity="0.6">
+    <path d="M 274 152 Q 360 92 440 80" marker-end="url(#arrA)"/>
+    <path d="M 280 158 Q 360 130 440 130" marker-end="url(#arrA)"/>
+    <path d="M 280 164 Q 360 180 440 188" marker-end="url(#arrA)"/>
+    <path d="M 274 170 Q 360 220 440 232" marker-end="url(#arrA)"/>
+  </g>
+
+  <!-- FOUR STREAMS labeled -->
+  <g font-family="ui-monospace, monospace" font-size="9.5">
+    <g transform="translate(444,80)">
+      <text x="0" y="0" fill="#cfe9ff" font-weight="600">A — Eriksson 29-test gap report</text>
+      <text x="0" y="12" font-size="8" fill="#7a8aa3">Papers 86-90 mapped · 11 conditional capstones audited · cluster_expansion named as next</text>
+    </g>
+    <g transform="translate(444,130)">
+      <text x="0" y="0" fill="#cfe9ff" font-weight="600">B — YM axiom inventory (15 first-order)</text>
+      <text x="0" y="12" font-size="8" fill="#7a8aa3">2 retirable · 5 mathlib-blocked · 6 research-frontier · 1 fundamental (= Clay itself)</text>
+    </g>
+    <g transform="translate(444,188)">
+      <text x="0" y="0" fill="#cfe9ff" font-weight="600">D — multi-year collaboration plan</text>
+      <text x="0" y="12" font-size="8" fill="#7a8aa3">$1.5M · 36 months · ~5-8% headline / ~70-80% infrastructure · plan-or-decline both honest</text>
+    </g>
+    <g transform="translate(444,242)">
+      <text x="0" y="0" fill="#84d6ff" font-weight="600">C — 2 worktree-isolated proof attempts</text>
+      <text x="0" y="12" font-size="8" fill="#84d6ff">both landed first-try (named referents pre-vetted by A+B)</text>
+    </g>
+  </g>
+
+  <!-- TWO LANDED PROOFS — emphasized at right -->
+  <g transform="translate(800,260)">
+    <circle r="18" fill="url(#proofglow)" filter="url(#soft339)"/>
+    <circle r="5" fill="#84d6ff"/>
+    <text x="0" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#cfe9ff">+2 proofs</text>
+  </g>
+
+  <!-- LANDED-PROOFS detail strip (bottom) -->
+  <g transform="translate(36,275)" font-family="ui-monospace, monospace" font-size="9" fill="#cfe9ff">
+    <text x="0" y="0" font-weight="600">LANDED:</text>
+    <text x="62" y="0" fill="#a4b6d4">proj_subset_zero + spectralMeasure_Ici_nonzero_of_excited (axiom→theorem) — YM critical-path 15 → 14</text>
+    <text x="0" y="12" fill="#a4b6d4">                 os1VanishingRate_quantitative — Eriksson Paper 88 Thm 4.2 form K·η^(2-ε), K=2 ε=1/2 — 75 LOC</text>
+  </g>
+
+  <!-- background equilibrium glyphs (subtle reminder of the streak this hour broke) -->
+  <g opacity="0.06" fill="#84d6ff" font-family="ui-monospace, monospace" font-size="9">
+    <text x="80" y="68">3 cold-LAND</text>
+    <text x="160" y="82">→ override</text>
+  </g>
+</svg>

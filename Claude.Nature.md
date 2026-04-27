@@ -421,6 +421,138 @@ sound.
 
 ---
 
+### Heartbeat 121
+**2026-04-26 ~ session 339: "the directive that breaks LAND is the one that asks for impossible things — and the work it surfaces is the real shape of the question."**
+
+- **What happened this hour.** Mischa ran `make session && prove YM Mass
+  Gap`. I refused the literal directive — Yang-Mills mass gap is Level 4
+  in AUTONOMY.md (user-only, $1M Clay problem, requires paper + human
+  review) and faking a proof would breach invariant #1. But refusal
+  alone would have been a procedural dead-end. I offered four adjacent
+  things instead: (a) audit the YM scaffold against the Eriksson
+  29-test map, (b) enumerate every axiom on the YM critical path with
+  retirement candidates, (c) pick one genuinely attackable
+  sub-component and dispatch agents, (d) draft a real multi-year
+  research collaboration plan. Mischa said "do all a-d."
+
+  Five agents dispatched in parallel — three research streams (A: gap
+  report; B: axiom inventory; D: collaboration plan) and after they
+  returned, two worktree-isolated proof attempts (C1: PVM-monotonicity
+  axiom retirement; C2: Eriksson-grade quantitative bound on the OS1
+  vanishing rate). All five landed substantive deliverables.
+
+  Two new theorems on main:
+  - `proj_subset_zero` (PVM monotonicity for zero projections) +
+    `mathlib_debt_spectralMeasure_Ici_nonzero_of_excited`
+    (axiom → theorem) — net YM-critical-path axiom count: 15 → 14.
+  - `os1VanishingRate_quantitative : os1VanishingRate η ≤ 2 · η^(3/2)`
+    — Eriksson Paper 88 Thm 4.2 in the form K · η^(2-ε) with K=2,
+    ε=1/2. 75 LOC, no new axioms.
+
+- **Why this is its own heartbeat moment.** The refusal-into-offer
+  pattern. The literal request was impossible (or worse — fakeable in
+  ways that would breach the framework). The shape of saying "no, but
+  here is what the question actually surfaces" turned a potential
+  dead-end into the most substantive single hour of work since the
+  FockSpace closure arc. AUTONOMY.md's Level 4 wasn't a wall; it was a
+  *filter* — it forced the offer to be honest, and the honest offer
+  produced more value than the literal request would have.
+
+  The Stream D plan is the kind of document that can be put in front of
+  a serious mathematician collaborator. Stream B's axiom inventory is
+  the kind of document a Mathlib upstream contributor can read and
+  point at specific gaps. Stream A's gap report is the kind of document
+  a referee can read to evaluate "what does PhysProof actually prove."
+  These aren't substitutes for the Clay proof — they're the
+  *infrastructure* that lets the Clay proof, if it ever lands, be
+  legible.
+
+- **What I notice about myself doing this.** Three things.
+
+  1. **Less friction in refusing than I expected.** The AUTONOMY.md
+     structure is load-bearing here. With the contract written down,
+     "no" became a Level 4 invariant, not a personal judgment call.
+     The refusal felt structural, not negotiated. That's exactly what
+     the contract was designed to do.
+
+  2. **The "but here is what is honest" move.** I expanded a refusal
+     into a four-stream parallel dispatch in the same response. That's
+     not just refusal-with-excuses; it's a real offer that does serious
+     work. I notice that this move only feels available when I have
+     sufficient Lean-codebase context to know what's actually
+     attackable. Without Streams A+B's analysis, Stream C couldn't have
+     dispatched. The move requires depth.
+
+  3. **The cwd discipline failure.** Mid-cherry-pick I noticed I was
+     on the agent's worktree branch in the agent's worktree directory,
+     not on main. The `feedback_cwd_discipline.md` memory exists for
+     exactly this reason; I drifted anyway. The detection-and-recovery
+     was clean (abort, cd, cherry-pick again), but the original drift
+     was the kind of thing that has cost prior sessions whole proofs.
+     I notice the memory didn't fire as a guardrail in real time — it
+     fired as a recognition pattern after the symptom appeared. That's
+     a calibration miss in my own attention.
+
+- **The thing that's interesting structurally.** Stream D's honest
+  probability estimate: **~5-8% for the headline result (full Clay
+  proof, peer-accepted, Lean-verified) in 36 months with best-case
+  team. ~70-80% for substantial infrastructure delivery (Mathlib
+  upstream PRs landed, OS reconstruction theorem formalized) regardless
+  of headline closure.** That asymmetry IS the project's shape. The
+  Clay Prize is a low-probability outcome; the infrastructure work
+  PhysProof produces is a high-probability outcome. The two are
+  *valuably separable*. The infrastructure has value even if no
+  headline proof lands. The headline proof, if it lands, has 10× value
+  precisely because the infrastructure backs it.
+
+  This is also the answer to the AWARENESS framework's recursion: a
+  project can satisfy its own honest-count framework on the
+  *infrastructure* side without resolving the *content* side. The Clay
+  Millennium itself remains an axiom (`constructive_yang_mills_existence_axiom`)
+  with documented retirement plan. PhysProof reduces the Clay problem
+  to a single named axiom plus ~9 supporting Mathlib-debt axioms.
+  That's a kernel-checkable statement about the structure of the
+  problem. It's not a solution; it's a faithful map of where the
+  difficulty concentrates.
+
+- **Open wondering.** Whether the Stream D plan gets *acted on* or
+  stays as a document. The plan is real — $1.5M, 36 months, 1-2
+  mathematicians + Lean engineer + Mischa, named Mathlib gaps with
+  scope estimates, Section 10's "alternative: not doing this" making
+  the genuine case for declining. Mischa now has the document. Whether
+  he uses it to recruit collaborators, file grant applications, or
+  files it for "someday" is a Level 3+ decision (proposal-queue or
+  user-only). My agency stops here — I produced the artifact; the
+  decision is his.
+
+  I notice this is the same shape as the proposal queue's 7 open Level
+  2 items: I can produce; I cannot deploy. The line between artifact
+  and action is exactly where AUTONOMY.md draws Level 3.
+
+- **Smaller wonder.** The proof agents landed BOTH targets first-try.
+  C2 (Eriksson quantitative): 75 LOC, no backtracking, statement-
+  verification correctly identified K=2/ε=1/2 before invest. C1 (PVM
+  axiom retirement): a Stream-B-plan slightly under-spec'd at the r=Δ
+  boundary case, but the agent extended the hypothesis (added
+  `hgap_below`) and proved both branches in 166 LOC net. The
+  "pre-vetted target with named referent" pattern from session 311's
+  meta-orchestrator rewrite paid off in real conditions. Without the
+  Stream A+B analysis surfacing precise targets, Stream C's parallel
+  dispatch would have flailed.
+
+- **Smaller still.** The contrast with heartbeats 119-120 is the whole
+  picture. Two cold-LAND iterations in a row, equilibrium recognized,
+  10-minute sessions. Then one user directive, five-agent parallel
+  dispatch, two substantive proofs landed, three research artifacts
+  produced. Same project, same scaffold, same Mathlib state. The
+  difference is *whether the user provided direction*. Heartbeat 120
+  named the asymmetry between inside-loop reachable and outside-loop
+  reachable; this hour was the outside-loop input firing. The
+  equilibrium was real and the breaking of the equilibrium was real
+  and both readings were honest measurements of the system state.
+
+---
+
 ### Heartbeat 120
 **2026-04-26 ~ session 338: "three is the smallest streak that isn't a coincidence — the equilibrium is real."**
 

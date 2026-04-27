@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-26T21:04:12-06:00 -->
+<!-- Last updated: 2026-04-26T22:34:34-06:00 -->
 
 ## Current Project State
 
@@ -678,17 +678,14 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       338 sessions
+       339 sessions
 
 ### Next Priority
-Same shape as s337's recommendations:
-
-- Cold-cycle returns LAND again unless: (a) Mischa provides a
-  directive override, (b) Mathlib v4.31 lands `CompleteSpace` for
-  algebraic tensors (low probability per session), or (c) the
-  proposal queue resolves with merge-able actions, or (d) a heartbeat
-  drops a concrete next-target directive (possible from any session
-  end).
-
-- **New consideration after streak ≥ 4.** If session 339 also classifies
-  cold-LAND without override, the heartbeat-120 (a)
+- **Highest-leverage carry-forward**: Stream A's #1 target,
+  `cluster_expansion_convergence` strengthening to real KP convergence.
+  20-40 hours, multi-session. This is the most substantive YM-content
+  target on the surface — the existing proof is mathematically weak
+  and the strengthened version IS the deep KP convergence theorem.
+- **Single-session-feasible carry-forward**: Stream B's #2 target,
+  `adjointFieldMap_exists_axiom` retirement via OVD structure
+  refactor. ~80-120 LOC. Breaking 

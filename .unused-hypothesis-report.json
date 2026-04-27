@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-27T03:04:09.125387+00:00",
+  "generated": "2026-04-27T04:34:31.204984+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -736,6 +736,17 @@
       "proof_preview": "by   have h_eq : t * yR + (1 - t) * yL - fx = t * (yR - fx) + (1 - t) * (yL - fx) := by ring   rw [h_eq]   calc |t * (yR - fx) + (1 - t) * (yL - fx)|       \u2264 |t"
     },
     {
+      "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 400,
+      "unused": [
+        "h\u0394_pos"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "proof_preview": "by      rcases lt_or_eq_of_le hr_ge with hr_strict | hr_eq   \u00b7      set \u03b5 := (r - \u0394) / 2 with h\u03b5_def     have h\u03b5_pos : 0 < \u03b5 := by       simp only [h\u03b5_def]; lin"
+    },
+    {
       "name": "mm_hi_ratio_falsifier",
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
       "line": 395,
@@ -957,10 +968,10 @@
     }
   ],
   "stats": {
-    "total_findings": 84,
+    "total_findings": 85,
     "findings_with_3plus": 7,
     "high_confidence": 19,
-    "low_confidence": 65,
+    "low_confidence": 66,
     "high_confidence_3plus": 3
   }
 }

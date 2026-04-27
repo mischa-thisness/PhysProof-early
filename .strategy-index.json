@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T21:03:54.101780",
+  "generated": "2026-04-26T22:34:15.923291",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13477,6 +13477,110 @@
       "session": 338,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**The refusal-into-offer pattern.** AUTONOMY.md Level 4 was a *filter*,",
+      "session": 339,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pre-vetted target dispatch.** Both Stream C proof agents landed",
+      "session": 339,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Five agents in parallel.** A+B+D research (~30min budgets each) +",
+      "session": 339,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Stream D's honest probability framing.** ~5-8% headline / ~70-80%",
+      "session": 339,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**cwd discipline failure mid-cherry-pick.** During the C1 merge from",
+      "session": 339,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Considered but rejected.**",
+      "session": 339,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Attempting `cluster_expansion_convergence` this session.** Stream",
+      "session": 339,
+      "heading": "What worked",
+      "sorry_refs": [
+        "cluster_expansion_convergence"
+      ]
+    },
+    {
+      "description": "**Refusal-into-offer.** When a literal user directive triggers a hard",
+      "session": 339,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pre-vetted parallel proof dispatch.** Two-stage parallel work:",
+      "session": 339,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Boundary-case extension during proof attempt.** Stream B's plan said",
+      "session": 339,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 339,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The honest face of \"PhysProof's YM proof\" is: the unconditional",
+      "session": 339,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The \u0394 = r boundary case in `spectralMeasure_Ici_nonzero_of_excited`",
+      "session": 339,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "spectralMeasure_Ici_nonzero_of_excited"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising.**",
+      "session": 339,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Both proof agents landed FIRST-TRY. C2's `os1VanishingRate_quantitative`",
+      "session": 339,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "os1VanishingRate_quantitative"
+      ]
+    },
+    {
+      "description": "Stream A's finding that `yang_mills_continuum_limit_unconditional`",
+      "session": 339,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "yang_mills_continuum_limit_unconditional"
+      ]
     }
   ],
   "successful_strategies": [
@@ -15624,6 +15728,31 @@
       "type": "pattern",
       "context": "session-338",
       "description": "LAND-streak heartbeat tempo: heartbeat-N progresses heartbeat-(N-1)'s open-wonderings rather than restating shared facts. h119's 'open wondering about classifier richness' became h120's 'what to propose after 4th cold-LAND'. Continuation, not repeat. Rule for future LAND streaks."
+    },
+    {
+      "type": "strategy",
+      "context": "session_339",
+      "description": "session 339: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "yang-mills",
+      "description": "User override broke 3-cold-LAND streak: 'do all a-d' on the YM mass gap audit/inventory/collab-plan/attempt-pick. Dispatching 3 parallel research agents (Eriksson 29-test audit / axiom inventory / collaboration plan) to map the actual proof surface; Stream C picks the attackable sub-component after "
+    },
+    {
+      "type": "discovery",
+      "context": "yang-mills",
+      "description": "3 parallel research agents dispatched (Stream A: Eriksson 29-test audit; Stream B: axiom inventory; Stream D: collaboration plan) \u2014 each writing to .planning/ym-*.md. Stream C blocks on A+B for target picking. Refused literal proof attempt; accepted analysis surface. AUTONOMY.md Level 4 holds; this "
+    },
+    {
+      "type": "strategy",
+      "context": "yang-mills",
+      "description": "Stream C dispatch: 2 worktree-isolated Opus agents, parallel proof attempts. Agent C1: retire mathlib_debt_spectralMeasure_Ici_nonzero_of_excited via PVM proj_subset_mono (~20 LOC, named YM axiom retirement). Agent C2: strengthen os1VanishingRate_bound from weak < 1 to Eriksson-grade quantitative \u2264 "
+    },
+    {
+      "type": "discovery",
+      "context": "yang-mills",
+      "description": "Stream A's #3 + Stream B's #1 both landed (parallel). Stream D returns honest 5-8% probability headline / 70-80% infrastructure for 36-month YM proof. Cluster expansion strengthening (Brydges KP, 20-40h) named as next-session highest-leverage substantive target."
     }
   ],
   "effectiveness": [
@@ -19480,10 +19609,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1893,
+    "journal_insights": 1909,
     "successful_attempts": 283,
     "failed_attempts": 10,
-    "activity_events": 18,
+    "activity_events": 23,
     "effectiveness_scored": 256
   },
   "by_module": {
