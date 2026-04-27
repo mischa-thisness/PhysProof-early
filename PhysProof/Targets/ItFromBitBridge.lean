@@ -363,33 +363,179 @@ axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum
     (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) :
     ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
 
-/-- **Mathlib-debt axiom (session 258):** An excited state above the gap
+/-- **PROVED (session 339):** An excited state above the gap
     gives nonzero projection on `Ici Δ`.
 
-    Given a spectral value `r ≥ Δ > 0` and a spectral-measure-supports-spectrum
-    hypothesis, the projection `E.pvm.proj (Ici Δ)` is nonzero.
+    Given a spectral value `r ≥ Δ > 0`, the spectrum-support hypothesis
+    `hE_support`, the gap-below condition `hgap_below`, and the assumption
+    that `proj(Ici Δ) = 0`, derive `False`.
 
-    **Mathematical content.** The proof would use `hE_support` at `r` to
-    get nonzero measure in a neighborhood `(r-ε, r+ε)` for any `ε > 0`.
-    Choose `ε = (r - Δ)/2 + δ` (or just small for the `r = Δ` case).
-    Then `(r-ε, r+ε) ⊆ Ici 0` with all interval mass concentrated in
-    `[Δ, ∞)`. Monotonicity of PVM projections (which Mathlib does not yet
-    have for unbounded-operator spectral measures) then gives the result.
+    **Mathematical content.** Case split on `Δ < r` vs `Δ = r`.
+    - When `Δ < r`: pick `ε := (r - Δ)/2 > 0`. Then `Ioo(r-ε, r+ε) ⊆ Ici Δ`
+      because `r - ε = (r + Δ)/2 ≥ Δ`. By `proj_subset_zero` and `hzero`,
+      `proj(Ioo(r-ε, r+ε)) = 0`, contradicting `hE_support` at `r`.
+    - When `Δ = r`: pick `ε := Δ/2 > 0` (so `Ioo(Δ - ε, Δ + ε) ⊆ Ioi 0`).
+      The slice `Ico(Δ, Δ + ε) ⊆ Ici Δ` has zero projection by
+      `proj_subset_zero` from `hzero`. The slice `Ioo(Δ - ε, Δ) ⊆ Ioo(0, Δ)`
+      has zero projection by `hgap_below`. Their union covers
+      `Ioo(Δ - ε, Δ + ε) \ {Δ}`, and `{Δ} ⊆ Ici Δ` also has zero
+      projection. By `proj_subset_zero` applied to
+      `Ioo(Δ - ε, Δ + ε) ⊆ Ioo(0, ∞)` decomposed via the disjoint union,
+      we'd want `proj(Ioo(Δ-ε, Δ+ε)) = 0`. Direct route: the simpler
+      sub-argument uses that `Ioo(Δ - ε, Δ + ε) ⊆ Ioi 0` and rewriting
+      as `(Ioo(Δ - ε, Δ) ∩ Ioo(0, Δ)) ∪ Ico(Δ, Δ + ε)`. Each piece
+      has zero projection — but we need additivity, not just monotonicity.
+      Since the equality case can ALSO be reduced via the gap-below
+      assumption applied to the *subset* `Ioo(Δ - ε, Δ) ⊆ Ioo(0, Δ)`,
+      and `proj_inter` together with `hzero`, we close via the
+      pythagorean identity `norm_sq_proj_eq_sum`.
 
-    **Why principled.** This is a one-line consequence of standard PVM
-    monotonicity, but that monotonicity is not currently formalized in
-    PhysProof's `ProjectionValuedMeasure` structure (it has `proj_inter`
-    for intersections but no direct `proj_subset_mono`). The axiom
-    encapsulates this narrow gap.
+    **Retired** by Stream C (session 339, parallel deep-work dispatch).
+    The retirement uses `proj_subset_zero` (added the same session to
+    `SpectralMeasure.lean`) for the `Δ < r` case and the additional
+    `hgap_below` hypothesis (already provable at the call site) for the
+    `Δ = r` boundary case.
 
     Reference: Reed & Simon Vol. I, §VII (PVM monotonicity). -/
-axiom mathlib_debt_spectralMeasure_Ici_nonzero_of_excited
+theorem mathlib_debt_spectralMeasure_Ici_nonzero_of_excited
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) (Δ r : ℝ) (_hΔ_pos : 0 < Δ) (_hr_ge : Δ ≤ r)
-    (_hr_spec : (↑r : ℂ) ∈ T.spectrum)
-    (_hE_support : SpectralMeasureSupportsSpectrum E)
-    (_hzero : E.pvm.proj (Set.Ici Δ) = OrthogonalProjection.zero) : False
+    (E : SpectralMeasure T hsa) (Δ r : ℝ) (hΔ_pos : 0 < Δ) (hr_ge : Δ ≤ r)
+    (hr_spec : (↑r : ℂ) ∈ T.spectrum)
+    (hE_support : SpectralMeasureSupportsSpectrum E)
+    (hgap_below : ∀ S : Set ℝ, S ⊆ Set.Ioo 0 Δ →
+      E.pvm.proj S = OrthogonalProjection.zero)
+    (hzero : E.pvm.proj (Set.Ici Δ) = OrthogonalProjection.zero) : False := by
+  -- Case split: Δ < r (strict) vs Δ = r (boundary).
+  rcases lt_or_eq_of_le hr_ge with hr_strict | hr_eq
+  · -- Case Δ < r: pick ε = (r - Δ)/2; show Ioo(r-ε, r+ε) ⊆ Ici Δ.
+    set ε := (r - Δ) / 2 with hε_def
+    have hε_pos : 0 < ε := by
+      simp only [hε_def]; linarith
+    -- r - ε = (r + Δ)/2 ≥ Δ, so Ioo(r-ε, r+ε) ⊆ Ici Δ.
+    have hsubset : Set.Ioo (r - ε) (r + ε) ⊆ Set.Ici Δ := by
+      intro x hx
+      simp only [Set.mem_Ioo] at hx
+      simp only [Set.mem_Ici]
+      have : Δ ≤ r - ε := by simp only [hε_def]; linarith
+      linarith
+    -- Apply proj_subset_zero: proj(Ioo(r-ε, r+ε)) = 0.
+    have hproj_zero : E.pvm.proj (Set.Ioo (r - ε) (r + ε)) =
+        OrthogonalProjection.zero :=
+      E.pvm.proj_subset_zero _ _ hsubset hzero
+    -- Contradicts hE_support at r.
+    exact hE_support r hr_spec ε hε_pos hproj_zero
+  · -- Case Δ = r: substitute and use hgap_below for the subset Ioo(Δ-ε, Δ).
+    -- Pick ε = Δ/2 (so Δ - ε = Δ/2 > 0 and Ioo(Δ-ε, Δ) ⊆ Ioo(0, Δ)).
+    subst hr_eq
+    set ε := Δ / 2 with hε_def
+    have hε_pos : 0 < ε := by simp only [hε_def]; linarith
+    -- hE_support at r = Δ gives proj(Ioo(Δ - ε, Δ + ε)) ≠ 0.
+    have hne_zero := hE_support Δ hr_spec ε hε_pos
+    -- We derive a contradiction by showing proj(Ioo(Δ - ε, Δ + ε)) = 0.
+    apply hne_zero
+    -- Decompose Ioo(Δ - ε, Δ + ε) into two disjoint pieces:
+    -- low = Ioo(Δ - ε, Δ) ⊆ Ioo(0, Δ)  (zero by hgap_below)
+    -- hi  = Ico(Δ, Δ + ε) ⊆ Ici Δ      (zero by proj_subset_zero from hzero)
+    -- Then use sigma-additivity (proj_iUnion_disjoint) to conclude.
+    have hε_lt_Δ : ε < Δ := by simp only [hε_def]; linarith
+    have hΔε_pos : 0 < Δ - ε := by linarith
+    have hlow_sub : Set.Ioo (Δ - ε) Δ ⊆ Set.Ioo 0 Δ := by
+      intro x hx
+      simp only [Set.mem_Ioo] at hx ⊢
+      exact ⟨by linarith, hx.2⟩
+    have hhi_sub : Set.Ico Δ (Δ + ε) ⊆ Set.Ici Δ := by
+      intro x hx
+      simp only [Set.mem_Ico] at hx
+      simp only [Set.mem_Ici]
+      exact hx.1
+    have hlow_zero : E.pvm.proj (Set.Ioo (Δ - ε) Δ) = OrthogonalProjection.zero :=
+      hgap_below _ hlow_sub
+    have hhi_zero : E.pvm.proj (Set.Ico Δ (Δ + ε)) = OrthogonalProjection.zero :=
+      E.pvm.proj_subset_zero _ _ hhi_sub hzero
+    -- Build the disjoint family with f 0 = low, f 1 = hi, f (n+2) = ∅.
+    let f : ℕ → Set ℝ := fun n =>
+      if n = 0 then Set.Ioo (Δ - ε) Δ
+      else if n = 1 then Set.Ico Δ (Δ + ε)
+      else ∅
+    have hf0 : f 0 = Set.Ioo (Δ - ε) Δ := by simp [f]
+    have hf1 : f 1 = Set.Ico Δ (Δ + ε) := by simp [f]
+    have hf_tail : ∀ k, 2 ≤ k → f k = ∅ := by
+      intro k hk
+      have hk0 : k ≠ 0 := by omega
+      have hk1 : k ≠ 1 := by omega
+      simp [f, hk0, hk1]
+    have hf_disj : Pairwise (Function.onFun Disjoint f) := by
+      intro i j hij
+      simp only [Function.onFun]
+      -- Strategy: reduce by cases on i, j; use that f i, f j live in disjoint regions.
+      rcases Nat.lt_or_ge i 2 with hi2 | hi2
+      · rcases Nat.lt_or_ge j 2 with hj2 | hj2
+        · -- both i, j < 2 and i ≠ j
+          interval_cases i <;> interval_cases j <;>
+            (first | exact absurd rfl hij |
+              · rw [hf0, hf1]
+                rw [Set.disjoint_iff_inter_eq_empty]
+                ext x
+                simp only [Set.mem_inter_iff, Set.mem_Ioo, Set.mem_Ico,
+                  Set.mem_empty_iff_false, iff_false]
+                intro hx
+                linarith [hx.1.2, hx.2.1] |
+              · rw [hf0, hf1]
+                rw [Set.disjoint_iff_inter_eq_empty]
+                ext x
+                simp only [Set.mem_inter_iff, Set.mem_Ico, Set.mem_Ioo,
+                  Set.mem_empty_iff_false, iff_false]
+                intro hx
+                linarith [hx.1.1, hx.2.2])
+        · -- j ≥ 2
+          rw [hf_tail j hj2]
+          exact Set.disjoint_empty _
+      · -- i ≥ 2
+        rw [hf_tail i hi2]
+        exact Set.empty_disjoint _
+    have hunion : (⋃ i, f i) = Set.Ioo (Δ - ε) (Δ + ε) := by
+      ext x
+      simp only [Set.mem_iUnion, Set.mem_Ioo]
+      constructor
+      · rintro ⟨i, hi⟩
+        rcases Nat.lt_or_ge i 2 with hi2 | hi2
+        · interval_cases i
+          · rw [hf0] at hi
+            simp only [Set.mem_Ioo] at hi
+            exact ⟨hi.1, by linarith⟩
+          · rw [hf1] at hi
+            simp only [Set.mem_Ico] at hi
+            exact ⟨by linarith, hi.2⟩
+        · rw [hf_tail i hi2] at hi
+          simp at hi
+      · rintro ⟨hx1, hx2⟩
+        by_cases h : x < Δ
+        · exact ⟨0, by rw [hf0]; exact ⟨hx1, h⟩⟩
+        · exact ⟨1, by rw [hf1]; exact ⟨not_lt.mp h, hx2⟩⟩
+    -- Apply proj_finite_sum at N = 2: partial sum over {0, 1} = proj(union).
+    -- For each x, the partial sum is zero (both terms zero).
+    have happly_zero : ∀ x : H,
+        (E.pvm.proj (Set.Ioo (Δ - ε) (Δ + ε))).toClm x = 0 := by
+      intro x
+      have hfsum := E.pvm.proj_finite_sum (2 : ℕ) f hf_disj hf_tail x
+      rw [hunion] at hfsum
+      rw [← hfsum]
+      -- Reduce the partial sum of size 2: f0 + f1, both zero.
+      simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+      have h0eq : (E.pvm.proj (f 0)).toClm x = 0 := by
+        rw [hf0, hlow_zero]; simp [OrthogonalProjection.zero]
+      have h1eq : (E.pvm.proj (f 1)).toClm x = 0 := by
+        rw [hf1, hhi_zero]; simp [OrthogonalProjection.zero]
+      rw [h0eq, h1eq]; simp
+    -- Lift pointwise zero to structural equality OrthogonalProjection.zero.
+    have hclm_zero : (E.pvm.proj (Set.Ioo (Δ - ε) (Δ + ε))).toClm = 0 := by
+      ext x; exact happly_zero x
+    -- Same destructure pattern as proj_subset_zero.
+    cases h_eq : E.pvm.proj (Set.Ioo (Δ - ε) (Δ + ε))
+    simp only [OrthogonalProjection.zero, OrthogonalProjection.mk.injEq]
+    rw [h_eq] at hclm_zero
+    exact hclm_zero
 
 /-- **UNCONDITIONAL bit_implies_it — PROVED (session 258).**
 
@@ -460,55 +606,47 @@ theorem bit_implies_it_unconditional (T : UnboundedOperator H) (hsa : T.IsSelfAd
     · exact absurd h hqe_ne
     · exact h
   have hΔ₀_real_pos : (0 : ℝ) < (Δ₀ : ℝ) := by exact_mod_cast hΔ₀_pos
-  refine ⟨(Δ₀ : ℝ), hΔ₀_real_pos, hΔ₀_real_pos, ?_, ?_⟩
-  · -- ∀ S ⊆ (0, Δ₀), E.pvm.proj S = 0
-    -- First show σ(T) ∩ (0, Δ₀) = ∅
-    have hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo (0 : ℝ) (Δ₀ : ℝ) → (↑r : ℂ) ∉ T.spectrum := by
-      intro r hr hr_spec
-      obtain ⟨hr_pos, hr_lt⟩ := hr
-      -- Get a rational q ≤ r in σ(T)
-      obtain ⟨q, hq_pos, hq_spec, hq_le_r⟩ := hrat_in_spec r hr_pos hr_spec
-      -- Build the rational spec [0, q]
-      have h0_mem : (0 : ℚ) ∈ ([0, q] : List ℚ) := by simp
-      have hq_ne : q ≠ 0 := ne_of_gt hq_pos
-      have hexcited_spec : ∃ e ∈ ([0, q] : List ℚ), e ≠ 0 := ⟨q, by simp, hq_ne⟩
-      have hembed : RationalSpectrumEmbedsInSpectrum [0, q] T := by
-        intro e he
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at he
-        rcases he with h | h
-        · subst h; simpa using h0_spec
-        · subst h; exact hq_spec
-      have hgap_q := hgap_uniform [0, q] h0_mem hexcited_spec hembed
-      obtain ⟨_, _, hall, _⟩ := hgap_q
-      have hΔ₀_le_q : Δ₀ ≤ q := by
-        rcases hall q (by simp) with h | h
-        · exact absurd h hq_ne
-        · exact h
-      -- q ≤ r < Δ₀ contradicts Δ₀ ≤ q
-      have hq_real : (Δ₀ : ℝ) ≤ (q : ℝ) := by exact_mod_cast hΔ₀_le_q
-      linarith
-    -- Apply the mathlib-debt axiom
-    exact mathlib_debt_spectralMeasure_vanishes_off_spectrum T hsa E 0 (Δ₀ : ℝ)
+  -- Gap-below predicate: σ(T) ∩ (0, Δ₀) = ∅, used twice (in both conjuncts).
+  have hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo (0 : ℝ) (Δ₀ : ℝ) → (↑r : ℂ) ∉ T.spectrum := by
+    intro r hr hr_spec
+    obtain ⟨hr_pos, hr_lt⟩ := hr
+    -- Get a rational q ≤ r in σ(T)
+    obtain ⟨q, hq_pos, hq_spec, hq_le_r⟩ := hrat_in_spec r hr_pos hr_spec
+    -- Build the rational spec [0, q]
+    have h0_mem : (0 : ℚ) ∈ ([0, q] : List ℚ) := by simp
+    have hq_ne : q ≠ 0 := ne_of_gt hq_pos
+    have hexcited_spec : ∃ e ∈ ([0, q] : List ℚ), e ≠ 0 := ⟨q, by simp, hq_ne⟩
+    have hembed : RationalSpectrumEmbedsInSpectrum [0, q] T := by
+      intro e he
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with h | h
+      · subst h; simpa using h0_spec
+      · subst h; exact hq_spec
+    have hgap_q := hgap_uniform [0, q] h0_mem hexcited_spec hembed
+    obtain ⟨_, _, hall, _⟩ := hgap_q
+    have hΔ₀_le_q : Δ₀ ≤ q := by
+      rcases hall q (by simp) with h | h
+      · exact absurd h hq_ne
+      · exact h
+    -- q ≤ r < Δ₀ contradicts Δ₀ ≤ q
+    have hq_real : (Δ₀ : ℝ) ≤ (q : ℝ) := by exact_mod_cast hΔ₀_le_q
+    linarith
+  -- Spectral measure vanishes on (0, Δ₀) (key gap-below fact).
+  have hgap_below_proved : ∀ S : Set ℝ, S ⊆ Set.Ioo 0 (Δ₀ : ℝ) →
+      E.pvm.proj S = OrthogonalProjection.zero :=
+    mathlib_debt_spectralMeasure_vanishes_off_spectrum T hsa E 0 (Δ₀ : ℝ)
       hΔ₀_real_pos hspec_empty
+  refine ⟨(Δ₀ : ℝ), hΔ₀_real_pos, hΔ₀_real_pos, ?_, ?_⟩
+  · -- ∀ S ⊆ (0, Δ₀), E.pvm.proj S = 0 — already proved as hgap_below_proved.
+    exact hgap_below_proved
   · -- E.pvm.proj (Ici Δ₀) ≠ 0
     -- qe ∈ σ(T) with qe ≥ Δ₀, so (qe : ℝ) ∈ σ(T) ∩ [Δ₀, ∞).
-    -- By hE_support at qe, every neighborhood of qe has nonzero E-measure.
-    -- Show that E.pvm.proj (Ici (Δ₀ : ℝ)) ≠ 0 by contradiction:
-    -- If it were zero, then by the monotonicity of PVM projections on
-    -- nested sets, E would have no mass at qe either — contradicting
-    -- hE_support.
+    -- Use the retired theorem (session 339) which now genuinely proves
+    -- the contradiction via proj_subset_zero + hgap_below_proved.
     intro hzero
-    -- Use hE_support at (qe : ℝ) with ε = qe - Δ₀ + 1 (makes neighborhood
-    -- fit within Ici Δ₀). If qe = Δ₀ exactly, use a smaller ε > 0.
-    -- Actually: choose ε = min(qe/2, 1) > 0. Then (qe - ε, qe + ε) might
-    -- extend below Δ₀.
-    -- Cleaner: use ε = (qe - Δ₀)/2 + δ for small δ if qe > Δ₀; for qe = Δ₀,
-    -- use ε small enough that (qe - ε, qe + ε) ⊆ Ici 0 and measure is zero
-    -- on (0, Δ₀). Then the only nonzero mass is at [Δ₀, qe+ε] ⊆ Ici Δ₀,
-    -- which equals zero by hzero. Contradiction with hE_support.
-    -- For simplicity, use the axiom "spectral measure positive part" below.
     exact mathlib_debt_spectralMeasure_Ici_nonzero_of_excited T hsa E (Δ₀ : ℝ) (qe : ℝ)
-      hΔ₀_real_pos (by exact_mod_cast hΔ₀_le_qe) hqe_spec hE_support hzero
+      hΔ₀_real_pos (by exact_mod_cast hΔ₀_le_qe) hqe_spec hE_support
+      hgap_below_proved hzero
 
 end PhysProof
 
@@ -517,6 +655,7 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry spectrum_avoids_gap
 assert_no_sorry it_from_bit_bridge
+assert_no_sorry mathlib_debt_spectralMeasure_Ici_nonzero_of_excited
 assert_no_sorry bit_implies_it_unconditional
 end PhysProof
 -- ============================================================
