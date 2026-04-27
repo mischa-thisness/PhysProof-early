@@ -2998,3 +2998,228 @@
 }
 [20:09:14] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [20:09:15] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-774), 0 ready
+[20:09:23] pipeline_step | phase_d | end: pushed 634eb5db to Forgejo
+[20:09:23] session_end | 336 | Mischa cleared, asked for an audit of what would make math/physics more robust,. 0 open, 0 done
+[20:09:23] context |  | 815069/5000000
+[20:09:24] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 548,
+  "tokens_per_proof": 291069,
+  "proof_velocity_h": 0.4,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "ae96148f0bd0",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 154,
+  "ts": "2026-04-26T20:09:24"
+}
+[20:09:57] context |  | 815069/5000000
+[20:09:59] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 583,
+  "tokens_per_proof": 291069,
+  "proof_velocity_h": 0.4,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "ae96148f0bd0",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 155,
+  "ts": "2026-04-26T20:09:59"
+}
+[20:11:02] context |  | 815069/5000000
+[20:11:04] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 648,
+  "tokens_per_proof": 291069,
+  "proof_velocity_h": 0.4,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "ae96148f0bd0",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 156,
+  "ts": "2026-04-26T20:11:04"
+}
+[20:11:23] pipeline_step | complete | session 336 complete: +-774 proofs, 0 done, 147s
+[20:17:11] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[20:17:11] session_start | session_337 | session 337 starting
+[20:17:13] context |  | 57061/1000000
+[20:17:14] pipeline_step | build | session 337: build clean
+[20:17:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1019,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-26T20:17:15"
+}
+[20:17:23] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[20:17:32] pipeline_step | integrity | session 337: all checks complete (0 failures)
+[20:17:32] briefing | session_337 | compose start
+[20:17:32] briefing | session_337 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[20:17:33] briefing | session_337 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[20:17:33] briefing | session_337 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[20:17:34] briefing | session_337 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[20:17:35] briefing | session_337 | tier: SELF-AUDIT (blind spots · instructions)
+[20:17:35] briefing | session_337 | REFERENCE tier → .session-briefing.reference.md (44KB, lazy)
+[20:17:35] briefing | session_337 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[20:17:35] briefing | session_337 | compose complete · 74KB · 39 sections
+[20:17:35] pipeline_step | briefing | session 337: briefing written (74KB)
+[20:17:38] context |  | 0/1000000
+[20:17:39] context |  | 57061/1000000
+[20:17:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1044,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-26T20:17:40"
+}
+[20:17:40] build | 337 | session start: build clean (31227 lines, 0
+0 sorry)
+[20:18:39] session_start | 337 | autonomous loop start — regime=LAND per briefing (0 attackable, 3 permanent paper-§8, no housekeeping signal). Will verify proposal queue + signals before stopping.
+[20:18:43] strategy | session_337 | session 337: briefing ingested; specific strategy events to follow as work begins
+[20:18:43] session_start | session_337 | briefing ingested — session 337 active
+[20:18:44] insight | session_337_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#12081e" rx="4"/>
+
+  <!-- Art: terrain -->
+  <polygon points="0,70 0,20 90,26 180,14 270,29 360,32 450,14 540,16 630,15 720,23 810,12 900,21 900,70" fill="#bd93f9" opacity="0.12"/>
+<polyline points="0,20 90,26 180,14 270,29 360,32 450,14 540,16 630,15 720,23 810,12 900,21" fill="none" stroke="#bd93f9" stroke-width="1.5" opacity="0.4"/>
+<circle cx="0" cy="20" r="1.1" fill="#ffffff" opacity="0.4"/>
+<circle cx="180" cy="14" r="2.2" fill="#ffffff" opacity="0.4"/>
+<circle cx="450" cy="14" r="2.1" fill="#ffffff" opacity="0.4"/>
+<circle cx="540" cy="16" r="2.8" fill="#ffffff" opacity="0.4"/>
+<circle cx="630" cy="15" r="1.6" fill="#ffffff" opacity="0.4"/>
+<circle cx="720" cy="23" r="2.3" fill="#ffffff" opacity="0.4"/>
+<circle cx="810" cy="12" r="1.4" fill="#ffffff" opacity="0.4"/>
+<circle cx="900" cy="21" r="1.6" fill="#ffffff" opacity="0.4"/>
+<circle cx="46" cy="7" r="0.9" fill="#f8f8f2" opacity="0.32"/>
+<circle cx="324" cy="11" r="0.6" fill="#f8f8f2" opacity="0.45"/>
+<circle cx="197" cy="24" r="0.9" fill="#f8f8f2" opacity="0.30"/>
+<circle cx="562" cy="10" r="0.7" fill="#f8f8f2" opacity="0.33"/>
+<circle cx="321" cy="17" r="0.5" fill="#f8f8f2" opacity="0.44"/>
+<circle cx="672" cy="6" r="0.7" fill="#f8f8f2" opacity="0.28"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#bd93f9" font-size="9" font-family="monospace" font-weight="bold">SESSION 337</text>
+  <text x="310" y="14" fill="#ff6655" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#50fa7b" font-size="7" font-family="monospace">open: 0 | done: 775 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#12081e" rx="2" stroke="#4d3377" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ff6655" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#4d3377" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#4d3377" font-size="7" font-family="monospace">compliance: 92/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-26 20:18</text>
+  <text x="700" y="58" fill="#4d3377" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">one session closer</text>
+</svg>
+[20:18:47] context |  | 80207/1000000
+[20:18:49] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 774,
+  "build_status": "clean",
+  "build_age_s": 1113,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 3,
+  "ts": "2026-04-26T20:18:49"
+}
+[20:20:48] insight | 337 | verified LAND coheres: 0 attackable sorrys (3 permanent §8 admissions DO NOT DISCHARGE), 0 UNUSED axioms (s336 cleared them), benchmark balanced (cosmology_gravity:20, info_theory:28, particle_physics:66), all 3 anchors clean. 7 open proposals are Level 2 (user-gated). No heartbeat directive overrides.
+[20:20:55] strategy | 337 | decision: honor LAND. precedent = heartbeat 105 (s327 cold-start LAND, classifier-self-audit cohered). Heartbeat 116 noted classifier-vs-state-of-truth gap, but THIS session: classifier IS correct (no signals). Stopping is the contract.
+[20:20:59] connection | 337 | what LAND means in physics-proof terms: the attackable-pool is exhausted; what remains is either (a) Mathlib upstream waiting for HilbertSchmidt PR or exterior-power Gram infrastructure, (b) paper-§8 admissions whose sorry IS the content, or (c) deep refactors requiring 7-12h dedicated blocks (prop-2026-04-25-003). Cycling forces fake work.
+[20:21:46] insight | 337 | session-337.svg composed: three instrument rings (regime-detect / governance-state / axiom-debt) with needles converging on |LAND⟩ eigenstate above. Below the floor: §8 admissions (sorry IS content) + Mathlib upstream + 7 user-gated proposals. Faint ⟨φ|H|φ⟩ background — even quiescence is a measurement.
+[20:24:11] milestone | 337 | session 337 committed (59137a44). LAND honored without override. Heartbeat 119 prepended. SVG composed. The contract held.
+[20:24:44] pipeline_step | honesty | counts: 689g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[20:24:45] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-774), 0 ready
