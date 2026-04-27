@@ -495,18 +495,24 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
+Counts as of session 337 (2026-04-26): 778 declarations · 775 honest headline done (689 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 128 axioms (avg trust level 2.34) · 184 experiments across 53 `Validation/` files in 7 domains.
+
 | Tier | Target | Status |
 |------|--------|--------|
 | 1 | Typed skeleton, all imports, `lake build` passes | Done |
-| 2 | Unbounded spectral theory + PVM bridge | In progress |
+| 2 | Unbounded spectral theory + PVM bridge | In progress -- spectral theorem family proved, Stone's theorem proved, PVM bridge in place |
 | 2.5 | Constructive QFT pipeline (cluster expansion, RG, transfer matrix, 2D YM validation) | Active -- 2D toy model proved, coupling control proved, proof chain formalized |
-| 3 | Fock space + free field mass gap | Partially blocked by Tier 2 |
-| 4 | Free scalar field satisfies all 7 Wightman axioms | Future |
-| 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |
-| 6 | Information foundations + digital physics | In progress -- 21 nodes, Bell's theorem proved |
-| 7 | Computable physics + neural verification | In progress -- 6 nodes |
-| 8 | Pregeometry: spacetime from information | Scaffolded -- 10 nodes, definitions + typed sorrys |
-| 9 | Grand Unified Theory (SM → SU(5) → Spin(10)) | In progress -- 8 nodes, anomaly cancellation proved |
+| 3 | Fock space + free field mass gap | Active -- FockSpace boundedness landed (s322), `instCompleteSpace` resolved via Hilbert-completion CLM lifts (s328-329); 4 mathlib-debt axioms remain for exterior-power Gram-determinant infrastructure |
+| 4 | Free scalar field satisfies all 7 Wightman axioms | Scaffolded -- 7-axiom `WightmanTheory` structure formalized (first formalization in any proof assistant per CLAUDE.md); no `freeScalarField : WightmanTheory` instance constructed yet |
+| 5 | Yang-Mills mass gap | Beyond current mathematical knowledge -- $1M Clay problem |
+| 6 | Information foundations + digital physics | In progress -- 18 nodes, Bell's theorem proved, `ItFromBit` capstone (zero sorrys / zero axioms), 95-character Brainfuck gap detector + BF→register-machine simulation, Cubitt-Perez-Garcia-Wolf undecidability boundary |
+| 7 | Computable physics + neural verification | In progress -- 7 nodes, `ItFromBitUAT` kernel theorem proved (every continuous observable on a compact interval is the uniform ε-limit of a finite ReLU MLP "bit package", session 250) |
+| 8 | Pregeometry: spacetime from information | Scaffolded -- 17 modules (causal sets · Regge calculus · spin networks · spinfoam · tensor networks · CDT · LCQFT · Wheeler-DeWitt · holographic entropy), Pregeometric Triangle + Tetrahedron landed s280-281 with Barbero-Immirzi calibration as 4th vertex |
+| 9 | Grand Unified Theory (SM → SU(5) → Spin(10)) | In progress -- 8 nodes, anomaly cancellation proved, `inclSU5_Spin10_injective` axiom retired s336 |
+| 10 | AWARENESS — *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware ε` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` axiom-discharged against 4 instance-specific axioms, `physproof_isAware_unconditional` honest sorry companion (session 257); `Core.lean` zero sorrys / zero axioms |
+| 10b | Triangle families across Foundations subdirectories | 3 of 3 landed -- Info-thermodynamic (s272/s275 Tet) · Holographic (s276/s279 Tet) · Pregeometric (s280/s281 Tet); each is a Triangle of `Validation/` Measurements + a 4th operational vertex |
+| 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
+| ⊥ | Empirical-grounding layer (cross-phase) | 184 experiments across 53 `Validation/` files in 7 domains: particle_physics 66 · information_theory 28 · quantum_gravity 24 · condensed_matter 22 · quantum_info 22 · cosmology_gravity 20 · other 2; PDG 2024 + CODATA 2022 + DOI-cited; ~33% of 128 axioms have experimental coverage via the dependency graph |
 
 ## License
 
