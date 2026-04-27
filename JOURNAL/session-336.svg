@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 336: count moved by deletion; trust held by what we found we could not yet retire">
+  <defs>
+    <linearGradient id="s336bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#101830"/>
+    </linearGradient>
+    <linearGradient id="s336deletion" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22c55e" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#16a34a" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="s336dispatch" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#1e40af" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="s336negative" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fb923c" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#9a3412" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="upstreamglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s336bg)"/>
+
+  <!-- Title -->
+  <text x="20" y="22" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#e2e8f0" font-weight="bold">Session 336 · the count moved · the trust held</text>
+  <text x="20" y="36" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">2 dead axioms retired · 4 parallel agents · 0 retirements via dispatch · +129 LOC structural · 1 new blocker class</text>
+
+  <!-- ACT 1: Deletion -->
+  <text x="20" y="62" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#86efac" font-weight="bold">Act I · UNUSED-axiom audit (130 → 128)</text>
+  <g transform="translate(20,68)">
+    <rect x="0" y="0" width="180" height="38" fill="url(#s336deletion)" stroke="#22c55e" stroke-width="0.6" rx="3"/>
+    <text x="6" y="14" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#e2e8f0">inclSU5_Spin10_injective (L3)</text>
+    <text x="6" y="26" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#e2e8f0">dilworth_statement (L4)</text>
+    <text x="6" y="34" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#bbf7d0">RESERVED s269 · 67 sessions of non-use</text>
+  </g>
+  <g transform="translate(220,68)">
+    <text x="0" y="14" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#cbd5e1">→ commit 98705694</text>
+    <text x="0" y="28" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#cbd5e1">→ commit e3769628 (CLAUDE.md refresh)</text>
+  </g>
+
+  <!-- Trust meter -->
+  <g transform="translate(540,62)" font-family="ui-monospace,Menlo,monospace">
+    <text x="0" y="6" font-size="9" fill="#94a3b8">trust meter</text>
+    <rect x="0" y="10" width="320" height="12" fill="#1e293b" stroke="#475569" stroke-width="0.5"/>
+    <rect x="0" y="10" width="160" height="12" fill="url(#s336deletion)"/>
+    <line x1="160" y1="6" x2="160" y2="26" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="160" y="36" font-size="8" fill="#fdba74" text-anchor="middle">2.34 → 2.34 (unchanged)</text>
+    <text x="0" y="36" font-size="8" fill="#94a3b8">L1 (kernel)</text>
+    <text x="320" y="36" font-size="8" fill="#94a3b8" text-anchor="end">L5 (placeholder)</text>
+  </g>
+
+  <!-- Axis -->
+  <line x1="20" y1="124" x2="880" y2="124" stroke="#334155" stroke-width="0.5"/>
+
+  <!-- ACT 2: Dispatch -->
+  <text x="20" y="142" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#93c5fd" font-weight="bold">Act II · 4 parallel Opus agents in worktrees</text>
+
+  <g transform="translate(20,150)" font-family="ui-monospace,Menlo,monospace">
+    <!-- Agent LEAN4LEAN -->
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="200" height="58" fill="url(#s336negative)" stroke="#fb923c" stroke-width="0.6" rx="3"/>
+      <text x="6" y="13" font-size="9" fill="#fdba74" font-weight="bold">LEAN4LEAN · NEGATIVE</text>
+      <text x="6" y="26" font-size="8" fill="#fed7aa">add Lake dep digama0/lean4lean</text>
+      <text x="6" y="38" font-size="8" fill="#fed7aa">network: curl rc=124 (egress down)</text>
+      <text x="6" y="52" font-size="7" fill="#fdba74">↻ git ls-remote --heads (weekly)</text>
+    </g>
+    <!-- Agent STONES -->
+    <g transform="translate(214,0)">
+      <rect x="0" y="0" width="200" height="58" fill="url(#s336dispatch)" stroke="#3b82f6" stroke-width="0.6" rx="3"/>
+      <text x="6" y="13" font-size="9" fill="#93c5fd" font-weight="bold">STONES · DOCS (+65 LOC)</text>
+      <text x="6" y="26" font-size="8" fill="#bfdbfe">stones_theorem_bijection_nontrivial</text>
+      <text x="6" y="38" font-size="8" fill="#bfdbfe">verdict: bundled-minimal (NEW class)</text>
+      <text x="6" y="52" font-size="7" fill="#93c5fd">→ commit 0af59665</text>
+    </g>
+    <!-- Agent STEPFUN -->
+    <g transform="translate(428,0)">
+      <rect x="0" y="0" width="200" height="58" fill="url(#s336dispatch)" stroke="#3b82f6" stroke-width="0.6" rx="3"/>
+      <text x="6" y="13" font-size="9" fill="#93c5fd" font-weight="bold">STEPFUN · PARTIAL (+64 LOC)</text>
+      <text x="6" y="26" font-size="8" fill="#bfdbfe">weighted_stepFun_L2_convergence</text>
+      <text x="6" y="38" font-size="8" fill="#bfdbfe">axiom ⇔ Cauchy ((stepApprox f k) y)</text>
+      <text x="6" y="52" font-size="7" fill="#93c5fd">→ commit f4beff75 · gap: 150-300 LOC</text>
+    </g>
+    <!-- Agent TRANSFER -->
+    <g transform="translate(642,0)">
+      <rect x="0" y="0" width="200" height="58" fill="url(#s336negative)" stroke="#fb923c" stroke-width="0.6" rx="3"/>
+      <text x="6" y="13" font-size="9" fill="#fdba74" font-weight="bold">TRANSFER · NEGATIVE</text>
+      <text x="6" y="26" font-size="8" fill="#fed7aa">transferMatrix_spectral_sqrt</text>
+      <text x="6" y="38" font-size="8" fill="#fed7aa">META: 4 axioms share 1 blocker</text>
+      <text x="6" y="52" font-size="7" fill="#fdba74">→ Mathlib.HilbertSchmidt PR</text>
+    </g>
+  </g>
+
+  <!-- ACT 3: The convergent finding -->
+  <line x1="20" y1="222" x2="880" y2="222" stroke="#334155" stroke-width="0.5"/>
+  <text x="20" y="240" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#fde68a" font-weight="bold">Act III · what we found we could not yet retire</text>
+
+  <!-- Upstream Mathlib glow -->
+  <ellipse cx="450" cy="270" rx="380" ry="22" fill="url(#upstreamglow)"/>
+  <g transform="translate(20,250)" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#fde68a">
+    <text x="0" y="6">three named upstream Mathlib gaps gate the L2 mathlib-debt frontier:</text>
+    <g transform="translate(0,16)">
+      <circle cx="6" cy="3" r="3" fill="#fbbf24"/>
+      <text x="14" y="6" fill="#fef3c7">Mathlib.Analysis.HilbertSpace.HilbertSchmidt — gates 4 axioms simultaneously (transfer · CPT · OS-recon · Berry-Keating)</text>
+    </g>
+    <g transform="translate(0,28)">
+      <circle cx="6" cy="3" r="3" fill="#fbbf24"/>
+      <text x="14" y="6" fill="#fef3c7">Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unbounded — gates Stone bijection (stones)</text>
+    </g>
+    <g transform="translate(0,40)">
+      <circle cx="6" cy="3" r="3" fill="#fbbf24"/>
+      <text x="14" y="6" fill="#fef3c7">tendsto_lintegral_of_dominated_convergence + ENNReal-Real bridge — gates stepFun L² (already in Mathlib; needs 150-300 LOC bridge)</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <text x="880" y="294" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#475569" text-anchor="end">s336 · 5 atomic commits · 4 agents · build clean 8528/8528</text>
+</svg>
