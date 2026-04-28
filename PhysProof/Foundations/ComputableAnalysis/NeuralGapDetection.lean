@@ -194,6 +194,47 @@ lemma iInf_sphere_eq_iInf_nonzero_rayleigh
       ⨅ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 }, T.rayleighQuotient x.val :=
   (ContinuousLinearMap.iInf_rayleigh_eq_iInf_rayleigh_sphere T (one_pos)).symm
 
+/-! ## Berge-style continuity for parametric infimum on the unit sphere
+
+A jointly continuous family `f : α → EuclideanSpace ℝ (Fin n) → ℝ` yields a
+continuous parametric infimum `a ↦ ⨅ x ∈ sphere 0 1, f a x`. The unit sphere
+in finite-dimensional Euclidean space is compact (proper-space sphere), and
+the extreme-value theorem promotes joint continuity into continuity of the
+parametric infimum (Mathlib's `IsCompact.continuous_sInf`). The empty case
+(`n = 0`, sphere is empty) is handled uniformly: the infimum is the constant
+`sInf ∅`, which is trivially continuous, so the `0 < n` hypothesis is
+preserved as documentation but not consumed by the proof.
+-/
+
+/-- Berge-style continuity: if `f` is jointly continuous on
+    `α × EuclideanSpace ℝ (Fin n)`, then the parametric infimum over the
+    closed unit sphere is continuous in the parameter.
+
+    Proof sketch: convert `⨅ x : sphere, f a x.val` into
+    `sInf (f a '' sphere)` via `Set.image_eq_range`, then invoke
+    `IsCompact.continuous_sInf` (Mathlib's parametric extreme-value
+    theorem) using compactness of the sphere in finite-dimensional
+    real Euclidean space (`isCompact_sphere`). -/
+lemma continuous_iInf_sphere_of_jointly_continuous
+    {α : Type*} [TopologicalSpace α] {n : ℕ}
+    (f : α → EuclideanSpace ℝ (Fin n) → ℝ)
+    (hf : Continuous (Function.uncurry f)) (_hn : 0 < n) :
+    Continuous (fun a => ⨅ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1),
+      f a x.val) := by
+  -- Step 1. The unit sphere is compact (finite-dim ⇒ proper space).
+  have hSphCompact : IsCompact (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :=
+    isCompact_sphere _ _
+  -- Step 2. Rewrite `⨅ x : sphere, f a x.val` as `sInf (f a '' sphere)`.
+  have h_eq :
+      (fun a => ⨅ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1), f a x.val)
+        = (fun a => sInf (f a '' (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1))) := by
+    funext a
+    rw [Set.image_eq_range]
+    rfl
+  rw [h_eq]
+  -- Step 3. Apply `IsCompact.continuous_sInf` with joint continuity of `f`.
+  exact IsCompact.continuous_sInf hSphCompact hf
+
 /-! ## Symmetrization
 
 The entry-wise symmetrization of a square real matrix.
