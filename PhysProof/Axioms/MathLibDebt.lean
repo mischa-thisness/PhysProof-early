@@ -156,24 +156,62 @@ def mathlibDebtItems : List String :=
     -- — the elemMap_injective helper Stream B initially axiomatized is now
     -- proved in Stream C's SymMapDescent.lean module.
     -- Session 250 additions (behind the 15 _unconditional closures)
-    "multivariate_UAT_relu_mlp_certified",
-      -- Cybenko 1989 / Leshno-Lin-Pinkus 1993. Multivariate UAT for ReLU MLPs
-      -- on compact K ⊂ ℝⁿ for n ≥ 2. Closes the K.Nontrivial n≥2 branch of
-      -- universal_approximation_certified_unconditional.
+    -- Session 345 (Stream C): multivariate_UAT_relu_mlp_certified RETIRED to a
+    -- proven theorem (Stone-Weierstrass coord-subalgebra density + smaller
+    -- residual axiom below). The residual axiom is the polynomial→ReLU
+    -- approximation step, which is constructively retirable via Yarotsky-
+    -- style triangular-wave squaring (~1100 LOC plan in
+    -- `.planning/multivariate_uat_retirement_plan.md`).
+    "coordPolynomialFunction_uniform_relu_approximable",
+      -- Yarotsky 2017 (arXiv:1610.01145) / Telgarsky 2016. Polynomial functions
+      -- on the coordinate subalgebra are uniformly approximable by ReLU MLPs
+      -- on compact K ⊂ ℝⁿ. Closes the n ≥ 2 branch of
+      -- universal_approximation_certified_unconditional via the Stone-
+      -- Weierstrass density of the coordinate subalgebra (proved as a
+      -- theorem in NeuralApproximation.lean, session 345 Stream C).
     "hermitian_eigenvalues₀_continuous",
       -- Weyl 1912 / Bhatia VI.2.1. Continuity of Hermitian eigenvalues in
       -- matrix entries. Closes neural_extends_bf_gap_detection_unconditional
-      -- via the symmetrization bridge.
+      -- via the symmetrization bridge. Sessions 344+345 proved the slices
+      -- k = ⟨n-1, _⟩ (smallest, s344) and k = ⟨0, _⟩ (largest, s345 Stream A)
+      -- redundantly via Rayleigh-iInf/iSup; mid-indices k ∈ {1, ..., n-2}
+      -- still require Mathlib's Courant-Fischer min-max with subspace
+      -- constraints (named referent: Matrix.IsHermitian.eigenvalues₀_minmax_subspaces).
     "stones_theorem_bijection_nontrivial_axiom",
       -- Stone 1932 / Reed-Simon VIII.8. Forward direction of Stone bijection
       -- via Borel functional calculus for unbounded self-adjoint operators.
       -- Closes the ¬ Subsingleton H branch of stones_theorem_unconditional.
-    "jost_cpt_theorem",
-      -- Jost 1957 / Streater-Wightman Thm 4-3/4-4. Existence of the CPT
-      -- operator with vacuum invariance, domain preservation, and translation
-      -- intertwining. Closes cpt_theorem_unconditional AND
-      -- cpt_implies_equal_masses_unconditional (the latter via honest
-      -- existential weakening).
+    -- Session 345 (Stream D): jost_cpt_theorem decomposed into 4 named
+    -- sub-axioms tracking the four ingredients of Jost's proof
+    -- (forward-tube analyticity, Bargmann-Hall-Wightman, Jost-point
+    -- reflection, Wightman reconstruction). The composite jost_cpt_theorem
+    -- is now a derived theorem chaining the four sub-axioms. Plan in
+    -- `.planning/jost_cpt_retirement_plan.md`.
+    "wightman_forward_tube_analyticity_axiom",
+      -- Streater-Wightman §3-3 / Bogolubov-Logunov-Oksak-Todorov §10.4.
+      -- W3 spectral condition implies Wightman functions extend analytically
+      -- to the forward tube T_n. Mathlib referent: distribution-valued
+      -- holomorphic functions (Mathlib has TemperedDistribution as of April
+      -- 2025 but not multi-variable holomorphy with distributional boundary
+      -- values).
+    "bargmann_hall_wightman_extension_axiom",
+      -- Streater-Wightman Thm 2-17 (BHW theorem). W6 covariance + W2
+      -- spectral condition extend forward-tube analyticity to the extended
+      -- tube T'_n containing Jost points. Mathlib referent: complexified
+      -- Lorentz group SO^+(3,1; ℂ) + edge-of-the-wedge theorem (both absent).
+    "jost_point_total_reflection_axiom",
+      -- Streater-Wightman §4-2. At Jost points, total spacetime reflection
+      -- (x_1, ..., x_n) ↦ (-x_n, ..., -x_1) lies in the connected component
+      -- of the complexified Lorentz group, so W6 covariance gives the
+      -- Wightman-function reflection identity. Mathlib referent: connected-
+      -- component decomposition of SO(4, ℂ) (absent).
+    "wightman_reconstruction_antiunitary_axiom",
+      -- Streater-Wightman §3-4 (Wightman reconstruction theorem). The
+      -- Wightman-function CPT identity lifts via GNS-style reconstruction
+      -- to an antiunitary operator Θ on the Hilbert space. Mathlib referent:
+      -- GNS reconstruction for non-C*-algebraic positive functionals on the
+      -- tensor algebra of Schwartz space (Mathlib has C* GNS but not the
+      -- Wightman version).
     "borchers_wightman_hk_net",
     "borchers_wightman_hk_gap_transfer",
       -- Borchers 1962. Construction of a Haag-Kastler local algebra net from
