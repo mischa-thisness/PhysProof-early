@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,system-ui,sans-serif">
+<!--
+Layout (no overlaps):
+  Title band  y= 0..50    title (y=30) + subtitle (y=46)
+  Art body    y=60..225   four-tier stack: A, B, C lemmas → main theorem composition
+  Footer      y=235..262   five chips on a single row
+  Caption     y=270..278   axiom retirement narrative
+  Attribution y=285..300   commit/session footer
+-->
+<defs>
+  <linearGradient id="bgsky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0a0e1a"/>
+    <stop offset="100%" stop-color="#1a2236"/>
+  </linearGradient>
+  <linearGradient id="rayleigh" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#7dd3fc"/>
+    <stop offset="50%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#fb7185"/>
+  </linearGradient>
+  <radialGradient id="sphereGlow" cx="0.5" cy="0.5" r="0.7">
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.6"/>
+    <stop offset="80%" stop-color="#a78bfa" stop-opacity="0.0"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="1.5" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+  <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 0 L 6 3 L 0 6 z" fill="#a78bfa"/>
+  </marker>
+</defs>
+
+<rect width="900" height="300" fill="url(#bgsky)"/>
+
+<!-- ============ TITLE BAND (y=0..50) ============ -->
+<text x="40" y="30" font-size="16" font-style="italic" fill="#f1f5f9">session 344 · the smallest eigenvalue, three pieces and a composition</text>
+<text x="40" y="46" font-size="11" fill="#94a3b8">hermitian_smallest_eigenvalue_continuous · Lemmas A + B + C → main theorem · slice k=⟨n−1⟩ retired</text>
+<line x1="40" y1="55" x2="860" y2="55" stroke="#334155" stroke-width="0.5"/>
+
+<!-- ============ ART BODY (y=60..225) — three sub-lemma cards in a row, then composition arrow + main theorem card below ============ -->
+
+<!-- Three lemma cards: x = 50, 310, 570 (each 260 wide), y = 65..145 -->
+
+<!-- Lemma C card (sphere ↔ nonzero) -->
+<g transform="translate(50, 65)">
+  <rect x="0" y="0" width="260" height="78" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="0.8" opacity="0.92"/>
+  <text x="10" y="16" font-size="11" fill="#10b981" font-weight="600">Lemma C · sphere ↔ nonzero</text>
+  <text x="10" y="32" font-size="9" fill="#cbd5e1" font-style="italic">⨅_{x∈S¹} R(T,x) = ⨅_{x≠0} R(T,x)</text>
+  <text x="10" y="48" font-size="9" fill="#94a3b8">Mathlib's iInf_rayleigh_eq_iInf_rayleigh_sphere</text>
+  <text x="10" y="60" font-size="9" fill="#94a3b8">at r=1, .symm — single-line proof.</text>
+  <text x="10" y="73" font-size="8" fill="#64748b" font-style="italic">18 LOC · commit 4097f79d</text>
+</g>
+
+<!-- Lemma B card (Berge max theorem) -->
+<g transform="translate(320, 65)">
+  <rect x="0" y="0" width="260" height="78" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="0.8" opacity="0.92"/>
+  <text x="10" y="16" font-size="11" fill="#10b981" font-weight="600">Lemma B · Berge max theorem</text>
+  <text x="10" y="32" font-size="9" fill="#cbd5e1" font-style="italic">f jointly continuous ⇒ a ↦ ⨅_{x∈S¹} f(a,x) continuous</text>
+  <text x="10" y="48" font-size="9" fill="#94a3b8">Mathlib's IsCompact.continuous_sInf</text>
+  <text x="10" y="60" font-size="9" fill="#94a3b8">at Topology/Order/Compact.lean:504.</text>
+  <text x="10" y="73" font-size="8" fill="#64748b" font-style="italic">9-line tactic body · commit 0c3df0f2</text>
+</g>
+
+<!-- Lemma A card (Courant-Fischer min-max) -->
+<g transform="translate(590, 65)">
+  <rect x="0" y="0" width="260" height="78" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="0.8" opacity="0.92"/>
+  <text x="10" y="16" font-size="11" fill="#10b981" font-weight="600">Lemma A · Courant−Fischer (smallest)</text>
+  <text x="10" y="32" font-size="9" fill="#cbd5e1" font-style="italic">eigenvalues₀ ⟨n−1⟩ = ⨅_{x≠0} R(T_A, x)</text>
+  <text x="10" y="48" font-size="9" fill="#94a3b8">hasEigenvalue_iInf + exists_eigenvalues_eq</text>
+  <text x="10" y="60" font-size="9" fill="#94a3b8">+ antitone + apply_eigenvectorBasis</text>
+  <text x="10" y="73" font-size="8" fill="#64748b" font-style="italic">105 LOC · commit 6f16ff81</text>
+</g>
+
+<!-- Composition arrows (three converging into the main theorem below) -->
+<g stroke="#a78bfa" stroke-width="1.2" fill="none">
+  <path d="M 180,143 L 360,168" marker-end="url(#arrow)"/>
+  <path d="M 450,143 L 450,168" marker-end="url(#arrow)"/>
+  <path d="M 720,143 L 540,168" marker-end="url(#arrow)"/>
+</g>
+
+<!-- Main theorem card -->
+<g transform="translate(195, 175)">
+  <rect x="0" y="0" width="510" height="50" rx="6" fill="#1e1a3b" stroke="#fb7185" stroke-width="1.2" opacity="0.95" filter="url(#glow)"/>
+  <text x="255" y="18" font-size="11" fill="#fda4af" font-weight="700" text-anchor="middle">hermitian_smallest_eigenvalue_continuous</text>
+  <text x="255" y="33" font-size="9" fill="#fbcfe8" font-style="italic" text-anchor="middle">Continuous (p ↦ p.2.eigenvalues₀ ⟨n−1, _⟩) — slice retired</text>
+  <text x="255" y="45" font-size="8" fill="#fb7185" font-style="italic" text-anchor="middle">unnormalized-rayleigh trick · 138 LOC · commit 18772ff9</text>
+</g>
+
+<!-- ============ FOOTER chips (y=235..262) ============ -->
+<g transform="translate(40, 240)">
+  <rect x="0" y="0" width="172" height="22" rx="11" fill="#064e3b" stroke="#10b981" stroke-width="0.6"/>
+  <text x="86" y="15" font-size="10" fill="#a7f3d0" text-anchor="middle">+4 genuine theorems</text>
+
+  <rect x="180" y="0" width="156" height="22" rx="11" fill="#1e293b" stroke="#475569" stroke-width="0.6"/>
+  <text x="258" y="15" font-size="10" fill="#cbd5e1" text-anchor="middle">axioms unchanged: 124</text>
+
+  <rect x="344" y="0" width="124" height="22" rx="11" fill="#1e293b" stroke="#475569" stroke-width="0.6"/>
+  <text x="406" y="15" font-size="10" fill="#cbd5e1" text-anchor="middle">build 8528/8528</text>
+
+  <rect x="476" y="0" width="148" height="22" rx="11" fill="#1e1a3b" stroke="#a78bfa" stroke-width="0.6"/>
+  <text x="550" y="15" font-size="10" fill="#c4b5fd" text-anchor="middle">270 LOC total</text>
+
+  <rect x="632" y="0" width="184" height="22" rx="11" fill="#1e293b" stroke="#475569" stroke-width="0.6"/>
+  <text x="724" y="15" font-size="10" fill="#cbd5e1" text-anchor="middle">deps: propext+Choice+Quot</text>
+</g>
+
+<!-- ============ Continuation caption (y=270..278) ============ -->
+<g transform="translate(40, 274)">
+  <text x="0" y="0" font-size="9" fill="#94a3b8">slice k=⟨n−1⟩ retired (smallest eigenvalue)</text>
+  <line x1="290" y1="-3" x2="326" y2="-3" stroke="#a78bfa" stroke-width="1.2"/>
+  <polygon points="326,-3 322,-5 322,-1" fill="#a78bfa"/>
+  <text x="332" y="0" font-size="9" fill="#c4b5fd" font-weight="600">next: mid-indices need Courant−Fischer min−max with subspace constraints (Mathlib gap)</text>
+</g>
+
+<!-- ============ ATTRIBUTION (y=285..300) ============ -->
+<text x="40" y="295" font-size="9" font-style="italic" fill="#64748b">commits 4097f79d / 0c3df0f2 / 6f16ff81 / 18772ff9 · session 344 · 2026-04-28 · loop iteration 2 · LAND on completion</text>
+
+</svg>
