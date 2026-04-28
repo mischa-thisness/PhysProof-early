@@ -1858,6 +1858,252 @@ axiom weighted_stepFun_L2_convergence
         ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
       < ε
 
+/-- **Continuous-f variant of `weighted_stepFun_L2_convergence` (session 343).**
+
+    The same statement as the axiom above, but with `Continuous f` in place of
+    `Measurable f`. For continuous bounded `f`, the L²(μ_y) convergence of the
+    weighted dyadic Riemann sum follows directly from Heine-Cantor uniform
+    continuity on the compact window `Icc(-N, N)` — no Lebesgue-differentiation
+    machinery (the moral content of the axiom's
+    `stepFun_tendsto_continuous_of_finite_borel_measure`) is needed.
+
+    **Proof structure.** Mirrors the `m ≥ n` branch of `cauchySeq_stepApprox_fixed`
+    (lines 1428–1652 above). Heine-Cantor gives uniform continuity on
+    `Icc(-N, N)`; pick `δ` for `√ε/(‖y‖+1)`; for `n` with mesh `1/2^n < δ`
+    and `m ≥ n`, every active dyadic cell `I_k^m` lies in `[-N, N]`, its
+    left endpoint `val` is within `1/2^n` of the snapped point `val₂`, so
+    `‖f(val) - f(val₂)‖ < √ε/(‖y‖+1)`. Bessel's inequality bounds
+    `Σ ‖proj y‖² ≤ ‖y‖²`, and the Pythagorean expansion gives the sum
+    bounded by `(√ε/(‖y‖+1))² · ‖y‖² < ε`.
+
+    **Relationship to s342's continuous theorem.** Session 342 retired the
+    full-measure dependency of `stepFun_tendsto_continuous_of_finite_borel_measure`
+    (a Mathlib-debt theorem in `Axioms/MathLibDebt.lean`) by giving a refined
+    continuous version that holds outside a single negligible set. The present
+    theorem is its sectoral consequence at the Hilbert-space level: while the
+    Mathlib-debt theorem lives in `MeasureTheory`, this one lives directly on
+    PVMs and uses no measure-integration plumbing.
+
+    **Why we keep the axiom too.** The measurable-f variant cannot be proved
+    by Heine-Cantor and remains a Mathlib-debt axiom (Lebesgue differentiation
+    for finite Borel measures on ℝ). This continuous variant is what
+    `cauchySeq_stepApprox_fixed` uses — exposing it as a public theorem makes
+    the dependency explicit and lets downstream callers prefer the proven
+    version when their `f` is continuous. -/
+theorem weighted_stepFun_L2_convergence_continuous
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f)
+    (N : ℕ) (y : H)
+    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
+    ∀ ε > 0, ∃ K : ℕ, ∀ n ≥ K, ∀ m ≥ n, N ≤ n →
+    Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+      let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+      let val := (ik : ℝ) / (2 : ℝ)^m
+      ‖f val - stepFun f n val‖^2 *
+       (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+        ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
+      < ε := by
+  -- Suppress unused-binder lints for `hC`, `hf`, `C` (kept for signature parity
+  -- with the axiom; the Heine-Cantor proof does not need uniform-bound data).
+  let _hC' := hC
+  let _hf' := hf
+  intro ε hε
+  -- Trivial case: y = 0. Each summand contains ‖proj 0‖² = 0, so the sum is 0.
+  by_cases hy0 : y = 0
+  · refine ⟨0, fun n _ m _ _ => ?_⟩
+    have hsum_zero :
+        Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+          let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+          let val := (ik : ℝ) / (2 : ℝ)^m
+          ‖f val - stepFun f n val‖^2 *
+           (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+            ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro k _
+      simp [hy0]
+    rw [hsum_zero]
+    exact hε
+  -- Heine-Cantor: f is uniformly continuous on the compact set Icc (-N) N
+  have huc_raw : UniformContinuousOn f (Icc (-(N : ℝ)) N) :=
+    IsCompact.uniformContinuousOn_of_continuous isCompact_Icc hfc.continuousOn
+  rw [Metric.uniformContinuousOn_iff] at huc_raw
+  -- Choose ε' such that (ε')² · ‖y‖² < ε. We use ε' = √ε / (‖y‖+1).
+  -- Then (ε')² · ‖y‖² = ε · ‖y‖² / (‖y‖+1)² < ε since ‖y‖² < (‖y‖+1)².
+  have hy_pos : 0 < ‖y‖ + 1 := by positivity
+  have hsqrtε_pos : 0 < Real.sqrt ε := Real.sqrt_pos.mpr hε
+  have hε'_pos : 0 < Real.sqrt ε / (‖y‖ + 1) := div_pos hsqrtε_pos hy_pos
+  obtain ⟨δ, hδ_pos, hδ⟩ := huc_raw (Real.sqrt ε / (‖y‖ + 1)) hε'_pos
+  -- Choose K large enough that mesh 1/2^K < δ
+  obtain ⟨K₀, hK₀⟩ : ∃ K₀ : ℕ, 1 / (2 : ℝ)^K₀ < δ := by
+    obtain ⟨K₁, hK₁⟩ := exists_pow_lt_of_lt_one hδ_pos (by norm_num : (1:ℝ)/2 < 1)
+    refine ⟨K₁, ?_⟩
+    have : (1 / (2 : ℝ))^K₁ = 1 / (2 : ℝ)^K₁ := by rw [div_pow, one_pow]
+    linarith
+  refine ⟨K₀, fun n hnK₀ m hmn hnN => ?_⟩
+  -- Now n ≥ K₀, m ≥ n, n ≥ N. We have 1/2^n ≤ 1/2^K₀ < δ.
+  -- The sum's k-th summand has coeff = f val - stepFun f n val and
+  -- pv = (E.proj I_k^m).toClm y. We bound ‖coeff‖ < √ε/(‖y‖+1) when pv ≠ 0,
+  -- then apply Bessel's inequality.
+  set S := Finset.range (2 * m * 2^m)
+  set pv : ℕ → H := fun k =>
+    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^m
+    (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y
+  set coeff : ℕ → ℂ := fun k =>
+    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^m
+    f val - stepFun f n val
+  -- Reshape the sum into the (coeff, pv) form
+  have hsum_eq :
+      Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+        let val := (ik : ℝ) / (2 : ℝ)^m
+        ‖f val - stepFun f n val‖^2 *
+         (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+          ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖)) =
+      Finset.sum S (fun k => ‖coeff k‖^2 * (‖pv k‖ * ‖pv k‖)) := by rfl
+  rw [hsum_eq]
+  -- Bessel inequality: Σ ‖pv_k‖² ≤ ‖y‖²
+  have hbessel : Finset.sum S (fun k => ‖pv k‖ * ‖pv k‖) ≤ ‖y‖ * ‖y‖ := by
+    have h := sum_norm_sq_proj_le E m y
+    convert h using 1
+    apply Finset.sum_congr rfl; intro k _
+    simp only [pv]; rw [ico_interval_eq]
+  -- Mesh bound: 1/2^n < δ
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := pow_pos two_pos n
+  have h2m : (0 : ℝ) < (2 : ℝ)^m := pow_pos two_pos m
+  have h12n_lt_delta : 1 / (2 : ℝ)^n < δ :=
+    calc 1 / (2 : ℝ)^n ≤ 1 / (2 : ℝ)^K₀ := by
+          apply div_le_div_of_nonneg_left (by positivity) (pow_pos two_pos K₀)
+          exact_mod_cast Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) hnK₀
+      _ < δ := hK₀
+  -- Coefficient bound: ‖coeff k‖ < √ε/(‖y‖+1) on the support pv k ≠ 0.
+  -- Mirrors the cauchySeq_stepApprox_fixed m ≥ n branch (lines 1487–1617).
+  have hcoeff_small : ∀ k ∈ S, pv k ≠ 0 →
+      ‖coeff k‖ < Real.sqrt ε / (‖y‖ + 1) := by
+    intro k _ hpv_ne
+    simp only [coeff, stepFun]
+    set ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+    set val := (ik : ℝ) / (2 : ℝ)^m
+    set val2 := ↑⌊val * (2 : ℝ)^n⌋ / (2 : ℝ)^n
+    -- val and val2 are within 1/2^n of each other
+    have hclose : dist val val2 < 1 / (2 : ℝ)^n := by
+      rw [Real.dist_eq]
+      have hfl := Int.floor_le (val * (2 : ℝ)^n)
+      have hfl1 := Int.lt_floor_add_one (val * (2 : ℝ)^n)
+      rw [abs_lt]
+      refine ⟨?_, ?_⟩
+      · simp only [val2]
+        have : ↑⌊val * (2 : ℝ)^n⌋ / (2 : ℝ)^n ≤ val := by
+          rwa [div_le_iff₀ h2n]
+        linarith [div_pos one_pos h2n]
+      · simp only [val2]
+        have hlt : val * (2 : ℝ)^n < ↑⌊val * (2 : ℝ) ^ n⌋ + 1 := hfl1
+        have : val < (↑⌊val * (2 : ℝ) ^ n⌋ + 1) / (2 : ℝ)^n :=
+          (lt_div_iff₀ h2n).mpr hlt
+        have : (↑⌊val * (2 : ℝ) ^ n⌋ + 1) / (2 : ℝ)^n =
+          ↑⌊val * (2 : ℝ) ^ n⌋ / (2 : ℝ)^n + 1 / (2 : ℝ)^n := by ring
+        linarith
+    -- val ∈ Icc (-N) N (using pv k ≠ 0 and y = E([-N,N))y).
+    have hval_lo : -(N : ℝ) ≤ val := by
+      by_contra hlt
+      push_neg at hlt
+      have hval_up : val + 1 / (2 : ℝ)^m ≤ -(N : ℝ) := by
+        have hik_lt : ik < -(N : ℤ) * (2 : ℤ)^m := by
+          have : (ik : ℝ) / (2 : ℝ)^m < -(N : ℝ) := hlt
+          have : (ik : ℝ) < -(N : ℝ) * (2 : ℝ)^m := by
+            rwa [div_lt_iff₀ h2m] at this
+          exact_mod_cast this
+        have hik1_le : (ik : ℝ) + 1 ≤ -(N : ℝ) * (2 : ℝ)^m := by
+          exact_mod_cast hik_lt
+        calc val + 1 / (2 : ℝ)^m = ((ik : ℝ) + 1) / (2 : ℝ)^m := by
+              simp only [val]; ring
+          _ ≤ (-(N : ℝ) * (2 : ℝ)^m) / (2 : ℝ)^m := by
+              apply div_le_div_of_nonneg_right hik1_le h2m.le
+          _ = -(N : ℝ) := by field_simp
+      have hdisj : Disjoint (Ico val (val + 1 / (2 : ℝ)^m))
+          (Ico (-(N : ℝ)) N) := by
+        rw [Set.Ico_disjoint_Ico]
+        calc min (val + 1 / (2 : ℝ)^m) (N : ℝ)
+            ≤ val + 1 / (2 : ℝ)^m := min_le_left _ _
+          _ ≤ -(N : ℝ) := hval_up
+          _ ≤ max val (-(N : ℝ)) := le_max_right _ _
+      have hpvz : (E.proj (Ico val (val + 1 / (2 : ℝ)^m))).toClm y = 0 := by
+        conv_lhs => rw [hy]
+        rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
+            Set.disjoint_iff_inter_eq_empty.mp hdisj, E.proj_empty]
+        simp [OrthogonalProjection.zero]
+      exact hpv_ne (by convert hpvz using 1 <;> push_cast <;> ring_nf)
+    have hval_hi : val < (N : ℝ) := by
+      by_contra hge
+      push_neg at hge
+      have hdisj : Disjoint (Ico val (val + 1 / (2 : ℝ)^m))
+          (Ico (-(N : ℝ)) N) := by
+        rw [Set.Ico_disjoint_Ico]
+        calc min (val + 1 / (2 : ℝ)^m) (N : ℝ)
+            ≤ (N : ℝ) := min_le_right _ _
+          _ ≤ val := hge
+          _ ≤ max val (-(N : ℝ)) := le_max_left _ _
+      have hpvz : (E.proj (Ico val (val + 1 / (2 : ℝ)^m))).toClm y = 0 := by
+        conv_lhs => rw [hy]
+        rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
+            Set.disjoint_iff_inter_eq_empty.mp hdisj, E.proj_empty]
+        simp [OrthogonalProjection.zero]
+      exact hpv_ne (by convert hpvz using 1 <;> push_cast <;> ring_nf)
+    have hval_icc : val ∈ Icc (-(N : ℝ)) N := ⟨hval_lo, le_of_lt hval_hi⟩
+    -- val2 ∈ Icc (-N) N (uses N ≤ n and hval_lo, hval_hi)
+    have hval2_lo : -(N : ℝ) ≤ val2 := by
+      simp only [val2]
+      rw [le_div_iff₀ h2n]
+      have : -(N : ℝ) * (2 : ℝ)^n ≤ val * (2 : ℝ)^n :=
+        mul_le_mul_of_nonneg_right hval_lo h2n.le
+      calc -(N : ℝ) * (2 : ℝ)^n
+          = ↑(-(N : ℤ) * (2 : ℤ)^n : ℤ) := by push_cast; ring
+        _ ≤ ↑⌊val * (2 : ℝ)^n⌋ := by
+            exact_mod_cast Int.le_floor.mpr (by push_cast; linarith)
+    have hval2_hi : val2 ≤ (N : ℝ) := by
+      simp only [val2]
+      have hfl : ↑⌊val * (2 : ℝ)^n⌋ / (2 : ℝ)^n ≤ val := by
+        rw [div_le_iff₀ h2n]; exact_mod_cast Int.floor_le (val * (2 : ℝ)^n)
+      linarith [le_of_lt hval_hi]
+    have hval2_icc : val2 ∈ Icc (-(N : ℝ)) N := ⟨hval2_lo, hval2_hi⟩
+    have hdist_small : dist val val2 < δ := lt_trans hclose h12n_lt_delta
+    have hfclose := hδ val hval_icc val2 hval2_icc hdist_small
+    rwa [dist_eq_norm] at hfclose
+  -- Combine: Σ ‖coeff‖² · ‖pv‖² ≤ (√ε/(‖y‖+1))² · ‖y‖² = ε · ‖y‖² / (‖y‖+1)² < ε.
+  have hbound : Finset.sum S (fun k => ‖coeff k‖^2 * (‖pv k‖ * ‖pv k‖)) ≤
+      (Real.sqrt ε / (‖y‖ + 1))^2 * (‖y‖ * ‖y‖) := by
+    calc Finset.sum S (fun k => ‖coeff k‖^2 * (‖pv k‖ * ‖pv k‖))
+        ≤ Finset.sum S (fun k =>
+            (Real.sqrt ε / (‖y‖ + 1))^2 * (‖pv k‖ * ‖pv k‖)) := by
+          apply Finset.sum_le_sum
+          intro k hk
+          by_cases hpvk : pv k = 0
+          · simp [hpvk]
+          · apply mul_le_mul_of_nonneg_right _ (mul_self_nonneg _)
+            rw [sq, sq]
+            exact mul_le_mul (le_of_lt (hcoeff_small k hk hpvk))
+              (le_of_lt (hcoeff_small k hk hpvk)) (norm_nonneg _)
+              (le_of_lt hε'_pos)
+      _ = (Real.sqrt ε / (‖y‖ + 1))^2 *
+            Finset.sum S (fun k => ‖pv k‖ * ‖pv k‖) := by
+          rw [← Finset.mul_sum]
+      _ ≤ (Real.sqrt ε / (‖y‖ + 1))^2 * (‖y‖ * ‖y‖) :=
+          mul_le_mul_of_nonneg_left hbessel (sq_nonneg _)
+  -- (√ε/(‖y‖+1))² · ‖y‖² = ε · ‖y‖² / (‖y‖+1)² < ε.
+  have hsqrt_sq : (Real.sqrt ε)^2 = ε := Real.sq_sqrt (le_of_lt hε)
+  have hfinal : (Real.sqrt ε / (‖y‖ + 1))^2 * (‖y‖ * ‖y‖) < ε := by
+    have hy_sq_lt : ‖y‖ * ‖y‖ < (‖y‖ + 1) * (‖y‖ + 1) := by
+      nlinarith [norm_nonneg y]
+    have hyp1_sq_pos : 0 < (‖y‖ + 1) * (‖y‖ + 1) := by positivity
+    have hexpand : (Real.sqrt ε / (‖y‖ + 1))^2 * (‖y‖ * ‖y‖) =
+        ε * (‖y‖ * ‖y‖) / ((‖y‖ + 1) * (‖y‖ + 1)) := by
+      rw [div_pow, hsqrt_sq, sq]; ring
+    rw [hexpand, div_lt_iff₀ hyp1_sq_pos]
+    nlinarith [hy_sq_lt, le_of_lt hε, norm_nonneg y]
+  linarith [hbound, hfinal]
+
 /-- Inner CauchySeq for bounded measurable f on a fixed spectral window.
 
 For y = E([-N,N))y and bounded measurable f, the step approximations
