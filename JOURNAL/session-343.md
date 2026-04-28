@@ -65,11 +65,52 @@ Statement Verification (parallel agent, ×8 use sites) confirmed ATTACKABLE
 for the smallest case `k = ⟨n - 1, _⟩` (antitone-sorted). Strategy: prove
 `eigenvalues₀_last = ⨅ rayleigh` (bridge lemma, no Mathlib equivalent),
 combine with Berge-style continuity of parametric inf over compact unit
-sphere. Estimate 300–450 LOC. Worktree-isolated agent dispatched late
-in the session; results pending. **Second-smallest case** (`k = ⟨n-2, _⟩`,
-the other index `spectralGapMatrix_continuous` consumes) genuinely
-Mathlib-blocked — requires Courant-Fischer min-max with subspace
-constraints, not yet wired in Mathlib v4.30.
+sphere. Worktree-isolated agent dispatched, ran ~28 minutes (238k tokens).
+
+**Outcome: structural decomposition produced, sub-proofs are next-session
+targets.** The agent landed a `hermitian_smallest_eigenvalue_continuous`
+main theorem whose body is sorry-free and compositional, but routed to
+THREE named sub-lemmas each containing a `sorry` with explicit Mathlib
+referents. NOT integrated — adding three sorrys (with sub-200k-token
+per-target effort each) would violate the Effort Protocol's per-target
+minimum. The decomposition itself is valuable as research:
+
+- **Lemma A** (`hermitian_eigenvalues₀_last_eq_iInf_rayleigh`):
+  the smallest matrix eigenvalue equals `iInf` of the Rayleigh quotient
+  over the unit sphere. The agent attempted the proof, made progress on
+  the `≤` direction (via antitonicity + `exists_eigenvalues_eq`), then
+  hit the `≥` direction obstacle: connecting `Matrix.IsHermitian.eigenvalues₀`
+  to `LinearMap.IsSymmetric.eigenvalues` via the matrix-side
+  `eigenvectorBasis` (which is reindexed through `Fintype.equivOfCardEq`).
+  Mathlib v4.30.0-rc1 lacks `Matrix.IsHermitian.apply_eigenvectorBasis`
+  in `EuclideanSpace`-friendly form. Estimated 80-150 LOC if Mathlib's
+  matrix-eigenvector-basis lemmas were in the right form; ~200+ LOC as
+  currently stated.
+
+- **Lemma B** (`continuous_iInf_sphere_of_jointly_continuous`):
+  Berge's maximum theorem on the unit sphere. Mathlib has
+  `IsCompact.exists_isMinOn` (`Topology/Order/Compact.lean:228`) but
+  no parametric version for jointly-continuous functions over a
+  compact set. ~80-150 LOC. **Named Mathlib gap.**
+
+- **Lemma C** (`iInf_sphere_eq_iInf_nonzero_rayleigh`):
+  bridge from `iInf rayleigh` over the sphere to `iInf rayleigh` over
+  `{x ≠ 0}` via `iInf_rayleigh_eq_iInf_rayleigh_sphere` (Rayleigh.lean:105).
+  Requires converting `Matrix.toEuclideanLin A : LinearMap` to
+  `ContinuousLinearMap` (the Mathlib lemma is for `E →L[ℝ] E`).
+  ~30-50 LOC, mostly mechanical.
+
+**The 40-line joint-continuity sub-proof** (proving
+`Continuous (Function.uncurry f)` for `f p x = re ⟨(toEuclideanLin p.1) x, x⟩`)
+WAS proved fully — composing matrix entry continuity, `Continuous.matrix_mulVec`,
+and `continuous_inner`. This piece is reusable.
+
+**Second-smallest case** (`k = ⟨n-2, _⟩`, the other index
+`spectralGapMatrix_continuous` consumes) genuinely Mathlib-blocked —
+requires Courant-Fischer min-max with subspace constraints, not yet
+wired in Mathlib v4.30. So even with Lemmas A+B+C closed, the original
+axiom would need to be split into "smallest" (provable) and
+"second-smallest" (still axiom).
 
 ## What worked / what didn't
 
