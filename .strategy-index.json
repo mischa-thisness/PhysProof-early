@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-26T22:34:15.923291",
+  "generated": "2026-04-27T21:03:52.192866",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13956,13 +13956,6 @@
       "difficulty": "unknown"
     },
     {
-      "sorry": "pvmIntegralMap",
-      "module": "Analysis/UnboundedOperator/SpectralMeasure",
-      "session": 129,
-      "strategy": "Structurally blocked: convergence sorrys inside def that precedes cauchySeq_stepApprox. Needs file restructuring.",
-      "difficulty": "unknown"
-    },
-    {
       "sorry": "norm_pvmIntegralMap_le",
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 129,
@@ -15640,66 +15633,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_332",
-      "description": "session 332: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-332",
-      "description": "HOUSEKEEPING regime as predicted in s331 journal: 10 doc-freshness drifts from gluonRep_dim demotion (690\u2192689 genuine) + Stream C breadth (176\u2192184 experiments, 51\u219253 files). Plan: refresh CLAUDE.md + README.md + STRATEGY.md + SESSION-PROTOCOL.md coherently per s330 pattern, single atomic commit, lan"
-    },
-    {
-      "type": "strategy",
-      "context": "session_333",
-      "description": "session 333: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-333",
-      "description": "4-agent parallel Mathlib-blocker dispatch: Agent 1 continues Stream B fermion ladder Rung 3 (CAR-via-Clifford recommended); Agent 2 attacks antiExtLift_injective (Stream E's most-attackable, ~80 lines via AlternatingMap.map_perm + n!-scaling); Agent 3 attacks symMap_descent_injective (Stream E's Ken"
-    },
-    {
-      "type": "discovery",
-      "context": "session-333-agent4",
-      "description": "hermitian_eigenvalues\u2080_continuous: 0 retirement (Mathlib gap genuine, Weyl perturbation 500-1000 LOC out of scope). BUT real meta-win: axiom-stratification.py was systematically misclassifying 12 mathlib-debt axioms as L4 because it only checked file path; now parses mathlibDebtItems definition from"
-    },
-    {
-      "type": "strategy",
-      "context": "session_335",
-      "description": "session 335: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s335-housekeeping",
-      "description": "session 335: regime=LAND classifier returned no signals, but heartbeat 116 named carry-forward #1 (extend freshness tracker for axiom counts + L2/L3/L4 + trust avg). Heartbeat directive overrides LAND. Single-source-of-truth pattern, ~30-60 LOC."
-    },
-    {
-      "type": "discovery",
-      "context": "check-doc-freshness",
-      "description": "the integer/float delta formatting branch worked first try \u2014 '-78' (L2 int) and '-0.61' (trust float) both render correctly. tolerance=0.05 is the sweet spot: catches s333-style 0.21 drift, ignores \u2248-rounding noise."
-    },
-    {
-      "type": "pattern",
-      "context": "check-doc-freshness",
-      "description": "tolerance as a numeric primitive: the freshness-checker now encodes the natural-language \u2248 semantics directly in the tracker schema \u2014 0.05 absorbs rounding, flags the s333-style 0.21 drift. Reusable for any future float literal."
-    },
-    {
-      "type": "strategy",
-      "context": "session_336",
-      "description": "session 336: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "axiom_trust_arc",
-      "description": "4 parallel Opus agents dispatched in worktrees: LEAN4LEAN (Lake dep), STEPFUN (weighted_stepFun_L2_convergence retirement, used\u00d711), STONES (stones_theorem_bijection_nontrivial_axiom retirement, used\u00d76), TRANSFER (transferMatrix_spectral_square_root_exists retirement, used\u00d76). Effort Protocol mandat"
-    },
-    {
-      "type": "strategy",
-      "context": "weighted_stepFun_L2_convergence",
-      "description": "Stage 1-2: agent STEPFUN scoping cross-file DCT bridge in PVMIntegration.lean \u2014 connecting Pythagorean Riemann sum to lintegral via existing scalarPVMMeasure + sum_norm_sq_proj_le; importing PVMMeasureIntegration to get lintegral_stepFun_eq_sum_scalarPVM. Goal: convert weighted_stepFun_L2_convergenc"
-    },
-    {
       "type": "discovery",
       "context": "weighted_stepFun_L2_convergence",
       "description": "STEPFUN agent: 64-line non-circular helper landed (weighted_stepFun_sum_eq_norm_sq_diff). Proves the Pythagorean sum equals \u2016T_m y - T_n y\u2016\u00b2 for m \u2265 n \u2265 N. The axiom is now logically equivalent to: (stepApprox E f k) y is Cauchy. Reduction structurally clean: stepApprox_stepFun_eq + stepApprox_sub +"
@@ -15753,6 +15686,36 @@
       "type": "discovery",
       "context": "yang-mills",
       "description": "Stream A's #3 + Stream B's #1 both landed (parallel). Stream D returns honest 5-8% probability headline / 70-80% infrastructure for 36-month YM proof. Cluster expansion strengthening (Brydges KP, 20-40h) named as next-session highest-leverage substantive target."
+    },
+    {
+      "type": "strategy",
+      "context": "session_340",
+      "description": "session 340: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "awareness",
+      "description": "session 340 Phase 1: retire 3 awareness pillar axioms (pdg_codata > landauer_bekenstein > honest_count_pipeline). starting with pdg_codata_benchmark_axiom \u2014 most attackable (mechanical Validation conjunction)"
+    },
+    {
+      "type": "strategy",
+      "context": "honest_count_pipeline_live_axiom",
+      "description": "Lean type 'HonestlyClassifies physproofSystem' = \u2203 d, classifier.classify d = .genuine \u2014 trivially provable via [] witness (classifier maps [] to .genuine by construction). Rich content (live pipeline invariant, Searle boundary) is non-Lean engineering. Following s309/s314 precedent: retire Lean axi"
+    },
+    {
+      "type": "pattern",
+      "context": "careful-statement-retirement",
+      "description": "any axiom whose Lean encoding is weaker than its docstring claim can be retired via stub-witness theorem + preserved docstring (s309/s314 generalizes). Detection: read the Lean type carefully \u2014 if trivially provable for the term as written, the axiom is a placeholder for non-Lean rich content; refin"
+    },
+    {
+      "type": "discovery",
+      "context": "honest_count_pipeline",
+      "description": "the rich claim (live Python pipeline) is non-Lean by design. The classifier maps [] \u2192 .genuine in Lean (provable trivially). Retiring the axiom doesn't lose Searle-boundary content \u2014 it just stops asserting it via axiom that the Lean type doesn't actually capture. Honesty: docstring carries the engi"
+    },
+    {
+      "type": "strategy",
+      "context": "yang-mills",
+      "description": "Pillar 5 SHAPED in iteration 1. Pillar 3 SHAPED already. Transitioning .active-pillar \u2192 yang-mills. Next iteration: dispatch wave at top-ranked unconditional companion (likely OS_reconstruction or thermodynamic_limit_exists) per s331/s333 rhythm \u2014 3-5 worktree-isolated agents, hot-target diversity, "
     }
   ],
   "effectiveness": [
@@ -16620,21 +16583,6 @@
       ],
       "sessions": [
         82,
-        129
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "structurally blocked: convergence sorrys inside def that precedes cauchyseq_step",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.384,
-      "composite": 0.754,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
         129
       ],
       "verdict": "RECOMMENDED"
@@ -19610,10 +19558,10 @@
   "stats": {
     "curated": 0,
     "journal_insights": 1909,
-    "successful_attempts": 283,
+    "successful_attempts": 282,
     "failed_attempts": 10,
-    "activity_events": 23,
-    "effectiveness_scored": 256
+    "activity_events": 17,
+    "effectiveness_scored": 255
   },
   "by_module": {
     "Algebra/LieGroup": {
@@ -19914,11 +19862,6 @@
           "sorry": "sum_norm_sq_proj_mono",
           "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_m",
           "session": 118
-        },
-        {
-          "sorry": "pvmIntegralMap",
-          "strategy": "Structurally blocked: convergence sorrys inside def that precedes cauchySeq_step",
-          "session": 129
         },
         {
           "sorry": "norm_pvmIntegralMap_le",

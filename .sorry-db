@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-26T22:34:15.391101",
+  "generated": "2026-04-27T21:03:51.665603",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
-    "done": 774,
+    "done": 773,
     "vacuous": 1,
     "ready": 0,
     "blocked": 0,
@@ -18,9 +18,9 @@
       },
       "1": {
         "open": 0,
-        "done": 158,
+        "done": 157,
         "open_tokens": 0,
-        "done_tokens": 158
+        "done_tokens": 157
       },
       "2": {
         "open": 0,
@@ -5970,55 +5970,6 @@
           "result": "success",
           "session": 129,
           "source": "backfill",
-          "strategy": "Structurally blocked: convergence sorrys inside def that precedes cauchySeq_stepApprox. Needs file restructuring.",
-          "timestamp": "2026-04-02T00:00:00"
-        }
-      ],
-      "attempts": 1,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "decl_name": "pvmIntegralMap",
-      "description": "",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "is_axiom_candidate": false,
-      "kind": "def",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T00:00:00",
-      "last_attempt_notes": "[session 129] [success] Structurally blocked: convergence sorrys inside def that precedes cauchySeq_stepApprox. Needs file restructuring.",
-      "line": 846,
-      "missing_typeclasses": [],
-      "name": "def pvmIntegralMap",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Structurally blocked: convergence sorrys inside def that precedes cauchySeq_stepApprox. Needs file restructuring.",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 129,
-          "source": "backfill",
           "strategy": "Depends on pvmIntegralMap.",
           "timestamp": "2026-04-02T00:00:00"
         },
@@ -8960,7 +8911,7 @@
     },
     {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 280,
+      "line": 384,
       "name": "theorem physproof_isAware_unconditional",
       "kind": "theorem",
       "decl_name": "physproof_isAware_unconditional",
@@ -34524,7 +34475,7 @@
           "type": "ref"
         }
       ],
-      "axiom_count": 3,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

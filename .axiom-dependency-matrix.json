@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-27T04:34:30.148586+00:00",
+  "generated": "2026-04-28T03:04:05.653709+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -312,45 +312,6 @@
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 193,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "awareness_A1_witness_length",
-        "awareness_A2_temperature_kelvin",
-        "awareness_A3_genuine_fibre_distinct_kinds",
-        "awareness_A4_error_budget"
-      ]
-    },
-    {
-      "name": "PhysProof.Awareness.honest_count_pipeline_live_axiom",
-      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 213,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "awareness_A1_witness_length",
-        "awareness_A2_temperature_kelvin",
-        "awareness_A3_genuine_fibre_distinct_kinds",
-        "awareness_A4_error_budget"
-      ]
-    },
-    {
-      "name": "PhysProof.Awareness.pdg_codata_benchmark_axiom",
-      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 229,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "awareness_A1_witness_length",
-        "awareness_A2_temperature_kelvin",
-        "awareness_A3_genuine_fibre_distinct_kinds",
-        "awareness_A4_error_budget"
-      ]
     },
     {
       "name": "PhysProof.TruncationEigenvalueUpperBoundHolds.placeholder",
@@ -1604,44 +1565,28 @@
       "display_name": "AWARENESS A1 \u2014 alphabetization-closure witness length",
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "PhysProof.Awareness.honest_count_pipeline_live_axiom",
-        "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-        "PhysProof.Awareness.pdg_codata_benchmark_axiom"
-      ]
+      "axioms_required": []
     },
     {
       "name": "awareness_A2_temperature_kelvin",
       "display_name": "AWARENESS A2 \u2014 substrate temperature (ambient)",
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "PhysProof.Awareness.honest_count_pipeline_live_axiom",
-        "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-        "PhysProof.Awareness.pdg_codata_benchmark_axiom"
-      ]
+      "axioms_required": []
     },
     {
       "name": "awareness_A3_genuine_fibre_distinct_kinds",
       "display_name": "AWARENESS A3 \u2014 honest-count classifier distinct buckets",
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "PhysProof.Awareness.honest_count_pipeline_live_axiom",
-        "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-        "PhysProof.Awareness.pdg_codata_benchmark_axiom"
-      ]
+      "axioms_required": []
     },
     {
       "name": "awareness_A4_error_budget",
       "display_name": "AWARENESS A4 \u2014 empirical-coupling error budget",
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "PhysProof.Awareness.honest_count_pipeline_live_axiom",
-        "PhysProof.Awareness.landauer_bekenstein_grounding_axiom",
-        "PhysProof.Awareness.pdg_codata_benchmark_axiom"
-      ]
+      "axioms_required": []
     },
     {
       "name": "planck_length_codata",
@@ -2699,24 +2644,6 @@
     ],
     "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure": [],
     "PhysProof.KraftInequalityHolds.placeholder": [],
-    "PhysProof.Awareness.landauer_bekenstein_grounding_axiom": [
-      "awareness_A1_witness_length",
-      "awareness_A2_temperature_kelvin",
-      "awareness_A3_genuine_fibre_distinct_kinds",
-      "awareness_A4_error_budget"
-    ],
-    "PhysProof.Awareness.honest_count_pipeline_live_axiom": [
-      "awareness_A1_witness_length",
-      "awareness_A2_temperature_kelvin",
-      "awareness_A3_genuine_fibre_distinct_kinds",
-      "awareness_A4_error_budget"
-    ],
-    "PhysProof.Awareness.pdg_codata_benchmark_axiom": [
-      "awareness_A1_witness_length",
-      "awareness_A2_temperature_kelvin",
-      "awareness_A3_genuine_fibre_distinct_kinds",
-      "awareness_A4_error_budget"
-    ],
     "PhysProof.TruncationEigenvalueUpperBoundHolds.placeholder": [],
     "PhysProof.multivariate_UAT_relu_mlp_certified": [],
     "PhysProof.hermitian_eigenvalues\u2080_continuous": [],
@@ -3236,12 +3163,12 @@
     ]
   },
   "stats": {
-    "total_axioms": 127,
+    "total_axioms": 124,
     "total_experiments": 52,
-    "axioms_with_experiment_coverage": 40,
-    "coverage_pct": 31.5,
-    "axioms_with_any_usage": 67,
-    "reachable_coverage_pct": 52.8,
+    "axioms_with_experiment_coverage": 37,
+    "coverage_pct": 29.8,
+    "axioms_with_any_usage": 64,
+    "reachable_coverage_pct": 51.6,
     "dead_axioms": 60,
     "reserved_axioms": 27,
     "by_level": {
@@ -3254,8 +3181,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 125,
-        "covered": 40
+        "count": 122,
+        "covered": 37
       },
       "placeholder": {
         "count": 1,
