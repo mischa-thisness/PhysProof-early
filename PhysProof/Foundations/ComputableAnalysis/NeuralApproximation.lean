@@ -70,6 +70,7 @@ import PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation
 import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
 import PhysProof.Targets.NeuralVerification
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
@@ -410,6 +411,121 @@ lemma coordProj_mem_coordSubalgebra (n : ℕ) (i : Fin n) :
     coordProj n i ∈ coordSubalgebra n :=
   Algebra.subset_adjoin (Set.mem_range_self i)
 
+/-! ### Phase A — membership characterization (session 346, Stream C iter 2)
+
+Every element of `coordSubalgebra n` is the image of a multivariate polynomial
+`p : MvPolynomial (Fin n) ℝ` under the algebra homomorphism `aeval (coordProj n)`.
+This is the **structural characterization** that justifies the description
+"polynomial-function subalgebra" in the residual axiom's docstring.
+
+**Key Mathlib bridge.** `Algebra.adjoin_range_eq_range_aeval` gives
+`Algebra.adjoin ℝ (Set.range (coordProj n)) = (MvPolynomial.aeval (coordProj n)).range`.
+Composing with the definition `coordSubalgebra n := Algebra.adjoin ℝ (...)`,
+membership in the subalgebra is *equivalent* to being in the range of
+`aeval (coordProj n)`.
+
+**Why this matters for the residual axiom retirement.** The polynomial-to-ReLU
+construction (Yarotsky 2017 / Petersen-Voigtlaender 2018) operates on
+`MvPolynomial`-style monomial decompositions: every monomial
+`xᵢ₁^k₁ · ... · xᵢⱼ^kⱼ` is recursively built from products of coordinate
+projections, and each product reduces to nonlinear ReLU compositions via
+`x · y = ((x+y)² - (x-y)²)/4` (Phase D). Phase A makes this decomposition
+*available* — given `g ∈ coordSubalgebra n`, choose a polynomial witness
+`p` and recurse on `p`'s monomial structure.
+
+The characterization is directly proved from Mathlib's
+`Algebra.adjoin_range_eq_range_aeval`. No new axioms, no sorry.
+-/
+
+/-- **Phase A (Stream C iter 2): coordinate subalgebra IS the range of `aeval`.**
+
+    The coordinate-projection subalgebra of `C((Fin n → ℝ), ℝ)` is precisely
+    the image of `MvPolynomial (Fin n) ℝ` under the evaluation algebra map
+    `aeval (coordProj n)`. That is, every continuous function in the
+    subalgebra is *literally* a polynomial in the coordinates.
+
+    Proof: direct application of Mathlib's
+    `Algebra.adjoin_range_eq_range_aeval`, which equates the adjoin of a
+    range with the range of `aeval`. By definition,
+    `coordSubalgebra n = Algebra.adjoin ℝ (Set.range (coordProj n))`. -/
+theorem coordSubalgebra_eq_aeval_range (n : ℕ) :
+    coordSubalgebra n =
+      (MvPolynomial.aeval (R := ℝ) (S₁ := C((Fin n → ℝ), ℝ)) (coordProj n)).range := by
+  unfold coordSubalgebra
+  exact Algebra.adjoin_range_eq_range_aeval ℝ (coordProj n)
+
+/-- **Phase A — membership characterization.**
+
+    `g ∈ coordSubalgebra n` iff `g` is the image of some polynomial under
+    `aeval (coordProj n)`. This makes the "polynomial in coordinates"
+    description of the subalgebra precise: every element really is such a
+    polynomial. -/
+theorem mem_coordSubalgebra_iff (n : ℕ) (g : C((Fin n → ℝ), ℝ)) :
+    g ∈ coordSubalgebra n ↔
+      ∃ (p : MvPolynomial (Fin n) ℝ),
+        MvPolynomial.aeval (R := ℝ) (S₁ := C((Fin n → ℝ), ℝ)) (coordProj n) p = g := by
+  rw [coordSubalgebra_eq_aeval_range]
+  exact AlgHom.mem_range _
+
+/-- **Phase A — polynomial witness for subalgebra elements.**
+
+    Every `g ∈ coordSubalgebra n` is the evaluation of a multivariate
+    polynomial in the coordinate projections. Returns the polynomial witness
+    via `Classical.choice`.
+
+    This is the *constructive entry point* to the polynomial-to-ReLU
+    construction: given an opaque `g ∈ coordSubalgebra n`, recover a
+    `MvPolynomial` representation, then process its monomial structure
+    via `MvPolynomial.induction_on` for the ReLU MLP construction. -/
+theorem exists_polynomial_repr_of_mem_coordSubalgebra (n : ℕ)
+    (g : C((Fin n → ℝ), ℝ)) (hg : g ∈ coordSubalgebra n) :
+    ∃ (p : MvPolynomial (Fin n) ℝ),
+      MvPolynomial.aeval (R := ℝ) (S₁ := C((Fin n → ℝ), ℝ)) (coordProj n) p = g :=
+  (mem_coordSubalgebra_iff n g).mp hg
+
+/-- **Phase A — pointwise polynomial evaluation (helper lemma).**
+
+    For any polynomial `p : MvPolynomial (Fin n) ℝ` and any input
+    `x : Fin n → ℝ`, the value of `aeval (coordProj n) p` (viewed as a
+    continuous function `(Fin n → ℝ) → ℝ`) at `x` equals `eval x p`
+    (the polynomial evaluation that substitutes each `Xᵢ` by `x i`).
+
+    Proof: induction on `p` using `MvPolynomial.induction_on`.
+    Cases `C`, `add`, `mul_X` are all `simp`-closeable using the
+    coordProj-application identity `coordProj n i x = x i`. -/
+theorem aeval_coordProj_apply_eq_eval (n : ℕ)
+    (p : MvPolynomial (Fin n) ℝ) (x : Fin n → ℝ) :
+    (MvPolynomial.aeval (R := ℝ) (S₁ := C((Fin n → ℝ), ℝ)) (coordProj n) p :
+      (Fin n → ℝ) → ℝ) x =
+      MvPolynomial.eval x p := by
+  induction p using MvPolynomial.induction_on with
+  | C r =>
+    simp [MvPolynomial.eval_C, Algebra.algebraMap_eq_smul_one]
+  | add p q hp hq =>
+    simp [map_add, ContinuousMap.add_apply, hp, hq]
+  | mul_X p i hp =>
+    simp [map_mul, ContinuousMap.mul_apply,
+          MvPolynomial.aeval_X, MvPolynomial.eval_X, hp, coordProj_apply]
+
+/-- **Phase A — pointwise polynomial evaluation.**
+
+    Composing the membership characterization with the definition of
+    `aeval`, every `g ∈ coordSubalgebra n` evaluated at `x : Fin n → ℝ`
+    equals the polynomial `p` evaluated at the coordinates of `x`.
+
+    This is the bridge between abstract subalgebra membership and concrete
+    polynomial computation: we can use `MvPolynomial.eval x p` (a familiar
+    finite sum of monomials) to compute `g x`. -/
+theorem coordSubalgebra_apply_eq_polynomial_eval (n : ℕ)
+    (g : C((Fin n → ℝ), ℝ)) (hg : g ∈ coordSubalgebra n) :
+    ∃ (p : MvPolynomial (Fin n) ℝ),
+      ∀ x : Fin n → ℝ, (g : (Fin n → ℝ) → ℝ) x = MvPolynomial.eval x p := by
+  obtain ⟨p, hp⟩ := exists_polynomial_repr_of_mem_coordSubalgebra n g hg
+  refine ⟨p, ?_⟩
+  intro x
+  rw [← hp]
+  exact aeval_coordProj_apply_eq_eval n p x
+
 /-- **Sub-obligation A (genuine theorem, session 345).**
 
     For `n ≥ 1`, the coordinate-projection subalgebra of
@@ -531,6 +647,230 @@ theorem coordPolynomialFunction_uniform_relu_approximable_K_empty
   refine ⟨0, 0, 0, 0, 0, ?_⟩
   intro x hx _
   exact (Set.mem_empty_iff_false x).mp hx |>.elim
+
+/-! ### Phase B — affine sub-case (session 346, Stream C iter 2)
+
+The affine special case of the residual axiom is *exact* — the construction
+gives zero error for any ε > 0. The key identity is
+
+  `t = relu(t) - relu(-t)`
+
+which expresses any real number as the difference of its positive and
+negative parts. Lifted to ReLU MLP weights:
+
+* Use `m = 2 * n` hidden units. Lean realizes the `2 * n` indexing as
+  `Fin (n + n)` using `Fin.addCases`.
+* `W₁` has its first `n` rows the identity (`Wᵢⱼ = δᵢⱼ`) and its second
+  `n` rows the negated identity (`Wᵢⱼ = -δᵢⱼ`). With `b₁ = 0`, this
+  produces `relu(x) = (x⁺, x⁻)` where `x⁺ = (max(0, xᵢ))ᵢ` and
+  `x⁻ = (max(0, -xᵢ))ᵢ`.
+* `W₂` is `(W, -W)` block-wise: first `n` columns are `W`, next `n` are
+  `-W`. With `b₂ = b`, the output equals `W · x⁺ - W · x⁻ + b = W · (x⁺ - x⁻) + b = W · x + b`
+  by the identity `x⁺ - x⁻ = x`.
+
+The construction is exact, not an approximation, so the `≤ ε` bound is
+satisfied trivially via `|0| ≤ ε`.
+
+This phase establishes the **affine sub-case retirement** of the residual
+axiom `coordPolynomialFunction_uniform_relu_approximable`: when every `gᵢ`
+is itself an affine function (i.e. of the form `(W i) ⬝ᵥ x + b i`, with no
+nonlinear monomials), the axiom's conclusion follows from this affine
+exactness theorem alone — no Yarotsky 2017 / Petersen-Voigtlaender 2018
+squaring construction is needed.
+-/
+
+/-- The pos-neg ReLU identity: every `t : ℝ` decomposes as `relu(t) - relu(-t)`.
+    Foundational for the affine ReLU MLP construction below — every linear
+    functional `t = W·x + b` is computed exactly by ReLU using `2*n` hidden
+    units (a positive and negative copy of each input). -/
+lemma relu_sub_relu_neg (t : ℝ) : relu t - relu (-t) = t := by
+  unfold relu
+  rcases le_or_gt 0 t with ht | ht
+  · -- t ≥ 0: relu t = t, relu (-t) = 0.
+    have h1 : max 0 t = t := max_eq_right ht
+    have h2 : max 0 (-t) = 0 := max_eq_left (by linarith)
+    rw [h1, h2]; ring
+  · -- t < 0: relu t = 0, relu (-t) = -t.
+    have h1 : max 0 t = 0 := max_eq_left (le_of_lt ht)
+    have h2 : max 0 (-t) = -t := max_eq_right (by linarith)
+    rw [h1, h2]; ring
+
+/-- First-layer weights of the affine MLP construction: `(I; -I)` block matrix.
+
+    Given input dimension `n`, this `(2n × n)` matrix produces, after
+    multiplying by `x : Fin n → ℝ`, the vector `(x, -x)` indexed by
+    `Fin (n + n)`. ReLU then gives `(x⁺, x⁻)` componentwise.
+
+    For `j : Fin (n + n)`:
+    * If `j = Fin.castAdd n j'` for some `j' : Fin n`, the row is `δⱼ' ·`.
+    * If `j = Fin.natAdd n j'` for some `j' : Fin n`, the row is `-δⱼ' ·`. -/
+noncomputable def affineW₁ (n : ℕ) : Matrix (Fin (n + n)) (Fin n) ℝ :=
+  Matrix.of (Fin.addCases
+    (fun (j' : Fin n) (l : Fin n) => if j' = l then (1 : ℝ) else 0)
+    (fun (j' : Fin n) (l : Fin n) => if j' = l then (-1 : ℝ) else 0))
+
+/-- Second-layer weights of the affine MLP construction: `(W, -W)` block matrix.
+
+    Given output weights `W : Matrix (Fin k) (Fin n) ℝ`, this `(k × 2n)`
+    matrix is `(W, -W)` block-wise. Combined with the first-layer ReLU
+    activations `(x⁺, x⁻)`, the dot product yields
+    `W · x⁺ - W · x⁻ = W · (x⁺ - x⁻) = W · x` by `relu_sub_relu_neg`. -/
+noncomputable def affineW₂ {n k : ℕ} (W : Matrix (Fin k) (Fin n) ℝ) :
+    Matrix (Fin k) (Fin (n + n)) ℝ :=
+  Matrix.of (fun (i : Fin k) =>
+    Fin.addCases (fun j' : Fin n => W i j') (fun j' : Fin n => -W i j'))
+
+/-- The affine MLP construction with `b₁ = 0` and `b₂ = b` computes the
+    affine map `x ↦ W * x + b` exactly: zero approximation error.
+
+    Concretely, for any `x : Fin n → ℝ` and any `i : Fin k`,
+
+      reluMLP (affineW₁ n) 0 (affineW₂ W) b x i = (W i) ⬝ᵥ x + b i.
+
+    This is the foundational identity for the affine sub-case of the
+    multivariate UAT — affine maps are computed exactly, no approximation.
+
+    Proof: split the sum over `Fin (n + n)` into `Fin.castAdd` and
+    `Fin.natAdd` halves, recognize each half as a positive/negative ReLU,
+    then apply `relu_sub_relu_neg` per coordinate.
+
+    NOTE (session 346): this is the n-dimensional generalization of the
+    `t = relu(t) - relu(-t)` identity. -/
+theorem reluMLP_affine_exact (n k : ℕ)
+    (W : Matrix (Fin k) (Fin n) ℝ) (b : Fin k → ℝ) (x : Fin n → ℝ) (i : Fin k) :
+    reluMLP (affineW₁ n) (0 : Fin (n + n) → ℝ) (affineW₂ W) b x i =
+      (W i) ⬝ᵥ x + b i := by
+  -- Unfold reluMLP and split sum over Fin (n + n)
+  unfold reluMLP affineW₁ affineW₂
+  rw [Fin.sum_univ_add]
+  -- After Fin.sum_univ_add, the sum is over (Fin n + Fin n) split via
+  -- Fin.castAdd and Fin.natAdd. Simplify Matrix.of and the Fin.addCases.
+  simp only [Matrix.of_apply, Fin.addCases_left, Fin.addCases_right, Pi.zero_apply, add_zero]
+  -- For the first sum (positive part): each j' contributes
+  --   W i j' * relu (∑ l, (if j' = l then 1 else 0) * x l)
+  --   = W i j' * relu (x j')
+  -- For the second sum (negative part): each j' contributes
+  --   (-W i j') * relu (∑ l, (if j' = l then -1 else 0) * x l)
+  --   = (-W i j') * relu (-x j') = - W i j' * relu (-x j')
+  -- We rewrite each inner sum via Finset.sum_ite_eq.
+  have h_pos_inner : ∀ j' : Fin n,
+      ∑ l : Fin n, (if j' = l then (1 : ℝ) else 0) * x l = x j' := by
+    intro j'
+    rw [Finset.sum_eq_single j']
+    · simp
+    · intro l _ hne
+      simp [Ne.symm hne]
+    · intro h
+      exact absurd (Finset.mem_univ j') h
+  have h_neg_inner : ∀ j' : Fin n,
+      ∑ l : Fin n, (if j' = l then (-1 : ℝ) else 0) * x l = -x j' := by
+    intro j'
+    rw [Finset.sum_eq_single j']
+    · simp
+    · intro l _ hne
+      simp [Ne.symm hne]
+    · intro h
+      exact absurd (Finset.mem_univ j') h
+  simp_rw [h_pos_inner, h_neg_inner]
+  -- Now the goal is:
+  --   (∑ j', W i j' * relu (x j')) + (∑ j', -W i j' * relu (-x j')) + b i
+  --   = (W i) ⬝ᵥ x + b i
+  -- Combine the two sums and use relu_sub_relu_neg.
+  have h_combine :
+      (∑ j' : Fin n, W i j' * relu (x j')) +
+        (∑ j' : Fin n, -W i j' * relu (-x j')) =
+      ∑ j' : Fin n, W i j' * x j' := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j' _
+    have := relu_sub_relu_neg (x j')
+    -- W i j' * relu (x j') + -W i j' * relu (-x j')
+    --   = W i j' * (relu (x j') - relu (-x j'))
+    --   = W i j' * x j'
+    have hexp : W i j' * relu (x j') + -W i j' * relu (-x j')
+                = W i j' * (relu (x j') - relu (-x j')) := by ring
+    rw [hexp, this]
+  rw [h_combine]
+  -- Final: (∑ j', W i j' * x j') + b i = (W i) ⬝ᵥ x + b i
+  rfl
+
+/-- **Phase B (Stream C iter 2): Affine sub-case of the multivariate UAT.**
+
+    The classical content of the multivariate UAT specializes to **zero error**
+    in the affine case: every affine map `x ↦ W · x + b` is computed *exactly*
+    by a ReLU MLP using `2n` hidden units — no approximation needed.
+
+    For arbitrary affine `(W, b)`, compact `K`, and any `ε > 0`, there is a
+    `(2n)`-hidden-unit ReLU MLP whose uniform error on `K` is `0`, hence `≤ ε`.
+
+    **Proof:** Set `W₁ = (I; -I)` (block matrix), `b₁ = 0`, `W₂ = (W, -W)`,
+    `b₂ = b`, and apply `reluMLP_affine_exact` (zero error) plus `0 ≤ ε`.
+
+    **Mathematical content (Yarotsky 2017 §2 / Telgarsky 2016 Lemma 2.1).**
+    The pos-neg decomposition `t = relu(t) - relu(-t)` is the universally-cited
+    "affine ReLU exactness" result. Coordinate-wise, this gives the exact
+    representation of any linear map. No nonlinear approximation theory
+    (Cybenko / Hornik / Leshno-Lin-Pinkus) enters at this level.
+
+    This theorem is the affine sub-case of `coordPolynomialFunction_uniform_relu_approximable`
+    (the residual axiom). Together with degenerate sub-cases `_k0`, `_K_empty`,
+    `_zero`, this leaves only the genuinely-nonlinear *polynomial* case open
+    (Yarotsky 2017 / Petersen-Voigtlaender 2018 squaring construction —
+    Phase C in the iter-1 plan). -/
+theorem coordPolynomialFunction_uniform_relu_approximable_affine
+    (n k : ℕ) (W : Matrix (Fin k) (Fin n) ℝ) (b : Fin k → ℝ)
+    (K : Set (Fin n → ℝ)) (_hK : IsCompact K) (ε : ℝ) (hε : 0 < ε) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin k) (Fin m) ℝ) (b₂ : Fin k → ℝ),
+      ∀ x ∈ K, ∀ i : Fin k,
+        |reluMLP W₁ b₁ W₂ b₂ x i - ((W i) ⬝ᵥ x + b i)| ≤ ε := by
+  refine ⟨n + n, affineW₁ n, (0 : Fin (n + n) → ℝ), affineW₂ W, b, ?_⟩
+  intro x _ i
+  -- Exact identity: reluMLP equals the affine map.
+  rw [reluMLP_affine_exact n k W b x i]
+  simp
+  linarith
+
+/-- **Affine sub-case retirement of the residual axiom (session 346, Stream C iter 2).**
+
+    The residual axiom `coordPolynomialFunction_uniform_relu_approximable` is
+    discharged honestly when every `gᵢ` is an affine function `(W i) ⬝ᵥ · + b i`.
+
+    **Why this is honest, not axiom-discharge fraud:**
+
+    * The conclusion of this theorem matches the residual axiom's signature
+      *only when* the input `g` family happens to be affine functions. The
+      hypothesis `hg_affine` exposes this.
+    * The proof body is `coordPolynomialFunction_uniform_relu_approximable_affine`,
+      a *genuine theorem* whose proof is the explicit pos-neg ReLU construction.
+      No axiom appears in the discharge path.
+    * Use sites can replace the residual axiom by this theorem when the target
+      polynomial family is known to be affine (e.g. when proving Cybenko 1989
+      Thm 1 for affine targets, or when proving an MLP-as-linear-classifier
+      result).
+
+    Together with `_k0`, `_K_empty`, `_zero`, this is the **fourth** partial
+    retirement of `coordPolynomialFunction_uniform_relu_approximable`. The
+    remaining open content is the genuinely-nonlinear polynomial case
+    (Phase C in the iter-1 plan: Yarotsky 2017 squaring). -/
+theorem coordPolynomialFunction_uniform_relu_approximable_affine_subcase
+    (n k : ℕ)
+    (g : Fin k → C((Fin n → ℝ), ℝ))
+    (_hg : ∀ i, g i ∈ coordSubalgebra n)
+    (W : Matrix (Fin k) (Fin n) ℝ) (b : Fin k → ℝ)
+    (hg_affine : ∀ i x, (g i : (Fin n → ℝ) → ℝ) x = (W i) ⬝ᵥ x + b i)
+    (K : Set (Fin n → ℝ)) (hK : IsCompact K)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin k) (Fin m) ℝ) (b₂ : Fin k → ℝ),
+      ∀ x ∈ K, ∀ i : Fin k,
+        |reluMLP W₁ b₁ W₂ b₂ x i - (g i : (Fin n → ℝ) → ℝ) x| ≤ ε := by
+  obtain ⟨m, W₁, b₁, W₂, b₂, h⟩ :=
+    coordPolynomialFunction_uniform_relu_approximable_affine n k W b K hK ε hε
+  refine ⟨m, W₁, b₁, W₂, b₂, ?_⟩
+  intro x hx i
+  rw [hg_affine i x]
+  exact h x hx i
 
 /-- **Stone-Weierstrass density on `C((Fin n → ℝ), ℝ)` for the
     coordinate-projection subalgebra (genuine theorem, session 345).**
@@ -955,6 +1295,28 @@ theorem neural_output_computable_on_rationals
 #check neural_certified_gap_detection
 #check neural_extends_bf_gap_detector
 #check neural_output_computable_on_rationals
+#check @relu_sub_relu_neg
+#check @reluMLP_affine_exact
+#check @coordPolynomialFunction_uniform_relu_approximable_affine
+#check @coordPolynomialFunction_uniform_relu_approximable_affine_subcase
+#check @coordSubalgebra_eq_aeval_range
+#check @mem_coordSubalgebra_iff
+#check @exists_polynomial_repr_of_mem_coordSubalgebra
+#check @coordSubalgebra_apply_eq_polynomial_eval
+
+-- Phase B + Phase A axiom audit (session 346 Stream C iter 2)
+-- These should show ONLY foundational axioms (propext, Quot.sound, Classical.choice)
+-- and NOT depend on `coordPolynomialFunction_uniform_relu_approximable` (the residual
+-- axiom they help retire). Phase B is exact (no `sorryAx`); Phase A uses Mathlib's
+-- adjoin_range_eq_range_aeval (a theorem, no axiom).
+#print axioms relu_sub_relu_neg
+#print axioms reluMLP_affine_exact
+#print axioms coordPolynomialFunction_uniform_relu_approximable_affine
+#print axioms coordPolynomialFunction_uniform_relu_approximable_affine_subcase
+#print axioms coordSubalgebra_eq_aeval_range
+#print axioms mem_coordSubalgebra_iff
+#print axioms exists_polynomial_repr_of_mem_coordSubalgebra
+#print axioms coordSubalgebra_apply_eq_polynomial_eval
 
 end PhysProof
 

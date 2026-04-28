@@ -68,19 +68,27 @@ The residual axiom
 `coordPolynomialFunction_uniform_relu_approximable` is retirable by
 the following constructive plan:
 
-### Phase A: Membership characterization (~150 lines)
+### Phase A: Membership characterization (~150 lines) — **LANDED session 346**
 
 Prove that every `g ∈ coordSubalgebra n` can be written as a finite
 ℝ-linear combination of monomials `xᵢ₁^k₁ · ... · xᵢⱼ^kⱼ` (i.e.
 elements of `MvPolynomial (Fin n) ℝ` evaluated as continuous functions).
 
-Mathlib lemmas needed:
-- `Algebra.adjoin_eq_span_pow` or
-  `Algebra.adjoin_eq_iSup_powers` (likely needs cooking up;
-  `Algebra.adjoin_induction'` + `Submonoid.closure_induction` for the
-  generators).
+Mathlib lemma found:
+- `Algebra.adjoin_range_eq_range_aeval` (Eval.lean:738) gives the
+  exact form needed: `Algebra.adjoin R (Set.range f) = (aeval f).range`.
+  Compose with `coordSubalgebra` definition.
 
-### Phase B: Affine sub-case (~200 lines)
+**Status:** PROVED (5 theorems, zero sorry, zero new axioms,
++115 lines, commits `adc5f071` + fixup `0090aa24`):
+- `coordSubalgebra_eq_aeval_range` — direct proof from Mathlib lemma
+- `mem_coordSubalgebra_iff` — membership characterization
+- `exists_polynomial_repr_of_mem_coordSubalgebra` — polynomial witness
+- `aeval_coordProj_apply_eq_eval` — induction-on-polynomial helper
+- `coordSubalgebra_apply_eq_polynomial_eval` — pointwise evaluation
+  bridge `g x = MvPolynomial.eval x p`
+
+### Phase B: Affine sub-case (~200 lines) — **LANDED session 346**
 
 Prove the affine case directly as a theorem:
 ```lean
@@ -93,6 +101,19 @@ The proof is exact (zero error) via the identity
 `t = relu(t) - relu(-t)`, mirroring the scalar UAT's affine handling.
 Concretely: `m = 2n` hidden units, `W₁` is the `(n, -n)`-block matrix,
 `b₁ = 0`, and `W₂` is `(W, -W)` blockwise.
+
+**Status:** PROVED (5 declarations, zero sorry, zero new axioms,
++226 lines, commits `aca4aa2f` + fixup `0090aa24`):
+- `relu_sub_relu_neg` — pos-neg identity for any `t : ℝ`
+- `affineW₁ n` / `affineW₂ W` — block matrix definitions
+- `reluMLP_affine_exact` — exact identity
+  `reluMLP affineW₁ 0 affineW₂ b x i = (W i) ⬝ᵥ x + b i`
+- `coordPolynomialFunction_uniform_relu_approximable_affine` —
+  zero-error sub-case (ε > 0 satisfied trivially)
+- `coordPolynomialFunction_uniform_relu_approximable_affine_subcase`
+  — partial retirement of the residual axiom for affine subalgebra
+  elements (fourth partial retirement alongside `_k0`, `_K_empty`,
+  `_zero` from session 345 iter 1)
 
 ### Phase C: Yarotsky's squaring (~300 lines)
 
