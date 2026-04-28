@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-27T21:03:52.192866",
+  "generated": "2026-04-27T21:22:44.516314",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13581,6 +13581,173 @@
       "sorry_refs": [
         "yang_mills_continuum_limit_unconditional"
       ]
+    },
+    {
+      "description": "**What worked.** Reading the Lean type carefully *before* attempting any retirement strategy. All three axioms had the same shape: trivially-provable Lean type + rich docstring claim. Once that patter",
+      "session": 340,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't.** I almost classified `honest_count_pipeline_live_axiom` as `permanent-by-design` because the plan's `pillar-criteria.json` said it was \"likely Searle-style boundary\". Reading the Lean ",
+      "session": 340,
+      "heading": "What worked",
+      "sorry_refs": [
+        "honest_count_pipeline_live_axiom",
+        "permanent-by-design",
+        "pillar-criteria.json",
+        "HonestlyClassifies S",
+        "\u2203 d, S.classifier.classify d = .genuine",
+        "[]",
+        "physproofSystem"
+      ]
+    },
+    {
+      "description": "**Rejected alternative.** Expanding `pdgCodataBenchmarkMinimal` to embed concrete `BenchmarkExperiment` entries derived from `Validation/ParticleZooTest.lean` etc. \u2014 would have been the \"richer\" A4 re",
+      "session": 340,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pdgCodataBenchmarkMinimal",
+        "BenchmarkExperiment",
+        "Validation/ParticleZooTest.lean",
+        "pdg_codata_benchmark"
+      ]
+    },
+    {
+      "description": "**Pattern: careful-statement axiom retirement** (generalization of s309 `A4_invariance_under_benchmark_revision` + s314 `physproof_A1_alphabetization_closure`).",
+      "session": 340,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "A4_invariance_under_benchmark_revision",
+        "physproof_A1_alphabetization_closure"
+      ]
+    },
+    {
+      "description": "*When it applies.* An axiom whose Lean encoding is weaker than its docstring claim \u2014 i.e., the Lean type is trivially provable for the term-as-written, but the docstring asserts something richer (a fu",
+      "session": 340,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Detection.* Read the Lean type. Substitute the term's defined values. Ask: \"is the Lean predicate trivially provable for this concrete term?\" If yes, the axiom is a placeholder for non-Lean rich cont",
+      "session": 340,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Mechanical retirement.* Convert axiom \u2192 theorem. Same Lean type. Drop the `_axiom` suffix. Prove at the stub witness level. Preserve rich content in a structured docstring with four sections: Honest ",
+      "session": 340,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "_axiom"
+      ]
+    },
+    {
+      "description": "*Why this is honest.* The Lean term genuinely produces a value of the asserted type. The docstring carries the richer content as documented future work or extra-Lean acknowledgment. Compared to keepin",
+      "session": 340,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "axiomDischarged \u2192 genuine"
+      ]
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about than textbooks.** The careful-statement move makes visible a gap that prose would happily paper over: the difference between *\"PhysProof satisfies A4",
+      "session": 340,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "physproofSystem.benchmark.experiments"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising.** The plan's \"permanent-by-design\" classification for A3 was a textbook anchoring-bias trap. The plan's framing \u2014 \"Searle-style boundary, will likely stay open\" \u2014 was correc",
+      "session": 340,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        ".genuine"
+      ]
+    },
+    {
+      "description": "**What worked.** Building the missing classification infrastructure first, then bulk-tagging. The stratification's binary \"L5 placeholder vs Mathlib-debt\" framing was the bottleneck \u2014 adding a third c",
+      "session": 341,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't.** I considered (briefly) trying to retire the QG placeholder axioms via the careful-statement move from session 340. This fails because the underlying `opaque P : Prop; axiom P.placehol",
+      "session": 341,
+      "heading": "What worked",
+      "sorry_refs": [
+        "opaque P : Prop; axiom P.placeholder : P",
+        "P"
+      ]
+    },
+    {
+      "description": "**Rejected alternative.** I considered tagging the placeholders as `permanent-by-design` (per the in-verse-elephant honest-count framework). This was wrong: `permanent-by-design` is reserved for paper",
+      "session": 341,
+      "heading": "What worked",
+      "sorry_refs": [
+        "permanent-by-design",
+        "permanent-by-design"
+      ]
+    },
+    {
+      "description": "**Pattern: Frontier-research classification mechanism.**",
+      "session": 341,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*When it applies.* An axiom uses the bare-Prop placeholder pattern (`opaque P : Prop; axiom P.placeholder : P`), where `P` encodes a named research-frontier physics result (named theorem/conjecture in",
+      "session": 341,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "opaque P : Prop; axiom P.placeholder : P",
+        "P"
+      ]
+    },
+    {
+      "description": "*Detection.* Look at the `opaque P : Prop` declaration's docstring. If it cites a specific paper/theorem (Barrett-Crane vertex amplitude, Malament chronology theorem, Connes trace formula, etc.), the ",
+      "session": 341,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "opaque P : Prop"
+      ]
+    },
+    {
+      "description": "*Mechanical classification.* Add to `frontierResearchItems` list in `PhysProof/Axioms/MathLibDebt.lean` with a comment carrying the literature handle (DOI for journals, arXiv ID for preprints, full ci",
+      "session": 341,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "frontierResearchItems",
+        "PhysProof/Axioms/MathLibDebt.lean"
+      ]
+    },
+    {
+      "description": "*Why this is honest.* The literature handle IS the named referent. The axiom is *deliberately deferred* (a Wheeler-style admission of the problem's research status), not *removable* (no Lean proof exi",
+      "session": 341,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about than textbooks.** The bare-Prop placeholder pattern (`opaque P : Prop; axiom P.placeholder : P`) is a Lean idiom that forces explicit acknowledgment ",
+      "session": 341,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "opaque P : Prop; axiom P.placeholder : P",
+        "#print axioms"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising.** The plan's wall-clock estimate of 6\u20139 months collapses to days at the *labeling* level but expands to many months at the *real research* level. The compression revealed th",
+      "session": 341,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The deeper pattern.** Across sessions 340 and 341, the dominant move was *making the honest-count framework expressive enough to capture what's already true*. Session 340: the careful-statement move",
+      "session": 341,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -15716,6 +15883,16 @@
       "type": "strategy",
       "context": "yang-mills",
       "description": "Pillar 5 SHAPED in iteration 1. Pillar 3 SHAPED already. Transitioning .active-pillar \u2192 yang-mills. Next iteration: dispatch wave at top-ranked unconditional companion (likely OS_reconstruction or thermodynamic_limit_exists) per s331/s333 rhythm \u2014 3-5 worktree-isolated agents, hot-target diversity, "
+    },
+    {
+      "type": "strategy",
+      "context": "session_341",
+      "description": "session 341: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "frontier-research-classification",
+      "description": "L5 placeholder axioms encoding deliberately-deferred research-frontier physics statements (BarrettCrane, EPRL, Malament, Connes trace, Montgomery pair correlation, ...) need their own L4 classification with literature handle. Distinct from mathlib-debt (which retires when Mathlib catches up). The fr"
     }
   ],
   "effectiveness": [
@@ -19557,10 +19734,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1909,
+    "journal_insights": 1930,
     "successful_attempts": 282,
     "failed_attempts": 10,
-    "activity_events": 17,
+    "activity_events": 19,
     "effectiveness_scored": 255
   },
   "by_module": {

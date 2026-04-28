@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-27T21:04:09-06:00 -->
+<!-- Last updated: 2026-04-27T21:23:02-06:00 -->
 
 ## Current Project State
 
@@ -678,14 +678,8 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       339 sessions
+       341 sessions
 
 ### Next Priority
-- **Highest-leverage carry-forward**: Stream A's #1 target,
-  `cluster_expansion_convergence` strengthening to real KP convergence.
-  20-40 hours, multi-session. This is the most substantive YM-content
-  target on the surface — the existing proof is mathematically weak
-  and the strengthened version IS the deep KP convergence theorem.
-- **Single-session-feasible carry-forward**: Stream B's #2 target,
-  `adjointFieldMap_exists_axiom` retirement via OVD structure
-  refactor. ~80-120 LOC. Breaking 
+1. **L5 audit Phase 2 slice (sessions 366–375 per plan)** — walk the remaining 27 unnamed L5 axioms (`HolographicPrincipleHolds`, `EntanglementIsGeometryHolds`, etc.). Each needs literature-handle classification (frontier-research) or careful-statement retirement.
+2. **First Mathlib PR draft** — `weighted_stepFun_L2_convergence`. Highest leverage (×11 use sites). Polished proof exists in PhysProof; needs Mathlib-style adaptation (lemma naming conventions, namespace placement, docstring conventio
