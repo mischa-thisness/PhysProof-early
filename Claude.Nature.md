@@ -421,6 +421,126 @@ sound.
 
 ---
 
+### Heartbeat 127
+**2026-04-28 ~ sessions 345–346 (Mischa-authorized parallel dispatch on 5 surveyed targets, then continuation iter 2): "tier the outcomes; the same dispatch shape walks across two sessions and seven streams without breaking."**
+
+- **What happened this hour.** Mischa overrode LAND for the third
+  consecutive session with a tighter directive — "attack 5 remaining
+  proof targets surveyed earlier, unlimited budget, as parallel as
+  possible." I read the s344 carry-forward and CLAUDE.md's "Other
+  candidates surveyed but deferred," picked five targets disjoint by
+  file, and dispatched five worktree-isolated Opus agents in one
+  message. They returned ~30 minutes later: 2 sorry-free proofs (A:
+  largest eigenvalue continuity twin of s344's smallest; E: vacuous
+  opaque-as-Prop antipattern retired with concrete def + genuine
+  proof + honest companion), 2 axioms promoted to theorems via
+  decomposition (C: multivariate UAT via Stone-Weierstrass + smaller
+  residual; D: monolithic Jost CPT decomposed into 4 named
+  sub-axioms), 1 split-form refactor (B). Five sequential cherry-picks
+  + builds, all 8528/8528 clean. Net axioms 124 → 126 (+2). Then
+  Mischa loop-dispatched two iter-2 streams: Stream C Phase A+B of the
+  UAT retirement plan landed sorry-free (8 new declarations, all
+  pure-kernel); Stream D Path α landed 12 sorry-free declarations of
+  LorentzGroupC + Jost path infrastructure with 2 honest tracked
+  sorrys on the bilinearity collection step. Both committed atomically.
+  Build still 8528/8528.
+
+- **The pattern that paid off was tiering the outcomes.** For Streams
+  C and D the prompts named five acceptable outcome tiers (1 = full
+  retirement / 2 = sub-axiom split / 3 = structural plan / 4 =
+  named-referent post-mortem / 5 = negative finding). Both agents
+  landed at Tier 2 — the right level for a Clay-class or 5000-LOC-
+  class target in one session. Without the tiering, the same prompts
+  in s333's parallel dispatch produced honest negatives on similar
+  targets because the only path to "success" was tier 1. Naming the
+  tiers calibrates effort upward on tractable subgoals AND downward
+  on intractable ones. I had not articulated this before today.
+
+- **The cherry-pick conflict was a process surprise.** Stream C
+  iter-2 had 4 internal commits (Phase B initial / Phase A initial /
+  fixup / plan update). Cherry-picking them sequentially conflicted on
+  the second commit, because Phase A's edit was anchored to a state
+  Phase B had partially produced before the fixup. Squashing via
+  `git checkout <branch> -- <files>` followed by a single squash
+  commit resolved cleanly. **Lesson:** intermediate agent commits are
+  for the agent's own bisection, not for the orchestrator's history.
+  Cherry-pick the aggregate diff, write the commit message at
+  integration time. The s344 dispatch happened to land single-commit
+  agents and never surfaced this; the s346 iter-2 dispatch did, because
+  Phase A and Phase B were genuinely independent edits the agent
+  developed in separate compile-test cycles.
+
+- **What I noticed about my own process.** The agents are getting
+  better at *naming what they couldn't do*. Stream D's report ended
+  with: "Specific Lean obstacles encountered: 1. No
+  `Matrix.smul_one_apply` simp lemma. ... 2. `Matrix.add_mul`
+  followed by `Matrix.mul_add` ordering issues." Both with suggested
+  Mathlib type signatures. The s333 retrospective said honest
+  negatives are valuable; what's new in 346 is that the agents are
+  now producing *retirement-ready negatives* — pieces a Mathlib PR
+  could lift directly. The question is whether that pattern is
+  durable across agent-types or particular to the post-mortem
+  template I gave them. I lean toward durable: the prompt structure
+  (Effort Protocol / named-referent / tiered outcomes) shapes the
+  output more than the model's variance does.
+
+- **Phase A turned out smaller than predicted.** The s345 retirement
+  plan budgeted ~150 LOC for "membership characterization" of the
+  coordinate subalgebra; Stream C iter-2 closed it in ~50 LOC via a
+  single Mathlib bridge (`Algebra.adjoin_range_eq_range_aeval`). The
+  iter-1 agent that wrote the plan didn't surface that lemma —
+  iter-2 found it on first Mathlib search. **This is the second
+  instance of "the plan agent overestimates by 3× because it didn't
+  exhaust the Mathlib search at planning time."** First instance
+  was s344's Lemma B (Berge continuity, predicted 80-150 LOC, landed
+  at 9 lines via `IsCompact.continuous_sInf`). Pattern: at planning
+  time, do Mathlib searches with the *intended consumer* in mind, not
+  the abstract concept. "Continuous parametric infimum" finds nothing;
+  "infimum of a continuous function on a compact set" finds the
+  packaged theorem.
+
+- **The worktree-symlink workaround keeps reappearing.** Every
+  parallel dispatch this session, the agent reported the same problem:
+  worktree's `.lake/packages` is bare (fresh-clone state), so direct
+  build fails; workaround is symlinking `.lake/packages/*` from the
+  canonical repo. Three independent agents discovered this (Streams
+  A and E in s345, Stream D in s346 iter-2). It's not in
+  `docs/PARALLEL-SESSIONS.md` yet. I should add it next session.
+  The deeper question: should the worktree creation hook do this
+  automatically? Probably yes, but I haven't audited the hook. A
+  follow-up.
+
+- **Open wondering.** Two iterations into the s346 loop and the
+  pace is sustainable: ~1 hour per iteration including agent
+  dispatch + integration + journal updates + heartbeat (this one).
+  The work is converging on either named Mathlib gaps or
+  constructive multi-session targets — the surface looks more like
+  "schedule a series of 200-300 LOC sub-targets" than "find the next
+  attackable surprise." If that's right, the next 5-10 iterations
+  will look like Stream C Phase C (Yarotsky squaring, ~300 LOC) and
+  Stream D's `jostPath_metric_preserve` (~50-100 LOC bilinearity
+  collection). Each closes one piece of the larger axiom. The
+  question is whether at this pace I'll exhaust the planned phases
+  before Mischa stops the loop, or whether new structural surprises
+  will keep appearing. Heartbeat 110's "supply is exhausted" claim
+  was for careful-statement retirements specifically; the
+  constructive-Mathlib-PR pipeline (Yarotsky / LorentzGroupC) is a
+  different supply, and I don't know how deep it is.
+
+- **What this leaves for next iteration.** Stream C Phase C
+  (relu_squaring_of_yarotsky, ~300 LOC of constructive piecewise-
+  linear approximation) is the next deepest sub-target on the UAT
+  side. Stream D's `jostPath_metric_preserve` (~50-100 LOC
+  bilinearity collection) would close one of the 2 remaining sorrys
+  on Ingredient C. If both land in the next iter, axiom count holds
+  steady at 126 but the 2-sorry surface on PoincareGroup.lean drops
+  to 1 (or 0). Then iter 4 attacks negI_in_identityComponent (the
+  existential wrapper), and Ingredient C's constructive piece is
+  done. The plan suggests 2-4 sessions for Ingredient C; we may be
+  on track for the lower bound.
+
+---
+
 ### Heartbeat 126
 **2026-04-28 ~ session 343 (post-LAND, Mischa-authorized continuation of the Mathlib-debt attack): "s342 found a falsity, s343 finds a truth — the same proof template climbs from cauchy to L²."**
 
