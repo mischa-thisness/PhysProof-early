@@ -367,6 +367,144 @@ lemma hermitian_eigenvalues₀_last_eq_iInf_rayleigh
     calc μ ≤ Tcl.rayleighQuotient e := hμ_le
       _ = hT.eigenvalues hfr k := hRay_e
 
+/-! ## Smallest-eigenvalue continuity from the Rayleigh-iInf composition
+
+Composing the three sub-lemmas above (Lemma A: Courant–Fischer for the
+smallest eigenvalue; Lemma B: Berge-style continuity of a parametric
+infimum on the unit sphere; Lemma C: bridge between the sphere and
+nonzero parameterizations of the Rayleigh-quotient infimum) yields
+unconditional continuity of the smallest eigenvalue of a Hermitian
+matrix in the matrix entries — a SLICE of the Mathlib-debt axiom
+`hermitian_eigenvalues₀_continuous` (specifically `k = ⟨n - 1, _⟩`).
+
+The joint-continuity step (in `(p, x)`) avoids the `‖x‖²` denominator
+by working with the unnormalized form `re ⟪T_p x, x⟫`, which agrees
+with the Rayleigh quotient on the unit sphere (where `‖x‖² = 1`) and
+is jointly continuous everywhere via continuity of:
+  * `(p, x) ↦ p.1 *ᵥ ofLp x` (Mathlib's `Continuous.matrix_mulVec`),
+  * `(p, x) ↦ toEuclideanLin p.1 x = toLp (p.1 *ᵥ ofLp x)`
+    (post-composition with `PiLp.continuous_toLp`),
+  * `(u, v) ↦ ⟪u, v⟫` (Mathlib's `continuous_inner`),
+  * `re : ℝ → ℝ` (identity on ℝ).
+-/
+
+/-- Joint continuity of the unnormalized Rayleigh form
+    `(p, x) ↦ re ⟪toEuclideanLin p.1 x, x⟫` over the Hermitian-matrix
+    subtype paired with `EuclideanSpace ℝ (Fin n)`. -/
+private lemma continuous_uncurry_unnormalized_rayleigh (n : ℕ) :
+    Continuous (Function.uncurry
+      (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian })
+           (x : EuclideanSpace ℝ (Fin n)) =>
+        (RCLike.re (inner ℝ
+          ((LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin p.1)) x) x : ℝ) : ℝ))) := by
+  -- Step 1. `(p, x) ↦ p.1` is continuous (subtype projection on first factor).
+  have h_p1 : Continuous
+      (fun pq : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } ×
+                EuclideanSpace ℝ (Fin n) =>
+        pq.1.1) := by
+    exact continuous_subtype_val.comp continuous_fst
+  -- Step 2. `(p, x) ↦ x` is continuous.
+  have h_x : Continuous
+      (fun pq : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } ×
+                EuclideanSpace ℝ (Fin n) =>
+        pq.2) := continuous_snd
+  -- Step 3. `(p, x) ↦ ofLp x` is continuous (composition with `PiLp.continuous_ofLp`).
+  have h_ofLp : Continuous
+      (fun pq : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } ×
+                EuclideanSpace ℝ (Fin n) =>
+        WithLp.ofLp pq.2) := (PiLp.continuous_ofLp 2 _).comp h_x
+  -- Step 4. `(p, x) ↦ p.1 *ᵥ ofLp x` is continuous (`Continuous.matrix_mulVec`).
+  have h_mulVec : Continuous
+      (fun pq : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } ×
+                EuclideanSpace ℝ (Fin n) =>
+        Matrix.mulVec (pq.1.1) (WithLp.ofLp pq.2)) := h_p1.matrix_mulVec h_ofLp
+  -- Step 5. `(p, x) ↦ toLp (p.1 *ᵥ ofLp x) = toEuclideanLin p.1 x` is continuous.
+  have h_toLp : Continuous
+      (fun pq : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } ×
+                EuclideanSpace ℝ (Fin n) =>
+        (LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin pq.1.1)) pq.2) := by
+    -- toEuclideanLin pq.1.1 pq.2 = toLp 2 (pq.1.1 *ᵥ ofLp pq.2)
+    -- since LinearMap.toContinuousLinearMap is the identity on coercion
+    convert (PiLp.continuous_toLp 2 _).comp h_mulVec using 1
+  -- Step 6. Joint continuity of inner product `(u, v) ↦ ⟪u, v⟫`.
+  have h_inner : Continuous
+      (fun pq : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } ×
+                EuclideanSpace ℝ (Fin n) =>
+        (inner ℝ
+          ((LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin pq.1.1)) pq.2)
+          pq.2 : ℝ)) := by
+    exact continuous_inner.comp (h_toLp.prodMk h_x)
+  -- Step 7. `re : ℝ → ℝ` is continuous (identity in ℝ).
+  exact (RCLike.continuous_re).comp h_inner
+
+/-- The smallest eigenvalue of a Hermitian matrix depends continuously
+    on the matrix entries. This proves a SLICE of the existing axiom
+    `hermitian_eigenvalues₀_continuous` — specifically the case
+    `k = ⟨n - 1, _⟩` (smallest in antitone-sorted order).
+
+    Proof sketch (composition of the three sub-lemmas above):
+    1. Define `f p x := re ⟪toEuclideanLin p.1 x, x⟫`. This is jointly
+       continuous on `{H // H.IsHermitian} × EuclideanSpace ℝ (Fin n)`
+       (auxiliary `continuous_uncurry_unnormalized_rayleigh`).
+    2. By Lemma B (`continuous_iInf_sphere_of_jointly_continuous`),
+       `p ↦ ⨅ x : sphere, f p x.val` is continuous.
+    3. On the unit sphere `‖x‖ = 1`, `f p x = T_p.rayleighQuotient x`,
+       so `⨅ x : sphere, f p x.val = ⨅ x : sphere, T_p.rayleighQuotient x.val`.
+    4. By Lemma C (`iInf_sphere_eq_iInf_nonzero_rayleigh`), this iInf
+       on the sphere equals the iInf on nonzero vectors.
+    5. By Lemma A (`hermitian_eigenvalues₀_last_eq_iInf_rayleigh`),
+       this iInf on nonzero vectors equals
+       `p.2.eigenvalues₀ ⟨n - 1, _⟩`. -/
+theorem hermitian_smallest_eigenvalue_continuous {n : ℕ} (hn : 1 ≤ n) :
+    Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      p.2.eigenvalues₀ ⟨n - 1, by rw [Fintype.card_fin]; omega⟩) := by
+  -- Step 1. The unnormalized Rayleigh form `f p x := re ⟪T_p x, x⟫`
+  -- is jointly continuous (auxiliary lemma above).
+  set f :
+    { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } →
+      EuclideanSpace ℝ (Fin n) → ℝ :=
+    fun p x => (RCLike.re (inner ℝ
+      ((LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin p.1)) x) x : ℝ) : ℝ)
+    with hf_def
+  have hf_cont : Continuous (Function.uncurry f) :=
+    continuous_uncurry_unnormalized_rayleigh n
+  -- Step 2. By Lemma B, the parametric iInf on the sphere is continuous.
+  have h_iInf_cont :
+      Continuous (fun p =>
+        ⨅ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1), f p x.val) :=
+    continuous_iInf_sphere_of_jointly_continuous f hf_cont (by omega)
+  -- Step 3. Show this iInf equals `p.2.eigenvalues₀ ⟨n-1, _⟩` for each `p`,
+  -- then apply `Continuous.congr`.
+  apply h_iInf_cont.congr
+  intro p
+  -- Goal: `⨅ x : sphere, f p x.val = p.2.eigenvalues₀ ⟨n-1, _⟩`.
+  -- Set up the continuous-linear-map version.
+  set Tcl : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin p.1) with hTcl_def
+  -- On the sphere `‖x‖ = 1`, `f p x = Tcl.rayleighQuotient x`.
+  have h_sphere_eq : ∀ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1),
+      f p x.val = Tcl.rayleighQuotient x.val := by
+    intro x
+    have hx : ‖x.val‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
+    -- `rayleighQuotient = re ⟪Tcl x, x⟫ / ‖x‖² = re ⟪Tcl x, x⟫ / 1 = re ⟪Tcl x, x⟫ = f p x`.
+    show (RCLike.re (inner ℝ (Tcl x.val) x.val : ℝ) : ℝ) =
+      Tcl.reApplyInnerSelf x.val / ‖x.val‖ ^ 2
+    rw [ContinuousLinearMap.reApplyInnerSelf_apply, hx]
+    ring
+  -- Substitute the sphere equality in the iInf.
+  have h_iInf_eq :
+      (⨅ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1), f p x.val) =
+        ⨅ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1),
+          Tcl.rayleighQuotient x.val := by
+    apply iInf_congr
+    intro x
+    exact h_sphere_eq x
+  rw [h_iInf_eq]
+  -- Apply Lemma C to bridge sphere ↔ nonzero.
+  rw [iInf_sphere_eq_iInf_nonzero_rayleigh Tcl]
+  -- Apply Lemma A to identify the iInf with the smallest eigenvalue.
+  rw [← hermitian_eigenvalues₀_last_eq_iInf_rayleigh hn p.1 p.2]
+
 /-! ## Symmetrization
 
 The entry-wise symmetrization of a square real matrix.
@@ -598,5 +736,6 @@ end PhysProof
 -- Sorry regression guards
 namespace PhysProof
 assert_no_sorry neural_extends_bf_gap_detection_unconditional
+assert_no_sorry hermitian_smallest_eigenvalue_continuous
 end PhysProof
 -- ============================================================
