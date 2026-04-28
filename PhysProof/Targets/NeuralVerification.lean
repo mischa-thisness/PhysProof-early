@@ -998,6 +998,54 @@ theorem spectralGapMatrix_continuous (n : ℕ)
     rw [this]
     exact continuous_const
 
+/-- Spectral-gap continuity with split hypotheses (session 345, Stream B).
+
+    Refactor of `spectralGapMatrix_continuous` exposing the two eigenvalue
+    slices the gap actually consumes (`k = n-2` and `k = n-1`) as
+    *separate* hypotheses, instead of bundling them under a universally
+    quantified `∀ k`. This reduces the live hypothesis surface: only the
+    `n-2` slice (second-smallest eigenvalue) genuinely requires the
+    Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`, while the
+    `n-1` slice (smallest eigenvalue) was discharged sorry-free in
+    session 344 by `hermitian_smallest_eigenvalue_continuous`
+    (`PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean`).
+
+    **Caller pattern.** Downstream consumers should pass:
+    * `h_eig_n_minus_2 := hermitian_eigenvalues₀_continuous n ⟨n-2, _⟩`
+      (Mathlib-debt axiom, still required for the second-smallest slice),
+    * `h_eig_n_minus_1 := hermitian_smallest_eigenvalue_continuous (by omega)`
+      (proved sorry-free in session 344 via Courant–Fischer min-max +
+       Berge max theorem).
+
+    The original `spectralGapMatrix_continuous` is preserved for
+    backward-compatibility with the existing call sites in
+    `NeuralGapDetection.lean` (`continuous_gapExtendedScalar`,
+    `continuous_gapExtended`); migration is mechanical and out of
+    scope for this refactor.
+
+    Cross-reference: session 344 journal; CLAUDE.md §"Honest-Count
+    Framework" — splitting hypotheses to expose the genuinely Mathlib-
+    blocked slice is a structural improvement, not a hidden axiom move. -/
+theorem spectralGapMatrix_continuous_split (n : ℕ) (hn : 2 ≤ n)
+    (h_eig_n_minus_2 :
+      Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+        p.2.eigenvalues₀ ⟨n - 2, by rw [Fintype.card_fin]; omega⟩))
+    (h_eig_n_minus_1 :
+      Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+        p.2.eigenvalues₀ ⟨n - 1, by rw [Fintype.card_fin]; omega⟩)) :
+    Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      spectralGapMatrix p.1 p.2) := by
+  -- n ≥ 2: gap = eigs(n-2) - eigs(n-1); continuous by Continuous.sub.
+  have hfun : (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      spectralGapMatrix p.1 p.2) =
+      fun p =>
+        p.2.eigenvalues₀ ⟨n - 2, by rw [Fintype.card_fin]; omega⟩ -
+        p.2.eigenvalues₀ ⟨n - 1, by rw [Fintype.card_fin]; omega⟩ := by
+    ext p
+    simp only [spectralGapMatrix, hn, ↓reduceDIte]
+  rw [hfun]
+  exact h_eig_n_minus_2.sub h_eig_n_minus_1
+
 /-- Flatten a matrix to a vector by row-major ordering.
 
 This is the encoding used to feed an n×n Hermitian matrix to a neural
@@ -1216,6 +1264,7 @@ theorem neural_yangmills_gap_bound
 #check @neural_extends_bf_gap_detection
 #check @neural_yangmills_gap_bound
 #print axioms neural_simulation_thesis
+#print axioms spectralGapMatrix_continuous_split
 
 end PhysProof
 
@@ -1224,6 +1273,7 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry neural_extends_bf_gap_detection
 assert_no_sorry spectralGapMatrix_continuous
+assert_no_sorry spectralGapMatrix_continuous_split
 assert_no_sorry universal_approximation_scalar_unconditional
 end PhysProof
 -- ============================================================
