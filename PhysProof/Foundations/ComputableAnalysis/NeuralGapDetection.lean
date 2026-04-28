@@ -505,6 +505,216 @@ theorem hermitian_smallest_eigenvalue_continuous {n : ℕ} (hn : 1 ≤ n) :
   -- Apply Lemma A to identify the iInf with the smallest eigenvalue.
   rw [← hermitian_eigenvalues₀_last_eq_iInf_rayleigh hn p.1 p.2]
 
+/-! ## iSup mirror of the smallest-eigenvalue ladder (session 345)
+
+Three sub-lemmas mirroring `iInf_sphere_eq_iInf_nonzero_rayleigh`,
+`continuous_iInf_sphere_of_jointly_continuous`, and
+`hermitian_eigenvalues₀_last_eq_iInf_rayleigh`, plus the main theorem
+`hermitian_largest_eigenvalue_continuous`. The auxiliary
+`continuous_uncurry_unnormalized_rayleigh` is reused unchanged.
+
+Mathlib mirrors used:
+* `ContinuousLinearMap.iSup_rayleigh_eq_iSup_rayleigh_sphere`
+  (`Mathlib/Analysis/InnerProductSpace/Rayleigh.lean:98`)
+* `IsCompact.continuous_sSup`
+  (`Mathlib/Topology/Order/Compact.lean:477`)
+* `LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional`
+  (`Mathlib/Analysis/InnerProductSpace/Rayleigh.lean:325`)
+* `Matrix.IsHermitian.eigenvalues₀_antitone`
+  (`Mathlib/Analysis/Matrix/Spectrum.lean:61`).
+
+Index logic. `eigenvalues₀` is antitone in the index, so the LARGEST
+eigenvalue lives at index `⟨0, _⟩` (zero is the smallest index, and
+antitone takes smallest index to largest value).
+-/
+
+/-- Bridge between sphere and nonzero parameterizations of the Rayleigh-quotient
+    SUPREMUM. Mirror of `iInf_sphere_eq_iInf_nonzero_rayleigh`. -/
+lemma iSup_sphere_eq_iSup_nonzero_rayleigh
+    {n : ℕ} (T : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) :
+    ⨆ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1), T.rayleighQuotient x.val =
+      ⨆ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 }, T.rayleighQuotient x.val :=
+  (ContinuousLinearMap.iSup_rayleigh_eq_iSup_rayleigh_sphere T (one_pos)).symm
+
+/-- Berge-style continuity for the parametric SUPREMUM on the unit sphere.
+    Mirror of `continuous_iInf_sphere_of_jointly_continuous`. -/
+lemma continuous_iSup_sphere_of_jointly_continuous
+    {α : Type*} [TopologicalSpace α] {n : ℕ}
+    (f : α → EuclideanSpace ℝ (Fin n) → ℝ)
+    (hf : Continuous (Function.uncurry f)) (_hn : 0 < n) :
+    Continuous (fun a => ⨆ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1),
+      f a x.val) := by
+  -- Step 1. The unit sphere is compact (finite-dim ⇒ proper space).
+  have hSphCompact : IsCompact (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :=
+    isCompact_sphere _ _
+  -- Step 2. Rewrite `⨆ x : sphere, f a x.val` as `sSup (f a '' sphere)`.
+  have h_eq :
+      (fun a => ⨆ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1), f a x.val)
+        = (fun a => sSup (f a '' (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1))) := by
+    funext a
+    rw [Set.image_eq_range]
+    rfl
+  rw [h_eq]
+  -- Step 3. Apply `IsCompact.continuous_sSup` with joint continuity of `f`.
+  exact IsCompact.continuous_sSup hSphCompact hf
+
+/-- The largest eigenvalue of a real Hermitian matrix equals the iSup of
+    its Rayleigh quotient over nonzero vectors of `EuclideanSpace ℝ (Fin n)`.
+
+    Mirror of `hermitian_eigenvalues₀_last_eq_iInf_rayleigh`. The largest
+    eigenvalue lives at index `⟨0, _⟩` because `eigenvalues₀` is antitone.
+
+    Reference: Reed–Simon I §VIII.4 / Bhatia *Matrix Analysis* Thm III.1.2
+    (Courant–Fischer min-max). -/
+lemma hermitian_eigenvalues₀_first_eq_iSup_rayleigh
+    {n : ℕ} (hn : 1 ≤ n)
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) :
+    hA.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩ =
+      ⨆ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 },
+        (LinearMap.toContinuousLinearMap
+          (Matrix.toEuclideanLin A)).rayleighQuotient x.val := by
+  -- Nontriviality of the underlying Euclidean space.
+  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  haveI : Nontrivial (EuclideanSpace ℝ (Fin n)) :=
+    inferInstanceAs (Nontrivial (WithLp 2 (Fin n → ℝ)))
+  -- Setup: T is the Hermitian operator, hT its symmetry, hfr the finrank fact.
+  set T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
+    Matrix.toEuclideanLin A with hT_def
+  have hT : T.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  have hfr : Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) =
+      Fintype.card (Fin n) := finrank_euclideanSpace
+  -- The continuous version Tcl.
+  set Tcl : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    LinearMap.toContinuousLinearMap T with hTcl_def
+  -- The iSup value we're trying to compute.
+  set μ : ℝ := ⨆ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 },
+    Tcl.rayleighQuotient x.val with hμ_def
+  -- Tcl's rayleighQuotient x equals the form used in Mathlib's eigenvalue theorem.
+  have hRay : ∀ x : EuclideanSpace ℝ (Fin n),
+      Tcl.rayleighQuotient x =
+        (RCLike.re (inner ℝ (T x) x : ℝ) : ℝ) / ‖x‖ ^ 2 := by
+    intro x
+    rfl
+  -- Bridge: μ equals the iSup form used in Mathlib's eigenvalue theorem.
+  have hμ_eq :
+      μ = ⨆ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 },
+            (RCLike.re (inner ℝ (T x.val) x.val : ℝ) : ℝ) / ‖x.val‖ ^ 2 := by
+    simp only [hμ_def, hRay]
+  -- Key fact: μ IS an eigenvalue of T (Mathlib's iSup eigenvalue theorem).
+  have hEig_μ : Module.End.HasEigenvalue T μ := by
+    rw [hμ_eq]
+    exact hT.hasEigenvalue_iSup_of_finiteDimensional
+  -- So there's an index j with `hT.eigenvalues hfr j = μ`.
+  obtain ⟨j, hj⟩ := hT.exists_eigenvalues_eq hfr hEig_μ
+  -- And `hA.eigenvalues₀ = hT.eigenvalues hfr` by definition.
+  have h_eigvals_eq : hA.eigenvalues₀ = hT.eigenvalues hfr := rfl
+  -- Boundedness-above of the rayleighQuotient (needed for ciSup_le).
+  have hBdd :
+      BddAbove (Set.range (fun x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 } =>
+        Tcl.rayleighQuotient x.val)) := by
+    refine ⟨‖Tcl‖, ?_⟩
+    rintro a ⟨x, rfl⟩
+    have h := Tcl.rayleighQuotient_le_norm x.val
+    have := abs_le.mp h
+    linarith [this.2]
+  -- Convert hj from a 𝕜-equality (RCLike.ofReal) to an ℝ-equality.
+  have hj_real : hT.eigenvalues hfr j = μ := by
+    exact_mod_cast hj
+  -- Two-sided bound:
+  refine le_antisymm ?_ ?_
+  · -- ≤ direction: hA.eigenvalues₀ ⟨0⟩ ≤ μ.
+    -- Use the eigenvector at index ⟨0⟩: its rayleigh quotient equals the eigenvalue,
+    -- and the eigenvector is nonzero.
+    let k : Fin (Fintype.card (Fin n)) :=
+      ⟨0, by rw [Fintype.card_fin]; omega⟩
+    let e : EuclideanSpace ℝ (Fin n) := hT.eigenvectorBasis hfr k
+    have he_norm : ‖e‖ = 1 := (hT.eigenvectorBasis hfr).orthonormal.1 k
+    have he_ne : e ≠ 0 := by
+      intro h
+      have : ‖e‖ = 0 := by rw [h]; exact norm_zero
+      rw [he_norm] at this
+      norm_num at this
+    have hTe : T e = (hT.eigenvalues hfr k : ℝ) • e :=
+      hT.apply_eigenvectorBasis hfr k
+    -- Compute the rayleigh quotient at e.
+    have hRay_e : Tcl.rayleighQuotient e = hT.eigenvalues hfr k := by
+      change Tcl.reApplyInnerSelf e / ‖e‖ ^ 2 = _
+      rw [ContinuousLinearMap.reApplyInnerSelf_apply]
+      change (RCLike.re (inner ℝ (T e) e : ℝ) : ℝ) / ‖e‖ ^ 2 = _
+      rw [hTe, inner_smul_left]
+      simp [inner_self_eq_norm_sq, he_norm]
+    -- Apply le_ciSup with witness ⟨e, he_ne⟩ to bound from below by μ.
+    have hμ_ge : Tcl.rayleighQuotient e ≤ μ := by
+      rw [hμ_def]
+      exact le_ciSup hBdd ⟨e, he_ne⟩
+    rw [h_eigvals_eq]
+    calc hT.eigenvalues hfr k = Tcl.rayleighQuotient e := hRay_e.symm
+      _ ≤ μ := hμ_ge
+  · -- ≥ direction: μ ≤ hA.eigenvalues₀ ⟨0⟩.
+    -- Since μ = hT.eigenvalues hfr j by hj_real, and hA.eigenvalues₀ is antitone with
+    -- ⟨0⟩ as the smallest index → largest value, the result follows.
+    rw [h_eigvals_eq, ← hj_real]
+    apply hA.eigenvalues₀_antitone
+    -- Goal: ⟨0, _⟩ ≤ j (so that antitone gives `eigenvalues₀ j ≤ eigenvalues₀ ⟨0⟩`).
+    change (0 : ℕ) ≤ j.val
+    exact Nat.zero_le _
+
+/-- The largest eigenvalue of a Hermitian matrix depends continuously
+    on the matrix entries. This proves a SLICE of the existing axiom
+    `hermitian_eigenvalues₀_continuous` — specifically the case
+    `k = ⟨0, _⟩` (largest in antitone-sorted order).
+
+    Mirror of `hermitian_smallest_eigenvalue_continuous`. Composes the
+    three iSup sub-lemmas above with the reused auxiliary
+    `continuous_uncurry_unnormalized_rayleigh`. -/
+theorem hermitian_largest_eigenvalue_continuous {n : ℕ} (hn : 1 ≤ n) :
+    Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩) := by
+  -- Step 1. The unnormalized Rayleigh form `f p x := re ⟪T_p x, x⟫`
+  -- is jointly continuous (auxiliary lemma above, reused unchanged).
+  set f :
+    { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } →
+      EuclideanSpace ℝ (Fin n) → ℝ :=
+    fun p x => (RCLike.re (inner ℝ
+      ((LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin p.1)) x) x : ℝ) : ℝ)
+    with hf_def
+  have hf_cont : Continuous (Function.uncurry f) :=
+    continuous_uncurry_unnormalized_rayleigh n
+  -- Step 2. By Lemma B', the parametric iSup on the sphere is continuous.
+  have h_iSup_cont :
+      Continuous (fun p =>
+        ⨆ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1), f p x.val) :=
+    continuous_iSup_sphere_of_jointly_continuous f hf_cont (by omega)
+  -- Step 3. Show this iSup equals `p.2.eigenvalues₀ ⟨0, _⟩` for each `p`,
+  -- then apply `Continuous.congr`.
+  apply h_iSup_cont.congr
+  intro p
+  -- Goal: `⨆ x : sphere, f p x.val = p.2.eigenvalues₀ ⟨0, _⟩`.
+  set Tcl : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin p.1) with hTcl_def
+  -- On the sphere `‖x‖ = 1`, `f p x = Tcl.rayleighQuotient x`.
+  have h_sphere_eq : ∀ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1),
+      f p x.val = Tcl.rayleighQuotient x.val := by
+    intro x
+    have hx : ‖x.val‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
+    show (RCLike.re (inner ℝ (Tcl x.val) x.val : ℝ) : ℝ) =
+      Tcl.reApplyInnerSelf x.val / ‖x.val‖ ^ 2
+    rw [ContinuousLinearMap.reApplyInnerSelf_apply, hx]
+    ring
+  -- Substitute the sphere equality in the iSup.
+  have h_iSup_eq :
+      (⨆ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1), f p x.val) =
+        ⨆ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1),
+          Tcl.rayleighQuotient x.val := by
+    apply iSup_congr
+    intro x
+    exact h_sphere_eq x
+  rw [h_iSup_eq]
+  -- Apply Lemma C' to bridge sphere ↔ nonzero.
+  rw [iSup_sphere_eq_iSup_nonzero_rayleigh Tcl]
+  -- Apply Lemma A' to identify the iSup with the largest eigenvalue.
+  rw [← hermitian_eigenvalues₀_first_eq_iSup_rayleigh hn p.1 p.2]
+
 /-! ## Symmetrization
 
 The entry-wise symmetrization of a square real matrix.
@@ -737,5 +947,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry neural_extends_bf_gap_detection_unconditional
 assert_no_sorry hermitian_smallest_eigenvalue_continuous
+assert_no_sorry hermitian_largest_eigenvalue_continuous
 end PhysProof
 -- ============================================================
