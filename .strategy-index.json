@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-27T21:40:19.111921",
+  "generated": "2026-04-28T10:48:26.575285",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13797,6 +13797,36 @@
       "session": 342,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**What worked.** Statement Verification BEFORE proof attempt (s342 lesson)",
+      "session": 343,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What worked technically.** The continuous-f variant proof was extracted",
+      "session": 343,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't.** The structural-fraud worry: I initially feared the axiom",
+      "session": 343,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*can* fail to converge to 0. So the measurable-f axiom remains genuinely",
+      "session": 343,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern: continuous-variant extraction from CauchySeq proofs.** The",
+      "session": 343,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -15850,56 +15880,6 @@
   "activity_strategies": [
     {
       "type": "discovery",
-      "context": "weighted_stepFun_L2_convergence",
-      "description": "STEPFUN agent: 64-line non-circular helper landed (weighted_stepFun_sum_eq_norm_sq_diff). Proves the Pythagorean sum equals \u2016T_m y - T_n y\u2016\u00b2 for m \u2265 n \u2265 N. The axiom is now logically equivalent to: (stepApprox E f k) y is Cauchy. Reduction structurally clean: stepApprox_stepFun_eq + stepApprox_sub +"
-    },
-    {
-      "type": "strategy",
-      "context": "session_337",
-      "description": "session 337: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "337",
-      "description": "decision: honor LAND. precedent = heartbeat 105 (s327 cold-start LAND, classifier-self-audit cohered). Heartbeat 116 noted classifier-vs-state-of-truth gap, but THIS session: classifier IS correct (no signals). Stopping is the contract."
-    },
-    {
-      "type": "strategy",
-      "context": "session_338",
-      "description": "session 338: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-338",
-      "description": "third clean LAND honored \u2014 three instruments cohere (regime-detect/governance/axiom-debt UNUSED), 3 permanent paper-\u00a78 admissions off-limits, anchors clean, no override directive \u2014 composing close-out heartbeat 120, journal, session-end SVG"
-    },
-    {
-      "type": "pattern",
-      "context": "session-338",
-      "description": "LAND-streak heartbeat tempo: heartbeat-N progresses heartbeat-(N-1)'s open-wonderings rather than restating shared facts. h119's 'open wondering about classifier richness' became h120's 'what to propose after 4th cold-LAND'. Continuation, not repeat. Rule for future LAND streaks."
-    },
-    {
-      "type": "strategy",
-      "context": "session_339",
-      "description": "session 339: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "yang-mills",
-      "description": "User override broke 3-cold-LAND streak: 'do all a-d' on the YM mass gap audit/inventory/collab-plan/attempt-pick. Dispatching 3 parallel research agents (Eriksson 29-test audit / axiom inventory / collaboration plan) to map the actual proof surface; Stream C picks the attackable sub-component after "
-    },
-    {
-      "type": "discovery",
-      "context": "yang-mills",
-      "description": "3 parallel research agents dispatched (Stream A: Eriksson 29-test audit; Stream B: axiom inventory; Stream D: collaboration plan) \u2014 each writing to .planning/ym-*.md. Stream C blocks on A+B for target picking. Refused literal proof attempt; accepted analysis surface. AUTONOMY.md Level 4 holds; this "
-    },
-    {
-      "type": "strategy",
-      "context": "yang-mills",
-      "description": "Stream C dispatch: 2 worktree-isolated Opus agents, parallel proof attempts. Agent C1: retire mathlib_debt_spectralMeasure_Ici_nonzero_of_excited via PVM proj_subset_mono (~20 LOC, named YM axiom retirement). Agent C2: strengthen os1VanishingRate_bound from weak < 1 to Eriksson-grade quantitative \u2264 "
-    },
-    {
-      "type": "discovery",
       "context": "yang-mills",
       "description": "Stream A's #3 + Stream B's #1 both landed (parallel). Stream D returns honest 5-8% probability headline / 70-80% infrastructure for 36-month YM proof. Cluster expansion strengthening (Brydges KP, 20-40h) named as next-session highest-leverage substantive target."
     },
@@ -15947,6 +15927,31 @@
       "type": "strategy",
       "context": "session_342",
       "description": "session 342: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "stepFun_tendsto_ae_of_finite_borel_measure",
+      "description": "Mischa-authorized: attack Mathlib-debt directly rather than wait for upstream. Top target chosen: stepFun_tendsto_ae_of_finite_borel_measure (Lebesgue differentiation on dyadic left-endpoint partitions, finite Borel measure on \u211d). Approach: Doob martingale convergence on the dyadic filtration + iden"
+    },
+    {
+      "type": "strategy",
+      "context": "session_343",
+      "description": "session 343: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-343",
+      "description": "Mischa override of LAND regime: 'construct, eval, prove the last remaining Mathlib blockers'. Survey: 14 L2 axioms, top-leverage weighted_stepFun_L2_convergence (\u00d715), multivariate_UAT_relu_mlp_certified (\u00d711), jost_cpt_theorem (\u00d79), hermitian_eigenvalues\u2080_continuous (\u00d78). Statement Verification dis"
+    },
+    {
+      "type": "discovery",
+      "context": "hermitian_eigenvalues\u2080_continuous",
+      "description": "Statement Verification (parallel agent) flagged hermitian_eigenvalues\u2080_continuous as ATTACKABLE for k=n-1 (smallest eigenvalue) via iInf of Rayleigh quotient. Mathlib has the Rayleigh quotient infrastructure in InnerProductSpace/Rayleigh.lean. The k=n-2 (second-smallest) case requires min-max not ye"
+    },
+    {
+      "type": "discovery",
+      "context": "hermitian_eigenvalues\u2080_continuous",
+      "description": "Research agent: smallest-eigenvalue (k=Fin.last) is provable but expensive \u2014 needs (1) NEW bridge lemma eigenvalues\u2080_last = iInf rayleigh (~80-150 LOC, no Mathlib equivalent), (2) Berge's max-theorem packaging for parametric inf over compact (~80-150 LOC, only USC half in Mathlib), (3) wiring + spec"
     }
   ],
   "effectiveness": [
@@ -19788,10 +19793,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1937,
+    "journal_insights": 1942,
     "successful_attempts": 282,
     "failed_attempts": 10,
-    "activity_events": 20,
+    "activity_events": 15,
     "effectiveness_scored": 255
   },
   "by_module": {

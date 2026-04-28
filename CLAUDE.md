@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-27T21:40:36-06:00 -->
+<!-- Last updated: 2026-04-28T10:48:44-06:00 -->
 
 ## Current Project State
 
@@ -678,8 +678,13 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       342 sessions
+       343 sessions
 
 ### Next Priority
-1. **Mischa intervention: file first Mathlib PR.** Top candidate: `weighted_stepFun_L2_convergence` (×11 use sites in PhysProof). The actual Mathlib-shape statement is `stepFun_tendsto_ae_of_finite_borel_measure` (the dyadic Lebesgue differentiation lemma). Estimated PR size: ~150-300 lines. Review cycle: 1-3 months. The proof exists in PhysProof's `Axioms/MathLibDebt.lean` docstring + exists in literature; needs Mathlib-style adaptation.
-2. **Continue background L5 monitoring.** As the project 
+If the eigenvalue agent succeeds, integrate + commit. Otherwise, document
+the obstruction (specific Lean errors, Mathlib gaps) and route into next
+session's planning. Other candidates surveyed but deferred:
+`multivariate_UAT_relu_mlp_certified` (Stone-Weierstrass chain, multi-session),
+`jost_cpt_theorem` (Clay-class, edge-of-the-wedge),
+`TruncationEigenvalueUpperBoundHolds.placeholder` (needs opaque-target
+restatement first — current form is vacuously closeable).
