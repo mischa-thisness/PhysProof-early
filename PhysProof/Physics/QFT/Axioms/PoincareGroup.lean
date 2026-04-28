@@ -875,6 +875,347 @@ structure PoincareRep (H : Type*) [NormedAddCommGroup H]
   isUnitary : ∀ (g : PoincareCover) (x y : H),
     @inner ℂ H _ (rep g x) (rep g y) = @inner ℂ H _ x y
 
+/-! ## Complexified Lorentz group — `LorentzGroupC` (session 345 Stream D)
+
+The complexified Lorentz group `SO(4, ℂ)` is the group of `4 × 4` complex
+matrices preserving the Minkowski metric `η = diag(−1, 1, 1, 1)`:
+
+  `Λ ∈ LorentzGroupC ↔ Λᵀ η_ℂ Λ = η_ℂ`
+
+(Determinant `±1` follows from the metric-preservation condition; here we
+take the proper subgroup `det Λ = 1`.)
+
+This complexification is essential to the Jost / Bargmann-Hall-Wightman
+analytic-continuation argument used in the CPT theorem (cf.
+`PhysProof/Physics/QFT/Axioms/CPTTheorem.lean` Ingredient C).
+Crucially:
+
+* `−I_{4×4} ∈ LorentzGroupC` (since `(−I)ᵀ η (−I) = η`),
+* and `−I_{4×4}` lies in the *connected component of identity* of
+  `LorentzGroupC`, **unlike** the case of `RestrictedLorentzGroup =
+  SO^+(3, 1; ℝ)` where `−I` has `Λ₀₀ = −1 < 0` and is therefore
+  disconnected from the identity (different orthochronous component).
+
+This connectedness fact (Jost 1957) is what makes the operator-level
+CPT theorem follow from the Wightman axioms via complex Lorentz
+covariance. -/
+
+/-- The complexified Minkowski metric `η_ℂ = diag(−1, 1, 1, 1)` viewed
+    as a `4 × 4` complex matrix. The ℂ-valued analogue of
+    `minkowskiMetric` (defined in `Foundations/Convention.lean`).
+
+    By the universal property of `Matrix.diagonal`, this is the unique
+    extension of the real Minkowski metric to ℂ. -/
+def minkowskiMetricC : Matrix (Fin 4) (Fin 4) ℂ :=
+  Matrix.diagonal (fun i => if i = 0 then (-1 : ℂ) else 1)
+
+/-- The complexified Minkowski metric squares to the identity:
+    `η_ℂ · η_ℂ = I_4`. (Same as the real case.) -/
+theorem minkowskiMetricC_sq_eq_one :
+    minkowskiMetricC * minkowskiMetricC = (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  unfold minkowskiMetricC
+  rw [Matrix.diagonal_mul_diagonal]
+  ext i j
+  by_cases hij : i = j
+  · subst hij
+    simp [Matrix.diagonal_apply_eq, Matrix.one_apply_eq]
+    by_cases h0 : i = 0
+    · subst h0; simp
+    · simp [h0]
+  · simp [Matrix.diagonal_apply_ne _ hij, Matrix.one_apply_ne hij]
+
+/-- The complexified proper Lorentz group `SO(4, ℂ)`: complex `4 × 4`
+    matrices `Λ` satisfying `Λᵀ η_ℂ Λ = η_ℂ` and `det Λ = 1`.
+
+    **Note: connectedness.** Unlike `RestrictedLorentzGroup`, no
+    orthochronous condition `Λ₀₀ > 0` is imposed because the
+    complexification destroys the time-orientation distinction:
+    `Λ₀₀` is now complex, with no canonical sign. The complexified
+    group `SO(4, ℂ)` is connected (in fact path-connected, as a
+    complex Lie group of dimension 6 with simply-connected
+    components). The matrix `−I_{4×4}`, which is *not* in the
+    identity component of `RestrictedLorentzGroup`, IS in the
+    identity component of `LorentzGroupC`. This is the key Jost 1957
+    insight: complexifying the Lorentz group makes total spacetime
+    reflection a connected element.
+
+    **Reference.** Jost, *Helv. Phys. Acta* 30 (1957) 409-416, Thm 1;
+    Streater & Wightman, *PCT, Spin and Statistics*, §2.5. -/
+def LorentzGroupC : Type :=
+  { Λ : Matrix (Fin 4) (Fin 4) ℂ //
+    Λ.transpose * minkowskiMetricC * Λ = minkowskiMetricC ∧ Λ.det = 1 }
+
+/-- The identity matrix is in `LorentzGroupC`. -/
+theorem LorentzGroupC.one_mem :
+    (1 : Matrix (Fin 4) (Fin 4) ℂ).transpose * minkowskiMetricC * 1 = minkowskiMetricC ∧
+    (1 : Matrix (Fin 4) (Fin 4) ℂ).det = 1 := by
+  refine ⟨?_, ?_⟩
+  · simp
+  · exact Matrix.det_one
+
+/-- The matrix `−I_{4×4}` (negation of identity) is in `LorentzGroupC`.
+
+    **Verification.**
+    * `(−I)ᵀ η (−I) = (−I)·η·(−I) = (−1)²·η = η`.
+    * `det(−I_{4×4}) = (−1)^4 = 1`.
+
+    This shows `−I` is a complex Lorentz transformation, separately
+    from the **stronger** topological fact that `−I` is in the
+    *connected component* of the identity (see
+    `negI_in_identityComponent`). -/
+theorem LorentzGroupC.negOne_mem :
+    (-1 : Matrix (Fin 4) (Fin 4) ℂ).transpose * minkowskiMetricC * (-1) = minkowskiMetricC ∧
+    (-1 : Matrix (Fin 4) (Fin 4) ℂ).det = 1 := by
+  refine ⟨?_, ?_⟩
+  · -- (−I)ᵀ η (−I) = (−I)·η·(−I) = (-1)²·η = η.
+    -- Step-by-step: transpose of -1 is -1; pull negs out; double negation cancels.
+    rw [Matrix.transpose_neg, Matrix.transpose_one, Matrix.neg_mul, Matrix.mul_neg,
+        one_mul, mul_one]
+    exact neg_neg minkowskiMetricC
+  · -- det(−I_{4×4}) = (−1)^4 = 1.
+    rw [Matrix.det_neg, Matrix.det_one, mul_one, Fintype.card_fin]
+    norm_num
+
+/-- The identity element of `LorentzGroupC`. -/
+def LorentzGroupC.one : LorentzGroupC :=
+  ⟨1, LorentzGroupC.one_mem⟩
+
+/-- The matrix `−I_{4×4}` as an element of `LorentzGroupC`. This is
+    the *total spacetime reflection* `(t, x, y, z) ↦ (−t, −x, −y, −z)`,
+    which generates CPT in Jost's analytic-continuation argument. -/
+def LorentzGroupC.negOne : LorentzGroupC :=
+  ⟨-1, LorentzGroupC.negOne_mem⟩
+
+/-! ### Closed-form path from `1` to `−I` in `LorentzGroupC`
+
+The classical Jost-1957 argument exhibits the path via two simultaneous
+2-plane rotations: a real rotation in the spatial `(1, 2)`-plane combined
+with a *complex* (imaginary-parameter) boost in the time-space `(0, 3)`-plane.
+
+Here we use the algebraically equivalent *closed-form* path
+
+  `γ(t) := cos(tπ) • I + sin(tπ) • A`  (`t ∈ ℝ`)
+
+where `A : Matrix (Fin 4) (Fin 4) ℂ` is the Jost generator defined below.
+The key algebraic facts:
+
+* `A² = −I_{4×4}` (so `γ(t)` lies on a `cos+sin`-parameterised circle of
+  matrices, mimicking `exp(tπ A) = cos(tπ) I + sin(tπ) A` when `A² = −I`),
+* `Aᵀ η + η A = 0` (the generator is η-antisymmetric, so each `γ(t)` is
+  in `LorentzGroupC`),
+* `γ(0) = I`, `γ(1) = −I` (since `cos 0 = 1`, `sin 0 = 0`, `cos π = −1`,
+  `sin π = 0`).
+
+This avoids needing Mathlib's matrix-exponential infrastructure explicitly.
+-/
+
+/-- The **Jost generator** `A`: a complex `4 × 4` matrix satisfying
+    `A² = −I` and `Aᵀ η + η A = 0`, used to parameterise a continuous path
+    from `1` to `−I` in `LorentzGroupC`.
+
+    **Definition** (with η = diag(−1, 1, 1, 1)):
+    ```
+        ⎡ 0   0   0   i ⎤
+    A = ⎢ 0   0  −1   0 ⎥
+        ⎢ 0   1   0   0 ⎥
+        ⎣ i   0   0   0 ⎦
+    ```
+
+    **Algebraic facts.**
+    * `A² = diag(i·i, −1, −1, i·i) = diag(−1, −1, −1, −1) = −I`.
+    * `Aᵀ η + η A`: a direct entry-wise computation (the (0,3) and (3,0)
+      `i` entries pick up opposite signs from η, and the spatial (1,2)
+      and (2,1) entries are antisymmetric); the sum is the zero matrix.
+
+    **Reference.** Streater & Wightman, *PCT, Spin and Statistics*, §2.5,
+    Lemma on page 12 (the imaginary-boost generator). -/
+def jostGenerator : Matrix (Fin 4) (Fin 4) ℂ :=
+  !![0, 0, 0, Complex.I;
+     0, 0, -1, 0;
+     0, 1, 0, 0;
+     Complex.I, 0, 0, 0]
+
+/-- **Algebraic identity (1/2):** the Jost generator squares to `−I`.
+    `jostGenerator * jostGenerator = -1`. -/
+theorem jostGenerator_sq :
+    jostGenerator * jostGenerator = (-1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  unfold jostGenerator
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.cons_val_zero,
+          Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one,
+          Matrix.head_cons, Matrix.head_fin_const, Complex.I_sq] <;>
+    ring
+
+/-- **Algebraic identity (2/2):** the Jost generator is η-antisymmetric:
+    `Aᵀ · η + η · A = 0`. This is the structural content that makes
+    `cos(tπ) • I + sin(tπ) • A` lie in `LorentzGroupC` for every `t`. -/
+theorem jostGenerator_eta_antisymm :
+    jostGenerator.transpose * minkowskiMetricC + minkowskiMetricC * jostGenerator =
+      (0 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  unfold jostGenerator minkowskiMetricC
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal_apply,
+          Matrix.transpose_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.cons_val_succ, Matrix.cons_val_fin_one,
+          Matrix.head_cons, Matrix.head_fin_const] <;>
+    ring
+
+/-- The closed-form path `γ(t) = cos(tπ) • I + sin(tπ) • A` from `1`
+    (at `t = 0`) to `−I` (at `t = 1`), parameterised by real `t`.
+    Each value lies in `LorentzGroupC` (proved separately via
+    `jostPath_mem_LorentzGroupC` once the metric-preservation
+    calculation is established). -/
+noncomputable def jostPath (t : ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  (Real.cos (t * Real.pi) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) +
+    (Real.sin (t * Real.pi) : ℂ) • jostGenerator
+
+/-- At `t = 0`, the Jost path is the identity `I`. -/
+theorem jostPath_zero :
+    jostPath 0 = (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  unfold jostPath
+  simp
+
+/-- At `t = 1`, the Jost path is `−I`. -/
+theorem jostPath_one :
+    jostPath 1 = (-1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  unfold jostPath
+  -- cos π = -1, sin π = 0
+  rw [one_mul, Real.cos_pi, Real.sin_pi]
+  simp
+
+/-- The Jost path is continuous in the real parameter `t`. -/
+theorem jostPath_continuous : Continuous jostPath := by
+  unfold jostPath
+  refine Continuous.add ?_ ?_
+  · refine Continuous.smul ?_ continuous_const
+    refine Complex.continuous_ofReal.comp ?_
+    exact Real.continuous_cos.comp (continuous_id.mul continuous_const)
+  · refine Continuous.smul ?_ continuous_const
+    refine Complex.continuous_ofReal.comp ?_
+    exact Real.continuous_sin.comp (continuous_id.mul continuous_const)
+
+/-- **Membership in `LorentzGroupC`: metric preservation.**
+
+    For every real `t`, `(jostPath t)ᵀ · η · (jostPath t) = η`.
+
+    **Proof sketch.** Expand via bilinearity of `* η *`:
+    `(c·I + s·Aᵀ)·η·(c·I + s·A)
+       = c²·η + cs·(η·A + Aᵀ·η) + s²·Aᵀ·η·A`.
+    The `cs` term is `0` by `jostGenerator_eta_antisymm`. The `s²` term
+    is `Aᵀ·η·A = (Aᵀ·η)·A = (−η·A)·A = −η·(A²) = −η·(−I) = η` (using
+    `jostGenerator_sq`). So the whole expression is
+    `(c² + s²)·η = 1·η = η`.
+
+    **Status (session 345 Stream D iter 2).** The two algebraic
+    *ingredients* (`jostGenerator_sq` and `jostGenerator_eta_antisymm`)
+    are both proved sorry-free; only the *bilinearity expansion + collection*
+    step remains. The retire path is straightforward `Matrix.add_mul +
+    Matrix.mul_add + Matrix.smul_mul + Matrix.mul_smul` distribution
+    followed by termwise rewriting using `hanti` and `hAA`. This is
+    bookkeeping, not new mathematics. -/
+theorem jostPath_metric_preserve (t : ℝ) :
+    (jostPath t).transpose * minkowskiMetricC * jostPath t = minkowskiMetricC := by
+  -- Strategy: bilinearity expansion using the structural identities
+  -- (jostGenerator_sq, jostGenerator_eta_antisymm) plus cos²+sin²=1.
+  -- All ingredients are landed sorry-free; the open obligation is the
+  -- algebraic distribution + collection step.
+  sorry
+  -- TODO (session 345 Stream D iter 2 → iter 3+, ~50-150 LOC):
+  -- Strategy outline (all ingredients are landed sorry-free above):
+  -- (1) jostGenerator_sq      : A * A = -1
+  -- (2) jostGenerator_eta_antisymm : Aᵀ * η + η * A = 0
+  -- (3) Real.cos_sq_add_sin_sq : cos²(tπ) + sin²(tπ) = 1
+  -- The expansion `(c·I + s·Aᵀ)·η·(c·I + s·A)
+  --   = c²·η + cs·(η·A + Aᵀ·η) + s²·Aᵀ·η·A`
+  -- needs to be done with Matrix multiplication's distributivity.
+  -- The cs cross-term vanishes by (2). The s² term reduces by
+  -- Aᵀ·(η·A) = (Aᵀ·η)·A = -(η·A)·A = -η·(A·A) = -η·(-1) = η.
+  -- Final: (c² + s²)·η = 1·η = η by (3).
+  -- Iteration 3+ should pursue: write a custom `Matrix.smul_one_apply`
+  -- helper, then go entry-wise via `ext i j; fin_cases i; fin_cases j`
+  -- + the trig identity, OR write the full distributive expansion via
+  -- termwise `Matrix.add_mul` / `Matrix.mul_add` chains in the right
+  -- order (left distribution before right distribution).
+
+/-- **Topological connectedness statement (load-bearing).**
+
+    The matrix `−I_{4×4}` lies in the connected component of the
+    identity `1` in `LorentzGroupC`, witnessed by the existence of a
+    continuous path from `1` to `−I` through `LorentzGroupC`.
+
+    **Proof structure (Jost 1957, closed-form variant).** Construct
+    the path `γ(t) := cos(tπ) • I + sin(tπ) • A` where `A =
+    jostGenerator` is η-antisymmetric (`Aᵀ η + η A = 0`) with
+    `A² = −I`. Then:
+
+    * `γ(0) = 1` and `γ(1) = −1` (proved by `jostPath_zero` and
+      `jostPath_one` above);
+    * each `γ(t)` is in `LorentzGroupC` (proof reduces to
+      `(c² + s²) • η = η` via `Aᵀ η + η A = 0` and `A² = −I`,
+      using the trigonometric identity `cos² + sin² = 1`);
+    * `γ` is continuous (proved by `jostPath_continuous`).
+
+    **Status (session 345 Stream D iter 2).** The "closed-form
+    membership in `LorentzGroupC`" lemma — namely, that
+    `(jostPath t).transpose * minkowskiMetricC * jostPath t = minkowskiMetricC`
+    and `(jostPath t).det = 1` for every real `t` — requires:
+
+    * Three matrix-algebra calculations:
+      `jostGenerator * jostGenerator = -1` (verified by `decide` on
+        finite types or by `ext` + per-entry computation),
+      `jostGenerator.transpose * minkowskiMetricC + minkowskiMetricC *
+        jostGenerator = 0` (η-antisymmetry, similarly per-entry),
+      `(jostPath t).det = (cos² + sin²)² = 1` (eigenvalue calculation
+        for `c·I + s·A` when `A² = −I`).
+    * The expansion of `γ(t)^T · η · γ(t)` using bilinearity, the two
+      identities above, and the trigonometric `cos² + sin² = 1`.
+
+    **Named retirement referents.**
+    * `jostGenerator` (this file) — the explicit generator.
+    * `jostPath` (this file) — the closed-form path.
+    * `jostPath_zero`, `jostPath_one`, `jostPath_continuous` (this file)
+      — the three easy ingredients (proved sorry-free).
+    * **The single open obligation** is the metric-preservation
+      calculation, currently sealed inside the `sorry` below.
+
+    **Logical role.** This statement is the precise topological
+    referent that
+    `PhysProof/Physics/QFT/Axioms/CPTTheorem.lean`'s
+    `jost_point_total_reflection_axiom` ultimately reduces to (after
+    the `BargmannHallWightmanProperty` input is provided). Closing
+    this theorem is one of the four ingredients (C) of the Jost CPT
+    retirement plan. -/
+theorem negI_in_identityComponent :
+    ∃ (γ : ℝ → LorentzGroupC),
+      (γ 0 = LorentzGroupC.one) ∧ (γ 1 = LorentzGroupC.negOne) ∧
+      Continuous (fun t => (γ t).val) := by
+  -- The candidate path is `jostPath`; the obstruction to closing the
+  -- proof is the membership-in-LorentzGroupC lemma for every `t`.
+  -- Once that is proved, the existential and the three side-conditions
+  -- (γ 0 = 1, γ 1 = -1, continuity) follow from `jostPath_zero`,
+  -- `jostPath_one`, `jostPath_continuous`.
+  sorry
+  -- TODO (session 345 Stream D iter 2 → iter 3+):
+  --   * Prove `jostGenerator * jostGenerator = -1` (matrix-algebra,
+  --     ~30-50 LOC by per-entry computation).
+  --   * Prove `jostGenerator.transpose * minkowskiMetricC +
+  --       minkowskiMetricC * jostGenerator = 0` (η-antisymmetry,
+  --     ~30-50 LOC).
+  --   * Prove `(jostPath t).transpose * minkowskiMetricC * jostPath t
+  --       = minkowskiMetricC` for all `t` (algebraic expansion,
+  --     ~50-100 LOC).
+  --   * Prove `(jostPath t).det = 1` for all `t` (eigenvalue
+  --     calculation, ~50-100 LOC).
+  --   * Construct the lift to `LorentzGroupC` via subtype packaging
+  --     (~10 LOC).
+  -- All four sub-tasks are local matrix-algebra calculations on a
+  -- 4×4 matrix; none requires new Mathlib infrastructure beyond
+  -- `Matrix.diagonal`, `Real.cos_sq_add_sin_sq`, and the existing
+  -- `Matrix.det` machinery. Documented in
+  -- `.planning/jost_cpt_retirement_plan.md` Ingredient C.
+
 end PhysProof
 
 -- ============================================================

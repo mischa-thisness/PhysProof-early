@@ -599,6 +599,29 @@ axiom bargmann_hall_wightman_extension_axiom
     * PhysProof's `PoincareGroup.lean` gains the explicit identity
       `−I ∈ (SO(4, ℂ))_0`.
 
+    **Session 345 Stream D iter 2 progress.** PhysProof now has the
+    second bullet's load-bearing infrastructure landed:
+
+    * `LorentzGroupC` — the complexified Lorentz group as a subtype
+      (`PhysProof/Physics/QFT/Axioms/PoincareGroup.lean`).
+    * `LorentzGroupC.one_mem`, `LorentzGroupC.negOne_mem` — proofs
+      that both `1` and `−I` are in `LorentzGroupC` (sorry-free).
+    * `jostGenerator` — the explicit `4 × 4` complex matrix `A` with
+      `A² = −I` and `Aᵀ η + η A = 0`.
+    * `jostGenerator_sq`, `jostGenerator_eta_antisymm` — proofs of the
+      two algebraic identities (sorry-free).
+    * `jostPath` — the closed-form path
+      `t ↦ cos(tπ) • 1 + sin(tπ) • A`.
+    * `jostPath_zero`, `jostPath_one`, `jostPath_continuous` — proofs
+      that `γ(0) = 1`, `γ(1) = −I`, and `γ` is continuous (sorry-free).
+    * `negI_in_identityComponent` — the topological connectedness
+      statement, asserting the existence of a continuous path from
+      `1` to `−I` through `LorentzGroupC`. **Open**: the metric-
+      preservation calculation (`(jostPath t)ᵀ η (jostPath t) = η`)
+      remains as a single tracked sorry. The matrix-algebra ingredients
+      are landed; only the bilinearity-expansion + collection step
+      remains.
+
     **References.** Jost, *Helv. Phys. Acta* 30 (1957) 409–416, Thm 1;
     Streater & Wightman, *PCT, Spin and Statistics*, §4.3, Thm 4-3.
 

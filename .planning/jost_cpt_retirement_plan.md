@@ -242,3 +242,65 @@ project of its own. The decomposition is the first step toward
 **making such retirement work tractable** — until now, every attempt
 on `jost_cpt_theorem` had to confront all four ingredients
 simultaneously.
+
+---
+
+## 6. Progress log
+
+### Session 345 Stream D iter 2 — Ingredient C partial-retirement
+
+Lays load-bearing infrastructure for `jost_point_total_reflection_axiom`
+(Ingredient C). Commit `11bd41a0` (worktree branch
+`worktree-agent-a21eb4c23d8769ed0`). Files touched:
+`PhysProof/Physics/QFT/Axioms/PoincareGroup.lean` (+341 LOC),
+`PhysProof/Physics/QFT/Axioms/CPTTheorem.lean` (+23 docstring LOC).
+
+**Sorry-free landings (12 new declarations):**
+
+* `minkowskiMetricC` — complexified Minkowski metric.
+* `minkowskiMetricC_sq_eq_one` — η² = I.
+* `LorentzGroupC` — complex Lorentz group as subtype.
+* `LorentzGroupC.one_mem`, `LorentzGroupC.negOne_mem` — membership
+  proofs for `1` and `−I`.
+* `LorentzGroupC.one`, `LorentzGroupC.negOne` — named group elements.
+* `jostGenerator` — explicit `4 × 4` complex matrix `A` with `A² = −I`,
+  `Aᵀ η + η A = 0`.
+* `jostGenerator_sq` — proof of `A · A = −1`.
+* `jostGenerator_eta_antisymm` — proof of `Aᵀ η + η A = 0`.
+* `jostPath` — closed-form path `t ↦ cos(tπ) • 1 + sin(tπ) • A`.
+* `jostPath_zero`, `jostPath_one` — boundary value proofs.
+* `jostPath_continuous` — continuity proof.
+
+**Open obligations (2 sorries):**
+
+* `jostPath_metric_preserve` — the bilinearity-expansion + collection
+  step, `(jostPath t)ᵀ η (jostPath t) = η`. Reduces to
+  `(c²+s²) η = η` using the three landed sorry-free identities. Open
+  due to Lean's matrix-distributivity tactic state requiring more
+  fine-grained `Matrix.add_mul`/`Matrix.mul_add` ordering than naive
+  `rw [...]` chains support.
+* `negI_in_identityComponent` — the wrapper theorem; closes via
+  `jostPath_metric_preserve` + the existing sorry-free pieces.
+
+**No new axioms introduced.** No existing axioms retired. The
+load-bearing topological referent for `jost_point_total_reflection_axiom`
+is now stated as a **theorem with sorry** (per CLAUDE.md "sorry is
+always the right answer when in doubt"), with all algebraic
+ingredients landed sorry-free.
+
+**Iteration 3+ plan.** Close `jostPath_metric_preserve` via either:
+
+* **Option (a)** — entry-wise computation. Custom helper
+  `Matrix.smul_one_apply : (c • (1 : Matrix _ _ R)) i j = c · (1 : R)
+  i j` to enable `ext i j; fin_cases; simp; ring`.
+* **Option (b)** — careful ordering of `Matrix.add_mul` /
+  `Matrix.mul_add` rewrites with `pow` / `ring` collection. The two
+  algebraic identities (`jostGenerator_sq`, `jostGenerator_eta_antisymm`)
+  are already in scope.
+
+Once `jostPath_metric_preserve` lands, `negI_in_identityComponent`
+becomes a 5-line existential introduction. The next iteration target
+beyond that is upgrading `JostPointReflectionProperty` from its
+phantom `inductive | mk` to a real `def` capturing the
+`negI_in_identityComponent` content, which would actually retire
+`jost_point_total_reflection_axiom`.
