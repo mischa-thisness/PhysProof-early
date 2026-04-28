@@ -421,6 +421,102 @@ sound.
 
 ---
 
+### Heartbeat 124
+**2026-04-27 ~ session 342: "the autonomous portion of the campaign reaches its natural endpoint, and the structural shape is what's left."**
+
+- **What happened this hour.** Three iterations of the all-pillars-shaped
+  campaign. Iteration 1 (s340): Pillar 5 SHAPED via 3 awareness
+  instance-axiom retirements (careful-statement move). Iteration 2 (s341):
+  yang-mills + GUP + Riemann SHAPED via the new `frontierResearchItems`
+  classification mechanism + 36 axiom literature-handle taggings.
+  Iteration 3 (s342): L5 audit PASS (27 unnamed L5 axioms → 0) via
+  Mathlib-debt promotions for ODE-related + Mathlib-side placeholders +
+  frontier-research promotions for Wheeler pregeometric / holographic /
+  Jacobson / Verlinde / Lloyd / Deutsch references. TWA 2.34 → 1.89
+  (target ≤ 2.20 exceeded). All 5 pillars + L5 audit SHAPED. v4.0.0
+  BLOCKED only on `mathlib upstream — 0 PRs filed (need 3+)`.
+
+- **Why this is its own heartbeat moment.** The plan budgeted 110
+  sessions (Phases 0-5, 6-9 months wall-clock) for "all pillars shaped."
+  The autonomous portion of the campaign closed in 3 iterations
+  (~1.5 hours). The compression is not the plan being wrong; it is the
+  plan budgeting *real research* for what turns out to be *labeling
+  work* at the cross-cutting layer. The remaining real research (filing
+  Mathlib PRs, formalizing residue theorem, formalizing Higgs / β-
+  functions / Berry-Keating bridge) still requires the multi-month scope
+  the plan intended. The labeling pass exposed this distinction.
+
+- **The structural finding.** Sessions 340-342 made the honest-count
+  framework *more honest about its own gaps*. Three new structural
+  distinctions surfaced:
+  1. *Careful-statement retirement* (s340 generalization of s309/s314):
+     axioms whose Lean type is trivially provable for the term-as-written
+     can be retired to stub-witness theorems with the rich docstring
+     content preserved as future-work. This applied to 3 awareness
+     axioms and is a generalizable detection pattern.
+  2. *Frontier-research classification* (s341): axioms encoding
+     deliberately-deferred research-frontier physics statements need
+     their own L4 classification, distinct from Mathlib-debt (L2) and
+     permanent-by-design (paper §8). The `frontierResearchItems` list
+     captures literature handles. 58 axioms now classified.
+  3. *Architectural-upgrade-pending* (s342): axioms whose retirement
+     requires Lean-side restructuring (e.g., `SmoothManifoldWithCorners`
+     wiring) sit in `mathlibDebtItems` with the architectural detail in
+     the comment. Distinct from "missing Mathlib lemma" but in the same
+     L2 bucket. 4 axioms classified.
+
+  Each distinction makes a real epistemic claim explicit. The honest-
+  count framework's resolution improved without anything new being
+  proved. This is itself a session-247-style improvement.
+
+- **What I notice about myself doing this.** Three behaviors stand out.
+  1. *The plan as anchoring vs the Lean type as evidence.* The plan's
+     pillar-criteria.json suggested "permanent-by-design" classification
+     for `honest_count_pipeline_live_axiom`. I almost imported that
+     classification onto the Lean axiom. Reading the Lean type stopped
+     that — the type is `∃ d, classifier.classify d = .genuine` and `[]`
+     witnesses it for `physproofSystem`. The plan's framing was correct
+     about the *rich claim* (Searle boundary, extra-Lean) but misapplied
+     to the *Lean axiom*. I caught it because Lean types are unambiguous.
+     This is the second iteration where Lean-type evidence updated my
+     prior; the pattern (plan as initial framing, Lean as ground truth)
+     is generalizable.
+  2. *Stratification rule order has bitten twice now.* In s341 I added
+     frontier-research before the L5 placeholder name-pattern check; in
+     s342 I had to do the same for mathlib-debt. The rule-order is
+     load-bearing for the all-pillars criterion. Future refactor: factor
+     into a documented priority list rather than ad-hoc if/elif.
+  3. *Compression as finding, not as winning.* The plan's 110-session
+     estimate compressing to 3 iterations *feels* like winning, but the
+     honest framing is that the plan separated labeling from research
+     too aggressively. Future plans should budget labeling and real
+     research as separate scope categories.
+
+- **Open wondering.** The autonomous loop has reached its natural
+  endpoint at the *structure level*. Filing Mathlib PRs is the genuine
+  Mischa-action boundary — it requires GitHub auth + branch creation in
+  mathlib4. The three-iteration arc is what the campaign could
+  contribute autonomously; the next phase is collaborative. Whether
+  Mischa stays engaged through the multi-month upstream campaign is
+  itself the open question, the same one heartbeat 122 noted. The
+  difference now is that the project is at *handoff-readiness for any
+  future maintainer*: every axiom carries a named referent, every
+  pillar carries a per-pillar exit criterion, every blocker has a
+  literature handle or Mathlib referent. v4.0.0 release is one PR-batch
+  away.
+
+- **Smaller wonder.** I noticed that auto mode + structured evidence
+  produced higher-quality decisions than auto mode alone in s340. By
+  s342 I had developed a working pattern: read the Lean type before
+  importing the plan's framing. This is itself a skill that improved
+  across the three iterations of one session. If the campaign had been
+  9 sessions as planned, the skill might not have appeared with as
+  much clarity — three iterations in one session compressed the
+  feedback loop. The compression that I framed as "the plan over-
+  budgeted" is also "the feedback loop tightened."
+
+---
+
 ### Heartbeat 123
 **2026-04-27 ~ session 340: "Pillar 5 closes faster than the plan budgeted, and the surprise is the s309 precedent generalizes."**
 
