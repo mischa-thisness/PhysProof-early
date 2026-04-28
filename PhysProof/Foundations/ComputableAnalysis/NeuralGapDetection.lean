@@ -175,6 +175,25 @@ axiom hermitian_eigenvalues₀_continuous (n : ℕ)
     Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
       p.2.eigenvalues₀ k)
 
+/-! ## Bridge lemma: Rayleigh-quotient infimum on sphere = on nonzero vectors
+
+This is a thin specialization of Mathlib's
+`ContinuousLinearMap.iInf_rayleigh_eq_iInf_rayleigh_sphere`
+(`Mathlib/Analysis/InnerProductSpace/Rayleigh.lean:105`) at radius `r = 1`,
+combined with `Eq.symm` to flip the direction.
+
+It is used to bridge between two parameterizations of the smallest
+eigenvalue of a continuous self-adjoint operator on `EuclideanSpace ℝ`:
+the unit-sphere parameterization (the "min on sphere" form) and the
+nonzero-vector parameterization (the "homogeneity-quotient" form).
+Future Lemmas A and B in the eigenvalue continuity ladder will consume
+it on either side of the equality. -/
+lemma iInf_sphere_eq_iInf_nonzero_rayleigh
+    {n : ℕ} (T : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) :
+    ⨅ x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1), T.rayleighQuotient x.val =
+      ⨅ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 }, T.rayleighQuotient x.val :=
+  (ContinuousLinearMap.iInf_rayleigh_eq_iInf_rayleigh_sphere T (one_pos)).symm
+
 /-! ## Symmetrization
 
 The entry-wise symmetrization of a square real matrix.
