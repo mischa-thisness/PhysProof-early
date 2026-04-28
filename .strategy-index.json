@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-27T21:26:05.111842",
+  "generated": "2026-04-27T21:40:19.111921",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13748,6 +13748,55 @@
       "session": 341,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**What worked.** Combining literature search (DOI / arXiv handles for each placeholder) with structural classification. Most of the 27 placeholders had clear literature handles once I read each Lean f",
+      "session": 342,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't.** I missed the stratification rule order issue on the first pass \u2014 added the 7 Mathlib-side axioms to `mathlibDebtItems` and expected them to promote, but they stayed L5 because the pla",
+      "session": 342,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mathlibDebtItems",
+        "release-audit.py --version 4.0.0",
+        "axiom-stratification.py"
+      ]
+    },
+    {
+      "description": "**Rejected alternative.** I considered drafting an actual `Mathlib/Analysis/.../stepFun_dyadic.lean` file for `weighted_stepFun_L2_convergence` to file as a PR. Rejected because: (a) the proof require",
+      "session": 342,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Mathlib/Analysis/.../stepFun_dyadic.lean",
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "description": "**Pattern: Three-level L5 audit classification.** Each L5 placeholder axiom routes to one of three buckets based on its docstring and the underlying physics/math:",
+      "session": 342,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about than textbooks.** The L5 audit forces a per-axiom answer to \"*what kind* of gap is this?\" \u2014 Mathlib gap, research-frontier physics gap, or architectu",
+      "session": 342,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising.** The Wheeler pregeometric chain (BitsToGeometry, GeometryToGravity, GravityToMatter, Bootstrap) clustered cleanly under one Wheeler-1989 reference. This is the structural p",
+      "session": 342,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The deeper observation.** Over sessions 340-342, the all-pillars-shaped campaign's \"compression\" against the plan's session estimates is itself a finding: the plan budgeted *real research* for what ",
+      "session": 342,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -15893,6 +15942,11 @@
       "type": "pattern",
       "context": "frontier-research-classification",
       "description": "L5 placeholder axioms encoding deliberately-deferred research-frontier physics statements (BarrettCrane, EPRL, Malament, Connes trace, Montgomery pair correlation, ...) need their own L4 classification with literature handle. Distinct from mathlib-debt (which retires when Mathlib catches up). The fr"
+    },
+    {
+      "type": "strategy",
+      "context": "session_342",
+      "description": "session 342: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -19734,10 +19788,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1930,
+    "journal_insights": 1937,
     "successful_attempts": 282,
     "failed_attempts": 10,
-    "activity_events": 19,
+    "activity_events": 20,
     "effectiveness_scored": 255
   },
   "by_module": {
