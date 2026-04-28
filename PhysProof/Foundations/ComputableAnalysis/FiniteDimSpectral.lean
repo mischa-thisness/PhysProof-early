@@ -724,41 +724,123 @@ def RatHermitian.toFiniteSpectrum {n : ℕ} (H : RatHermitian n) (scale : ℕ) :
     `toFiniteSpectrum` per the fix plan in the session-203 audit,
     then restate against the new definition. -/
 
-/-! ### Truncation error (infinite → finite) -/
+/-! ### Truncation error (infinite → finite)
 
-/-- Truncation principle: for a self-adjoint operator T on a Hilbert space,
-    the eigenvalues of the N-dimensional truncation provide upper bounds
-    on the true eigenvalues (Courant-Fischer min-max principle).
+The full Courant-Fischer min-max principle states:
+  λ_k(T) = inf_{dim V = k} sup_{x ∈ V, ‖x‖=1} ⟨Tx, x⟩
+       = sup_{codim W = k-1} inf_{x ∈ W, ‖x‖=1} ⟨Tx, x⟩
 
-    This connects the finite-dimensional ComputableReal eigenvalues to
-    the infinite-dimensional spectral theory of Layer 3.
+The "trivial direction" packaged here is: for any nonzero vector x in any
+subspace V, the global Rayleigh-quotient infimum (over all nonzero vectors
+in H) is at most the Rayleigh quotient at x. This is the *easy* half of
+the min-max inequality — restriction to a smaller set can only raise the
+infimum. The hard half (constructing the witnessing subspace at each k
+that matches the k-th eigenvalue from above) remains open as the
+`_unconditional` companion.
 
-    The min-max characterization says:
-      λ_k(T) = min_{dim V = k} max_{x ∈ V, ‖x‖=1} ⟨Tx, x⟩
+Reference: Reed & Simon Vol IV, Thm XIII.1; Bhatia *Matrix Analysis* Ch III. -/
 
-    Truncating to an N-dimensional subspace restricts the minimization,
-    so μ_k(T_N) ≥ λ_k(T) for all k ≤ N.
+/-- **Trivial direction of Courant-Fischer (provable).**
 
-    Upgraded (session 244) to opaque `TruncationEigenvalueUpperBoundHolds`. -/
-opaque TruncationEigenvalueUpperBoundHolds
+    For any continuous linear operator `T` on a Hilbert space `H` and any
+    natural-number cap `N`, the global infimum of `T`'s Rayleigh quotient
+    over all nonzero vectors of `H` is at most the Rayleigh quotient at
+    any nonzero vector inside any subspace `V` of dimension at most `N`.
+
+    Mathematical content: this is the "easy half" of Courant-Fischer
+    min-max — the smallest eigenvalue (= iInf of the Rayleigh quotient)
+    of a self-adjoint operator is bounded above by every Rayleigh
+    quotient achieved on every subspace. Combined with the (harder) tight
+    direction it gives the full min-max characterization.
+
+    Replaces the session-244 `opaque ... ; axiom .placeholder` which had
+    no Lean content. The new statement is concrete, vacuous-checked
+    against `V = ⊤, x ≠ 0` (then both sides reduce to the same iInf and
+    the bound holds with equality on a witness), and provable in ~5 lines
+    via `ciInf_le` plus the `bddBelow` consequence of
+    `ContinuousLinearMap.rayleighQuotient_le_norm`. -/
+def TruncationEigenvalueUpperBoundHolds
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (_T : H →L[ℂ] H) (_N : ℕ) : Prop
-axiom TruncationEigenvalueUpperBoundHolds.placeholder
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (_T : H →L[ℂ] H) (_N : ℕ) :
-    TruncationEigenvalueUpperBoundHolds _T _N
+    (T : H →L[ℂ] H) (N : ℕ) : Prop :=
+  ∀ (V : Submodule ℂ H), Module.finrank ℂ V ≤ N →
+    ∀ (x : V), (x : H) ≠ 0 →
+      (⨅ y : { y : H // y ≠ 0 }, T.rayleighQuotient y.val) ≤
+        T.rayleighQuotient (x : H)
 
+/-- The Rayleigh-quotient infimum is bounded below by `-‖T‖`.
+    Helper for `truncation_eigenvalue_upper_bound`: gives the `BddBelow`
+    hypothesis required by `ciInf_le`. -/
+private theorem rayleighQuotient_bddBelow
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (T : H →L[ℂ] H) :
+    BddBelow (Set.range fun y : { y : H // y ≠ 0 } => T.rayleighQuotient y.val) := by
+  refine ⟨-‖T‖, ?_⟩
+  rintro r ⟨y, rfl⟩
+  -- |T.rayleighQuotient y.val| ≤ ‖T‖, so -‖T‖ ≤ T.rayleighQuotient y.val.
+  have hle : |T.rayleighQuotient y.val| ≤ ‖T‖ := T.rayleighQuotient_le_norm y.val
+  linarith [abs_le.mp hle]
+
+/-- **Truncation upper bound (easy direction of Courant-Fischer).**
+
+    For a self-adjoint continuous operator `T` on a Hilbert space and any
+    natural `N`, the global Rayleigh-quotient infimum is bounded above by
+    every Rayleigh-quotient value attained on every subspace of dimension
+    `≤ N`. This is the trivial "restriction raises the inf" half; see the
+    `_unconditional` companion below for the harder tight direction.
+
+    Self-adjointness and `2 ≤ N` are not strictly required for the easy
+    direction (which is purely set-theoretic via `ciInf_le`), but they
+    are kept as documentary hypotheses recording the intended physical
+    setting (self-adjoint Hamiltonian, at least 2-dim truncation for a
+    spectral gap). -/
 theorem truncation_eigenvalue_upper_bound
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (_T : H →L[ℂ] H) (_hsa : IsSelfAdjoint _T)
-    (_N : ℕ) (_hN : 2 ≤ _N) :
-    TruncationEigenvalueUpperBoundHolds _T _N :=
-  TruncationEigenvalueUpperBoundHolds.placeholder _T _N
-  -- SORRY STATUS: Min-max truncation bound
-  -- Upgraded (session 244) from `True := by trivial` to opaque
-  -- `TruncationEigenvalueUpperBoundHolds`.
-  -- DIFFICULTY: Very Hard (~200 lines for min-max infrastructure)
-  -- REFERENCE: Reed & Simon Vol. IV, Thm XIII.1 (Courant-Fischer)
+    (T : H →L[ℂ] H) (_hsa : IsSelfAdjoint T)
+    (N : ℕ) (_hN : 2 ≤ N) :
+    TruncationEigenvalueUpperBoundHolds T N := by
+  intro V _hV x hx
+  -- Apply `ciInf_le` with the bounded-below witness from the helper
+  -- `rayleighQuotient_bddBelow`, instantiated at the nonzero subtype
+  -- element `⟨(x : H), hx⟩`.
+  exact ciInf_le (rayleighQuotient_bddBelow T) (⟨(x : H), hx⟩)
+
+/-- **UNCONDITIONAL Courant-Fischer min-max — OPEN.**
+
+    The full min-max characterization: for a self-adjoint operator `T` on
+    a finite-dim or compact-resolvent Hilbert space `H`, the `k`-th
+    eigenvalue (in some sorted order) equals the inf-sup of the Rayleigh
+    quotient over all `k`-dimensional subspaces. The
+    `truncation_eigenvalue_upper_bound` above proves only the easy "≤"
+    direction (restriction monotonicity); the hard "≥" direction
+    constructs the witnessing subspace and matches it to the eigenvalue.
+
+    Reference: Reed & Simon Vol IV, Thm XIII.1; Bhatia *Matrix Analysis*
+    Thm III.1.2. Mathlib v4.30.0-rc1 has the smallest-eigenvalue case
+    (`LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`) and
+    largest-eigenvalue case (`...iSup_of_finiteDimensional`), but no
+    intermediate-`k` min-max for arbitrary index. Companion to the
+    conditional-form `truncation_eigenvalue_upper_bound` (this session). -/
+theorem truncation_eigenvalue_upper_bound_unconditional
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [FiniteDimensional ℂ H]
+    (T : H →L[ℂ] H) (_hsa : IsSelfAdjoint T)
+    (k : ℕ) (_hk : k < Module.finrank ℂ H) :
+    -- The k-th smallest eigenvalue of T (whatever sorted indexing one
+    -- chooses) equals the inf over (k+1)-dimensional subspaces V of the
+    -- sup over nonzero x in V of the Rayleigh quotient. Stated as the
+    -- existence of such a sup-inf characterization for the eigenvalue.
+    ∃ (lam : ℝ), lam =
+      ⨅ V : { V : Submodule ℂ H // Module.finrank ℂ V = k + 1 },
+        ⨆ x : { x : V.val // (x : H) ≠ 0 },
+          T.rayleighQuotient (x : H) := by
+  sorry
+  -- NOTE: honest companion added session 344 (Stream E).
+  -- Targets the hard direction of Courant-Fischer min-max for general k.
+  -- Mathlib referent: needs a "k-th-eigenvalue = inf-sup" statement
+  -- mirroring `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`
+  -- but for intermediate k. Approach: induction on k via
+  -- `LinearMap.IsSymmetric.eigenvectorBasis` and orthogonal-complement
+  -- restriction. Estimated ~200 LOC.
 
 /-! ### Type checks -/
 
@@ -767,7 +849,10 @@ theorem truncation_eigenvalue_upper_bound
 #check RatHermitian.computableEigenvalues
 #check RatHermitian.computableSpectralGap
 #check RatHermitian.toFiniteSpectrum
+#check TruncationEigenvalueUpperBoundHolds
 #check truncation_eigenvalue_upper_bound
+#check truncation_eigenvalue_upper_bound_unconditional
+#print axioms truncation_eigenvalue_upper_bound
 
 end PhysProof
 

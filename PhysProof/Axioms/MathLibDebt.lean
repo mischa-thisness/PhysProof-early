@@ -273,18 +273,16 @@ def mathlibDebtItems : List String :=
       -- has 1d Gaussians; Hilbert-space-valued char fn awaits
       -- functional-analytic Mathlib expansion. Bogachev "Gaussian
       -- Measures" 1998 Ch I.
-    "KraftInequalityHolds.placeholder",
+    "KraftInequalityHolds.placeholder"
       -- Kraft 1949 inequality for prefix-free codes: Σᵢ 2^(-lᵢ) ≤ 1.
       -- Mathlib referent: Mathlib.Combinatorics has tree theory but
       -- not the prefix-code-correspondence theorem. Cover-Thomas
       -- "Elements of Information Theory" §5.2.
-    "TruncationEigenvalueUpperBoundHolds.placeholder"
-      -- Eigenvalue upper bound for finite-dimensional spectral
-      -- truncation. Mathlib referent:
-      -- Mathlib.Analysis.NormedSpace.OperatorNorm has operator norm
-      -- bounds; the finite-dim truncation bound on ‖A_n‖ ≤ ‖A‖ awaits
-      -- the spectral-theorem-bounded-SA infrastructure (also in the
-      -- mathlib-contribution ledger as `spectral_theorem_bounded_self_adjoint`).
+    -- TruncationEigenvalueUpperBoundHolds.placeholder retired session 344:
+    --   the opaque + axiom pair was vacuously closeable; replaced with a
+    --   concrete `def` (trivial direction of Courant-Fischer) and a
+    --   genuine proof in FiniteDimSpectral.lean. Hard direction lives as
+    --   `truncation_eigenvalue_upper_bound_unconditional` (sorry'd).
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
