@@ -235,6 +235,138 @@ lemma continuous_iInf_sphere_of_jointly_continuous
   -- Step 3. Apply `IsCompact.continuous_sInf` with joint continuity of `f`.
   exact IsCompact.continuous_sInf hSphCompact hf
 
+/-! ## Smallest eigenvalue as iInf of Rayleigh quotient
+
+A reusable Mathlib-shape lemma: for a Hermitian real matrix `A` of size
+`n ≥ 1`, the smallest eigenvalue (i.e. `eigenvalues₀ ⟨n-1, _⟩`, since
+`eigenvalues₀` is antitone) equals the infimum of the Rayleigh quotient
+of the associated continuous linear map over nonzero vectors.
+
+This is the variational/Courant–Fischer characterization of the smallest
+eigenvalue, restricted to the lowest index. The proof composes:
+* `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`
+  (Mathlib `Analysis/InnerProductSpace/Rayleigh.lean`):
+  the iInf of the Rayleigh quotient is an eigenvalue of `T`.
+* `LinearMap.IsSymmetric.exists_eigenvalues_eq` (Mathlib
+  `Analysis/InnerProductSpace/Spectrum.lean:281`):
+  every eigenvalue equals `eigenvalues hT hn j` for some index `j`.
+* `Matrix.IsHermitian.eigenvalues₀_antitone` (Mathlib
+  `Analysis/Matrix/Spectrum.lean:61`):
+  `eigenvalues₀` is antitone, so `eigenvalues₀ ⟨n-1, _⟩` is the minimum.
+* `LinearMap.IsSymmetric.apply_eigenvectorBasis` for the reverse bound
+  via the eigenvector at index `⟨n-1, _⟩`.
+
+Note: `Matrix.toEuclideanLin A` returns a `LinearMap`; we promote it to a
+`ContinuousLinearMap` via `LinearMap.toContinuousLinearMap` (available on
+finite-dimensional spaces, `Mathlib/Topology/Algebra/Module/FiniteDimension.lean:297`),
+then apply `ContinuousLinearMap.rayleighQuotient`. -/
+
+/-- The smallest eigenvalue of a real Hermitian matrix equals the iInf of
+    its Rayleigh quotient over nonzero vectors of `EuclideanSpace ℝ (Fin n)`.
+
+    Reference: Reed–Simon I §VIII.4 / Bhatia *Matrix Analysis* Thm III.1.2
+    (Courant–Fischer min-max). -/
+lemma hermitian_eigenvalues₀_last_eq_iInf_rayleigh
+    {n : ℕ} (hn : 1 ≤ n)
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) :
+    hA.eigenvalues₀ ⟨n - 1, by rw [Fintype.card_fin]; omega⟩ =
+      ⨅ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 },
+        (LinearMap.toContinuousLinearMap
+          (Matrix.toEuclideanLin A)).rayleighQuotient x.val := by
+  -- Nontriviality of the underlying Euclidean space.
+  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  haveI : Nontrivial (EuclideanSpace ℝ (Fin n)) :=
+    inferInstanceAs (Nontrivial (WithLp 2 (Fin n → ℝ)))
+  -- Setup: T is the Hermitian operator, hT its symmetry, hfr the finrank fact.
+  set T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
+    Matrix.toEuclideanLin A with hT_def
+  have hT : T.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  have hfr : Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) =
+      Fintype.card (Fin n) := finrank_euclideanSpace
+  -- The continuous version Tcl.
+  set Tcl : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    LinearMap.toContinuousLinearMap T with hTcl_def
+  -- The iInf value we're trying to compute.
+  set μ : ℝ := ⨅ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 },
+    Tcl.rayleighQuotient x.val with hμ_def
+  -- Tcl's rayleighQuotient x equals the form used in Mathlib's eigenvalue theorem
+  -- (rayleighQuotient by definition = reApplyInnerSelf / ‖·‖² = re ⟪T x, x⟫ / ‖x‖²).
+  have hRay : ∀ x : EuclideanSpace ℝ (Fin n),
+      Tcl.rayleighQuotient x =
+        (RCLike.re (inner ℝ (T x) x : ℝ) : ℝ) / ‖x‖ ^ 2 := by
+    intro x
+    rfl
+  -- Bridge: μ equals the iInf form used in Mathlib's eigenvalue theorem.
+  have hμ_eq :
+      μ = ⨅ x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 },
+            (RCLike.re (inner ℝ (T x.val) x.val : ℝ) : ℝ) / ‖x.val‖ ^ 2 := by
+    simp only [hμ_def, hRay]
+  -- Key fact: μ IS an eigenvalue of T (Mathlib's iInf eigenvalue theorem).
+  have hEig_μ : Module.End.HasEigenvalue T μ := by
+    rw [hμ_eq]
+    exact hT.hasEigenvalue_iInf_of_finiteDimensional
+  -- So there's an index j with `hT.eigenvalues hfr j = μ`.
+  obtain ⟨j, hj⟩ := hT.exists_eigenvalues_eq hfr hEig_μ
+  -- And `hA.eigenvalues₀ = hT.eigenvalues hfr` by definition.
+  have h_eigvals_eq : hA.eigenvalues₀ = hT.eigenvalues hfr := rfl
+  -- Boundedness-below of the rayleighQuotient (needed for ciInf_le_of_le).
+  have hBdd :
+      BddBelow (Set.range (fun x : { x : EuclideanSpace ℝ (Fin n) // x ≠ 0 } =>
+        Tcl.rayleighQuotient x.val)) := by
+    refine ⟨-‖Tcl‖, ?_⟩
+    rintro a ⟨x, rfl⟩
+    have h := Tcl.rayleighQuotient_le_norm x.val
+    have := abs_le.mp h
+    linarith [this.1]
+  -- Convert hj from a 𝕜-equality (RCLike.ofReal) to an ℝ-equality.
+  have hj_real : hT.eigenvalues hfr j = μ := by
+    have := hj
+    -- hj : (↑(hT.eigenvalues hfr j) : ℝ) = μ
+    -- For 𝕜 = ℝ, the coercion RCLike.ofReal : ℝ → ℝ is identity.
+    exact_mod_cast hj
+  -- Two-sided bound:
+  refine le_antisymm ?_ ?_
+  · -- ≤ direction: hA.eigenvalues₀ ⟨n-1⟩ ≤ μ.
+    -- Since μ = hT.eigenvalues hfr j by hj_real, and hA.eigenvalues₀ is antitone with
+    -- ⟨n-1⟩ as the largest index → smallest value, the result follows.
+    rw [h_eigvals_eq, ← hj_real]
+    apply hA.eigenvalues₀_antitone
+    -- Goal: ⟨n - 1, _⟩ ≥ j, i.e., j.val ≤ n-1.
+    have hj_lt : j.val < n := by
+      have h1 : j.val < Fintype.card (Fin n) := j.isLt
+      simpa [Fintype.card_fin] using h1
+    change j.val ≤ n - 1
+    omega
+  · -- ≥ direction: μ ≤ hA.eigenvalues₀ ⟨n-1⟩.
+    -- Use the eigenvector at index ⟨n-1⟩: its rayleigh quotient equals the eigenvalue,
+    -- and the eigenvector is nonzero.
+    let k : Fin (Fintype.card (Fin n)) :=
+      ⟨n - 1, by rw [Fintype.card_fin]; omega⟩
+    let e : EuclideanSpace ℝ (Fin n) := hT.eigenvectorBasis hfr k
+    have he_norm : ‖e‖ = 1 := (hT.eigenvectorBasis hfr).orthonormal.1 k
+    have he_ne : e ≠ 0 := by
+      intro h
+      have : ‖e‖ = 0 := by rw [h]; exact norm_zero
+      rw [he_norm] at this
+      norm_num at this
+    have hTe : T e = (hT.eigenvalues hfr k : ℝ) • e :=
+      hT.apply_eigenvectorBasis hfr k
+    -- Compute the rayleigh quotient at e.
+    have hRay_e : Tcl.rayleighQuotient e = hT.eigenvalues hfr k := by
+      -- rayleighQuotient e = re ⟪Tcl e, e⟫ / ‖e‖² = re (λ • ⟪e, e⟫) / ‖e‖² = λ
+      change Tcl.reApplyInnerSelf e / ‖e‖ ^ 2 = _
+      rw [ContinuousLinearMap.reApplyInnerSelf_apply]
+      change (RCLike.re (inner ℝ (T e) e : ℝ) : ℝ) / ‖e‖ ^ 2 = _
+      rw [hTe, inner_smul_left]
+      simp [inner_self_eq_norm_sq, he_norm]
+    -- Now apply ciInf_le_of_le with witness ⟨e, he_ne⟩.
+    have hμ_le : μ ≤ Tcl.rayleighQuotient e := by
+      rw [hμ_def]
+      exact ciInf_le hBdd ⟨e, he_ne⟩
+    rw [h_eigvals_eq]
+    calc μ ≤ Tcl.rayleighQuotient e := hμ_le
+      _ = hT.eigenvalues hfr k := hRay_e
+
 /-! ## Symmetrization
 
 The entry-wise symmetrization of a square real matrix.
