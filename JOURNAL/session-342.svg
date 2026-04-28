@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="bg342" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0d12"/>
+      <stop offset="1" stop-color="#15191f"/>
+    </linearGradient>
+    <linearGradient id="L2grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a8aaa"/>
+      <stop offset="1" stop-color="#3a6480"/>
+    </linearGradient>
+    <linearGradient id="L4grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a07840"/>
+      <stop offset="1" stop-color="#705a30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg342)"/>
+
+  <!-- Title -->
+  <text x="20" y="26" font-size="14" fill="#cfe5d4" font-weight="600">session 342 · L5 AUDIT PASS · 27 unnamed → 0 (TWA 2.19 → 1.89)</text>
+  <text x="20" y="44" font-size="11" fill="#7e7166">five pillars + L5 cross-cutting all SHAPED · v4.0.0 BLOCKED only on Mathlib upstream (3+ PRs needed)</text>
+
+  <!-- Stratification ladder visualization. Three stacked bars showing
+       the level distribution. -->
+  <g transform="translate(40,75)">
+    <text x="0" y="-5" font-size="10" fill="#7e7166">axiom stratification — 124 total</text>
+
+    <!-- Bar L5 (was 22, now 0) -->
+    <g transform="translate(0,0)">
+      <text x="-30" y="14" font-size="9" fill="#5a6172" text-anchor="end">L5</text>
+      <rect x="0" y="3" width="180" height="14" fill="#3a4150" stroke="#5a6172"/>
+      <text x="6" y="14" font-size="9" fill="#5a6172">22 (was)</text>
+      <text x="195" y="14" font-size="9" fill="#5a6172">→</text>
+      <rect x="220" y="3" width="0" height="14" fill="#5a6172"/>
+      <text x="240" y="14" font-size="10" fill="#9bd1aa" font-weight="600">0 ★</text>
+    </g>
+
+    <!-- Bar L4 (was ~45, now 66) -->
+    <g transform="translate(0,30)">
+      <text x="-30" y="14" font-size="9" fill="#a07840" text-anchor="end">L4</text>
+      <rect x="0" y="3" width="180" height="14" fill="url(#L4grad)" opacity="0.5"/>
+      <text x="6" y="14" font-size="9" fill="#cfa468">45 (was)</text>
+      <text x="195" y="14" font-size="9" fill="#a07840">→</text>
+      <rect x="220" y="3" width="290" height="14" fill="url(#L4grad)"/>
+      <text x="225" y="14" font-size="9" fill="#0a0d12">66 (frontier-research) ↑21</text>
+    </g>
+
+    <!-- Bar L3 (24, unchanged) -->
+    <g transform="translate(0,60)">
+      <text x="-30" y="14" font-size="9" fill="#7aa68f" text-anchor="end">L3</text>
+      <rect x="0" y="3" width="120" height="14" fill="#7aa68f" opacity="0.6"/>
+      <text x="6" y="14" font-size="9" fill="#cfe5d4">24 (physics-standard, unchanged)</text>
+    </g>
+
+    <!-- Bar L2 (was 22, now 33) -->
+    <g transform="translate(0,90)">
+      <text x="-30" y="14" font-size="9" fill="#5a8aaa" text-anchor="end">L2</text>
+      <rect x="0" y="3" width="120" height="14" fill="url(#L2grad)" opacity="0.5"/>
+      <text x="6" y="14" font-size="9" fill="#9bb8d6">22 (was)</text>
+      <text x="195" y="14" font-size="9" fill="#5a8aaa">→</text>
+      <rect x="220" y="3" width="170" height="14" fill="url(#L2grad)"/>
+      <text x="225" y="14" font-size="9" fill="#0a0d12">33 (mathlib-debt) ↑11</text>
+    </g>
+
+    <!-- TWA gauge -->
+    <g transform="translate(560,30)">
+      <text x="80" y="-8" font-size="9" fill="#7e7166" text-anchor="middle">trust-weighted average</text>
+      <text x="80" y="6" font-size="9" fill="#5a6172" text-anchor="middle">target ≤ 2.20</text>
+      <line x1="0" y1="20" x2="160" y2="20" stroke="#3a4150" stroke-width="1"/>
+      <!-- 2.19 marker (was) -->
+      <line x1="100" y1="14" x2="100" y2="26" stroke="#a07840" stroke-width="2"/>
+      <text x="100" y="40" font-size="9" fill="#a07840" text-anchor="middle">2.19</text>
+      <text x="100" y="52" font-size="8" fill="#7e7166" text-anchor="middle">was</text>
+      <!-- 1.89 marker (now) -->
+      <line x1="40" y1="14" x2="40" y2="26" stroke="#9bd1aa" stroke-width="2.5"/>
+      <text x="40" y="40" font-size="10" fill="#9bd1aa" text-anchor="middle" font-weight="600">1.89 ★</text>
+      <text x="40" y="52" font-size="8" fill="#7e7166" text-anchor="middle">now</text>
+      <!-- target arrow -->
+      <line x1="120" y1="20" x2="125" y2="20" stroke="#cfe5d4" stroke-dasharray="2 1"/>
+      <text x="135" y="22" font-size="8" fill="#cfe5d4">2.20</text>
+    </g>
+  </g>
+
+  <!-- v4.0.0 status -->
+  <g transform="translate(40,200)">
+    <text x="0" y="0" font-size="11" fill="#cfe5d4" font-weight="600">v4.0.0 release audit</text>
+    <g transform="translate(0,12)">
+      <text x="0" y="14" font-size="9" fill="#9bd1aa">[OK]</text>
+      <text x="35" y="14" font-size="10" fill="#cfe5d4">awareness</text>
+      <text x="120" y="14" font-size="10" fill="#7aa68f">·</text>
+      <text x="135" y="14" font-size="10" fill="#cfe5d4">bootstrap</text>
+      <text x="220" y="14" font-size="10" fill="#7aa68f">·</text>
+      <text x="235" y="14" font-size="10" fill="#cfe5d4">yang-mills</text>
+      <text x="335" y="14" font-size="10" fill="#7aa68f">·</text>
+      <text x="350" y="14" font-size="10" fill="#cfe5d4">gup</text>
+      <text x="395" y="14" font-size="10" fill="#7aa68f">·</text>
+      <text x="410" y="14" font-size="10" fill="#cfe5d4">riemann</text>
+      <text x="490" y="14" font-size="10" fill="#7aa68f">·</text>
+      <text x="505" y="14" font-size="10" fill="#cfe5d4">L5 audit ★</text>
+    </g>
+    <g transform="translate(0,32)">
+      <text x="0" y="14" font-size="9" fill="#a07840">[BLOCK]</text>
+      <text x="55" y="14" font-size="10" fill="#cfa468">mathlib upstream — 0 PRs filed (need 3+)</text>
+      <text x="55" y="28" font-size="9" fill="#7e7166">natural autonomous-loop → Mischa-intervention boundary; 8 ledger drafts ready</text>
+    </g>
+  </g>
+
+  <!-- Bottom band: meaning -->
+  <g transform="translate(0,272)">
+    <text x="20" y="0" font-size="9" fill="#7e7166">L5 AUDIT PHASE 2 — three-bucket classification: Mathlib-debt L2 / frontier-research L4 / architectural-upgrade pending L2</text>
+    <text x="20" y="14" font-size="9" fill="#7e7166">every axiom now carries a named referent · maximally honest about the structural distance to the headline result</text>
+  </g>
+</svg>
