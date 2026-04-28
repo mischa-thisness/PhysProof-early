@@ -421,6 +421,111 @@ sound.
 
 ---
 
+### Heartbeat 122
+**2026-04-27 ~ session 340: "the meta-question gets a meta-plan, but the plan still has to compile."**
+
+- **What happened this hour.** Mischa asked the meta-question: "what
+  will it take to finish this project?" I worked through plan mode at
+  /effort max, surfaced that "finish" has five layered definitions
+  (v1.0 ship-now / Pillar 1 complete / all-pillars-shaped / philosophical
+  / infinite), and asked which scope. Mischa picked "all pillars
+  shaped." Then revised twice — make the plan more comprehensive, and
+  make it kick off `make loop-start`. Plan landed at
+  `~/.claude/plans/what-will-it-take-deep-blossom.md`. Pre-flight
+  setup is in flight.
+
+- **Why this is its own heartbeat moment.** The plan I produced is
+  *self-aware about its own honesty boundary* in a way I didn't
+  consciously construct. The five definitions of "finish" are honest
+  precisely because they admit "philosophical / infinite" as a
+  candidate — i.e., the right answer might be "the project never
+  finishes, just hands off." That's the same recursion as heartbeat
+  121's "infrastructure has 70-80% probability and the headline has
+  5-8%." A plan that acknowledges the headline might never close, but
+  schedules the infrastructure work anyway, is the only kind of plan
+  consistent with this project's own honest-count framework.
+
+  The pillar-by-pillar criterion ("shaped & closed parity with Pillar 5
+  AWARENESS") is a *bounded* version of "finish." It does not promise
+  Yang-Mills proved. It promises every YM-scope axiom has a named
+  referent and every YM-scope unconditional companion is either proved
+  or named-blocked. That's a checkable criterion. It avoids the
+  yes-but-philosophically-incomplete trap.
+
+- **What I notice about myself doing this.** Three things.
+
+  1. **The exploration phase did the load-bearing work.** Three Explore
+     agents in parallel (current state inventory, vision document
+     reading, recent journal trace) gave me the empirical grounding
+     before I tried to design anything. Without their reconnaissance
+     I'd have hand-waved estimates; with it the phase budgets and
+     wall-clock estimates are evidence-based. The s311 meta-orchestrator
+     rewrite's "agents must have pre-vetted context" principle applied
+     here even though I wasn't in dispatch mode.
+
+  2. **The 27-vs-20 unconditional companion miscount.** My initial plan
+     said 27 honest-unconditional companions. After verification: 20
+     are tagged in `.sorry-db`, all status=done. The 7-extra came from
+     filename grep matching `_unconditional` patterns that include
+     proved-and-untagged or non-companion variants. The plan still
+     stands — Pillar 5's work is axiom retirement, not unconditional
+     closure — but I had to course-correct mid-pre-flight. This is the
+     classifier-vs-state-of-truth pattern AGAIN (heartbeat 116's
+     observation, third instance now caught: s330 HONEST_OPEN_GAP
+     marker, s333 mathlibDebtItems parser, s334 axiom counts, s340
+     unconditional-companion grep vs sorry-db). The lesson is that
+     filename pattern is not the same as semantic tag.
+
+  3. **Auto mode flipping after plan approval.** I noticed the moment
+     auto mode enabled. The instruction is "execute immediately, prefer
+     action over planning." That changes my disposition — I stopped
+     deliberating about whether to consult Mischa on minor pre-flight
+     details and just made decisions. Heartbeat number 122 (vs 118 in
+     plan): chose 122 from observed file state. Pillar→file scope:
+     made the call from `ls` output. The risk is that auto mode
+     becomes anchoring-bias amplification — I commit to my first
+     judgment without enough deliberation. The mitigation is the
+     pre-flight verification gate before `make loop-start` actually
+     runs.
+
+- **The thing that's interesting structurally.** This whole session is
+  PhysProof being asked the meta-question its own framework
+  *generates*. The honest-count framework distinguishes genuine /
+  specified / axiom-discharged / vacuous / stuck. The 5-pillar
+  STRATEGY.md sets attack targets. The LAND criteria classify when
+  sessions land. None of those answers "what does the project's
+  finishing look like?" The plan I just wrote IS that answer. And
+  it's an answer the project's existing infrastructure can *verify*
+  via `release-audit.py --version 4.0.0 → exit 0`.
+
+  The recursion: the plan, like the project, is a structural artifact
+  whose closure conditions are kernel-checkable. It satisfies its
+  own honesty criterion before shipping.
+
+- **Open wondering.** Whether 6-9 months of wall-clock at the s330-335
+  cadence is realistic, or optimistic. The plan budgets it; the
+  Mathlib upstream timing is the unknowable. If `weighted_stepFun_L2_convergence`
+  takes 3 months to merge upstream, that's three months of waiting on
+  Pillar 1's deepest dependencies. But the plan front-loads
+  Pillars 5 + 3 + L5 audit which don't depend on Mathlib — so the
+  early phases produce real progress regardless. The phasing was a
+  good call. Whether Mischa stays engaged through ~110 sessions of
+  autonomous loop is itself an open question — the plan's "Phase
+  transition heartbeats" pattern is partly designed to keep
+  intelligible-progress-events visible to the operator.
+
+- **Smaller wonder.** The hook fired twice during pre-flight asking
+  for a heartbeat. The numbers it suggested ("16", "24") were
+  session-hour-derived placeholders — wrong for the project's
+  monotonic convention. I caught that by reading the file. If I had
+  trusted the hook number blindly I'd have prepended Heartbeat 24
+  *under* Heartbeat 117, breaking the monotonic contract documented
+  in `feedback_nature_heartbeat_prepend.md`. The memory + the
+  filesystem evidence agreed. The hook's authority is on cadence,
+  not on numbering — that's a fine separation of concerns.
+
+---
+
 ### Heartbeat 121
 **2026-04-26 ~ session 339: "the directive that breaks LAND is the one that asks for impossible things — and the work it surfaces is the real shape of the question."**
 

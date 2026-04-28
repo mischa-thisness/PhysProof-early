@@ -56,11 +56,55 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
+ACTIVE_PILLAR_PATH = PROJECT_DIR / ".active-pillar"
 
 sys.path.insert(0, str(PROJECT_DIR / "scripts"))
 from _sorry_classify import classify, is_fatigued_blocker, is_permanent  # noqa: E402
 
 BENCHMARK_DOMAIN_FLOOR = 20  # experiments per non-`other` domain for domain balance
+
+
+def _read_active_pillar() -> Optional[str]:
+    """Return the active pillar name from `.active-pillar`, if present.
+
+    Session 340 introduced `--pillar-active` mode for the all-pillars-shaped
+    campaign. When `.active-pillar` exists and the named pillar has open
+    blockers per release-audit.py, regime is forced to PROOF (campaign work
+    overrides the default LAND verdict that the empty attackable-sorry
+    pool would otherwise produce). Without `.active-pillar`, behaviour is
+    unchanged from session 308.
+    """
+    if not ACTIVE_PILLAR_PATH.exists():
+        return None
+    try:
+        name = ACTIVE_PILLAR_PATH.read_text(encoding="utf-8").strip()
+    except Exception:
+        return None
+    return name or None
+
+
+def _pillar_blocker_count(pillar: str) -> Optional[int]:
+    """Count remaining blockers for a pillar via release-audit.py.
+
+    Returns None if the audit script can't be invoked (treat as no override).
+    """
+    script = PROJECT_DIR / "scripts" / "release-audit.py"
+    if not script.exists():
+        return None
+    import subprocess
+    try:
+        r = subprocess.run(
+            ["python3", str(script), "--what-blocks", pillar, "--json"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True,
+            timeout=30, check=False,
+        )
+        if r.returncode not in (0, 1):  # 0 = shaped, 1 = blocked, 2+ = error
+            return None
+        payload = json.loads(r.stdout or "{}")
+        blockers = payload.get("blockers") or []
+        return len(blockers)
+    except Exception:
+        return None
 
 
 def _load_sorry_db() -> Optional[dict]:
@@ -173,8 +217,21 @@ def detect() -> dict:
 
     zero_commit_streak = _loop_consecutive_zero_commits()
 
+    # Pillar-active campaign override (session 340).
+    # When `.active-pillar` exists and the active pillar has open blockers,
+    # regime is forced to PROOF — the campaign work overrides the default
+    # LAND verdict that an empty attackable-sorry pool would produce.
+    active_pillar = _read_active_pillar()
+    pillar_blockers = _pillar_blocker_count(active_pillar) if active_pillar else None
+
     # Regime decision tree
-    if attackable > 0:
+    if active_pillar and pillar_blockers and pillar_blockers > 0:
+        regime = "PROOF"
+        reason = (f"all-pillars-shaped campaign: pillar={active_pillar} "
+                  f"has {pillar_blockers} blocker(s); see release-audit.py "
+                  f"--what-blocks {active_pillar}")
+        confidence = "high"
+    elif attackable > 0:
         regime = "PROOF"
         reason = f"{attackable} attackable sorry(s) available"
         confidence = "high" if attackable >= 3 else "medium"
@@ -203,6 +260,8 @@ def detect() -> dict:
         "permanent": permanent,
         "housekeeping_signals": housekeeping_signals,
         "zero_commit_streak": zero_commit_streak,
+        "active_pillar": active_pillar,
+        "pillar_blockers": pillar_blockers,
     }
 
 
@@ -223,6 +282,26 @@ def format_capsule(data: dict) -> str:
         "",
         f"Sorry classes — {counts}",
     ]
+    active_pillar = data.get("active_pillar")
+    pillar_blockers = data.get("pillar_blockers")
+    if active_pillar:
+        lines.append("")
+        if pillar_blockers and pillar_blockers > 0:
+            lines.append(
+                f"All-pillars-shaped campaign — active pillar: **{active_pillar}** "
+                f"({pillar_blockers} blocker(s); run `python3 scripts/release-audit.py "
+                f"--what-blocks {active_pillar}` for the list)"
+            )
+        elif pillar_blockers == 0:
+            lines.append(
+                f"All-pillars-shaped campaign — active pillar: **{active_pillar}** "
+                f"is SHAPED. Phase transition: edit `.active-pillar` to next pillar."
+            )
+        else:
+            lines.append(
+                f"All-pillars-shaped campaign — active pillar: **{active_pillar}** "
+                f"(audit unavailable; falling back to default regime detection)"
+            )
     if hk:
         lines.append("")
         lines.append("Housekeeping signals detected:")

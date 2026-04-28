@@ -105,6 +105,38 @@ The P0 target lives in `.priority-ranking.json` and is rendered into the
 next briefing automatically. Write your observation about X into the
 session journal tail instead.
 
+## All-pillars-shaped campaign mechanism (session 340+)
+
+When `.active-pillar` exists at repo root, the autonomous loop is in
+campaign mode. The mechanism is mechanism-only (per the doc's discipline
+above) — no target lists, just the rules of the system:
+
+- **`.active-pillar`** — one-line file naming the currently-active pillar
+  (`awareness`, `bootstrap`, `yang-mills`, `gup`, `riemann`).
+- **`docs/pillar-criteria.json`** — source of truth for completion
+  criteria. Mirror at `docs/PILLAR-COMPLETION-CRITERIA.md`.
+- **`scripts/release-audit.py --what-blocks <pillar>`** — lists remaining
+  blockers (axioms needing named referents, theorems needing proof or
+  blocker-tag, Mathlib upstream PRs to file). Each iteration's briefing
+  surfaces these as the campaign's target candidates.
+- **`scripts/regime-detect.py`** — when `.active-pillar` is present and
+  the named pillar has open blockers, regime is forced to PROOF
+  (overrides default LAND verdict from empty attackable-sorry pool).
+- **Phase transitions** — when `release-audit.py --pillar X` exits 0
+  (verdict=SHAPED), edit `.active-pillar` to the next pillar name per
+  the criteria-doc ordering. Append a heartbeat declaring the
+  transition.
+- **Mathlib upstream campaign** — `scripts/mathlib-contribution-tracker.py`
+  ledger captures upstream PRs filed; `release-audit.py --version 4.0.0`
+  treats the ledger as a release-gate.
+
+The campaign ends when `release-audit.py --version 4.0.0` exits 0 OR
+Mischa explicitly removes `.active-pillar`.
+
+The plan that introduced this mechanism is at
+`~/.claude/plans/what-will-it-take-deep-blossom.md`. Heartbeat 122 records
+the meta-context for the campaign's beginning.
+
 ## Historical
 
 The session-237 enumeration lives at
