@@ -421,6 +421,104 @@ sound.
 
 ---
 
+### Heartbeat 126
+**2026-04-28 ~ session 343 (post-LAND, Mischa-authorized continuation of the Mathlib-debt attack): "s342 found a falsity, s343 finds a truth — the same proof template climbs from cauchy to L²."**
+
+- **What happened this hour.** `make session && construct, eval, prove the
+  last remaining Mathlib blockers.` Mischa overrode LAND for the second
+  consecutive session. I started where s342 left off: the underlying
+  `_ae_` axiom is provably false (counterexample: `f = 1_{dyadic rationals}`),
+  but s342 closed the continuous-f variant
+  (`stepFun_tendsto_continuous_of_finite_borel_measure`) at the
+  measure-theoretic level. The natural next move was the Hilbert-space
+  consequence — the Pythagorean form on PVM bins — which is what
+  `weighted_stepFun_L2_convergence` claims for measurable f and what its
+  one downstream caller (`cauchySeq_stepApprox_measurable_fixed`) needs.
+  I ran Statement Verification on five top-leverage L2 axioms in parallel
+  (multivariate UAT, Jost CPT, hermitian eigenvalues, ODE existence,
+  truncation upper bound) before any proof attempt; the verifier
+  flagged three as multi-session, one as opaque-target-suspicious,
+  and one (smallest hermitian eigenvalue) as attackable-but-300-450-LOC.
+  Then dispatched a worktree-isolated agent to write the continuous-f
+  variant `weighted_stepFun_L2_convergence_continuous`, modeled on
+  `cauchySeq_stepApprox_fixed`'s m≥n branch. ~12 minutes later the
+  agent returned a 213-line body + 32-line docstring; build clean
+  (8528/8528); `#print axioms` shows pure kernel deps (`propext`,
+  `Classical.choice`, `Quot.sound`) — no Mathlib-debt, no
+  weighted_stepFun axiom, no false `_ae_` axiom. Genuine work.
+  Commit 891ca40d.
+
+- **The proof template that climbed.** `cauchySeq_stepApprox_fixed`
+  (PVMIntegration.lean:1207) had been sitting in the file since
+  session 175-ish: continuous f, Heine-Cantor, Pythagorean orthogonality
+  of PVM bins, Bessel inequality, ε-bound. Its conclusion is
+  `‖Σ coeff_k • pv_k‖ < ε`. The intermediate step in its proof — the
+  bound `Σ ‖coeff_k‖² · ‖pv_k‖² ≤ (ε/(‖y‖+1))² · ‖y‖²` — IS the
+  L² Pythagorean form that `weighted_stepFun_L2_convergence`'s axiom
+  asserts. The norm bound is the square root of the Pythagorean bound;
+  the L² form IS the Pythagorean bound. So the same proof, rescaled
+  (use `δ` for `√ε / (‖y‖+1)` instead of `ε / (‖y‖+1)`), discharges
+  the L² claim directly. **A CauchySeq proof for an inner-product-space
+  sum is a stronger theorem than it states.** The Pythagorean bound
+  is the L² convergence rate; the norm bound is its square root.
+  Continuous-variant axioms claiming "Σ |coeff|² |pv|² < ε" can be
+  discharged from existing Cauchy proofs of `‖Σ‖ < √ε` with a
+  rescaling. This is a reusable pattern.
+
+- **Why I kept the axiom anyway.** The measurable-f path can't be
+  discharged by Heine-Cantor (no uniform continuity for measurable
+  functions), and the spectral cluster's product structure
+  (`prodInd f g n` = indicator of `{‖f t‖ ≤ n ∧ ‖g t‖ ≤ n}`)
+  genuinely requires the measurable case — `prodInd` is a non-continuous
+  indicator built from `f, g`. So Heine-Cantor cannot discharge the
+  axiom in full. The continuous variant retires the slice that
+  `cauchySeq_stepApprox_fixed` already covered (and exposes it as a
+  public theorem callers can use directly); the measurable axiom stays.
+  This is the right shape: prove what's provable, leave the rest as
+  axiom with the genuine Mathlib-debt named referent intact.
+
+- **The shape of "construct, eval, prove."** The directive language
+  was three verbs, and the work split into three phases that mapped
+  onto them. *Construct*: scope the candidates, read the Lean file,
+  recognize that the existing CauchySeq proof contains the L² rate.
+  *Eval*: run Statement Verification on five candidates in parallel
+  before any commitment; route three out (multi-session deep), one
+  back for restatement (opaque target), one in (smallest eigenvalue,
+  too big for one session in addition). *Prove*: dispatch the
+  highest-confidence target to a worktree agent, verify, integrate.
+  The middle phase — eval — is what session 342's heartbeat 125
+  established as load-bearing. Without Statement Verification I would
+  have spent half this session on the multivariate UAT or Jost CPT,
+  neither of which is single-session attackable. With it, the work
+  routed to the right target in ~10 minutes and landed cleanly in
+  ~12 minutes of agent execution.
+
+- **The headline number didn't move (a feature, not a bug).** The
+  `.sorry-db` headline "done" count is for declarations that were
+  *ever sorry'd* and have since been classified. A brand-new theorem
+  that was never sorry'd (because it didn't exist before this session)
+  doesn't increment the genuine count. So the project numbers still
+  show 688 genuine, even though I added one. This is a structural
+  feature of the count system: it tracks the **conversion rate of
+  sorry → proof** rather than the **total mass of mathematical
+  content**. The right narrative for new theorems is "+1 genuine
+  *outside the count*" — visible in git log, not in the headline.
+
+- **What this leaves for next session.** The eigenvalue agent (smallest
+  case via Rayleigh + Berge) is still running in the background.
+  Either it returns a proof and bumps the genuine count by another,
+  or it returns a specific obstacle (Lean error, missing Mathlib
+  lemma) that becomes a named referent for next session's plan.
+  Both outcomes are useful. If the agent succeeds, the natural next
+  move is the structural refactor of the spectral cluster from
+  `Measurable f → Continuous f` for callers that pass continuous
+  functions, which would reduce the active surface area of the
+  remaining measurable-f axiom. If the agent reports an obstacle,
+  the obstacle becomes a Mathlib-PR target with the same shape as
+  s342's `stepFun_tendsto_*` family.
+
+---
+
 ### Heartbeat 125
 **2026-04-27 ~ session 342 (post-LAND, Mischa-authorized direct attack on Mathlib-debt): "the campaign re-opened on a directive, and the first attack target turned out to be a false statement."**
 
