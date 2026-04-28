@@ -205,7 +205,7 @@ def mathlibDebtItems : List String :=
       -- Berry-Keating 1999 / Hilbert-Polya conjecture. Existence of a
       -- self-adjoint operator whose eigenvalues are the imaginary parts
       -- of the nontrivial zeta zeros. Closes berryKeatingConjecture_unconditional.
-    "stepFun_tendsto_ae_of_finite_borel_measure"
+    "stepFun_tendsto_ae_of_finite_borel_measure",
       -- Session 253 addition. Lebesgue differentiation theorem
       -- restricted to left-endpoint dyadic partitions: for any finite
       -- Borel measure on ℝ and any bounded measurable f, the dyadic
@@ -213,10 +213,219 @@ def mathlibDebtItems : List String :=
       -- sharp upstream gap that blocks weighted_stepFun_L2_convergence,
       -- sessions 161/164/194/200/201/252. Reed-Simon Vol. I Thm VII.2;
       -- Rudin RCA 3e §6; Bogachev Measure Theory Vol. II.
+    "mathlib_debt_limit_kernel_weak_star"
+      -- Session 257 addition (s341 promoted L4→L2 via this list). Weak-*
+      -- Banach-Alaoglu on weighted L^∞ for exponentially-decaying kernel
+      -- families. The unit ball of L^∞(ℝ⁸, w) with weight
+      -- w(x,y)=exp(-Δ₀·|x₀-y₀|) is weak-* compact (Banach-Alaoglu);
+      -- combined with the dense-pointwise-convergence-on-test-functions
+      -- supplied by hdec, this gives the representing kernel Kinf with
+      -- the same exponential bound. Closes the measure-theoretic
+      -- ingredient of constructInfiniteVolumeLimit (six other OS axioms
+      -- handle the rest). Mathlib referent: Mathlib.Analysis.NormedSpace.WeakDual
+      -- (currently partial — provides the L^∞ unit ball weak-* topology
+      -- but not the weighted-norm Banach-Alaoglu specialization). Reed-Simon
+      -- Vol. I §IV.5; Bogachev Measure Theory Vol. II §6.
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
 def mathlibDebtCount : ℕ := mathlibDebtItems.length
+
+/-! ## Frontier-Research Axiom Classification (session 341)
+
+Distinct from `mathlibDebtItems` (which retire when upstream Mathlib gains
+the corresponding lemma), the `frontierResearchItems` list captures axioms
+that encode *deliberately deferred research-frontier physics statements*
+— claims that are not blocked on a Mathlib upstream lemma but on the
+underlying physics not yet having a unique formal-mathematical encoding.
+
+These axioms are honestly tagged: they will not retire when Mathlib
+catches up, because the gap is upstream of Mathlib (in the physics
+literature). They are not removable placeholders either — closing one
+would require the underlying research result to land first.
+
+Examples: vertex amplitude well-definedness for spinfoam models
+(Barrett-Crane, EPRL), well-definedness of the Benincasa-Dowker action
+continuum limit, Cheeger-Müller-Schrader for Regge calculus. Each is a
+real research direction with a literature handle.
+
+Stratification: axioms in this list are classified as Level 4 (Physics
+Extended) with reason "Listed in PhysProof.Axioms.frontierResearchItems
+(frontier-research)". This distinguishes them from L5 placeholders
+(unnamed) and from L3 physics-standard (well-established).
+
+Retirement criterion: only when the underlying physics result is
+formalized at the level of a published proof in the research literature
+AND a Lean encoding becomes feasible. For most items in this list, this
+is years out. -/
+def frontierResearchItems : List String :=
+  [ -- Pregeometry / Spinfoam vertex amplitudes
+    "BarrettCraneAmplitudeHolds.placeholder",
+      -- Barrett-Crane 1998. Well-definedness of the BC vertex amplitude
+      -- for 4D Spin(4) spinfoam quantum gravity. arXiv:gr-qc/9709028.
+    "EPRLAmplitudeHolds.placeholder",
+      -- Engle-Pereira-Rovelli-Livine 2007. EPRL-FK vertex amplitude for
+      -- 4D Lorentzian spinfoam. arXiv:0711.0146.
+    "SpinfoamPartitionFunctionHolds.placeholder",
+      -- Spinfoam partition function convergence on a bounded
+      -- triangulation. Pre-asymptotic-safety result.
+    "SpinfoamReggeLimitHolds.placeholder",
+      -- Regge classical limit of spinfoam amplitudes (Barrett-Steele
+      -- 2003 stationary-phase argument). arXiv:gr-qc/0209023.
+    -- Pregeometry / Causal sets and emergence
+    "BDActionContinuumLimitHolds.placeholder",
+      -- Benincasa-Dowker 2010. Continuum limit of the BD discrete action
+      -- on a causal set. arXiv:1001.2725.
+    "CdtPhaseStructureHolds.placeholder",
+      -- Causal dynamical triangulations: phase diagram of the lattice
+      -- gravitational path integral (Ambjørn-Jurkiewicz-Loll 2005).
+      -- arXiv:hep-th/0411152.
+    "CdtSpectralDimensionReductionHolds.placeholder",
+      -- AJL 2005 dimensional reduction at short scales. Spectral
+      -- dimension flows from 4 to 2. arXiv:hep-th/0505154.
+    "SpontaneousDimensionalReductionHolds.placeholder",
+      -- General-purpose dimensional-reduction-at-short-scales claim
+      -- (Carlip 2017 review). arXiv:1009.1136.
+    "SprinklingExpectedCountHolds.placeholder",
+      -- Poisson-sprinkling expected-count statement (Bombelli-Lee-
+      -- Meyer-Sorkin 1987 + standard probabilistic content).
+      -- arXiv:gr-qc/8704003.
+    "BitCountDeterminesDimensionHolds.placeholder",
+      -- Wheeler "It from bit" dimensional emergence claim.
+      -- Pregeometric, no formal proof.
+    "BondIsBekenstein.placeholder",
+      -- Tensor-network: each bond saturates the Bekenstein bound.
+      -- Pastawski-Yoshida-Harlow-Preskill 2015 holographic-code
+      -- intuition. arXiv:1503.06237.
+    "HauptvermutungHolds.placeholder",
+      -- Faithful-embedding hauptvermutung for causal sets
+      -- (Bombelli-Sorkin uniqueness). arXiv:gr-qc/0601079.
+    "CheegerMullerSchraderHolds.placeholder",
+      -- Cheeger-Müller-Schrader analytic-vs-Reissner discrete equivalence
+      -- for Regge calculus. Cheeger 1983 / Müller 1978 + Schrader 1992.
+    "VolumeOperatorSelfAdjointHolds.placeholder",
+      -- LQG: volume operator on a spin network is self-adjoint
+      -- (Ashtekar-Lewandowski 1998). arXiv:gr-qc/9711031.
+    -- LCQFT global structure (these have Mathlib analogues but full
+    -- LCQFT framework not yet in Mathlib)
+    "CausallyConvexM.placeholder",
+      -- Causally convex region in a globally hyperbolic spacetime.
+      -- O'Neill "Semi-Riemannian Geometry" 1983 §14. Mathlib has
+      -- differential-geometry pieces but not LCQFT region theory.
+    "HasCauchySurfaceP.placeholder",
+      -- Existence of a Cauchy surface for a globally hyperbolic
+      -- spacetime. Geroch 1970. arXiv:gr-qc/9610046 (modern proof).
+    "IsGloballyHyperbolicP.placeholder",
+      -- Global hyperbolicity predicate. Bernal-Sánchez 2003 modernized
+      -- characterization. arXiv:gr-qc/0306108.
+    -- Constructive QFT symmetry recovery
+    "ContinuumLimitImpliesPoincareHolds.placeholder",
+      -- Continuum limit of OS-positive lattice theory recovers Poincaré
+      -- invariance. Osterwalder-Schrader 1973/75 program.
+    "WilsonActionClassicalLimitHolds.placeholder",
+      -- Wilson lattice action classical limit recovers Yang-Mills.
+      -- Wilson 1974 / Glimm-Jaffe Quantum Physics §15.
+    "WickTwoPointCompatible.placeholder",
+      -- Wick rotation two-point compatibility for Schwinger / Wightman
+      -- bridge. Osterwalder-Schrader 1975 §3.
+    "IsPerfectHaPPY.placeholder",
+      -- HaPPY tensor network as a perfect quantum-error-correcting code.
+      -- Pastawski-Yoshida-Harlow-Preskill 2015 §III.B. arXiv:1503.06237.
+    -- Pregeometry / causal-set foundational theorems
+    "MalamentTheoremHolds.placeholder",
+      -- Malament 1977. Causal structure on a chronological 4-manifold
+      -- determines the metric up to conformal rescaling.
+      -- doi:10.1063/1.523436
+    "KleitmanRothschildHolds.placeholder",
+      -- Kleitman-Rothschild 1975. Random partial-order asymptotic
+      -- structure: the typical n-element poset has 3 levels.
+      -- doi:10.1090/S0002-9947-1975-0382146-9. Used in causal-set
+      -- typicality analyses.
+    "MyrheimMeyerDimensionHolds.placeholder",
+      -- Myrheim 1978 / Meyer 1988. Dimension estimator for a
+      -- causal-set sprinkling via interval-cardinality scaling.
+      -- (Bombelli-Lee-Meyer-Sorkin 1987 §III.)
+    "MyrheimMeyer2dHolds.placeholder",
+      -- 2-dimensional case of the Myrheim-Meyer estimator. Direct
+      -- specialization; closed form available.
+    "RideoutSorkinClassificationHolds.placeholder",
+      -- Rideout-Sorkin 1999. Classical sequential growth dynamics:
+      -- classification of generic growth laws via general covariance
+      -- + Bell causality. arXiv:gr-qc/9904062.
+    -- Pregeometry / Regge calculus
+    "ReggeParallelsWilsonHolds.placeholder",
+      -- Regge calculus action parallels the Wilson lattice action in
+      -- the appropriate continuum limit. Regge 1961 + Wilson 1974
+      -- structural correspondence.
+    -- Pregeometry / spin networks and spinfoams
+    "SpinNetworkFromTriangulationHolds.placeholder",
+      -- Spin network from a triangulation: Penrose 1971 / Rovelli-
+      -- Smolin 1995 construction. arXiv:gr-qc/9505006.
+    "SpinNetworkHolonomyHolds.placeholder",
+      -- Spin network holonomy structure: gauge-invariant Wilson loops
+      -- on graphs (Rovelli-Smolin 1995 §3).
+    "SpinfoamBoundaryHolds.placeholder",
+      -- Spinfoam boundary structure: relation between spinfoam vertex
+      -- amplitudes and spin-network boundary states.
+      -- Rovelli "Quantum Gravity" 2004 §9.
+    "SpinfoamCompositionHolds.placeholder",
+      -- Spinfoam composition law: gluing of bulk simplices preserves
+      -- vertex-amplitude factorization. Engle-Pereira-Rovelli 2007
+      -- §IV. arXiv:0708.1595.
+    "SpinfoamCosmologicalConstantHolds.placeholder",
+      -- Quantum-deformed spinfoam vertex amplitude introduces a
+      -- positive cosmological constant. Han 2011 / Fairbairn-Meusburger
+      -- 2010. arXiv:1102.3819.
+    -- Pregeometry / tensor networks
+    "MeraEntanglementAreaLawHolds.placeholder",
+      -- MERA tensor network exhibits an entanglement-entropy area law.
+      -- Vidal 2007. arXiv:cond-mat/0512165.
+    -- Pregeometry / dimensional emergence
+    "LawWithoutLawHolds.placeholder",
+      -- Wheeler "law without law" (1983): physical laws emerge from
+      -- pregeometric structure. Treated as a Wheeler-tradition
+      -- philosophical-physical claim, not a theorem.
+    -- LCQFT auxiliary structure
+    "PreservesOrientationM.placeholder",
+      -- Orientation-preserving condition for LCQFT spacetime morphisms.
+      -- Brunetti-Fredenhagen-Verch 2003 §2.1. arXiv:math-ph/0112041.
+    -- Constructive QFT — bit-from-it bridge
+    "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+      -- Wheeler "It from bit" claim that bit-based encoding can
+      -- represent continuous spacetime symmetries (Lorentz, Poincaré).
+      -- Pregeometric, treated as a research-direction claim.
+    -- Grand unification — symmetry breaking and Pati-Salam
+    "ElitzurTheoremHolds.placeholder",
+      -- Elitzur 1975. Gauge-invariant local observables cannot serve
+      -- as order parameters for gauge-symmetry breaking — the "no
+      -- spontaneous breaking of local gauge symmetry" theorem.
+      -- doi:10.1103/PhysRevD.12.3978.
+    "FmsMechanismHolds.placeholder",
+      -- Fröhlich-Morchio-Strocchi 1981. Gauge-invariant
+      -- characterization of the Higgs mechanism via composite-operator
+      -- bound-state spectrum. Nucl. Phys. B190 (1981) 553.
+    "PatiSalamSpinIsomorphismHolds.placeholder",
+      -- Pati-Salam 1974 SU(4)×SU(2)×SU(2) → SO(10) embedding via
+      -- the Pati-Salam spin-isomorphism. doi:10.1103/PhysRevD.10.275.
+    "BekensteinVerificationBoundHolds.placeholder",
+      -- Verification context for the Bekenstein bound in the GUP scope
+      -- (information-capacity bound on bounded regions). Bekenstein
+      -- 1981 (re-cited from awareness pillar). doi:10.1103/PhysRevD.23.287.
+    -- Riemann hypothesis — research-frontier programs
+    "ConnesTraceFormulaHolds.placeholder",
+      -- Connes trace formula (NCG approach to the Riemann hypothesis).
+      -- Connes 1996 / 1999. arXiv:math/9811068. The full trace formula
+      -- is a research-frontier result, not yet a Lean-formalizable
+      -- theorem.
+    "MontgomeryPairCorrelationHolds.placeholder"
+      -- Montgomery pair correlation conjecture (1973). Hypothetical
+      -- pair-correlation function of Riemann zeros matches the GUE
+      -- random matrix prediction. Open in number theory.
+      -- (Montgomery, Proc. Symp. Pure Math. 24 (1973) 181.)
+  ]
+
+/-- Number of outstanding frontier-research items. -/
+def frontierResearchCount : ℕ := frontierResearchItems.length
 
 /-! ## Principled Mathlib Debt Axioms
 

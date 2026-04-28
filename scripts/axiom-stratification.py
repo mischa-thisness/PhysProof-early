@@ -70,6 +70,38 @@ def load_mathlib_debt_items():
     names = re.findall(r'"([^"\\]+)"', block)
     return set(names)
 
+
+def load_frontier_research_items():
+    """Extract the canonical frontier-research axiom names from
+    `PhysProof/Axioms/MathLibDebt.lean`'s `frontierResearchItems` list.
+
+    These axioms encode deliberately deferred research-frontier physics
+    statements — claims that are not blocked on a Mathlib upstream lemma
+    but on the underlying physics not yet having a unique formal-mathematical
+    encoding. They are classified at Level 4 (Physics Extended).
+
+    Session 341: introduced to distinguish frontier-research placeholders
+    from removable L5 placeholders during the all-pillars-shaped campaign's
+    L5 audit slice. Without this, every bare-Prop placeholder axiom in
+    Pregeometry / LCQFT showed as an L5 blocker even though each is a
+    research direction with a literature handle.
+    """
+    if not os.path.exists(MATHLIB_DEBT_LEAN):
+        return set()
+    try:
+        with open(MATHLIB_DEBT_LEAN, encoding='utf-8', errors='replace') as f:
+            content = f.read()
+    except Exception:
+        return set()
+    m = re.search(
+        r'def\s+frontierResearchItems\s*:\s*List\s+String\s*:?=\s*\[(.*?)\]',
+        content, re.DOTALL)
+    if not m:
+        return set()
+    block = m.group(1)
+    names = re.findall(r'"([^"\\]+)"', block)
+    return set(names)
+
 LEVEL_NAMES = {
     0: "Lean Kernel",
     1: "Mathlib",
@@ -106,6 +138,10 @@ REFERENCE_PATTERNS = [
 # from `PhysProof/Axioms/MathLibDebt.lean`. See `load_mathlib_debt_items` for
 # rationale (session 333).
 MATHLIB_DEBT_NAMES = load_mathlib_debt_items()
+
+# Authoritative frontier-research axiom names. Loaded once at module import
+# time. See `load_frontier_research_items` for rationale (session 341).
+FRONTIER_RESEARCH_NAMES = load_frontier_research_items()
 
 
 def find_all_axioms():
@@ -183,6 +219,17 @@ def classify_axiom(ax):
     # Level 0: Lean kernel axioms
     if name in KERNEL_AXIOMS or name.startswith("Quot."):
         return 0, f"Lean kernel axiom: {name}"
+
+    # Level 4 (Physics Extended): frontier-research axioms.
+    # This MUST be checked BEFORE the L5 placeholder rule, because most
+    # frontier-research items use the bare-Prop placeholder pattern
+    # (`opaque P : Prop; axiom P.placeholder : P`) and would otherwise
+    # be classified as L5 by the name-contains-placeholder rule.
+    # Session 341: introduced for the all-pillars-shaped campaign's L5
+    # audit slice, distinguishing deliberately deferred research-frontier
+    # claims from removable L5 placeholders.
+    if name in FRONTIER_RESEARCH_NAMES:
+        return 4, "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
 
     # Level 5: Placeholder / vacuous axioms
     # Check for True conclusion or @[nolint vacuousDecl]

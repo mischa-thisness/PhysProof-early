@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="bg341" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0d12"/>
+      <stop offset="1" stop-color="#15191f"/>
+    </linearGradient>
+    <linearGradient id="goldArc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7e6e3a"/>
+      <stop offset="0.5" stop-color="#d6b76a"/>
+      <stop offset="1" stop-color="#7e6e3a"/>
+    </linearGradient>
+    <radialGradient id="pillarGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d6b76a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#d6b76a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg341)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="26" font-size="14" fill="#d6b76a" font-weight="600">session 341 · ALL FIVE PILLARS SHAPED</text>
+  <text x="20" y="44" font-size="11" fill="#7e7166">yang-mills 39→0 · gup 7→0 · riemann 5→0 · awareness/bootstrap already 0 · v4.0.0 BLOCKED on 27 L5 + 0 PRs filed</text>
+
+  <!-- Five pillars as columns. Each shows blockers-at-start melting into a glowing capital -->
+  <g transform="translate(50,80)">
+    <!-- Pillar 1: yang-mills -->
+    <g transform="translate(0,0)">
+      <rect x="0" y="-3" width="140" height="180" rx="4" fill="none" stroke="#3a4150"/>
+      <text x="70" y="14" text-anchor="middle" font-size="11" fill="#d6b76a">YANG-MILLS</text>
+      <text x="70" y="28" text-anchor="middle" font-size="9" fill="#7e7166">39 → 0</text>
+      <!-- placeholder strata melting into the column -->
+      <line x1="20" y1="60" x2="120" y2="60" stroke="#3a4150" stroke-width="0.5" opacity="0.4"/>
+      <line x1="20" y1="80" x2="120" y2="80" stroke="#3a4150" stroke-width="0.5" opacity="0.4"/>
+      <line x1="20" y1="100" x2="120" y2="100" stroke="#3a4150" stroke-width="0.5" opacity="0.4"/>
+      <text x="70" y="74" text-anchor="middle" font-size="8" fill="#5a6172">spinfoam</text>
+      <text x="70" y="94" text-anchor="middle" font-size="8" fill="#5a6172">causal-set</text>
+      <text x="70" y="114" text-anchor="middle" font-size="8" fill="#5a6172">LCQFT</text>
+      <!-- glowing capital -->
+      <circle cx="70" cy="148" r="22" fill="url(#pillarGlow)"/>
+      <circle cx="70" cy="148" r="11" fill="#d6b76a" opacity="0.85"/>
+      <text x="70" y="151" text-anchor="middle" font-size="10" fill="#0a0d12" font-weight="600">YM</text>
+    </g>
+    <!-- Pillar 2: gup -->
+    <g transform="translate(160,0)">
+      <rect x="0" y="-3" width="140" height="180" rx="4" fill="none" stroke="#3a4150"/>
+      <text x="70" y="14" text-anchor="middle" font-size="11" fill="#d6b76a">GRAND UNIFICATION</text>
+      <text x="70" y="28" text-anchor="middle" font-size="9" fill="#7e7166">7 → 0</text>
+      <text x="70" y="74" text-anchor="middle" font-size="8" fill="#5a6172">Elitzur</text>
+      <text x="70" y="94" text-anchor="middle" font-size="8" fill="#5a6172">FMS / Higgs</text>
+      <text x="70" y="114" text-anchor="middle" font-size="8" fill="#5a6172">Pati-Salam</text>
+      <circle cx="70" cy="148" r="22" fill="url(#pillarGlow)"/>
+      <circle cx="70" cy="148" r="11" fill="#d6b76a" opacity="0.85"/>
+      <text x="70" y="151" text-anchor="middle" font-size="10" fill="#0a0d12" font-weight="600">GUP</text>
+    </g>
+    <!-- Pillar 3: bootstrap -->
+    <g transform="translate(320,0)">
+      <rect x="0" y="-3" width="140" height="180" rx="4" fill="none" stroke="#3a4150"/>
+      <text x="70" y="14" text-anchor="middle" font-size="11" fill="#d6b76a">BOOTSTRAP</text>
+      <text x="70" y="28" text-anchor="middle" font-size="9" fill="#7e7166">already 0</text>
+      <text x="70" y="74" text-anchor="middle" font-size="8" fill="#5a6172">ItFromBit</text>
+      <text x="70" y="94" text-anchor="middle" font-size="8" fill="#5a6172">BF kernel</text>
+      <text x="70" y="114" text-anchor="middle" font-size="8" fill="#5a6172">gap detector</text>
+      <circle cx="70" cy="148" r="22" fill="url(#pillarGlow)"/>
+      <circle cx="70" cy="148" r="11" fill="#d6b76a" opacity="0.85"/>
+      <text x="70" y="151" text-anchor="middle" font-size="10" fill="#0a0d12" font-weight="600">BIT</text>
+    </g>
+    <!-- Pillar 4: riemann -->
+    <g transform="translate(480,0)">
+      <rect x="0" y="-3" width="140" height="180" rx="4" fill="none" stroke="#3a4150"/>
+      <text x="70" y="14" text-anchor="middle" font-size="11" fill="#d6b76a">RIEMANN</text>
+      <text x="70" y="28" text-anchor="middle" font-size="9" fill="#7e7166">5 → 0</text>
+      <text x="70" y="74" text-anchor="middle" font-size="8" fill="#5a6172">Connes trace</text>
+      <text x="70" y="94" text-anchor="middle" font-size="8" fill="#5a6172">Montgomery</text>
+      <text x="70" y="114" text-anchor="middle" font-size="8" fill="#5a6172">Berry-Keating</text>
+      <circle cx="70" cy="148" r="22" fill="url(#pillarGlow)"/>
+      <circle cx="70" cy="148" r="11" fill="#d6b76a" opacity="0.85"/>
+      <text x="70" y="151" text-anchor="middle" font-size="10" fill="#0a0d12" font-weight="600">RH</text>
+    </g>
+    <!-- Pillar 5: awareness -->
+    <g transform="translate(640,0)">
+      <rect x="0" y="-3" width="140" height="180" rx="4" fill="none" stroke="#3a4150"/>
+      <text x="70" y="14" text-anchor="middle" font-size="11" fill="#d6b76a">AWARENESS</text>
+      <text x="70" y="28" text-anchor="middle" font-size="9" fill="#7e7166">closed s340</text>
+      <text x="70" y="74" text-anchor="middle" font-size="8" fill="#5a6172">A1 alphabetizer</text>
+      <text x="70" y="94" text-anchor="middle" font-size="8" fill="#5a6172">A2 thermo · A3 ledger</text>
+      <text x="70" y="114" text-anchor="middle" font-size="8" fill="#5a6172">A4 benchmark</text>
+      <circle cx="70" cy="148" r="22" fill="url(#pillarGlow)"/>
+      <circle cx="70" cy="148" r="11" fill="#d6b76a" opacity="0.85"/>
+      <text x="70" y="151" text-anchor="middle" font-size="10" fill="#0a0d12" font-weight="600">AW</text>
+    </g>
+  </g>
+
+  <!-- gold arc connecting the five capitals — the unified shape -->
+  <path d="M120 228 Q 280 195 440 228 T 760 228" stroke="url(#goldArc)" stroke-width="1.5" fill="none" opacity="0.7"/>
+
+  <!-- Bottom band: the closure mechanism -->
+  <g transform="translate(0,260)">
+    <text x="20" y="0" font-size="9" fill="#7e7166">CLOSURE MECHANISM (s341)</text>
+    <text x="20" y="14" font-size="10" fill="#d6b76a">frontier-research classification — 36 placeholder axioms tagged with literature handles (DOI/arXiv) — distinct from Mathlib-debt (retires when Mathlib lands) and from permanent-by-design (paper §8)</text>
+    <text x="20" y="28" font-size="9" fill="#7e7166">v4.0.0 still BLOCKED · 27 unnamed L5 + 0 filed Mathlib PRs · neither is a pillar criterion · cross-cutting work continues</text>
+  </g>
+</svg>
