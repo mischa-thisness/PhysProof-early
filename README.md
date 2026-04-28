@@ -157,8 +157,8 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Lines of Lean | 137059 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 3 (precisely typed) |
-| Headline done | 775 = 689 genuine + 20 specified + 65 axiom-discharged + 1 vacuous |
-| Axioms | 132 across ≈54 files; ~33% with experimental coverage |
+| Headline done | 774 = 688 genuine + 20 specified + 65 axiom-discharged + 1 vacuous |
+| Axioms | 124 across ≈54 files; ~33% with experimental coverage; trust-weighted avg 1.89 (target ≤ 2.20) |
 | Experiments | 184 across 53 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 222 (across 11 phases, 0–10) |
@@ -374,7 +374,7 @@ PhysProof/
 
 ## Selected proven results
 
-As of session 331: 775 headline theorems done (689 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) against 0 attackable open sorrys (FockSpace continuity harness closed in session 322 via `creationComponent_bounded` + `annihilationComponent_bounded`; FockSpace completeness arc closed across sessions 328-329 via `HilbertSymmetricPower` / `HilbertExteriorPower` wrappers + density-extended `creationH` / `annihilationH` / fermionic ladder lifts, retiring the 2 fatigued `*Alg.instCompleteSpace` mathlib-blockers as orphans), 3 stuck (all paper-§8 permanent admissions). 184 experiments across 53 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments (information_theory domain expanded session 331 via `QuantumCloningTest` + `HeisenbergMetrologyTest` to 28 entries). Highlights:
+As of session 342: 774 headline theorems done (688 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) against 0 attackable open sorrys (FockSpace continuity harness closed in session 322 via `creationComponent_bounded` + `annihilationComponent_bounded`; FockSpace completeness arc closed across sessions 328-329 via `HilbertSymmetricPower` / `HilbertExteriorPower` wrappers + density-extended `creationH` / `annihilationH` / fermionic ladder lifts, retiring the 2 fatigued `*Alg.instCompleteSpace` mathlib-blockers as orphans), 3 stuck (all paper-§8 permanent admissions). 184 experiments across 53 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments (information_theory domain expanded session 331 via `QuantumCloningTest` + `HeisenbergMetrologyTest` to 28 entries). Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
@@ -495,7 +495,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
-Counts as of session 337 (2026-04-26): 778 declarations · 775 honest headline done (689 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 128 axioms (avg trust level 2.34) · 184 experiments across 53 `Validation/` files in 7 domains.
+Counts as of session 342 (2026-04-27, all-pillars-shaped campaign): 777 declarations · 774 honest headline done (688 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 124 axioms (avg trust level 1.89, exceeding the 2.20 target) · 184 experiments across 53 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**; v4.0.0 release-audit BLOCKED only on the Mathlib upstream criterion (0 of 3+ PRs filed).
 
 | Tier | Target | Status |
 |------|--------|--------|
