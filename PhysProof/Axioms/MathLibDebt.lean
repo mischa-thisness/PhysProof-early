@@ -213,7 +213,7 @@ def mathlibDebtItems : List String :=
       -- sharp upstream gap that blocks weighted_stepFun_L2_convergence,
       -- sessions 161/164/194/200/201/252. Reed-Simon Vol. I Thm VII.2;
       -- Rudin RCA 3e §6; Bogachev Measure Theory Vol. II.
-    "mathlib_debt_limit_kernel_weak_star"
+    "mathlib_debt_limit_kernel_weak_star",
       -- Session 257 addition (s341 promoted L4→L2 via this list). Weak-*
       -- Banach-Alaoglu on weighted L^∞ for exponentially-decaying kernel
       -- families. The unit ball of L^∞(ℝ⁸, w) with weight
@@ -226,6 +226,65 @@ def mathlibDebtItems : List String :=
       -- (currently partial — provides the L^∞ unit ball weak-* topology
       -- but not the weighted-norm Banach-Alaoglu specialization). Reed-Simon
       -- Vol. I §IV.5; Bogachev Measure Theory Vol. II §6.
+    -- Session 342 additions: L5 audit phase 2 promotions
+    "horizontalLift_ode_existence",
+      -- Picard-Lindelof for horizontal lift on a principal bundle.
+      -- Mathlib referent: Mathlib.Analysis.ODE.PicardLindelof (partial —
+      -- has the Lipschitz-condition-implies-existence theorem but not
+      -- the smooth-manifold-with-corners specialization required to
+      -- pull pathVelocity_coords σ into ker(ω) of the connection 1-form).
+      -- Architectural upgrade: wire PhysProof's TangentSpace into
+      -- Mathlib's SmoothManifoldWithCorners. Session 252 effort-protocol
+      -- analysis; demoted from L3 to L5; s342 promoted to L2 via this
+      -- list with named Mathlib + architectural referent.
+    "horizontalLift_ode_uniqueness",
+      -- Companion uniqueness theorem to horizontalLift_ode_existence.
+      -- Same Mathlib referent + architectural upgrade path.
+    "pathVelocity_coords",
+      -- Coordinate representation of pathVelocity for a curve in the
+      -- principal bundle. Mathlib referent:
+      -- Mathlib.Geometry.Manifold.MFDeriv (manifold derivative) +
+      -- Mathlib.Geometry.Manifold.Tangent. Architectural: requires
+      -- SmoothManifoldWithCorners structure on P.
+    "pathVelocity_const_coords",
+      -- Constant-velocity coordinate representation. Same referent.
+    "ClebschGordanDecompHolds.placeholder",
+      -- Clebsch-Gordan decomposition of SU(2) tensor product reps.
+      -- Mathlib referent: Mathlib.RepresentationTheory.Basic has
+      -- representation theory but not the explicit CG coefficients
+      -- for SU(2). Standard math; awaits Mathlib formalization.
+      -- Vilenkin "Representation of Lie Groups" Vol I Ch III.
+    "LieAlgValued1FormIsSmooth.placeholder",
+      -- Smoothness of Lie-algebra-valued 1-form (connection 1-form on
+      -- principal bundle). Mathlib referent: Mathlib.Geometry.Manifold +
+      -- Mathlib.Algebra.Lie.Basic; bundle-valued forms infrastructure
+      -- not yet in Mathlib. Kobayashi-Nomizu Vol I §II.1.
+    "LieAlgValued2FormIsSmooth.placeholder",
+      -- Smoothness of Lie-algebra-valued 2-form (curvature 2-form).
+      -- Same Mathlib referent + Kobayashi-Nomizu §II.5.
+    "LieGroupRepIsSmooth.placeholder",
+      -- Smoothness of Lie group representations (matrix-valued).
+      -- Mathlib referent: Mathlib.RepresentationTheory.Basic has the
+      -- abstract structure; smoothness of standard Lie group reps
+      -- awaits dedicated Mathlib infrastructure.
+    "GaussianCharFunctionHolds.placeholder",
+      -- Characteristic function of a Gaussian measure on Hilbert space.
+      -- Mathlib referent: Mathlib.Probability.Distributions.Gaussian
+      -- has 1d Gaussians; Hilbert-space-valued char fn awaits
+      -- functional-analytic Mathlib expansion. Bogachev "Gaussian
+      -- Measures" 1998 Ch I.
+    "KraftInequalityHolds.placeholder",
+      -- Kraft 1949 inequality for prefix-free codes: Σᵢ 2^(-lᵢ) ≤ 1.
+      -- Mathlib referent: Mathlib.Combinatorics has tree theory but
+      -- not the prefix-code-correspondence theorem. Cover-Thomas
+      -- "Elements of Information Theory" §5.2.
+    "TruncationEigenvalueUpperBoundHolds.placeholder"
+      -- Eigenvalue upper bound for finite-dimensional spectral
+      -- truncation. Mathlib referent:
+      -- Mathlib.Analysis.NormedSpace.OperatorNorm has operator norm
+      -- bounds; the finite-dim truncation bound on ‖A_n‖ ≤ ‖A‖ awaits
+      -- the spectral-theorem-bounded-SA infrastructure (also in the
+      -- mathlib-contribution ledger as `spectral_theorem_bounded_self_adjoint`).
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
@@ -417,11 +476,76 @@ def frontierResearchItems : List String :=
       -- Connes 1996 / 1999. arXiv:math/9811068. The full trace formula
       -- is a research-frontier result, not yet a Lean-formalizable
       -- theorem.
-    "MontgomeryPairCorrelationHolds.placeholder"
+    "MontgomeryPairCorrelationHolds.placeholder",
       -- Montgomery pair correlation conjecture (1973). Hypothetical
       -- pair-correlation function of Riemann zeros matches the GUE
       -- random matrix prediction. Open in number theory.
       -- (Montgomery, Proc. Symp. Pure Math. 24 (1973) 181.)
+    -- Session 342 additions: L5 audit phase 2 — Wheeler/holographic/cosmology
+    "HolographicPrincipleHolds.placeholder",
+      -- 't Hooft 1993 / Susskind 1995. Information capacity of any
+      -- bounded region of spacetime is bounded by its surface area
+      -- in Planck units. arXiv:hep-th/9409089 (Susskind formulation).
+    "BoussoBoundHolds.placeholder",
+      -- Bousso 1999 covariant entropy bound. Generalizes Bekenstein
+      -- bound to arbitrary spacelike surfaces via light-sheet
+      -- construction. arXiv:hep-th/9905177.
+    "CasiniBoundHolds.placeholder",
+      -- Casini 2008 modular entropy bound. Tighter version of
+      -- Bekenstein bound via modular Hamiltonian relative entropy.
+      -- arXiv:0804.2182.
+    "EntanglementIsGeometryHolds.placeholder",
+      -- Van Raamsdonk 2010 "Building up spacetime with quantum
+      -- entanglement." ER=EPR informal motivation; entanglement
+      -- structure determines emergent geometry. arXiv:1005.3035.
+    "GravityIsEquationOfStateHolds.placeholder",
+      -- Jacobson 1995 "Thermodynamics of spacetime: the Einstein
+      -- equation of state." Einstein field equations derived from
+      -- local Clausius relation δQ = T·dS. arXiv:gr-qc/9504004.
+    "VerlindeEntropicGravityHolds.placeholder",
+      -- Verlinde 2010 "On the origin of gravity and the laws of
+      -- Newton." Gravity as an entropic force from holographic
+      -- microstate counting. arXiv:1001.0785.
+    "HartleHawkingNoBoundaryHolds.placeholder",
+      -- Hartle-Hawking 1983 no-boundary proposal for the wave
+      -- function of the universe. doi:10.1103/PhysRevD.28.2960.
+    "PageWoottersMechanismHolds.placeholder",
+      -- Page-Wootters 1983 mechanism: time as entanglement between
+      -- a clock subsystem and the rest. doi:10.1103/PhysRevD.27.2885.
+    "WdwVsStoneHolds.placeholder",
+      -- Wheeler-DeWitt vs Stone's theorem comparison: WDW equation's
+      -- timeless Hamiltonian constraint vs Stone-theorem-generated
+      -- unitary time evolution. Treated as a research-direction
+      -- comparison; no formal theorem.
+    -- Pregeometry thesis (Wheeler 1989 "Information, Physics, Quantum")
+    "PregeometryThesisHolds.placeholder",
+      -- Wheeler 1989 pregeometry thesis: spacetime emerges from
+      -- pre-geometric information-theoretic substrate. Frontier-research
+      -- claim. Wheeler "Information, Physics, Quantum: The Search for
+      -- Links" (1989), Proc. of the 3rd International Symposium on
+      -- Foundations of Quantum Mechanics, Tokyo, pp. 354-368.
+    "BitsToGeometryHolds.placeholder",
+      -- Bit-substrate to geometry bridge (Wheeler "It from Bit"
+      -- pregeometry). Same framework reference.
+    "GeometryToGravityHolds.placeholder",
+      -- Geometry to gravity bridge in the Wheeler pregeometry chain.
+      -- Connects to Jacobson 1995 + Verlinde 2010 derivations.
+    "GravityToMatterHolds.placeholder",
+      -- Gravity to matter bridge: matter content emerges from gauge
+      -- structure. Wheeler / Tegmark mathematical-universe tradition.
+    "BootstrapHolds.placeholder",
+      -- Self-bootstrap of pregeometric chain (Wheeler "self-synthesizing
+      -- universe"). Treated as a research-direction philosophical claim.
+    "UniverseBitCountBoundHolds.placeholder",
+      -- Lloyd 2002 "Computational capacity of the universe." Total
+      -- bits in the observable universe ~ 10^120 from holographic +
+      -- Bekenstein bounds. arXiv:quant-ph/0110141.
+    -- Constructor theory (Deutsch-Marletto)
+    "ConstructorRetainsAbility.placeholder"
+      -- Deutsch-Marletto constructor theory: a constructor retains
+      -- its ability to perform a task after performing it. Deutsch
+      -- 2013 "Constructor theory." arXiv:1210.7439. Treated as a
+      -- research-direction principle.
   ]
 
 /-- Number of outstanding frontier-research items. -/

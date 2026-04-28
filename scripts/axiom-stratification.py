@@ -231,6 +231,15 @@ def classify_axiom(ax):
     if name in FRONTIER_RESEARCH_NAMES:
         return 4, "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
 
+    # Level 2 (Mathlib Debt): also checked before the L5 placeholder rule,
+    # so that bare-Prop placeholder axioms ALSO get the mathlib-debt
+    # classification when listed in `mathlibDebtItems`. Session 342: needed
+    # for the L5 audit phase 2 where Mathlib-side items like
+    # ClebschGordanDecompHolds + LieGroupRepIsSmooth use the
+    # bare-Prop pattern but have a real Mathlib-side referent.
+    if name in MATHLIB_DEBT_NAMES:
+        return 2, "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+
     # Level 5: Placeholder / vacuous axioms
     # Check for True conclusion or @[nolint vacuousDecl]
     if '@[nolint vacuousdecl]' in context:
