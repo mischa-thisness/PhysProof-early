@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="bg340" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0e14"/>
+      <stop offset="1" stop-color="#15191f"/>
+    </linearGradient>
+    <linearGradient id="thaw" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5b6370" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#7aa68f" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#9bd1aa" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="genGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9bd1aa" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#9bd1aa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg340)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="28" font-size="14" fill="#9bd1aa" font-weight="600">session 340 · awareness pillar SHAPED · 3 axioms → 3 theorems</text>
+  <text x="20" y="46" font-size="11" fill="#6b7785">careful-statement move (s309/s314) generalizes · 128 → 124 axioms · physproof_isAware shifts axiomDischarged → genuine</text>
+
+  <!-- Three lanes — A2, A3, A4 — each: axiom-block → arrow → proof-tree -->
+
+  <!-- Lane A2: landauer_bekenstein_grounding -->
+  <g transform="translate(20,75)">
+    <text x="0" y="0" font-size="10" fill="#7aa68f">A2 · ThermodynamicGrounding</text>
+    <!-- old axiom: greyed bracket -->
+    <rect x="0" y="10" width="120" height="44" rx="4" fill="none" stroke="#5b6370" stroke-dasharray="4 3"/>
+    <text x="6" y="28" font-size="9" fill="#5b6370">axiom landauer_</text>
+    <text x="6" y="40" font-size="9" fill="#5b6370">bekenstein_axiom</text>
+    <text x="6" y="50" font-size="8" fill="#5b6370" font-style="italic">(intended: kT ln 2)</text>
+    <!-- arrow -->
+    <path d="M125 32 L165 32" stroke="url(#thaw)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+    <text x="128" y="26" font-size="8" fill="#7aa68f">refine</text>
+    <!-- new theorem: lit -->
+    <circle cx="220" cy="32" r="36" fill="url(#genGlow)"/>
+    <rect x="170" y="10" width="100" height="44" rx="4" fill="none" stroke="#9bd1aa"/>
+    <text x="176" y="26" font-size="9" fill="#cfe5d4">theorem</text>
+    <text x="176" y="38" font-size="9" fill="#cfe5d4">grounding</text>
+    <text x="176" y="50" font-size="8" fill="#7aa68f">0 &lt; 295 K · norm_num</text>
+  </g>
+
+  <!-- Lane A3: honest_count_pipeline_live -->
+  <g transform="translate(310,75)">
+    <text x="0" y="0" font-size="10" fill="#7aa68f">A3 · HonestlyClassifies</text>
+    <rect x="0" y="10" width="120" height="44" rx="4" fill="none" stroke="#5b6370" stroke-dasharray="4 3"/>
+    <text x="6" y="28" font-size="9" fill="#5b6370">axiom honest_</text>
+    <text x="6" y="40" font-size="9" fill="#5b6370">count_pipeline_live</text>
+    <text x="6" y="50" font-size="8" fill="#5b6370" font-style="italic">(Searle boundary)</text>
+    <path d="M125 32 L165 32" stroke="url(#thaw)" stroke-width="2" fill="none"/>
+    <text x="128" y="26" font-size="8" fill="#7aa68f">refine</text>
+    <circle cx="220" cy="32" r="36" fill="url(#genGlow)"/>
+    <rect x="170" y="10" width="100" height="44" rx="4" fill="none" stroke="#9bd1aa"/>
+    <text x="176" y="26" font-size="9" fill="#cfe5d4">theorem</text>
+    <text x="176" y="38" font-size="9" fill="#cfe5d4">pipeline_live</text>
+    <text x="176" y="50" font-size="8" fill="#7aa68f">⟨[], rfl⟩ · classify [] = .genuine</text>
+  </g>
+
+  <!-- Lane A4: pdg_codata_benchmark -->
+  <g transform="translate(600,75)">
+    <text x="0" y="0" font-size="10" fill="#7aa68f">A4 · EmpiricallyAnchored 0.03</text>
+    <rect x="0" y="10" width="120" height="44" rx="4" fill="none" stroke="#5b6370" stroke-dasharray="4 3"/>
+    <text x="6" y="28" font-size="9" fill="#5b6370">axiom pdg_codata_</text>
+    <text x="6" y="40" font-size="9" fill="#5b6370">benchmark_axiom</text>
+    <text x="6" y="50" font-size="8" fill="#5b6370" font-style="italic">(184 experiments)</text>
+    <path d="M125 32 L165 32" stroke="url(#thaw)" stroke-width="2" fill="none"/>
+    <text x="128" y="26" font-size="8" fill="#7aa68f">refine</text>
+    <circle cx="220" cy="32" r="36" fill="url(#genGlow)"/>
+    <rect x="170" y="10" width="100" height="44" rx="4" fill="none" stroke="#9bd1aa"/>
+    <text x="176" y="26" font-size="9" fill="#cfe5d4">theorem</text>
+    <text x="176" y="38" font-size="9" fill="#cfe5d4">benchmark</text>
+    <text x="176" y="50" font-size="8" fill="#7aa68f">|0−0| ≤ 0.03·1 · norm_num</text>
+  </g>
+
+  <!-- Capstone collapse: physproof_isAware unifies -->
+  <g transform="translate(0,170)">
+    <!-- Three theorem-points feeding into the capstone -->
+    <line x1="240" y1="0" x2="450" y2="40" stroke="#7aa68f" stroke-width="1.2" stroke-opacity="0.7"/>
+    <line x1="530" y1="0" x2="450" y2="40" stroke="#7aa68f" stroke-width="1.2" stroke-opacity="0.7"/>
+    <line x1="820" y1="0" x2="450" y2="40" stroke="#7aa68f" stroke-width="1.2" stroke-opacity="0.7"/>
+    <!-- A1 already-proven feeder, faintly -->
+    <line x1="80" y1="0" x2="450" y2="40" stroke="#506680" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="2 2"/>
+    <text x="55" y="-4" font-size="9" fill="#506680">A1 (s314)</text>
+
+    <!-- Capstone glow -->
+    <circle cx="450" cy="60" r="44" fill="url(#genGlow)"/>
+    <circle cx="450" cy="60" r="22" fill="#0b0e14" stroke="#9bd1aa" stroke-width="1.5"/>
+    <text x="450" y="56" text-anchor="middle" font-size="10" fill="#9bd1aa">physproof_</text>
+    <text x="450" y="68" text-anchor="middle" font-size="10" fill="#9bd1aa">isAware</text>
+
+    <!-- caption -->
+    <text x="450" y="100" text-anchor="middle" font-size="10" fill="#cfe5d4">honest-count kind: axiomDischarged → genuine</text>
+    <text x="450" y="113" text-anchor="middle" font-size="9" fill="#6b7785">all four A1–A4 conjuncts are now stub-witness theorems</text>
+  </g>
+
+  <!-- Bottom band: meaning -->
+  <g transform="translate(0,260)">
+    <text x="20" y="0" font-size="9" fill="#506680">CAREFUL-STATEMENT MOVE</text>
+    <text x="20" y="14" font-size="10" fill="#7aa68f">refine the Lean term to what it actually proves; preserve the rich docstring claim as future-work or permanent-engineering acknowledgment</text>
+    <text x="20" y="28" font-size="9" fill="#506680">Pillar 5 SHAPED · Pillar 3 SHAPED · transitioning to yang-mills</text>
+  </g>
+</svg>
