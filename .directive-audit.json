@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-04-28T03:23:02Z",
+  "generated_at": "2026-04-28T03:26:22Z",
   "sessions_audited": 10,
   "directives_total": 37,
   "counts_by_status": {
@@ -19,8 +19,8 @@
     {
       "directive": "[pre-s310] NEVER manually emit `session_end` \u2014 `make end` handles it.",
       "status": "warn",
-      "evidence": "5 session_end events \u2014 verify not manual",
-      "count": 5,
+      "evidence": "6 session_end events \u2014 verify not manual",
+      "count": 6,
       "rule": "audit_no_manual_session_end"
     },
     {
