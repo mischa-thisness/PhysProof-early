@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-28T10:48:26.575285",
+  "generated": "2026-04-28T15:12:31.298993",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15952,6 +15952,16 @@
       "type": "discovery",
       "context": "hermitian_eigenvalues\u2080_continuous",
       "description": "Research agent: smallest-eigenvalue (k=Fin.last) is provable but expensive \u2014 needs (1) NEW bridge lemma eigenvalues\u2080_last = iInf rayleigh (~80-150 LOC, no Mathlib equivalent), (2) Berge's max-theorem packaging for parametric inf over compact (~80-150 LOC, only USC half in Mathlib), (3) wiring + spec"
+    },
+    {
+      "type": "strategy",
+      "context": "session_344",
+      "description": "session 344: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-344",
+      "description": "Mischa directives: (1) refuse external Mathlib PR \u2014 solve internally. (2) attack hermitian_smallest_eigenvalue_continuous with unlimited budget. (3) execute, evaluate, verify. Plan: prove the three sub-lemmas (A: matrix-side eigenvector-basis bridge, B: Berge max theorem, C: rayleigh sphere\u2194nonzero "
     }
   ],
   "effectiveness": [
@@ -19796,7 +19806,7 @@
     "journal_insights": 1942,
     "successful_attempts": 282,
     "failed_attempts": 10,
-    "activity_events": 15,
+    "activity_events": 17,
     "effectiveness_scored": 255
   },
   "by_module": {
