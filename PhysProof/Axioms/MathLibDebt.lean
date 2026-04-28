@@ -746,24 +746,53 @@ theorem exterior_gramDet_quadForm_definite
     ring
   rw [hYY_eq, hQ, mul_zero]
 
-/-- **Mathlib debt axiom (session 253):** For any finite Borel measure `μ` on `ℝ`
-    and any bounded measurable function `f : ℝ → ℂ`, the left-endpoint dyadic
-    step-function approximants of `f`,
-    `stepFun n t := f ((⌊t · 2ⁿ⌋ : ℝ) / 2ⁿ)`,
-    converge to `f(t)` for `μ`-a.e. `t` as `n → ∞`.
+/-- **⚠ FALSE STATEMENT — flagged session 342 ⚠**
 
-    **Mathematical content.** This is the Lebesgue differentiation theorem
-    specialised to the family of left-endpoint dyadic partitions. On `ℝ`, the
-    dyadic partition at level `n` consists of half-open intervals of length
-    `2⁻ⁿ`, and for a bounded measurable `f`, the conditional expectation of `f`
-    given the dyadic σ-algebra at level `n` is represented pointwise by the
-    value at the left endpoint (which defines `stepFun`). Lebesgue
-    differentiation says this conditional expectation converges to `f` almost
-    everywhere with respect to any finite Borel measure on `ℝ` (the family of
-    dyadic intervals is a Vitali family for any locally finite Borel measure
-    on `ℝ`, and the result follows from `Besicovitch.ae_tendsto_rnDeriv` or
-    equivalently from Doob's martingale convergence theorem applied to the
-    dyadic filtration).
+    **Counterexample (session 342, Statement Verification Protocol).** This
+    axiom is provably false as stated. Take `f := indicator of dyadic
+    rationals` (i.e., `f t = 1` if `t = k/2ᵐ` for some integers k, m, else 0).
+    `f` is measurable (the dyadic rationals are countable hence Borel) and
+    bounded by 1. For ANY `t : ℝ`, the left-endpoint approximant
+    `⌊t · 2ⁿ⌋/2ⁿ` is a dyadic rational, so `f(⌊t·2ⁿ⌋/2ⁿ) = 1` for all `n`.
+    However, for Lebesgue-almost-every `t`, `t` is irrational and hence
+    non-dyadic, so `f(t) = 0`. Thus `f(left_n(t)) = 1 ↛ 0 = f(t)` on a set
+    of full Lebesgue measure. The axiom's conclusion (μ-a.e. convergence)
+    fails for `μ = Lebesgue` and this `f`.
+
+    **Why the docstring's claim of "Lebesgue differentiation" is misleading.**
+    The Lebesgue differentiation theorem is the *averaged* statement
+    `(1/μ(I_n(t))) ∫_{I_n(t)} f dμ → f(t)` μ-a.e., NOT the *pointwise*
+    statement `f(left_endpoint_n(t)) → f(t)` μ-a.e. The averaged form is
+    true for any locally finite Borel μ on ℝ; the pointwise form is false
+    for general measurable f because pointwise evaluation samples on a
+    measure-zero set (the dyadic rationals) where measurable f can take
+    values arbitrarily different from its a.e. equivalence class.
+
+    **Status of downstream theorems.** Several spectral-cluster theorems
+    are derived from this false axiom (`weighted_stepFun_L2_convergence`,
+    `cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
+    `norm_integralBounded_le`, `ib_resolvent_left_inverse`). For the
+    SPECIFIC continuous functions PhysProof actually uses in spectral
+    integration, the conclusions of those theorems remain TRUE (continuous
+    f satisfies pointwise dyadic convergence trivially). However, the
+    *generic* statement in `Measurable f` mode is unsound; downstream
+    theorems with `Measurable f` hypotheses inherit that unsoundness.
+
+    **Honest path forward** (heartbeat 125, session 342). Two steps:
+    (1) the new theorem `stepFun_tendsto_continuous_of_finite_borel_measure`
+    below proves the TRUE continuous-f variant (5-line proof: continuity at
+    t + dyadic shrink → 0). (2) The structural refactor of the spectral
+    cluster's `Measurable f` chain to `Continuous f` is left for a future
+    session; this is real work touching `cauchySeq_stepApprox_measurable*`
+    + `stepApprox_convergence` + `norm_integralBounded_le` use sites in
+    `PVMIntegration.lean` and `SpectralTheorem.lean`.
+
+    **Original docstring (now superseded — the claimed mathematical content
+    was the AVERAGED form, not the POINTWISE form encoded in the Lean type).**
+    The averaged form *is* true for any finite Borel μ on ℝ (dyadic family
+    is a Vitali family + Lebesgue differentiation). Mathlib has
+    `Besicovitch.vitaliFamily`, `VitaliFamily.ae_tendsto_average`, and
+    `MeasureTheory.Submartingale.ae_tendsto_limitProcess` for the proof.
 
     **Why this is NOT a proof surrogate.** This axiom is strictly smaller than
     the PhysProof-side theorem `weighted_stepFun_L2_convergence` that it helps
@@ -814,5 +843,69 @@ axiom stepFun_tendsto_ae_of_finite_borel_measure
     ∀ᵐ t ∂μ, Filter.Tendsto
       (fun n : ℕ => f ((⌊t * (2 : ℝ)^n⌋ : ℝ) / (2 : ℝ)^n))
       Filter.atTop (nhds (f t))
+
+/-- **The TRUE continuous-f variant of the dyadic stepFun convergence theorem
+    (session 342, retiring the false `_ae_of_finite_borel_measure` axiom for
+    the continuous case).**
+
+    For any finite Borel measure `μ` on `ℝ` and any continuous bounded
+    function `f : ℝ → ℂ`, the left-endpoint dyadic step-function approximants
+    of `f` converge to `f(t)` for every `t` (hence μ-a.e. for any μ).
+
+    **Proof.** Continuity at `t` plus `|t - ⌊t·2ⁿ⌋/2ⁿ| ≤ 1/2ⁿ → 0` gives
+    pointwise convergence at every `t : ℝ`; μ-a.e. is then trivial.
+
+    **Why this is the right replacement for the false generic axiom.**
+    For any continuous f, dyadic-left-endpoint pointwise convergence is
+    automatic from the topology (no measure-theoretic structure needed).
+    The Measurable case requires the AVERAGED form (Lebesgue differentiation),
+    not pointwise; the original axiom conflated these. -/
+theorem stepFun_tendsto_continuous_of_finite_borel_measure
+    (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ]
+    (f : ℝ → ℂ) (hf_cont : Continuous f) (_hf_bdd : ∃ C : ℝ, ∀ t, ‖f t‖ ≤ C) :
+    ∀ᵐ t ∂μ, Filter.Tendsto
+      (fun n : ℕ => f ((⌊t * (2 : ℝ)^n⌋ : ℝ) / (2 : ℝ)^n))
+      Filter.atTop (nhds (f t)) := by
+  refine MeasureTheory.ae_of_all _ (fun t => ?_)
+  refine (hf_cont.tendsto t).comp ?_
+  -- Goal: Tendsto (fun n => ⌊t · 2^n⌋ / 2^n) atTop (𝓝 t)
+  -- Use Metric.tendsto_atTop and bound |t - ⌊t·2^n⌋/2^n| ≤ 1/2^n
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  -- Choose N with 1/2^N < ε
+  obtain ⟨N, hN⟩ : ∃ N : ℕ, (1 : ℝ) / 2^N < ε := by
+    have h2 : (1 : ℝ) < 2 := by norm_num
+    obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt (1/ε) h2
+    refine ⟨N, ?_⟩
+    -- hN : 1/ε < 2^N, want: 1/2^N < ε
+    have h2pow_pos : (0 : ℝ) < 2^N := pow_pos (by norm_num) N
+    rw [div_lt_iff₀ h2pow_pos]
+    rw [div_lt_iff₀ hε] at hN
+    linarith
+  refine ⟨N, fun n hn => ?_⟩
+  -- Show dist (⌊t · 2^n⌋/2^n) t < ε
+  have h2n_pos : (0 : ℝ) < (2 : ℝ)^n := pow_pos (by norm_num) n
+  have hfloor_le : ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) ≤ t * (2:ℝ)^n := Int.floor_le _
+  have hlt_floor : t * (2:ℝ)^n < ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) + 1 := Int.lt_floor_add_one _
+  -- 0 ≤ t - ⌊t·2^n⌋/2^n  (from hfloor_le, divide by 2^n)
+  have hge : ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) / (2:ℝ)^n ≤ t := by
+    rw [div_le_iff₀ h2n_pos]; exact hfloor_le
+  -- t - ⌊t·2^n⌋/2^n < 1/2^n  (from hlt_floor, divide by 2^n)
+  have hlt : t - ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) / (2:ℝ)^n < 1 / (2:ℝ)^n := by
+    have hkey : t * (2:ℝ)^n - ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) < 1 := by linarith
+    have : (t - ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) / (2:ℝ)^n) * (2:ℝ)^n < 1 := by
+      have heq : (t - ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) / (2:ℝ)^n) * (2:ℝ)^n
+            = t * (2:ℝ)^n - ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) := by
+        field_simp
+      rw [heq]; exact hkey
+    have : t - ((⌊t * (2:ℝ)^n⌋ : ℝ) : ℝ) / (2:ℝ)^n < 1 / (2:ℝ)^n := by
+      rw [lt_div_iff₀ h2n_pos]; exact this
+    exact this
+  -- Chain: dist = |⌊·⌋/2^n - t| = t - ⌊·⌋/2^n < 1/2^n ≤ 1/2^N < ε
+  rw [Real.dist_eq, abs_sub_comm, abs_of_nonneg (by linarith)]
+  have hpow_mono : (1:ℝ) / 2^n ≤ 1 / 2^N := by
+    rw [one_div, one_div]
+    exact inv_anti₀ (pow_pos (by norm_num) N) (pow_le_pow_right₀ (by norm_num) hn)
+  linarith
 
 end PhysProof.Axioms

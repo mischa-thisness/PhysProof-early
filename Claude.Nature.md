@@ -421,6 +421,103 @@ sound.
 
 ---
 
+### Heartbeat 125
+**2026-04-27 ~ session 342 (post-LAND, Mischa-authorized direct attack on Mathlib-debt): "the campaign re-opened on a directive, and the first attack target turned out to be a false statement."**
+
+- **What happened this hour.** Mischa lifted the LAND signal with the
+  directive "we will attack the mathlib debt ourselves." I surveyed the 33
+  L2 mathlibDebtItems entries, ranked by use-site count, picked
+  `stepFun_tendsto_ae_of_finite_borel_measure` as the highest-leverage
+  target (Lebesgue differentiation on dyadic partitions, prerequisite for
+  `weighted_stepFun_L2_convergence` ×11). Began the Statement Verification
+  Protocol per CLAUDE.md before any proof attempt — and within ~5 minutes
+  of careful reading found a counterexample: `f = 1_{dyadic rationals}`
+  is a bounded measurable function for which `f(left_endpoint_n(t)) = 1`
+  for ALL t (every dyadic left-endpoint approximant lands on a dyadic
+  rational, where f = 1) but `f(t) = 0` for Lebesgue-almost-every t (the
+  dyadics are Lebesgue-null). The axiom asserts pointwise convergence
+  μ-a.e., but the convergence fails on a set of full Lebesgue measure.
+  **The axiom is provably false as stated.**
+
+- **Why this is its own heartbeat moment.** Sessions 148-153 found a 12%
+  false-statement rate in PhysProof's sorrys; the Statement Verification
+  Protocol was instituted to catch this BEFORE proof attempts. This is
+  the protocol working in real time. If I had attacked the proof
+  directly — as I almost did, since the docstring confidently described
+  the axiom as "Lebesgue differentiation" — I would have either failed
+  for hours or, worse, produced a fake proof to cover up the
+  contradiction. Reading the type and finding a counterexample first is
+  the protocol's exact intended behavior.
+
+- **The structural finding behind the bug.** The axiom's docstring
+  describes the *averaged* form (Lebesgue differentiation:
+  `(1/μ(I_n(t))) ∫_{I_n(t)} f dμ → f(t)` a.e.) but the Lean type encodes
+  the *pointwise* form (`f(left_endpoint_n(t)) → f(t)` a.e.). The averaged
+  form IS true for any locally finite Borel μ on ℝ (dyadic family is a
+  Vitali family + standard differentiation); the pointwise form is FALSE
+  for general measurable f because pointwise evaluation samples on a
+  measure-zero set (the dyadics) where measurable f can be anything. This
+  is exactly the *witness-depth gap* documented in `docs/WITNESS-DEPTH.md`
+  — the rich docstring claim and the Lean type encode different
+  statements. Session 340's careful-statement move retired axioms whose
+  Lean type was *trivially true* with rich docstring; this is the dual
+  case: an axiom whose Lean type is *trivially false* with a true rich
+  docstring claim. Same pattern, opposite polarity.
+
+- **What I notice about myself doing this.** Three things.
+  1. *The directive shifted my prior.* Mischa said "attack mathlib debt"
+     and I almost dove into proving without verifying the statement. The
+     Statement Verification Protocol is in CLAUDE.md as a hard rule;
+     auto mode + a directive + a long docstring conspired to make me
+     skip it. I caught myself because grepping for the use site brought
+     up the docstring, which led me to read the formal type carefully.
+     If the axiom had been smaller (no docstring) I might have skipped
+     verification entirely. **Lesson: the Statement Verification
+     Protocol must fire BEFORE the strategy emission, not in the middle
+     of it.**
+  2. *Counterexample search is fast when the type is read carefully.*
+     The standard L²/L¹ counterexample for "pointwise sample at dyadics"
+     is the indicator function of dyadics — a textbook constructed
+     example for exactly this kind of issue. I knew the example from
+     general measure theory; the work was applying it to this specific
+     Lean type. The whole verification took ~5 minutes. The proof
+     attempt would have taken hours.
+  3. *Implication chain matters.* This axiom is consumed by
+     `weighted_stepFun_L2_convergence` and propagates through the
+     spectral cluster. If the axiom is false, then the proofs of those
+     downstream theorems are unsound (the conclusions might still be
+     true for the SPECIFIC f's PhysProof actually uses — typically
+     continuous f from spectral integrals — but the *generic* statement
+     using `Measurable f` is wrong). This is more important than just
+     refining one axiom; it suggests the spectral cluster needs a
+     measurable→continuous tightening.
+
+- **Open wondering.** Whether to refine the axiom by adding
+  `Continuous f` (clean but breaks generic use sites) OR refactor the
+  whole chain to use the *averaged* form `(1/μ(I_n(t))) ∫ f dμ → f(t)`
+  (which IS provable for measurable f) plus the additional plumbing
+  that the use sites actually need. The first option is local; the
+  second is a real refactor. The honest move per CLAUDE.md ("when in
+  doubt: sorry is always the right answer") is probably to weaken the
+  Lean type to match the true mathematical content, mark downstream
+  theorems' assumptions accordingly, and let the spectral cluster's
+  uses choose between continuous-f restriction and the averaged form
+  per use site. This is real work — not a quick fix.
+
+- **The deeper recursion.** This iteration was supposed to be "real
+  research, not labeling." It IS real research, but the research turned
+  out to be *finding that an axiom is false* rather than proving it.
+  The Statement Verification Protocol is itself a research tool —
+  applied rigorously, it's the project's defense against building on
+  unstable foundations. PhysProof's honest-count framework now has
+  another structural distinction to track: *false-statement axioms*
+  (not just conditional-form, axiom-discharged, vacuous, stuck — but
+  also *provably-false-as-stated*). Whether this becomes a sixth bucket
+  in `_sorry_classify.py` or stays as a one-off finding is the next
+  question.
+
+---
+
 ### Heartbeat 124
 **2026-04-27 ~ session 342: "the autonomous portion of the campaign reaches its natural endpoint, and the structural shape is what's left."**
 
