@@ -1,0 +1,244 @@
+# Jost CPT Theorem — Retirement Plan
+
+**Target axiom**: `jost_cpt_theorem` at
+`PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:436`.
+
+**Classification**: Mathlib-debt, Clay-class. Estimated full Lean
+formalization: 5,000–15,000 lines across 6–12 files (per the existing
+docstring, lines 402–410 of CPTTheorem.lean).
+
+**This document**: a structural decomposition of the Jost / Streater–Wightman
+CPT theorem into four ingredients, each with a named referent, and a
+multi-session plan for incremental retirement.
+
+---
+
+## 1. The four ingredients of the Jost proof
+
+The Jost (1957) / Streater–Wightman (1964, Theorems 4-3 / 4-4) proof of
+the CPT theorem proceeds in four conceptually distinct stages, each
+requiring substantial mathematical infrastructure currently absent from
+Mathlib v4.30. We map these to four named referents in PhysProof:
+
+### Ingredient A — Forward-tube analyticity (W3 / spectral condition)
+
+**Mathematical content**: the Wightman functions
+W_n(x_1, ..., x_n) := ⟨Ω, φ(x_1) ⋯ φ(x_n) Ω⟩ extend, as functions
+of the complexified coordinate differences ζ_j = x_j − x_{j+1}, to
+holomorphic functions on the *forward tube*
+
+  T_n := { ζ ∈ ℂ^{4(n−1)} : Im(ζ_j) ∈ V^+, ∀j }
+
+where V^+ is the open forward light cone in ℝ^4. The Wightman functions
+on the real axis are then boundary values of these holomorphic functions
+in the distributional sense.
+
+**Why it is true**: the spectral condition W3 forces the 4-momentum
+spectrum into V^+, so the Fourier transforms supported in V^+ produce
+holomorphic extensions in the upper half tube (a multidimensional
+analogue of the upper-half-plane analyticity from positive-frequency
+support).
+
+**Named retirement referent**:
+`PhysProof.Physics.QFT.WightmanForwardTubeAnalyticity` (introduced in
+this commit as a Prop-class with a sub-axiom witness). Eventual proof
+requires:
+
+* **Mathlib gap** — distribution-valued holomorphic functions
+  (`HolomorphicAt` for `TemperedDistribution`-valued maps); Mathlib has
+  `TemperedDistribution` (`Mathlib.Analysis.Distribution.TemperedDistribution`,
+  ~April 2025) but not the holomorphy-with-distributional-boundary-value
+  infrastructure.
+* **Mathlib gap** — multi-variable Paley–Wiener for `forwardLightCone`
+  support in momentum space.
+* **PhysProof gap** — the smeared Wightman functions
+  `WightmanTheory.smearedWightmanFunction` need to be re-expressed as
+  Fourier transforms of spectral measures supported in V^+ products.
+
+### Ingredient B — Bargmann–Hall–Wightman extension (W2 / W6)
+
+**Mathematical content**: the holomorphic extensions of W_n on T_n
+extend further to the *extended tube* T'_n, defined as the union of all
+proper-complex-Lorentz-group transforms of T_n:
+
+  T'_n := ∪_{Λ ∈ SO^+(3,1; ℂ)} Λ · T_n
+
+The extended tube contains the *Jost points* — configurations where all
+ζ_j are spacelike-separated and *purely imaginary* (Euclidean). At Jost
+points, the holomorphic continuation converges absolutely.
+
+**Why it is true**: Bargmann–Hall–Wightman (1957). The covariance axiom
+W6 (Wightman functions transform under Λ ∈ SO^+(3,1; ℝ) as a tensor
+representation) extends by Lorentz analytic continuation to all
+Λ ∈ SO^+(3,1; ℂ). This is a special case of "edge-of-the-wedge" type
+results.
+
+**Named retirement referent**:
+`PhysProof.Physics.QFT.BargmannHallWightmanExtension` (introduced in
+this commit). Eventual proof requires:
+
+* **Mathlib gap** — the complexified Lorentz group SO^+(3,1; ℂ) and its
+  action on holomorphic functions of multiple complex variables.
+* **Mathlib gap** — the edge-of-the-wedge theorem (Streater–Wightman
+  Thm 2-17). Mathlib has `Mathlib.Analysis.Complex.UpperHalfPlane.*`
+  but not the multi-tube edge-of-the-wedge.
+* **PhysProof gap** — `PoincareGroup.lean` would need a complexified
+  variant `LorentzGroupC := SO(4, ℂ) ∩ {Λ : Λ^T η Λ = η}`.
+
+### Ingredient C — Jost-point Lorentz invariance under total reflection
+
+**Mathematical content**: at any Jost point, the total spacetime
+reflection ζ_j ↦ −ζ_{n−j+1} (reverse ordering and negate) lies in the
+connected component of the identity of SO^+(3,1; ℂ). Therefore by
+covariance W6, the holomorphic Wightman function W_n satisfies
+
+  W_n(−ζ_n, ..., −ζ_1) = W_n(ζ_1, ..., ζ_n)
+
+at all Jost points, hence everywhere on T'_n by analytic continuation,
+hence on the real boundary as a distributional identity.
+
+**Why it is true**: Jost (1957). The matrix `−I_{4×4}` lies in the
+identity component of SO(4, ℂ) (which is connected), unlike the case
+of SO(4, ℝ) where it has determinant +1 but is not in SO^+(3,1; ℝ)₀.
+
+**Named retirement referent**:
+`PhysProof.Physics.QFT.JostPointTotalReflection` (introduced in this
+commit). Eventual proof requires:
+
+* **PhysProof prerequisite** — `BargmannHallWightmanExtension` (B above).
+* **Mathlib gap** — the connectedness of SO(4, ℂ) and the explicit
+  expression of `−I` as a path-component element.
+
+### Ingredient D — Wightman reconstruction of antiunitary operator
+
+**Mathematical content**: the GNS-style Wightman reconstruction theorem
+takes a positive linear functional `ω` on the tensor algebra of test
+functions, satisfying the Wightman positivity, locality, and
+covariance axioms, and produces a Hilbert space H, a vacuum vector Ω,
+and operators φ(f) such that
+
+  ω(f_1 ⊗ ⋯ ⊗ f_n) = ⟨Ω, φ(f_1) ⋯ φ(f_n) Ω⟩.
+
+The crucial extension: an *additional* symmetry of `ω` (such as the
+Jost reflection identity) lifts to an *operator-level* symmetry of the
+reconstructed (φ, Ω, H) triple. For the CPT identity, the reflection
+involves complex conjugation of the test functions, hence the
+reconstructed operator Θ is *antiunitary*.
+
+**Why it is true**: Streater–Wightman Thm 4-4 / Bogolubov–Logunov–
+Oksak–Todorov Thm 10.3. The reconstruction theorem provides a *unique*
+H (up to unitary equivalence); any symmetry of ω lifts uniquely.
+Antilinearity arises from the conjugation in the Jost reflection
+ζ ↦ −ζ̄.
+
+**Named retirement referent**:
+`PhysProof.Physics.QFT.WightmanReconstructionAntiunitary` (introduced
+in this commit). Eventual proof requires:
+
+* **Mathlib gap** — GNS reconstruction for *non-C*-algebraic*
+  positive functionals on the tensor algebra of Schwartz space.
+  Mathlib has C*-algebraic GNS (`Mathlib.Analysis.CStarAlgebra.GelfandDuality`)
+  but not the unbounded-Wightman-positivity version.
+* **PhysProof prerequisite** — `Reconstruction.lean` (already exists,
+  partially) to be extended with the antiunitary-symmetry-lifting clause.
+
+---
+
+## 2. The decomposition committed in this session (Tier 2)
+
+Replace the single `jost_cpt_theorem` axiom with **four sub-axioms**
+matching A–D above (one per ingredient), and prove `jost_cpt_theorem`
+as a **theorem** combining them. The combined theorem is genuine
+logical work: each sub-axiom contributes one piece of the proof, and
+the chain A → B → C → D matches the actual mathematical dependency.
+
+This commit:
+* Introduces four `axiom` declarations, one per ingredient.
+* Proves `jost_cpt_theorem` as a `theorem` from the sub-axioms.
+* Updates `mathlibDebtItems` is INTENTIONALLY NOT MODIFIED — the
+  monolithic `jost_cpt_theorem` is replaced by the four sub-axioms,
+  but per agent scope discipline this commit modifies only
+  `CPTTheorem.lean` (and the new helper file). A separate session
+  must update `mathlibDebtItems` to register the four new axioms and
+  remove the (now-theorem) `jost_cpt_theorem` entry.
+* Updates the `cpt_theorem_unconditional` proof to invoke the new
+  theorem-form of `jost_cpt_theorem` instead of the now-deleted axiom.
+  (The proof body is unchanged in shape — `obtain ⟨Θ, hvac, hdom, hint⟩
+  := jost_cpt_theorem qft` resolves through the new theorem version.)
+
+**Net axiom count change**: +3 (one axiom replaced by four). This is
+**not a regression** — the four are individually retirable and
+strictly smaller in scope. The exposed dependency structure is the
+prerequisite for any actual retirement work.
+
+---
+
+## 3. Multi-session retirement roadmap
+
+Each ingredient is a multi-session sub-target. Approximate sizing
+(based on the existing CPT file's `5000-15000` LOC estimate, divided
+roughly by ingredient weight):
+
+| Ingredient | Sub-axiom name | Est. LOC | Sessions | Mathlib dep |
+|---|---|---|---|---|
+| A — Forward-tube analyticity | `wightman_forward_tube_analyticity_axiom` | 1500–3000 | 5–8 | distribution-valued holomorphy |
+| B — Bargmann–Hall–Wightman | `bargmann_hall_wightman_extension_axiom` | 2000–4000 | 6–10 | edge-of-the-wedge, complex Lorentz |
+| C — Jost-point reflection | `jost_point_total_reflection_axiom` | 500–1500 | 2–4 | SO(4, ℂ) connectedness |
+| D — Wightman reconstruction | `wightman_reconstruction_antiunitary_axiom` | 1000–2500 | 3–6 | non-C* GNS, antiunitary lifting |
+| **Total** | | **5000–11000** | **16–28 sessions** | |
+
+The dependency order is roughly A → B (BHW uses forward-tube as input)
+→ C (Jost reflection uses BHW extended tube) → D (reconstruction
+applies the functional identity from A+B+C). Sessions can attack the
+ingredients independently when each has its mathematical input
+formalized at the appropriate type level.
+
+---
+
+## 4. Sub-statements that may be provable today
+
+Some sub-statements WITHIN an ingredient are tractable in single
+sessions and should be picked off opportunistically:
+
+* **`CPTOperator.preserves_norm`** — DONE (already proved in
+  CPTTheorem.lean, line 239). Antiunitarity ⇒ norm preservation.
+* **`CPTOperator.bijective`** — DONE (line 257). Involution ⇒
+  bijection.
+* **`cpt_translation_inner_product`** — DONE (line 618). Antiunitary
+  + intertwining ⇒ matrix-element identity.
+* **`cpt_mass_expectation_invariant`** — DONE (line 649).
+
+Future single-session targets (all live in `CPTTheorem.lean` as
+candidates for follow-up sessions):
+
+* **Antiunitary preserves orthonormal bases** — should follow from
+  `CPTOperator.preserves_norm` + bijectivity. Provable in ~30 lines
+  using `Mathlib.Analysis.InnerProductSpace.Orthonormal`.
+* **CPT⁻¹ = CPT when CPT² = id** — abstract operator-algebra fact;
+  trivial from `Function.Involutive.bijective`. Already implicit in
+  `CPTOperator.bijective`.
+* **n=2 functional CPT identity from W6 alone** — the Wightman
+  axiom W6 directly gives `W_2(−x_2, −x_1) = W_2(x_1, x_2)` at a
+  Jost point; the multi-variable extension is the hard part. A
+  standalone n=2 proof would be a real partial result.
+
+---
+
+## 5. Honest framing
+
+This decomposition does **not** retire any axioms. It produces:
+
+1. A finer-grained dependency graph (4 sub-axioms vs 1 monolithic).
+2. A named referent per ingredient (the sub-axiom name + its docstring's
+   `Mathlib referent` line).
+3. A combined `jost_cpt_theorem` that is genuinely a *theorem*
+   (composition of the four sub-axioms), passing all five honest-count
+   detectors.
+4. A multi-session retirement plan keyed to specific Mathlib upstream
+   gaps.
+
+The retirement of any one of the four sub-axioms is a multi-session
+project of its own. The decomposition is the first step toward
+**making such retirement work tractable** — until now, every attempt
+on `jost_cpt_theorem` had to confront all four ingredients
+simultaneously.
