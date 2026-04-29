@@ -149,24 +149,25 @@
     <text x="680" y="260" fill="#5cffd6">B · IsHermitian</text>
     <text x="720" y="260" fill="#5cffd6">C · PosSemidef</text>
     <text x="760" y="260" fill="#5cffd6">D · μ_H = map</text>
-    <text x="800" y="260" fill="#ff9fe1">E · charFun</text>
+    <text x="800" y="260" fill="#5cffd6">E · charFun ✓</text>
   </g>
 
-  <!-- Step dots: cyan filled = landed; magenta = pending -->
+  <!-- Step dots: all cyan filled = full closure -->
   <g>
     <circle cx="640" cy="240" r="3.5" fill="#5cffd6" stroke="#ffffff" stroke-width="0.6"/>
     <circle cx="680" cy="225" r="3.5" fill="#5cffd6" stroke="#ffffff" stroke-width="0.6"/>
     <circle cx="720" cy="210" r="3.5" fill="#5cffd6" stroke="#ffffff" stroke-width="0.6"/>
     <circle cx="760" cy="195" r="3.5" fill="#5cffd6" stroke="#ffffff" stroke-width="0.6"/>
-    <circle cx="800" cy="180" r="2.5" fill="#ff9fe1"/>
+    <circle cx="800" cy="180" r="4.5" fill="#ffffff" stroke="#5cffd6" stroke-width="1.5"/>
   </g>
 
-  <!-- "4/5 landed" badge -->
-  <text x="660" y="200" font-family="Cambria, Georgia, serif" font-size="9" fill="#5cffd6" text-anchor="middle" font-weight="bold">4/5 sorry-free</text>
+  <!-- "5/5 CLOSED" badge -->
+  <text x="660" y="200" font-family="Cambria, Georgia, serif" font-size="10" fill="#5cffd6" text-anchor="middle" font-weight="bold">5/5 — CLOSED</text>
+  <text x="660" y="212" font-family="Cambria, Georgia, serif" font-size="8" fill="#7fc8b0" text-anchor="middle">open 8 → 7</text>
 
   <!-- Final formula at landing -->
-  <text x="745" y="280" font-family="Cambria, Georgia, serif" font-size="9" fill="#ffd6a3" text-anchor="middle" font-style="italic">charFun μ_H ξ = exp(⟪ξ,m⟫i − ⟪ξ,Cξ⟫/2)</text>
+  <text x="745" y="280" font-family="Cambria, Georgia, serif" font-size="9" fill="#ffd6a3" text-anchor="middle" font-style="italic">charFun μ_H ξ = exp(⟪ξ,m⟫i − ⟪ξ,Cξ⟫/2) ✓</text>
 
   <!-- Bottom signature -->
-  <text x="450" y="296" font-family="Georgia, serif" font-size="9" fill="#5a7090" text-anchor="middle" font-style="italic">iter 1: migration · iter 2: 3 helpers · iter 3: μ_H + IsProbabilityMeasure · only step E remains</text>
+  <text x="450" y="296" font-family="Georgia, serif" font-size="9" fill="#9be7ff" text-anchor="middle" font-style="italic">iter 1: migration · iter 2: 3 helpers · iter 3: μ_H · iter 4: charFun closure (~80 LOC) — placeholder_unconditional CLOSED</text>
 </svg>
